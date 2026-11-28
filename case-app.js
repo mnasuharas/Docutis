@@ -189,14 +189,35 @@
     return map && Array.isArray(map.levels) ? map.levels.find(item => item.level === level) || null : null;
   }
 
+  // Case-, diacritic- and language-insensitive text for the location filter.
+  // Turkish lowercasing maps I -> ı and İ -> i; folding ı -> i then lets "SIRTI",
+  // "sırtı" and "sirti" meet. Accents are removed so ş/ğ/ü/ö/ç match s/g/u/o/c.
+  function foldSearch(value) {
+    return String(value == null ? "" : value)
+      .normalize("NFC")
+      .toLocaleLowerCase("tr")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ı/g, "i")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  }
+
+  function siteSearchText(item) {
+    const site = item.patientContext && item.patientContext.anatomicalSite || "";
+    const translate = window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate;
+    const turkish = site && typeof translate === "function" ? translate(site) : "";
+    return foldSearch(`${site} ${turkish || ""}`);
+  }
+
   function cases() {
-    const siteQuery = filters.anatomicalSite.trim().toLocaleLowerCase("en");
+    const siteQuery = foldSearch(filters.anatomicalSite);
     const list = registry.cases.filter(item => {
       if (filters.modality === "paired" && !isTruePair(item)) return false;
       if (filters.modality && filters.modality !== "paired" && !asList(item.images).some(image => image.type === filters.modality)) return false;
       if (filters.caseType && item.caseType !== filters.caseType) return false;
       if (filters.educationalLevel && item.educationalLevel !== filters.educationalLevel) return false;
-      if (siteQuery && !(item.patientContext && item.patientContext.anatomicalSite || "").toLocaleLowerCase("en").includes(siteQuery)) return false;
+      if (siteQuery && !siteSearchText(item).includes(siteQuery)) return false;
       const entry = entryFor(item);
       if (filters.pathway && (!entry || !curriculumMap() || curriculumMap().id !== filters.pathway)) return false;
       if (filters.curriculumLevel && (!entry || String(entry.level) !== String(filters.curriculumLevel))) return false;
@@ -1900,7 +1921,7 @@
     return true;
   }
 
-  window.DOCUTIS_CASE_APP = Object.freeze({ renderList, renderDetail, openCase, openPathway, pathwayFor });
+  window.DOCUTIS_CASE_APP = Object.freeze({ renderList, renderDetail, openCase, openPathway, pathwayFor, foldSearch });
   if (typeof window.DOCUTIS_REFRESH_LEARNING_PATH === "function") window.DOCUTIS_REFRESH_LEARNING_PATH();
   if (activeId) {
     const item = registry.cases.find(caseItem => caseItem.id === activeId);
