@@ -41,5 +41,14 @@ test("training data and learning-module sentences have Turkish drafts", () => {
   assert.equal(translate("Short, 5 lesions"), "Kısa, 5 lezyon");
   assert.equal(translate("Standard, 8 lesions"), "Standart, 8 lezyon");
   assert.match(translate("A qualitative recap of the lesions you revealed. It is not a score, a grade, or a competence statement."), /puan|not değildir|değildir/);
+  assert.equal(translate("Clinical photograph · Ear. Diagnostic caption stays hidden until you reveal the diagnosis."), "Klinik fotoğraf · Kulak. Tanısal açıklama, tanıyı açana kadar gizli kalır.");
+  assert.equal(translate("Step 4 of 5: Reveal diagnosis. Diagnosis revealed: Ulcerated basal cell carcinoma."), "Adım 4 / 5: Tanıyı aç. Tanı açıldı: Ülsere bazal hücreli karsinom (BHK).");
+  assert.equal(translate("Why"), "Neden");
+  assert.equal(translate("Why it fits: The erosion is the obvious finding."), "Neden uyuyor: Erozyon belirgin bulgudur.");
+  assert.equal(translate("pattern: Flat brown macule"), "patern: Düz kahverengi makül");
+  assert.equal(translate("Certainty: Clearly visible. Case weight: Major clue."), "Belirginlik: Net görülüyor. Vaka ağırlığı: Başlıca ipucu.");
+  assert.equal(translate("Small eroded spot on the ear"), "Kulakta küçük erozyonlu odak");
+  assert.equal(translate("Finding 2 (optional)"), "Bulgu 2 (isteğe bağlı)");
+  assert.equal(translate("NCI photograph of an ear. The catalog diagnosis stays hidden until reveal."), "NCI'ye ait bir kulak fotoğrafı. Katalogdaki tanı, siz açana kadar gizli kalır.");
   assert.ok(seen.size > 20);
 });
