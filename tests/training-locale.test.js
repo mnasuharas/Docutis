@@ -50,5 +50,13 @@ test("training data and learning-module sentences have Turkish drafts", () => {
   assert.equal(translate("Small eroded spot on the ear"), "Kulakta küçük erozyonlu odak");
   assert.equal(translate("Finding 2 (optional)"), "Bulgu 2 (isteğe bağlı)");
   assert.equal(translate("NCI photograph of an ear. The catalog diagnosis stays hidden until reveal."), "NCI'ye ait bir kulak fotoğrafı. Katalogdaki tanı, siz açana kadar gizli kalır.");
+  assert.equal(translate("Only a dermoscopic image is stored for this lesion. No clinical photograph is available."), "Bu lezyon için yalnızca dermoskopik görüntü kayıtlıdır. Klinik fotoğraf bulunmamaktadır.");
+  assert.equal(translate("Clinical diagnosis or caption label"), "Klinik tanı veya şekil açıklaması etiketi");
+  assert.equal(translate("The author states that this polarized dermoscopic image shows a seborrheic keratosis. No histopathology report is attached. The method stays clinical_diagnosis rather than histopathology."), "Yazar, bu polarize dermoskopik görüntüde seboreik keratoz görüldüğünü belirtiyor. Histopatoloji raporu ekli değildir. Doğrulama yöntemi histopatoloji değil, klinik tanı olarak kayıtlıdır.");
+  assert.equal(translate("The ridges carry the major weight. The scale is weak because it is not skin. No vessel pattern and no milia-like cyst were encoded."), "Tanısal ağırlığı esas olarak sırtlar taşır. Cetvel deri bulgusu olmadığı için zayıf bir ipucudur. Damar paterni veya milium benzeri kist kaydedilmemiştir.");
+  assert.equal(translate("Both are pigmented lesions. Color alone does not separate them."), "Her iki lezyon da pigmentlidir. Yalnızca renk aralarında ayrım yapmaya yetmez.");
+  assert.equal(translate("Ridges on the dermoscopic frame are the difference you can see. The millimeter scale is not the discriminator."), "Dermoskopik görüntüde ayırt edilebilen bulgu sırtlardır. Milimetre cetveli ayırt edici özellik değildir.");
+  assert.equal(translate("Discriminator: Ridges on the dermoscopic frame are the difference you can see. The millimeter scale is not the discriminator."), "Ayırt edici bulgu: Dermoskopik görüntüde ayırt edilebilen bulgu sırtlardır. Milimetre cetveli ayırt edici özellik değildir.");
+  assert.equal(translate("Weak"), "Zayıf");
   assert.ok(seen.size > 20);
 });

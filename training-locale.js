@@ -549,5 +549,24 @@
     "Nothing specific to revisit from this session.": "Bu oturumda yeniden gözden geçirilecek belirli bir konu yok.",
     "Your choices from this session are discarded when you start again. A saved revisit list, if any, stays in this browser until you clear it.": "Yeniden başladığınızda bu oturumdaki seçimleriniz silinir. Kaydedilmiş bir tekrar listesi varsa siz temizleyene kadar bu tarayıcıda kalır."
   });
+  Object.assign(entries, {
+    "Only a dermoscopic image is stored for this lesion. No clinical photograph is available.": "Bu lezyon için yalnızca dermoskopik görüntü kayıtlıdır. Klinik fotoğraf bulunmamaktadır.",
+    "Benign keratinocytic": "Benign keratinositik",
+    "Benign": "İyi huylu",
+    "Weak": "Zayıf",
+    "Clinical diagnosis or caption label": "Klinik tanı veya şekil açıklaması etiketi",
+    "The author states that this polarized dermoscopic image shows a seborrheic keratosis. No histopathology report is attached. The method stays clinical_diagnosis rather than histopathology.": "Yazar, bu polarize dermoskopik görüntüde seboreik keratoz görüldüğünü belirtiyor. Histopatoloji raporu ekli değildir. Doğrulama yöntemi histopatoloji değil, klinik tanı olarak kayıtlıdır.",
+    "Author caption on a dermoscopic photograph. Not a Docutis clinician review.": "Dermoskopik fotoğrafa ait yazar açıklaması. Docutis hekim değerlendirmesi değildir.",
+    "The ridges carry the major weight. The scale is weak because it is not skin. No vessel pattern and no milia-like cyst were encoded.": "Tanısal ağırlığı esas olarak sırtlar taşır. Cetvel deri bulgusu olmadığı için zayıf bir ipucudur. Damar paterni veya milium benzeri kist kaydedilmemiştir.",
+    "Both are pigmented lesions. Color alone does not separate them.": "Her iki lezyon da pigmentlidir. Yalnızca renk aralarında ayrım yapmaya yetmez.",
+    "The dermoscopic surface is broken into yellow-tan ridges. The author caption says seborrheic keratosis.": "Dermoskopik yüzey sarımsı ten rengi sırtlara ayrılmıştır. Yazarın açıklamasında seboreik keratoz tanısı yer alır.",
+    "The comparison melanoma frame is a clinical photograph whose caption names melanoma for several dark colors. It does not show these ridges.": "Karşılaştırılan melanom görüntüsü, açıklamasında birden çok koyu renk nedeniyle melanom adı verilen klinik bir fotoğraftır. Bu sırtları göstermez.",
+    "Ridges on the dermoscopic frame are the difference you can see. The millimeter scale is not the discriminator.": "Dermoskopik görüntüde ayırt edilebilen bulgu sırtlardır. Milimetre cetveli ayırt edici özellik değildir.",
+    "Reading the scale as skin, or ignoring ridges because the lesion is pigmented.": "Cetveli deri bulgusu olarak okumak veya lezyon pigmentli diye sırtları göz ardı etmek.",
+    "One frame is dermoscopy and the other is clinical. That is not a matched pair of the same modality. No histopathology is attached to the dermoscopic caption.": "Görüntülerden biri dermoskopik, diğeri kliniktir. Aynı yönteme ait eşleşmiş bir çift değildir. Dermoskopik görüntü açıklamasına histopatoloji sonucu eklenmemiştir.",
+    "Educational next-step language for a seborrheic keratosis with limited confirmation in the stored file.": "Kayıtlı dosyada sınırlı doğrulaması bulunan seboreik keratoz için eğitim amaçlı sonraki adım bilgisi.",
+    "Dermoscopy is already stored. In practice it often comes before treating a lesion as routine.": "Dermoskopi görüntüsü zaten kayıtlıdır. Uygulamada bir lezyonu rutin kabul etmeden önce çoğu zaman dermoskopi yapılır.",
+    "Monitor (educational focus for this case)": "İzlem (bu vaka için eğitim odağı)"
+  });
   window.DOCUTIS_TRAINING_LOCALE = Object.freeze(entries);
 })();

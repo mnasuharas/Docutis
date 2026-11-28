@@ -472,7 +472,10 @@
         entry.appendChild(element("strong", row.label));
         const patternDetails = [];
         if (row.modality) patternDetails.push(row.modality);
-        if (row.canonicalName) patternDetails.push(`pattern: ${row.canonicalName}`);
+        if (row.canonicalName) {
+          const patternLabel = `pattern: ${row.canonicalName}`;
+          patternDetails.push(window.DOCUTIS_LOCALE?.translate(patternLabel) || patternLabel);
+        }
         if (patternDetails.length) entry.appendChild(element("span", ` (${patternDetails.join("; ")})`));
         entry.appendChild(element("p", `Certainty: ${row.certainty}. Case weight: ${row.weight}.`, "training-small"));
         if (row.note) entry.appendChild(element("p", row.note, "training-small"));
