@@ -326,6 +326,7 @@
     [/^(\d+)\. (Recognition|Differentiation|Pattern integration|Diagnostic traps|Advanced reasoning)$/, function (level, title) { return level + ". " + piece(title); }],
     [/^\s*·\s*(.+?) and coauthors\s*·\s*$/, function (name) { return " · " + name + " ve diğer yazarlar · "; }],
     [/^Image zoom (\d+) percent$/, function (n) { return "Görsel yakınlaştırma yüzde " + n; }],
+    [/^(\d+) years, per the figure caption$/, function (years) { return years + " yaşında (şekil açıklamasına göre)"; }],
     [/^Clinical photograph · (.+?)\. Diagnostic caption stays hidden until you reveal the diagnosis\.$/, function (site) { return "Klinik fotoğraf · " + (translated(site) || site) + ". Tanısal açıklama, tanıyı açana kadar gizli kalır."; }],
     [/^Dermoscopic image · (.+?)\. Diagnostic caption stays hidden until you reveal the diagnosis\.$/, function (site) { return "Dermoskopik görüntü · " + (translated(site) || site) + ". Tanısal açıklama, tanıyı açana kadar gizli kalır."; }],
     [/^pattern: (.+)$/, function (name) { return "patern: " + (translated(name) || name); }],
