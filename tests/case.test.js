@@ -156,6 +156,11 @@ function caseHarness(files) {
     return option;
   }
   const context = { window: {}, document, Option };
+  if (files.includes("locale.js")) {
+    Object.assign(document, { title: "Docutis", documentElement: { lang: "en" }, body: {}, readyState: "loading", addEventListener() {} });
+    context.localStorage = { getItem() { return null; }, setItem() {} };
+    context.MutationObserver = function () { this.observe = function () {}; };
+  }
   for (const file of files) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
   }
@@ -965,4 +970,69 @@ test("the original clinical-only SCC retains its source-caption evidence", () =>
   assert.match(review, /Evidence type on record: Expert diagnosis/);
   assert.match(review, /histopathology report is not linked/);
   assert.doesNotMatch(review, /Histopathology is the confirmation method recorded for this case/);
+});
+
+const localeCaseFiles = ["clinical-schema.js", "data.js", "case-data.js", "review-status.js", "oss-feedback.js", "review-ui.js",
+  "clinical-locale.js", "differential-locale.js", "profile-locale.js", "remainder-locale.js", "coding-locale.js", "training-locale.js", "case-prose-locale.js", "heading-case.js", "locale.js", "case-app.js"];
+
+function siteResults(query, lang = "en") {
+  const harness = caseHarness(localeCaseFiles);
+  harness.document.documentElement.lang = lang;
+  const filter = caseFind(harness.root, node => node.getAttribute && node.getAttribute("data-filter-key") === "anatomicalSite")[0];
+  filter.value = query;
+  filter.dispatch("input");
+  const text = caseText(harness.root);
+  const match = text.match(/(\d+) cases? shown/);
+  const ids = caseFind(harness.root, node => node.getAttribute && /^Start case: /.test(node.getAttribute("aria-label") || "")).map(node => node.getAttribute("aria-label"));
+  return { count: match ? Number(match[1]) : null, text, ids: [...new Set(ids)] };
+}
+
+test("location search ignores case and language: El sırtı, EL SIRTI and Dorsum of the hand find the same cases", () => {
+  const english = siteResults("Dorsum of the hand");
+  assert.equal(english.count, 2);
+  for (const query of ["El sırtı", "EL SIRTI", "el sirti", "el SIRTI", "  El   Sırtı "]) {
+    const result = siteResults(query);
+    assert.equal(result.count, 2, query);
+    assert.deepEqual(result.ids, english.ids, query);
+  }
+  assert.match(english.text, /Field change on the dorsum of the hand/);
+  assert.match(english.text, /Many brown spots on the back of a hand/);
+});
+
+test("location search handles Turkish İ/ı casing and diacritics for other sites", () => {
+  const { DOCUTIS_CASE_APP: app } = caseHarness(localeCaseFiles).window;
+  assert.equal(app.foldSearch("SIRT"), "sirt");
+  assert.equal(app.foldSearch("İKİ"), "iki");
+  assert.equal(app.foldSearch("IŞIK"), "isik");
+  assert.equal(app.foldSearch("Yüz, periorbital"), "yuz periorbital");
+  assert.equal(app.foldSearch("ÇENE ğ ö"), "cene g o");
+  const expectSame = (turkish, english, minimum) => {
+    const a = siteResults(turkish);
+    const b = siteResults(english);
+    assert.ok(a.count >= minimum, `${turkish} ${a.count}`);
+    assert.ok(a.ids.length >= minimum, turkish);
+    for (const id of b.ids) assert.ok(a.ids.includes(id), `${turkish} should include ${id} from ${english}`);
+  };
+  expectSame("YÜZ", "face", 3);
+  expectSame("yuz", "Face", 3);
+  expectSame("sırt", "back", 5);
+  expectSame("SIRT", "Back", 5);
+  expectSame("kulak", "ear", 1);
+  expectSame("KULAK", "EAR", 1);
+  assert.equal(siteResults("zzz-no-match").count, 0);
+  assert.equal(siteResults("").count, 57);
+});
+
+test("Turkish case filters label the all option Tümü and leave no English filter option", () => {
+  const harness = caseHarness(localeCaseFiles);
+  const translate = harness.window.DOCUTIS_LOCALE.translate;
+  assert.equal(translate("All"), "Tümü");
+  assert.equal(translate("Mimic"), "Taklitçi");
+  assert.equal(translate("1 case shown. Diagnosis stays hidden until you reveal it inside a case."), "1 vaka gösteriliyor. Tanı, vakanın içinde siz açana kadar gizli kalır.");
+  assert.equal(translate("8 cases shown. Diagnosis stays hidden until you reveal it inside a case."), "8 vaka gösteriliyor. Tanı, vakanın içinde siz açana kadar gizli kalır.");
+  const selects = caseFind(harness.root, node => node.getAttribute && node.getAttribute("data-filter-key") && node.tagName === "SELECT");
+  assert.ok(selects.length >= 8);
+  const allOptions = selects.map(select => select.children[0]).filter(option => option.textContent === "All");
+  assert.ok(allOptions.length >= 7);
+  for (const option of allOptions) assert.equal(option.value, "");
 });
