@@ -326,10 +326,14 @@
     [/^(\d+)\. (Recognition|Differentiation|Pattern integration|Diagnostic traps|Advanced reasoning)$/, function (level, title) { return level + ". " + piece(title); }],
     [/^\s*·\s*(.+?) and coauthors\s*·\s*$/, function (name) { return " · " + name + " ve diğer yazarlar · "; }],
     [/^Image zoom (\d+) percent$/, function (n) { return "Görsel yakınlaştırma yüzde " + n; }],
+    [/^Clinical photograph · (.+?)\. Diagnostic caption stays hidden until you reveal the diagnosis\.$/, function (site) { return "Klinik fotoğraf · " + (translated(site) || site) + ". Tanısal açıklama, tanıyı açana kadar gizli kalır."; }],
+    [/^Dermoscopic image · (.+?)\. Diagnostic caption stays hidden until you reveal the diagnosis\.$/, function (site) { return "Dermoskopik görüntü · " + (translated(site) || site) + ". Tanısal açıklama, tanıyı açana kadar gizli kalır."; }],
+    [/^pattern: (.+)$/, function (name) { return "patern: " + (translated(name) || name); }],
+    [/^Certainty: (.+)\. Case weight: (.+)\.$/, function (certainty, weight) { return "Belirginlik: " + (translated(certainty) || certainty) + ". Vaka ağırlığı: " + (translated(weight) || weight) + "."; }],
     [/^Step (\d+) of (\d+): (.+)\. (.+)$/, function (i, n, title, rest) { return "Adım " + i + " / " + n + ": " + piece(title) + ". " + piece(rest); }],
     [/^Step (\d+) of (\d+): (.+)$/, function (i, n, title) { return "Adım " + i + " / " + n + ": " + piece(title); }],
     [/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review)$/, function (n, name) { return n + ". " + piece(name); }],
-    [/^Diagnosis revealed: (.+)\.?$/, function (label) { return "Tanı açıldı: " + piece(label.replace(/\.$/, "")); }],
+    [/^Diagnosis revealed: (.+)\.?$/, function (label) { const clean = label.replace(/\.$/, ""); return "Tanı açıldı: " + (translated(clean) || clean) + "."; }],
     [/^Recorded in this page session: (.+)\. Not submitted and not scored\.$/, function (value) { return "Bu sayfa oturumunda kayıtlı: " + piece(value) + ". Gönderilmedi ve puanlanmadı."; }],
     [/^Pair provenance: (.+)\.$/, function (value) { return "Çift kaynak bilgisi: " + piece(value.replace(/\.$/, "")) + "."; }],
     [/^Clinical clue: (.+)$/, function (value) { return "Klinik ipucu: " + piece(value); }],
@@ -374,6 +378,11 @@
   }
   function translated(value) {
     if (Object.prototype.hasOwnProperty.call(translations, value)) return translations[value];
+    for (const [pattern, replacement] of variableTranslations) {
+      if (!/^\\/(?:\\^Clinical photograph|\\^Dermoscopic image|\\^\\(\\.\\+\\?\\) and coauthors)/.test(String(pattern)) || !pattern.test(value)) continue;
+      const groups = pattern.exec(value).slice(1);
+      return typeof replacement === "function" ? replacement.apply(null, groups) : value.replace(pattern, replacement);
+    }
     if (value.includes(" · ")) {
       let changed = false;
       const mapped = value.split(" · ").map(function (part) {
