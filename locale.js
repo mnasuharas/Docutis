@@ -379,7 +379,8 @@
   function translated(value) {
     if (Object.prototype.hasOwnProperty.call(translations, value)) return translations[value];
     for (const [pattern, replacement] of variableTranslations) {
-      if (!/^\\/(?:\\^Clinical photograph|\\^Dermoscopic image|\\^\\(\\.\\+\\?\\) and coauthors)/.test(String(pattern)) || !pattern.test(value)) continue;
+      const source = pattern.source;
+      if (!(source.startsWith("^Clinical photograph") || source.startsWith("^Dermoscopic image") || source.startsWith("^(.+?) and coauthors")) || !pattern.test(value)) continue;
       const groups = pattern.exec(value).slice(1);
       return typeof replacement === "function" ? replacement.apply(null, groups) : value.replace(pattern, replacement);
     }
