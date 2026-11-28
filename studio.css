@@ -158,6 +158,13 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .studio-path:focus-visible, .studio-course:focus-visible, .studio-toolbar a:focus-visible, .studio-context summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .studio-art a:focus-visible { outline-color: #b8dfef; }
 
+/* Hub sections receive programmatic focus during navigation; keep the ring for keyboard users. */
+.studio-hub:focus { outline: none; }
+.studio-hub:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-md); }
+@supports not selector(:focus-visible) {
+  .studio-hub:focus { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+}
+
 @media (max-width: 1000px) {
   .studio-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { gap: 12px; }
