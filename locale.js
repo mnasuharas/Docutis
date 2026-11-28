@@ -326,10 +326,26 @@
     [/^(\d+)\. (Recognition|Differentiation|Pattern integration|Diagnostic traps|Advanced reasoning)$/, function (level, title) { return level + ". " + piece(title); }],
     [/^\s*·\s*(.+?) and coauthors\s*·\s*$/, function (name) { return " · " + name + " ve diğer yazarlar · "; }],
     [/^Image zoom (\d+) percent$/, function (n) { return "Görsel yakınlaştırma yüzde " + n; }],
-    [/^Step (\d+) of (\d+): (.+)\. (.+)$/, function (i, n, title, rest) { return "Adım " + i + " / " + n + ": " + piece(title) + ". " + piece(rest); }],
-    [/^Step (\d+) of (\d+): (.+)$/, function (i, n, title) { return "Adım " + i + " / " + n + ": " + piece(title); }],
+    [/^Clinical photograph · (.+?)\. Diagnostic caption stays hidden until you reveal the diagnosis\.$/, function (site) { return "Klinik fotoğraf · " + (translated(site) || site) + ". Tanısal açıklama, tanıyı açana kadar gizli kalır."; }],
+    [/^Dermoscopic image · (.+?)\. Diagnostic caption stays hidden until you reveal the diagnosis\.$/, function (site) { return "Dermoskopik görüntü · " + (translated(site) || site) + ". Tanısal açıklama, tanıyı açana kadar gizli kalır."; }],
+    [/^pattern: (.+)$/, function (name) { return "patern: " + (translated(name) || name); }],
+    [/^Certainty: (.+)\. Case weight: (.+)\.$/, function (certainty, weight) { return "Belirginlik: " + (translated(certainty) || certainty) + ". Vaka ağırlığı: " + (translated(weight) || weight) + "."; }],
+    [/^Why it fits: (.+)$/, function (value) { return "Neden uyuyor: " + (translated(value) || value); }],
+    [/^Why not: (.+)$/, function (value) { return "Neden uymuyor: " + (translated(value) || value); }],
+    [/^Why not (.+): (.+)$/, function (name, value) { return "Neden " + (translated(name) || name) + " değil: " + (translated(value) || value); }],
+    [/^Compared with: (.+) \((.+)\)$/, function (title, diagnosis) { return "Şununla karşılaştır: " + (translated(title) || title) + " (" + (translated(diagnosis) || diagnosis) + ")"; }],
+    [/^Verification of that case: (.+)$/, function (value) { return "Bu vakanın doğrulaması: " + (translated(value) || value); }],
+    [/^Your lesion family: (.+)$/, function (value) { return "Lezyon grubunuz: " + (translated(value) || value); }],
+    [/^Your working diagnosis: (.+)$/, function (value) { return "Çalışma tanınız: " + (translated(value) || value); }],
+    [/^Take-home rule \(review required\): (.+)$/, function (value) { return "Akılda kalacak kural (hekim incelemesi gerekli): " + (translated(value) || value); }],
+    [/^Image caption on record: (.+)$/, function (value) { return "Kayıttaki görsel açıklaması: " + (translated(value) || value); }],
+    [/^(.+)\. Recorded diagnosis: (.+)\.$/, function (title, diagnosis) { return (translated(title) || title) + ". Kayıtlı tanı: " + (translated(diagnosis) || diagnosis) + "."; }],
+    [/^After reveal, open the linked Docutis (.+) condition record for reference context\. Do not treat from this case\.$/, function (name) { return "Tanıyı açtıktan sonra kaynak bağlamı için Docutis'teki " + (translated(name) || name) + " tanı kaydını açın. Bu vakaya dayanarak tedavi uygulamayın."; }],
+    [/^Open (.+) condition record$/, function (name) { return (translated(name) || name) + " tanı kaydını aç"; }],
+    [/^Step (\d+) of (\d+): (.+)\. (.+)$/, function (i, n, title, rest) { return "Adım " + i + " / " + n + ": " + (translated(title) || title) + ". " + (translated(rest) || rest); }],
+    [/^Step (\d+) of (\d+): (.+)$/, function (i, n, title) { return "Adım " + i + " / " + n + ": " + (translated(title) || title); }],
     [/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review)$/, function (n, name) { return n + ". " + piece(name); }],
-    [/^Diagnosis revealed: (.+)\.?$/, function (label) { return "Tanı açıldı: " + piece(label.replace(/\.$/, "")); }],
+    [/^Diagnosis revealed: (.+)\.?$/, function (label) { const clean = label.replace(/\.$/, ""); return "Tanı açıldı: " + (translated(clean) || clean) + "."; }],
     [/^Recorded in this page session: (.+)\. Not submitted and not scored\.$/, function (value) { return "Bu sayfa oturumunda kayıtlı: " + piece(value) + ". Gönderilmedi ve puanlanmadı."; }],
     [/^Pair provenance: (.+)\.$/, function (value) { return "Çift kaynak bilgisi: " + piece(value.replace(/\.$/, "")) + "."; }],
     [/^Clinical clue: (.+)$/, function (value) { return "Klinik ipucu: " + piece(value); }],
@@ -374,6 +390,12 @@
   }
   function translated(value) {
     if (Object.prototype.hasOwnProperty.call(translations, value)) return translations[value];
+    for (const [pattern, replacement] of variableTranslations) {
+      const source = pattern.source;
+      if (!(source.startsWith("^Clinical photograph") || source.startsWith("^Dermoscopic image") || source.startsWith("^(.+?) and coauthors")) || !pattern.test(value)) continue;
+      const groups = pattern.exec(value).slice(1);
+      return typeof replacement === "function" ? replacement.apply(null, groups) : value.replace(pattern, replacement);
+    }
     if (value.includes(" · ")) {
       let changed = false;
       const mapped = value.split(" · ").map(function (part) {
