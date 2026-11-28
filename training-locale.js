@@ -6,6 +6,20 @@
   // provenance or licensing, and they do not score or diagnose.
   const entries = {
   "Verification": "Doğrulama",
+  "Linked record": "Bağlantılı kayıt",
+  "Recorded case category": "Kayıtlı vaka kategorisi",
+  "Recorded pole": "Kayıtlı sınıflandırma",
+  "Keratinocyte carcinomas": "Keratinosit karsinomları",
+  "Malignant": "Malign",
+  "Source dataset label": "Kaynak veri kümesindeki etiket",
+  "No histopathology is recorded for this case.": "Bu vaka için histopatoloji kaydı bulunmuyor.",
+  "Source-catalog diagnosis only. Not a Docutis clinician review.": "Yalnızca kaynak katalogdaki tanı bilgisidir. Docutis hekim incelemesi değildir.",
+  "Only a clinical photograph is stored for this lesion. No dermoscopic image is available.": "Bu lezyon için yalnızca klinik fotoğraf kayıtlıdır. Dermoskopik görüntü bulunmamaktadır.",
+  "Histopathology is the recorded confirmation method.": "Kayıtlı doğrulama yöntemi histopatolojidir.",
+  "Recorded confirmation method": "Kayıtlı doğrulama yöntemi",
+  "Clinical or caption label, the weakest stored method": "Kayıtlı yöntemler arasında en zayıf olan klinik veya şekil açıklaması etiketi",
+  "Histopathology, study-level statement": "Histopatoloji; çalışma düzeyinde belirtilmiş",
+  "The NCI description says a red, ulcerated lesion on the right ear with a white border and calls it ulcerated basal cell carcinoma with a pearly rim. Histopathology is not stated. The erosion is the obvious finding; a pearly rim is the caption's phrase and is not upgraded beyond that.": "NCI açıklamasında sağ kulaktaki kırmızı, ülserli lezyonun beyaz kenarlı olduğu belirtiliyor ve lezyon inci parlaklığındaki kenarıyla birlikte ülserli bazal hücreli karsinom olarak tanımlanıyor. Histopatolojik incelemeden söz edilmiyor. Belirgin bulgu erozyondur; inci parlaklığındaki kenar kaynak açıklamasındaki ifadedir ve bunun ötesinde yorumlanmamıştır."
   "A qualitative recap of the lesions you revealed. It is not a score, a grade, or a competence statement.": "Açtığınız lezyonların nitel bir özetidir. Bir puan, bir not veya bir yetkinlik ifadesi değildir.",
   "No stored trap in the revealed lesions.": "Açılan lezyonlarda kayıtlı bir tuzak yoktur.",
   "Comparisons between lesions in this session": "Bu oturumdaki lezyonlar arasındaki karşılaştırmalar",
