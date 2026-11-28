@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="contrast-lab.css?v=2">
   <link rel="stylesheet" href="studio.css?v=hub-focus-20261128">
   <link rel="stylesheet" href="mimic.css?v=2">
+  <link rel="stylesheet" href="insitu.css?v=is-1">
   <link rel="stylesheet" href="praxis-pilot.css?v=handout-2">
 
 </head>
@@ -35,6 +36,7 @@
       <a href="#mainContent" data-studio-nav="home" data-en="Home" data-tr="Ana Sayfa" data-no-translate>Home</a>
       <a href="#learn" data-studio-nav="learn" data-en="Cases" data-tr="Vakalar" data-no-translate>Cases</a>
       <a href="#patterns" data-studio-nav="patterns" data-en="Patterns" data-tr="Paternler" data-no-translate>Patterns</a>
+      <a href="#inSituModule" data-studio-nav="inSituModule" data-en="In Situ Hunter" data-tr="In Situ Avcısı" data-no-translate>In Situ Hunter</a>
       <a href="#nachsorgeModule" data-studio-nav="nachsorgeModule" data-en="Follow-Up (Nachsorge)" data-tr="Tümör Takibi" data-no-translate>Follow-Up (Nachsorge)</a>
       <a href="#searchPanel" data-studio-nav="reference" data-en="Reference" data-tr="Tanı Rehberi" data-no-translate>Reference</a>
       <a href="#about">About</a>
@@ -87,6 +89,12 @@
         <span class="studio-path-copy">
           <strong data-en="Dermoscopy Patterns" data-tr="Dermoskopi Paternleri">Dermoscopy Patterns</strong>
           <span data-en="Find key structures and compare similar lesions." data-tr="Önemli yapıları bul ve benzer lezyonları karşılaştır.">Find key structures and compare similar lesions.</span>
+        </span><span class="studio-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="studio-path" href="#inSituModule">
+        <span class="studio-path-copy">
+          <strong data-en="In Situ Hunter" data-tr="In Situ Avcısı">In Situ Hunter</strong>
+          <span data-en="Train your eye to catch melanoma in situ: clues, a spaced-repetition quiz and a bedside card." data-tr="Melanoma in situ'yu yakalamak için gözünü eğit: ipuçları, aralıklı tekrar sınavı ve muayene kartı.">Train your eye to catch melanoma in situ: clues, a spaced-repetition quiz and a bedside card.</span>
         </span><span class="studio-arrow" aria-hidden="true">→</span>
       </a>
       <a class="studio-path" href="#searchPanel">
@@ -248,6 +256,11 @@
     <div id="caseApp" class="case-app js-only" tabindex="-1"></div>
   </section>
 
+
+  <section id="inSituModule" tabindex="-1" aria-label="In Situ Hunter / In Situ Avcısı" data-no-translate>
+    <noscript><p class="js-fallback">This interactive section requires JavaScript. Bu etkileşimli bölüm JavaScript gerektirir.</p></noscript>
+    <div id="inSituApp" class="js-only"></div>
+  </section>
 
   <section id="nachsorgeModule" tabindex="-1" class="nachsorge-module" aria-labelledby="nachsorgeTitle" data-no-translate>
     <div class="section-heading">
@@ -542,7 +555,8 @@
 <script src="followup-app.js?v=leaks-1"></script>
 <script src="nachsorge-app.js?v=hc-1"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
-<script src="studio.js?v=hc-1"></script>
+<script src="insitu-app.js?v=is-1"></script>
+<script src="studio.js?v=is-1"></script>
 
 
 </body>
