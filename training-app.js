@@ -471,7 +471,7 @@
         const entry = element("li");
         entry.appendChild(element("strong", row.label));
         const patternDetails = [];
-        if (row.modality) patternDetails.push(row.modality);
+        if (row.modality) patternDetails.push(window.DOCUTIS_LOCALE?.translate(row.modality) || row.modality);
         if (row.canonicalName) {
           const patternLabel = `pattern: ${row.canonicalName}`;
           patternDetails.push(window.DOCUTIS_LOCALE?.translate(patternLabel) || patternLabel);
