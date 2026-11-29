@@ -1,6 +1,6 @@
 /* In Situ Hunter content (English and Turkish), source list and decision card.
    Educational draft: every unit below carries reviewStatus "clinician review required" until a physician signs it off.
-   Statements are limited to what the cited sources report. Nothing here describes the structures of an individual quiz image. */
+   Statements are limited to what the cited sources report. Per-image descriptions live in insitu-notes.js and are drafts pending physician review. */
 (function (root, factory) {
   "use strict";
   const api = factory();
@@ -696,20 +696,150 @@
     },
     classLevelNote: L(
       "This is class-level guidance from the cited sources. Docutis has not annotated the structures in this particular image.",
-      "Bu, anılan kaynaklardan alınmış sınıf düzeyinde bir rehberdir. Docutis bu görüntüdeki yapıları işaretlemedi.")
+      "Bu, anılan kaynaklardan alınmış sınıf düzeyinde bir rehberdir. Docutis bu görüntüdeki yapıları işaretlemedi."),
+    classLevelNoteDetailed: L(
+      "The guidance above is class-level and comes from the cited sources. The description of this image is a separate educational draft.",
+      "Yukarıdaki rehber sınıf düzeyindedir ve anılan kaynaklardan gelir. Bu görüntünün betimlemesi ayrı bir eğitim taslağıdır.")
   };
 
   const quiz = {
     title: L("In Situ or Nevus?", "In Situ mu, Nevüs mü?"),
     intro: L(
-      "Real dermoscopy images from the ISIC Archive. Decide whether each lesion was a melanoma in situ. Every image is histopathology-confirmed, and the benign group includes nevi and close mimics. Missed images come back sooner.",
-      "ISIC Archive'dan gerçek dermoskopi görüntüleri. Her lezyonun melanoma in situ olup olmadığına karar ver. Tüm görüntüler histopatolojiyle doğrulanmıştır ve benign grup nevüsleri ve yakın taklitçileri içerir. Kaçırdığın görüntüler daha erken geri gelir."),
-    questionPrompt: L("Is this lesion a melanoma in situ?", "Bu lezyon melanoma in situ mu?"),
+      "Real dermoscopy images from the ISIC Archive. Decide what you would do with each lesion: biopsy, short-interval follow-up or a routine check. Every image is histopathology-confirmed. A biopsy is the right call for a melanoma in situ. Follow-up or a routine check is acceptable for a benign lesion. Missed images come back sooner.",
+      "ISIC Archive'dan gerçek dermoskopi görüntüleri. Her lezyon için ne yapacağına karar ver: biyopsi, kısa aralıklı takip veya rutin kontrol. Tüm görüntüler histopatolojiyle doğrulanmıştır. Melanoma in situ için doğru karar biyopsidir. Benign lezyon için takip veya rutin kontrol kabul edilebilir. Kaçırdığın görüntüler daha erken geri gelir."),
+    questionPrompt: L("What Would You Do with This Lesion?", "Bu Lezyon için Ne Yapardın?"),
     answers: { in_situ: L("In Situ", "In Situ"), benign: L("Nevus or Other Benign Lesion", "Nevüs veya Başka Benign Lezyon") },
+    decisions: {
+      biopsy: L("Biopsy", "Biyopsi"),
+      followup: L("Short-Interval Follow-Up (e.g., 3 Months)", "Kısa Aralıklı Takip (ör. 3 Ay)"),
+      routine: L("Routine Check", "Rutin Kontrol")
+    },
+    decisionNote: L(
+      "Scoring: a biopsy counts as calling the lesion in situ. Follow-up and a routine check count as calling it benign. In real practice the decision also depends on the patient, the other lesions and your clinical judgement.",
+      "Puanlama: biyopsi, lezyonu in situ olarak değerlendirmek sayılır. Takip ve rutin kontrol, lezyonu benign olarak değerlendirmek sayılır. Gerçek pratikte karar hastaya, diğer lezyonlara ve klinik yargına da bağlıdır."),
+    decisionNames: { biopsy: L("biopsy", "biyopsi"), followup: L("short-interval follow-up", "kısa aralıklı takip"), routine: L("routine check", "rutin kontrol") },
+    yourDecision: L("Your decision", "Kararın"),
+    confidence: {
+      prompt: L("How Sure Are You?", "Ne Kadar Eminsin?"),
+      sure: L("Sure", "Emin"),
+      unsure: L("Not Sure", "Emin Değilim"),
+      hint: L("Optional. Pick it before you decide. It feeds your calibration statistics.", "İsteğe bağlı. Karar vermeden önce seç. Kalibrasyon istatistiklerini besler."),
+      names: { sure: L("sure", "emin"), unsure: L("not sure", "emin değil") }
+    },
+    filters: {
+      toggle: L("Practice Settings", "Çalışma Ayarları"),
+      region: L("Body region", "Vücut bölgesi"),
+      mode: L("Practice mode", "Çalışma modu"),
+      regions: {
+        all: L("All regions", "Tüm bölgeler"),
+        head_neck: L("Face, head and neck", "Yüz, baş ve boyun"),
+        trunk_limb: L("Trunk and extremities", "Gövde ve ekstremiteler")
+      },
+      modes: {
+        all: L("All images (spaced repetition)", "Tüm görüntüler (aralıklı tekrar)"),
+        easy: L("Easy only", "Yalnızca kolaylar"),
+        medium: L("Medium only", "Yalnızca ortalar"),
+        hard: L("Hard only", "Sadece zorlar"),
+        missed: L("Missed only", "Kaçırdıklarım")
+      },
+      count: L("Images in this selection", "Bu seçimdeki görüntüler"),
+      empty: L("No images match these settings.", "Bu ayarlara uyan görüntü yok."),
+      emptyMissed: L("You have not missed an image in this selection yet. Answer a few cards first.", "Bu seçimde henüz kaçırdığın görüntü yok. Önce birkaç kart yanıtla.")
+    },
+    difficulty: {
+      label: L("Difficulty", "Zorluk"),
+      levels: { 1: L("Easy", "Kolay"), 2: L("Medium", "Orta"), 3: L("Hard", "Zor") }
+    },
+    cost: {
+      delayed: L(
+        "Cost of this miss: a melanoma in situ sent to follow-up or a routine check is diagnosed later. In a study of short-term follow-up, only 75% of lentigo maligna melanomas were detected, compared with 93% of other in situ melanomas.",
+        "Bu kaçırmanın maliyeti: takibe veya rutin kontrole yönlendirilen melanoma in situ daha geç tanı alır. Kısa süreli takibin incelendiği bir çalışmada lentigo maligna melanomların yalnızca %75'i saptandı; diğer in situ melanomlarda bu oran %93 idi."),
+      unnecessary: L(
+        "Cost of this answer: an unnecessary biopsy of a benign lesion, with a scar and a small risk of complications. In practice a doctor may still biopsy a lesion that looks suspicious. Here the aim is to practise telling them apart.",
+        "Bu cevabın maliyeti: benign bir lezyona gereksiz biyopsi; yara izi ve küçük bir komplikasyon riski. Pratikte şüpheli görünen bir lezyona yine de biyopsi yapılabilir. Burada amaç ikisini ayırt etmeyi çalışmaktır."),
+      goodBiopsy: L("A biopsy was the right call: this lesion was a melanoma in situ.", "Biyopsi doğru karardı: bu lezyon melanoma in situ idi."),
+      goodBenign: L("Follow-up or a routine check was an acceptable call for this benign lesion.", "Bu benign lezyon için takip veya rutin kontrol kabul edilebilir bir karardı."),
+      sources: ["altamura2008"]
+    },
+    notes: {
+      heading: L("What Can Be Seen in This Image?", "Bu Görüntüde Neler Görülüyor?"),
+      pattern: L("Overall pattern", "Genel patern"),
+      structures: L("Structures", "Yapılar"),
+      symmetry: L("Symmetry", "Simetri"),
+      caveats: L("Image quality", "Görüntü kalitesi"),
+      general: L("General Hint", "Genel İpucu"),
+      generalText: L(
+        "No structure-level description could be written for this image with enough confidence, so only the general guidance below applies.",
+        "Bu görüntü için yapı düzeyinde bir betimleme yeterli güvenle yazılamadı; bu yüzden yalnızca aşağıdaki genel rehber geçerlidir."),
+      methodSummary: L("How Were These Descriptions Written?", "Bu Betimlemeler Nasıl Yazıldı?"),
+      metadata: L("ISIC metadata", "ISIC üst verisi"),
+      dermoscopy: L("Dermoscopy type", "Dermoskopi tipi"),
+      size: L("Size", "Boyut"),
+      age: L("Age", "Yaş"),
+      sex: L("Sex", "Cinsiyet"),
+      melanocytic: L("Melanocytic", "Melanositik"),
+      yes: L("yes", "evet"),
+      no: L("no", "hayır"),
+      sexes: { female: L("female", "kadın"), male: L("male", "erkek") }
+    },
+    compare: {
+      open: L("Compare with a Similar Case", "Benzer Bir Vakayla Karşılaştır"),
+      close: L("Hide the Comparison", "Karşılaştırmayı Gizle"),
+      heading: L("Side by Side", "Yan Yana"),
+      note: L(
+        "A similar-looking image from the other class, chosen by colour and by the draft descriptions. Compare the two yourself.",
+        "Renge ve taslak betimlemelere göre seçilmiş, karşı sınıftan benzer görünümlü bir görüntü. İkisini kendin karşılaştır."),
+      thisImage: L("This image", "Bu görüntü"),
+      otherImage: L("Similar case", "Benzer vaka"),
+      none: L("No similar case from the other class is available for this image.", "Bu görüntü için karşı sınıftan benzer bir vaka yok.")
+    },
+    zoom: {
+      open: L("Enlarge and Zoom", "Büyüt ve Yakınlaştır"),
+      title: L("Zoom", "Yakınlaştırma"),
+      zoomIn: L("Zoom in", "Yakınlaştır"),
+      zoomOut: L("Zoom out", "Uzaklaştır"),
+      reset: L("Reset view", "Görünümü sıfırla"),
+      close: L("Close", "Kapat"),
+      hint: L(
+        "Pinch or scroll to zoom, drag to move, double-tap to switch between fit and close-up. The picture itself is never altered.",
+        "Yakınlaştırmak için kıstır veya kaydır, taşımak için sürükle, sığdırma ile yakın görünüm arasında geçmek için çift dokun. Görüntünün kendisi hiçbir zaman değiştirilmez."),
+      original: L("Load the full-resolution original from ISIC", "Tam çözünürlüklü özgün görüntüyü ISIC'ten yükle"),
+      originalNote: L("This contacts the ISIC image server and loads about", "Bu, ISIC görüntü sunucusuna bağlanır ve yaklaşık şu kadar veri yükler:"),
+      originalLoading: L("Loading the original…", "Özgün görüntü yükleniyor…"),
+      originalFailed: L("The original could not be loaded. The copy on this page is still shown.", "Özgün görüntü yüklenemedi. Bu sayfadaki kopya gösterilmeye devam ediyor."),
+      level: L("Zoom level", "Yakınlaştırma düzeyi")
+    },
     boxIntervals: { unit: "minutes", values: [10, 1440, 4320, 10080, 30240] },
     boxNote: L(
       "Spaced repetition (Leitner boxes): a missed image returns in about 10 minutes. A correct answer moves the image up one box, to a longer interval of 1, 3, 7 or 21 days. Progress stays in this browser only.",
-      "Aralıklı tekrar (Leitner kutuları): kaçırılan görüntü yaklaşık 10 dakika içinde geri gelir. Doğru cevap görüntüyü bir kutu yukarı taşır; aralık 1, 3, 7 veya 21 güne uzar. İlerleme yalnızca bu tarayıcıda saklanır.")
+      "Aralıklı tekrar (Leitner kutuları): kaçırılan görüntü yaklaşık 10 dakika içinde geri gelir. Doğru cevap görüntüyü bir kutu yukarı taşır; aralık 1, 3, 7 veya 21 güne uzar. İlerleme yalnızca bu tarayıcıda saklanır."),
+    stats: {
+      calibration: L("How Well Does Your Confidence Match?", "Eminliğin Ne Kadar Örtüşüyor?"),
+      calibrationIntro: L(
+        "Compare how often you are right when you say you are sure with how often you are right when you are not.",
+        "Emin olduğunda ne sıklıkla doğru olduğunu, emin olmadığında ne sıklıkla doğru olduğunla karşılaştır."),
+      whenSure: L("When sure", "Emin olduğunda"),
+      whenUnsure: L("When not sure", "Emin olmadığında"),
+      overconfident: L("Wrong while sure", "Eminken yanlış"),
+      unrated: L("Answers without a confidence rating", "Eminlik işaretlenmemiş cevaplar"),
+      tracks: L("Your confidence tracks your accuracy: you are right more often when you feel sure.", "Eminliğin doğruluğunla örtüşüyor: emin hissettiğinde daha sık haklısın."),
+      noGap: L("Feeling sure does not predict being right in your answers yet. Slow down on the cases that feel obvious.", "Emin hissetmek henüz cevaplarında haklı olmayı öngörmüyor. Bariz görünen vakalarda biraz yavaşla."),
+      tooFew: L("Rate your confidence on more answers (about 8 for each level) to see this comparison.", "Bu karşılaştırmayı görmek için daha fazla cevapta eminliğini işaretle (her düzey için yaklaşık 8)."),
+      costs: L("What Mistakes Cost", "Hataların Maliyeti"),
+      delayedCount: L("In situ lesions sent to follow-up or a routine check (delayed diagnosis)", "Takibe veya rutin kontrole yönlendirilen in situ lezyonlar (gecikmiş tanı)"),
+      unnecessaryCount: L("Benign lesions sent to biopsy (unnecessary biopsy)", "Biyopsiye yönlendirilen benign lezyonlar (gereksiz biyopsi)"),
+      yield: L("Biopsy yield in this quiz", "Bu testte biyopsi verimi"),
+      yieldNote: L("The yield depends on the mix of images in this quiz and says nothing about clinical practice.", "Verim bu testteki görüntü karışımına bağlıdır ve klinik pratik hakkında bir şey söylemez."),
+      decisions: L("Your Decisions", "Kararların"),
+      byDiagnosis: L("Accuracy by Diagnosis", "Tanıya Göre Doğruluk"),
+      byDifficulty: L("Accuracy by Difficulty", "Zorluğa Göre Doğruluk"),
+      byRegion: L("Accuracy by Body Region", "Vücut Bölgesine Göre Doğruluk"),
+      weakest: L("Weakest first. Groups with fewer than 3 answers are hidden.", "En zayıf olan başta. 3'ten az cevabı olan gruplar gizlendi."),
+      inSituImages: L("In situ images", "In situ görüntüler"),
+      benignImages: L("Benign images", "Benign görüntüler"),
+      sensitivity: L("Sensitivity (in situ called in situ)", "Duyarlılık (in situ, in situ olarak bulundu)"),
+      specificity: L("Specificity (benign called benign)", "Özgüllük (benign, benign olarak bulundu)")
+    }
   };
 
   const ui = {
@@ -730,7 +860,19 @@
       checklistLeads: L("Where Does the Checklist Lead?", "Kontrol Listesi Nereye Götürür?"),
       yourStats: L("Your Statistics", "İstatistiklerin"),
       missedCases: L("Missed Cases to Review", "Gözden Geçirilecek Kaçırılan Vakalar"),
-      cautions: L("Cautions", "Uyarılar")
+      cautions: L("Cautions", "Uyarılar"),
+      practiceSettings: L("Practice Settings", "Çalışma Ayarları"),
+      imageNotes: L("What Can Be Seen in This Image?", "Bu Görüntüde Neler Görülüyor?"),
+      compare: L("Side by Side", "Yan Yana"),
+      calibration: L("How Well Does Your Confidence Match?", "Eminliğin Ne Kadar Örtüşüyor?"),
+      costs: L("What Mistakes Cost", "Hataların Maliyeti"),
+      decisions: L("Your Decisions", "Kararların"),
+      byDiagnosis: L("Accuracy by Diagnosis", "Tanıya Göre Doğruluk"),
+      byDifficulty: L("Accuracy by Difficulty", "Zorluğa Göre Doğruluk"),
+      byRegion: L("Accuracy by Body Region", "Vücut Bölgesine Göre Doğruluk"),
+      decisionQuestion: L("What Would You Do with This Lesion?", "Bu Lezyon için Ne Yapardın?"),
+      confidence: L("How Sure Are You?", "Ne Kadar Eminsin?"),
+      zoom: L("Zoom", "Yakınlaştırma")
     },
     trunkIntro: L(
       "Eight clues for flat pigmented lesions on the trunk and extremities. Each card says what to look for, why it matters, and where the statement comes from.",
@@ -744,7 +886,7 @@
   };
 
   return Object.freeze({
-    schemaVersion: 1,
+    schemaVersion: 2,
     reviewStatus: PENDING,
     clinicalReview: null,
     ui, sources, trunkClues, faceIntro, faceClues, inverse, decisionCard, feedback, quiz

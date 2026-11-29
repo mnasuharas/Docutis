@@ -9,7 +9,8 @@
   "use strict";
 
   const STORAGE_KEY = "docutis-insitu-v1";
-  const VERSION = 1;
+  const VERSION = 2;
+  const READABLE_VERSIONS = [1, 2];
   // Box 1 is reviewed after about 10 minutes, then 1, 3, 7 and 21 days.
   const BOX_MINUTES = Object.freeze([10, 1440, 4320, 10080, 30240]);
   const BOXES = BOX_MINUTES.length;
@@ -17,13 +18,22 @@
   const RETRY_AFTER = 4;
   const MINUTE = 60000;
 
+  const DECISIONS = Object.freeze(["biopsy", "followup", "routine"]);
+  const CONFIDENCE = Object.freeze(["sure", "unsure"]);
+  const REGIONS = Object.freeze(["all", "head_neck", "trunk_limb"]);
+  const MODES = Object.freeze(["all", "easy", "medium", "hard", "missed"]);
+  const MAX_ZOOM = 6;
+
   const emptyState = () => ({ version: VERSION, items: {}, log: [] });
   const isCorrect = (image, answer) => answer === image.cls;
+  // A biopsy counts as calling the lesion in situ; follow-up and routine checks count as calling it benign.
+  const answerOf = decision => decision === "biopsy" ? "in_situ" : "benign";
+  const isDecisionCorrect = (image, decision) => isCorrect(image, answerOf(decision));
   const finite = value => typeof value === "number" && Number.isFinite(value);
 
   function sanitize(raw, images) {
     const state = emptyState();
-    if (!raw || typeof raw !== "object" || raw.version !== VERSION) return state;
+    if (!raw || typeof raw !== "object" || !READABLE_VERSIONS.includes(raw.version)) return state;
     const known = new Map(images.map(image => [image.id, image]));
     for (const [id, item] of Object.entries(raw.items && typeof raw.items === "object" ? raw.items : {})) {
       if (!known.has(id) || !item || typeof item !== "object") continue;
@@ -42,7 +52,9 @@
       for (const entry of raw.log.slice(-MAX_LOG)) {
         const image = entry && known.get(entry.id);
         if (!image || !finite(entry.at) || (entry.answer !== "in_situ" && entry.answer !== "benign")) continue;
-        state.log.push({ id: entry.id, cls: image.cls, answer: entry.answer, ok: entry.answer === image.cls, at: entry.at, retry: entry.retry === true });
+        const decision = DECISIONS.includes(entry.decision) && answerOf(entry.decision) === entry.answer ? entry.decision : null;
+        const confidence = CONFIDENCE.includes(entry.confidence) ? entry.confidence : null;
+        state.log.push({ id: entry.id, cls: image.cls, answer: entry.answer, decision, confidence, ok: entry.answer === image.cls, at: entry.at, retry: entry.retry === true });
       }
     }
     return state;
@@ -81,7 +93,9 @@
       lastCorrect: ok,
       lastAt: now
     };
-    const log = state.log.concat([{ id: image.id, cls: image.cls, answer, ok, at: now, retry }]).slice(-MAX_LOG);
+    const decision = options && DECISIONS.includes(options.decision) && answerOf(options.decision) === answer ? options.decision : null;
+    const confidence = options && CONFIDENCE.includes(options.confidence) ? options.confidence : null;
+    const log = state.log.concat([{ id: image.id, cls: image.cls, answer, decision, confidence, ok, at: now, retry }]).slice(-MAX_LOG);
     return { version: VERSION, items: Object.assign({}, state.items, { [image.id]: item }), log };
   }
 
@@ -134,24 +148,92 @@
 
   function stats(state) {
     let tp = 0, fn = 0, tn = 0, fp = 0, retries = 0;
+    const calibration = { sure: { n: 0, ok: 0 }, unsure: { n: 0, ok: 0 }, unrated: 0 };
+    const decisions = { biopsy: { in_situ: 0, benign: 0 }, followup: { in_situ: 0, benign: 0 }, routine: { in_situ: 0, benign: 0 }, unrecorded: 0 };
     for (const entry of state.log) {
       if (entry.retry) { retries += 1; continue; }
       if (entry.cls === "in_situ") { if (entry.ok) tp += 1; else fn += 1; }
       else if (entry.ok) tn += 1; else fp += 1;
+      if (entry.confidence) { calibration[entry.confidence].n += 1; if (entry.ok) calibration[entry.confidence].ok += 1; }
+      else calibration.unrated += 1;
+      if (entry.decision) decisions[entry.decision][entry.cls] += 1; else decisions.unrecorded += 1;
     }
     const positives = tp + fn, negatives = tn + fp;
     const items = Object.values(state.items);
+    for (const level of ["sure", "unsure"]) {
+      const bucket = calibration[level];
+      bucket.rate = bucket.n ? bucket.ok / bucket.n : null;
+      bucket.ci = wilson(bucket.ok, bucket.n);
+    }
+    // Wrong answers given with confidence are the ones a learner most needs to revisit.
+    calibration.overconfidentMisses = calibration.sure.n - calibration.sure.ok;
+    const withDecision = decisions.biopsy.in_situ + decisions.biopsy.benign + decisions.followup.in_situ + decisions.followup.benign + decisions.routine.in_situ + decisions.routine.benign;
+    const biopsies = decisions.biopsy.in_situ + decisions.biopsy.benign;
+    const cost = {
+      decided: withDecision,
+      delayed: decisions.followup.in_situ + decisions.routine.in_situ,
+      unnecessaryBiopsies: decisions.biopsy.benign,
+      biopsies,
+      biopsyYield: biopsies ? decisions.biopsy.in_situ / biopsies : null
+    };
     return {
       answered: tp + fn + tn + fp, retries, tp, fn, tn, fp,
       sensitivity: positives ? tp / positives : null,
       specificity: negatives ? tn / negatives : null,
       sensitivityCI: wilson(tp, positives),
       specificityCI: wilson(tn, negatives),
+      calibration, decisions, cost,
       seenImages: items.length,
       mastered: items.filter(item => item.box >= 4).length,
       boxes: Array.from({ length: BOXES }, (_, index) => items.filter(item => item.box === index + 1).length)
     };
   }
+
+  // Accuracy of first answers grouped by an image property (subtype, difficulty or site group).
+  function breakdown(state, images, key) {
+    const byId = new Map(images.map(image => [image.id, image]));
+    const groups = new Map();
+    for (const entry of state.log) {
+      const image = byId.get(entry.id);
+      if (!image || entry.retry) continue;
+      const name = image[key];
+      const group = groups.get(name) || { key: name, cls: image.cls, n: 0, ok: 0 };
+      group.n += 1; if (entry.ok) group.ok += 1;
+      groups.set(name, group);
+    }
+    return Array.from(groups.values()).map(group => Object.assign(group, { rate: group.ok / group.n, ci: wilson(group.ok, group.n) }))
+      .sort((a, b) => a.rate - b.rate || b.n - a.n || (a.key < b.key ? -1 : 1));
+  }
+
+  // Practice filters: body region and a mode (all, one difficulty level, or only images that were missed).
+  function filterImages(images, state, options) {
+    const region = options && REGIONS.includes(options.region) ? options.region : "all";
+    const mode = options && MODES.includes(options.mode) ? options.mode : "all";
+    const level = { easy: 1, medium: 2, hard: 3 }[mode];
+    return images.filter(image => {
+      if (region !== "all" && image.siteGroup !== region) return false;
+      if (level && image.difficulty !== level) return false;
+      if (mode === "missed") { const item = state.items[image.id]; if (!item || !(item.missed > 0)) return false; }
+      return true;
+    });
+  }
+
+  // Zoom helpers for the image viewer. A view is { scale, x, y }: the picture, laid out at content size, is
+  // scaled and moved inside a frame. Nothing here changes the picture itself.
+  function clampView(view, content, frame) {
+    const scale = Math.min(MAX_ZOOM, Math.max(1, finite(view.scale) ? view.scale : 1));
+    const width = content.width * scale, height = content.height * scale;
+    const fit = (value, size, room) => size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, finite(value) ? value : 0));
+    return { scale, x: fit(view.x, width, frame.width), y: fit(view.y, height, frame.height) };
+  }
+  function initialView(content, frame) { return clampView({ scale: 1, x: 0, y: 0 }, content, frame); }
+  // Change the scale while the point (px, py) of the frame stays under the finger or cursor.
+  function zoomAt(view, scale, px, py, content, frame) {
+    const next = Math.min(MAX_ZOOM, Math.max(1, scale));
+    const ratio = next / view.scale;
+    return clampView({ scale: next, x: px - (px - view.x) * ratio, y: py - (py - view.y) * ratio }, content, frame);
+  }
+  function panBy(view, dx, dy, content, frame) { return clampView({ scale: view.scale, x: view.x + dx, y: view.y + dy }, content, frame); }
 
   // Images that were missed at least once and are not yet secure: the last answer was wrong, or the image is still in box 1 or 2.
   function missed(state, images) {
@@ -163,5 +245,5 @@
     return list.sort((a, b) => (a.image.cls === b.image.cls ? 0 : a.image.cls === "in_situ" ? -1 : 1) || b.item.lastAt - a.item.lastAt || (a.image.id < b.image.id ? -1 : 1));
   }
 
-  return Object.freeze({ STORAGE_KEY, VERSION, BOX_MINUTES, BOXES, RETRY_AFTER, MAX_LOG, emptyState, sanitize, load, save, clear, isCorrect, record, newSession, afterAnswer, counts, pickNext, wilson, stats, missed });
+  return Object.freeze({ STORAGE_KEY, VERSION, BOX_MINUTES, BOXES, RETRY_AFTER, MAX_LOG, DECISIONS, CONFIDENCE, REGIONS, MODES, MAX_ZOOM, emptyState, sanitize, load, save, clear, isCorrect, answerOf, isDecisionCorrect, record, newSession, afterAnswer, counts, pickNext, wilson, stats, breakdown, filterImages, missed, clampView, initialView, zoomAt, panBy });
 });
