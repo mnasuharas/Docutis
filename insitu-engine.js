@@ -9,8 +9,8 @@
   "use strict";
 
   const STORAGE_KEY = "docutis-insitu-v1";
-  const VERSION = 2;
-  const READABLE_VERSIONS = [1, 2];
+  const VERSION = 3;
+  const READABLE_VERSIONS = [1, 2, 3];
   // Box 1 is reviewed after about 10 minutes, then 1, 3, 7 and 21 days.
   const BOX_MINUTES = Object.freeze([10, 1440, 4320, 10080, 30240]);
   const BOXES = BOX_MINUTES.length;
@@ -31,6 +31,20 @@
   const isDecisionCorrect = (image, decision) => isCorrect(image, answerOf(decision));
   const finite = value => typeof value === "number" && Number.isFinite(value);
 
+  function sanitizeObservation(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const token = value => typeof value === "string" && /^[a-z_]{1,48}$/.test(value) ? value : null;
+    return { structures: Array.isArray(raw.structures) ? [...new Set(raw.structures.map(token).filter(Boolean))].slice(0, 30) : [], pattern: token(raw.pattern), symmetry: token(raw.symmetry), clue: token(raw.clue) };
+  }
+  // Historical decision-derived answers remain saved but are not comparable to explicit classifications.
+  function classificationState(state) {
+    return Object.assign({}, state, { log: state.log.filter(entry => entry.assessment === "classification") });
+  }
+  function compareNotes(a, b) {
+    if (!a || !b || a.level !== "detailed" || b.level !== "detailed") return null;
+    const left = a.structures || [], right = b.structures || [];
+    return { shared: left.filter(key => right.includes(key)), left: left.filter(key => !right.includes(key)), right: right.filter(key => !left.includes(key)) };
+  }
   function sanitize(raw, images) {
     const state = emptyState();
     if (!raw || typeof raw !== "object" || !READABLE_VERSIONS.includes(raw.version)) return state;
@@ -52,9 +66,9 @@
       for (const entry of raw.log.slice(-MAX_LOG)) {
         const image = entry && known.get(entry.id);
         if (!image || !finite(entry.at) || (entry.answer !== "in_situ" && entry.answer !== "benign")) continue;
-        const decision = DECISIONS.includes(entry.decision) && answerOf(entry.decision) === entry.answer ? entry.decision : null;
+        const decision = DECISIONS.includes(entry.decision) && (entry.assessment === "classification" || answerOf(entry.decision) === entry.answer) ? entry.decision : null;
         const confidence = CONFIDENCE.includes(entry.confidence) ? entry.confidence : null;
-        state.log.push({ id: entry.id, cls: image.cls, answer: entry.answer, decision, confidence, ok: entry.answer === image.cls, at: entry.at, retry: entry.retry === true });
+        state.log.push({ id: entry.id, cls: image.cls, answer: entry.answer, decision, confidence, ok: entry.answer === image.cls, at: entry.at, retry: entry.retry === true, ...(entry.assessment === "classification" ? { assessment: "classification", observation: sanitizeObservation(entry.observation) } : {}) });
       }
     }
     return state;
@@ -93,9 +107,9 @@
       lastCorrect: ok,
       lastAt: now
     };
-    const decision = options && DECISIONS.includes(options.decision) && answerOf(options.decision) === answer ? options.decision : null;
+    const decision = options && DECISIONS.includes(options.decision) && (options.assessment === "classification" || answerOf(options.decision) === answer) ? options.decision : null;
     const confidence = options && CONFIDENCE.includes(options.confidence) ? options.confidence : null;
-    const log = state.log.concat([{ id: image.id, cls: image.cls, answer, decision, confidence, ok, at: now, retry }]).slice(-MAX_LOG);
+    const log = state.log.concat([{ id: image.id, cls: image.cls, answer, decision, confidence, ok, at: now, retry, ...(options && options.assessment === "classification" ? { assessment: "classification", observation: sanitizeObservation(options.observation) } : {}) }]).slice(-MAX_LOG);
     return { version: VERSION, items: Object.assign({}, state.items, { [image.id]: item }), log };
   }
 
@@ -245,5 +259,5 @@
     return list.sort((a, b) => (a.image.cls === b.image.cls ? 0 : a.image.cls === "in_situ" ? -1 : 1) || b.item.lastAt - a.item.lastAt || (a.image.id < b.image.id ? -1 : 1));
   }
 
-  return Object.freeze({ STORAGE_KEY, VERSION, BOX_MINUTES, BOXES, RETRY_AFTER, MAX_LOG, DECISIONS, CONFIDENCE, REGIONS, MODES, MAX_ZOOM, emptyState, sanitize, load, save, clear, isCorrect, answerOf, isDecisionCorrect, record, newSession, afterAnswer, counts, pickNext, wilson, stats, breakdown, filterImages, missed, clampView, initialView, zoomAt, panBy });
+  return Object.freeze({ STORAGE_KEY, VERSION, BOX_MINUTES, BOXES, RETRY_AFTER, MAX_LOG, DECISIONS, CONFIDENCE, REGIONS, MODES, MAX_ZOOM, emptyState, sanitizeObservation, classificationState, compareNotes, sanitize, load, save, clear, isCorrect, answerOf, isDecisionCorrect, record, newSession, afterAnswer, counts, pickNext, wilson, stats, breakdown, filterImages, missed, clampView, initialView, zoomAt, panBy });
 });
