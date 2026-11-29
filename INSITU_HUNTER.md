@@ -19,7 +19,9 @@ In Situ Hunter (Turkish: *In Situ Avcısı*) trains the eye to recognise melanom
 - `assets/media/insitu/`: the 217 JPEG copies (about 8.1 MB) and `ATTRIBUTION.md`.
 - `insitu-engine.js`: Leitner boxes, card selection, decisions, calibration, cost counters, filters, breakdowns, sensitivity and specificity, and the zoom maths. Pure functions.
 - `insitu-app.js`, `insitu.css`: the screen. The text loads when the screen first opens. The image list, the notes and the engine (about 400 kB) load only when the quiz tab opens, so the home page and the three other parts do not get heavier.
-- `tests/insitu.test.js`, `tests/insitu-v2.test.js`, `tests/insitu-app.test.js`.
+- `insitu-study.js`: the study layer on top of the engine (smart card choice, practice queues, weak-spot figures, weekly trend, the study record `docutis-study-v1`). Pure functions; loads with the quiz.
+- `insitu-study-ui.js`: the "My Weak Spots" view (and later study views). Loads only when one of them opens.
+- `tests/insitu.test.js`, `tests/insitu-v2.test.js`, `tests/insitu-app.test.js`, `tests/insitu-study.test.js`.
 
 ## Review status
 
@@ -101,3 +103,9 @@ Sixty-one images were added to close three gaps. Every one is histopathology-con
 - **Facial mimics of lentigo maligna.** Seven more lentigo maligna or in situ cases on the head and neck, six more actinic keratoses (including two lichenoid and one erythematous), five lichen planus-like keratoses, five solar lentigines, four seborrheic keratoses, five atypical nevi and two other nevi on the head and neck, chosen from the harder look-alikes: brown granular or pseudonetwork patterns, grey-brown dots and pink backgrounds.
 - Descriptions were written the same way as before (fixed vocabulary, blind shuffled order, "general hint" where unsure) and remain an educational draft pending physician review.
 - Limits: one patient supplies four of the eight acral melanomas in situ, and the benign acral nevi, lentigo and haemorrhage were selected by the same assistant from the images ISIC labels as acral. The acral and low-pigment groups are still small, so accuracy shown for them is only a rough guide.
+
+## Study layer: smart practice, Find the Clue pool, My Weak Spots
+
+- **Smart selection (default on, switch in the practice settings).** Among due and new images the next card is drawn at random, weighted towards the learner's weak diagnosis groups, regions and difficulty levels (recent answers count more, half-life three weeks, with a small prior so one miss does not condemn a group) and towards recently missed images. A missed image still returns after four cards, due images still outweigh new ones, and with the switch off the original order applies. The preference is stored in `docutis-study-v1`; progress in `docutis-insitu-v1` is unchanged.
+- **Find the Clue.** The pool grows from 20 to every image with a detailed draft description (196), in a fresh random order per round (weak groups tend to come earlier). It stays unscored: locations are not graded, nothing is saved, and the notes remain educational drafts. Images with an unverified CC-BY label show the same licence footnote as the quiz.
+- **My Weak Spots** (`?insitu=weak`). Built only from first, explicitly classified answers on the device: weakest groups (at least 3 answers) by diagnosis group, difficulty and region with Wilson intervals, confidence calibration, a six-week trend, and the revisit lists saved in other modules. Other modules store no scores, so only the lists are counted. One-tap sessions (missed in situ images, confident misses, weakest group) run a fixed list of up to ten images through the normal card flow: boxes update like normal practice, a miss returns once, and the card never names the group.

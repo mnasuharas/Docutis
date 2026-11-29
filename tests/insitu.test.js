@@ -453,7 +453,7 @@ test("the screen is wired into the page, loads its data on demand and keeps the 
   assert.match(html, /<div id="inSituApp" class="js-only"><\/div>/);
   assert.match(html, /<link rel="stylesheet" href="insitu\.css\?v=[\w-]+">/);
   assert.match(html, /<script src="insitu-app\.js\?v=[\w-]+"><\/script>/);
-  for (const lazy of ["insitu-data.js", "insitu-images.js", "insitu-notes.js", "insitu-engine.js"]) assert.doesNotMatch(html, new RegExp(`<script src="${lazy}`), `${lazy} must load on demand`);
+  for (const lazy of ["insitu-data.js", "insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js", "insitu-study-ui.js"]) assert.doesNotMatch(html, new RegExp(`<script src="${lazy}`), `${lazy} must load on demand`);
   assert.match(html, /<a href="#inSituModule" data-studio-nav="inSituModule" data-en="In Situ Hunter" data-tr="In Situ Avcısı" data-no-translate>In Situ Hunter<\/a>/);
   assert.match(html, /<a class="studio-path" href="#inSituModule">/);
   const stamp = id => html.match(new RegExp(`${id}\\?v=([\\w-]+)`))[1];
