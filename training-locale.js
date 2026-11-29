@@ -597,5 +597,21 @@
     "The source figure holds this case and a nevus with cytologic atypia side by side. Both show an uneven net. Use them together: dermoscopy justified excision of both, and histopathology separated them.": "Kaynak şekil bu vakayı sitolojik atipili bir nevüsle yan yana gösterir. İkisinde de düzensiz ağ vardır. Birlikte değerlendirin: dermoskopi her ikisinin eksizyonunu gerekçelendirmiş, histopatoloji ise aralarındaki ayrımı göstermiştir.",
     "An uneven net on a small macule is a reason for concern and a reason for histopathology. It is not the diagnosis.": "Küçük bir maküldeki düzensiz ağ şüphe ve histopatolojik inceleme nedenidir; tanının kendisi değildir."
   });
+  Object.assign(entries, {
+    "The blood colour is clearly visible and is the major clue. The missing line pattern supports it. Resolution at follow-up is the confirmation, which is weaker than histopathology.": "Kan rengi net olarak görülüyor ve başlıca ipucunu oluşturuyor. Çizgilerin görülmemesi bu yorumu destekliyor. Takipte gerileme doğrulama sağlar; ancak histopatolojiden daha zayıf bir kanıttır.",
+    "The reading moves from a dark fingertip spot to a structureless blood-coloured area. That favours blood in this frame and calls for follow-up.": "Değerlendirme, parmak ucundaki koyu bir lekeden yapısız, kan rengindeki bir alana kayıyor. Bu karede kan olasılığını destekler ve takip gerektirir.",
+    "The dermoscopic frame shows the red to maroon colour and the absence of lines; clinically the spot looks only dark.": "Dermoskopik kare kırmızı-bordo rengi ve çizgilerin yokluğunu gösteriyor; klinik görünümde ise leke yalnızca koyu duruyor.",
+    "The caption labels panels A and B as one lesion. No histopathology was obtained. The clinical spot is small in a whole-hand photograph.": "Açıklamada A ve B panelleri tek bir lezyon olarak tanımlanıyor. Histopatolojik inceleme yapılmamış. Klinik leke, elin tamamını gösteren fotoğrafta küçük kalıyor.",
+    "No brown lines, blotch, or irregular pigmentation is visible, and the spot resolved. A spot that persists needs reassessment.": "Kahverengi çizgi, leke veya düzensiz pigmentasyon görülmüyor ve odak gerilemiş. Kalıcı bir odak yeniden değerlendirilmelidir.",
+    "Both are small dark acral spots that raise the same first worry.": "Her ikisi de ilk bakışta aynı kaygıyı uyandıran küçük, koyu renkli akral odaklardır.",
+    "Homogeneous red to maroon colour without lines; resolved at one month. Clinical diagnosis, no histopathology.": "Çizgi içermeyen homojen kırmızı-bordo renk; bir ayda gerilemiş. Klinik tanı, histopatoloji yok.",
+    "Uneven brown and violet pigment with a dark blotch. Study-level histopathology of melanoma.": "Koyu bir leke ile birlikte düzensiz kahverengi ve mor pigment. Çalışma düzeyinde melanom histopatolojisi doğrulaması.",
+    "In these two frames, red to maroon structureless colour versus irregular brown pigment with a blotch is the difference. Colour needs follow-up confirmation.": "Bu iki görüntü arasındaki fark, yapısız kırmızı-bordo renk ile koyu lekeli düzensiz kahverengi pigmenttir. Renk bulgusu takip ile doğrulanmalıdır.",
+    "Reassuring from a blood colour without follow-up, or treating every dark acral spot as melanoma.": "Takip etmeden kan renginden güven duymak veya her koyu akral odağı melanom kabul etmek.",
+    "The haematoma has no histopathology and is on a fingertip; the melanoma is on a heel. Blood can coexist with a tumour.": "Hematomda histopatoloji yoktur ve lezyon parmak ucundadır; melanom topuktadır. Kanama bir tümörle birlikte bulunabilir.",
+    "Educational next-step language for a subcorneal haematoma with limited confirmation in the stored file.": "Kayıtlı dosyada sınırlı doğrulama bulunan subkorneal hematom için eğitim amaçlı sonraki adım açıklaması.",
+    "Educational next-step teaching only. Not a protocol, triage rule, or clinical decision support.": "Yalnızca eğitim amaçlı sonraki adım bilgisidir. Protokol, triyaj kuralı veya klinik karar desteği değildir.",
+    "Benign vascular": "İyi huylu, vasküler"
+  });
   window.DOCUTIS_TRAINING_LOCALE = Object.freeze(entries);
 })();
