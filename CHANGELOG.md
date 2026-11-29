@@ -4,6 +4,13 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### In Situ Hunter
+
+- Add a bilingual screen (home card, navigation link, `?insitu=clues|face|quiz|card`) with four parts: eight trunk and extremity clue cards, six facial lentigo maligna clue cards plus the inverse approach, a spaced-repetition quiz, and a bedside decision card (TADA, Chaos and Clues, 3-point checklist, biopsy versus short-interval follow-up). See `INSITU_HUNTER.md`.
+- The quiz uses 80 real dermoscopy images from the ISIC Archive (40 histopathology-confirmed melanoma in situ, 40 benign, with nevi and close mimics). Only CC-0 and CC-BY images are used; CC-BY-NC images are excluded. Each image keeps its ISIC id, licence, contributor, diagnosis, site and checksums. Copies are downscaled to 720 px and otherwise unchanged. The CC-BY images are flagged because ISIC lists no version number for them.
+- Feedback is class-level "look for" guidance from cited sources. Docutis does not annotate structures in individual images. Progress, Leitner boxes, sensitivity, specificity and a missed-case list are stored in the browser only.
+- All new clinical text is an educational draft marked "clinician review required". No existing review record, fingerprint, clinical data or citation title is changed.
+
 ### Mimics and diagnostic traps
 
 - Add eight bilingual, staged comparisons using previously sourced clinical and dermoscopic photographs. Learners record structures and distribution, then view clinical photographs, select a differential and review the diagnoses and limitations reported by the sources.
