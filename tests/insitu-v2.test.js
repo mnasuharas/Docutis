@@ -22,11 +22,12 @@ const count = predicate => images.filter(predicate).length;
 
 // ---- The image set -----------------------------------------------------------
 test("the set is large enough, roughly 45/55 in situ to benign, and covers head and neck as well as trunk and limbs", () => {
-  assert.ok(images.length >= 140 && images.length <= 180, `images ${images.length}`);
+  assert.ok(images.length >= 140 && images.length <= 230, `images ${images.length}`);
   const inSitu = count(i => i.cls === "in_situ");
   const share = inSitu / images.length;
   assert.ok(share >= 0.4 && share <= 0.5, `in situ share ${share}`);
   for (const cls of ["in_situ", "benign"]) for (const group of ["head_neck", "trunk_limb"]) assert.ok(count(i => i.cls === cls && i.siteGroup === group) >= 20, `${cls} ${group}`);
+  for (const [cls, minimum] of [["in_situ", 8], ["benign", 10]]) assert.ok(count(i => i.cls === cls && i.siteGroup === "acral") >= minimum, `${cls} acral`);
   assert.equal(new Set(images.map(i => i.id)).size, images.length);
 });
 
@@ -37,7 +38,7 @@ test("the added mimics and hard in situ groups are present", () => {
   assert.ok(count(i => i.subtype === "lplk" && i.siteGroup === "head_neck") >= 5, "lichen planus-like keratosis on the head and neck");
   assert.ok(count(i => i.subtype === "solar_lentigo" && i.siteGroup === "head_neck") >= 5, "solar lentigo on the face");
   assert.ok(count(i => i.subtype === "nevus_assoc") >= 5, "nevus-associated melanoma in situ");
-  assert.ok(count(i => i.subtype === "acral") >= 1, "acral melanoma in situ");
+  assert.ok(count(i => i.subtype === "acral") >= 8, "acral melanoma in situ");
   assert.ok(count(i => i.subtype === "lm") >= 15, "lentigo maligna");
   for (const image of images) {
     assert.equal(image.confirmType, "histopathology", image.id);
@@ -181,6 +182,7 @@ test("learner-facing v2 strings are paired, title-cased and free of German in Tu
   assert.equal(data.quiz.filters.modes.missed.tr, "Kaçırdıklarım");
   assert.equal(data.quiz.filters.regions.head_neck.tr, "Yüz, baş ve boyun");
   assert.equal(data.quiz.filters.regions.trunk_limb.tr, "Gövde ve ekstremiteler");
+  assert.equal(data.quiz.filters.regions.acral.tr, "Avuç içi ve ayak tabanı (akral)");
   // The cost wording carries the one sourced figure and invents no numbers of its own.
   assert.match(data.quiz.cost.delayed.en, /75%/);
   assert.match(data.quiz.cost.delayed.en, /93%/);
@@ -272,7 +274,9 @@ test("region filters and modes narrow the practice pool", () => {
   const face = engine.filterImages(images, state, { region: "head_neck" });
   assert.ok(face.length > 20 && face.every(i => i.siteGroup === "head_neck"));
   const trunk = engine.filterImages(images, state, { region: "trunk_limb" });
-  assert.equal(face.length + trunk.length, images.length);
+  const palms = engine.filterImages(images, state, { region: "acral" });
+  assert.ok(palms.length >= 18 && palms.every(i => i.siteGroup === "acral"));
+  assert.equal(face.length + trunk.length + palms.length, images.length);
   assert.ok(engine.filterImages(images, state, { mode: "hard" }).every(i => i.difficulty === 3));
   assert.ok(engine.filterImages(images, state, { mode: "easy" }).every(i => i.difficulty === 1));
   assert.ok(engine.filterImages(images, state, { mode: "medium", region: "trunk_limb" }).every(i => i.difficulty === 2 && i.siteGroup === "trunk_limb"));
@@ -306,7 +310,7 @@ test("accuracy breaks down by diagnosis group, difficulty and body region, first
   assert.deepEqual([rows[0].key, rows[0].n, rows[0].ok], ["atypical_nevus", 3, 2]);
   assert.ok(rows[0].ci.low < rows[0].rate && rows[0].rate < rows[0].ci.high);
   assert.ok(engine.breakdown(state, images, "difficulty").every(r => [1, 2, 3].includes(r.key)));
-  assert.ok(engine.breakdown(state, images, "siteGroup").every(r => ["head_neck", "trunk_limb"].includes(r.key)));
+  assert.ok(engine.breakdown(state, images, "siteGroup").every(r => ["head_neck", "trunk_limb", "acral"].includes(r.key)));
   const mixed = engine.record(state, inSitu, "benign", T0 + 4);
   const sorted = engine.breakdown(mixed, images, "subtype");
   assert.ok(sorted[0].rate <= sorted[sorted.length - 1].rate, "weakest group first");
@@ -348,4 +352,50 @@ test("the zoom viewer only moves and scales the picture and offers the original 
   assert.match(app, /aria-modal/);
   assert.match(app, /Escape/);
   for (const image of images) assert.ok(image.original.url.startsWith("https://isic-archive.s3.us-east-1.amazonaws.com/images/"), image.id);
+});
+
+// ---- Version 3: palms and soles, low-pigment melanoma in situ and harder facial mimics ------------------
+test("acral skin is its own region with matched in situ and benign cases and sourced class-level guidance", () => {
+  const acral = images.filter(i => i.siteGroup === "acral");
+  assert.ok(acral.filter(i => i.cls === "in_situ").length >= 8);
+  assert.ok(acral.filter(i => i.cls === "benign").length >= 10);
+  assert.ok(acral.filter(i => i.cls === "benign").some(i => i.subtype === "acral_nevus" || i.subtype === "nevus"));
+  assert.ok(acral.every(i => i.cls === "benign" || i.subtype === "acral"), "acral in situ cases carry the acral subtype");
+  assert.ok(acral.filter(i => i.cls === "in_situ").every(i => i.difficulty === 3));
+  assert.ok(acral.filter(i => i.cls === "benign").every(i => i.difficulty >= 2));
+  for (const image of acral) assert.ok(image.compare.every(id => byId.get(id).siteGroup === "acral" && byId.get(id).cls !== image.cls), `${image.id} compare partners`);
+  for (const cls of ["in_situ", "benign"]) {
+    const unit = data.feedback[cls].acral;
+    assert.equal(unit.reviewStatus, PENDING);
+    assert.equal(unit.clinicalReview, null);
+    assert.deepEqual([...unit.sources].sort(), ["lallas2015", "saida2004"]);
+    assert.ok(unit.lookFor.en.length > 100 && unit.lookFor.tr.length > 100);
+  }
+  assert.equal(data.sources.saida2004.pmid, "15492186");
+  assert.equal(data.sources.saida2004.doi, "10.1001/archderm.140.10.1233");
+  assert.equal(data.sources.lallas2015.pmid, "26211689");
+  assert.equal(data.sources.lallas2015.doi, "10.1111/bjd.14045");
+});
+
+test("low-pigment melanoma in situ is grouped by appearance and flagged as a Docutis grouping, not an ISIC diagnosis", () => {
+  const hypo = images.filter(i => i.subtype === "hypo");
+  assert.ok(hypo.length >= 6);
+  for (const image of hypo) {
+    assert.equal(image.cls, "in_situ", image.id);
+    assert.equal(image.diagnosisSource.diagnosis_3, "Melanoma in situ", image.id);
+    assert.equal(image.difficulty, 3, image.id);
+  }
+  assert.equal(notes.vocabulary.subtypes.hypo.class, "in_situ");
+  assert.ok(images.every(i => !/amelanotic|hypomelanotic/i.test(i.diagnosis.en)), "ISIC does not record amelanotic status, so no diagnosis claims it");
+});
+
+test("the facial mimic groups for lentigo maligna are larger and every added image is histopathology-confirmed and licensed", () => {
+  const faceMimics = images.filter(i => i.cls === "benign" && i.siteGroup === "head_neck" && ["ak", "lplk", "solar_lentigo", "atypical_nevus"].includes(i.subtype));
+  assert.ok(faceMimics.length >= 40, `facial mimics ${faceMimics.length}`);
+  assert.ok(faceMimics.filter(i => i.difficulty >= 2).length >= 30);
+  assert.ok(images.filter(i => i.cls === "in_situ" && i.siteGroup === "head_neck").length >= 30);
+  for (const image of images) {
+    assert.equal(image.confirmType, "histopathology", image.id);
+    assert.ok(image.ageApprox == null || image.ageApprox >= 18, image.id);
+  }
 });

@@ -20,7 +20,7 @@
 
   const DECISIONS = Object.freeze(["biopsy", "followup", "routine"]);
   const CONFIDENCE = Object.freeze(["sure", "unsure"]);
-  const REGIONS = Object.freeze(["all", "head_neck", "trunk_limb"]);
+  const REGIONS = Object.freeze(["all", "head_neck", "trunk_limb", "acral"]);
   const MODES = Object.freeze(["all", "easy", "medium", "hard", "missed"]);
   const MAX_ZOOM = 6;
 

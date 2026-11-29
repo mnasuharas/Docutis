@@ -33,7 +33,7 @@ function jpegSize(buffer) {
 
 // ---- Images and provenance -------------------------------------------------
 test("every quiz image has an ISIC id, a permitted licence, attribution and histopathology confirmation", () => {
-  assert.ok(images.length >= 140 && images.length <= 180, `image count ${images.length}`);
+  assert.ok(images.length >= 140 && images.length <= 230, `image count ${images.length}`);
   const seen = new Set();
   for (const image of images) {
     assert.match(image.id, ISIC_ID);
@@ -46,7 +46,7 @@ test("every quiz image has an ISIC id, a permitted licence, attribution and hist
     assert.ok(image.attribution && image.attribution.trim().length > 1, `${image.id} attribution`);
     assert.equal(image.sourceUrl, `https://api.isic-archive.com/images/${image.id}/`);
     assert.ok(["in_situ", "benign"].includes(image.cls), image.id);
-    assert.ok(["head_neck", "trunk_limb"].includes(image.siteGroup), image.id);
+    assert.ok(["head_neck", "trunk_limb", "acral"].includes(image.siteGroup), image.id);
     assert.ok(image.diagnosis.en && image.diagnosis.tr && image.site.en && image.site.tr, image.id);
     assert.ok(image.ageApprox == null || (Number.isInteger(image.ageApprox) && image.ageApprox > 0 && image.ageApprox < 110), image.id);
   }
@@ -119,7 +119,7 @@ test("image files exist, match their recorded checksum and size, and were not en
     assert.match(image.modification, /Downscaled .* No cropping, retouching, colour change or annotation/);
     assert.match(image.id, ISIC_ID); // file names carry no diagnosis
   }
-  assert.ok(total < 7 * 1024 * 1024, `image folder ${total} bytes`);
+  assert.ok(total < 9 * 1024 * 1024, `image folder ${total} bytes`);
 });
 
 test("the attribution table lists every image with its licence and contributor", () => {
@@ -218,7 +218,7 @@ function units() {
 test("every new clinical unit starts as clinician review required and none claims a review", () => {
   assert.equal(data.reviewStatus, PENDING);
   assert.equal(data.clinicalReview, null);
-  assert.equal(units().length, 8 + 6 + 3 + 5 + 2 + 4);
+  assert.equal(units().length, 8 + 6 + 3 + 5 + 2 + 4 + 2);
   for (const unit of units()) {
     assert.equal(unit.reviewStatus, PENDING, unit.id);
     assert.equal(unit.clinicalReview, null, unit.id);
@@ -256,8 +256,8 @@ test("clue text never describes structures of an individual quiz image", () => {
     assert.doesNotMatch(guidance.lookFor.en, /\b(this image|this lesion shows|you can see|visible here)\b/i, guidance.id);
   }
   assert.ok(text.length > 500);
-  assert.deepEqual(Object.keys(data.feedback.in_situ).sort(), ["head_neck", "trunk_limb"]);
-  assert.deepEqual(Object.keys(data.feedback.benign).sort(), ["head_neck", "trunk_limb"]);
+  assert.deepEqual(Object.keys(data.feedback.in_situ).sort(), ["acral", "head_neck", "trunk_limb"]);
+  assert.deepEqual(Object.keys(data.feedback.benign).sort(), ["acral", "head_neck", "trunk_limb"]);
 });
 
 test("sources are real publications with a PubMed id and DOI, or named reference pages", () => {
