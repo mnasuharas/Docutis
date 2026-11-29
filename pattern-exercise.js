@@ -77,6 +77,7 @@
     const title = add(root, "h3", label);
     title.id = "patternExerciseTitle";
     title.tabIndex = -1;
+    title.setAttribute("aria-level", "2");
     return title;
   }
 

@@ -48,9 +48,10 @@ function boot(files, options) {
 }
 function fire(handlers, request) {
   let result = null;
-  handlers.fetch({ request, respondWith: promise => { result = promise; } });
+  handlers.fetch({ request, respondWith: promise => { result = promise; }, waitUntil: promise => { fire.waiting.push(promise); } });
   return result;
 }
+fire.waiting = [];
 const get = (url, extra) => Object.assign({ method: "GET", url, mode: "no-cors", headers: { has: () => false } }, extra);
 
 test("the worker reads scripts and styles from the page and the In Situ shell", () => {
@@ -96,7 +97,8 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   const before = fetched.length;
   const second = await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
   assert.equal(second.body, "stamped", "a stamped file is served from the cache at once");
-  await new Promise(resolve => setImmediate(resolve));
+  assert.ok(fire.waiting.length > 0, "the background refresh is kept alive with waitUntil");
+  await Promise.all(fire.waiting);
   assert.equal(fetched.length, before + 1, "and revalidated in the background");
   await fire(handlers, get("https://example.test/Docutis/img/x.jpg"));
   assert.ok(caches.get("docutis-sw-1-images"));

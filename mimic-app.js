@@ -107,6 +107,7 @@
     root.replaceChildren();
     const title = add(root, "h3", lesson ? local(lesson.topic) : t("Mimics and Diagnostic Traps", "Taklitçiler ve Tanısal Tuzaklar"));
     title.tabIndex = -1;
+    title.setAttribute("aria-level", "2");
     focusTarget = title;
     add(root, "p", t("Educational draft · clinician review required", "Eğitim taslağı · hekim incelemesi gerekli"), "mimic-note");
     if (!lesson) {

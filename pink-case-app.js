@@ -90,7 +90,7 @@
     root.replaceChildren(); root._pinkPlace = null;
     const shortcut = document.getElementById("pinkCaseLink");
     if (shortcut) shortcut.textContent = say("Practise pink lesions", "Pembe lezyonları çalış");
-    const title = node("h3", say("Pink lesions: vessels before labels", "Pembe Lezyonlar: Tanıdan Önce Damarlar"), root); title.tabIndex = -1;
+    const title = node("h3", say("Pink lesions: vessels before labels", "Pembe Lezyonlar: Tanıdan Önce Damarlar"), root); title.tabIndex = -1; title.setAttribute("aria-level", "2");
     node("p", say("Educational draft · clinician review required. Twelve selected cases: six melanomas and six mimics, including other cancers. Not screening prevalence, a diagnostic device or a competence test. Source image annotations may remain. Answers stay in this tab and reset on reload.", "Eğitim taslağı · hekim incelemesi gerekir. Seçilmiş 12 vaka: altı melanom ve diğer kanserleri de içeren altı taklitçi. Tarama sıklığını temsil etmez; tanı cihazı veya yetkinlik sınavı değildir. Kaynak görsel işaretleri bulunabilir. Yanıtlar bu sekmede kalır ve yenilemede sıfırlanır."), root);
     if (phase === "intro") {
       node("p", say("Observe the matched clinical and dermoscopic views, choose visible structures, commit to an impression, then open history. Compare with the source only afterwards. Some melanomas here are thick; this set is not a collection of early or in-situ melanoma.", "Eşleşmiş klinik ve dermoskopik görüntüleri inceleyin, görülen yapıları seçin, ilk izlenimi kaydedin; ardından öyküyü açın. Kaynakla sonra karşılaştırın. Buradaki bazı melanomlar kalındır; bu set erken veya in situ melanom dizisi değildir."), root);
