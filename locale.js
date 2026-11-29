@@ -370,8 +370,8 @@
     [/^Zoom (.+)$/, function (kind) { return piece(kind) + " yakınlaştır"; }],
     [/^Not quite\. The best answer is: (.+)\.$/, function (answer) { return "Tam değil. En uygun yanıt: " + piece(answer) + "."; }],
     [/^Open (.+) reference$/, function (name) { return piece(name) + " kaydını aç"; }],
-    [/^Age: (.+)$/, function (value) { return "Yaş: " + value; }],
-    [/^Sex: (.+)$/, function (value) { return "Cinsiyet: " + value; }],
+    [/^Age: (.+)$/, function (value) { return "Yaş: " + patientFact(value, "age"); }],
+    [/^Sex: (.+)$/, function (value) { return "Cinsiyet: " + patientFact(value, "sex"); }],
     [/^Trap: (.+)$/, function (value) { return "Tuzak: " + piece(value); }],
     [/^Source diagnosis: (.+)$/, function (value) { return "Kaynak tanı: " + piece(value); }],
     [/^Method: (.+)$/, function (value) { return "Yöntem: " + piece(value); }],
@@ -389,6 +389,34 @@
     [/^(.+?),? (\d+) conditions?$/, function (label, count) { return piece(label) + " " + count + " tanı"; }],
     [/^([^:]+): (.+)$/, function (label, rest) { return (translated(label) || label) + ": " + (translated(rest) || rest); }]
   ];
+  function patientFact(value, kind) {
+    const text = String(value).trim();
+    const origin = /, per the (figure caption|source case text|case text)$/.exec(text);
+    const source = origin ? origin[1] : "";
+    const core = origin ? text.slice(0, origin.index) : text;
+    if (kind === "age") {
+      const years = /^(\\d+) years(?: at these photographs)?$/.exec(core);
+      if (years) {
+        const timing = core.includes("at these photographs") ? " (fotoğraflar çekildiğinde)" : "";
+        const sourceLabel = source === "figure caption" ? " (şekil açıklamasına göre)" : source ? " (kaynak vaka metnine göre)" : "";
+        return years[1] + timing + sourceLabel;
+      }
+      if (core === "adult") return "Yetişkin";
+      if (core === "older adult") return "İleri yaştaki yetişkin";
+      if (core === "Not reported") return "Belirtilmemiş";
+      if (core === "Not reported for this figure") return "Bu şekil için belirtilmemiş";
+    }
+    if (kind === "sex") {
+      const person = core === "Female" || core === "female" ? "Kadın" : core === "Male" || core === "male" ? "Erkek" : null;
+      if (person) {
+        const sourceLabel = source === "figure caption" ? " (şekil açıklamasına göre)" : source ? " (kaynak metne göre)" : "";
+        return person + sourceLabel;
+      }
+      if (core === "Not reported") return "Belirtilmemiş";
+      if (core === "Not reported for this figure") return "Bu şekil için belirtilmemiş";
+    }
+    return translated(text) || text;
+  }
   function piece(value) {
     return Object.prototype.hasOwnProperty.call(translations, value) ? translations[value] : value;
   }
@@ -396,7 +424,7 @@
     if (Object.prototype.hasOwnProperty.call(translations, value)) return translations[value];
     for (const [pattern, replacement] of variableTranslations) {
       const source = pattern.source;
-      if (!(source.startsWith("^Clinical photograph") || source.startsWith("^Dermoscopic image") || source.startsWith("^(.+?) and coauthors")) || !pattern.test(value)) continue;
+      if (!(source.startsWith("^Clinical photograph") || source.startsWith("^Dermoscopic image") || source.startsWith("^(.+?) and coauthors") || source.startsWith("^Age:") || source.startsWith("^Sex:")) || !pattern.test(value)) continue;
       const groups = pattern.exec(value).slice(1);
       return typeof replacement === "function" ? replacement.apply(null, groups) : value.replace(pattern, replacement);
     }
