@@ -106,6 +106,7 @@
     root.replaceChildren();
     const heading = node("h3", root, lesson ? copy(lesson.title) : say("Pattern and context", "Patern ve Bağlam"));
     heading.tabIndex = -1;
+    heading.setAttribute("aria-level", "2");
     node("p", root, say("Educational draft · clinician review required.", "Eğitim taslağı · hekim incelemesi gerekir."));
     if (!lesson) {
       node("p", root, say("Describe the structures, mark a region and open the clinical context before seeing the diagnosis.", "Tanıyı açmadan önce yapıları tarif et, bölgeyi işaretle ve klinik bağlamı değerlendir."));

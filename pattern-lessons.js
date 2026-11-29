@@ -100,6 +100,7 @@
   function render() {
     root.replaceChildren();
     heading = add(root, "h3", active ? localized(active.title) : t("Key patterns in real images", "Gerçek Görüntülerde Önemli Paternler"));
+    heading.setAttribute("aria-level", "2");
     heading.tabIndex = -1;
     add(root, "p", t("Teaching draft · clinician review required", "Eğitim taslağı · hekim incelemesi gerekli"), "mimic-note");
     if (!active) {

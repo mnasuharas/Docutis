@@ -11,6 +11,7 @@ const VERSION = "docutis-sw-1";
 const SHELL_CACHE = VERSION + "-shell";
 const IMAGE_CACHE = VERSION + "-images";
 const IMAGE_LIMIT = 700;
+const SHELL_LIMIT = 400;
 const IMAGE_PATTERN = /\.(?:jpe?g|png|webp|gif|svg|avif)$/i;
 const NAVIGATION_TIMEOUT_MS = 5000;
 
@@ -56,9 +57,10 @@ self.addEventListener("activate", event => {
   })());
 });
 
-async function trimImages(cache) {
-  const keys = await cache.keys();
-  for (const key of keys.slice(0, Math.max(0, keys.length - IMAGE_LIMIT))) await cache.delete(key);
+// Oldest entries go first, so files from earlier releases do not pile up.
+async function trim(cache, limit, onlyStamped) {
+  const keys = (await cache.keys()).filter(key => !onlyStamped || /[?&]v=/.test(key.url));
+  for (const key of keys.slice(0, Math.max(0, keys.length - limit))) await cache.delete(key);
 }
 
 function networkFirst(request, cache, key, timeoutMs, ignoreSearch) {
@@ -78,25 +80,28 @@ function networkFirst(request, cache, key, timeoutMs, ignoreSearch) {
   });
 }
 
-async function staleWhileRevalidate(request, cacheName) {
+// The refresh runs inside event.waitUntil: without it the browser may stop the worker as soon as the cached copy has been
+// returned, and the cache would never catch up with an edited file.
+async function staleWhileRevalidate(event, cacheName) {
+  const request = event.request;
   const cache = await caches.open(cacheName);
   const hit = await cache.match(request);
   const refresh = fetch(new Request(request.url, { cache: "no-cache" })).then(async response => {
-    if (response && response.ok && response.type === "basic") await cache.put(request, response.clone()).catch(() => {});
+    if (response && response.ok && response.type === "basic") { await cache.put(request, response.clone()).catch(() => {}); trim(cache, SHELL_LIMIT, true).catch(() => {}); }
     return response;
   });
-  if (hit) { refresh.catch(() => {}); return hit; }
+  if (hit) { event.waitUntil(refresh.catch(() => {})); return hit; }
   return refresh;
 }
 
-async function cacheFirst(request, cacheName, trim) {
+async function cacheFirst(request, cacheName, shouldTrim) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(request);
   if (hit) return hit;
   const response = await fetch(request);
   if (response && response.ok && response.type === "basic") {
     await cache.put(request, response.clone()).catch(() => {});
-    if (trim) trimImages(cache).catch(() => {});
+    if (shouldTrim) trim(cache, IMAGE_LIMIT).catch(() => {});
   }
   return response;
 }
@@ -116,6 +121,6 @@ self.addEventListener("fetch", event => {
   }
   if (IMAGE_PATTERN.test(url.pathname)) { event.respondWith(cacheFirst(request, IMAGE_CACHE, true)); return; }
   if (url.pathname.endsWith("/sw.js")) return;
-  if (url.searchParams.has("v")) { event.respondWith(staleWhileRevalidate(request, SHELL_CACHE)); return; }
+  if (url.searchParams.has("v")) { event.respondWith(staleWhileRevalidate(event, SHELL_CACHE)); return; }
   event.respondWith(caches.open(SHELL_CACHE).then(cache => networkFirst(request, cache, request, 0)));
 });
