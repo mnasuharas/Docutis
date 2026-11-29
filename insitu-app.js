@@ -1,20 +1,22 @@
 /* In Situ Hunter: clue cards, facial lentigo maligna clues, a spaced-repetition quiz and a bedside decision card.
-   Data and the quiz engine load the first time the screen opens, so the home page stays light.
-   The module shows only text from insitu-data.js and never describes the structures of an individual image. */
+   The text loads the first time the screen opens. The image list, per-image notes and quiz engine load only when the quiz opens,
+   so the home page stays light. Per-image descriptions come from insitu-notes.js and are educational drafts pending physician review. */
 (function () {
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-1";
-  const SCRIPTS = ["insitu-data.js", "insitu-images.js", "insitu-engine.js"];
+  const STAMP = "is-2";
+  const BASE_SCRIPTS = ["insitu-data.js"];
+  const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
   const PARTS = ["clues", "face", "quiz", "card"];
   const lang = () => document.documentElement.lang === "tr" ? "tr" : "en";
   const pick = pair => pair[lang()];
   const say = (en, tr) => lang() === "tr" ? tr : en;
 
-  let data, images, engine, byId;
+  let data, images, engine, byId, notes;
   let state;
-  const view = { part: "clues", quizView: "practice", current: null, answered: null, session: null, forced: null, loading: false, failed: false };
+  const view = { part: "clues", quizView: "practice", current: null, answered: null, session: null, forced: null, loading: false, failed: false,
+    quizLoading: false, quizFailed: false, region: "all", mode: "all", confidence: null, settingsOpen: false, compareOpen: false, compareIndex: 0, refocus: null };
 
   function add(parent, tag, text, className, attributes) {
     const node = document.createElement(tag);
@@ -36,9 +38,8 @@
   }
   function storage() { try { return window.localStorage; } catch (error) { return null; } }
 
-  function loadScripts() {
-    if (window.DOCUTIS_INSITU && window.DOCUTIS_INSITU_IMAGES && window.DOCUTIS_INSITU_ENGINE) return Promise.resolve();
-    return SCRIPTS.reduce((chain, name) => chain.then(() => new Promise((resolve, reject) => {
+  function loadScripts(names) {
+    return names.reduce((chain, name) => chain.then(() => new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = name + "?v=" + STAMP;
       script.onload = resolve;
@@ -163,6 +164,7 @@
 
   // ---- Quiz -------------------------------------------------------------
   const percent = value => new Intl.NumberFormat(lang() === "tr" ? "tr-TR" : "en-GB", { style: "percent", maximumFractionDigits: 0 }).format(value);
+  const DERMOSCOPY = { "contact polarized": ["contact polarized", "temaslı polarize"], "contact non-polarized": ["contact non-polarized", "temaslı polarize olmayan"], "non-contact polarized": ["non-contact polarized", "temassız polarize"] };
   function interval(box) {
     const minutes = engine.BOX_MINUTES[box - 1];
     if (minutes < 60) return say("about " + minutes + " minutes", "yaklaşık " + minutes + " dakika");
@@ -172,25 +174,32 @@
   function context(image) {
     const parts = [pick(image.site)];
     if (image.ageApprox != null) parts.push(say("about " + image.ageApprox + " years", "yaklaşık " + image.ageApprox + " yaş"));
-    if (image.sex) parts.push(image.sex === "female" ? say("female", "kadın") : say("male", "erkek"));
+    if (image.sex) parts.push(pick(data.quiz.notes.sexes[image.sex]));
     return parts.join(" · ");
   }
   function persist() {
     const store = storage();
     return store ? engine.save(store, state) : false;
   }
+  function pool() { return engine.filterImages(images, state, { region: view.region, mode: view.mode }); }
   function nextCard() {
+    view.confidence = null;
+    view.compareOpen = false; view.compareIndex = 0;
     if (view.forced) { view.current = { image: view.forced, reason: "retry" }; view.forced = null; }
-    else view.current = engine.pickNext(state, images, Date.now(), view.session);
+    else {
+      const choices = pool();
+      view.current = choices.length ? engine.pickNext(state, choices, Date.now(), view.session) : null;
+    }
     view.answered = null;
   }
-  function answer(choice) {
+  function answer(decision) {
     const { image, reason } = view.current;
+    const choice = engine.answerOf(decision);
     const ok = engine.isCorrect(image, choice);
-    state = engine.record(state, image, choice, Date.now(), { retry: reason === "retry" });
+    state = engine.record(state, image, choice, Date.now(), { retry: reason === "retry", decision, confidence: view.confidence });
     view.session = engine.afterAnswer(view.session, image, ok, reason);
     view.saved = persist();
-    view.answered = { choice, ok };
+    view.answered = { choice, ok, decision, confidence: view.confidence };
     render("feedback");
   }
 
@@ -201,16 +210,48 @@
     link(note, image.license.name + (image.license.verified ? "" : "*"), image.license.url);
     add(note, "span", " · " + say("Contributor: ", "Katkı sağlayan: ") + image.attribution + " · ISIC Archive · " + say("Downscaled by Docutis, no other change.", "Docutis tarafından küçültüldü, başka değişiklik yok."));
   }
-  function figure(parent, image, hideId) {
+  function figure(parent, image, hideId, options) {
     const fig = add(parent, "figure", null, "insitu-figure");
-    const img = add(fig, "img", null, null, { src: image.file, width: image.width, height: image.height, loading: "eager", decoding: "async",
+    add(fig, "img", null, null, { src: image.file, width: image.width, height: image.height, loading: options && options.lazy ? "lazy" : "eager", decoding: "async",
       alt: hideId ? say("Dermoscopy image to classify", "Sınıflandırılacak dermoskopi görüntüsü") : say("Dermoscopy image ", "Dermoskopi görüntüsü ") + image.id });
+    if (!options || options.zoom !== false) {
+      const zoom = button(fig, pick(data.quiz.zoom.open), event => openZoom(image, hideId, event.currentTarget), "insitu-button insitu-zoom-open");
+      zoom.setAttribute("aria-haspopup", "dialog");
+    }
     return fig;
+  }
+  function difficultyLabel(image) { return pick(data.quiz.difficulty.levels[image.difficulty]); }
+  function regionLabel(image) { return pick(data.quiz.filters.regions[image.siteGroup]); }
+
+  // ---- Practice settings ----------------------------------------------------
+  function renderSettings(panel) {
+    const f = data.quiz.filters;
+    const details = add(panel, "details", null, "insitu-settings");
+    if (view.settingsOpen) details.open = true;
+    details.addEventListener("toggle", () => { view.settingsOpen = details.open; });
+    const summary = add(details, "summary");
+    add(summary, "span", pick(f.toggle));
+    const active = [];
+    if (view.region !== "all") active.push(pick(f.regions[view.region]));
+    if (view.mode !== "all") active.push(pick(f.modes[view.mode]));
+    if (active.length) add(summary, "span", " · " + active.join(" · "), "insitu-muted");
+    const row = add(details, "div", null, "insitu-settings-row");
+    [["region", f.region, engine.REGIONS, f.regions], ["mode", f.mode, engine.MODES, f.modes]].forEach(([key, label, values, names]) => {
+      const field = add(row, "div", null, "insitu-field");
+      add(field, "label", pick(label), null, { for: "insitu-" + key });
+      const select = add(field, "select", null, null, { id: "insitu-" + key });
+      values.forEach(value => { const option = add(select, "option", pick(names[value]), null, { value }); if (view[key] === value) option.selected = true; });
+      select.addEventListener("change", () => {
+        view[key] = select.value; view.settingsOpen = true; view.forced = null;
+        nextCard(); view.refocus = "insitu-" + key; render();
+      });
+    });
+    add(details, "p", pick(f.count) + ": " + pool().length + " / " + images.length, "insitu-muted");
   }
 
   function renderQuestion(panel) {
     const { image, reason } = view.current;
-    const counts = engine.counts(state, images, Date.now());
+    const counts = engine.counts(state, pool(), Date.now());
     const meta = add(panel, "p", null, "insitu-quiz-meta");
     add(meta, "span", say("Due ", "Zamanı gelen ") + counts.due + " · " + say("New ", "Yeni ") + counts.new + " · " + say("Card ", "Kart ") + (view.session.asked + 1));
     if (reason === "retry") add(meta, "span", say("Returning: you missed this one", "Geri geldi: bunu kaçırmıştın"), "insitu-chip");
@@ -219,15 +260,103 @@
     const side = add(stage, "div", null, "insitu-question");
     const prompt = add(side, "h3", pick(data.quiz.questionPrompt), null, { tabindex: "-1", id: "insitu-question" });
     add(side, "p", say("Context: ", "Bağlam: ") + context(image), "insitu-context");
-    const row = add(side, "div", null, "insitu-answers");
-    button(row, pick(data.quiz.answers.in_situ), () => answer("in_situ"), "insitu-button insitu-answer");
-    button(row, pick(data.quiz.answers.benign), () => answer("benign"), "insitu-button insitu-answer");
+    const sure = add(side, "div", null, "insitu-confidence", { role: "group", "aria-labelledby": "insitu-confidence-label" });
+    add(sure, "span", pick(data.quiz.confidence.prompt), "insitu-confidence-label", { id: "insitu-confidence-label" });
+    const toggles = {};
+    engine.CONFIDENCE.forEach(level => {
+      toggles[level] = button(sure, pick(data.quiz.confidence[level]), () => {
+        view.confidence = view.confidence === level ? null : level;
+        engine.CONFIDENCE.forEach(other => { const on = view.confidence === other; toggles[other].setAttribute("aria-pressed", String(on)); toggles[other].classList.toggle("insitu-active", on); });
+      }, "insitu-button insitu-toggle");
+      toggles[level].setAttribute("aria-pressed", "false");
+    });
+    add(sure, "span", pick(data.quiz.confidence.hint), "insitu-muted insitu-confidence-hint");
+    const row = add(side, "div", null, "insitu-answers", { role: "group", "aria-label": pick(data.quiz.questionPrompt) });
+    engine.DECISIONS.forEach(decision => {
+      const b = button(row, pick(data.quiz.decisions[decision]), () => answer(decision), "insitu-button insitu-answer insitu-answer-" + decision);
+      b.dataset.decision = decision;
+    });
+    add(side, "p", pick(data.quiz.decisionNote), "insitu-muted insitu-decision-note");
     return prompt;
+  }
+
+  // ---- Per-image notes --------------------------------------------------------
+  function noteBlock(parent, image) {
+    const q = data.quiz.notes;
+    const note = notes.notes[image.id];
+    const box = add(parent, "section", null, "insitu-notes", { "aria-labelledby": "insitu-notes-title" });
+    add(box, "h4", pick(data.ui.headings.imageNotes), null, { id: "insitu-notes-title" });
+    if (!note || note.level !== "detailed") {
+      const hint = add(box, "p", null, "insitu-general");
+      add(hint, "strong", pick(q.general), "insitu-badge insitu-badge-general");
+      add(hint, "span", " " + pick(q.generalText));
+      return false;
+    }
+    const v = notes.vocabulary;
+    add(box, "p", pick(data.ui.draft), "insitu-draft-tag");
+    const list = add(box, "ul", null, "insitu-facts insitu-note-list");
+    if (note.pattern) { const li = add(list, "li"); add(li, "strong", pick(q.pattern) + ": "); add(li, "span", pick(v.patterns[note.pattern])); }
+    if (note.structures.length) {
+      const li = add(list, "li"); add(li, "strong", pick(q.structures) + ": ");
+      const inner = add(li, "ul", null, "insitu-structures");
+      note.structures.forEach(key => add(inner, "li", pick(v.structures[key])));
+    }
+    if (note.symmetry) { const li = add(list, "li"); add(li, "strong", pick(q.symmetry) + ": "); add(li, "span", pick(v.symmetry[note.symmetry])); }
+    if (note.caveats.length) { const li = add(list, "li"); add(li, "strong", pick(q.caveats) + ": "); add(li, "span", note.caveats.map(key => pick(v.caveats[key])).join("; ")); }
+    const method = add(box, "details", null, "insitu-source-list");
+    add(method, "summary", pick(q.methodSummary));
+    add(method, "p", pick(notes.method), "insitu-muted");
+    add(method, "p", pick(notes.difficultyRule), "insitu-muted");
+    return true;
+  }
+  function metadataLine(parent, image) {
+    const q = data.quiz.notes;
+    const items = [];
+    if (image.dermoscopicType) items.push(pick(q.dermoscopy) + ": " + (DERMOSCOPY[image.dermoscopicType] ? DERMOSCOPY[image.dermoscopicType][lang() === "tr" ? 1 : 0] : image.dermoscopicType));
+    if (image.sizeMm != null) items.push(pick(q.size) + ": " + image.sizeMm + " mm");
+    if (image.melanocytic != null) items.push(pick(q.melanocytic) + ": " + pick(image.melanocytic ? q.yes : q.no));
+    if (items.length) add(parent, "p", pick(q.metadata) + " — " + items.join(" · "), "insitu-muted insitu-metadata");
+  }
+
+  // ---- Compare -------------------------------------------------------------------
+  function renderCompare(parent, image) {
+    const c = data.quiz.compare;
+    const partners = (image.compare || []).map(id => byId.get(id)).filter(Boolean);
+    if (!partners.length) return;
+    const toggle = button(parent, pick(view.compareOpen ? c.close : c.open), () => { view.compareOpen = !view.compareOpen; view.refocus = "insitu-compare-toggle"; render(); }, "insitu-button insitu-compare-toggle");
+    toggle.id = "insitu-compare-toggle";
+    toggle.setAttribute("aria-expanded", String(view.compareOpen));
+    toggle.setAttribute("aria-controls", "insitu-compare");
+    if (!view.compareOpen) return;
+    const partner = partners[Math.min(view.compareIndex, partners.length - 1)];
+    const box = add(parent, "section", null, "insitu-compare", { id: "insitu-compare", "aria-labelledby": "insitu-compare-title" });
+    add(box, "h4", pick(data.ui.headings.compare), null, { id: "insitu-compare-title" });
+    add(box, "p", pick(c.note), "insitu-muted");
+    const grid = add(box, "div", null, "insitu-compare-grid");
+    [[image, c.thisImage], [partner, c.otherImage]].forEach(([item, label]) => {
+      const cell = add(grid, "figure", null, "insitu-compare-cell");
+      add(cell, "img", null, null, { src: item.file, width: item.width, height: item.height, loading: "lazy", decoding: "async", alt: label[lang()] + " · " + item.id });
+      const caption = add(cell, "figcaption");
+      add(caption, "strong", pick(label));
+      add(caption, "span", pick(item.diagnosis), "insitu-compare-diagnosis");
+      add(caption, "span", context(item), "insitu-muted");
+      const own = notes.notes[item.id];
+      if (own && own.level === "detailed" && own.pattern) add(caption, "span", pick(notes.vocabulary.patterns[own.pattern]), "insitu-muted");
+      const prov = add(caption, "span", null, "insitu-muted");
+      link(prov, item.id, item.sourceUrl);
+      add(prov, "span", " · ");
+      link(prov, item.license.name + (item.license.verified ? "" : "*"), item.license.url);
+      add(prov, "span", " · " + item.attribution);
+    });
+    if (partners.length > 1) {
+      const more = button(box, say("Show another similar case", "Başka bir benzer vaka göster"), () => { view.compareIndex = (view.compareIndex + 1) % partners.length; view.refocus = "insitu-compare-more"; render(); }, "insitu-button");
+      more.id = "insitu-compare-more";
+    }
   }
 
   function renderFeedback(panel) {
     const { image } = view.current;
-    const { ok, choice } = view.answered;
+    const { ok, decision, confidence } = view.answered;
     const item = state.items[image.id];
     const box = add(panel, "div", null, "insitu-stage");
     figure(box, image, false);
@@ -235,21 +364,168 @@
     const headline = ok ? say("Correct", "Doğru")
       : image.cls === "in_situ" ? say("Missed: this was a melanoma in situ", "Kaçırıldı: bu bir melanoma in situ idi")
       : say("Not in situ: this lesion was benign", "In situ değil: bu lezyon benigndi");
-    const result = add(side, "h3", headline, "insitu-result insitu-result-" + (ok ? "ok" : "miss"), { tabindex: "-1", id: "insitu-result" });
-    add(side, "p", say("Your answer: ", "Cevabın: ") + pick(data.quiz.answers[choice]), "insitu-context");
-    add(side, "p", say("Histopathology diagnosis (ISIC): ", "Histopatoloji tanısı (ISIC): ") + pick(image.diagnosis) + " · " + context(image), "insitu-diagnosis");
+    add(side, "h3", headline, "insitu-result insitu-result-" + (ok ? "ok" : "miss"), { tabindex: "-1", id: "insitu-result" });
+    add(side, "p", pick(data.quiz.yourDecision) + ": " + pick(data.quiz.decisions[decision]) + (confidence ? " · " + pick(data.quiz.confidence.names[confidence]) : ""), "insitu-context");
+    const cost = ok ? (image.cls === "in_situ" ? data.quiz.cost.goodBiopsy : data.quiz.cost.goodBenign) : (image.cls === "in_situ" ? data.quiz.cost.delayed : data.quiz.cost.unnecessary);
+    const costBox = add(side, "p", pick(cost), "insitu-cost insitu-cost-" + (ok ? "ok" : "miss"));
+    if (!ok && image.cls === "in_situ") chips(side, data.quiz.cost.sources);
+    const diagnosis = add(side, "p", null, "insitu-diagnosis");
+    add(diagnosis, "span", say("Histopathology diagnosis (ISIC): ", "Histopatoloji tanısı (ISIC): ") + pick(image.diagnosis) + " · " + context(image) + " ");
+    add(diagnosis, "span", pick(data.quiz.difficulty.label) + ": " + difficultyLabel(image), "insitu-badge insitu-badge-level-" + image.difficulty);
+    metadataLine(side, image);
+    const detailed = noteBlock(side, image);
     const guidance = data.feedback[image.cls][image.siteGroup];
     add(side, "h4", pick(data.ui.headings.lookFor));
     add(side, "p", pick(guidance.lookFor));
     chips(side, guidance.sources);
-    add(side, "p", pick(data.feedback.classLevelNote), "insitu-muted");
+    add(side, "p", pick(detailed ? data.feedback.classLevelNoteDetailed : data.feedback.classLevelNote), "insitu-muted");
+    renderCompare(side, image);
     add(side, "p", (ok ? say("Moved up to box ", "Kutuya yükseldi: ") : say("Back to box ", "Kutuya döndü: ")) + item.box + " · " + say("returns in ", "geri gelir: ") + interval(item.box)
       + (view.saved === false ? " · " + say("Progress could not be saved in this browser.", "İlerleme bu tarayıcıda kaydedilemedi.") : ""), "insitu-box");
     provenance(side, image);
     const next = button(side, say("Next Image", "Sonraki Görüntü"), () => { nextCard(); render("question"); }, "insitu-button insitu-primary");
-    return result;
+    next.id = "insitu-next";
   }
 
+  // ---- Zoom viewer ------------------------------------------------------------------
+  // The picture is only scaled and moved with CSS. The file is never redrawn, filtered or cropped.
+  let zoomState = null;
+  function closeZoom() {
+    if (!zoomState) return;
+    const { overlay, opener, onKey, onResize } = zoomState;
+    document.removeEventListener("keydown", onKey, true);
+    window.removeEventListener("resize", onResize);
+    overlay.remove();
+    document.body.classList.remove("insitu-zoom-lock");
+    if (root.inert !== undefined) root.inert = false;
+    zoomState = null;
+    if (opener && opener.isConnected) opener.focus();
+  }
+  function openZoom(image, hideId, opener) {
+    if (zoomState) closeZoom();
+    const z = data.quiz.zoom;
+    const overlay = add(document.body, "div", null, "insitu-zoom", { role: "dialog", "aria-modal": "true", "aria-labelledby": "insitu-zoom-title" });
+    const bar = add(overlay, "div", null, "insitu-zoom-bar");
+    add(bar, "h3", pick(data.ui.headings.zoom), null, { id: "insitu-zoom-title" });
+    const level = add(bar, "output", "×1", "insitu-zoom-level", { "aria-label": pick(z.level) });
+    const controls = add(bar, "div", null, "insitu-zoom-controls");
+    const frame = add(overlay, "div", null, "insitu-zoom-frame", { tabindex: "0", role: "group", "aria-label": pick(z.title) + ": " + (hideId ? say("Dermoscopy image to classify", "Sınıflandırılacak dermoskopi görüntüsü") : image.id) });
+    const picture = add(frame, "img", null, "insitu-zoom-image", { src: image.file, alt: hideId ? say("Dermoscopy image to classify", "Sınıflandırılacak dermoskopi görüntüsü") : say("Dermoscopy image ", "Dermoskopi görüntüsü ") + image.id, draggable: "false" });
+    add(overlay, "p", pick(z.hint), "insitu-zoom-hint");
+    const status = add(overlay, "p", null, "insitu-zoom-status insitu-muted", { role: "status" });
+
+    const st = { overlay, opener, view: { scale: 1, x: 0, y: 0 }, content: { width: 1, height: 1 }, frame: { width: 1, height: 1 }, natural: { width: image.width, height: image.height } };
+    zoomState = st;
+    function layout() {
+      const rect = frame.getBoundingClientRect();
+      st.frame = { width: Math.max(1, rect.width), height: Math.max(1, rect.height) };
+      const fit = Math.min(st.frame.width / st.natural.width, st.frame.height / st.natural.height);
+      st.content = { width: st.natural.width * fit, height: st.natural.height * fit };
+      picture.style.width = st.content.width + "px";
+      picture.style.height = st.content.height + "px";
+    }
+    function apply(next) {
+      st.view = engine.clampView(next, st.content, st.frame);
+      picture.style.transform = "translate(" + st.view.x + "px," + st.view.y + "px) scale(" + st.view.scale + ")";
+      level.textContent = "×" + (Math.round(st.view.scale * 10) / 10).toString().replace(".", lang() === "tr" ? "," : ".");
+    }
+    const centre = () => ({ x: st.frame.width / 2, y: st.frame.height / 2 });
+    const zoomTo = (scale, at) => { const p = at || centre(); apply(engine.zoomAt(st.view, scale, p.x, p.y, st.content, st.frame)); };
+    const local = event => { const rect = frame.getBoundingClientRect(); return { x: event.clientX - rect.left, y: event.clientY - rect.top }; };
+    function reset() { apply(engine.initialView(st.content, st.frame)); }
+    st.onResize = () => { layout(); apply(st.view); };
+    layout(); reset();
+
+    button(controls, "−", () => zoomTo(st.view.scale / 1.5), "insitu-button insitu-zoom-step").setAttribute("aria-label", pick(z.zoomOut));
+    button(controls, "+", () => zoomTo(st.view.scale * 1.5), "insitu-button insitu-zoom-step").setAttribute("aria-label", pick(z.zoomIn));
+    button(controls, pick(z.reset), reset, "insitu-button");
+    const close = button(controls, pick(z.close), closeZoom, "insitu-button insitu-primary");
+
+    const pointers = new Map();
+    let pinch = null, lastTap = null, moved = 0;
+    frame.addEventListener("pointerdown", event => {
+      frame.setPointerCapture && frame.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      moved = 0;
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y) || 1, scale: st.view.scale };
+      }
+    });
+    frame.addEventListener("pointermove", event => {
+      const previous = pointers.get(event.pointerId);
+      if (!previous) return;
+      const next = { x: event.clientX, y: event.clientY };
+      pointers.set(event.pointerId, next);
+      if (pointers.size === 2 && pinch) {
+        const [a, b] = [...pointers.values()];
+        const rect = frame.getBoundingClientRect();
+        zoomTo(pinch.scale * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.distance), { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top });
+      } else if (pointers.size === 1) {
+        moved += Math.abs(next.x - previous.x) + Math.abs(next.y - previous.y);
+        apply(engine.panBy(st.view, next.x - previous.x, next.y - previous.y, st.content, st.frame));
+      }
+    });
+    const release = event => {
+      const wasOne = pointers.size === 1;
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (event.type === "pointerup" && wasOne && moved < 8) {
+        const now = Date.now(), at = local(event);
+        if (lastTap && now - lastTap.time < 320 && Math.hypot(at.x - lastTap.x, at.y - lastTap.y) < 30) {
+          zoomTo(st.view.scale > 1.05 ? 1 : 3, at); lastTap = null;
+        } else lastTap = { time: now, x: at.x, y: at.y };
+      }
+    };
+    frame.addEventListener("pointerup", release);
+    frame.addEventListener("pointercancel", release);
+    frame.addEventListener("wheel", event => { event.preventDefault(); zoomTo(st.view.scale * Math.exp(-event.deltaY * 0.0018), local(event)); }, { passive: false });
+
+    if (image.original && image.original.url) {
+      const mb = (image.original.bytes / 1048576).toFixed(1).replace(".", lang() === "tr" ? "," : ".");
+      const original = button(overlay, pick(z.original), () => {
+        original.disabled = true; status.textContent = pick(z.originalLoading);
+        const probe = new Image();
+        probe.onload = () => {
+          if (zoomState !== st) return;
+          st.natural = { width: probe.naturalWidth || st.natural.width, height: probe.naturalHeight || st.natural.height };
+          picture.src = probe.src; layout(); apply(st.view); status.textContent = "";
+          original.hidden = true; note.hidden = true;
+        };
+        probe.onerror = () => { if (zoomState !== st) return; status.textContent = pick(z.originalFailed); original.disabled = false; };
+        probe.referrerPolicy = "no-referrer";
+        probe.src = image.original.url;
+      }, "insitu-button insitu-zoom-original");
+      const note = add(overlay, "p", pick(z.originalNote) + " " + mb + " MB.", "insitu-muted insitu-zoom-note");
+    }
+
+    st.onKey = event => {
+      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeZoom(); return; }
+      if (event.key === "Tab") {
+        const focusable = [...overlay.querySelectorAll("button:not([disabled]):not([hidden]), [tabindex=\"0\"]")];
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        else if (!overlay.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+        return;
+      }
+      if (document.activeElement !== frame) return;
+      const step = 40;
+      const keys = { "+": () => zoomTo(st.view.scale * 1.5), "=": () => zoomTo(st.view.scale * 1.5), "-": () => zoomTo(st.view.scale / 1.5), "0": reset,
+        ArrowLeft: () => apply(engine.panBy(st.view, step, 0, st.content, st.frame)), ArrowRight: () => apply(engine.panBy(st.view, -step, 0, st.content, st.frame)),
+        ArrowUp: () => apply(engine.panBy(st.view, 0, step, st.content, st.frame)), ArrowDown: () => apply(engine.panBy(st.view, 0, -step, st.content, st.frame)) };
+      if (keys[event.key]) { event.preventDefault(); keys[event.key](); }
+    };
+    document.addEventListener("keydown", st.onKey, true);
+    window.addEventListener("resize", st.onResize);
+    document.body.classList.add("insitu-zoom-lock");
+    if (root.inert !== undefined) root.inert = true;
+    layout(); apply(engine.initialView(st.content, st.frame));
+    close.focus();
+  }
+
+  // ---- Statistics ---------------------------------------------------------------------
   function statsBlock(parent, label, hits, total, rate, ci, hitWord) {
     const box = add(parent, "div", null, "insitu-stat");
     add(box, "p", label, "insitu-stat-label");
@@ -258,8 +534,24 @@
       ? hits + say(" of ", " / ") + total + " " + hitWord + (ci ? " · " + say("95% CI ", "%95 GA ") + percent(ci.low) + "–" + percent(ci.high) : "")
       : say("No answers yet", "Henüz cevap yok"), "insitu-muted");
   }
+  function breakdownTable(parent, headingKey, rows, labelOf) {
+    const visible = rows.filter(row => row.n >= 3);
+    add(parent, "h3", pick(data.ui.headings[headingKey]), "insitu-subtitle");
+    if (!visible.length) { add(parent, "p", say("Not enough answers yet.", "Henüz yeterli cevap yok."), "insitu-muted"); return; }
+    const table = add(parent, "table", null, "insitu-table");
+    const head = add(add(table, "thead"), "tr");
+    [say("Group", "Grup"), say("Correct", "Doğru"), say("Rate (95% CI)", "Oran (%95 GA)")].forEach(text => add(head, "th", text, null, { scope: "col" }));
+    const body = add(table, "tbody");
+    visible.forEach(row => {
+      const tr = add(body, "tr");
+      add(tr, "th", labelOf(row), null, { scope: "row" });
+      add(tr, "td", row.ok + say(" of ", " / ") + row.n);
+      add(tr, "td", percent(row.rate) + " (" + percent(row.ci.low) + "–" + percent(row.ci.high) + ")");
+    });
+  }
   function renderStats(panel) {
     const s = engine.stats(state);
+    const q = data.quiz.stats;
     add(panel, "h3", pick(data.ui.headings.yourStats), null, { tabindex: "-1", id: "insitu-stats-title" });
     const grid = add(panel, "div", null, "insitu-stats");
     statsBlock(grid, say("Sensitivity for in situ", "In situ için duyarlılık"), s.tp, s.tp + s.fn, s.sensitivity, s.sensitivityCI, say("in situ images called in situ", "in situ görüntü in situ olarak işaretlendi"));
@@ -272,6 +564,50 @@
     add(facts, "li", say("Images seen: ", "Görülen görüntü: ") + s.seenImages + " / " + images.length);
     add(facts, "li", say("Secure (box 4 or 5): ", "Pekişmiş (4. veya 5. kutu): ") + s.mastered);
     add(facts, "li", say("Images per box (1 to 5): ", "Kutulara göre görüntü (1–5): ") + s.boxes.join(" · "));
+
+    // Calibration: is "sure" worth more than "not sure"?
+    add(panel, "h3", pick(data.ui.headings.calibration), "insitu-subtitle");
+    add(panel, "p", pick(q.calibrationIntro), "insitu-muted");
+    const cal = s.calibration;
+    const calGrid = add(panel, "div", null, "insitu-stats");
+    statsBlock(calGrid, pick(q.whenSure), cal.sure.ok, cal.sure.n, cal.sure.rate, cal.sure.ci, say("answers correct", "cevap doğru"));
+    statsBlock(calGrid, pick(q.whenUnsure), cal.unsure.ok, cal.unsure.n, cal.unsure.rate, cal.unsure.ci, say("answers correct", "cevap doğru"));
+    const insight = cal.sure.n >= 8 && cal.unsure.n >= 8 ? (cal.sure.rate - cal.unsure.rate >= 0.1 ? q.tracks : q.noGap) : q.tooFew;
+    add(panel, "p", pick(insight), "insitu-callout");
+    const calFacts = add(panel, "ul", null, "insitu-facts");
+    add(calFacts, "li", pick(q.overconfident) + ": " + cal.overconfidentMisses);
+    add(calFacts, "li", pick(q.unrated) + ": " + cal.unrated);
+
+    // Decisions and what the mistakes cost.
+    add(panel, "h3", pick(data.ui.headings.decisions), "insitu-subtitle");
+    const table = add(panel, "table", null, "insitu-table");
+    const head = add(add(table, "thead"), "tr");
+    add(head, "th", pick(data.quiz.yourDecision), null, { scope: "col" });
+    add(head, "th", pick(q.inSituImages), null, { scope: "col" });
+    add(head, "th", pick(q.benignImages), null, { scope: "col" });
+    const body = add(table, "tbody");
+    engine.DECISIONS.forEach(decision => {
+      const tr = add(body, "tr");
+      add(tr, "th", pick(data.quiz.decisions[decision]), null, { scope: "row" });
+      add(tr, "td", String(s.decisions[decision].in_situ));
+      add(tr, "td", String(s.decisions[decision].benign));
+    });
+    add(panel, "h3", pick(data.ui.headings.costs), "insitu-subtitle");
+    const costs = add(panel, "ul", null, "insitu-facts");
+    add(costs, "li", pick(q.delayedCount) + ": " + s.cost.delayed);
+    add(costs, "li", pick(q.unnecessaryCount) + ": " + s.cost.unnecessaryBiopsies);
+    add(costs, "li", pick(q.yield) + ": " + (s.cost.biopsyYield == null ? "–" : s.decisions.biopsy.in_situ + say(" of ", " / ") + s.cost.biopsies + " (" + percent(s.cost.biopsyYield) + ")"));
+    add(panel, "p", pick(q.yieldNote), "insitu-muted");
+
+    // Where the weak spots are.
+    add(panel, "p", pick(q.weakest), "insitu-muted");
+    breakdownTable(panel, "byDiagnosis", engine.breakdown(state, images, "subtype"), row => {
+      const names = notes.vocabulary.subtypes[row.key];
+      return (names ? pick(names) : row.key) + " · " + (row.cls === "in_situ" ? "in situ" : say("benign", "benign"));
+    });
+    breakdownTable(panel, "byDifficulty", engine.breakdown(state, images, "difficulty"), row => pick(data.quiz.difficulty.levels[row.key]));
+    breakdownTable(panel, "byRegion", engine.breakdown(state, images, "siteGroup"), row => pick(data.quiz.filters.regions[row.key]));
+
     add(panel, "h3", pick(data.ui.headings.missedCases), "insitu-subtitle");
     const list = engine.missed(state, images);
     if (!list.length) add(panel, "p", say("No missed cases to review right now.", "Şu anda gözden geçirilecek kaçırılan vaka yok."), "insitu-muted");
@@ -293,7 +629,14 @@
     }, "insitu-button insitu-danger");
   }
 
-  function renderQuiz(panel, focus) {
+  function renderQuiz(panel) {
+    if (view.quizFailed) {
+      const failure = add(panel, "div", null, "insitu-status", { role: "status" });
+      add(failure, "p", say("The quiz could not load.", "Sınav yüklenemedi."));
+      button(failure, say("Retry", "Tekrar dene"), () => { view.quizFailed = false; render(); });
+      return;
+    }
+    if (!engine) { add(panel, "p", say("Loading the quiz…", "Sınav yükleniyor…"), "insitu-status", { role: "status" }); loadQuiz(); return; }
     if (view.quizView === "practice" && (!view.session || view.session.asked === 0) && !view.answered) add(panel, "p", pick(data.quiz.intro), "insitu-lead");
     const bar = add(panel, "div", null, "insitu-subnav", { role: "group", "aria-label": say("Quiz views", "Sınav görünümleri") });
     [["practice", say("Practice", "Çalışma")], ["stats", say("Statistics", "İstatistik")]].forEach(([id, label]) => {
@@ -303,8 +646,10 @@
     if (view.quizView === "stats") { renderStats(panel); return; }
     if (!view.session) view.session = engine.newSession();
     if (!view.current) nextCard();
-    if (!view.current) { add(panel, "p", say("No images available.", "Görüntü yok.")); return; }
-    if (view.answered) renderFeedback(panel); else renderQuestion(panel);
+    if (!view.answered) renderSettings(panel);
+    if (!view.current) {
+      add(panel, "p", pick(view.mode === "missed" ? data.quiz.filters.emptyMissed : data.quiz.filters.empty), "insitu-callout", { role: "status" });
+    } else if (view.answered) renderFeedback(panel); else renderQuestion(panel);
     add(panel, "p", pick(data.quiz.boxNote), "insitu-muted");
     const sources = add(panel, "p", null, "insitu-sources");
     add(sources, "span", say("Images: ", "Görüntüler: "), "insitu-muted");
@@ -374,6 +719,11 @@
     else if (view.part === "card") renderCard(panel);
     else renderQuiz(panel);
     add(root, "p", pick(data.ui.disclaimer), "insitu-disclaimer insitu-disclaimer-foot");
+    if (view.refocus) {
+      const target = document.getElementById(view.refocus);
+      view.refocus = null;
+      if (target) { try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); } }
+    }
     if (focusTarget) {
       focusNode = focusTarget === "question" ? document.getElementById("insitu-question") : focusTarget === "feedback" ? document.getElementById("insitu-result")
         : focusTarget === "stats" ? document.getElementById("insitu-stats-title") : null;
@@ -390,20 +740,29 @@
   }
 
   function ready() {
-    data = window.DOCUTIS_INSITU; images = window.DOCUTIS_INSITU_IMAGES; engine = window.DOCUTIS_INSITU_ENGINE;
-    byId = new Map(images.map(image => [image.id, image]));
-    const store = storage();
-    state = store ? engine.load(store, images) : engine.emptyState();
+    data = window.DOCUTIS_INSITU;
     const requested = partFromUrl();
     if (requested) view.part = requested;
     render();
+  }
+  function loadQuiz() {
+    if (engine || view.quizLoading || view.quizFailed) return;
+    view.quizLoading = true;
+    loadScripts(QUIZ_SCRIPTS).then(() => {
+      images = window.DOCUTIS_INSITU_IMAGES; notes = window.DOCUTIS_INSITU_NOTES; engine = window.DOCUTIS_INSITU_ENGINE;
+      byId = new Map(images.map(image => [image.id, image]));
+      const store = storage();
+      state = store ? engine.load(store, images) : engine.emptyState();
+      view.quizLoading = false;
+      render();
+    }, () => { view.quizLoading = false; view.quizFailed = true; render(); });
   }
   function start() {
     if (data) { render(); return; }
     if (view.loading) return;
     view.loading = true;
     render();
-    loadScripts().then(ready, () => { view.failed = true; view.loading = false; render(); });
+    loadScripts(BASE_SCRIPTS).then(ready, () => { view.failed = true; view.loading = false; render(); });
   }
   function onView() {
     if (document.body.dataset.studioView !== "inSituModule") return;
@@ -414,7 +773,7 @@
 
   function initialize() {
     new MutationObserver(onView).observe(document.body, { attributes: true, attributeFilter: ["data-studio-view"] });
-    document.getElementById("docutisLanguage")?.addEventListener("change", () => { if (data) render(); else if (view.loading) render(); });
+    document.getElementById("docutisLanguage")?.addEventListener("change", () => { closeZoom(); if (data) render(); else if (view.loading) render(); });
     onView();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize); else initialize();

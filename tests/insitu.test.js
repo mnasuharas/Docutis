@@ -33,7 +33,7 @@ function jpegSize(buffer) {
 
 // ---- Images and provenance -------------------------------------------------
 test("every quiz image has an ISIC id, a permitted licence, attribution and histopathology confirmation", () => {
-  assert.ok(images.length >= 40 && images.length <= 80, `image count ${images.length}`);
+  assert.ok(images.length >= 140 && images.length <= 180, `image count ${images.length}`);
   const seen = new Set();
   for (const image of images) {
     assert.match(image.id, ISIC_ID);
@@ -84,10 +84,12 @@ test("classes come from histopathology records and the benign group excludes eve
 
 test("the set is balanced across classes and sites and the benign class includes mimics", () => {
   const count = (cls, group) => images.filter(i => i.cls === cls && (!group || i.siteGroup === group)).length;
-  assert.equal(count("in_situ"), count("benign"));
+  const share = count("in_situ") / images.length;
+  assert.ok(share >= 0.4 && share <= 0.5, `in situ share ${share}`);
+  assert.ok(count("benign") > count("in_situ"), "the benign group is the larger one");
   for (const cls of ["in_situ", "benign"]) {
-    assert.ok(count(cls, "head_neck") >= 8, `${cls} head and neck`);
-    assert.ok(count(cls, "trunk_limb") >= 8, `${cls} trunk and limb`);
+    assert.ok(count(cls, "head_neck") >= 20, `${cls} head and neck`);
+    assert.ok(count(cls, "trunk_limb") >= 20, `${cls} trunk and limb`);
   }
   const benign = new Set(images.filter(i => i.cls === "benign").map(i => i.diagnosisSource.diagnosis_3));
   for (const label of ["Nevus", "Solar lentigo", "Seborrheic keratosis", "Lichen planus like keratosis"]) assert.ok(benign.has(label), label);
@@ -117,7 +119,7 @@ test("image files exist, match their recorded checksum and size, and were not en
     assert.match(image.modification, /Downscaled .* No cropping, retouching, colour change or annotation/);
     assert.match(image.id, ISIC_ID); // file names carry no diagnosis
   }
-  assert.ok(total < 4 * 1024 * 1024, `image folder ${total} bytes`);
+  assert.ok(total < 7 * 1024 * 1024, `image folder ${total} bytes`);
 });
 
 test("the attribution table lists every image with its licence and contributor", () => {
@@ -181,9 +183,12 @@ test("headings use title case in both languages and question headings end with a
   const headings = [];
   const add = (where, pair) => headings.push([where, pair]);
   data.ui.parts.forEach(part => add(`part ${part.id}`, part.title));
-  [data.ui.moduleTitle, data.ui.sourcesHeading, data.ui.looksHeading, data.ui.whyHeading, ...Object.values(data.ui.headings), data.quiz.title, data.decisionCard.title, data.inverse.title].forEach((pair, index) => add(`ui ${index}`, pair));
+  [data.ui.moduleTitle, data.ui.sourcesHeading, data.ui.looksHeading, data.ui.whyHeading, ...Object.values(data.ui.headings), data.quiz.title, data.decisionCard.title, data.inverse.title,
+    data.quiz.questionPrompt, data.quiz.confidence.prompt, data.quiz.filters.toggle, data.quiz.notes.heading, data.quiz.notes.general, data.quiz.notes.methodSummary,
+    data.quiz.compare.open, data.quiz.compare.close, data.quiz.compare.heading, data.quiz.zoom.open, data.quiz.stats.calibration, data.quiz.stats.costs, data.quiz.stats.decisions,
+    data.quiz.stats.byDiagnosis, data.quiz.stats.byDifficulty, data.quiz.stats.byRegion].forEach((pair, index) => add(`ui ${index}`, pair));
   [...data.trunkClues, ...data.faceClues, ...data.inverse.mimics, ...data.decisionCard.steps, ...data.decisionCard.outcomes].forEach(unit => add(unit.id, unit.title));
-  assert.ok(headings.length >= 35);
+  assert.ok(headings.length >= 55);
   for (const [where, pair] of headings) {
     assert.ok(titleCaseOk(pair.en, "en"), `${where} EN: ${pair.en}`);
     assert.ok(titleCaseOk(pair.tr, "tr"), `${where} TR: ${pair.tr}`);
@@ -448,7 +453,7 @@ test("the screen is wired into the page, loads its data on demand and keeps the 
   assert.match(html, /<div id="inSituApp" class="js-only"><\/div>/);
   assert.match(html, /<link rel="stylesheet" href="insitu\.css\?v=[\w-]+">/);
   assert.match(html, /<script src="insitu-app\.js\?v=[\w-]+"><\/script>/);
-  for (const lazy of ["insitu-data.js", "insitu-images.js", "insitu-engine.js"]) assert.doesNotMatch(html, new RegExp(`<script src="${lazy}`), `${lazy} must load on demand`);
+  for (const lazy of ["insitu-data.js", "insitu-images.js", "insitu-notes.js", "insitu-engine.js"]) assert.doesNotMatch(html, new RegExp(`<script src="${lazy}`), `${lazy} must load on demand`);
   assert.match(html, /<a href="#inSituModule" data-studio-nav="inSituModule" data-en="In Situ Hunter" data-tr="In Situ Avcısı" data-no-translate>In Situ Hunter<\/a>/);
   assert.match(html, /<a class="studio-path" href="#inSituModule">/);
   const stamp = id => html.match(new RegExp(`${id}\\?v=([\\w-]+)`))[1];

@@ -1,7 +1,8 @@
 "use strict";
 
 // Runs insitu-app.js against a small fake DOM: opening the screen, loading data on demand,
-// the four parts, a full quiz round with feedback, statistics, reset and language switching.
+// the four parts, a full quiz round with decisions, confidence, per-image notes, compare and zoom, filters,
+// statistics, reset and language switching.
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -21,7 +22,7 @@ class Node {
   setAttribute(key, value) { this.attrs[key] = String(value); if (key === "id") this.doc.ids[value] = this; }
   getAttribute(key) { return this.attrs[key] ?? null; }
   addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); }
-  dispatch(type, extra) { const event = Object.assign({ type, target: this, preventDefault() {} }, extra); (this.listeners[type] || []).forEach(callback => callback(event)); }
+  dispatch(type, extra) { const event = Object.assign({ type, target: this, currentTarget: this, preventDefault() {} }, extra); (this.listeners[type] || []).forEach(callback => callback(event)); }
   click() { this.dispatch("click"); }
   focus() { this.doc.activeElement = this; }
   scrollIntoView() {}
@@ -31,11 +32,28 @@ class Node {
   byClass(name) { return this.find(node => node.className.split(" ").includes(name)); }
   byTag(tag) { return this.find(node => node.tagName === tag.toUpperCase()); }
   buttons(text) { return this.byTag("button").filter(node => node.textContent.includes(text)); }
-  classList() { return { toggle() {} }; }
+  get classList() {
+    const node = this;
+    const names = () => node.className.split(" ").filter(Boolean);
+    const write = list => { node.className = list.join(" "); };
+    return {
+      add: name => { if (!names().includes(name)) write(names().concat(name)); },
+      remove: name => write(names().filter(n => n !== name)),
+      toggle: (name, force) => { const has = names().includes(name); const on = force === undefined ? !has : force; write(on ? (has ? names() : names().concat(name)) : names().filter(n => n !== name)); return on; }
+    };
+  }
+  get style() { return this._style || (this._style = {}); }
+  getBoundingClientRect() { return { left: 0, top: 0, width: 400, height: 600 }; }
+  setPointerCapture() {}
+  get isConnected() { let node = this; while (node.parent) node = node.parent; return node.tagName === "BODY" || node.tagName === "DIV" && node.id === "inSituApp"; }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(child => child !== this); this.parent = null; }
+  removeAttribute(key) { delete this.attrs[key]; }
 }
 
 function build({ lang = "en", url = "https://example.org/Docutis/", failScripts = false, store = {} } = {}) {
-  const doc = { ids: {}, loaded: [], documentElement: { lang }, readyState: "complete" };
+  const doc = { ids: {}, loaded: [], documentElement: { lang }, readyState: "complete", handlers: {} };
+  doc.addEventListener = (type, callback) => { (doc.handlers[type] ||= []).push(callback); };
+  doc.removeEventListener = (type, callback) => { doc.handlers[type] = (doc.handlers[type] || []).filter(item => item !== callback); };
   doc.body = new Node("body", doc);
   doc.head = new Node("head", doc);
   doc.createElement = tag => new Node(tag, doc);
@@ -55,10 +73,10 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
   const observers = [];
   class MutationObserver { constructor(callback) { this.callback = callback; observers.push(this); } observe() {} }
   const history = { replaceState(state, title, value) { win.location.href = value; } };
-  const win = { location: { href: url }, history, localStorage: {
+  const win = { location: { href: url }, history, addEventListener() {}, removeEventListener() {}, localStorage: {
     getItem: key => (key in store ? store[key] : null), setItem: (key, value) => { store[key] = value; }, removeItem: key => { delete store[key]; } },
     confirm: () => true };
-  const context = vm.createContext({ window: win, document: doc, URL, MutationObserver, setImmediate, Intl, Date, Math, JSON, Map, Set, Promise, console });
+  const context = vm.createContext({ window: win, document: doc, URL, MutationObserver, setImmediate, Intl, Date, Math, JSON, Map, Set, Promise, console, Image: class { set src(value) { this._src = value; } } });
   win.document = doc;
   vm.runInContext(read("insitu-app.js"), context);
   const flush = () => new Promise(resolve => setImmediate(() => setImmediate(() => setImmediate(resolve))));
@@ -67,13 +85,40 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
   return api();
 }
 
-test("nothing loads until the screen opens; then data loads once and the four parts appear", async () => {
+const ALL = 156;
+const SCRIPTS_BASE = ["insitu-data.js"];
+const SCRIPTS_QUIZ = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
+const names = page => page.doc.loaded.map(s => s.split("?")[0]);
+
+// Seeds the stored progress so that only `target` is still unseen: it is the next card.
+function seedAllBut(page, target) {
+  const images = page.context.window.DOCUTIS_INSITU_IMAGES;
+  const items = {};
+  for (const image of images) if (!target || image.id !== target.id) items[image.id] = { box: 3, due: Date.now() + 1e10, seen: 1, correct: 1, missed: 0, lastCorrect: true, lastAt: 1 };
+  page.store["docutis-insitu-v1"] = JSON.stringify({ version: 2, items, log: [] });
+}
+async function quizWith(target, options) {
+  // Load the data once to find the image, then reopen with progress that leaves only that image unseen.
+  const probe = build({ url: "https://example.org/Docutis/?insitu=quiz" });
+  await probe.show();
+  const image = probe.context.window.DOCUTIS_INSITU_IMAGES.find(target);
+  const store = {};
+  seedAllBut(probe, image); Object.assign(store, probe.store);
+  const page = build(Object.assign({ url: "https://example.org/Docutis/?insitu=quiz", store }, options));
+  await page.show();
+  return { page, image };
+}
+const currentImage = page => page.context.window.DOCUTIS_INSITU_IMAGES.find(i => page.root.byClass("insitu-stage")[0].byTag("img")[0].getAttribute("src") === i.file);
+const decide = (page, decision) => page.root.byClass("insitu-answer").find(b => b.dataset.decision === decision).click();
+const next = page => page.root.buttons("Next Image")[0].click();
+
+test("nothing loads until the screen opens; the quiz data waits until the quiz tab opens", async () => {
   const page = build();
   await page.flush();
   assert.deepEqual(page.doc.loaded, []);
   assert.equal(page.root.children.length, 0);
   await page.show();
-  assert.deepEqual(page.doc.loaded.map(s => s.split("?")[0]), ["insitu-data.js", "insitu-images.js", "insitu-engine.js"]);
+  assert.deepEqual(names(page), SCRIPTS_BASE, "the image list, notes and engine stay out of the first screen");
   const tabs = page.root.byClass("insitu-tab");
   assert.equal(tabs.length, 4);
   assert.deepEqual(tabs.map(t => t.byTag("span")[1].textContent), ["Trunk and Extremity Clues", "Facial Lentigo Maligna Clues", "In Situ or Nevus?", "Bedside Decision Card"]);
@@ -82,8 +127,16 @@ test("nothing loads until the screen opens; then data loads once and the four pa
   assert.match(page.root.textContent, /Educational draft pending physician review\./);
   assert.equal(page.root.byClass("insitu-card").length, 8);
   assert.ok(page.root.byClass("insitu-sources").length >= 8);
+  page.root.byClass("insitu-tab")[1].click();
+  await page.flush();
+  assert.deepEqual(names(page), SCRIPTS_BASE);
+  page.root.byClass("insitu-tab")[2].click();
+  assert.match(page.root.textContent, /Loading the quiz/);
+  for (let i = 0; i < 6; i += 1) await page.flush();
+  assert.deepEqual(names(page), SCRIPTS_BASE.concat(SCRIPTS_QUIZ));
+  assert.equal(page.root.byClass("insitu-answer").length, 3);
   await page.show();
-  assert.equal(page.doc.loaded.length, 3, "a second visit does not reload scripts");
+  assert.equal(page.doc.loaded.length, 4, "a second visit does not reload scripts");
 });
 
 test("the Turkish interface shows the requested titles, disclaimer and facial clue cards", async () => {
@@ -104,6 +157,7 @@ test("the Turkish interface shows the requested titles, disclaimer and facial cl
 test("the deep link picks the part and tab changes update the address", async () => {
   const page = build({ url: "https://example.org/Docutis/?insitu=card" });
   await page.show();
+  assert.deepEqual(names(page), SCRIPTS_BASE);
   assert.match(page.root.textContent, /Bedside Decision Card/);
   assert.equal(page.root.byTag("input").length, 3 + 3 + 4 + 2 + 3);
   assert.match(page.root.textContent, /Biopsy Indication/);
@@ -117,63 +171,189 @@ test("the deep link picks the part and tab changes update the address", async ()
   assert.match(page.win.location.href, /insitu=card/);
 });
 
-test("a quiz round gives feedback with the histopathology label, generic guidance and provenance, and saves progress", async () => {
+test("the question offers a confidence rating and three decisions, and hides the image id", async () => {
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz" });
   await page.show();
+  assert.deepEqual(names(page), SCRIPTS_BASE.concat(SCRIPTS_QUIZ));
+  assert.match(page.root.textContent, /What Would You Do with This Lesion\?/);
   const answers = page.root.byClass("insitu-answer");
-  assert.equal(answers.length, 2);
-  const stage = page.root.byClass("insitu-stage")[0];
-  const img = stage.byTag("img")[0];
+  assert.deepEqual(answers.map(b => b.textContent), ["Biopsy", "Short-Interval Follow-Up (e.g., 3 Months)", "Routine Check"]);
+  assert.deepEqual(page.root.byClass("insitu-toggle").map(b => b.textContent), ["Sure", "Not Sure"]);
+  assert.match(page.root.textContent, /How Sure Are You\?/);
+  assert.match(page.root.textContent, /a biopsy counts as calling the lesion in situ/);
+  const img = page.root.byClass("insitu-stage")[0].byTag("img")[0];
   assert.doesNotMatch(img.getAttribute("alt"), /ISIC_/, "the id must not show before the answer");
-  assert.match(page.root.textContent, /Context: /);
-  const images = page.context.window.DOCUTIS_INSITU_IMAGES;
-  const shown = images.find(i => img.getAttribute("src") === i.file);
-  assert.ok(shown, "the image comes from the data file");
-  answers[0].click(); // answer "in situ"
-  const text = page.root.textContent;
-  assert.match(text, /Histopathology diagnosis \(ISIC\): /);
-  assert.ok(text.includes(shown.diagnosis.en));
-  assert.ok(text.includes(shown.id));
-  assert.ok(text.includes("Contributor: " + shown.attribution));
-  assert.match(text, /Downscaled by Docutis, no other change\./);
-  const guidance = page.context.window.DOCUTIS_INSITU.feedback[shown.cls][shown.siteGroup].lookFor.en;
-  assert.ok(text.includes(guidance));
-  assert.match(text, /Docutis has not annotated the structures in this particular image\./);
-  assert.match(text, shown.cls === "in_situ" ? /Correct/ : /Not in situ: this lesion was benign/);
-  assert.equal(page.doc.activeElement.id, "insitu-result");
-  const saved = JSON.parse(page.store["docutis-insitu-v1"]);
-  assert.equal(saved.log.length, 1);
-  assert.equal(saved.log[0].id, shown.id);
-  assert.equal(saved.items[shown.id].box, shown.cls === "in_situ" ? 2 : 1);
-  const links = page.root.byTag("a").filter(a => a.getAttribute("href") === shown.sourceUrl || a.getAttribute("href") === shown.license.url);
-  assert.equal(links.length, 2);
-  assert.equal(page.root.buttons("Next Image").length, 1);
+  assert.doesNotMatch(page.root.textContent, /ISIC_\d{7}/);
+  assert.doesNotMatch(page.root.textContent, /Difficulty/, "the difficulty is not shown before the answer");
+  assert.equal(page.root.byClass("insitu-zoom-open").length, 1);
+  const toggles = page.root.byClass("insitu-toggle");
+  toggles[1].click();
+  assert.equal(toggles[1].getAttribute("aria-pressed"), "true");
+  assert.equal(toggles[0].getAttribute("aria-pressed"), "false");
+  toggles[1].click();
+  assert.equal(toggles[1].getAttribute("aria-pressed"), "false", "the rating is optional and can be cleared");
 });
 
-test("a missed in situ image comes back after four other cards and statistics show sensitivity and specificity", async () => {
+test("feedback shows the histopathology label, cost, difficulty, a draft description, class guidance and provenance, and saves the decision", async () => {
+  const { page, image } = await quizWith(i => i.cls === "in_situ" && i.siteGroup === "head_neck" && page0Notes(i) === "detailed");
+  assert.equal(currentImage(page).id, image.id);
+  page.root.byClass("insitu-toggle")[0].click(); // sure
+  decide(page, "followup");
+  const text = page.root.textContent;
+  assert.match(text, /Missed: this was a melanoma in situ/);
+  assert.match(text, /Your decision: Short-Interval Follow-Up \(e\.g\., 3 Months\) · sure/);
+  assert.match(text, /Cost of this miss: a melanoma in situ sent to follow-up or a routine check is diagnosed later\./);
+  assert.match(text, /75% of lentigo maligna melanomas were detected, compared with 93%/);
+  assert.ok(page.root.byClass("insitu-sources").some(row => row.textContent.includes("Altamura")));
+  assert.match(text, /Histopathology diagnosis \(ISIC\): /);
+  assert.ok(text.includes(image.diagnosis.en));
+  assert.ok(text.includes(image.id));
+  assert.match(text, /Difficulty: (Easy|Medium|Hard)/);
+  assert.match(text, /What Can Be Seen in This Image\?/);
+  assert.match(text, /Educational draft pending physician review\./);
+  assert.match(text, /Overall pattern: /);
+  assert.equal(page.root.byClass("insitu-badge-general").length, 0);
+  const note = page.context.window.DOCUTIS_INSITU_NOTES.notes[image.id];
+  const vocabulary = page.context.window.DOCUTIS_INSITU_NOTES.vocabulary;
+  for (const key of note.structures) assert.ok(text.includes(vocabulary.structures[key].en), key);
+  assert.ok(text.includes("Contributor: " + image.attribution));
+  assert.match(text, /Downscaled by Docutis, no other change\./);
+  const guidance = page.context.window.DOCUTIS_INSITU.feedback[image.cls][image.siteGroup].lookFor.en;
+  assert.ok(text.includes(guidance));
+  assert.match(text, /The description of this image is a separate educational draft\./);
+  assert.equal(page.doc.activeElement.id, "insitu-result");
+  const saved = JSON.parse(page.store["docutis-insitu-v1"]);
+  const entry = saved.log[0];
+  assert.deepEqual([entry.id, entry.decision, entry.confidence, entry.answer, entry.ok], [image.id, "followup", "sure", "benign", false]);
+  assert.equal(saved.items[image.id].box, 1);
+  assert.equal(page.root.byTag("a").filter(a => a.getAttribute("href") === image.sourceUrl || a.getAttribute("href") === image.license.url).length, 2);
+  assert.equal(page.root.buttons("Next Image").length, 1);
+});
+function page0Notes(image) { return require("../insitu-notes.js").notes[image.id].level; }
+
+test("a benign image answered with a routine check is correct and the cost line says so", async () => {
+  const { page, image } = await quizWith(i => i.cls === "benign" && page0Notes(i) === "detailed");
+  decide(page, "routine");
+  assert.match(page.root.textContent, /Correct/);
+  assert.match(page.root.textContent, /Follow-up or a routine check was an acceptable call for this benign lesion\./);
+  assert.doesNotMatch(page.root.textContent, /Your decision: .* · (sure|not sure)/, "no confidence was given");
+  const wrong = await quizWith(i => i.cls === "benign");
+  decide(wrong.page, "biopsy");
+  assert.match(wrong.page.root.textContent, /Not in situ: this lesion was benign/);
+  assert.match(wrong.page.root.textContent, /Cost of this answer: an unnecessary biopsy of a benign lesion/);
+  const right = await quizWith(i => i.cls === "in_situ");
+  decide(right.page, "biopsy");
+  assert.match(right.page.root.textContent, /A biopsy was the right call: this lesion was a melanoma in situ\./);
+});
+
+test("an image without a confident description shows the General Hint badge and the class-level guidance", async () => {
+  const { page, image } = await quizWith(i => page0Notes(i) === "general");
+  decide(page, image.cls === "in_situ" ? "biopsy" : "routine");
+  const text = page.root.textContent;
+  assert.equal(page.root.byClass("insitu-badge-general").length, 1);
+  assert.match(text, /General Hint/);
+  assert.match(text, /No structure-level description could be written for this image/);
+  assert.doesNotMatch(text, /Overall pattern: /);
+  assert.ok(text.includes(page.context.window.DOCUTIS_INSITU.feedback[image.cls][image.siteGroup].lookFor.en));
+  assert.match(text, /Docutis has not annotated the structures in this particular image\./);
+});
+
+test("compare shows a similar case of the other class with its licence, and the zoom viewer opens, scales and closes", async () => {
+  const { page, image } = await quizWith(i => i.cls === "in_situ" && i.compare.length >= 1);
+  decide(page, "biopsy");
+  assert.equal(page.root.byClass("insitu-compare").length, 0);
+  page.root.buttons("Compare with a Similar Case")[0].click();
+  const panel = page.root.byClass("insitu-compare")[0];
+  assert.ok(panel, "the comparison opens");
+  assert.match(panel.textContent, /Side by Side/);
+  const partner = page.context.window.DOCUTIS_INSITU_IMAGES.find(i => i.id === image.compare[0]);
+  assert.notEqual(partner.cls, image.cls);
+  assert.ok(panel.textContent.includes(partner.diagnosis.en) && panel.textContent.includes(partner.id) && panel.textContent.includes(partner.attribution));
+  assert.equal(panel.byTag("img").length, 2);
+  assert.ok(panel.byTag("img").every(i => i.getAttribute("loading") === "lazy"));
+  assert.equal(page.doc.activeElement.id, "insitu-compare-toggle");
+  page.root.buttons("Hide the Comparison")[0].click();
+  assert.equal(page.root.byClass("insitu-compare").length, 0);
+
+  // Zoom
+  const opener = page.root.byClass("insitu-zoom-open")[0];
+  opener.click();
+  const dialog = page.doc.body.byClass("insitu-zoom")[0];
+  assert.ok(dialog);
+  assert.equal(dialog.getAttribute("role"), "dialog");
+  assert.equal(dialog.getAttribute("aria-modal"), "true");
+  const level = dialog.byTag("output")[0];
+  assert.equal(level.textContent, "×1");
+  const plus = dialog.byClass("insitu-zoom-step")[1];
+  plus.click(); plus.click();
+  assert.equal(level.textContent, "×2.3");
+  dialog.buttons("Reset view")[0].click();
+  assert.equal(level.textContent, "×1");
+  assert.match(dialog.textContent, /The picture itself is never altered\./);
+  assert.match(dialog.textContent, /Load the full-resolution original from ISIC/);
+  assert.equal(dialog.byTag("img")[0].getAttribute("src"), image.file, "the shipped copy is shown, not a processed one");
+  assert.equal(page.doc.activeElement.textContent, "Close");
+  page.doc.handlers.keydown.forEach(callback => callback({ key: "Escape", preventDefault() {}, stopPropagation() {} }));
+  assert.equal(page.doc.body.byClass("insitu-zoom").length, 0);
+  assert.ok(page.doc.activeElement === opener, "focus returns to the button that opened the viewer");
+});
+
+test("the practice settings narrow the pool by body region and mode, and say when nothing matches", async () => {
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz" });
   await page.show();
-  const imagesData = page.context.window.DOCUTIS_INSITU_IMAGES;
-  const currentImage = () => imagesData.find(i => page.root.byClass("insitu-stage")[0].byTag("img")[0].getAttribute("src") === i.file);
-  const answer = which => page.root.byClass("insitu-answer")[which === "in_situ" ? 0 : 1].click();
-  const next = () => page.root.buttons("Next Image")[0].click();
-  const first = currentImage();
-  answer(first.cls === "in_situ" ? "benign" : "in_situ"); // wrong on purpose
-  assert.match(page.root.textContent, first.cls === "in_situ" ? /Missed: this was a melanoma in situ/ : /Not in situ/);
+  const images = page.context.window.DOCUTIS_INSITU_IMAGES;
+  assert.match(page.root.textContent, /Practice Settings/);
+  assert.match(page.root.textContent, new RegExp("Images in this selection: " + ALL + " / " + ALL));
+  const set = (id, value) => { const select = page.doc.getElementById(id); select.value = value; select.dispatch("change"); };
+  set("insitu-mode", "hard");
+  for (let i = 0; i < 8; i += 1) { assert.equal(currentImage(page).difficulty, 3); decide(page, "biopsy"); next(page); }
+  set("insitu-region", "head_neck");
+  const expected = images.filter(i => i.difficulty === 3 && i.siteGroup === "head_neck").length;
+  assert.match(page.root.textContent, new RegExp("Images in this selection: " + expected + " / " + ALL));
+  assert.match(page.root.textContent, /Practice Settings · Face, head and neck · Hard only/);
+  for (let i = 0; i < 6; i += 1) { const shown = currentImage(page); assert.equal(shown.difficulty, 3); assert.equal(shown.siteGroup, "head_neck"); decide(page, "biopsy"); next(page); }
+  set("insitu-region", "all"); set("insitu-mode", "easy");
+  assert.equal(currentImage(page).difficulty, 1);
+  set("insitu-mode", "missed");
+  const missedNow = images.filter(i => page0Missed(page, i));
+  if (!missedNow.length) assert.match(page.root.textContent, /You have not missed an image in this selection yet/);
+  else assert.ok(missedNow.some(i => i.id === currentImage(page).id));
+  assert.equal(page.doc.activeElement.id, "insitu-mode", "focus stays on the control that changed");
+});
+function page0Missed(page, image) {
+  const state = JSON.parse(page.store["docutis-insitu-v1"]);
+  return state.items[image.id] && state.items[image.id].missed > 0;
+}
+
+test("sure-or-not-sure answers and every miss show up in the statistics, with the weak groups and the cost", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=quiz" });
+  await page.show();
+  const first = currentImage(page);
+  page.root.byClass("insitu-toggle")[0].click();
+  decide(page, first.cls === "in_situ" ? "followup" : "biopsy"); // wrong on purpose, and sure
   assert.match(page.root.textContent, /Back to box 1/);
   const order = [first.id];
-  for (let i = 0; i < 4; i += 1) { next(); const image = currentImage(); order.push(image.id); answer(image.cls); }
-  next();
-  assert.equal(currentImage().id, first.id, "the missed image returns after four cards");
+  for (let i = 0; i < 4; i += 1) { next(page); const image = currentImage(page); order.push(image.id); decide(page, image.cls === "in_situ" ? "biopsy" : "routine"); }
+  next(page);
+  assert.equal(currentImage(page).id, first.id, "the missed image returns after four cards");
   assert.match(page.root.textContent, /Returning: you missed this one/);
-  answer(first.cls);
-  const statsButton = page.root.buttons("Statistics")[0];
-  statsButton.click();
+  decide(page, first.cls === "in_situ" ? "biopsy" : "routine");
+  page.root.buttons("Statistics")[0].click();
   const text = page.root.textContent;
   assert.match(text, /Sensitivity for in situ/);
   assert.match(text, /Specificity/);
   assert.match(text, /Answers counted: 5/);
-  assert.match(text, /Images seen: 5 \/ 80/);
+  assert.match(text, new RegExp("Images seen: 5 / " + ALL));
+  assert.match(text, /How Well Does Your Confidence Match\?/);
+  assert.match(text, /Wrong while sure: 1/);
+  assert.match(text, /Answers without a confidence rating: 4/);
+  assert.match(text, /Rate your confidence on more answers/);
+  assert.match(text, /Your Decisions/);
+  assert.match(text, /What Mistakes Cost/);
+  assert.match(text, first.cls === "in_situ" ? /delayed diagnosis\): 1/ : /unnecessary biopsy\): 1/);
+  assert.match(text, /Accuracy by Diagnosis/);
+  assert.match(text, /Groups with fewer than 3 answers are hidden/);
+  assert.match(text, /Not enough answers yet\./);
   assert.match(text, /Missed Cases to Review/);
   const thumbs = page.root.byClass("insitu-missed")[0].byTag("img");
   assert.equal(thumbs.length, 1);
@@ -181,29 +361,81 @@ test("a missed in situ image comes back after four other cards and statistics sh
   const stats = page.context.window.DOCUTIS_INSITU_ENGINE.stats(JSON.parse(page.store["docutis-insitu-v1"]));
   assert.equal(stats.answered, 5);
   assert.equal(stats.retries, 1);
+  assert.equal(stats.calibration.sure.n, 1);
+});
+
+test("with enough answers the breakdown tables list groups weakest first", async () => {
+  const store = {};
+  const probe = build({ url: "https://example.org/Docutis/?insitu=quiz" });
+  await probe.show();
+  const images = probe.context.window.DOCUTIS_INSITU_IMAGES;
+  const engine = probe.context.window.DOCUTIS_INSITU_ENGINE;
+  let state = engine.emptyState();
+  const atypical = images.filter(i => i.subtype === "atypical_nevus").slice(0, 4);
+  atypical.forEach((image, index) => { state = engine.record(state, image, index < 1 ? "benign" : "in_situ", 1000 + index, { decision: index < 1 ? "routine" : "biopsy", confidence: index % 2 ? "sure" : "unsure" }); });
+  images.filter(i => i.subtype === "nevus").slice(0, 3).forEach((image, index) => { state = engine.record(state, image, "benign", 2000 + index, { decision: "routine", confidence: "sure" }); });
+  store["docutis-insitu-v1"] = JSON.stringify(state);
+  const page = build({ url: "https://example.org/Docutis/?insitu=quiz", store });
+  await page.show();
+  page.root.buttons("Statistics")[0].click();
+  const rows = page.root.byTag("table").map(t => t.byTag("tr").map(tr => tr.textContent));
+  const diagnosis = rows.find(table => table.some(row => row.includes("Atypical")));
+  assert.ok(diagnosis, "a diagnosis table exists");
+  assert.ok(diagnosis.findIndex(row => /Atypical/.test(row)) < diagnosis.findIndex(row => /Other nevi/.test(row)), "the weaker group is listed first");
+  assert.match(page.root.textContent, /Accuracy by Difficulty/);
+  assert.match(page.root.textContent, /Accuracy by Body Region/);
+});
+
+test("the Turkish quiz uses the requested labels and no German", async () => {
+  const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=quiz" });
+  await page.show();
+  const text = page.root.textContent;
+  assert.match(text, /Bu Lezyon için Ne Yapardın\?/);
+  assert.deepEqual(page.root.byClass("insitu-answer").map(b => b.textContent), ["Biyopsi", "Kısa Aralıklı Takip (ör. 3 Ay)", "Rutin Kontrol"]);
+  assert.deepEqual(page.root.byClass("insitu-toggle").map(b => b.textContent), ["Emin", "Emin Değilim"]);
+  assert.match(text, /Çalışma Ayarları/);
+  assert.match(text, /Eğitim amaçlı\. Tanı yerine geçmez\./);
+  const options = page.doc.getElementById("insitu-mode").children.map(o => o.textContent);
+  assert.ok(options.includes("Sadece zorlar") && options.includes("Kaçırdıklarım"));
+  assert.ok(page.doc.getElementById("insitu-region").children.map(o => o.textContent).includes("Yüz, baş ve boyun"));
+  decide(page, "biopsy");
+  assert.match(page.root.textContent, /Bu Görüntüde Neler Görülüyor\?/);
+  assert.match(page.root.textContent, /Hekim incelemesi bekleyen eğitim taslağı\./);
 });
 
 test("progress persists across page loads and can be reset", async () => {
   const store = {};
   const first = build({ url: "https://example.org/Docutis/?insitu=quiz", store });
   await first.show();
-  first.root.byClass("insitu-answer")[0].click();
+  decide(first, "biopsy");
   assert.ok(store["docutis-insitu-v1"]);
   const second = build({ url: "https://example.org/Docutis/?insitu=quiz", store });
   await second.show();
-  assert.match(second.root.textContent, /New 79/);
+  assert.match(second.root.textContent, new RegExp("New " + (ALL - 1)));
   second.root.buttons("Statistics")[0].click();
   assert.match(second.root.textContent, /Answers counted: 1/);
   second.root.buttons("Reset Progress")[0].click();
   assert.equal(store["docutis-insitu-v1"], undefined);
-  assert.match(second.root.textContent, /New 80/);
+  assert.match(second.root.textContent, new RegExp("New " + ALL));
+});
+
+test("progress saved by version 1 of the quiz still loads", async () => {
+  const probe = build({ url: "https://example.org/Docutis/?insitu=quiz" });
+  await probe.show();
+  const image = probe.context.window.DOCUTIS_INSITU_IMAGES[0];
+  const store = { "docutis-insitu-v1": JSON.stringify({ version: 1, items: { [image.id]: { box: 2, due: 1, seen: 1, correct: 1, missed: 0, lastCorrect: true, lastAt: 1 } },
+    log: [{ id: image.id, cls: image.cls, answer: image.cls, ok: true, at: 1, retry: false }] }) };
+  const page = build({ url: "https://example.org/Docutis/?insitu=quiz", store });
+  await page.show();
+  page.root.buttons("Statistics")[0].click();
+  assert.match(page.root.textContent, /Answers counted: 1/);
 });
 
 test("a declined reset keeps progress, and unavailable storage does not break the quiz", async () => {
   const store = {};
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz", store });
   await page.show();
-  page.root.byClass("insitu-answer")[1].click();
+  decide(page, "routine");
   page.win.confirm = () => false;
   page.root.buttons("Statistics")[0].click();
   page.root.buttons("Reset Progress")[0].click();
@@ -211,13 +443,20 @@ test("a declined reset keeps progress, and unavailable storage does not break th
   const blocked = build({ url: "https://example.org/Docutis/?insitu=quiz" });
   blocked.win.localStorage.setItem = () => { throw new Error("quota"); };
   await blocked.show();
-  blocked.root.byClass("insitu-answer")[0].click();
+  decide(blocked, "biopsy");
   assert.match(blocked.root.textContent, /Progress could not be saved in this browser\./);
 });
 
-test("a failed script load shows a retry control", async () => {
+test("a failed script load shows a retry control, for the text and for the quiz data", async () => {
   const page = build({ failScripts: true });
   await page.show();
   assert.match(page.root.textContent, /In Situ Hunter could not load\./);
   assert.equal(page.root.buttons("Retry").length, 1);
+  const quiz = build({ url: "https://example.org/Docutis/?insitu=clues" });
+  await quiz.show();
+  quiz.doc.loadScript = script => { quiz.doc.loaded.push(script.src); setImmediate(() => script.onerror && script.onerror()); };
+  quiz.root.byClass("insitu-tab")[2].click();
+  for (let i = 0; i < 6; i += 1) await quiz.flush();
+  assert.match(quiz.root.textContent, /The quiz could not load\./);
+  assert.equal(quiz.root.buttons("Retry").length, 1);
 });
