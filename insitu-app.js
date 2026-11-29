@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-4";
+  const STAMP = "is-5";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
   const PARTS = ["clues", "face", "quiz", "card"];
@@ -712,6 +712,66 @@
     }, "insitu-button insitu-danger");
   }
 
+  // Localisation is a self-observation exercise, never a scored reference map.
+  const pinIds = ["ISIC_0010533", "ISIC_0010812", "ISIC_0010240", "ISIC_0010591", "ISIC_0010396", "ISIC_0010469", "ISIC_0010579", "ISIC_0011136", "ISIC_0009941", "ISIC_0010371", "ISIC_0014726", "ISIC_0015417", "ISIC_0011609", "ISIC_0015402", "ISIC_0015424", "ISIC_0023729", "ISIC_0021314", "ISIC_0021323", "ISIC_0021638", "ISIC_0022524"];
+  const pinView = { index: 0, clue: "", point: null, revealed: false };
+  function renderLocalization(panel) {
+    const cards = pinIds.map(id => images.find(item => item.id === id)).filter(Boolean);
+    if (!cards.length) return;
+    const image = cards[pinView.index % cards.length];
+    add(panel, "h3", say("Find the Clue in the Image", "İpucunu Görüntüde Bul"));
+    add(panel, "p", say("Choose a visible structure, then mark its location. Compare your observation with draft case notes after revealing. Locations are not graded: no clinician-verified reference regions are available.", "Gördüğün yapıyı seç, ardından görüntüde yerini işaretle. Açtıktan sonra gözlemini taslak vaka notlarıyla karşılaştır. Hekimce doğrulanmış referans bölgeler bulunmadığından konumlara puan verilmez."), "insitu-callout");
+    add(panel, "p", say("Case ", "Vaka ") + (pinView.index + 1) + " / " + cards.length);
+    add(panel, "p", context(image), "insitu-context");
+    const field = add(panel, "div", null, "insitu-field");
+    add(field, "label", say("Structure you see", "Gördüğün Yapı"), null, { for: "insitu-pin-clue" });
+    const select = add(field, "select", null, "insitu-select", { id: "insitu-pin-clue" });
+    add(select, "option", say("Choose", "Seçin"), null, { value: "" });
+    Object.entries(notes.vocabulary.structures).forEach(([key, pair]) => add(select, "option", pick(pair), null, { value: key }));
+    select.value = pinView.clue;
+    select.disabled = pinView.revealed;
+    select.addEventListener("change", () => { pinView.clue = select.value; render(); });
+    const frame = add(panel, "div", null, "insitu-pin-frame");
+    const photo = add(frame, "img", null, "insitu-pin-photo", { src: image.file, width: image.width, height: image.height, alt: say("Dermoscopy image; diagnosis hidden", "Dermoskopi görüntüsü; tanı gizli") });
+    const marker = add(frame, "span", "+", "insitu-pin-marker", { "aria-hidden": "true" });
+    const status = add(panel, "p", "", "insitu-muted", { role: "status", "aria-live": "polite" });
+    const reveal = button(panel, say("Reveal Case Notes", "Vaka Notlarını Aç"), () => { if (!pinView.clue || !pinView.point) return; pinView.revealed = true; render(); }, "insitu-button insitu-primary");
+    function paint() {
+      marker.hidden = !pinView.point;
+      if (pinView.point) {
+        marker.style.left = (pinView.point.x * 100) + "%";
+        marker.style.top = (pinView.point.y * 100) + "%";
+      }
+      status.textContent = pinView.point ? say("Your mark: ", "İşaretin: ") + Math.round(pinView.point.x * 100) + "% / " + Math.round(pinView.point.y * 100) + "%" : say("No location marked yet.", "Henüz konum işaretlenmedi.");
+      reveal.disabled = !pinView.clue || !pinView.point || pinView.revealed;
+    }
+    function mark(x, y) {
+      if (pinView.revealed || !Number.isFinite(x) || !Number.isFinite(y)) return;
+      pinView.point = { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
+      paint();
+    }
+    photo.addEventListener("click", event => {
+      const rect = photo.getBoundingClientRect();
+      if (rect.width && rect.height) mark((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+    });
+    const controls = add(panel, "div", null, "insitu-pin-controls");
+    add(controls, "p", say("Keyboard alternative: select a position in the image grid.", "Klavye alternatifi: görüntü ızgarasından bir konum seç."));
+    const row = add(controls, "div", null, "insitu-pin-grid", { role: "group", "aria-label": say("Image position", "Görüntüdeki Konum") });
+    const names = [say("Top left", "Sol Üst"), say("Top centre", "Üst Orta"), say("Top right", "Sağ Üst"), say("Middle left", "Sol Orta"), say("Centre", "Merkez"), say("Middle right", "Sağ Orta"), say("Bottom left", "Sol Alt"), say("Bottom centre", "Alt Orta"), say("Bottom right", "Sağ Alt")];
+    names.forEach((name, i) => { const b = button(row, name, () => mark(((i % 3) + 0.5) / 3, (Math.floor(i / 3) + 0.5) / 3), "insitu-button"); b.disabled = pinView.revealed; });
+    button(controls, say("Clear Mark", "İşareti Temizle"), () => { if (!pinView.revealed) { pinView.point = null; paint(); } }, "insitu-button").disabled = pinView.revealed;
+    paint();
+    if (pinView.revealed) {
+      add(panel, "p", say("Your structure: ", "Seçtiğin Yapı: ") + pick(notes.vocabulary.structures[pinView.clue]));
+      add(panel, "h4", pick(image.diagnosis));
+      provenance(panel, image);
+      noteBlock(panel, image);
+      add(panel, "p", say("The cross marks your observation, not an expert reference. A structure in the draft notes does not confirm your marked location. No location score is saved.", "Çarpı, senin gözlemini gösterir; uzman referansı değildir. Bir yapının taslak notlarda bulunması işaretlediğin konumu doğrulamaz. Konum puanı kaydedilmez."), "insitu-callout");
+      renderCompare(panel, image);
+    }
+    button(panel, say("Next Image", "Sonraki Görüntü"), () => { pinView.index = (pinView.index + 1) % cards.length; pinView.clue = ""; pinView.point = null; pinView.revealed = false; view.compareId = null; render(); }, "insitu-button");
+  }
+
   function renderQuiz(panel) {
     if (view.quizFailed) {
       const failure = add(panel, "div", null, "insitu-status", { role: "status" });
@@ -722,10 +782,11 @@
     if (!engine) { add(panel, "p", say("Loading the quiz…", "Sınav yükleniyor…"), "insitu-status", { role: "status" }); loadQuiz(); return; }
     if (view.quizView === "practice" && (!view.session || view.session.asked === 0) && !view.answered) add(panel, "p", pick(data.quiz.intro), "insitu-lead");
     const bar = add(panel, "div", null, "insitu-subnav", { role: "group", "aria-label": say("Quiz views", "Sınav görünümleri") });
-    [["practice", say("Practice", "Çalışma")], ["stats", say("Statistics", "İstatistik")]].forEach(([id, label]) => {
+    [["practice", say("Practice", "Çalışma")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["stats", say("Statistics", "İstatistik")]].forEach(([id, label]) => {
       const b = button(bar, label, () => { view.quizView = id; render(id === "stats" ? "stats" : undefined); }, "insitu-button" + (view.quizView === id ? " insitu-active" : ""));
       b.setAttribute("aria-pressed", String(view.quizView === id));
     });
+    if (view.quizView === "localization") { renderLocalization(panel); return; }
     if (view.quizView === "stats") { renderStats(panel); return; }
     if (!view.session) view.session = engine.newSession();
     if (!view.current) nextCard();
