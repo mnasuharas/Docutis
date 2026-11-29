@@ -14,6 +14,8 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 - Feedback also shows class-level "look for" guidance from cited sources. Progress, Leitner boxes, sensitivity, specificity and a missed-case list are stored in the browser only.
 - All new clinical text is an educational draft marked "clinician review required". No existing review record, fingerprint, clinical data or citation title is changed.
 
+- Accessibility fixes: every screen except the landing page now has one level-1 heading (a visually hidden title that follows the open screen), and the In Situ Hunter "Find the Clue" structure select keeps keyboard focus after the screen redraws. No clinical content changed.
+
 ### Mimics and diagnostic traps
 
 - Add eight bilingual, staged comparisons using previously sourced clinical and dermoscopic photographs. Learners record structures and distribution, then view clinical photographs, select a differential and review the diagnoses and limitations reported by the sources.

@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-5";
+  const STAMP = "is-6";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
   const PARTS = ["clues", "face", "quiz", "card"];
@@ -730,7 +730,7 @@
     Object.entries(notes.vocabulary.structures).forEach(([key, pair]) => add(select, "option", pick(pair), null, { value: key }));
     select.value = pinView.clue;
     select.disabled = pinView.revealed;
-    select.addEventListener("change", () => { pinView.clue = select.value; render(); });
+    select.addEventListener("change", () => { pinView.clue = select.value; view.refocus = "insitu-pin-clue"; render(); });
     const frame = add(panel, "div", null, "insitu-pin-frame");
     const photo = add(frame, "img", null, "insitu-pin-photo", { src: image.file, width: image.width, height: image.height, alt: say("Dermoscopy image; diagnosis hidden", "Dermoskopi görüntüsü; tanı gizli") });
     const marker = add(frame, "span", "+", "insitu-pin-marker", { "aria-hidden": "true" });

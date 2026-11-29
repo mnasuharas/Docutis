@@ -528,6 +528,7 @@ test("localisation hides diagnosis, requires structure and position, reveals dra
   assert.equal(page.root.byClass("insitu-notes").length, 0);
   assert.equal(page.root.buttons("Vaka Notlarını Aç")[0].disabled, true);
   const clue = page.doc.getElementById("insitu-pin-clue"); clue.value = "grey"; clue.dispatch("change");
+  assert.equal(page.doc.activeElement.id, "insitu-pin-clue", "focus stays on the structure select after the screen redraws");
   assert.equal(page.root.buttons("Vaka Notlarını Aç")[0].disabled, true);
   page.root.buttons("Merkez")[0].click();
   const marker = page.root.byClass("insitu-pin-marker")[0];
