@@ -980,3 +980,27 @@ test("the Turkish exam pages use the requested labels and no German", async () =
   for (const phrase of ["Sınav Raporu", "In situ için duyarlılık", "Özgüllük", "Bu ilk sınavın", "Kaçırılan In Situ Görüntüleri", "Tanı Grubuna Göre", "Bu Sınavın Tüm Görüntüleri", "Yanlışlarımı Çalış", "Yeni Sınav"]) assert.ok(text.includes(phrase), phrase);
   assert.doesNotMatch(text, /\b(und|nicht|oder|Befund|richtig|falsch)\b/);
 });
+
+test("the backup view can store every image for offline use, reports progress and failures, and needs the service worker", async () => {
+  const requested = [];
+  let failNext = 2;
+  const extras = { navigator: { serviceWorker: { controller: {} } }, fetch: async file => { requested.push(file); if (failNext-- > 0) throw new TypeError("offline"); return { ok: true, blob: async () => ({}) }; } };
+  const page = build({ url: "https://example.org/Docutis/?insitu=backup", extras });
+  await page.show();
+  assert.match(page.root.textContent, /Use Without a Connection/);
+  const store = page.root.buttons("Store All Images on This Device")[0];
+  assert.equal(store.disabled, false);
+  store.click();
+  await settle(page, 12);
+  assert.equal(requested.length, ALL);
+  assert.equal(new Set(requested).size, ALL);
+  assert.match(page.doc.getElementById("insitu-offline-status").textContent, new RegExp("Stored " + (ALL - 2) + " of " + ALL + " images"));
+  const bare = build({ url: "https://example.org/Docutis/?insitu=backup", extras: { navigator: {} } });
+  await bare.show();
+  assert.equal(bare.root.buttons("Store All Images on This Device")[0].disabled, true);
+  assert.match(bare.root.textContent, /Offline storage starts after the page has been open/);
+  const tr = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=backup", extras: { navigator: { serviceWorker: { controller: {} } } } });
+  await tr.show();
+  assert.match(tr.root.textContent, /Bağlantısız Kullanım/);
+  assert.doesNotMatch(tr.root.textContent, /\b(und|nicht|oder|Befund)\b/);
+});

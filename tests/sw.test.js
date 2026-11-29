@@ -1,0 +1,123 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const read = name => fs.readFileSync(path.join(root, name), "utf8");
+
+class FakeCache {
+  constructor() { this.map = new Map(); }
+  keyOf(request) { return typeof request === "string" ? new URL(request, "https://example.test/Docutis/").href : request.url; }
+  async match(request, options) {
+    const key = this.keyOf(request);
+    if (this.map.has(key)) return this.map.get(key);
+    if (options && options.ignoreSearch) { const bare = key.split("?")[0]; for (const [stored, value] of this.map) if (stored.split("?")[0] === bare) return value; }
+    return undefined;
+  }
+  async put(request, response) { this.map.set(this.keyOf(request), response); }
+  async add(request) { const response = await fetchStub(request); if (!response.ok) throw new Error("bad"); await this.put(request, response); }
+  async keys() { return [...this.map.keys()].map(url => ({ url })); }
+  async delete(request) { return this.map.delete(typeof request === "string" ? request : request.url); }
+}
+let fetchStub;
+
+function boot(files, options) {
+  const caches = new Map();
+  const deleted = [];
+  const handlers = {};
+  const fetched = [];
+  fetchStub = async request => {
+    const url = new URL(typeof request === "string" ? request : request.url, "https://example.test/Docutis/").href;
+    fetched.push(url);
+    if (options && options.offline) throw new TypeError("offline");
+    const name = url.replace("https://example.test/Docutis/", "").split("?")[0] || "index.html";
+    return files[name] == null ? { ok: false, status: 404, type: "basic" } : { ok: true, type: "basic", body: files[name], clone() { return this; }, text: async () => files[name] };
+  };
+  const context = {
+    self: { location: { origin: "https://example.test" }, addEventListener: (type, fn) => { handlers[type] = fn; }, skipWaiting: async () => {}, clients: { claim: async () => {} } },
+    caches: { open: async name => { if (!caches.has(name)) caches.set(name, new FakeCache()); return caches.get(name); }, keys: async () => [...caches.keys(), "docutis-sw-0-shell", "other"], delete: async name => { deleted.push(name); caches.delete(name); return true; } },
+    fetch: (...args) => fetchStub(...args), Request: class { constructor(url, init) { this.url = new URL(url, "https://example.test/Docutis/").href; this.init = init; this.method = "GET"; } },
+    Response: { error: () => ({ error: true }) }, URL, Promise, setTimeout, clearTimeout, console
+  };
+  vm.createContext(context);
+  vm.runInContext(read("sw.js"), context, { filename: "sw.js" });
+  return { context, handlers, caches, fetched, deleted };
+}
+function fire(handlers, request) {
+  let result = null;
+  handlers.fetch({ request, respondWith: promise => { result = promise; } });
+  return result;
+}
+const get = (url, extra) => Object.assign({ method: "GET", url, mode: "no-cors", headers: { has: () => false } }, extra);
+
+test("the worker reads scripts and styles from the page and the In Situ shell", () => {
+  const { context } = boot({});
+  const html = read("index.html");
+  const assets = context.assetsFromHtml(html);
+  for (const name of ["style.css", "studio.js", "case-data.js", "insitu-app.js", "locale-core.js", "training-locale.js"]) assert.ok(assets.some(url => url.split("?")[0] === name), name);
+  assert.ok(assets.every(url => /\.(js|css)(\?|$)/.test(url)));
+  const shell = context.assetsFromInsitu(read("insitu-app.js"));
+  const stamp = read("insitu-app.js").match(/const STAMP = "([\w-]+)"/)[1];
+  for (const name of ["insitu-data.js", "insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js", "insitu-study-ui.js"]) assert.ok(shell.includes(name + "?v=" + stamp), name);
+});
+
+test("install caches the page and its scripts, and tolerates one missing file", async () => {
+  const html = '<link rel="stylesheet" href="a.css?v=1"><template><script src="lazy.js?v=2"></script></template><script src="insitu-app.js?v=9"></script><script src="missing.js"></script>';
+  const { handlers, caches } = boot({ "index.html": html, "a.css": "x", "lazy.js": "y", "insitu-app.js": 'const STAMP = "9"; ["insitu-data.js"]' , "insitu-data.js": "z" });
+  let waited;
+  handlers.install({ waitUntil: promise => { waited = promise; } });
+  await waited;
+  const shell = caches.get("docutis-sw-1-shell");
+  for (const key of ["index.html", "a.css?v=1", "lazy.js?v=2", "insitu-data.js?v=9"]) assert.ok(await shell.match(key), key);
+});
+
+test("activate removes old worker caches only", async () => {
+  const { handlers, deleted } = boot({});
+  let waited;
+  handlers.activate({ waitUntil: promise => { waited = promise; } });
+  await waited;
+  assert.deepEqual(deleted, ["docutis-sw-0-shell"]);
+});
+
+test("fetch strategy: pages network first, stamped assets and images cache first, everything else untouched", async () => {
+  const { handlers, caches, fetched } = boot({ "index.html": "page", "a.js": "plain", "app.js": "stamped", "img/x.jpg": "pic" });
+  assert.equal(fire(handlers, get("https://example.test/Docutis/a.js", { method: "POST" })), null);
+  assert.equal(fire(handlers, get("https://other.test/a.js")), null);
+  assert.equal(fire(handlers, get("https://example.test/Docutis/a.js", { headers: { has: name => name === "range" } })), null);
+  const page = await fire(handlers, get("https://example.test/Docutis/?insitu=daily", { mode: "navigate" }));
+  assert.equal(page.body, "page");
+  const shell = caches.get("docutis-sw-1-shell");
+  assert.ok(await shell.match("index.html"));
+  const first = await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
+  assert.equal(first.body, "stamped");
+  const before = fetched.length;
+  await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
+  assert.equal(fetched.length, before, "a stamped file is served from the cache");
+  await fire(handlers, get("https://example.test/Docutis/img/x.jpg"));
+  assert.ok(caches.get("docutis-sw-1-images"));
+});
+
+test("offline: the cached page and unstamped files are served, an uncached file fails cleanly", async () => {
+  const live = boot({ "index.html": "page", "a.js": "plain" });
+  await fire(live.handlers, get("https://example.test/Docutis/", { mode: "navigate" }));
+  await fire(live.handlers, get("https://example.test/Docutis/a.js"));
+  const shell = live.caches.get("docutis-sw-1-shell");
+  fetchStub = async () => { throw new TypeError("offline"); };
+  const page = await fire(live.handlers, get("https://example.test/Docutis/?insitu=exam", { mode: "navigate" }));
+  assert.equal(page.body, "page");
+  const script = await fire(live.handlers, get("https://example.test/Docutis/a.js"));
+  assert.equal(script.body, "plain");
+  const missing = await fire(live.handlers, get("https://example.test/Docutis/never.js"));
+  assert.ok(missing.error);
+  assert.ok(shell);
+});
+
+test("the home page registers the worker without blocking load, and sw.js is not itself cached by a stamp", () => {
+  const html = read("index.html");
+  assert.match(html, /navigator\.serviceWorker\.register\("sw\.js"\)/);
+  assert.match(html, /addEventListener\("load"/);
+  assert.doesNotMatch(read("sw.js"), /localStorage|indexedDB|docutis-insitu|docutis-study/, "the worker never touches learner progress");
+});

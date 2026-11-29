@@ -114,6 +114,25 @@
     load();
   }
 
+  // The In Situ Hunter script is fetched when idle or the first time its screen opens; its own observer takes over once it runs.
+  function prepareInSituScreen(screen) {
+    if (!screen || !window.DOCUTIS_LOAD_INSITU) return;
+    const holder = screen.querySelector("#inSituApp");
+    if (holder && !holder.firstChild) {
+      const status = node("p", say("Loading In Situ Hunter…", "In Situ Avcısı yükleniyor…"), holder, "insitu-status");
+      status.setAttribute("role", "status");
+    }
+    window.DOCUTIS_LOAD_INSITU().catch(() => {
+      if (holder && !holder.querySelector("button")) {
+        holder.replaceChildren();
+        node("p", say("In Situ Hunter could not load.", "In Situ Avcısı yüklenemedi."), holder, "insitu-status").setAttribute("role", "status");
+        const retry = node("button", say("Retry", "Tekrar dene"), holder, "filter-button");
+        retry.type = "button";
+        retry.addEventListener("click", () => { holder.replaceChildren(); prepareInSituScreen(screen); });
+      }
+    });
+  }
+
   function show(name, focus = false, targetId) {
     current = name;
     Object.entries(screens).forEach(([key, elements]) => elements.forEach(el => { if (el) el.hidden = key !== name; }));
@@ -125,6 +144,7 @@
     });
     toolbar();
     if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0]);
+    if (name === "inSituModule") prepareInSituScreen(screens[name]?.[0]);
     if (focus) {
       const target = document.getElementById(targetId) || screens[name]?.find(Boolean);
       if (target) { target.tabIndex = -1; try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); } target.scrollIntoView({ block: "start", behavior: "auto" }); }

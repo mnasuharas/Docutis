@@ -185,6 +185,42 @@
   }
   function stamp(now) { const d = new Date(now); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
+
+  // ---- Offline use --------------------------------------------------------------------
+  // The service worker caches every image the moment it is fetched, so "prepare" is just fetching them all once.
+  const offlineView = { running: false, done: 0, total: 0, failed: 0, finished: false };
+  function renderOffline(panel, api) {
+    const { add, button, say, images } = api;
+    add(panel, "h3", say("Use Without a Connection", "Bağlantısız Kullanım"), "insitu-subtitle");
+    const bytes = images.reduce((sum, image) => sum + (image.bytes || 0), 0);
+    const megabytes = Math.round(bytes / 1048576);
+    add(panel, "p", say("Docutis keeps the pages you opened and the images you viewed on this device. To practise somewhere without signal, store every In Situ image now (about " + megabytes + " MB, once, ideally on Wi-Fi). Your progress is saved on the device either way.", "Docutis, açtığın sayfaları ve baktığın görüntüleri bu cihazda tutar. Sinyalsiz bir yerde çalışmak için tüm In Situ görüntülerini şimdi sakla (yaklaşık " + megabytes + " MB, bir kez, mümkünse Wi-Fi ile). İlerlemen her durumda cihazda kaydedilir."), "insitu-muted");
+    const controlled = typeof navigator !== "undefined" && Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
+    const status = add(panel, "p", "", "insitu-muted", { role: "status", id: "insitu-offline-status" });
+    const paint = () => {
+      status.textContent = offlineView.running ? say("Storing images: " + offlineView.done + " of " + offlineView.total + "…", "Görüntüler saklanıyor: " + offlineView.total + " görüntüden " + offlineView.done + "…")
+        : offlineView.finished ? (offlineView.failed ? say("Stored " + (offlineView.total - offlineView.failed) + " of " + offlineView.total + " images. Try again when the connection is better.", "Saklanan: " + offlineView.total + " görüntüden " + (offlineView.total - offlineView.failed) + ". Bağlantı düzeldiğinde tekrar dene.")
+          : say("All " + offlineView.total + " images are stored on this device.", "Tüm " + offlineView.total + " görüntü bu cihazda saklandı."))
+        : controlled ? "" : say("Offline storage starts after the page has been open for a moment. Reload once if this button stays unavailable. It needs a secure (https) address.", "Çevrimdışı saklama, sayfa bir süre açık kaldıktan sonra başlar. Düğme kullanılamıyorsa bir kez yenile. Güvenli (https) adres gerekir.");
+    };
+    const start = button(panel, say("Store All Images on This Device", "Tüm Görüntüleri Bu Cihaza Sakla"), () => {
+      if (offlineView.running) return;
+      Object.assign(offlineView, { running: true, done: 0, total: images.length, failed: 0, finished: false });
+      start.disabled = true; paint();
+      const queue = images.map(image => image.file);
+      const worker = async () => {
+        while (queue.length) {
+          const file = queue.shift();
+          try { const response = await fetch(file); if (!response.ok) offlineView.failed += 1; else await response.blob(); } catch (error) { offlineView.failed += 1; }
+          offlineView.done += 1; paint();
+        }
+      };
+      Promise.all([worker(), worker(), worker(), worker()]).then(() => { offlineView.running = false; offlineView.finished = true; start.disabled = false; paint(); });
+    }, "insitu-button");
+    start.disabled = !controlled || offlineView.running;
+    paint();
+  }
+
   function renderBackup(panel, api) {
     const { add, button, say, pick, study, images } = api;
     const note = (en, tr, tone) => { backupView.message = pick({ en, tr }); backupView.tone = tone || "ok"; api.view.refocus = "insitu-backup-status"; api.render(); };
@@ -205,6 +241,8 @@
       const fallback = () => { backupView.text = value; note("Copying was not allowed here. The text is in the box below: select it and copy it by hand.", "Burada kopyalamaya izin verilmedi. Metin aşağıdaki kutuda: seçip elle kopyala.", "error"); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(() => note("The backup text was copied.", "Yedek metni kopyalandı."), fallback); else fallback();
     }, "insitu-button");
+
+    renderOffline(panel, api);
 
     add(panel, "h3", say("Import a Backup", "Yedeği İçe Aktar"), "insitu-subtitle");
     const fileField = add(panel, "div", null, "insitu-field");

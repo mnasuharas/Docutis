@@ -4,6 +4,12 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Performance and offline use
+
+- The home page no longer waits for the large Turkish case drafts or the In Situ Hunter shell. A small `locale-core.js` carries the strings the home screen needs (a test checks every entry is copied unchanged from `training-locale.js` and `case-prose-locale.js`); the full drafts load when a case module opens or when the browser is idle in Turkish, and the In Situ Hunter shell loads when its screen opens or when the browser is idle. Measured on a throttled phone profile (1.6 Mbit/s, 150 ms, 4x slower CPU) the bytes fetched by the load event fall from 544 KB to 365 KB and `DOMContentLoaded` from about 3.5 s to about 2.6 s; the rendered text of every screen is unchanged.
+- Add a service worker (`sw.js`): after the first visit the pages, scripts and every image you have opened are kept on the device, so the app and the In Situ Hunter work without signal. Pages are fetched fresh when online, stamped files are cached, and cross-origin requests are never touched. It stores no learner data. A new "Use Without a Connection" block in Backup and Transfer stores all 217 In Situ images (about 8 MB) in one tap.
+- No clinical content, review status, fingerprint or licence record is changed.
+
 ### In Situ Hunter
 
 - Add Exam Mode (`?insitu=exam`): a timed set of 20 or 40 images with no feedback until the end, resumable after a reload, then a full report (accuracy, sensitivity and specificity with intervals, confidence split, every missed melanoma in situ, results by diagnosis group, comparison with the previous exam) and a history of past exams. Finished answers count like ordinary answers.
