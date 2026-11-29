@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-3";
+  const STAMP = "is-4";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
   const PARTS = ["clues", "face", "quiz", "card"];

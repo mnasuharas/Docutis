@@ -85,7 +85,7 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
   return api();
 }
 
-const ALL = 156;
+const ALL = 217;
 const SCRIPTS_BASE = ["insitu-data.js"];
 const SCRIPTS_QUIZ = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
 const names = page => page.doc.loaded.map(s => s.split("?")[0]);

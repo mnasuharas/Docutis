@@ -8,7 +8,7 @@ In Situ Hunter (Turkish: *In Situ Avcısı*) trains the eye to recognise melanom
 |---|---|
 | 1. Trunk and extremity clues | Eight clue cards: focal atypical network, peripheral irregular dots or globules, regression, white lines, asymmetry (chaos), ugly duckling, change over time, changing lesion in an adult. Each card has "what it looks like", "why it matters" and cited sources. |
 | 2. Facial lentigo maligna clues | Six cards (asymmetric pigmented follicular openings, grey dots and circles, annular-granular pattern, angulated lines, rhomboidal structures, obliterated follicles) and the inverse approach against pigmented actinic keratosis, solar lentigo or flat seborrheic keratosis and lichenoid keratosis. |
-| 3. Melanoma in Situ and Its Mimics | A spaced-repetition quiz with 156 real ISIC images (70 melanoma in situ, 86 benign), a biopsy / follow-up / routine decision, a confidence rating, difficulty levels, body-region filters, per-image draft descriptions, a side-by-side compare and a zoom viewer. |
+| 3. Melanoma in Situ and Its Mimics | A spaced-repetition quiz with 217 real ISIC images (92 melanoma in situ, 125 benign), a biopsy / follow-up / routine decision, a confidence rating, difficulty levels, body-region filters, per-image draft descriptions, a side-by-side compare and a zoom viewer. |
 | 4. Bedside decision card | A checklist (compare and ask, TADA, Chaos and Clues, 3-point checklist, face) that ends in guidance for biopsy or short-interval digital dermoscopic follow-up. It never names a diagnosis. |
 
 ## Files
@@ -16,9 +16,9 @@ In Situ Hunter (Turkish: *In Situ Avcısı*) trains the eye to recognise melanom
 - `insitu-data.js`: all learner-facing text (English and Turkish), the source list and the decision card.
 - `insitu-images.js`: one record per image (ISIC id, diagnosis group, difficulty, licence, contributor, diagnosis, site, age, sex, size, dermoscopy type, checksums of the copy and of the original, compare partners).
 - `insitu-notes.js`: the per-image descriptions (see below), their fixed bilingual vocabulary, the method statement and the difficulty rule.
-- `assets/media/insitu/`: the 156 JPEG copies (about 5.9 MB) and `ATTRIBUTION.md`.
+- `assets/media/insitu/`: the 217 JPEG copies (about 8.1 MB) and `ATTRIBUTION.md`.
 - `insitu-engine.js`: Leitner boxes, card selection, decisions, calibration, cost counters, filters, breakdowns, sensitivity and specificity, and the zoom maths. Pure functions.
-- `insitu-app.js`, `insitu.css`: the screen. The text loads when the screen first opens. The image list, the notes and the engine (about 270 kB) load only when the quiz tab opens, so the home page and the three other parts do not get heavier.
+- `insitu-app.js`, `insitu.css`: the screen. The text loads when the screen first opens. The image list, the notes and the engine (about 400 kB) load only when the quiz tab opens, so the home page and the three other parts do not get heavier.
 - `tests/insitu.test.js`, `tests/insitu-v2.test.js`, `tests/insitu-app.test.js`.
 
 ## Review status
@@ -38,14 +38,14 @@ Statements are limited to what the cited source reports. Clue cards, the decisio
 
 - Source: ISIC Archive (https://www.isic-archive.com), API v2. Filters: dermoscopic images, `diagnosis_confirm_type` = histopathology, licence CC-0 or CC-BY.
 - **CC-BY-NC images are excluded.** `CASE_LICENSING.md` forbids them.
-- **CC-BY version.** ISIC lists these images as "CC-BY" without a version number. `CASE_LICENSING.md` asks for an explicit 4.0 deed. ISIC's dataset documentation describes its CC-BY datasets as Creative Commons Attribution 4.0 International, so the records say CC BY 4.0, but each CC-BY record carries `license.verified: false` and the screen marks it with an asterisk. A person should confirm this reading, or remove the CC-BY images (76 CC-0 images would remain: 32 in situ and 44 benign), before wider reuse.
-- Licences in the 156 images: 76 CC-0 and 80 CC-BY. Contributors: Memorial Sloan Kettering Cancer Center (82), Anonymous (60), Department of Dermatology of the University of Athens (10), The University of Queensland (2), Dr. Cristian Navarrete et al. (2).
+- **CC-BY version.** ISIC lists these images as "CC-BY" without a version number. `CASE_LICENSING.md` asks for an explicit 4.0 deed. ISIC's dataset documentation describes its CC-BY datasets as Creative Commons Attribution 4.0 International, so the records say CC BY 4.0, but each CC-BY record carries `license.verified: false` and the screen marks it with an asterisk. A person should confirm this reading, or remove the CC-BY images (114 CC-0 images would remain: 41 in situ and 73 benign), before wider reuse.
+- Licences in the 217 images: 114 CC-0 and 103 CC-BY. Contributors: Memorial Sloan Kettering Cancer Center (100), Anonymous (96), Department of Dermatology of the University of Athens (14), Hospital Italiano de Buenos Aires (3), The University of Queensland (2), Dr. Cristian Navarrete et al. (2).
 - Diagnoses (ISIC `diagnosis_3` and `diagnosis_4`):
-  - Melanoma in situ, 70: not otherwise specified 26, lentigo maligna type 19, superficial spreading type 14, associated with a nevus 10, acral type 1.
-  - Benign, 86: atypical (dysplastic, Clark) nevus 17, other nevi 20 (nevus 13, compound 1, junctional 1, lentiginous 2, combined 1, blue 1, deep penetrating 1), Spitz nevus 6, solar lentigo 12, lentigo 4, lichen planus-like keratosis 10, solar or lichenoid actinic keratosis 8, seborrheic keratosis 9.
-  - 63 images are from the head and neck and 93 from the trunk and limbs. The benign group has 25 actinic keratoses, lichen planus-like keratoses and solar lentigines on the head and neck, the main mimics of lentigo maligna.
+  - Melanoma in situ, 92: not otherwise specified 43 (8 of them grouped by Docutis as low-pigment appearance, and 3 on palms or soles), lentigo maligna type 20, superficial spreading type 14, associated with a nevus 10, acral type 5.
+  - Benign, 125: atypical (dysplastic, Clark) nevus 25, other nevi 28 (nevus 19, compound 2, junctional 2, lentiginous 2, combined 1, blue 1, deep penetrating 1), Spitz nevus 6, acral nevus 1, solar lentigo 17, lentigo 5, lichen planus-like keratosis 15, solar or lichenoid actinic keratosis 14, seborrheic keratosis 13, subcorneal and intracorneal hemorrhage 1.
+  - 101 images are from the head and neck (37 in situ, 64 benign), 95 from the trunk and limbs (47 in situ, 48 benign) and 21 from palms and soles ("acral": 8 in situ, 13 benign). The benign group has 41 actinic keratoses, lichen planus-like keratoses and solar lentigines on the head and neck, plus 7 atypical nevi there, the main mimics of lentigo maligna.
 - Positive class: `diagnosis_3` = Melanoma in situ. Benign class: every other histopathology-confirmed label above. No malignant label sits in the benign class.
-- Selection: ranked by a stable hash and balanced by class (about 45% in situ), by site (head and neck against trunk and limbs) and by contributor group. One image per lesion (`lesion_id`) and a centre-crop correlation check removed near-duplicates, including one duplicate pair found in version 1. Images were then checked by eye. Very large rulers, a skin-marker disc and an ink stain were removed. Version 1 of this file said that rulers were removed; that was wrong, because small ruler ticks remain at the edge of 17 images (10 in situ, 7 benign). They are named as an image-quality caveat in the description of each of those images.
+- Selection: ranked by a stable hash and balanced by class (about 45% in situ), by site (head and neck against trunk and limbs) and by contributor group. One image per lesion (`lesion_id`) and a centre-crop correlation check removed near-duplicates, including one duplicate pair found in version 1. Images were then checked by eye. Very large rulers, a skin-marker disc and an ink stain were removed. Version 1 of this file said that rulers were removed; that was wrong, because small ruler ticks remain at the edge of 22 images (14 in situ, 8 benign). They are named as an image-quality caveat in the description of each of those images.
 - Modification: downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78). Nothing was cropped, retouched, recoloured or annotated. The original SHA-256 and size are recorded, and the test suite verifies the checksum of each shipped file.
 - File names are ISIC ids, so they do not reveal the class.
 
@@ -53,7 +53,7 @@ Statements are limited to what the cited source reports. Clue cards, the decisio
 
 - Each image has a short description of the dermoscopic structures that are visible: an overall pattern, up to four structures, symmetry and image-quality caveats. The words come from a fixed bilingual vocabulary in `insitu-notes.js`, so every statement exists in English and Turkish and can be reviewed once.
 - **Who wrote them.** The Docutis assistant wrote them while looking at the downscaled 720 px copies. The images were shown again in random order with number labels only. This reduces diagnosis bias but does not remove it, because the same assistant selected the images. No physician has checked them.
-- **Conservative by design.** Where a structure could not be named with reasonable confidence, the image is marked "general hint" (17 images: 8 in situ, 9 benign) and shows the class-level guidance only. 139 images have a description. The descriptions say nothing about histology beyond the ISIC record, and they avoid diagnostic words.
+- **Conservative by design.** Where a structure could not be named with reasonable confidence, the image is marked "general hint" (21 images: 9 in situ, 12 benign) and shows the class-level guidance only. 196 images have a description. The descriptions say nothing about histology beyond the ISIC record, and they avoid diagnostic words.
 - The screen labels every description "Educational draft pending physician review". The notes file carries `reviewStatus: "clinician review required"` and `clinicalReview: null`, so these descriptions can be fed into review units. They are not entered in `review-status.json`.
 - ISIC metadata shown with the answer: dermoscopy type, size (mm) and the melanocytic flag, where the record has them.
 
@@ -75,8 +75,9 @@ Difficulty (easy, medium, hard) combines a visual rating (1 clear, 3 subtle) fro
 
 ## Limitations
 
-- 156 images from a few contributors (two supply 91%). Differences in image style between contributors can still act as a shortcut. The set is balanced by contributor group, class and site to reduce this, not to remove it.
-- Only one acral melanoma in situ is included. The acral filter mostly returned nail-unit lesions, which are a different teaching problem. The nevus and lentigo mimics of acral skin are not covered.
+- 217 images from a few contributors (two supply 90%). Differences in image style between contributors can still act as a shortcut. The set is balanced by contributor group, class and site to reduce this, not to remove it.
+- Eight acral melanomas in situ are included, but four of them are different lesions of a single patient. The acral filter mostly returned nail-unit lesions, which are a different teaching problem, so none are included. Acral nevi and the other benign acral lesions are covered by 13 images, one of them a non-melanocytic haemorrhage.
+- Melanoma in situ with a low-pigment appearance (8 images, subtype "hypo") is grouped by how the picture looks to the Docutis assistant. ISIC has no amelanotic or hypomelanotic field, and every one of these records is simply "Melanoma in situ", so none of them is a documented amelanotic melanoma. Benign pink mimics are the erythematous actinic keratoses and similar lesions already in the set; no further pink benign images were added because their labels did not say what they were.
 - The benign mimics are mostly nevi, keratoses and lentigines. Pigmented basal cell carcinoma, flat melanocytic lesions of the genital area and similar traps are not included.
 - The per-image descriptions are an AI reading of 720 px copies, they are not strictly blind, and no physician has checked them. Expect some wrong or missing structures. Report them, and review them before the label changes.
 - Difficulty is not empirically calibrated. The visual rating is one reader's judgement.
@@ -90,3 +91,13 @@ Difficulty (easy, medium, hard) combines a visual rating (1 clear, 3 subtle) fro
 ## Version 3 scoring migration
 
 Progress remains under `docutis-insitu-v1`, with state version 3 readable alongside versions 1 and 2. Existing repetition boxes remain. Legacy logs inferred from a management choice are tagged as legacy and excluded from the new diagnosis statistics; explicit classification logs retain their independent management choice after reload. No physician review status has changed.
+
+## Case-set additions: palms and soles, low-pigment melanoma in situ, facial mimics
+
+Sixty-one images were added to close three gaps. Every one is histopathology-confirmed in the ISIC record, CC-0 or CC-BY, not altered, from an adult, and listed in `assets/media/insitu/ATTRIBUTION.md`. Existing images, notes, review states and citations were not changed, except that the two existing images from palms or soles were moved into the new region and every image's compare partners were recomputed over the larger set.
+
+- **Palms and soles (region "acral").** A new region filter, class-level guidance for acral skin (in situ and benign) and two new sources: Saida et al. 2004 (parallel ridge pattern, PMID 15492186) and Lallas et al. 2015 (BRAAFF checklist, PMID 26211689). The guidance quotes only what those abstracts report. Eight melanomas in situ (all rated hard) and 13 benign lesions (12 melanocytic or lentigo, one haemorrhage) now sit there, and an acral image is compared only with acral images. Images of the nail unit were not included.
+- **Low-pigment melanoma in situ ("hypo").** Eight melanomas in situ that look pink, pale or only faintly pigmented, found by looking at the pictures, because ISIC has no amelanotic field. The label is a Docutis grouping, shown as "Low-pigment appearance" in the diagnosis table, and the ISIC diagnosis stays "Melanoma in situ". They are rated hard. No image in ISIC can be called a documented amelanotic melanoma in situ from its metadata.
+- **Facial mimics of lentigo maligna.** Seven more lentigo maligna or in situ cases on the head and neck, six more actinic keratoses (including two lichenoid and one erythematous), five lichen planus-like keratoses, five solar lentigines, four seborrheic keratoses, five atypical nevi and two other nevi on the head and neck, chosen from the harder look-alikes: brown granular or pseudonetwork patterns, grey-brown dots and pink backgrounds.
+- Descriptions were written the same way as before (fixed vocabulary, blind shuffled order, "general hint" where unsure) and remain an educational draft pending physician review.
+- Limits: one patient supplies four of the eight acral melanomas in situ, and the benign acral nevi, lentigo and haemorrhage were selected by the same assistant from the images ISIC labels as acral. The acral and low-pigment groups are still small, so accuracy shown for them is only a rough guide.

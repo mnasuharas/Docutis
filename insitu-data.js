@@ -253,6 +253,36 @@
       "doiUrl": "https://doi.org/10.1016/j.jaad.2015.01.030",
       "type": "article"
     },
+    "saida2004": {
+      "id": "saida2004",
+      "authors": "Saida T, Miyazaki A, Oguchi S et al.",
+      "year": 2004,
+      "title": "Significance of dermoscopic patterns in detecting malignant melanoma on acral volar skin: results of a multicenter study in Japan",
+      "journal": "Archives of dermatology",
+      "volume": "140",
+      "issue": "10",
+      "pages": "1233-8",
+      "doi": "10.1001/archderm.140.10.1233",
+      "pmid": "15492186",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15492186/",
+      "doiUrl": "https://doi.org/10.1001/archderm.140.10.1233",
+      "type": "article"
+    },
+    "lallas2015": {
+      "id": "lallas2015",
+      "authors": "Lallas A, Kyrgidis A, Koga H et al.",
+      "year": 2015,
+      "title": "The BRAAFF checklist: a new dermoscopic algorithm for diagnosing acral melanoma",
+      "journal": "The British journal of dermatology",
+      "volume": "173",
+      "issue": "4",
+      "pages": "1041-9",
+      "doi": "10.1111/bjd.14045",
+      "pmid": "26211689",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26211689/",
+      "doiUrl": "https://doi.org/10.1111/bjd.14045",
+      "type": "article"
+    },
     "lallas2016": {
       "id": "lallas2016",
       "authors": "Lallas A, Tschandl P, Kyrgidis A et al.",
@@ -676,6 +706,13 @@
           "Look for chaos (asymmetry of colour or structure) together with at least one clue: focal atypical network, regression with grey areas or peppering, irregular dots or globules at the edge, white lines (Part 1). If no clue is visible, ask about change and compare the lesion with the patient's other lesions.",
           "Chaos (renk veya yapı asimetrisi) ile birlikte en az bir ipucu ara: odaksal atipik ağ, gri alanlı veya ince noktalı regresyon, kenarda düzensiz nokta ya da globüller, beyaz çizgiler (1. Bölüm). Hiçbir ipucu görünmüyorsa değişimi sor ve lezyonu hastanın diğer lezyonlarıyla karşılaştır."),
         sources: ["rosendahl2012", "lallas2018", "seidenari2010"]
+      }),
+      acral: unit({
+        id: "feedback-in-situ-acral",
+        lookFor: L(
+          "Look for the parallel ridge pattern, the dermoscopic hallmark of acral melanoma, and for irregular diffuse pigmentation. In a Japanese series of 712 acral volar lesions the parallel ridge pattern had a specificity of 99.0% for melanoma and was more accurate for melanoma in situ than irregular diffuse pigmentation. About one third of acral melanomas show no parallel ridge pattern, so also check for irregular blotches and for asymmetry of structures and of colours, which the BRAAFF checklist counts as positive predictors.",
+          "Akral melanomanın dermoskopik belirteci olan paralel sırt paternini ve düzensiz yaygın pigmentasyonu ara. 712 akral volar lezyonluk bir Japon serisinde paralel sırt paterni melanom için %99,0 özgüllüğe sahipti ve melanoma in situ için düzensiz yaygın pigmentasyondan daha doğruydu. Akral melanomların yaklaşık üçte birinde paralel sırt paterni görülmez. Bu yüzden BRAAFF kontrol listesinin pozitif belirleyici saydığı düzensiz blokları ve yapı ile renk asimetrisini de kontrol et."),
+        sources: ["saida2004", "lallas2015"]
       })
     },
     benign: {
@@ -692,6 +729,13 @@
           "Look for an orderly pattern: the same colours and structures distributed evenly, without chaos and without a clue. Without chaos, Chaos and Clues moves on to the next lesion unless the lesion is a changing lesion in an adult or another listed exception.",
           "Düzenli bir patern ara: aynı renk ve yapılar eşit dağılmış, chaos ve ipucu yok. Chaos yoksa Chaos and Clues, değişen yetişkin lezyonu veya sayılan başka bir istisna değilse bir sonraki lezyona geçer."),
         sources: ["rosendahl2012", "rogers2016"]
+      }),
+      acral: unit({
+        id: "feedback-benign-acral",
+        lookFor: L(
+          "Look for a parallel furrow pattern or a lattice-like pattern. In melanocytic nevi on acral volar skin they had a specificity of 93.2% and a positive predictive value of 98.3% in a Japanese series. The BRAAFF checklist counts the furrow pattern and the fibrillar pattern as negative predictors, but a lesion with a ridge pattern or irregular blotches still needs a biopsy decision. Benign acral lesions are not always melanocytic.",
+          "Paralel oluk paternini veya kafes benzeri paterni ara. Akral volar deride melanositik nevüslerde bir Japon serisinde bunların özgüllüğü %93,2, pozitif prediktif değeri %98,3 idi. BRAAFF kontrol listesi oluk paternini ve fibriler paterni negatif belirleyici sayar. Ancak sırt paterni veya düzensiz blokları olan bir lezyon için yine biyopsi kararı gerekir. Benign akral lezyonlar her zaman melanositik değildir."),
+        sources: ["saida2004", "lallas2015"]
       })
     },
     classLevelNote: L(
@@ -733,7 +777,8 @@
       regions: {
         all: L("All regions", "Tüm bölgeler"),
         head_neck: L("Face, head and neck", "Yüz, baş ve boyun"),
-        trunk_limb: L("Trunk and extremities", "Gövde ve ekstremiteler")
+        trunk_limb: L("Trunk and extremities", "Gövde ve ekstremiteler"),
+        acral: L("Palms and soles (acral)", "Avuç içi ve ayak tabanı (akral)")
       },
       modes: {
         all: L("All images (spaced repetition)", "Tüm görüntüler (aralıklı tekrar)"),
