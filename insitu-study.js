@@ -261,22 +261,136 @@
     return false;
   }
 
-  // ---- Study record: preferences, study days and the daily review (exam records follow in a later part) ---------
+  // ---- Exam mode ---------------------------------------------------------------------
+  const EXAM_SIZES = Object.freeze([20, 40]);
+  const EXAM_SECONDS_PER_ITEM = 45;
+  const EXAM_IN_SITU_SHARE = 0.45;
+  const MAX_EXAMS = 30;
+  const examLimitSeconds = size => size * EXAM_SECONDS_PER_ITEM;
+  const ID_PATTERN = /^[A-Za-z0-9_.:-]{1,80}$/;
+
+  // A balanced random set: about 45% melanoma in situ, the rest other diagnoses, spread over diagnosis groups and regions
+  // (round robin over group and region), preferring images that were not in the previous exam. Not weighted by weak spots,
+  // so that the figures are comparable between exams.
+  function buildExam(images, size, rng, previousIds) {
+    const count = Math.min(size, images.length);
+    const avoid = new Set(previousIds || []);
+    const pick = (cls, quota) => {
+      const groups = new Map();
+      for (const image of images.filter(item => item.cls === cls)) {
+        const key = image.subtype + "|" + image.siteGroup;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(image);
+      }
+      const ordered = shuffle(Array.from(groups.values()), rng).map(list => shuffle(list, rng));
+      const chosen = [];
+      const fill = lists => {
+        while (chosen.length < quota && lists.some(list => list.length)) {
+          for (const list of lists) { if (chosen.length < quota && list.length) chosen.push(list.shift()); }
+        }
+      };
+      fill(ordered.map(list => list.filter(item => !avoid.has(item.id))));
+      if (chosen.length < quota) fill(ordered.map(list => list.filter(item => avoid.has(item.id))));
+      return chosen;
+    };
+    const wanted = Math.round(count * EXAM_IN_SITU_SHARE);
+    let inSitu = pick("in_situ", wanted);
+    let other = pick("benign", count - inSitu.length);
+    if (inSitu.length + other.length < count) inSitu = pick("in_situ", count - other.length);
+    return shuffle(inSitu.concat(other), rng).slice(0, count).map(image => ({ id: image.id, answer: null, confidence: null }));
+  }
+
+  function scoreExam(exam, images) {
+    const byId = new Map(images.map(image => [image.id, image]));
+    const rows = [];
+    for (const item of exam.items) {
+      const image = byId.get(item.id);
+      if (!image) continue;
+      const status = !item.answer ? "unanswered" : item.answer === image.cls ? "correct" : "wrong";
+      rows.push({ image, answer: item.answer, confidence: item.confidence, status });
+    }
+    const count = (cls, status) => rows.filter(row => row.image.cls === cls && row.status === status).length;
+    const tp = count("in_situ", "correct"), fn = count("in_situ", "wrong"), tn = count("benign", "correct"), fp = count("benign", "wrong");
+    const total = rows.length, correct = tp + tn;
+    const calibration = { sure: { n: 0, ok: 0 }, unsure: { n: 0, ok: 0 } };
+    for (const row of rows) if (row.confidence && row.answer) { calibration[row.confidence].n += 1; if (row.status === "correct") calibration[row.confidence].ok += 1; }
+    const groups = new Map();
+    for (const row of rows) {
+      const group = groups.get(row.image.subtype) || { key: row.image.subtype, cls: row.image.cls, n: 0, ok: 0, unanswered: 0 };
+      group.n += 1; if (row.status === "correct") group.ok += 1; if (row.status === "unanswered") group.unanswered += 1;
+      groups.set(row.image.subtype, group);
+    }
+    return {
+      rows, total, correct, tp, fn, tn, fp,
+      answered: rows.filter(row => row.status !== "unanswered").length,
+      unanswered: rows.filter(row => row.status === "unanswered").length,
+      accuracy: total ? correct / total : null,
+      sensitivity: tp + fn ? tp / (tp + fn) : null, specificity: tn + fp ? tn / (tn + fp) : null,
+      sensitivityCI: engine.wilson(tp, tp + fn), specificityCI: engine.wilson(tn, tn + fp),
+      calibration,
+      groups: Array.from(groups.values()).sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - a.n || (a.key < b.key ? -1 : 1)),
+      missedInSitu: rows.filter(row => row.image.cls === "in_situ" && row.status !== "correct"),
+      wrong: rows.filter(row => row.status !== "correct")
+    };
+  }
+
+  // Newest first. `delta` is the change in accuracy (percentage points) from the exam before it; `sameSize` says whether both had the same length.
+  function compareExams(exams, images) {
+    const ordered = exams.slice().sort((a, b) => a.at - b.at);
+    const scores = ordered.map(exam => scoreExam(exam, images));
+    return ordered.map((exam, index) => ({
+      exam, score: scores[index],
+      delta: index && scores[index].accuracy != null && scores[index - 1].accuracy != null ? Math.round((scores[index].accuracy - scores[index - 1].accuracy) * 100) : null,
+      sameSize: index > 0 && ordered[index - 1].size === exam.size
+    })).reverse();
+  }
+
+  // Exam answers become ordinary first answers: they count in the statistics and move the review boxes.
+  function finishExam(state, exam, images) {
+    const byId = new Map(images.map(image => [image.id, image]));
+    let next = state;
+    exam.items.forEach((item, index) => {
+      const image = byId.get(item.id);
+      if (!image || !item.answer) return;
+      next = engine.record(next, image, item.answer, exam.at - (exam.items.length - index) * 1000, { confidence: item.confidence, assessment: "classification", observation: null });
+    });
+    return next;
+  }
+
+  // ---- Study record: preferences, study days, the daily review and exams ---------
   const MAX_DAYS = 800;
-  const emptyStudy = () => ({ version: STUDY_VERSION, prefs: { adaptive: true, dailySize: 12 }, days: [], daily: null });
+  const emptyStudy = () => ({ version: STUDY_VERSION, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, days: [], daily: null, exams: [], activeExam: null });
+  const cleanItems = list => Array.isArray(list) ? list.filter(item => item && typeof item.id === "string" && ID_PATTERN.test(item.id)).slice(0, 40)
+    .map(item => ({ id: item.id, answer: item.answer === "in_situ" || item.answer === "benign" ? item.answer : null, confidence: engine.CONFIDENCE.includes(item.confidence) && (item.answer === "in_situ" || item.answer === "benign") ? item.confidence : null })) : [];
+  const whole = (value, max) => Math.min(max, Math.max(0, Math.trunc(value) || 0));
+  const stamp = value => typeof value === "number" && Number.isFinite(value) && value > 0 && value < 4102444800000 ? Math.trunc(value) : null;
+  function sanitizeExam(raw) {
+    if (!raw || typeof raw !== "object" || !EXAM_SIZES.includes(raw.size)) return null;
+    const items = cleanItems(raw.items);
+    const startedAt = stamp(raw.startedAt), at = stamp(raw.at);
+    if (!items.length || !startedAt) return null;
+    return { at: at || startedAt, startedAt, size: raw.size, limitSec: examLimitSeconds(raw.size), durationSec: whole(raw.durationSec, 7200), items };
+  }
   function sanitizeStudy(raw) {
     const study = emptyStudy();
     if (!raw || typeof raw !== "object" || raw.version !== STUDY_VERSION) return study;
     if (raw.prefs && typeof raw.prefs === "object") {
       if (raw.prefs.adaptive === false) study.prefs.adaptive = false;
       if (DAILY_SIZES.includes(raw.prefs.dailySize)) study.prefs.dailySize = raw.prefs.dailySize;
+      if (EXAM_SIZES.includes(raw.prefs.examSize)) study.prefs.examSize = raw.prefs.examSize;
     }
     if (Array.isArray(raw.days)) study.days = Array.from(new Set(raw.days.filter(value => typeof value === "string" && DAY_KEY.test(value)))).sort().slice(-MAX_DAYS);
     const daily = raw.daily;
     if (daily && typeof daily === "object" && typeof daily.date === "string" && DAY_KEY.test(daily.date)) {
-      const whole = (value, max) => Math.min(max, Math.max(0, Math.trunc(value) || 0));
       study.daily = { date: daily.date, size: whole(daily.size, 40), done: daily.done === true, correct: whole(daily.correct, 80), total: whole(daily.total, 80) };
     }
+    if (Array.isArray(raw.exams)) {
+      const seen = new Set();
+      study.exams = raw.exams.map(sanitizeExam).filter(exam => exam && !seen.has(exam.at) && seen.add(exam.at)).sort((a, b) => a.at - b.at).slice(-MAX_EXAMS);
+    }
+    const active = sanitizeExam(raw.activeExam);
+    if (active && raw.activeExam.at == null) study.activeExam = Object.assign({}, active, { at: undefined, index: whole(raw.activeExam.index, active.items.length - 1) });
+    if (study.activeExam) delete study.activeExam.at;
     return study;
   }
   function loadStudy(storage) {
@@ -320,6 +434,7 @@
       items: bundle.insitu ? Object.keys(bundle.insitu.items).length : 0,
       answers: bundle.insitu ? bundle.insitu.log.length : 0,
       days: bundle.study ? bundle.study.days.length : 0,
+      exams: bundle.study ? bundle.study.exams.length : 0,
       lists: (bundle.training ? bundle.training.patternIds.length : 0) + (bundle.subtle ? bundle.subtle.length : 0) + (bundle.contrast ? bundle.contrast.ids.length : 0),
       exportedAt: typeof raw.exportedAt === "string" ? raw.exportedAt.slice(0, 40) : null
     } };
@@ -344,6 +459,9 @@
     const merged = sanitizeStudy({ version: STUDY_VERSION, prefs: local.prefs, days: local.days.concat(incoming.days), daily: null });
     const dailies = [local.daily, incoming.daily].filter(Boolean).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (a.done ? 1 : 0) - (b.done ? 1 : 0));
     merged.daily = dailies.length ? dailies[dailies.length - 1] : null;
+    const seen = new Set();
+    merged.exams = local.exams.concat(incoming.exams).filter(exam => !seen.has(exam.at) && seen.add(exam.at)).sort((a, b) => a.at - b.at).slice(-MAX_EXAMS);
+    merged.activeExam = local.activeExam;
     return merged;
   }
   const union = (a, b) => Array.from(new Set((a || []).concat(b || [])));
@@ -366,7 +484,7 @@
     return { ok: failed.length === 0, written, failed };
   }
 
-  return Object.freeze({ STUDY_KEY, STUDY_VERSION, DAY, MIN_GROUP, QUEUE_SIZE, DIMENSIONS, DAILY_SIZES, BACKUP_KEYS, BACKUP_FORMAT, shuffle, weightedOrder, weightedPick, profile, imageWeight, pickAdaptive,
-    entriesOf, groupQueue, missedQueue, overconfidentIds, overconfidentQueue, cluePool, clueOrder, weakSpots, trend, dailyQueue, dayKey, activeDays, streak, touchDay,
+  return Object.freeze({ STUDY_KEY, STUDY_VERSION, DAY, MIN_GROUP, QUEUE_SIZE, DIMENSIONS, DAILY_SIZES, EXAM_SIZES, EXAM_SECONDS_PER_ITEM, MAX_EXAMS, BACKUP_KEYS, BACKUP_FORMAT, shuffle, weightedOrder, weightedPick, profile, imageWeight, pickAdaptive,
+    entriesOf, groupQueue, missedQueue, overconfidentIds, overconfidentQueue, cluePool, clueOrder, weakSpots, trend, dailyQueue, dayKey, activeDays, streak, touchDay, examLimitSeconds, buildExam, scoreExam, compareExams, finishExam,
     emptyStudy, sanitizeStudy, loadStudy, saveStudy, exportBundle, parseBundle, mergeInsitu, mergeStudy, applyBundle });
 });
