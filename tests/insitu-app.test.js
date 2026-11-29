@@ -50,7 +50,7 @@ class Node {
   removeAttribute(key) { delete this.attrs[key]; }
 }
 
-function build({ lang = "en", url = "https://example.org/Docutis/", failScripts = false, store = {} } = {}) {
+function build({ lang = "en", url = "https://example.org/Docutis/", failScripts = false, store = {}, extras = {} } = {}) {
   const doc = { ids: {}, loaded: [], documentElement: { lang }, readyState: "complete", handlers: {} };
   doc.addEventListener = (type, callback) => { (doc.handlers[type] ||= []).push(callback); };
   doc.removeEventListener = (type, callback) => { doc.handlers[type] = (doc.handlers[type] || []).filter(item => item !== callback); };
@@ -76,7 +76,7 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
   const win = { location: { href: url }, history, addEventListener() {}, removeEventListener() {}, localStorage: {
     getItem: key => (key in store ? store[key] : null), setItem: (key, value) => { store[key] = value; }, removeItem: key => { delete store[key]; } },
     confirm: () => true };
-  const context = vm.createContext({ window: win, document: doc, URL, MutationObserver, setImmediate, Intl, Date, Math, JSON, Map, Set, Promise, console, Image: class { set src(value) { this._src = value; } } });
+  const context = vm.createContext(Object.assign({ window: win, document: doc, URL, MutationObserver, setImmediate, setTimeout, Intl, Date, Math, JSON, Map, Set, Promise, console, Blob, Number, Array, Object, String, Image: class { set src(value) { this._src = value; } } }, extras));
   win.document = doc;
   vm.runInContext(read("insitu-app.js"), context);
   const flush = () => new Promise(resolve => setImmediate(() => setImmediate(() => setImmediate(resolve))));
@@ -538,7 +538,10 @@ test("localisation hides diagnosis, requires structure and position, reveals dra
   page.root.buttons("Vaka Notlarını Aç")[0].click();
   assert.equal(page.root.byClass("insitu-notes").length, 1);
   assert.match(page.root.textContent, /uzman referansı değildir/);
-  assert.equal(JSON.stringify(page.store), before);
+  const after = Object.assign({}, page.store); const studyAfter = JSON.parse(after["docutis-study-v1"]); delete after["docutis-study-v1"];
+  assert.equal(JSON.stringify(after), before, "no answer, location or score is saved");
+  assert.equal(studyAfter.days.length, 1, "only the study day (for the streak) is recorded");
+  assert.deepEqual(Object.keys(studyAfter).sort(), ["daily", "days", "prefs", "version"]);
   assert.equal(page.doc.getElementById("insitu-pin-clue").disabled, true);
   page.root.buttons("Sonraki Görüntü")[0].click();
   assert.match(page.root.textContent, /Vaka 2 \/ 196/);
@@ -689,4 +692,140 @@ test("the Turkish weak-spot view uses the requested labels and no German", async
   assert.doesNotMatch(text.replace(/Nachsorge/g, ""), /\b(und|nicht|oder|Befund|Verlauf)\b/);
   page.root.buttons("Kaçırdığım In Situ Görüntülerini Çalış")[0].click();
   assert.match(page.root.textContent, /Kaçırdıklarım Oturumu · Kart 1 \/ 6/);
+});
+
+// ---- Daily review, streak and backup ----------------------------------------------
+async function settle(page, rounds = 4) { for (let i = 0; i < rounds; i += 1) await page.flush(); }
+function answerCorrectly(page) { const image = currentImage(page); decide(page, image.cls === "in_situ" ? "biopsy" : "routine", image.cls); return image; }
+
+test("the daily review runs a fixed mixed set, records the day and shows the streak afterwards", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=daily" });
+  await page.show();
+  assert.match(page.root.textContent, /Daily Review/);
+  assert.match(page.root.textContent, /Streak: 0 days/);
+  assert.match(page.root.textContent, /Today: not started yet/);
+  assert.match(page.root.textContent, /Due for repetition: 0 · New images: 217/);
+  assert.match(page.root.textContent, /Waiting in Other Modules/);
+  page.doc.getElementById("insitu-daily-size").value = "10"; page.doc.getElementById("insitu-daily-size").dispatch("change");
+  assert.equal(JSON.parse(page.store["docutis-study-v1"]).prefs.dailySize, 10);
+  page.doc.getElementById("insitu-daily-start").click();
+  assert.match(page.root.textContent, /Daily Review · Card 1 \/ 10/);
+  assert.equal(page.root.buttons("Daily Review")[0].getAttribute("aria-pressed"), "true");
+  const seen = new Set();
+  for (let i = 0; i < 10; i += 1) { seen.add(answerCorrectly(page).id); next(page); }
+  assert.equal(seen.size, 10);
+  assert.match(page.root.textContent, /Daily Review · Finished/);
+  assert.match(page.root.textContent, /First tries correct: 10 of 10 \(100%\)/);
+  assert.match(page.root.textContent, /Streak: 1 day · best 1 day/);
+  const record = JSON.parse(page.store["docutis-study-v1"]);
+  assert.deepEqual(record.daily.correct, 10); assert.equal(record.daily.done, true); assert.equal(record.days.length, 1);
+  page.root.buttons("Back to Daily Review")[0].click();
+  assert.match(page.root.textContent, /Today: done, 10 of 10 first tries correct/);
+  assert.equal(page.root.buttons("One More Round").length, 1);
+  assert.match(page.root.textContent, /Streak: 1 day/);
+});
+
+test("ending the daily review early does not mark the day as done, and the Turkish view has no German", async () => {
+  const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=daily" });
+  await page.show();
+  const text = page.root.textContent;
+  for (const phrase of ["Günlük Tekrar", "Seri: 0 gün", "Bugün: henüz başlamadı", "Oturum başına görüntü", "Bugünkü Tekrarı Başlat", "Diğer Modüllerde Bekleyenler"]) assert.ok(text.includes(phrase), phrase);
+  assert.doesNotMatch(text, /\b(und|nicht|oder|Befund)\b/);
+  page.doc.getElementById("insitu-daily-start").click();
+  answerCorrectly(page);
+  page.root.buttons("Sonraki Görüntü")[0].click();
+  page.root.buttons("Oturumu Bitir")[0].click();
+  assert.match(page.root.textContent, /Günlük Tekrar · Tamamlandı/);
+  assert.equal(JSON.parse(page.store["docutis-study-v1"] || "{\"daily\":null}").daily, null, "an unfinished review is not a finished day");
+  page.root.buttons("Günlük Tekrara Dön")[0].click();
+  assert.match(page.root.textContent, /Bugün: çalışıldı, günlük tekrar bitmedi/);
+  assert.match(page.root.textContent, /Seri: 1 gün/);
+});
+
+test("the streak counts days with answers from an earlier visit and the best run", async () => {
+  const day = 86400000, now = Date.now();
+  let state = realEngine.emptyState();
+  [3, 2, 1].forEach((age, index) => { state = realEngine.record(state, realImages[index], realImages[index].cls, now - age * day, { decision: "routine", assessment: "classification", observation: null }); });
+  const page = build({ url: "https://example.org/Docutis/?insitu=daily", store: { "docutis-insitu-v1": JSON.stringify(state) } });
+  await page.show();
+  assert.match(page.root.textContent, /Streak: 3 days · best 3 days/);
+  assert.match(page.root.textContent, /Today: not started yet/);
+});
+
+test("a backup can be copied or downloaded, and imported by merge or replace, with clear messages", async () => {
+  const captured = {};
+  class FakeURL extends URL { static createObjectURL(blob) { captured.blob = blob; return "blob:docutis"; } static revokeObjectURL() { captured.revoked = true; } }
+  const written = [];
+  const extras = { URL: FakeURL, navigator: { clipboard: { writeText: async text => { written.push(text); } } } };
+  let state = realEngine.emptyState();
+  realImages.slice(0, 5).forEach((image, index) => { state = realEngine.record(state, image, image.cls, Date.now() - (index + 1) * 60000, { decision: "routine", assessment: "classification", observation: null }); });
+  const source = build({ url: "https://example.org/Docutis/?insitu=backup", extras, store: { "docutis-insitu-v1": JSON.stringify(state), "docutis-subtle-revisit-v1": JSON.stringify(["s1"]), "docutis-language": "en", other: "private" } });
+  await source.show();
+  assert.match(source.root.textContent, /Backup and Transfer/);
+  assert.ok(source.root.byClass("insitu-subnav")[0].byTag("button").some(b => b.getAttribute("aria-pressed") === "true" && b.textContent === "Backup"));
+  source.root.buttons("Download Backup File")[0].click();
+  await settle(source);
+  assert.ok(captured.blob && captured.blob.type === "application/json");
+  const text = await captured.blob.text();
+  const parsed = JSON.parse(text);
+  assert.equal(parsed.format, "docutis-progress");
+  assert.deepEqual(Object.keys(parsed.keys).sort(), ["docutis-insitu-v1", "docutis-subtle-revisit-v1"]);
+  assert.ok(!text.includes("private"));
+  assert.match(source.root.textContent, /The backup file was created/);
+  source.root.buttons("Copy Backup Text")[0].click();
+  await settle(source);
+  assert.equal(JSON.parse(written[0]).format, "docutis-progress");
+  assert.match(source.root.textContent, /The backup text was copied/);
+
+  // Another device: merge by pasting, then replace by choosing a file.
+  const phone = build({ url: "https://example.org/Docutis/?insitu=backup", extras, store: { "docutis-subtle-revisit-v1": JSON.stringify(["s2"]) } });
+  await phone.show();
+  const area = phone.doc.getElementById("insitu-backup-text");
+  area.value = "this is not a backup"; area.dispatch("input");
+  phone.root.buttons("Check Backup")[0].click();
+  assert.match(phone.root.byClass("insitu-error")[0].textContent, /not a valid backup/);
+  assert.equal(phone.doc.getElementById("insitu-backup-status").getAttribute("role"), "status");
+  phone.doc.getElementById("insitu-backup-text").value = text; phone.doc.getElementById("insitu-backup-text").dispatch("input");
+  phone.root.buttons("Check Backup")[0].click();
+  const preview = phone.doc.getElementById("insitu-backup-preview");
+  assert.match(preview.textContent, /Images with progress: 5/);
+  assert.match(preview.textContent, /Saved answers: 5/);
+  assert.equal(phone.store["docutis-insitu-v1"], undefined, "nothing is written before the learner chooses");
+  phone.root.buttons("Merge")[0].click();
+  assert.match(phone.root.textContent, /merged into the progress on this device/);
+  assert.equal(JSON.parse(phone.store["docutis-insitu-v1"]).log.length, 5);
+  assert.deepEqual(JSON.parse(phone.store["docutis-subtle-revisit-v1"]).sort(), ["s1", "s2"]);
+
+  // Declining a replace keeps everything.
+  phone.doc.getElementById("insitu-backup-text").value = text; phone.doc.getElementById("insitu-backup-text").dispatch("input");
+  phone.root.buttons("Check Backup")[0].click();
+  const before = JSON.stringify(phone.store);
+  phone.win.confirm = () => false;
+  phone.root.buttons("Replace")[0].click();
+  assert.equal(JSON.stringify(phone.store), before);
+  phone.win.confirm = () => true;
+  phone.root.buttons("Replace")[0].click();
+  assert.match(phone.root.textContent, /Backup restored on this device/);
+  assert.deepEqual(JSON.parse(phone.store["docutis-subtle-revisit-v1"]), ["s1"]);
+
+  const viaFile = build({ url: "https://example.org/Docutis/?insitu=backup", extras });
+  await viaFile.show();
+  const input = viaFile.doc.getElementById("insitu-backup-file");
+  input.files = [{ text: async () => text }];
+  input.dispatch("change");
+  await settle(viaFile);
+  assert.match(viaFile.doc.getElementById("insitu-backup-preview").textContent, /Images with progress: 5/);
+  viaFile.root.buttons("Cancel")[0].click();
+  assert.equal(viaFile.root.byClass("insitu-callout").length, 0);
+});
+
+test("the Turkish backup view is complete and the clipboard fallback shows the text", async () => {
+  const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=backup", extras: { navigator: {} }, store: { "docutis-subtle-revisit-v1": JSON.stringify(["s1"]) } });
+  await page.show();
+  const text = page.root.textContent;
+  for (const phrase of ["Yedek ve Aktarım", "Yedek Kaydet", "Yedek Dosyasını İndir", "Yedek Metnini Kopyala", "Yedeği İçe Aktar", "Yedeği Denetle", "Ya da yedek metnini yapıştır"]) assert.ok(text.includes(phrase), phrase);
+  assert.doesNotMatch(text, /\b(und|nicht|oder|Befund)\b/);
+  page.root.buttons("Yedek Metnini Kopyala")[0].click();
+  assert.match(page.root.textContent, /Burada kopyalamaya izin verilmedi/);
+  assert.equal(JSON.parse(page.doc.getElementById("insitu-backup-text").value).format, "docutis-progress");
 });

@@ -9,7 +9,7 @@
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
-  const STUDY_VIEWS = ["weak"];
+  const STUDY_VIEWS = ["weak", "daily", "backup"];
   const PARTS = ["clues", "face", "quiz", "card"];
   const lang = () => document.documentElement.lang === "tr" ? "tr" : "en";
   const pick = pair => pair[lang()];
@@ -192,7 +192,7 @@
       const entry = view.queue.entries[view.queue.index];
       const image = entry && byId.get(entry.id);
       view.current = image ? { image, reason: entry.retry ? "retry" : view.queue.kind } : null;
-      if (!image) view.queue.done = true;
+      if (!image) { view.queue.done = true; view.queue.completed = true; }
     } else if (view.forced) { view.current = { image: view.forced, reason: "retry" }; view.forced = null; }
     else {
       const choices = pool();
@@ -767,7 +767,7 @@
     const photo = add(frame, "img", null, "insitu-pin-photo", { src: image.file, width: image.width, height: image.height, alt: say("Dermoscopy image; diagnosis hidden", "Dermoskopi görüntüsü; tanı gizli") });
     const marker = add(frame, "span", "+", "insitu-pin-marker", { "aria-hidden": "true" });
     const status = add(panel, "p", "", "insitu-muted", { role: "status", "aria-live": "polite" });
-    const reveal = button(panel, say("Reveal Case Notes", "Vaka Notlarını Aç"), () => { if (!pinView.clue || !pinView.point) return; pinView.revealed = true; render(); }, "insitu-button insitu-primary");
+    const reveal = button(panel, say("Reveal Case Notes", "Vaka Notlarını Aç"), () => { if (!pinView.clue || !pinView.point) return; pinView.revealed = true; if (study.touchDay(studyState, Date.now())) study.saveStudy(storage(), studyState); render(); }, "insitu-button insitu-primary");
     function paint() {
       marker.hidden = !pinView.point;
       if (pinView.point) {
@@ -825,16 +825,34 @@
   function renderQueueSummary(panel) {
     const queue = view.queue;
     const total = queue.results.length, right = queue.results.filter(result => result.ok).length;
+    if (queue.kind === "daily" && queue.completed && !queue.recorded) {
+      queue.recorded = true;
+      studyState.daily = { date: study.dayKey(Date.now()), size: total, done: true, correct: right, total };
+      study.touchDay(studyState, Date.now());
+      study.saveStudy(storage(), studyState);
+    }
     add(panel, "h3", pick(queue.label) + " · " + say("Finished", "Tamamlandı"), null, { tabindex: "-1", id: "insitu-queue-summary" });
     add(panel, "p", total ? say("First tries correct: " + right + " of " + total + " (" + percent(right / total) + ").", "İlk denemede doğru: " + total + " görüntüden " + right + " (" + percent(right / total) + ").") : say("No images were answered in this session.", "Bu oturumda hiçbir görüntü cevaplanmadı."), "insitu-callout", { role: "status" });
     add(panel, "p", say("Missed images returned once in the same session. Your review boxes were updated like in normal practice.", "Kaçırılan görüntüler aynı oturumda bir kez geri geldi. Tekrar kutuların normal çalışmadaki gibi güncellendi."), "insitu-muted");
+    if (queue.kind === "daily") {
+      const streak = study.streak(study.activeDays(state, studyState), Date.now());
+      add(panel, "p", say("Streak: ", "Seri: ") + streak.current + say(streak.current === 1 ? " day" : " days", " gün") + " · " + say("best ", "en iyi ") + streak.best + say(streak.best === 1 ? " day" : " days", " gün"), "insitu-callout", { role: "status" });
+    }
     const row = add(panel, "div", null, "insitu-row");
-    button(row, say("Back to My Weak Spots", "Zayıf Noktalarıma Dön"), () => selectQuizView("weak"), "insitu-button insitu-primary");
+    button(row, queue.tab === "daily" ? say("Back to Daily Review", "Günlük Tekrara Dön") : say("Back to My Weak Spots", "Zayıf Noktalarıma Dön"), () => selectQuizView(queue.tab), "insitu-button insitu-primary");
     button(row, say("Keep Practising", "Çalışmaya Devam Et"), () => selectQuizView("practice"), "insitu-button");
+  }
+  // After an import: read everything again from storage and start from a clean session.
+  function reload() {
+    const store = storage();
+    state = store ? engine.load(store, images) : engine.emptyState();
+    studyState = study.loadStudy(store);
+    view.queue = null; view.current = null; view.answered = null; view.forced = null; view.session = engine.newSession();
+    pinView.order = null;
   }
   function studyApi() {
     return { add, button, link, say, pick, percent, data, images, notes, engine, study, byId, view, storage, startQueue, render,
-      getState: () => state, getStudy: () => studyState, saveStudy: () => study.saveStudy(storage(), studyState) };
+      getState: () => state, getStudy: () => studyState, saveStudy: () => study.saveStudy(storage(), studyState), reload };
   }
   function renderStudyView(panel) {
     if (view.studyFailed) {
@@ -865,7 +883,7 @@
     if (view.quizView === "practice" && (!view.session || view.session.asked === 0) && !view.answered) add(panel, "p", pick(data.quiz.intro), "insitu-lead");
     const bar = add(panel, "div", null, "insitu-subnav", { role: "group", "aria-label": say("Quiz views", "Sınav görünümleri") });
     const active = view.queue ? view.queue.tab : view.quizView;
-    [["practice", say("Practice", "Çalışma")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["weak", say("My Weak Spots", "Zayıf Noktalarım")], ["stats", say("Statistics", "İstatistik")]].forEach(([id, label]) => {
+    [["practice", say("Practice", "Çalışma")], ["daily", say("Daily Review", "Günlük Tekrar")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["weak", say("My Weak Spots", "Zayıf Noktalarım")], ["stats", say("Statistics", "İstatistik")], ["backup", say("Backup", "Yedek")]].forEach(([id, label]) => {
       const b = button(bar, label, () => selectQuizView(id), "insitu-button" + (active === id ? " insitu-active" : ""));
       b.setAttribute("aria-pressed", String(active === id));
     });

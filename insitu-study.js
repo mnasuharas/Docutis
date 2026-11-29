@@ -192,12 +192,91 @@
     return buckets.map(bucket => Object.assign(bucket, { rate: bucket.n ? bucket.ok / bucket.n : null }));
   }
 
-  // ---- Study record (preferences; later also days, exams and the daily review) ---------
-  const emptyStudy = () => ({ version: STUDY_VERSION, prefs: { adaptive: true } });
+  // ---- Daily review ---------------------------------------------------------------
+  const DAILY_SIZES = Object.freeze([10, 12, 15]);
+
+  // Due images first (weak ones earlier, low boxes earlier), then new images, then the ones due soonest.
+  // At least 30% of each class so that the set does not give the answer away.
+  function dailyQueue(images, state, now, size, rng) {
+    const count = size || 12;
+    const prof = profile(state, images, now);
+    const weightOf = image => {
+      const item = state.items[image.id];
+      return imageWeight(image, prof, item) * (item && item.due <= now ? 1 + (engine.BOXES - item.box) * 0.3 : 1);
+    };
+    const due = [], fresh = [], ahead = [];
+    for (const image of images) {
+      const item = state.items[image.id];
+      if (!item) fresh.push(image); else if (item.due <= now) due.push(image); else ahead.push(image);
+    }
+    ahead.sort((a, b) => state.items[a.id].due - state.items[b.id].due || (a.id < b.id ? -1 : 1));
+    const ordered = weightedOrder(due, weightOf, rng).concat(weightedOrder(fresh, weightOf, rng), ahead);
+    const picked = ordered.slice(0, count);
+    const rest = ordered.slice(count);
+    const minEach = Math.min(Math.floor(count * 0.3), Math.floor(picked.length / 2));
+    for (const cls of ["in_situ", "benign"]) {
+      const of = value => picked.filter(image => image.cls === value).length;
+      while (of(cls) < minEach && of(cls === "in_situ" ? "benign" : "in_situ") > minEach) {
+        const candidate = rest.find(image => image.cls === cls);
+        let drop = -1;
+        for (let k = picked.length - 1; k >= 0; k -= 1) if (picked[k].cls !== cls) { drop = k; break; }
+        if (!candidate || drop < 0) break;
+        rest.splice(rest.indexOf(candidate), 1);
+        picked.splice(drop, 1, candidate);
+      }
+    }
+    return entriesOf(shuffle(picked.map(image => image.id), rng));
+  }
+
+  // ---- Study days and streak ------------------------------------------------------------
+  const pad = value => String(value).padStart(2, "0");
+  const dayKey = ms => { const date = new Date(ms); return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()); };
+  const shiftDay = (ms, days) => { const date = new Date(ms); return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12).getTime(); };
+  const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+  // Days with any recorded answer (from the answer log) plus days marked by activities that are not logged.
+  function activeDays(state, study) {
+    const days = new Set(study && Array.isArray(study.days) ? study.days : []);
+    for (const entry of state.log) days.add(dayKey(entry.at));
+    return days;
+  }
+  function streak(days, now) {
+    const today = dayKey(now);
+    let cursor = days.has(today) ? now : shiftDay(now, -1);
+    let current = 0;
+    while (days.has(dayKey(cursor))) { current += 1; cursor = shiftDay(cursor, -1); }
+    let best = 0, run = 0, previous = null;
+    for (const key of Array.from(days).filter(value => DAY_KEY.test(value)).sort()) {
+      const [y, m, d] = key.split("-").map(Number);
+      const at = new Date(y, m - 1, d, 12).getTime();
+      run = previous !== null && dayKey(shiftDay(previous, 1)) === key ? run + 1 : 1;
+      previous = at;
+      if (run > best) best = run;
+    }
+    return { current, best: Math.max(best, current), today: days.has(today), total: days.size };
+  }
+  function touchDay(study, now) {
+    const key = dayKey(now);
+    if (!study.days.includes(key)) { study.days.push(key); study.days.sort(); if (study.days.length > MAX_DAYS) study.days.splice(0, study.days.length - MAX_DAYS); return true; }
+    return false;
+  }
+
+  // ---- Study record: preferences, study days and the daily review (exam records follow in a later part) ---------
+  const MAX_DAYS = 800;
+  const emptyStudy = () => ({ version: STUDY_VERSION, prefs: { adaptive: true, dailySize: 12 }, days: [], daily: null });
   function sanitizeStudy(raw) {
     const study = emptyStudy();
     if (!raw || typeof raw !== "object" || raw.version !== STUDY_VERSION) return study;
-    if (raw.prefs && typeof raw.prefs === "object" && raw.prefs.adaptive === false) study.prefs.adaptive = false;
+    if (raw.prefs && typeof raw.prefs === "object") {
+      if (raw.prefs.adaptive === false) study.prefs.adaptive = false;
+      if (DAILY_SIZES.includes(raw.prefs.dailySize)) study.prefs.dailySize = raw.prefs.dailySize;
+    }
+    if (Array.isArray(raw.days)) study.days = Array.from(new Set(raw.days.filter(value => typeof value === "string" && DAY_KEY.test(value)))).sort().slice(-MAX_DAYS);
+    const daily = raw.daily;
+    if (daily && typeof daily === "object" && typeof daily.date === "string" && DAY_KEY.test(daily.date)) {
+      const whole = (value, max) => Math.min(max, Math.max(0, Math.trunc(value) || 0));
+      study.daily = { date: daily.date, size: whole(daily.size, 40), done: daily.done === true, correct: whole(daily.correct, 80), total: whole(daily.total, 80) };
+    }
     return study;
   }
   function loadStudy(storage) {
@@ -208,6 +287,86 @@
     try { storage.setItem(STUDY_KEY, JSON.stringify(study)); return true; } catch (error) { return false; }
   }
 
-  return Object.freeze({ STUDY_KEY, STUDY_VERSION, DAY, MIN_GROUP, QUEUE_SIZE, DIMENSIONS, shuffle, weightedOrder, weightedPick, profile, imageWeight, pickAdaptive,
-    entriesOf, groupQueue, missedQueue, overconfidentIds, overconfidentQueue, cluePool, clueOrder, weakSpots, trend, emptyStudy, sanitizeStudy, loadStudy, saveStudy });
+  // ---- Backup: one JSON file with everything the learner stored in this browser ---------------
+  const TRAINING_KEY = "docutis-training-revisit-v1", SUBTLE_KEY = "docutis-subtle-revisit-v1", CONTRAST_KEY = "docutis-contrast-lab-revisit-v1";
+  const BACKUP_KEYS = Object.freeze([engine.STORAGE_KEY, STUDY_KEY, TRAINING_KEY, SUBTLE_KEY, CONTRAST_KEY]);
+  const BACKUP_FORMAT = "docutis-progress";
+  const MAX_BACKUP_CHARS = 6000000;
+  const cleanIds = list => Array.isArray(list) ? Array.from(new Set(list.filter(id => typeof id === "string" && /^[A-Za-z0-9_.:-]{1,80}$/.test(id)))).slice(0, 500) : [];
+  const readJson = (storage, key) => { try { const text = storage && storage.getItem(key); return text ? JSON.parse(text) : undefined; } catch (error) { return undefined; } };
+
+  function exportBundle(storage, now) {
+    const keys = {};
+    for (const key of BACKUP_KEYS) { const value = readJson(storage, key); if (value !== undefined && value !== null) keys[key] = value; }
+    return { format: BACKUP_FORMAT, version: 1, exportedAt: new Date(now).toISOString(), keys };
+  }
+  // Reads a backup text without touching storage. Everything is re-validated; unknown keys and fields are dropped.
+  function parseBundle(text, images) {
+    if (typeof text !== "string" || !text.trim()) return { ok: false, error: "empty" };
+    if (text.length > MAX_BACKUP_CHARS) return { ok: false, error: "large" };
+    let raw;
+    try { raw = JSON.parse(text); } catch (error) { return { ok: false, error: "json" }; }
+    if (!raw || typeof raw !== "object" || raw.format !== BACKUP_FORMAT || raw.version !== 1 || !raw.keys || typeof raw.keys !== "object") return { ok: false, error: "format" };
+    const keys = raw.keys, bundle = {};
+    if (keys[engine.STORAGE_KEY] && typeof keys[engine.STORAGE_KEY] === "object") bundle.insitu = engine.sanitize(keys[engine.STORAGE_KEY], images);
+    if (keys[STUDY_KEY] && typeof keys[STUDY_KEY] === "object") bundle.study = sanitizeStudy(keys[STUDY_KEY]);
+    const training = keys[TRAINING_KEY];
+    if (training && typeof training === "object") bundle.training = { schemaVersion: 1, updatedAt: typeof training.updatedAt === "string" ? training.updatedAt.slice(0, 40) : null, patternIds: cleanIds(training.patternIds) };
+    if (Array.isArray(keys[SUBTLE_KEY])) bundle.subtle = cleanIds(keys[SUBTLE_KEY]);
+    const contrast = keys[CONTRAST_KEY];
+    if (contrast && typeof contrast === "object" && contrast.version === 1) bundle.contrast = { version: 1, ids: cleanIds(contrast.ids) };
+    if (!Object.keys(bundle).length) return { ok: false, error: "empty" };
+    return { ok: true, bundle, summary: {
+      items: bundle.insitu ? Object.keys(bundle.insitu.items).length : 0,
+      answers: bundle.insitu ? bundle.insitu.log.length : 0,
+      days: bundle.study ? bundle.study.days.length : 0,
+      lists: (bundle.training ? bundle.training.patternIds.length : 0) + (bundle.subtle ? bundle.subtle.length : 0) + (bundle.contrast ? bundle.contrast.ids.length : 0),
+      exportedAt: typeof raw.exportedAt === "string" ? raw.exportedAt.slice(0, 40) : null
+    } };
+  }
+
+  // Merging keeps everything: per image the more recent record wins, answer logs are combined without duplicates.
+  function mergeInsitu(local, incoming) {
+    const items = Object.assign({}, local.items);
+    for (const [id, item] of Object.entries(incoming.items)) {
+      const mine = items[id];
+      if (!mine || item.lastAt > mine.lastAt || (item.lastAt === mine.lastAt && item.seen > mine.seen)) items[id] = item;
+    }
+    const seen = new Set(), log = [];
+    for (const entry of local.log.concat(incoming.log).sort((a, b) => a.at - b.at)) {
+      const key = entry.id + "|" + entry.at;
+      if (seen.has(key)) continue;
+      seen.add(key); log.push(entry);
+    }
+    return { version: engine.VERSION, items, log: log.slice(-engine.MAX_LOG) };
+  }
+  function mergeStudy(local, incoming) {
+    const merged = sanitizeStudy({ version: STUDY_VERSION, prefs: local.prefs, days: local.days.concat(incoming.days), daily: null });
+    const dailies = [local.daily, incoming.daily].filter(Boolean).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (a.done ? 1 : 0) - (b.done ? 1 : 0));
+    merged.daily = dailies.length ? dailies[dailies.length - 1] : null;
+    return merged;
+  }
+  const union = (a, b) => Array.from(new Set((a || []).concat(b || [])));
+
+  // mode: "merge" (default) or "replace". Only the keys present in the bundle are written. Returns the keys written and any that failed.
+  function applyBundle(storage, bundle, mode, images) {
+    const replace = mode === "replace";
+    const written = [], failed = [];
+    const put = (key, value) => { try { storage.setItem(key, JSON.stringify(value)); written.push(key); } catch (error) { failed.push(key); } };
+    if (bundle.insitu) put(engine.STORAGE_KEY, replace ? bundle.insitu : mergeInsitu(engine.load(storage, images), bundle.insitu));
+    if (bundle.study) put(STUDY_KEY, replace ? bundle.study : mergeStudy(loadStudy(storage), bundle.study));
+    if (bundle.training) {
+      const mine = readJson(storage, TRAINING_KEY) || {};
+      const ids = replace ? bundle.training.patternIds : union(cleanIds(mine.patternIds), bundle.training.patternIds);
+      const stamp = [typeof mine.updatedAt === "string" ? mine.updatedAt : "", bundle.training.updatedAt || ""].sort().pop() || null;
+      put(TRAINING_KEY, { schemaVersion: 1, updatedAt: replace ? bundle.training.updatedAt : stamp, patternIds: ids });
+    }
+    if (bundle.subtle) { const mine = readJson(storage, SUBTLE_KEY); put(SUBTLE_KEY, replace ? bundle.subtle : union(cleanIds(mine), bundle.subtle)); }
+    if (bundle.contrast) { const mine = readJson(storage, CONTRAST_KEY); put(CONTRAST_KEY, { version: 1, ids: replace ? bundle.contrast.ids : union(mine && mine.version === 1 ? cleanIds(mine.ids) : [], bundle.contrast.ids) }); }
+    return { ok: failed.length === 0, written, failed };
+  }
+
+  return Object.freeze({ STUDY_KEY, STUDY_VERSION, DAY, MIN_GROUP, QUEUE_SIZE, DIMENSIONS, DAILY_SIZES, BACKUP_KEYS, BACKUP_FORMAT, shuffle, weightedOrder, weightedPick, profile, imageWeight, pickAdaptive,
+    entriesOf, groupQueue, missedQueue, overconfidentIds, overconfidentQueue, cluePool, clueOrder, weakSpots, trend, dailyQueue, dayKey, activeDays, streak, touchDay,
+    emptyStudy, sanitizeStudy, loadStudy, saveStudy, exportBundle, parseBundle, mergeInsitu, mergeStudy, applyBundle });
 });

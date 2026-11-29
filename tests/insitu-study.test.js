@@ -215,14 +215,232 @@ test("the weekly trend buckets first answers by age, newest last", () => {
 });
 
 test("the study record keeps safe defaults and reads only what it understands", () => {
-  assert.deepEqual(study.sanitizeStudy(null), { version: 1, prefs: { adaptive: true } });
+  const fresh = { version: 1, prefs: { adaptive: true, dailySize: 12 }, days: [], daily: null };
+  assert.deepEqual(study.sanitizeStudy(null), fresh);
   assert.deepEqual(study.sanitizeStudy({ version: 9, prefs: { adaptive: false } }), study.emptyStudy());
   assert.equal(study.sanitizeStudy({ version: 1, prefs: { adaptive: false } }).prefs.adaptive, false);
   assert.equal(study.sanitizeStudy({ version: 1, prefs: { adaptive: "no" } }).prefs.adaptive, true);
+  assert.equal(study.sanitizeStudy({ version: 1, prefs: { dailySize: 15 } }).prefs.dailySize, 15);
+  assert.equal(study.sanitizeStudy({ version: 1, prefs: { dailySize: 99 } }).prefs.dailySize, 12);
+  const clean = study.sanitizeStudy({ version: 1, days: ["2026-11-02", "bad", "2026-11-01", "2026-11-02", 5], daily: { date: "2026-11-02", size: 12, done: true, correct: 9, total: 99999 } });
+  assert.deepEqual(clean.days, ["2026-11-01", "2026-11-02"]);
+  assert.deepEqual(clean.daily, { date: "2026-11-02", size: 12, done: true, correct: 9, total: 80 });
+  assert.equal(study.sanitizeStudy({ version: 1, daily: { date: "yesterday" } }).daily, null);
   const store = {}; const storage = { getItem: key => store[key] || null, setItem: (key, value) => { store[key] = value; } };
-  assert.equal(study.saveStudy(storage, { version: 1, prefs: { adaptive: false } }), true);
+  assert.equal(study.saveStudy(storage, { version: 1, prefs: { adaptive: false, dailySize: 10 }, days: [], daily: null }), true);
   assert.equal(study.loadStudy(storage).prefs.adaptive, false);
+  assert.equal(study.loadStudy(storage).prefs.dailySize, 10);
   store[study.STUDY_KEY] = "{broken";
   assert.equal(study.loadStudy(storage).prefs.adaptive, true);
   assert.equal(study.saveStudy({ setItem() { throw new Error("quota"); } }, study.emptyStudy()), false);
+});
+
+test("the daily review fills with due images first, then new ones, keeps both classes and has no repeats", () => {
+  const rng = seeded(31);
+  const empty = study.dailyQueue(images, engine.emptyState(), NOW, 12, rng);
+  assert.equal(empty.length, 12);
+  assert.equal(new Set(empty.map(entry => entry.id)).size, 12);
+  const classes = empty.map(entry => images.find(image => image.id === entry.id).cls);
+  assert.ok(classes.filter(cls => cls === "in_situ").length >= 3 && classes.filter(cls => cls === "benign").length >= 3);
+  // Five due images lead the set; the rest is new.
+  let state = engine.emptyState();
+  const dueImages = images.slice(0, 5);
+  dueImages.forEach((image, index) => { state = answer(state, image, true, NOW - 5 * DAY - index * 1000); });
+  const mixed = study.dailyQueue(images, state, NOW, 10, rng);
+  assert.ok(dueImages.every(image => mixed.some(entry => entry.id === image.id)), "every due image is included");
+  assert.equal(mixed.length, 10);
+  // Fewer images than the size, and everything seen but not due: the earliest due come next.
+  assert.equal(study.dailyQueue(images.slice(0, 4), engine.emptyState(), NOW, 12, rng).length, 4);
+  let seen = engine.emptyState();
+  images.forEach((image, index) => { seen = answer(seen, image, true, NOW - index * 1000); });
+  const ahead = study.dailyQueue(images, seen, NOW, 12, rng);
+  assert.equal(ahead.length, 12);
+  assert.ok(ahead.every(entry => entry.retry === false));
+});
+
+test("the daily review leans towards the weak groups when many images are due", () => {
+  const rng = seeded(41);
+  const lm = images.filter(image => image.subtype === "lm");
+  let state = engine.emptyState();
+  images.forEach((image, index) => { state = answer(state, image, !(image.subtype === "lm"), NOW - 10 * DAY - index * 1000); });
+  let weak = 0, total = 0;
+  for (let i = 0; i < 100; i += 1) { const queue = study.dailyQueue(images, state, NOW, 12, rng); total += 12; weak += queue.filter(entry => lm.some(image => image.id === entry.id)).length; }
+  assert.ok(weak / total > (lm.length / images.length) * 1.5, (weak / total).toFixed(3));
+});
+
+test("the streak counts consecutive local days, stays alive until the end of the next day and remembers the best run", () => {
+  const at = (month, day, hour) => new Date(2026, month - 1, day, hour || 10).getTime();
+  const keys = (...days) => new Set(days.map(day => study.dayKey(at(11, day))));
+  const now = at(11, 29, 20);
+  assert.deepEqual(study.streak(keys(), now), { current: 0, best: 0, today: false, total: 0 });
+  assert.deepEqual(study.streak(keys(29), now), { current: 1, best: 1, today: true, total: 1 });
+  assert.deepEqual(study.streak(keys(26, 27, 28, 29), now), { current: 4, best: 4, today: true, total: 4 });
+  const alive = study.streak(keys(26, 27, 28), now);
+  assert.deepEqual([alive.current, alive.today], [3, false], "yesterday still counts until today ends");
+  const broken = study.streak(keys(10, 11, 12, 13, 14, 25, 26), now);
+  assert.deepEqual([broken.current, broken.best], [0, 5]);
+  assert.equal(study.streak(keys(10, 11, 12, 13, 14, 27, 28, 29), now).current, 3);
+  // Month and daylight-saving boundaries do not break a run.
+  const across = new Set([study.dayKey(at(10, 30)), study.dayKey(at(10, 31)), study.dayKey(at(11, 1)), study.dayKey(at(11, 2))]);
+  assert.equal(study.streak(across, at(11, 2, 23)).current, 4);
+  // Days come from the answer log and from the study record.
+  let state = engine.emptyState();
+  state = answer(state, images[0], true, at(11, 28));
+  const days = study.activeDays(state, { days: [study.dayKey(at(11, 27))] });
+  assert.deepEqual(Array.from(days).sort(), [study.dayKey(at(11, 27)), study.dayKey(at(11, 28))]);
+  const record = study.emptyStudy();
+  assert.equal(study.touchDay(record, at(11, 29)), true);
+  assert.equal(study.touchDay(record, at(11, 29, 22)), false);
+  assert.deepEqual(record.days, [study.dayKey(at(11, 29))]);
+});
+
+function fakeStorage(initial, failKey) {
+  const store = Object.assign({}, initial);
+  return { store, getItem: key => (key in store ? store[key] : null), setItem: (key, value) => { if (key === failKey) throw new Error("quota"); store[key] = value; } };
+}
+function progress(count, offset) {
+  let state = engine.emptyState();
+  for (let i = 0; i < count; i += 1) state = answer(state, images[i + (offset || 0)], i % 3 !== 0, NOW - (count - i) * 60000 * 7);
+  return state;
+}
+
+test("a backup file round-trips every stored key and a replace restores it exactly", () => {
+  const source = fakeStorage({
+    [engine.STORAGE_KEY]: JSON.stringify(progress(30)),
+    [study.STUDY_KEY]: JSON.stringify({ version: 1, prefs: { adaptive: false, dailySize: 15 }, days: ["2026-11-27", "2026-11-28"], daily: { date: "2026-11-28", size: 12, done: true, correct: 8, total: 12 } }),
+    "docutis-training-revisit-v1": JSON.stringify({ schemaVersion: 1, updatedAt: "2026-11-20T10:00:00.000Z", patternIds: ["p1", "p2"] }),
+    "docutis-subtle-revisit-v1": JSON.stringify(["s1"]),
+    "docutis-contrast-lab-revisit-v1": JSON.stringify({ version: 1, ids: ["c1", "c2", "c3"] }),
+    "docutis-language": "tr", "unrelated": "secret"
+  });
+  const bundle = study.exportBundle(source, NOW);
+  assert.equal(bundle.format, "docutis-progress");
+  assert.deepEqual(Object.keys(bundle.keys).sort(), study.BACKUP_KEYS.slice().sort(), "only the progress keys are exported");
+  const text = JSON.stringify(bundle);
+  assert.ok(!text.includes("secret") && !text.includes("docutis-language"));
+  const parsed = study.parseBundle(text, images);
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.summary, { items: 30, answers: 30, days: 2, lists: 6, exportedAt: new Date(NOW).toISOString() });
+  const target = fakeStorage({ [engine.STORAGE_KEY]: JSON.stringify(progress(5, 100)) });
+  const result = study.applyBundle(target, parsed.bundle, "replace", images);
+  assert.deepEqual(result, { ok: true, written: study.BACKUP_KEYS.slice(), failed: [] });
+  assert.deepEqual(JSON.parse(target.store[engine.STORAGE_KEY]), JSON.parse(source.store[engine.STORAGE_KEY]));
+  assert.deepEqual(JSON.parse(target.store[study.STUDY_KEY]), JSON.parse(source.store[study.STUDY_KEY]));
+  assert.deepEqual(JSON.parse(target.store["docutis-subtle-revisit-v1"]), ["s1"]);
+  assert.deepEqual(JSON.parse(target.store["docutis-contrast-lab-revisit-v1"]), { version: 1, ids: ["c1", "c2", "c3"] });
+  assert.deepEqual(JSON.parse(target.store["docutis-training-revisit-v1"]).patternIds, ["p1", "p2"]);
+  assert.ok(!("docutis-language" in target.store));
+});
+
+test("merging a backup keeps both devices' answers, the newer record per image and the union of lists", () => {
+  const a = progress(12);              // desktop
+  const b = progress(12, 6);           // phone: images 6..17, overlapping 6..11 with other timestamps
+  const newer = engine.record(b, images[6], images[6].cls, NOW + 1000, { decision: "biopsy", assessment: "classification", observation: null });
+  const local = fakeStorage({
+    [engine.STORAGE_KEY]: JSON.stringify(a),
+    [study.STUDY_KEY]: JSON.stringify({ version: 1, prefs: { adaptive: false, dailySize: 10 }, days: ["2026-11-20"], daily: { date: "2026-11-20", size: 12, done: true, correct: 5, total: 12 } }),
+    "docutis-subtle-revisit-v1": JSON.stringify(["s1", "s2"])
+  });
+  const incoming = study.parseBundle(JSON.stringify({ format: "docutis-progress", version: 1, exportedAt: "2026-11-29T10:00:00Z", keys: {
+    [engine.STORAGE_KEY]: newer,
+    [study.STUDY_KEY]: { version: 1, prefs: { adaptive: true, dailySize: 15 }, days: ["2026-11-21", "2026-11-20"], daily: { date: "2026-11-21", size: 10, done: false, correct: 2, total: 4 } },
+    "docutis-subtle-revisit-v1": ["s2", "s3"], "docutis-training-revisit-v1": { patternIds: ["p9"] }
+  } }), images);
+  assert.equal(incoming.ok, true);
+  const result = study.applyBundle(local, incoming.bundle, "merge", images);
+  assert.equal(result.ok, true);
+  const merged = JSON.parse(local.store[engine.STORAGE_KEY]);
+  const ids = new Set(Object.keys(merged.items));
+  for (let i = 0; i < 18; i += 1) assert.ok(ids.has(images[i].id), "image " + i);
+  assert.equal(merged.items[images[6].id].lastAt, NOW + 1000, "the more recent record wins");
+  const keys = merged.log.map(entry => entry.id + "|" + entry.at);
+  assert.equal(new Set(keys).size, keys.length, "no duplicate answers");
+  assert.ok(merged.log.length >= 12 + 12, "answers of both devices stay");
+  assert.deepEqual(merged.log.map(entry => entry.at), merged.log.map(entry => entry.at).slice().sort((x, y) => x - y));
+  const studyRecord = JSON.parse(local.store[study.STUDY_KEY]);
+  assert.deepEqual(studyRecord.days, ["2026-11-20", "2026-11-21"]);
+  assert.equal(studyRecord.prefs.adaptive, false, "merging keeps this device's preferences");
+  assert.equal(studyRecord.daily.date, "2026-11-21");
+  assert.deepEqual(JSON.parse(local.store["docutis-subtle-revisit-v1"]).sort(), ["s1", "s2", "s3"]);
+  assert.deepEqual(JSON.parse(local.store["docutis-training-revisit-v1"]).patternIds, ["p9"]);
+  // Merging the same backup again changes nothing.
+  const again = fakeStorage(local.store);
+  study.applyBundle(again, incoming.bundle, "merge", images);
+  assert.deepEqual(JSON.parse(again.store[engine.STORAGE_KEY]), merged);
+});
+
+test("a damaged, foreign or hostile backup is refused or cleaned, and storage failures are reported", () => {
+  assert.deepEqual(study.parseBundle("", images), { ok: false, error: "empty" });
+  assert.deepEqual(study.parseBundle("not json", images), { ok: false, error: "json" });
+  assert.deepEqual(study.parseBundle(JSON.stringify({ hello: 1 }), images), { ok: false, error: "format" });
+  assert.deepEqual(study.parseBundle(JSON.stringify({ format: "docutis-progress", version: 2, keys: {} }), images), { ok: false, error: "format" });
+  assert.deepEqual(study.parseBundle(JSON.stringify({ format: "docutis-progress", version: 1, keys: { "other-key": 1 } }), images), { ok: false, error: "empty" });
+  assert.deepEqual(study.parseBundle("x".repeat(6000001), images), { ok: false, error: "large" });
+  const hostile = study.parseBundle(JSON.stringify({ format: "docutis-progress", version: 1, keys: {
+    [engine.STORAGE_KEY]: { version: 3, items: { "__proto__": { box: 1, due: 1 }, "ISIC_FAKE": { box: 1, due: 1 }, [images[0].id]: { box: 99, due: 1 } }, log: [{ id: "nope", at: 1, answer: "in_situ" }] },
+    "docutis-subtle-revisit-v1": ["ok-1", "<script>", 5, "x".repeat(200)],
+    "docutis-contrast-lab-revisit-v1": { version: 1, ids: ["a b", "fine_2"] },
+    "docutis-training-revisit-v1": { patternIds: "all", updatedAt: { toString: "x" } }
+  } }), images);
+  assert.equal(hostile.ok, true);
+  assert.deepEqual(hostile.bundle.insitu.items, {}, "unknown ids and impossible boxes are dropped");
+  assert.deepEqual(hostile.bundle.subtle, ["ok-1"]);
+  assert.deepEqual(hostile.bundle.contrast.ids, ["fine_2"]);
+  assert.deepEqual(hostile.bundle.training, { schemaVersion: 1, updatedAt: null, patternIds: [] });
+  assert.equal(Object.prototype.polluted, undefined);
+  const good = study.parseBundle(JSON.stringify(study.exportBundle(fakeStorage({ [engine.STORAGE_KEY]: JSON.stringify(progress(3)) }), NOW)), images);
+  const result = study.applyBundle(fakeStorage({}, engine.STORAGE_KEY), good.bundle, "merge", images);
+  assert.deepEqual(result, { ok: false, written: [], failed: [engine.STORAGE_KEY] });
+});
+
+// ---- Home strip -------------------------------------------------------------------
+const vm = require("node:vm");
+const fs = require("node:fs");
+const path = require("node:path");
+const strip = require("../study-strip.js");
+
+test("the home strip reads the same days, streak and due count as the study layer", () => {
+  const at = (month, day, hour) => new Date(2026, month - 1, day, hour || 10).getTime();
+  const now = at(11, 29, 20);
+  let state = engine.emptyState();
+  for (const [day, i] of [[26, 0], [27, 1], [28, 2]]) state = answer(state, images[i], true, at(11, day));
+  state = answer(state, images[10], true, now - 6 * DAY);
+  const record = { version: 1, prefs: { adaptive: true, dailySize: 12 }, days: [study.dayKey(at(11, 25))], daily: null };
+  const mine = strip.summarize(JSON.stringify(state), JSON.stringify(record), now);
+  const theirs = study.streak(study.activeDays(state, record), now);
+  assert.equal(mine.streak, theirs.current);
+  assert.equal(mine.streak, 4, "the 25th to the 28th; the answer on the 23rd is cut off by the gap on the 24th");
+  assert.equal(mine.due, engine.counts(state, images, now).due);
+  assert.equal(mine.started, true);
+  assert.equal(mine.done, false);
+  const done = strip.summarize(JSON.stringify(state), JSON.stringify({ version: 1, days: [], daily: { date: study.dayKey(now), done: true, correct: 1, total: 2, size: 2 } }), now);
+  assert.equal(done.done, true);
+  for (const bad of [null, "", "{oops", "[]", "123"]) assert.deepEqual(strip.summarize(bad, bad, now), { due: 0, streak: 0, done: false, started: false });
+});
+
+test("the home strip text is bilingual, names the due count and streak, and invites a first session", () => {
+  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: false }, true), "Günlük Tekrar: 12 görüntülük kısa bir oturumla başla");
+  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: false }, false), "Daily Review: start with a short 12-image session");
+  assert.equal(strip.text({ due: 7, streak: 3, done: false, started: true }, true), "Günlük Tekrar · 7 görüntünün zamanı geldi · Seri 3 gün");
+  assert.equal(strip.text({ due: 1, streak: 1, done: false, started: true }, false), "Daily Review · 1 image is due · Streak 1 day");
+  assert.equal(strip.text({ due: 4, streak: 2, done: true, started: true }, false), "Daily Review · today's review is done · Streak 2 days");
+  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: true }, true), "Günlük Tekrar · bugün için kısa bir tekrar seni bekliyor");
+});
+
+test("the home strip mounts into the page, opens the daily review and follows the language", () => {
+  const listeners = {};
+  const host = { textContent: "", hidden: true, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; } };
+  const select = { addEventListener(type, fn) { listeners.change = fn; } };
+  const doc = { documentElement: { lang: "en" }, getElementById: id => id === "studyStrip" ? host : id === "docutisLanguage" ? select : null };
+  const store = {};
+  const win = { document: doc, location: { href: "https://example.org/Docutis/index.html", hash: "" }, history: { state: null, replaceState(state, title, url) { win.replaced = url; } },
+    localStorage: { getItem: key => store[key] ?? null }, addEventListener() {}, Event: class {}, dispatchEvent() {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "study-strip.js"), "utf8"), { window: win, URL, Date, Set, Number, JSON, Object, Array, String, Math, module: undefined });
+  assert.equal(host.hidden, false);
+  assert.equal(host.textContent, "Daily Review: start with a short 12-image session");
+  doc.documentElement.lang = "tr"; listeners.change();
+  assert.equal(host.textContent, "Günlük Tekrar: 12 görüntülük kısa bir oturumla başla");
+  host.listeners.click({ preventDefault() {} });
+  assert.equal(win.replaced, "/Docutis/index.html?insitu=daily");
+  assert.equal(win.location.hash, "#inSituModule");
 });
