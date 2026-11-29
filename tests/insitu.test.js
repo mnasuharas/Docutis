@@ -194,7 +194,7 @@ test("headings use title case in both languages and question headings end with a
     assert.ok(titleCaseOk(pair.tr, "tr"), `${where} TR: ${pair.tr}`);
     assert.equal(pair.en.endsWith("?"), pair.tr.endsWith("?"), `${where}: question mark must match (${pair.en} / ${pair.tr})`);
   }
-  assert.equal(data.quiz.title.tr, "In Situ mu, Nevüs mü?");
+  assert.equal(data.quiz.title.tr, "Melanom İn Situ ve Benzerleri");
   assert.equal(data.ui.parts[1].title.tr, "Yüz – Lentigo Maligna İpuçları");
   assert.equal(data.decisionCard.outcomes[0].title.tr, "Biyopsi Endikasyonu");
   assert.equal(data.decisionCard.outcomes[1].title.tr, "Kısa Aralıklı Dijital Dermoskopik Takip (Ör. 3 Ay)");
