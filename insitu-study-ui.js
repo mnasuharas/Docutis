@@ -1,4 +1,4 @@
-/* In Situ Hunter study views: My Weak Spots (and, in later parts, the daily review, exam mode and backup).
+/* In Situ Hunter study views: My Weak Spots, the daily review, backup and transfer (exam mode follows in a later part).
    Loaded on demand by insitu-app.js, which hands in the helpers it already owns. Text is built with textContent only. */
 (function () {
   "use strict";
@@ -130,8 +130,135 @@
     api.startQueue("group", { en: "Weak-Spot Session", tr: "Zayıf Nokta Oturumu" }, entries);
   }
 
+  // ---- Daily review ---------------------------------------------------------------
+  function renderDaily(panel, api) {
+    const { add, button, say, pick, engine, study, images } = api;
+    const state = api.getState(), record = api.getStudy();
+    const now = Date.now();
+    const counts = engine.counts(state, images, now);
+    const streak = study.streak(study.activeDays(state, record), now);
+    const done = record.daily && record.daily.done && record.daily.date === study.dayKey(now) ? record.daily : null;
+    add(panel, "h3", say("Daily Review", "Günlük Tekrar"), null, { tabindex: "-1", id: "insitu-study-title" });
+    add(panel, "p", say("A short mixed set each day: images that are due for repetition come first, then new images, leaning towards your weak spots. Missed images return once in the same session.", "Her gün kısa, karışık bir set: önce tekrar zamanı gelen görüntüler, sonra zayıf noktalarına yönelen yeni görüntüler. Kaçırılan görüntüler aynı oturumda bir kez geri gelir."), "insitu-lead");
+    const facts = add(panel, "ul", null, "insitu-facts insitu-daily-facts");
+    add(facts, "li", say("Streak: ", "Seri: ") + streak.current + say(streak.current === 1 ? " day" : " days", " gün") + " · " + say("best ", "en iyi ") + streak.best + say(streak.best === 1 ? " day" : " days", " gün"));
+    add(facts, "li", say("Today: ", "Bugün: ") + (done ? say("done, ", "tamamlandı, ") + done.correct + say(" of ", " / ") + done.total + say(" first tries correct", " ilk deneme doğru") : streak.today ? say("practised, daily review not finished", "çalışıldı, günlük tekrar bitmedi") : say("not started yet", "henüz başlamadı")));
+    add(facts, "li", say("Due for repetition: ", "Tekrar zamanı gelen: ") + counts.due + " · " + say("New images: ", "Yeni görüntü: ") + counts.new);
+    const field = add(panel, "div", null, "insitu-field");
+    add(field, "label", say("Images per session", "Oturum başına görüntü"), null, { for: "insitu-daily-size" });
+    const select = add(field, "select", null, null, { id: "insitu-daily-size" });
+    study.DAILY_SIZES.forEach(size => { const option = add(select, "option", String(size), null, { value: String(size) }); if (size === record.prefs.dailySize) option.selected = true; });
+    select.addEventListener("change", () => { record.prefs.dailySize = Number(select.value); api.saveStudy(); api.view.refocus = "insitu-daily-size"; api.render(); });
+    const row = add(panel, "div", null, "insitu-row");
+    const start = button(row, done ? say("One More Round", "Bir Tur Daha") : say("Start Today's Review", "Bugünkü Tekrarı Başlat"), () => {
+      const entries = study.dailyQueue(images, api.getState(), Date.now(), api.getStudy().prefs.dailySize, null);
+      api.startQueue("daily", { en: "Daily Review", tr: "Günlük Tekrar" }, entries, "daily");
+    }, "insitu-button insitu-primary");
+    start.id = "insitu-daily-start";
+    add(panel, "p", say("The streak continues on any day you answer at least one image or open a case in Find the Clue. Everything stays in this browser.", "Seri, bir günde en az bir görüntüyü cevapladığında ya da İpucunu Görüntüde Bul'da bir vaka açtığında devam eder. Her şey bu tarayıcıda kalır."), "insitu-muted");
+    add(panel, "h3", say("Waiting in Other Modules", "Diğer Modüllerde Bekleyenler"), "insitu-subtitle");
+    const others = add(panel, "ul", null, "insitu-facts");
+    otherModuleCounts(api).forEach(entry => {
+      const li = add(others, "li");
+      add(li, "a", say(entry.en, entry.tr), null, { href: entry.href });
+      add(li, "span", say(": revisit list ", ": tekrar listesi ") + entry.n);
+    });
+    add(panel, "p", say("Those modules keep no scores, so only the lists you saved there can be counted.", "O modüller puan tutmaz; yalnızca orada kaydettiğin listeler sayılabilir."), "insitu-muted");
+  }
+
+  // ---- Backup and transfer ----------------------------------------------------------
+  const backupView = { text: "", parsed: null, message: null, tone: "ok" };
+  const ERRORS = {
+    empty: ["Nothing to import: choose a file or paste the backup text.", "İçe aktarılacak bir şey yok: dosya seç ya da yedek metnini yapıştır."],
+    json: ["This is not a valid backup: the text could not be read.", "Bu geçerli bir yedek değil: metin okunamadı."],
+    format: ["This is not a Docutis progress backup.", "Bu bir Docutis ilerleme yedeği değil."],
+    large: ["The backup is too large to import.", "Yedek içe aktarmak için çok büyük."]
+  };
+
+  function download(name, text) {
+    const blob = new Blob([text], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = name; link.rel = "noopener";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  function stamp(now) { const d = new Date(now); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+  function renderBackup(panel, api) {
+    const { add, button, say, pick, study, images } = api;
+    const note = (en, tr, tone) => { backupView.message = pick({ en, tr }); backupView.tone = tone || "ok"; api.view.refocus = "insitu-backup-status"; api.render(); };
+    add(panel, "h3", say("Backup and Transfer", "Yedek ve Aktarım"), null, { tabindex: "-1", id: "insitu-study-title" });
+    add(panel, "p", say("Your progress lives only in this browser. To move it between your phone and your computer, save a backup file (or copy the text) here and import it on the other device. It contains your quiz progress, study days, exam results and saved revisit lists, and nothing else.", "İlerlemen yalnızca bu tarayıcıda durur. Telefonla bilgisayar arasında taşımak için burada bir yedek dosyası kaydet (ya da metni kopyala) ve diğer cihazda içe aktar. Yedek; sınav ilerlemeni, çalışma günlerini, sınav sonuçlarını ve kaydettiğin tekrar listelerini içerir, başka bir şey içermez."), "insitu-lead");
+    const status = add(panel, "p", backupView.message || "", backupView.tone === "error" ? "insitu-callout insitu-error" : backupView.message ? "insitu-callout" : "insitu-muted", { role: "status", id: "insitu-backup-status", tabindex: "-1" });
+    if (!backupView.message) status.hidden = true;
+
+    add(panel, "h3", say("Save a Backup", "Yedek Kaydet"), "insitu-subtitle");
+    const exportRow = add(panel, "div", null, "insitu-row");
+    const text = () => JSON.stringify(study.exportBundle(api.storage(), Date.now()), null, 1);
+    button(exportRow, say("Download Backup File", "Yedek Dosyasını İndir"), () => {
+      download("docutis-progress-" + stamp(Date.now()) + ".json", text());
+      note("The backup file was created. Check your downloads or the share sheet.", "Yedek dosyası oluşturuldu. İndirilenlere ya da paylaşım ekranına bak.");
+    }, "insitu-button insitu-primary");
+    button(exportRow, say("Copy Backup Text", "Yedek Metnini Kopyala"), () => {
+      const value = text();
+      const fallback = () => { backupView.text = value; note("Copying was not allowed here. The text is in the box below: select it and copy it by hand.", "Burada kopyalamaya izin verilmedi. Metin aşağıdaki kutuda: seçip elle kopyala.", "error"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(() => note("The backup text was copied.", "Yedek metni kopyalandı."), fallback); else fallback();
+    }, "insitu-button");
+
+    add(panel, "h3", say("Import a Backup", "Yedeği İçe Aktar"), "insitu-subtitle");
+    const fileField = add(panel, "div", null, "insitu-field");
+    add(fileField, "label", say("Backup file", "Yedek dosyası"), null, { for: "insitu-backup-file" });
+    const file = add(fileField, "input", null, null, { type: "file", id: "insitu-backup-file", accept: ".json,application/json" });
+    file.addEventListener("change", () => {
+      const chosen = file.files && file.files[0];
+      if (!chosen) return;
+      const read = chosen.text ? chosen.text() : Promise.reject(new Error("unsupported"));
+      read.then(content => { backupView.text = content; preview(); }, () => note("The file could not be read.", "Dosya okunamadı.", "error"));
+    });
+    const pasteField = add(panel, "div", null, "insitu-field");
+    add(pasteField, "label", say("Or paste the backup text", "Ya da yedek metnini yapıştır"), null, { for: "insitu-backup-text" });
+    const area = add(pasteField, "textarea", null, "insitu-textarea", { id: "insitu-backup-text", rows: "4", spellcheck: "false", autocomplete: "off" });
+    area.value = backupView.text;
+    area.addEventListener("input", () => { backupView.text = area.value; });
+    const previewRow = add(panel, "div", null, "insitu-row");
+    button(previewRow, say("Check Backup", "Yedeği Denetle"), () => preview(), "insitu-button");
+
+    function preview() {
+      const parsed = study.parseBundle(backupView.text, images);
+      if (!parsed.ok) { backupView.parsed = null; note(ERRORS[parsed.error][0], ERRORS[parsed.error][1], "error"); return; }
+      backupView.parsed = parsed; backupView.message = null; api.view.refocus = "insitu-backup-preview"; api.render();
+    }
+    if (backupView.parsed) {
+      const { summary, bundle } = backupView.parsed;
+      const box = add(panel, "section", null, "insitu-callout", { id: "insitu-backup-preview", tabindex: "-1", "aria-labelledby": "insitu-backup-preview-title" });
+      add(box, "h4", say("This Backup Contains", "Bu Yedeğin İçeriği"), null, { id: "insitu-backup-preview-title" });
+      const list = add(box, "ul", null, "insitu-facts");
+      add(list, "li", say("Images with progress: ", "İlerlemesi olan görüntü: ") + summary.items);
+      add(list, "li", say("Saved answers: ", "Kayıtlı cevap: ") + summary.answers);
+      add(list, "li", say("Study days: ", "Çalışma günü: ") + summary.days);
+      add(list, "li", say("Revisit list entries: ", "Tekrar listesi kaydı: ") + summary.lists);
+      if (summary.exportedAt) add(list, "li", say("Saved on: ", "Kaydedilme: ") + summary.exportedAt.slice(0, 10));
+      add(box, "p", say("Merge keeps everything from both devices (recommended). Replace overwrites the matching progress on this device with the backup.", "Birleştir, iki cihazdaki her şeyi korur (önerilir). Üzerine Yaz, bu cihazdaki ilgili ilerlemeyi yedekle değiştirir."), "insitu-muted");
+      const actions = add(box, "div", null, "insitu-row");
+      const apply = mode => {
+        if (mode === "replace" && !window.confirm(say("Replace the progress on this device with the backup?", "Bu cihazdaki ilerleme yedekle değiştirilsin mi?"))) return;
+        const result = study.applyBundle(api.storage(), bundle, mode, images);
+        backupView.parsed = null; backupView.text = "";
+        api.reload();
+        if (result.ok) note(mode === "replace" ? "Backup restored on this device." : "Backup merged into the progress on this device.", mode === "replace" ? "Yedek bu cihaza geri yüklendi." : "Yedek bu cihazdaki ilerlemeyle birleştirildi.");
+        else note("Some data could not be saved in this browser.", "Bazı veriler bu tarayıcıda kaydedilemedi.", "error");
+      };
+      button(actions, say("Merge", "Birleştir"), () => apply("merge"), "insitu-button insitu-primary");
+      button(actions, say("Replace", "Üzerine Yaz"), () => apply("replace"), "insitu-button insitu-danger");
+      button(actions, say("Cancel", "Vazgeç"), () => { backupView.parsed = null; api.render(); }, "insitu-button");
+    }
+  }
+
   function render(panel, api, name) {
     if (name === "weak") renderWeak(panel, api);
+    else if (name === "daily") renderDaily(panel, api);
+    else if (name === "backup") renderBackup(panel, api);
   }
 
   window.DOCUTIS_INSITU_STUDY_UI = Object.freeze({ render });
