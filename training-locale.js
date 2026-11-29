@@ -613,5 +613,8 @@
     "Educational next-step teaching only. Not a protocol, triage rule, or clinical decision support.": "Yalnızca eğitim amaçlı sonraki adım bilgisidir. Protokol, triyaj kuralı veya klinik karar desteği değildir.",
     "Benign vascular": "İyi huylu, vasküler"
   });
+  Object.assign(entries, {
+    "Martinez-Ortega and coauthors (Cureus 2026, doi:10.7759/cureus.109272), checked 2026-10-02, favoured subcorneal haematoma on clinical and dermoscopic grounds and report complete spontaneous resolution at one-month follow-up. The article states that histopathologic confirmation was not obtained. Clinical diagnosis supported by follow-up. Not histopathology. Not a Docutis clinician review.": "Martinez-Ortega ve çalışma arkadaşları (Cureus 2026, doi:10.7759/cureus.109272), 2026-10-02 tarihinde kontrol edilen kaynakta klinik ve dermoskopik bulgulara dayanarak subkorneal hematomu ön planda tutmuş ve bir ayda kendiliğinden tam gerileme bildirmiştir. Makalede histopatolojik doğrulama yapılmadığı belirtilir. Takip ile desteklenen klinik tanıdır; histopatoloji değildir ve Docutis hekim değerlendirmesi değildir."
+  });
   window.DOCUTIS_TRAINING_LOCALE = Object.freeze(entries);
 })();
