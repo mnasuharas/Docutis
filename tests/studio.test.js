@@ -102,3 +102,13 @@ test("the retired Dermato-Oncology Follow-Up address opens Follow-Up (Tümör Ta
  const studio=fs.readFileSync(path.join(root,"studio.js"),"utf8");
  assert.doesNotMatch(studio,/Oncology Follow-Up|Onkolojik Takip/);
 });
+
+test("every screen except the landing page has one level-1 heading and the landing page keeps its own", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /<h1 id="studioScreenTitle" class="visually-hidden" data-no-translate hidden><\/h1>/);
+  const h = harness();
+  const title = new Element("h1"); h.elements.studioScreenTitle = title;
+  h.click("#learn"); assert.equal(title.hidden, false); assert.equal(title.textContent, "Case Studio");
+  h.click("#caseModule"); assert.equal(title.hidden, false); assert.ok(title.textContent.length > 3);
+  h.click("#mainContent"); assert.equal(title.hidden, true);
+});
