@@ -171,3 +171,11 @@
 .insitu-comparison-notes dt { font-weight:700; margin-top:1rem; }
 .insitu-comparison-notes dd { margin:.35rem 0; }
 .insitu-button:disabled { opacity:.5; cursor:not-allowed; }
+
+/* Image coordinates refer to the photo itself, never its surrounding controls. */
+.insitu-pin-frame { position:relative; max-width:720px; margin:1rem auto; line-height:0; }
+.insitu-pin-photo { display:block; width:100%; height:auto; cursor:crosshair; }
+.insitu-pin-marker { position:absolute; transform:translate(-50%,-50%); pointer-events:none; font:bold 36px/1 sans-serif; color:#fff; text-shadow:0 0 2px #000, 1px 1px 3px #000; }
+.insitu-pin-marker[hidden] { display:none; }
+.insitu-pin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; max-width:36rem; }
+.insitu-pin-grid .insitu-button { min-height:44px; margin:0; padding:.5rem; overflow-wrap:anywhere; }

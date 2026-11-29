@@ -519,3 +519,49 @@ test("correct classification with a different management choice survives reload"
   assert.equal(reloaded.log[0].decision, "followup");
   assert.equal(engine.stats(engine.classificationState(reloaded)).tp, 1);
 });
+
+test("localisation hides diagnosis, requires structure and position, reveals drafts without scoring", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=quiz", lang: "tr" });
+  await page.show();
+  page.root.buttons("İpucunu Görüntüde Bul")[0].click();
+  assert.match(page.root.textContent, /Vaka 1 \/ 20/);
+  assert.equal(page.root.byClass("insitu-notes").length, 0);
+  assert.equal(page.root.buttons("Vaka Notlarını Aç")[0].disabled, true);
+  const clue = page.doc.getElementById("insitu-pin-clue"); clue.value = "grey"; clue.dispatch("change");
+  assert.equal(page.root.buttons("Vaka Notlarını Aç")[0].disabled, true);
+  page.root.buttons("Merkez")[0].click();
+  const marker = page.root.byClass("insitu-pin-marker")[0];
+  assert.equal(marker.style.left, "50%"); assert.equal(marker.style.top, "50%");
+  assert.equal(page.root.buttons("Vaka Notlarını Aç")[0].disabled, false);
+  const before = JSON.stringify(page.store);
+  page.root.buttons("Vaka Notlarını Aç")[0].click();
+  assert.equal(page.root.byClass("insitu-notes").length, 1);
+  assert.match(page.root.textContent, /uzman referansı değildir/);
+  assert.equal(JSON.stringify(page.store), before);
+  assert.equal(page.doc.getElementById("insitu-pin-clue").disabled, true);
+  page.root.buttons("Sonraki Görüntü")[0].click();
+  assert.match(page.root.textContent, /Vaka 2 \/ 20/);
+  assert.equal(page.root.byClass("insitu-pin-marker")[0].hidden, true);
+  assert.equal(page.doc.getElementById("insitu-pin-clue").value, "");
+  assert.equal(page.root.byClass("insitu-notes").length, 0);
+});
+
+test("localisation uses photo bounds and every case is unique and CC0 verified", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=quiz" }); await page.show();
+  page.root.buttons("Find the Clue")[0].click();
+  const photo = page.root.byClass("insitu-pin-photo")[0];
+  photo.dispatch("click", { clientX: 100, clientY: 450 });
+  assert.equal(page.root.byClass("insitu-pin-marker")[0].style.left, "25%");
+  assert.equal(page.root.byClass("insitu-pin-marker")[0].style.top, "75%");
+  photo.dispatch("click", { clientX: NaN, clientY: 2 });
+  assert.equal(page.root.byClass("insitu-pin-marker")[0].style.left, "25%");
+  const seen = new Set();
+  for (let i = 0; i < 20; i++) {
+    const src = page.root.byClass("insitu-pin-photo")[0].getAttribute("src");
+    assert.ok(!seen.has(src)); seen.add(src);
+    const image = page.context.window.DOCUTIS_INSITU_IMAGES.find(item => item.file === src);
+    assert.equal(image.license.verified, true); assert.equal(image.license.name, "CC0 1.0");
+    page.root.buttons("Next Image")[0].click();
+  }
+  assert.match(page.root.textContent, /Case 1 \/ 20/);
+});
