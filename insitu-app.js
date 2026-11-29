@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-2";
+  const STAMP = "is-3";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
   const PARTS = ["clues", "face", "quiz", "card"];
@@ -184,6 +184,7 @@
   function pool() { return engine.filterImages(images, state, { region: view.region, mode: view.mode }); }
   function nextCard() {
     view.confidence = null;
+    view.step = 1; view.structures = []; view.pattern = ""; view.symmetry = ""; view.clue = ""; view.classification = null; view.decision = null;
     view.compareOpen = false; view.compareIndex = 0;
     if (view.forced) { view.current = { image: view.forced, reason: "retry" }; view.forced = null; }
     else {
@@ -194,9 +195,11 @@
   }
   function answer(decision) {
     const { image, reason } = view.current;
-    const choice = engine.answerOf(decision);
+    if (view.step !== 3 || !view.classification || !view.decision) return;
+    const choice = view.classification;
+    decision = view.decision;
     const ok = engine.isCorrect(image, choice);
-    state = engine.record(state, image, choice, Date.now(), { retry: reason === "retry", decision, confidence: view.confidence });
+    state = engine.record(state, image, choice, Date.now(), { retry: reason === "retry", decision, confidence: view.confidence, assessment: "classification", observation: { structures: view.structures, pattern: view.pattern, symmetry: view.symmetry, clue: view.clue } });
     view.session = engine.afterAnswer(view.session, image, ok, reason);
     view.saved = persist();
     view.answered = { choice, ok, decision, confidence: view.confidence };
@@ -260,6 +263,58 @@
     const side = add(stage, "div", null, "insitu-question");
     const prompt = add(side, "h3", pick(data.quiz.questionPrompt), null, { tabindex: "-1", id: "insitu-question" });
     add(side, "p", say("Context: ", "Bağlam: ") + context(image), "insitu-context");
+    add(side, "p", say("Step ", "Adım ") + view.step + " / 3", "insitu-progress");
+    function selectField(label, values, field) {
+      const id = "insitu-" + field;
+      add(side, "label", label, "insitu-field-label", { for: id });
+      const select = add(side, "select", null, "insitu-select", { id });
+      add(select, "option", say("Choose", "Seçin"), null, { value: "" });
+      Object.entries(values).forEach(([key, pair]) => add(select, "option", pick(pair), null, { value: key }));
+      select.value = view[field];
+      select.addEventListener("change", () => { view[field] = select.value; render("question"); });
+    }
+    const unavailable = { en: "Cannot assess in this image", tr: "Bu görüntüde değerlendiremiyorum" };
+    if (view.step === 1) {
+      prompt.textContent = say("1. Which Structures Can You See?", "1. Hangi Yapıları Görüyorsun?");
+      add(side, "p", say("Select only visible structures. Describe first, then interpret.", "Yalnızca gördüğün yapıları seç. Önce betimle, sonra yorumla."));
+      const fields = add(side, "fieldset", null, "insitu-observations");
+      add(fields, "legend", say("Visible structures", "Görülen yapılar"));
+      const options = Object.assign({}, notes.vocabulary.structures, { cannot_assess: unavailable });
+      Object.entries(options).forEach(([key, pair]) => {
+        const label = add(fields, "label", null, "insitu-observation");
+        const input = add(label, "input", null, null, { type: "checkbox", value: key });
+        input.checked = view.structures.includes(key);
+        input.addEventListener("change", () => {
+          view.structures = key === "cannot_assess" ? (input.checked ? [key] : []) : view.structures.filter(value => value !== key && value !== "cannot_assess").concat(input.checked ? [key] : []);
+          render("question");
+        });
+        add(label, "span", pick(pair));
+      });
+      const next = button(side, say("Continue to Pattern", "Paterne Geç"), () => { if (!view.structures.length) return; if (!view.structures.includes(view.clue)) view.clue = ""; view.step = 2; render("question"); }, "insitu-button insitu-primary");
+      next.disabled = !view.structures.length;
+      return prompt;
+    }
+    if (view.step === 2) {
+      prompt.textContent = say("2. Pattern and Main Clue", "2. Patern ve Belirleyici Bulgu");
+      selectField(say("Overall pattern", "Genel patern"), Object.assign({}, notes.vocabulary.patterns, { cannot_assess: unavailable }), "pattern");
+      selectField(say("Symmetry of colour and structure", "Renk ve yapı simetrisi"), Object.assign({}, notes.vocabulary.symmetry, { cannot_assess: unavailable }), "symmetry");
+      const choices = {};
+      view.structures.forEach(key => { choices[key] = notes.vocabulary.structures[key] || unavailable; });
+      choices.cannot_assess = { en: "No single main clue / cannot assess", tr: "Tek belirleyici bulgu yok / değerlendiremiyorum" };
+      selectField(say("Which finding matters most?", "Hangi bulgu en belirleyici?"), choices, "clue");
+      button(side, say("Back to Structures", "Yapılara Dön"), () => { view.step = 1; render("question"); }, "insitu-button");
+      const next = button(side, say("Continue to Assessment", "Değerlendirmeye Geç"), () => { if (!view.pattern || !view.symmetry || !view.clue) return; view.step = 3; render("question"); }, "insitu-button insitu-primary");
+      next.disabled = !view.pattern || !view.symmetry || !view.clue;
+      return prompt;
+    }
+    prompt.textContent = say("3. Classification and Management", "3. Tanı Grubu ve Yönetim");
+    add(side, "h4", say("Which diagnosis group do you favour?", "Hangi tanı grubunu düşünüyorsun?"));
+    const diagnosisRow = add(side, "div", null, "insitu-classifications", { role: "group", "aria-label": say("Diagnosis group", "Tanı grubu") });
+    [["in_situ", say("Melanoma in situ", "Melanom in situ")], ["benign", say("Other diagnoses (nevi, keratoses, lentigines)", "Diğer tanılar (nevüsler, keratozlar, lentigolar)")]].forEach(([key, label]) => {
+      const b = button(diagnosisRow, label, () => { view.classification = key; render("question"); }, "insitu-button insitu-classification");
+      b.dataset.classification = key;
+      b.setAttribute("aria-pressed", String(view.classification === key));
+    });
     const sure = add(side, "div", null, "insitu-confidence", { role: "group", "aria-labelledby": "insitu-confidence-label" });
     add(sure, "span", pick(data.quiz.confidence.prompt), "insitu-confidence-label", { id: "insitu-confidence-label" });
     const toggles = {};
@@ -271,12 +326,18 @@
       toggles[level].setAttribute("aria-pressed", "false");
     });
     add(sure, "span", pick(data.quiz.confidence.hint), "insitu-muted insitu-confidence-hint");
+    add(side, "h4", pick(data.quiz.questionPrompt));
     const row = add(side, "div", null, "insitu-answers", { role: "group", "aria-label": pick(data.quiz.questionPrompt) });
     engine.DECISIONS.forEach(decision => {
-      const b = button(row, pick(data.quiz.decisions[decision]), () => answer(decision), "insitu-button insitu-answer insitu-answer-" + decision);
+      const b = button(row, pick(data.quiz.decisions[decision]), () => { view.decision = decision; render("question"); }, "insitu-button insitu-answer insitu-answer-" + decision);
       b.dataset.decision = decision;
+      b.setAttribute("aria-pressed", String(view.decision === decision));
     });
     add(side, "p", pick(data.quiz.decisionNote), "insitu-muted insitu-decision-note");
+    button(side, say("Back to Pattern", "Paterne Dön"), () => { view.step = 2; render("question"); }, "insitu-button");
+    const reveal = button(side, say("Save and Reveal", "Kaydet ve Tanıyı Göster"), () => answer(view.decision), "insitu-button insitu-primary");
+    reveal.id = "insitu-submit";
+    reveal.disabled = !view.classification || !view.decision;
     return prompt;
   }
 
@@ -348,6 +409,18 @@
       link(prov, item.license.name + (item.license.verified ? "" : "*"), item.license.url);
       add(prov, "span", " · " + item.attribution);
     });
+    const comparison = engine.compareNotes(notes.notes[image.id], notes.notes[partner.id]);
+    const list = add(box, "dl", null, "insitu-comparison-notes");
+    function comparisonRow(title, keys) {
+      add(list, "dt", title);
+      add(list, "dd", keys.length ? keys.map(key => pick(notes.vocabulary.structures[key])).join("; ") : say("No difference documented in the draft; this does not establish absence.", "Taslakta kayıtlı ayrım yok; bu, bulgunun yokluğunu göstermez."));
+    }
+    if (comparison) {
+      comparisonRow(say("Shared Draft Findings", "Taslakta Ortak Bulgular"), comparison.shared);
+      comparisonRow(say("Only Listed for This Image", "Yalnızca Bu Görüntünün Taslağında"), comparison.left);
+      comparisonRow(say("Only Listed for the Comparison", "Yalnızca Karşı Görüntünün Taslağında"), comparison.right);
+    } else add(list, "dd", say("At least one image lacks a detailed description. A specific distinguishing structure cannot be supplied from these drafts.", "Görüntülerden en az birinde ayrıntılı betimleme yok. Bu taslaklardan özgül ayırıcı yapı verilemez."));
+    add(box, "p", say("Trap: a shared structure does not establish the same diagnosis. Differences between unreviewed drafts are prompts to inspect the images, not validated diagnostic discriminators. The source histology establishes the labels.", "Tanısal tuzak: ortak yapı aynı tanıyı kanıtlamaz. İncelenmemiş taslaklar arasındaki farklar görüntüleri karşılaştırma ipuçlarıdır; doğrulanmış tanısal ayırıcılar değildir. Tanı etiketleri kaynak histolojisine dayanır."), "insitu-muted");
     if (partners.length > 1) {
       const more = button(box, say("Show another similar case", "Başka bir benzer vaka göster"), () => { view.compareIndex = (view.compareIndex + 1) % partners.length; view.refocus = "insitu-compare-more"; render(); }, "insitu-button");
       more.id = "insitu-compare-more";
@@ -361,14 +434,22 @@
     const box = add(panel, "div", null, "insitu-stage");
     figure(box, image, false);
     const side = add(box, "div", null, "insitu-question");
-    const headline = ok ? say("Correct", "Doğru")
+    const headline = ok ? say("Diagnosis Group: Correct", "Tanı Grubu: Doğru")
       : image.cls === "in_situ" ? say("Missed: this was a melanoma in situ", "Kaçırıldı: bu bir melanoma in situ idi")
-      : say("Not in situ: this lesion was benign", "In situ değil: bu lezyon benigndi");
+      : say("Not melanoma in situ: another diagnosis", "Melanom in situ değil: başka bir tanı");
     add(side, "h3", headline, "insitu-result insitu-result-" + (ok ? "ok" : "miss"), { tabindex: "-1", id: "insitu-result" });
     add(side, "p", pick(data.quiz.yourDecision) + ": " + pick(data.quiz.decisions[decision]) + (confidence ? " · " + pick(data.quiz.confidence.names[confidence]) : ""), "insitu-context");
-    const cost = ok ? (image.cls === "in_situ" ? data.quiz.cost.goodBiopsy : data.quiz.cost.goodBenign) : (image.cls === "in_situ" ? data.quiz.cost.delayed : data.quiz.cost.unnecessary);
-    const costBox = add(side, "p", pick(cost), "insitu-cost insitu-cost-" + (ok ? "ok" : "miss"));
-    if (!ok && image.cls === "in_situ") chips(side, data.quiz.cost.sources);
+    add(side, "p", say("Your diagnosis group: ", "Tanı grubu seçimin: ") + (view.answered.choice === "in_situ" ? say("Melanoma in situ", "Melanom in situ") : say("Other diagnoses", "Diğer tanılar")), "insitu-context");
+    const management = image.cls === "in_situ"
+      ? (decision === "biopsy" ? say("You selected biopsy for a source-confirmed melanoma in situ. This management choice is recorded separately from your diagnosis estimate.", "Kaynakta melanom in situ doğrulanan lezyonda biyopsi seçtin. Yönetim tercihin tanı tahmininden ayrı kaydedildi.") : say("The source diagnosis is melanoma in situ; follow-up or routine review could delay its diagnosis. Review the cited teaching guidance.", "Kaynak tanısı melanom in situ; takip veya rutin kontrol tanıyı geciktirebilir. Kaynaklı eğitim notunu incele."))
+      : say("The source gives another diagnosis. Biopsy may still be appropriate for a suspicious or uncertain lesion. Histology alone does not establish that a biopsy was unnecessary, or that follow-up or routine review was sufficient.", "Kaynakta başka bir tanı var. Şüpheli veya belirsiz lezyonda biyopsi yine de uygun olabilir. Histoloji sonucu tek başına biyopsinin gereksiz olduğunu ya da takip veya rutin kontrolün yeterli olduğunu göstermez.");
+    add(side, "p", management, "insitu-cost");
+    if (image.cls === "in_situ" && decision !== "biopsy") chips(side, data.quiz.cost.sources);
+    add(side, "h4", say("Your Observation Before Reveal", "Tanı Öncesi Gözlemin"));
+    add(side, "p", view.structures.map(key => key === "cannot_assess" ? say("Cannot assess", "Değerlendiremiyorum") : pick(notes.vocabulary.structures[key])).join("; "));
+    add(side, "p", say("Pattern: ", "Patern: ") + (notes.vocabulary.patterns[view.pattern] ? pick(notes.vocabulary.patterns[view.pattern]) : say("Cannot assess", "Değerlendiremiyorum")));
+    add(side, "p", say("Main clue: ", "Belirleyici bulgu: ") + (notes.vocabulary.structures[view.clue] ? pick(notes.vocabulary.structures[view.clue]) : say("No single main clue / cannot assess", "Tek belirleyici bulgu yok / değerlendiremiyorum")));
+    add(side, "p", say("Compare your observations with the draft description below. Structure choices are not scored because the descriptions await physician review.", "Gözlemini aşağıdaki taslak betimlemeyle karşılaştır. Betimlemeler hekim incelemesi beklediğinden yapı seçimlerine puan verilmez."), "insitu-muted");
     const diagnosis = add(side, "p", null, "insitu-diagnosis");
     add(diagnosis, "span", say("Histopathology diagnosis (ISIC): ", "Histopatoloji tanısı (ISIC): ") + pick(image.diagnosis) + " · " + context(image) + " ");
     add(diagnosis, "span", pick(data.quiz.difficulty.label) + ": " + difficultyLabel(image), "insitu-badge insitu-badge-level-" + image.difficulty);
@@ -550,12 +631,14 @@
     });
   }
   function renderStats(panel) {
-    const s = engine.stats(state);
+    const classified = engine.classificationState(state);
+    const s = engine.stats(classified);
     const q = data.quiz.stats;
+    add(panel, "p", say("Statistics score explicit diagnosis groups only. Older answers inferred from management remain saved for repetition but are excluded here. Management choices are descriptive, not a clinical appropriateness score.", "İstatistikler yalnızca açık tanı grubu seçimlerini puanlar. Eskiden yönetimden türetilen yanıtlar tekrar için korunur; bu hesaplara alınmaz. Yönetim tercihleri betimleyicidir; klinik uygunluk puanı değildir."), "insitu-callout");
     add(panel, "h3", pick(data.ui.headings.yourStats), null, { tabindex: "-1", id: "insitu-stats-title" });
     const grid = add(panel, "div", null, "insitu-stats");
     statsBlock(grid, say("Sensitivity for in situ", "In situ için duyarlılık"), s.tp, s.tp + s.fn, s.sensitivity, s.sensitivityCI, say("in situ images called in situ", "in situ görüntü in situ olarak işaretlendi"));
-    statsBlock(grid, say("Specificity", "Özgüllük"), s.tn, s.tn + s.fp, s.specificity, s.specificityCI, say("benign images called benign", "benign görüntü benign olarak işaretlendi"));
+    statsBlock(grid, say("Specificity", "Özgüllük"), s.tn, s.tn + s.fp, s.specificity, s.specificityCI, say("other-diagnosis images classified as other", "diğer tanılı görüntü doğru gruplandı"));
     add(panel, "p", say(
       "Figures use every first answer to an image, plus later spaced reviews. Immediate repeats after a miss are left out. With few answers the intervals are wide.",
       "Rakamlar bir görüntüye verilen tüm ilk cevapları ve sonraki aralıklı tekrarları kullanır. Kaçırmadan hemen sonraki tekrarlar dışarıda bırakılır. Az cevapla aralıklar geniştir."), "insitu-muted");
@@ -601,12 +684,12 @@
 
     // Where the weak spots are.
     add(panel, "p", pick(q.weakest), "insitu-muted");
-    breakdownTable(panel, "byDiagnosis", engine.breakdown(state, images, "subtype"), row => {
+    breakdownTable(panel, "byDiagnosis", engine.breakdown(classified, images, "subtype"), row => {
       const names = notes.vocabulary.subtypes[row.key];
-      return (names ? pick(names) : row.key) + " · " + (row.cls === "in_situ" ? "in situ" : say("benign", "benign"));
+      return (names ? pick(names) : row.key) + " · " + (row.cls === "in_situ" ? "in situ" : say("other diagnosis", "diğer tanı"));
     });
-    breakdownTable(panel, "byDifficulty", engine.breakdown(state, images, "difficulty"), row => pick(data.quiz.difficulty.levels[row.key]));
-    breakdownTable(panel, "byRegion", engine.breakdown(state, images, "siteGroup"), row => pick(data.quiz.filters.regions[row.key]));
+    breakdownTable(panel, "byDifficulty", engine.breakdown(classified, images, "difficulty"), row => pick(data.quiz.difficulty.levels[row.key]));
+    breakdownTable(panel, "byRegion", engine.breakdown(classified, images, "siteGroup"), row => pick(data.quiz.filters.regions[row.key]));
 
     add(panel, "h3", pick(data.ui.headings.missedCases), "insitu-subtitle");
     const list = engine.missed(state, images);

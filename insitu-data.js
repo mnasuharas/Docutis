@@ -373,10 +373,10 @@
       title: L("Irregular Dots or Globules, Especially Peripheral", "Düzensiz Nokta veya Globüller, Özellikle Periferde"),
       looks: L(
         "Dots or globules that differ in size, shape or colour and are spread unevenly. Black dots or clods at the edge of the lesion are the form named in Chaos and Clues.",
-        "Boyutu, şekli veya rengi farklı olan ve düzensiz dağılan nokta ya da globüller. Chaos and Clues algoritmasında lezyonun kenarındaki siyah nokta veya kloduslar tarif edilir."),
+        "Boyutu, şekli veya rengi farklı olan ve düzensiz dağılan nokta ya da globüller. Chaos and Clues algoritmasında lezyonun kenarındaki siyah nokta veya globüllerlar tarif edilir."),
       why: L(
         "They were present in half of the melanomas in situ (50.2%) in the same series. Chaos and Clues explains that black dots or clods at the periphery may reflect pagetoid spread of melanocytes, while central black structures also occur in nevi. Irregular dots and globules were not among the five strongest independent indicators, so treat them as a supporting clue.",
-        "Aynı seride melanoma in situ olgularının yarısında (%50,2) bulundular. Chaos and Clues, periferdeki siyah nokta veya klodusların melanositlerin pagetoid yayılımını yansıtabileceğini, merkezdeki siyah yapıların ise nevüslerde de görülebildiğini belirtir. Düzensiz nokta ve globüller en güçlü beş bağımsız göstergeden biri değildi. Bu nedenle destekleyici bir ipucu olarak değerlendir."),
+        "Aynı seride melanoma in situ olgularının yarısında (%50,2) bulundular. Chaos and Clues, periferdeki siyah nokta veya globüllerların melanositlerin pagetoid yayılımını yansıtabileceğini, merkezdeki siyah yapıların ise nevüslerde de görülebildiğini belirtir. Düzensiz nokta ve globüller en güçlü beş bağımsız göstergeden biri değildi. Bu nedenle destekleyici bir ipucu olarak değerlendir."),
       sources: ["lallas2018", "rosendahl2012"]
     }),
     unit({
@@ -584,17 +584,17 @@
         title: L("TADA: Any Criterion Present?", "TADA: Herhangi Bir Ölçüt Var mı?"),
         items: [
           L("First rule out an unequivocal benign lesion: angioma, dermatofibroma or seborrheic keratosis.", "Önce kesin benign lezyonu dışla: anjiyom, dermatofibrom veya seboreik keratoz."),
-          L("Then look for architectural disorder (a disorganised or asymmetric distribution of colours or structures), starburst pattern, blue-black or grey colour, white structures, negative network, ulcer and vessels.", "Sonra mimari düzensizliği (renklerin veya yapıların düzensiz ya da asimetrik dağılımı), starburst paternini, mavi-siyah veya gri rengi, beyaz yapıları, negatif ağı, ülseri ve damarları ara."),
+          L("Then look for architectural disorder (a disorganised or asymmetric distribution of colours or structures), starburst pattern, blue-black or grey colour, white structures, negative network, ulcer and vessels.", "Sonra mimari düzensizliği (renklerin veya yapıların düzensiz ya da asimetrik dağılımı), yıldız patlaması paternini, mavi-siyah veya gri rengi, beyaz yapıları, negatif ağı, ülseri ve damarları ara."),
           L("Any one criterion: biopsy or specialist referral. None: monitoring. In the validation study, sensitivity was 94.8% and specificity 72.3%.", "Herhangi bir ölçüt: biyopsi veya uzmana yönlendirme. Hiçbiri yoksa: izlem. Doğrulama çalışmasında duyarlılık %94,8, özgüllük %72,3 idi.")
         ],
         sources: ["rogers2016"]
       }),
       unit({
         id: "chaos-and-clues",
-        title: L("Chaos and Clues", "Chaos and Clues"),
+        title: L("Chaos and Clues", "Kaos ve İpuçları (Chaos and Clues)"),
         items: [
           L("Is there chaos, an asymmetry of structure or colour judged by pattern and not by shape?", "Chaos var mı? Yani şekle değil paterne göre değerlendirilen yapı veya renk asimetrisi."),
-          L("If yes, search for the eight clues: eccentric structureless area, thick reticular lines, grey dots, peripheral black dots or clods, segmental radial lines or pseudopods, white lines, polymorphous vessels and parallel ridge pattern.", "Varsa sekiz ipucunu ara: eksantrik yapısız alan, kalın retiküler çizgiler, gri noktalar, periferik siyah nokta veya klodus, segmental radyal çizgiler ya da psödopodlar, beyaz çizgiler, polimorf damarlar ve paralel sırt paterni."),
+          L("If yes, search for the eight clues: eccentric structureless area, thick reticular lines, grey dots, peripheral black dots or clods, segmental radial lines or pseudopods, white lines, polymorphous vessels and parallel ridge pattern.", "Varsa sekiz ipucunu ara: eksantrik yapısız alan, kalın retiküler çizgiler, gri noktalar, periferik siyah nokta veya globüller, segmental radyal çizgiler ya da psödopodlar, beyaz çizgiler, polimorf damarlar ve paralel sırt paterni."),
           L("Chaos with at least one clue: an adequate, preferably excisional, biopsy, unless an unequivocal seborrheic keratosis can be diagnosed.", "En az bir ipucu ile chaos: kesin bir seboreik keratoz tanısı konamıyorsa yeterli, tercihen eksizyonel biyopsi."),
           L("No chaos does not end the assessment. Four exceptions still call for biopsy consideration: a changing lesion in an adult, dermoscopic grey on the head or neck, a nodular pigmented lesion and an acral parallel ridge pattern.", "Chaos olmaması değerlendirmeyi bitirmez. Dört istisna yine de biyopsi düşünmeyi gerektirir: yetişkinde değişen lezyon, baş ve boyunda dermoskopik gri görünüm, nodüler pigmentli lezyon ve akral paralel sırt paterni.")
         ],
@@ -674,7 +674,7 @@
         id: "feedback-in-situ-trunk-limb",
         lookFor: L(
           "Look for chaos (asymmetry of colour or structure) together with at least one clue: focal atypical network, regression with grey areas or peppering, irregular dots or globules at the edge, white lines (Part 1). If no clue is visible, ask about change and compare the lesion with the patient's other lesions.",
-          "Chaos (renk veya yapı asimetrisi) ile birlikte en az bir ipucu ara: odaksal atipik ağ, gri alanlı veya peppering'li regresyon, kenarda düzensiz nokta ya da globüller, beyaz çizgiler (1. Bölüm). Hiçbir ipucu görünmüyorsa değişimi sor ve lezyonu hastanın diğer lezyonlarıyla karşılaştır."),
+          "Chaos (renk veya yapı asimetrisi) ile birlikte en az bir ipucu ara: odaksal atipik ağ, gri alanlı veya ince noktalı regresyon, kenarda düzensiz nokta ya da globüller, beyaz çizgiler (1. Bölüm). Hiçbir ipucu görünmüyorsa değişimi sor ve lezyonu hastanın diğer lezyonlarıyla karşılaştır."),
         sources: ["rosendahl2012", "lallas2018", "seidenari2010"]
       })
     },
@@ -703,20 +703,20 @@
   };
 
   const quiz = {
-    title: L("In Situ or Nevus?", "In Situ mu, Nevüs mü?"),
+    title: L("Melanoma in Situ and Its Mimics", "Melanom İn Situ ve Benzerleri"),
     intro: L(
-      "Real dermoscopy images from the ISIC Archive. Decide what you would do with each lesion: biopsy, short-interval follow-up or a routine check. Every image is histopathology-confirmed. A biopsy is the right call for a melanoma in situ. Follow-up or a routine check is acceptable for a benign lesion. Missed images come back sooner.",
-      "ISIC Archive'dan gerçek dermoskopi görüntüleri. Her lezyon için ne yapacağına karar ver: biyopsi, kısa aralıklı takip veya rutin kontrol. Tüm görüntüler histopatolojiyle doğrulanmıştır. Melanoma in situ için doğru karar biyopsidir. Benign lezyon için takip veya rutin kontrol kabul edilebilir. Kaçırdığın görüntüler daha erken geri gelir."),
+      "Real histopathology-labelled ISIC images. First describe visible structures, then the pattern and main clue, then record a diagnosis group and a separate management choice. The other-diagnosis group includes nevi, lentigines and keratoses, including actinic keratosis. It is not a clearance for routine care. Missed classifications return sooner.",
+      "Histopatoloji etiketli gerçek ISIC görüntüleri. Önce görülen yapıları, sonra paterni ve belirleyici bulguyu seç; ardından tanı grubunu ve ayrı olarak yönetim tercihini kaydet. Diğer tanılar grubunda nevüsler, lentigolar ve aktinik keratoz dahil keratozlar vardır. Bu grup rutin kontrol için güvence değildir. Yanlış sınıflandırdığın görüntüler daha erken geri gelir."),
     questionPrompt: L("What Would You Do with This Lesion?", "Bu Lezyon için Ne Yapardın?"),
-    answers: { in_situ: L("In Situ", "In Situ"), benign: L("Nevus or Other Benign Lesion", "Nevüs veya Başka Benign Lezyon") },
+    answers: { in_situ: L("In Situ", "In Situ"), benign: L("Other diagnoses", "Diğer tanılar") },
     decisions: {
       biopsy: L("Biopsy", "Biyopsi"),
       followup: L("Short-Interval Follow-Up (e.g., 3 Months)", "Kısa Aralıklı Takip (ör. 3 Ay)"),
       routine: L("Routine Check", "Rutin Kontrol")
     },
     decisionNote: L(
-      "Scoring: a biopsy counts as calling the lesion in situ. Follow-up and a routine check count as calling it benign. In real practice the decision also depends on the patient, the other lesions and your clinical judgement.",
-      "Puanlama: biyopsi, lezyonu in situ olarak değerlendirmek sayılır. Takip ve rutin kontrol, lezyonu benign olarak değerlendirmek sayılır. Gerçek pratikte karar hastaya, diğer lezyonlara ve klinik yargına da bağlıdır."),
+      "Only the diagnosis group is scored against the source label. Management is recorded separately and is not graded as appropriate or inappropriate from a single image. Biopsy does not mean that you diagnosed melanoma.",
+      "Yalnızca tanı grubu kaynak etiketiyle karşılaştırılarak puanlanır. Yönetim ayrı kaydedilir; tek görüntüye göre uygun veya uygunsuz diye puanlanmaz. Biyopsi seçmek melanom tanısı koyduğun anlamına gelmez."),
     decisionNames: { biopsy: L("biopsy", "biyopsi"), followup: L("short-interval follow-up", "kısa aralıklı takip"), routine: L("routine check", "rutin kontrol") },
     yourDecision: L("Your decision", "Kararın"),
     confidence: {
@@ -825,9 +825,9 @@
       tracks: L("Your confidence tracks your accuracy: you are right more often when you feel sure.", "Eminliğin doğruluğunla örtüşüyor: emin hissettiğinde daha sık haklısın."),
       noGap: L("Feeling sure does not predict being right in your answers yet. Slow down on the cases that feel obvious.", "Emin hissetmek henüz cevaplarında haklı olmayı öngörmüyor. Bariz görünen vakalarda biraz yavaşla."),
       tooFew: L("Rate your confidence on more answers (about 8 for each level) to see this comparison.", "Bu karşılaştırmayı görmek için daha fazla cevapta eminliğini işaretle (her düzey için yaklaşık 8)."),
-      costs: L("What Mistakes Cost", "Hataların Maliyeti"),
-      delayedCount: L("In situ lesions sent to follow-up or a routine check (delayed diagnosis)", "Takibe veya rutin kontrole yönlendirilen in situ lezyonlar (gecikmiş tanı)"),
-      unnecessaryCount: L("Benign lesions sent to biopsy (unnecessary biopsy)", "Biyopsiye yönlendirilen benign lezyonlar (gereksiz biyopsi)"),
+      costs: L("Management Choices in This Quiz", "Bu Çalışmadaki Yönetim Tercihleri"),
+      delayedCount: L("In situ images selected for follow-up or routine review (potential delay)", "Takip veya rutin kontrol seçilen in situ görüntüler (olası gecikme)"),
+      unnecessaryCount: L("Other-diagnosis lesions selected for biopsy (descriptive count)", "Biyopsi seçilen diğer tanılı lezyonlar (betimleyici sayı)"),
       yield: L("Biopsy yield in this quiz", "Bu testte biyopsi verimi"),
       yieldNote: L("The yield depends on the mix of images in this quiz and says nothing about clinical practice.", "Verim bu testteki görüntü karışımına bağlıdır ve klinik pratik hakkında bir şey söylemez."),
       decisions: L("Your Decisions", "Kararların"),
@@ -836,12 +836,15 @@
       byRegion: L("Accuracy by Body Region", "Vücut Bölgesine Göre Doğruluk"),
       weakest: L("Weakest first. Groups with fewer than 3 answers are hidden.", "En zayıf olan başta. 3'ten az cevabı olan gruplar gizlendi."),
       inSituImages: L("In situ images", "In situ görüntüler"),
-      benignImages: L("Benign images", "Benign görüntüler"),
+      benignImages: L("Other-diagnosis images", "Diğer tanılı görüntüler"),
       sensitivity: L("Sensitivity (in situ called in situ)", "Duyarlılık (in situ, in situ olarak bulundu)"),
       specificity: L("Specificity (benign called benign)", "Özgüllük (benign, benign olarak bulundu)")
     }
   };
 
+  quiz.cost.unnecessary = L("A biopsy of a lesion with another source diagnosis is not automatically unnecessary. Clinical uncertainty can justify tissue examination.", "Başka kaynak tanısı olan lezyonda biyopsi otomatik olarak gereksiz değildir. Klinik belirsizlik doku incelemesini gerektirebilir.");
+  quiz.cost.goodBenign = L("The source gives another diagnosis. It does not by itself validate follow-up or routine review.", "Kaynakta başka bir tanı vardır. Bu sonuç tek başına takip veya rutin kontrolü doğrulamaz.");
+  quiz.stats.benignImages = L("Other-diagnosis images", "Diğer tanılı görüntüler");
   const ui = {
     moduleTitle: L("In Situ Hunter", "In Situ Avcısı"),
     moduleSubtitle: L(
@@ -865,7 +868,7 @@
       imageNotes: L("What Can Be Seen in This Image?", "Bu Görüntüde Neler Görülüyor?"),
       compare: L("Side by Side", "Yan Yana"),
       calibration: L("How Well Does Your Confidence Match?", "Eminliğin Ne Kadar Örtüşüyor?"),
-      costs: L("What Mistakes Cost", "Hataların Maliyeti"),
+      costs: L("Management Choices in This Quiz", "Bu Çalışmadaki Yönetim Tercihleri"),
       decisions: L("Your Decisions", "Kararların"),
       byDiagnosis: L("Accuracy by Diagnosis", "Tanıya Göre Doğruluk"),
       byDifficulty: L("Accuracy by Difficulty", "Zorluğa Göre Doğruluk"),
@@ -880,7 +883,7 @@
     parts: [
       { id: "clues", title: L("Trunk and Extremity Clues", "Gövde ve Ekstremite İpuçları") },
       { id: "face", title: L("Facial Lentigo Maligna Clues", "Yüz – Lentigo Maligna İpuçları") },
-      { id: "quiz", title: L("In Situ or Nevus?", "In Situ mu, Nevüs mü?") },
+      { id: "quiz", title: L("Melanoma in Situ and Its Mimics", "Melanom İn Situ ve Benzerleri") },
       { id: "card", title: L("Bedside Decision Card", "Muayene Karar Kartı") }
     ]
   };

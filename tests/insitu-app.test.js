@@ -109,7 +109,25 @@ async function quizWith(target, options) {
   return { page, image };
 }
 const currentImage = page => page.context.window.DOCUTIS_INSITU_IMAGES.find(i => page.root.byClass("insitu-stage")[0].byTag("img")[0].getAttribute("src") === i.file);
-const decide = (page, decision) => page.root.byClass("insitu-answer").find(b => b.dataset.decision === decision).click();
+function assessment(page) {
+  const tr = page.doc.documentElement.lang === "tr";
+  if (page.root.byClass("insitu-observations").length) {
+    const input = page.root.byClass("insitu-observations")[0].byTag("input")[0]; input.checked = true; input.dispatch("change");
+    page.root.buttons(tr ? "Paterne Geç" : "Continue to Pattern")[0].click();
+  }
+  if (page.root.buttons(tr ? "Değerlendirmeye Geç" : "Continue to Assessment").length) {
+    for (const [id, value] of [["pattern", "reticular"], ["symmetry", "asymmetric"], ["clue", "network_regular"]]) {
+      const input = page.doc.getElementById("insitu-" + id); input.value = value; input.dispatch("change");
+    }
+    page.root.buttons(tr ? "Değerlendirmeye Geç" : "Continue to Assessment")[0].click();
+  }
+}
+function decide(page, decision, classification) {
+  assessment(page);
+  page.root.byClass("insitu-classification").find(b => b.dataset.classification === (classification || (decision === "biopsy" ? "in_situ" : "benign"))).click();
+  page.root.byClass("insitu-answer").find(b => b.dataset.decision === decision).click();
+  page.doc.getElementById("insitu-submit").click();
+}
 const next = page => page.root.buttons("Next Image")[0].click();
 
 test("nothing loads until the screen opens; the quiz data waits until the quiz tab opens", async () => {
@@ -121,7 +139,7 @@ test("nothing loads until the screen opens; the quiz data waits until the quiz t
   assert.deepEqual(names(page), SCRIPTS_BASE, "the image list, notes and engine stay out of the first screen");
   const tabs = page.root.byClass("insitu-tab");
   assert.equal(tabs.length, 4);
-  assert.deepEqual(tabs.map(t => t.byTag("span")[1].textContent), ["Trunk and Extremity Clues", "Facial Lentigo Maligna Clues", "In Situ or Nevus?", "Bedside Decision Card"]);
+  assert.deepEqual(tabs.map(t => t.byTag("span")[1].textContent), ["Trunk and Extremity Clues", "Facial Lentigo Maligna Clues", "Melanoma in Situ and Its Mimics", "Bedside Decision Card"]);
   assert.equal(tabs[0].getAttribute("aria-selected"), "true");
   assert.match(page.root.textContent, /Educational use only\. Not a substitute for diagnosis\./);
   assert.match(page.root.textContent, /Educational draft pending physician review\./);
@@ -134,7 +152,7 @@ test("nothing loads until the screen opens; the quiz data waits until the quiz t
   assert.match(page.root.textContent, /Loading the quiz/);
   for (let i = 0; i < 6; i += 1) await page.flush();
   assert.deepEqual(names(page), SCRIPTS_BASE.concat(SCRIPTS_QUIZ));
-  assert.equal(page.root.byClass("insitu-answer").length, 3);
+  assert.equal(page.root.byClass("insitu-answer").length, 0, "diagnosis and management wait until after observation");
   await page.show();
   assert.equal(page.doc.loaded.length, 4, "a second visit does not reload scripts");
 });
@@ -175,12 +193,13 @@ test("the question offers a confidence rating and three decisions, and hides the
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz" });
   await page.show();
   assert.deepEqual(names(page), SCRIPTS_BASE.concat(SCRIPTS_QUIZ));
+  assessment(page);
   assert.match(page.root.textContent, /What Would You Do with This Lesion\?/);
   const answers = page.root.byClass("insitu-answer");
   assert.deepEqual(answers.map(b => b.textContent), ["Biopsy", "Short-Interval Follow-Up (e.g., 3 Months)", "Routine Check"]);
   assert.deepEqual(page.root.byClass("insitu-toggle").map(b => b.textContent), ["Sure", "Not Sure"]);
   assert.match(page.root.textContent, /How Sure Are You\?/);
-  assert.match(page.root.textContent, /a biopsy counts as calling the lesion in situ/);
+  assert.match(page.root.textContent, /Only the diagnosis group is scored/);
   const img = page.root.byClass("insitu-stage")[0].byTag("img")[0];
   assert.doesNotMatch(img.getAttribute("alt"), /ISIC_/, "the id must not show before the answer");
   assert.doesNotMatch(page.root.textContent, /ISIC_\d{7}/);
@@ -197,13 +216,14 @@ test("the question offers a confidence rating and three decisions, and hides the
 test("feedback shows the histopathology label, cost, difficulty, a draft description, class guidance and provenance, and saves the decision", async () => {
   const { page, image } = await quizWith(i => i.cls === "in_situ" && i.siteGroup === "head_neck" && page0Notes(i) === "detailed");
   assert.equal(currentImage(page).id, image.id);
+  assessment(page);
   page.root.byClass("insitu-toggle")[0].click(); // sure
   decide(page, "followup");
   const text = page.root.textContent;
   assert.match(text, /Missed: this was a melanoma in situ/);
   assert.match(text, /Your decision: Short-Interval Follow-Up \(e\.g\., 3 Months\) · sure/);
-  assert.match(text, /Cost of this miss: a melanoma in situ sent to follow-up or a routine check is diagnosed later\./);
-  assert.match(text, /75% of lentigo maligna melanomas were detected, compared with 93%/);
+  assert.match(text, /follow-up or routine review could delay its diagnosis/);
+
   assert.ok(page.root.byClass("insitu-sources").some(row => row.textContent.includes("Altamura")));
   assert.match(text, /Histopathology diagnosis \(ISIC\): /);
   assert.ok(text.includes(image.diagnosis.en));
@@ -235,15 +255,15 @@ test("a benign image answered with a routine check is correct and the cost line 
   const { page, image } = await quizWith(i => i.cls === "benign" && page0Notes(i) === "detailed");
   decide(page, "routine");
   assert.match(page.root.textContent, /Correct/);
-  assert.match(page.root.textContent, /Follow-up or a routine check was an acceptable call for this benign lesion\./);
+  assert.match(page.root.textContent, /Histology alone does not establish/);
   assert.doesNotMatch(page.root.textContent, /Your decision: .* · (sure|not sure)/, "no confidence was given");
   const wrong = await quizWith(i => i.cls === "benign");
   decide(wrong.page, "biopsy");
-  assert.match(wrong.page.root.textContent, /Not in situ: this lesion was benign/);
-  assert.match(wrong.page.root.textContent, /Cost of this answer: an unnecessary biopsy of a benign lesion/);
+  assert.match(wrong.page.root.textContent, /Not melanoma in situ: another diagnosis/);
+  assert.match(wrong.page.root.textContent, /Biopsy may still be appropriate/);
   const right = await quizWith(i => i.cls === "in_situ");
   decide(right.page, "biopsy");
-  assert.match(right.page.root.textContent, /A biopsy was the right call: this lesion was a melanoma in situ\./);
+  assert.match(right.page.root.textContent, /You selected biopsy for a source-confirmed melanoma in situ/);
 });
 
 test("an image without a confident description shows the General Hint badge and the class-level guidance", async () => {
@@ -329,6 +349,7 @@ test("sure-or-not-sure answers and every miss show up in the statistics, with th
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz" });
   await page.show();
   const first = currentImage(page);
+  assessment(page);
   page.root.byClass("insitu-toggle")[0].click();
   decide(page, first.cls === "in_situ" ? "followup" : "biopsy"); // wrong on purpose, and sure
   assert.match(page.root.textContent, /Back to box 1/);
@@ -349,11 +370,11 @@ test("sure-or-not-sure answers and every miss show up in the statistics, with th
   assert.match(text, /Answers without a confidence rating: 4/);
   assert.match(text, /Rate your confidence on more answers/);
   assert.match(text, /Your Decisions/);
-  assert.match(text, /What Mistakes Cost/);
-  assert.match(text, first.cls === "in_situ" ? /delayed diagnosis\): 1/ : /unnecessary biopsy\): 1/);
+  assert.match(text, /Management Choices in This Quiz/);
+  assert.match(text, first.cls === "in_situ" ? /potential delay\): 1/ : /descriptive count\): 1/);
   assert.match(text, /Accuracy by Diagnosis/);
   assert.match(text, /Groups with fewer than 3 answers are hidden/);
-  assert.match(text, /Not enough answers yet\./);
+  assert.ok(/Not enough answers yet|Rate \(95% CI\)/.test(text));
   assert.match(text, /Missed Cases to Review/);
   const thumbs = page.root.byClass("insitu-missed")[0].byTag("img");
   assert.equal(thumbs.length, 1);
@@ -372,8 +393,8 @@ test("with enough answers the breakdown tables list groups weakest first", async
   const engine = probe.context.window.DOCUTIS_INSITU_ENGINE;
   let state = engine.emptyState();
   const atypical = images.filter(i => i.subtype === "atypical_nevus").slice(0, 4);
-  atypical.forEach((image, index) => { state = engine.record(state, image, index < 1 ? "benign" : "in_situ", 1000 + index, { decision: index < 1 ? "routine" : "biopsy", confidence: index % 2 ? "sure" : "unsure" }); });
-  images.filter(i => i.subtype === "nevus").slice(0, 3).forEach((image, index) => { state = engine.record(state, image, "benign", 2000 + index, { decision: "routine", confidence: "sure" }); });
+  atypical.forEach((image, index) => { state = engine.record(state, image, index < 1 ? "benign" : "in_situ", 1000 + index, { assessment: "classification", decision: index < 1 ? "routine" : "biopsy", confidence: index % 2 ? "sure" : "unsure" }); });
+  images.filter(i => i.subtype === "nevus").slice(0, 3).forEach((image, index) => { state = engine.record(state, image, "benign", 2000 + index, { assessment: "classification", decision: "routine", confidence: "sure" }); });
   store["docutis-insitu-v1"] = JSON.stringify(state);
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz", store });
   await page.show();
@@ -389,6 +410,7 @@ test("with enough answers the breakdown tables list groups weakest first", async
 test("the Turkish quiz uses the requested labels and no German", async () => {
   const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=quiz" });
   await page.show();
+  assessment(page);
   const text = page.root.textContent;
   assert.match(text, /Bu Lezyon için Ne Yapardın\?/);
   assert.deepEqual(page.root.byClass("insitu-answer").map(b => b.textContent), ["Biyopsi", "Kısa Aralıklı Takip (ör. 3 Ay)", "Rutin Kontrol"]);
@@ -428,7 +450,7 @@ test("progress saved by version 1 of the quiz still loads", async () => {
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz", store });
   await page.show();
   page.root.buttons("Statistics")[0].click();
-  assert.match(page.root.textContent, /Answers counted: 1/);
+  assert.match(page.root.textContent, /Answers counted: 0/);
 });
 
 test("a declined reset keeps progress, and unavailable storage does not break the quiz", async () => {
@@ -459,4 +481,41 @@ test("a failed script load shows a retry control, for the text and for the quiz 
   for (let i = 0; i < 6; i += 1) await quiz.flush();
   assert.match(quiz.root.textContent, /The quiz could not load\./);
   assert.equal(quiz.root.buttons("Retry").length, 1);
+});
+
+
+test("structures and pattern precede diagnosis, and benign histology does not penalize choosing biopsy", async () => {
+  const { page, image } = await quizWith(i => i.cls === "benign");
+  assert.equal(page.root.byClass("insitu-classification").length, 0);
+  assert.equal(page.root.byClass("insitu-answer").length, 0);
+  assert.equal(page.root.buttons("Continue to Pattern")[0].disabled, true);
+  assessment(page);
+  assert.equal(page.doc.getElementById("insitu-submit").disabled, true);
+  decide(page, "biopsy", "benign");
+  const saved = JSON.parse(page.store["docutis-insitu-v1"]);
+  assert.equal(saved.log[0].ok, true);
+  assert.equal(saved.log[0].decision, "biopsy");
+  assert.equal(saved.log[0].answer, "benign");
+  assert.equal(saved.log[0].assessment, "classification");
+  assert.ok(saved.log[0].observation.structures.includes("network_regular"));
+  assert.match(page.root.textContent, /Correct/);
+  assert.match(page.root.textContent, /Biopsy may still be appropriate/);
+  assert.doesNotMatch(page.root.textContent, /an unnecessary biopsy/);
+  page.root.buttons("Compare with a Similar Case")[0].click();
+  assert.match(page.root.textContent, /Shared Draft Findings|lacks a detailed description/);
+  assert.match(page.root.textContent, /not validated diagnostic discriminators/);
+});
+
+test("correct classification with a different management choice survives reload", async () => {
+  const { page } = await quizWith(i => i.cls === "in_situ");
+  decide(page, "followup", "in_situ");
+  assert.match(page.root.textContent, /Correct/);
+  assert.match(page.root.textContent, /could delay its diagnosis/);
+  const saved = JSON.parse(page.store["docutis-insitu-v1"]);
+  const engine = page.context.window.DOCUTIS_INSITU_ENGINE;
+  const images = page.context.window.DOCUTIS_INSITU_IMAGES;
+  const reloaded = engine.sanitize(saved, images);
+  assert.equal(reloaded.log[0].answer, "in_situ");
+  assert.equal(reloaded.log[0].decision, "followup");
+  assert.equal(engine.stats(engine.classificationState(reloaded)).tp, 1);
 });

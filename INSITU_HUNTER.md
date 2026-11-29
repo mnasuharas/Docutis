@@ -8,7 +8,7 @@ In Situ Hunter (Turkish: *In Situ Avcısı*) trains the eye to recognise melanom
 |---|---|
 | 1. Trunk and extremity clues | Eight clue cards: focal atypical network, peripheral irregular dots or globules, regression, white lines, asymmetry (chaos), ugly duckling, change over time, changing lesion in an adult. Each card has "what it looks like", "why it matters" and cited sources. |
 | 2. Facial lentigo maligna clues | Six cards (asymmetric pigmented follicular openings, grey dots and circles, annular-granular pattern, angulated lines, rhomboidal structures, obliterated follicles) and the inverse approach against pigmented actinic keratosis, solar lentigo or flat seborrheic keratosis and lichenoid keratosis. |
-| 3. In Situ or Nevus? | A spaced-repetition quiz with 156 real ISIC images (70 melanoma in situ, 86 benign), a biopsy / follow-up / routine decision, a confidence rating, difficulty levels, body-region filters, per-image draft descriptions, a side-by-side compare and a zoom viewer. |
+| 3. Melanoma in Situ and Its Mimics | A spaced-repetition quiz with 156 real ISIC images (70 melanoma in situ, 86 benign), a biopsy / follow-up / routine decision, a confidence rating, difficulty levels, body-region filters, per-image draft descriptions, a side-by-side compare and a zoom viewer. |
 | 4. Bedside decision card | A checklist (compare and ask, TADA, Chaos and Clues, 3-point checklist, face) that ends in guidance for biopsy or short-interval digital dermoscopic follow-up. It never names a diagnosis. |
 
 ## Files
@@ -63,11 +63,11 @@ Difficulty (easy, medium, hard) combines a visual rating (1 clear, 3 subtle) fro
 
 ## Quiz behaviour
 
-- **Decision, not just a label.** Three buttons: biopsy, short-interval follow-up (for example 3 months) and routine check. A biopsy counts as calling the lesion in situ. Follow-up and routine check count as calling it benign. The earlier two-answer log and statistics are unchanged.
-- **Cost of a miss.** The feedback says what a miss means, in words: an in situ lesion sent to follow-up or a routine check is diagnosed later (with the 75% against 93% detection figures of the cited follow-up study), and a benign lesion sent to biopsy is an unnecessary biopsy. No other numbers are invented.
+- **Three stages.** Select visible structures, then pattern, symmetry and a main clue, then explicitly classify as melanoma in situ or another diagnosis and independently record biopsy, short-interval follow-up or routine review. Only the explicit classification is scored. The comparison group includes actinic keratosis and is not labelled uniformly benign. Observation choices are retained in the answer log and shown beside the draft description without structure scoring.
+- **Management feedback.** Management is not graded from histology alone. A biopsy of another diagnosis is not labelled unnecessary; uncertainty may justify biopsy. Follow-up or routine review of a source-labelled in situ lesion is flagged as a potential delay separately from diagnosis accuracy. Counters describe choices in the quiz, not actual outcomes.
 - **Confidence.** Before deciding, the learner can mark "sure" or "not sure". The statistics compare accuracy in the two groups with Wilson 95% intervals, count answers that were wrong while sure, and say whether feeling sure predicts being right (needs about 8 rated answers per level).
 - **Practice settings.** Body region (all, face, head and neck, trunk and extremities) and mode (all with spaced repetition, easy only, medium only, hard only, missed only). The difficulty badge is shown after the answer so it does not give the answer away.
-- **Compare.** After answering, "Compare with a Similar Case" shows the image next to a similar-looking image of the other class, chosen by colour and by the draft descriptions (up to two partners per image, no image used as partner more than five times), with diagnosis, site, licence and attribution.
+- **Compare.** Shared and differing structure labels are displayed from both existing drafts, with a warning that unreviewed draft differences are not validated discriminators. If either image lacks detailed notes, no specific discriminator is invented. After answering, "Compare with a Similar Case" shows the image next to a similar-looking image of the other class, chosen by colour and by the draft descriptions (up to two partners per image, no image used as partner more than five times), with diagnosis, site, licence and attribution.
 - **Zoom.** "Enlarge and Zoom" opens a dialog: pinch, wheel, double-tap or buttons to zoom (up to 6 times), drag to move, keyboard keys and Escape. The picture is only scaled and moved with CSS. An opt-in link loads the full-resolution original from the ISIC image server and tells the learner its size first.
 - After the answer: the ISIC histopathology label, the description or general-hint badge, class-level "look for" guidance for the site and class, sources, provenance and licence. The class-level guidance never claims a structure is present in the image.
 - Leitner boxes 1 to 5 return after about 10 minutes, then 1, 3, 7 and 21 days. A miss goes to box 1 and returns after four other cards in the same session. Those immediate repeats are left out of the statistics.
@@ -86,3 +86,7 @@ Difficulty (easy, medium, hard) combines a visual rating (1 clear, 3 subtle) fro
 - The module does not teach the ugly duckling sign, which needs a patient's other lesions.
 - Biopsy yield and the other cost counters describe the mix of this quiz, not clinical practice.
 - The CI workflow does not syntax-check the new files (`insitu-notes.js`) because the push token has no `workflow` scope. The test suite loads and checks them.
+
+## Version 3 scoring migration
+
+Progress remains under `docutis-insitu-v1`, with state version 3 readable alongside versions 1 and 2. Existing repetition boxes remain. Legacy logs inferred from a management choice are tagged as legacy and excluded from the new diagnosis statistics; explicit classification logs retain their independent management choice after reload. No physician review status has changed.
