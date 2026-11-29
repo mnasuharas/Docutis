@@ -1,4 +1,4 @@
-/* In Situ Hunter study views: My Weak Spots, the daily review, backup and transfer (exam mode follows in a later part).
+/* In Situ Hunter study views: My Weak Spots, the daily review, exam mode, backup and transfer.
    Loaded on demand by insitu-app.js, which hands in the helpers it already owns. Text is built with textContent only. */
 (function () {
   "use strict";
@@ -237,6 +237,7 @@
       add(list, "li", say("Images with progress: ", "İlerlemesi olan görüntü: ") + summary.items);
       add(list, "li", say("Saved answers: ", "Kayıtlı cevap: ") + summary.answers);
       add(list, "li", say("Study days: ", "Çalışma günü: ") + summary.days);
+      add(list, "li", say("Exam results: ", "Sınav sonucu: ") + summary.exams);
       add(list, "li", say("Revisit list entries: ", "Tekrar listesi kaydı: ") + summary.lists);
       if (summary.exportedAt) add(list, "li", say("Saved on: ", "Kaydedilme: ") + summary.exportedAt.slice(0, 10));
       add(box, "p", say("Merge keeps everything from both devices (recommended). Replace overwrites the matching progress on this device with the backup.", "Birleştir, iki cihazdaki her şeyi korur (önerilir). Üzerine Yaz, bu cihazdaki ilgili ilerlemeyi yedekle değiştirir."), "insitu-muted");
@@ -255,8 +256,246 @@
     }
   }
 
+  // ---- Exam mode ----------------------------------------------------------------------
+  const examUi = { confirm: false, reportAt: null, timer: null, warned: 0 };
+  const clock = seconds => { const total = Math.max(0, Math.round(seconds)); return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0"); };
+  const remaining = active => Math.max(0, (active.startedAt + active.limitSec * 1000 - Date.now()) / 1000);
+  function stopTimer() { if (examUi.timer) { clearInterval(examUi.timer); examUi.timer = null; } }
+  const dateText = (at, say) => new Date(at).toLocaleDateString(say("en-GB", "tr-TR"), { day: "numeric", month: "short", year: "numeric" });
+
+  function finishActive(api) {
+    const record = api.getStudy(), active = record.activeExam;
+    if (!active) return;
+    const at = Math.min(Date.now(), active.startedAt + active.limitSec * 1000);
+    const exam = { at, startedAt: active.startedAt, size: active.size, limitSec: active.limitSec, durationSec: Math.round((at - active.startedAt) / 1000), items: active.items.map(item => Object.assign({}, item)) };
+    while (record.exams.some(other => other.at === exam.at)) exam.at += 1;
+    record.exams.push(exam);
+    record.exams.sort((a, b) => a.at - b.at);
+    if (record.exams.length > api.study.MAX_EXAMS) record.exams.splice(0, record.exams.length - api.study.MAX_EXAMS);
+    record.activeExam = null;
+    api.setState(api.study.finishExam(api.getState(), exam, api.images));
+    api.saveStudy();
+    examUi.reportAt = exam.at; examUi.confirm = false;
+  }
+
+  function renderExam(panel, api) {
+    stopTimer();
+    const record = api.getStudy();
+    if (record.activeExam && Date.now() >= record.activeExam.startedAt + record.activeExam.limitSec * 1000) finishActive(api);
+    if (examUi.reportAt != null) {
+      const exam = record.exams.find(item => item.at === examUi.reportAt);
+      if (exam) { renderReport(panel, api, exam); return; }
+      examUi.reportAt = null;
+    }
+    if (record.activeExam) renderRun(panel, api); else renderSetup(panel, api);
+  }
+
+  function renderSetup(panel, api) {
+    const { add, button, say, pick, percent, study, images } = api;
+    const record = api.getStudy();
+    add(panel, "h3", say("Exam Mode", "Sınav Modu"), null, { tabindex: "-1", id: "insitu-study-title" });
+    add(panel, "p", say("A timed set of dermoscopy images with no feedback until the end, then a full report. Use it to find out where you really stand.", "Süreli bir dermoskopi görüntüsü seti: sonuna kadar geri bildirim yok, sonunda tam bir rapor. Gerçekte nerede olduğunu görmek için kullan."), "insitu-lead");
+    const rules = add(panel, "ul", null, "insitu-facts");
+    [["Each image asks for one thing: melanoma in situ or another diagnosis, with an optional confidence rating. There is no structure or management step.", "Her görüntüde tek bir şey istenir: melanom in situ ya da diğer tanılar, isteğe bağlı eminlik ile. Yapı ya da yönetim adımı yok."],
+      ["Nothing is marked right or wrong until you finish. You can change answers and move between images before that.", "Bitirene kadar hiçbir şey doğru ya da yanlış diye işaretlenmez. O zamana kadar cevapları değiştirebilir ve görüntüler arasında gezebilirsin."],
+      ["Images left unanswered count as wrong. The time limit is " + study.EXAM_SECONDS_PER_ITEM + " seconds per image; the exam ends by itself when time is up.", "Cevapsız bırakılan görüntüler yanlış sayılır. Süre görüntü başına " + study.EXAM_SECONDS_PER_ITEM + " saniyedir; süre dolunca sınav kendiliğinden biter."],
+      ["The set is balanced and random, not tuned to your weak spots, so exams can be compared with each other. Images from your previous exam are avoided when possible.", "Set dengeli ve rastgeledir, zayıf noktalarına göre ayarlanmaz; böylece sınavlar birbiriyle karşılaştırılabilir. Mümkünse önceki sınavındaki görüntüler seçilmez."],
+      ["When you finish, your answers count like ordinary answers: they enter the statistics and move your review boxes. The exam is an educational check, not a validated test.", "Bitirince cevapların olağan cevaplar gibi sayılır: istatistiklere girer ve tekrar kutularını hareket ettirir. Sınav eğitim amaçlı bir kontroldür, doğrulanmış bir test değildir."]]
+      .forEach(([en, tr]) => add(rules, "li", say(en, tr)));
+    const group = add(panel, "fieldset", null, "insitu-fieldset");
+    add(group, "legend", say("Number of images", "Görüntü sayısı"));
+    study.EXAM_SIZES.forEach(size => {
+      const row = add(group, "div", null, "insitu-field insitu-check");
+      const input = add(row, "input", null, null, { type: "radio", name: "insitu-exam-size", id: "insitu-exam-size-" + size, value: String(size) });
+      input.checked = record.prefs.examSize === size;
+      add(row, "label", size + say(" images · ", " görüntü · ") + clock(study.examLimitSeconds(size)) + say(" minutes", " dakika"), null, { for: "insitu-exam-size-" + size });
+      input.addEventListener("change", () => { record.prefs.examSize = size; api.saveStudy(); });
+    });
+    const row = add(panel, "div", null, "insitu-row");
+    button(row, say("Start Exam", "Sınavı Başlat"), () => {
+      const previous = record.exams.length ? record.exams[record.exams.length - 1].items.map(item => item.id) : [];
+      const size = record.prefs.examSize;
+      record.activeExam = { startedAt: Date.now(), size, limitSec: study.examLimitSeconds(size), items: study.buildExam(images, size, null, previous), index: 0 };
+      examUi.reportAt = null; examUi.confirm = false; examUi.warned = 0;
+      api.saveStudy(); api.view.refocus = "insitu-exam-question"; api.render();
+    }, "insitu-button insitu-primary");
+    renderHistory(panel, api);
+  }
+
+  function renderHistory(panel, api) {
+    const { add, button, say, percent, study, images } = api;
+    const record = api.getStudy();
+    add(panel, "h3", say("Past Exams", "Geçmiş Sınavlar"), "insitu-subtitle");
+    if (!record.exams.length) { add(panel, "p", say("No exams yet.", "Henüz sınav yok."), "insitu-muted"); return; }
+    const table = add(panel, "table", null, "insitu-table");
+    const head = add(add(table, "thead"), "tr");
+    [say("Date", "Tarih"), say("Images", "Görüntü"), say("Correct", "Doğru"), say("Sensitivity", "Duyarlılık"), say("Specificity", "Özgüllük"), say("Change", "Değişim"), ""].forEach(text => add(head, "th", text || say("Report", "Rapor"), null, { scope: "col" }));
+    const body = add(table, "tbody");
+    study.compareExams(record.exams, images).slice(0, 8).forEach(entry => {
+      const tr = add(body, "tr");
+      add(tr, "th", dateText(entry.exam.at, say), null, { scope: "row" });
+      add(tr, "td", String(entry.score.total));
+      add(tr, "td", entry.score.correct + say(" of ", " / ") + entry.score.total + " (" + percent(entry.score.accuracy) + ")");
+      add(tr, "td", entry.score.sensitivity == null ? "–" : percent(entry.score.sensitivity));
+      add(tr, "td", entry.score.specificity == null ? "–" : percent(entry.score.specificity));
+      add(tr, "td", entry.delta == null ? "–" : (entry.delta >= 0 ? "+" : "") + entry.delta + say(" pts", " puan") + (entry.sameSize ? "" : "*"));
+      const cell = add(tr, "td");
+      button(cell, say("Open Report", "Raporu Aç"), () => { examUi.reportAt = entry.exam.at; api.view.refocus = "insitu-study-title"; api.render(); }, "insitu-button");
+    });
+    add(panel, "p", say("Change is the difference in accuracy from the exam before it. * Exams of different length are not directly comparable. Differences of a few points are within chance.", "Değişim, bir önceki sınava göre doğruluk farkıdır. * Farklı uzunluktaki sınavlar doğrudan karşılaştırılamaz. Birkaç puanlık farklar şans sınırları içindedir."), "insitu-muted");
+  }
+
+  function renderRun(panel, api) {
+    const { add, button, say, pick, study } = api;
+    const record = api.getStudy(), active = record.activeExam;
+    const index = Math.max(0, Math.min(active.items.length - 1, active.index || 0));
+    const item = active.items[index], image = api.byId.get(item.id);
+    const answered = active.items.filter(entry => entry.answer).length;
+    const bar = add(panel, "div", null, "insitu-queue-bar insitu-exam-bar");
+    add(bar, "p", say("Question ", "Soru ") + (index + 1) + " / " + active.items.length + " · " + say("answered ", "cevaplanan ") + answered, "insitu-queue-title");
+    const timer = add(bar, "p", null, "insitu-queue-title", { role: "timer", "aria-live": "off", id: "insitu-exam-timer" });
+    const warning = add(panel, "p", "", "insitu-muted", { role: "status", id: "insitu-exam-warning" });
+    const paint = () => {
+      const left = remaining(active);
+      timer.textContent = say("Time left ", "Kalan süre ") + clock(left);
+      if (left <= 0) { stopTimer(); finishActive(api); api.view.refocus = "insitu-study-title"; api.render(); return; }
+      if (left <= 60 && examUi.warned < 2) { examUi.warned = 2; warning.textContent = say("Last minute.", "Son bir dakika."); }
+      else if (left <= 300 && examUi.warned < 1) { examUi.warned = 1; warning.textContent = say("Five minutes left.", "Beş dakika kaldı."); }
+    };
+    paint();
+    examUi.timer = setInterval(() => { if (!document.getElementById("insitu-exam-timer")) { stopTimer(); return; } paint(); }, 1000);
+
+    const stage = add(panel, "div", null, "insitu-stage");
+    api.figure(stage, image, true);
+    const side = add(stage, "div", null, "insitu-question");
+    add(side, "h3", say("Which Diagnosis Group?", "Hangi Tanı Grubu?"), null, { tabindex: "-1", id: "insitu-exam-question" });
+    add(side, "p", say("Exam: no feedback until you finish.", "Sınav: bitirene kadar geri bildirim yok."), "insitu-muted");
+    const save = () => { api.saveStudy(); };
+    const group = add(side, "div", null, "insitu-classifications", { role: "group", "aria-label": say("Diagnosis group", "Tanı grubu") });
+    [["in_situ", say("Melanoma in situ", "Melanom in situ")], ["benign", say("Other diagnoses (nevi, keratoses, lentigines)", "Diğer tanılar (nevüsler, keratozlar, lentigolar)")]].forEach(([key, label]) => {
+      const b = button(group, label, () => { item.answer = item.answer === key ? null : key; if (!item.answer) item.confidence = null; save(); api.view.refocus = "insitu-exam-" + key; api.render(); }, "insitu-button insitu-classification");
+      b.id = "insitu-exam-" + key; b.dataset.classification = key; b.setAttribute("aria-pressed", String(item.answer === key));
+    });
+    const sure = add(side, "div", null, "insitu-confidence", { role: "group", "aria-labelledby": "insitu-confidence-label" });
+    add(sure, "span", pick(api.data.quiz.confidence.prompt), "insitu-confidence-label", { id: "insitu-confidence-label" });
+    api.engine.CONFIDENCE.forEach(level => {
+      const b = button(sure, pick(api.data.quiz.confidence[level]), () => { if (!item.answer) return; item.confidence = item.confidence === level ? null : level; save(); api.view.refocus = "insitu-exam-" + level; api.render(); }, "insitu-button insitu-toggle" + (item.confidence === level ? " insitu-active" : ""));
+      b.id = "insitu-exam-" + level; b.setAttribute("aria-pressed", String(item.confidence === level)); if (!item.answer) b.disabled = true;
+    });
+    const move = add(side, "div", null, "insitu-row");
+    const go = delta => () => { active.index = index + delta; examUi.confirm = false; save(); api.view.refocus = "insitu-exam-question"; api.render(); };
+    const previous = button(move, say("Previous", "Önceki"), go(-1), "insitu-button"); if (index === 0) previous.disabled = true;
+    const following = button(move, say("Next", "Sonraki"), go(1), "insitu-button insitu-primary"); if (index === active.items.length - 1) following.disabled = true;
+
+    add(panel, "h4", say("All Questions", "Tüm Sorular"), "insitu-exam-nav-title");
+    const nav = add(panel, "div", null, "insitu-exam-nav", { role: "group", "aria-label": say("Questions", "Sorular") });
+    active.items.forEach((entry, position) => {
+      const b = button(nav, String(position + 1), () => { active.index = position; examUi.confirm = false; api.saveStudy(); api.view.refocus = "insitu-exam-question"; api.render(); }, "insitu-button insitu-exam-jump" + (entry.answer ? " insitu-answered" : ""));
+      b.setAttribute("aria-label", say("Question ", "Soru ") + (position + 1) + ", " + (entry.answer ? say("answered", "cevaplandı") : say("not answered", "cevaplanmadı")));
+      if (position === index) b.setAttribute("aria-current", "step");
+    });
+
+    const finish = add(panel, "div", null, "insitu-exam-finish");
+    if (!examUi.confirm) {
+      button(finish, say("Finish Exam", "Sınavı Bitir"), () => { examUi.confirm = true; api.view.refocus = "insitu-exam-confirm"; api.render(); }, "insitu-button");
+    } else {
+      const left = active.items.length - answered;
+      const box = add(finish, "div", null, "insitu-callout", { id: "insitu-exam-confirm", tabindex: "-1", role: "group", "aria-label": say("Finish the exam?", "Sınav bitirilsin mi?") });
+      add(box, "p", left ? say(left + (left === 1 ? " image is" : " images are") + " not answered and will count as wrong. Finish the exam now?", left + " görüntü cevapsız ve yanlış sayılacak. Sınav şimdi bitirilsin mi?") : say("All images are answered. Finish the exam now?", "Tüm görüntüler cevaplandı. Sınav şimdi bitirilsin mi?"));
+      const actions = add(box, "div", null, "insitu-row");
+      button(actions, say("Yes, Show My Report", "Evet, Raporu Göster"), () => { stopTimer(); finishActive(api); api.view.refocus = "insitu-study-title"; api.render(); }, "insitu-button insitu-primary");
+      button(actions, say("Keep Working", "Devam Et"), () => { examUi.confirm = false; api.view.refocus = "insitu-exam-question"; api.render(); }, "insitu-button");
+    }
+    const discard = add(panel, "p", null, "insitu-muted");
+    button(discard, say("Discard This Exam", "Bu Sınavı Bırak"), () => {
+      if (!window.confirm(say("Discard this exam without a result?", "Bu sınav sonuç olmadan bırakılsın mı?"))) return;
+      stopTimer(); record.activeExam = null; examUi.confirm = false; api.saveStudy(); api.view.refocus = "insitu-study-title"; api.render();
+    }, "insitu-button insitu-danger");
+  }
+
+  function renderReport(panel, api, exam) {
+    const { add, button, say, pick, percent, study, images, data, notes } = api;
+    const record = api.getStudy();
+    const score = study.scoreExam(exam, images);
+    const compare = study.compareExams(record.exams, images);
+    const mine = compare.find(entry => entry.exam.at === exam.at);
+    add(panel, "h3", say("Exam Report", "Sınav Raporu"), null, { tabindex: "-1", id: "insitu-study-title" });
+    add(panel, "p", dateText(exam.at, say) + " · " + score.total + say(" images · time used ", " görüntü · kullanılan süre ") + clock(exam.durationSec) + " / " + clock(exam.limitSec), "insitu-muted");
+    add(panel, "p", say("Correct: " + score.correct + " of " + score.total + " (" + percent(score.accuracy) + ")" + (score.unanswered ? ". " + score.unanswered + " not answered, counted as wrong." : "."), "Doğru: " + score.total + " görüntüden " + score.correct + " (" + percent(score.accuracy) + ")" + (score.unanswered ? ". " + score.unanswered + " cevapsız, yanlış sayıldı." : ".")), "insitu-callout", { role: "status" });
+    const grid = add(panel, "div", null, "insitu-stats");
+    const block = (label, hits, total, rate, ci, word) => {
+      const box = add(grid, "div", null, "insitu-stat");
+      add(box, "p", label, "insitu-stat-label");
+      add(box, "p", total ? percent(rate) : "–", "insitu-stat-value");
+      add(box, "p", total ? hits + say(" of ", " / ") + total + " " + word + (ci ? " · " + say("95% CI ", "%95 GA ") + percent(ci.low) + "–" + percent(ci.high) : "") : say("No images", "Görüntü yok"), "insitu-muted");
+    };
+    block(say("Sensitivity for in situ", "In situ için duyarlılık"), score.tp, score.tp + score.fn, score.sensitivity, score.sensitivityCI, say("in situ images called in situ", "in situ görüntü in situ olarak işaretlendi"));
+    block(say("Specificity", "Özgüllük"), score.tn, score.tn + score.fp, score.specificity, score.specificityCI, say("other-diagnosis images classified as other", "diğer tanılı görüntü diğer olarak işaretlendi"));
+    add(panel, "p", say("Sensitivity and specificity use the answered images only. With so few images the intervals are wide, so compare trends over several exams rather than single numbers.", "Duyarlılık ve özgüllük yalnızca cevaplanan görüntülerle hesaplanır. Bu kadar az görüntüyle aralıklar geniştir; tek sayılar yerine birkaç sınavdaki gidişi karşılaştır."), "insitu-muted");
+
+    add(panel, "h3", say("Confidence in This Exam", "Bu Sınavda Eminlik"), "insitu-subtitle");
+    const cal = add(panel, "ul", null, "insitu-facts");
+    [["sure", say("When sure: ", "Emin olduğunda: ")], ["unsure", say("When unsure: ", "Emin olmadığında: ")]].forEach(([level, label]) => {
+      const bucket = score.calibration[level];
+      add(cal, "li", label + (bucket.n ? bucket.ok + say(" of ", " / ") + bucket.n + say(" correct", " doğru") : "–"));
+    });
+
+    add(panel, "h3", say("Compared With Earlier Exams", "Önceki Sınavlarla Karşılaştırma"), "insitu-subtitle");
+    const previousEntry = compare[compare.indexOf(mine) + 1];
+    if (!previousEntry) add(panel, "p", say("This is your first exam. Later reports compare with it.", "Bu ilk sınavın. Sonraki raporlar bununla karşılaştırır."), "insitu-muted");
+    else {
+      const delta = mine.delta;
+      add(panel, "p", say("Accuracy against the exam before: " + percent(previousEntry.score.accuracy) + " then, " + percent(score.accuracy) + " now (" + (delta >= 0 ? "+" : "") + delta + " points)" + (mine.sameSize ? "." : ". The exams differ in length, so treat this loosely."), "Önceki sınava göre doğruluk: o zaman " + percent(previousEntry.score.accuracy) + ", şimdi " + percent(score.accuracy) + " (" + (delta >= 0 ? "+" : "") + delta + " puan)" + (mine.sameSize ? "." : ". Sınavların uzunluğu farklı, bu yüzden gevşek yorumla.")), "insitu-callout");
+      if (previousEntry.score.sensitivity != null && score.sensitivity != null) add(panel, "p", say("Sensitivity for in situ: " + percent(previousEntry.score.sensitivity) + " then, " + percent(score.sensitivity) + " now. Specificity: " + (previousEntry.score.specificity == null || score.specificity == null ? "–" : percent(previousEntry.score.specificity) + " then, " + percent(score.specificity) + " now") + ".", "In situ için duyarlılık: o zaman " + percent(previousEntry.score.sensitivity) + ", şimdi " + percent(score.sensitivity) + ". Özgüllük: " + (previousEntry.score.specificity == null || score.specificity == null ? "–" : "o zaman " + percent(previousEntry.score.specificity) + ", şimdi " + percent(score.specificity)) + "."), "insitu-muted");
+    }
+
+    add(panel, "h3", say("Missed In Situ Images", "Kaçırılan In Situ Görüntüleri"), "insitu-subtitle");
+    if (!score.missedInSitu.length) add(panel, "p", say("No melanoma in situ was missed in this exam.", "Bu sınavda kaçırılan melanom in situ yok."), "insitu-muted");
+    const list = add(panel, "ul", null, "insitu-missed");
+    score.missedInSitu.forEach(row => {
+      const li = add(list, "li");
+      add(li, "img", null, null, { src: row.image.file, width: row.image.width, height: row.image.height, loading: "lazy", decoding: "async", alt: say("Dermoscopy image ", "Dermoskopi görüntüsü ") + row.image.id });
+      const text = add(li, "div");
+      add(text, "strong", pick(row.image.diagnosis));
+      add(text, "p", (row.status === "unanswered" ? say("not answered", "cevapsız") : say("you answered: other diagnoses", "cevabın: diğer tanılar")) + " · " + pick(row.image.site), "insitu-muted");
+      add(text, "p", row.image.id + " · " + row.image.license.name + (row.image.license.verified ? "" : "*"), "insitu-muted");
+      button(text, say("Practise This Image", "Bu Görüntüyü Çalış"), () => api.startQueue("exam", { en: "Exam Review", tr: "Sınav Tekrarı" }, [{ id: row.image.id, retry: false }], "exam"), "insitu-button");
+    });
+    if (score.missedInSitu.some(row => !row.image.license.verified)) add(panel, "p", say("* ISIC lists these images as CC-BY without a version number. Docutis reads this as CC BY 4.0. This still needs a human check.", "* ISIC bu görüntüleri sürüm numarası olmadan CC-BY olarak listeler. Docutis bunu CC BY 4.0 olarak okur. Bunun bir kişi tarafından doğrulanması gerekir."), "insitu-muted");
+
+    add(panel, "h3", say("By Diagnosis Group", "Tanı Grubuna Göre"), "insitu-subtitle");
+    const table = add(panel, "table", null, "insitu-table");
+    const head = add(add(table, "thead"), "tr");
+    [say("Group", "Grup"), say("Correct", "Doğru")].forEach(text => add(head, "th", text, null, { scope: "col" }));
+    const body = add(table, "tbody");
+    score.groups.forEach(group => {
+      const tr = add(body, "tr");
+      const names = notes.vocabulary.subtypes[group.key];
+      add(tr, "th", (names ? pick(names) : group.key) + " · " + (group.cls === "in_situ" ? "in situ" : say("other diagnosis", "diğer tanı")), null, { scope: "row" });
+      add(tr, "td", group.ok + say(" of ", " / ") + group.n + (group.unanswered ? " (" + group.unanswered + say(" not answered", " cevapsız") + ")" : ""));
+    });
+
+    const all = add(panel, "details", null, "insitu-source-list");
+    add(all, "summary", say("Every Image of This Exam", "Bu Sınavın Tüm Görüntüleri"));
+    const items = add(all, "ul", null, "insitu-missed");
+    score.rows.forEach((row, position) => {
+      const li = add(items, "li");
+      add(li, "img", null, null, { src: row.image.file, width: row.image.width, height: row.image.height, loading: "lazy", decoding: "async", alt: say("Dermoscopy image ", "Dermoskopi görüntüsü ") + row.image.id });
+      const text = add(li, "div");
+      add(text, "strong", (position + 1) + ". " + (row.status === "correct" ? say("Correct", "Doğru") : row.status === "wrong" ? say("Wrong", "Yanlış") : say("Not answered", "Cevapsız")));
+      add(text, "p", pick(row.image.diagnosis) + " · " + (row.image.cls === "in_situ" ? "in situ" : say("other diagnosis", "diğer tanı")), "insitu-muted");
+      add(text, "p", row.answer ? say("You answered: ", "Cevabın: ") + (row.answer === "in_situ" ? "in situ" : say("other diagnoses", "diğer tanılar")) + (row.confidence ? " · " + pick(data.quiz.confidence.names[row.confidence]) : "") : say("No answer", "Cevap yok"), "insitu-muted");
+    });
+
+    const actions = add(panel, "div", null, "insitu-row");
+    if (score.wrong.length) button(actions, say("Study My Mistakes", "Yanlışlarımı Çalış"), () => api.startQueue("exam", { en: "Exam Review", tr: "Sınav Tekrarı" }, study.entriesOf(study.shuffle(score.wrong.map(row => row.image.id), null)), "exam"), "insitu-button insitu-primary");
+    button(actions, say("New Exam", "Yeni Sınav"), () => { examUi.reportAt = null; api.view.refocus = "insitu-study-title"; api.render(); }, "insitu-button");
+  }
+
   function render(panel, api, name) {
-    if (name === "weak") renderWeak(panel, api);
+    if (name !== "exam") stopTimer();
+    if (name === "exam") renderExam(panel, api);
+    else if (name === "weak") renderWeak(panel, api);
     else if (name === "daily") renderDaily(panel, api);
     else if (name === "backup") renderBackup(panel, api);
   }

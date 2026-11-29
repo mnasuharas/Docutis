@@ -76,7 +76,7 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
   const win = { location: { href: url }, history, addEventListener() {}, removeEventListener() {}, localStorage: {
     getItem: key => (key in store ? store[key] : null), setItem: (key, value) => { store[key] = value; }, removeItem: key => { delete store[key]; } },
     confirm: () => true };
-  const context = vm.createContext(Object.assign({ window: win, document: doc, URL, MutationObserver, setImmediate, setTimeout, Intl, Date, Math, JSON, Map, Set, Promise, console, Blob, Number, Array, Object, String, Image: class { set src(value) { this._src = value; } } }, extras));
+  const context = vm.createContext(Object.assign({ window: win, document: doc, URL, MutationObserver, setImmediate, setTimeout, setInterval: (fn, ms) => { const handle = setInterval(fn, ms); handle.unref(); return handle; }, clearInterval, Intl, Date, Math, JSON, Map, Set, Promise, console, Blob, Number, Array, Object, String, Image: class { set src(value) { this._src = value; } } }, extras));
   win.document = doc;
   vm.runInContext(read("insitu-app.js"), context);
   const flush = () => new Promise(resolve => setImmediate(() => setImmediate(() => setImmediate(resolve))));
@@ -541,7 +541,7 @@ test("localisation hides diagnosis, requires structure and position, reveals dra
   const after = Object.assign({}, page.store); const studyAfter = JSON.parse(after["docutis-study-v1"]); delete after["docutis-study-v1"];
   assert.equal(JSON.stringify(after), before, "no answer, location or score is saved");
   assert.equal(studyAfter.days.length, 1, "only the study day (for the streak) is recorded");
-  assert.deepEqual(Object.keys(studyAfter).sort(), ["daily", "days", "prefs", "version"]);
+  assert.deepEqual(studyAfter, { version: 1, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, days: studyAfter.days, daily: null, exams: [], activeExam: null }, "nothing else is recorded");
   assert.equal(page.doc.getElementById("insitu-pin-clue").disabled, true);
   page.root.buttons("Sonraki Görüntü")[0].click();
   assert.match(page.root.textContent, /Vaka 2 \/ 196/);
@@ -828,4 +828,155 @@ test("the Turkish backup view is complete and the clipboard fallback shows the t
   page.root.buttons("Yedek Metnini Kopyala")[0].click();
   assert.match(page.root.textContent, /Burada kopyalamaya izin verilmedi/);
   assert.equal(JSON.parse(page.doc.getElementById("insitu-backup-text").value).format, "docutis-progress");
+});
+
+// ---- Exam mode ---------------------------------------------------------------------
+const examButton = (page, cls) => page.root.byClass("insitu-classification").find(b => b.dataset.classification === cls);
+function examAnswer(page, correct) {
+  const image = currentImage(page);
+  examButton(page, correct ? image.cls : image.cls === "in_situ" ? "benign" : "in_situ").click();
+  return image;
+}
+const examIndex = page => Number(page.root.textContent.match(/Question (\d+) \//)[1]);
+
+test("an exam gives no feedback while it runs, keeps the answers across a reload and shows a full report at the end", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=exam" });
+  await page.show();
+  assert.match(page.root.textContent, /Exam Mode/);
+  assert.match(page.root.textContent, /No exams yet/);
+  assert.match(page.root.textContent, /20 images · 15:00 minutes/);
+  assert.match(page.root.textContent, /40 images · 30:00 minutes/);
+  page.root.buttons("Start Exam")[0].click();
+  assert.match(page.root.textContent, /Question 1 \/ 20 · answered 0/);
+  const timer = page.doc.getElementById("insitu-exam-timer");
+  assert.equal(timer.getAttribute("role"), "timer");
+  assert.match(timer.textContent, /Time left (15:00|14:5\d)/);
+  assert.equal(page.root.byClass("insitu-answer").length, 0, "no management step in an exam");
+  assert.equal(page.doc.getElementById("insitu-exam-sure").disabled, true, "confidence waits for an answer");
+  const answered = [];
+  answered.push(examAnswer(page, true));
+  assert.equal(examButton(page, answered[0].cls).getAttribute("aria-pressed"), "true");
+  assert.doesNotMatch(page.root.textContent, /Correct|Wrong|Missed|histopathology/i, "no feedback during the exam");
+  page.doc.getElementById("insitu-exam-sure").click();
+  assert.equal(page.doc.getElementById("insitu-exam-sure").getAttribute("aria-pressed"), "true");
+  assert.equal(page.root.buttons("Previous")[0].disabled, true);
+  page.root.buttons("Next")[0].click();
+  assert.equal(examIndex(page), 2);
+  answered.push(examAnswer(page, false));
+  assert.equal(page.root.byClass("insitu-exam-nav")[0].byTag("button")[0].getAttribute("aria-label"), "Question 1, answered");
+  assert.equal(page.root.byClass("insitu-exam-nav")[0].byTag("button")[2].getAttribute("aria-label"), "Question 3, not answered");
+  assert.equal(page.root.byClass("insitu-exam-nav")[0].byTag("button")[1].getAttribute("aria-current"), "step");
+  // Leaving and coming back, even after a reload, resumes the same exam.
+  const record = JSON.parse(page.store["docutis-study-v1"]);
+  assert.equal(record.activeExam.items.filter(item => item.answer).length, 2);
+  const again = build({ url: "https://example.org/Docutis/?insitu=exam", store: page.store });
+  await again.show();
+  assert.match(again.root.textContent, /Question 2 \/ 20 · answered 2/);
+  assert.equal(examButton(again, answered[1].cls === "in_situ" ? "benign" : "in_situ").getAttribute("aria-pressed"), "true");
+  // Finish early: unanswered images are named in the confirmation, and counted as wrong.
+  again.root.buttons("Finish Exam")[0].click();
+  assert.match(again.root.textContent, /18 images are not answered and will count as wrong/);
+  again.root.buttons("Keep Working")[0].click();
+  assert.equal(again.root.buttons("Finish Exam").length, 1);
+  again.root.buttons("Finish Exam")[0].click();
+  again.root.buttons("Yes, Show My Report")[0].click();
+  const text = again.root.textContent;
+  assert.match(text, /Exam Report/);
+  assert.match(text, /Correct: 1 of 20 \(5%\)\. 18 not answered, counted as wrong\./);
+  assert.match(text, /Sensitivity for in situ/);
+  assert.match(text, /Specificity/);
+  assert.match(text, /This is your first exam/);
+  assert.match(text, /Missed In Situ Images/);
+  assert.match(text, /By Diagnosis Group/);
+  assert.match(text, /Every Image of This Exam/);
+  const saved = JSON.parse(again.store["docutis-study-v1"]);
+  assert.equal(saved.activeExam, null);
+  assert.equal(saved.exams.length, 1);
+  assert.equal(saved.exams[0].items.length, 20);
+  const log = JSON.parse(again.store["docutis-insitu-v1"]).log;
+  assert.equal(log.length, 2, "only the two answered images enter the answer log");
+  assert.ok(log.every(entry => entry.assessment === "classification"));
+  // From the report: study the mistakes as a session, then back to the exam page with the history.
+  again.root.buttons("Study My Mistakes")[0].click();
+  assert.match(again.root.textContent, /Exam Review · Card 1 \/ 19/);
+  assert.equal(again.root.buttons("Exam Mode")[0].getAttribute("aria-pressed"), "true");
+  again.root.buttons("End Session")[0].click();
+  again.root.buttons("Back to Exam Mode")[0].click();
+  assert.match(again.root.textContent, /Exam Mode|Exam Report/);
+});
+
+test("the second exam is compared with the first, and the history lists both with their reports", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=exam" });
+  await page.show();
+  for (const correct of [false, true]) {
+    page.root.buttons("Start Exam")[0].click();
+    for (let i = 0; i < 20; i += 1) { examAnswer(page, correct); if (i < 19) page.root.buttons("Next")[0].click(); }
+    page.root.buttons("Finish Exam")[0].click();
+    assert.match(page.root.textContent, /All images are answered/);
+    page.root.buttons("Yes, Show My Report")[0].click();
+    if (!correct) { assert.match(page.root.textContent, /Correct: 0 of 20 \(0%\)/); page.root.buttons("New Exam")[0].click(); }
+  }
+  assert.match(page.root.textContent, /Correct: 20 of 20 \(100%\)/);
+  assert.match(page.root.textContent, /Accuracy against the exam before: 0% then, 100% now \(\+100 points\)\./);
+  assert.match(page.root.textContent, /Sensitivity for in situ: 0% then, 100% now/);
+  assert.match(page.root.textContent, /No melanoma in situ was missed/);
+  const ids = exams => exams.map(exam => exam.items.map(item => item.id));
+  const [first, second] = ids(JSON.parse(page.store["docutis-study-v1"]).exams);
+  assert.equal(second.filter(id => first.includes(id)).length, 0, "the second exam avoids the first exam's images");
+  page.root.buttons("New Exam")[0].click();
+  const rows = page.root.byTag("table")[0].byTag("tbody")[0].byTag("tr");
+  assert.equal(rows.length, 2);
+  assert.match(rows[0].textContent, /20 of 20 \(100%\)/);
+  assert.match(rows[0].textContent, /\+100 pts/);
+  rows[1].byTag("button")[0].click();
+  assert.match(page.root.textContent, /Correct: 0 of 20 \(0%\)/);
+});
+
+test("an exam whose time ran out while the page was closed ends by itself with its answers, and a running exam can be discarded", async () => {
+  const probe = build({ url: "https://example.org/Docutis/?insitu=exam" });
+  await probe.show();
+  probe.root.buttons("Start Exam")[0].click();
+  examAnswer(probe, true);
+  const record = JSON.parse(probe.store["docutis-study-v1"]);
+  record.activeExam.startedAt = Date.now() - 16 * 60000;
+  const store = { "docutis-study-v1": JSON.stringify(record) };
+  const late = build({ url: "https://example.org/Docutis/?insitu=exam", store });
+  await late.show();
+  assert.match(late.root.textContent, /Exam Report/);
+  assert.match(late.root.textContent, /Correct: 1 of 20/);
+  assert.match(late.root.textContent, /time used 15:00 \/ 15:00/);
+  assert.equal(JSON.parse(late.store["docutis-study-v1"]).activeExam, null);
+
+  const running = build({ url: "https://example.org/Docutis/?insitu=exam" });
+  await running.show();
+  running.root.buttons("40 images")[0]; // radio labels are text only; choose by id
+  const radio = running.doc.getElementById("insitu-exam-size-40"); radio.checked = true; radio.dispatch("change");
+  assert.equal(JSON.parse(running.store["docutis-study-v1"]).prefs.examSize, 40);
+  running.root.buttons("Start Exam")[0].click();
+  assert.match(running.root.textContent, /Question 1 \/ 40/);
+  assert.match(running.doc.getElementById("insitu-exam-timer").textContent, /Time left (30:00|29:5\d)/);
+  running.win.confirm = () => false;
+  running.root.buttons("Discard This Exam")[0].click();
+  assert.ok(JSON.parse(running.store["docutis-study-v1"]).activeExam, "declining keeps the exam");
+  running.win.confirm = () => true;
+  running.root.buttons("Discard This Exam")[0].click();
+  assert.equal(JSON.parse(running.store["docutis-study-v1"]).activeExam, null);
+  assert.match(running.root.textContent, /No exams yet/);
+  assert.equal(JSON.parse(running.store["docutis-insitu-v1"] || '{"log":[]}').log.length, 0, "a discarded exam leaves no answers");
+});
+
+test("the Turkish exam pages use the requested labels and no German", async () => {
+  const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=exam" });
+  await page.show();
+  let text = page.root.textContent;
+  for (const phrase of ["Sınav Modu", "Görüntü sayısı", "Sınavı Başlat", "Geçmiş Sınavlar", "Henüz sınav yok", "Cevapsız bırakılan görüntüler yanlış sayılır"]) assert.ok(text.includes(phrase), phrase);
+  page.root.buttons("Sınavı Başlat")[0].click();
+  text = page.root.textContent;
+  for (const phrase of ["Soru 1 / 20", "Kalan süre", "Hangi Tanı Grubu?", "Sınav: bitirene kadar geri bildirim yok.", "Sınavı Bitir", "Bu Sınavı Bırak"]) assert.ok(text.includes(phrase), phrase);
+  examAnswer(page, true);
+  page.root.buttons("Sınavı Bitir")[0].click();
+  page.root.buttons("Evet, Raporu Göster")[0].click();
+  text = page.root.textContent;
+  for (const phrase of ["Sınav Raporu", "In situ için duyarlılık", "Özgüllük", "Bu ilk sınavın", "Kaçırılan In Situ Görüntüleri", "Tanı Grubuna Göre", "Bu Sınavın Tüm Görüntüleri", "Yanlışlarımı Çalış", "Yeni Sınav"]) assert.ok(text.includes(phrase), phrase);
+  assert.doesNotMatch(text, /\b(und|nicht|oder|Befund|richtig|falsch)\b/);
 });

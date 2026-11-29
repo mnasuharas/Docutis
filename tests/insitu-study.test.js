@@ -215,7 +215,7 @@ test("the weekly trend buckets first answers by age, newest last", () => {
 });
 
 test("the study record keeps safe defaults and reads only what it understands", () => {
-  const fresh = { version: 1, prefs: { adaptive: true, dailySize: 12 }, days: [], daily: null };
+  const fresh = { version: 1, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, days: [], daily: null, exams: [], activeExam: null };
   assert.deepEqual(study.sanitizeStudy(null), fresh);
   assert.deepEqual(study.sanitizeStudy({ version: 9, prefs: { adaptive: false } }), study.emptyStudy());
   assert.equal(study.sanitizeStudy({ version: 1, prefs: { adaptive: false } }).prefs.adaptive, false);
@@ -227,7 +227,7 @@ test("the study record keeps safe defaults and reads only what it understands", 
   assert.deepEqual(clean.daily, { date: "2026-11-02", size: 12, done: true, correct: 9, total: 80 });
   assert.equal(study.sanitizeStudy({ version: 1, daily: { date: "yesterday" } }).daily, null);
   const store = {}; const storage = { getItem: key => store[key] || null, setItem: (key, value) => { store[key] = value; } };
-  assert.equal(study.saveStudy(storage, { version: 1, prefs: { adaptive: false, dailySize: 10 }, days: [], daily: null }), true);
+  assert.equal(study.saveStudy(storage, { version: 1, prefs: { adaptive: false, dailySize: 10, examSize: 20 }, days: [], daily: null, exams: [], activeExam: null }), true);
   assert.equal(study.loadStudy(storage).prefs.adaptive, false);
   assert.equal(study.loadStudy(storage).prefs.dailySize, 10);
   store[study.STUDY_KEY] = "{broken";
@@ -320,12 +320,14 @@ test("a backup file round-trips every stored key and a replace restores it exact
   assert.ok(!text.includes("secret") && !text.includes("docutis-language"));
   const parsed = study.parseBundle(text, images);
   assert.equal(parsed.ok, true);
-  assert.deepEqual(parsed.summary, { items: 30, answers: 30, days: 2, lists: 6, exportedAt: new Date(NOW).toISOString() });
+  assert.deepEqual(parsed.summary, { items: 30, answers: 30, days: 2, exams: 0, lists: 6, exportedAt: new Date(NOW).toISOString() });
   const target = fakeStorage({ [engine.STORAGE_KEY]: JSON.stringify(progress(5, 100)) });
   const result = study.applyBundle(target, parsed.bundle, "replace", images);
   assert.deepEqual(result, { ok: true, written: study.BACKUP_KEYS.slice(), failed: [] });
   assert.deepEqual(JSON.parse(target.store[engine.STORAGE_KEY]), JSON.parse(source.store[engine.STORAGE_KEY]));
-  assert.deepEqual(JSON.parse(target.store[study.STUDY_KEY]), JSON.parse(source.store[study.STUDY_KEY]));
+  assert.deepEqual(JSON.parse(target.store[study.STUDY_KEY]), study.sanitizeStudy(JSON.parse(source.store[study.STUDY_KEY])));
+  assert.equal(JSON.parse(target.store[study.STUDY_KEY]).prefs.dailySize, 15);
+  assert.deepEqual(JSON.parse(target.store[study.STUDY_KEY]).days, ["2026-11-27", "2026-11-28"]);
   assert.deepEqual(JSON.parse(target.store["docutis-subtle-revisit-v1"]), ["s1"]);
   assert.deepEqual(JSON.parse(target.store["docutis-contrast-lab-revisit-v1"]), { version: 1, ids: ["c1", "c2", "c3"] });
   assert.deepEqual(JSON.parse(target.store["docutis-training-revisit-v1"]).patternIds, ["p1", "p2"]);
@@ -443,4 +445,114 @@ test("the home strip mounts into the page, opens the daily review and follows th
   host.listeners.click({ preventDefault() {} });
   assert.equal(win.replaced, "/Docutis/index.html?insitu=daily");
   assert.equal(win.location.hash, "#inSituModule");
+});
+
+// ---- Exam mode ------------------------------------------------------------------------
+test("an exam is a balanced random set without repeats, spread over groups, avoiding the previous exam", () => {
+  for (const [size, inSitu] of [[20, 9], [40, 18]]) {
+    const items = study.buildExam(images, size, seeded(size), []);
+    assert.equal(items.length, size);
+    assert.equal(new Set(items.map(item => item.id)).size, size);
+    assert.ok(items.every(item => item.answer === null && item.confidence === null));
+    const rows = items.map(item => images.find(image => image.id === item.id));
+    assert.equal(rows.filter(image => image.cls === "in_situ").length, inSitu);
+    assert.ok(new Set(rows.map(image => image.subtype)).size >= 8, "spread over many diagnosis groups");
+    assert.ok(new Set(rows.map(image => image.siteGroup)).size === 3, "all three regions appear");
+  }
+  const first = study.buildExam(images, 20, seeded(1), []);
+  const second = study.buildExam(images, 20, seeded(2), first.map(item => item.id));
+  assert.equal(second.filter(item => first.some(other => other.id === item.id)).length, 0, "the previous exam is avoided while the pool allows");
+  assert.notDeepEqual(first.map(item => item.id), study.buildExam(images, 20, seeded(3), []).map(item => item.id));
+  assert.deepEqual(study.buildExam(images, 20, seeded(1), []).map(item => item.id), first.map(item => item.id), "same random source, same set");
+  assert.equal(study.buildExam(images.slice(0, 6), 20, seeded(4), []).length, 6, "a short pool gives a short exam");
+  assert.equal(study.examLimitSeconds(20), 900);
+  assert.equal(study.examLimitSeconds(40), 1800);
+});
+
+function manualExam(at, size, picks) {
+  return { at, startedAt: at - 600000, size, limitSec: size * 45, durationSec: 600, items: picks };
+}
+const inSituImages = images.filter(image => image.cls === "in_situ"), benignImages = images.filter(image => image.cls === "benign");
+
+test("the exam score counts unanswered images as wrong but computes sensitivity and specificity on answered ones", () => {
+  const items = [
+    ...inSituImages.slice(0, 3).map(image => ({ id: image.id, answer: "in_situ", confidence: "sure" })),
+    { id: inSituImages[3].id, answer: "benign", confidence: "sure" },
+    { id: inSituImages[4].id, answer: null, confidence: null },
+    ...benignImages.slice(0, 3).map(image => ({ id: image.id, answer: "benign", confidence: "unsure" })),
+    { id: benignImages[3].id, answer: "in_situ", confidence: null },
+    { id: benignImages[4].id, answer: null, confidence: null }
+  ];
+  const score = study.scoreExam(manualExam(NOW, 20, items), images);
+  assert.deepEqual([score.tp, score.fn, score.tn, score.fp], [3, 1, 3, 1]);
+  assert.equal(score.total, 10); assert.equal(score.correct, 6); assert.equal(score.answered, 8); assert.equal(score.unanswered, 2);
+  assert.equal(score.accuracy, 0.6);
+  assert.equal(score.sensitivity, 0.75); assert.equal(score.specificity, 0.75);
+  assert.ok(score.sensitivityCI.low < 0.75 && score.sensitivityCI.high > 0.75);
+  assert.deepEqual(score.calibration, { sure: { n: 4, ok: 3 }, unsure: { n: 3, ok: 3 } });
+  assert.deepEqual(score.missedInSitu.map(row => row.status).sort(), ["unanswered", "wrong"]);
+  assert.equal(score.wrong.length, 4);
+  assert.equal(score.groups.reduce((sum, group) => sum + group.n, 0), 10);
+  for (let i = 1; i < score.groups.length; i += 1) assert.ok(score.groups[i - 1].ok / score.groups[i - 1].n <= score.groups[i].ok / score.groups[i].n);
+  // Nothing answered: no rates, no division by zero.
+  const blank = study.scoreExam(manualExam(NOW, 20, inSituImages.slice(0, 2).map(image => ({ id: image.id, answer: null, confidence: null }))), images);
+  assert.deepEqual([blank.accuracy, blank.sensitivity, blank.specificity], [0, null, null]);
+  assert.equal(study.scoreExam(manualExam(NOW, 20, [{ id: "unknown", answer: "benign", confidence: null }]), images).total, 0);
+});
+
+test("exams are compared newest first with the change from the exam before and a flag for different lengths", () => {
+  const perfect = size => study.buildExam(images, size, seeded(size), []).map(item => ({ id: item.id, answer: images.find(image => image.id === item.id).cls, confidence: null }));
+  const half = items => items.map((item, index) => index % 2 ? { id: item.id, answer: item.answer === "in_situ" ? "benign" : "in_situ", confidence: null } : item);
+  const a = manualExam(NOW - 3 * DAY, 20, half(perfect(20)));
+  const b = manualExam(NOW - 2 * DAY, 20, perfect(20));
+  const c = manualExam(NOW - DAY, 40, perfect(40));
+  const result = study.compareExams([c, a, b], images);
+  assert.deepEqual(result.map(entry => entry.exam.at), [c.at, b.at, a.at]);
+  assert.equal(result[2].delta, null);
+  assert.equal(result[1].delta, 50);
+  assert.equal(result[1].sameSize, true);
+  assert.equal(result[0].delta, 0);
+  assert.equal(result[0].sameSize, false);
+});
+
+test("finishing an exam records answered images as ordinary first answers and sends mistakes back to box 1", () => {
+  const items = [
+    { id: inSituImages[0].id, answer: "in_situ", confidence: "sure" },
+    { id: inSituImages[1].id, answer: "benign", confidence: "sure" },
+    { id: benignImages[0].id, answer: "benign", confidence: null },
+    { id: benignImages[1].id, answer: null, confidence: null }
+  ];
+  const exam = manualExam(NOW, 20, items);
+  const state = study.finishExam(engine.emptyState(), exam, images);
+  assert.equal(Object.keys(state.items).length, 3, "the unanswered image is not recorded");
+  assert.equal(state.items[inSituImages[1].id].box, 1);
+  assert.equal(state.items[inSituImages[0].id].box, 2);
+  assert.equal(state.log.length, 3);
+  assert.ok(state.log.every(entry => entry.assessment === "classification" && entry.retry === false && entry.at <= NOW && entry.at > NOW - 10000));
+  assert.equal(new Set(state.log.map(entry => entry.at)).size, 3);
+  const stats = engine.stats(engine.classificationState(state));
+  assert.deepEqual([stats.tp, stats.fn, stats.tn, stats.fp], [1, 1, 1, 0]);
+  assert.equal(stats.calibration.sure.n, 2);
+});
+
+test("exam records in the study record are validated, capped and merged without duplicates", () => {
+  const good = id => ({ at: 1700000000000 + id, startedAt: 1700000000000 + id - 1000, size: 20, durationSec: 12, items: [{ id: "ISIC_0000001", answer: "in_situ", confidence: "sure" }] });
+  const raw = { version: 1, exams: [good(5), good(5), { at: 1, size: 7, items: [] }, { at: 2, startedAt: 1, size: 20, items: [] }, { size: 20 }, null,
+    { at: 1700000000100, startedAt: 1700000000000, size: 40, items: [{ id: "bad id!", answer: "in_situ" }, { id: "ISIC_0000002", answer: "maybe", confidence: "sure" }] }],
+    activeExam: { startedAt: 1700000001000, size: 20, index: 99, items: [{ id: "ISIC_0000003", answer: null, confidence: "sure" }, { id: "ISIC_0000004", answer: "benign", confidence: "unsure" }] },
+    prefs: { examSize: 40 } };
+  const record = study.sanitizeStudy(raw);
+  assert.equal(record.prefs.examSize, 40);
+  assert.equal(record.exams.length, 2, "duplicates, empty and malformed exams are dropped");
+  const odd = record.exams.find(exam => exam.size === 40);
+  assert.deepEqual(odd.items, [{ id: "ISIC_0000002", answer: null, confidence: null }], "bad ids and impossible answers are cleaned");
+  assert.equal(odd.limitSec, 1800);
+  assert.deepEqual(record.activeExam, { startedAt: 1700000001000, size: 20, limitSec: 900, durationSec: 0, items: [{ id: "ISIC_0000003", answer: null, confidence: null }, { id: "ISIC_0000004", answer: "benign", confidence: "unsure" }], index: 1 });
+  assert.equal(study.sanitizeStudy({ version: 1, prefs: { examSize: 33 } }).prefs.examSize, 20);
+  const many = study.sanitizeStudy({ version: 1, exams: Array.from({ length: 45 }, (_, i) => good(i * 10)) });
+  assert.equal(many.exams.length, study.MAX_EXAMS);
+  assert.equal(many.exams[many.exams.length - 1].at, 1700000000000 + 440, "the newest are kept");
+  const merged = study.mergeStudy(study.sanitizeStudy({ version: 1, exams: [good(1), good(2)], activeExam: raw.activeExam }), study.sanitizeStudy({ version: 1, exams: [good(2), good(3)] }));
+  assert.deepEqual(merged.exams.map(exam => exam.at), [1700000000001, 1700000000002, 1700000000003]);
+  assert.ok(merged.activeExam, "this device's running exam is kept");
 });

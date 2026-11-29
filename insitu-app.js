@@ -5,11 +5,11 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-7";
+  const STAMP = "is-8";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
-  const STUDY_VIEWS = ["weak", "daily", "backup"];
+  const STUDY_VIEWS = ["weak", "daily", "exam", "backup"];
   const PARTS = ["clues", "face", "quiz", "card"];
   const lang = () => document.documentElement.lang === "tr" ? "tr" : "en";
   const pick = pair => pair[lang()];
@@ -839,7 +839,7 @@
       add(panel, "p", say("Streak: ", "Seri: ") + streak.current + say(streak.current === 1 ? " day" : " days", " gün") + " · " + say("best ", "en iyi ") + streak.best + say(streak.best === 1 ? " day" : " days", " gün"), "insitu-callout", { role: "status" });
     }
     const row = add(panel, "div", null, "insitu-row");
-    button(row, queue.tab === "daily" ? say("Back to Daily Review", "Günlük Tekrara Dön") : say("Back to My Weak Spots", "Zayıf Noktalarıma Dön"), () => selectQuizView(queue.tab), "insitu-button insitu-primary");
+    button(row, queue.tab === "daily" ? say("Back to Daily Review", "Günlük Tekrara Dön") : queue.tab === "exam" ? say("Back to Exam Mode", "Sınav Moduna Dön") : say("Back to My Weak Spots", "Zayıf Noktalarıma Dön"), () => selectQuizView(queue.tab), "insitu-button insitu-primary");
     button(row, say("Keep Practising", "Çalışmaya Devam Et"), () => selectQuizView("practice"), "insitu-button");
   }
   // After an import: read everything again from storage and start from a clean session.
@@ -852,7 +852,7 @@
   }
   function studyApi() {
     return { add, button, link, say, pick, percent, data, images, notes, engine, study, byId, view, storage, startQueue, render,
-      getState: () => state, getStudy: () => studyState, saveStudy: () => study.saveStudy(storage(), studyState), reload };
+      getState: () => state, setState: next => { state = next; view.saved = persist(); }, figure, getStudy: () => studyState, saveStudy: () => study.saveStudy(storage(), studyState), reload };
   }
   function renderStudyView(panel) {
     if (view.studyFailed) {
@@ -883,7 +883,7 @@
     if (view.quizView === "practice" && (!view.session || view.session.asked === 0) && !view.answered) add(panel, "p", pick(data.quiz.intro), "insitu-lead");
     const bar = add(panel, "div", null, "insitu-subnav", { role: "group", "aria-label": say("Quiz views", "Sınav görünümleri") });
     const active = view.queue ? view.queue.tab : view.quizView;
-    [["practice", say("Practice", "Çalışma")], ["daily", say("Daily Review", "Günlük Tekrar")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["weak", say("My Weak Spots", "Zayıf Noktalarım")], ["stats", say("Statistics", "İstatistik")], ["backup", say("Backup", "Yedek")]].forEach(([id, label]) => {
+    [["practice", say("Practice", "Çalışma")], ["daily", say("Daily Review", "Günlük Tekrar")], ["exam", say("Exam Mode", "Sınav Modu")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["weak", say("My Weak Spots", "Zayıf Noktalarım")], ["stats", say("Statistics", "İstatistik")], ["backup", say("Backup", "Yedek")]].forEach(([id, label]) => {
       const b = button(bar, label, () => selectQuizView(id), "insitu-button" + (active === id ? " insitu-active" : ""));
       b.setAttribute("aria-pressed", String(active === id));
     });

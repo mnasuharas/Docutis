@@ -199,3 +199,17 @@
   .insitu-trend li { grid-template-columns: minmax(0, 1fr) auto; }
   .insitu-trend li .insitu-bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Exam mode, backup */
+.insitu-exam-bar { position: sticky; top: 0; z-index: 2; }
+.insitu-exam-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.insitu-exam-nav-title { margin: 18px 0 8px; font-size: 1rem; }
+.insitu-exam-jump { min-width: 44px; padding: 6px 8px; }
+.insitu-exam-jump.insitu-answered { background: var(--color-accent-soft); border-color: var(--color-accent-strong); font-weight: 800; text-decoration: underline; }
+.insitu-exam-jump[aria-current="step"] { outline: 3px solid var(--color-accent-strong); outline-offset: 2px; }
+.insitu-exam-finish { margin-top: 18px; }
+.insitu-fieldset { margin: 14px 0 0; padding: 8px 12px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.insitu-fieldset legend { padding: 0 6px; font-weight: 700; }
+.insitu-textarea { width: 100%; box-sizing: border-box; min-height: 96px; padding: 8px 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: .85rem/1.4 ui-monospace, Menlo, monospace; }
+.insitu-field input[type="file"] { min-height: 44px; max-width: 100%; }
+.insitu-error { border-left-color: var(--color-danger, #9b2c2c); background: #fdf1f1; color: #5c1a1a; }
