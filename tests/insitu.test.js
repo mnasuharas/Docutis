@@ -452,7 +452,8 @@ test("the screen is wired into the page, loads its data on demand and keeps the 
   assert.match(html, /<section id="inSituModule"[^>]*data-no-translate>/);
   assert.match(html, /<div id="inSituApp" class="js-only"><\/div>/);
   assert.match(html, /<link rel="stylesheet" href="insitu\.css\?v=[\w-]+">/);
-  assert.match(html, /<script src="insitu-app\.js\?v=[\w-]+"><\/script>/);
+  assert.match(html, /<template id="insituScripts">\s*<script src="insitu-app\.js\?v=[\w-]+"><\/script>\s*<\/template>/, "the shell loads through the idle/on-open loader");
+  assert.doesNotMatch(html.replace(/<template[\s\S]+?<\/template>/g, ""), /src="insitu-app\.js/, "the shell stays off the critical path");
   for (const lazy of ["insitu-data.js", "insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js", "insitu-study-ui.js"]) assert.doesNotMatch(html, new RegExp(`<script src="${lazy}`), `${lazy} must load on demand`);
   assert.match(html, /<a href="#inSituModule" data-studio-nav="inSituModule" data-en="In Situ Hunter" data-tr="In Situ Avcısı" data-no-translate>In Situ Hunter<\/a>/);
   assert.match(html, /<a class="studio-path" href="#inSituModule">/);
