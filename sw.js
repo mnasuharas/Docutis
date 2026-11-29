@@ -1,6 +1,7 @@
 /* Docutis offline support. Static GitHub Pages site, so this worker only caches what the page already fetches.
    - Pages: network first (fresh when online), the last good copy when offline.
-   - Assets with a ?v= stamp: cache first. The stamp changes whenever the file changes, so a hit is always current.
+   - Assets with a ?v= stamp: served from the cache at once and revalidated in the background, so a file edited without a new
+     stamp is fresh on the next visit instead of staying stale.
    - Images: cache first, trimmed to the most recent entries.
    - Other same-origin files without a stamp: network first, cached copy as the offline fallback.
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
@@ -77,6 +78,17 @@ function networkFirst(request, cache, key, timeoutMs, ignoreSearch) {
   });
 }
 
+async function staleWhileRevalidate(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(request);
+  const refresh = fetch(new Request(request.url, { cache: "no-cache" })).then(async response => {
+    if (response && response.ok && response.type === "basic") await cache.put(request, response.clone()).catch(() => {});
+    return response;
+  });
+  if (hit) { refresh.catch(() => {}); return hit; }
+  return refresh;
+}
+
 async function cacheFirst(request, cacheName, trim) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(request);
@@ -104,6 +116,6 @@ self.addEventListener("fetch", event => {
   }
   if (IMAGE_PATTERN.test(url.pathname)) { event.respondWith(cacheFirst(request, IMAGE_CACHE, true)); return; }
   if (url.pathname.endsWith("/sw.js")) return;
-  if (url.searchParams.has("v")) { event.respondWith(cacheFirst(request, SHELL_CACHE, false)); return; }
+  if (url.searchParams.has("v")) { event.respondWith(staleWhileRevalidate(request, SHELL_CACHE)); return; }
   event.respondWith(caches.open(SHELL_CACHE).then(cache => networkFirst(request, cache, request, 0)));
 });

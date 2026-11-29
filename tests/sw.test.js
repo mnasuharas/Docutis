@@ -82,7 +82,7 @@ test("activate removes old worker caches only", async () => {
   assert.deepEqual(deleted, ["docutis-sw-0-shell"]);
 });
 
-test("fetch strategy: pages network first, stamped assets and images cache first, everything else untouched", async () => {
+test("fetch strategy: pages network first, stamped assets stale-while-revalidate, images cache first, everything else untouched", async () => {
   const { handlers, caches, fetched } = boot({ "index.html": "page", "a.js": "plain", "app.js": "stamped", "img/x.jpg": "pic" });
   assert.equal(fire(handlers, get("https://example.test/Docutis/a.js", { method: "POST" })), null);
   assert.equal(fire(handlers, get("https://other.test/a.js")), null);
@@ -94,8 +94,10 @@ test("fetch strategy: pages network first, stamped assets and images cache first
   const first = await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
   assert.equal(first.body, "stamped");
   const before = fetched.length;
-  await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
-  assert.equal(fetched.length, before, "a stamped file is served from the cache");
+  const second = await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
+  assert.equal(second.body, "stamped", "a stamped file is served from the cache at once");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(fetched.length, before + 1, "and revalidated in the background");
   await fire(handlers, get("https://example.test/Docutis/img/x.jpg"));
   assert.ok(caches.get("docutis-sw-1-images"));
 });
