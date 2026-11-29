@@ -616,5 +616,21 @@
   Object.assign(entries, {
     "Martinez-Ortega and coauthors (Cureus 2026, doi:10.7759/cureus.109272), checked 2026-10-02, favoured subcorneal haematoma on clinical and dermoscopic grounds and report complete spontaneous resolution at one-month follow-up. The article states that histopathologic confirmation was not obtained. Clinical diagnosis supported by follow-up. Not histopathology. Not a Docutis clinician review.": "Martinez-Ortega ve çalışma arkadaşları (Cureus 2026, doi:10.7759/cureus.109272), 2026-10-02 tarihinde kontrol edilen kaynakta klinik ve dermoskopik bulgulara dayanarak subkorneal hematomu ön planda tutmuş ve bir ayda kendiliğinden tam gerileme bildirmiştir. Makalede histopatolojik doğrulama yapılmadığı belirtilir. Takip ile desteklenen klinik tanıdır; histopatoloji değildir ve Docutis hekim değerlendirmesi değildir."
   });
+  Object.assign(entries, {
+    "Drawn from what appeared in this session and from lesions you marked uncertain or where your impression and the recorded pole differed. Not a performance measure.": "Bu oturumda görülen ve belirsiz işaretlediğiniz ya da ön değerlendirmenizin kayıtlı iyi huylu veya kötü huylu sınıflandırmadan ayrıştığı lezyonlardan derlenmiştir. Performans ölçütü değildir.",
+    "Benign-appearing": "İyi huylu görünümlü",
+    "No screening decision is stored. A benign label is not a guarantee that the lesion is safe.": "Tarama kararı kayıtlı değildir. İyi huylu etiketi, lezyonun güvenli olduğunun güvencesi değildir.",
+    "Curated for education. Cases are chosen for teaching coverage, not for how often lesions occur. The mix of benign and malignant lesions in a session says nothing about prevalence, screening yield, or predictive value.": "Eğitim için derlenmiştir. Vakalar görülme sıklığına göre değil, öğretim kapsamına göre seçilir. Bir oturumdaki iyi huylu ve kötü huylu lezyonların dağılımı prevalans, tarama verimi veya prediktif değer hakkında bilgi vermez.",
+    "Benign-leaning": "İyi huylu eğilimli",
+    "Benign and malignant lesions across lesion families. The next lesion could be anything in the core set.": "Lezyon ailelerinin tamamından iyi huylu ve kötü huylu örnekler seçilir. Sıradaki lezyon ana vaka grubundaki herhangi bir örnek olabilir.",
+    "Pigmented and melanocytic reasoning, with benign look-alikes mixed in.": "Pigmente ve melanositik lezyonlar üzerinden akıl yürütme; benzer görünümlü iyi huylu lezyonlar da karışıma dahildir.",
+    "Patient guideline: Melanoma follow-up and early detection": "Hasta kılavuzu: Melanom takibi ve erken tanı",
+    "A missing pigment network is not a negative network. A negative network is a visible pattern of widened pale interconnecting lines around pigmented structures. Shiny white lines are a separate polarized-light finding; they can occur in benign and malignant lesions. Neither sign alone establishes melanoma in situ.": "Pigment ağının görülmemesi, negatif ağ demek değildir. Negatif ağ, pigmentli yapıları çevreleyen genişlemiş açık renkli bağlantılı çizgilerin görüldüğü bir paterndir. Parlak beyaz çizgiler polarize ışıkta görülen ayrı bir bulgudur; iyi huylu ve kötü huylu lezyonlarda bulunabilir. Bu bulguların hiçbiri tek başına melanom in situ tanısı koydurmaz.",
+    "Using the benign field to dismiss a single cheek patch, or using the melanoma caption to rename every hand macule.": "İyi huylu görünümlü alanı tek bir yanak yamasını göz ardı etmek için kullanmak veya melanom açıklamasına dayanarak eldeki her maküle yeniden ad vermek.",
+    "No histopathology result is in the cheek caption. That image is small. Marker dots are not skin. The hand field does not certify every macule.": "Yanak görüntüsünün açıklamasında histopatoloji sonucu yoktur. Görsel küçüktür. İşaret noktaları deri bulgusu değildir. El sırtındaki alan, her makülün iyi huylu olduğunu doğrulamaz.",
+    "Seen in both benign and malignant lesions this session": "Bu oturumda hem iyi huylu hem kötü huylu lezyonlarda görülenler",
+    "Benign keratinocytic": "İyi huylu keratinositik",
+    "Reading the atypical net as a diagnosis in either direction, or using the benign result to dismiss the next atypical net.": "Atipik ağı tek başına tanı kabul etmek veya iyi huylu sonucu sonraki atipik ağı göz ardı etmek için kullanmak."
+  });
   window.DOCUTIS_TRAINING_LOCALE = Object.freeze(entries);
 })();
