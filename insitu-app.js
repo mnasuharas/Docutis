@@ -5,18 +5,20 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-6";
+  const STAMP = "is-7";
   const BASE_SCRIPTS = ["insitu-data.js"];
-  const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
+  const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
+  const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
+  const STUDY_VIEWS = ["weak"];
   const PARTS = ["clues", "face", "quiz", "card"];
   const lang = () => document.documentElement.lang === "tr" ? "tr" : "en";
   const pick = pair => pair[lang()];
   const say = (en, tr) => lang() === "tr" ? tr : en;
 
-  let data, images, engine, byId, notes;
-  let state;
+  let data, images, engine, byId, notes, study;
+  let state, studyState;
   const view = { part: "clues", quizView: "practice", current: null, answered: null, session: null, forced: null, loading: false, failed: false,
-    quizLoading: false, quizFailed: false, region: "all", mode: "all", confidence: null, settingsOpen: false, compareOpen: false, compareIndex: 0, refocus: null };
+    quizLoading: false, quizFailed: false, queue: null, studyLoading: false, studyFailed: false, region: "all", mode: "all", confidence: null, settingsOpen: false, compareOpen: false, compareIndex: 0, refocus: null };
 
   function add(parent, tag, text, className, attributes) {
     const node = document.createElement(tag);
@@ -186,10 +188,16 @@
     view.confidence = null;
     view.step = 1; view.structures = []; view.pattern = ""; view.symmetry = ""; view.clue = ""; view.classification = null; view.decision = null;
     view.compareOpen = false; view.compareIndex = 0;
-    if (view.forced) { view.current = { image: view.forced, reason: "retry" }; view.forced = null; }
+    if (view.queue) {
+      const entry = view.queue.entries[view.queue.index];
+      const image = entry && byId.get(entry.id);
+      view.current = image ? { image, reason: entry.retry ? "retry" : view.queue.kind } : null;
+      if (!image) view.queue.done = true;
+    } else if (view.forced) { view.current = { image: view.forced, reason: "retry" }; view.forced = null; }
     else {
       const choices = pool();
-      view.current = choices.length ? engine.pickNext(state, choices, Date.now(), view.session) : null;
+      view.current = !choices.length ? null : studyState.prefs.adaptive
+        ? study.pickAdaptive(state, choices, Date.now(), view.session, null, images) : engine.pickNext(state, choices, Date.now(), view.session);
     }
     view.answered = null;
   }
@@ -201,6 +209,13 @@
     const ok = engine.isCorrect(image, choice);
     state = engine.record(state, image, choice, Date.now(), { retry: reason === "retry", decision, confidence: view.confidence, assessment: "classification", observation: { structures: view.structures, pattern: view.pattern, symmetry: view.symmetry, clue: view.clue } });
     view.session = engine.afterAnswer(view.session, image, ok, reason);
+    if (view.queue) {
+      const queue = view.queue;
+      if (reason !== "retry") {
+        queue.results.push({ id: image.id, ok });
+        if (!ok) queue.entries.splice(Math.min(queue.entries.length, queue.index + 1 + engine.RETRY_AFTER), 0, { id: image.id, retry: true });
+      }
+    }
     view.saved = persist();
     view.answered = { choice, ok, decision, confidence: view.confidence };
     render("feedback");
@@ -249,14 +264,26 @@
         nextCard(); view.refocus = "insitu-" + key; render();
       });
     });
+    const smart = add(details, "div", null, "insitu-field insitu-check");
+    const box = add(smart, "input", null, null, { type: "checkbox", id: "insitu-adaptive" });
+    box.checked = studyState.prefs.adaptive;
+    add(smart, "label", say("Smart selection: show my weak spots more often", "Akıllı seçim: zayıf noktalarımı daha sık göster"), null, { for: "insitu-adaptive" });
+    box.addEventListener("change", () => {
+      studyState.prefs.adaptive = box.checked; study.saveStudy(storage(), studyState);
+      view.settingsOpen = true; view.forced = null; nextCard(); view.refocus = "insitu-adaptive"; render();
+    });
+    add(details, "p", say("Smart selection only changes how the next image is chosen among due and new ones. Nothing else changes, and images stay in random order.", "Akıllı seçim yalnızca zamanı gelen ve yeni görüntüler arasından sıradakinin nasıl seçileceğini değiştirir. Başka bir şey değişmez; görüntüler rastgele sırada gelir."), "insitu-muted");
     add(details, "p", pick(f.count) + ": " + pool().length + " / " + images.length, "insitu-muted");
   }
 
   function renderQuestion(panel) {
     const { image, reason } = view.current;
-    const counts = engine.counts(state, pool(), Date.now());
     const meta = add(panel, "p", null, "insitu-quiz-meta");
-    add(meta, "span", say("Due ", "Zamanı gelen ") + counts.due + " · " + say("New ", "Yeni ") + counts.new + " · " + say("Card ", "Kart ") + (view.session.asked + 1));
+    if (view.queue) add(meta, "span", pick(view.queue.label) + " · " + say("Card ", "Kart ") + Math.min(view.queue.index + 1, view.queue.entries.length) + " / " + view.queue.entries.length);
+    else {
+      const counts = engine.counts(state, pool(), Date.now());
+      add(meta, "span", say("Due ", "Zamanı gelen ") + counts.due + " · " + say("New ", "Yeni ") + counts.new + " · " + say("Card ", "Kart ") + (view.session.asked + 1));
+    }
     if (reason === "retry") add(meta, "span", say("Returning: you missed this one", "Geri geldi: bunu kaçırmıştın"), "insitu-chip");
     const stage = add(panel, "div", null, "insitu-stage");
     figure(stage, image, true);
@@ -464,7 +491,7 @@
     add(side, "p", (ok ? say("Moved up to box ", "Kutuya yükseldi: ") : say("Back to box ", "Kutuya döndü: ")) + item.box + " · " + say("returns in ", "geri gelir: ") + interval(item.box)
       + (view.saved === false ? " · " + say("Progress could not be saved in this browser.", "İlerleme bu tarayıcıda kaydedilemedi.") : ""), "insitu-box");
     provenance(side, image);
-    const next = button(side, say("Next Image", "Sonraki Görüntü"), () => { nextCard(); render("question"); }, "insitu-button insitu-primary");
+    const next = button(side, say("Next Image", "Sonraki Görüntü"), () => { if (view.queue) view.queue.index += 1; nextCard(); render(view.queue && view.queue.done ? "summary" : "question"); }, "insitu-button insitu-primary");
     next.id = "insitu-next";
   }
 
@@ -702,26 +729,31 @@
       add(text, "strong", pick(image.diagnosis));
       add(text, "p", context(image) + " · " + say("missed ", "kaçırılan: ") + item.missed + "×", "insitu-muted");
       add(text, "p", image.id + " · " + image.license.name, "insitu-muted");
-      button(text, say("Practise This Image", "Bu Görüntüyü Çalış"), () => { view.forced = image; view.quizView = "practice"; view.session = view.session || engine.newSession(); nextCard(); render("question"); });
+      button(text, say("Practise This Image", "Bu Görüntüyü Çalış"), () => { view.queue = null; view.forced = image; view.quizView = "practice"; view.session = view.session || engine.newSession(); nextCard(); render("question"); });
     });
     const reset = add(panel, "p");
     button(reset, say("Reset Progress", "İlerlemeyi Sıfırla"), () => {
       if (!window.confirm(say("Delete all quiz progress stored in this browser?", "Bu tarayıcıda saklanan tüm sınav ilerlemesi silinsin mi?"))) return;
       const store = storage(); if (store) engine.clear(store);
-      state = engine.emptyState(); view.session = engine.newSession(); view.current = null; view.answered = null; view.quizView = "practice"; render();
+      state = engine.emptyState(); view.queue = null; view.session = engine.newSession(); view.current = null; view.answered = null; view.quizView = "practice"; render();
     }, "insitu-button insitu-danger");
   }
 
+  function licenseNote() {
+    return say("* ISIC lists these images as CC-BY without a version number. Docutis reads this as CC BY 4.0, following ISIC's dataset documentation. This still needs a human check.", "* ISIC bu görüntüleri sürüm numarası olmadan CC-BY olarak listeler. Docutis bunu ISIC'in veri seti belgelerine dayanarak CC BY 4.0 olarak okur. Bunun bir kişi tarafından doğrulanması gerekir.");
+  }
+
   // Localisation is a self-observation exercise, never a scored reference map.
-  const pinIds = ["ISIC_0010533", "ISIC_0010812", "ISIC_0010240", "ISIC_0010591", "ISIC_0010396", "ISIC_0010469", "ISIC_0010579", "ISIC_0011136", "ISIC_0009941", "ISIC_0010371", "ISIC_0014726", "ISIC_0015417", "ISIC_0011609", "ISIC_0015402", "ISIC_0015424", "ISIC_0023729", "ISIC_0021314", "ISIC_0021323", "ISIC_0021638", "ISIC_0022524"];
-  const pinView = { index: 0, clue: "", point: null, revealed: false };
+  const pinView = { index: 0, order: null, round: 1, clue: "", point: null, revealed: false };
   function renderLocalization(panel) {
-    const cards = pinIds.map(id => images.find(item => item.id === id)).filter(Boolean);
+    const cards = study.cluePool(images, notes);
     if (!cards.length) return;
-    const image = cards[pinView.index % cards.length];
+    if (!pinView.order || pinView.order.length !== cards.length) { pinView.order = study.clueOrder(cards, state, Date.now(), null, studyState.prefs.adaptive); pinView.index = 0; pinView.round = 1; }
+    const cardById = new Map(cards.map(item => [item.id, item]));
+    const image = cardById.get(pinView.order[pinView.index]);
     add(panel, "h3", say("Find the Clue in the Image", "İpucunu Görüntüde Bul"));
     add(panel, "p", say("Choose a visible structure, then mark its location. Compare your observation with draft case notes after revealing. Locations are not graded: no clinician-verified reference regions are available.", "Gördüğün yapıyı seç, ardından görüntüde yerini işaretle. Açtıktan sonra gözlemini taslak vaka notlarıyla karşılaştır. Hekimce doğrulanmış referans bölgeler bulunmadığından konumlara puan verilmez."), "insitu-callout");
-    add(panel, "p", say("Case ", "Vaka ") + (pinView.index + 1) + " / " + cards.length);
+    add(panel, "p", say("Case ", "Vaka ") + (pinView.index + 1) + " / " + cards.length + (pinView.round > 1 ? " · " + say("Round ", "Tur ") + pinView.round : ""), null, { role: "status" });
     add(panel, "p", context(image), "insitu-context");
     const field = add(panel, "div", null, "insitu-field");
     add(field, "label", say("Structure you see", "Gördüğün Yapı"), null, { for: "insitu-pin-clue" });
@@ -768,8 +800,58 @@
       noteBlock(panel, image);
       add(panel, "p", say("The cross marks your observation, not an expert reference. A structure in the draft notes does not confirm your marked location. No location score is saved.", "Çarpı, senin gözlemini gösterir; uzman referansı değildir. Bir yapının taslak notlarda bulunması işaretlediğin konumu doğrulamaz. Konum puanı kaydedilmez."), "insitu-callout");
       renderCompare(panel, image);
+      if (!image.license.verified) add(panel, "p", licenseNote(), "insitu-muted");
     }
-    button(panel, say("Next Image", "Sonraki Görüntü"), () => { pinView.index = (pinView.index + 1) % cards.length; pinView.clue = ""; pinView.point = null; pinView.revealed = false; view.compareId = null; render(); }, "insitu-button");
+    add(panel, "p", say("Images come in random order from every case with a detailed draft description (" + cards.length + "). Nothing on this screen is scored.", "Görüntüler, ayrıntılı taslak betimlemesi olan tüm vakalardan (" + cards.length + ") rastgele sırayla gelir. Bu ekrandaki hiçbir şey puanlanmaz."), "insitu-muted");
+    button(panel, say("Next Image", "Sonraki Görüntü"), () => {
+      pinView.index += 1;
+      if (pinView.index >= pinView.order.length) { pinView.order = study.clueOrder(cards, state, Date.now(), null, studyState.prefs.adaptive); pinView.index = 0; pinView.round += 1; }
+      pinView.clue = ""; pinView.point = null; pinView.revealed = false; view.compareId = null; view.refocus = "insitu-pin-clue"; render(); }, "insitu-button");
+  }
+
+  function selectQuizView(id) {
+    if (view.queue) { view.queue = null; view.current = null; view.answered = null; view.session = engine.newSession(); }
+    view.quizView = id;
+    setUrl(STUDY_VIEWS.includes(id) ? id : "quiz");
+    render(id === "stats" ? "stats" : STUDY_VIEWS.includes(id) ? "study" : undefined);
+  }
+  // A short fixed list of images worked through like normal practice (boxes update, a miss returns once).
+  function startQueue(kind, label, entries, tab) {
+    view.queue = { kind, tab: tab || "weak", label, entries, index: 0, results: [], done: false };
+    view.quizView = "practice"; view.forced = null; view.session = engine.newSession(); view.answered = null;
+    nextCard();
+    render(view.queue.done ? "summary" : "question");
+  }
+  function renderQueueSummary(panel) {
+    const queue = view.queue;
+    const total = queue.results.length, right = queue.results.filter(result => result.ok).length;
+    add(panel, "h3", pick(queue.label) + " · " + say("Finished", "Tamamlandı"), null, { tabindex: "-1", id: "insitu-queue-summary" });
+    add(panel, "p", total ? say("First tries correct: " + right + " of " + total + " (" + percent(right / total) + ").", "İlk denemede doğru: " + total + " görüntüden " + right + " (" + percent(right / total) + ").") : say("No images were answered in this session.", "Bu oturumda hiçbir görüntü cevaplanmadı."), "insitu-callout", { role: "status" });
+    add(panel, "p", say("Missed images returned once in the same session. Your review boxes were updated like in normal practice.", "Kaçırılan görüntüler aynı oturumda bir kez geri geldi. Tekrar kutuların normal çalışmadaki gibi güncellendi."), "insitu-muted");
+    const row = add(panel, "div", null, "insitu-row");
+    button(row, say("Back to My Weak Spots", "Zayıf Noktalarıma Dön"), () => selectQuizView("weak"), "insitu-button insitu-primary");
+    button(row, say("Keep Practising", "Çalışmaya Devam Et"), () => selectQuizView("practice"), "insitu-button");
+  }
+  function studyApi() {
+    return { add, button, link, say, pick, percent, data, images, notes, engine, study, byId, view, storage, startQueue, render,
+      getState: () => state, getStudy: () => studyState, saveStudy: () => study.saveStudy(storage(), studyState) };
+  }
+  function renderStudyView(panel) {
+    if (view.studyFailed) {
+      const failure = add(panel, "div", null, "insitu-status", { role: "status" });
+      add(failure, "p", say("This view could not load.", "Bu görünüm yüklenemedi."));
+      button(failure, say("Retry", "Tekrar dene"), () => { view.studyFailed = false; render(); });
+      return;
+    }
+    if (!window.DOCUTIS_INSITU_STUDY_UI) {
+      add(panel, "p", say("Loading…", "Yükleniyor…"), "insitu-status", { role: "status" });
+      if (!view.studyLoading) {
+        view.studyLoading = true;
+        loadScripts(STUDY_UI_SCRIPTS).then(() => { view.studyLoading = false; render("study"); }, () => { view.studyLoading = false; view.studyFailed = true; render(); });
+      }
+      return;
+    }
+    window.DOCUTIS_INSITU_STUDY_UI.render(panel, studyApi(), view.quizView);
   }
 
   function renderQuiz(panel) {
@@ -782,15 +864,22 @@
     if (!engine) { add(panel, "p", say("Loading the quiz…", "Sınav yükleniyor…"), "insitu-status", { role: "status" }); loadQuiz(); return; }
     if (view.quizView === "practice" && (!view.session || view.session.asked === 0) && !view.answered) add(panel, "p", pick(data.quiz.intro), "insitu-lead");
     const bar = add(panel, "div", null, "insitu-subnav", { role: "group", "aria-label": say("Quiz views", "Sınav görünümleri") });
-    [["practice", say("Practice", "Çalışma")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["stats", say("Statistics", "İstatistik")]].forEach(([id, label]) => {
-      const b = button(bar, label, () => { view.quizView = id; render(id === "stats" ? "stats" : undefined); }, "insitu-button" + (view.quizView === id ? " insitu-active" : ""));
-      b.setAttribute("aria-pressed", String(view.quizView === id));
+    const active = view.queue ? view.queue.tab : view.quizView;
+    [["practice", say("Practice", "Çalışma")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["weak", say("My Weak Spots", "Zayıf Noktalarım")], ["stats", say("Statistics", "İstatistik")]].forEach(([id, label]) => {
+      const b = button(bar, label, () => selectQuizView(id), "insitu-button" + (active === id ? " insitu-active" : ""));
+      b.setAttribute("aria-pressed", String(active === id));
     });
     if (view.quizView === "localization") { renderLocalization(panel); return; }
     if (view.quizView === "stats") { renderStats(panel); return; }
+    if (STUDY_VIEWS.includes(view.quizView)) { renderStudyView(panel); return; }
     if (!view.session) view.session = engine.newSession();
     if (!view.current) nextCard();
-    if (!view.answered) renderSettings(panel);
+    if (view.queue && view.queue.done) { renderQueueSummary(panel); return; }
+    if (view.queue) {
+      const queueBar = add(panel, "div", null, "insitu-queue-bar");
+      add(queueBar, "p", pick(view.queue.label), "insitu-queue-title");
+      button(queueBar, say("End Session", "Oturumu Bitir"), () => { view.queue.done = true; view.current = null; view.answered = null; render("summary"); }, "insitu-button");
+    } else if (!view.answered) renderSettings(panel);
     if (!view.current) {
       add(panel, "p", pick(view.mode === "missed" ? data.quiz.filters.emptyMissed : data.quiz.filters.empty), "insitu-callout", { role: "status" });
     } else if (view.answered) renderFeedback(panel); else renderQuestion(panel);
@@ -801,7 +890,7 @@
     add(sources, "span", say(" · CC-0 and CC-BY only · ", " · yalnızca CC-0 ve CC-BY · "), "insitu-muted");
     link(sources, say("Attribution table", "Atıf tablosu"), "assets/media/insitu/ATTRIBUTION.md");
     add(sources, "span", " · " + images.length + say(" images", " görüntü"), "insitu-muted");
-    add(panel, "p", say("* ISIC lists these images as CC-BY without a version number. Docutis reads this as CC BY 4.0, following ISIC's dataset documentation. This still needs a human check.", "* ISIC bu görüntüleri sürüm numarası olmadan CC-BY olarak listeler. Docutis bunu ISIC'in veri seti belgelerine dayanarak CC BY 4.0 olarak okur. Bunun bir kişi tarafından doğrulanması gerekir."), "insitu-muted");
+    add(panel, "p", licenseNote(), "insitu-muted");
   }
 
   // ---- Frame ------------------------------------------------------------
@@ -815,7 +904,15 @@
   function partFromUrl() {
     try {
       const value = new URL(window.location.href).searchParams.get("insitu");
+      if (STUDY_VIEWS.includes(value)) return "quiz";
       return PARTS.includes(value) ? value : null;
+    } catch (error) { return null; }
+  }
+
+  function quizViewFromUrl() {
+    try {
+      const value = new URL(window.location.href).searchParams.get("insitu");
+      return STUDY_VIEWS.includes(value) ? value : null;
     } catch (error) { return null; }
   }
 
@@ -870,7 +967,8 @@
     }
     if (focusTarget) {
       focusNode = focusTarget === "question" ? document.getElementById("insitu-question") : focusTarget === "feedback" ? document.getElementById("insitu-result")
-        : focusTarget === "stats" ? document.getElementById("insitu-stats-title") : null;
+        : focusTarget === "stats" ? document.getElementById("insitu-stats-title") : focusTarget === "study" ? document.getElementById("insitu-study-title")
+        : focusTarget === "summary" ? document.getElementById("insitu-queue-summary") : null;
       if (focusNode) { try { focusNode.focus({ preventScroll: true }); } catch (error) { focusNode.focus(); } focusNode.scrollIntoView({ block: "nearest" }); }
     }
     return buttons;
@@ -887,16 +985,18 @@
     data = window.DOCUTIS_INSITU;
     const requested = partFromUrl();
     if (requested) view.part = requested;
+    if (quizViewFromUrl()) view.quizView = quizViewFromUrl();
     render();
   }
   function loadQuiz() {
     if (engine || view.quizLoading || view.quizFailed) return;
     view.quizLoading = true;
     loadScripts(QUIZ_SCRIPTS).then(() => {
-      images = window.DOCUTIS_INSITU_IMAGES; notes = window.DOCUTIS_INSITU_NOTES; engine = window.DOCUTIS_INSITU_ENGINE;
+      images = window.DOCUTIS_INSITU_IMAGES; notes = window.DOCUTIS_INSITU_NOTES; engine = window.DOCUTIS_INSITU_ENGINE; study = window.DOCUTIS_INSITU_STUDY;
       byId = new Map(images.map(image => [image.id, image]));
       const store = storage();
       state = store ? engine.load(store, images) : engine.emptyState();
+      studyState = study.loadStudy(store);
       view.quizLoading = false;
       render();
     }, () => { view.quizLoading = false; view.quizFailed = true; render(); });
@@ -911,7 +1011,8 @@
   function onView() {
     if (document.body.dataset.studioView !== "inSituModule") return;
     const requested = partFromUrl();
-    if (data && requested && requested !== view.part) { view.part = requested; render(); }
+    const wanted = quizViewFromUrl();
+    if (data && requested && (requested !== view.part || (wanted && wanted !== view.quizView && !view.queue))) { view.part = requested; if (wanted && !view.queue) view.quizView = wanted; render(); }
     start();
   }
 

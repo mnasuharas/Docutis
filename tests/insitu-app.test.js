@@ -87,7 +87,7 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
 
 const ALL = 217;
 const SCRIPTS_BASE = ["insitu-data.js"];
-const SCRIPTS_QUIZ = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js"];
+const SCRIPTS_QUIZ = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
 const names = page => page.doc.loaded.map(s => s.split("?")[0]);
 
 // Seeds the stored progress so that only `target` is still unseen: it is the next card.
@@ -154,7 +154,7 @@ test("nothing loads until the screen opens; the quiz data waits until the quiz t
   assert.deepEqual(names(page), SCRIPTS_BASE.concat(SCRIPTS_QUIZ));
   assert.equal(page.root.byClass("insitu-answer").length, 0, "diagnosis and management wait until after observation");
   await page.show();
-  assert.equal(page.doc.loaded.length, 4, "a second visit does not reload scripts");
+  assert.equal(page.doc.loaded.length, 1 + SCRIPTS_QUIZ.length, "a second visit does not reload scripts");
 });
 
 test("the Turkish interface shows the requested titles, disclaimer and facial clue cards", async () => {
@@ -524,7 +524,7 @@ test("localisation hides diagnosis, requires structure and position, reveals dra
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz", lang: "tr" });
   await page.show();
   page.root.buttons("İpucunu Görüntüde Bul")[0].click();
-  assert.match(page.root.textContent, /Vaka 1 \/ 20/);
+  assert.match(page.root.textContent, /Vaka 1 \/ 196/);
   assert.equal(page.root.byClass("insitu-notes").length, 0);
   assert.equal(page.root.buttons("Vaka Notlarını Aç")[0].disabled, true);
   const clue = page.doc.getElementById("insitu-pin-clue"); clue.value = "grey"; clue.dispatch("change");
@@ -541,13 +541,13 @@ test("localisation hides diagnosis, requires structure and position, reveals dra
   assert.equal(JSON.stringify(page.store), before);
   assert.equal(page.doc.getElementById("insitu-pin-clue").disabled, true);
   page.root.buttons("Sonraki Görüntü")[0].click();
-  assert.match(page.root.textContent, /Vaka 2 \/ 20/);
+  assert.match(page.root.textContent, /Vaka 2 \/ 196/);
   assert.equal(page.root.byClass("insitu-pin-marker")[0].hidden, true);
   assert.equal(page.doc.getElementById("insitu-pin-clue").value, "");
   assert.equal(page.root.byClass("insitu-notes").length, 0);
 });
 
-test("localisation uses photo bounds and every case is unique and CC0 verified", async () => {
+test("localisation uses photo bounds and every detailed case appears once per round", async () => {
   const page = build({ url: "https://example.org/Docutis/?insitu=quiz" }); await page.show();
   page.root.buttons("Find the Clue")[0].click();
   const photo = page.root.byClass("insitu-pin-photo")[0];
@@ -557,12 +557,136 @@ test("localisation uses photo bounds and every case is unique and CC0 verified",
   photo.dispatch("click", { clientX: NaN, clientY: 2 });
   assert.equal(page.root.byClass("insitu-pin-marker")[0].style.left, "25%");
   const seen = new Set();
-  for (let i = 0; i < 20; i++) {
+  const notes = page.context.window.DOCUTIS_INSITU_NOTES.notes;
+  for (let i = 0; i < 196; i++) {
     const src = page.root.byClass("insitu-pin-photo")[0].getAttribute("src");
-    assert.ok(!seen.has(src)); seen.add(src);
+    assert.ok(!seen.has(src), "no image repeats within one round"); seen.add(src);
     const image = page.context.window.DOCUTIS_INSITU_IMAGES.find(item => item.file === src);
-    assert.equal(image.license.verified, true); assert.equal(image.license.name, "CC0 1.0");
+    assert.equal(notes[image.id].level, "detailed", "only images with a detailed draft description are offered");
     page.root.buttons("Next Image")[0].click();
   }
-  assert.match(page.root.textContent, /Case 1 \/ 20/);
+  assert.equal(seen.size, 196);
+  assert.match(page.root.textContent, /Case 1 \/ 196 · Round 2/);
+});
+
+// ---- Study views: smart selection, queues and My Weak Spots ----------------------
+const realEngine = require("../insitu-engine.js");
+const realImages = require("../insitu-images.js");
+function storedState(build) {
+  let state = realEngine.emptyState();
+  state = build(state);
+  return JSON.stringify(state);
+}
+const miss = (state, image, at, extra) => realEngine.record(state, image, image.cls === "in_situ" ? "benign" : "in_situ", at, Object.assign({ decision: "biopsy", assessment: "classification", observation: null }, extra));
+
+test("My Weak Spots loads its own script on demand, from the deep link or the tab, and starts empty without scores", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=weak" });
+  await page.show();
+  assert.deepEqual(names(page), SCRIPTS_BASE.concat(SCRIPTS_QUIZ, ["insitu-study-ui.js"]));
+  assert.match(page.root.textContent, /My Weak Spots/);
+  assert.match(page.root.textContent, /No scored answers yet/);
+  assert.match(page.root.textContent, /One-Tap Sessions/);
+  assert.match(page.root.textContent, /Revisit Lists in Other Modules/);
+  assert.ok(page.root.buttons("Study My Missed In Situ Images")[0].disabled);
+  assert.ok(page.root.buttons("Study Confident Misses")[0].disabled);
+  assert.equal(page.root.buttons("Study My Weakest Group")[0].disabled, true);
+  const practice = build({ url: "https://example.org/Docutis/?insitu=quiz" });
+  await practice.show();
+  assert.ok(!names(practice).includes("insitu-study-ui.js"), "the practice view does not load the study views");
+  practice.root.buttons("My Weak Spots")[0].click();
+  for (let i = 0; i < 4; i += 1) await practice.flush();
+  assert.ok(names(practice).includes("insitu-study-ui.js"));
+  assert.match(practice.root.textContent, /My Weak Spots/);
+  assert.match(practice.win.location.href, /insitu=weak/);
+});
+
+test("weak groups are ranked from first answers and a one-tap session works through only that group", async () => {
+  const lm = realImages.filter(image => image.subtype === "lm");
+  const store = { "docutis-insitu-v1": storedState(state => {
+    const now = Date.now();
+    lm.slice(0, 4).forEach((image, index) => { state = miss(state, image, now - (index + 1) * 60000, { confidence: "sure" }); });
+    realImages.filter(image => image.subtype === "nevus").slice(0, 4).forEach((image, index) => { state = realEngine.record(state, image, image.cls, now - (index + 1) * 90000, { decision: "routine", assessment: "classification", observation: null }); });
+    return state;
+  }) };
+  const page = build({ url: "https://example.org/Docutis/?insitu=weak", store });
+  await page.show();
+  const text = page.root.textContent;
+  assert.match(text, /Weakest Groups/);
+  assert.match(text, /Lentigo maligna type · in situ/);
+  assert.match(text, /0 of 4 correct/);
+  assert.match(text, /4 of 4 correct/);
+  assert.match(text, /Wrong while sure: 4/);
+  assert.match(text, /Weekly Trend/);
+  assert.match(text, /Last 7 days/);
+  const missedButton = page.root.buttons("Study My Missed In Situ Images")[0];
+  assert.ok(!missedButton.disabled);
+  assert.match(page.root.textContent, /4 waiting/);
+  missedButton.click();
+  assert.match(page.root.textContent, /Missed Images Session · Card 1 \/ 6/);
+  assert.equal(page.root.byClass("insitu-queue-bar").length, 1);
+  assert.equal(page.root.buttons("Practice")[0].getAttribute("aria-pressed"), "false");
+  assert.equal(page.root.buttons("My Weak Spots")[0].getAttribute("aria-pressed"), "true");
+  const shown = new Set();
+  for (let i = 0; i < 6; i += 1) {
+    const image = currentImage(page);
+    shown.add(image.id);
+    decide(page, image.cls === "in_situ" ? "biopsy" : "routine", image.cls);
+    next(page);
+  }
+  assert.equal(shown.size, 6);
+  assert.ok([...shown].filter(id => lm.some(image => image.id === id)).length === 4, "the four missed images and two others");
+  assert.match(page.root.textContent, /Missed Images Session · Finished/);
+  assert.match(page.root.textContent, /First tries correct: 6 of 6 \(100%\)/);
+  const saved = JSON.parse(page.store["docutis-insitu-v1"]);
+  assert.ok(saved.log.length >= 14, "queue answers are saved like normal practice");
+  page.root.buttons("Back to My Weak Spots")[0].click();
+  assert.match(page.root.textContent, /One-Tap Sessions/);
+  assert.equal(page.root.byClass("insitu-queue-bar").length, 0);
+  // The weakest-group button starts a session without naming the group on the card.
+  page.root.buttons("Study My Weakest Group")[0].click();
+  assert.match(page.root.textContent, /Weak-Spot Session · Card 1 \/ 10/);
+  assert.doesNotMatch(page.root.byClass("insitu-quiz-meta")[0].textContent, /Lentigo|maligna|nevus/i);
+});
+
+test("a miss in a session returns once, and ending a session shows the summary", async () => {
+  const lm = realImages.filter(image => image.subtype === "lm");
+  const store = { "docutis-insitu-v1": storedState(state => { lm.slice(0, 3).forEach((image, index) => { state = miss(state, image, Date.now() - (index + 1) * 1000); }); return state; }) };
+  const page = build({ url: "https://example.org/Docutis/?insitu=weak", store });
+  await page.show();
+  page.root.buttons("Study My Missed In Situ Images")[0].click();
+  assert.match(page.root.textContent, /Card 1 \/ 5/);
+  const wrong = currentImage(page).cls === "in_situ" ? "benign" : "in_situ";
+  decide(page, wrong === "benign" ? "routine" : "biopsy", wrong);
+  assert.match(page.root.textContent, /Missed: this was a melanoma in situ|Not melanoma in situ: another diagnosis/);
+  next(page);
+  assert.match(page.root.textContent, /Card 2 \/ 6/, "the missed image was queued again");
+  page.root.buttons("End Session")[0].click();
+  assert.match(page.root.textContent, /First tries correct: 0 of 1 \(0%\)/);
+  page.root.buttons("Keep Practising")[0].click();
+  assert.equal(page.root.byClass("insitu-queue-bar").length, 0);
+  assert.match(page.root.textContent, /Card 1/);
+});
+
+test("smart selection can be switched off and the choice is remembered", async () => {
+  const page = build({ url: "https://example.org/Docutis/?insitu=quiz" });
+  await page.show();
+  const box = page.doc.getElementById("insitu-adaptive");
+  assert.equal(box.checked, true);
+  box.checked = false; box.dispatch("change");
+  assert.equal(JSON.parse(page.store["docutis-study-v1"]).prefs.adaptive, false);
+  const again = build({ url: "https://example.org/Docutis/?insitu=quiz", store: page.store });
+  await again.show();
+  assert.equal(again.doc.getElementById("insitu-adaptive").checked, false);
+});
+
+test("the Turkish weak-spot view uses the requested labels and no German", async () => {
+  const lm = realImages.filter(image => image.subtype === "lm");
+  const store = { "docutis-insitu-v1": storedState(state => { lm.slice(0, 4).forEach((image, index) => { state = miss(state, image, Date.now() - (index + 1) * 1000, { confidence: "sure" }); }); return state; }) };
+  const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=weak", store });
+  await page.show();
+  const text = page.root.textContent;
+  for (const phrase of ["Zayıf Noktalarım", "Tek Dokunuşla Çalış", "En Zayıf Gruplar", "Haftalık Gidişat", "Diğer Modüllerdeki Tekrar Listem", "Bunları Çalış", "Kaçırdığım In Situ Görüntülerini Çalış"]) assert.ok(text.includes(phrase), phrase);
+  assert.doesNotMatch(text.replace(/Nachsorge/g, ""), /\b(und|nicht|oder|Befund|Verlauf)\b/);
+  page.root.buttons("Kaçırdığım In Situ Görüntülerini Çalış")[0].click();
+  assert.match(page.root.textContent, /Kaçırdıklarım Oturumu · Kart 1 \/ 6/);
 });

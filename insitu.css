@@ -179,3 +179,23 @@
 .insitu-pin-marker[hidden] { display:none; }
 .insitu-pin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; max-width:36rem; }
 .insitu-pin-grid .insitu-button { min-height:44px; margin:0; padding:.5rem; overflow-wrap:anywhere; }
+
+/* Study views: queues, weak spots, trend */
+.insitu-queue-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-accent); }
+.insitu-queue-title { margin: 0; font-weight: 700; }
+.insitu-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.insitu-check { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 10px; }
+.insitu-check input { width: 24px; height: 24px; }
+.insitu-session-list, .insitu-weak-list, .insitu-trend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.insitu-session-list li, .insitu-weak-list li { padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-muted); overflow-wrap: anywhere; }
+.insitu-session-list .insitu-button { margin-right: 6px; }
+.insitu-weak-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
+.insitu-weak-list p { margin: 4px 0 8px; }
+.insitu-bar { display: block; height: 10px; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.insitu-bar-fill { display: block; height: 100%; background: var(--color-accent-strong); }
+.insitu-trend li { display: grid; grid-template-columns: minmax(92px, 130px) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.insitu-trend li > .insitu-trend-label { font-size: .9rem; font-weight: 700; }
+@media (max-width: 560px) {
+  .insitu-trend li { grid-template-columns: minmax(0, 1fr) auto; }
+  .insitu-trend li .insitu-bar { grid-column: 1 / -1; grid-row: 2; }
+}
