@@ -83,7 +83,7 @@ test("clinical images cannot claim dermoscopic structures, and artifacts stay ou
   assert.equal(JSON.stringify(metrics.pairedMelanoma), JSON.stringify(["case-g24-01", "case-g24-02", "case-g25-01", "case-g25-03", "case-g25-04", "case-g25-05", "case-g26-01", "case-g26-03", "case-g26-07", "case-g27-03", "case-g27-04"]));
   assert.equal(JSON.stringify(metrics.pairedMelanomaWithHistopathology), JSON.stringify(["case-g25-01", "case-g25-03", "case-g25-04", "case-g25-05", "case-g26-01", "case-g26-03", "case-g27-03", "case-g27-04"]));
   assert.equal(JSON.stringify(metrics.melanomaWithHistopathology), JSON.stringify(["case-acral-melanoma-plantar", "case-g25-01", "case-g25-03", "case-g25-04", "case-g25-05", "case-g26-01", "case-g26-03", "case-g27-03", "case-g27-04"]));
-  assert.equal(JSON.stringify(metrics.specialSiteCasesWithDermoscopy), JSON.stringify(["case-g24-01", "case-g25-04", "case-g25-05", "case-g25-06", "case-g26-01", "case-g26-02", "case-g26-03", "case-g26-04", "case-g26-05", "case-g26-06", "case-g26-07", "case-g27-01", "case-g27-02", "case-g27-03", "case-g27-04", "case-g27-05", "case-g27-06", "case-g30-01", "case-g33-01"]));
+  assert.equal(JSON.stringify(metrics.specialSiteCasesWithDermoscopy), JSON.stringify(["case-g24-01", "case-g25-04", "case-g25-05", "case-g25-06", "case-g26-01", "case-g26-02", "case-g26-03", "case-g26-04", "case-g26-05", "case-g26-06", "case-g26-07", "case-g27-01", "case-g27-02", "case-g27-03", "case-g27-04", "case-g27-05", "case-g27-06", "case-g30-01", "case-g33-01", "case-b20261130-04"]));
   const cheek = data.cases.find(item => item.id === "case-g21-07");
   assert.match(cheek.patientContext.anatomicalSite, /cheek/i);
   assert.equal(cheek.images.some(image => image.type === "dermoscopy"), false);
@@ -97,7 +97,7 @@ test("Goal 22 single-image behavior and pilot fingerprints stay", () => {
     assert.equal(caseFingerprint(item), status.assets.find(asset => asset.assetType === "case" && asset.id === id).currentFingerprint);
     assert.equal(item.pairedModality, undefined);
   }
-  assert.equal(data.cases.length, 58);
+  assert.equal(data.cases.length, 60);
 });
 
 class CaseElement {

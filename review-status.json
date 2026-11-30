@@ -5324,6 +5324,120 @@
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-b20261130-04",
+      "assetType": "case",
+      "title": "An ulcerated pigmented lesion with pale peripheral areas",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:b3c6151bf424f041207f7e38cc77089769bcc4f1341c5fb796e95ed772192324",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas (2023), doi:10.7759/cureus.34105, Figure 2",
+          "organization": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas. Cureus 2023. doi:10.7759/cureus.34105. Figure 2. CC BY 4.0.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas (2023), doi:10.7759/cureus.34105, Figure 3",
+          "organization": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas. Cureus 2023. doi:10.7759/cureus.34105. Figure 3. CC BY 4.0.",
+          "type": "histopathology",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261130-05",
+      "assetType": "case",
+      "title": "A tan papule within an inflamed field",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:255245f8ac1e21b07921846b555ad0b9aa75c5b49eacd6dcae1756a75db3816a",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford (2026), doi:10.7759/cureus.101080, Figure 2",
+          "organization": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford. Cureus 2026. doi:10.7759/cureus.101080. Figure 2. CC BY 4.0.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford (2026), doi:10.7759/cureus.101080, Figure 3",
+          "organization": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford. Cureus 2026. doi:10.7759/cureus.101080. Figure 3. CC BY 4.0.",
+          "type": "histopathology",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 }

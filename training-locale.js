@@ -97,6 +97,17 @@
   "No differentials are recorded for this case. None were added.": "Bu vaka için ayırıcı tanı kayıtlı değildir. Hiçbiri eklenmemiştir.",
   "No confirmation record is stored for this case. None was added.": "Bu vaka için doğrulama kaydı yoktur. Hiçbiri eklenmemiştir.",
   "Histopathology is the confirmation method recorded for this case.": "Histopatoloji, bu vaka için kayıtlı doğrulama yöntemidir.",
+  "The microscopy image opens after the diagnosis is revealed.": "Mikroskopi görüntüsü tanı açıklandıktan sonra açılır.",
+  "Modality on screen: dermoscopic and microscopy images. No clinical photograph of this lesion is stored.": "Ekrandaki modalite: dermoskopik ve mikroskopi görüntüleri. Bu lezyonun klinik fotoğrafı kayıtlı değil.",
+  "Modality on screen: dermoscopic image. The microscopy image opens after the diagnosis is revealed. No clinical photograph of this lesion is stored.": "Ekrandaki modalite: dermoskopik görüntü. Mikroskopi görüntüsü tanı açıklandıktan sonra açılır. Bu lezyonun klinik fotoğrafı kayıtlı değil.",
+  "combined": "birleşik",
+  "Tumour mimics": "Tümör taklitçileri",
+  "Right cheek": "Sağ yanak",
+  "Left lateral thigh": "Sol lateral uyluk",
+  "80–89 years": "80–89 yaş",
+  "70–79 years": "70–79 yaş",
+
+
   "None stored.": "Kayıtlı değil.",
   "Compare with": "Şununla karşılaştır",
   "These links are stored relationships. They appear only after this diagnosis is revealed. Opening another case hides that diagnosis again.": "Bu bağlantılar kayıtlı ilişkilerdir. Yalnızca bu tanı açıldıktan sonra görünür. Başka bir vakayı açmak o tanıyı yeniden gizler.",

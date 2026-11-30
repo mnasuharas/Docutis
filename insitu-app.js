@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-11";
+  const STAMP = "is-12";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -66,7 +66,7 @@
     if (source.doiUrl) { link(li, "doi:" + source.doi, source.doiUrl); add(li, "span", " · "); }
     if (source.pmid) link(li, "PubMed " + source.pmid, source.url);
     else if (!source.doiUrl) link(li, source.url, source.url);
-    if (source.note) add(li, "span", " " + source.note, "insitu-muted");
+    if (source.note) add(li, "span", " " + (source.note && typeof source.note === "object" ? pick(source.note) : source.note), "insitu-muted");
   }
   function chips(parent, keys) {
     const row = add(parent, "p", null, "insitu-sources");

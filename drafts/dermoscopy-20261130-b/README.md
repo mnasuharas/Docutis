@@ -24,3 +24,6 @@ Validate draft assets with `python3 drafts/dermoscopy-20261130-b/validate.py` (P
 ## Türkçe devir
 
 Bu ikinci paket 2 yeni vaka, 2 dermoskopik görüntü ve aynı vakalara ait 2 histopatoloji görüntüsü içerir. İlk paketten bağımsızdır. Canlıya bağlı değildir. Lisans/onam kontrolü ve nadir malign tanının katalog eşleştirmesi tamamlanmadan otomatik import yapılmamalıdır. Görüntülerin tanı etiketini varsayımla değiştirmeyin.
+
+
+Production wiring lives in `case-data.js`. This folder is the original package snapshot (licence drafts, source hashes). The interactive `review.html` draft was not published, so source diagnoses stay behind the live catalogue reveal.

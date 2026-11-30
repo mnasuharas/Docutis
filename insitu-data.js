@@ -354,7 +354,10 @@
       "doi": null,
       "doiUrl": null,
       "pmid": null,
-      "note": "Source for the scoring cut-off of the checklist."
+      "note": {
+        "en": "Source for the scoring cut-off of the checklist.",
+        "tr": "Kontrol listesinin puan eşiği için kaynak."
+      }
     },
     "dermnet_annular": {
       "id": "dermnet_annular",

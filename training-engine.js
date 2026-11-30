@@ -218,7 +218,8 @@
   function publicImageSrc(image) {
     if (!image || typeof image.src !== "string") return null;
     if (PUBLIC_IMAGE_SRC[image.src]) return PUBLIC_IMAGE_SRC[image.src];
-    if (/^assets\/media\/cases\/case-\d{2}-(?:clinical|dermoscopy)\.jpg$/.test(image.src)) return image.src;
+    if (/^assets\/media\/cases\/case-\d{2}-(?:clinical|dermoscopy|histopathology)\.jpg$/.test(image.src)) return image.src;
+    if (/^assets\/media\/cases\/batch-\d{8}(?:-[a-z]+)?\/\d{2}-(?:clinical|dermoscopy|histopathology)\.jpg$/.test(image.src)) return image.src;
     return null;
   }
 

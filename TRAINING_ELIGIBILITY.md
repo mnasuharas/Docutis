@@ -6,9 +6,9 @@ Eligibility uses stored case metadata: local image and diagnosis-neutral public 
 
 ## Summary
 
-- Total cases in development dataset: 58
+- Total cases in development dataset: 60
 - Core-training eligible: 43
-- Context-only: 15
+- Context-only: 17
 - Excluded: 0
 - Core benign: 18
 - Core malignant: 23
@@ -88,6 +88,8 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-g32-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
 - case-g33-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. The smallest stored image side is under the training minimum, so structures may not be judgeable.
 - case-b20261130-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261130-04: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261130-05: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
 
 ## Excluded cases
 

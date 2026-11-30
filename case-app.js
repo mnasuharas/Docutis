@@ -29,7 +29,8 @@
   function publicCaseImageSrc(image) {
     if (!image || typeof image.src !== "string") return null;
     if (PUBLIC_CASE_IMAGE_SRC[image.src]) return PUBLIC_CASE_IMAGE_SRC[image.src];
-    if (/^assets\/media\/cases\/case-\d{2}-(?:clinical|dermoscopy)\.jpg$/.test(image.src)) return image.src;
+    if (/^assets\/media\/cases\/case-\d{2}-(?:clinical|dermoscopy|histopathology)\.jpg$/.test(image.src)) return image.src;
+    if (/^assets\/media\/cases\/batch-\d{8}(?:-[a-z]+)?\/\d{2}-(?:clinical|dermoscopy|histopathology)\.jpg$/.test(image.src)) return image.src;
     return null;
   }
   const EVIDENCE_LABELS = Object.freeze({
@@ -705,7 +706,12 @@
       }
       return "Modality on screen: clinical photograph and dermoscopic image. The diagnosis is revealed.";
     }
-    if (views.dermoscopy.length && !views.clinical.length) return "Modality on screen: dermoscopic image. No clinical photograph of this lesion is stored.";
+    const hasHisto = views.images.some(image => image.type === "histopathology");
+    if (views.dermoscopy.length && !views.clinical.length) {
+      if (hasHisto && diagnosisRevealed) return "Modality on screen: dermoscopic and microscopy images. No clinical photograph of this lesion is stored.";
+      if (hasHisto) return "Modality on screen: dermoscopic image. The microscopy image opens after the diagnosis is revealed. No clinical photograph of this lesion is stored.";
+      return "Modality on screen: dermoscopic image. No clinical photograph of this lesion is stored.";
+    }
     if (views.clinical.length && !views.dermoscopy.length) return "Modality on screen: clinical photograph. No dermoscopic image of this lesion is stored.";
     return "Modality on screen: the stored images. This case is not a documented pair.";
   }
@@ -818,7 +824,13 @@
     const status = element("p", modalityStatusText(caseItem), "case-modality-status");
     status.id = "caseModalityStatus";
     parent.appendChild(status);
-    views.images.forEach(image => renderZoomableImage(parent, caseItem, image));
+    const inspectImages = diagnosisRevealed
+      ? views.images
+      : views.images.filter(image => image.type !== "histopathology");
+    if (views.images.some(image => image.type === "histopathology") && !diagnosisRevealed) {
+      parent.appendChild(element("p", "The microscopy image opens after the diagnosis is revealed.", "case-kind-note"));
+    }
+    inspectImages.forEach(image => renderZoomableImage(parent, caseItem, image));
   }
 
   function renderLabeledList(parent, items, kindLabel, className, textOfItem) {
