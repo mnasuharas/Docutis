@@ -4,6 +4,14 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Daily study and Turkish interface polish
+
+- Add direct home links to daily review, weak spots, timed exams and backup/offline preparation. Links preserve browser Back and modified-click behavior and keep the study engine lazy.
+- Translate all reference-record alternative-name fields, ICD-O morphology chips, photo consent/site metadata and numeric patient-age labels. Disambiguate the search Clear button from the observation certainty label.
+- Fix the daily-review strip remaining in English on the first language switch. Refresh it when returning to the window or receiving progress updates from another tab. Give seven module landmarks separate English/Turkish accessible names; use consistent Turkish study, backup and offline labels.
+- Enable image preparation as soon as the service worker takes control. Verify that fetched images actually exist in browser cache before reporting success, and explain failed storage and offline limits.
+- Correct two Turkish plural suffix typos in the In Situ clue drafts. No medical claims, source records, review decisions or fingerprints change.
+
 ### Performance and offline use
 
 - The home page no longer waits for the large Turkish case drafts or the In Situ Hunter shell. A small `locale-core.js` carries the strings the home screen needs (a test checks every entry is copied unchanged from `training-locale.js` and `case-prose-locale.js`); the full drafts load when a case module opens or when the browser is idle in Turkish, and the In Situ Hunter shell loads when its screen opens or when the browser is idle. Measured on a throttled phone profile (1.6 Mbit/s, 150 ms, 4x slower CPU) the bytes fetched by the load event fall from 544 KB to 365 KB and `DOMContentLoaded` from about 3.5 s to about 2.6 s; the rendered text of every screen is unchanged.

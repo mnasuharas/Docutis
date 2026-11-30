@@ -54,17 +54,30 @@
       host.textContent = text(summarize(read("docutis-insitu-v1"), read("docutis-study-v1"), Date.now()), turkish);
       host.hidden = false;
     };
-    host.addEventListener("click", event => {
+    const open = (link, part) => link.addEventListener("click", event => {
+      if (event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       try {
-        const url = new URL(win.location.href); url.searchParams.set("insitu", "daily");
-        win.history.replaceState(win.history.state, "", url.pathname + url.search);
+        const url = new URL(win.location.href); url.searchParams.delete("condition"); url.searchParams.delete("nachsorge"); url.searchParams.set("insitu", part);
+        url.hash = "inSituModule";
+        win.history.pushState(win.history.state, "", url.pathname + url.search + url.hash);
+        win.dispatchEvent(new win.Event("hashchange"));
+        return;
       } catch (error) { /* The link still opens In Situ Hunter. */ }
       if (win.location.hash === "#inSituModule") win.dispatchEvent(new win.Event("hashchange")); else win.location.hash = "#inSituModule";
+    });
+    open(host, "daily");
+    if (doc.querySelectorAll) doc.querySelectorAll("[data-study-view]").forEach(link => {
+      if (link !== host) open(link, link.getAttribute("data-study-view"));
     });
     paint();
     const language = doc.getElementById("docutisLanguage");
     if (language) language.addEventListener("change", paint);
+    // The locale listener is installed at DOMContentLoaded; ours can run before it.
+    // Observe the actual language change as well so a first switch never leaves English behind.
+    if (win.MutationObserver) new win.MutationObserver(paint).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    win.addEventListener("storage", paint);
+    win.addEventListener("focus", paint);
     win.addEventListener("pageshow", paint);
     win.addEventListener("hashchange", paint);
   }

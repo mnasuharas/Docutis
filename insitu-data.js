@@ -403,10 +403,10 @@
       title: L("Irregular Dots or Globules, Especially Peripheral", "Düzensiz Nokta veya Globüller, Özellikle Periferde"),
       looks: L(
         "Dots or globules that differ in size, shape or colour and are spread unevenly. Black dots or clods at the edge of the lesion are the form named in Chaos and Clues.",
-        "Boyutu, şekli veya rengi farklı olan ve düzensiz dağılan nokta ya da globüller. Chaos and Clues algoritmasında lezyonun kenarındaki siyah nokta veya globüllerlar tarif edilir."),
+        "Boyutu, şekli veya rengi farklı olan ve düzensiz dağılan nokta ya da globüller. Chaos and Clues algoritmasında lezyonun kenarındaki siyah nokta veya globüller tarif edilir."),
       why: L(
         "They were present in half of the melanomas in situ (50.2%) in the same series. Chaos and Clues explains that black dots or clods at the periphery may reflect pagetoid spread of melanocytes, while central black structures also occur in nevi. Irregular dots and globules were not among the five strongest independent indicators, so treat them as a supporting clue.",
-        "Aynı seride melanoma in situ olgularının yarısında (%50,2) bulundular. Chaos and Clues, periferdeki siyah nokta veya globüllerların melanositlerin pagetoid yayılımını yansıtabileceğini, merkezdeki siyah yapıların ise nevüslerde de görülebildiğini belirtir. Düzensiz nokta ve globüller en güçlü beş bağımsız göstergeden biri değildi. Bu nedenle destekleyici bir ipucu olarak değerlendir."),
+        "Aynı seride melanoma in situ olgularının yarısında (%50,2) bulundular. Chaos and Clues, periferdeki siyah nokta veya globüllerin melanositlerin pagetoid yayılımını yansıtabileceğini, merkezdeki siyah yapıların ise nevüslerde de görülebildiğini belirtir. Düzensiz nokta ve globüller en güçlü beş bağımsız göstergeden biri değildi. Bu nedenle destekleyici bir ipucu olarak değerlendir."),
       sources: ["lallas2018", "rosendahl2012"]
     }),
     unit({

@@ -305,7 +305,8 @@
     [/^(.+?) and coauthors ·\s*$/, function (name) { return name + " ve diğer yazarlar ·"; }],
     [/^(\d+) condition shown\.$/, function (count) { return count + " tanı gösteriliyor."; }],
     [/^(\d+) conditions shown\.$/, function (count) { return count + " tanı gösteriliyor."; }],
-    [/^Alternative name: (.*)$/, function (name) { return "Diğer ad: " + name; }],
+    [/^ICD-O ([\d.]+) morphology: (.+)$/, "ICD-O $1 morfoloji: $2"],
+    [/^Alternative name: (.*)$/, function (name) { return "Diğer ad: " + piece(name); }],
     [/^Close details for (.*)$/, function (name) { return "Ayrıntıları kapat: " + piece(name); }],
     [/^Open details for (.*)$/, function (name) { return piece(name) + " ayrıntılarını aç"; }],
     [/^Clinical review status: (.*)$/, function (status) { return "Klinik inceleme durumu: " + piece(status); }],
@@ -408,7 +409,7 @@
     const source = origin ? origin[1] : "";
     const core = origin ? text.slice(0, origin.index) : text;
     if (kind === "age") {
-      const years = /^(\\d+) years(?: at these photographs)?$/.exec(core);
+      const years = /^(\d+) years(?: at these photographs)?$/.exec(core);
       if (years) {
         const timing = core.includes("at these photographs") ? " (fotoğraflar çekildiğinde)" : "";
         const sourceLabel = source === "figure caption" ? " (şekil açıklamasına göre)" : source ? " (kaynak vaka metnine göre)" : "";
@@ -1206,6 +1207,85 @@
     "e.g. 0.9": "ör. 0,9"
 });
   Object.assign(translations, { "Compare with": "Karşılaştırılacak Kayıt" });
+  // Display translations only: original aliases, consent and source metadata stay unchanged.
+  Object.assign(translations, {
+  "AK; solar keratosis": "AK; solar keratoz",
+  "Solar cheilitis": "Solar keilit",
+  "Disorder of keratinisation with a cornoid lamella": "Kornoid lamella içeren keratinizasyon bozukluğu",
+  "BCC": "BCC",
+  "cSCC": "cSCC",
+  "Bowen disease": "Bowen hastalığı",
+  "KA; keratoacanthoma-type squamous proliferation": "KA; keratoakantom tipi skuamöz proliferasyon",
+  "Malignant melanoma of skin": "Derinin malign melanomu",
+  "Melanoma in situ on chronically sun-damaged skin; LM": "Kronik güneş hasarlı deride melanom in situ; LM",
+  "Invasive melanoma arising in lentigo maligna; LMM": "Lentigo malignadan gelişen invaziv melanom; LMM",
+  "Acral lentiginous melanoma; ALM": "Akral lentijinöz melanom; ALM",
+  "NM": "NM",
+  "Pure or mixed desmoplastic melanoma; neurotropism may occur": "Saf veya mikst desmoplastik melanom; nörotropizm görülebilir",
+  "MCC; primary cutaneous neuroendocrine carcinoma": "MCC; primer kutanöz nöroendokrin karsinom",
+  "Sebaceous gland carcinoma": "Sebase bez karsinomu",
+  "DFSP": "DFSP",
+  "AFX": "AFX",
+  "PDS": "PDS",
+  "Angiosarcoma of skin": "Derinin anjiyosarkomu",
+  "KS": "KS",
+  "EMPD; primary or secondary EMPD": "EMPD; primer veya sekonder EMPD",
+  "MAC; sclerosing sweat duct carcinoma": "MAC; sklerozan ter kanalı karsinomu",
+  "Porocarcinoma; malignant eccrine poroma": "Porokarsinom; malign ekrin porom",
+  "MF; cutaneous T-cell lymphoma": "MF; kutanöz T hücreli lenfoma",
+  "SS; leukemic cutaneous T-cell lymphoma": "SS; lösemik kutanöz T hücreli lenfoma",
+  "pcALCL; primary cutaneous CD30-positive lymphoproliferative disorder": "pcALCL; primer kutanöz CD30 pozitif lenfoproliferatif bozukluk",
+  "Atopic eczema; eczema": "Atopik egzama; egzama",
+  "Contact eczema; allergic contact dermatitis; irritant contact dermatitis": "Kontakt egzama; alerjik kontakt dermatit; irritan kontakt dermatit",
+  "Seborrhoeic dermatitis; seborrheic eczema; dandruff": "Seboreik dermatit; seboreik egzama; kepek",
+  "Psoriasis vulgaris; chronic plaque psoriasis": "Psoriazis vulgaris; kronik plak psoriazis",
+  "Common acne; acne": "Yaygın akne; akne",
+  "Facial rosacea; acne rosacea (historical term)": "Yüz rozaseası; akne rozasea (tarihsel terim)",
+  "Chronic spontaneous urticaria; CSU; chronic inducible urticaria": "Kronik spontan ürtiker; CSU; kronik indüklenebilir ürtiker",
+  "Acquired depigmentation; leukoderma": "Edinsel depigmentasyon; lökoderma",
+  "Non-bullous impetigo; bullous impetigo": "Büllöz olmayan impetigo; büllöz impetigo",
+  "Staphylococcal folliculitis; superficial bacterial folliculitis": "Stafilokoksik folikülit; yüzeyel bakteriyel folikülit",
+  "Superficial bacterial cellulitis; streptococcal erysipelas": "Yüzeyel bakteriyel selülit; streptokoksik erizipel",
+  "Corynebacterial intertrigo": "Korinebakteriyel intertrigo",
+  "Ringworm; body ringworm; dermatophytosis of the body": "Gövde mantarı; gövde dermatofitozu",
+  "Jock itch; groin ringworm": "Kasık mantarı",
+  "Athlete's foot; foot ringworm": "Atlet ayağı; ayak mantarı",
+  "Scalp ringworm; scalp dermatophytosis": "Saçlı deri mantarı; saçlı deri dermatofitozu",
+  "Fungal nail infection; tinea unguium": "Tırnak mantarı; tinea unguium",
+  "Candidal intertrigo; skin candidiasis; cutaneous candidosis": "Kandidal intertrigo; deri kandidiyazisi; kutanöz kandidoz",
+  "Tinea versicolor; versicolor": "Tinea versikolor; versikolor",
+  "Sarcoptes scabiei infestation; itch mite infestation": "Sarcoptes scabiei enfestasyonu; uyuz akarı enfestasyonu",
+  "HSV infection; herpes simplex infection; cold sores": "HSV enfeksiyonu; herpes simpleks enfeksiyonu; uçuk",
+  "Shingles; zoster": "Zona; zoster",
+  "Molluscum; water warts": "Molluskum; su siğilleri",
+  "Viral warts; common warts; verruca vulgaris": "Viral siğiller; yaygın siğiller; verruka vulgaris",
+  "BP; autoimmune subepidermal blistering disease": "BP; otoimmün subepidermal büllöz hastalık",
+  "PV; intraepidermal autoimmune blistering disease": "PV; intraepidermal otoimmün büllöz hastalık",
+  "DLE; chronic cutaneous lupus erythematosus": "DLE; kronik kutanöz lupus eritematozus",
+  "DM; idiopathic inflammatory myopathy with characteristic cutaneous signs": "DM; karakteristik kutanöz bulgularla seyreden idiyopatik inflamatuvar miyopati",
+  "LP; lichenoid dermatosis": "LP; likenoid dermatoz",
+  "AA; autoimmune patchy hair loss": "AA; otoimmün yama tarzı saç kaybı",
+  "Pattern hair loss; male-pattern hair loss; female-pattern hair loss": "Patern tipi saç kaybı; erkek tipi saç kaybı; kadın tipi saç kaybı",
+  "MMP; cicatricial pemphigoid; benign mucous membrane pemphigoid": "MMP; sikatrisyel pemfigoid; benign mukoz membran pemfigoidi",
+  "DH; Duhring disease; gluten-sensitive blistering dermatosis": "DH; Duhring hastalığı; glutene duyarlı büllöz dermatoz",
+  "Psoriatic nail dystrophy; psoriasis of the nail unit": "Psoriatik tırnak distrofisi; tırnak ünitesi psoriazisi",
+  "Chronic nail-fold inflammation; chronic perionychia": "Kronik tırnak kıvrımı inflamasyonu; kronik perionişi",
+  "NLP; lichen planus of the nail unit": "NLP; tırnak ünitesinin liken planusu",
+  "Seborrhoeic keratosis; seboreik keratoz; seborrhoische Keratose": "Seboreik keratoz",
+  "Benign fibrous histiocytoma; dermatofibrom; Dermatofibrom": "Benign fibröz histiyositom; dermatofibrom",
+  "Solar lentigines; lentigo solaris; güneş lekesi; Altersfleck": "Solar lentigolar; lentigo solaris; güneş lekesi",
+  "clinical-photo": "Klinik fotoğraf",
+  "Thigh": "Uyluk",
+  "Forehead": "Alın",
+  "De Giorgi and coauthors, Cancers (2026), Figure 2, via PubMed Central": "De Giorgi ve diğer yazarlar, Cancers (2026), Şekil 2, PubMed Central üzerinden",
+  "Dr. Thomas Brinkmeier / WIKIDERM, via Wikimedia Commons": "Dr. Thomas Brinkmeier / WIKIDERM, Wikimedia Commons üzerinden",
+  "Dr. Gandikota Raghurama Rao, via Wikimedia Commons": "Dr. Gandikota Raghurama Rao, Wikimedia Commons üzerinden",
+  "The source article reports written informed consent for publication and uses CC BY 4.0. The image shows thigh skin without a face.": "Kaynak makale, yayın için yazılı bilgilendirilmiş onam alındığını bildirir ve CC BY 4.0 lisansını kullanır. Görüntüde yüz bulunmaz, uyluk derisi görülür.",
+  "The source article reports written informed consent for publication and uses CC BY 4.0. The image shows skin only.": "Kaynak makale, yayın için yazılı bilgilendirilmiş onam alındığını bildirir ve CC BY 4.0 lisansını kullanır. Görüntüde yalnızca deri görülür.",
+  "Clinician-authored educational dermoscopy published under CC BY 4.0. No facial identifiers are present.": "Hekim tarafından hazırlanmış, CC BY 4.0 lisansıyla yayımlanan eğitici dermoskopi görüntüsüdür. Yüzü tanımlayan özellikler bulunmaz.",
+  "Contributor states own work and published the photograph under CC BY 4.0. The image does not show a face; separate patient consent details are not provided on the file page.": "Katkıda bulunan kişi fotoğrafın kendi çalışması olduğunu belirtir ve CC BY 4.0 lisansıyla yayımlar. Görüntüde yüz bulunmaz; dosya sayfasında hasta onamına ilişkin ayrıca ayrıntı verilmez.",
+  "Clinician-authored educational clinical photograph published under CC BY 4.0. The frame is a close-up without facial identifiers.": "Hekim tarafından hazırlanmış, CC BY 4.0 lisansıyla yayımlanan eğitici klinik fotoğraftır. Yakın çekimde yüzü tanımlayan özellikler bulunmaz."
+});
   const caseProse = window.DOCUTIS_CASE_PROSE_LOCALE || {};
   Object.keys(caseProse).forEach(function (key) {
     if (!Object.prototype.hasOwnProperty.call(translations, key)) translations[key] = caseProse[key];

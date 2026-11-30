@@ -823,7 +823,7 @@ test("the Turkish backup view is complete and the clipboard fallback shows the t
   const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=backup", extras: { navigator: {} }, store: { "docutis-subtle-revisit-v1": JSON.stringify(["s1"]) } });
   await page.show();
   const text = page.root.textContent;
-  for (const phrase of ["Yedek ve Aktarım", "Yedek Kaydet", "Yedek Dosyasını İndir", "Yedek Metnini Kopyala", "Yedeği İçe Aktar", "Yedeği Denetle", "Ya da yedek metnini yapıştır"]) assert.ok(text.includes(phrase), phrase);
+  for (const phrase of ["Yedekleme ve Aktarma", "Yedek Kaydet", "Yedek Dosyasını İndir", "Yedek Metnini Kopyala", "Yedeği İçe Aktar", "Yedeği Denetle", "Ya da yedek metnini yapıştır"]) assert.ok(text.includes(phrase), phrase);
   assert.doesNotMatch(text, /\b(und|nicht|oder|Befund)\b/);
   page.root.buttons("Yedek Metnini Kopyala")[0].click();
   assert.match(page.root.textContent, /Burada kopyalamaya izin verilmedi/);
@@ -984,7 +984,7 @@ test("the Turkish exam pages use the requested labels and no German", async () =
 test("the backup view can store every image for offline use, reports progress and failures, and needs the service worker", async () => {
   const requested = [];
   let failNext = 2;
-  const extras = { navigator: { serviceWorker: { controller: {} } }, fetch: async file => { requested.push(file); if (failNext-- > 0) throw new TypeError("offline"); return { ok: true, blob: async () => ({}) }; } };
+  const extras = { navigator: { serviceWorker: { controller: {} } }, caches: { match: async () => ({ ok: true }) }, fetch: async file => { requested.push(file); if (failNext-- > 0) throw new TypeError("offline"); return { ok: true, blob: async () => ({}) }; } };
   const page = build({ url: "https://example.org/Docutis/?insitu=backup", extras });
   await page.show();
   assert.match(page.root.textContent, /Use Without a Connection/);
@@ -1001,6 +1001,26 @@ test("the backup view can store every image for offline use, reports progress an
   assert.match(bare.root.textContent, /Offline storage starts after the page has been open/);
   const tr = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=backup", extras: { navigator: { serviceWorker: { controller: {} } } } });
   await tr.show();
-  assert.match(tr.root.textContent, /Bağlantısız Kullanım/);
+  assert.match(tr.root.textContent, /Çevrimdışı Kullanım/);
   assert.doesNotMatch(tr.root.textContent, /\b(und|nicht|oder|Befund)\b/);
+});
+
+
+test("offline preparation becomes available when the worker takes control and detects cache-write failures", async () => {
+  const handlers = {};
+  const serviceWorker = { controller: null, addEventListener(type, fn) { handlers[type] = fn; } };
+  const page = build({ url: "https://example.org/Docutis/?insitu=backup", extras: {
+    navigator: { serviceWorker }, fetch: async () => ({ ok: true, blob: async () => ({}) }),
+    caches: { match: async () => undefined }
+  } });
+  await page.show();
+  const start = page.root.buttons("Store All Images on This Device")[0];
+  assert.equal(start.disabled, true);
+  serviceWorker.controller = {};
+  handlers.controllerchange();
+  assert.equal(start.disabled, false);
+  start.click();
+  await settle(page, 12);
+  assert.match(page.doc.getElementById("insitu-offline-status").textContent, new RegExp("Stored 0 of " + ALL));
+  assert.match(page.root.textContent, /free storage/);
 });
