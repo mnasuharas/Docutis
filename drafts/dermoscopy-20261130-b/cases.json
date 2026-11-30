@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "batchId": "dermoscopy-20261130-b",
+  "status": "draft_not_loaded_in_production",
+  "aiAssisted": true,
+  "humanLicenseVerification": null,
+  "cases": [
+    {
+      "id": "case-b20261130-04",
+      "slug": "b20261130-04",
+      "title": "An ulcerated pigmented lesion with pale peripheral areas",
+      "diagnosisLabel": "Malignant melanocytic matricoma",
+      "diseaseId": "malignant-melanocytic-matricoma",
+      "category": "Tumour mimics",
+      "educationalLevel": "advanced",
+      "caseType": "combined",
+      "patientContext": {
+        "anatomicalSite": "Right cheek",
+        "ageBand": "80–89 years",
+        "sex": "Female",
+        "presentationNotes": "Reported source context; only lesion-focused dermoscopy and tissue images are included."
+      },
+      "images": [
+        {
+          "id": "img-b20261130-4-dermoscopy",
+          "type": "dermoscopy",
+          "src": "assets/media/cases/batch-20261130-b/04-dermoscopy.jpg",
+          "dimensions": {
+            "width": 986,
+            "height": 986
+          },
+          "alt": "A dark central area is surrounded by pale blue-white and pink areas with yellow-brown surface material.",
+          "caption": "Source Figure 2, dermoscopy; same published case. Diagnosis remains hidden until reveal.",
+          "source": "Layla Tahiri Elousrouti and coauthors (2023), doi:10.7759/cureus.34105, Figure 2",
+          "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf",
+          "creator": "Layla Tahiri Elousrouti and coauthors",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Layla Tahiri Elousrouti and coauthors, Cureus 2023, doi:10.7759/cureus.34105, Figure 2. CC BY 4.0.",
+          "attributionRequired": true,
+          "modificationStatus": "unmodified",
+          "modificationsNotes": "Original JPEG bytes extracted without re-encoding from publisher PDF page 3, image object 46; Figure 2. No crop, resize, annotation or colour change.",
+          "accessDate": "2026-11-30",
+          "metadataCheckedAt": "2026-11-30",
+          "sourceVerificationStatus": "pending_human_verification",
+          "patientIdentifiable": false,
+          "consentBasis": "The source reports consent obtained or waived. It does not specify which basis applied to this patient; human review must resolve the publication reuse basis."
+        },
+        {
+          "id": "img-b20261130-4-histopathology",
+          "type": "histopathology",
+          "src": "assets/media/cases/batch-20261130-b/04-histopathology.jpg",
+          "dimensions": {
+            "width": 986,
+            "height": 986
+          },
+          "alt": "Published stained tissue section with purple cellular regions and pink connective tissue.",
+          "caption": "Source Figure 3, histopathology; same published case. Diagnosis remains hidden until reveal.",
+          "source": "Layla Tahiri Elousrouti and coauthors (2023), doi:10.7759/cureus.34105, Figure 3",
+          "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf",
+          "creator": "Layla Tahiri Elousrouti and coauthors",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Layla Tahiri Elousrouti and coauthors, Cureus 2023, doi:10.7759/cureus.34105, Figure 3. CC BY 4.0.",
+          "attributionRequired": true,
+          "modificationStatus": "unmodified",
+          "modificationsNotes": "Original JPEG bytes extracted without re-encoding from publisher PDF page 4, image object 59; Figure 3. No crop, resize, annotation or colour change.",
+          "accessDate": "2026-11-30",
+          "metadataCheckedAt": "2026-11-30",
+          "sourceVerificationStatus": "pending_human_verification",
+          "patientIdentifiable": false,
+          "consentBasis": "The source reports consent obtained or waived. It does not specify which basis applied to this patient; human review must resolve the publication reuse basis."
+        }
+      ],
+      "diagnosticGroundTruth": {
+        "confirmedDiagnosis": "Malignant melanocytic matricoma",
+        "confirmationMethod": "histopathology",
+        "histopathologySource": "case_text",
+        "confirmationNotes": "Excision and immunohistochemistry in the case narrative established malignant melanocytic matricoma: epithelial marker positivity and beta-catenin staining, with melanocytic markers highlighting the admixed dendritic melanocytes. This is not a melanoma diagnosis.",
+        "confidenceNote": "Source-reported result for the photographed lesion. No independent slide review or physician attestation has been performed."
+      },
+      "observations": [
+        {
+          "id": "case-b20261130-04-obs-1",
+          "kind": "observation",
+          "modality": "dermoscopy",
+          "text": "A dark central area is surrounded by pale blue-white and pink areas with yellow-brown surface material."
+        },
+        {
+          "id": "case-b20261130-04-obs-2",
+          "kind": "observation",
+          "modality": "dermoscopy",
+          "text": "A printed scale crosses the top of the dermoscopic field; it is not a lesion structure."
+        }
+      ],
+      "interpretations": [
+        {
+          "id": "case-b20261130-04-int",
+          "kind": "interpretation",
+          "relatedObservationIds": [
+            "case-b20261130-04-obs-1",
+            "case-b20261130-04-obs-2"
+          ],
+          "text": "A pigmented malignant adnexal tumour can overlap with melanoma in dermoscopy. The source diagnosis depends on histopathology and immunohistochemistry; it cannot be derived from pigment alone."
+        }
+      ],
+      "differentials": [
+        {
+          "diagnosis": "Melanoma",
+          "supportingFeatures": [
+            "Overlapping appearance is discussed in the source differential."
+          ],
+          "contradictingFeatures": [
+            "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+          ],
+          "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+        },
+        {
+          "diagnosis": "Pigmented basal cell carcinoma",
+          "supportingFeatures": [
+            "Overlapping appearance is discussed in the source differential."
+          ],
+          "contradictingFeatures": [
+            "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+          ],
+          "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+        },
+        {
+          "diagnosis": "Trichoblastoma",
+          "supportingFeatures": [
+            "Overlapping appearance is discussed in the source differential."
+          ],
+          "contradictingFeatures": [
+            "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+          ],
+          "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+        }
+      ],
+      "teachingPoints": [
+        {
+          "id": "case-b20261130-04-tp1",
+          "title": "Image before label",
+          "text": "A pigmented malignant adnexal tumour can overlap with melanoma in dermoscopy. The source diagnosis depends on histopathology and immunohistochemistry; it cannot be derived from pigment alone."
+        },
+        {
+          "id": "case-b20261130-04-tp2",
+          "title": "Confirmation and limits",
+          "text": "Excision and immunohistochemistry in the case narrative established malignant melanocytic matricoma: epithelial marker positivity and beta-catenin staining, with melanocytic markers highlighting the admixed dendritic melanocytes. This is not a melanoma diagnosis."
+        }
+      ],
+      "dermoscopicFeatures": [],
+      "patterns": [],
+      "annotations": [],
+      "localization": null,
+      "compareWith": [],
+      "recordedScreeningDecision": null,
+      "reviewStatus": "clinician review required",
+      "clinicalReview": null
+    },
+    {
+      "id": "case-b20261130-05",
+      "slug": "b20261130-05",
+      "title": "A tan papule within an inflamed field",
+      "diagnosisLabel": "Seborrheic keratosis with Meyerson phenomenon",
+      "diseaseId": "seborrheic-keratosis",
+      "category": "Tumour mimics",
+      "educationalLevel": "advanced",
+      "caseType": "combined",
+      "patientContext": {
+        "anatomicalSite": "Left lateral thigh",
+        "ageBand": "70–79 years",
+        "sex": "Male",
+        "presentationNotes": "Reported source context; only lesion-focused dermoscopy and tissue images are included."
+      },
+      "images": [
+        {
+          "id": "img-b20261130-5-dermoscopy",
+          "type": "dermoscopy",
+          "src": "assets/media/cases/batch-20261130-b/05-dermoscopy.jpg",
+          "dimensions": {
+            "width": 2892,
+            "height": 3849
+          },
+          "alt": "An uneven tan-brown area contains small darker openings and adherent pale flakes on a pink background.",
+          "caption": "Source Figure 2, dermoscopy; same published case. Diagnosis remains hidden until reveal.",
+          "source": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford (2026), doi:10.7759/cureus.101080, Figure 2",
+          "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf",
+          "creator": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford, Cureus 2026, doi:10.7759/cureus.101080, Figure 2. CC BY 4.0.",
+          "attributionRequired": true,
+          "modificationStatus": "unmodified",
+          "modificationsNotes": "Original JPEG bytes extracted without re-encoding from publisher PDF page 3, image object 46; Figure 2. No crop, resize, annotation or colour change.",
+          "accessDate": "2026-11-30",
+          "metadataCheckedAt": "2026-11-30",
+          "sourceVerificationStatus": "pending_human_verification",
+          "patientIdentifiable": false,
+          "consentBasis": "The source reports informed consent for treatment and open access publication obtained or waived; it does not distinguish which basis applied to this individual."
+        },
+        {
+          "id": "img-b20261130-5-histopathology",
+          "type": "histopathology",
+          "src": "assets/media/cases/batch-20261130-b/05-histopathology.jpg",
+          "dimensions": {
+            "width": 2892,
+            "height": 2264
+          },
+          "alt": "Published stained tissue section with purple cellular regions and pink connective tissue.",
+          "caption": "Source Figure 3, histopathology; same published case. Diagnosis remains hidden until reveal.",
+          "source": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford (2026), doi:10.7759/cureus.101080, Figure 3",
+          "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf",
+          "creator": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford, Cureus 2026, doi:10.7759/cureus.101080, Figure 3. CC BY 4.0.",
+          "attributionRequired": true,
+          "modificationStatus": "unmodified",
+          "modificationsNotes": "Original JPEG bytes extracted without re-encoding from publisher PDF page 4, image object 55; Figure 3. No crop, resize, annotation or colour change.",
+          "accessDate": "2026-11-30",
+          "metadataCheckedAt": "2026-11-30",
+          "sourceVerificationStatus": "pending_human_verification",
+          "patientIdentifiable": false,
+          "consentBasis": "The source reports informed consent for treatment and open access publication obtained or waived; it does not distinguish which basis applied to this individual."
+        }
+      ],
+      "diagnosticGroundTruth": {
+        "confirmedDiagnosis": "Seborrheic keratosis with Meyerson phenomenon",
+        "confirmationMethod": "histopathology",
+        "histopathologySource": "case_text",
+        "confirmationNotes": "The case narrative reports shave biopsy including the entire tan papule: acanthosis and horn cysts with spongiosis and a superficial inflammatory infiltrate. Clinicopathological correlation supported seborrheic keratosis with Meyerson phenomenon. Figure 3 illustrates the inflammatory component, not every diagnostic feature.",
+        "confidenceNote": "Source-reported result for the photographed lesion. No independent slide review or physician attestation has been performed."
+      },
+      "observations": [
+        {
+          "id": "case-b20261130-05-obs-1",
+          "kind": "observation",
+          "modality": "dermoscopy",
+          "text": "An uneven tan-brown area contains small darker openings and adherent pale flakes on a pink background."
+        },
+        {
+          "id": "case-b20261130-05-obs-2",
+          "kind": "observation",
+          "modality": "dermoscopy",
+          "text": "Hairs cross the pigmented region and a printed millimetre scale lies near the lower field."
+        }
+      ],
+      "interpretations": [
+        {
+          "id": "case-b20261130-05-int",
+          "kind": "interpretation",
+          "relatedObservationIds": [
+            "case-b20261130-05-obs-1",
+            "case-b20261130-05-obs-2"
+          ],
+          "text": "Assess the central papule separately from the surrounding inflammation. Dermoscopy alone cannot establish the inflammatory mechanism. The report combines history, biopsy and follow-up; negative KOH alone is not a universal exclusion test."
+        }
+      ],
+      "differentials": [
+        {
+          "diagnosis": "Melanocytic lesion with halo dermatitis",
+          "supportingFeatures": [
+            "Overlapping appearance is discussed in the source differential."
+          ],
+          "contradictingFeatures": [
+            "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+          ],
+          "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+        },
+        {
+          "diagnosis": "Tinea corporis",
+          "supportingFeatures": [
+            "Overlapping appearance is discussed in the source differential."
+          ],
+          "contradictingFeatures": [
+            "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+          ],
+          "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+        },
+        {
+          "diagnosis": "Erythema annulare centrifugum",
+          "supportingFeatures": [
+            "Overlapping appearance is discussed in the source differential."
+          ],
+          "contradictingFeatures": [
+            "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+          ],
+          "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+        }
+      ],
+      "teachingPoints": [
+        {
+          "id": "case-b20261130-05-tp1",
+          "title": "Image before label",
+          "text": "Assess the central papule separately from the surrounding inflammation. Dermoscopy alone cannot establish the inflammatory mechanism. The report combines history, biopsy and follow-up; negative KOH alone is not a universal exclusion test."
+        },
+        {
+          "id": "case-b20261130-05-tp2",
+          "title": "Confirmation and limits",
+          "text": "The case narrative reports shave biopsy including the entire tan papule: acanthosis and horn cysts with spongiosis and a superficial inflammatory infiltrate. Clinicopathological correlation supported seborrheic keratosis with Meyerson phenomenon. Figure 3 illustrates the inflammatory component, not every diagnostic feature."
+        }
+      ],
+      "dermoscopicFeatures": [],
+      "patterns": [],
+      "annotations": [],
+      "localization": null,
+      "compareWith": [],
+      "recordedScreeningDecision": null,
+      "reviewStatus": "clinician review required",
+      "clinicalReview": null
+    }
+  ],
+  "assets": [
+    {
+      "asset": "assets/media/cases/batch-20261130-b/04-dermoscopy.jpg",
+      "sha256": "8fddcd08b838e3ff16ef447e78a212196b5f8a807c69e98deb12c425693cd790",
+      "sourcePdfSha256": "7f1c0b593d768b6802c4bec53e4a66f6a63ab862d3705c8463c985e1e0f8b06c",
+      "page": 3,
+      "imageObject": 46,
+      "figure": 2
+    },
+    {
+      "asset": "assets/media/cases/batch-20261130-b/04-histopathology.jpg",
+      "sha256": "b28442d505a705a3e153cd6691f887716895e404f93b041f62654ddb154bc310",
+      "sourcePdfSha256": "7f1c0b593d768b6802c4bec53e4a66f6a63ab862d3705c8463c985e1e0f8b06c",
+      "page": 4,
+      "imageObject": 59,
+      "figure": 3
+    },
+    {
+      "asset": "assets/media/cases/batch-20261130-b/05-dermoscopy.jpg",
+      "sha256": "f2f064b170960070b3f86d6991b6f361da58fe6af1f12a30134e6aa0eeca9b3f",
+      "sourcePdfSha256": "0d31eb85516a64360a8aa38ab464046fa20bdb44e31ff0d9b6f40a1269e3fc35",
+      "page": 3,
+      "imageObject": 46,
+      "figure": 2
+    },
+    {
+      "asset": "assets/media/cases/batch-20261130-b/05-histopathology.jpg",
+      "sha256": "03461254b785a3733f718397d4b8cd238da28caaac23d953df27de0a660f5793",
+      "sourcePdfSha256": "0d31eb85516a64360a8aa38ab464046fa20bdb44e31ff0d9b6f40a1269e3fc35",
+      "page": 4,
+      "imageObject": 55,
+      "figure": 3
+    }
+  ],
+  "sources": [
+    {
+      "doi": "10.7759/cureus.34105",
+      "url": "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf",
+      "creator": "Layla Tahiri Elousrouti and coauthors",
+      "license": "CC BY 4.0",
+      "licenseEvidence": "PDF first page explicitly states CC-BY 4.0; no third-party credit was found for the reused figures.",
+      "consentEvidence": "The source reports consent obtained or waived. It does not specify which basis applied to this patient; human review must resolve the publication reuse basis.",
+      "checkMethod": "AI-assisted inspection; human source re-check pending",
+      "humanLicenseVerification": null
+    },
+    {
+      "doi": "10.7759/cureus.101080",
+      "url": "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf",
+      "creator": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford",
+      "license": "CC BY 4.0",
+      "licenseEvidence": "PDF first page explicitly states CC-BY 4.0; no third-party credit was found for the reused figures.",
+      "consentEvidence": "The source reports informed consent for treatment and open access publication obtained or waived; it does not distinguish which basis applied to this individual.",
+      "checkMethod": "AI-assisted inspection; human source re-check pending",
+      "humanLicenseVerification": null
+    }
+  ],
+  "proposedDiagnosisLinks": [
+    {
+      "id": "malignant-melanocytic-matricoma",
+      "pole": "malignant",
+      "status": "requires_catalog_design_review",
+      "note": "Not a benign teaching diagnosis and not melanoma. No existing disease record is reused as an incorrect substitute."
+    }
+  ]
+}
