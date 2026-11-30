@@ -8,7 +8,7 @@ In Situ Hunter (Turkish: *In Situ Avcısı*) trains the eye to recognise melanom
 |---|---|
 | 1. Trunk and extremity clues | Eight clue cards: focal atypical network, peripheral irregular dots or globules, regression, white lines, asymmetry (chaos), ugly duckling, change over time, changing lesion in an adult. Each card has "what it looks like", "why it matters" and cited sources. |
 | 2. Facial lentigo maligna clues | Six cards (asymmetric pigmented follicular openings, grey dots and circles, annular-granular pattern, angulated lines, rhomboidal structures, obliterated follicles) and the inverse approach against pigmented actinic keratosis, solar lentigo or flat seborrheic keratosis and lichenoid keratosis. |
-| 3. Melanoma in Situ and Its Mimics | A spaced-repetition quiz with 217 real ISIC images (92 melanoma in situ, 125 benign), a biopsy / follow-up / routine decision, a confidence rating, difficulty levels, body-region filters, per-image draft descriptions, a side-by-side compare and a zoom viewer. |
+| 3. Melanoma in Situ and Its Mimics | A spaced-repetition quiz with 229 real ISIC images (98 melanoma in situ, 131 comparison lesions), a biopsy / follow-up / routine decision, a confidence rating, difficulty levels, body-region filters, per-image draft descriptions, a side-by-side compare and a zoom viewer. |
 | 4. Bedside decision card | A checklist (compare and ask, TADA, Chaos and Clues, 3-point checklist, face) that ends in guidance for biopsy or short-interval digital dermoscopic follow-up. It never names a diagnosis. |
 
 ## Files
@@ -16,7 +16,7 @@ In Situ Hunter (Turkish: *In Situ Avcısı*) trains the eye to recognise melanom
 - `insitu-data.js`: all learner-facing text (English and Turkish), the source list and the decision card.
 - `insitu-images.js`: one record per image (ISIC id, diagnosis group, difficulty, licence, contributor, diagnosis, site, age, sex, size, dermoscopy type, checksums of the copy and of the original, compare partners).
 - `insitu-notes.js`: the per-image descriptions (see below), their fixed bilingual vocabulary, the method statement and the difficulty rule.
-- `assets/media/insitu/`: the 217 JPEG copies (about 8.1 MB) and `ATTRIBUTION.md`.
+- `assets/media/insitu/`: the 229 JPEG copies and `ATTRIBUTION.md`.
 - `insitu-engine.js`: Leitner boxes, card selection, decisions, calibration, cost counters, filters, breakdowns, sensitivity and specificity, and the zoom maths. Pure functions.
 - `insitu-app.js`, `insitu.css`: the screen. The text loads when the screen first opens. The image list, the notes and the engine (about 400 kB) load only when the quiz tab opens, so the home page and the three other parts do not get heavier.
 - `insitu-study.js`: the study layer on top of the engine (smart card choice, practice queues, weak-spot figures, weekly trend, the study record `docutis-study-v1`). Pure functions; loads with the quiz.
@@ -37,7 +37,11 @@ Statements are limited to what the cited source reports. Clue cards, the decisio
 - No verified source gives an age threshold such as 50 years for a new lesion. The card says so and uses "changing lesion in an adult", the exception that Chaos and Clues names.
 - The 3-month interval comes from short-term sequential digital dermoscopy studies (Menzies 2001, Altamura 2008, Argenziano 2008). Short-term follow-up detected only 75% of lentigo maligna melanomas, so the card warns against relying on it for suspicious facial lesions.
 
-## Images and licences
+## November 30 expansion
+
+Twelve CC0, histopathology-confirmed dermoscopic images added: six head/neck melanoma in situ, three solar lentigines and three lichen planus-like keratoses. IDs, original metadata and download URLs are retained in `assets/media/insitu/batch-20261130.json`; hashes, dimensions and attribution are in the registry. Existing IDs, exact original hashes and near-duplicates (64-bit dHash distance ≤8) were excluded, and a contact sheet was visually checked. New images use conservative general hints, pending physician review. The detailed localisation exercise still uses its existing 196 descriptions.
+
+## Images and licences (original 217-image baseline; expansion above adds 12 CC0 images)
 
 - Source: ISIC Archive (https://www.isic-archive.com), API v2. Filters: dermoscopic images, `diagnosis_confirm_type` = histopathology, licence CC-0 or CC-BY.
 - **CC-BY-NC images are excluded.** `CASE_LICENSING.md` forbids them.

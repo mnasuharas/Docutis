@@ -4,6 +4,10 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Additional dermoscopy photographs
+
+- Add 12 histopathology-confirmed CC0 ISIC dermoscopy images (six melanoma in situ, three solar lentigines, three lichenoid keratoses); training and offline preparation now include 229 images. Exclude duplicate and near-duplicate photographs. Preserve metadata, original and derivative checksums, attribution, and pending review; use general hints rather than unverified detailed structure descriptions.
+
 ### Daily study and Turkish interface polish
 
 - Add direct home links to daily review, weak spots, timed exams and backup/offline preparation. Links preserve browser Back and modified-click behavior and keep the study engine lazy.

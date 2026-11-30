@@ -85,7 +85,7 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
   return api();
 }
 
-const ALL = 217;
+const ALL = require("../insitu-images.js").length;
 const SCRIPTS_BASE = ["insitu-data.js"];
 const SCRIPTS_QUIZ = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
 const names = page => page.doc.loaded.map(s => s.split("?")[0]);
@@ -704,7 +704,7 @@ test("the daily review runs a fixed mixed set, records the day and shows the str
   assert.match(page.root.textContent, /Daily Review/);
   assert.match(page.root.textContent, /Streak: 0 days/);
   assert.match(page.root.textContent, /Today: not started yet/);
-  assert.match(page.root.textContent, /Due for repetition: 0 · New images: 217/);
+  assert.match(page.root.textContent, new RegExp("Due for repetition: 0 · New images: " + ALL));
   assert.match(page.root.textContent, /Waiting in Other Modules/);
   page.doc.getElementById("insitu-daily-size").value = "10"; page.doc.getElementById("insitu-daily-size").dispatch("change");
   assert.equal(JSON.parse(page.store["docutis-study-v1"]).prefs.dailySize, 10);

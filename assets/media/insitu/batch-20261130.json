@@ -1,0 +1,455 @@
+{
+  "checkedAt": "2026-11-30",
+  "criteria": "Public dermoscopy; CC-0; histopathology-confirmed; exclude existing ISIC ids, original SHA-256 duplicates and near-duplicates (64-bit dHash distance <=8). Visual contact sheet inspected. No new clinical interpretation or clinician approval. General notes only.",
+  "images": [
+    {
+      "public": true,
+      "isic_id": "ISIC_0009886",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0009886.jpg",
+          "size": 69448
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0009886_thumbnail.jpg",
+          "size": 7679
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Head and neck",
+          "diagnosis_1": "Malignant",
+          "diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+          "diagnosis_3": "Melanoma in situ",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": true,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "10.00",
+          "melanocytic": true,
+          "age_approx": 70
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0009924",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0009924.jpg",
+          "size": 65177
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0009924_thumbnail.jpg",
+          "size": 6268
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "female",
+          "anatom_site_1": "Head and neck",
+          "diagnosis_1": "Malignant",
+          "diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+          "diagnosis_3": "Melanoma in situ",
+          "diagnosis_4": "Melanoma in situ, Lentigo maligna type",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": false,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "30.00",
+          "age_approx": 65
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0009934",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0009934.jpg",
+          "size": 56873
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0009934_thumbnail.jpg",
+          "size": 6593
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "female",
+          "anatom_site_1": "Head and neck",
+          "diagnosis_1": "Malignant",
+          "diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+          "diagnosis_3": "Melanoma in situ",
+          "diagnosis_4": "Melanoma in situ, Lentigo maligna type",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": false,
+          "family_hx_mm": true,
+          "clin_size_long_diam_mm": "10.00",
+          "melanocytic": true,
+          "age_approx": 85
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0010007",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0010007.jpg",
+          "size": 61382
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0010007_thumbnail.jpg",
+          "size": 6819
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Head and neck",
+          "diagnosis_1": "Malignant",
+          "diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+          "diagnosis_3": "Melanoma in situ",
+          "diagnosis_4": "Melanoma in situ, Lentigo maligna type",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": true,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "8.00",
+          "melanocytic": true,
+          "age_approx": 65
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0010029",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0010029.jpg",
+          "size": 60689
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0010029_thumbnail.jpg",
+          "size": 5909
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "female",
+          "anatom_site_1": "Head and neck",
+          "diagnosis_1": "Malignant",
+          "diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+          "diagnosis_3": "Melanoma in situ",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": false,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "12.00",
+          "melanocytic": true,
+          "age_approx": 65
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0010036",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0010036.jpg",
+          "size": 57357
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0010036_thumbnail.jpg",
+          "size": 5001
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Head and neck",
+          "diagnosis_1": "Malignant",
+          "diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+          "diagnosis_3": "Melanoma in situ",
+          "diagnosis_4": "Melanoma in situ, Lentigo maligna type",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": false,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "10.00",
+          "melanocytic": true,
+          "age_approx": 75
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0009876",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0009876.jpg",
+          "size": 88282
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0009876_thumbnail.jpg",
+          "size": 8997
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Upper extremity",
+          "diagnosis_1": "Benign",
+          "diagnosis_2": "Benign epidermal proliferations",
+          "diagnosis_3": "Solar lentigo",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": false,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "17.00",
+          "melanocytic": false,
+          "age_approx": 60
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0010096",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0010096.jpg",
+          "size": 102629
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0010096_thumbnail.jpg",
+          "size": 10009
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Head and neck",
+          "diagnosis_1": "Benign",
+          "diagnosis_2": "Benign epidermal proliferations",
+          "diagnosis_3": "Solar lentigo",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": true,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "5.00",
+          "melanocytic": false,
+          "age_approx": 70
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0010214",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0010214.jpg",
+          "size": 85608
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0010214_thumbnail.jpg",
+          "size": 7910
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 1024,
+          "pixels_y": 768,
+          "image_type": "dermoscopic"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Upper extremity",
+          "diagnosis_1": "Benign",
+          "diagnosis_2": "Benign epidermal proliferations",
+          "diagnosis_3": "Solar lentigo",
+          "diagnosis_confirm_type": "histopathology",
+          "personal_hx_mm": false,
+          "family_hx_mm": false,
+          "clin_size_long_diam_mm": "10.00",
+          "melanocytic": false,
+          "age_approx": 75
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0011597",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0011597.jpg",
+          "size": 3669846
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0011597_thumbnail.jpg",
+          "size": 6767
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 6688,
+          "pixels_y": 4439,
+          "image_type": "dermoscopic",
+          "dermoscopic_type": "contact non-polarized"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Upper extremity",
+          "anatom_site_2": "Elbow",
+          "diagnosis_1": "Benign",
+          "diagnosis_2": "Benign epidermal proliferations",
+          "diagnosis_3": "Lichen planus like keratosis",
+          "diagnosis_confirm_type": "histopathology",
+          "age_approx": 85,
+          "lesion_id": "IL_1766319",
+          "patient_id": "IP_6514005"
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0011934",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0011934.jpg",
+          "size": 1987426
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0011934_thumbnail.jpg",
+          "size": 6818
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 6648,
+          "pixels_y": 4439,
+          "image_type": "dermoscopic",
+          "dermoscopic_type": "contact non-polarized"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Head and neck",
+          "anatom_site_2": "Head",
+          "anatom_site_3": "Face",
+          "anatom_site_4": "Forehead",
+          "diagnosis_1": "Benign",
+          "diagnosis_2": "Benign epidermal proliferations",
+          "diagnosis_3": "Lichen planus like keratosis",
+          "diagnosis_confirm_type": "histopathology",
+          "age_approx": 85,
+          "lesion_id": "IL_8610690",
+          "patient_id": "IP_8577548"
+        }
+      }
+    },
+    {
+      "public": true,
+      "isic_id": "ISIC_0011979",
+      "copyright_license": "CC-0",
+      "attribution": "Anonymous",
+      "files": {
+        "full": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/images/ISIC_0011979.jpg",
+          "size": 1558710
+        },
+        "thumbnail_256": {
+          "url": "https://isic-archive.s3.us-east-1.amazonaws.com/thumbnails/ISIC_0011979_thumbnail.jpg",
+          "size": 7454
+        }
+      },
+      "metadata": {
+        "acquisition": {
+          "pixels_x": 6608,
+          "pixels_y": 4439,
+          "image_type": "dermoscopic",
+          "dermoscopic_type": "contact non-polarized"
+        },
+        "clinical": {
+          "concomitant_biopsy": true,
+          "sex": "male",
+          "anatom_site_1": "Upper extremity",
+          "anatom_site_2": "Shoulder",
+          "diagnosis_1": "Benign",
+          "diagnosis_2": "Benign epidermal proliferations",
+          "diagnosis_3": "Lichen planus like keratosis",
+          "diagnosis_confirm_type": "histopathology",
+          "age_approx": 65,
+          "lesion_id": "IL_1416955",
+          "patient_id": "IP_0070128"
+        }
+      }
+    }
+  ]
+}

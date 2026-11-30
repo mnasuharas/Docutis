@@ -227,3 +227,22 @@ All images come from the ISIC Archive (International Skin Imaging Collaboration,
 | [ISIC_2248597](https://api.isic-archive.com/images/ISIC_2248597/) | Benign | Nevus | Palms or soles | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Hospital Italiano de Buenos Aires |
 | [ISIC_6585351](https://api.isic-archive.com/images/ISIC_6585351/) | Benign | Nevus | Palms or soles | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Hospital Italiano de Buenos Aires |
 | [ISIC_9699383](https://api.isic-archive.com/images/ISIC_9699383/) | Benign | Nevus | Palms or soles | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Memorial Sloan Kettering Cancer Center |
+
+## Added 30 November 2026
+
+Twelve additional CC0 images; source metadata is retained in `batch-20261130.json`. Per-image teaching remains an unreviewed general hint.
+
+| Image | Class | Diagnosis | Site | License | Contributor |
+|---|---|---|---|---|---|
+| [ISIC_0009886](https://api.isic-archive.com/images/ISIC_0009886/) | in_situ | Melanoma in situ | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0009924](https://api.isic-archive.com/images/ISIC_0009924/) | in_situ | Melanoma in situ | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0009934](https://api.isic-archive.com/images/ISIC_0009934/) | in_situ | Melanoma in situ | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0010007](https://api.isic-archive.com/images/ISIC_0010007/) | in_situ | Melanoma in situ | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0010029](https://api.isic-archive.com/images/ISIC_0010029/) | in_situ | Melanoma in situ | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0010036](https://api.isic-archive.com/images/ISIC_0010036/) | in_situ | Melanoma in situ | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0009876](https://api.isic-archive.com/images/ISIC_0009876/) | benign | Solar lentigo | Upper extremity | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0010096](https://api.isic-archive.com/images/ISIC_0010096/) | benign | Solar lentigo | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0010214](https://api.isic-archive.com/images/ISIC_0010214/) | benign | Solar lentigo | Upper extremity | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0011597](https://api.isic-archive.com/images/ISIC_0011597/) | benign | Lichen planus-like keratosis | Upper extremity | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0011934](https://api.isic-archive.com/images/ISIC_0011934/) | benign | Lichen planus-like keratosis | Head and neck | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
+| [ISIC_0011979](https://api.isic-archive.com/images/ISIC_0011979/) | benign | Lichen planus-like keratosis | Upper extremity | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Anonymous |
