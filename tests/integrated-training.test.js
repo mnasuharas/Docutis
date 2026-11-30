@@ -270,7 +270,7 @@ test("pre-reveal views hide diagnosis, pole, closest mimic, weights and comparis
       assert.ok(!blob.includes(`"${key}"`), `${row.caseId}: ${key}`);
     }
     for (const image of [...view.firstImages, ...view.dermoscopyImages]) {
-      assert.match(image.src, /^assets\/media\/cases\/case-\d{2}-(?:clinical|dermoscopy)\.jpg$/);
+      assert.match(image.src, /^assets\/media\/cases\/(?:case-\d{2}|batch-\d{8}(?:-[a-z]+)?\/\d{2})-(?:clinical|dermoscopy|histopathology)\.jpg$/);
       assert.ok(fs.existsSync(path.join(root, image.src)));
     }
     if (caseItem.images.some(image => image.type === "clinical")) assert.ok(view.firstImages.every(image => image.type === "clinical"), row.caseId);

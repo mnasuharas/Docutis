@@ -466,3 +466,9 @@ test("the screen is wired into the page, loads its data on demand and keeps the 
   assert.match(app, /loading: "lazy"/, "list thumbnails are lazy loaded");
   assert.match(app, /localStorage/);
 });
+
+test("the three-point checklist source note is bilingual", () => {
+  const note = data.sources.dermoscopedia_3pt.note;
+  assert.equal(note.en, "Source for the scoring cut-off of the checklist.");
+  assert.equal(note.tr, "Kontrol listesinin puan eşiği için kaynak.");
+});

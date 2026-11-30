@@ -20569,6 +20569,372 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 - Required corrections / rejected claims:
 - Public reviewer notes:
 
+## case: An ulcerated pigmented lesion with pale peripheral areas (`case-b20261130-04`)
+
+- **Exact fingerprint:** `sha256-v1:b3c6151bf424f041207f7e38cc77089769bcc4f1341c5fb796e95ed772192324`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-b20261130-04",
+  "slug": "b20261130-04",
+  "title": "An ulcerated pigmented lesion with pale peripheral areas",
+  "diagnosisLabel": "Malignant melanocytic matricoma",
+  "diseaseId": "malignant-melanocytic-matricoma",
+  "category": "Tumour mimics",
+  "educationalLevel": "advanced",
+  "caseType": "combined",
+  "patientContext": {
+    "anatomicalSite": "Right cheek",
+    "ageBand": "80–89 years",
+    "sex": "Female",
+    "presentationNotes": "Reported source context; only lesion-focused dermoscopy and tissue images are included."
+  },
+  "images": [
+    {
+      "id": "img-b20261130-4-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261130-b/04-dermoscopy.jpg",
+      "dimensions": {
+        "width": 986,
+        "height": 986
+      },
+      "alt": "A dark central area is surrounded by pale blue-white and pink areas with yellow-brown surface material.",
+      "caption": "Source Figure 2, dermoscopy; same published case. Diagnosis remains hidden until reveal.",
+      "source": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas (2023), doi:10.7759/cureus.34105, Figure 2",
+      "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf",
+      "creator": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas. Cureus 2023. doi:10.7759/cureus.34105. Figure 2. CC BY 4.0.",
+      "attributionRequired": true,
+      "modificationStatus": "unmodified",
+      "modificationsNotes": "Original JPEG bytes extracted without re-encoding from publisher PDF page 3, image object 46; Figure 2. No crop, resize, annotation or colour change. SHA-256 8fddcd08b838e3ff16ef447e78a212196b5f8a807c69e98deb12c425693cd790.",
+      "accessDate": "2026-11-30",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Disclosures: consent was obtained or waived by all participants in this study. No claim that explicit individual written consent was inspected.",
+      "verificationMethod": "AI source re-check explicitly delegated by project owner; not human verification",
+      "verificationEvidence": "Official Cureus PDF fetched 2026-11-30 from assets.cureus.com (article 133094); SHA-256 7f1c0b593d768b6802c4bec53e4a66f6a63ab862d3705c8463c985e1e0f8b06c matches the package record. First page states Creative Commons Attribution License CC-BY 4.0. Disclosures state consent was obtained or waived. Embedded JPEG for Figure 2 (page 3, object 46) matches the published file. Visual inspection: lesion-focused dermoscopy only; no identifiable face. Clinical facial photographs from the same article were not imported."
+    },
+    {
+      "id": "img-b20261130-4-histopathology",
+      "type": "histopathology",
+      "src": "assets/media/cases/batch-20261130-b/04-histopathology.jpg",
+      "dimensions": {
+        "width": 986,
+        "height": 986
+      },
+      "alt": "Published stained tissue section with purple cellular regions and pink connective tissue.",
+      "caption": "Source Figure 3, histopathology; same published case. Diagnosis remains hidden until reveal.",
+      "source": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas (2023), doi:10.7759/cureus.34105, Figure 3",
+      "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf",
+      "creator": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Layla Tahiri Elousrouti, Imane Fadlallah, Meryem Soughi, Houda Elabbad, Hanane Baybay, Fatima Zahra Mernissi, Hinde Elfatemi, Laila Chbani, Nawal Hammas. Cureus 2023. doi:10.7759/cureus.34105. Figure 3. CC BY 4.0.",
+      "attributionRequired": true,
+      "modificationStatus": "unmodified",
+      "modificationsNotes": "Original JPEG bytes extracted without re-encoding from publisher PDF page 4, image object 59; Figure 3. No crop, resize, annotation or colour change. SHA-256 b28442d505a705a3e153cd6691f887716895e404f93b041f62654ddb154bc310.",
+      "accessDate": "2026-11-30",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Disclosures: consent was obtained or waived by all participants in this study. No claim that explicit individual written consent was inspected.",
+      "verificationMethod": "AI source re-check explicitly delegated by project owner; not human verification",
+      "verificationEvidence": "Official Cureus PDF fetched 2026-11-30 from assets.cureus.com (article 133094); SHA-256 7f1c0b593d768b6802c4bec53e4a66f6a63ab862d3705c8463c985e1e0f8b06c matches the package record. First page states Creative Commons Attribution License CC-BY 4.0. Disclosures state consent was obtained or waived. Embedded JPEG for Figure 3 (page 4, object 59) matches the published file. Visual inspection: tissue section only; no identifiable face. Clinical facial photographs from the same article were not imported."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Malignant melanocytic matricoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "Excision and immunohistochemistry in the case narrative established malignant melanocytic matricoma: epithelial marker positivity and beta-catenin staining, with melanocytic markers highlighting the admixed dendritic melanocytes. This is not a melanoma diagnosis.",
+    "confidenceNote": "Source-reported result for the photographed lesion. Docutis has not independently reviewed slides."
+  },
+  "observations": [
+    {
+      "id": "case-b20261130-04-obs-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A dark central area is surrounded by pale blue-white and pink areas with yellow-brown surface material."
+    },
+    {
+      "id": "case-b20261130-04-obs-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A printed scale crosses the top of the dermoscopic field; it is not a lesion structure."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "case-b20261130-04-int",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "case-b20261130-04-obs-1",
+        "case-b20261130-04-obs-2"
+      ],
+      "text": "A pigmented malignant adnexal tumour can overlap with melanoma in dermoscopy. The source diagnosis depends on histopathology and immunohistochemistry; it cannot be derived from pigment alone."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma",
+      "supportingFeatures": [
+        "Overlapping appearance is discussed in the source differential."
+      ],
+      "contradictingFeatures": [
+        "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+      ],
+      "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+    },
+    {
+      "diagnosis": "Pigmented basal cell carcinoma",
+      "supportingFeatures": [
+        "Overlapping appearance is discussed in the source differential."
+      ],
+      "contradictingFeatures": [
+        "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+      ],
+      "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+    },
+    {
+      "diagnosis": "Trichoblastoma",
+      "supportingFeatures": [
+        "Overlapping appearance is discussed in the source differential."
+      ],
+      "contradictingFeatures": [
+        "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+      ],
+      "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "case-b20261130-04-tp1",
+      "title": "Image Before Label",
+      "text": "A pigmented malignant adnexal tumour can overlap with melanoma in dermoscopy. The source diagnosis depends on histopathology and immunohistochemistry; it cannot be derived from pigment alone."
+    },
+    {
+      "id": "case-b20261130-04-tp2",
+      "title": "Confirmation and Limits",
+      "text": "Excision and immunohistochemistry in the case narrative established malignant melanocytic matricoma: epithelial marker positivity and beta-catenin staining, with melanocytic markers highlighting the admixed dendritic melanocytes. This is not a melanoma diagnosis."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A tan papule within an inflamed field (`case-b20261130-05`)
+
+- **Exact fingerprint:** `sha256-v1:255245f8ac1e21b07921846b555ad0b9aa75c5b49eacd6dcae1756a75db3816a`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-b20261130-05",
+  "slug": "b20261130-05",
+  "title": "A tan papule within an inflamed field",
+  "diagnosisLabel": "Seborrheic keratosis with Meyerson phenomenon",
+  "diseaseId": "seborrheic-keratosis",
+  "category": "Tumour mimics",
+  "educationalLevel": "advanced",
+  "caseType": "combined",
+  "patientContext": {
+    "anatomicalSite": "Left lateral thigh",
+    "ageBand": "70–79 years",
+    "sex": "Male",
+    "presentationNotes": "Reported source context; only lesion-focused dermoscopy and tissue images are included."
+  },
+  "images": [
+    {
+      "id": "img-b20261130-5-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261130-b/05-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1202,
+        "height": 1600
+      },
+      "alt": "An uneven tan-brown area contains small darker openings and adherent pale flakes on a pink background.",
+      "caption": "Source Figure 2, dermoscopy; same published case. Diagnosis remains hidden until reveal.",
+      "source": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford (2026), doi:10.7759/cureus.101080, Figure 2",
+      "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf",
+      "creator": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford. Cureus 2026. doi:10.7759/cureus.101080. Figure 2. CC BY 4.0.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Original embedded JPEG extracted from publisher PDF page 3, image object 46; Figure 2 (SHA-256 f2f064b170960070b3f86d6991b6f361da58fe6af1f12a30134e6aa0eeca9b3f, 2892×3849). Re-encoded and resized to 1202×1600 JPEG quality 85 for web delivery. No crop, annotation or colour grading.",
+      "accessDate": "2026-11-30",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Disclosures: informed consent for treatment and open access publication was obtained or waived by all participants. No claim that explicit individual written consent was inspected.",
+      "verificationMethod": "AI source re-check explicitly delegated by project owner; not human verification",
+      "verificationEvidence": "Official Cureus PDF fetched 2026-11-30 from assets.cureus.com (article 449681); SHA-256 0d31eb85516a64360a8aa38ab464046fa20bdb44e31ff0d9b6f40a1269e3fc35 matches the package record. First page states Creative Commons Attribution License CC-BY 4.0. Disclosures state informed consent for treatment and open access publication was obtained or waived. Embedded JPEG for Figure 2 (page 3, object 46) matched the original extract before web resizing. Visual inspection: circular dermoscopic field of a papule with scale; no identifiable face. The clinical plaque photograph (Figure 1) was not imported."
+    },
+    {
+      "id": "img-b20261130-5-histopathology",
+      "type": "histopathology",
+      "src": "assets/media/cases/batch-20261130-b/05-histopathology.jpg",
+      "dimensions": {
+        "width": 1600,
+        "height": 1253
+      },
+      "alt": "Published stained tissue section with purple cellular regions and pink connective tissue.",
+      "caption": "Source Figure 3, histopathology; same published case. Diagnosis remains hidden until reveal.",
+      "source": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford (2026), doi:10.7759/cureus.101080, Figure 3",
+      "sourceUrl": "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf",
+      "creator": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Emily T. Huynh, Travis C. Frantz, David S. Kirwin, W. Hugh Lyford. Cureus 2026. doi:10.7759/cureus.101080. Figure 3. CC BY 4.0.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Original embedded JPEG extracted from publisher PDF page 4, image object 55; Figure 3 (SHA-256 03461254b785a3733f718397d4b8cd238da28caaac23d953df27de0a660f5793, 2892×2264). Re-encoded and resized to 1600×1253 JPEG quality 85 for web delivery. No crop, annotation or colour grading.",
+      "accessDate": "2026-11-30",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Disclosures: informed consent for treatment and open access publication was obtained or waived by all participants. No claim that explicit individual written consent was inspected.",
+      "verificationMethod": "AI source re-check explicitly delegated by project owner; not human verification",
+      "verificationEvidence": "Official Cureus PDF fetched 2026-11-30 from assets.cureus.com (article 449681); SHA-256 0d31eb85516a64360a8aa38ab464046fa20bdb44e31ff0d9b6f40a1269e3fc35 matches the package record. First page states Creative Commons Attribution License CC-BY 4.0. Disclosures state informed consent for treatment and open access publication was obtained or waived. Embedded JPEG for Figure 3 (page 4, object 55) matched the original extract before web resizing. Visual inspection: H&E tissue section only; no identifiable face. The clinical plaque photograph (Figure 1) was not imported."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Seborrheic keratosis with Meyerson phenomenon",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports shave biopsy including the entire tan papule: acanthosis and horn cysts with spongiosis and a superficial inflammatory infiltrate. Clinicopathological correlation supported seborrheic keratosis with Meyerson phenomenon. Figure 3 illustrates the inflammatory component, not every diagnostic feature.",
+    "confidenceNote": "Source-reported result for the photographed lesion. Docutis has not independently reviewed slides."
+  },
+  "observations": [
+    {
+      "id": "case-b20261130-05-obs-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "An uneven tan-brown area contains small darker openings and adherent pale flakes on a pink background."
+    },
+    {
+      "id": "case-b20261130-05-obs-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Hairs cross the pigmented region and a printed millimetre scale lies near the lower field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "case-b20261130-05-int",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "case-b20261130-05-obs-1",
+        "case-b20261130-05-obs-2"
+      ],
+      "text": "Assess the central papule separately from the surrounding inflammation. Dermoscopy alone cannot establish the inflammatory mechanism. The report combines history, biopsy and follow-up; negative KOH alone is not a universal exclusion test."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Melanocytic lesion with halo dermatitis",
+      "supportingFeatures": [
+        "Overlapping appearance is discussed in the source differential."
+      ],
+      "contradictingFeatures": [
+        "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+      ],
+      "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+    },
+    {
+      "diagnosis": "Tinea corporis",
+      "supportingFeatures": [
+        "Overlapping appearance is discussed in the source differential."
+      ],
+      "contradictingFeatures": [
+        "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+      ],
+      "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+    },
+    {
+      "diagnosis": "Erythema annulare centrifugum",
+      "supportingFeatures": [
+        "Overlapping appearance is discussed in the source differential."
+      ],
+      "contradictingFeatures": [
+        "The source tissue interpretation established a different diagnosis; dermoscopy alone does not exclude this mimic."
+      ],
+      "teachingDistinction": "Compare visible structures, then separate that impression from the source pathology result."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "case-b20261130-05-tp1",
+      "title": "Image Before Label",
+      "text": "Assess the central papule separately from the surrounding inflammation. Dermoscopy alone cannot establish the inflammatory mechanism. The report combines history, biopsy and follow-up; negative KOH alone is not a universal exclusion test."
+    },
+    {
+      "id": "case-b20261130-05-tp2",
+      "title": "Confirmation and Limits",
+      "text": "The case narrative reports shave biopsy including the entire tan papule: acanthosis and horn cysts with spongiosis and a superficial inflammatory infiltrate. Clinicopathological correlation supported seborrheic keratosis with Meyerson phenomenon. Figure 3 illustrates the inflammatory component, not every diagnostic feature."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
 ## Maintainer final-fingerprint confirmation
 
 After approved corrections are applied, regenerate this packet and return the final fingerprint list to the reviewer. A decision over a pre-correction fingerprint cannot be reused for modified content unless the reviewer explicitly approved that exact replacement wording and confirms the resulting final fingerprint.

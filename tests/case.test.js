@@ -172,7 +172,7 @@ const caseUiFiles = ["data.js", "case-data.js", "review-status.js", "oss-feedbac
 test("case learning flow hides diagnosis until reveal and keeps five cases review required", () => {
   const harness = caseHarness(caseUiFiles);
   const cases = harness.window.DOCUTIS_CASES.cases;
-  assert.equal(cases.length, 58);
+  assert.equal(cases.length, 60);
   assert.ok(cases.every(item => item.reviewStatus === "clinician review required" && item.clinicalReview === null));
   const listText = caseText(harness.root);
   for (const item of cases) assert.equal(listText.includes(item.diagnosisLabel), false);
@@ -180,7 +180,7 @@ test("case learning flow hides diagnosis until reveal and keeps five cases revie
   for (const name of diseaseNames) assert.equal(listText.includes(name), false, `case list leaked disease name: ${name}`);
   assert.doesNotMatch(listText, /Linked condition/);
   assert.match(listText, /Review required/);
-  assert.match(listText, /58 cases shown/);
+  assert.match(listText, /60 cases shown/);
 
   const start = caseFind(harness.root, node => node.tagName === "BUTTON" && node.getAttribute("aria-label") === "Start case: Large plantar pigmented macule")[0];
   start.dispatch("click");
@@ -300,7 +300,7 @@ test("case UI keeps zoom, reveal and noscript guards without a scored quiz", () 
     assert.equal(current.activeDecisionId, published.activeDecisionId);
   }
   const caseAssets = built.assets.filter(item => item.assetType === "case");
-  assert.equal(caseAssets.length, 58);
+  assert.equal(caseAssets.length, 60);
   assert.ok(caseAssets.every(item => item.status === "review required"));
   assert.ok(caseAssets.every(item => {
     const published = statusFile.assets.find(asset => asset.assetType === "case" && asset.id === item.id);
@@ -484,7 +484,7 @@ test("case filters stay in place and returning from a paired case restores focus
 
   const reset = find(node => node.textContent === "Reset case filters");
   reset.dispatch("click");
-  assert.match(caseText(root), /58 cases shown/);
+  assert.match(caseText(root), /60 cases shown/);
   assert.equal(document.activeElement.textContent, "Reset case filters");
 });
 
@@ -633,7 +633,7 @@ function controlLeakSurface(node) {
 test("diagnosis-bearing source links stay off interactive controls until reveal", () => {
   const harness = caseHarness(caseUiFiles);
   const cases = harness.window.DOCUTIS_CASES.cases;
-  assert.equal(cases.length, 58);
+  assert.equal(cases.length, 60);
   const filenameFragments = [
     "Photography_of_a_large_acral_lentiginous_melanoma",
     "Dermatoskopie_eines_nodulären_Basalzellkarzinoms",
@@ -755,10 +755,11 @@ test("pre-reveal case images use diagnosis-neutral public paths", () => {
     tab.dispatch("click");
   }
 
-  assert.equal(cases.length, 58);
+  assert.equal(cases.length, 60);
+  const histoBatchCases = new Set(["case-b20261130-04", "case-b20261130-05"]);
   const pairedImageCases = new Set(["case-b20261130-01", "case-g21-08", "case-g24-01", "case-g24-02", "case-g25-01", "case-g25-02", "case-g25-03", "case-g25-04", "case-g25-05", "case-g25-06", "case-g26-01", "case-g26-02", "case-g26-03", "case-g26-04", "case-g26-05", "case-g26-06", "case-g26-07", "case-g27-01", "case-g27-02", "case-g27-03", "case-g27-04", "case-g27-05", "case-g27-06", "case-g30-01", "case-g30-02", "case-g31-01", "case-g32-01", "case-g33-01"]);
   for (const item of cases) {
-    assert.equal(item.images.length, pairedImageCases.has(item.id) ? 2 : 1, item.id);
+    assert.equal(item.images.length, (pairedImageCases.has(item.id) || histoBatchCases.has(item.id)) ? 2 : 1, item.id);
     if (!governedSrc[item.id]) continue;
     assert.equal(item.images[0].src, governedSrc[item.id], item.id);
     assert.equal(item.reviewStatus, "clinician review required");
@@ -1020,7 +1021,7 @@ test("location search handles Turkish İ/ı casing and diacritics for other site
   expectSame("kulak", "ear", 1);
   expectSame("KULAK", "EAR", 1);
   assert.equal(siteResults("zzz-no-match").count, 0);
-  assert.equal(siteResults("").count, 58);
+  assert.equal(siteResults("").count, 60);
 });
 
 test("Turkish case filters label the all option Tümü and leave no English filter option", () => {
@@ -1035,4 +1036,33 @@ test("Turkish case filters label the all option Tümü and leave no English filt
   const allOptions = selects.map(select => select.children[0]).filter(option => option.textContent === "All");
   assert.ok(allOptions.length >= 7);
   for (const option of allOptions) assert.equal(option.value, "");
+});
+
+test("batch B histopathology stays hidden until the diagnosis is revealed", () => {
+  const harness = caseHarness(caseUiFiles);
+  for (const id of ["case-b20261130-04", "case-b20261130-05"]) {
+    const item = harness.window.DOCUTIS_CASES.cases.find(entry => entry.id === id);
+    const back = caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Back to case list")[0];
+    if (back) back.dispatch("click");
+    const start = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === `Start case: ${item.title}`)[0];
+    assert.ok(start, id);
+    start.dispatch("click");
+    const inspectText = caseText(harness.root);
+    assert.equal(inspectText.includes(item.diagnosisLabel), false, id);
+    const before = caseFind(harness.root, node => node.tagName === "IMG");
+    assert.equal(before.length, 1, id);
+    assert.equal(before[0].src, item.images[0].src, id);
+    assert.match(inspectText, /The microscopy image opens after the diagnosis is revealed/);
+    const revealTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0];
+    revealTab.dispatch("click");
+    assert.equal(caseText(harness.root).includes(item.diagnosisLabel), false, `${id} label before reveal`);
+    caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
+    assert.ok(caseText(harness.root).includes(item.diagnosisLabel), `${id} label after reveal`);
+    const inspectTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 1 of 5: Inspect")[0];
+    inspectTab.dispatch("click");
+    const after = caseFind(harness.root, node => node.tagName === "IMG");
+    assert.equal(after.length, 2, `${id} images after reveal`);
+    assert.equal(after[0].src, item.images[0].src, id);
+    assert.equal(after[1].src, item.images[1].src, id);
+  }
 });

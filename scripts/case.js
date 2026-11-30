@@ -399,7 +399,7 @@ function validateTeachingDiagnoses(caseData) {
   for (const item of caseData.teachingDiagnoses) {
     if (!item?.id?.trim() || ids.has(item.id)) throw new Error(`invalid teaching diagnosis: ${item?.id}`);
     ids.add(item.id);
-    if (item.pole !== "benign") throw new Error(`${item.id}: teaching diagnoses in this layer are benign linkage records`);
+    if (item.pole !== "benign" && item.pole !== "malignant") throw new Error(`${item.id}: teaching diagnosis pole must be benign or malignant`);
     if (item.monograph !== false) throw new Error(`${item.id}: teaching diagnosis must not pretend to be a condition monograph`);
     if (item.reviewStatus !== "clinician review required" || item.clinicalReview !== null) {
       throw new Error(`${item.id}: teaching diagnosis must stay review required`);
