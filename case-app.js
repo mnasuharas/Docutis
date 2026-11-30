@@ -1618,9 +1618,10 @@
     const list = element("ol", undefined, "case-steps");
     STEPS.forEach((step, index) => {
       const item = element("li");
-      const button = element("button", `${index + 1}. ${step.name}`, "case-step-tab");
+      const visible = `${index + 1}. ${step.name}`;
+      const button = element("button", visible, "case-step-tab");
       button.type = "button";
-      button.setAttribute("aria-label", `Step ${index + 1} of ${STEPS.length}: ${step.name}`);
+      button.setAttribute("aria-label", `${visible}, step ${index + 1} of ${STEPS.length}`);
       if (index === activeStep) button.setAttribute("aria-current", "step");
       if (guided && (index > guided.furthestStep || (index === STEPS.length - 1 && !diagnosisRevealed))) button.disabled = true;
       button.addEventListener("click", () => {

@@ -43,6 +43,11 @@ test("training data and learning-module sentences have Turkish drafts", () => {
   assert.match(translate("A qualitative recap of the lesions you revealed. It is not a score, a grade, or a competence statement."), /puan|not değildir|değildir/);
   assert.equal(translate("Clinical photograph · Ear. Diagnostic caption stays hidden until you reveal the diagnosis."), "Klinik fotoğraf · Kulak. Tanısal açıklama, tanıyı açana kadar gizli kalır.");
   assert.equal(translate("Step 4 of 5: Reveal diagnosis. Diagnosis revealed: Ulcerated basal cell carcinoma."), "Adım 4 / 5: Tanıyı aç. Tanı açıldı: Ülsere bazal hücreli karsinom (BHK).");
+  assert.equal(translate("1. Inspect, step 1 of 5"), "1. İncele, adım 1 / 5");
+  assert.equal(translate("2. Observe, step 2 of 5"), "2. Gözlemle, adım 2 / 5");
+  assert.equal(translate("3. Differential, step 3 of 5"), "3. Ayırıcı Tanı, adım 3 / 5");
+  assert.equal(translate("4. Reveal, step 4 of 5"), "4. Tanıyı aç, adım 4 / 5");
+  assert.equal(translate("5. Review, step 5 of 5"), "5. Gözden geçir, adım 5 / 5");
   assert.equal(translate("Why"), "Neden");
   assert.equal(translate("Why it fits: The erosion is the obvious finding."), "Neden uyuyor: Erozyon belirgin bulgudur.");
   assert.equal(translate("pattern: Flat brown macule"), "patern: Düz kahverengi makül");

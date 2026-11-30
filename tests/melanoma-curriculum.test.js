@@ -142,10 +142,10 @@ test("Learn Melanoma pathway orders the next case and keeps teacher filters clos
   suspicious.dispatch("click");
   assert.equal(find(node => node.tagName === "BUTTON" && node.textContent === "Suspicious")[0].getAttribute("aria-pressed"), "true");
   for (let step = 2; step <= 4; step += 1) {
-    find(node => node.getAttribute && node.getAttribute("aria-label") === `Step ${step} of 5: ${["", "", "Observe", "Differential", "Reveal", "Review"][step]}`)[0].dispatch("click");
+    find(node => node.getAttribute && node.getAttribute("aria-label") === `${step}. ${["", "", "Observe", "Differential", "Reveal", "Review"][step]}, step ${step} of 5`)[0].dispatch("click");
   }
   find(node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
-  find(node => node.getAttribute && node.getAttribute("aria-label") === "Step 5 of 5: Review")[0].dispatch("click");
+  find(node => node.getAttribute && node.getAttribute("aria-label") === "5. Review, step 5 of 5")[0].dispatch("click");
   const view = text(document.root);
   assert.match(view, /Cutaneous melanoma/);
   assert.match(view, /Management brief/);

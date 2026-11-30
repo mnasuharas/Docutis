@@ -168,7 +168,7 @@ test("compare-with text stays hidden until the current diagnosis is revealed", (
   start.dispatch("click");
   assert.doesNotMatch(text(document.root), /Compare with/);
   assert.doesNotMatch(text(document.root), /Shared features/);
-  find(node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0].dispatch("click");
+  find(node => node.getAttribute && node.getAttribute("aria-label") === "4. Reveal, step 4 of 5")[0].dispatch("click");
   assert.doesNotMatch(text(document.root), /Compare with/);
   find(node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
   const offer = find(node => node.tagName === "BUTTON" && node.textContent === "Compare with: Lesion with several dark colors")[0];
