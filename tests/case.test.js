@@ -66,7 +66,7 @@ test("case UI shell and progressive disclosure controls exist", () => {
   const app = fs.readFileSync(path.join(root, "case-app.js"), "utf8");
   assert.match(html, /id="caseModule"/);
   assert.match(html, /href="#caseModule"/);
-  assert.match(html, /src="case-data\.js"/);
+  assert.match(html, /src="case-data\.js(?:\?v=[^"\s]+)?"/);
   assert.match(html, /src="case-app\.js/);
   assert.match(app, /Reveal diagnosis/);
   assert.match(app, /aria-expanded/);
