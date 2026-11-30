@@ -45,3 +45,33 @@
 #guidedPatternApp .contrast-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px); }
 #guidedPatternApp .contrast-image img { max-height: none; width: 100%; }
 #guidedPatternApp .contrast-image { width: min(100%, 24rem); }
+
+#transferPracticeApp {
+  margin-top: clamp(16px, 3vw, 28px);
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+#transferPracticeApp .transfer-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 18px);
+}
+#transferPracticeApp .transfer-image { min-width: 0; margin: .75rem 0; }
+#transferPracticeApp .transfer-image img {
+  display: block;
+  width: 100%;
+  max-height: 390px;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+#transferPracticeApp .transfer-image figcaption { overflow-wrap: anywhere; font-size: .85rem; }
+#transferPracticeApp .subtle-field { display: block; margin: .75rem 0; }
+#transferPracticeApp select { display: block; width: 100%; min-height: 44px; margin-top: .25rem; }
+#transferPracticeApp button { min-height: 44px; margin: .5rem .5rem .5rem 0; }
+@media (max-width: 600px) {
+  #transferPracticeApp .transfer-panels { grid-template-columns: minmax(0, 1fr); }
+}
