@@ -20354,6 +20354,221 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 - Required corrections / rejected claims:
 - Public reviewer notes:
 
+## case: A small brown leg lesion with a pale centre (`case-b20261130-01`)
+
+- **Exact fingerprint:** `sha256-v1:28b27ae29b7acdfb19995d0614228280946c62defb394b1e0f50f26ea50a75a5`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://pmc.ncbi.nlm.nih.gov/articles/PMC12034090
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-b20261130-01",
+  "slug": "b20261130-01",
+  "title": "A small brown leg lesion with a pale centre",
+  "diagnosisLabel": "Atrophic dermatofibroma",
+  "diseaseId": "dermatofibroma",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Right lower leg",
+    "sex": "Female",
+    "ageBand": "40–49 years",
+    "presentationNotes": "Source reports a longstanding asymptomatic lesion; stability is history, not something demonstrated by the photographs."
+  },
+  "images": [
+    {
+      "id": "img-b20261130-01-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/case-58-clinical.jpg",
+      "dimensions": {
+        "width": 2051,
+        "height": 4449
+      },
+      "alt": "Small brown lesion on the lower leg beside a printed centimetre scale.",
+      "caption": "Published clinical view before excision; the printed scale is an artifact.",
+      "source": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh (2025), Atrophic Dermatofibroma: A Case Report With Dermoscopic and Histopathological Correlation, Figure 1",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12034090",
+      "creator": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh. Atrophic Dermatofibroma: A Case Report With Dermoscopic and Histopathological Correlation. 2025. doi:10.7759/cureus.81342. Figure 1. CC BY 4.0.",
+      "attributionRequired": true,
+      "modificationStatus": "unmodified",
+      "accessDate": "2026-11-30",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Disclosures: consent for treatment and open access publication was obtained or waived; PHCC IRB BUHOOTH-D-25-00006. No claim that explicit individual written consent was inspected.",
+      "modificationsNotes": "No crop, annotation, color change, resizing or recompression. JPEG bytes extracted from publisher PDF page 2, image object 42; see source-01 PDF hash.",
+      "verificationMethod": "AI source re-check explicitly delegated by project owner; not human verification",
+      "verificationEvidence": "PMC12034090 copyright CC-BY 4.0; Figures 1–2; Disclosures, PHCC IRB BUHOOTH-D-25-00006. See SOURCE_AUDIT_20261130.md."
+    },
+    {
+      "id": "img-b20261130-01-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-58-dermoscopy.jpg",
+      "dimensions": {
+        "width": 2051,
+        "height": 4449
+      },
+      "alt": "Pink central area with pale lines and brown peripheral meshwork in a circular dermoscopic field.",
+      "caption": "Published dermoscopic view of the same leg lesion before excision.",
+      "source": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh (2025), Atrophic Dermatofibroma: A Case Report With Dermoscopic and Histopathological Correlation, Figure 2",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12034090",
+      "creator": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh. Atrophic Dermatofibroma: A Case Report With Dermoscopic and Histopathological Correlation. 2025. doi:10.7759/cureus.81342. Figure 2. CC BY 4.0.",
+      "attributionRequired": true,
+      "modificationStatus": "unmodified",
+      "accessDate": "2026-11-30",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Disclosures: consent for treatment and open access publication was obtained or waived; PHCC IRB BUHOOTH-D-25-00006. No claim that explicit individual written consent was inspected.",
+      "modificationsNotes": "No crop, annotation, color change, resizing or recompression. JPEG bytes extracted from publisher PDF page 3, image object 51; see source-01 PDF hash.",
+      "verificationMethod": "AI source re-check explicitly delegated by project owner; not human verification",
+      "verificationEvidence": "PMC12034090 copyright CC-BY 4.0; Figures 1–2; Disclosures, PHCC IRB BUHOOTH-D-25-00006. See SOURCE_AUDIT_20261130.md."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Atrophic dermatofibroma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports excision after the photographs, bland dermal spindle cells and peripheral collagen entrapment, with CD68/factor XIIIa positivity and CD34 negativity. Clinical atrophy and the histology were interpreted as atrophic dermatofibroma.",
+    "confidenceNote": "Source-reported pathology for this lesion; Docutis has not independently reviewed slides. A scar-like centre does not independently exclude a malignant mimic."
+  },
+  "observations": [
+    {
+      "id": "case-b20261130-01-obs-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small brown rounded lesion lies beside a printed measuring scale on otherwise pale skin."
+    },
+    {
+      "id": "case-b20261130-01-obs-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The centre is pink with pale intersecting lines; brown mesh-like pigment is more apparent toward the edge."
+    },
+    {
+      "id": "case-b20261130-01-obs-3",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Fine white surface flakes and hairs interrupt the view; the circular dark border belongs to the viewing field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "case-b20261130-01-int-1",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "case-b20261130-01-obs-1",
+        "case-b20261130-01-obs-2",
+        "case-b20261130-01-obs-3"
+      ],
+      "text": "The central pale area and peripheral meshwork support the published interpretation, but these features alone do not establish benignity or the histological subtype."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Atrophic dermatofibroma",
+      "supportingFeatures": [
+        "Pale centre with peripheral brown meshwork"
+      ],
+      "contradictingFeatures": [
+        "Atrophy and tissue architecture cannot be verified from dermoscopy alone"
+      ],
+      "teachingDistinction": "The source establishes the diagnosis after excision."
+    },
+    {
+      "diagnosis": "Melanocytic lesion, including melanoma",
+      "supportingFeatures": [
+        "Brown pigment with a central pale area can create overlap"
+      ],
+      "contradictingFeatures": [
+        "The source reports a fibrohistiocytic lesion rather than a melanocytic neoplasm"
+      ],
+      "teachingDistinction": "Do not equate every pale centre with melanoma regression; the reported tissue result resolves this example."
+    },
+    {
+      "diagnosis": "Morpheaform basal cell carcinoma",
+      "supportingFeatures": [
+        "A pale scar-like region can prompt this differential"
+      ],
+      "contradictingFeatures": [
+        "A typical branching-vessel pattern is not clearly resolved in this frame"
+      ],
+      "teachingDistinction": "A missing vessel pattern on one image is not an exclusion rule."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "case-b20261130-01-tp-1",
+      "title": "Separate scar-like appearance from proof",
+      "text": "Describe the pale centre before assigning a histological mechanism."
+    },
+    {
+      "id": "case-b20261130-01-tp-2",
+      "title": "Use the actual confirmation",
+      "text": "The article reports histology after excision. Neither the ruler nor the reported history independently confirms the diagnosis."
+    }
+  ],
+  "observationPrompts": [
+    "Describe the visible colors and their distribution before revealing the source diagnosis.",
+    "Which parts of the field are hair, surface scale or photographic artifacts?"
+  ],
+  "closestMimic": {
+    "name": "Melanocytic lesion, including melanoma",
+    "whyClosest": "Brown pigment with a central pale area can create overlap"
+  },
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "modalityIntegration": "The clinical view establishes the overall surface and outline. The dermoscopic view resolves internal pale bands and the distribution of colored structures.",
+  "pairedModality": {
+    "clinicalObservation": "A small brown rounded lesion lies beside a printed measuring scale on otherwise pale skin.",
+    "dermoscopicObservation": "The centre is pink with pale intersecting lines; brown mesh-like pigment is more apparent toward the edge. Fine white surface flakes and hairs interrupt the view; the circular dark border belongs to the viewing field.",
+    "addedValue": "The magnified field resolves internal structures that are less evident in the clinical photograph.",
+    "reasoningImpact": "Assessing the arrangement of internal structures refines the differential without supplying an independent tissue diagnosis.",
+    "limits": "Single static images do not establish evolution, palpation findings or an exclusion of malignancy.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view resolves internal pale areas and the distribution of pigment or red dots; it does not replace tissue confirmation.",
+    "comparison": {
+      "clinicalClue": "A small brown rounded lesion lies beside a printed measuring scale on otherwise pale skin.",
+      "dermoscopicClue": "The centre is pink with pale intersecting lines; brown mesh-like pigment is more apparent toward the edge. Fine white surface flakes and hairs interrupt the view; the circular dark border belongs to the viewing field.",
+      "addedInformation": "Higher magnification shows how pale bands and colored structures are arranged.",
+      "diagnosticConflict": "Overlapping structures can occur in more than one diagnostic group.",
+      "teachingRule": "Describe the image separately from what the source tissue examination established."
+    }
+  }
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
 ## Maintainer final-fingerprint confirmation
 
 After approved corrections are applied, regenerate this packet and return the final fingerprint list to the reviewer. A decision over a pre-correction fingerprint cannot be reused for modified content unless the reviewer explicitly approved that exact replacement wording and confirms the resulting final fingerprint.

@@ -15,6 +15,27 @@
     note: "Candidates checked for evidence-grade acquisition. Rejected rows are not cases and must not be rendered as teaching. This ledger is not a diagnosis and not clinician review.",
     candidates: Object.freeze([
       row({
+  "id": "cand-b20261130-01",
+  "verificationMethod": "histopathology",
+  "sourceLabel": "Atrophic dermatofibroma",
+  "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12034090",
+  "author": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Right lower leg",
+  "verificationStrength": "histopathology",
+  "status": "accepted",
+  "reason": "AI re-check explicitly delegated by project owner. CC BY 4.0 and publication consent obtained or waived with institutional approval stated in source; original bytes preserved. See SOURCE_AUDIT_20261130.md. Not human verification or clinician review.",
+  "dateChecked": "2026-11-30",
+  "integrated": true,
+  "caseId": "case-b20261130-01",
+  "imageHashes": {
+    "clinical": "6269b087521a8d7608a888e511b6b3958d75ecfbe8628db617c46b0d3acd3bda",
+    "dermoscopy": "0e135209dffbda5f811fab85b65304f8d008e54aa84a1b4861b68cb839da4fa9"
+  }
+}),
+      row({
         id: "cand-g24-forehead-mis",
         sourceLabel: "Melanoma in situ, right forehead marked for biopsy",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Melanoma_in_situ_Right_Forehead.jpg",
