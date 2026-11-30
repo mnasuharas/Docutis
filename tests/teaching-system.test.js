@@ -178,7 +178,7 @@ test("pre-reveal teaching text does not name the diagnosis, and weights appear o
     assert.ok(images.length, item.id);
     assert.ok(images.every(image => image.loading === "lazy"));
     assert.ok(images.every(image => !/melanoma|carcinoma|keratoacanthoma/i.test(image.src)));
-    find(node => node.getAttribute && node.getAttribute("aria-label") === "Step 2 of 5: Observe")[0].dispatch("click");
+    find(node => node.getAttribute && node.getAttribute("aria-label") === "2. Observe, step 2 of 5")[0].dispatch("click");
     const observe = text(document.root);
     assert.match(observe, /Look for/);
     assert.doesNotMatch(observe, /Feature weights/);
@@ -191,9 +191,9 @@ test("pre-reveal teaching text does not name the diagnosis, and weights appear o
     const hinted = find(node => node.tagName === "BUTTON" && node.textContent === "Hide hint")[0];
     assert.equal(hinted.getAttribute("aria-pressed"), "true");
     assert.doesNotMatch(text(document.root), new RegExp(item.diagnosisLabel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
-    find(node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0].dispatch("click");
+    find(node => node.getAttribute && node.getAttribute("aria-label") === "4. Reveal, step 4 of 5")[0].dispatch("click");
     find(node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
-    find(node => node.getAttribute && node.getAttribute("aria-label") === "Step 5 of 5: Review")[0].dispatch("click");
+    find(node => node.getAttribute && node.getAttribute("aria-label") === "5. Review, step 5 of 5")[0].dispatch("click");
     const review = text(document.root);
     assert.match(review, /Feature weights/);
     assert.match(review, /Closest mimic/);

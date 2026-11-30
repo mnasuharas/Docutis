@@ -362,6 +362,7 @@
     [/^Open (.+) condition record$/, function (name) { return (translated(name) || name) + " tanı kaydını aç"; }],
     [/^Step (\d+) of (\d+): (.+)\. (.+)$/, function (i, n, title, rest) { return "Adım " + i + " / " + n + ": " + (translated(title) || title) + ". " + (translated(rest) || rest); }],
     [/^Step (\d+) of (\d+): (.+)$/, function (i, n, title) { return "Adım " + i + " / " + n + ": " + (translated(title) || title); }],
+    [/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review), step (\d+) of (\d+)$/, function (n, name, i, total) { return n + ". " + piece(name) + ", adım " + i + " / " + total; }],
     [/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review)$/, function (n, name) { return n + ". " + piece(name); }],
     [/^Diagnosis revealed: (.+)\.?$/, function (label) { const clean = label.replace(/\.$/, ""); return "Tanı açıldı: " + (translated(clean) || clean) + "."; }],
     [/^Recorded in this page session: (.+)\. Not submitted and not scored\.$/, function (value) { return "Bu sayfa oturumunda kayıtlı: " + piece(value) + ". Gönderilmedi ve puanlanmadı."; }],

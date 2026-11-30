@@ -71,7 +71,7 @@ test("install caches the page and its scripts, and tolerates one missing file", 
   let waited;
   handlers.install({ waitUntil: promise => { waited = promise; } });
   await waited;
-  const shell = caches.get("docutis-sw-1-shell");
+  const shell = caches.get("docutis-sw-tabs-1-shell");
   for (const key of ["index.html", "a.css?v=1", "lazy.js?v=2", "insitu-data.js?v=9"]) assert.ok(await shell.match(key), key);
 });
 
@@ -90,7 +90,7 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   assert.equal(fire(handlers, get("https://example.test/Docutis/a.js", { headers: { has: name => name === "range" } })), null);
   const page = await fire(handlers, get("https://example.test/Docutis/?insitu=daily", { mode: "navigate" }));
   assert.equal(page.body, "page");
-  const shell = caches.get("docutis-sw-1-shell");
+  const shell = caches.get("docutis-sw-tabs-1-shell");
   assert.ok(await shell.match("index.html"));
   const first = await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
   assert.equal(first.body, "stamped");
@@ -101,14 +101,14 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   await Promise.all(fire.waiting);
   assert.equal(fetched.length, before + 1, "and revalidated in the background");
   await fire(handlers, get("https://example.test/Docutis/img/x.jpg"));
-  assert.ok(caches.get("docutis-sw-1-images"));
+  assert.ok(caches.get("docutis-sw-tabs-1-images"));
 });
 
 test("offline: the cached page and unstamped files are served, an uncached file fails cleanly", async () => {
   const live = boot({ "index.html": "page", "a.js": "plain" });
   await fire(live.handlers, get("https://example.test/Docutis/", { mode: "navigate" }));
   await fire(live.handlers, get("https://example.test/Docutis/a.js"));
-  const shell = live.caches.get("docutis-sw-1-shell");
+  const shell = live.caches.get("docutis-sw-tabs-1-shell");
   fetchStub = async () => { throw new TypeError("offline"); };
   const page = await fire(live.handlers, get("https://example.test/Docutis/?insitu=exam", { mode: "navigate" }));
   assert.equal(page.body, "page");

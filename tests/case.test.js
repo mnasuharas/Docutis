@@ -199,25 +199,25 @@ test("case learning flow hides diagnosis until reveal and keeps five cases revie
   const viewport = caseFind(harness.root, node => node.className === "case-zoom-viewport")[0];
   viewport.dispatch("keydown", { key: "ArrowDown" });
 
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 2 of 5: Observe")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "2. Observe, step 2 of 5")[0].dispatch("click");
   view = caseText(harness.root);
   assert.match(view, /Observation/);
   assert.match(view, /Interpretation/);
   assert.match(view, /No dermoscopic features are recorded for this case/);
   assert.equal(view.includes("Acral lentiginous melanoma"), false);
 
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 3 of 5: Differential")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "3. Differential, step 3 of 5")[0].dispatch("click");
   const details = caseFind(harness.root, node => node.tagName === "DETAILS" && node.className === "case-disclosure")[0];
   assert.equal(details.open, false);
   assert.match(caseText(details), /Show recorded differentials/);
   assert.match(caseText(harness.root), /not a scored quiz/);
 
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 5 of 5: Review")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "5. Review, step 5 of 5")[0].dispatch("click");
   view = caseText(harness.root);
   assert.match(view, /still hidden/);
   assert.equal(view.includes("Acral lentiginous melanoma"), false);
 
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "4. Reveal, step 4 of 5")[0].dispatch("click");
   const reveal = caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0];
   assert.equal(reveal.getAttribute("aria-expanded"), "false");
   assert.equal(reveal.tagName, "BUTTON");
@@ -229,7 +229,7 @@ test("case learning flow hides diagnosis until reveal and keeps five cases revie
   const revealed = caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Hide diagnosis")[0];
   assert.equal(revealed.getAttribute("aria-expanded"), "true");
 
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 5 of 5: Review")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "5. Review, step 5 of 5")[0].dispatch("click");
   view = caseText(harness.root);
   assert.match(view, /Teaching points/);
   assert.match(view, /Notice first/);
@@ -241,13 +241,13 @@ test("case learning flow hides diagnosis until reveal and keeps five cases revie
   caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Back to case list")[0].dispatch("click");
   const bcc = caseFind(harness.root, node => node.tagName === "BUTTON" && node.getAttribute("aria-label") === "Start case: Nodular lesion dermatoscopy with vessels")[0];
   bcc.dispatch("click");
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 2 of 5: Observe")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "2. Observe, step 2 of 5")[0].dispatch("click");
   view = caseText(harness.root);
   assert.match(view, /Arborizing \/ branching vessels/);
   assert.doesNotMatch(view, /No dermoscopic features are recorded/);
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "4. Reveal, step 4 of 5")[0].dispatch("click");
   caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
-  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 5 of 5: Review")[0].dispatch("click");
+  caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "5. Review, step 5 of 5")[0].dispatch("click");
   view = caseText(harness.root);
   assert.match(view, /Evidence type on record: Expert diagnosis/);
   assert.doesNotMatch(view, /Histopathology is the confirmation method recorded/);
@@ -391,7 +391,7 @@ test("inspect image alts and control names hide diagnosis variants until reveal"
       assert.doesNotMatch(img.alt, /\bkeratosis(?:es)?\b/i);
     }
 
-    caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0].dispatch("click");
+    caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "4. Reveal, step 4 of 5")[0].dispatch("click");
     assert.equal(caseText(harness.root).includes(item.diagnosisLabel), false, `${item.id} label visible before reveal`);
     caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
     const revealed = caseText(harness.root);
@@ -575,9 +575,9 @@ test("explicit diagnosis confirmations stay hidden until reveal and remain avail
     assert.ok(item, expected.id);
     openCase(item);
     const before = [
-      showStep("Step 1 of 5: Inspect"),
-      showStep("Step 2 of 5: Observe"),
-      showStep("Step 3 of 5: Differential")
+      showStep("1. Inspect, step 1 of 5"),
+      showStep("2. Observe, step 2 of 5"),
+      showStep("3. Differential, step 3 of 5")
     ].join("\n");
     for (const phrase of expected.hidden) {
       assert.equal(before.includes(phrase), false, `${expected.id} showed "${phrase}" before reveal`);
@@ -585,7 +585,7 @@ test("explicit diagnosis confirmations stay hidden until reveal and remain avail
     for (const phrase of expected.kept) {
       assert.equal(before.includes(phrase), true, `${expected.id} lost "${phrase}" before reveal`);
     }
-    showStep("Step 4 of 5: Reveal");
+    showStep("4. Reveal, step 4 of 5");
     assert.equal(caseText(harness.root).includes(item.diagnosisLabel), false, `${expected.id} label visible before reveal`);
     for (const phrase of expected.hidden) {
       assert.equal(caseText(harness.root).includes(phrase), false, `${expected.id} showed "${phrase}" on the closed reveal step`);
@@ -598,7 +598,7 @@ test("explicit diagnosis confirmations stay hidden until reveal and remain avail
     for (const phrase of expected.hidden) {
       assert.equal(revealed.includes(phrase), true, `${expected.id} dropped "${phrase}" after reveal`);
     }
-    const review = showStep("Step 5 of 5: Review");
+    const review = showStep("5. Review, step 5 of 5");
     assert.equal(review.includes(item.diagnosisLabel), true, `${expected.id} review label`);
     for (const phrase of expected.hidden) {
       assert.equal(review.includes(phrase), true, `${expected.id} review dropped "${phrase}"`);
@@ -663,11 +663,11 @@ test("diagnosis-bearing source links stay off interactive controls until reveal"
   }
 
   const preRevealSteps = [
-    "Step 1 of 5: Inspect",
-    "Step 2 of 5: Observe",
-    "Step 3 of 5: Differential",
-    "Step 4 of 5: Reveal",
-    "Step 5 of 5: Review"
+    "1. Inspect, step 1 of 5",
+    "2. Observe, step 2 of 5",
+    "3. Differential, step 3 of 5",
+    "4. Reveal, step 4 of 5",
+    "5. Review, step 5 of 5"
   ];
 
   for (const item of cases) {
@@ -688,7 +688,7 @@ test("diagnosis-bearing source links stay off interactive controls until reveal"
       assert.equal(sourceAnchors.length, 0, `${item.id} ${step} activated a source link`);
     }
 
-    showStep("Step 4 of 5: Reveal");
+    showStep("4. Reveal, step 4 of 5");
     caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
     for (const image of item.images) {
       const revealedLink = caseFind(harness.root, node => node.tagName === "A" && node.href === image.sourceUrl)[0];
@@ -697,7 +697,7 @@ test("diagnosis-bearing source links stay off interactive controls until reveal"
     }
     assert.match(caseText(harness.root), /Source notes|Recorded diagnosis|Diagnosis revealed/);
 
-    showStep("Step 5 of 5: Review");
+    showStep("5. Review, step 5 of 5");
     for (const image of item.images) {
       assert.ok(
         caseFind(harness.root, node => node.tagName === "A" && node.href === image.sourceUrl)[0],
@@ -705,7 +705,7 @@ test("diagnosis-bearing source links stay off interactive controls until reveal"
       );
     }
 
-    showStep("Step 1 of 5: Inspect");
+    showStep("1. Inspect, step 1 of 5");
     for (const image of item.images) {
       assert.ok(
         caseFind(harness.root, node => node.tagName === "A" && node.href === image.sourceUrl)[0],
@@ -713,7 +713,7 @@ test("diagnosis-bearing source links stay off interactive controls until reveal"
       );
     }
 
-    showStep("Step 4 of 5: Reveal");
+    showStep("4. Reveal, step 4 of 5");
     caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Hide diagnosis")[0].dispatch("click");
     const hiddenAgain = controlLeakSurface(harness.root);
     for (const leak of leaks) {
@@ -789,13 +789,13 @@ test("pre-reveal case images use diagnosis-neutral public paths", () => {
       assert.doesNotMatch(String(href), answerBearing, `${item.id} href ${href}`);
     }
 
-    showStep("Step 4 of 5: Reveal");
+    showStep("4. Reveal, step 4 of 5");
     caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
     assert.ok(
       caseFind(harness.root, node => node.tagName === "A" && node.href === item.images[0].sourceUrl)[0],
       `${item.id} source link missing after reveal`
     );
-    showStep("Step 1 of 5: Inspect");
+    showStep("1. Inspect, step 1 of 5");
     const after = caseFind(harness.root, node => node.tagName === "IMG")[0];
     assert.equal(after.src, expectedPublicSrc[item.id], `${item.id} src changed after reveal`);
     assert.equal(after.getAttribute("download") || "", "");
@@ -831,12 +831,12 @@ test("new academy images use diagnosis-neutral paths before and after reveal", (
     assert.equal(img.loading, "lazy");
     assert.equal(img.alt.includes(item.diagnosisLabel), false);
     assert.doesNotMatch(img.alt, /\bmelanoma\b|\bcarcinoma\b|\bkeratoacanthoma\b/i);
-    const revealTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0];
+    const revealTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "4. Reveal, step 4 of 5")[0];
     revealTab.dispatch("click");
     caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
     const after = caseFind(harness.root, node => node.tagName === "IMG");
     assert.equal(after.length, 0);
-    const backInspect = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 1 of 5: Inspect")[0];
+    const backInspect = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "1. Inspect, step 1 of 5")[0];
     backInspect.dispatch("click");
     const still = caseFind(harness.root, node => node.tagName === "IMG")[0];
     assert.equal(still.src, item.images[0].src);
@@ -855,7 +855,7 @@ test("guided Bowen cases require reasoning and the paired view before revealing"
   assert.match(caseText(root), /Case 1 of 3/);
   assert.doesNotMatch(caseText(root), /Recorded diagnosis:|Histopathology confirmed lichen planus-like keratosis/);
   assert.equal(button("Show dermoscopy"), undefined);
-  const revealTab = find(node => node.getAttribute?.("aria-label") === "Step 4 of 5: Reveal");
+  const revealTab = find(node => node.getAttribute?.("aria-label") === "4. Reveal, step 4 of 5");
   assert.equal(revealTab.disabled, true);
   button("Next step").dispatch("click");
   button("Next step").dispatch("click");
@@ -965,7 +965,7 @@ test("the original clinical-only SCC retains its source-caption evidence", () =>
   const { root, window } = caseHarness(caseUiFiles);
   assert.equal(window.DOCUTIS_CASE_APP.openCase("case-scc-ak-paraspinal"), true);
   const find = predicate => caseFind(root, predicate)[0];
-  find(node => node.getAttribute?.("aria-label") === "Step 4 of 5: Reveal").dispatch("click");
+  find(node => node.getAttribute?.("aria-label") === "4. Reveal, step 4 of 5").dispatch("click");
   find(node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis").dispatch("click");
   const review = caseText(root);
   assert.match(review, /Evidence type on record: Expert diagnosis/);
@@ -1053,16 +1053,32 @@ test("batch B histopathology stays hidden until the diagnosis is revealed", () =
     assert.equal(before.length, 1, id);
     assert.equal(before[0].src, item.images[0].src, id);
     assert.match(inspectText, /The microscopy image opens after the diagnosis is revealed/);
-    const revealTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 4 of 5: Reveal")[0];
+    const revealTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "4. Reveal, step 4 of 5")[0];
     revealTab.dispatch("click");
     assert.equal(caseText(harness.root).includes(item.diagnosisLabel), false, `${id} label before reveal`);
     caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Reveal diagnosis")[0].dispatch("click");
     assert.ok(caseText(harness.root).includes(item.diagnosisLabel), `${id} label after reveal`);
-    const inspectTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "Step 1 of 5: Inspect")[0];
+    const inspectTab = caseFind(harness.root, node => node.getAttribute && node.getAttribute("aria-label") === "1. Inspect, step 1 of 5")[0];
     inspectTab.dispatch("click");
     const after = caseFind(harness.root, node => node.tagName === "IMG");
     assert.equal(after.length, 2, `${id} images after reveal`);
     assert.equal(after[0].src, item.images[0].src, id);
     assert.equal(after[1].src, item.images[1].src, id);
   }
+});
+
+test("case step tabs include the visible label at the start of the accessible name", () => {
+  const harness = caseHarness(caseUiFiles);
+  const start = caseFind(harness.root, node => node.tagName === "BUTTON" && node.getAttribute("aria-label") === "Start case: Large plantar pigmented macule")[0];
+  start.dispatch("click");
+  const tabs = caseFind(harness.root, node => node.tagName === "BUTTON" && node.className === "case-step-tab");
+  assert.equal(tabs.length, 5);
+  const expected = ["Inspect", "Observe", "Differential", "Reveal", "Review"];
+  tabs.forEach((tab, index) => {
+    const visible = `${index + 1}. ${expected[index]}`;
+    const accessible = tab.getAttribute("aria-label");
+    assert.equal(tab.textContent, visible);
+    assert.equal(accessible, `${visible}, step ${index + 1} of 5`);
+    assert.equal(accessible.startsWith(visible), true);
+  });
 });

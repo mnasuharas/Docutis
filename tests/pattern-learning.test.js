@@ -80,7 +80,7 @@ function boot() {
     start.dispatch("click");
   }
   function step(n, name) {
-    find(node => node.getAttribute && node.getAttribute("aria-label") === `Step ${n} of 5: ${name}`)[0].dispatch("click");
+    find(node => node.getAttribute && node.getAttribute("aria-label") === `${n}. ${name}, step ${n} of 5`)[0].dispatch("click");
   }
   return { document, text, find, open, step };
 }
