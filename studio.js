@@ -31,6 +31,9 @@
     document.querySelectorAll("[data-en-alt][data-tr-alt]").forEach(el => {
       el.setAttribute("alt", el.getAttribute(tr() ? "data-tr-alt" : "data-en-alt"));
     });
+    document.querySelectorAll("[data-en-aria-label][data-tr-aria-label]").forEach(el => {
+      el.setAttribute("aria-label", el.getAttribute(tr() ? "data-tr-aria-label" : "data-en-aria-label"));
+    });
     const statLabels = [[" condition records", " tanı kaydı"], [" clinical categories", " klinik kategori"], [" oncology follow-up protocols", " onkolojik takip protokolü"]];
     document.querySelectorAll("#libraryStats .stat-item > span").forEach((el, i) => { if (statLabels[i]) el.textContent = say(...statLabels[i]); });
     const stats = document.getElementById("libraryStats"); if (stats) stats.setAttribute("aria-label", say("Current reference coverage", "Güncel kapsam"));

@@ -112,3 +112,11 @@ test("every screen except the landing page has one level-1 heading and the landi
   h.click("#caseModule"); assert.equal(title.hidden, false); assert.ok(title.textContent.length > 3);
   h.click("#mainContent"); assert.equal(title.hidden, true);
 });
+
+
+test("protected module landmarks have separate Turkish accessible names", () => {
+ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+ const labels = [...html.matchAll(/<section[^>]*data-en-aria-label="([^"]+)" data-tr-aria-label="([^"]+)"/g)];
+ assert.ok(labels.length >= 7);
+ for (const [, en, tr] of labels) { assert.notEqual(en, tr); assert.doesNotMatch(tr, /Hunter|Practice|Comparisons|Patterns/); }
+});

@@ -32,7 +32,7 @@ test("templated interface strings translate and leave the stored value intact", 
   const translate = window.DOCUTIS_LOCALE.translate;
   assert.equal(translate("1 condition shown."), "1 tanı gösteriliyor.");
   assert.equal(translate("62 conditions shown."), "62 tanı gösteriliyor.");
-  assert.equal(translate("Alternative name: AK; solar keratosis"), "Diğer ad: AK; solar keratosis");
+  assert.equal(translate("Alternative name: AK; solar keratosis"), "Diğer ad: AK; solar keratoz");
   assert.equal(translate("Close details for Actinic Keratosis"), "Ayrıntıları kapat: Aktinik keratoz");
   assert.equal(translate("Open details for Basal Cell Carcinoma"), "Bazal hücreli karsinom ayrıntılarını aç");
   assert.equal(translate("Clinical review status: Clinical review pending"), "Klinik inceleme durumu: Hekim incelemesi bekleniyor");
@@ -73,4 +73,18 @@ test("every structured differential name and gloss has a separate Turkish draft"
     }
   }
   assert.ok(seen.size >= 19);
+});
+
+
+test("reference aliases, coding chips, photo metadata and numeric patient ages stay Turkish", () => {
+  const { window } = loadLocale(), translate = window.DOCUTIS_LOCALE.translate;
+  for (const disease of window.DOCUTIS_DATA.diseases) {
+    assert.equal(translate("Alternative name: " + disease.alternative), "Diğer ad: " + translate(disease.alternative));
+    if (/[a-z]{3} [a-z]{3}/i.test(disease.alternative)) assert.notEqual(translate(disease.alternative), disease.alternative, disease.alternative);
+  }
+  assert.equal(translate("ICD-O 3.2 morphology: 8832/1"), "ICD-O 3.2 morfoloji: 8832/1");
+  assert.equal(translate("Anatomical site: Thigh"), "Anatomik yerleşim: Uyluk");
+  assert.equal(translate("clinical-photo · Diagnosis: Melanoma in situ"), "Klinik fotoğraf · Tanı: Melanom in situ");
+  assert.equal(translate("Age: 54 years, per the figure caption"), "Yaş: 54 (şekil açıklamasına göre)");
+  assert.equal(translate("Age: 32 years at these photographs, per the source case text"), "Yaş: 32 (fotoğraflar çekildiğinde) (kaynak vaka metnine göre)");
 });

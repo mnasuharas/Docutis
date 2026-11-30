@@ -435,7 +435,7 @@ test("the home strip mounts into the page, opens the daily review and follows th
   const select = { addEventListener(type, fn) { listeners.change = fn; } };
   const doc = { documentElement: { lang: "en" }, getElementById: id => id === "studyStrip" ? host : id === "docutisLanguage" ? select : null };
   const store = {};
-  const win = { document: doc, location: { href: "https://example.org/Docutis/index.html", hash: "" }, history: { state: null, replaceState(state, title, url) { win.replaced = url; } },
+  const win = { document: doc, location: { href: "https://example.org/Docutis/index.html", hash: "" }, history: { state: null, pushState(state, title, url) { win.replaced = url; win.location.href = new URL(url, win.location.href).href; win.location.hash = new URL(win.location.href).hash; } },
     localStorage: { getItem: key => store[key] ?? null }, addEventListener() {}, Event: class {}, dispatchEvent() {} };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "study-strip.js"), "utf8"), { window: win, URL, Date, Set, Number, JSON, Object, Array, String, Math, module: undefined });
   assert.equal(host.hidden, false);
@@ -443,7 +443,7 @@ test("the home strip mounts into the page, opens the daily review and follows th
   doc.documentElement.lang = "tr"; listeners.change();
   assert.equal(host.textContent, "Günlük Tekrar: 12 görüntülük kısa bir oturumla başla");
   host.listeners.click({ preventDefault() {} });
-  assert.equal(win.replaced, "/Docutis/index.html?insitu=daily");
+  assert.equal(win.replaced, "/Docutis/index.html?insitu=daily#inSituModule");
   assert.equal(win.location.hash, "#inSituModule");
 });
 
@@ -555,4 +555,39 @@ test("exam records in the study record are validated, capped and merged without 
   const merged = study.mergeStudy(study.sanitizeStudy({ version: 1, exams: [good(1), good(2)], activeExam: raw.activeExam }), study.sanitizeStudy({ version: 1, exams: [good(2), good(3)] }));
   assert.deepEqual(merged.exams.map(exam => exam.at), [1700000000001, 1700000000002, 1700000000003]);
   assert.ok(merged.activeExam, "this device's running exam is kept");
+});
+
+
+test("home shortcuts preserve browser history and modified clicks, repaint after the actual language change and refresh from storage", () => {
+  const listeners = {}, events = {};
+  const makeLink = part => ({ textContent: "", hidden: true, listeners: {}, getAttribute: () => part,
+    addEventListener(type, fn) { this.listeners[type] = fn; } });
+  const host = makeLink("daily"), weak = makeLink("weak"), exam = makeLink("exam"), backup = makeLink("backup");
+  const links = [host, weak, exam, backup], store = {};
+  const select = { addEventListener(type, fn) { listeners[type] = fn; } };
+  const doc = { documentElement: { lang: "en" }, querySelectorAll: () => links,
+    getElementById: id => id === "studyStrip" ? host : id === "docutisLanguage" ? select : null };
+  let languageChanged, changed = 0;
+  const win = { document: doc, location: { href: "https://example.org/Docutis/?condition=acne&nachsorge=old#mainContent" },
+    history: { state: { keep: true }, pushState(state, title, url) { assert.equal(state.keep, true); win.location.href = new URL(url, win.location.href).href; } },
+    MutationObserver: class { constructor(fn) { languageChanged = fn; } observe() {} },
+    localStorage: { getItem: key => store[key] ?? null }, addEventListener(type, fn) { events[type] = fn; },
+    Event: class {}, dispatchEvent() { changed++; } };
+  strip.mount(win);
+  listeners.change(); // This listener can run before locale.js updates the language.
+  doc.documentElement.lang = "tr"; languageChanged();
+  assert.match(host.textContent, /^Günlük Tekrar/);
+  let prevented = false;
+  exam.listeners.click({ ctrlKey: true, preventDefault() { prevented = true; } });
+  assert.equal(prevented, false); assert.equal(changed, 0);
+  for (const [link, part] of [[host, "daily"], [weak, "weak"], [exam, "exam"], [backup, "backup"]]) {
+    link.listeners.click({ preventDefault() {} });
+    const url = new URL(win.location.href);
+    assert.equal(url.searchParams.get("insitu"), part); assert.equal(url.hash, "#inSituModule");
+    assert.equal(url.searchParams.has("condition"), false); assert.equal(url.searchParams.has("nachsorge"), false);
+  }
+  assert.equal(changed, 4);
+  store["docutis-insitu-v1"] = JSON.stringify({ items: { x: { due: 0 } } });
+  events.storage();
+  assert.match(host.textContent, /1 görüntünün zamanı geldi/);
 });

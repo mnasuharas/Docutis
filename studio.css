@@ -200,3 +200,15 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 @media (prefers-reduced-motion: reduce) {
   .studio-path, .studio-course { transition: none; }
 }
+
+/* Direct access to the everyday study tools, without loading the training engine. */
+.studio-daily { margin-block: 24px; padding: 20px; border: 1px solid var(--color-border); border-radius: 16px; }
+.studio-daily h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.studio-daily .studio-strip { margin: 0 0 12px; }
+.studio-daily .studio-strip::after { content: none; }
+.studio-study-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.studio-study-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 10px; font-size: 1rem; text-decoration: none; }
+.studio-study-actions a:hover { text-decoration: underline; }
+.studio-study-actions a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.studio-study-note { margin: 12px 0 0; font-size: .875rem; line-height: 1.5; }
+@media (max-width: 700px) { .studio-study-actions { flex-direction: column; } .studio-daily { padding: 16px; } }

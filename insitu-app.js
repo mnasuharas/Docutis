@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-9";
+  const STAMP = "is-10";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -881,7 +881,7 @@
     }
     if (!engine) { add(panel, "p", say("Loading the quiz…", "Sınav yükleniyor…"), "insitu-status", { role: "status" }); loadQuiz(); return; }
     if (view.quizView === "practice" && (!view.session || view.session.asked === 0) && !view.answered) add(panel, "p", pick(data.quiz.intro), "insitu-lead");
-    const bar = add(panel, "div", null, "insitu-subnav", { role: "group", "aria-label": say("Quiz views", "Sınav görünümleri") });
+    const bar = add(panel, "div", null, "insitu-subnav", { role: "group", "aria-label": say("Study views", "Çalışma görünümleri") });
     const active = view.queue ? view.queue.tab : view.quizView;
     [["practice", say("Practice", "Çalışma")], ["daily", say("Daily Review", "Günlük Tekrar")], ["exam", say("Exam Mode", "Sınav Modu")], ["localization", say("Find the Clue", "İpucunu Görüntüde Bul")], ["weak", say("My Weak Spots", "Zayıf Noktalarım")], ["stats", say("Statistics", "İstatistik")], ["backup", say("Backup", "Yedek")]].forEach(([id, label]) => {
       const b = button(bar, label, () => selectQuizView(id), "insitu-button" + (active === id ? " insitu-active" : ""));

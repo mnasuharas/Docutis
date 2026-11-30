@@ -191,17 +191,17 @@
   const offlineView = { running: false, done: 0, total: 0, failed: 0, finished: false };
   function renderOffline(panel, api) {
     const { add, button, say, images } = api;
-    add(panel, "h3", say("Use Without a Connection", "Bağlantısız Kullanım"), "insitu-subtitle");
+    add(panel, "h3", say("Use Without a Connection", "Çevrimdışı Kullanım"), "insitu-subtitle");
     const bytes = images.reduce((sum, image) => sum + (image.bytes || 0), 0);
     const megabytes = Math.round(bytes / 1048576);
     add(panel, "p", say("Docutis keeps the pages you opened and the images you viewed on this device. To practise somewhere without signal, store every In Situ image now (about " + megabytes + " MB, once, ideally on Wi-Fi). Your progress is saved on the device either way.", "Docutis, açtığın sayfaları ve baktığın görüntüleri bu cihazda tutar. Sinyalsiz bir yerde çalışmak için tüm In Situ görüntülerini şimdi sakla (yaklaşık " + megabytes + " MB, bir kez, mümkünse Wi-Fi ile). İlerlemen her durumda cihazda kaydedilir."), "insitu-muted");
-    const controlled = typeof navigator !== "undefined" && Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
+    const controlled = () => typeof navigator !== "undefined" && Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
     const status = add(panel, "p", "", "insitu-muted", { role: "status", id: "insitu-offline-status" });
     const paint = () => {
       status.textContent = offlineView.running ? say("Storing images: " + offlineView.done + " of " + offlineView.total + "…", "Görüntüler saklanıyor: " + offlineView.total + " görüntüden " + offlineView.done + "…")
-        : offlineView.finished ? (offlineView.failed ? say("Stored " + (offlineView.total - offlineView.failed) + " of " + offlineView.total + " images. Try again when the connection is better.", "Saklanan: " + offlineView.total + " görüntüden " + (offlineView.total - offlineView.failed) + ". Bağlantı düzeldiğinde tekrar dene.")
+        : offlineView.finished ? (offlineView.failed ? say("Stored " + (offlineView.total - offlineView.failed) + " of " + offlineView.total + " images. Some images could not be stored. Check your connection and free storage, then try again.", "Saklanan: " + offlineView.total + " görüntüden " + (offlineView.total - offlineView.failed) + ". Bazı görüntüler kaydedilemedi. Bağlantını ve boş depolama alanını kontrol edip tekrar dene.")
           : say("All " + offlineView.total + " images are stored on this device.", "Tüm " + offlineView.total + " görüntü bu cihazda saklandı."))
-        : controlled ? "" : say("Offline storage starts after the page has been open for a moment. Reload once if this button stays unavailable. It needs a secure (https) address.", "Çevrimdışı saklama, sayfa bir süre açık kaldıktan sonra başlar. Düğme kullanılamıyorsa bir kez yenile. Güvenli (https) adres gerekir.");
+        : controlled() ? "" : say("Offline storage starts after the page has been open for a moment. Reload once if this button stays unavailable. It needs a secure (https) address.", "Çevrimdışı saklama, sayfa bir süre açık kaldıktan sonra başlar. Düğme kullanılamıyorsa bir kez yenile. Güvenli (https) adres gerekir.");
     };
     const start = button(panel, say("Store All Images on This Device", "Tüm Görüntüleri Bu Cihaza Sakla"), () => {
       if (offlineView.running) return;
@@ -211,20 +211,30 @@
       const worker = async () => {
         while (queue.length) {
           const file = queue.shift();
-          try { const response = await fetch(file); if (!response.ok) offlineView.failed += 1; else await response.blob(); } catch (error) { offlineView.failed += 1; }
+          try { const response = await fetch(file); if (!response.ok) offlineView.failed += 1; else {
+            await response.blob();
+            // A successful network response alone does not mean the browser stored it (for example, storage may be full).
+            const cached = typeof caches !== "undefined" && await caches.match(new URL(file, window.location.href).href);
+            if (!cached) offlineView.failed += 1;
+          } } catch (error) { offlineView.failed += 1; }
           offlineView.done += 1; paint();
         }
       };
       Promise.all([worker(), worker(), worker(), worker()]).then(() => { offlineView.running = false; offlineView.finished = true; start.disabled = false; paint(); });
     }, "insitu-button");
-    start.disabled = !controlled || offlineView.running;
+    const updateAvailability = () => { start.disabled = !controlled() || offlineView.running; paint(); };
+    if (!controlled() && typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
+      navigator.serviceWorker.addEventListener("controllerchange", updateAvailability, { once: true });
+    }
+    updateAvailability();
+    add(panel, "p", say("Only stored content works offline; external sources still need a connection. Browser cleanup or storage pressure can remove saved files. Keep a separate progress backup.", "Çevrimdışıyken yalnızca kaydedilmiş içerik açılır; dış kaynaklar için internet gerekir. Tarayıcı temizliği veya depolama alanının dolması kayıtları silebilir. İlerlemenin ayrıca yedeğini al."), "insitu-muted");
     paint();
   }
 
   function renderBackup(panel, api) {
     const { add, button, say, pick, study, images } = api;
     const note = (en, tr, tone) => { backupView.message = pick({ en, tr }); backupView.tone = tone || "ok"; api.view.refocus = "insitu-backup-status"; api.render(); };
-    add(panel, "h3", say("Backup and Transfer", "Yedek ve Aktarım"), null, { tabindex: "-1", id: "insitu-study-title" });
+    add(panel, "h3", say("Backup and Transfer", "Yedekleme ve Aktarma"), null, { tabindex: "-1", id: "insitu-study-title" });
     add(panel, "p", say("Your progress lives only in this browser. To move it between your phone and your computer, save a backup file (or copy the text) here and import it on the other device. It contains your quiz progress, study days, exam results and saved revisit lists, and nothing else.", "İlerlemen yalnızca bu tarayıcıda durur. Telefonla bilgisayar arasında taşımak için burada bir yedek dosyası kaydet (ya da metni kopyala) ve diğer cihazda içe aktar. Yedek; sınav ilerlemeni, çalışma günlerini, sınav sonuçlarını ve kaydettiğin tekrar listelerini içerir, başka bir şey içermez."), "insitu-lead");
     const status = add(panel, "p", backupView.message || "", backupView.tone === "error" ? "insitu-callout insitu-error" : backupView.message ? "insitu-callout" : "insitu-muted", { role: "status", id: "insitu-backup-status", tabindex: "-1" });
     if (!backupView.message) status.hidden = true;
