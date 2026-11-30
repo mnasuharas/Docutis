@@ -16,7 +16,7 @@ For every image record:
 
 1. Capture the Commons/publisher page URL as `sourceUrl`.
 2. Record creator, license, license URL, attribution text and whether attribution is required.
-3. Set `sourceVerificationStatus: "verified"` only after a human re-check of the license page.
+3. Set `sourceVerificationStatus: "verified"` after a human re-check of the license page, or a source re-check explicitly delegated to AI by the project owner. For delegated checks, record `verificationMethod` and `verificationEvidence`; never describe these as human verification. This exception does not waive license, attribution, consent or clinical-review requirements.
 4. Set `patientIdentifiable: false` only when the educational use is non-identifying; document `consentBasis` (publication consent, open-access paper statement, clinician own-work non-patient schematic, etc.).
 5. Prefer unmodified bytes. If resized/recompressed for web delivery, set `modificationStatus: "other-described"` and explain in `modificationsNotes`. Share-alike obligations apply to adaptations of CC BY-SA works.
 6. Store files under `assets/media/cases/` with stable filenames.
