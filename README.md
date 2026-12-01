@@ -181,6 +181,8 @@ The project intentionally begins with a lightweight architecture so that it rema
 
 ## Running Locally
 
+Clinical Cases also includes five bilingual **Published Case Studies**: observe, compare alternatives, then reveal the published diagnosis. Four use externally linked source figures because redistribution rights are restricted or unresolved; one includes CC BY 4.0 clinical, dermoscopic and tissue images. These are supplemental reading exercises, separate from scored training and the core case count. All remain physician-review required. See [source and licensing notes](SOURCE_STUDIES_20261202.md).
+
 Use a local HTTP server from the repository root, for example `python3 -m http.server 8080`. Open the home page first, then select a case exercise to check on-demand loading. The GitHub Pages deployment remains a static, dependency-free site.
 
 
