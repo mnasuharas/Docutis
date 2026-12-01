@@ -1,0 +1,17 @@
+.source-studies { margin-block: 1.5rem 2rem; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--border, #b8c5d6); border-radius: 1rem; }
+.source-studies h3 { margin-top: 0; }
+.source-studies p, .source-studies label, .source-studies select, .source-studies button, .source-studies a { font-size: 1rem; }
+.study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.study-card { padding: 1rem; border: 1px solid var(--border, #b8c5d6); border-radius: .75rem; display: flex; flex-direction: column; align-items: flex-start; }
+.study-card h4 { margin: 0; }
+.study-card button { margin-top: auto; }
+.study-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-block: 1rem; }
+.study-field { display: grid; gap: .5rem; min-width: 0; }
+.study-field select { min-height: 2.75rem; width: 100%; padding: .5rem; border-radius: .5rem; color: inherit; background: var(--surface, #fff); border: 1px solid var(--border, #b8c5d6); }
+.study-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.source-studies figure { margin: 1rem 0; }
+.source-studies img { display: block; max-width: 100%; height: auto; border-radius: .5rem; }
+.source-studies figcaption { margin-top: .5rem; font-size: .875rem; }
+.study-reveal { border-inline-start: .25rem solid var(--accent, #275ecb); padding-inline-start: 1rem; margin-block: 1.25rem; }
+.source-studies a { overflow-wrap: anywhere; }
+.source-studies button { min-height: 2.75rem; white-space: normal; }
