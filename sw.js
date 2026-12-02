@@ -7,13 +7,14 @@
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
 "use strict";
 
-const VERSION = "docutis-sw-plain-en-1";
+const VERSION = "docutis-sw-lazy-groups-1";
 const SHELL_CACHE = VERSION + "-shell";
 const IMAGE_CACHE = VERSION + "-images";
 const IMAGE_LIMIT = 700;
 const SHELL_LIMIT = 400;
 const IMAGE_PATTERN = /\.(?:jpe?g|png|webp|gif|svg|avif)$/i;
 const NAVIGATION_TIMEOUT_MS = 5000;
+const PRECACHE_BATCH = 6;
 
 function sameOrigin(url) { return url.origin === self.location.origin; }
 
@@ -30,19 +31,34 @@ function assetsFromInsitu(source) {
   return [...new Set(source.match(/"insitu-[\w-]+\.js"/g) || [])].map(name => name.slice(1, -1) + "?v=" + stamp);
 }
 
+// Files the home page loads itself come first; the on-demand screens follow in small batches so the download does not crowd out
+// what the reader is doing. On a data saver the on-demand files are left to cache the first time a screen asks for them.
+function dataSaver() {
+  const connection = typeof self.navigator === "object" && self.navigator ? self.navigator.connection : null;
+  return Boolean(connection && connection.saveData);
+}
+
 async function precache() {
   const cache = await caches.open(SHELL_CACHE);
   const page = await fetch("index.html", { cache: "reload" });
   if (!page.ok) return;
   const html = await page.clone().text();
   await cache.put("index.html", page);
-  const urls = new Set(assetsFromHtml(html));
+  const eager = new Set(assetsFromHtml(html.replace(/<template[\s\S]*?<\/template>/g, "")));
+  const lazy = new Set(assetsFromHtml(html));
+  eager.forEach(url => lazy.delete(url));
   try {
     const shell = await fetch("insitu-app.js?v=" + ((html.match(/insitu-app\.js\?v=([\w-]+)/) || [])[1] || ""), { cache: "reload" });
-    if (shell.ok) assetsFromInsitu(await shell.text()).forEach(url => urls.add(url));
+    if (shell.ok) assetsFromInsitu(await shell.text()).forEach(url => { if (!eager.has(url)) lazy.add(url); });
   } catch (error) { /* The In Situ data caches the first time the screen opens. */ }
   // One failing file must not abort the rest, so each is added on its own.
-  await Promise.all([...urls].map(url => cache.add(new Request(url, { cache: "reload" })).catch(() => {})));
+  // The page fetched its own files moments ago, so they come from the browser cache instead of the network a second time.
+  // The on-demand files were not fetched yet, so they are always requested fresh.
+  const add = (url, mode) => cache.add(new Request(url, { cache: mode })).catch(() => {});
+  await Promise.all([...eager].map(url => add(url, "default")));
+  if (dataSaver()) return;
+  const rest = [...lazy];
+  for (let index = 0; index < rest.length; index += PRECACHE_BATCH) await Promise.all(rest.slice(index, index + PRECACHE_BATCH).map(url => add(url, "reload")));
 }
 
 self.addEventListener("install", event => {

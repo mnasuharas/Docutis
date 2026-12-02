@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="pink-case.css?v=1">
   <link rel="stylesheet" href="source-study.css?v=20261202-1">
   <link rel="stylesheet" href="contrast-lab.css?v=2">
-  <link rel="stylesheet" href="studio.css?v=is-11">
+  <link rel="stylesheet" href="studio.css?v=lazy-groups-1">
   <link rel="stylesheet" href="mimic.css?v=blind-transfer-1">
   <link rel="stylesheet" href="insitu.css?v=is-12">
   <link rel="stylesheet" href="praxis-pilot.css?v=handout-2">
@@ -541,48 +541,48 @@
 <script src="case-prose-locale.js?v=20261130-caseB"></script>
 </template>
 <template id="caseScripts">
-<script src="case-data.js?v=20261130-caseB"></script>
-<script src="pattern-data.js"></script>
-<script src="case-app.js?v=tab-name-20261201"></script>
-<script src="source-study-data.js?v=20261202-5"></script>
-<script src="source-study-app.js?v=20261202-3"></script>
-<script src="pattern-exercise.js?v=en-headings-2"></script>
-<script src="training-data.js"></script>
-<script src="training-engine.js"></script>
-<script src="training-app.js?v=tr-row-fix-20261129c"></script>
-<script src="subtle-clue-data.js?v=tr-headings-1"></script>
-<script src="early-clue-data.js?v=1"></script>
-<script src="subtle-clue-app.js?v=hc-1"></script>
-<script src="balanced-clue-app.js?v=tr-headings-1"></script>
-<script src="contrast-lab-media.js?v=1"></script>
-<script src="contrast-lab-data.js?v=1"></script>
-<script src="contrast-lab-app.js?v=tr-headings-2"></script>
-<script src="pink-media.js?v=1"></script>
-<script src="pink-case-data.js?v=1"></script>
-<script src="pink-case-app.js?v=tr-headings-2"></script>
-<script src="pattern-context-data.js?v=tr-headings-1"></script>
-<script src="pattern-context-app.js?v=tr-headings-2"></script>
-<script src="mimic-data.js?v=1"></script>
-<script src="mimic-app.js?v=hc-2"></script>
-<script src="pattern-lessons.js?v=guided-comparison-1"></script>
-<script src="transfer-practice.js?v=blind-transfer-1"></script>
+<script src="case-data.js?v=20261130-caseB" data-group="core"></script>
+<script src="pattern-data.js" data-group="core"></script>
+<script src="case-app.js?v=tab-name-20261201" data-group="cases"></script>
+<script src="source-study-data.js?v=20261202-5" data-group="sources"></script>
+<script src="source-study-app.js?v=20261202-3" data-group="sources"></script>
+<script src="pattern-exercise.js?v=en-headings-2" data-group="pattern"></script>
+<script src="training-data.js" data-group="training"></script>
+<script src="training-engine.js" data-group="training"></script>
+<script src="training-app.js?v=tr-row-fix-20261129c" data-group="training"></script>
+<script src="subtle-clue-data.js?v=tr-headings-1" data-group="clues"></script>
+<script src="early-clue-data.js?v=1" data-group="clues"></script>
+<script src="subtle-clue-app.js?v=hc-1" data-group="clues"></script>
+<script src="balanced-clue-app.js?v=tr-headings-1" data-group="clues"></script>
+<script src="contrast-lab-media.js?v=1" data-group="contrast"></script>
+<script src="contrast-lab-data.js?v=1" data-group="contrast"></script>
+<script src="contrast-lab-app.js?v=tr-headings-2" data-group="contrast"></script>
+<script src="pink-media.js?v=1" data-group="pink"></script>
+<script src="pink-case-data.js?v=1" data-group="pink"></script>
+<script src="pink-case-app.js?v=tr-headings-2" data-group="pink"></script>
+<script src="pattern-context-data.js?v=tr-headings-1" data-group="context"></script>
+<script src="pattern-context-app.js?v=tr-headings-2" data-group="context"></script>
+<script src="mimic-data.js?v=1" data-group="mimic"></script>
+<script src="mimic-app.js?v=hc-2" data-group="mimic"></script>
+<script src="pattern-lessons.js?v=guided-comparison-1" data-group="lessons"></script>
+<script src="transfer-practice.js?v=blind-transfer-1" data-group="lessons"></script>
 </template>
 <template id="insituScripts">
 <script src="insitu-app.js?v=is-12"></script>
 </template>
-<script src="case-loader.js?v=3"></script>
+<script src="case-loader.js?v=lazy-groups-1"></script>
 <script src="praxis-pilot-data.js?v=tr-no-german-20261128b"></script>
 <script src="praxis-catalog-data.js?v=plain-en-1"></script>
 <script src="praxis-title-tr.js?v=tr-titles-1"></script>
 <script src="praxis-pilot.js?v=plain-en-1"></script>
-<script src="app.js?v=plain-en-1"></script>
+<script src="app.js?v=lazy-groups-1"></script>
 <script src="melanoma-staging.js"></script>
 <script src="followup-app.js?v=plain-en-1"></script>
 <script src="nachsorge-app.js?v=plain-en-1"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
 <script src="study-strip.js?v=is-11"></script>
-<script src="studio.js?v=plain-en-1"></script>
-<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { window.setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }, 1500); });</script>
+<script src="studio.js?v=lazy-groups-1"></script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { var register = function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }; window.setTimeout(function () { if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 8000 }); else register(); }, 3000); });</script>
 
 
 </body>

@@ -642,7 +642,7 @@
         if (step.kind === "follow-up") window.DOCUTIS_NACHSORGE_APP?.openProtocol?.(step.assetId);
         if (step.kind === "case") {
           if (window.DOCUTIS_CASE_APP) window.DOCUTIS_CASE_APP.openCase?.(step.assetId);
-          else window.DOCUTIS_LOAD_CASES?.().then(() => {
+          else window.DOCUTIS_LOAD_CASES?.(["cases"]).then(() => {
             if (window.location?.hash === "#caseModule") window.DOCUTIS_CASE_APP?.openCase?.(step.assetId);
           }, () => {});
         }
@@ -709,7 +709,7 @@
       launch.addEventListener("click", event => {
         if (event && typeof event.preventDefault === "function") event.preventDefault();
         if (!window.DOCUTIS_CASE_APP && window.DOCUTIS_LOAD_CASES) {
-          window.DOCUTIS_LOAD_CASES().then(() => {
+          window.DOCUTIS_LOAD_CASES(["cases"]).then(() => {
             if (window.location?.hash === "#caseModule") window.DOCUTIS_CASE_APP?.openPathway?.(disease.id);
           }, () => {});
           return;
@@ -908,8 +908,8 @@
     addReferencesSection(content, disease);
     detailsElement.appendChild(content);
     displayedCondition = id;
-    if (!window.DOCUTIS_CASES && window.DOCUTIS_LOAD_CASES) {
-      window.DOCUTIS_LOAD_CASES().catch(() => {});
+    if (!window.DOCUTIS_CASE_APP && window.DOCUTIS_LOAD_CASES) {
+      window.DOCUTIS_LOAD_CASES(["cases"]).catch(() => {});
     }
     detailsElement.hidden = false;
     const hash = window.location ? new URL(window.location.href).hash : "";

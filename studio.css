@@ -212,3 +212,9 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .studio-study-actions a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .studio-study-note { margin: 12px 0 0; font-size: .875rem; line-height: 1.5; }
 @media (max-width: 700px) { .studio-study-actions { flex-direction: column; } .studio-daily { padding: 16px; } }
+
+/* Touch targets on the home screen: the brand link, the figure credit links and the evidence link are each at least 44px tall. */
+.brand { min-height: 44px; }
+.studio-art figcaption { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; }
+.studio-art figcaption a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.studio-home-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
