@@ -86,15 +86,15 @@
     const item = catalog.find(item => item.id === current), group = item ? item.group : "home";
     back.href = group === "home" ? "#mainContent" : "#" + group;
     back.textContent = group === "home" ? say("← Home", "← Ana Sayfa") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
-    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nachsorgeModule" ? say("Follow-Up (Nachsorge)", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : say("About & Evidence", "Proje ve Kanıtlar");
+    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
       // Every screen except the landing page needs one level-1 heading; the toolbar label is hidden on small screens and the hubs have no toolbar.
       title.textContent = current === "learn" ? say("Case Studio", "Vaka Eğitimleri") : current === "patterns" ? say("Pattern Studio", "Patern Eğitimleri") : label.textContent;
       title.hidden = current === "home";
     }
-    if (current === "nachsorgeModule") document.title = say("Follow-Up (Nachsorge) | Docutis", "Tümör Takibi | Docutis");
-    else if (/^(?:Follow-Up \(Nachsorge\)|Tümör Takibi) \| Docutis$/.test(document.title)) document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
+    if (current === "nachsorgeModule") document.title = say("Follow-Up | Docutis", "Tümör Takibi | Docutis");
+    else if (/^(?:Follow-Up|Tümör Takibi) \| Docutis$/.test(document.title)) document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
   }
   const caseViews = new Set(["patternContextModule", "caseModule", "trainingModule", "guidedPatternModule", "mimicModule", "contrastLabModule", "pinkCaseModule", "subtleClueModule", "patternModule"]);
   let loadedCaseViews = false;

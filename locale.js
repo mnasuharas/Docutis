@@ -30,7 +30,7 @@
     "Learn Melanoma is a teaching sequence. It does not certify competence, estimate a probability, or act as a diagnostic device. New cases stay review required. Teaching type is a lesson shape, not a diagnosis and not a score.": "Melanom eğitimi bir öğrenme dizisidir. Yetkinlik belgelemez, olasılık hesaplamaz ve tanı aracı olarak kullanılmaz. Yeni vakalar inceleme bekler. Eğitim türü dersin biçimini tanımlar.", "Skip to main content": "Ana içeriğe geç",
     "Training": "Eğitim", "Cases": "Vakalar", "Conditions": "Tanılar",
     "Follow-up": "Takip", "Quiz": "Test", "Clinical review": "Klinik inceleme",
-    "About": "Hakkında", "Primary navigation": "Ana gezinme",
+    "About": "Hakkında", "Practice": "Uygulama", "Primary navigation": "Ana gezinme",
     "Docutis Home": "Docutis Ana Sayfa",
     "Dermatology education and reference": "Dermatoloji eğitimi ve başvuru kaynağı",
     "Learn dermatology through cases.": "Dermatolojiyi vakalarla öğrenin.",

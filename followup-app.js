@@ -13,7 +13,7 @@
     sollte: "recommendation",
     "sollte (EK)": "expert consensus recommendation",
     "Schema 9.2": "schedule 9.2",
-    kann: "may (kann)"
+    kann: "may"
   });
   const consensusStrengths = Object.freeze({
     Konsens: "consensus",
@@ -73,6 +73,20 @@
     return "Not specified";
   }
 
+  // Display only. Stored protocol wording stays in the data so review fingerprints do not move.
+  function plainEnglishNote(note) {
+    return String(note)
+      .replace(/\s*\(soll\)/g, "")
+      .replace(/\s*\(sollte\)/g, "")
+      .replace(/\s*\(kann,\s*bedarfsorientiert\)/g, "")
+      .replace(/\s*\(kann\)/g, "")
+      .replace(/\bis soll\b/g, "is a strong recommendation")
+      .replace(/\bis kann\b/g, "may be used")
+      .replace(/\bNachsorge\b/g, "follow-up")
+      .replace(/\s{2,}/g, " ")
+      .replace(/\s+([.,;:])/g, "$1");
+  }
+
   function recommendationText(recommendation) {
     if (!recommendation || recommendation.status === "not_specified") return "Not specified in the guideline";
     if (recommendation.status === "not_routinely_scheduled") return "Not routinely scheduled";
@@ -120,8 +134,8 @@
 
     const heading = append(result, "h3", `${protocol.diseaseLabel}: ${group.label}`);
     heading.id = "followUpResultHeading";
-    append(result, "p", group.description, "follow-up-group-description");
-    append(result, "p", period.label, "follow-up-period-label");
+    append(result, "p", plainEnglishNote(group.description), "follow-up-group-description");
+    append(result, "p", plainEnglishNote(period.label), "follow-up-period-label");
 
     const grid = append(result, "div", null, "follow-up-results-grid");
     data.modalities.forEach(modality => {
@@ -130,20 +144,20 @@
       append(card, "h4", modality.label);
       append(card, "p", recommendationText(recommendation), recommendation ? `recommendation-${recommendation.status}` : "recommendation-unspecified");
       if (recommendation?.evidenceScope) append(card, "p", evidenceScopes[recommendation.evidenceScope] || recommendation.evidenceScope, "recommendation-scope");
-      if (recommendation?.note) append(card, "p", recommendation.note, "follow-up-note");
+      if (recommendation?.note) append(card, "p", plainEnglishNote(recommendation.note), "follow-up-note");
       if (recommendation?.recommendationBasis) {
         append(card, "p", recommendationBasisText(recommendation.recommendationBasis), "recommendation-strength");
       }
     });
 
-    [...period.notes, ...(group.notes || []), ...protocol.notes].forEach(note => append(result, "p", note, "follow-up-note"));
+    [...period.notes, ...(group.notes || []), ...protocol.notes].forEach(note => append(result, "p", plainEnglishNote(note), "follow-up-note"));
 
     if (group.contextSections?.length) {
       const context = append(result, "aside", null, "follow-up-context");
       group.contextSections.forEach(section => {
         const item = append(context, "section", null, "follow-up-context-section");
-        append(item, "h4", section.title);
-        append(item, "p", section.text);
+        append(item, "h4", plainEnglishNote(section.title));
+        append(item, "p", plainEnglishNote(section.text));
       });
     }
 
@@ -153,7 +167,7 @@
     append(provenance, "p", `Guideline jurisdiction: ${protocol.jurisdictionLabel} · ${protocol.guideline.guidelineSystem}`);
     append(provenance, "p", `Version: ${protocol.guideline.version} · ${protocol.guideline.publishedAt}`);
     append(provenance, "p", `AWMF register: ${protocol.guideline.registerNumber}`);
-    append(provenance, "p", `Recommendation location: ${protocol.guideline.recommendationLocation}`);
+    append(provenance, "p", `Recommendation location: ${plainEnglishNote(protocol.guideline.recommendationLocation)}`);
     const sourceLink = append(provenance, "a", "Open the official guideline (new tab)");
     sourceLink.href = protocol.guideline.sourceUrl;
     sourceLink.target = "_blank";
@@ -264,7 +278,7 @@
         resection: get("R").value
       });
       const thickness = t.roundedThickness ? ` · Breslow (AJCC 8): ${say(t.roundedThickness, t.roundedThickness.replace(".", ","))} mm` : "";
-      append(stageResult, "p", `${say("T category (T-Kategorie)", "T kategorisi")}: ${t.category}${thickness}`, "melanoma-staging-category");
+      append(stageResult, "p", `${say("T category", "T kategorisi")}: ${t.category}${thickness}`, "melanoma-staging-category");
       if (assessment.kind === "outside-scope") {
         append(stageResult, "p", say("Regional or distant metastases fall outside this tool’s stage range (0–IIC).", "Bölgesel veya uzak metastazlar aracın evre aralığı (0–IIC) dışındadır."));
       } else if (assessment.kind === "t-incomplete") {
@@ -273,9 +287,9 @@
         const missing = [!get("N").value && "N", !get("M").value && "M"].filter(Boolean).join(" / ");
         append(stageResult, "p", say(`Stage cannot be assigned. Missing: ${missing}.`, `Evre belirlenemiyor. Eksik bilgi: ${missing}.`));
       } else {
-        append(stageResult, "p", say(`Clinical stage (klinische Stadiengruppe), N0/cM0: ${assessment.clinicalStage}.`, `Klinik evre N0/cM0: ${assessment.clinicalStage}.`));
+        append(stageResult, "p", say(`Clinical stage, N0/cM0: ${assessment.clinicalStage}.`, `Klinik evre N0/cM0: ${assessment.clinicalStage}.`));
         append(stageResult, "p", assessment.pathologicStage
-          ? say(`Pathological stage (pathologische Stadiengruppe): ${assessment.pathologicStage}.`, `Patolojik evre ${assessment.pathologicStage}.`)
+          ? say(`Pathological stage: ${assessment.pathologicStage}.`, `Patolojik evre ${assessment.pathologicStage}.`)
           : say("Pathological staging for this T category requires pN0.", "Bu T kategorisinde patolojik evreleme için pN0 gerekir."));
         if (assessment.pathologicStage === "IA" && assessment.clinicalStage === "IB") {
           append(stageResult, "p", say("Where these stage groups differ, the German S3 follow-up table is read from the pathologic stage. For this pT1b N0 result that is the stage IA row (S3-Leitlinie Melanom, version 3.3). This does not replace the stage written in the report.", "Bu evre grupları farklıysa Alman S3 takip tablosu patolojik evreden okunur. Bu pT1b N0 sonucu için bu, evre IA satırıdır (S3 melanom kılavuzu, sürüm 3.3). Raporda yazılı evrenin yerine geçmez."));
@@ -287,8 +301,8 @@
         }
         if (groupToOpen) {
           followUpButton.textContent = groupToOpen.id === "stage-ia" && assessment.clinicalStage === "IB"
-            ? say("Open the stage IA follow-up row (Nachsorgegruppe IA)", "Evre IA takip satırını aç")
-            : say("Open follow-up group (Nachsorgegruppe)", "Takip grubunu aç");
+            ? say("Open the stage IA follow-up row", "Evre IA takip satırını aç")
+            : say("Open follow-up group", "Takip grubunu aç");
           followUpButton.hidden = false;
         }
       }

@@ -343,8 +343,8 @@ test("melanoma staging opens an eligible follow-up reference and clears stale re
   get("N").value = "cN0";
   get("M").value = "cM0";
   submit();
-  assert.match(text(), /Clinical stage \(klinische Stadiengruppe\), N0\/cM0: IB/);
-  assert.match(text(), /Pathological stage \(pathologische Stadiengruppe\): IA/);
+  assert.match(text(), /Clinical stage, N0\/cM0: IB/);
+  assert.match(text(), /Pathological stage: IA/);
   assert.match(text(), /stage IA row \(S3-Leitlinie Melanom, version 3\.3\)/);
   assert.equal(next.hidden, false);
   next.dispatch("click");
@@ -360,7 +360,7 @@ test("melanoma staging opens an eligible follow-up reference and clears stale re
   get("N").value = "pN0";
   submit();
   assert.match(text(), /T2b/);
-  assert.match(text(), /Pathological stage \(pathologische Stadiengruppe\): IIA/);
+  assert.match(text(), /Pathological stage: IIA/);
   assert.equal(next.hidden, false);
   next.dispatch("click");
   assert.equal(elements.followUpGroup.value, "stage-ib-iib");

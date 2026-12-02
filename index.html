@@ -33,12 +33,12 @@
       <span class="logo">Docutis</span>
     </a>
     <div class="primary-links">
-      <a href="praxis.html" data-no-translate>Praxis</a>
+      <a href="praxis.html" data-en="Practice" data-tr="Uygulama" data-no-translate>Practice</a>
       <a href="#mainContent" data-studio-nav="home" data-en="Home" data-tr="Ana Sayfa" data-no-translate>Home</a>
       <a href="#learn" data-studio-nav="learn" data-en="Cases" data-tr="Vakalar" data-no-translate>Cases</a>
       <a href="#patterns" data-studio-nav="patterns" data-en="Patterns" data-tr="Paternler" data-no-translate>Patterns</a>
       <a href="#inSituModule" data-studio-nav="inSituModule" data-en="In Situ Hunter" data-tr="In Situ Avcısı" data-no-translate>In Situ Hunter</a>
-      <a href="#nachsorgeModule" data-studio-nav="nachsorgeModule" data-en="Follow-Up (Nachsorge)" data-tr="Tümör Takibi" data-no-translate>Follow-Up (Nachsorge)</a>
+      <a href="#nachsorgeModule" data-studio-nav="nachsorgeModule" data-en="Follow-Up" data-tr="Tümör Takibi" data-no-translate>Follow-Up</a>
       <a href="#searchPanel" data-studio-nav="reference" data-en="Reference" data-tr="Tanı Rehberi" data-no-translate>Reference</a>
       <a href="#about">About</a>
     </div>
@@ -282,7 +282,7 @@
     <div class="section-heading">
       <div>
         <p class="eyebrow" data-en="Germany · in clinic" data-tr="Almanya · poliklinikte">Germany · in clinic</p>
-        <h2 id="nachsorgeTitle" data-en="Follow-Up (Nachsorge)" data-tr="Tümör Takibi">Follow-Up (Nachsorge)</h2>
+        <h2 id="nachsorgeTitle" data-en="Follow-Up" data-tr="Tümör Takibi">Follow-Up</h2>
         <p class="nachsorge-subtitle" lang="tr" data-no-translate>Kılavuza göre tedavi sonrası takip</p>
       </div>
     </div>
@@ -325,19 +325,19 @@
       </label>
     </div>
     <details id="melanomaStaging" class="melanoma-staging js-only" hidden>
-      <summary data-en="Stage from the report (Stadium aus Befund ermitteln)" data-tr="Rapordan evre">Stage from the report (Stadium aus Befund ermitteln)</summary>
-      <p id="melanomaStagingBasis"><span data-en="Cutaneous melanoma · AJCC 8 · stages 0–IIC · physician review pending (Ärztliche Prüfung ausstehend)." data-tr="Kutanöz melanom · AJCC 8 · evre 0–IIC · hekim incelemesi bekliyor.">Cutaneous melanoma · AJCC 8 · stages 0–IIC · physician review pending (Ärztliche Prüfung ausstehend).</span></p>
+      <summary data-en="Determine the stage from the report" data-tr="Rapordan evreyi belirle">Determine the stage from the report</summary>
+      <p id="melanomaStagingBasis"><span data-en="Cutaneous melanoma · AJCC 8 · stages 0–IIC · physician review pending." data-tr="Kutanöz melanom · AJCC 8 · evre 0–IIC · hekim incelemesi bekliyor.">Cutaneous melanoma · AJCC 8 · stages 0–IIC · physician review pending.</span></p>
       <form id="melanomaStagingForm" autocomplete="off" aria-describedby="melanomaStagingBasis">
         <div class="melanoma-staging-fields">
-          <label for="melanomaStagingMethod"><span data-en="Report field (Angabe im Befund)" data-tr="Rapor alanı">Report field (Angabe im Befund)</span>
+          <label for="melanomaStagingMethod"><span data-en="Report field" data-tr="Rapor alanı">Report field</span>
             <select id="melanomaStagingMethod">
-              <option value="category" data-en="T category (T-Kategorie, e.g. pT1b)" data-tr="T kategorisi, örn. pT1b">T category (T-Kategorie, e.g. pT1b)</option>
-              <option value="breslow" data-en="Breslow thickness and ulceration (Breslow-Dicke und Ulzeration)" data-tr="Breslow kalınlığı ve ülserasyon">Breslow thickness and ulceration (Breslow-Dicke und Ulzeration)</option>
+              <option value="category" data-en="T category (for example, pT1b)" data-tr="T kategorisi, örn. pT1b">T category (for example, pT1b)</option>
+              <option value="breslow" data-en="Breslow thickness and ulceration" data-tr="Breslow kalınlığı ve ülserasyon">Breslow thickness and ulceration</option>
             </select>
           </label>
-          <label for="melanomaStagingT" id="melanomaStagingTField"><span data-en="T category (T-Kategorie)" data-tr="T kategorisi">T category (T-Kategorie)</span>
+          <label for="melanomaStagingT" id="melanomaStagingTField"><span data-en="T category" data-tr="T kategorisi">T category</span>
             <select id="melanomaStagingT">
-              <option value="" data-en="Choose (Bitte wählen)" data-tr="Seçin">Choose (Bitte wählen)</option>
+              <option value="" data-en="Choose" data-tr="Seçin">Choose</option>
               <option value="Tis">pTis (in situ)</option>
               <option value="T1">pT1 without a/b</option>
               <option value="T1a">pT1a</option>
@@ -351,47 +351,47 @@
               <option value="T4">pT4 without a/b</option>
               <option value="T4a">pT4a</option>
               <option value="T4b">pT4b</option>
-              <option value="TX" data-en="pTX (nicht beurteilbar)" data-tr="pTX (değerlendirilemez)">pTX (nicht beurteilbar)</option>
-              <option value="T0" data-en="T0 (kein nachweisbarer Primärtumor)" data-tr="T0 (saptanabilir primer tümör yok)">T0 (kein nachweisbarer Primärtumor)</option>
+              <option value="TX" data-en="pTX (cannot be assessed)" data-tr="pTX (değerlendirilemez)">pTX (cannot be assessed)</option>
+              <option value="T0" data-en="T0 (no detectable primary tumour)" data-tr="T0 (saptanabilir primer tümör yok)">T0 (no detectable primary tumour)</option>
             </select>
           </label>
-          <label for="melanomaStagingThickness" id="melanomaStagingThicknessField" hidden><span data-en="Breslow thickness, mm (Breslow-Dicke)" data-tr="Breslow kalınlığı, mm">Breslow thickness, mm (Breslow-Dicke)</span>
+          <label for="melanomaStagingThickness" id="melanomaStagingThicknessField" hidden><span data-en="Breslow thickness, mm" data-tr="Breslow kalınlığı, mm">Breslow thickness, mm</span>
             <input id="melanomaStagingThickness" type="text" inputmode="decimal" placeholder="e.g. 0.9">
           </label>
-          <label for="melanomaStagingUlceration" id="melanomaStagingUlcerationField" hidden><span data-en="Histologic ulceration (Histologische Ulzeration)" data-tr="Histolojik ülserasyon">Histologic ulceration (Histologische Ulzeration)</span>
+          <label for="melanomaStagingUlceration" id="melanomaStagingUlcerationField" hidden><span data-en="Histologic ulceration" data-tr="Histolojik ülserasyon">Histologic ulceration</span>
             <select id="melanomaStagingUlceration">
-              <option value="" data-en="Unknown (Unbekannt)" data-tr="Bilinmiyor">Unknown (Unbekannt)</option>
-              <option value="no" data-en="No (Nein)" data-tr="Hayır">No (Nein)</option>
-              <option value="yes" data-en="Yes (Ja)" data-tr="Evet">Yes (Ja)</option>
+              <option value="" data-en="Unknown" data-tr="Bilinmiyor">Unknown</option>
+              <option value="no" data-en="No" data-tr="Hayır">No</option>
+              <option value="yes" data-en="Yes" data-tr="Evet">Yes</option>
             </select>
           </label>
-          <label for="melanomaStagingN"><span data-en="Regional status (Regionärer Status, N)" data-tr="Bölgesel durum, N">Regional status (Regionärer Status, N)</span>
+          <label for="melanomaStagingN"><span data-en="Regional status (N)" data-tr="Bölgesel durum, N">Regional status (N)</span>
             <select id="melanomaStagingN">
-              <option value="" data-en="Unknown / unclear (Unbekannt / unklar)" data-tr="Bilinmiyor / belirsiz">Unknown / unclear (Unbekannt / unklar)</option>
-              <option value="cN0" data-en="cN0 · clinically negative (klinisch negativ)" data-tr="cN0 · klinik negatif">cN0 · clinically negative (klinisch negativ)</option>
-              <option value="pN0" data-en="pN0 · pathologically negative (pathologisch negativ)" data-tr="pN0 · patolojik negatif">pN0 · pathologically negative (pathologisch negativ)</option>
-              <option value="positive" data-en="N+ · regional metastasis (regionäre Metastasierung)" data-tr="N+ · bölgesel metastaz">N+ · regional metastasis (regionäre Metastasierung)</option>
+              <option value="" data-en="Unknown or unclear" data-tr="Bilinmiyor / belirsiz">Unknown or unclear</option>
+              <option value="cN0" data-en="cN0 · clinically negative" data-tr="cN0 · klinik negatif">cN0 · clinically negative</option>
+              <option value="pN0" data-en="pN0 · pathologically negative" data-tr="pN0 · patolojik negatif">pN0 · pathologically negative</option>
+              <option value="positive" data-en="N+ · regional metastasis" data-tr="N+ · bölgesel metastaz">N+ · regional metastasis</option>
             </select>
           </label>
-          <label for="melanomaStagingM"><span data-en="Distant metastasis (Fernmetastasen, M)" data-tr="Uzak metastaz, M">Distant metastasis (Fernmetastasen, M)</span>
+          <label for="melanomaStagingM"><span data-en="Distant metastasis (M)" data-tr="Uzak metastaz, M">Distant metastasis (M)</span>
             <select id="melanomaStagingM">
-              <option value="" data-en="Unknown / unclear (Unbekannt / unklar)" data-tr="Bilinmiyor / belirsiz">Unknown / unclear (Unbekannt / unklar)</option>
-              <option value="cM0" data-en="cM0 · no evidence (kein Hinweis)" data-tr="cM0 · bulgu yok">cM0 · no evidence (kein Hinweis)</option>
-              <option value="positive" data-en="M1 · confirmed (nachgewiesen)" data-tr="M1 · gösterilmiş">M1 · confirmed (nachgewiesen)</option>
+              <option value="" data-en="Unknown or unclear" data-tr="Bilinmiyor / belirsiz">Unknown or unclear</option>
+              <option value="cM0" data-en="cM0 · no evidence" data-tr="cM0 · bulgu yok">cM0 · no evidence</option>
+              <option value="positive" data-en="M1 · confirmed" data-tr="M1 · gösterilmiş">M1 · confirmed</option>
             </select>
           </label>
-          <label for="melanomaStagingR" id="melanomaStagingRField" hidden><span data-en="Resection status for IIC follow-up (Resektionsstatus)" data-tr="IIC takibi için rezeksiyon durumu">Resection status for IIC follow-up (Resektionsstatus)</span>
+          <label for="melanomaStagingR" id="melanomaStagingRField" hidden><span data-en="Resection status for IIC follow-up" data-tr="IIC takibi için rezeksiyon durumu">Resection status for IIC follow-up</span>
             <select id="melanomaStagingR">
-              <option value="" data-en="Unknown / no R0 (Unbekannt / kein R0)" data-tr="Bilinmiyor / R0 yok">Unknown / no R0 (Unbekannt / kein R0)</option>
-              <option value="r0" data-en="R0 documented (R0 dokumentiert)" data-tr="R0 belgelendi">R0 documented (R0 dokumentiert)</option>
+              <option value="" data-en="Unknown or no R0" data-tr="Bilinmiyor / R0 yok">Unknown or no R0</option>
+              <option value="r0" data-en="R0 documented" data-tr="R0 belgelendi">R0 documented</option>
             </select>
           </label>
         </div>
-        <p class="follow-up-note"><span data-en="N+ also includes satellite, microsatellite and in-transit metastases (Satelliten-, Mikrosatelliten- und In-transit-Metastasen). If the TNM version differs or is unknown, check the report separately." data-tr="N+ uydu, mikrosatellit ve in-transit metastazları da kapsar. TNM sürümü farklıysa veya bilinmiyorsa raporu ayrıca kontrol edin.">N+ also includes satellite, microsatellite and in-transit metastases (Satelliten-, Mikrosatelliten- und In-transit-Metastasen). If the TNM version differs or is unknown, check the report separately.</span></p>
-        <button type="submit" class="filter-button" data-en="Show stage (Stadium anzeigen)" data-tr="Evreyi göster">Show stage (Stadium anzeigen)</button>
+        <p class="follow-up-note"><span data-en="N+ also includes satellite, microsatellite and in-transit metastases. If the TNM version differs or is unknown, check the report separately." data-tr="N+ uydu, mikrosatellit ve in-transit metastazları da kapsar. TNM sürümü farklıysa veya bilinmiyorsa raporu ayrıca kontrol edin.">N+ also includes satellite, microsatellite and in-transit metastases. If the TNM version differs or is unknown, check the report separately.</span></p>
+        <button type="submit" class="filter-button" data-en="Show stage" data-tr="Evreyi göster">Show stage</button>
       </form>
       <div id="melanomaStagingResult" role="status" aria-live="polite" aria-atomic="true"></div>
-      <button id="melanomaStagingFollowUp" type="button" class="filter-button" hidden>Open follow-up group (Nachsorgegruppe)</button>
+      <button id="melanomaStagingFollowUp" type="button" class="filter-button" hidden>Open follow-up group</button>
       <p class="follow-up-note"><a href="https://doi.org/10.3322/caac.21409">AJCC 8 · Tables 2, 5 and 6</a> · <a href="https://www.leitlinienprogramm-onkologie.de/leitlinien/melanom/">German S3 melanoma guideline · v3.3</a></p>
     </details>
     <span id="melanomaStagingHome" hidden></span>
@@ -530,12 +530,12 @@
 <script src="review-ui.js?v=tr-chips-20261127"></script>
 <script src="clinical-locale.js?v=five-records-20261128"></script>
 <script src="differential-locale.js?v=tr-chips-20261127"></script>
-<script src="profile-locale.js?v=tr-chips-20261127"></script>
+<script src="profile-locale.js?v=plain-en-1"></script>
 <script src="remainder-locale.js?v=tr-no-german-20261128b"></script>
 <script src="coding-locale.js?v=leaks-1"></script>
 <script src="locale-core.js?v=lc-1"></script>
 <script src="heading-case.js?v=hc-1"></script>
-<script src="locale.js?v=tab-name-20261201"></script>
+<script src="locale.js?v=plain-en-1"></script>
 <template id="localeScripts">
 <script src="training-locale.js?v=20261130-caseB"></script>
 <script src="case-prose-locale.js?v=20261130-caseB"></script>
@@ -572,16 +572,16 @@
 </template>
 <script src="case-loader.js?v=3"></script>
 <script src="praxis-pilot-data.js?v=tr-no-german-20261128b"></script>
-<script src="praxis-catalog-data.js?v=1"></script>
+<script src="praxis-catalog-data.js?v=plain-en-1"></script>
 <script src="praxis-title-tr.js?v=tr-titles-1"></script>
-<script src="praxis-pilot.js?v=tr-titles-1"></script>
-<script src="app.js?v=hc-1"></script>
+<script src="praxis-pilot.js?v=plain-en-1"></script>
+<script src="app.js?v=plain-en-1"></script>
 <script src="melanoma-staging.js"></script>
-<script src="followup-app.js?v=leaks-1"></script>
-<script src="nachsorge-app.js?v=hc-1"></script>
+<script src="followup-app.js?v=plain-en-1"></script>
+<script src="nachsorge-app.js?v=plain-en-1"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
 <script src="study-strip.js?v=is-11"></script>
-<script src="studio.js?v=daily-1"></script>
+<script src="studio.js?v=plain-en-1"></script>
 <script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { window.setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }, 1500); });</script>
 
 

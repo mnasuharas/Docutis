@@ -31,7 +31,7 @@
       sourcePublished: "2020-07",
       sourceRegister: "032/024OL",
       sourceLocation: pair("Recommendation 8.1 and the explanatory text on dysplastic nevus syndrome and familial melanoma", "Öneri 8.1 ve displastik nevüs sendromu ile ailesel melanom hakkındaki açıklayıcı metin"),
-      body: pair("No year-by-year table is stated for people who have not had a melanoma. Recommendation 8.1 is for someone who has had a melanoma: risk-adapted follow-up should last 10 years, then regular self-examination and an annual whole-body examination for a second melanoma. Explanatory text, not table 23: permanent examinations every 6 months (half-yearly) should be adopted (sollte übernommen werden) at least for dysplastic nevus syndrome and familial melanoma. No imaging interval is stated.", "Melanom geçirmemiş kişiler için yıl yıl bir tablo belirtilmemiştir. Öneri 8.1 melanom geçirmiş kişi içindir: riske uyarlanmış takip 10 yıl sürmelidir; ardından ikinci bir melanom için düzenli kendi kendine muayene ve yılda bir tüm vücut muayenesi. Açıklayıcı metin, tablo 23 değil: displastik nevüs sendromu ve ailesel melanom için kalıcı olarak 6 ayda bir muayene öneri olarak devralınmalıdır. Görüntüleme aralığı belirtilmemiştir.")
+      body: pair("No year-by-year table is stated for people who have not had a melanoma. Recommendation 8.1 is for someone who has had a melanoma: risk-adapted follow-up should last 10 years, then regular self-examination and an annual whole-body examination for a second melanoma. Explanatory text, not table 23: permanent examinations every 6 months (half-yearly) should be adopted at least for dysplastic nevus syndrome and familial melanoma. No imaging interval is stated.", "Melanom geçirmemiş kişiler için yıl yıl bir tablo belirtilmemiştir. Öneri 8.1 melanom geçirmiş kişi içindir: riske uyarlanmış takip 10 yıl sürmelidir; ardından ikinci bir melanom için düzenli kendi kendine muayene ve yılda bir tüm vücut muayenesi. Açıklayıcı metin, tablo 23 değil: displastik nevüs sendromu ve ailesel melanom için kalıcı olarak 6 ayda bir muayene öneri olarak devralınmalıdır. Görüntüleme aralığı belirtilmemiştir.")
     }
   ]);
 
@@ -80,14 +80,14 @@
     pair("Full-skin examination: German expert context, at least 1× per year. This is not an S3 stage-table row.", "Tam deri muayenesi: Alman uzman bağlamı, yılda en az 1 kez. Bu bir S3 evre tablosu satırı değildir."),
     pair("Scar and locoregional inspection: not specified as a separate Stage 0 table row.", "Skar ve lokorejyonel inspeksiyon: evre 0 tablosunda ayrı bir satır olarak belirtilmemiştir."),
     pair("Lymph-node palpation: not specified as a Stage 0 table row.", "Lenf düğümü palpasyonu: evre 0 tablosunda belirtilmemiştir."),
-    pair("Dermoscopy of nevi: not specified in the S3 Nachsorge table.", "Nevüslerin dermatoskopisi: S3 takip tablosunda belirtilmemiştir."),
+    pair("Dermoscopy of nevi: not specified in the S3 follow-up table.", "Nevüslerin dermatoskopisi: S3 takip tablosunda belirtilmemiştir."),
     pair("Self-examination: monthly skin self-examination is German expert context, not an S3 table row.", "Kendi kendine muayene: aylık deri muayenesi Alman uzman bağlamıdır, S3 tablo satırı değildir.")
   ];
   const melanomaVisits = [
-    pair("Full-skin examination: inspection of the entire skin is part of the physical examination described for Nachsorge.", "Tam deri muayenesi: tüm derinin inspeksiyonu tedavi sonrası takip için tarif edilen fizik muayenenin parçasıdır."),
+    pair("Full-skin examination: inspection of the entire skin is part of the physical examination described for follow-up.", "Tam deri muayenesi: tüm derinin inspeksiyonu tedavi sonrası takip için tarif edilen fizik muayenenin parçasıdır."),
     pair("Scar and locoregional inspection: palpation of the primary scar, the in-transit path and the lymph-drainage region.", "Skar ve lokorejyonel inspeksiyon: primer skar, in-transit yol ve lenf drenaj bölgesinin palpasyonu."),
     pair("Lymph-node palpation: regional nodal basins are part of that examination.", "Lenf düğümü palpasyonu: bölgesel lenf istasyonları bu muayenenin parçasıdır."),
-    pair("Dermoscopy of nevi: not specified in the S3 Nachsorge chapter.", "Nevüslerin dermatoskopisi: S3 takip bölümünde belirtilmemiştir."),
+    pair("Dermoscopy of nevi: not specified in the S3 follow-up chapter.", "Nevüslerin dermatoskopisi: S3 takip bölümünde belirtilmemiştir."),
     pair("Self-examination: lifelong self-examination is stated, together with 10 years of follow-up for invasive melanoma.", "Kendi kendine muayene: yaşam boyu kendi kendine muayene belirtilmiştir; invaziv melanom için takip 10 yıldır.")
   ];
   const bccVisits = [
@@ -101,7 +101,7 @@
     pair("Full-skin examination: clinical examination includes full-skin inspection.", "Tam deri muayenesi: klinik muayene tüm derinin inspeksiyonunu içerir."),
     pair("Scar and locoregional inspection: inspection and palpation of the primary scar and the in-transit pathway.", "Skar ve lokorejyonel inspeksiyon: primer skar ve in-transit yolun inspeksiyon ve palpasyonu."),
     pair("Lymph-node palpation: regional lymph nodes are included in that examination.", "Lenf düğümü palpasyonu: bölgesel lenf düğümleri bu muayeneye dahildir."),
-    pair("Dermoscopy of nevi: not specified in the numeric Nachsorge schema.", "Nevüslerin dermatoskopisi: sayısal takip şemasında belirtilmemiştir."),
+    pair("Dermoscopy of nevi: not specified in the numeric follow-up schedule.", "Nevüslerin dermatoskopisi: sayısal takip şemasında belirtilmemiştir."),
     pair("Self-examination: not specified as a separate sentence in the numeric schema.", "Kendi kendine muayene: sayısal şemada ayrı bir cümle olarak belirtilmemiştir.")
   ];
   const mccVisits = [
@@ -124,19 +124,19 @@
   ];
 
   const redFlags = Object.freeze({
-    "cutaneous-melanoma": pair("No separate red-flag catalogue is stated in the cited Nachsorge section. This page does not add one.", "Anılan takip bölümünde ayrı bir kırmızı bayrak listesi belirtilmemiştir. Bu sayfa liste eklemez."),
+    "cutaneous-melanoma": pair("No separate red-flag catalogue is stated in the cited follow-up section. This page does not add one.", "Anılan takip bölümünde ayrı bir kırmızı bayrak listesi belirtilmemiştir. Bu sayfa liste eklemez."),
     "lentigo-maligna": pair("No separate red-flag catalogue is stated for melanoma in situ. This page does not add one.", "Melanom in situ için ayrı bir kırmızı bayrak listesi belirtilmemiştir. Bu sayfa liste eklemez."),
     "basal-cell-carcinoma": pair("A new BCC or recurrence does not automatically qualify for the reduced annual frequency. Continue every 3 months until more than 2 years without a new BCC or recurrence.", "Yeni bir BHK veya nüks, kendiliğinden azaltılmış yıllık sıklığa hak kazandırmaz. Her 3 ayda bir sürdürün, yeni BHK veya nüks olmadan 2 yıldan uzun süreye kadar."),
     "cutaneous-squamous-cell-carcinoma": pair("No separate red-flag catalogue is stated. Findings suspicious for metastasis are diagnostic work-up, not a fixed surveillance interval.", "Ayrı bir kırmızı bayrak listesi belirtilmemiştir. Metastaz kuşkusu veren bulgular tanısal incelemedir, sabit bir izlem aralığı değildir."),
     "actinic-keratosis": pair("No red-flag interval is stated. Do not borrow the invasive SCC timetable.", "Bir kırmızı bayrak aralığı belirtilmemiştir. İnvaziv SHK çizelgesi ödünç alınmaz."),
     "squamous-cell-carcinoma-in-situ": pair("No separate red-flag list is stated for Bowen disease or SCC in situ.", "Bowen hastalığı veya in situ SHK için ayrı bir kırmızı bayrak listesi belirtilmemiştir."),
-    "merkel-cell-carcinoma": pair("The 2022 Nachsorge chapter does not publish a separate red-flag catalogue. If a recurrence has occurred, the text does not authorize stepping down to the longer interval.", "2022 takip bölümü ayrı bir kırmızı bayrak listesi yayımlamaz. Nüks olduysa metin, daha uzun aralığa geçmeye izin vermez."),
+    "merkel-cell-carcinoma": pair("The 2022 follow-up chapter does not publish a separate red-flag catalogue. If a recurrence has occurred, the text does not authorize stepping down to the longer interval.", "2022 takip bölümü ayrı bir kırmızı bayrak listesi yayımlamaz. Nüks olduysa metin, daha uzun aralığa geçmeye izin vermez."),
     "dermatofibrosarcoma-protuberans": pair("No current S3 or S2k red-flag interval is stated.", "Güncel bir S3 veya S2k kırmızı bayrak aralığı belirtilmemiştir."),
     "high-risk-nevus": pair("No red-flag catalogue is stated for this explanatory note.", "Bu açıklayıcı not için bir kırmızı bayrak listesi belirtilmemiştir.")
   });
 
   const education = Object.freeze({
-    "cutaneous-melanoma": pair("Lifelong self-examination is stated for invasive melanoma. A separate sun-protection script is not in the structured Nachsorge table.", "İnvaziv melanom için yaşam boyu kendi kendine muayene belirtilmiştir. Yapılandırılmış takip tablosunda ayrı bir güneşten korunma metni yoktur."),
+    "cutaneous-melanoma": pair("Lifelong self-examination is stated for invasive melanoma. A separate sun-protection script is not in the structured follow-up table.", "İnvaziv melanom için yaşam boyu kendi kendine muayene belirtilmiştir. Yapılandırılmış takip tablosunda ayrı bir güneşten korunma metni yoktur."),
     "lentigo-maligna": pair("Monthly skin self-examination is German expert context for melanoma in situ. A separate sun-protection script is not an S3 stage-table row.", "Aylık deri kendi kendine muayenesi melanom in situ için Alman uzman bağlamıdır. Ayrı bir güneşten korunma metni bir S3 evre tablosu satırı değildir."),
     "basal-cell-carcinoma": pair("Regular self-examination is stated. UV protection should be discussed, with particular emphasis on BCC syndromes or chronic immunosuppression.", "Düzenli kendi kendine muayene belirtilmiştir. UV korunması konuşulmalıdır; BHK sendromları veya kronik immünsüpresyon özellikle vurgulanır."),
     "cutaneous-squamous-cell-carcinoma": pair("A separate sun-protection or self-examination script is not in the numeric schema. Chest radiography and abdominal ultrasound are not routine follow-up.", "Sayısal şemada ayrı bir güneşten korunma veya kendi kendine muayene metni yoktur. Akciğer grafisi ve batın ultrasonu rutin takip değildir."),
@@ -261,10 +261,24 @@
   function numericTokens(value) {
     return [...String(value).matchAll(/\d+(?:[.,]\d+)?/g)].map(match => match[0].replace(",", "."));
   }
+  // Display only. The stored protocol text stays unchanged so review fingerprints do not move.
+  function plainEnglishNote(note) {
+    return String(note)
+      .replace(/\s*\(soll\)/g, "")
+      .replace(/\s*\(sollte\)/g, "")
+      .replace(/\s*\(kann,\s*bedarfsorientiert\)/g, "")
+      .replace(/\s*\(kann\)/g, "")
+      .replace(/\bis soll\b/g, "is a strong recommendation")
+      .replace(/\bis kann\b/g, "may be used")
+      .replace(/\bNachsorge\b/g, "follow-up")
+      .replace(/\s{2,}/g, " ")
+      .replace(/\s+([.,;:])/g, "$1");
+  }
   function noteText(note, language) {
     if (!note) return "";
     if (language === "tr" && NOTE_TR[note]) return NOTE_TR[note];
-    return note;
+    if (language === "tr") return note;
+    return plainEnglishNote(note);
   }
   function frequencyText(frequency, language) {
     const tr = language === "tr";
@@ -459,7 +473,7 @@
       const table = add(wrap, "table", null, "nachsorge-table");
       const head = add(table, "tr");
       add(head, "th", say("At Each Visit", "Her Ziyarette"));
-      group.periods.forEach(period => add(head, "th", labelOf(PERIOD_LABELS, period.id, period.label)));
+      group.periods.forEach(period => add(head, "th", labelOf(PERIOD_LABELS, period.id, noteText(period.label, lang()))));
       const modalityIds = ["clinical_examination", "lymph_node_ultrasound", "s100b", "cross_sectional_imaging"];
       modalityIds.forEach(modality => {
         const row = add(table, "tr");
@@ -467,7 +481,7 @@
         group.periods.forEach(period => {
           const recommendation = period.recommendations.find(item => item.modality === modality);
           const cell = add(row, "td");
-          cell.setAttribute?.("data-period", labelOf(PERIOD_LABELS, period.id, period.label));
+          cell.setAttribute?.("data-period", labelOf(PERIOD_LABELS, period.id, noteText(period.label, lang())));
           if (!recommendation) {
             cell.textContent = say("Not specified", "Belirtilmemiş");
             return;
@@ -503,7 +517,7 @@
           const recommendation = period.recommendations.find(item => item.modality === modality);
           if (!recommendation) return;
           const copy = cellCopy(recommendation, lang());
-          add(imaging, "li", `${labelOf(MODALITIES, modality, modality)} · ${labelOf(PERIOD_LABELS, period.id, period.label)}: ${copy.lead}`);
+          add(imaging, "li", `${labelOf(MODALITIES, modality, modality)} · ${labelOf(PERIOD_LABELS, period.id, noteText(period.label, lang()))}: ${copy.lead}`);
         });
       });
     }
@@ -584,11 +598,11 @@
   }
   function basisText(basis) {
     const characters = {
-      soll: pair("strong recommendation (soll)", "güçlü öneri"),
-      sollte: pair("recommendation (sollte)", "öneri"),
-      "sollte (EK)": pair("expert consensus (sollte (EK))", "öneri · uzman uzlaşısı"),
-      kann: pair("may (kann)", "yapılabilir"),
-      "Schema 9.2": pair("schedule 9.2 (Schema 9.2)", "çizelge 9.2")
+      soll: pair("strong recommendation", "güçlü öneri"),
+      sollte: pair("recommendation", "öneri"),
+      "sollte (EK)": pair("expert consensus", "öneri · uzman uzlaşısı"),
+      kann: pair("may", "yapılabilir"),
+      "Schema 9.2": pair("schedule 9.2", "çizelge 9.2")
     };
     return line(characters[basis.character] || pair(basis.character, basis.character), lang());
   }
