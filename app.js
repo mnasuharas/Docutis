@@ -809,7 +809,7 @@
       ["detail-coding", "Coding"]
     ];
     if (hasPraxisHandout) links.unshift(["detail-patient-info", "Patient information"]);
-    if (hasPraxis) links.unshift(["detail-praxis", "Praxis"]);
+    if (hasPraxis) links.unshift(["detail-praxis", "Practice"]);
     if (hasLearningPath) links.unshift(["detail-learning-path", "Learning path"]);
     if (hasMedia) links.push(["detail-media", "Media"]);
     if (hasOncology) links.push(["detail-oncology", "Oncology"]);

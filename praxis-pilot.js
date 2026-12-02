@@ -117,7 +117,7 @@
       const record = detailed[chapter.verifiedCard];
       const wasOpen = card.querySelector("details")?.open || false;
       card.replaceChildren();
-      add(card, "h3", say("Praxis Quick Card", "Praxis Kısa Kartı")).id = card.id + "-title";
+      add(card, "h3", say("Practice Card", "Uygulama Kartı")).id = card.id + "-title";
       const subtitle = add(card, "p", current() ? titlesTr[id] || chapter.turkishName : chapter.germanName, "praxis-german");
       subtitle.lang = current() ? "tr" : "de";
       add(card, "p", say("Germany · Educational draft awaiting clinician review", "Almanya · Hekim incelemesi bekleyen eğitim taslağı"), "praxis-status");
@@ -126,8 +126,8 @@
       const sources = add(card, "ul", "", "praxis-sources");
       sources.setAttribute("aria-label", say("References", "Kaynaklar"));
       for (const [label, href] of (record || chapter).sources) source(sources, label, href);
-      if (!record) source(sources, "DDG · Leitlinienübersicht", "https://derma.de/leitlinien");
-      add(card, "p", say("Praxis guide v2 (18 Nov 2026), p. ", "Praxis rehberi v2 (18 Kasım 2026), s. ") + chapter.guidePage, "praxis-source-note");
+      if (!record) source(sources, say("DDG · Guideline overview", "DDG · Kılavuz özeti"), "https://derma.de/leitlinien");
+      add(card, "p", say("Praxis guide v2 (18 Nov 2026), p. ", "Praxis guide v2 (18 Kasım 2026), s. ") + chapter.guidePage, "praxis-source-note");
       if (focusedCard) (card.querySelector("summary") || card).focus();
     }
 

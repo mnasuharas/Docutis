@@ -17,6 +17,12 @@
   const say = (en, tr) => language.value === "tr" ? tr : en;
   function localize() {
     document.documentElement.lang = language.value;
+    document.title = say("Docutis · Practice", "Docutis · Uygulama");
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", say(
+      "Practice archive of treatment considerations for German dermatology. Educational draft pending clinician review.",
+      "Uygulama eğitim arşivi ve hekim incelemesine açık Türkçe hasta bilgi notları."
+    ));
     document.getElementById("praxisLanguageLabel").textContent = say("Language", "Dil");
     document.getElementById("praxisSkipLink").textContent = say("Skip to content", "İçeriğe geç");
   }
@@ -45,12 +51,12 @@
     const entries = handoutList ? Object.entries(handouts).sort((a, b) =>
       parseInt(a[1].page, 10) - parseInt(b[1].page, 10)) : Object.entries(chapters);
     add(root, "h1", handoutList ? say("Turkish Patient Information", "Türkçe Hasta Bilgilendirme")
-      : say("Praxis Catalogue", "Praxis Rehberi"));
+      : say("Practice Catalogue", "Uygulama Rehberi"));
     add(root, "p", handoutList
       ? say("Clinician previews. Distribution awaits physician review.", "Hekim önizlemeleri. Hasta dağıtımı için hekim onayı bekleniyor.")
       : say("Treatment considerations, red flags and sources for German dermatology practice.", "Almanya dermatoloji pratiği için tedavi değerlendirmeleri, kırmızı bayraklar ve kaynaklar."));
     const tabs = add(root, "nav", "", "praxis-catalog-tabs");
-    tabs.setAttribute("aria-label", "Praxis");
+    tabs.setAttribute("aria-label", say("Practice", "Uygulama"));
     const chapterTab = link(tabs, say("Chapters", "Hastalıklar") + " · " + Object.keys(chapters).length, "praxis.html");
     const handoutTab = link(tabs, say("Patient Information", "Hasta Bilgilendirme") + " · " + Object.keys(handouts).length, "praxis.html?view=handouts");
     (handoutList ? handoutTab : chapterTab).setAttribute("aria-current", "page");
@@ -98,7 +104,7 @@
     root.replaceChildren();
     if (chapterId && Object.hasOwn(chapters, chapterId)) {
       const chapter = chapters[chapterId];
-      link(root, say("← All Praxis Chapters", "← Tüm Praxis Başlıkları"), "praxis.html");
+      link(root, say("← All Practice Chapters", "← Tüm Uygulama Başlıkları"), "praxis.html");
       add(root, "h1", say(chapter.germanName, titlesTr.chapters[chapterId] || chapter.turkishName)).lang = say("de", "tr");
       if (chapter.conditions.length) {
         const links = add(root, "ul", "", "praxis-sources");
