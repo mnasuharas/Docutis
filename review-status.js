@@ -5439,6 +5439,576 @@ window.DOCUTIS_REVIEW_STATUS = Object.freeze({
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-b20261202-01",
+      "assetType": "case",
+      "title": "A faint brown macule on the cheek",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:489c6fd7a09b27d776608886af3aca31c6a689d2d45990324551ef6a932c98ad",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.7759/cureus.94304"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 1",
+          "organization": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 1, https://doi.org/10.7759/cureus.94304, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.94304",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 2",
+          "organization": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 2, https://doi.org/10.7759/cureus.94304, CC BY 4.0. Recompressed by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.94304",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-02",
+      "assetType": "case",
+      "title": "A brown patch on the forehead",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:a64e56c704760cf875cbb0ac65a985836330bc0925bd135109f33f9de43ce88d",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/life16050863"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1",
+          "organization": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1, https://doi.org/10.3390/life16050863, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life16050863",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2",
+          "organization": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2 left panel, https://doi.org/10.3390/life16050863, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life16050863",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-03",
+      "assetType": "case",
+      "title": "A small dark plaque on the abdomen",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:dbff7055047a128a63c58341c91edf02f98783f2190d1c37a4e9d0ed56964043",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/diagnostics16152485"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Maghiar and coauthors, Diagnostics 2026, Figure 1",
+          "organization": "Maghiar and coauthors, Diagnostics 2026, Figure 1, https://doi.org/10.3390/diagnostics16152485, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/diagnostics16152485",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Maghiar and coauthors, Diagnostics 2026, Figure 2",
+          "organization": "Maghiar and coauthors, Diagnostics 2026, Figure 2, https://doi.org/10.3390/diagnostics16152485, CC BY 4.0. Recompressed by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/diagnostics16152485",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-04",
+      "assetType": "case",
+      "title": "A small dark spot on the scalp",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:5e5d8b8e048f71c556e516300fdfa5a13b102a6d0e2f6755b9557f2f62066c89",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.7759/cureus.52678"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 2",
+          "organization": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 2, https://doi.org/10.7759/cureus.52678, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.52678",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 3",
+          "organization": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 3, https://doi.org/10.7759/cureus.52678, CC BY 4.0. Recompressed by Docutis. Printed arrows, circle and scale retained.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.52678",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-05",
+      "assetType": "case",
+      "title": "An ulcerated spot on the side of the nose",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:57c87b22c9d9982a325395b6c858a7e4f42141041fa477f281cddfce5aea3345",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3389/fmed.2026.1941725"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 1",
+          "organization": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 1, https://doi.org/10.3389/fmed.2026.1941725, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3389/fmed.2026.1941725",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 2",
+          "organization": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 2, https://doi.org/10.3389/fmed.2026.1941725, CC BY 4.0. Cropped and recompressed by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3389/fmed.2026.1941725",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-06",
+      "assetType": "case",
+      "title": "A small pink papule on the leg",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:aa9bd3b1e14b4f7bf1f916cd641b0b74275dbf97027001d02742b6b916ee9de0",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/dermatopathology12020010"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Makansi and coauthors, Dermatopathology 2025, Figure 1",
+          "organization": "Makansi and coauthors, Dermatopathology 2025, Figure 1 panel a, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/dermatopathology12020010",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Makansi and coauthors, Dermatopathology 2025, Figure 1",
+          "organization": "Makansi and coauthors, Dermatopathology 2025, Figure 1 panel b, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/dermatopathology12020010",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-07",
+      "assetType": "case",
+      "title": "A small pink papule on the shin",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:40049cfddd47b48deb9ff0de7d1266b2d600f397ad534583b10a6e56586d2e60",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/dermatopathology12020010"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Makansi and coauthors, Dermatopathology 2025, Figure 2",
+          "organization": "Makansi and coauthors, Dermatopathology 2025, Figure 2 panel a, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/dermatopathology12020010",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Makansi and coauthors, Dermatopathology 2025, Figure 2",
+          "organization": "Makansi and coauthors, Dermatopathology 2025, Figure 2 panel b, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/dermatopathology12020010",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-08",
+      "assetType": "case",
+      "title": "A tiny dark papule on the upper back",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:60e23271108d0a0dd8134ca0681ad8922f4455a39493d2c0d4aee91df2a89210",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.7759/cureus.65428"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 1",
+          "organization": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 1, https://doi.org/10.7759/cureus.65428, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.65428",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 2",
+          "organization": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 2, https://doi.org/10.7759/cureus.65428, CC BY 4.0. Recompressed by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.65428",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-09",
+      "assetType": "case",
+      "title": "A brown papule inside a pale patch",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:f5d8f750cf5834242bfcf79bc69734b7ba1f230b8cc5fb3eb0590a8e93da53f1",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2025.03.005"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 1",
+          "organization": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 1, https://doi.org/10.1016/j.jdcr.2025.03.005, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.03.005",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 2",
+          "organization": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 2, https://doi.org/10.1016/j.jdcr.2025.03.005, CC BY 4.0. Recompressed by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.03.005",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-10",
+      "assetType": "case",
+      "title": "A small papule with a yellow horn",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:a6d80a5358c01ac90664cdb349325437f2c6a6f7413db6e16be3b00c39f8f1b5",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2025.02.030"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tommasino, Guerriero, Scaramuzzino, Scalvenzi and Portarapillo, JAAD Case Reports 2025, Figure 1",
+          "organization": "Tommasino and coauthors, JAAD Case Reports 2025, Figure 1, https://doi.org/10.1016/j.jdcr.2025.02.030, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.02.030",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Tommasino, Guerriero, Scaramuzzino, Scalvenzi and Portarapillo, JAAD Case Reports 2025, Figure 2",
+          "organization": "Tommasino and coauthors, JAAD Case Reports 2025, Figure 2, https://doi.org/10.1016/j.jdcr.2025.02.030, CC BY 4.0. Cropped and recompressed by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.02.030",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 });

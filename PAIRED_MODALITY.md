@@ -75,3 +75,11 @@ Seven special-site true pairs were added: four acral and three nail. Five are `s
 Six special-site true pairs were added: four acral and two nail. Four are `same_lesion_confirmed`. The sole nevus cluster is a `source_documented_pair` because its dermoscopic field is not mapped to individual clinical spots, and the nail haemorrhage is one because its caption pairs panels by letter order. The paired-metric output now lists 22 true pairs, 20 pattern-rich and 2 equivocal.
 
 The metric output also prints a per-structure repetition table. A positive observation is a case pattern recorded as clearly visible or probable. An independent positive case is a distinct case id, so two panels or two patterns of one lesion count once. Certainty, benign and malignant poles, true pairs, and histopathology-confirmed cases are listed per structure. These are qualitative counts, not mastery and not a score.
+
+## December 2026 pairs
+
+Ten true pairs were added from CC BY 4.0 articles that state patient consent. All ten are `same_lesion_confirmed`. Four are melanoma-family lesions with histopathology in the case text (two lentigo maligna, one melanoma in situ, one invasive scalp melanoma). Three are basal cell carcinoma (nasal ala, and two separate leg lesions that the source reports as collision tumours with dermatofibroma). Three are benign mimics (blue nevus, nevus on idiopathic guttate hypomelanosis, dermatofibroma with a cutaneous horn). The guttate-hypomelanosis report does not include histopathology, so that case stays `clinical_diagnosis`.
+
+Dermoscopic sentences record only structures that are visible in the stored frame. Printed scales, ink, arrows and circles stay artifacts. Patterns named in a caption but not clear in the frame, including rhomboidal lines, pseudopods, branching vessels and a lace-like network, were not copied in as findings.
+
+Rejected candidates stay in `acquisition-ledger.js` and are not cases: no consent sentence, CC BY-NC, CC BY-NC-ND, CC BY-NC-SA, CC BY 3.0, no dermoscopic partner, an identifiable photograph of a child, and one DOI already used as a published-case study.
