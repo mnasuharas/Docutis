@@ -1,4 +1,4 @@
-# Ten published-case studies — 2026-12-02
+# Fifteen published-case studies — 2026-12-02
 
 Available at Clinical Cases → Published Case Studies, with explicit English and Turkish text. These are supplemental reading exercises, not additions to the governed scored image-case registry or its training eligibility totals. The original cases and their review fingerprints are unchanged. No case is physician-approved by this change.
 
@@ -25,6 +25,18 @@ All five diagnoses are reported as histopathologically established by their resp
 | Changing left great toenail | Harouni et al., doi:10.1016/j.jdcr.2026.05.016 | External article, Figures 1–4 | Clipping raised suspicion; matrix biopsy showed in situ melanoma; later excision showed 0.5 mm invasion |
 
 These five use CC BY 4.0 articles as linked reading exercises; no original figure files were copied into the site. Source captions may spoil the diagnosis. All descriptions and translations remain educational drafts awaiting physician review. The case collection now has nine external-image studies and one study with licensed local images.
+
+## Third batch
+
+| Study | Source | Image access | Confirmation boundary |
+| --- | --- | --- | --- |
+| Pigmented temple papule with keratin structures | Simão & Dttmann, doi:10.1016/j.jdcr.2026.07.061 | External article, Figures 1–4 | Histology confirmed pigmented BCC, with no concomitant seborrheic keratosis |
+| Pink plantar toe nodule | Fink-Puches et al., doi:10.1007/s00508-026-02732-w | External article, Figure 1 | Punch confirmed melanoma; dermoscopic view was obtained **after** biopsy; crust is biopsy-related |
+| Eczema-like arm plaque | Aitken et al., doi:10.5826/dpc.1602a6348 | External article, Figure 1 | Excision confirmed 0.5 mm invasive amelanotic melanoma |
+| New pigment across old melanoma scar | Stevens et al., doi:10.1016/j.jdcr.2026.03.067 | External article, Figures 1–3 | Excision of both new lesions confirmed recurrent melanoma in situ |
+| Vascularized ridges beside plantar scar | Maciel et al., doi:10.1016/j.abd.2023.09.010 | External article, Figures 1–4 | Wider resection confirmed residual deep dermal melanoma; original excision was never examined |
+
+These are source-linked exercises: the original figures remain at the publisher/PMC site and captions may reveal the answer. The third batch includes one CC BY-NC 4.0 report and four CC BY 4.0 reports. Post-biopsy and post-excision image timing is stated explicitly. None has independent clinician approval. The collection totals fourteen external-image studies and one licensed local-image study.
 
 ## Local figures
 
