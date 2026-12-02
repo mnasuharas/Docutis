@@ -63,7 +63,7 @@
   function render(focus = false) {
     root.replaceChildren();
     const heading = node("h3", say("Published Case Studies", "Kaynaklı Vaka Çalışmaları"), root); heading.tabIndex = -1;
-    node("p", studies.length + say(" published cases · describe, compare, then reveal. Educational drafts; physician review required.", " yayımlanmış vaka · tarif et, karşılaştır, sonra tanıyı aç. Eğitsel taslaklar; hekim incelemesi gerekli."), root);
+    node("p", studies.length + say(" supplemental published-case studies, alongside 60 cases in the main case collection · describe, compare, then reveal. Educational drafts; physician review required.", " ek kaynaklı vaka çalışması; ana vaka arşivinde ayrıca 60 vaka var · tarif et, karşılaştır, sonra tanıyı aç. Eğitsel taslaklar; hekim incelemesi gerekli."), root);
     if (!active) {
       node("p", externalCount + say(" studies use external source images; ", " çalışmada görseller özgün kaynakta açılır; ") + localCount + say(" includes licensed local images. These reading exercises are separate from mixed-case scores. Progress lasts only in this tab.", " çalışmada lisanslı görseller burada bulunur. Bu kaynak çalışmaları karma vaka puanlamasından ayrıdır. İlerleme yalnızca bu sekmede tutulur."), root);
       const progress = node("p", say("Reviewed: ", "İncelenen: ") + completed.size + " / " + studies.length, root); progress.setAttribute("role", "status");

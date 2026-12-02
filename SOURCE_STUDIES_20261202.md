@@ -1,4 +1,4 @@
-# Fifteen published-case studies — 2026-12-02
+# Twenty published-case studies — 2026-12-02
 
 Available at Clinical Cases → Published Case Studies, with explicit English and Turkish text. These are supplemental reading exercises, not additions to the governed scored image-case registry or its training eligibility totals. The original cases and their review fingerprints are unchanged. No case is physician-approved by this change.
 
@@ -37,6 +37,18 @@ These five use CC BY 4.0 articles as linked reading exercises; no original figur
 | Vascularized ridges beside plantar scar | Maciel et al., doi:10.1016/j.abd.2023.09.010 | External article, Figures 1–4 | Wider resection confirmed residual deep dermal melanoma; original excision was never examined |
 
 These are source-linked exercises: the original figures remain at the publisher/PMC site and captions may reveal the answer. The third batch includes one CC BY-NC 4.0 report and four CC BY 4.0 reports. Post-biopsy and post-excision image timing is stated explicitly. None has independent clinician approval. The collection totals fourteen external-image studies and one licensed local-image study.
+
+## Fourth batch
+
+| Study | Source | Image access | Confirmation boundary |
+| --- | --- | --- | --- |
+| Changing keratotic cheek lesion | DeFazio et al., doi:10.5826/dpc.0202a09 | External Figure 5A–E | Serial dermoscopy over 19 months, then histology of melanoma associated with seborrheic keratosis; old/current license wording differs |
+| Small conchal macule | Dika et al., doi:10.1111/srt.13557 | External case 1 Figures 1A–B and 2A–C | Both reported conchal lesions were excised and diagnosed as lentigo maligna; exact figure license unresolved |
+| Black nasal-tip patch | Abudu et al., doi:10.7759/cureus.4721 | External clinical Figure 1 and pathology Figures 2–4 | Pigmented actinic keratosis on a limited 2 mm punch; the case has **no dermoscopic figure** |
+| Scapular lesion with yellow-white clods | Anriot et al., doi:10.5826/dpc.1602a6860 | External Figures 1–2 | Histology confirmed compound-nevus-associated balloon-cell melanoma; CC BY-NC 4.0 |
+| Black papule at plaque edge | Fernandes et al., doi:10.1590/abd1806-4841.20187117 | External Figures 1–5 | Histology confirmed pigmented squamous cell carcinoma in situ with seborrheic keratosis; CC BY-NC-ND, linked only |
+
+The fourth batch adds no copied figures. The source-linked exercise count is now twenty, alongside sixty distinct cases in the main image-case registry. Source descriptions remain educational drafts requiring physician review.
 
 ## Local figures
 
