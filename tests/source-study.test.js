@@ -34,17 +34,29 @@ test("twenty-five studies preserve honest review status and source-linked figure
     for (const key of ["title", "context", "question", "figure", "accessNote", "observations", "diagnosis", "evidence", "lesson"]) assert.ok(item[key].en && item[key].tr, item.id + key);
     assert.ok(item.source.startsWith("https://")); assert.ok(item.doi);
     if (item.mode === "source_link") { assert.equal(item.images.length, 0); continue; }
-    assert.equal(item.license, "CC BY 4.0"); assert.equal(item.modificationStatus, "unmodified");
-    assert.equal(item.patientIdentifiable, false); assert.match(item.consentBasis, /No separate explicit written-consent/);
+    assert.equal(item.license, "CC BY 4.0"); assert.equal(item.patientIdentifiable, false);
+    assert.match(item.modificationStatus, /^(unmodified|resized|cropped|cropped\/resized)$/);
     assert.match(item.verificationMethod, /not human verification/);
+    assert.ok(item.creator && item.consentBasis);
+    if (item.id === "study-20261202-05") assert.match(item.consentBasis, /No separate explicit written-consent/);
+    else assert.match(item.consentBasis, /consent/i);
+    const spoilers = ["melanoma", "melanom", "carcinoma", "karsinom", "merkel", "hematoma", "hematom", "hemangioma", "hemanjiyom", "keratosis", "keratoz", "paget", "fibroxanthoma", "fibroksantom"];
     for (const asset of item.images) {
-      assert.match(asset.src, /^assets\/media\/cases\/batch-20261202\/05-(clinical|dermoscopy|histopathology)\.jpg$/);
+      assert.match(asset.src, /^assets\/media\/cases\/batch-20261202\/\d{2}-(clinical|dermoscopy|histopathology)(?:-\d+)?\.jpg$/);
       const bytes = fs.readFileSync(path.join(root, asset.src));
       assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), asset.sha256);
-      assert.ok(asset.width && asset.height && asset.originalUrl.startsWith("https://"));
+      assert.ok(asset.width <= 1600 && asset.height <= 1600, asset.src);
+      assert.ok(asset.originalUrl.startsWith("https://"));
+      assert.ok(asset.alt.en && asset.alt.tr && asset.attribution.en && asset.attribution.tr, asset.src);
+      assert.match(asset.attribution.en, /doi:|doi\.org/);
+      assert.doesNotMatch(asset.src, /melanoma|carcinoma|merkel|hematoma|paget|keratosis|hemangioma/i);
+      if (asset.type === "histopathology") continue;
+      const visible = [asset.alt.en, asset.alt.tr, asset.attribution.en, asset.attribution.tr, asset.src].join(" ").toLowerCase();
+      for (const word of spoilers) assert.ok(!visible.includes(word), item.id + " " + asset.src + " " + word);
     }
   }
-  assert.equal(data.filter(item => item.mode === "source_link").length, 24);
+  assert.equal(data.filter(item => item.mode === "source_link").length, 19);
+  assert.equal(data.filter(item => item.mode === "local_images").length, 6);
 });
 test("every study separates observations, alternatives and source diagnosis without simulated scores", () => {
   const h = harness(); const cases = h.context.window.DOCUTIS_SOURCE_STUDIES;
@@ -60,8 +72,15 @@ test("every study separates observations, alternatives and source diagnosis with
       assert.ok(link); assert.match(link.textContent, /may reveal diagnosis/);
       assert.match(link.rel, /noopener/);
     } else {
-      assert.equal(h.app.all("img").length, 1);
-      h.click("Show dermoscopy"); assert.equal(h.app.all("img").length, 2);
+      const clinical = cases[i].images.filter(asset => asset.type === "clinical");
+      const derm = cases[i].images.filter(asset => asset.type === "dermoscopy");
+      assert.equal(h.app.all("img").length, clinical.length);
+      if (derm.length) {
+        h.click("Show dermoscopy");
+        assert.equal(h.app.all("img").length, clinical.length + derm.length);
+      } else {
+        assert.equal(h.button("Show dermoscopy"), undefined);
+      }
       const broken = h.app.all("img")[0]; broken.dispatch("error");
       assert.equal(broken.hidden, true); assert.match(h.app.textContent, /Image unavailable/);
     }
@@ -92,7 +111,7 @@ test("Turkish switching preserves phase and selections without revealing an answ
 test("studies are lazily loaded inside the existing case collection", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const template = html.match(/<template id="caseScripts">([\s\S]*?)<\/template>/)[1];
-  assert.match(template, /source-study-data\.js\?v=20261202-5/); assert.match(template, /source-study-app\.js\?v=20261202-4/);
+  assert.match(template, /source-study-data\.js\?v=20261202-6/); assert.match(template, /source-study-app\.js\?v=20261202-5/);
   const section = html.slice(html.indexOf('<section id="caseModule"'), html.indexOf('<section id="inSituModule"'));
   assert.match(section, /id="sourceStudyApp" data-no-translate/);
 });

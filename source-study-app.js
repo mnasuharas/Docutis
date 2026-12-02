@@ -49,13 +49,16 @@
     select.addEventListener("change", () => { answers[key] = select.value; update(); });
     return select;
   }
+  function imagesOf(item, type) { return item.images.filter(asset => asset.type === type); }
   function image(asset, item, parent) {
+    if (!asset) return;
     const figure = node("figure", "", parent);
     const img = node("img", "", figure); img.src = asset.src; img.width = asset.width; img.height = asset.height;
     img.alt = text(asset.alt); img.loading = "lazy";
     img.addEventListener("error", () => { img.hidden = true; node("p", say("Image unavailable. Keep uncertainty or use the source link after reveal.", "Görsel yüklenemedi. Belirsizliği koruyun veya tanı açıldıktan sonra kaynak bağlantısını kullanın."), figure); });
     const label = asset.type === "clinical" ? say("Clinical", "Klinik") : asset.type === "dermoscopy" ? say("Dermoscopy", "Dermoskopi") : say("Histopathology", "Histopatoloji");
-    const caption = node("figcaption", label + " · Sisti et al., 2017 · ", figure);
+    const credit = asset.attribution ? text(asset.attribution) : (item.creator || item.citation);
+    const caption = node("figcaption", label + " · " + credit + " · ", figure);
     link(item.license, item.licenseUrl, caption);
   }
   function open(item) { active = item; phase = 0; answers = {}; dermoscopy = false; render(true); }
@@ -65,7 +68,10 @@
     const heading = node("h3", say("Published Case Studies", "Kaynaklı Vaka Çalışmaları"), root); heading.tabIndex = -1;
     node("p", studies.length + say(" supplemental published-case studies, alongside 70 cases in the main case collection · describe, compare, then reveal. Educational drafts; physician review required.", " ek kaynaklı vaka çalışması; ana vaka arşivinde ayrıca 70 vaka var · tarif et, karşılaştır, sonra tanıyı aç. Eğitsel taslaklar; hekim incelemesi gerekli."), root);
     if (!active) {
-      node("p", externalCount + say(" studies use external source images; ", " çalışmada görseller özgün kaynakta açılır; ") + localCount + say(" includes licensed local images. These reading exercises are separate from mixed-case scores. Progress lasts only in this tab.", " çalışmada lisanslı görseller burada bulunur. Bu kaynak çalışmaları karma vaka puanlamasından ayrıdır. İlerleme yalnızca bu sekmede tutulur."), root);
+      const localPhrase = localCount === 1
+        ? say(" study includes licensed local images. ", " çalışmada lisanslı görseller burada bulunur. ")
+        : say(" studies include licensed local images. ", " çalışmada lisanslı görseller burada bulunur. ");
+      node("p", externalCount + say(" studies use external source images; ", " çalışmada görseller özgün kaynakta açılır; ") + localCount + localPhrase + say("These reading exercises are separate from mixed-case scores. Progress lasts only in this tab.", "Bu kaynak çalışmaları karma vaka puanlamasından ayrıdır. İlerleme yalnızca bu sekmede tutulur."), root);
       const progress = node("p", say("Reviewed: ", "İncelenen: ") + completed.size + " / " + studies.length, root); progress.setAttribute("role", "status");
       const grid = node("div", "", root); grid.className = "study-grid";
       studies.forEach(item => {
@@ -85,9 +91,10 @@
         link(say("Open original images (may reveal diagnosis)", "Özgün Görselleri Aç (tanıyı gösterebilir)"), item.source, root);
         node("p", text(item.figure), root);
       } else {
-        image(item.images.find(asset => asset.type === "clinical"), item, root);
-        if (dermoscopy || phase > 0) image(item.images.find(asset => asset.type === "dermoscopy"), item, root);
-        else button(say("Show dermoscopy", "Dermoskopiyi Göster"), root, () => { dermoscopy = true; render(true); });
+        imagesOf(item, "clinical").forEach(asset => image(asset, item, root));
+        const dermoscopic = imagesOf(item, "dermoscopy");
+        if (dermoscopic.length && (dermoscopy || phase > 0)) dermoscopic.forEach(asset => image(asset, item, root));
+        else if (dermoscopic.length) button(say("Show dermoscopy", "Dermoskopiyi Göster"), root, () => { dermoscopy = true; render(true); });
         node("p", text(item.accessNote), root);
       }
       if (phase === 0) {
@@ -118,8 +125,7 @@
           const chosen = values.find(option => option[0] === answers[key]);
           if (chosen) node("p", say(en, turkish) + ": " + say(chosen[1], chosen[2]), panel);
         }
-        const tissue = item.images.find(asset => asset.type === "histopathology");
-        if (tissue) image(tissue, item, panel);
+        imagesOf(item, "histopathology").forEach(asset => image(asset, item, panel));
         node("p", item.citation + " doi:" + item.doi, panel);
         link(say("Original article and evidence", "Özgün Makale ve Kanıt"), item.source, panel);
         if (item.mode === "local_images") {
