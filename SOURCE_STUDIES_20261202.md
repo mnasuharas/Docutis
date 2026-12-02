@@ -1,4 +1,4 @@
-# Twenty published-case studies — 2026-12-02
+# Twenty-five published-case studies — 2026-12-02
 
 Available at Clinical Cases → Published Case Studies, with explicit English and Turkish text. These are supplemental reading exercises, not additions to the governed scored image-case registry or its training eligibility totals. The original cases and their review fingerprints are unchanged. No case is physician-approved by this change.
 
@@ -49,6 +49,18 @@ These are source-linked exercises: the original figures remain at the publisher/
 | Black papule at plaque edge | Fernandes et al., doi:10.1590/abd1806-4841.20187117 | External Figures 1–5 | Histology confirmed pigmented squamous cell carcinoma in situ with seborrheic keratosis; CC BY-NC-ND, linked only |
 
 The fourth batch adds no copied figures. The source-linked exercise count is now twenty, alongside sixty distinct cases in the main image-case registry. Source descriptions remain educational drafts requiring physician review.
+
+## Fifth batch
+
+| Study | Source | Image access | Confirmation boundary |
+| --- | --- | --- | --- |
+| Gluteal lichenoid plaque | Murthy et al., doi:10.4103/idoj.idoj_1087_24 | External Figures 1–3 | Incisional biopsy favors benign lichenoid keratosis without atypia in sampled tissue; CC BY-NC-SA 4.0 |
+| New vascular forehead papule | Hutchinson et al., doi:10.1016/j.jdcr.2026.05.008 | External Figures 1–2 | Biopsy/IHC supports Merkel cell carcinoma; CC BY 4.0 |
+| Pink nasal-tip nodule | Cichewicz et al., doi:10.5114/ada.2019.87453 | External Figures 1–2 | Excision/IHC supports atypical fibroxanthoma; figure license not independently verified |
+| Enlarging blue scalp nodule | D’Agostino et al., doi:10.5826/dpc.1402a116 | External Figure 1 | Excision reportedly nodular melanoma, Breslow 4 mm; no histology figure; CC BY-NC 4.0 |
+| Dark leg macule without dimple | Laureano et al., doi:10.3315/jdcr.2015.1198 | External Figures 1–3 | Complete excision confirmed hemosiderotic dermatofibroma; figure license not independently verified |
+
+No images from these five articles were copied into the site. The palmar parallel-furrow melanoma candidate (Money et al., doi:10.1016/j.jdcr.2024.09.025) was excluded because it is already present in the 60-case core registry. The collection now holds twenty-five supplemental studies (24 external-image, one licensed local-image) alongside sixty core cases. All new descriptions remain drafts pending physician review.
 
 ## Local figures
 

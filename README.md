@@ -181,7 +181,7 @@ The project intentionally begins with a lightweight architecture so that it rema
 
 ## Running Locally
 
-Clinical Cases contains 60 cases in the main image-case registry and an additional 20 bilingual **Published Case Studies**: observe, compare alternatives, then reveal the published diagnosis. Nineteen studies link to the original source figures; one includes CC BY 4.0 clinical, dermoscopic and tissue images locally. The 20 supplemental studies are separate from scored training and the 60-case core count. All remain physician-review required. See [source and licensing notes](SOURCE_STUDIES_20261202.md).
+Clinical Cases contains 60 cases in the main image-case registry and an additional 25 bilingual **Published Case Studies**: observe, compare alternatives, then reveal the published diagnosis. Twenty-four studies link to the original source figures; one includes CC BY 4.0 clinical, dermoscopic and tissue images locally. The 25 supplemental studies are separate from scored training and the 60-case core count. All remain physician-review required. See [source and licensing notes](SOURCE_STUDIES_20261202.md).
 
 Use a local HTTP server from the repository root, for example `python3 -m http.server 8080`. Open the home page first, then select a case exercise to check on-demand loading. The GitHub Pages deployment remains a static, dependency-free site.
 

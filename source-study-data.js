@@ -318,6 +318,76 @@
       diagnosis: bi("Pigmented squamous cell carcinoma in situ colliding with seborrheic keratosis", "Seboreik Keratozla Birlikte Pigmente Skuamöz Hücreli Karsinom In Situ"),
       evidence: bi("Histology showed seborrheic keratosis beside a full-thickness atypical pigmented keratinocytic proliferation, without reported dermal invasion.", "Histolojide seboreik keratoz yanında tüm epidermis kalınlığında atipik pigmente keratinositik proliferasyon gösterilmiş; dermal invazyon bildirilmemiş."),
       lesson: bi("Even melanoma-like structures may occur in pigmented Bowen disease; a new focal change in an old plaque deserves evaluation, with histology resolving the collision.", "Melanom benzeri yapılar pigmente Bowen hastalığında da görülebilir; eski plakta yeni odaksal değişim değerlendirilmelidir, çarpışmayı histoloji çözer."), images: []
+    },
+    {
+      id: "study-20261202-21", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("A violaceous plaque with regression-like areas", "Regresyon Benzeri Alanları Olan Morumsu Plak"),
+      context: bi("Woman, 52; a 4 × 3 cm left-gluteal plaque present for ten years, with recent pain.", "52 yaşında kadın; sol gluteal bölgede on yıldır bulunan 4 × 3 cm plak, son dönemde ağrı gelişmiş."),
+      question: bi("Describe blue-gray areas, white lines, dots and surface openings. Can regression-like structures establish melanoma?", "Mavi-gri alanları, beyaz çizgileri, noktaları ve yüzey açıklıklarını tarif edin. Regresyon benzeri yapılar melanomu kanıtlar mı?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12419738/", doi: "10.4103/idoj.idoj_1087_24",
+      figure: bi("Figures 1–2, clinical, polarized and UV-reflectance views; Figure 3, biopsy histology", "Şekil 1–2, klinik, polarize ve UV-yansıma görüntüleri; Şekil 3, biyopsi histolojisi"),
+      citation: "Murthy et al. Indian Dermatol Online J. 2025;16:778–781.", license: "CC BY-NC-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      accessNote: bi("Source figures open externally; captions may reveal the diagnosis. UV imaging is an adjunct, not a stand-alone test.", "Kaynak görselleri dışarıda açılır; açıklamalar tanıyı gösterebilir. UV görüntüleme ek araçtır, tek başına test değildir."),
+      observations: bi("The source describes comedo-like openings, reticular whitish lines, blue-gray structureless areas, peripheral brown dots and regression-like areas.", "Kaynak komedon benzeri açıklıklar, retiküler beyazımsı çizgiler, mavi-gri yapısız alanlar, periferik kahverengi noktalar ve regresyon benzeri alanlar tanımlıyor."),
+      diagnosis: bi("Benign lichenoid keratosis", "Benign Likenoid Keratoz"),
+      evidence: bi("An incisional biopsy showed band-like lymphocytes, fused rete ridges and Civatte bodies, suggestive of lichenoid keratosis; no atypia was seen in the sampled tissue. The limited sample does not describe the whole plaque.", "İnsizyonel biyopside likenoid keratozu düşündüren bant tarzı lenfositler, birleşmiş rete çıkıntıları ve Civatte cisimcikleri görülmüş; örneklenen dokuda atipi yok. Sınırlı örnek tüm plağı tarif etmez."),
+      lesson: bi("Regression-like colors overlap across diagnoses; correlate the full lesion and the biopsy, and retain sampling uncertainty.", "Regresyon benzeri renkler tanılar arasında örtüşür; tüm lezyonu ve biyopsiyi birlikte değerlendirin, örnekleme belirsizliğini koruyun."), images: []
+    },
+    {
+      id: "study-20261202-22", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("A rapidly appearing vascular forehead papule", "Hızla Ortaya Çıkan Damarsal Alın Papülü"),
+      context: bi("Man, 67; liver-transplant recipient on immunosuppression, with a new 5 mm red-purple right-forehead papule over two to three weeks.", "67 yaşında erkek; immünsüpresyon alan karaciğer nakli hastası, sağ alında iki-üç haftada beliren 5 mm kırmızı-mor papül."),
+      question: bi("Describe the clustered dark-red/purple lacunae. Does a vascular appearance exclude an aggressive tumor?", "Kümelenmiş koyu kırmızı/mor lakünleri tarif edin. Damarsal görünüm agresif tümörü dışlar mı?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13280261/", doi: "10.1016/j.jdcr.2026.05.008",
+      figure: bi("Figures 1–2, clinical and dermoscopic views; histology and stains described in the article", "Şekil 1–2, klinik ve dermoskopik görüntüler; histoloji ve boyamalar makalede anlatılıyor"),
+      citation: "Hutchinson et al. JAAD Case Rep. 2026;73:84–86.", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      accessNote: bi("Source images open externally; captions may reveal diagnosis. Internet required.", "Kaynak görselleri dışarıda açılır; açıklamalar tanıyı gösterebilir. İnternet gerekir."),
+      observations: bi("The authors report densely clustered, jewel-like dark-red to violaceous vascular lacunae in a newly appeared papule.", "Yazarlar yeni beliren papülde yoğun kümelenmiş, mücevher benzeri koyu kırmızı-mor damarsal lakünler bildiriyor."),
+      diagnosis: bi("Merkel cell carcinoma", "Merkel Hücreli Karsinom"),
+      evidence: bi("Tangential biopsy and immunohistochemistry supported Merkel cell carcinoma: CD56 and synaptophysin positive, focal CK20 positive, BerEP4 and TTF-1 negative. These markers are tissue findings.", "Tangansiyel biyopsi ve immünohistokimya Merkel hücreli karsinomu desteklemiş: CD56 ve sinaptofizin pozitif, CK20 odaksal pozitif, BerEP4 ve TTF-1 negatif. Bunlar doku bulgularıdır."),
+      lesson: bi("An unusual lacunar pattern does not establish a benign vascular lesion; rapid onset and immunosuppression add clinical context.", "Alışılmadık laküner patern benign damarsal lezyonu kanıtlamaz; hızlı başlangıç ve immünsüpresyon klinik bağlam sağlar."), images: []
+    },
+    {
+      id: "study-20261202-23", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("A pink nodule on the nasal tip", "Burun Ucunda Pembe Nodül"),
+      context: bi("Woman, 64; an 8 mm pink nasal-tip nodule present for six months.", "64 yaşında kadın; burun ucunda altı aydır bulunan 8 mm pembe nodül."),
+      question: bi("Compare irregular dot/linear vessels, scale, white areas and peripheral pigment. What remains uncertain before tissue?", "Düzensiz noktasal/çizgisel damarları, skuamı, beyaz alanları ve periferik pigmenti karşılaştırın. Doku öncesi ne belirsiz kalır?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6791155/", doi: "10.5114/ada.2019.87453",
+      figure: bi("Figure 1A–B, clinical and polarized dermoscopy; Figure 2, histology and stains", "Şekil 1A–B, klinik ve polarize dermoskopi; Şekil 2, histoloji ve boyamalar"),
+      citation: "Cichewicz et al. Postepy Dermatol Alergol. 2019;36:492–494.", license: "Source license unverified; linked only", licenseUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6791155/",
+      accessNote: bi("Figures remain at the source because image reuse terms were not independently confirmed. Captions may reveal diagnosis.", "Görsel kullanım koşulları bağımsız doğrulanmadığı için şekiller kaynakta kalır. Açıklamalar tanıyı gösterebilir."),
+      observations: bi("The source reports irregular dotted and linear vessels, scale and white structureless areas on a pink nodule, plus residual peripheral network.", "Kaynak pembe nodülde düzensiz noktasal ve çizgisel damarlar, skuam, beyaz yapısız alanlar ve periferde kalan ağı bildiriyor."),
+      diagnosis: bi("Atypical fibroxanthoma", "Atipik Fibroksantom"),
+      evidence: bi("Excision showed an atypical spindle-cell tumor; S100, Melan-A, HMB45 and epithelial markers were negative, while vimentin/CD68 were positive, supporting atypical fibroxanthoma in the reported workup.", "Eksizyonda atipik iğsi hücreli tümör görülmüş; S100, Melan-A, HMB45 ve epitelyal belirteçler negatif, vimentin/CD68 pozitif bulunarak bildirilen incelemede atipik fibroksantom desteklenmiş."),
+      lesson: bi("Pink vascular nodules can overlap dermoscopically with amelanotic melanoma; lineage needs histologic and immunophenotypic assessment.", "Pembe damarsal nodüller dermoskopide amelanotik melanomla örtüşebilir; köken histoloji ve immünfenotiple değerlendirilir."), images: []
+    },
+    {
+      id: "study-20261202-24", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("A long-standing blue nodule that enlarged", "Büyüyen Eski Mavi Nodül"),
+      context: bi("Woman, 77; a blue-nevus-like nodule on the right temporal scalp present for years, with recent enlargement.", "77 yaşında kadın; sağ temporal saçlı deride yıllardır bulunan mavi nevüs benzeri nodülde son dönemde büyüme."),
+      question: bi("Describe the clinical and dermoscopic blue appearance. How should the recent growth affect interpretation?", "Klinik ve dermoskopik mavi görünümü tarif edin. Yakın dönem büyüme yorumu nasıl değiştirmeli?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135936/", doi: "10.5826/dpc.1402a116",
+      figure: bi("Figure 1A–B, clinical and dermoscopic images; no histology figure in this short report", "Şekil 1A–B, klinik ve dermoskopik görüntüler; kısa raporda histoloji şekli yok"),
+      citation: "D’Agostino et al. Dermatol Pract Concept. 2024;14(2):e2024116.", license: "CC BY-NC 4.0", licenseUrl: "https://creativecommons.org/licenses/by-nc/4.0/",
+      accessNote: bi("Source images open externally; title or captions may reveal diagnosis. The report does not include a histology figure.", "Kaynak görselleri dışarıda açılır; başlık veya açıklama tanıyı gösterebilir. Raporda histoloji şekli yok."),
+      observations: bi("The authors describe blue-nevus-compatible clinical and dermoscopic appearances, but a recent increase in size despite years of prior presence.", "Yazarlar mavi nevüsle uyumlu klinik ve dermoskopik görünüm, ancak yıllar süren varlığın ardından yakın dönem büyüme bildiriyor."),
+      diagnosis: bi("Nodular melanoma mimicking a blue nevus", "Mavi Nevüsü Taklit Eden Nodüler Melanom"),
+      evidence: bi("Excision was reported as nodular melanoma with Breslow 4 mm; the short article gives no histology image or detailed diagnostic stain panel.", "Eksizyonda Breslow 4 mm nodüler melanom bildirildi; kısa makalede histoloji görüntüsü veya ayrıntılı tanısal boya paneli yok."),
+      lesson: bi("A reassuring blue appearance cannot override a convincing history of recent growth; the Breslow value is tissue-derived.", "Güven verici mavi görünüm, yakın zamanda büyüme öyküsünü geçersiz kılmaz; Breslow değeri dokudan elde edilir."), images: []
+    },
+    {
+      id: "study-20261202-25", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("An irregular dark leg macule without a dimple", "Çukurlaşma Olmayan Düzensiz Koyu Bacak Makülü"),
+      context: bi("Woman, 85; an 8 mm right-leg black macule darkening over at least three years, without a dimple sign.", "85 yaşında kadın; sağ bacakta en az üç yıldır koyulaşan 8 mm siyah makül, çukurlaşma belirtisi yok."),
+      question: bi("Inspect the peripheral network, central red-blue area, white shiny structures and irregular blotches. Can these prove a melanocytic origin?", "Periferik ağı, merkezi kırmızı-mavi alanı, parlak beyaz yapıları ve düzensiz koyu alanları inceleyin. Bunlar melanositik kökeni kanıtlar mı?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4517801/", doi: "10.3315/jdcr.2015.1198",
+      figure: bi("Figures 1–2, clinical and polarized dermoscopy; Figure 3, histology", "Şekil 1–2, klinik ve polarize dermoskopi; Şekil 3, histoloji"),
+      citation: "Laureano et al. J Dermatol Case Rep. 2015;9:39–41.", license: "Source license unverified; linked only", licenseUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4517801/",
+      accessNote: bi("Figures remain at the source while reuse rights are unverified; captions may reveal diagnosis.", "Yeniden kullanım hakları doğrulanmadığı için görseller kaynakta kalır; açıklamalar tanıyı gösterebilir."),
+      observations: bi("The source describes an asymmetric atypical brown peripheral network, a central red-blue homogeneous area, shiny white structures and irregular dark blotches.", "Kaynak asimetrik atipik kahverengi periferik ağ, merkezi kırmızı-mavi homojen alan, parlak beyaz yapılar ve düzensiz koyu alanlar bildiriyor."),
+      diagnosis: bi("Hemosiderotic dermatofibroma", "Hemosiderotik Dermatofibrom"),
+      evidence: bi("Complete excision showed a fibrohistiocytic dermal infiltrate with hemosiderin deposits and dilated, blood-filled vessels, establishing the reported diagnosis.", "Tam eksizyonda hemosiderin birikimleri ve genişlemiş kan dolu damarlar içeren dermal fibrohistiocitik infiltrat görülerek bildirilen tanı konmuş."),
+      lesson: bi("Atypical dermatofibroma can look melanoma-like, and a missing dimple does not classify the lesion. Histology resolved this case.", "Atipik dermatofibrom melanom benzeri görünebilir; çukurlaşmanın yokluğu lezyonu sınıflandırmaz. Bu olguyu histoloji çözmüş."), images: []
     }
   ]);
 })();
