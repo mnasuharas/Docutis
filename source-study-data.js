@@ -175,6 +175,76 @@
       evidence: bi("Clipping raised suspicion but did not establish melanoma. Matrix biopsy showed melanoma in situ; the later debulk/excision specimen showed 0.5 mm dermal invasion (reported pT1a).", "Kırpıntı kuşku uyandırdı ama melanom tanısını kesinleştirmedi. Matriks biyopsisinde melanoma in situ; sonraki eksizyon örneğinde 0,5 mm dermal invazyon (bildirilen pT1a) saptandı."),
       lesson: bi("A persistent changing single-nail band merits tissue evaluation even after presumed trauma or fungus; distinguish the clue in a clipping from the definitive biopsy.", "Travma veya mantar düşünülmüş olsa bile değişen tek tırnak bandı doku değerlendirmesini gerektirir; kırpıntıdaki ipucunu kesin biyopsi tanısından ayırın."),
       images: []
+    },
+    {
+      id: "study-20261202-11", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("A dark temple papule with keratin clues", "Keratin İpuçları İçeren Koyu Şakak Papülü"),
+      context: bi("Man, 64; asymptomatic 5.5 × 4 mm pigmented right-temple papule enlarging over one year.", "64 yaşında erkek; sağ şakakta bir yıldır büyüyen, asemptomatik 5,5 × 4 mm pigmente papül."),
+      question: bi("Compare comedo-like openings and milia-like cysts with blue-gray nests and vessels. Can one group of features settle the diagnosis?", "Komedon benzeri açıklıklar ve milia benzeri kistleri mavi-gri yuvalar ve damarlarla karşılaştırın. Tek bir bulgu grubu tanıyı kesinleştirir mi?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13571254/", doi: "10.1016/j.jdcr.2026.07.061",
+      figure: bi("Figures 1–2, clinical and standard dermoscopy; Figure 3, UV fluorescence; Figure 4, histology", "Şekil 1–2, klinik ve standart dermoskopi; Şekil 3, UV floresans; Şekil 4, histoloji"),
+      citation: "Simão & Dttmann. JAAD Case Rep. 2026;76:83–86.", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      accessNote: bi("Source images open externally; captions may reveal the diagnosis. Internet required.", "Kaynak görselleri dışarıda açılır; açıklamalar tanıyı gösterebilir. İnternet gerekir."),
+      observations: bi("The source describes brown structureless pigmentation, blue-gray ovoid nests, focused tortuous vessels, comedo-like openings and milia-like cysts.", "Kaynak kahverengi yapısız pigmentasyon, mavi-gri oval yuvalar, belirgin kıvrımlı damarlar, komedon benzeri açıklıklar ve milia benzeri kistler bildiriyor."),
+      diagnosis: bi("Pigmented basal cell carcinoma with seborrheic-keratosis-like structures", "Seboreik Keratoz Benzeri Yapılar İçeren Pigmente Bazal Hücreli Karsinom"),
+      evidence: bi("Histology showed pigmented basaloid nests with palisading and stromal clefts, predominantly nodular with a focal micronodular component; no coexisting seborrheic keratosis was found.", "Histolojide palizadlanma ve stromal yarıklar içeren pigmente bazaloid yuvalar görülmüş; ağırlıkla nodüler ve odaksal mikronodüler bileşen saptanmış, eşlik eden seboreik keratoz bulunmamış."),
+      lesson: bi("Keratin-related structures can coexist with BCC clues; examine the whole lesion instead of assigning a diagnosis from a single familiar sign.", "Keratinle ilişkili yapılar BCC ipuçlarıyla birlikte görülebilir; tek tanıdık bulgu yerine lezyonun tamamını değerlendirin."), images: []
+    },
+    {
+      id: "study-20261202-12", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("A persistent pink toe nodule", "Kalıcı Pembe Ayak Parmağı Nodülü"),
+      context: bi("Man, 61; painful, slightly scaly erythematous nodule on the plantar left second toe for about one year.", "61 yaşında erkek; sol ikinci ayak parmağının plantar yüzünde yaklaşık bir yıldır ağrılı, hafif skuamlı eritemli nodül."),
+      question: bi("Describe the nonpigmented clinical appearance. Which findings in the later dermoscopic view cannot be treated as baseline?", "Pigmentsiz klinik görünümü tarif edin. Daha sonra çekilen dermoskopide hangi bulgular başlangıç bulgusu sayılamaz?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13672665/", doi: "10.1007/s00508-026-02732-w",
+      figure: bi("Figure 1a, clinical view; Figure 1b, dermoscopy obtained only after the diagnostic biopsy", "Şekil 1a, klinik görüntü; Şekil 1b, ancak tanısal biyopsiden sonra çekilmiş dermoskopi"),
+      citation: "Fink-Puches et al. Wien Klin Wochenschr. 2026;138:642–644.", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      accessNote: bi("Source figures open externally and may reveal the diagnosis. Dermoscopy is post-biopsy. Internet required.", "Kaynak görselleri dışarıda açılır ve tanıyı gösterebilir. Dermoskopi biyopsi sonrasıdır. İnternet gerekir."),
+      observations: bi("The later dermoscopy showed atypical branched vessels and subtle globules; an upper hemorrhagic crust was caused by the preceding punch biopsy.", "Daha sonraki dermoskopide atipik dallanan damarlar ve silik globüller görülmüş; üstteki hemorajik krut önceki punch biyopsiye bağlıdır."),
+      diagnosis: bi("Acral amelanotic melanoma", "Akral Amelanotik Melanom"),
+      evidence: bi("Punch histology reported melanoma, thickness 2.3 mm (pT3a). Subsequent sentinel-node histology detected micrometastatic involvement. Do not infer stage from the photograph.", "Punch histolojisinde 2,3 mm kalınlıkta melanom (pT3a) bildirilmiş. Sonraki sentinel nod histolojisinde mikrometastatik tutulum saptanmış. Fotoğraftan evre çıkarılmamalıdır."),
+      lesson: bi("Persistent acral pink nodules can be malignant despite a fibroma-like appearance; post-biopsy dermoscopy must be labeled as such.", "Kalıcı akral pembe nodüller fibrom benzeri görünüme rağmen malign olabilir; biyopsi sonrası dermoskopi bu şekilde etiketlenmelidir."), images: []
+    },
+    {
+      id: "study-20261202-13", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("An eczema-like pink arm plaque", "Egzama Benzeri Pembe Kol Plağı"),
+      context: bi("Woman, 86; 40 × 58 mm scaly pink plaque on the left arm with extensive sun damage.", "86 yaşında kadın; yoğun güneş hasarı olan sol kolda 40 × 58 mm skuamlı pembe plak."),
+      question: bi("Look for tan structureless areas, shiny white lines and vessel variation. Does a solitary blue-gray globule prove BCC?", "Açık kahverengi yapısız alanları, parlak beyaz çizgileri ve damar çeşitliliğini arayın. Tek bir mavi-gri globül BCC'yi kanıtlar mı?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13211914/", doi: "10.5826/dpc.1602a6348",
+      figure: bi("Figure 1A–C, clinical and polarized dermoscopy; Figure 1D, histology", "Şekil 1A–C, klinik ve polarize dermoskopi; Şekil 1D, histoloji"),
+      citation: "Aitken et al. Dermatol Pract Concept. 2026;16(2):6348.", license: "CC BY-NC 4.0", licenseUrl: "https://creativecommons.org/licenses/by-nc/4.0/",
+      accessNote: bi("Source figures open externally; captions may reveal the diagnosis. Internet required.", "Kaynak görselleri dışarıda açılır; açıklamalar tanıyı gösterebilir. İnternet gerekir."),
+      observations: bi("The authors report scale, tan structureless areas, shiny white lines, polymorphous vessels and one blue-gray globule.", "Yazarlar skuam, açık kahverengi yapısız alanlar, parlak beyaz çizgiler, polimorf damarlar ve tek bir mavi-gri globül bildiriyor."),
+      diagnosis: bi("Invasive amelanotic melanoma presenting as a scaly plaque", "Skuamlı Plak Şeklinde İnvaziv Amelanotik Melanom"),
+      evidence: bi("Excisional biopsy established invasive melanoma with a reported depth of 0.5 mm; depth is a tissue finding.", "Eksizyonel biyopsi bildirilen 0,5 mm derinlikte invaziv melanomu doğrulamış; derinlik doku bulgusudur."),
+      lesson: bi("Scale and one BCC-like globule can distract from a solitary atypical plaque; assess the full vascular and structural pattern.", "Skuam ve BCC benzeri tek globül atipik soliter plaktan dikkati uzaklaştırabilir; tüm damarsal ve yapısal paterni değerlendirin."), images: []
+    },
+    {
+      id: "study-20261202-14", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("New pigment around an old scar", "Eski Skar Çevresinde Yeni Pigment"),
+      context: bi("Woman, 74; two new pigmented spots arising over three months on and beside a left-leg scar, twelve years after melanoma in situ excision.", "74 yaşında kadın; melanoma in situ eksizyonundan 12 yıl sonra sol bacak skarında ve yanında üç ay içinde gelişen iki yeni pigmente odak."),
+      question: bi("Trace pigment across the scar edge and assess the network and eccentric globules in both spots.", "Pigmentin skar sınırını aşıp aşmadığını izleyin; iki odakta ağı ve eksantrik globülleri değerlendirin."),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13251495/", doi: "10.1016/j.jdcr.2026.03.067",
+      figure: bi("Figures 1–2, clinical and dermoscopic views; Figure 3, histology", "Şekil 1–2, klinik ve dermoskopik görüntüler; Şekil 3, histoloji"),
+      citation: "Stevens et al. JAAD Case Rep. 2026;73:1–3.", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      accessNote: bi("Source images open externally; captions may reveal the diagnosis. Internet required.", "Kaynak görselleri dışarıda açılır; açıklamalar tanıyı gösterebilir. İnternet gerekir."),
+      observations: bi("The article describes pigmentation beyond the scar, atypical thickened network, a structureless area and peripheral eccentric globules.", "Makale skar dışına taşan pigment, atipik kalınlaşmış ağ, yapısız alan ve periferik eksantrik globüller tanımlıyor."),
+      diagnosis: bi("Recurrent melanoma in situ", "Nüks Melanoma In Situ"),
+      evidence: bi("Excision histology of both new lesions confirmed recurrent intraepidermal melanoma. The original excision had reported 2 mm histologic clearance, without a subsequent wide excision then.", "Her iki yeni lezyonun eksizyon histolojisi nüks intraepidermal melanomu doğrulamış. İlk eksizyonda 2 mm histolojik açıklık bildirilmiş, o sırada geniş eksizyon yapılmamış."),
+      lesson: bi("A long disease-free interval does not make new pigment across a melanoma scar harmless; compare both the scar and surrounding skin.", "Uzun hastalıksız dönem, melanom skarını aşan yeni pigmenti zararsız kılmaz; skarı ve çevresini birlikte değerlendirin."), images: []
+    },
+    {
+      id: "study-20261202-15", mode: "source_link", reviewStatus: "clinician review required", clinicalReview: null,
+      title: bi("Vessels on the ridges beside a plantar scar", "Plantar Skar Yanında Sırtlardaki Damarlar"),
+      context: bi("Woman, 61; a previously excised enlarging, ulcerating plantar lesion was never sent for pathology; a 3 cm scar remained.", "61 yaşında kadın; büyüyüp ülserleşen plantar lezyon daha önce çıkarılmış fakat patolojiye gönderilmemiş; geride 3 cm skar kalmış."),
+      question: bi("In the skin adjacent to the scar, do erythema and dotted vessels occupy ridges or furrows?", "Skar komşuluğundaki deride eritem ve noktasal damarlar sırtlarda mı, oluklarda mı?"),
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11551262/", doi: "10.1016/j.abd.2023.09.010",
+      figure: bi("Figure 1, clinical scar and adjacent polarized dermoscopy; Figures 2–4, tissue correlation", "Şekil 1, klinik skar ve komşu polarize dermoskopi; Şekil 2–4, doku karşılığı"),
+      citation: "Maciel et al. An Bras Dermatol. 2024;99(6):974–977.", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      accessNote: bi("Source figures open externally; captions may reveal the diagnosis. This is a post-excision view, not the original lesion. Internet required.", "Kaynak görselleri dışarıda açılır; açıklamalar tanıyı gösterebilir. Bu ilk lezyon değil, eksizyon sonrası görüntüdür. İnternet gerekir."),
+      observations: bi("Contact dermoscopy beside the scar showed erythema and dotted vessels filling ridges while sparing furrows, termed a vascularized parallel-ridge pattern.", "Skar yanındaki temas dermoskopisinde eritem ve noktasal damarlar olukları koruyup sırtları doldurmuş; bu bulgu vaskülarize paralel sırt paterni olarak adlandırılmış."),
+      diagnosis: bi("Residual acral melanoma after an unexamined excision", "Patolojiye Gönderilmeyen Eksizyon Sonrası Rezidüel Akral Melanom"),
+      evidence: bi("Wider resection showed residual melanoma in the deep dermis and grouped dilated capillaries near eccrine ducts corresponding to the dermoscopic vascular finding. Original excision histology is unavailable.", "Geniş rezeksiyonda derin dermiste rezidüel melanom ve dermoskopik damar bulgusuyla örtüşen ekrin kanallar yakınında kümelenmiş genişlemiş kapillerler görülmüş. İlk eksizyonun histolojisi yoktur."),
+      lesson: bi("Ridge-oriented vessels may flag a subtle acral lesion even without pigment; this single post-excision observation is not a stand-alone diagnostic rule.", "Sırtlara yerleşen damarlar pigmentsiz akral lezyonda ipucu olabilir; bu tekil eksizyon sonrası gözlem tek başına tanı kuralı değildir."), images: []
     }
   ]);
 })();

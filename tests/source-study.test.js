@@ -24,10 +24,10 @@ function harness(lang = "en") {
   const choose = (key, value) => { const el = app.all("select").find(el => el.dataset.answer === key); assert.ok(el, key); el.value = value; el.dispatch("change"); };
   return { app, context, control, click, choose, button };
 }
-test("ten studies preserve honest review status and source-linked figures remain external", () => {
+test("fifteen studies preserve honest review status and source-linked figures remain external", () => {
   const h = harness();
   const data = h.context.window.DOCUTIS_SOURCE_STUDIES;
-  assert.equal(data.length, 10); assert.equal(new Set(data.map(item => item.id)).size, 10);
+  assert.equal(data.length, 15); assert.equal(new Set(data.map(item => item.id)).size, 15);
   for (const item of data) {
     assert.equal(item.reviewStatus, "clinician review required"); assert.equal(item.clinicalReview, null);
     for (const key of ["title", "context", "question", "figure", "accessNote", "observations", "diagnosis", "evidence", "lesson"]) assert.ok(item[key].en && item[key].tr, item.id + key);
@@ -43,7 +43,7 @@ test("ten studies preserve honest review status and source-linked figures remain
       assert.ok(asset.width && asset.height && asset.originalUrl.startsWith("https://"));
     }
   }
-  assert.equal(data.filter(item => item.mode === "source_link").length, 9);
+  assert.equal(data.filter(item => item.mode === "source_link").length, 14);
 });
 test("every study separates observations, alternatives and source diagnosis without simulated scores", () => {
   const h = harness(); const cases = h.context.window.DOCUTIS_SOURCE_STUDIES;
@@ -73,7 +73,7 @@ test("every study separates observations, alternatives and source diagnosis with
     assert.ok(h.app.textContent.includes(cases[i].evidence.en));
     if (i < cases.length - 1) h.click("Next study");
   }
-  h.click("Back to studies"); assert.match(h.app.textContent, /Reviewed: 10 \/ 10/);
+  h.click("Back to studies"); assert.match(h.app.textContent, /Reviewed: 15 \/ 15/);
   assert.equal(h.app.all("img").length, 0);
   h.click("Study again"); assert.ok(!h.app.textContent.includes(cases[0].diagnosis.en));
 });
@@ -91,7 +91,7 @@ test("Turkish switching preserves phase and selections without revealing an answ
 test("studies are lazily loaded inside the existing case collection", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const template = html.match(/<template id="caseScripts">([\s\S]*?)<\/template>/)[1];
-  assert.match(template, /source-study-data\.js\?v=20261202-2/); assert.match(template, /source-study-app\.js\?v=20261202-2/);
+  assert.match(template, /source-study-data\.js\?v=20261202-3/); assert.match(template, /source-study-app\.js\?v=20261202-2/);
   const section = html.slice(html.indexOf('<section id="caseModule"'), html.indexOf('<section id="inSituModule"'));
   assert.match(section, /id="sourceStudyApp" data-no-translate/);
 });
