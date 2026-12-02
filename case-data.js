@@ -1031,7 +1031,8 @@
       Object.freeze({ id: "dermatofibroma", name: "Dermatofibroma", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record. Uploader clinical label only unless a case states histopathology." }),
       Object.freeze({ id: "lichen-planus-like-keratosis", name: "Lichen planus-like keratosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
       Object.freeze({ id: "melanoacanthoma", name: "Melanoacanthoma", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage in the seborrheic keratosis family. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
-      Object.freeze({ id: "malignant-melanocytic-matricoma", name: "Malignant melanocytic matricoma", pole: "malignant", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of a rare malignant adnexal tumour. Not a condition monograph, not a treatment record, and not a melanoma record. Linked cases stay clinician review required." })
+      Object.freeze({ id: "malignant-melanocytic-matricoma", name: "Malignant melanocytic matricoma", pole: "malignant", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of a rare malignant adnexal tumour. Not a condition monograph, not a treatment record, and not a melanoma record. Linked cases stay clinician review required." }),
+      Object.freeze({ id: "subungual-melanosis", name: "Subungual melanosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of benign nail pigmentation reported as melanosis. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." })
     ]),
     screening: Object.freeze({
       schemaVersion: 1,
@@ -1726,6 +1727,110 @@ Object.freeze({
   ],
   "informationGain": "dermoscopy_adds_support",
   "informationGainNote": "The closer view shows the horn surface. Dotted vessels and a network are not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-11",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical photograph of the plantar macule beside the scar and Figure 2 is its dermoscopy before topical treatment, in one case, with histopathology of residual in situ disease in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-11a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-11b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds small dark dots. A ridge pattern is not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-12",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2 panels a and b are the clinical and dermoscopic views of one heel lesion. The caption names that lesion a melanoma.",
+  "clinicalImageIds": [
+    "img-b20261202-12a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-12b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds a short darker streak. A ridge pattern is not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-13",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2 panels c and d are the clinical and dermoscopic views of a different heel lesion. The caption names that lesion a nevus.",
+  "clinicalImageIds": [
+    "img-b20261202-13a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-13b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds parallel brown lines. The printed arrow is not skin. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-14",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2 panels e and f are the clinical and dermoscopic views of one plantar lesion. The caption names that lesion a melanoma.",
+  "clinicalImageIds": [
+    "img-b20261202-14a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-14b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view shows a soft brown area. A ridge pattern is not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-15",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2 panels g and h are the clinical and dermoscopic views of a different plantar lesion. The caption names that lesion a nevus.",
+  "clinicalImageIds": [
+    "img-b20261202-15a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-15b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds many small white dots. A furrow pattern is not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-16",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 panels A and B are the clinical and onychoscopic views of one right middle fingernail, with histopathology of that nail in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-16a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-16b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view shows a lifted plate and yellow-green crust. Brown lines are not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-17",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical photograph of the left little fingernail and Figure 2 is its dermoscopy, in one case, with matrix histopathology in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-17a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-17b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view shows one brown band. A printed scale is not skin. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-18",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 panel a is the clinical view of the left thumbnail and panel b is its dermoscopy, in one case, with a matrix-biopsy result in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-18a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-18b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view shows one thin brown line. The printed scale is not skin. Not a validated metric."
 })
     ]),
     comparisons: Object.freeze([
@@ -15009,6 +15114,1326 @@ freezeCase({
   "reviewStatus": "clinician review required",
   "clinicalReview": null
 }),
+freezeCase({
+  "id": "case-b20261202-11",
+  "slug": "b20261202-11",
+  "title": "A brown macule beside a scar on the sole",
+  "diagnosisLabel": "Acral melanoma in situ",
+  "diseaseId": "acral-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "46 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Right plantar foot",
+    "presentationNotes": "The case text describes a 6 mm brown macule beside a graft scar. These frames are from before the topical course."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-11a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-69-clinical.jpg",
+      "dimensions": {
+        "width": 602,
+        "height": 524
+      },
+      "alt": "A small brown macule on ridged sole skin beside a pale scar.",
+      "caption": "Clinical view of the sole macule beside the scar, before the topical course.",
+      "source": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 1",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2023.12.017",
+      "creator": "Ingrassia and coauthors",
+      "attribution": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 1, https://doi.org/10.1016/j.jdcr.2023.12.017, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Recompressed with Pillow, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-11b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-69-dermoscopy.jpg",
+      "dimensions": {
+        "width": 602,
+        "height": 491
+      },
+      "alt": "Small dark brown dots on ridged sole skin.",
+      "caption": "Dermoscopic view of the same macule. Skin ridges are the sole surface.",
+      "source": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2023.12.017",
+      "creator": "Ingrassia and coauthors",
+      "attribution": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 2, https://doi.org/10.1016/j.jdcr.2023.12.017, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Recompressed with Pillow, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Acral melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "Histopathology in the case text calls this macule residual acral melanoma in situ. A later punch, after treatment, still showed in situ disease. These frames are earlier. The slides are not here.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this macule, not a Docutis attestation."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-11a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small brown macule sits on ridged sole skin beside a pale scar."
+    },
+    {
+      "id": "obs-b20261202-11b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Small dark brown dots lie on ridged skin. A ridge pattern is not clear enough to name."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-11",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-11a",
+        "obs-b20261202-11b"
+      ],
+      "text": "The closer view shows the dots. It does not show a ridge pattern clearly."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Acral melanocytic nevus",
+      "teachingDistinction": "Dots on ridged sole skin can look orderly. The source used tissue for this macule.",
+      "supportingFeatures": [
+        "A small brown macule with dots can look like a nevus."
+      ],
+      "contradictingFeatures": [
+        "The dots do not by themselves choose a benign label."
+      ]
+    },
+    {
+      "diagnosis": "Acral melanoma in situ",
+      "teachingDistinction": "Record the dots you can see. The source diagnosis came from tissue, not from a pattern name.",
+      "supportingFeatures": [
+        "The source later tied this macule to that tissue result."
+      ],
+      "contradictingFeatures": [
+        "A ridge pattern is not clear enough to name in this frame."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-11a",
+      "title": "Dots, not a named ridge",
+      "text": "Name the macule and the dots. Do not call the skin lines a pigment pattern the frame does not show."
+    },
+    {
+      "id": "tp-b20261202-11b",
+      "title": "What the source used",
+      "text": "The case text calls this macule residual acral melanoma in situ. A later punch still showed in situ disease. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Acral melanocytic nevus",
+    "whyClosest": "Dots on ridged sole skin can be read either way until the source tissue is used."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small brown macule sits on ridged sole skin beside a pale scar.",
+    "dermoscopicObservation": "Small dark brown dots lie on ridged skin. A ridge pattern is not clear enough to name.",
+    "addedValue": "The closer view shows small dark dots that the clinical frame does not resolve.",
+    "reasoningImpact": "The dots keep the macule from being read as a flat stain, without naming a ridge pattern.",
+    "limits": "The scar is beside the macule. The later punch is not in these frames.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds small dark dots. A ridge pattern is not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small brown sole macule beside a scar.",
+      "dermoscopicClue": "Small dark dots on ridged skin.",
+      "addedInformation": "The dots appear in the closer view.",
+      "diagnosticConflict": "A benign acral reading can share a small brown macule.",
+      "teachingRule": "Describe the dots before using the source tissue sentence."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a small brown macule on ridged sole skin beside a pale scar. The dermoscopic view shows small dark dots on that ridged skin.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-12",
+  "slug": "b20261202-12",
+  "title": "A small brown macule on the heel",
+  "diagnosisLabel": "Acral melanoma",
+  "diseaseId": "acral-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "44 years, per the figure caption",
+    "sex": "Female",
+    "anatomicalSite": "Heel, plantar sole",
+    "presentationNotes": "The figure caption gives this heel lesion a diameter of 10 mm. The crop has no ruler."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-12a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-70-clinical.jpg",
+      "dimensions": {
+        "width": 912,
+        "height": 630
+      },
+      "alt": "A small brown macule on the heel, with fine scale at the edge.",
+      "caption": "Clinical crop of one heel macule. The panel letter was removed.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel a, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-12b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-70-dermoscopy.jpg",
+      "dimensions": {
+        "width": 896,
+        "height": 638
+      },
+      "alt": "A light-brown area with a short darker red-brown streak.",
+      "caption": "Dermoscopic crop of the same heel macule.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel b, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Acral melanoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "Figure 2 names panels a and b as one heel lesion and calls it a melanoma. The methods state histopathology for every excised lesion in the set. The stage of this panel is not given. A study-level statement is weaker than one slide sentence.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's label for this panel, not a Docutis attestation."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-12a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small brown macule sits on the heel. Fine scale is at the edge."
+    },
+    {
+      "id": "obs-b20261202-12b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A light-brown area contains a short darker red-brown streak. A ridge pattern is not clear."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-12",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-12a",
+        "obs-b20261202-12b"
+      ],
+      "text": "The closer view shows the darker streak inside the brown area."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Acral melanocytic nevus",
+      "teachingDistinction": "A small heel macule needs the closer view. The source used tissue for the set.",
+      "supportingFeatures": [
+        "A small brown heel macule can look like a nevus."
+      ],
+      "contradictingFeatures": [
+        "A streak does not by itself choose a benign label."
+      ]
+    },
+    {
+      "diagnosis": "Acral melanoma",
+      "teachingDistinction": "Describe the streak. Do not upgrade it into a ridge pattern the frame does not show.",
+      "supportingFeatures": [
+        "The figure caption names this panel with that source diagnosis."
+      ],
+      "contradictingFeatures": [
+        "A ridge pattern is not clear enough to name."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-12a",
+      "title": "The streak is the new finding",
+      "text": "Name the macule and the short darker streak. Leave a ridge pattern unnamed if you cannot see it."
+    },
+    {
+      "id": "tp-b20261202-12b",
+      "title": "What the source used",
+      "text": "The figure caption names this panel a melanoma. The methods state histopathology for the set, which is weaker than one slide sentence. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Acral melanocytic nevus",
+    "whyClosest": "A small brown heel macule with a streak can be read either way until the source tissue sentence is used."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small brown macule sits on the heel. Fine scale is at the edge.",
+    "dermoscopicObservation": "A light-brown area contains a short darker red-brown streak. A ridge pattern is not clear.",
+    "addedValue": "The closer view shows a short darker streak that the clinical crop does not resolve.",
+    "reasoningImpact": "The streak adds internal structure. It does not name a ridge pattern.",
+    "limits": "One panel of a four-lesion figure was cropped. The stage is not in the caption.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds a short darker streak. A ridge pattern is not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small brown heel macule.",
+      "dermoscopicClue": "A short darker streak in a light-brown area.",
+      "addedInformation": "The streak appears only up close.",
+      "diagnosticConflict": "A benign heel reading can share a small brown macule.",
+      "teachingRule": "Describe the streak, then read the source tissue sentence."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a small brown macule on the heel. The dermoscopic crop shows a light-brown area with a short darker streak.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-13",
+  "slug": "b20261202-13",
+  "title": "A faint mark on the heel",
+  "diagnosisLabel": "Acral melanocytic nevus",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "44 years, per the figure caption",
+    "sex": "Female",
+    "anatomicalSite": "Heel, plantar sole",
+    "presentationNotes": "The figure caption gives this heel lesion a diameter of 8 mm. A printed arrow marks a different heel spot."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-13a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-71-clinical.jpg",
+      "dimensions": {
+        "width": 922,
+        "height": 604
+      },
+      "alt": "A heel with a printed cyan arrow pointing at a small faint mark, and dry scale along the edge.",
+      "caption": "Clinical crop of a second heel lesion. The cyan arrow is a printed mark.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel c, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-13b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-71-dermoscopy.jpg",
+      "dimensions": {
+        "width": 941,
+        "height": 644
+      },
+      "alt": "Many parallel brown lines in a round field.",
+      "caption": "Dermoscopic crop of the same heel lesion.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel d, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Acral melanocytic nevus",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "Figure 2 names panels c and d as one heel lesion and calls it a nevus. The methods state histopathology for every excised lesion in the set. A study-level statement is weaker than one slide sentence.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's label for this panel."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-13a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small faint mark sits on the heel where a printed cyan arrow points. Dry scale lines the lower edge."
+    },
+    {
+      "id": "obs-b20261202-13b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Many parallel brown lines fill a round field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-13",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-13a",
+        "obs-b20261202-13b"
+      ],
+      "text": "The closer view shows parallel brown lines that the clinical frame does not resolve. The arrow is a mark."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Acral melanoma",
+      "teachingDistinction": "Parallel lines are visible. They do not by themselves finish the case. The source used tissue.",
+      "supportingFeatures": [
+        "A faint heel mark can raise a malignant concern before tissue."
+      ],
+      "contradictingFeatures": [
+        "The source names a nevus for this panel."
+      ]
+    },
+    {
+      "diagnosis": "Acral melanocytic nevus",
+      "teachingDistinction": "Describe the parallel lines. The source diagnosis is the tissue label, not the lines alone.",
+      "supportingFeatures": [
+        "The figure caption names this panel a nevus."
+      ],
+      "contradictingFeatures": [
+        "The clinical frame barely shows the mark without the arrow."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-13a",
+      "title": "Lines the clinical frame misses",
+      "text": "The clinical crop needs the printed arrow to find the mark. The closer view shows many parallel brown lines."
+    },
+    {
+      "id": "tp-b20261202-13b",
+      "title": "What the source used",
+      "text": "The figure caption names this panel a nevus with a fibrillar pattern. The methods state histopathology for the set. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Acral melanoma",
+    "whyClosest": "A faint heel mark is a reason to look closer before accepting a calm reading."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small faint mark sits on the heel where a printed cyan arrow points. Dry scale lines the lower edge.",
+    "dermoscopicObservation": "Many parallel brown lines fill a round field.",
+    "addedValue": "The closer view shows parallel brown lines that the clinical crop does not resolve.",
+    "reasoningImpact": "The lines are the new information. The arrow is not part of the lesion.",
+    "limits": "The arrow is printed. This is a different heel lesion from the other heel macule in the figure.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds parallel brown lines. The printed arrow is not skin. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A faint heel mark marked by a printed arrow.",
+      "dermoscopicClue": "Many parallel brown lines.",
+      "addedInformation": "The lines appear only up close.",
+      "diagnosticConflict": "A malignant reading can share a faint heel mark.",
+      "teachingRule": "Describe the lines you see. Leave the printed arrow out of the lesion."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a faint heel mark marked by a printed cyan arrow. The dermoscopic crop shows many parallel brown lines.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-14",
+  "slug": "b20261202-14",
+  "title": "A brown macule on the sole",
+  "diagnosisLabel": "Acral melanoma",
+  "diseaseId": "acral-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "70 years, per the figure caption",
+    "sex": "Male",
+    "anatomicalSite": "Plantar sole",
+    "presentationNotes": "The figure caption gives this plantar lesion a diameter of 10 mm. It is not the heel lesion in the same figure."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-14a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-72-clinical.jpg",
+      "dimensions": {
+        "width": 912,
+        "height": 540
+      },
+      "alt": "A brown macule on the sole.",
+      "caption": "Clinical crop of one plantar macule.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel e, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-14b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-72-dermoscopy.jpg",
+      "dimensions": {
+        "width": 896,
+        "height": 540
+      },
+      "alt": "A soft brown area, darker toward the middle.",
+      "caption": "Dermoscopic crop of the same plantar macule. A ridge pattern is not clear.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel f, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Acral melanoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "Figure 2 names panels e and f as one plantar lesion and calls it a melanoma. The methods state histopathology for every excised lesion in the set. The stage of this panel is not given. A study-level statement is weaker than one slide sentence.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's label for this panel."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-14a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A brown macule sits on the sole."
+    },
+    {
+      "id": "obs-b20261202-14b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A soft brown area is darker toward the middle. A ridge pattern is not clear enough to name."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-14",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-14a",
+        "obs-b20261202-14b"
+      ],
+      "text": "The closer view keeps a soft brown area. It does not show a ridge pattern clearly."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Acral melanocytic nevus",
+      "teachingDistinction": "A brown sole macule has a wide differential. The source used tissue for the set.",
+      "supportingFeatures": [
+        "A brown sole macule can look like a nevus."
+      ],
+      "contradictingFeatures": [
+        "A soft brown area does not by itself choose a benign label."
+      ]
+    },
+    {
+      "diagnosis": "Acral melanoma",
+      "teachingDistinction": "Do not invent a ridge pattern. The source diagnosis is the tissue label.",
+      "supportingFeatures": [
+        "The figure caption names this panel with that source diagnosis."
+      ],
+      "contradictingFeatures": [
+        "A ridge pattern is not clear enough to name in this crop."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-14a",
+      "title": "No ridge to name",
+      "text": "Describe the brown macule and the soft brown centre. Do not add a ridge pattern this frame does not show."
+    },
+    {
+      "id": "tp-b20261202-14b",
+      "title": "What the source used",
+      "text": "The figure caption names this panel a melanoma. The methods state histopathology for the set, which is weaker than one slide sentence. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Acral melanocytic nevus",
+    "whyClosest": "A brown sole macule without a clear ridge pattern can be read either way until tissue is reported."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A brown macule sits on the sole.",
+    "dermoscopicObservation": "A soft brown area is darker toward the middle. A ridge pattern is not clear enough to name.",
+    "addedValue": "The closer view shows a soft brown centre. It does not add a clear ridge pattern.",
+    "reasoningImpact": "The centre is the new detail. It does not settle the case.",
+    "limits": "The caption names a ridge pattern that is not clear in this crop, so it was not recorded.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view shows a soft brown area. A ridge pattern is not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A brown sole macule.",
+      "dermoscopicClue": "A soft brown area, darker in the middle.",
+      "addedInformation": "The centre is easier to see up close.",
+      "diagnosticConflict": "A benign sole reading can share a brown macule.",
+      "teachingRule": "Describe the brown area. Do not name a ridge pattern you cannot see."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a brown macule on the sole. The dermoscopic crop shows a soft brown area that is darker toward the middle.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-15",
+  "slug": "b20261202-15",
+  "title": "A small dark spot on one sole",
+  "diagnosisLabel": "Acral melanocytic nevus",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "70 years, per the figure caption",
+    "sex": "Male",
+    "anatomicalSite": "Plantar sole",
+    "presentationNotes": "The figure caption gives this plantar spot a diameter of 11 mm. A printed arrow marks it."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-15a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-73-clinical.jpg",
+      "dimensions": {
+        "width": 957,
+        "height": 591
+      },
+      "alt": "A small dark brown spot on the sole, with a printed cyan arrow pointing at it.",
+      "caption": "Clinical crop of a second plantar spot. The arrow and the cyan mark are printed.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel g, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-15b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-73-dermoscopy.jpg",
+      "dimensions": {
+        "width": 896,
+        "height": 596
+      },
+      "alt": "A brown patch containing many small white dots.",
+      "caption": "Dermoscopic crop of the same plantar spot.",
+      "source": "Tognetti and coauthors, Life 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life14060659",
+      "creator": "Tognetti and coauthors",
+      "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel h, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Acral melanocytic nevus",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "Figure 2 names panels g and h as one plantar lesion and calls it a nevus. The methods state histopathology for every excised lesion in the set. A study-level statement is weaker than one slide sentence.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's label for this panel."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-15a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small dark brown spot sits on the sole. A printed cyan arrow points at it."
+    },
+    {
+      "id": "obs-b20261202-15b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A brown patch contains many small white dots. A furrow pattern is not clear enough to name."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-15",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-15a",
+        "obs-b20261202-15b"
+      ],
+      "text": "The closer view shows white dots inside the brown patch. The arrow is a mark."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Acral melanoma",
+      "teachingDistinction": "White dots are visible. They do not by themselves exclude a malignant concern. The source used tissue.",
+      "supportingFeatures": [
+        "A small dark sole spot can raise a malignant concern."
+      ],
+      "contradictingFeatures": [
+        "The source names a nevus for this panel."
+      ]
+    },
+    {
+      "diagnosis": "Acral melanocytic nevus",
+      "teachingDistinction": "Describe the dots. The source diagnosis is the tissue label.",
+      "supportingFeatures": [
+        "The figure caption names this panel a nevus."
+      ],
+      "contradictingFeatures": [
+        "A furrow pattern is not clear enough to name."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-15a",
+      "title": "Dots, not a furrow name",
+      "text": "Name the spot and the white dots. Leave the printed arrow out. Do not add a furrow pattern this frame does not show."
+    },
+    {
+      "id": "tp-b20261202-15b",
+      "title": "What the source used",
+      "text": "The figure caption names this panel an acral nevus. The methods state histopathology for the set. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Acral melanoma",
+    "whyClosest": "A small dark sole spot is a reason to look at the closer view before stopping."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small dark brown spot sits on the sole. A printed cyan arrow points at it.",
+    "dermoscopicObservation": "A brown patch contains many small white dots. A furrow pattern is not clear enough to name.",
+    "addedValue": "The closer view shows many small white dots that the clinical crop does not resolve.",
+    "reasoningImpact": "The dots are the new information. The arrow is not part of the lesion.",
+    "limits": "The arrow and a cyan mark are printed. This is a different plantar lesion from the other sole macule.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds many small white dots. A furrow pattern is not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small dark sole spot marked by a printed arrow.",
+      "dermoscopicClue": "A brown patch with many small white dots.",
+      "addedInformation": "The white dots appear up close.",
+      "diagnosticConflict": "A malignant reading can share a small dark sole spot.",
+      "teachingRule": "Describe the white dots. Do not name a furrow pattern you cannot see."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a small dark spot on the sole marked by a printed cyan arrow. The dermoscopic crop shows a brown patch with many small white dots.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-16",
+  "slug": "b20261202-16",
+  "title": "A broken nail on a finger",
+  "diagnosisLabel": "Pigmented squamous cell carcinoma in situ of the nail",
+  "diseaseId": "squamous-cell-carcinoma-in-situ",
+  "category": "Keratinocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "80 years, per the case text",
+    "sex": "Male",
+    "anatomicalSite": "Right middle finger, nail unit",
+    "presentationNotes": "The case text describes a 3 mm brown band for 7 months. That band is not clear in the stored crops."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-16a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-74-clinical.jpg",
+      "dimensions": {
+        "width": 324,
+        "height": 206
+      },
+      "alt": "A fingernail with a broken free edge and a pale plate, on blue cloth.",
+      "caption": "Clinical crop of the right middle fingernail. The hand inset and the panel letter were removed.",
+      "source": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.12.035",
+      "creator": "Ferreira and coauthors",
+      "attribution": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1 panel A, https://doi.org/10.1016/j.jdcr.2024.12.035, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-16b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-74-dermoscopy.jpg",
+      "dimensions": {
+        "width": 340,
+        "height": 304
+      },
+      "alt": "A lifted pale nail plate with yellow-green crust at one edge.",
+      "caption": "Onychoscopy of the same nail. Brown lines are not clear in this crop.",
+      "source": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.12.035",
+      "creator": "Ferreira and coauthors",
+      "attribution": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1 panel B, https://doi.org/10.1016/j.jdcr.2024.12.035, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Pigmented squamous cell carcinoma in situ of the nail",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "Histopathology in the case text calls this nail squamous cell carcinoma in situ, with p16 positive and SOX10 negative. The slides are not here.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report, not a Docutis attestation."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-16a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The free edge of a fingernail is broken. The plate looks pale. Blue cloth is behind the finger."
+    },
+    {
+      "id": "obs-b20261202-16b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The plate is lifted and pale, with yellow-green crust at one edge. Brown lines are not clear enough to name."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-16",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-16a",
+        "obs-b20261202-16b"
+      ],
+      "text": "The closer view shows the lifted plate and the crust. It does not show brown lines clearly."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Longitudinal melanonychia",
+      "teachingDistinction": "A damaged nail can be read as a pigment band. This crop does not show a clear band.",
+      "supportingFeatures": [
+        "The case text describes a brown band that is not clear in the stored crops."
+      ],
+      "contradictingFeatures": [
+        "Brown lines are not clear enough to name here."
+      ]
+    },
+    {
+      "diagnosis": "Pigmented squamous cell carcinoma in situ of the nail",
+      "teachingDistinction": "The source diagnosis came from tissue and stains, not from a band you cannot see.",
+      "supportingFeatures": [
+        "The source reports that tissue result for this nail."
+      ],
+      "contradictingFeatures": [
+        "The stored frames show a broken plate and crust, not a clear band."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-16a",
+      "title": "Crust before a band name",
+      "text": "Describe the broken edge, the pale plate and the yellow-green crust. Do not add brown lines this crop does not show."
+    },
+    {
+      "id": "tp-b20261202-16b",
+      "title": "What the source used",
+      "text": "The case text reports histopathology and calls this pigmented squamous cell carcinoma in situ of the nail. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Longitudinal melanonychia",
+    "whyClosest": "A broken nail can be mistaken for a pigment band when the band is not clear in the frame."
+  },
+  "pairedModality": {
+    "clinicalObservation": "The free edge of a fingernail is broken. The plate looks pale. Blue cloth is behind the finger.",
+    "dermoscopicObservation": "The plate is lifted and pale, with yellow-green crust at one edge. Brown lines are not clear enough to name.",
+    "addedValue": "The closer view shows the lifted plate and the yellow-green crust.",
+    "reasoningImpact": "The crust is the new detail. A brown band is not clear enough to add.",
+    "limits": "A hand inset and the panel letters were cropped off. The case text's 3 mm band is not clear in these crops.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view shows a lifted plate and yellow-green crust. Brown lines are not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A broken fingernail with a pale plate.",
+      "dermoscopicClue": "A lifted pale plate and yellow-green crust.",
+      "addedInformation": "The crust and the lift are easier to see up close.",
+      "diagnosticConflict": "A pigment-band reading can be made from a damaged nail.",
+      "teachingRule": "Describe the plate and the crust. Do not name brown lines you cannot see."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a broken fingernail with a pale plate. The dermoscopic crop shows that plate lifted, with yellow-green crust at one edge.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-17",
+  "slug": "b20261202-17",
+  "title": "A brown band on a little fingernail",
+  "diagnosisLabel": "Subungual melanosis",
+  "diseaseId": "subungual-melanosis",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "33 years, per the case text",
+    "sex": "Male",
+    "anatomicalSite": "Left little finger, nail unit",
+    "presentationNotes": "The case text describes a 3 mm band present for 2 months. A pale cuff at the top of the frame is not skin."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-17a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-75-clinical.jpg",
+      "dimensions": {
+        "width": 740,
+        "height": 1108
+      },
+      "alt": "A dark brown band on a little fingernail, with a small dark mark at the proximal fold, hairs, and a pale cuff.",
+      "caption": "Clinical crop of the left little fingernail. The pale cuff is not skin.",
+      "source": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 1",
+      "sourceUrl": "https://doi.org/10.1159/cde/abvag017",
+      "creator": "Al Muqrrab and coauthors",
+      "attribution": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 1, https://doi.org/10.1159/cde/abvag017, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-17b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-75-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1265,
+        "height": 1600
+      },
+      "alt": "One brown band in a round field, with a printed scale beside it.",
+      "caption": "Dermoscopic view of the same nail. The scale is a mark.",
+      "source": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 2",
+      "sourceUrl": "https://doi.org/10.1159/cde/abvag017",
+      "creator": "Al Muqrrab and coauthors",
+      "attribution": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 2, https://doi.org/10.1159/cde/abvag017, CC BY 4.0. Resized by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Resized with Pillow so the long edge is 1600 px, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Subungual melanosis",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "Histopathology in the case text calls the matrix subungual melanosis: bland melanocytes and no nesting. The slides are not here.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this nail."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-17a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A dark brown band runs down the nail. A small dark mark sits where the band meets the proximal fold. Hairs cross the finger."
+    },
+    {
+      "id": "obs-b20261202-17b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "One brown band crosses a round field. A printed scale lies beside it."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-17",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-17a",
+        "obs-b20261202-17b"
+      ],
+      "text": "The closer view shows one brown band. The scale is a mark. Several separate lines are not clear enough to name."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Nail melanoma",
+      "teachingDistinction": "A band that meets the fold is a reason to biopsy. The source used matrix tissue.",
+      "supportingFeatures": [
+        "A dark band reaching the proximal fold can look concerning."
+      ],
+      "contradictingFeatures": [
+        "The source reports bland melanocytes without nesting."
+      ]
+    },
+    {
+      "diagnosis": "Subungual melanosis",
+      "teachingDistinction": "Describe one band and the small mark at the fold. The source diagnosis is the tissue report.",
+      "supportingFeatures": [
+        "The source reports that tissue result for this nail."
+      ],
+      "contradictingFeatures": [
+        "Irregular separate lines are not clear enough to name in the closer view."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-17a",
+      "title": "One band and a small fold mark",
+      "text": "Name the band and the small dark mark at the fold. Keep hairs, the cuff and the scale out of the lesion."
+    },
+    {
+      "id": "tp-b20261202-17b",
+      "title": "What the source used",
+      "text": "The case text reports matrix histopathology as subungual melanosis, with bland melanocytes and no nesting. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Nail melanoma",
+    "whyClosest": "A band that reaches the proximal fold is a reason not to stop at the first calm reading."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A dark brown band runs down the nail. A small dark mark sits where the band meets the proximal fold. Hairs cross the finger.",
+    "dermoscopicObservation": "One brown band crosses a round field. A printed scale lies beside it.",
+    "addedValue": "The closer view shows one brown band and the printed scale.",
+    "reasoningImpact": "The band is the finding. Separate irregular lines are not clear enough to add.",
+    "limits": "The pale cuff and the hairs are not the lesion. The scale is a mark.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view shows one brown band. A printed scale is not skin. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A dark brown band on a little fingernail.",
+      "dermoscopicClue": "One brown band beside a printed scale.",
+      "addedInformation": "The band is seen again up close, with a scale beside it.",
+      "diagnosticConflict": "That band can also raise a malignant concern.",
+      "teachingRule": "Describe the band you see, then read the source tissue sentence."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a dark brown band on a little fingernail, with a small dark mark at the proximal fold. The dermoscopic view shows one brown band and a printed scale.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-18",
+  "slug": "b20261202-18",
+  "title": "A thin brown line on a thumbnail",
+  "diagnosisLabel": "Chemotherapy-related striate melanonychia",
+  "diseaseId": "subungual-melanosis",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "introductory",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "36 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Left thumb, nail unit",
+    "presentationNotes": "The case text says the line appeared during chemotherapy. The pulp view of the same thumb was not kept."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-18a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-76-clinical.jpg",
+      "dimensions": {
+        "width": 324,
+        "height": 450
+      },
+      "alt": "A thin brown line on a thumbnail, with a printed scale marked 10 mm on the finger.",
+      "caption": "Clinical crop of the dorsal left thumbnail. The pulp view and the panel letter were not kept.",
+      "source": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1",
+      "sourceUrl": "https://doi.org/10.1186/s13256-020-02612-5",
+      "creator": "Hussain and coauthors",
+      "attribution": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1 panel a, https://doi.org/10.1186/s13256-020-02612-5, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-18b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-76-dermoscopy.jpg",
+      "dimensions": {
+        "width": 370,
+        "height": 490
+      },
+      "alt": "One thin brown line in a round field.",
+      "caption": "Dermoscopic crop of the same thumbnail.",
+      "source": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1",
+      "sourceUrl": "https://doi.org/10.1186/s13256-020-02612-5",
+      "creator": "Hussain and coauthors",
+      "attribution": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1 panel b, https://doi.org/10.1186/s13256-020-02612-5, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states consent to publish the images. The frame does not show a face.",
+      "modificationsNotes": "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Chemotherapy-related striate melanonychia",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of a nail-matrix biopsy: melanosis with no atypia, read as striate melanonychia. The slide is not here.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this nail."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-18a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A thin brown line runs down the thumbnail. A printed scale marked 10 mm lies on the finger."
+    },
+    {
+      "id": "obs-b20261202-18b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "One thin brown line runs through a round field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-18",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-18a",
+        "obs-b20261202-18b"
+      ],
+      "text": "The closer view shows the same thin line. The scale is a mark."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Nail melanoma",
+      "teachingDistinction": "A new brown line on one nail is a reason to look closer. The source used a matrix biopsy.",
+      "supportingFeatures": [
+        "A single brown line can look concerning."
+      ],
+      "contradictingFeatures": [
+        "The source reports melanosis without atypia."
+      ]
+    },
+    {
+      "diagnosis": "Chemotherapy-related striate melanonychia",
+      "teachingDistinction": "Describe the thin line. The source diagnosis combines the biopsy with the drug history.",
+      "supportingFeatures": [
+        "The source reports that biopsy result."
+      ],
+      "contradictingFeatures": [
+        "The line alone does not show the drug history."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-18a",
+      "title": "One line, and a scale",
+      "text": "Name the thin brown line. Keep the printed 10 mm scale out of the lesion."
+    },
+    {
+      "id": "tp-b20261202-18b",
+      "title": "What the source used",
+      "text": "The case text reports a nail-matrix biopsy as melanosis with no atypia. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Nail melanoma",
+    "whyClosest": "A new single brown line is a reason not to stop before the source biopsy is read."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A thin brown line runs down the thumbnail. A printed scale marked 10 mm lies on the finger.",
+    "dermoscopicObservation": "One thin brown line runs through a round field.",
+    "addedValue": "The closer view shows the same thin line without the finger scale.",
+    "reasoningImpact": "The line stays single. The scale is not part of it.",
+    "limits": "The pulp view of the same thumb was not kept. The scale is printed.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view shows one thin brown line. The printed scale is not skin. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A thin brown line on a thumbnail.",
+      "dermoscopicClue": "One thin brown line in a round field.",
+      "addedInformation": "The line is seen again up close.",
+      "diagnosticConflict": "A single new line can also raise a malignant concern.",
+      "teachingRule": "Describe the line. Leave the printed scale out of the lesion."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a thin brown line on a thumbnail and a printed 10 mm scale. The dermoscopic crop shows that same thin line in a round field.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+})
     ])
   });
 }());

@@ -6008,6 +6008,462 @@
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-b20261202-11",
+      "assetType": "case",
+      "title": "A brown macule beside a scar on the sole",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:01e068ed7b1806e91dfbd5c2abdd2528a44b06141a22d8efc435f8d75c35613e",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2023.12.017"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 1",
+          "organization": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 1, https://doi.org/10.1016/j.jdcr.2023.12.017, CC BY 4.0. Recompressed by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2023.12.017",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 2",
+          "organization": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 2, https://doi.org/10.1016/j.jdcr.2023.12.017, CC BY 4.0. Recompressed by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2023.12.017",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-12",
+      "assetType": "case",
+      "title": "A small brown macule on the heel",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:eb19b01c47a957ac5dc73b3be0347e3429a3cddaecc5395add0cffe6c4bb96bc",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/life14060659"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel a, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel b, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-13",
+      "assetType": "case",
+      "title": "A faint mark on the heel",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:e9315a5e4744672810337d11657798f2857907bc84911cd865203b42ff10cb1a",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/life14060659"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel c, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel d, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-14",
+      "assetType": "case",
+      "title": "A brown macule on the sole",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:29a452d06b1ca802d16b46bafc602d5ceaf11c781ea0f8dd2bdfe8fa356eaae3",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/life14060659"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel e, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel f, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-15",
+      "assetType": "case",
+      "title": "A small dark spot on one sole",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:3e53812c81473eae2fefe7ba99d10af3b5751d57c44a3abd0fb06e57952d57cd",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/life14060659"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel g, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Tognetti and coauthors, Life 2024, Figure 2",
+          "organization": "Tognetti and coauthors, Life 2024, Figure 2 panel h, https://doi.org/10.3390/life14060659, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/life14060659",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-16",
+      "assetType": "case",
+      "title": "A broken nail on a finger",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2aedd847cd35a3f2aeb3756b2ca4a6a5cbea70d793399ac5384ee4cb88458e9d",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2024.12.035"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1",
+          "organization": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1 panel A, https://doi.org/10.1016/j.jdcr.2024.12.035, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2024.12.035",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1",
+          "organization": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1 panel B, https://doi.org/10.1016/j.jdcr.2024.12.035, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2024.12.035",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-17",
+      "assetType": "case",
+      "title": "A brown band on a little fingernail",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:a926bd62d4c9398c0db1f9711627d7b4c3b717626df61d57b36b5bc92b8a54ea",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1159/cde/abvag017"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 1",
+          "organization": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 1, https://doi.org/10.1159/cde/abvag017, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1159/cde/abvag017",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 2",
+          "organization": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 2, https://doi.org/10.1159/cde/abvag017, CC BY 4.0. Resized by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1159/cde/abvag017",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261202-18",
+      "assetType": "case",
+      "title": "A thin brown line on a thumbnail",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:ffd9bea45a32e0571d792ea09a1eac21ed4b7e4d05e6b7bde30aff3012c31e29",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1186/s13256-020-02612-5"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1",
+          "organization": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1 panel a, https://doi.org/10.1186/s13256-020-02612-5, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1186/s13256-020-02612-5",
+          "metadataCheckedAt": "2026-11-30"
+        },
+        {
+          "title": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1",
+          "organization": "Hussain, Gnanappiragasam and Shaffrali, Journal of Medical Case Reports 2021, Figure 1 panel b, https://doi.org/10.1186/s13256-020-02612-5, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1186/s13256-020-02612-5",
+          "metadataCheckedAt": "2026-11-30"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 }

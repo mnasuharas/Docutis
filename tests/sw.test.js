@@ -72,7 +72,7 @@ test("install caches the page and its scripts, and tolerates one missing file", 
   let waited;
   handlers.install({ waitUntil: promise => { waited = promise; } });
   await waited;
-  const shell = caches.get("docutis-sw-source-figures-20261202-shell");
+  const shell = caches.get("docutis-sw-acral-nail-20261202-shell");
   for (const key of ["index.html", "a.css?v=1", "lazy.js?v=2", "insitu-data.js?v=9"]) assert.ok(await shell.match(key), key);
 });
 
@@ -98,7 +98,7 @@ test("install caches the home page's own files first, then the on-demand screens
   const firstLazy = names.findIndex(name => name.startsWith("lazy"));
   assert.ok(lastEager < firstLazy, "the files the home page loads come first");
   assert.ok(peak <= 6, "at most six downloads at once, saw " + peak);
-  const shell = caches.get("docutis-sw-source-figures-20261202-shell");
+  const shell = caches.get("docutis-sw-acral-nail-20261202-shell");
   for (const name of lazy) assert.ok(await shell.match(name + "?v=2"), name);
   const modes = Object.fromEntries(FakeCache.log.map(([name, mode]) => [name, mode]));
   assert.equal(modes["a.css"], "default", "files the page just fetched are not downloaded again");
@@ -112,7 +112,7 @@ test("on a data saver the install keeps to the home page's own files; screens ca
   let waited;
   handlers.install({ waitUntil: promise => { waited = promise; } });
   await waited;
-  const shell = caches.get("docutis-sw-source-figures-20261202-shell");
+  const shell = caches.get("docutis-sw-acral-nail-20261202-shell");
   assert.ok(await shell.match("a.css?v=1"));
   assert.ok(await shell.match("app.js?v=3"));
   assert.equal(await shell.match("lazy.js?v=2"), undefined);
@@ -136,7 +136,7 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   assert.equal(fire(handlers, get("https://example.test/Docutis/a.js", { headers: { has: name => name === "range" } })), null);
   const page = await fire(handlers, get("https://example.test/Docutis/?insitu=daily", { mode: "navigate" }));
   assert.equal(page.body, "page");
-  const shell = caches.get("docutis-sw-source-figures-20261202-shell");
+  const shell = caches.get("docutis-sw-acral-nail-20261202-shell");
   assert.ok(await shell.match("index.html"));
   const first = await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
   assert.equal(first.body, "stamped");
@@ -147,14 +147,14 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   await Promise.all(fire.waiting);
   assert.equal(fetched.length, before + 1, "and revalidated in the background");
   await fire(handlers, get("https://example.test/Docutis/img/x.jpg"));
-  assert.ok(caches.get("docutis-sw-source-figures-20261202-images"));
+  assert.ok(caches.get("docutis-sw-acral-nail-20261202-images"));
 });
 
 test("offline: the cached page and unstamped files are served, an uncached file fails cleanly", async () => {
   const live = boot({ "index.html": "page", "a.js": "plain" });
   await fire(live.handlers, get("https://example.test/Docutis/", { mode: "navigate" }));
   await fire(live.handlers, get("https://example.test/Docutis/a.js"));
-  const shell = live.caches.get("docutis-sw-source-figures-20261202-shell");
+  const shell = live.caches.get("docutis-sw-acral-nail-20261202-shell");
   fetchStub = async () => { throw new TypeError("offline"); };
   const page = await fire(live.handlers, get("https://example.test/Docutis/?insitu=exam", { mode: "navigate" }));
   assert.equal(page.body, "page");
