@@ -11,7 +11,9 @@ const cases = new Set(context.window.DOCUTIS_CASES.cases.map(item => item.id));
 const notes = context.window.DOCUTIS_HOW_TO_THINK;
 
 test("bilingual how-to-think samples meet editorial limits and have valid case IDs", () => {
-  assert.equal(Object.keys(notes).length, 3);
+  assert.equal(Object.keys(notes).length, 13);
+  const batch = ["case-acral-melanoma-plantar", "case-ak-field-hand", "case-b20261130-01", "case-b20261130-04", "case-b20261130-05", "case-b20261202-01", "case-b20261202-02", "case-b20261202-03", "case-b20261202-04", "case-b20261202-05"];
+  for (const id of batch) assert.ok(notes[id], `missing batch note ${id}`);
   for (const [id, note] of Object.entries(notes)) {
     assert.ok(cases.has(id), `unknown case ${id}`);
     assert.equal(note.status, "educational draft; clinician review required");
@@ -20,6 +22,7 @@ test("bilingual how-to-think samples meet editorial limits and have valid case I
       const count = note[lang].trim().split(/\s+/u).length;
       assert.ok(count >= 80 && count <= 150, `${id} ${lang}: ${count} words`);
       // Editorial guard for common German UI and clinical terms; full language review remains human.
+      assert.match(note[lang], lang === "tr" ? /Akılda kalsın: [^.!?]+[.!?]$/u : /Remember: [^.!?]+[.!?]$/u, `${id} ${lang} missing pearl`);
       assert.doesNotMatch(note[lang], /\b(?:Nachsorge|Befund|Verdacht|Hautkrebs|Leitlinie|Überweisung|Arzt|Ärztin|Entfernung|Abklärung|Kontrolle|Muttermal|Gewebeprobe)\b/iu, `${id} ${lang} contains German`);
     }
   }
