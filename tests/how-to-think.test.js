@@ -30,4 +30,5 @@ test("notes are shown only in the post-reveal review step", () => {
   assert.match(app, /script\.src = "how-to-think-data\.js/);
   assert.match(app, /if \(!diagnosisRevealed\)[\s\S]*?return;[\s\S]*?DOCUTIS_HOW_TO_THINK\[caseItem\.id\]/);
   assert.match(app, /element\("details"/);
+  assert.doesNotMatch(app, /script\.onload = \(\) => renderDetail/);
 });
