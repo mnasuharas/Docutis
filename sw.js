@@ -46,8 +46,9 @@ async function precache() {
   await cache.put("index.html", page);
   const eager = new Set(assetsFromHtml(html.replace(/<template[\s\S]*?<\/template>/g, "")));
   const lazy = new Set(assetsFromHtml(html));
+  // The review note must be available offline even when data saver skips optional modules.
+  eager.add("how-to-think-data.js?v=sample-2");
   eager.forEach(url => lazy.delete(url));
-  lazy.add("how-to-think-data.js?v=sample-2");
   try {
     const shell = await fetch("insitu-app.js?v=" + ((html.match(/insitu-app\.js\?v=([\w-]+)/) || [])[1] || ""), { cache: "reload" });
     if (shell.ok) assetsFromInsitu(await shell.text()).forEach(url => { if (!eager.has(url)) lazy.add(url); });
