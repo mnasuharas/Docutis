@@ -83,3 +83,11 @@ Ten true pairs were added from CC BY 4.0 articles that state patient consent. Al
 Dermoscopic sentences record only structures that are visible in the stored frame. Printed scales, ink, arrows and circles stay artifacts. Patterns named in a caption but not clear in the frame, including rhomboidal lines, pseudopods, branching vessels and a lace-like network, were not copied in as findings.
 
 Rejected candidates stay in `acquisition-ledger.js` and are not cases: no consent sentence, CC BY-NC, CC BY-NC-ND, CC BY-NC-SA, CC BY 3.0, no dermoscopic partner, an identifiable photograph of a child, and one DOI already used as a published-case study.
+
+## December 2026 pairs, second set
+
+Eight true pairs were added from CC BY 4.0 articles that state patient consent. All eight are `same_lesion_confirmed`. Three are acral melanoma-family lesions (one residual plantar melanoma in situ with lesion-specific histopathology, and two palmoplantar melanomas whose histopathology is the study statement that every lesion in the set was excised). Two are acral nevi from the same figure, one with visible parallel brown lines and one with visible white dots. Three are nail-unit lesions: pigmented squamous cell carcinoma in situ, subungual melanosis, and chemotherapy-related striate melanonychia. New cases do not carry curriculum pattern links, so they stay context-only and outside Learn Melanoma.
+
+Dermoscopic sentences record only structures that are visible in the stored frame. A parallel ridge pattern, a parallel furrow pattern, and irregular nail lines were named in captions and were not clear in the stored crops, so they were not recorded. Printed arrows, scales, panel letters, and a hand inset were treated as marks or cropped off.
+
+Rejected candidates from this pass stay in `acquisition-ledger.js`: CC BY 3.0, an unversioned CC BY line, CC BY-NC, CC BY-NC-ND, no commercial re-use, consent only for biopsy or for treatment rather than publication, no dermoscopic partner, and a child's nail photograph under a non-commercial licence.

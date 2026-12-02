@@ -28,7 +28,7 @@ test("twenty-five studies preserve honest review status and source-linked figure
   const h = harness();
   const data = h.context.window.DOCUTIS_SOURCE_STUDIES;
   assert.equal(data.length, 25); assert.equal(new Set(data.map(item => item.id)).size, 25);
-  assert.match(h.app.textContent, /25 supplemental published-case studies, alongside 70 cases/);
+  assert.match(h.app.textContent, /25 supplemental published-case studies, alongside 78 cases/);
   for (const item of data) {
     assert.equal(item.reviewStatus, "clinician review required"); assert.equal(item.clinicalReview, null);
     for (const key of ["title", "context", "question", "figure", "accessNote", "observations", "diagnosis", "evidence", "lesson"]) assert.ok(item[key].en && item[key].tr, item.id + key);
