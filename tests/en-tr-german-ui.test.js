@@ -2,10 +2,18 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
+
+function chromeBin() {
+  for (const name of ["google-chrome", "google-chrome-stable", "chromium-browser", "chromium"]) {
+    const found = spawnSync("which", [name], { encoding: "utf8" });
+    if (found.status === 0 && found.stdout.trim()) return found.stdout.trim();
+  }
+  return "";
+}
 
 const root = path.join(__dirname, "..");
 const port = 8766;
@@ -89,9 +97,30 @@ function startServer() {
   });
 }
 
-test("rendered English and Turkish UI has no German outside citation titles", { timeout: 180000 }, async () => {
+
+test("English interface labels in source files do not use German glosses", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const studio = fs.readFileSync(path.join(root, "studio.js"), "utf8");
+  assert.match(html, /data-en="Follow-Up"/);
+  assert.match(html, /data-tr="Tümör Takibi"/);
+  assert.match(html, /data-en="Practice"/);
+  assert.match(html, /data-tr="Uygulama"/);
+  assert.match(html, /data-en="Determine the stage from the report"/);
+  assert.match(html, />Show stage</);
+  assert.doesNotMatch(html, /data-en="[^"]*(?:Nachsorge|Stadium aus|Befund ermitteln|Stadium anzeigen|T-Kategorie|Ärztliche Prüfung)/);
+  assert.doesNotMatch(html, />Follow-Up \(Nachsorge\)</);
+  assert.doesNotMatch(studio, /Follow-Up \(Nachsorge\)/);
+  assert.match(studio, /document\.title = say\("Follow-Up \| Docutis", "Tümör Takibi \| Docutis"\)/);
+});
+
+test("rendered English and Turkish UI has no German outside citation titles", { timeout: 180000 }, async t => {
+  const bin = chromeBin();
+  if (!bin) {
+    t.skip("headless Chrome is not installed on this runner");
+    return;
+  }
   const server = await startServer();
-  const chrome = spawn("google-chrome", [
+  const chrome = spawn(bin, [
     "--headless=new", "--disable-gpu", "--no-first-run", "--disable-extensions",
     "--user-data-dir=/tmp/chrome-docutis-en-tr", "--remote-debugging-port=9334", "about:blank"
   ], { stdio: "ignore" });
