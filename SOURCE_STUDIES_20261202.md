@@ -1,4 +1,4 @@
-# Five published-case studies — 2026-12-02
+# Ten published-case studies — 2026-12-02
 
 Available at Clinical Cases → Published Case Studies, with explicit English and Turkish text. These are supplemental reading exercises, not additions to the governed scored image-case registry or its training eligibility totals. The original cases and their review fingerprints are unchanged. No case is physician-approved by this change.
 
@@ -13,6 +13,18 @@ Each study separates observations, a selected differential and the source-report
 | Persistent scaly plaque | Sisti et al., doi:10.23750/abm.v88i4.5699 | Local Figures 1–3 | PMC explicitly states CC BY 4.0; attribution and license shown |
 
 All five diagnoses are reported as histopathologically established by their respective case narratives. This is source evidence, not independent review of slides. Educational observations from externally linked figures are explicitly described as source-reported; they are not claimed as pixel annotations made by Docutis. The heel case preserves the fact that surrounding views were made after initial biopsy. Reported Breslow 2.8 mm for the pink nodule is explicitly tissue-derived.
+
+## Second batch
+
+| Study | Source | Image access | Confirmation boundary |
+| --- | --- | --- | --- |
+| Dark finger macule | Martínez-Ortega & Naidnur, doi:10.7759/cureus.109272 | External article, Figure 1 | Clinical diagnosis of subcorneal hematoma supported by spontaneous resolution at one month; no histology |
+| Violaceous trunk nodule | Elhaitamy et al., doi:10.7759/cureus.115994 | External article, Figures 1–3 | Excision histology of glomeruloid hemangioma; POEMS workup negative at the reported time |
+| Pigmented forehead patch | Alhawsawi et al., doi:10.7759/cureus.89096 | External article, Figures 1–2 | Limited 4 mm punch consistent with actinic lichen planus; follow-up planned |
+| Suprapubic pigmented patch | Theofili et al., doi:10.1016/j.abd.2026.501420 | External article, Figures 1–4 | Histology, epithelial/melanocytic stains and mucin support pigmented extramammary Paget disease |
+| Changing left great toenail | Harouni et al., doi:10.1016/j.jdcr.2026.05.016 | External article, Figures 1–4 | Clipping raised suspicion; matrix biopsy showed in situ melanoma; later excision showed 0.5 mm invasion |
+
+These five use CC BY 4.0 articles as linked reading exercises; no original figure files were copied into the site. Source captions may spoil the diagnosis. All descriptions and translations remain educational drafts awaiting physician review. The case collection now has nine external-image studies and one study with licensed local images.
 
 ## Local figures
 
