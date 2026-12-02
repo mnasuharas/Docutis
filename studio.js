@@ -96,16 +96,28 @@
     if (current === "nachsorgeModule") document.title = say("Follow-Up | Docutis", "Tümör Takibi | Docutis");
     else if (/^(?:Follow-Up|Tümör Takibi) \| Docutis$/.test(document.title)) document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
   }
-  const caseViews = new Set(["patternContextModule", "caseModule", "trainingModule", "guidedPatternModule", "mimicModule", "contrastLabModule", "pinkCaseModule", "subtleClueModule", "patternModule"]);
-  let loadedCaseViews = false;
-  function prepareCaseScreen(screen) {
-    if (!screen || loadedCaseViews || !window.DOCUTIS_LOAD_CASES || screen.querySelector(".studio-case-loading")) return;
+  // Each case screen loads only the script groups it draws from; case-loader.js adds the groups those build on.
+  const caseGroups = {
+    caseModule: ["cases", "sources"],
+    trainingModule: ["training"],
+    patternModule: ["pattern"],
+    subtleClueModule: ["clues"],
+    contrastLabModule: ["contrast"],
+    pinkCaseModule: ["pink"],
+    patternContextModule: ["context"],
+    mimicModule: ["mimic"],
+    guidedPatternModule: ["lessons"]
+  };
+  const caseViews = new Set(Object.keys(caseGroups));
+  const loadedCaseViews = new Set();
+  function prepareCaseScreen(screen, name) {
+    if (!screen || loadedCaseViews.has(name) || !window.DOCUTIS_LOAD_CASES || screen.querySelector(".studio-case-loading")) return;
     const status = node("div", "", screen, "studio-case-loading");
     status.setAttribute("role", "status");
     const load = () => {
       status.textContent = say("Loading case exercises…", "Vaka eğitimleri yükleniyor…");
-      window.DOCUTIS_LOAD_CASES().then(() => {
-        loadedCaseViews = true;
+      window.DOCUTIS_LOAD_CASES(caseGroups[name]).then(() => {
+        loadedCaseViews.add(name);
         status.remove();
       }, () => {
         status.textContent = say("The case exercises could not load.", "Vaka eğitimleri yüklenemedi.");
@@ -146,7 +158,7 @@
       if (belongs === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     toolbar();
-    if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0]);
+    if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0], name);
     if (name === "inSituModule") prepareInSituScreen(screens[name]?.[0]);
     if (focus) {
       const target = document.getElementById(targetId) || screens[name]?.find(Boolean);

@@ -16,6 +16,16 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 - Enable image preparation as soon as the service worker takes control. Verify that fetched images actually exist in browser cache before reporting success, and explain failed storage and offline limits.
 - Correct two Turkish plural suffix typos in the In Situ clue drafts. No medical claims, source records, review decisions or fingerprints change.
 
+### Faster case screens on phones
+
+- Each case screen now downloads only the script groups it draws from. Opening Mixed-Case Training, the Case Collection, Key Patterns, Mimics and the other practice screens used to fetch the whole 27-file case bundle one file after another. The files now download together and run in page order, and each screen takes only its own group plus the groups it builds on. On a throttled phone profile (1.6 Mbps, 150 ms, CPU 4x) a first tap into a case screen went from about 6.7 s and 460 KB to about 1.0-1.3 s and 155-180 KB.
+- English readers no longer download the Turkish case drafts when they open a case screen. Switching to Turkish loads them and redraws the open screen once.
+- Source studies, the transfer round and the pattern comparison load only with their own screens. A condition record loads the case app and its data, not every exercise.
+- The service worker is registered once the page is idle (at least three seconds after load), fetches the home page's own files from the browser cache instead of downloading them a second time, and downloads the on-demand screens in batches of six. On a data saver it caches those screens when they first open. Idle downloads are skipped on data saver and 2G/3G connections.
+- Home touch targets (brand link, figure credit links and the evidence link) are at least 44px tall.
+- `tests/first-load-budget.test.js` guards the first view: gzipped HTML, scripts and styles, the number of scripts, the largest script, the list of files that must stay on demand and a 200 KB ceiling for every screen.
+- No clinical content, review status, fingerprint, licence record or citation title is changed.
+
 ### Performance and offline use
 
 - The home page no longer waits for the large Turkish case drafts or the In Situ Hunter shell. A small `locale-core.js` carries the strings the home screen needs (a test checks every entry is copied unchanged from `training-locale.js` and `case-prose-locale.js`); the full drafts load when a case module opens or when the browser is idle in Turkish, and the In Situ Hunter shell loads when its screen opens or when the browser is idle. Measured on a throttled phone profile (1.6 Mbit/s, 150 ms, 4x slower CPU) the bytes fetched by the load event fall from 544 KB to 365 KB and `DOMContentLoaded` from about 3.5 s to about 2.6 s; the rendered text of every screen is unchanged.

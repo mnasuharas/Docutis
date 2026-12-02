@@ -18,10 +18,11 @@ class FakeCache {
     return undefined;
   }
   async put(request, response) { this.map.set(this.keyOf(request), response); }
-  async add(request) { const response = await fetchStub(request); if (!response.ok) throw new Error("bad"); await this.put(request, response); }
+  async add(request) { FakeCache.log.push([request.url.split('/').pop().split('?')[0], request.init && request.init.cache]); const response = await fetchStub(request); if (!response.ok) throw new Error("bad"); await this.put(request, response); }
   async keys() { return [...this.map.keys()].map(url => ({ url })); }
   async delete(request) { return this.map.delete(typeof request === "string" ? request : request.url); }
 }
+FakeCache.log = [];
 let fetchStub;
 
 function boot(files, options) {
@@ -37,7 +38,7 @@ function boot(files, options) {
     return files[name] == null ? { ok: false, status: 404, type: "basic" } : { ok: true, type: "basic", body: files[name], clone() { return this; }, text: async () => files[name] };
   };
   const context = {
-    self: { location: { origin: "https://example.test" }, addEventListener: (type, fn) => { handlers[type] = fn; }, skipWaiting: async () => {}, clients: { claim: async () => {} } },
+    self: { location: { origin: "https://example.test" }, addEventListener: (type, fn) => { handlers[type] = fn; }, skipWaiting: async () => {}, clients: { claim: async () => {} }, navigator: options && options.navigator },
     caches: { open: async name => { if (!caches.has(name)) caches.set(name, new FakeCache()); return caches.get(name); }, keys: async () => [...caches.keys(), "docutis-sw-0-shell", "other"], delete: async name => { deleted.push(name); caches.delete(name); return true; } },
     fetch: (...args) => fetchStub(...args), Request: class { constructor(url, init) { this.url = new URL(url, "https://example.test/Docutis/").href; this.init = init; this.method = "GET"; } },
     Response: { error: () => ({ error: true }) }, URL, Promise, setTimeout, clearTimeout, console
@@ -71,8 +72,53 @@ test("install caches the page and its scripts, and tolerates one missing file", 
   let waited;
   handlers.install({ waitUntil: promise => { waited = promise; } });
   await waited;
-  const shell = caches.get("docutis-sw-plain-en-1-shell");
+  const shell = caches.get("docutis-sw-lazy-groups-1-shell");
   for (const key of ["index.html", "a.css?v=1", "lazy.js?v=2", "insitu-data.js?v=9"]) assert.ok(await shell.match(key), key);
+});
+
+test("install caches the home page's own files first, then the on-demand screens in small batches", async () => {
+  const lazy = Array.from({ length: 14 }, (_, index) => "lazy" + index + ".js");
+  const html = '<link rel="stylesheet" href="a.css?v=1"><template>' + lazy.map(name => '<script src="' + name + '?v=2"></script>').join("") + '</template><script src="app.js?v=3"></script>';
+  const files = { "index.html": html, "a.css": "x", "app.js": "y" };
+  lazy.forEach(name => { files[name] = "z"; });
+  const { handlers, caches, fetched } = boot(files);
+  let active = 0;
+  let peak = 0;
+  const inner = fetchStub;
+  fetchStub = async request => {
+    active += 1; peak = Math.max(peak, active);
+    await new Promise(resolve => setImmediate(resolve));
+    try { return await inner(request); } finally { active -= 1; }
+  };
+  let waited;
+  handlers.install({ waitUntil: promise => { waited = promise; } });
+  await waited;
+  const names = fetched.map(url => url.replace("https://example.test/Docutis/", "").split("?")[0]);
+  const lastEager = Math.max(names.lastIndexOf("a.css"), names.lastIndexOf("app.js"));
+  const firstLazy = names.findIndex(name => name.startsWith("lazy"));
+  assert.ok(lastEager < firstLazy, "the files the home page loads come first");
+  assert.ok(peak <= 6, "at most six downloads at once, saw " + peak);
+  const shell = caches.get("docutis-sw-lazy-groups-1-shell");
+  for (const name of lazy) assert.ok(await shell.match(name + "?v=2"), name);
+  const modes = Object.fromEntries(FakeCache.log.map(([name, mode]) => [name, mode]));
+  assert.equal(modes["a.css"], "default", "files the page just fetched are not downloaded again");
+  assert.equal(modes["app.js"], "default");
+  assert.equal(modes["lazy0.js"], "reload", "on-demand files are always fetched fresh");
+});
+
+test("on a data saver the install keeps to the home page's own files; screens cache the first time they load", async () => {
+  const html = '<link rel="stylesheet" href="a.css?v=1"><template><script src="lazy.js?v=2"></script></template><script src="app.js?v=3"></script>';
+  const { handlers, caches } = boot({ "index.html": html, "a.css": "x", "app.js": "y", "lazy.js": "z" }, { navigator: { connection: { saveData: true } } });
+  let waited;
+  handlers.install({ waitUntil: promise => { waited = promise; } });
+  await waited;
+  const shell = caches.get("docutis-sw-lazy-groups-1-shell");
+  assert.ok(await shell.match("a.css?v=1"));
+  assert.ok(await shell.match("app.js?v=3"));
+  assert.equal(await shell.match("lazy.js?v=2"), undefined);
+  const response = await fire(handlers, get("https://example.test/Docutis/lazy.js?v=2"));
+  assert.equal(response.body, "z");
+  assert.ok(await shell.match("lazy.js?v=2"), "the first use caches it for offline");
 });
 
 test("activate removes old worker caches only", async () => {
@@ -90,7 +136,7 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   assert.equal(fire(handlers, get("https://example.test/Docutis/a.js", { headers: { has: name => name === "range" } })), null);
   const page = await fire(handlers, get("https://example.test/Docutis/?insitu=daily", { mode: "navigate" }));
   assert.equal(page.body, "page");
-  const shell = caches.get("docutis-sw-plain-en-1-shell");
+  const shell = caches.get("docutis-sw-lazy-groups-1-shell");
   assert.ok(await shell.match("index.html"));
   const first = await fire(handlers, get("https://example.test/Docutis/app.js?v=1"));
   assert.equal(first.body, "stamped");
@@ -101,14 +147,14 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   await Promise.all(fire.waiting);
   assert.equal(fetched.length, before + 1, "and revalidated in the background");
   await fire(handlers, get("https://example.test/Docutis/img/x.jpg"));
-  assert.ok(caches.get("docutis-sw-plain-en-1-images"));
+  assert.ok(caches.get("docutis-sw-lazy-groups-1-images"));
 });
 
 test("offline: the cached page and unstamped files are served, an uncached file fails cleanly", async () => {
   const live = boot({ "index.html": "page", "a.js": "plain" });
   await fire(live.handlers, get("https://example.test/Docutis/", { mode: "navigate" }));
   await fire(live.handlers, get("https://example.test/Docutis/a.js"));
-  const shell = live.caches.get("docutis-sw-plain-en-1-shell");
+  const shell = live.caches.get("docutis-sw-lazy-groups-1-shell");
   fetchStub = async () => { throw new TypeError("offline"); };
   const page = await fire(live.handlers, get("https://example.test/Docutis/?insitu=exam", { mode: "navigate" }));
   assert.equal(page.body, "page");

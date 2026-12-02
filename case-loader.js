@@ -4,15 +4,33 @@
   if (!caseTemplate) return;
   const insituTemplate = document.getElementById("insituScripts");
   const localeTemplate = document.getElementById("localeScripts");
-  const sources = template => template ? Array.from(template.content.querySelectorAll("script[src]"), script => script.getAttribute("src")) : [];
-  const paths = sources(caseTemplate);
+  const scriptNodes = template => template ? Array.from(template.content.querySelectorAll("script[src]")) : [];
+  const sources = template => scriptNodes(template).map(script => script.getAttribute("src"));
+  // Every script in the case template names the group it belongs to. A screen asks for its own group, and the groups it
+  // builds on come with it. Asking for nothing loads every group, which is how the whole bundle behaved before.
+  const entries = scriptNodes(caseTemplate).map(script => ({ src: script.getAttribute("src"), group: script.getAttribute("data-group") || "core" }));
+  const needs = {
+    cases: ["core"],
+    sources: [],
+    pattern: ["core"],
+    training: ["core"],
+    clues: ["core"],
+    contrast: ["core", "clues"],
+    pink: ["core"],
+    context: ["core"],
+    mimic: ["core", "pink"],
+    lessons: ["core", "contrast", "clues"]
+  };
   const localePaths = sources(localeTemplate);
   const insituPaths = sources(insituTemplate);
   const localeGlobals = ["DOCUTIS_TRAINING_LOCALE", "DOCUTIS_CASE_PROSE_LOCALE"];
-  let loaded = 0;
-  let pending;
+  const running = new Map();
+  const preloaded = new Set();
+  const requests = new Map();
   let localePending;
   let insituPending;
+  let redispatching = false;
+  let localeReady = false;
 
   function loadScript(path) {
     return new Promise((resolve, reject) => {
@@ -27,17 +45,43 @@
     });
   }
 
+  // Scripts still run one after another, in page order, because later files read what earlier ones define. The browser is told
+  // about the whole list first, so the downloads overlap instead of queueing behind each other's round trips.
+  function preload(paths) {
+    paths.forEach(path => {
+      if (preloaded.has(path)) return;
+      preloaded.add(path);
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "script";
+      link.href = path;
+      document.head.appendChild(link);
+    });
+  }
+
+  function once(path) {
+    if (!running.has(path)) {
+      running.set(path, loadScript(path).catch(error => {
+        running.delete(path);
+        throw error;
+      }));
+    }
+    return running.get(path);
+  }
+
   // locale-core.js ships the strings the home screen needs. The full Turkish
-  // drafts load once, either when a case module opens or, in Turkish, when the
-  // browser is idle. Existing entries always win, so the result is identical to
-  // loading both files up front.
+  // drafts load once, either when a case module opens in Turkish, when the
+  // browser is idle in Turkish, or when the reader switches to Turkish.
+  // Existing entries always win, so the result is identical to loading both
+  // files up front.
   function loadLocale() {
     if (!localePending) {
       localePending = (async () => {
+        preload(localePaths);
         for (const path of localePaths) await loadScript(path);
         const locale = window.DOCUTIS_LOCALE;
         if (locale && typeof locale.extend === "function") localeGlobals.forEach(name => { if (window[name]) locale.extend(window[name]); });
-      })().catch(error => {
+      })().then(() => { localeReady = true; }).catch(error => {
         localePending = null;
         throw error;
       });
@@ -45,20 +89,33 @@
     return localePending;
   }
 
-  async function loadInOrder() {
-    await loadLocale();
-    while (loaded < paths.length) {
-      await loadScript(paths[loaded]);
-      loaded += 1;
-    }
+  function closure(names) {
+    const wanted = new Set();
+    const add = name => {
+      if (wanted.has(name)) return;
+      (needs[name] || []).forEach(add);
+      wanted.add(name);
+    };
+    (names && names.length ? names : [...new Set(entries.map(entry => entry.group))]).forEach(add);
+    return entries.filter(entry => wanted.has(entry.group)).map(entry => entry.src);
   }
 
-  window.DOCUTIS_LOAD_CASES = function () {
-    if (!pending) pending = loadInOrder().catch(error => {
-      pending = null;
-      throw error;
-    });
-    return pending;
+  window.DOCUTIS_LOAD_CASES = function (groups) {
+    const names = typeof groups === "string" ? [groups] : groups;
+    const list = closure(names);
+    const key = list.join("|");
+    if (!requests.has(key)) {
+      const turkishReader = turkish();
+      preload(list);
+      requests.set(key, (async () => {
+        if (turkishReader) await loadLocale();
+        for (const path of list) await once(path);
+      })().catch(error => {
+        requests.delete(key);
+        throw error;
+      }));
+    }
+    return requests.get(key);
   };
   window.DOCUTIS_LOAD_LOCALE = loadLocale;
 
@@ -67,6 +124,7 @@
   // fetches it when idle, which also keeps it available offline.
   window.DOCUTIS_LOAD_INSITU = function () {
     if (!insituPending) insituPending = (async () => {
+      preload(insituPaths);
       for (const path of insituPaths) await loadScript(path);
     })().catch(error => {
       insituPending = null;
@@ -78,8 +136,20 @@
   function turkish() {
     try { return localStorage.getItem("docutis-language") === "tr"; } catch (error) { return false; }
   }
+  // Idle downloads wait on data saver and slow connections; the same files still load the moment a screen needs them.
+  function constrained() {
+    const connection = typeof navigator === "object" && navigator ? navigator.connection : null;
+    return Boolean(connection && (connection.saveData || /(^|-)(2g|3g)$/.test(String(connection.effectiveType || ""))));
+  }
   function warm() {
-    loadLocale().catch(() => {});
+    const first = !localeReady;
+    loadLocale().then(() => {
+      // Screens already open drew themselves before the Turkish strings arrived, so they draw again once.
+      const control = document.getElementById("docutisLanguage");
+      if (!first || !control || redispatching || !running.size || control.value !== "tr" || typeof control.dispatchEvent !== "function" || typeof Event !== "function") return;
+      redispatching = true;
+      try { control.dispatchEvent(new Event("change")); } finally { redispatching = false; }
+    }, () => {});
   }
   function warmInsitu() {
     if (insituPaths.length) window.DOCUTIS_LOAD_INSITU().catch(() => {});
@@ -89,11 +159,11 @@
     else window.setTimeout(task, 2000);
   }
   function start() {
-    if (insituPaths.length) whenIdle(warmInsitu);
+    if (insituPaths.length && !constrained()) whenIdle(warmInsitu);
     if (!localePaths.length) return;
     if (turkish()) whenIdle(warm);
     const control = document.getElementById("docutisLanguage");
-    if (control) control.addEventListener("change", () => { if (control.value === "tr") warm(); });
+    if (control) control.addEventListener("change", () => { if (control.value === "tr" && !redispatching) warm(); });
   }
   if (document.readyState === "complete") start();
   else window.addEventListener("load", start);
