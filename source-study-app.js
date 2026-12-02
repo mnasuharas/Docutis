@@ -8,6 +8,8 @@
   const text = value => value[tr() ? "tr" : "en"];
   let active = null, phase = 0, answers = {}, dermoscopy = false;
   const completed = new Set();
+  const externalCount = studies.filter(item => item.mode === "source_link").length;
+  const localCount = studies.length - externalCount;
   const options = [
     ["melanoma", "Melanoma spectrum", "Melanom Spektrumu"],
     ["bcc", "Basal cell carcinoma", "Bazal Hücreli Karsinom"],
@@ -61,9 +63,9 @@
   function render(focus = false) {
     root.replaceChildren();
     const heading = node("h3", say("Published Case Studies", "Kaynaklı Vaka Çalışmaları"), root); heading.tabIndex = -1;
-    node("p", say("5 published cases · describe, compare, then reveal. Educational drafts; physician review required.", "5 yayımlanmış vaka · tarif et, karşılaştır, sonra tanıyı aç. Eğitsel taslaklar; hekim incelemesi gerekli."), root);
+    node("p", studies.length + say(" published cases · describe, compare, then reveal. Educational drafts; physician review required.", " yayımlanmış vaka · tarif et, karşılaştır, sonra tanıyı aç. Eğitsel taslaklar; hekim incelemesi gerekli."), root);
     if (!active) {
-      node("p", say("Four studies use external source images; one includes licensed local images. These reading exercises are separate from mixed-case scores. Progress lasts only in this tab.", "Dört çalışmada görseller özgün kaynakta açılır; birinde lisanslı görseller burada bulunur. Bu kaynak çalışmaları karma vaka puanlamasından ayrıdır. İlerleme yalnızca bu sekmede tutulur."), root);
+      node("p", externalCount + say(" studies use external source images; ", " çalışmada görseller özgün kaynakta açılır; ") + localCount + say(" includes licensed local images. These reading exercises are separate from mixed-case scores. Progress lasts only in this tab.", " çalışmada lisanslı görseller burada bulunur. Bu kaynak çalışmaları karma vaka puanlamasından ayrıdır. İlerleme yalnızca bu sekmede tutulur."), root);
       const progress = node("p", say("Reviewed: ", "İncelenen: ") + completed.size + " / " + studies.length, root); progress.setAttribute("role", "status");
       const grid = node("div", "", root); grid.className = "study-grid";
       studies.forEach(item => {
@@ -124,13 +126,13 @@
           node("p", item.creator + " · ", panel);
           link(item.license, item.licenseUrl, panel);
         }
-        node("p", say("Source-reported histopathology is not independent Docutis physician review. Single reports teach possible traps, not their frequency or diagnostic accuracy.", "Kaynağın bildirdiği histopatoloji bağımsız Docutis hekim incelemesi değildir. Tekil olgular olası tuzakları öğretir; sıklık veya tanısal doğruluk göstermez."), panel);
+        node("p", say("Source-reported evidence is not independent Docutis physician review. Single reports teach possible traps, not their frequency or diagnostic accuracy.", "Kaynakta bildirilen kanıt bağımsız Docutis hekim incelemesi değildir. Tekil olgular olası tuzakları öğretir; sıklık veya tanısal doğruluk göstermez."), panel);
         const next = studies[studies.indexOf(item) + 1];
         if (next) button(say("Next study", "Sonraki Vaka"), root, () => open(next));
       }
       const actions = node("div", "", root); actions.className = "study-actions";
       if (phase > 0) button(say("Previous step", "Önceki Adım"), actions, () => { phase--; render(true); });
-      button(say("Back to the five studies", "Beş Vakaya Dön"), actions, () => { active = null; render(true); });
+      button(say("Back to studies", "Vakalara Dön"), actions, () => { active = null; render(true); });
     }
     if (focus) heading.focus();
   }
