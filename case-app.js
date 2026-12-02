@@ -1733,18 +1733,17 @@
     function appendThought() {
       const thought = window.DOCUTIS_HOW_TO_THINK && window.DOCUTIS_HOW_TO_THINK[caseItem.id];
       if (!thought || thoughtSlot.children.length) return;
-      const turkish = document.documentElement.lang === "tr";
       const box = element("details", undefined, "case-how-to-think");
-      box.appendChild(element("summary", turkish ? "Nasıl düşünmeli?" : "How to think"));
-      box.appendChild(element("p", turkish ? "Eğitim taslağı, hekim incelemesi bekliyor" : "Educational draft, clinician review required", "case-review-note"));
-      box.appendChild(element("p", turkish ? thought.tr : thought.en));
+      box.appendChild(bilingual("summary", ["How to think", "Nasıl düşünmeli?"]));
+      box.appendChild(bilingual("p", ["Educational draft, clinician review required", "Eğitim taslağı, hekim incelemesi bekliyor"], "case-review-note"));
+      box.appendChild(bilingual("p", [thought.en, thought.tr]));
       thoughtSlot.appendChild(box);
     }
     appendThought();
     if (document.head && !window.DOCUTIS_HOW_TO_THINK && !document.getElementById("howToThinkDataScript")) {
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=sample-2";
+      script.src = "how-to-think-data.js?v=batch-01-20261203";
       script.onload = () => { if (thoughtSlot.isConnected) appendThought(); };
       script.onerror = () => script.remove();
       document.head.appendChild(script);

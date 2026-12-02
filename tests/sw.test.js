@@ -179,5 +179,6 @@ test("how-to-think notes are precached for offline review", async () => {
   const html = `<script src="insitu-app.js?v=9"></script>`;
   const { handlers, caches } = boot({ "index.html": html, "how-to-think-data.js": "notes", "insitu-app.js": `const STAMP = "9"; []` });
   let done; handlers.install({ waitUntil: promise => { done = promise; } }); await done;
-  assert.ok(await caches.get(`${CACHE_VERSION}-shell`).match("how-to-think-data.js?v=sample-2"));
+  const asset = read("case-app.js").match(/script\.src = "(how-to-think-data\.js\?v=[^"]+)"/)[1];
+  assert.ok(await caches.get(`${CACHE_VERSION}-shell`).match(asset));
 });
