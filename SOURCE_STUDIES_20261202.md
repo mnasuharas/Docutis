@@ -68,6 +68,31 @@ The three unmodified JPEGs are under `assets/media/cases/batch-20261202/`. Exact
 
 Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC6166163/>. The article explicitly states Creative Commons Attribution 4.0 International. Figures 1–3 are labeled as the same case, and the published case narrative reports histology and immunostains. The anonymized lower-leg and tissue figures were visually inspected. No identifying patient detail or third-party exclusion was found. No separate explicit written-consent statement was located, and none is claimed. This is documented source verification delegated to AI by the owner, not human verification or clinical approval.
 
+## Local copies checked on 2026-12-02
+
+Five further CC BY 4.0 reports now have local figures under `assets/media/cases/batch-20261202/`. Each states written patient consent for publication of photographs. Captions name the authors, year, journal, DOI and figure, link the CC BY 4.0 licence, and say when a file was cropped or resized. Files already at or under 1600 px on the long edge were stored unchanged. Histology stays hidden until the Source Diagnosis step. Alt text, captions and filenames do not name the diagnosis. The JAAD Case Reports HTML was behind a bot check; the licence used there is the article's own CC BY 4.0 sentence plus the publisher's Crossref CC BY 4.0 record. No separate figure restriction was found in those articles.
+
+| Study | Local figures | Check |
+| --- | --- | --- |
+| Changing single toenail | Harouni et al., Figures 1, 3 and 4 (3 files). No dermoscopy in the report. Figure 2 is the same clipping at higher power and was not copied | Article states written consent for photographs. CC BY 4.0 |
+| Dark temple papule | Simão & Dttmann, Figures 1, 2 and 4 (3 files). Figure 3 ultraviolet fluorescence stays at the source | Article states written consent from the patient. CC BY 4.0 |
+| Persistent pink toe nodule | Fink-Puches et al., Figure 1a and 1b split from one plate (2 files). Dermoscopy is labeled as post-biopsy | Publisher page: CC BY 4.0, no figure credit line, written consent for the images |
+| New pigment around an old scar | Stevens et al., Figures 1–3 (3 files) | Article states written consent for photographs. CC BY 4.0 |
+| Vascular forehead papule | Hutchinson et al., Figure 1B and Figure 2 (2 files). Figure 1A includes the eyebrow and was not copied. No histology figure in the article | Article states patients gave consent for photographs. CC BY 4.0 |
+
+Skipped despite an article-level CC BY or CC BY 4.0 notice, because consent or the version was not clear:
+
+| Study | Why it stays linked |
+| --- | --- |
+| Dark finger macule, Martínez-Ortega & Naidnur | Publisher page is CC BY 4.0. The only human-subjects line says consent for treatment and open access publication "was obtained or waived." That does not state that this patient consented |
+| Violaceous trunk nodule, Elhaitamy et al. | Same Cureus "obtained or waived" line. Licence is CC BY 4.0 |
+| Pigmented forehead patch, Alhawsawi et al. | Same Cureus "obtained or waived" line. Licence is CC BY 4.0 |
+| Suprapubic pigmented patch, Theofili et al. | Article licence sentence and Crossref say CC BY 4.0. The full text has no patient-consent statement. The publisher HTML was behind a bot check |
+| Vessels beside a plantar scar, Maciel et al. | Article licence sentence and Crossref say CC BY 4.0. The full text has no patient-consent statement. The publisher HTML was behind a bot check |
+| Black nasal-tip patch, Abudu et al. | The article says "Creative Commons Attribution License" without version 4.0 |
+
+Reports that are CC BY-NC, CC BY-NC-SA, CC BY-NC-ND, or whose licence was already unresolved were not copied. The collection now has six studies with licensed local images and nineteen that still open externally. The main case collection counted here is 70 after the paired-case addition. None of this is physician approval.
+
 Restricted/unresolved source images are neither embedded nor cached. External images need internet. Local images become available offline only after a successful visit loads and caches them under the existing service worker policy. Progress and choices are held in memory for the current tab and survive language changes; they are not persisted or sent anywhere.
 
 Validation: `node --test tests/source-study.test.js` checks disclosure order, missing-image handling, uncertainty paths, duplicate-alternative prevention, repetition, Turkish switching, asset hashes, license separation and lazy-loading integration. Run the full repository suite before publication.
