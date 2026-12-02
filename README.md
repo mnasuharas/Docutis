@@ -35,6 +35,12 @@ The current site contains 65 condition records. It retains the malignant and pre
 
 Docutis is currently in active early development. Its content, structure and technical foundations are being expanded progressively.
 
+### Starter route: twelve cases in five lessons
+
+Clinical Cases now opens with a bilingual starter route before the full archive. Five independently launchable lessons cover brown lines and artefacts (2 cases), facial follicular pigment (3), heel pigment (2), pink lesions and surface morphology (3), and age context in nail bands (2). All twelve use existing clinical–dermoscopic pairs with a recorded histopathology basis; the basis remains case-specific and may be study-level or a biopsy predating the photographs. This is a teaching selection, not a validated difficulty scale or a prevalence sample. Every case still requires clinician review.
+
+The starter route retains the five-step observation and reasoning gates. Before reveal it shows observations, holding source interpretations until the diagnosis opens. After reveal, a three-part recap uses the case's stored dermoscopic observation, added value and limitations. Comparisons show zoomable dermoscopic images only from cases already completed within the same lesson, with the stored comparison limitations. Full explanations and sources remain in a disclosure. Notes last only in the current tab and exiting a lesson resets its position; no account or progress sync is added. The supplemental published studies sit below the main archive in a collapsed disclosure and load only when opened.
+
 ### Guided skin cancer cases
 
 Open Clinical cases and choose Melanoma and its mimics, Cutaneous SCC and keratinocytic mimics, or Bowen disease and scaly plaque mimics. The same series starts from Start guided cases on those three condition records. Those records do not list every related case. Inspect the stored views, record a working diagnosis, the closest alternative and a proposed next step, and then reveal the source diagnosis. The review compares your notes with published evidence and the next case tests a related diagnostic distinction. Notes stay in the tab. All guided cases require clinician review. The cSCC path compares paired examples of Bowen disease, invasive eyelid cSCC and pigmented actinic keratosis. The SCC figure shows histopathology for the exact lesion. The earlier caption-only SCC remains a separate example in the case library.

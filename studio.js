@@ -7,7 +7,7 @@
   const say = (en, turkish) => tr() ? turkish : en;
   const catalog = [
     { id: "trainingModule", group: "learn", alsoIn: ["patterns"], art: "mixed", title: ["One Lesion at a Time", "Her Seferinde Bir Lezyon"], description: ["Build an impression, open the available views, then compare with the source.", "İlk izlenimini seç, mevcut görüntüleri aç ve kaynakla karşılaştır."], tag: ["Mixed case practice", "Karma vaka çalışması"] },
-    { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Browse clinical cases or choose a guided skin cancer pathway.", "Klinik vakalara göz at veya yönlendirmeli deri kanseri serisini seç."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
+    { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Start with twelve paired cases in five short lessons, or browse the full collection.", "Beş kısa derste 12 eşleşmiş vakayla başla veya tüm koleksiyona göz at."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
     { id: "patternContextModule", group: "patterns", art: "pattern", title: ["Pattern and Context", "Patern ve Bağlam"], description: ["Mark a dermoscopic finding and see how its significance changes with age, site and evolution.", "Dermoskopik bulguyu işaretle, anlamının yaşa, yerleşime ve değişim öyküsüne göre nasıl değiştiğini incele."], tag: ["Context in dermoscopy", "Dermoskopide bağlam"] },
     { id: "guidedPatternModule", group: "patterns", art: "pattern", title: ["Key Patterns in Real Images", "Gerçek Görüntülerde Önemli Paternler"], description: ["Compare two dermoscopy images and locate the structure before revealing the diagnosis.", "İki dermoskopi görüntüsünü karşılaştır, yapıyı bul ve ardından kaynak tanısını aç."], tag: ["Guided pattern lessons", "Rehberli patern dersleri"] },
     { id: "mimicModule", group: "patterns", art: "compare", title: ["Mimics and Diagnostic Traps", "Taklitçiler ve Tanısal Tuzaklar"], description: ["Describe real dermoscopy images before comparing clinical views and checking the source diagnosis.", "Gerçek dermoskopi görüntülerini tarif et, klinik görüntüleri karşılaştır ve kaynak tanısını incele."], tag: ["Eight case comparisons", "Sekiz vaka karşılaştırması"] },
@@ -98,7 +98,7 @@
   }
   // Each case screen loads only the script groups it draws from; case-loader.js adds the groups those build on.
   const caseGroups = {
-    caseModule: ["cases", "sources"],
+    caseModule: ["cases"],
     trainingModule: ["training"],
     patternModule: ["pattern"],
     subtleClueModule: ["clues"],
@@ -192,6 +192,27 @@
     }, true);
     window.addEventListener("hashchange", () => show(route(window.location.hash), true, window.location.hash.slice(1)));
     window.addEventListener("popstate", () => show(route(window.location.hash), true, window.location.hash.slice(1)));
+    // Supplemental papers are downloaded only when their disclosure is opened.
+    const papers = document.getElementById("sourceStudyDisclosure");
+    let papersLoading = false;
+    let papersLoaded = false;
+    const loadPapers = () => {
+      if (!papers?.open || papersLoading || papersLoaded || !window.DOCUTIS_LOAD_CASES) return;
+      papersLoading = true;
+      const holder = document.getElementById("sourceStudyApp");
+      const status = node("p", say("Loading case studies…", "Kaynaklı vakalar yükleniyor…"), holder);
+      status.setAttribute("role", "status");
+      window.DOCUTIS_LOAD_CASES(["sources"]).then(() => {
+        papersLoaded = true;
+        status.remove();
+      }, () => {
+        status.textContent = say("Case studies could not load.", "Kaynaklı vakalar yüklenemedi.");
+        const retry = node("button", say("Retry", "Tekrar dene"), status, "filter-button");
+        retry.type = "button";
+        retry.addEventListener("click", () => { status.remove(); loadPapers(); });
+      }).finally(() => { papersLoading = false; });
+    };
+    if (papers) papers.addEventListener("toggle", loadPapers);
     const language = document.getElementById("docutisLanguage"); if (language) language.addEventListener("change", translate);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize); else initialize();

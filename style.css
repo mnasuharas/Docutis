@@ -3106,3 +3106,23 @@ html[lang="tr"] [data-de-gloss] { display: none; }
 .case-how-to-think { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid var(--border, #cbd5df); border-radius: .65rem; }
 .case-how-to-think summary { cursor: pointer; font-weight: 650; }
 .case-how-to-think p:last-child { line-height: 1.65; }
+/* Starter route: readable lesson choices and paired views, including narrow phones. */
+.case-starter { padding: clamp(1rem, 3vw, 2rem); margin-block: 1.25rem; border: 1px solid #b5cddb; border-radius: 1rem; background: #edf5f9; color: #17364b; }
+.case-starter > h3 { margin-top: 0; }
+.case-starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.case-starter-card { display: flex; flex-direction: column; padding: 1rem; border: 1px solid #cfdee7; border-radius: .75rem; background: #fff; }
+.case-starter-card h4 { margin-block: .35rem; }
+.case-starter-card .case-button { margin-top: auto; align-self: flex-start; }
+.case-starter-goal { font-weight: 700; }
+.case-starter-summary { padding: 1rem; border-left: .25rem solid #356c89; background: #edf5f9; color: #17364b; margin-block: 1rem; }
+.case-starter-summary h6 { font-size: 1rem; margin-block: 1rem .25rem; }
+.case-starter-summary p { margin-block: .35rem; }
+.case-starter-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.case-starter-views > div { min-width: 0; }
+.case-starter-views .case-figure { margin-inline: 0; }
+.case-starter .case-button, .source-studies > summary { min-height: 44px; }
+.source-studies > summary { padding: .8rem 1rem; cursor: pointer; font-weight: 700; }
+@media (max-width: 640px) { .case-starter-views { grid-template-columns: minmax(0, 1fr); } }
+
+.case-starter-comparison h5 { font-size: 1.125rem; }
+.case-starter-comparison h6 { font-size: 1rem; }

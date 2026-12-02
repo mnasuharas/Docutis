@@ -41,7 +41,41 @@
     other: "Other"
   });
 
+  // A presentation layer over existing, source-linked cases. No diagnosis or
+  // review decision is changed by joining a lesson. Titles and goals are neutral
+  // before reveal; comparisons only use cases already completed in this lesson.
+  const starterLessons = Object.freeze([
+    {
+      id: "starter-network", title: ["Brown lines and image artefacts", "Kahverengi çizgiler ve görüntü artefaktları"],
+      goal: ["Describe the distribution of brown lines and separate skin findings from bubbles, hairs and scale marks.", "Kahverengi çizgilerin dağılımını tarif et; deri bulgularını hava kabarcıkları, kıllar ve ölçek işaretlerinden ayır."],
+      cases: ["case-g25-02", "case-g25-01"]
+    },
+    {
+      id: "starter-face", title: ["Pigment around facial openings", "Yüzde folikül çevresindeki pigment"],
+      goal: ["Compare the colour and distribution of pigment around follicular openings in three facial lesions.", "Üç yüz lezyonunda folikül açıklıkları çevresindeki pigmentin rengini ve dağılımını karşılaştır."],
+      cases: ["case-g25-06", "case-g25-05", "case-g30-01"]
+    },
+    {
+      id: "starter-acral", title: ["Pigment on the heel", "Topukta pigment dağılımı"],
+      goal: ["Describe the organisation of pigment, then compare the regularity of lines, colours and darker areas.", "Pigmentin düzenini tarif et; çizgilerin, renklerin ve koyu alanların dağılımını karşılaştır."],
+      cases: ["case-g26-02", "case-g26-01"]
+    },
+    {
+      id: "starter-plaques", title: ["Pink lesions and their surface", "Pembe lezyonlar ve yüzey özellikleri"],
+      goal: ["Compare scale, crust, surface breaks and contour. Identify what the images leave unresolved.", "Skuamı, krutu, yüzey kaybını ve kabarıklığı karşılaştır. Görüntülerin hangi soruları yanıtlayamadığını belirt."],
+      cases: ["case-g30-02", "case-g32-01", "case-g33-01"]
+    },
+    {
+      id: "starter-nails", title: ["Nail bands in context", "Bağlamıyla tırnak bantları"],
+      goal: ["Describe band width, line regularity and plate integrity, then add the recorded age and source evidence.", "Bant genişliğini, çizgilerin düzenini ve tırnak plağının bütünlüğünü tarif et; ardından kayıtlı yaşı ve kaynak kanıtını değerlendir."],
+      cases: ["case-g27-05", "case-g26-06"]
+    }
+  ]);
+  const starterTitle = ["Start here: 12 cases in five lessons", "Buradan başla: Beş derste 12 vaka"];
+  const starterPathway = { id: "starter-foundations", title: starterTitle[0], cases: starterLessons.flatMap(lesson => lesson.cases), starter: true };
   const guidedPathways = Object.freeze([
+    starterPathway,
+    ...starterLessons.map(lesson => ({ ...lesson, title: lesson.title[0], starter: true })),
     { id: "cutaneous-melanoma", title: "Melanoma and its mimics", cases: ["case-g25-02", "case-g25-01", "case-g25-03", "case-g27-02", "case-g26-01"] },
     {
       id: "cutaneous-squamous-cell-carcinoma",
@@ -151,6 +185,98 @@
     if (text !== undefined) node.textContent = text;
     if (className) node.className = className;
     return node;
+  }
+
+  function bilingual(tag, words, className) {
+    const node = element(tag, document.documentElement?.lang === "tr" ? words[1] : words[0], className);
+    node.setAttribute("data-no-translate", "");
+    node.setAttribute("data-en", words[0]);
+    node.setAttribute("data-tr", words[1]);
+    return node;
+  }
+
+  function starterLesson(caseId) {
+    return starterLessons.find(lesson => lesson.cases.includes(caseId));
+  }
+
+  function renderStarterEntry(parent) {
+    if (!starterPathway.cases.every(id => registry.cases.some(item => item.id === id))) return;
+    const section = element("section", undefined, "case-starter");
+    section.appendChild(bilingual("h3", starterTitle));
+    section.appendChild(bilingual("p", [
+      "A first route through the collection: describe, compare and check the source. Start with one lesson or work through all twelve cases in order.",
+      "Koleksiyona ilk adım: Tarif et, karşılaştır ve kaynağı incele. Tek bir ders seçebilir veya 12 vakayı sırayla çalışabilirsin."
+    ]));
+    section.appendChild(bilingual("p", [
+      "Educational draft; clinician review required. These selected cases do not represent disease frequency. Notes and progress last only in this tab; leaving a lesson resets its position.",
+      "Eğitim taslağıdır; hekim incelemesi gereklidir. Seçilen vakalar hastalıkların görülme sıklığını temsil etmez. Notlar ve ilerleme yalnızca bu sekmede tutulur; dersten çıkınca sıra başa döner."
+    ], "case-kind-note"));
+    const start = bilingual("button", ["Start all 12 cases", "12 vakanın tamamına başla"], "case-button");
+    start.type = "button";
+    start.id = "guided-path-starter-foundations";
+    start.addEventListener("click", () => openPathway(starterPathway.id, "step"));
+    section.appendChild(start);
+    const grid = element("div", undefined, "case-starter-grid");
+    starterLessons.forEach((lesson, index) => {
+      const card = element("article", undefined, "case-starter-card");
+      card.appendChild(bilingual("p", [`Lesson ${index + 1} · ${lesson.cases.length} cases`, `Ders ${index + 1} · ${lesson.cases.length} vaka`], "case-meta"));
+      card.appendChild(bilingual("h4", lesson.title));
+      card.appendChild(bilingual("p", lesson.goal));
+      const button = bilingual("button", [`Start lesson ${index + 1}`, `${index + 1}. derse başla`], "case-button case-button-secondary");
+      button.type = "button";
+      button.id = `guided-path-${lesson.id}`;
+      button.addEventListener("click", () => openPathway(lesson.id, "step"));
+      card.appendChild(button);
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+    parent.appendChild(section);
+  }
+
+  function renderStarterReview(parent, caseItem) {
+    if (!guided?.pathway.starter || !diagnosisRevealed) return;
+    const section = element("section", undefined, "case-starter-summary");
+    section.appendChild(bilingual("h5", ["Three things to take away", "Akılda kalacak üç nokta"]));
+    const paired = caseItem.pairedModality || {};
+    const rows = [
+      [["What do I see?", "Ne görüyorum?"], paired.dermoscopicObservation],
+      [["What does dermoscopy add?", "Dermoskopi ne ekliyor?"], paired.addedValue],
+      [["What remains uncertain?", "Ne belirsiz kalıyor?"], paired.limits]
+    ];
+    rows.forEach(([label, text]) => {
+      if (!text) return;
+      section.appendChild(bilingual("h6", label));
+      section.appendChild(element("p", text));
+    });
+    section.appendChild(bilingual("p", ["Summary drawn from this case's recorded observations and limitations; clinician review required.", "Özet, bu vakanın kayıtlı gözlemlerinden ve sınırlılıklarından alınmıştır; hekim incelemesi gereklidir."], "case-kind-note"));
+    parent.appendChild(section);
+
+    const lesson = starterLesson(caseItem.id);
+    const seen = new Set(guided.items.slice(0, guided.index).map(item => item.id));
+    const row = asList(registry.comparisons).find(item => {
+      const other = item.caseIdA === caseItem.id ? item.caseIdB : item.caseIdB === caseItem.id ? item.caseIdA : null;
+      return other && lesson?.cases.includes(other) && seen.has(other);
+    });
+    if (!row) return;
+    const otherId = row.caseIdA === caseItem.id ? row.caseIdB : row.caseIdA;
+    const other = registry.cases.find(item => item.id === otherId);
+    if (!other) return;
+    const comparison = element("section", undefined, "case-starter-comparison");
+    comparison.appendChild(bilingual("h5", ["Compare the cases you have completed", "Tamamladığın vakaları karşılaştır"]));
+    const grid = element("div", undefined, "case-starter-views");
+    [other, caseItem].forEach(item => {
+      const column = element("div");
+      column.appendChild(element("h6", item.title));
+      column.appendChild(element("p", item.diagnosisLabel, "case-review-badge"));
+      const image = item.images.find(view => view.type === "dermoscopy");
+      if (image) renderZoomableImage(column, item, image);
+      grid.appendChild(column);
+    });
+    comparison.appendChild(grid);
+    if (row.discriminator) comparison.appendChild(element("p", row.discriminator));
+    else comparison.appendChild(bilingual("p", ["No single discriminator is stored for these examples. Compare the context and the source evidence.", "Bu örnekler için tek bir ayırt edici bulgu kayıtlı değildir. Bağlamı ve kaynak kanıtını karşılaştır."]));
+    comparison.appendChild(element("p", row.limits, "case-kind-note"));
+    parent.appendChild(comparison);
   }
 
   function showLoadError(message) {
@@ -575,9 +701,15 @@
     box.appendChild(element("p", `${image.creator} · ${image.license}`, "case-provenance-line"));
     if (diagnosisRevealed) appendSourcePageLink(box, image);
     else box.appendChild(element("p", "Source page opens after the diagnosis is revealed.", "case-provenance-held"));
-    box.appendChild(element("p", image.attribution, "case-attribution"));
+    let attribution = box;
+    if (guided?.pathway.starter) {
+      attribution = element("details", undefined, "case-disclosure");
+      attribution.appendChild(bilingual("summary", ["Attribution and image preparation", "Görsel atfı ve hazırlama bilgileri"]));
+      box.appendChild(attribution);
+    }
+    attribution.appendChild(element("p", image.attribution, "case-attribution"));
     if (image.modificationStatus !== "unmodified" && image.modificationsNotes) {
-      box.appendChild(element("p", `Modification: ${image.modificationsNotes}`, "case-mod-note"));
+      attribution.appendChild(element("p", `Modification: ${image.modificationsNotes}`, "case-mod-note"));
     }
     parent.appendChild(box);
   }
@@ -768,6 +900,10 @@
       const integration = element("section", undefined, "case-view case-view-integration");
       integration.appendChild(element("h5", "What the dermoscopic frame adds"));
       if (block.dermoscopicObservation) integration.appendChild(element("p", block.dermoscopicObservation));
+      if (guided?.pathway.starter && !diagnosisRevealed) {
+        parent.appendChild(integration);
+        return true;
+      }
       if (block.addedValue) integration.appendChild(element("p", block.addedValue));
       if (block.reasoningImpact) integration.appendChild(element("p", block.reasoningImpact));
       if (block.limits) integration.appendChild(element("p", block.limits));
@@ -1003,7 +1139,7 @@
   function renderObserve(parent, caseItem) {
     parent.appendChild(element("p", "Observations and dermoscopic features are separate from interpretations. Only items already stored on this case are shown.", "case-step-intro"));
     if (isTruePair(caseItem)) renderPairStage(parent, caseItem);
-    renderObservationPrompts(parent, caseItem);
+    if (!guided?.pathway.starter || diagnosisRevealed) renderObservationPrompts(parent, caseItem);
     const describe = element("label", undefined, "case-filter");
     describe.appendChild(element("span", "Most noticeable finding"));
     const area = learnerSelect(["Colour variation", "Uneven outline", "Scale or crust", "Vessel pattern", "Pigment structure", "Cannot assess"],
@@ -1011,6 +1147,7 @@
     describe.appendChild(area);
     parent.appendChild(describe);
     parent.appendChild(element("p", "This note stays in the page session. It is not saved and not scored.", "case-kind-note"));
+    if (guided?.pathway.starter && !diagnosisRevealed) return;
     renderGroupedPatterns(parent, caseItem, "observe");
     const observations = visibleObservations(caseItem);
     const features = dermoscopyContentVisible(caseItem) ? asList(caseItem.dermoscopicFeatures) : [];
@@ -1087,7 +1224,7 @@
       renderPairStage(parent, caseItem);
       if (!dermoscopyContentVisible(caseItem)) {
         parent.appendChild(element("p", "This is the initial differential from the clinical photograph. No score is stored. The dermoscopic frame is still hidden.", "case-kind-note"));
-      } else if (!diagnosisRevealed && caseItem.pairedModality && caseItem.pairedModality.reasoningImpact) {
+      } else if (!diagnosisRevealed && !guided?.pathway.starter && caseItem.pairedModality && caseItem.pairedModality.reasoningImpact) {
         parent.appendChild(element("p", caseItem.pairedModality.reasoningImpact));
       }
     }
@@ -1565,6 +1702,13 @@
       parent.appendChild(jump);
       return;
     }
+    renderStarterReview(parent, caseItem);
+    if (guided?.pathway.starter) {
+      const details = element("details", undefined, "case-disclosure");
+      details.appendChild(bilingual("summary", ["Full case explanation and sources", "Ayrıntılı vaka açıklaması ve kaynaklar"]));
+      parent.appendChild(details);
+      parent = details;
+    }
     if (guided) {
       renderGuidedDebrief(parent, caseItem);
       renderDifferential(parent, caseItem, { debrief: true });
@@ -1743,7 +1887,12 @@
       back.type = "button";
       back.addEventListener("click", returnToCaseList);
       root.appendChild(back);
-      if (guided) root.appendChild(element("p", `${guided.pathway.title} · Case ${guided.index + 1} of ${guided.items.length}`, "case-meta"));
+      if (guided?.pathway.starter) {
+        const lesson = starterLesson(caseItem.id);
+        root.appendChild(bilingual("p", [`Starter path · Case ${guided.index + 1} of ${guided.items.length}`, `Başlangıç müfredatı · Vaka ${guided.index + 1} / ${guided.items.length}`], "case-meta"));
+        root.appendChild(bilingual("p", lesson.title, "case-starter-goal"));
+        root.appendChild(bilingual("p", lesson.goal, "case-kind-note"));
+      } else if (guided) root.appendChild(element("p", `${guided.pathway.title} · Case ${guided.index + 1} of ${guided.items.length}`, "case-meta"));
       const site = caseItem.patientContext && caseItem.patientContext.anatomicalSite || "Site not recorded";
       const caseType = caseItem.caseType ? String(caseItem.caseType).replaceAll("_", " ") : "case";
       const lesson = teachingTypeLabel(caseItem);
@@ -1819,6 +1968,7 @@
     const teacherOpen = Boolean(teacherFilters?.open);
     root.replaceChildren();
     root.appendChild(element("p", registry.disclaimer || "Educational cases only. Not clinical decision support.", "case-inline-disclaimer"));
+    renderStarterEntry(root);
     renderGuidedPathways(root);
     const reset = renderFilters(root, teacherOpen);
     const status = element("p", undefined, "case-result-status");
@@ -1886,12 +2036,16 @@
     entry.appendChild(element("h3", "Guided skin cancer cases"));
     entry.appendChild(element("p", "Work through a short series of unknown lesions, including mimics. Record your reasoning, then compare it with the source diagnosis and its evidence.", "case-kind-note"));
     if (completedPathway) {
-      const completion = element("p", `Completed: ${completedPathway}.`);
+      const starter = guidedPathways.find(pathway => pathway.starter && pathway.title === completedPathway);
+      const words = starter?.id === starterPathway.id ? starterTitle : starterLessons.find(lesson => lesson.id === starter?.id)?.title;
+      const completion = words
+        ? bilingual("p", [`Completed: ${words[0]}.`, `Tamamlandı: ${words[1]}.`])
+        : element("p", `Completed: ${completedPathway}.`);
       completion.setAttribute("role", "status");
       entry.appendChild(completion);
     }
     const actions = element("div", undefined, "case-pager");
-    guidedPathways.forEach(pathway => {
+    guidedPathways.filter(pathway => !pathway.starter).forEach(pathway => {
       if (!pathway.cases.every(id => registry.cases.some(item => item.id === id))) return;
       const launch = element("button", pathway.title, "case-button case-button-secondary");
       launch.id = `guided-path-${pathway.id}`;
