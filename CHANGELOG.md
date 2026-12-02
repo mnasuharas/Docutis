@@ -4,6 +4,10 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Ten clinical and dermoscopy pairs
+
+- Add 10 true clinical-dermoscopy pairs from CC BY 4.0 articles with a stated consent sentence: two lentigo maligna, one melanoma in situ, one invasive scalp melanoma, three basal cell carcinoma (one nasal, two collision tumours with dermatofibroma), one blue nevus, one nevus on idiopathic guttate hypomelanosis, and one dermatofibroma with a cutaneous horn. Descriptions name only structures visible in the stored frames. New clinical text is an educational draft pending physician review. Existing review records were not edited by hand.
+
 ### Additional dermoscopy photographs
 
 - Add 12 histopathology-confirmed CC0 ISIC dermoscopy images (six melanoma in situ, three solar lentigines, three lichenoid keratoses); training and offline preparation now include 229 images. Exclude duplicate and near-duplicate photographs. Preserve metadata, original and derivative checksums, attribution, and pending review; use general hints rather than unverified detailed structure descriptions.

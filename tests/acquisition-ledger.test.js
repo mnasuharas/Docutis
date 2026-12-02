@@ -20,8 +20,8 @@ test("the acquisition ledger is valid and separate from clinical cases", () => {
   const ledger = loadLedger();
   const data = loadCaseData();
   const report = validateLedger(ledger, data);
-  assert.equal(report.counts.accepted, 28);
-  assert.equal(ledger.candidates.filter(row => row.goal == null && row.status === "accepted").length, 4);
+  assert.equal(report.counts.accepted, 38);
+  assert.equal(ledger.candidates.filter(row => row.goal == null && row.status === "accepted").length, 11);
   assert.ok(report.counts.rejected_license >= 1);
   assert.ok(report.counts.rejected_not_true_pair >= 1);
   assert.equal(ledger.candidates.some(row => row.status === "accepted" && row.integrated !== true), false);
@@ -119,6 +119,6 @@ test("the ledger does not change reviewed fingerprints or pilot case fingerprint
   }
   const metrics = buildPairedMetrics(data);
   assert.equal(metrics.pairedMelanomaWithHistopathology.some(id => id.startsWith("case-g24-")), false);
-  assert.equal(metrics.pairedMelanomaWithHistopathology.length, 8);
+  assert.equal(metrics.pairedMelanomaWithHistopathology.length, 12);
   assert.ok(metrics.paired.includes("case-g21-08"));
 });

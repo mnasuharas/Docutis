@@ -1596,7 +1596,137 @@
         dermoscopicImageIds: Object.freeze(["img-b20261130-5-dermoscopy"]),
         informationGain: null,
         informationGainNote: null
-      })
+      }),
+Object.freeze({
+  "caseId": "case-b20261202-01",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical photograph of the cheek macule and Figure 2 is its dermoscopy, in one case report, with one histopathology result in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-01a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-01b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds speckle. It does not display angled lines or follicular dots clearly enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-02",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical photograph of the forehead lesion and Figure 2 shows dermatoscopic images of that lesion. The left panel was used. The case text gives one histopathology result.",
+  "clinicalImageIds": [
+    "img-b20261202-02a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-02b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds round pale openings and darker dots. Rhomboidal lines are not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-03",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical presentation of the abdominal lesion and Figure 2 is its dermoscopic appearance, with one histopathology result in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-03a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-03b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds a red-brown area and white specks. Peripheral projections are not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-04",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2 is the clinical aspect of the crown lesion and Figure 3 is its dermoscopy, in one case, with one biopsy result in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-04a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-04b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds a grey-blue centre and crust. Printed marks are excluded from that description. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-05",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical photograph of the nasal-ala lesion and Figure 2 is the dermoscopic image obtained the same day, with one biopsy result in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-05a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-05b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds erosion and loose flakes. Branching vessels are not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-06",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 caption identifies panel a as the clinical image and panel b as the dermoscopic image of one right-leg lesion. Histopathology panels were not used.",
+  "clinicalImageIds": [
+    "img-b20261202-06a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-06b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds a pink-white centre and a brown rim. Branching vessels are not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-07",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2 caption identifies panel a as the clinical image and panel b as the dermoscopic image of one right-shin lesion, different from Figure 1. Histopathology panels were not used.",
+  "clinicalImageIds": [
+    "img-b20261202-07a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-07b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds a pale centre and a brown rim. Short edge marks are not clear vessels. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-08",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical presentation of the back nodule and Figure 2 is dermoscopy of that black nodule, with histopathology of the nodule in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-08a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-08b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view adds blue-black colour and a smaller dark spot. It does not replace tissue. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-09",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical presentation and Figure 2 is the dermatoscopic image of the same arm papule and pale patch.",
+  "clinicalImageIds": [
+    "img-b20261202-09a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-09b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view keeps the brown papule inside the pale area. A network is not clear enough to name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261202-10",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 1 is the clinical papule and Figure 2 is its dermoscopic view, in one case, with one histopathology result in the case text.",
+  "clinicalImageIds": [
+    "img-b20261202-10a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261202-10b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "The closer view shows the horn surface. Dotted vessels and a network are not clear enough to name. Not a validated metric."
+})
     ]),
     comparisons: Object.freeze([
       Object.freeze({
@@ -13209,7 +13339,1676 @@
   "recordedScreeningDecision": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null
-})
+}),
+freezeCase({
+  "id": "case-b20261202-01",
+  "slug": "b20261202-01",
+  "title": "A faint brown macule on the cheek",
+  "diagnosisLabel": "Lentigo maligna (melanoma in situ)",
+  "diseaseId": "lentigo-maligna",
+  "category": "Melanoma",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "51 years, per the case text",
+    "sex": "Male",
+    "anatomicalSite": "Right cheek",
+    "presentationNotes": "The case text describes a light brown macule present for several months. The photographs do not show duration."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-01a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-59-clinical.jpg",
+      "dimensions": {
+        "width": 750,
+        "height": 871
+      },
+      "alt": "A small faint light-brown patch on pink cheek skin, with pale hairs along the lower edge.",
+      "caption": "Clinical view of the cheek macule. Pale hairs at the edge are not part of the pigment.",
+      "source": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 1",
+      "sourceUrl": "https://doi.org/10.7759/cureus.94304",
+      "creator": "Madeline Tchack, Kiran Javaid, Bassem Rafiq, Noah Musolff and Babar Rao",
+      "attribution": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 1, https://doi.org/10.7759/cureus.94304, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that informed consent for treatment and open access publication was obtained or waived. The frame is a cheek close-up without the eyes.",
+      "modificationsNotes": "cureus-0017-00000094304-i01.jpg from PMC12597652; source sha256 10ab216aebf6e1da611e38463821565c4130bcbd21f8aefb206cd6fb4db5dda6; Pillow JPEG quality 88, metadata omitted, long edge already 871 px so not enlarged; output sha256 b2d24dd6f1c4ea0bc6fa6ba56c0ebf1da586cd1db6f7e00a12b805fb2d7116ba.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-01b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-59-dermoscopy.jpg",
+      "dimensions": {
+        "width": 750,
+        "height": 565
+      },
+      "alt": "A light-brown speckled patch in a round field, with purple ink marks and a printed millimetre scale.",
+      "caption": "Dermoscopic view of the same cheek macule. Purple ink and the scale are marks, not lesion structures.",
+      "source": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 2",
+      "sourceUrl": "https://doi.org/10.7759/cureus.94304",
+      "creator": "Madeline Tchack, Kiran Javaid, Bassem Rafiq, Noah Musolff and Babar Rao",
+      "attribution": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 2, https://doi.org/10.7759/cureus.94304, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that informed consent for treatment and open access publication was obtained or waived. The frame is a cheek close-up without the eyes.",
+      "modificationsNotes": "cureus-0017-00000094304-i02.jpg from PMC12597652; source sha256 4cbbd56809e61e70edbdc520240bc058422002ce801c0228b4c597bc581c9f0f; Pillow JPEG quality 88, metadata omitted, long edge already 750 px so not enlarged; output sha256 da4761a06837111175bca9722359b42ef115834a06a6dfce95e2c464b6bf6521.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Lentigo maligna (melanoma in situ)",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of this cheek macule, with SOX-10 and MART-1 staining, and states that the findings confirmed melanoma in situ of lentigo maligna type. The slides are not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this lesion, not a Docutis attestation."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-01a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small faint light-brown patch sits on pink cheek skin. Pale hairs cross the lower edge."
+    },
+    {
+      "id": "obs-b20261202-01b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A round field shows a light-brown patch with a finely speckled surface. Purple ink marks and a printed millimetre scale lie around it."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-01",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-01a",
+        "obs-b20261202-01b"
+      ],
+      "text": "The closer view shows speckle that the clinical frame does not resolve. The ink and the scale are not lesion structures."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Solar lentigo",
+      "teachingDistinction": "A faint facial patch needs the closer view and, in the source, tissue. Colour alone does not settle it.",
+      "supportingFeatures": [
+        "A faint light-brown facial patch can look like a lentigo."
+      ],
+      "contradictingFeatures": [
+        "The speckled closer view does not by itself prove a benign label."
+      ]
+    },
+    {
+      "diagnosis": "Lentigo maligna (melanoma in situ)",
+      "teachingDistinction": "Record only the speckle you can see. The source diagnosis came from histopathology, not from a pattern name.",
+      "supportingFeatures": [
+        "The source later tied this macule to that tissue diagnosis."
+      ],
+      "contradictingFeatures": [
+        "Angled lines and follicular dots are not clear enough to name in this frame."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-01a",
+      "title": "Marks are not structures",
+      "text": "Name the faint patch and the speckle. Keep the purple ink and the millimetre scale out of the lesion description."
+    },
+    {
+      "id": "tp-b20261202-01b",
+      "title": "What the source used",
+      "text": "The case text reports histopathology with SOX-10 and MART-1 and calls this melanoma in situ, lentigo maligna type. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Solar lentigo",
+    "whyClosest": "Both can be a faint brown facial patch. This frame does not show a feature that separates them without the source tissue."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small faint light-brown patch sits on pink cheek skin. Pale hairs cross the lower edge.",
+    "dermoscopicObservation": "A round field shows a light-brown patch with a finely speckled surface. Purple ink marks and a printed millimetre scale lie around it.",
+    "addedValue": "The closer view shows a finely speckled surface that the clinical photograph does not resolve.",
+    "reasoningImpact": "Speckle keeps the lesion from being read as a flat uniform stain, without naming a pattern the frame does not show.",
+    "limits": "Ink, the scale and hairs are not lesion structures. Duration and the slide are not in these frames.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds speckle. It does not display angled lines or follicular dots clearly enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A faint light-brown cheek patch.",
+      "dermoscopicClue": "A speckled light-brown surface.",
+      "addedInformation": "Surface speckle is visible only in the closer view.",
+      "diagnosticConflict": "A lentigo and the source diagnosis can share a faint patch.",
+      "teachingRule": "Describe speckle before using the source tissue result."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a faint light-brown cheek patch. The dermoscopic view shows that patch as a speckled area inside a round field, with purple ink and a printed scale beside it.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-02",
+  "slug": "b20261202-02",
+  "title": "A brown patch on the forehead",
+  "diagnosisLabel": "Lentigo maligna (melanoma in situ)",
+  "diseaseId": "lentigo-maligna",
+  "category": "Melanoma",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "93 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Forehead",
+    "presentationNotes": "The case text describes a longstanding pigmented forehead lesion. The stored clinical crop excludes the eyes and the camera overlay."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-02a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-60-clinical.jpg",
+      "dimensions": {
+        "width": 1150,
+        "height": 870
+      },
+      "alt": "An irregular brown patch of uneven darkness on lined forehead skin, with a few fine hairs.",
+      "caption": "Clinical crop of the forehead patch. The eyes and the camera overlay were removed.",
+      "source": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1",
+      "sourceUrl": "https://doi.org/10.3390/life16050863",
+      "creator": "Sarah Hosseini, Georgios Kravvas and Sandra Jerkovic Gulin",
+      "attribution": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1, https://doi.org/10.3390/life16050863, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states that written informed consent was obtained from the patient to publish this paper. The crop excludes the eyes.",
+      "modificationsNotes": "life-16-00863-g001.png, publisher Figure 1; source sha256 84d04273b404f01602d52df3d0dbcc76fa53038768e052bfbdbe3247bb5c501b; Pillow crop left 430, top 150, right 1580, bottom 1020, saved JPEG quality 88, metadata omitted; output sha256 59061f303c2b247bc76290db47cefb9cdf39f47c045c28e663caf35e14da9800. Eyes and camera overlay removed.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-02b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-60-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1150,
+        "height": 1330
+      },
+      "alt": "Uneven brown pigment with many round pale openings and darker dots, beside a printed scale.",
+      "caption": "One dermoscopic panel of the same forehead lesion. The printed scale is not a skin structure.",
+      "source": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/life16050863",
+      "creator": "Sarah Hosseini, Georgios Kravvas and Sandra Jerkovic Gulin",
+      "attribution": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2 left panel, https://doi.org/10.3390/life16050863, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states that written informed consent was obtained from the patient to publish this paper. The crop is the dermoscopic field only.",
+      "modificationsNotes": "life-16-00863-g002.png, publisher Figure 2; source sha256 646b795510b7a643701c5b89cd4dfb9e183973087fd0048eceaf0a9776deb682; Pillow crop left 90, top 170, right 1240, bottom 1500, saved JPEG quality 88, metadata omitted; output sha256 c5af08aa1b43e764ee8f8b59ad707cd33746114bd5543c66bb0260258c239492. Left panel only; camera overlay removed. The right panel is another view of the same lesion and was not used.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Lentigo maligna (melanoma in situ)",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of this forehead lesion: confluent atypical melanocytes along the basal layer with pagetoid spread and no dermal invasion. The slide is not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this lesion, not a Docutis attestation."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-02a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "An irregular brown patch with uneven darkness sits on lined forehead skin. A few fine hairs cross the field."
+    },
+    {
+      "id": "obs-b20261202-02b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Uneven brown pigment contains many round pale openings and scattered darker brown dots. A printed scale runs along one side."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-02",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-02a",
+        "obs-b20261202-02b"
+      ],
+      "text": "The closer view shows round pale openings and darker dots inside the brown patch. The scale is not a lesion structure."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Pigmented actinic keratosis",
+      "teachingDistinction": "Describe openings and dots. The source used histopathology for this lesion.",
+      "supportingFeatures": [
+        "A brown forehead patch on lined skin can overlap with a pigmented actinic keratosis."
+      ],
+      "contradictingFeatures": [
+        "Openings and dots do not by themselves choose between the two."
+      ]
+    },
+    {
+      "diagnosis": "Lentigo maligna (melanoma in situ)",
+      "teachingDistinction": "Do not upgrade visible openings into a named malignant pattern. The paper's diagnosis is the tissue report.",
+      "supportingFeatures": [
+        "The source reports that tissue diagnosis for this forehead lesion."
+      ],
+      "contradictingFeatures": [
+        "Rhomboidal lines are not clear enough to name in this crop."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-02a",
+      "title": "Openings and dots",
+      "text": "Count the round pale openings and the darker dots. Leave the printed scale out of the lesion."
+    },
+    {
+      "id": "tp-b20261202-02b",
+      "title": "What the source used",
+      "text": "The case text reports histopathology without dermal invasion and calls this lentigo maligna. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Pigmented actinic keratosis",
+    "whyClosest": "A brown forehead patch with follicular openings can be read either way until tissue is reported."
+  },
+  "pairedModality": {
+    "clinicalObservation": "An irregular brown patch with uneven darkness sits on lined forehead skin. A few fine hairs cross the field.",
+    "dermoscopicObservation": "Uneven brown pigment contains many round pale openings and scattered darker brown dots. A printed scale runs along one side.",
+    "addedValue": "The closer view shows round pale openings and darker dots that the clinical crop does not resolve.",
+    "reasoningImpact": "Openings and dots add internal structure. They do not name a rhomboidal pattern.",
+    "limits": "The clinical crop excludes the eyes. One of two dermoscopic panels was used. The scale is not skin.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds round pale openings and darker dots. Rhomboidal lines are not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "An irregular brown forehead patch.",
+      "dermoscopicClue": "Round pale openings and darker dots.",
+      "addedInformation": "Internal openings and dots appear in the closer view.",
+      "diagnosticConflict": "A pigmented actinic keratosis can share a brown forehead patch.",
+      "teachingRule": "Describe openings and dots, then read the source tissue sentence."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows an irregular brown forehead patch. The dermoscopic crop shows round pale openings and darker dots in that pigment, with a printed scale along one side.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-03",
+  "slug": "b20261202-03",
+  "title": "A small dark plaque on the abdomen",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "32 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Right peri-umbilical abdomen",
+    "presentationNotes": "The case text describes a changing pigmented lesion 12 months after pregnancy. The photographs do not show that history."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-03a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-61-clinical.jpg",
+      "dimensions": {
+        "width": 528,
+        "height": 408
+      },
+      "alt": "A small dark brown-black plaque with an uneven outline on pale abdominal skin.",
+      "caption": "Clinical view of the abdominal plaque. The publisher file is already smaller than 1600 px.",
+      "source": "Maghiar and coauthors, Diagnostics 2026, Figure 1",
+      "sourceUrl": "https://doi.org/10.3390/diagnostics16152485",
+      "creator": "Laura Maghiar and coauthors",
+      "attribution": "Maghiar and coauthors, Diagnostics 2026, Figure 1, https://doi.org/10.3390/diagnostics16152485, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that written informed consent was obtained from the patient to publish this paper. The frame shows abdominal skin without a face.",
+      "modificationsNotes": "diagnostics-16-02485-g001.png; source sha256 e37325f4b8025c15d0c54557f944b2baec06d5ac54fd9baed29ff20e6a4bc0e7; Pillow JPEG quality 88, metadata omitted; long edge 528 px, not enlarged; output sha256 efd3e5a9b875c6752e6edc9df961f76ab5d0fea01496e9cef573833ed25531ef.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-03b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-61-dermoscopy.jpg",
+      "dimensions": {
+        "width": 386,
+        "height": 387
+      },
+      "alt": "Irregular dark brown-black areas and a red-brown lower area, with white specks, a scale and a triangle mark.",
+      "caption": "Dermoscopic view of the same plaque. The scale and the triangle are marks.",
+      "source": "Maghiar and coauthors, Diagnostics 2026, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/diagnostics16152485",
+      "creator": "Laura Maghiar and coauthors",
+      "attribution": "Maghiar and coauthors, Diagnostics 2026, Figure 2, https://doi.org/10.3390/diagnostics16152485, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that written informed consent was obtained from the patient to publish this paper. The frame shows abdominal skin without a face.",
+      "modificationsNotes": "diagnostics-16-02485-g002.png; source sha256 a257320e927a3808c6146bd1ff08b8838c25535291814058ee8c53cdf8f66fe8; Pillow JPEG quality 88, metadata omitted; long edge 387 px, not enlarged; output sha256 387c0e71497421d75333200c5997a4170a092dca26190245e27b29d7ed03a01d.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology confined to the epidermis, with no dermal invasion, and classifies this lesion as melanoma in situ. The slide is not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this lesion, not a Docutis attestation."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-03a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small dark brown-black plaque with an uneven outline sits on pale abdominal skin."
+    },
+    {
+      "id": "obs-b20261202-03b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A round field shows irregular dark brown-black areas and a red-brown lower area, with scattered white specks. A printed scale and a small triangle mark cross the top."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-03",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-03a",
+        "obs-b20261202-03b"
+      ],
+      "text": "The closer view separates dark areas, a red-brown area and white specks. The scale and the triangle are marks, not skin."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Melanocytic nevus",
+      "teachingDistinction": "Colour mix is a reason to compare, not a diagnosis. The source used histopathology.",
+      "supportingFeatures": [
+        "A small dark abdominal plaque can be a nevus."
+      ],
+      "contradictingFeatures": [
+        "Several dark colours and a red-brown area keep a single calm reading from being enough."
+      ]
+    },
+    {
+      "diagnosis": "Melanoma in situ",
+      "teachingDistinction": "Do not invent streaks the frame does not show. The paper's diagnosis is the tissue sentence.",
+      "supportingFeatures": [
+        "The source reports that tissue class for this plaque."
+      ],
+      "contradictingFeatures": [
+        "Peripheral projections are not clear enough to name in this small frame."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-03a",
+      "title": "Colours before names",
+      "text": "Separate the dark areas, the red-brown area and the white specks. Ignore the scale and the triangle."
+    },
+    {
+      "id": "tp-b20261202-03b",
+      "title": "What the source used",
+      "text": "The case text reports an intraepidermal atypical melanocytic proliferation with no dermal invasion and calls it melanoma in situ. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Melanocytic nevus",
+    "whyClosest": "A small dark plaque can look like a nevus until the colour mix and the source tissue are both considered."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small dark brown-black plaque with an uneven outline sits on pale abdominal skin.",
+    "dermoscopicObservation": "A round field shows irregular dark brown-black areas and a red-brown lower area, with scattered white specks. A printed scale and a small triangle mark cross the top.",
+    "addedValue": "The closer view separates dark areas, a red-brown area and white specks.",
+    "reasoningImpact": "The extra colours keep a single uniform reading from fitting. They do not show peripheral projections clearly enough to name.",
+    "limits": "The publisher files are small. The scale and the triangle are marks. History is not in the frames.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds a red-brown area and white specks. Peripheral projections are not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small dark plaque with an uneven outline.",
+      "dermoscopicClue": "Dark areas, a red-brown area and white specks.",
+      "addedInformation": "Internal colour mix is clearer in the round field.",
+      "diagnosticConflict": "A nevus can also be a small dark plaque.",
+      "teachingRule": "Describe the colours you see, then use the source tissue sentence."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a small dark abdominal plaque. The dermoscopic view shows irregular dark areas, a red-brown area and white specks, plus a scale and a triangle mark.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-04",
+  "slug": "b20261202-04",
+  "title": "A small dark spot on the scalp",
+  "diagnosisLabel": "Invasive cutaneous melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "50 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Scalp, crown",
+    "presentationNotes": "The case text describes a symptom-free crown lesion for six months. Hair hides part of the clinical view."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-04a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-62-clinical.jpg",
+      "dimensions": {
+        "width": 750,
+        "height": 501
+      },
+      "alt": "A small dark crusted spot partly covered by hair on the scalp, with a thin red-brown mark beside it.",
+      "caption": "Clinical view on the crown. Hair covers part of the spot.",
+      "source": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.7759/cureus.52678",
+      "creator": "Jesús Iván Martínez-Ortega and Arely Ramirez Cibrian",
+      "attribution": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 2, https://doi.org/10.7759/cureus.52678, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that consent was obtained or waived by all participants. The frame is scalp skin without a face.",
+      "modificationsNotes": "cureus-0016-00000052678-i02.jpg from PMC10878740; source sha256 23378551640f059dafba874e1c3472c5d943999b239a787e3bc079aca4a1dec9; Pillow JPEG quality 88, metadata omitted; long edge 750 px, not enlarged; output sha256 0a6188b7c47a7e32a42c35631f1f40e8240fa7302bebf07b9fa29614b057a24b.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-04b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-62-dermoscopy.jpg",
+      "dimensions": {
+        "width": 750,
+        "height": 737
+      },
+      "alt": "A grey-blue centre inside a printed yellow circle, brown pigment, red-brown crust, arrows and a scale, under hair.",
+      "caption": "Dermoscopic view with the authors' printed marks. Arrows, the circle and the scale are not skin.",
+      "source": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 3",
+      "sourceUrl": "https://doi.org/10.7759/cureus.52678",
+      "creator": "Jesús Iván Martínez-Ortega and Arely Ramirez Cibrian",
+      "attribution": "Martínez-Ortega and Ramirez Cibrian, Cureus 2024, Figure 3, https://doi.org/10.7759/cureus.52678, CC BY 4.0. Recompressed by Docutis. Printed arrows, circle and scale retained.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that consent was obtained or waived by all participants. The frame is scalp skin without a face.",
+      "modificationsNotes": "cureus-0016-00000052678-i03.jpg from PMC10878740; source sha256 22869bfc288890c859f589ce6795961210dd964f6c457573fcdc6890d0f5a5dc; Pillow JPEG quality 88, metadata omitted; long edge 750 px, not enlarged; output sha256 eec1188de6aaa09fee5e206ffc731deeed46c48ae70e34d8a3f2cee7b3aaf863. Author marks were already on the published figure and were not added by Docutis.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive cutaneous melanoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of this crown lesion as melanoma with vertical growth, Clark level III and Breslow thickness 1.4 mm. Those figures are the paper's report. The slide is not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. Breslow thickness and Clark level are copied only as the source's numbers."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-04a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small dark crusted spot is partly covered by hair on the scalp. A thin red-brown mark lies beside it."
+    },
+    {
+      "id": "obs-b20261202-04b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Inside a printed yellow circle the centre looks grey-blue. Brown pigment lies toward one side, with red-brown crust nearby. Blue arrows, black chevrons and a millimetre scale are printed marks. Hairs cross the field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-04",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-04a",
+        "obs-b20261202-04b"
+      ],
+      "text": "The closer view shows a grey-blue centre and crust that hair partly hides in the clinical frame. Printed arrows, the circle and the scale are not skin structures."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Seborrheic keratosis",
+      "teachingDistinction": "A stuck-on look was the first reading in the paper. The tissue report was different.",
+      "supportingFeatures": [
+        "The source says the crown lesion was first suspected to be a seborrheic keratosis."
+      ],
+      "contradictingFeatures": [
+        "A grey-blue centre and crust are not a stuck-on plate in this frame."
+      ]
+    },
+    {
+      "diagnosis": "Invasive cutaneous melanoma",
+      "teachingDistinction": "Describe the grey-blue centre and the crust. Do not treat the authors' arrows as structures.",
+      "supportingFeatures": [
+        "The source reports that biopsy result, including Breslow thickness 1.4 mm."
+      ],
+      "contradictingFeatures": [
+        "The printed circle does not prove the grey-blue colour is a veil."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-04a",
+      "title": "Separate marks from colour",
+      "text": "The yellow circle, blue arrows, black chevrons and scale were printed on the figure. The grey-blue centre, brown pigment and crust are the skin findings."
+    },
+    {
+      "id": "tp-b20261202-04b",
+      "title": "What the source used",
+      "text": "The case text reports melanoma, Clark level III and Breslow thickness 1.4 mm. This page is an educational draft pending physician review. Those numbers are the paper's, not a new measurement."
+    }
+  ],
+  "closestMimic": {
+    "name": "Seborrheic keratosis",
+    "whyClosest": "The source says that was the first clinical suspicion for this crown lesion."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small dark crusted spot is partly covered by hair on the scalp. A thin red-brown mark lies beside it.",
+    "dermoscopicObservation": "Inside a printed yellow circle the centre looks grey-blue. Brown pigment lies toward one side, with red-brown crust nearby. Blue arrows, black chevrons and a millimetre scale are printed marks. Hairs cross the field.",
+    "addedValue": "The closer view shows a grey-blue centre and crust that hair hides in the clinical frame.",
+    "reasoningImpact": "The grey-blue centre and crust change the surface reading. The printed marks must stay out of that reading.",
+    "limits": "Hair covers part of both frames. Arrows, the circle and the scale are not skin. Thickness is not visible here.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds a grey-blue centre and crust. Printed marks are excluded from that description. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small dark spot under hair.",
+      "dermoscopicClue": "A grey-blue centre and red-brown crust.",
+      "addedInformation": "Centre colour and crust are easier to see up close.",
+      "diagnosticConflict": "A keratinocytic stuck-on lesion was the first suspicion in the source.",
+      "teachingRule": "Ignore printed arrows, then compare the colour with the source tissue report."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a small dark scalp spot under hair. The dermoscopic view shows a grey-blue centre, brown pigment and crust, plus printed arrows, a circle and a scale.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-05",
+  "slug": "b20261202-05",
+  "title": "An ulcerated spot on the side of the nose",
+  "diagnosisLabel": "Infiltrative granular cell basal cell carcinoma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Keratinocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "57 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Left ala of the nose",
+    "presentationNotes": "The case text describes an ulcerated lesion present for more than 2 years. The frames do not show the eyes."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-05a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-63-clinical.jpg",
+      "dimensions": {
+        "width": 901,
+        "height": 625
+      },
+      "alt": "A dark red-black ulcerated spot on the side of the nose, on shiny surrounding skin.",
+      "caption": "Clinical view of the nasal ala. The eyes are not in the frame.",
+      "source": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 1",
+      "sourceUrl": "https://doi.org/10.3389/fmed.2026.1941725",
+      "creator": "Jinfeng Ai, Yujia Chen, Zhimin Wu, Yingyu Guan and Yong Hu",
+      "attribution": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 1, https://doi.org/10.3389/fmed.2026.1941725, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that written informed consent was obtained for publication of potentially identifiable images. This frame does not show the eyes.",
+      "modificationsNotes": "fmed-13-1941725-g001.webp; source sha256 10fc6295139996e47a1526f59b63bd1b69037251100582304d464a3503d6fc95; Pillow JPEG quality 88, metadata omitted; long edge 901 px, not enlarged; output sha256 7a210a86b0492cdde1a7467b19b7359941f320144b1680cdf0bf57d01a7a1241.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-05b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-63-dermoscopy.jpg",
+      "dimensions": {
+        "width": 882,
+        "height": 625
+      },
+      "alt": "A bright red eroded area with loose pale flakes in a round field, and fine hairs on the pink surround.",
+      "caption": "Dermoscopic view of the same spot. A camera time stamp was cropped off.",
+      "source": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 2",
+      "sourceUrl": "https://doi.org/10.3389/fmed.2026.1941725",
+      "creator": "Jinfeng Ai, Yujia Chen, Zhimin Wu, Yingyu Guan and Yong Hu",
+      "attribution": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 2, https://doi.org/10.3389/fmed.2026.1941725, CC BY 4.0. Cropped and recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that written informed consent was obtained for publication of potentially identifiable images. This frame is the dermoscopic field only.",
+      "modificationsNotes": "fmed-13-1941725-g002.webp; source sha256 71a014c4d7c5cfcb8eb7a2a86ffd387534af76d1100ab7a6c6d9d76278acae70; Pillow crop left 6, top 30, right 888, bottom 655 to remove the camera time stamp, JPEG quality 88, metadata omitted; output sha256 d121f75c2bf88004c0ead5dd7c7613df9fd8d29fcb21aa0cebabb219267a6b2e.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Infiltrative granular cell basal cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of this nasal-ala lesion as infiltrative granular cell basal cell carcinoma, with BerEP4 positivity and no S100 staining in the tumour cells. The slide is not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. The subtype is the paper's report. These frames do not show the granules."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-05a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A dark red-black ulcerated spot sits on the side of the nose. The surrounding skin looks shiny."
+    },
+    {
+      "id": "obs-b20261202-05b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A round field shows a bright red eroded area with loose pale flakes. Fine hairs cross the pink surround. Branching vessels are not clear in this frame."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-05",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-05a",
+        "obs-b20261202-05b"
+      ],
+      "text": "The closer view shows erosion and loose scale. It does not show a vessel pattern clear enough to name."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Infiltrative granular cell basal cell carcinoma",
+      "teachingDistinction": "Erosion is visible. The subtype name comes from the source tissue, not from the photograph.",
+      "supportingFeatures": [
+        "The source reports that biopsy result for this nasal-ala lesion."
+      ],
+      "contradictingFeatures": [
+        "Granules and a branching vessel pattern are not visible in these frames."
+      ]
+    },
+    {
+      "diagnosis": "Amelanotic melanoma",
+      "teachingDistinction": "A red eroded spot is not specific. The source separated the two with tissue stains.",
+      "supportingFeatures": [
+        "A red eroded nodule can raise that concern."
+      ],
+      "contradictingFeatures": [
+        "These frames do not show pigment structures that would support it."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-05a",
+      "title": "Name only the clear surface",
+      "text": "Describe the ulcer and the loose pale flakes. Do not add branching vessels that this frame does not show."
+    },
+    {
+      "id": "tp-b20261202-05b",
+      "title": "What the source used",
+      "text": "The case text reports infiltrative granular cell basal cell carcinoma on biopsy. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Amelanotic melanoma",
+    "whyClosest": "A red eroded nodule without a clear vessel pattern can be read as more than one malignant spot."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A dark red-black ulcerated spot sits on the side of the nose. The surrounding skin looks shiny.",
+    "dermoscopicObservation": "A round field shows a bright red eroded area with loose pale flakes. Fine hairs cross the pink surround. Branching vessels are not clear in this frame.",
+    "addedValue": "The closer view shows the red erosion and loose pale flakes more clearly.",
+    "reasoningImpact": "Surface damage is easier to see. Absence of a clear vessel pattern is also part of the reading.",
+    "limits": "The clinical frame is soft. The time stamp was cropped off. Granules and depth are not in these frames.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds erosion and loose flakes. Branching vessels are not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A dark ulcerated spot on the side of the nose.",
+      "dermoscopicClue": "Red erosion and loose pale flakes.",
+      "addedInformation": "The eroded surface and flakes are clearer up close.",
+      "diagnosticConflict": "A red eroded spot can raise more than one malignant concern.",
+      "teachingRule": "Do not name vessels you cannot see. Use the source tissue report for the subtype."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a dark ulcerated spot on the side of the nose. The dermoscopic view shows a bright red eroded area and loose pale flakes, without a clear branching vessel pattern.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-06",
+  "slug": "b20261202-06",
+  "title": "A small pink papule on the leg",
+  "diagnosisLabel": "Nodular basal cell carcinoma overlying dermatofibroma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Keratinocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "72 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Right leg",
+    "presentationNotes": "Figure 1 panels a and b are one right-leg lesion. The device label in the original panel was cropped out. Histopathology panels were not used."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-06a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-64-clinical.jpg",
+      "dimensions": {
+        "width": 580,
+        "height": 400
+      },
+      "alt": "A small pink papule on the leg, with a gloved finger beside it and visible veins.",
+      "caption": "Clinical crop of Figure 1 panel a. The device label was removed.",
+      "source": "Makansi and coauthors, Dermatopathology 2025, Figure 1",
+      "sourceUrl": "https://doi.org/10.3390/dermatopathology12020010",
+      "creator": "Amal Makansi, Charlotta Enerbäck, Maria Madentzoglou, Georgios Kravvas and Sandra Jerkovic Gulin",
+      "attribution": "Makansi and coauthors, Dermatopathology 2025, Figure 1 panel a, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states that informed consent was obtained, explicitly authorizing clinical images for this case report. The crop shows limb skin only.",
+      "modificationsNotes": "dermatopathology-12-00010-g001.png, publisher Figure 1; source sha256 01df1d8540f8f4c48e0fb90aa6d21ed6c1c50e182d56705992c4a6deaab910ab; Pillow crop left 40, top 190, right 620, bottom 590, saved JPEG quality 88, metadata omitted; output sha256 d21b3f6ba19ff9dd3d1c6dda7d2ba2ed588d94f75c824cf0d9b838a42b7987ca. Device label removed. Histopathology panels not used.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-06b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-64-dermoscopy.jpg",
+      "dimensions": {
+        "width": 768,
+        "height": 547
+      },
+      "alt": "A pink-white centre with a brown rim, small red spots, white specks and short dark hairs.",
+      "caption": "Dermoscopic crop of Figure 1 panel b of the same leg lesion.",
+      "source": "Makansi and coauthors, Dermatopathology 2025, Figure 1",
+      "sourceUrl": "https://doi.org/10.3390/dermatopathology12020010",
+      "creator": "Amal Makansi, Charlotta Enerbäck, Maria Madentzoglou, Georgios Kravvas and Sandra Jerkovic Gulin",
+      "attribution": "Makansi and coauthors, Dermatopathology 2025, Figure 1 panel b, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states that informed consent was obtained, explicitly authorizing clinical images for this case report. The crop is the dermoscopic field only.",
+      "modificationsNotes": "dermatopathology-12-00010-g001.png, publisher Figure 1; source sha256 01df1d8540f8f4c48e0fb90aa6d21ed6c1c50e182d56705992c4a6deaab910ab; Pillow crop left 720, top 28, right 1488, bottom 575, saved JPEG quality 88, metadata omitted; output sha256 8cf0234fc9432ba1cfe5767fc0b53c5efa8beb4609507cc776ac14786f3ae780. Panel letter removed.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Nodular basal cell carcinoma overlying dermatofibroma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of this right-leg lesion as nodular basal cell carcinoma, Glas type IA, overlying a dermatofibroma. The slides are not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. Both names are the paper's report for this one lesion."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-06a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small pink papule sits on the leg. A gloved finger points beside it. Veins are visible in the surrounding skin."
+    },
+    {
+      "id": "obs-b20261202-06b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A pink-white centre is surrounded by a brown rim. Small red spots and white specks sit in the pink area. Short dark hairs cross the field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-06",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-06a",
+        "obs-b20261202-06b"
+      ],
+      "text": "The closer view shows a pink-white centre and a brown rim that the clinical papule does not resolve. Branching vessels are not clear enough to name."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Dermatofibroma",
+      "teachingDistinction": "The source found a dermatofibroma and a second lesion on top of it. The photograph does not show that stack.",
+      "supportingFeatures": [
+        "A firm pink papule is a common look for a dermatofibroma."
+      ],
+      "contradictingFeatures": [
+        "A brown rim and a pink-white centre do not by themselves prove a single benign label."
+      ]
+    },
+    {
+      "diagnosis": "Nodular basal cell carcinoma overlying dermatofibroma",
+      "teachingDistinction": "Describe the centre and the rim. The combined diagnosis is the tissue report.",
+      "supportingFeatures": [
+        "The source reports that combined tissue result for this leg lesion."
+      ],
+      "contradictingFeatures": [
+        "Blue-grey nests and branching vessels are not clear in this crop."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-06a",
+      "title": "Centre and rim",
+      "text": "Describe the pink-white centre and the brown rim before naming either. Do not add vessels you cannot see."
+    },
+    {
+      "id": "tp-b20261202-06b",
+      "title": "What the source used",
+      "text": "The case text reports nodular basal cell carcinoma overlying a dermatofibroma. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Dermatofibroma",
+    "whyClosest": "A pink papule is the everyday look of a dermatofibroma, and the source did find one, under a second diagnosis."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small pink papule sits on the leg. A gloved finger points beside it. Veins are visible in the surrounding skin.",
+    "dermoscopicObservation": "A pink-white centre is surrounded by a brown rim. Small red spots and white specks sit in the pink area. Short dark hairs cross the field.",
+    "addedValue": "The closer view shows a pink-white centre and a brown rim.",
+    "reasoningImpact": "The rim and the pale centre are new detail. They do not show a vessel pattern clear enough to name.",
+    "limits": "The device label was cropped out. Histopathology panels in the same figure were not used. Depth is not visible.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds a pink-white centre and a brown rim. Branching vessels are not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small pink papule on the leg.",
+      "dermoscopicClue": "A pink-white centre and a brown rim.",
+      "addedInformation": "Centre colour and the rim appear up close.",
+      "diagnosticConflict": "A dermatofibroma alone can look like a pink papule.",
+      "teachingRule": "Describe centre and rim, then read the source tissue sentence for both labels."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a small pink papule on the leg. The dermoscopic crop shows a pink-white centre, a brown rim, small red spots and short hairs.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-07",
+  "slug": "b20261202-07",
+  "title": "A small pink papule on the shin",
+  "diagnosisLabel": "Infiltrative basal cell carcinoma and dermatofibroma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Keratinocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "61 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Right shin",
+    "presentationNotes": "Figure 2 panels a and b are a different lesion from Figure 1, on the right shin. Histopathology panels were not used."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-07a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-65-clinical.jpg",
+      "dimensions": {
+        "width": 572,
+        "height": 698
+      },
+      "alt": "A small pink-red papule on a freckled shin.",
+      "caption": "Clinical crop of Figure 2 panel a. The neighbouring panel was not included.",
+      "source": "Makansi and coauthors, Dermatopathology 2025, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/dermatopathology12020010",
+      "creator": "Amal Makansi, Charlotta Enerbäck, Maria Madentzoglou, Georgios Kravvas and Sandra Jerkovic Gulin",
+      "attribution": "Makansi and coauthors, Dermatopathology 2025, Figure 2 panel a, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states that informed consent was obtained, explicitly authorizing clinical images for this case report. The crop shows shin skin only.",
+      "modificationsNotes": "dermatopathology-12-00010-g002.png, publisher Figure 2; source sha256 d5cf3c5031a94919799a5396c1a29a4c2c5ae3abb9384e4f3e44c92fd4e7c390; Pillow crop left 18, top 22, right 590, bottom 720, saved JPEG quality 88, metadata omitted; output sha256 3a030510c0b631864f6d06424422f01b978de209399487477212340f454b85f8. Adjacent panel excluded.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-07b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-65-dermoscopy.jpg",
+      "dimensions": {
+        "width": 728,
+        "height": 706
+      },
+      "alt": "A pale pink centre with a light brown rim, long hairs, a small dark red spot and short dark marks.",
+      "caption": "Dermoscopic crop of Figure 2 panel b of the same shin lesion.",
+      "source": "Makansi and coauthors, Dermatopathology 2025, Figure 2",
+      "sourceUrl": "https://doi.org/10.3390/dermatopathology12020010",
+      "creator": "Amal Makansi, Charlotta Enerbäck, Maria Madentzoglou, Georgios Kravvas and Sandra Jerkovic Gulin",
+      "attribution": "Makansi and coauthors, Dermatopathology 2025, Figure 2 panel b, https://doi.org/10.3390/dermatopathology12020010, CC BY 4.0. Cropped by Docutis.",
+      "modificationStatus": "cropped",
+      "consentBasis": "The article states that informed consent was obtained, explicitly authorizing clinical images for this case report. The crop is the dermoscopic field only.",
+      "modificationsNotes": "dermatopathology-12-00010-g002.png, publisher Figure 2; source sha256 d5cf3c5031a94919799a5396c1a29a4c2c5ae3abb9384e4f3e44c92fd4e7c390; Pillow crop left 760, top 24, right 1488, bottom 730, saved JPEG quality 88, metadata omitted; output sha256 82ae96e04677f7194fcf99ef17c06043c28cb88d842bb7fa103093676b0f127c.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Infiltrative basal cell carcinoma and dermatofibroma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of this right-shin lesion as a collision of dermatofibroma and infiltrative basal cell carcinoma, Glas type II. The slides are not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. This is a different lesion from the other leg papule in the same paper."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-07a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small pink-red papule sits on a freckled shin."
+    },
+    {
+      "id": "obs-b20261202-07b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A pale pink centre is surrounded by a light brown rim. Long hairs cross the field. A small dark red spot and short dark marks lie toward one edge."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-07",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-07a",
+        "obs-b20261202-07b"
+      ],
+      "text": "The closer view shows a pale centre, a brown rim and hairs. The short dark marks at the edge are not clear enough to call vessels."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Dermatofibroma",
+      "teachingDistinction": "The source found both a dermatofibroma and an infiltrative carcinoma in this lesion.",
+      "supportingFeatures": [
+        "A pink papule on the shin is a common dermatofibroma look."
+      ],
+      "contradictingFeatures": [
+        "The pale centre and brown rim do not exclude a second process."
+      ]
+    },
+    {
+      "diagnosis": "Infiltrative basal cell carcinoma and dermatofibroma",
+      "teachingDistinction": "Surface overlap is why the two leg papules are easy to group. Tissue separated their reports.",
+      "supportingFeatures": [
+        "The source reports that collision on histopathology."
+      ],
+      "contradictingFeatures": [
+        "Invasion pattern is not visible on the surface photographs."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-07a",
+      "title": "Do not call the edge marks vessels",
+      "text": "The short dark marks at the edge are not a clear vessel pattern. Describe the pale centre, the rim and the hairs."
+    },
+    {
+      "id": "tp-b20261202-07b",
+      "title": "What the source used",
+      "text": "The case text reports a collision of dermatofibroma and infiltrative basal cell carcinoma. This page is an educational draft pending physician review. It is not the other leg lesion in the same article."
+    }
+  ],
+  "closestMimic": {
+    "name": "Dermatofibroma",
+    "whyClosest": "The pink papule is the shared look, and the source did confirm a dermatofibroma as part of the collision."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small pink-red papule sits on a freckled shin.",
+    "dermoscopicObservation": "A pale pink centre is surrounded by a light brown rim. Long hairs cross the field. A small dark red spot and short dark marks lie toward one edge.",
+    "addedValue": "The closer view shows a pale centre, a brown rim and the dark red spot.",
+    "reasoningImpact": "The rim and the pale centre add detail. The short edge marks are not clear vessels.",
+    "limits": "This is a different lesion from the other leg papule. Histopathology panels were not used. Depth is not visible.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds a pale centre and a brown rim. Short edge marks are not clear vessels. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small pink papule on a freckled shin.",
+      "dermoscopicClue": "A pale centre, a brown rim and a dark red spot.",
+      "addedInformation": "Centre, rim and the dark red spot appear up close.",
+      "diagnosticConflict": "The other leg papule shares a pink look and a different tissue report.",
+      "teachingRule": "Keep the two leg lesions separate. Do not name vessels from the short edge marks."
+    }
+  },
+  "modalityIntegration": "The clinical crop shows a small pink papule on a freckled shin. The dermoscopic crop shows a pale centre, a light brown rim, long hairs and a small dark red spot.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-08",
+  "slug": "b20261202-08",
+  "title": "A tiny dark papule on the upper back",
+  "diagnosisLabel": "Common blue nevus",
+  "diseaseId": "blue-nevus",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "46 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Upper back",
+    "presentationNotes": "The case text describes a black nodule on a blue-grey patch present for 10 years. A broad patch is not clear in the stored clinical frame. Dermoscopy is of the nodule."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-08a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-66-clinical.jpg",
+      "dimensions": {
+        "width": 750,
+        "height": 563
+      },
+      "alt": "A tiny dark papule on the upper back. A broad surrounding patch is not clear.",
+      "caption": "Clinical view of the upper back. The nodule is small in the frame.",
+      "source": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 1",
+      "sourceUrl": "https://doi.org/10.7759/cureus.65428",
+      "creator": "Shin Iinuma, Takahiro Kobayashi and Yuto Fujiki",
+      "attribution": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 1, https://doi.org/10.7759/cureus.65428, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that consent was obtained or waived by all participants. The frame is back skin without a face.",
+      "modificationsNotes": "cureus-0016-00000065428-i01.jpg from PMC11344995; source sha256 ea32c04cca98e9a8d5415fa5a9980801750257e7a5896313adf8320c9ea9aac8; Pillow JPEG quality 88, metadata omitted; long edge 750 px, not enlarged; output sha256 5b77a71dc6613794646c3888463081e2637d914c8230d5baba54c395008a9486.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-08b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-66-dermoscopy.jpg",
+      "dimensions": {
+        "width": 750,
+        "height": 563
+      },
+      "alt": "A blue-black structureless area with a smaller dark spot beside it, and fine hairs.",
+      "caption": "Dermoscopic view of the same nodule. The smaller dark spot is in the field.",
+      "source": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 2",
+      "sourceUrl": "https://doi.org/10.7759/cureus.65428",
+      "creator": "Shin Iinuma, Takahiro Kobayashi and Yuto Fujiki",
+      "attribution": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 2, https://doi.org/10.7759/cureus.65428, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The article states that consent was obtained or waived by all participants. The frame is the dermoscopic field of the nodule.",
+      "modificationsNotes": "cureus-0016-00000065428-i02.jpg from PMC11344995; source sha256 ad26f09e9af0f75af9d1d9313b4b67865bee8b2705a63974697aae8e1d798333; Pillow JPEG quality 88, metadata omitted; long edge 750 px, not enlarged; output sha256 7ac1718c54e083dd86db9a9d7a5237a98cee0914278258c0ac566dfb6748abd6.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Common blue nevus",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology of the black nodule as intradermal pigmented dendritic melanocytes in fibrotic stroma, without atypia or mitoses, consistent with a common blue nevus. A separate biopsy of the surrounding patch was reported as acquired dermal melanocytosis. The slides are not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. The dermoscopic frame is the nodule, not the surrounding patch."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-08a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A tiny dark papule is visible on the upper back. A broad surrounding patch is not clear in this frame."
+    },
+    {
+      "id": "obs-b20261202-08b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A blue-black structureless area has a smaller dark spot beside it. Fine hairs cross the round field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-08",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-08a",
+        "obs-b20261202-08b"
+      ],
+      "text": "The closer view shows a blue-black area and a smaller dark spot that the clinical frame does not resolve."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Common blue nevus",
+      "teachingDistinction": "The colour is visible. The source diagnosis is the nodule biopsy, not the colour alone.",
+      "supportingFeatures": [
+        "The source reports that tissue result for the nodule."
+      ],
+      "contradictingFeatures": [
+        "A blue-black area with a side spot can also raise a malignant concern before tissue."
+      ]
+    },
+    {
+      "diagnosis": "Melanoma",
+      "teachingDistinction": "Do not let the blue-black colour finish the case. The paper used histopathology.",
+      "supportingFeatures": [
+        "A blue-black papule with a smaller dark spot can look concerning."
+      ],
+      "contradictingFeatures": [
+        "The source reports no atypia or mitoses in the nodule."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-08a",
+      "title": "The clinical frame under-calls the colour",
+      "text": "The clinical photograph shows a tiny dark papule. The closer view shows a blue-black area and a smaller dark spot."
+    },
+    {
+      "id": "tp-b20261202-08b",
+      "title": "What the source used",
+      "text": "The case text reports histopathology of the nodule as a common blue nevus, and a separate result for the surrounding patch. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Melanoma",
+    "whyClosest": "A blue-black area with a smaller dark spot is a reason not to stop at the first calm reading."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A tiny dark papule is visible on the upper back. A broad surrounding patch is not clear in this frame.",
+    "dermoscopicObservation": "A blue-black structureless area has a smaller dark spot beside it. Fine hairs cross the round field.",
+    "addedValue": "The closer view shows blue-black colour and a smaller dark spot.",
+    "reasoningImpact": "The colour and the side spot are the new information. They do not replace the nodule biopsy.",
+    "limits": "The surrounding patch described in the paper is not clear in the clinical frame. The slide is not shown.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view adds blue-black colour and a smaller dark spot. It does not replace tissue. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A tiny dark papule on the back.",
+      "dermoscopicClue": "A blue-black area and a smaller dark spot.",
+      "addedInformation": "Colour and the side spot appear up close.",
+      "diagnosticConflict": "That colour can also raise a malignant concern.",
+      "teachingRule": "Record the colour you see, then use the source biopsy of the nodule."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a tiny dark papule on the upper back. The dermoscopic view shows a blue-black structureless area and a smaller dark spot beside it.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-09",
+  "slug": "b20261202-09",
+  "title": "A brown papule inside a pale patch",
+  "diagnosisLabel": "Melanocytic nevus on idiopathic guttate hypomelanosis",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "introductory",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "71 years, per the case text",
+    "sex": "Female",
+    "anatomicalSite": "Right upper extremity",
+    "presentationNotes": "The case text describes one brown papule inside a pale round patch, with other pale macules elsewhere. No biopsy of this papule is reported."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-09a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-67-clinical.jpg",
+      "dimensions": {
+        "width": 602,
+        "height": 459
+      },
+      "alt": "A small brown papule inside a round pale patch on the arm, with a few other small brown spots.",
+      "caption": "Clinical view of the arm. Clothing at the edge is not the lesion.",
+      "source": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 1",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.03.005",
+      "creator": "Jadesola Akanji, Jessica R. Williams, Cherie M. Young and Valerie D. Callender",
+      "attribution": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 1, https://doi.org/10.1016/j.jdcr.2025.03.005, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The authors attest that written consent was obtained for photographs and medical information to be published. The frame shows arm skin without a face.",
+      "modificationsNotes": "gr1.jpg from PMC12063032; source sha256 dc82c94a2c7a7c98399aa5bdaa4302659811713bab401b2af2b8483d5e109351; Pillow JPEG quality 88, metadata omitted; long edge 602 px, not enlarged; output sha256 caba6f6a2c236e36fc5ace66d0e96f2f7718a9aaab534f7801de819efc1115b4.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-09b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-67-dermoscopy.jpg",
+      "dimensions": {
+        "width": 602,
+        "height": 578
+      },
+      "alt": "A brown papule inside a white area, crossed by a printed scale.",
+      "caption": "Dermoscopic view of the same papule and pale patch. The scale is a mark.",
+      "source": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 2",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.03.005",
+      "creator": "Jadesola Akanji, Jessica R. Williams, Cherie M. Young and Valerie D. Callender",
+      "attribution": "Akanji, Williams, Young and Callender, JAAD Case Reports 2025, Figure 2, https://doi.org/10.1016/j.jdcr.2025.03.005, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The authors attest that written consent was obtained for photographs and medical information to be published. The frame is the dermoscopic field.",
+      "modificationsNotes": "gr2.jpg from PMC12063032; source sha256 3bd9ed6a056a45c1b71b51db24b676d92442f9b4f495476c090b88d907c52667; Pillow JPEG quality 88, metadata omitted; long edge 602 px, not enlarged; output sha256 572db2a0c6cb2452cd8785e438df4487572bb71806784c17122fb22457064f5e.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanocytic nevus on idiopathic guttate hypomelanosis",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "The case report does not report histopathology. It describes dermatoscopy of a nevus inside a pale patch, states that no melanoma features were identified, and says the patient was advised to monitor for change.",
+    "confidenceNote": "Educational draft pending physician review. Clinical follow-up advice in the paper is not a Docutis management recommendation."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-09a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small brown papule sits in a round pale patch on the arm. A few other small brown spots are nearby."
+    },
+    {
+      "id": "obs-b20261202-09b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A brown papule sits in a white area. A printed scale crosses the field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-09",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-09a",
+        "obs-b20261202-09b"
+      ],
+      "text": "The closer view keeps the brown papule inside the pale patch. The scale is not skin. A lace-like network is not clear enough to name."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Halo nevus",
+      "teachingDistinction": "One pale ring is not enough. The source used the rest of the exam and the closer view.",
+      "supportingFeatures": [
+        "A brown papule inside a pale round patch can look like a halo."
+      ],
+      "contradictingFeatures": [
+        "The source says other pale macules were present and the pale patch was not read as regression."
+      ]
+    },
+    {
+      "diagnosis": "Melanocytic nevus on idiopathic guttate hypomelanosis",
+      "teachingDistinction": "The label is the paper's clinical reading. It is not a tissue diagnosis.",
+      "supportingFeatures": [
+        "The source gives that clinical reading and says no concerning dermoscopic features were identified."
+      ],
+      "contradictingFeatures": [
+        "This report does not include histopathology."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-09a",
+      "title": "Papule and pale patch",
+      "text": "Keep the brown papule and the pale patch as two findings. The printed scale is not part of either."
+    },
+    {
+      "id": "tp-b20261202-09b",
+      "title": "What the source used",
+      "text": "The case report does not report histopathology. It reassured the patient after the closer view and advised monitoring. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Halo nevus",
+    "whyClosest": "A brown papule in a pale round patch is the look the source says can be mistaken for a halo."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small brown papule sits in a round pale patch on the arm. A few other small brown spots are nearby.",
+    "dermoscopicObservation": "A brown papule sits in a white area. A printed scale crosses the field.",
+    "addedValue": "The closer view keeps the papule inside the pale area and shows the scale across it.",
+    "reasoningImpact": "The pale area and the papule stay separate. A network is not clear enough to name.",
+    "limits": "No biopsy is reported. The scale is not skin. Other pale spots on the body are not in this frame.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view keeps the brown papule inside the pale area. A network is not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A brown papule in a round pale patch.",
+      "dermoscopicClue": "The same papule inside a white area.",
+      "addedInformation": "The border between papule and pale skin is closer.",
+      "diagnosticConflict": "A halo can share a brown centre and a pale ring.",
+      "teachingRule": "Separate the papule from the pale patch, and do not treat the scale as skin."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a brown papule inside a round pale patch on the arm. The dermoscopic view shows that papule in a white area, with a printed scale across the field.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261202-10",
+  "slug": "b20261202-10",
+  "title": "A small papule with a yellow horn",
+  "diagnosisLabel": "Dermatofibroma with a cutaneous horn",
+  "diseaseId": "dermatofibroma",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "ageBand": "29 years, per the case text",
+    "sex": "Male",
+    "anatomicalSite": "Left arm",
+    "presentationNotes": "The case text describes an asymptomatic papule with a central horn growing for about 1 year."
+  },
+  "images": [
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-10a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-68-clinical.jpg",
+      "dimensions": {
+        "width": 602,
+        "height": 895
+      },
+      "alt": "A small pink papule on the arm topped by a yellow horn.",
+      "caption": "Clinical view of the arm papule and its horn.",
+      "source": "Tommasino, Guerriero, Scaramuzzino, Scalvenzi and Portarapillo, JAAD Case Reports 2025, Figure 1",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.02.030",
+      "creator": "Nello Tommasino, Luigi Guerriero, Lorenzo Scaramuzzino, Massimiliano Scalvenzi and Antonio Portarapillo",
+      "attribution": "Tommasino and coauthors, JAAD Case Reports 2025, Figure 1, https://doi.org/10.1016/j.jdcr.2025.02.030, CC BY 4.0. Recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The authors state that written consent was obtained for photographs and medical information to be published. The frame shows arm skin without a face.",
+      "modificationsNotes": "gr1.jpg from PMC12018685; source sha256 67ce919afef9d2e2802e5de07317a950bc0a520b38fdfe67ee627ac5bf5e13a3; Pillow JPEG quality 88, metadata omitted; long edge 895 px, not enlarged; output sha256 b28d89ebd0b5ecfd4c34026b0c6a2f2d8473ca93fdc28439483001efdb9c3e48.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    },
+    {
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "accessDate": "2026-12-02",
+      "metadataCheckedAt": "2026-11-30",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "verificationMethod": "AI source re-check explicitly delegated by the project task; not human verification",
+      "id": "img-b20261202-10b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-68-dermoscopy.jpg",
+      "dimensions": {
+        "width": 530,
+        "height": 724
+      },
+      "alt": "A thick yellow-white horn on pink skin, with hairs crossing the field.",
+      "caption": "Dermoscopic view of the same horn. A corner mark on the published file was cropped off.",
+      "source": "Tommasino, Guerriero, Scaramuzzino, Scalvenzi and Portarapillo, JAAD Case Reports 2025, Figure 2",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.02.030",
+      "creator": "Nello Tommasino, Luigi Guerriero, Lorenzo Scaramuzzino, Massimiliano Scalvenzi and Antonio Portarapillo",
+      "attribution": "Tommasino and coauthors, JAAD Case Reports 2025, Figure 2, https://doi.org/10.1016/j.jdcr.2025.02.030, CC BY 4.0. Cropped and recompressed by Docutis.",
+      "modificationStatus": "other-described",
+      "consentBasis": "The authors state that written consent was obtained for photographs and medical information to be published. The frame is the dermoscopic field.",
+      "modificationsNotes": "gr2.jpg from PMC12018685; source sha256 8ad0a5b0c6536f4285a02889fa2e333e041ee0ae5de163293ff55d83b59a9372; Pillow crop left 0, top 36, right 530, bottom 760 to remove a corner mark, JPEG quality 88, metadata omitted; output sha256 b25adc49635d9453a91d100bb5ad9b184f64a7b7aafe7afbb0119b0d43e77bcf.",
+      "verificationEvidence": "Publisher figure and the article CC BY 4.0 statement were re-checked on 2026-12-02. Pixels were inspected before the description was written. Not human verification and not clinician review."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Dermatofibroma with a cutaneous horn",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The case narrative reports histopathology compatible with a dermatofibroma surmounted by a cutaneous horn, including CD10-positive fusiform cells. The slide is not in this teaching case.",
+    "confidenceNote": "Educational draft pending physician review. Dotted vessels and a peripheral network are not clear in the stored frame, so they are not recorded."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261202-10a",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small pink papule on the arm is topped by a yellow horn."
+    },
+    {
+      "id": "obs-b20261202-10b",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A thick yellow-white horn sits on pink skin. Hairs cross the field. Dotted vessels and a peripheral network are not clear in this frame."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261202-10",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261202-10a",
+        "obs-b20261202-10b"
+      ],
+      "text": "The closer view shows the horn surface and the pink base. Vessels are not clear enough to name."
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Dermatofibroma with a cutaneous horn",
+      "teachingDistinction": "The horn is visible. What is under it came from histopathology.",
+      "supportingFeatures": [
+        "The source reports that tissue result."
+      ],
+      "contradictingFeatures": [
+        "The horn itself is not specific for the diagnosis under it."
+      ]
+    },
+    {
+      "diagnosis": "Squamous cell carcinoma",
+      "teachingDistinction": "A horn is a surface finding. The source used tissue to name what was underneath.",
+      "supportingFeatures": [
+        "A horn on a pink base can raise that concern."
+      ],
+      "contradictingFeatures": [
+        "These frames do not show invasion or a vessel pattern clear enough to name."
+      ]
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261202-10a",
+      "title": "Horn first, vessels only if seen",
+      "text": "Describe the yellow-white horn and the pink base. Do not add dotted vessels or a network this frame does not show."
+    },
+    {
+      "id": "tp-b20261202-10b",
+      "title": "What the source used",
+      "text": "The case text reports histopathology of a dermatofibroma under a cutaneous horn. This page is an educational draft pending physician review."
+    }
+  ],
+  "closestMimic": {
+    "name": "Squamous cell carcinoma",
+    "whyClosest": "A horn on a pink base is the shared look. The frames do not show what is under the horn."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small pink papule on the arm is topped by a yellow horn.",
+    "dermoscopicObservation": "A thick yellow-white horn sits on pink skin. Hairs cross the field. Dotted vessels and a peripheral network are not clear in this frame.",
+    "addedValue": "The closer view shows the horn surface and the pink base.",
+    "reasoningImpact": "The horn is the dominant finding. Vessels are not clear enough to add.",
+    "limits": "A corner mark was cropped off. Depth under the horn is not visible.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "The closer view shows the horn surface. Dotted vessels and a network are not clear enough to name. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A pink papule with a yellow horn.",
+      "dermoscopicClue": "A thick yellow-white horn on pink skin.",
+      "addedInformation": "The horn surface is closer.",
+      "diagnosticConflict": "A horn can sit on more than one diagnosis.",
+      "teachingRule": "Describe the horn. Do not name vessels that are not clear."
+    }
+  },
+  "modalityIntegration": "The clinical photograph shows a pink arm papule topped by a yellow horn. The dermoscopic view shows a thick yellow-white horn on pink skin, with hairs and without a clear vessel pattern.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
     ])
   });
 }());
