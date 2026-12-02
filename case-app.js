@@ -1584,6 +1584,22 @@
       });
     }
     parent.appendChild(teaching);
+    if (document.head && !window.DOCUTIS_HOW_TO_THINK && !document.getElementById("howToThinkDataScript")) {
+      const script = document.createElement("script");
+      script.id = "howToThinkDataScript";
+      script.src = "how-to-think-data.js?v=sample-1";
+      script.onload = () => renderDetail(caseItem, "none");
+      document.head.appendChild(script);
+    }
+    const thought = window.DOCUTIS_HOW_TO_THINK && window.DOCUTIS_HOW_TO_THINK[caseItem.id];
+    if (thought) {
+      const turkish = document.documentElement.lang === "tr";
+      const box = element("details", undefined, "case-how-to-think");
+      box.appendChild(element("summary", turkish ? "Nasıl düşünmeli?" : "How to think"));
+      box.appendChild(element("p", turkish ? "Eğitim taslağı, hekim incelemesi bekliyor" : "Educational draft, clinician review required", "case-review-note"));
+      box.appendChild(element("p", turkish ? thought.tr : thought.en));
+      parent.appendChild(box);
+    }
     renderAcademyReview(parent, caseItem);
     const summary = element("section", undefined, "case-summary");
     summary.appendChild(element("h5", "Summary"));
