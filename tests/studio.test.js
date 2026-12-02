@@ -16,6 +16,7 @@ class Element {
   contains(el) { return this === el || this.children.some(c => c.contains(el)); }
   matches(s) { if (s === "a[href]") return this.tagName === "A" && Boolean(this.href); return s.split(", ").some(q => q.startsWith(".") && this.className.split(" ").includes(q.slice(1))); }
   closest(s) { return this.matches(s) ? this : this.parent?.closest(s); }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(child => child !== this); }
   focus() { this.focused = true; }
   scrollIntoView() { this.scrolled = true; }
 }
@@ -119,4 +120,35 @@ test("protected module landmarks have separate Turkish accessible names", () => 
  const labels = [...html.matchAll(/<section[^>]*data-en-aria-label="([^"]+)" data-tr-aria-label="([^"]+)"/g)];
  assert.ok(labels.length >= 7);
  for (const [, en, tr] of labels) { assert.notEqual(en, tr); assert.doesNotMatch(tr, /Hunter|Practice|Comparisons|Patterns/); }
+});
+
+
+test("supplemental studies load only on opening, retry after failure and stay loaded", async () => {
+  const h = harness("https://example.org/Docutis/", true);
+  const papers = h.elements.sourceStudyDisclosure = new Element("details");
+  const holder = h.elements.sourceStudyApp = new Element("div");
+  papers.appendChild(holder);
+  const requests = [];
+  h.win.DOCUTIS_LOAD_CASES = groups => new Promise((resolve, reject) => requests.push({ groups, resolve, reject }));
+  h.events.DOMContentLoaded.forEach(callback => callback());
+  assert.equal(requests.length, 0);
+  papers.open = true; papers.dispatch("toggle");
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].groups.join(","), "sources");
+  papers.open = false; papers.dispatch("toggle");
+  papers.open = true; papers.dispatch("toggle");
+  assert.equal(requests.length, 1, "opening during a load does not start another request");
+  requests[0].reject(new Error("temporary failure"));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(holder.textContent, /could not load/);
+  const retry = holder.children[0].children.find(node => node.tagName === "BUTTON");
+  assert.ok(retry);
+  retry.dispatch("click");
+  assert.equal(requests.length, 2);
+  requests[1].resolve();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(holder.children.length, 0, "loading status is removed after success");
+  papers.open = false; papers.dispatch("toggle");
+  papers.open = true; papers.dispatch("toggle");
+  assert.equal(requests.length, 2, "loaded papers retain their own state");
 });

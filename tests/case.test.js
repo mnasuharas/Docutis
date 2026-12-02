@@ -1082,3 +1082,72 @@ test("case step tabs include the visible label at the start of the accessible na
     assert.equal(accessible.startsWith(visible), true);
   });
 });
+
+test("starter route completes twelve unique paired cases without revealing the next case", () => {
+  const { root, window } = caseHarness(caseUiFiles);
+  const find = predicate => caseFind(root, predicate)[0];
+  const button = label => find(node => node.tagName === "BUTTON" && node.textContent === label);
+  const before = window.DOCUTIS_CASES.cases.map(item => caseFingerprint(item));
+  const expected = ["case-g25-02", "case-g25-01", "case-g25-06", "case-g25-05", "case-g30-01", "case-g26-02", "case-g26-01", "case-g30-02", "case-g32-01", "case-g33-01", "case-g27-05", "case-g26-06"];
+  assert.equal(new Set(expected).size, 12);
+  assert.equal(window.DOCUTIS_CASE_APP.pathwayFor("starter-foundations").count, 12);
+  assert.equal(caseFind(root, node => node.id?.startsWith("guided-path-starter-")).length, 6);
+  button("Start all 12 cases").dispatch("click");
+  for (const [index, id] of expected.entries()) {
+    const item = window.DOCUTIS_CASES.cases.find(entry => entry.id === id);
+    assert.equal(item.diagnosticGroundTruth.confirmationMethod, "histopathology");
+    assert.match(caseText(root), new RegExp(`Starter path · Case ${index + 1} of 12`));
+    assert.equal(caseFind(root, node => node.tagName === "IMG")[0].src, item.images.find(image => image.type === "clinical").src);
+    assert.equal(caseFind(root, node => node.className === "case-starter-comparison").length, 0);
+    assert.doesNotMatch(caseText(root), /Recorded diagnosis:|Evidence type on record:/);
+    const revealTab = find(node => node.getAttribute?.("aria-label") === "4. Reveal, step 4 of 5");
+    assert.equal(revealTab.disabled, true);
+    button("Next step").dispatch("click");
+    // The existing observation and reasoning gates still apply.
+    button("Next step").dispatch("click");
+    assert.match(caseText(root), /Record your observations before continuing/);
+    const field = find(node => node.className === "case-answer");
+    field.value = "Describe the visible distribution; keep uncertainty.";
+    field.dispatch("change");
+    button("Show dermoscopy").dispatch("click");
+    const paired = item.pairedModality;
+    assert.ok(!caseText(root).includes(paired.reasoningImpact), "source interpretation held until reveal");
+    button("Next step").dispatch("click");
+    assert.ok(!caseText(root).includes(paired.reasoningImpact), "differential does not give the verdict away");
+    caseFind(root, node => node.className === "case-answer").forEach(answer => {
+      answer.value = "Uncertain";
+      answer.dispatch("change");
+    });
+    button("Next step").dispatch("click");
+    button("Reveal diagnosis").dispatch("click");
+    button("Next step").dispatch("click");
+    const summary = find(node => node.className === "case-starter-summary");
+    assert.match(caseText(summary), /What do I see\?|What does dermoscopy add\?|What remains uncertain\?/);
+    const full = find(node => node.tagName === "DETAILS" && node.children.some(child => child.textContent === "Full case explanation and sources"));
+    assert.ok(full);
+    assert.equal(full.open, false);
+    const comparison = find(node => node.className === "case-starter-comparison");
+    if ([1, 3, 4, 6, 8, 9, 11].includes(index)) {
+      assert.ok(comparison, `comparison at case ${index + 1}`);
+      assert.equal(caseFind(comparison, node => node.tagName === "IMG").length, 2);
+      const allowedImages = new Set(expected.slice(0, index + 1).flatMap(caseId => window.DOCUTIS_CASES.cases.find(entry => entry.id === caseId).images.map(image => image.src)));
+      caseFind(comparison, node => node.tagName === "IMG").forEach(image => assert.ok(allowedImages.has(image.src)));
+    } else assert.equal(comparison, undefined);
+    button(index === 11 ? "Finish learning path" : "Start next comparison case").dispatch("click");
+  }
+  assert.match(caseText(root), /Completed: Start here: 12 cases in five lessons/);
+  assert.deepEqual(window.DOCUTIS_CASES.cases.map(item => caseFingerprint(item)), before);
+});
+
+test("each starter lesson launches independently and bilingual goals survive without answer-bearing labels", () => {
+  const { root, window } = caseHarness(caseUiFiles);
+  for (const [id, count] of [["network", 2], ["face", 3], ["acral", 2], ["plaques", 3], ["nails", 2]]) {
+    assert.equal(window.DOCUTIS_CASE_APP.pathwayFor(`starter-${id}`).count, count);
+    assert.equal(window.DOCUTIS_CASE_APP.openPathway(`starter-${id}`), true);
+    const goal = caseFind(root, node => node.className === "case-starter-goal")[0];
+    assert.ok(goal.getAttribute("data-en"));
+    assert.ok(goal.getAttribute("data-tr"));
+    assert.doesNotMatch(caseText(root), /Recorded diagnosis:|Evidence type on record:/);
+    caseFind(root, node => node.tagName === "BUTTON" && node.textContent === "Back to case list")[0].dispatch("click");
+  }
+});
