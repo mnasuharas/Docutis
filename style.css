@@ -3102,3 +3102,7 @@ html:not([lang="tr"]) .nachsorge-subtitle { display: none; }
 
 /* Turkish mode never shows German glosses beside the translation. */
 html[lang="tr"] [data-de-gloss] { display: none; }
+
+.case-how-to-think { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid var(--border, #cbd5df); border-radius: .65rem; }
+.case-how-to-think summary { cursor: pointer; font-weight: 650; }
+.case-how-to-think p:last-child { line-height: 1.65; }
