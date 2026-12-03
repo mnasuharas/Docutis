@@ -1334,7 +1334,11 @@
   const originalAttributes = new WeakMap();
   const englishTitle = document.title;
   const localizedAttributes = ["placeholder", "aria-label", "title", "alt", "aria-valuetext"];
-  function german(value) { return (window.DOCUTIS_GERMAN_LOCALE || {})[value] || ""; }
+  function german(value) {
+    const dictionary = window.DOCUTIS_GERMAN_LOCALE;
+    if (!dictionary) return "";
+    return Object.hasOwn(dictionary, value) ? dictionary[value] : window.DOCUTIS_GERMAN_FORMAT?.(value) || "";
+  }
   let germanPending = false;
   let language = "en";
   try { language = ["tr", "de"].includes(localStorage.getItem("docutis-language")) ? localStorage.getItem("docutis-language") : "en"; } catch (error) { /* Storage may be disabled. */ }
@@ -1405,7 +1409,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-case-notes-100-20261203";
+      script.src = "german-locale.js?v=de-clinical-quiz-20261203";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

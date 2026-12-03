@@ -77,3 +77,29 @@ test("explicit bilingual nodes inside opt-out sections refresh after a late dict
   assert.equal(child.textContent, "Cases");
   assert.equal(attributes["aria-label"], "Open explanation");
 });
+
+test("German clinical quiz covers all questions, answers, and accessible image descriptions", () => {
+  const f = fixture("de");
+  for (const name of ["german-locale.js", "quiz-data.js", "media-data.js"]) vm.runInContext(read(name), f.context);
+  const w = f.context.window;
+  const translate = f.locale.translate;
+  for (const question of w.DOCUTIS_QUIZ.questions) {
+    for (const label of [question.prompt, ...question.options, question.explanation]) {
+      assert.ok(translate(label) && translate(label) !== label, label);
+    }
+    const answer = question.options[question.correctIndex];
+    assert.equal(translate("Not quite. The best answer is: " + answer + "."), "Nicht ganz. Die beste Antwort lautet: " + translate(answer) + ".");
+    for (const id of question.mediaIds || (question.mediaId ? [question.mediaId] : [])) {
+      const item = w.DOCUTIS_MEDIA.items.find(entry => entry.id === id);
+      assert.ok(translate(item.alt));
+      assert.equal(translate("Enlarge image: " + item.alt), "Bild vergrößern: " + translate(item.alt));
+      assert.ok(translate(item.caption));
+      assert.match(translate(item.attribution), /CC BY 4\.0/);
+    }
+  }
+  assert.equal(translate("Question 1 of 8"), "Frage 1 von 8");
+  assert.equal(translate("Correct."), "Richtig.");
+  assert.equal(translate("7 of 8 correct"), "7 von 8 richtig");
+  assert.equal(translate("Open Basal Cell Carcinoma reference"), "Eintrag öffnen: Basalzellkarzinom");
+  assert.equal(translate("An original paper title (opens in a new tab)"), "An original paper title (öffnet sich in einem neuen Tab)");
+});
