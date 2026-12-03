@@ -40,12 +40,12 @@ test("German loads on demand, persists, restores English and Turkish, and falls 
     assert.equal(f.context.localStorage.getItem(), lang);
   }
 });
-test("five German thought drafts refer to existing English notes without changing review records", () => {
+test("fifteen German thought drafts refer to existing English notes without changing review records", () => {
   const f = fixture("de");
   vm.runInContext(read("german-locale.js"), f.context);
   vm.runInContext(read("how-to-think-data.js"), f.context);
   const translated = Object.values(f.context.window.DOCUTIS_HOW_TO_THINK).filter(note => f.locale.translate(note.en));
-  assert.equal(translated.length, 5);
+  assert.equal(translated.length, 15);
   for (const note of translated) {
     assert.match(note.status, /clinician review required/);
     assert.ok(f.locale.translate(note.en).split(/\s+/).length >= 80);
