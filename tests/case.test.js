@@ -1252,3 +1252,55 @@ test("regular phone cases continue in filtered list order with a fresh hidden di
   assert.equal(siteField().value, "scalp");
   assert.equal(harness.document.activeElement.getAttribute("aria-label"), "Start case: " + expected[2]);
 });
+
+test("the optional mobile image viewer magnifies without touching the finding, marker, or reveal", () => {
+  const harness = caseHarness(caseUiFiles);
+  harness.window.matchMedia = () => ({ matches: true });
+  harness.window.addEventListener = () => {};
+  harness.window.removeEventListener = () => {};
+  harness.document.documentElement = { lang: "tr" };
+  harness.document.body = new CaseElement("body", harness.document);
+  const originalCreate = harness.document.createElement;
+  harness.document.createElement = tag => {
+    const node = originalCreate(tag);
+    node.isConnected = true;
+    if (tag === "dialog") {
+      node.showModal = () => { node.open = true; };
+      node.close = () => { node.open = false; node.dispatch("close"); };
+      node.remove = () => { node.parentElement.children = node.parentElement.children.filter(child => child !== node); };
+    }
+    node.offsetWidth = node.clientWidth = 250;
+    node.offsetHeight = node.clientHeight = 250;
+    return node;
+  };
+  assert.equal(harness.window.DOCUTIS_CASE_APP.openCase("case-bcc-nodular-dermoscopy"), true);
+  const find = predicate => caseFind(harness.root, predicate)[0];
+  const button = text => find(node => node.tagName === "BUTTON" && node.textContent === text);
+  const trigger = find(node => node.className === "case-quick-image-trigger");
+  assert.equal(trigger.getAttribute("aria-label"), "Dermoskopik Görüntüyü Tam Ekran Aç");
+  button("İstersen işaretle").dispatch("click");
+  find(node => node.id === "caseQuickRegionGrid").children[4].dispatch("click");
+  const mark = find(node => node.className === "case-quick-marker");
+  const finding = button("Damar paterni");
+  finding.dispatch("click");
+  const reveal = button("Açıklamayı Aç");
+
+  trigger.dispatch("click");
+  const dialog = harness.document.body.children[0];
+  assert.equal(dialog.open, true);
+  const viewerFind = predicate => caseFind(dialog, predicate)[0];
+  assert.equal(viewerFind(node => node.tagName === "IMG").src, trigger.children[0].src);
+  viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Yakınlaştır").dispatch("click");
+  assert.equal(viewerFind(node => node.tagName === "OUTPUT").textContent, "150%");
+  viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Yakınlaştırmayı Sıfırla").dispatch("click");
+  assert.equal(viewerFind(node => node.tagName === "OUTPUT").textContent, "100%");
+  viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Görüntüyü Kapat").dispatch("click");
+  assert.equal(harness.document.body.children.length, 0);
+  assert.equal(harness.document.activeElement, trigger);
+  assert.equal(finding.getAttribute("aria-pressed"), "true");
+  assert.equal(mark.hidden, false);
+  assert.equal(reveal.disabled, false);
+  assert.equal(find(node => node.className === "case-quick-explanation case-diagnosis-panel"), undefined);
+  reveal.dispatch("click");
+  assert.ok(find(node => node.className === "case-quick-explanation case-diagnosis-panel"));
+});
