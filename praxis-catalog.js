@@ -11,10 +11,31 @@
   const handoutId = params.get("handout");
   const handoutList = params.get("view") === "handouts";
   let query = "";
-  try { language.value = localStorage.getItem("docutis-language") === "en" ? "en" : "tr"; }
-  catch (error) { language.value = "tr"; }
+  try {
+    const saved = localStorage.getItem("docutis-language");
+    language.value = saved === "en" || saved === "de" ? saved : "tr";
+  } catch (error) { language.value = "tr"; }
 
-  const say = (en, tr) => language.value === "tr" ? tr : en;
+  const deChrome = {
+    "Docutis · Practice": "Docutis · Praxis",
+    "Practice archive of treatment considerations for German dermatology. Educational draft pending clinician review.": "Praxisarchiv mit Behandlungsüberlegungen für die Dermatologie in Deutschland. Lehrentwurf, ärztliche Prüfung ausstehend.",
+    "Language": "Sprache",
+    "Skip to content": "Zum Inhalt springen",
+    "Turkish Patient Information": "Türkische Patienteninformation",
+    "Practice Catalogue": "Praxisverzeichnis",
+    "Clinician previews. Distribution awaits physician review.": "Vorschau für Ärztinnen und Ärzte. Die Weitergabe wartet auf ärztliche Prüfung.",
+    "Treatment considerations, red flags and sources for German dermatology practice.": "Behandlungsüberlegungen, Warnzeichen und Quellen für die dermatologische Praxis in Deutschland.",
+    "Practice": "Praxis",
+    "Chapters": "Kapitel",
+    "Patient Information": "Patienteninformation",
+    "Search in German or Turkish": "Auf Deutsch oder Türkisch suchen",
+    " results": " Ergebnisse",
+    "The requested entry was not found.": "Der angeforderte Eintrag wurde nicht gefunden.",
+    "← All Practice Chapters": "← Alle Praxiskapitel",
+    "Related Docutis Reference Pages": "Zugehörige Docutis-Nachschlageeinträge",
+    "← All Patient Notes": "← Alle Patientenhinweise"
+  };
+  const say = (en, tr) => language.value === "tr" ? tr : language.value === "de" ? (deChrome[en] || en) : en;
   function localize() {
     document.documentElement.lang = language.value;
     document.title = say("Docutis · Practice", "Docutis · Uygulama");

@@ -252,8 +252,15 @@
     window.DOCUTIS_LOCALE.extend(map);
   }());
 
-  function lang() { return document.documentElement && document.documentElement.lang === "tr" ? "tr" : "en"; }
-  function say(en, tr) { return lang() === "tr" ? tr : en; }
+  function lang() {
+    const value = document.documentElement && document.documentElement.lang;
+    return value === "tr" || value === "de" ? value : "en";
+  }
+  function say(en, tr) {
+    if (lang() === "tr") return tr;
+    if (lang() === "de" && window.DOCUTIS_LOCALE) return window.DOCUTIS_LOCALE.translate(en) || en;
+    return en;
+  }
   function labelOf(map, id, fallback) {
     const item = map[id];
     return item ? line(item, lang()) : fallback;
@@ -274,26 +281,37 @@
       .replace(/\s{2,}/g, " ")
       .replace(/\s+([.,;:])/g, "$1");
   }
+  function germanOf(english, language) {
+    if (language === "de" && window.DOCUTIS_LOCALE) return window.DOCUTIS_LOCALE.translate(english) || english;
+    return english;
+  }
   function noteText(note, language) {
     if (!note) return "";
     if (language === "tr" && NOTE_TR[note]) return NOTE_TR[note];
     if (language === "tr") return note;
-    return plainEnglishNote(note);
+    return germanOf(plainEnglishNote(note), language);
   }
   function frequencyText(frequency, language) {
-    const tr = language === "tr";
-    if (!frequency) return tr ? "Belirtilmemiş" : "Not specified";
-    if (frequency.kind === "single_timepoint_month") return tr ? `${frequency.month}. ayda bir kez` : `Once at ${frequency.month} months`;
-    if (frequency.kind === "interval_months") {
-      if (frequency.min === frequency.max) return tr ? `${frequency.min} ayda bir` : `Every ${frequency.min} months`;
-      return tr ? `${frequency.min}–${frequency.max} ayda bir` : `Every ${frequency.min}–${frequency.max} months`;
+    if (language === "tr") {
+      if (!frequency) return "Belirtilmemiş";
+      if (frequency.kind === "single_timepoint_month") return `${frequency.month}. ayda bir kez`;
+      if (frequency.kind === "interval_months") {
+        if (frequency.min === frequency.max) return `${frequency.min} ayda bir`;
+        return `${frequency.min}–${frequency.max} ayda bir`;
+      }
+      if (frequency.kind === "occurrences_per_year") {
+        if (frequency.min === frequency.max) return `Yılda ${frequency.min} kez`;
+        return `Yılda ${frequency.min}–${frequency.max} kez`;
+      }
+      if (frequency.kind === "minimum_occurrences_per_year") return `Yılda en az ${frequency.min} kez`;
+      return "Belirtilmemiş";
     }
-    if (frequency.kind === "occurrences_per_year") {
-      if (frequency.min === frequency.max) return tr ? `Yılda ${frequency.min} kez` : `${frequency.min}× per year`;
-      return tr ? `Yılda ${frequency.min}–${frequency.max} kez` : `${frequency.min}–${frequency.max}× per year`;
-    }
-    if (frequency.kind === "minimum_occurrences_per_year") return tr ? `Yılda en az ${frequency.min} kez` : `At least ${frequency.min}× per year`;
-    return tr ? "Belirtilmemiş" : "Not specified";
+    let english = "Not specified";
+    if (frequency && frequency.kind === "single_timepoint_month") english = `Once at ${frequency.month} months`;
+    else if (frequency && frequency.kind === "interval_months") english = frequency.min === frequency.max ? `Every ${frequency.min} months` : `Every ${frequency.min}–${frequency.max} months`;
+    else if (frequency && frequency.kind === "occurrences_per_year") english = frequency.min === frequency.max ? `${frequency.min}× per year` : `${frequency.min}–${frequency.max}× per year`;
+    else if (frequency && frequency.kind === "minimum_occurrences_per_year") english = `At least ${frequency.min}× per year`;
+    return germanOf(english, language);
   }
   function normalize(value) {
     const fold = window.DOCUTIS_SEARCH && window.DOCUTIS_SEARCH.normalize;
@@ -438,7 +456,7 @@
     const group = groups.find(item => item.id === groupSelect.value) || null;
     placeStaging(entry);
     result.replaceChildren();
-    const banner = add(result, "p", lang() === "tr" ? DISCLAIMER_TR : DISCLAIMER_EN, "nachsorge-disclaimer");
+    const banner = add(result, "p", lang() === "tr" ? DISCLAIMER_TR : lang() === "de" ? (window.DOCUTIS_LOCALE?.translate(DISCLAIMER_EN) || DISCLAIMER_EN) : DISCLAIMER_EN, "nachsorge-disclaimer");
     banner.setAttribute?.("role", "note");
     if (!entry) {
       add(result, "p", say("Search for a diagnosis.", "Bir tanı arayın."), "follow-up-note");

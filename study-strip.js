@@ -33,7 +33,24 @@
     return { due, streak, done, started };
   }
 
-  function text(summary, turkish) {
+  function languageCode(flag) {
+    if (flag === true || flag === "tr") return "tr";
+    if (flag === "de") return "de";
+    return "en";
+  }
+
+  function text(summary, flag) {
+    const language = languageCode(flag);
+    if (language === "de") {
+      if (!summary.started && !summary.streak) return "Tägliche Wiederholung: Starte mit einer kurzen Sitzung aus 12 Bildern";
+      const parts = ["Tägliche Wiederholung"];
+      if (summary.done) parts.push("die heutige Wiederholung ist erledigt");
+      else if (summary.due > 0) parts.push(summary.due + (summary.due === 1 ? " Bild ist fällig" : " Bilder sind fällig"));
+      else parts.push("heute wartet eine kurze Wiederholung auf dich");
+      if (summary.streak) parts.push("Serie " + summary.streak + (summary.streak === 1 ? " Tag" : " Tage"));
+      return parts.join(" · ");
+    }
+    const turkish = language === "tr";
     const days = summary.streak + (turkish ? " gün" : summary.streak === 1 ? " day" : " days");
     if (!summary.started && !summary.streak) return turkish ? "Günlük Tekrar: 12 görüntülük kısa bir oturumla başla" : "Daily Review: start with a short 12-image session";
     const parts = [turkish ? "Günlük Tekrar" : "Daily Review"];
@@ -50,8 +67,8 @@
     if (!host) return;
     const read = key => { try { return win.localStorage.getItem(key); } catch (error) { return null; } };
     const paint = () => {
-      const turkish = doc.documentElement.lang === "tr";
-      host.textContent = text(summarize(read("docutis-insitu-v1"), read("docutis-study-v1"), Date.now()), turkish);
+      const language = doc.documentElement.lang;
+      host.textContent = text(summarize(read("docutis-insitu-v1"), read("docutis-study-v1"), Date.now()), language === "tr" ? true : language === "de" ? "de" : false);
       host.hidden = false;
     };
     const open = (link, part) => link.addEventListener("click", event => {
