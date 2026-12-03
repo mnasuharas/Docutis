@@ -1897,6 +1897,141 @@
       window.matchMedia("(max-width: 700px)").matches;
   }
 
+  function openQuickImageViewer(image, trigger) {
+    const dialog = element("dialog", undefined, "case-quick-viewer");
+    if (typeof dialog.showModal !== "function") return;
+    dialog.setAttribute("aria-label", trigger.getAttribute("aria-label"));
+    const toolbar = element("div", undefined, "case-quick-viewer-tools");
+    const viewport = element("div", undefined, "case-quick-viewer-stage");
+    const enlarged = document.createElement("img");
+    enlarged.src = image.src;
+    enlarged.alt = image.alt;
+    enlarged.draggable = false;
+    viewport.appendChild(enlarged);
+
+    const points = new Map();
+    const bound = (value, limit) => Math.max(-limit, Math.min(value, limit));
+    const maxScale = 4;
+    let scale = 1, x = 0, y = 0, gesture = null;
+    const add = (words, action) => {
+      const button = bilingual("button", words, "case-button case-button-secondary");
+      button.type = "button";
+      button.addEventListener("click", action);
+      // A touch tap after panning can arrive without a compatibility click.
+      // Keep native clicks for mouse/keyboard and consume only a real toolbar tap.
+      let tap = null;
+      button.addEventListener("touchstart", event => {
+        tap = event.touches.length === 1 ? event.changedTouches[0] : null;
+      }, { passive: true });
+      button.addEventListener("touchcancel", () => { tap = null; });
+      button.addEventListener("touchend", event => {
+        const start = tap;
+        tap = null;
+        if (!start || event.touches.length) return;
+        const end = Array.from(event.changedTouches).find(touch => touch.identifier === start.identifier);
+        if (!end || Math.hypot(end.clientX - start.clientX, end.clientY - start.clientY) > 10 || !event.cancelable) return;
+        event.preventDefault();
+        action();
+      }, { passive: false });
+      toolbar.appendChild(button);
+      return button;
+    };
+    const close = add(["Close image", "Görüntüyü Kapat"], () => dialog.close());
+    const smaller = add(["Zoom out", "Uzaklaştır"], () => scaleTo(scale / 1.5));
+    const larger = add(["Zoom in", "Yakınlaştır"], () => scaleTo(scale * 1.5));
+    const reset = add(["Reset zoom", "Yakınlaştırmayı Sıfırla"], () => scaleTo(1));
+    const status = element("output", "100%", "case-quick-viewer-status");
+    toolbar.appendChild(status);
+
+    function paint(announce = false) {
+      x = bound(x, Math.max(0, (enlarged.offsetWidth * scale - viewport.clientWidth) / 2));
+      y = bound(y, Math.max(0, (enlarged.offsetHeight * scale - viewport.clientHeight) / 2));
+      enlarged.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      if (announce) {
+        const value = Math.round(scale * 100) + "%";
+        if (status.textContent !== value) status.textContent = value;
+      }
+    }
+
+    function scaleTo(value) {
+      const old = scale;
+      scale = Math.max(1, Math.min(maxScale, value));
+      x *= scale / old;
+      y *= scale / old;
+      paint(true);
+    }
+
+    function sample() {
+      const [a, b] = Array.from(points.values());
+      if (!a) return null;
+      if (!b) return { x: a.x, y: a.y, distance: 0 };
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+    }
+    function rebase() { gesture = sample(); }
+    function drop(event) {
+      if (!points.delete(event.pointerId)) return;
+      rebase();
+      paint(true);
+    }
+
+    viewport.addEventListener("pointerdown", event => {
+      if (points.size === 2 || (event.pointerType === "mouse" && event.button !== 0)) return;
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      viewport.setPointerCapture(event.pointerId);
+      rebase();
+    });
+    viewport.addEventListener("pointermove", event => {
+      if (!points.has(event.pointerId) || !gesture) return;
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      const now = sample();
+      if (gesture.distance > 0) {
+        const old = scale;
+        scale = Math.max(1, Math.min(maxScale, scale * now.distance / gesture.distance));
+        const ratio = scale / old;
+        const rect = viewport.getBoundingClientRect();
+        // Keep the content beneath the centre of the pinch under the fingers.
+        const centerX = rect.left + rect.width / 2, centerY = rect.top + rect.height / 2;
+        x = now.x - centerX - (gesture.x - centerX - x) * ratio;
+        y = now.y - centerY - (gesture.y - centerY - y) * ratio;
+      } else {
+        x += now.x - gesture.x;
+        y += now.y - gesture.y;
+      }
+      gesture = now;
+      paint();
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) viewport.addEventListener(type, drop);
+    viewport.tabIndex = 0;
+    viewport.setAttribute("role", "region");
+    viewport.setAttribute("aria-label", document.documentElement.lang === "tr"
+      ? "Görüntüyü incelemek için ok tuşlarını kullanın."
+      : "Use the arrow keys to pan around the image.");
+    viewport.addEventListener("keydown", event => {
+      const shifts = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] };
+      const shift = shifts[event.key];
+      if (!shift) return;
+      x += shift[0]; y += shift[1];
+      paint();
+      event.preventDefault();
+    });
+
+    const hint = bilingual("p", ["Pinch to zoom or use the buttons. Drag to move around.", "İki parmakla veya düğmelerle yakınlaştır. Görüntüyü sürükleyerek incele."], "case-quick-viewer-hint");
+    dialog.appendChild(toolbar);
+    dialog.appendChild(viewport);
+    dialog.appendChild(hint);
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      window.removeEventListener("resize", paint);
+      if (trigger.isConnected) trigger.focus({ preventScroll: true });
+    });
+    enlarged.addEventListener("load", () => paint());
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    window.addEventListener("resize", paint);
+    close.focus();
+    paint();
+  }
+
   function renderQuickCase(parent, caseItem, focusTarget) {
     const section = element("section", undefined, "case-quick");
     const heading = bilingual("h4", ["Inspect the images", "Görüntüleri İncele"]);
@@ -1906,6 +2041,7 @@
     const views = asList(caseItem.images).filter(image => image && image.type !== "histopathology" && publicCaseImageSrc(image));
     const markable = views.find(image => image.type === "dermoscopy") || views[0];
     let picker;
+    const canOpenImage = typeof document.createElement("dialog").showModal === "function";
     views.forEach(image => {
       const figure = element("figure", undefined, "case-quick-figure");
       const frame = element("div", undefined, "case-quick-frame");
@@ -1914,7 +2050,25 @@
       img.alt = inspectAlt(caseItem, image);
       if (image.dimensions) { img.width = image.dimensions.width; img.height = image.dimensions.height; }
       img.loading = "lazy";
-      frame.appendChild(img);
+      if (canOpenImage) {
+        const trigger = document.createElement("button");
+        const labels = image.type === "dermoscopy"
+          ? ["Open dermoscopic image full screen", "Dermoskopik Görüntüyü Tam Ekran Aç"]
+          : ["Open clinical image full screen", "Klinik Görüntüyü Tam Ekran Aç"];
+        trigger.type = "button";
+        trigger.className = "case-quick-image-trigger";
+        trigger.setAttribute("aria-haspopup", "dialog");
+        trigger.setAttribute("data-en-aria-label", labels[0]);
+        trigger.setAttribute("data-tr-aria-label", labels[1]);
+        trigger.setAttribute("aria-label", document.documentElement.lang === "tr" ? labels[1] : labels[0]);
+        // Read the current language on activation as it may have changed without a rerender.
+        trigger.addEventListener("click", () => {
+          trigger.setAttribute("aria-label", document.documentElement.lang === "tr" ? labels[1] : labels[0]);
+          openQuickImageViewer(img, trigger);
+        });
+        trigger.appendChild(img);
+        frame.appendChild(trigger);
+      } else frame.appendChild(img);
       if (image === markable) {
         const marker = element("span", undefined, "case-quick-marker");
         marker.setAttribute("aria-hidden", "true");
