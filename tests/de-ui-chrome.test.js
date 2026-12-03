@@ -1,0 +1,192 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { spawn, spawnSync } = require("node:child_process");
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+
+function chromeBin() {
+  for (const name of ["google-chrome", "google-chrome-stable", "chromium-browser", "chromium"]) {
+    const found = spawnSync("which", [name], { encoding: "utf8" });
+    if (found.status === 0 && found.stdout.trim()) return found.stdout.trim();
+  }
+  return "";
+}
+
+const root = path.join(__dirname, "..");
+const port = 8772;
+
+function get(url) {
+  return new Promise((resolve, reject) => {
+    http.get(url, response => {
+      let body = "";
+      response.on("data", chunk => { body += chunk; });
+      response.on("end", () => resolve(body));
+    }).on("error", reject);
+  });
+}
+
+function startServer() {
+  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg" };
+  return new Promise(resolve => {
+    const server = http.createServer((request, response) => {
+      const url = new URL(request.url, `http://127.0.0.1:${port}`);
+      const file = path.normalize(path.join(root, decodeURIComponent(url.pathname)));
+      if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+        response.writeHead(404);
+        response.end("missing");
+        return;
+      }
+      response.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
+      fs.createReadStream(file).pipe(response);
+    });
+    server.listen(port, "127.0.0.1", () => resolve(server));
+  });
+}
+
+// UI chrome only. Clinical record bodies stay out of this check until their own translation batch.
+const collect = `() => {
+  const english = /\\b(?:the|and|with|your|this|that|these|those|from|for|are|is|were|have|has|not|but|of|to|into|through|before|after|when|where|which|what|would|start|review|records|categories|shown|conditions|search|browse|daily|session|due|streak|loading|retry|practise|practice|recognising|recognizing|cropped|choose|cannot|could|unavailable|please|required|disclaimer|learn|cases|patterns|home|about|clinical|reference|lesson|compare|find|diagnosis|reveal|step|inspect|observe|differential|follow-up)\\b/i;
+  const allowed = /^(?:Docutis|GitHub|Deutsch \\(Vorschau\\)|English|Türkçe|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
+  const skip = "script, style, noscript, select, option, #cards, #details, #nachsorgeResult, .insitu-grid, .insitu-sources, .case-diff, .case-observation, .case-teaching, .case-pattern, .case-attribution, .card-description, .card-title, figcaption a";
+  const hidden = el => {
+    if (!el || (el.closest && el.closest(skip))) return true;
+    if (el.closest && el.closest("details:not([open])") && !el.closest("summary")) return true;
+    let node = el;
+    while (node && node !== document.body) {
+      if (node.hidden || node.getAttribute("aria-hidden") === "true") return true;
+      const style = getComputedStyle(node);
+      if (style.display === "none" || style.visibility === "hidden") return true;
+      node = node.parentElement;
+    }
+    return false;
+  };
+  const found = [];
+  const push = (text, where) => {
+    const value = String(text || "").replace(/\\s+/g, " ").trim();
+    if (value.length < 3 || allowed.test(value) || /^https?:\\/\\//.test(value) || /^CC BY\\b/.test(value) || /\\bet al\\b/.test(value) || /\\bAJCC\\b/.test(value) || /\\bTables?\\s+\\d/.test(value) || /\\d{4};\\d+/.test(value)) return;
+    if (english.test(value)) found.push(where + ": " + value.slice(0, 220));
+  };
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || hidden(parent)) continue;
+    push(node.nodeValue, parent.tagName.toLowerCase());
+  }
+  document.querySelectorAll("[aria-label], [placeholder], [alt]").forEach(el => {
+    if (hidden(el)) return;
+    push(el.getAttribute("aria-label"), "aria");
+    push(el.getAttribute("placeholder"), "placeholder");
+    push(el.getAttribute("alt"), "alt");
+  });
+  push(document.title, "title");
+  return [...new Set(found)];
+}`;
+
+test("German mobile UI chrome has no English on the main tabs or a case review", { timeout: 180000 }, async t => {
+  const bin = chromeBin();
+  if (!bin) {
+    if (process.env.CI) assert.fail("Chromium/Chrome is required for the German UI chrome test in CI");
+    t.skip("headless Chrome is not installed on this runner");
+    return;
+  }
+  const server = await startServer();
+  const chrome = spawn(bin, [
+    "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run", "--disable-extensions",
+    "--user-data-dir=/tmp/chrome-docutis-de-ui", "--remote-debugging-port=9338", "about:blank"
+  ], { stdio: ["ignore", "ignore", "pipe"] });
+  let browserError = "";
+  chrome.stderr.on("data", chunk => { browserError = (browserError + chunk.toString()).slice(-4000); });
+  try {
+    let version = "";
+    for (let attempt = 0; attempt < 80 && !version; attempt += 1) {
+      try { version = await get("http://127.0.0.1:9338/json/version"); }
+      catch (error) { await new Promise(resolve => setTimeout(resolve, 150)); }
+    }
+    if (!version) {
+      if (process.env.CI) assert.fail(`Headless Chrome did not start (${bin}, exit ${chrome.exitCode}): ${browserError}`);
+      t.skip("headless Chrome could not start on this runner");
+      return;
+    }
+    const page = JSON.parse(await get("http://127.0.0.1:9338/json")).find(item => item.type === "page");
+    const socket = new WebSocket(page.webSocketDebuggerUrl);
+    let id = 0;
+    const pending = new Map();
+    socket.addEventListener("message", event => {
+      const message = JSON.parse(event.data);
+      if (message.id && pending.has(message.id)) pending.get(message.id)(message);
+    });
+    const send = (method, params = {}) => new Promise(resolve => {
+      const messageId = ++id;
+      pending.set(messageId, resolve);
+      socket.send(JSON.stringify({ id: messageId, method, params }));
+    });
+    await new Promise(resolve => socket.addEventListener("open", resolve));
+    await send("Page.enable");
+    await send("Runtime.enable");
+    await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    const evaluate = async expression => {
+      const message = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+      if (message.result?.exceptionDetails) throw new Error(JSON.stringify(message.result.exceptionDetails));
+      return message.result?.result?.value;
+    };
+    const go = async url => {
+      await send("Page.navigate", { url });
+      await new Promise(resolve => setTimeout(resolve, 700));
+    };
+    const leaks = [];
+    const scan = async where => {
+      const found = await evaluate(`(${collect})()`);
+      for (const item of found || []) leaks.push(`${where}: ${item}`);
+    };
+
+    await go(`http://127.0.0.1:${port}/index.html`);
+    await evaluate(`localStorage.setItem("docutis-language", "de"); location.reload();`);
+    await new Promise(resolve => setTimeout(resolve, 900));
+    const views = [
+      ["Startseite", "#mainContent"],
+      ["Fälle", "#learn"],
+      ["Muster", "#patterns"],
+      ["In-Situ-Trainer", "#inSituModule"],
+      ["Nachsorge", "#nachsorgeModule"],
+      ["Nachschlagewerk", "#searchPanel"],
+      ["Über Docutis", "#about"]
+    ];
+    for (const [name, hash] of views) {
+      await evaluate(`location.hash = ${JSON.stringify(hash)}; true`);
+      await new Promise(resolve => setTimeout(resolve, name === "In-Situ-Trainer" || name === "Nachschlagewerk" ? 1600 : 500));
+      await scan(name);
+    }
+    await evaluate(`location.hash = "#caseModule"; true`);
+    await new Promise(resolve => setTimeout(resolve, 1600));
+    await evaluate(`(() => {
+      const button = [...document.querySelectorAll("#caseApp button")].find(item => /Fall starten/.test(item.textContent) && !item.closest(".case-starter"));
+      if (button) button.click();
+      return true;
+    })()`);
+    await new Promise(resolve => setTimeout(resolve, 600));
+    await evaluate(`(() => {
+      const review = [...document.querySelectorAll("#caseApp button")].find(item => /Nachbesprechen|Review/.test(item.textContent));
+      if (review) review.click();
+      const reveal = [...document.querySelectorAll("#caseApp button")].find(item => /Diagnose aufdecken|Reveal diagnosis/.test(item.textContent));
+      if (reveal) reveal.click();
+      return true;
+    })()`);
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await scan("Fallprüfung");
+
+    await go(`http://127.0.0.1:${port}/praxis.html`);
+    await evaluate(`localStorage.setItem("docutis-language", "de"); const select = document.getElementById("praxisLanguage"); select.value = "de"; select.dispatchEvent(new Event("change")); true`);
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await scan("Praxis");
+
+    socket.close();
+    assert.deepEqual([...new Set(leaks)], []);
+  } finally {
+    chrome.kill();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

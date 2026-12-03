@@ -1338,7 +1338,8 @@
     const dictionary = window.DOCUTIS_GERMAN_LOCALE;
     if (!dictionary) return "";
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
-    const text = String(value);
+    const text = String(value).replace(/\s+/g, " ").trim();
+    if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
     let match = text.match(/^(\d+) cases? shown\. Diagnosis stays hidden until you reveal it inside a case\.$/);
     if (match) return `${match[1]} ${match[1] === "1" ? "Fall angezeigt" : "Fälle angezeigt"}. Die Diagnose bleibt verborgen, bis du sie im Fall aufdeckst.`;
     match = text.match(/^Starter path · Case (\d+) of (\d+)$/);
@@ -1427,7 +1428,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-image-captions-20261203";
+      script.src = "german-locale.js?v=de-ui-chrome-20261203";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

@@ -427,6 +427,9 @@ test("the home strip text is bilingual, names the due count and streak, and invi
   assert.equal(strip.text({ due: 1, streak: 1, done: false, started: true }, false), "Daily Review · 1 image is due · Streak 1 day");
   assert.equal(strip.text({ due: 4, streak: 2, done: true, started: true }, false), "Daily Review · today's review is done · Streak 2 days");
   assert.equal(strip.text({ due: 0, streak: 0, done: false, started: true }, true), "Günlük Tekrar · bugün için kısa bir tekrar seni bekliyor");
+  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: false }, "de"), "Tägliche Wiederholung: Starte mit einer kurzen Sitzung aus 12 Bildern");
+  assert.equal(strip.text({ due: 1, streak: 1, done: false, started: true }, "de"), "Tägliche Wiederholung · 1 Bild ist fällig · Serie 1 Tag");
+  assert.equal(strip.text({ due: 4, streak: 2, done: true, started: true }, "de"), "Tägliche Wiederholung · die heutige Wiederholung ist erledigt · Serie 2 Tage");
 });
 
 test("the home strip mounts into the page, opens the daily review and follows the language", () => {

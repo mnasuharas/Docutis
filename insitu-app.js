@@ -5,15 +5,24 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "is-12";
+  const STAMP = "de-ui-chrome-20261203";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
   const STUDY_VIEWS = ["weak", "daily", "exam", "backup"];
   const PARTS = ["clues", "face", "quiz", "card"];
-  const lang = () => document.documentElement.lang === "tr" ? "tr" : "en";
-  const pick = pair => pair[lang()];
-  const say = (en, tr) => lang() === "tr" ? tr : en;
+  const lang = () => {
+    const value = document.documentElement.lang;
+    return value === "tr" || value === "de" ? value : "en";
+  };
+  const german = en => (lang() === "de" && window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate(en)) || en;
+  const pick = pair => {
+    if (!pair || typeof pair !== "object") return pair || "";
+    if (lang() === "tr") return pair.tr || pair.en || "";
+    if (lang() === "de") return german(pair.en || "");
+    return pair.en || "";
+  };
+  const say = (en, tr) => lang() === "tr" ? tr : german(en);
 
   let data, images, engine, byId, notes, study;
   let state, studyState;

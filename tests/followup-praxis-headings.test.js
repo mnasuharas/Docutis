@@ -58,7 +58,7 @@ test("Tümör Takibi has one disclaimer, an English-only EN banner and a diagnos
   const app = read("nachsorge-app.js");
   assert.doesNotMatch(html, /Tümör Takibi:/);
   assert.match(html, /data-tr-placeholder="Tanı ara: melanom, Merkel, Bowen…"/);
-  assert.match(app, /lang\(\) === "tr" \? DISCLAIMER_TR : DISCLAIMER_EN/);
+  assert.match(app, /lang\(\) === "tr" \? DISCLAIMER_TR : lang\(\) === "de"/);
 });
 
 test("brand and category controls keep their visible text inside the accessible name", () => {

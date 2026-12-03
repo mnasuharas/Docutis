@@ -29,10 +29,10 @@
   function translate() {
     document.querySelectorAll("[data-en][data-tr]").forEach(el => { el.textContent = say(el.getAttribute("data-en"), el.getAttribute("data-tr")); });
     document.querySelectorAll("[data-en-alt][data-tr-alt]").forEach(el => {
-      el.setAttribute("alt", el.getAttribute(tr() ? "data-tr-alt" : "data-en-alt"));
+      el.setAttribute("alt", say(el.getAttribute("data-en-alt"), el.getAttribute("data-tr-alt")));
     });
     document.querySelectorAll("[data-en-aria-label][data-tr-aria-label]").forEach(el => {
-      el.setAttribute("aria-label", el.getAttribute(tr() ? "data-tr-aria-label" : "data-en-aria-label"));
+      el.setAttribute("aria-label", say(el.getAttribute("data-en-aria-label"), el.getAttribute("data-tr-aria-label")));
     });
     const statLabels = [[" condition records", " tanı kaydı"], [" clinical categories", " klinik kategori"], [" oncology follow-up protocols", " onkolojik takip protokolü"]];
     document.querySelectorAll("#libraryStats .stat-item > span").forEach((el, i) => { if (statLabels[i]) el.textContent = say(...statLabels[i]); });
