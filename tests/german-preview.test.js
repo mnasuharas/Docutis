@@ -414,3 +414,31 @@ test("German covers every stored case image alt text and caption", () => {
   vm.runInContext(read("german-locale.js"), tr.context);
   assert.notEqual(tr.locale.translate(image.caption), de.locale.translate(image.caption));
 });
+
+test("German covers case pattern labels, specificity notes, and pattern-library teaching prose", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {casePatternEntries, patternLibraryEntries, coverageFor} = require("../scripts/german-case-coverage");
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  vm.runInContext(read("pattern-data.js"), de.context);
+  const cases = loadCaseData().cases;
+  const dictionary = de.context.window.DOCUTIS_GERMAN_LOCALE;
+  const rows = coverageFor(cases, dictionary, casePatternEntries);
+  assert.equal(rows.reduce((sum, row) => sum + row.translated, 0), 248);
+  assert.equal(rows.reduce((sum, row) => sum + row.total, 0), 248);
+  assert.equal(rows.filter(row => row.total > 0 && row.complete).length, rows.filter(row => row.total > 0).length);
+  const pattern = cases.flatMap(item => item.patterns || []).find(item => item.label && item.certainty && item.weight);
+  const labels = { clearly_visible: "Clearly visible", probably: "Probably present", uncertain: "Uncertain", not_visible: "Not visible in this image" };
+  const weights = { major: "Major clue", supportive: "Supportive", weak: "Weak", conflicting: "Conflicts with a simple reading" };
+  const line = `${pattern.label}: ${labels[pattern.certainty]}. ${weights[pattern.weight]}.`;
+  assert.notEqual(de.locale.translate(line), line);
+  const library = patternLibraryEntries(de.context.window.DOCUTIS_PATTERNS);
+  assert.equal(library.length, 633);
+  assert.equal(library.filter(entry => dictionary[entry.en]).length, 633);
+  assert.match(de.locale.translate(de.context.window.DOCUTIS_PATTERNS.disclaimer), /Prüfung erforderlich/);
+  assert.equal(de.locale.translate("Step 5 of 5: Review the case. Diagnosis hidden."), "Schritt 5 von 5: " + de.locale.translate("Review the case") + ". " + de.locale.translate("Diagnosis hidden."));
+  assert.match(de.locale.translate("Next curriculum case: Small eroded spot on the ear"), /^Nächster Lehrfall: /);
+  const en = fixture("en");
+  vm.runInContext(read("german-locale.js"), en.context);
+  assert.notEqual(en.locale.translate(pattern.label), de.locale.translate(pattern.label));
+});

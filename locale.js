@@ -1347,7 +1347,14 @@
     match = text.match(/^Image zoom (\d+) percent$/);
     if (match) return `Bildvergrößerung ${match[1]} Prozent`;
     match = text.match(/^Step (\d+) of (\d+): (.+)$/);
-    if (match && dictionary[match[3]]) return `Schritt ${match[1]} von ${match[2]}: ${dictionary[match[3]]}`;
+    if (match) {
+      const rest = match[3];
+      const hidden = rest.match(/^(.*)\. Diagnosis hidden\.$/);
+      if (hidden && dictionary[hidden[1]] && dictionary["Diagnosis hidden."]) return `Schritt ${match[1]} von ${match[2]}: ${dictionary[hidden[1]]}. ${dictionary["Diagnosis hidden."]}`;
+      const revealed = rest.match(/^(.*)\. Diagnosis revealed: (.+)\.$/);
+      if (revealed && dictionary[revealed[1]]) return `Schritt ${match[1]} von ${match[2]}: ${dictionary[revealed[1]]}. Diagnose aufgedeckt: ${dictionary[revealed[2]] || revealed[2]}.`;
+      if (dictionary[rest]) return `Schritt ${match[1]} von ${match[2]}: ${dictionary[rest]}`;
+    }
     match = text.match(/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review)(, step (\d+) of (\d+))?$/);
     if (match) return `${match[1]}. ${dictionary[match[2]] || match[2]}${match[3] ? `, Schritt ${match[4]} von ${match[5]}` : ""}`;
     // Composite metadata has fixed separators; clinical prose keeps its English fallback.
@@ -1428,7 +1435,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-ui-chrome-20261203";
+      script.src = "german-locale.js?v=de-patterns-20261203";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
