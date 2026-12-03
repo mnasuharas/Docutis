@@ -51,7 +51,7 @@ test("case data, exercises, source studies and the Turkish drafts stay out of th
   assert.ok(eagerScripts.includes("case-loader.js") && eagerScripts.indexOf("case-loader.js") < eagerScripts.indexOf("studio.js"));
 });
 
-test("every screen downloads at most 205 KB gzipped, with the groups it builds on", () => {
+test("every screen downloads at most 212 KB gzipped, with the groups it builds on", () => {
   const needs = { cases: ["core"], sources: [], pattern: ["core"], training: ["core"], cluedata: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["contrastdata"] };
   const studio = fs.readFileSync(path.join(root, "studio.js"), "utf8");
   const screens = [...studio.match(/const caseGroups = \{([\s\S]*?)\};/)[1].matchAll(/(\w+Module): \[([^\]]*)\]/g)].map(match => [match[1], match[2].match(/\w+/g)]);
@@ -61,9 +61,9 @@ test("every screen downloads at most 205 KB gzipped, with the groups it builds o
     const add = name => { (needs[name] || []).forEach(add); wanted.add(name); };
     groups.forEach(add);
     const bytes = sum(caseEntries.filter(entry => wanted.has(entry.group)).map(entry => entry.file));
-    // Five additional source-linked image pairs bring the case screen to about 202 KB.
+    // Fifteen additional source-linked image pairs bring the case screen to about 209 KB.
     // Keep a small, explicit allowance for the larger registry; the home-page budget is unchanged.
-    assert.ok(bytes <= 205 * KB, `${screen} downloads ${(bytes / KB).toFixed(1)} KB gzipped, over 205 KB`);
+    assert.ok(bytes <= 212 * KB, `${screen} downloads ${(bytes / KB).toFixed(1)} KB gzipped, over 212 KB`);
   }
 });
 
