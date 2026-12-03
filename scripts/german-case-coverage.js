@@ -92,6 +92,16 @@ function modalityEntries(item) {
   }
   return entries;
 }
+function imageEntries(item) {
+  const entries = [];
+  const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
+  (item.images || []).forEach((image, index) => {
+    if (!image) return;
+    add(`images.${index}.alt`, image.alt);
+    add(`images.${index}.caption`, image.caption);
+  });
+  return entries;
+}
 function coverageFor(cases, dictionary, entriesFor) {
   return cases.map(item => {
     const entries = entriesFor(item);
@@ -112,4 +122,4 @@ if (require.main === module) {
   const rows = coverage(loadCaseData().cases, loadDictionary());
   console.log(JSON.stringify({ scope: "Existing observations, interpretations, prompts, hints, teaching-point titles/text and five synthesis fields. Other case fields are excluded.", starter: rows.filter(row => starterIds.includes(row.id)), complete: rows.filter(row => row.complete).length, total: rows.length, next: rows.filter(row => !row.complete).slice(0, 10).map(row => row.id) }, null, 2));
 }
-module.exports = { starterIds, proseFields, explanationEntries, differentialEntries, managementEntries, confirmationEntries, modalityEntries, coverageFor, coverage, loadDictionary };
+module.exports = { starterIds, proseFields, explanationEntries, differentialEntries, managementEntries, confirmationEntries, modalityEntries, imageEntries, coverageFor, coverage, loadDictionary };

@@ -390,3 +390,27 @@ test("German covers confirmation notes, modality comparisons, titles, and diagno
   vm.runInContext(read("german-locale.js"), tr.context);
   assert.notEqual(tr.locale.translate(note), de.locale.translate(note));
 });
+
+test("German covers every stored case image alt text and caption", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {imageEntries, coverageFor} = require("../scripts/german-case-coverage");
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  const cases = loadCaseData().cases;
+  const rows = coverageFor(cases, de.context.window.DOCUTIS_GERMAN_LOCALE, imageEntries);
+  assert.equal(rows.reduce((sum, row) => sum + row.translated, 0), 340);
+  assert.equal(rows.reduce((sum, row) => sum + row.total, 0), 340);
+  assert.equal(rows.filter(row => row.complete).length, 100);
+  const image = cases.find(item => (item.images || []).some(entry => entry.caption)).images.find(entry => entry.caption);
+  const line = `Image caption on record: ${image.caption}`;
+  const german = de.locale.translate(line);
+  assert.match(german, /^Bildunterschrift im Datensatz: /);
+  assert.notEqual(german, line);
+  assert.match(de.locale.translate("Clinical photograph, site not recorded. No diagnosis is included in this image description."), /Klinisches Foto/);
+  const en = fixture("en");
+  vm.runInContext(read("german-locale.js"), en.context);
+  assert.notEqual(en.locale.translate(image.caption), de.locale.translate(image.caption));
+  const tr = fixture("tr");
+  vm.runInContext(read("german-locale.js"), tr.context);
+  assert.notEqual(tr.locale.translate(image.caption), de.locale.translate(image.caption));
+});

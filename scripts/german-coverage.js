@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const {loadCaseData} = require("./case");
-const {coverage, coverageFor, differentialEntries, managementEntries, confirmationEntries, modalityEntries, starterIds} = require("./german-case-coverage");
+const {coverage, coverageFor, differentialEntries, managementEntries, confirmationEntries, modalityEntries, imageEntries, starterIds} = require("./german-case-coverage");
 const root = path.join(__dirname, "..");
 const context = {window: {DOCUTIS_LOCALE: {refresh() {}}}};
 vm.createContext(context);
@@ -22,11 +22,12 @@ const differentials = coverageFor(loadedCases, dictionary, differentialEntries);
 const management = coverageFor(loadedCases, dictionary, managementEntries);
 const confirmations = coverageFor(loadedCases, dictionary, confirmationEntries);
 const modalities = coverageFor(loadedCases, dictionary, modalityEntries);
+const images = coverageFor(loadedCases, dictionary, imageEntries);
 const sum = rows => rows.reduce((total, row) => total + row.translated, 0);
 const sumTotal = rows => rows.reduce((total, row) => total + row.total, 0);
 const report = `# German translation checkpoint
 
-Branch: cursor/german-confirmation-modality-b474, stacked on cursor/german-differentials-management-b474. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: cursor/german-image-captions-b474, based on main after #182. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -48,12 +49,14 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Confirmation fields translated: ${sum(confirmations)}/${sumTotal(confirmations)}
 - Cases with all existing modality and title fields translated: ${modalities.filter(row => row.total > 0 && row.complete).length}/${modalities.filter(row => row.total > 0).length}
 - Modality, title, and diagnosis-label fields translated: ${sum(modalities)}/${sumTotal(modalities)}
+- Cases with all stored image alt texts and captions translated: ${images.filter(row => row.total > 0 && row.complete).length}/${images.filter(row => row.total > 0).length}
+- Image alt texts and captions translated: ${sum(images)}/${sumTotal(images)}
 
-Latest batch: diagnostic confirmation notes, modality comparisons, case titles, and diagnosis labels. Differentials and management text stay covered. Pattern details, image descriptions, reference records, and specialized modules remain partly or wholly untranslated.
+Latest batch: case image alt texts and captions, including the "Image caption on record" line. Pattern details, reference records, and specialized modules remain partly or wholly untranslated.
 
 ## Explanation scope
 
-Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Missing source fields are not invented. Pattern details, image descriptions, reference records, and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Image coverage includes each stored case-image alt text and caption. Image attribution and citation titles stay in the original language. Missing source fields are not invented. Pattern details, reference records, and specialized modules remain partly or wholly untranslated.
 
 | Starter case | Translated fields | Existing fields in scope |
 | --- | ---: | ---: |
@@ -88,4 +91,4 @@ ${completed.map(id => "- " + id).join("\n")}
 ${remaining.length ? remaining.map(id => "- " + id).join("\n") : "None."}
 `;
 if (process.argv.includes("--write")) fs.writeFileSync(path.join(root, "GERMAN_TRANSLATION_PROGRESS.md"), report);
-console.log(JSON.stringify({translated: completed.length, total: ids.length, remaining: remaining.length, starterExplanations: starter.filter(row => row.complete).length, totalExplanations: cases.filter(row => row.complete).length, differentialCases: differentials.filter(row => row.complete).length, differentialFields: `${sum(differentials)}/${sumTotal(differentials)}`, managementCases: management.filter(row => row.complete).length, managementFields: `${sum(management)}/${sumTotal(management)}`, confirmationFields: `${sum(confirmations)}/${sumTotal(confirmations)}`, modalityFields: `${sum(modalities)}/${sumTotal(modalities)}`, next: untranslated.slice(0, 10).map(row => row.id)}));
+console.log(JSON.stringify({translated: completed.length, total: ids.length, remaining: remaining.length, starterExplanations: starter.filter(row => row.complete).length, totalExplanations: cases.filter(row => row.complete).length, differentialCases: differentials.filter(row => row.complete).length, differentialFields: `${sum(differentials)}/${sumTotal(differentials)}`, managementCases: management.filter(row => row.complete).length, managementFields: `${sum(management)}/${sumTotal(management)}`, confirmationFields: `${sum(confirmations)}/${sumTotal(confirmations)}`, modalityFields: `${sum(modalities)}/${sumTotal(modalities)}`, imageFields: `${sum(images)}/${sumTotal(images)}`, next: untranslated.slice(0, 10).map(row => row.id)}));
