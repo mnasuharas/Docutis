@@ -28,7 +28,8 @@ test("bilingual how-to-think samples meet editorial limits and have valid case I
 test("notes are shown only in the post-reveal review step", () => {
   const app = fs.readFileSync(path.join(root, "case-app.js"), "utf8");
   assert.match(app, /script\.src = "how-to-think-data\.js/);
-  assert.match(app, /if \(!diagnosisRevealed\)[\s\S]*?return;[\s\S]*?DOCUTIS_HOW_TO_THINK\[caseItem\.id\]/);
+  assert.match(app, /function renderReview[\s\S]*?if \(!diagnosisRevealed\)[\s\S]*?return;[\s\S]*?renderThought\(parent, caseItem\)/);
+  assert.match(app, /if \(diagnosisRevealed\) \{\s*const result = element\("section", undefined, "case-quick-explanation case-diagnosis-panel"\)[\s\S]*?renderThought\(result, caseItem\)/);
   assert.match(app, /element\("details"/);
   assert.doesNotMatch(app, /script\.onload = \(\) => renderDetail/);
 });

@@ -3126,3 +3126,27 @@ html[lang="tr"] [data-de-gloss] { display: none; }
 
 .case-starter-comparison h5 { font-size: 1.125rem; }
 .case-starter-comparison h6 { font-size: 1rem; }
+
+/* The short phone flow does not change the desktop or advanced guided steps. */
+.case-quick { display: grid; gap: .75rem; min-width: 0; }
+.case-quick > h4 { margin: 0; }
+.case-quick > button { justify-self: start; }
+.case-quick > button.case-quick-reveal { justify-self: stretch; }
+.case-quick-images { display: grid; gap: .75rem; min-width: 0; }
+.case-quick-figure { margin: 0; min-width: 0; }
+.case-quick-figure figcaption { margin-top: .25rem; }
+.case-quick-frame { position: relative; }
+.case-quick-frame img { display: block; width: 100%; height: auto; }
+.case-quick-region-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.case-quick [hidden] { display: none; }
+.case-quick-cell { border: 1px dashed white; background: rgb(0 0 0 / 24%); color: white; text-shadow: 0 1px 3px black; }
+.case-quick-cell[aria-pressed="true"] { border: 3px solid white; background: rgb(0 55 42 / 72%); }
+.case-quick-cell:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.case-quick-marker { position: absolute; z-index: 1; width: 1.65rem; height: 1.65rem; border: 3px solid white; border-radius: 50%; box-shadow: 0 0 0 2px #17364b; transform: translate(-50%, -50%); pointer-events: none; }
+.case-quick-findings { min-width: 0; margin: 0; padding: .6rem; border: 1px solid var(--color-border); border-radius: .65rem; }
+.case-quick-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.case-quick-options .case-button { white-space: normal; }
+.case-quick button, .case-quick summary, .case-app > .case-button, .case-card .case-button { min-height: 44px; }
+.case-quick summary { align-content: center; }
+.case-quick-sources a { display: inline-flex; min-height: 44px; align-items: center; }
+.case-quick-result { scroll-margin-top: 6rem; }

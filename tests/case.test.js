@@ -1151,3 +1151,71 @@ test("each starter lesson launches independently and bilingual goals survive wit
     caseFind(root, node => node.tagName === "BUTTON" && node.textContent === "Back to case list")[0].dispatch("click");
   }
 });
+
+test("phone cases require exactly one finding and one reveal after opening, never a marker or source tap", () => {
+  const cases = [
+    ["starter-network", "case-g25-02"], ["starter-face", "case-g25-06"], ["starter-acral", "case-g26-02"],
+    [null, "case-g25-03"], [null, "case-g32-01"], [null, "case-bcc-nodular-dermoscopy"]
+  ];
+  for (const [lesson, id] of cases) {
+    const harness = caseHarness([...caseUiFiles.slice(0, -1), "how-to-think-data.js", "case-app.js"]);
+    const item = harness.window.DOCUTIS_CASES.cases.find(entry => entry.id === id);
+    harness.window.matchMedia = query => ({ matches: query === "(max-width: 700px)" });
+    harness.document.documentElement = { lang: lesson ? "tr" : "en" };
+    const find = predicate => caseFind(harness.root, predicate)[0];
+    const byText = (tag, text) => find(node => node.tagName === tag && node.textContent === text);
+    const launch = lesson
+      ? find(node => node.id === "guided-path-" + lesson)
+      : find(node => node.getAttribute?.("aria-label") === "Start case: " + item.title);
+    let taps = 0;
+    const tap = node => { assert.ok(node); assert.equal(node.disabled, false); taps++; node.dispatch("click"); };
+    tap(launch);
+    assert.ok(find(node => node.tagName === "IMG"));
+    const mark = byText("BUTTON", lesson ? "İstersen işaretle" : "Mark region (optional)");
+    assert.equal(mark.getAttribute("aria-expanded"), "false");
+    assert.equal(find(node => node.id === "caseQuickRegionGrid").hidden, true);
+    assert.equal(find(node => node.tagName === "SELECT"), undefined);
+    const reveal = byText("BUTTON", lesson ? "Açıklamayı Aç" : "Open explanation");
+    assert.equal(reveal.disabled, true);
+    assert.ok(!caseText(harness.root).includes(item.diagnosisLabel));
+    assert.equal(find(node => node.className === "case-how-to-think"), undefined);
+
+    tap(byText("BUTTON", lesson ? "Renk farklılığı" : "Colour variation"));
+    assert.equal(reveal.disabled, false);
+    assert.ok(!caseText(harness.root).includes(item.diagnosisLabel));
+    tap(reveal);
+    assert.equal(taps, 3);
+    assert.ok(caseText(harness.root).includes(item.diagnosisLabel));
+    const details = find(node => node.className === "case-disclosure case-quick-sources");
+    assert.equal(details.open, false);
+    assert.ok(caseFind(details, node => node.tagName === "A").some(link => link.href === item.images[0].sourceUrl));
+    assert.ok(byText("SUMMARY", lesson ? "Nasıl düşünmeli?" : "How to think"));
+    assert.equal(harness.document.activeElement.className, "case-quick-result");
+  }
+});
+
+test("phone region marking is visible, keyboard-focusable, optional and cleared between cases", () => {
+  const harness = caseHarness(caseUiFiles);
+  harness.window.matchMedia = () => ({ matches: true });
+  assert.equal(harness.window.DOCUTIS_CASE_APP.openPathway("starter-network"), true);
+  const find = predicate => caseFind(harness.root, predicate)[0];
+  const button = text => find(node => node.tagName === "BUTTON" && node.textContent === text);
+  const mark = button("Mark region (optional)");
+  assert.ok(mark);
+  mark.dispatch("click");
+  const grid = find(node => node.id === "caseQuickRegionGrid");
+  assert.equal(grid.hidden, false);
+  assert.equal(grid.children.length, 9);
+  assert.equal(harness.document.activeElement, grid.children[0]);
+  grid.children[4].dispatch("click");
+  assert.equal(grid.children[4].getAttribute("aria-pressed"), "true");
+  assert.equal(find(node => node.className === "case-quick-marker").hidden, false);
+  assert.equal(button("Open explanation").disabled, true, "a region is not a finding");
+  button("Cannot assess").dispatch("click");
+  assert.equal(button("Open explanation").disabled, false);
+  button("Open explanation").dispatch("click");
+  button("Next case").dispatch("click");
+  assert.equal(find(node => node.id === "caseQuickRegionGrid").hidden, true);
+  assert.equal(find(node => node.className === "case-quick-marker").hidden, true);
+  assert.equal(button("Open explanation").disabled, true);
+});
