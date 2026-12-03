@@ -6,12 +6,12 @@ Status: published in stages. German clinical translations are educational drafts
 
 - How-to-think notes translated: 100/100
 - Notes remaining: 0
-- Dictionary entries, including notes: 244
+- Dictionary entries, including notes: 371
 
 ## Scope and next stages
 
 1. Case reasoning notes: check the per-case list below.
-2. Knowledge quiz and shared feedback: verify questions, options, feedback, controls and results.
+2. Knowledge quiz: all eight questions, answer explanations, image labels, controls, score and quiz feedback are covered. Original publication titles are retained.
 3. Case catalogue and learning: check case titles, observations, source details, comparisons and guided exercises.
 4. Clinical reference and follow-up: localize search, filters, profiles and explanatory text. Preserve official reference titles, drug names, numbers, units and guideline terminology.
 5. Practice material, standalone pages, and project/clinical-transparency information: verify coverage and accessibility before removing the preview label.
