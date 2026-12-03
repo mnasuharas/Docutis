@@ -28,6 +28,7 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - How-to-think notes translated: ${completed.length}/${ids.length}
 - Notes remaining: ${remaining.length}
 - Dictionary entries, including notes: ${Object.keys(dictionary).length}
+- Explicit bilingual labels on the main page with a German draft: 75/75 (other dynamic and static text remains partially untranslated)
 - Cases with all existing fields in the core explanation scope translated: ${cases.filter(row => row.complete).length}/${cases.length}
 - Starter cases covered in that scope: ${starter.filter(row => row.complete).length}/${starter.length}
 - Starter explanation fields translated: ${starter.reduce((sum, row) => sum + row.translated, 0)}/${starter.reduce((sum, row) => sum + row.total, 0)}
