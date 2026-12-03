@@ -111,7 +111,7 @@ test("Turkish switching preserves phase and selections without revealing an answ
 test("studies are lazily loaded inside the existing case collection", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const template = html.match(/<template id="caseScripts">([\s\S]*?)<\/template>/)[1];
-  assert.match(template, /source-study-data\.js\?v=20261202-6/); assert.match(template, /source-study-app\.js\?v=trilingual-five-20261203/);
+  assert.match(template, /source-study-data\.js\?v=20261202-6/); assert.match(template, /source-study-app\.js\?v=german-source-studies-20261203/);
   const section = html.slice(html.indexOf('<section id="caseModule"'), html.indexOf('<section id="inSituModule"'));
   assert.match(section, /id="sourceStudyApp" data-no-translate/);
 });
