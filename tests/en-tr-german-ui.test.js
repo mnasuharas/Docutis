@@ -116,22 +116,25 @@ test("English interface labels in source files do not use German glosses", () =>
 test("rendered English and Turkish UI has no German outside citation titles", { timeout: 180000 }, async t => {
   const bin = chromeBin();
   if (!bin) {
+    if (process.env.CI) assert.fail("Chromium/Chrome is required for the rendered language test in CI");
     t.skip("headless Chrome is not installed on this runner");
     return;
   }
   const server = await startServer();
   const chrome = spawn(bin, [
-    "--headless=new", "--no-sandbox", "--disable-gpu", "--no-first-run", "--disable-extensions",
+    "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run", "--disable-extensions",
     "--user-data-dir=/tmp/chrome-docutis-en-tr", "--remote-debugging-port=9334", "about:blank"
-  ], { stdio: "ignore" });
+  ], { stdio: ["ignore", "ignore", "pipe"] });
+  let browserError = "";
+  chrome.stderr.on("data", chunk => { browserError = (browserError + chunk.toString()).slice(-4000); });
   try {
     let version = "";
-    for (let attempt = 0; attempt < 40 && !version; attempt += 1) {
+    for (let attempt = 0; attempt < 100 && !version; attempt += 1) {
       try { version = await get("http://127.0.0.1:9334/json/version"); }
       catch (error) { await new Promise(resolve => setTimeout(resolve, 150)); }
     }
     if (!version) {
-      // Some runner images ship a browser stub that cannot start. The static label test above still guards the sources.
+      if (process.env.CI) assert.fail(`Headless Chrome did not start (${bin}, exit ${chrome.exitCode}): ${browserError}`);
       t.skip("headless Chrome could not start on this runner");
       return;
     }
