@@ -7,7 +7,7 @@
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
 "use strict";
 
-const VERSION = "docutis-sw-thinking-batch-04-20261203";
+const VERSION = "docutis-sw-thinking-batch-05-20261203";
 const SHELL_CACHE = VERSION + "-shell";
 const IMAGE_CACHE = VERSION + "-images";
 const IMAGE_LIMIT = 700;
@@ -47,7 +47,7 @@ async function precache() {
   const eager = new Set(assetsFromHtml(html.replace(/<template[\s\S]*?<\/template>/g, "")));
   const lazy = new Set(assetsFromHtml(html));
   // The review note must be available offline even when data saver skips optional modules.
-  eager.add("how-to-think-data.js?v=batch-04-20261203");
+  eager.add("how-to-think-data.js?v=batch-05-20261203");
   eager.forEach(url => lazy.delete(url));
   try {
     const shell = await fetch("insitu-app.js?v=" + ((html.match(/insitu-app\.js\?v=([\w-]+)/) || [])[1] || ""), { cache: "reload" });
