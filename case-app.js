@@ -1743,7 +1743,7 @@
     if (document.head && !window.DOCUTIS_HOW_TO_THINK && !document.getElementById("howToThinkDataScript")) {
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=batch-04-20261203";
+      script.src = "how-to-think-data.js?v=batch-05-20261203";
       script.onload = () => { if (thoughtSlot.isConnected) appendThought(); };
       script.onerror = () => script.remove();
       document.head.appendChild(script);
