@@ -197,3 +197,22 @@ test("the next five case explanations have German translations", () => {
   }
   assert.equal(fields, 51);
 });
+
+
+test("German case batch b20261202-01 through 10 covers existing explanation fields", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {explanationEntries} = require("../scripts/german-case-coverage");
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  let fields = 0;
+  for (let i = 1; i <= 10; i += 1) {
+    const id = `case-b20261202-${String(i).padStart(2, "0")}`;
+    const item = loadCaseData().cases.find(item => item.id === id);
+    assert.ok(item, id);
+    for (const entry of explanationEntries(item)) {
+      assert.ok(f.locale.translate(entry.en), `${id}: ${entry.field}`);
+      fields += 1;
+    }
+  }
+  assert.equal(fields, 70);
+});
