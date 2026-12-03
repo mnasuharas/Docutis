@@ -1,6 +1,6 @@
 # German translation checkpoint
 
-Branch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: cursor/german-differentials-management-b474. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -8,17 +8,22 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 - How-to-think notes translated: 100/100
 - Notes remaining: 0
-- Dictionary entries, including notes: 1708
+- Dictionary entries, including notes: 3684
 - Explicit bilingual labels on the main page with a German draft: 75/75 (other dynamic and static text remains partially untranslated)
 - Cases with all existing fields in the core explanation scope translated: 100/100
 - Starter cases covered in that scope: 12/12
 - Starter explanation fields translated: 174/174
+- Cases with all existing differential fields translated: 100/100
+- Differential fields translated: 1098/1098
+- Cases with stored management fields fully translated: 98/98
+- Cases with no management field in this scope: 2
+- Management fields translated: 779/779
 
-Latest batch: all 23 remaining cases in the core explanation scope; 357 existing fields covered. The core scope is complete for all 100 cases. Other case-record fields and specialized modules remain partly untranslated.
+Latest batch: differentials and management text for all 100 cases. The core explanation scope remains complete. Pattern details, diagnostic confirmation notes, modality comparisons, image descriptions, reference records and specialized modules remain partly or wholly untranslated.
 
 ## Explanation scope
 
-Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Missing source fields are not invented. This is not full translation of every case record: differentials, pattern details, diagnostic confirmation notes, modality comparisons, management text, image descriptions, reference records and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Missing source fields are not invented. Pattern details, diagnostic confirmation notes, modality comparisons, image descriptions, reference records and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
 
 | Starter case | Translated fields | Existing fields in scope |
 | --- | ---: | ---: |

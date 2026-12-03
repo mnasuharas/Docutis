@@ -306,3 +306,55 @@ test("German covers reference, exercise, follow-up, and project navigation label
     "Clinical transparency", "Medical Disclaimer:", "Limitations"
   ]) assert.ok(f.locale.translate(label), `Missing German: ${label}`);
 });
+
+test("German covers every stored differential and management field without changing English or Turkish", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {differentialEntries, managementEntries, coverageFor} = require("../scripts/german-case-coverage");
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  const cases = loadCaseData().cases;
+  const dictionary = de.context.window.DOCUTIS_GERMAN_LOCALE;
+  const differentials = coverageFor(cases, dictionary, differentialEntries);
+  const management = coverageFor(cases, dictionary, managementEntries);
+  assert.equal(differentials.filter(row => row.complete).length, 100);
+  assert.equal(differentials.reduce((sum, row) => sum + row.translated, 0), 1098);
+  assert.equal(management.filter(row => row.total > 0 && row.complete).length, 98);
+  assert.equal(management.filter(row => row.total === 0).length, 2);
+  assert.equal(management.reduce((sum, row) => sum + row.translated, 0), 779);
+  let fields = 0;
+  for (const item of cases) {
+    for (const entry of [...differentialEntries(item), ...managementEntries(item)]) {
+      const german = de.locale.translate(entry.en);
+      assert.ok(german, `${item.id}: ${entry.field}`);
+      fields += 1;
+    }
+    for (const diff of item.differentials || []) {
+      const supports = (diff.supportingFeatures || []).filter(Boolean);
+      const against = (diff.contradictingFeatures || []).filter(Boolean);
+      if (supports.length) {
+        const line = `Supports: ${supports.join("; ")}`;
+        assert.match(de.locale.translate(line), /^Dafür spricht: /);
+      }
+      if (against.length) {
+        const line = `Why not: ${against.join("; ")}`;
+        assert.match(de.locale.translate(line), /^Warum nicht: /);
+      }
+    }
+    for (const row of item.whyNot || []) {
+      if (row && row.mimic) assert.match(de.locale.translate(`Why not: ${row.mimic}`), /^Warum nicht: /);
+    }
+  }
+  assert.equal(fields, 1877);
+  const measured = "The source reports that biopsy result, including Breslow thickness 1.4 mm.";
+  assert.match(de.locale.translate(measured), /1,4 mm/);
+  const brief = cases.find(item => item.managementBrief && item.managementBrief.includes("not a probability")).managementBrief;
+  assert.match(de.locale.translate(brief), /kein Protokoll/);
+  assert.match(de.locale.translate(brief), /keine Wahrscheinlichkeit/);
+  assert.match(de.locale.translate(brief), /Prüfung bleibt erforderlich/);
+  for (const saved of ["en", "tr"]) {
+    const other = fixture(saved);
+    vm.runInContext(read("german-locale.js"), other.context);
+    assert.notEqual(other.locale.translate(measured), de.locale.translate(measured));
+    assert.notEqual(other.locale.translate(brief), de.locale.translate(brief));
+  }
+});
