@@ -91,3 +91,29 @@ test("German reference translations load once on the reference screen and never 
   page.language("tr");
   assert.equal(node.nodeValue, tr);
 });
+
+test("all eight structured reference profiles have German translations for every audited string", () => {
+  const page = fixture("de");
+  page.go("reference");
+  page.load("german-locale.js");
+  page.load("german-reference-locale.js");
+  const dictionary = { ...page.w.DOCUTIS_GERMAN_LOCALE, ...page.w.DOCUTIS_GERMAN_REFERENCE };
+  const excluded = new Set(["references", "clinicalReview", "url", "doi", "attribution", "sourceId", "coding"]);
+  const profiled = page.w.DOCUTIS_DATA.diseases.filter(record => record.clinicalProfile);
+  assert.equal(profiled.length, 8);
+  for (const record of profiled) {
+    const missing = [];
+    const walk = node => {
+      if (typeof node === "string") {
+        if (node.length > 3 && !/^https?:/.test(node) && !Object.hasOwn(dictionary, node)) missing.push(node);
+        return;
+      }
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      if (node && typeof node === "object") {
+        for (const [key, child] of Object.entries(node)) if (!excluded.has(key)) walk(child);
+      }
+    };
+    walk(record.clinicalProfile);
+    assert.deepEqual(missing, [], record.id);
+  }
+});
