@@ -11,7 +11,7 @@ const root = path.join(__dirname, "..");
 test("batch B cases are wired with verified open licences and the malignant teaching diagnosis", () => {
   const data = loadCaseData();
   assert.doesNotThrow(() => validateCaseData(data));
-  assert.equal(data.cases.length, 115);
+  assert.equal(data.cases.length, 121);
   const teaching = data.teachingDiagnoses.find(item => item.id === "malignant-melanocytic-matricoma");
   assert.ok(teaching);
   assert.equal(teaching.pole, "malignant");

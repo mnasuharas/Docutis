@@ -8606,6 +8606,354 @@ window.DOCUTIS_REVIEW_STATUS = Object.freeze({
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-s20261204-01",
+      "assetType": "case",
+      "title": "A small dark gray-brown macule on sun-damaged skin",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:611c329b0a7cf5fe057390415195a299c85691b36edfd1c914853a9908e7497e",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_2114677/",
+        "https://api.isic-archive.com/images/ISIC_0638700/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_2114677 (clinical)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_2114677, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_2114677/",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_0638700 (dermoscopy)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_0638700, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_0638700/",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-s20261204-02",
+      "assetType": "case",
+      "title": "A tan patch with a dark eccentric focus among hairs",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:45212eac191049426f578bf0cd7aafbd8f860601e40ee85063075bc22898bb9f",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_2214759/",
+        "https://api.isic-archive.com/images/ISIC_4486613/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_2214759 (clinical)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_2214759, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_2214759/",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_4486613 (dermoscopy)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_4486613, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_4486613/",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-s20261204-03",
+      "assetType": "case",
+      "title": "A raised red-violet plaque with a dark rim",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:3f031ad971ab6858b9c381672ddfc20cfb2598304198eb5c1556a50fb4fcfefe",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_1135829/",
+        "https://api.isic-archive.com/images/ISIC_5033005/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_1135829 (clinical)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_1135829, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_1135829/",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_5033005 (dermoscopy)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_5033005, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_5033005/",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-s20261204-04",
+      "assetType": "case",
+      "title": "A smooth pale pink papule beside a faint tan patch",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8fc8a8f2dd46ce5fd7b44584a1055dfec8f38329cd64b2a6b6c06597f5f988e8",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_9905557/",
+        "https://api.isic-archive.com/images/ISIC_0151137/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_9905557 (clinical)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_9905557, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_9905557/",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_0151137 (dermoscopy)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_0151137, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_0151137/",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-s20261204-05",
+      "assetType": "case",
+      "title": "A flat pink patch with a pale scar-like center",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:ae6d261a492325ce574f428dc7f8b8a7c0216d49952d1081cd9cf9ccc7fe9f90",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_0133773/",
+        "https://api.isic-archive.com/images/ISIC_5794546/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_0133773 (clinical)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_0133773, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_0133773/",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_5794546 (dermoscopy)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_5794546, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_5794546/",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-s20261204-06",
+      "assetType": "case",
+      "title": "A fleshy red lobulated nodule on sun-damaged skin",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:3210a634c7051f699da449d2f9b2bbdd719daf7d7ea2a655b097f24e496a7c1a",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_0765095/",
+        "https://api.isic-archive.com/images/ISIC_0437776/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_0765095 (clinical)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_0765095, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_0765095/",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "HIBA Skin Lesions, ISIC ISIC_0437776 (dermoscopy)",
+          "organization": "Hospital Italiano de Buenos Aires, ISIC_0437776, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_0437776/",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 });

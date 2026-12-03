@@ -16,7 +16,7 @@ test("the 100-case release adds seventeen separately attributed, paired and path
   const comparisonIds = new Set(data.comparisons.filter(item => item.id.startsWith("cmp-hiba-")).map(item => item.id));
   assert.equal(rows.length, 17);
   assert.equal(comparisonIds.size, 10);
-  assert.equal(data.cases.length, 115);
+  assert.equal(data.cases.length, 121);
   assert.doesNotThrow(() => validateLedger(ledger, data));
   for (const row of rows) {
     const item = data.cases.find(entry => entry.id === row.caseId);

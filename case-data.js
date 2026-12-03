@@ -2313,6 +2313,89 @@ Object.freeze({
   ],
   "informationGain": "dermoscopy_adds_support",
   "informationGainNote": "Compare the overall pigment arrangement with the dark melanoma example; a benign source label does not erase visual asymmetry."
+}),
+Object.freeze({
+  "caseId": "case-s20261204-01",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Public ISIC collection 251 clinical and dermoscopic records share lesion ID IL_7131880 and separately document their image types.",
+  "clinicalImageIds": [
+    "img-s20261204-01-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-s20261204-01-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion."
+}),
+
+Object.freeze({
+  "caseId": "case-s20261204-02",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Public ISIC collection 251 clinical and dermoscopic records share lesion ID IL_2920159 and separately document their image types.",
+  "clinicalImageIds": [
+    "img-s20261204-02-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-s20261204-02-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues."
+}),
+
+Object.freeze({
+  "caseId": "case-s20261204-03",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Public ISIC collection 251 clinical and dermoscopic records share lesion ID IL_4512262 and separately document their image types.",
+  "clinicalImageIds": [
+    "img-s20261204-03-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-s20261204-03-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor."
+}),
+
+Object.freeze({
+  "caseId": "case-s20261204-04",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Public ISIC collection 251 clinical and dermoscopic records share lesion ID IL_6061997 and separately document their image types.",
+  "clinicalImageIds": [
+    "img-s20261204-04-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-s20261204-04-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny."
+}),
+
+Object.freeze({
+  "caseId": "case-s20261204-05",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Public ISIC collection 251 clinical and dermoscopic records share lesion ID IL_1022413 and separately document their image types.",
+  "clinicalImageIds": [
+    "img-s20261204-05-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-s20261204-05-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar."
+}),
+
+Object.freeze({
+  "caseId": "case-s20261204-06",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Public ISIC collection 251 clinical and dermoscopic records share lesion ID IL_9826099 and separately document their image types.",
+  "clinicalImageIds": [
+    "img-s20261204-06-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-s20261204-06-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
 })
     ]),
     comparisons: Object.freeze([
@@ -2970,6 +3053,59 @@ Object.freeze({
   ],
   "favouringB": [
     "The periocular bump shows lateral dusky pigment and branching red lines."
+  ],
+  "discriminator": null,
+  "commonTrap": "Treating an overlapping color or one visible structure as a diagnosis before examining the full lesion and its source evidence.",
+  "limits": "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
+}),
+Object.freeze({
+  "id": "cmp-s20261204-01",
+  "caseIdA": "case-s20261204-01",
+  "caseIdB": "case-s20261204-02",
+  "sharedFeatures": [
+    "Both are pigmented trunk lesions on sun-damaged skin with a dark brown-to-gray focal area."
+  ],
+  "favouringA": [
+    "Compact small macule with a central dark gray-brown blotch and soft uneven border."
+  ],
+  "favouringB": [
+    "Wider warm-tan multi-shaded patch with an eccentric dark cluster and tiny pale pinpoint dots."
+  ],
+  "discriminator": null,
+  "commonTrap": "Treating an overlapping color or one visible structure as a diagnosis before examining the full lesion and its source evidence.",
+  "limits": "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
+}),
+
+Object.freeze({
+  "id": "cmp-s20261204-02",
+  "caseIdA": "case-s20261204-03",
+  "caseIdB": "case-s20261204-04",
+  "sharedFeatures": [
+    "Both are raised pink-to-reddish lesions on the lower extremity with minimal diffuse brown network."
+  ],
+  "favouringA": [
+    "Asymmetric red-violet plaque with surface scale, yellowish crust and dark eccentric border pigment."
+  ],
+  "favouringB": [
+    "Smooth, uniform pale pink-tan dome-shaped papule with a single pinpoint brown speck at one edge."
+  ],
+  "discriminator": null,
+  "commonTrap": "Treating an overlapping color or one visible structure as a diagnosis before examining the full lesion and its source evidence.",
+  "limits": "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
+}),
+
+Object.freeze({
+  "id": "cmp-s20261204-03",
+  "caseIdA": "case-s20261204-05",
+  "caseIdB": "case-s20261204-06",
+  "sharedFeatures": [
+    "Both are non-pigmented pink-to-red lesions on sun-damaged skin with visible surface vessels."
+  ],
+  "favouringA": [
+    "Flat pink patch with a whitish scar-like center, short fine vessels and focal superficial erosion."
+  ],
+  "favouringB": [
+    "Exophytic bright red lobulated nodule with thick intersecting white bands and dense looped red vessels."
   ],
   "discriminator": null,
   "commonTrap": "Treating an overlapping color or one visible structure as a diagnosis before examining the full lesion and its source evidence.",
@@ -23035,6 +23171,917 @@ freezeCase({
   "modalityIntegration": "A small raised-looking dark brown oval has a slightly uneven edge on an extremity. The close view shows dark central brown pigment and a lighter peripheral extension; hairs traverse the image.",
   "compareWith": [
     "cmp-x20261203-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+freezeCase({
+  "id": "case-s20261204-01",
+  "slug": "s20261204-01",
+  "title": "A small dark gray-brown macule on sun-damaged skin",
+  "diagnosisLabel": "Cutaneous melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancy",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk"
+  },
+  "images": [
+    {
+      "id": "img-s20261204-01-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261204-screening/01-clinical.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1347
+      },
+      "alt": "A small, understated dark gray-brown spot sits on pale sun-damaged back skin beside scattered faint freckles and a single hair.",
+      "caption": "A small, understated dark gray-brown spot sits on pale sun-damaged back skin beside scattered faint freckles and a single hair.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_2114677 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_2114677/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_2114677, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_2114677.jpg as served by ISIC, SHA-256 a44831f8740d6092542b201ddc69cf45dee302acaae2a05a72001e4db892b12a; oriented box left 0, top 0, right 1607, bottom 1524; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1347 px; output SHA-256 3a6b8e6cd65d89b637e6682ec9d2c37b042ad6d8ec9cfb9535e7dbadd3f26073.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_2114677, collection 251, lesion IL_7131880; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    },
+    {
+      "id": "img-s20261204-01-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261204-screening/01-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "Polarized dermoscopy shows an asymmetric brown-to-gray central blotch with a darker focal center, faint light-brown adjacent pigment patches and background pink vessels.",
+      "caption": "Polarized dermoscopy shows an asymmetric brown-to-gray central blotch with a darker focal center, faint light-brown adjacent pigment patches and background pink vessels.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0638700 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0638700/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0638700, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0638700.jpg as served by ISIC, SHA-256 b2bf8a0314357bc8c78f8e79c916ac8358a081353bdc66d9e63d1c58bf61790f; oriented box left 0, top 0, right 2611, bottom 3482; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 9a60b22302334c87c2009d11979847c1bdc757719557a29961806d9a4f821492.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_0638700, collection 251, lesion IL_7131880; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Cutaneous melanoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-s20261204-01-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small, understated dark gray-brown spot sits on pale sun-damaged back skin beside scattered faint freckles and a single hair."
+    },
+    {
+      "id": "obs-s20261204-01-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Polarized dermoscopy shows an asymmetric brown-to-gray central blotch with a darker focal center, faint light-brown adjacent pigment patches and background pink vessels."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-s20261204-01",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-s20261204-01-clinical",
+        "obs-s20261204-01-dermoscopy"
+      ],
+      "text": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Seborrheic keratosis",
+      "supportingFeatures": [
+        "A small, understated dark gray-brown spot sits on pale sun-damaged back skin beside scattered faint freckles and a single hair."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-s20261204-01-a",
+      "title": "Describe before interpreting",
+      "text": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion."
+    },
+    {
+      "id": "tp-s20261204-01-b",
+      "title": "Keep evidence levels separate",
+      "text": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A small, understated dark gray-brown spot sits on pale sun-damaged back skin beside scattered faint freckles and a single hair.",
+    "dermoscopicObservation": "Polarized dermoscopy shows an asymmetric brown-to-gray central blotch with a darker focal center, faint light-brown adjacent pigment patches and background pink vessels.",
+    "addedValue": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+    "reasoningImpact": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion.",
+    "limits": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion.",
+    "comparison": {
+      "clinicalClue": "A small, understated dark gray-brown spot sits on pale sun-damaged back skin beside scattered faint freckles and a single hair.",
+      "dermoscopicClue": "Polarized dermoscopy shows an asymmetric brown-to-gray central blotch with a darker focal center, faint light-brown adjacent pigment patches and background pink vessels.",
+      "addedInformation": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+      "diagnosticConflict": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+      "teachingRule": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion."
+    }
+  },
+  "modalityIntegration": "A small, understated dark gray-brown spot sits on pale sun-damaged back skin beside scattered faint freckles and a single hair. Polarized dermoscopy shows an asymmetric brown-to-gray central blotch with a darker focal center, faint light-brown adjacent pigment patches and background pink vessels.",
+  "compareWith": [
+    "cmp-s20261204-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+
+freezeCase({
+  "id": "case-s20261204-02",
+  "slug": "s20261204-02",
+  "title": "A tan patch with a dark eccentric focus among hairs",
+  "diagnosisLabel": "Seborrheic keratosis",
+  "diseaseId": "seborrheic-keratosis",
+  "category": "Benign keratinocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk"
+  },
+  "images": [
+    {
+      "id": "img-s20261204-02-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261204-screening/02-clinical.jpg",
+      "dimensions": {
+        "width": 1066,
+        "height": 1420
+      },
+      "alt": "A light-brown multi-shaded patch on hairy trunk skin contains a conspicuous dark brown-black eccentric focus near its lower edge.",
+      "caption": "A light-brown multi-shaded patch on hairy trunk skin contains a conspicuous dark brown-black eccentric focus near its lower edge.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_2214759 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_2214759/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_2214759, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_2214759.jpg as served by ISIC, SHA-256 466a3972755513d8851c0bec98008a1916aa387a60a9a048fa6fd08714ff3486; oriented box left 0, top 0, right 1383, bottom 1843; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1066 by 1420 px; output SHA-256 bea73dede8d1b49cac8bfa5374159b536fd1a75467a472115015c3974cc8288f.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_2214759, collection 251, lesion IL_2920159; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    },
+    {
+      "id": "img-s20261204-02-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261204-screening/02-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "Close inspection shows a broad warm-tan irregularly bordered plaque with a dark brown-black eccentric cluster, tiny pale pinpoint dots and fine surrounding vessels.",
+      "caption": "Close inspection shows a broad warm-tan irregularly bordered plaque with a dark brown-black eccentric cluster, tiny pale pinpoint dots and fine surrounding vessels.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_4486613 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_4486613/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_4486613, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_4486613.jpg as served by ISIC, SHA-256 ac8b8b99b4b9afc19f1ea9d33f694a0b507bbc6834aae1b136ee08dfe2af6736; oriented box left 0, top 0, right 1951, bottom 2602; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 8c6bc63aec193d4363ee53a10099796a73b4a8fc064b7b6dcf11f3a840a6218a.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_4486613, collection 251, lesion IL_2920159; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Seborrheic keratosis",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-s20261204-02-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A light-brown multi-shaded patch on hairy trunk skin contains a conspicuous dark brown-black eccentric focus near its lower edge."
+    },
+    {
+      "id": "obs-s20261204-02-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Close inspection shows a broad warm-tan irregularly bordered plaque with a dark brown-black eccentric cluster, tiny pale pinpoint dots and fine surrounding vessels."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-s20261204-02",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-s20261204-02-clinical",
+        "obs-s20261204-02-dermoscopy"
+      ],
+      "text": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Cutaneous melanoma",
+      "supportingFeatures": [
+        "A light-brown multi-shaded patch on hairy trunk skin contains a conspicuous dark brown-black eccentric focus near its lower edge."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-s20261204-02-a",
+      "title": "Describe before interpreting",
+      "text": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues."
+    },
+    {
+      "id": "tp-s20261204-02-b",
+      "title": "Keep evidence levels separate",
+      "text": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A light-brown multi-shaded patch on hairy trunk skin contains a conspicuous dark brown-black eccentric focus near its lower edge.",
+    "dermoscopicObservation": "Close inspection shows a broad warm-tan irregularly bordered plaque with a dark brown-black eccentric cluster, tiny pale pinpoint dots and fine surrounding vessels.",
+    "addedValue": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+    "reasoningImpact": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues.",
+    "limits": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues.",
+    "comparison": {
+      "clinicalClue": "A light-brown multi-shaded patch on hairy trunk skin contains a conspicuous dark brown-black eccentric focus near its lower edge.",
+      "dermoscopicClue": "Close inspection shows a broad warm-tan irregularly bordered plaque with a dark brown-black eccentric cluster, tiny pale pinpoint dots and fine surrounding vessels.",
+      "addedInformation": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+      "diagnosticConflict": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+      "teachingRule": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues."
+    }
+  },
+  "modalityIntegration": "A light-brown multi-shaded patch on hairy trunk skin contains a conspicuous dark brown-black eccentric focus near its lower edge. Close inspection shows a broad warm-tan irregularly bordered plaque with a dark brown-black eccentric cluster, tiny pale pinpoint dots and fine surrounding vessels.",
+  "compareWith": [
+    "cmp-s20261204-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+
+freezeCase({
+  "id": "case-s20261204-03",
+  "slug": "s20261204-03",
+  "title": "A raised red-violet plaque with a dark rim",
+  "diagnosisLabel": "Cutaneous melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancy",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower extremity"
+  },
+  "images": [
+    {
+      "id": "img-s20261204-03-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261204-screening/03-clinical.jpg",
+      "dimensions": {
+        "width": 1280,
+        "height": 960
+      },
+      "alt": "An asymmetric raised red-violet plaque on the leg shows patchy surface scale, a yellowish central crusted area and darker brown-black borders along two sides.",
+      "caption": "An asymmetric raised red-violet plaque on the leg shows patchy surface scale, a yellowish central crusted area and darker brown-black borders along two sides.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_1135829 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_1135829/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_1135829, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_1135829.jpg as served by ISIC, SHA-256 c35d94387dfdeb68d438dcec2c71b02034c028859f6d687f590ecbcf2ef0a065; oriented box left 0, top 0, right 1280, bottom 960; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1280 by 960 px; output SHA-256 1a56d2e0e5bd5ab84f6d0477b335b0ef7be322dd3db5dceae43d09e97a9dc9a8.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_1135829, collection 251, lesion IL_4512262; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    },
+    {
+      "id": "img-s20261204-03-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261204-screening/03-dermoscopy.jpg",
+      "dimensions": {
+        "width": 960,
+        "height": 1280
+      },
+      "alt": "Within a dark circular optical vignette and cool color cast, the close view shows a pink-red raised body with flaky white scale and an eccentric dark brown edge.",
+      "caption": "Within a dark circular optical vignette and cool color cast, the close view shows a pink-red raised body with flaky white scale and an eccentric dark brown edge.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_5033005 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_5033005/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_5033005, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_5033005.jpg as served by ISIC, SHA-256 6951df52e820f1f4e665d4b2191af4d81c6420a7a32daf3650418a8492382b40; oriented box left 0, top 0, right 960, bottom 1280; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 960 by 1280 px; output SHA-256 108f62222359a1987ae0b3a2c27e117753bccccd75ebee650ca40dec554232d2.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_5033005, collection 251, lesion IL_4512262; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Cutaneous melanoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-s20261204-03-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "An asymmetric raised red-violet plaque on the leg shows patchy surface scale, a yellowish central crusted area and darker brown-black borders along two sides."
+    },
+    {
+      "id": "obs-s20261204-03-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Within a dark circular optical vignette and cool color cast, the close view shows a pink-red raised body with flaky white scale and an eccentric dark brown edge."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-s20261204-03",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-s20261204-03-clinical",
+        "obs-s20261204-03-dermoscopy"
+      ],
+      "text": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanocytic nevus",
+      "supportingFeatures": [
+        "An asymmetric raised red-violet plaque on the leg shows patchy surface scale, a yellowish central crusted area and darker brown-black borders along two sides."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-s20261204-03-a",
+      "title": "Describe before interpreting",
+      "text": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor."
+    },
+    {
+      "id": "tp-s20261204-03-b",
+      "title": "Keep evidence levels separate",
+      "text": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "An asymmetric raised red-violet plaque on the leg shows patchy surface scale, a yellowish central crusted area and darker brown-black borders along two sides.",
+    "dermoscopicObservation": "Within a dark circular optical vignette and cool color cast, the close view shows a pink-red raised body with flaky white scale and an eccentric dark brown edge.",
+    "addedValue": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+    "reasoningImpact": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor.",
+    "limits": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor.",
+    "comparison": {
+      "clinicalClue": "An asymmetric raised red-violet plaque on the leg shows patchy surface scale, a yellowish central crusted area and darker brown-black borders along two sides.",
+      "dermoscopicClue": "Within a dark circular optical vignette and cool color cast, the close view shows a pink-red raised body with flaky white scale and an eccentric dark brown edge.",
+      "addedInformation": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+      "diagnosticConflict": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+      "teachingRule": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor."
+    }
+  },
+  "modalityIntegration": "An asymmetric raised red-violet plaque on the leg shows patchy surface scale, a yellowish central crusted area and darker brown-black borders along two sides. Within a dark circular optical vignette and cool color cast, the close view shows a pink-red raised body with flaky white scale and an eccentric dark brown edge.",
+  "compareWith": [
+    "cmp-s20261204-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+
+freezeCase({
+  "id": "case-s20261204-04",
+  "slug": "s20261204-04",
+  "title": "A smooth pale pink papule beside a faint tan patch",
+  "diagnosisLabel": "Melanocytic nevus",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign melanocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower extremity"
+  },
+  "images": [
+    {
+      "id": "img-s20261204-04-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261204-screening/04-clinical.jpg",
+      "dimensions": {
+        "width": 1204,
+        "height": 1059
+      },
+      "alt": "On pale leg skin, a small smooth pink-tan dome-shaped papule sits next to a faint light-tan flat patch and scattered fine telangiectasias.",
+      "caption": "On pale leg skin, a small smooth pink-tan dome-shaped papule sits next to a faint light-tan flat patch and scattered fine telangiectasias.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_9905557 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_9905557/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_9905557, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_9905557.jpg as served by ISIC, SHA-256 60b76b1513e1ad6cea286ad57096ff046be28c4c41d50f1115d0d3072a219af0; oriented box left 0, top 0, right 1204, bottom 1059; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1204 by 1059 px; output SHA-256 33b02caae87d2f260f4636622268bb56844efecdaf359ac9ad031378d85b4542.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_9905557, collection 251, lesion IL_6061997; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    },
+    {
+      "id": "img-s20261204-04-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261204-screening/04-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "Dermoscopy reveals a well-circumscribed pale pink-tan oval papule with a single pinpoint brown speck at one pole, beside a soft tan structureless patch.",
+      "caption": "Dermoscopy reveals a well-circumscribed pale pink-tan oval papule with a single pinpoint brown speck at one pole, beside a soft tan structureless patch.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0151137 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0151137/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0151137, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0151137.jpg as served by ISIC, SHA-256 62427d5c97a366608db8cb4fa24f42c8fac32aca2165d4f6a49304e11ab07f9f; oriented box left 0, top 0, right 2771, bottom 3694; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 a8bba686bd48fcd8ab05f43fa6e98d9ea0730316fa7f6e8071b7d32a89ab2987.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_0151137, collection 251, lesion IL_6061997; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanocytic nevus",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-s20261204-04-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "On pale leg skin, a small smooth pink-tan dome-shaped papule sits next to a faint light-tan flat patch and scattered fine telangiectasias."
+    },
+    {
+      "id": "obs-s20261204-04-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Dermoscopy reveals a well-circumscribed pale pink-tan oval papule with a single pinpoint brown speck at one pole, beside a soft tan structureless patch."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-s20261204-04",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-s20261204-04-clinical",
+        "obs-s20261204-04-dermoscopy"
+      ],
+      "text": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Cutaneous melanoma",
+      "supportingFeatures": [
+        "On pale leg skin, a small smooth pink-tan dome-shaped papule sits next to a faint light-tan flat patch and scattered fine telangiectasias."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-s20261204-04-a",
+      "title": "Describe before interpreting",
+      "text": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny."
+    },
+    {
+      "id": "tp-s20261204-04-b",
+      "title": "Keep evidence levels separate",
+      "text": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "On pale leg skin, a small smooth pink-tan dome-shaped papule sits next to a faint light-tan flat patch and scattered fine telangiectasias.",
+    "dermoscopicObservation": "Dermoscopy reveals a well-circumscribed pale pink-tan oval papule with a single pinpoint brown speck at one pole, beside a soft tan structureless patch.",
+    "addedValue": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+    "reasoningImpact": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny.",
+    "limits": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny.",
+    "comparison": {
+      "clinicalClue": "On pale leg skin, a small smooth pink-tan dome-shaped papule sits next to a faint light-tan flat patch and scattered fine telangiectasias.",
+      "dermoscopicClue": "Dermoscopy reveals a well-circumscribed pale pink-tan oval papule with a single pinpoint brown speck at one pole, beside a soft tan structureless patch.",
+      "addedInformation": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+      "diagnosticConflict": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+      "teachingRule": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny."
+    }
+  },
+  "modalityIntegration": "On pale leg skin, a small smooth pink-tan dome-shaped papule sits next to a faint light-tan flat patch and scattered fine telangiectasias. Dermoscopy reveals a well-circumscribed pale pink-tan oval papule with a single pinpoint brown speck at one pole, beside a soft tan structureless patch.",
+  "compareWith": [
+    "cmp-s20261204-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+
+freezeCase({
+  "id": "case-s20261204-05",
+  "slug": "s20261204-05",
+  "title": "A flat pink patch with a pale scar-like center",
+  "diagnosisLabel": "Basal cell carcinoma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Keratinocytic malignancy",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Upper extremity"
+  },
+  "images": [
+    {
+      "id": "img-s20261204-05-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261204-screening/05-clinical.jpg",
+      "dimensions": {
+        "width": 1268,
+        "height": 1420
+      },
+      "alt": "An irregular flat pink patch on an extremity has a whitish scar-like lower center and a brighter pink upper edge with fine superficial scale and tiny crusts.",
+      "caption": "An irregular flat pink patch on an extremity has a whitish scar-like lower center and a brighter pink upper edge with fine superficial scale and tiny crusts.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0133773 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0133773/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0133773, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0133773.jpg as served by ISIC, SHA-256 c13758263cab836248ca4c1f0b7d9d5fb11c042980f99925cd12dbae22e4e7ca; oriented box left 0, top 0, right 1615, bottom 1808; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1268 by 1420 px; output SHA-256 7b9547f63d739c72569662a70c56708dcd902ae70415b3619950a17abc18341c.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_0133773, collection 251, lesion IL_1022413; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    },
+    {
+      "id": "img-s20261204-05-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261204-screening/05-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "Polarized dermoscopy with dark peripheral vignetting shows a pale pink-white shiny center, pink peripheral zones with short fine red vessels, focal surface scale and crossing hairs.",
+      "caption": "Polarized dermoscopy with dark peripheral vignetting shows a pale pink-white shiny center, pink peripheral zones with short fine red vessels, focal surface scale and crossing hairs.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_5794546 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_5794546/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_5794546, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_5794546.jpg as served by ISIC, SHA-256 05540f3716bb51a382738f2c679b33460c2373cc423660b5269d7e3a3379323b; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 1c5f3128d38e1db7215a33ef921686cef1a6e783bd6d1e9793cede2ff174b284.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_5794546, collection 251, lesion IL_1022413; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Basal cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-s20261204-05-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "An irregular flat pink patch on an extremity has a whitish scar-like lower center and a brighter pink upper edge with fine superficial scale and tiny crusts."
+    },
+    {
+      "id": "obs-s20261204-05-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Polarized dermoscopy with dark peripheral vignetting shows a pale pink-white shiny center, pink peripheral zones with short fine red vessels, focal surface scale and crossing hairs."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-s20261204-05",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-s20261204-05-clinical",
+        "obs-s20261204-05-dermoscopy"
+      ],
+      "text": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Squamous cell carcinoma",
+      "supportingFeatures": [
+        "An irregular flat pink patch on an extremity has a whitish scar-like lower center and a brighter pink upper edge with fine superficial scale and tiny crusts."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-s20261204-05-a",
+      "title": "Describe before interpreting",
+      "text": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar."
+    },
+    {
+      "id": "tp-s20261204-05-b",
+      "title": "Keep evidence levels separate",
+      "text": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "An irregular flat pink patch on an extremity has a whitish scar-like lower center and a brighter pink upper edge with fine superficial scale and tiny crusts.",
+    "dermoscopicObservation": "Polarized dermoscopy with dark peripheral vignetting shows a pale pink-white shiny center, pink peripheral zones with short fine red vessels, focal surface scale and crossing hairs.",
+    "addedValue": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+    "reasoningImpact": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar.",
+    "limits": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar.",
+    "comparison": {
+      "clinicalClue": "An irregular flat pink patch on an extremity has a whitish scar-like lower center and a brighter pink upper edge with fine superficial scale and tiny crusts.",
+      "dermoscopicClue": "Polarized dermoscopy with dark peripheral vignetting shows a pale pink-white shiny center, pink peripheral zones with short fine red vessels, focal surface scale and crossing hairs.",
+      "addedInformation": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+      "diagnosticConflict": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+      "teachingRule": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar."
+    }
+  },
+  "modalityIntegration": "An irregular flat pink patch on an extremity has a whitish scar-like lower center and a brighter pink upper edge with fine superficial scale and tiny crusts. Polarized dermoscopy with dark peripheral vignetting shows a pale pink-white shiny center, pink peripheral zones with short fine red vessels, focal surface scale and crossing hairs.",
+  "compareWith": [
+    "cmp-s20261204-03"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+
+freezeCase({
+  "id": "case-s20261204-06",
+  "slug": "s20261204-06",
+  "title": "A fleshy red lobulated nodule on sun-damaged skin",
+  "diagnosisLabel": "Squamous cell carcinoma",
+  "diseaseId": "cutaneous-squamous-cell-carcinoma",
+  "category": "Keratinocytic malignancy",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk"
+  },
+  "images": [
+    {
+      "id": "img-s20261204-06-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261204-screening/06-clinical.jpg",
+      "dimensions": {
+        "width": 1110,
+        "height": 1420
+      },
+      "alt": "A sharply raised bright red-pink lobulated nodule with a glistening surface and scattered white specks stands on erythematous sun-damaged trunk skin near yellowish crusts.",
+      "caption": "A sharply raised bright red-pink lobulated nodule with a glistening surface and scattered white specks stands on erythematous sun-damaged trunk skin near yellowish crusts.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0765095 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0765095/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0765095, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0765095.jpg as served by ISIC, SHA-256 110961220a9bd4de236cca623a166fb70f883fc0d1e552e3cb5afaa661201f2e; oriented box left 0, top 0, right 1631, bottom 2086; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1110 by 1420 px; output SHA-256 1b334fb364758d8c4c85ff71332b8665f35adb33e130ed43db6b59210365af3b.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_0765095, collection 251, lesion IL_9826099; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    },
+    {
+      "id": "img-s20261204-06-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261204-screening/06-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "Close polarized view shows a bright pink-red lobulated surface divided by thick pale white intersecting bands enclosing prominent looped, coiled and irregular red vessels with focal bleeding.",
+      "caption": "Close polarized view shows a bright pink-red lobulated surface divided by thick pale white intersecting bands enclosing prominent looped, coiled and irregular red vessels with focal bleeding.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0437776 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0437776/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0437776, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0437776.jpg as served by ISIC, SHA-256 f015ec52e42210f67c5494c0e55c85e55facf83918bfb64d1d92e1e3f77338ef; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 140736298cff09a9286ca8747994086dad28ab89c63b75e2ee2b99fd8964acf6.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, CSV metadata, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_0437776, collection 251, lesion IL_9826099; matching lesion identifier, CC-BY rights and lesion-level histopathology in archive metadata."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Squamous cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-s20261204-06-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A sharply raised bright red-pink lobulated nodule with a glistening surface and scattered white specks stands on erythematous sun-damaged trunk skin near yellowish crusts."
+    },
+    {
+      "id": "obs-s20261204-06-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Close polarized view shows a bright pink-red lobulated surface divided by thick pale white intersecting bands enclosing prominent looped, coiled and irregular red vessels with focal bleeding."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-s20261204-06",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-s20261204-06-clinical",
+        "obs-s20261204-06-dermoscopy"
+      ],
+      "text": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Basal cell carcinoma",
+      "supportingFeatures": [
+        "A sharply raised bright red-pink lobulated nodule with a glistening surface and scattered white specks stands on erythematous sun-damaged trunk skin near yellowish crusts."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-s20261204-06-a",
+      "title": "Describe before interpreting",
+      "text": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
+    },
+    {
+      "id": "tp-s20261204-06-b",
+      "title": "Keep evidence levels separate",
+      "text": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A sharply raised bright red-pink lobulated nodule with a glistening surface and scattered white specks stands on erythematous sun-damaged trunk skin near yellowish crusts.",
+    "dermoscopicObservation": "Close polarized view shows a bright pink-red lobulated surface divided by thick pale white intersecting bands enclosing prominent looped, coiled and irregular red vessels with focal bleeding.",
+    "addedValue": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+    "reasoningImpact": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis.",
+    "limits": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis.",
+    "comparison": {
+      "clinicalClue": "A sharply raised bright red-pink lobulated nodule with a glistening surface and scattered white specks stands on erythematous sun-damaged trunk skin near yellowish crusts.",
+      "dermoscopicClue": "Close polarized view shows a bright pink-red lobulated surface divided by thick pale white intersecting bands enclosing prominent looped, coiled and irregular red vessels with focal bleeding.",
+      "addedInformation": "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence.",
+      "diagnosticConflict": "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.",
+      "teachingRule": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
+    }
+  },
+  "modalityIntegration": "A sharply raised bright red-pink lobulated nodule with a glistening surface and scattered white specks stands on erythematous sun-damaged trunk skin near yellowish crusts. Close polarized view shows a bright pink-red lobulated surface divided by thick pale white intersecting bands enclosing prominent looped, coiled and irregular red vessels with focal bleeding.",
+  "compareWith": [
+    "cmp-s20261204-03"
   ],
   "recordedScreeningDecision": null,
   "patterns": [],

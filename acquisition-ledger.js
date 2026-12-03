@@ -7095,6 +7095,425 @@ row({
   "dateChecked": "2026-12-03",
   "integrated": true,
   "caseId": "case-x20261203-10"
+}),
+row({
+  "id": "cand-s20261204-01",
+  "goal": 38,
+  "diagnosisLabel": "Cutaneous melanoma",
+  "sourceLabel": "HIBA Skin Lesions (2019–2022), ISIC Archive collection 251",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_2114677/",
+  "partnerUrl": "https://api.isic-archive.com/images/ISIC_0638700/",
+  "author": "Hospital Italiano de Buenos Aires",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Posterior trunk",
+  "verificationStrength": "lesion_level_public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Compare this compact asymmetric dark blotch with the broader tan keratotic plaque; small size on sun-damaged skin does not rule out a serious lesion.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/01-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_2114677",
+      "sourceFile": "ISIC_2114677.jpg",
+      "sourceSha256": "a44831f8740d6092542b201ddc69cf45dee302acaae2a05a72001e4db892b12a",
+      "box": [
+        0,
+        0,
+        1607,
+        1524
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1347 px",
+      "assetSha256": "3a6b8e6cd65d89b637e6682ec9d2c37b042ad6d8ec9cfb9535e7dbadd3f26073",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1347
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/01-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_0638700",
+      "sourceFile": "ISIC_0638700.jpg",
+      "sourceSha256": "b2bf8a0314357bc8c78f8e79c916ac8358a081353bdc66d9e63d1c58bf61790f",
+      "box": [
+        0,
+        0,
+        2611,
+        3482
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px",
+      "assetSha256": "9a60b22302334c87c2009d11979847c1bdc757719557a29961806d9a4f821492",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1065,
+        1420
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "Both image records share lesion ID IL_7131880. ISIC collection 251 and DataCite DOI 10.34970/587329 record CC BY 4.0; per-image CC-BY and matching lesion-level histopathology checked against public API and CSV. De-identified release reports ethics approval and consent waiver for secondary use. Full frames inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-04",
+  "integrated": true,
+  "caseId": "case-s20261204-01"
+}),
+
+row({
+  "id": "cand-s20261204-02",
+  "goal": 38,
+  "diagnosisLabel": "Seborrheic keratosis",
+  "sourceLabel": "HIBA Skin Lesions (2019–2022), ISIC Archive collection 251",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_2214759/",
+  "partnerUrl": "https://api.isic-archive.com/images/ISIC_4486613/",
+  "author": "Hospital Italiano de Buenos Aires",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Anterior trunk",
+  "verificationStrength": "lesion_level_public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "An eccentric dark focus within a tan patch mimics pigmented malignancy closely; evaluate the entire plaque and keep tissue confirmation separate from visual cues.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/02-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_2214759",
+      "sourceFile": "ISIC_2214759.jpg",
+      "sourceSha256": "466a3972755513d8851c0bec98008a1916aa387a60a9a048fa6fd08714ff3486",
+      "box": [
+        0,
+        0,
+        1383,
+        1843
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1066 by 1420 px",
+      "assetSha256": "bea73dede8d1b49cac8bfa5374159b536fd1a75467a472115015c3974cc8288f",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1066,
+        1420
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/02-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_4486613",
+      "sourceFile": "ISIC_4486613.jpg",
+      "sourceSha256": "ac8b8b99b4b9afc19f1ea9d33f694a0b507bbc6834aae1b136ee08dfe2af6736",
+      "box": [
+        0,
+        0,
+        1951,
+        2602
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px",
+      "assetSha256": "8c6bc63aec193d4363ee53a10099796a73b4a8fc064b7b6dcf11f3a840a6218a",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1065,
+        1420
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "Both image records share lesion ID IL_2920159. ISIC collection 251 and DataCite DOI 10.34970/587329 record CC BY 4.0; per-image CC-BY and matching lesion-level histopathology checked against public API and CSV. De-identified release reports ethics approval and consent waiver for secondary use. Full frames inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-04",
+  "integrated": true,
+  "caseId": "case-s20261204-02"
+}),
+
+row({
+  "id": "cand-s20261204-03",
+  "goal": 38,
+  "diagnosisLabel": "Cutaneous melanoma",
+  "sourceLabel": "HIBA Skin Lesions (2019–2022), ISIC Archive collection 251",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_1135829/",
+  "partnerUrl": "https://api.isic-archive.com/images/ISIC_5033005/",
+  "author": "Hospital Italiano de Buenos Aires",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Lower extremity",
+  "verificationStrength": "lesion_level_public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Compare this pink-red plaque bearing eccentric dark pigment with the pale smooth dome-shaped papule; dominant redness does not exclude a serious pigmented tumor.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/03-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_1135829",
+      "sourceFile": "ISIC_1135829.jpg",
+      "sourceSha256": "c35d94387dfdeb68d438dcec2c71b02034c028859f6d687f590ecbcf2ef0a065",
+      "box": [
+        0,
+        0,
+        1280,
+        960
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1280 by 960 px",
+      "assetSha256": "1a56d2e0e5bd5ab84f6d0477b335b0ef7be322dd3db5dceae43d09e97a9dc9a8",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1280,
+        960
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/03-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_5033005",
+      "sourceFile": "ISIC_5033005.jpg",
+      "sourceSha256": "6951df52e820f1f4e665d4b2191af4d81c6420a7a32daf3650418a8492382b40",
+      "box": [
+        0,
+        0,
+        960,
+        1280
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 960 by 1280 px",
+      "assetSha256": "108f62222359a1987ae0b3a2c27e117753bccccd75ebee650ca40dec554232d2",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        960,
+        1280
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "Both image records share lesion ID IL_4512262. ISIC collection 251 and DataCite DOI 10.34970/587329 record CC BY 4.0; per-image CC-BY and matching lesion-level histopathology checked against public API and CSV. De-identified release reports ethics approval and consent waiver for secondary use. Full frames inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-04",
+  "integrated": true,
+  "caseId": "case-s20261204-03"
+}),
+
+row({
+  "id": "cand-s20261204-04",
+  "goal": 38,
+  "diagnosisLabel": "Melanocytic nevus",
+  "sourceLabel": "HIBA Skin Lesions (2019–2022), ISIC Archive collection 251",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_9905557/",
+  "partnerUrl": "https://api.isic-archive.com/images/ISIC_0151137/",
+  "author": "Hospital Italiano de Buenos Aires",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Lower extremity",
+  "verificationStrength": "lesion_level_public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Compare this uniform pale smooth papule with the crusted red-violet eccentric-pigment plaque; pale pink lesions still warrant careful clinical and dermoscopic scrutiny.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/04-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_9905557",
+      "sourceFile": "ISIC_9905557.jpg",
+      "sourceSha256": "60b76b1513e1ad6cea286ad57096ff046be28c4c41d50f1115d0d3072a219af0",
+      "box": [
+        0,
+        0,
+        1204,
+        1059
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1204 by 1059 px",
+      "assetSha256": "33b02caae87d2f260f4636622268bb56844efecdaf359ac9ad031378d85b4542",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1204,
+        1059
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/04-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_0151137",
+      "sourceFile": "ISIC_0151137.jpg",
+      "sourceSha256": "62427d5c97a366608db8cb4fa24f42c8fac32aca2165d4f6a49304e11ab07f9f",
+      "box": [
+        0,
+        0,
+        2771,
+        3694
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px",
+      "assetSha256": "a8bba686bd48fcd8ab05f43fa6e98d9ea0730316fa7f6e8071b7d32a89ab2987",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1065,
+        1420
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "Both image records share lesion ID IL_6061997. ISIC collection 251 and DataCite DOI 10.34970/587329 record CC BY 4.0; per-image CC-BY and matching lesion-level histopathology checked against public API and CSV. De-identified release reports ethics approval and consent waiver for secondary use. Full frames inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-04",
+  "integrated": true,
+  "caseId": "case-s20261204-04"
+}),
+
+row({
+  "id": "cand-s20261204-05",
+  "goal": 38,
+  "diagnosisLabel": "Basal cell carcinoma",
+  "sourceLabel": "HIBA Skin Lesions (2019–2022), ISIC Archive collection 251",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_0133773/",
+  "partnerUrl": "https://api.isic-archive.com/images/ISIC_5794546/",
+  "author": "Hospital Italiano de Buenos Aires",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Upper extremity",
+  "verificationStrength": "lesion_level_public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Compare this flat pink scar-like patch with the raised lobulated red nodule; subtle pink patches with focal erosion can be mistaken for eczema or a small scar.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/05-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_0133773",
+      "sourceFile": "ISIC_0133773.jpg",
+      "sourceSha256": "c13758263cab836248ca4c1f0b7d9d5fb11c042980f99925cd12dbae22e4e7ca",
+      "box": [
+        0,
+        0,
+        1615,
+        1808
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1268 by 1420 px",
+      "assetSha256": "7b9547f63d739c72569662a70c56708dcd902ae70415b3619950a17abc18341c",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1268,
+        1420
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/05-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_5794546",
+      "sourceFile": "ISIC_5794546.jpg",
+      "sourceSha256": "05540f3716bb51a382738f2c679b33460c2373cc423660b5269d7e3a3379323b",
+      "box": [
+        0,
+        0,
+        3024,
+        4032
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px",
+      "assetSha256": "1c5f3128d38e1db7215a33ef921686cef1a6e783bd6d1e9793cede2ff174b284",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1065,
+        1420
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "Both image records share lesion ID IL_1022413. ISIC collection 251 and DataCite DOI 10.34970/587329 record CC BY 4.0; per-image CC-BY and matching lesion-level histopathology checked against public API and CSV. De-identified release reports ethics approval and consent waiver for secondary use. Full frames inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-04",
+  "integrated": true,
+  "caseId": "case-s20261204-05"
+}),
+
+row({
+  "id": "cand-s20261204-06",
+  "goal": 38,
+  "diagnosisLabel": "Squamous cell carcinoma",
+  "sourceLabel": "HIBA Skin Lesions (2019–2022), ISIC Archive collection 251",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_0765095/",
+  "partnerUrl": "https://api.isic-archive.com/images/ISIC_0437776/",
+  "author": "Hospital Italiano de Buenos Aires",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Anterior trunk",
+  "verificationStrength": "lesion_level_public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/06-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_0765095",
+      "sourceFile": "ISIC_0765095.jpg",
+      "sourceSha256": "110961220a9bd4de236cca623a166fb70f883fc0d1e552e3cb5afaa661201f2e",
+      "box": [
+        0,
+        0,
+        1631,
+        2086
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1110 by 1420 px",
+      "assetSha256": "1b334fb364758d8c4c85ff71332b8665f35adb33e130ed43db6b59210365af3b",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1110,
+        1420
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261204-screening/06-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 251",
+      "panel": "ISIC_0437776",
+      "sourceFile": "ISIC_0437776.jpg",
+      "sourceSha256": "f015ec52e42210f67c5494c0e55c85e55facf83918bfb64d1d92e1e3f77338ef",
+      "box": [
+        0,
+        0,
+        3024,
+        4032
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px",
+      "assetSha256": "140736298cff09a9286ca8747994086dad28ab89c63b75e2ee2b99fd8964acf6",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1065,
+        1420
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "Both image records share lesion ID IL_9826099. ISIC collection 251 and DataCite DOI 10.34970/587329 record CC BY 4.0; per-image CC-BY and matching lesion-level histopathology checked against public API and CSV. De-identified release reports ethics approval and consent waiver for secondary use. Full frames inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-04",
+  "integrated": true,
+  "caseId": "case-s20261204-06"
 })
     ])
   });
