@@ -19,7 +19,7 @@ const starter = starterIds.map(id => cases.find(row => row.id === id));
 const untranslated = cases.filter(row => !row.complete).sort((a, b) => a.id.localeCompare(b.id));
 const report = `# German translation checkpoint
 
-Branch: codex/german-batch-77. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -32,7 +32,7 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Starter cases covered in that scope: ${starter.filter(row => row.complete).length}/${starter.length}
 - Starter explanation fields translated: ${starter.reduce((sum, row) => sum + row.translated, 0)}/${starter.reduce((sum, row) => sum + row.total, 0)}
 
-Latest batch: the two BCC dermoscopy cases, case-g18-01 through case-g18-16 and case-g21-01 through case-g21-02; 20 cases and 310 existing fields covered.
+Latest batch: all 23 remaining cases in the core explanation scope; 357 existing fields covered. The core scope is complete for all 100 cases. Other case-record fields and specialized modules remain partly untranslated.
 
 ## Explanation scope
 
@@ -60,7 +60,7 @@ Run the complete test suite for current validation counts. Syntax, whitespace an
 
 ## Next case IDs with missing explanation fields in scope
 
-${untranslated.slice(0, 10).map(row => `- ${row.id}: ${row.translated}/${row.total} fields`).join("\n")}
+${untranslated.length ? untranslated.slice(0, 10).map(row => `- ${row.id}: ${row.translated}/${row.total} fields`).join("\n") : "None in this scope. Continue with the remaining record fields listed above."}
 
 ## Translated note IDs
 
