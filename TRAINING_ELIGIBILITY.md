@@ -6,9 +6,9 @@ Eligibility uses stored case metadata: local image and diagnosis-neutral public 
 
 ## Summary
 
-- Total cases in development dataset: 100
+- Total cases in development dataset: 105
 - Core-training eligible: 43
-- Context-only: 57
+- Context-only: 62
 - Excluded: 0
 - Core benign: 18
 - Core malignant: 23
@@ -130,6 +130,11 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-b20261203-20: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
 - case-b20261203-21: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
 - case-b20261203-22: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-t20261203-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-t20261203-02: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-t20261203-03: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-t20261203-04: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-t20261203-05: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 
 ## Excluded cases
 

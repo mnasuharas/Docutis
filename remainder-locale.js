@@ -6,6 +6,8 @@
   // These drafts are not clinician reviewed and do not change review status.
   // Drug names, strengths, doses, frequencies' numbers, durations' numbers and units are preserved.
   const entries = {
+  "Posterior trunk": "Gövdenin arka yüzü",
+  "Lateral trunk": "Gövdenin yan yüzü",
   "Anterior trunk": "Gövdenin ön yüzü",
   "Back": "Sırt",
   "Upper extremity": "Üst ekstremite",
