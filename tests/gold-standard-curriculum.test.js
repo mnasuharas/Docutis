@@ -108,7 +108,7 @@ test("pattern-rich needs a visible dermoscopic diagnostic structure and equivoca
   assert.equal(JSON.stringify(rich.filter(id => !/^case-g2[67]-|^case-g3[01]-/.test(id))), JSON.stringify(["case-g21-08", ...goal25]));
   assert.ok(rich.includes("case-g30-01"));
   assert.ok(rich.includes("case-g31-01"));
-  assert.equal(JSON.stringify(equivocalPairIds(data)), JSON.stringify(["case-g24-01", "case-g24-02"]));
+  assert.equal(JSON.stringify(equivocalPairIds(data)), JSON.stringify(["case-g24-01", "case-g24-02", "case-b20261203-02", "case-b20261203-03", "case-b20261203-04", "case-b20261203-05"]));
   for (const id of equivocalPairIds(data)) assert.equal(rich.includes(id), false);
   const weakened = clone(data);
   for (const pattern of weakened.cases.find(item => item.id === "case-g25-04").patterns) pattern.certainty = "uncertain";
@@ -178,7 +178,7 @@ test("scalp is not counted as face, and special-site pairs are named honestly", 
   assert.equal(specialSite("Face, periorbital region"), "face");
   assert.equal(specialSite("Left heel, plantar sole"), "acral");
   const metrics = buildPairedMetrics();
-  assert.equal(JSON.stringify(metrics.specialSiteTruePairs.filter(id => !/^case-g2[67]-/.test(id))), JSON.stringify(["case-g24-01", "case-g25-04", "case-g25-05", "case-g25-06", "case-g30-01", "case-g33-01", "case-b20261202-01", "case-b20261202-02", "case-b20261202-05", "case-b20261202-11", "case-b20261202-12", "case-b20261202-13", "case-b20261202-14", "case-b20261202-15", "case-b20261202-16", "case-b20261202-17", "case-b20261202-18"]));
+  assert.equal(JSON.stringify(metrics.specialSiteTruePairs.filter(id => !/^case-g2[67]-/.test(id))), JSON.stringify(["case-g24-01", "case-g25-04", "case-g25-05", "case-g25-06", "case-g30-01", "case-g33-01", "case-b20261202-01", "case-b20261202-02", "case-b20261202-05", "case-b20261202-11", "case-b20261202-12", "case-b20261202-13", "case-b20261202-14", "case-b20261202-15", "case-b20261202-16", "case-b20261202-17", "case-b20261202-18", "case-b20261203-01", "case-b20261203-02", "case-b20261203-03", "case-b20261203-04", "case-b20261203-05"]));
   assert.equal(metrics.specialSiteTruePairs.includes("case-g25-03"), false);
 });
 

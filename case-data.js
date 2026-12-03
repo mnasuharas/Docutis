@@ -1020,6 +1020,7 @@
     }),
 
     teachingDiagnoses: Object.freeze([
+      Object.freeze({ id: "trichoblastoma", name: "Trichoblastoma", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Case linkage only; not a condition monograph or treatment record." }),
       Object.freeze({ id: "melanocytic-nevus", name: "Melanocytic nevus", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record." }),
       Object.freeze({ id: "seborrheic-keratosis", name: "Seborrheic keratosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record." }),
       Object.freeze({ id: "solar-lentigo", name: "Solar lentigo", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record." }),
@@ -1831,9 +1832,125 @@ Object.freeze({
   ],
   "informationGain": "dermoscopy_adds_support",
   "informationGainNote": "The closer view shows one thin brown line. The printed scale is not skin. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261203-01",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 4, panels a and b, show the clinical view and dermoscopy of one lesion, distinct from other panels.",
+  "clinicalImageIds": [
+    "img-b20261203-01a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261203-01b"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "A band alone does not distinguish these nail lesions. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261203-02",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 3, panels a and b, show the clinical view and dermoscopy of one lesion, distinct from other panels.",
+  "clinicalImageIds": [
+    "img-b20261203-02a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261203-02b"
+  ],
+  "informationGain": "dermoscopy_remains_equivocal",
+  "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261203-03",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 3, panels c and d, show the clinical view and dermoscopy of one lesion, distinct from other panels.",
+  "clinicalImageIds": [
+    "img-b20261203-03a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261203-03b"
+  ],
+  "informationGain": "dermoscopy_remains_equivocal",
+  "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261203-04",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2, panels a and b, show the clinical view and dermoscopy of one lesion, distinct from other panels.",
+  "clinicalImageIds": [
+    "img-b20261203-04a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261203-04b"
+  ],
+  "informationGain": "dermoscopy_remains_equivocal",
+  "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-b20261203-05",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Figure 2, panels c and d, show the clinical view and dermoscopy of one lesion, distinct from other panels.",
+  "clinicalImageIds": [
+    "img-b20261203-05a"
+  ],
+  "dermoscopicImageIds": [
+    "img-b20261203-05b"
+  ],
+  "informationGain": "dermoscopy_remains_equivocal",
+  "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric."
 })
     ]),
     comparisons: Object.freeze([
+      Object.freeze({
+  "id": "cmp-nail-fold-matrix-nevus",
+  "caseIdA": "case-b20261203-01",
+  "caseIdB": "case-g27-05",
+  "sharedFeatures": [
+    "Both show brown nail pigmentation."
+  ],
+  "favouringA": [
+    "Uneven fold pigmentation is visible. The source documents melanoma in situ."
+  ],
+  "favouringB": [
+    "The source documents a benign nail matrix nevus."
+  ],
+  "discriminator": null,
+  "commonTrap": "Treating any brown nail band as proof of melanoma.",
+  "limits": "The published tissue labels are the comparison reference. A photograph alone is not conclusive."
+}),
+      Object.freeze({
+  "id": "cmp-nasal-bcc-trichoblastoma",
+  "caseIdA": "case-b20261203-02",
+  "caseIdB": "case-b20261203-03",
+  "sharedFeatures": [
+    "Both lesions are partly pigmented nodules and show branching vessels."
+  ],
+  "favouringA": [
+    "The cohort’s figure labels this nodule trichoblastoma."
+  ],
+  "favouringB": [
+    "The cohort’s figure labels this nodule basal cell carcinoma."
+  ],
+  "discriminator": null,
+  "commonTrap": "Treating branching vessels or a pigmented structure as proof of BCC.",
+  "limits": "The published tissue labels are the comparison reference. A photograph alone is not conclusive."
+}),
+      Object.freeze({
+  "id": "cmp-lid-bcc-trichoblastoma",
+  "caseIdA": "case-b20261203-04",
+  "caseIdB": "case-b20261203-05",
+  "sharedFeatures": [
+    "Both lesions are partly pigmented nodules and show branching vessels."
+  ],
+  "favouringA": [
+    "The cohort’s figure labels this nodule trichoblastoma."
+  ],
+  "favouringB": [
+    "The cohort’s figure labels this nodule basal cell carcinoma."
+  ],
+  "discriminator": null,
+  "commonTrap": "Treating branching vessels or a pigmented structure as proof of BCC.",
+  "limits": "The published tissue labels are the comparison reference. A photograph alone is not conclusive."
+}),
       Object.freeze({
         "id": "cmp-invasive-scc-bowen-erosion",
         "caseIdA": "case-g33-01",
@@ -16430,6 +16547,816 @@ freezeCase({
   "patterns": [],
   "annotations": [],
   "dermoscopicFeatures": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261203-01",
+  "slug": "b20261203-01",
+  "title": "A brown area beside a proximal nail fold",
+  "diagnosisLabel": "Subungual melanoma in situ",
+  "diseaseId": "acral-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Nail unit"
+  },
+  "images": [
+    {
+      "id": "img-b20261203-01a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-77-clinical.jpg",
+      "dimensions": {
+        "width": 142,
+        "height": 182
+      },
+      "alt": "A brown patch on skin beside the proximal nail fold abuts a darker streak in the nail plate.",
+      "caption": "A brown patch on skin beside the proximal nail fold abuts a darker streak in the nail plate.",
+      "source": "Hobelsberger et al., Dermatology (2022), Figure 4a",
+      "sourceUrl": "https://doi.org/10.1159/000524347",
+      "creator": "Sarah Hobelsberger, Jörg Laske, Roland Aschoff and Stefan Beissert",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hobelsberger et al., Dermatology (2022), Figure 4a, https://doi.org/10.1159/000524347, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 4 panel a, TU Dresden repository copy of publisher PDF, page 7 embedded RGB page raster, object 30; source sha256 d899279aaefa209c069309e1ba7cfa06c3a904131cbe4d937096117f38e61867; crop left 84, top 175, right 226, bottom 357; Decoded RGB pixel buffer; Pillow crop and JPEG quality 90, no metadata; output sha256 1d8a22f1b09937d03ba1f3520ae42c86cafbd4cb4f983736aef455d21f289eb2. Source PDF SHA-256 de2c5541900dd10e3d2fca0701e84c10679d9a806adf7be6a26c936bb98abafe.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The publication states written consent for publication of the case details. Only the nail and surrounding tissue are shown.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The publisher provides CC BY 4.0, states written consent to publish the cases, and links Figure 4 panels a and b to the biopsy-confirmed lesion."
+    },
+    {
+      "id": "img-b20261203-01b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-77-dermoscopy.jpg",
+      "dimensions": {
+        "width": 272,
+        "height": 182
+      },
+      "alt": "The closer view shows unevenly distributed light and dark brown pigment on the fold, contiguous with pigment on the plate.",
+      "caption": "The closer view shows unevenly distributed light and dark brown pigment on the fold, contiguous with pigment on the plate.",
+      "source": "Hobelsberger et al., Dermatology (2022), Figure 4b",
+      "sourceUrl": "https://doi.org/10.1159/000524347",
+      "creator": "Sarah Hobelsberger, Jörg Laske, Roland Aschoff and Stefan Beissert",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hobelsberger et al., Dermatology (2022), Figure 4b, https://doi.org/10.1159/000524347, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 4 panel b, TU Dresden repository copy of publisher PDF, page 7 embedded RGB page raster, object 30; source sha256 d899279aaefa209c069309e1ba7cfa06c3a904131cbe4d937096117f38e61867; crop left 231, top 175, right 503, bottom 357; Decoded RGB pixel buffer; Pillow crop and JPEG quality 90, no metadata; output sha256 e56b6b31a85cbc03194f19188b111eb4708fd5dc16e0df617f97f6e777f75acb. Source PDF SHA-256 de2c5541900dd10e3d2fca0701e84c10679d9a806adf7be6a26c936bb98abafe.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The publication states written consent for publication of the case details. Only the nail and surrounding tissue are shown.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The publisher provides CC BY 4.0, states written consent to publish the cases, and links Figure 4 panels a and b to the biopsy-confirmed lesion."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Subungual melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "case_text",
+    "confirmationNotes": "The results report subungual melanoma in situ on biopsy. The Figure 4 discussion states that histologic atypia was mainly in the nail fold.",
+    "confidenceNote": "Source diagnosis; this Docutis case is an educational draft pending physician review."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261203-01-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A brown patch on skin beside the proximal nail fold abuts a darker streak in the nail plate."
+    },
+    {
+      "id": "obs-b20261203-01-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The closer view shows unevenly distributed light and dark brown pigment on the fold, contiguous with pigment on the plate."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261203-01",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261203-01-clinical",
+        "obs-b20261203-01-dermoscopy"
+      ],
+      "text": "The close view separates uneven brown pigment on the fold from pigment on the plate."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Nail matrix nevus",
+      "supportingFeatures": [
+        "The benign counterpart can also show a longitudinal brown band."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "A band alone does not distinguish these nail lesions."
+    },
+    {
+      "diagnosis": "Subungual melanoma in situ",
+      "supportingFeatures": [
+        "The results report subungual melanoma in situ on biopsy. The Figure 4 discussion states that histologic atypia was mainly in the nail fold."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "The published biopsy confirms the lesion; no OCT images are included in this exercise."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261203-01-a",
+      "title": "Observe before interpreting",
+      "text": "Describe fold pigmentation and the nail band separately."
+    },
+    {
+      "id": "tp-b20261203-01-b",
+      "title": "Evidence from the source",
+      "text": "The published biopsy confirms the lesion; no OCT images are included in this exercise."
+    }
+  ],
+  "closestMimic": {
+    "name": "Nail matrix nevus",
+    "whyClosest": "The benign counterpart can also show a longitudinal brown band."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A brown patch on skin beside the proximal nail fold abuts a darker streak in the nail plate.",
+    "dermoscopicObservation": "The closer view shows unevenly distributed light and dark brown pigment on the fold, contiguous with pigment on the plate.",
+    "addedValue": "The close view separates uneven brown pigment on the fold from pigment on the plate.",
+    "reasoningImpact": "Describe fold pigmentation and the nail band separately.",
+    "limits": "Only the clinical and dermoscopic panels are shown. The cropped clinical panel is small; fine lines on the plate, timing and depth cannot be assessed from these photographs.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "A band alone does not distinguish these nail lesions. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A brown patch on skin beside the proximal nail fold abuts a darker streak in the nail plate.",
+      "dermoscopicClue": "The closer view shows unevenly distributed light and dark brown pigment on the fold, contiguous with pigment on the plate.",
+      "addedInformation": "The close view separates uneven brown pigment on the fold from pigment on the plate.",
+      "diagnosticConflict": "The benign counterpart can also show a longitudinal brown band.",
+      "teachingRule": "A band alone does not distinguish these nail lesions."
+    }
+  },
+  "modalityIntegration": "A brown patch on skin beside the proximal nail fold abuts a darker streak in the nail plate. The closer view shows unevenly distributed light and dark brown pigment on the fold, contiguous with pigment on the plate.",
+  "compareWith": [
+    "cmp-nail-fold-matrix-nevus"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261203-02",
+  "slug": "b20261203-02",
+  "title": "A partly pigmented bump on a nasal ala",
+  "diagnosisLabel": "Trichoblastoma",
+  "diseaseId": "trichoblastoma",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Nasal ala, face"
+  },
+  "images": [
+    {
+      "id": "img-b20261203-02a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-78-clinical.jpg",
+      "dimensions": {
+        "width": 215,
+        "height": 198
+      },
+      "alt": "A round raised bump on the nasal ala has a pink rim and a blue-gray area.",
+      "caption": "A round raised bump on the nasal ala has a pink rim and a blue-gray area.",
+      "source": "Sławińska et al., Cancers (2022), Figure 3a",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 3a, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 3 panel a, bcc3-550.jpg (publisher 550 px figure); source sha256 59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491; crop left 6, top 4, right 221, bottom 202; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 5d50381e22ba950a2ea2338726c0fce90babfffa54951afa39e0a1830cbf1c47.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    },
+    {
+      "id": "img-b20261203-02b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-78-dermoscopy.jpg",
+      "dimensions": {
+        "width": 312,
+        "height": 198
+      },
+      "alt": "Several branching red vessels cross the pink area; a larger blue-gray oval area and dark surface crust are visible.",
+      "caption": "Several branching red vessels cross the pink area; a larger blue-gray oval area and dark surface crust are visible.",
+      "source": "Sławińska et al., Cancers (2022), Figure 3b",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 3b, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 3 panel b, bcc3-550.jpg (publisher 550 px figure); source sha256 59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491; crop left 229, top 4, right 541, bottom 202; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 f7aa91a91a5ba74c91cca0b59d99b8e3a292f1bd9643ee5b4f0edd37df8a729c.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Trichoblastoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced.",
+    "confidenceNote": "Source diagnosis; this Docutis case is an educational draft pending physician review."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261203-02-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A round raised bump on the nasal ala has a pink rim and a blue-gray area."
+    },
+    {
+      "id": "obs-b20261203-02-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Several branching red vessels cross the pink area; a larger blue-gray oval area and dark surface crust are visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261203-02",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261203-02-clinical",
+        "obs-b20261203-02-dermoscopy"
+      ],
+      "text": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Pigmented basal cell carcinoma",
+      "supportingFeatures": [
+        "Both lesions in the source comparison can be pigmented and show branching vessels."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "A single vessel shape or pigment structure does not settle this comparison."
+    },
+    {
+      "diagnosis": "Trichoblastoma",
+      "supportingFeatures": [
+        "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261203-02-a",
+      "title": "Observe before interpreting",
+      "text": "Compare the location of pigment and the configuration of vessels before naming the lesion."
+    },
+    {
+      "id": "tp-b20261203-02-b",
+      "title": "Evidence from the source",
+      "text": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "closestMimic": {
+    "name": "Pigmented basal cell carcinoma",
+    "whyClosest": "Both lesions in the source comparison can be pigmented and show branching vessels."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A round raised bump on the nasal ala has a pink rim and a blue-gray area.",
+    "dermoscopicObservation": "Several branching red vessels cross the pink area; a larger blue-gray oval area and dark surface crust are visible.",
+    "addedValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+    "reasoningImpact": "Compare the location of pigment and the configuration of vessels before naming the lesion.",
+    "limits": "The arrows are publisher annotations, not skin structures. This pair does not establish a diagnosis from a large blue-gray oval area or branching vessels alone.",
+    "informationGain": "dermoscopy_remains_equivocal",
+    "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A round raised bump on the nasal ala has a pink rim and a blue-gray area.",
+      "dermoscopicClue": "Several branching red vessels cross the pink area; a larger blue-gray oval area and dark surface crust are visible.",
+      "addedInformation": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+      "diagnosticConflict": "Both lesions in the source comparison can be pigmented and show branching vessels.",
+      "teachingRule": "A single vessel shape or pigment structure does not settle this comparison."
+    }
+  },
+  "modalityIntegration": "A round raised bump on the nasal ala has a pink rim and a blue-gray area. Several branching red vessels cross the pink area; a larger blue-gray oval area and dark surface crust are visible.",
+  "compareWith": [
+    "cmp-nasal-bcc-trichoblastoma"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261203-03",
+  "slug": "b20261203-03",
+  "title": "A pink nasal bump with a dark edge",
+  "diagnosisLabel": "Nodulo-infiltrative basal cell carcinoma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Keratinocyte cancers",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Nasal ala, face"
+  },
+  "images": [
+    {
+      "id": "img-b20261203-03a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-79-clinical.jpg",
+      "dimensions": {
+        "width": 215,
+        "height": 224
+      },
+      "alt": "A smooth pink nasal nodule shows a dark focus at one edge.",
+      "caption": "A smooth pink nasal nodule shows a dark focus at one edge.",
+      "source": "Sławińska et al., Cancers (2022), Figure 3c",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 3c, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 3 panel c, bcc3-550.jpg (publisher 550 px figure); source sha256 59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491; crop left 6, top 211, right 221, bottom 435; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 6de73fad0524bb0606a8e9cb5eae968bdb1d588cab0541ad19f3eb2d8fe4f612.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    },
+    {
+      "id": "img-b20261203-03b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-79-dermoscopy.jpg",
+      "dimensions": {
+        "width": 312,
+        "height": 224
+      },
+      "alt": "The dermoscopic panel shows branching red vessels and a large blue-gray oval area with smaller dark foci nearby.",
+      "caption": "The dermoscopic panel shows branching red vessels and a large blue-gray oval area with smaller dark foci nearby.",
+      "source": "Sławińska et al., Cancers (2022), Figure 3d",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 3d, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 3 panel d, bcc3-550.jpg (publisher 550 px figure); source sha256 59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491; crop left 229, top 211, right 541, bottom 435; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 1345130c105edda244502b6bd533d71b62830a67ec199d69f8f88a1037b57c26.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Nodulo-infiltrative basal cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced.",
+    "confidenceNote": "Source diagnosis; this Docutis case is an educational draft pending physician review."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261203-03-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A smooth pink nasal nodule shows a dark focus at one edge."
+    },
+    {
+      "id": "obs-b20261203-03-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The dermoscopic panel shows branching red vessels and a large blue-gray oval area with smaller dark foci nearby."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261203-03",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261203-03-clinical",
+        "obs-b20261203-03-dermoscopy"
+      ],
+      "text": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Trichoblastoma",
+      "supportingFeatures": [
+        "Both lesions in the source comparison can be pigmented and show branching vessels."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "A single vessel shape or pigment structure does not settle this comparison."
+    },
+    {
+      "diagnosis": "Nodulo-infiltrative basal cell carcinoma",
+      "supportingFeatures": [
+        "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261203-03-a",
+      "title": "Observe before interpreting",
+      "text": "Compare the location of pigment and the configuration of vessels before naming the lesion."
+    },
+    {
+      "id": "tp-b20261203-03-b",
+      "title": "Evidence from the source",
+      "text": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "closestMimic": {
+    "name": "Trichoblastoma",
+    "whyClosest": "Both lesions in the source comparison can be pigmented and show branching vessels."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A smooth pink nasal nodule shows a dark focus at one edge.",
+    "dermoscopicObservation": "The dermoscopic panel shows branching red vessels and a large blue-gray oval area with smaller dark foci nearby.",
+    "addedValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+    "reasoningImpact": "Compare the location of pigment and the configuration of vessels before naming the lesion.",
+    "limits": "These surface findings do not establish an infiltrative subtype. Subtype comes from the source; the specimen slide is not included.",
+    "informationGain": "dermoscopy_remains_equivocal",
+    "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A smooth pink nasal nodule shows a dark focus at one edge.",
+      "dermoscopicClue": "The dermoscopic panel shows branching red vessels and a large blue-gray oval area with smaller dark foci nearby.",
+      "addedInformation": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+      "diagnosticConflict": "Both lesions in the source comparison can be pigmented and show branching vessels.",
+      "teachingRule": "A single vessel shape or pigment structure does not settle this comparison."
+    }
+  },
+  "modalityIntegration": "A smooth pink nasal nodule shows a dark focus at one edge. The dermoscopic panel shows branching red vessels and a large blue-gray oval area with smaller dark foci nearby.",
+  "compareWith": [
+    "cmp-nasal-bcc-trichoblastoma"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261203-04",
+  "slug": "b20261203-04",
+  "title": "A small bump below a lower eyelid",
+  "diagnosisLabel": "Trichoblastoma",
+  "diseaseId": "trichoblastoma",
+  "category": "Benign tumour mimics",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower eyelid region, face"
+  },
+  "images": [
+    {
+      "id": "img-b20261203-04a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-80-clinical.jpg",
+      "dimensions": {
+        "width": 256,
+        "height": 164
+      },
+      "alt": "A small pink-tan bump is visible below the lower lid.",
+      "caption": "A small pink-tan bump is visible below the lower lid.",
+      "source": "Sławińska et al., Cancers (2022), Figure 2a",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 2a, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 2 panel a, bcc2-550.jpg (publisher 550 px figure); source sha256 eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671; crop left 12, top 84, right 268, bottom 248; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 b21bb1617b5f90239f8d63c060c8da2f2c3e3be34791a6cbf63bed99daaf0156.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    },
+    {
+      "id": "img-b20261203-04b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-80-dermoscopy.jpg",
+      "dimensions": {
+        "width": 262,
+        "height": 245
+      },
+      "alt": "The close view shows tiny grouped brown dots and thin branching red vessels on a pale background.",
+      "caption": "The close view shows tiny grouped brown dots and thin branching red vessels on a pale background.",
+      "source": "Sławińska et al., Cancers (2022), Figure 2b",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 2b, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 2 panel b, bcc2-550.jpg (publisher 550 px figure); source sha256 eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671; crop left 282, top 4, right 544, bottom 249; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 0dec3abfd68554d62efd52bc70e453d65e5edf25299f365e6397c60ce5ad772d.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Trichoblastoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced.",
+    "confidenceNote": "Source diagnosis; this Docutis case is an educational draft pending physician review."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261203-04-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small pink-tan bump is visible below the lower lid."
+    },
+    {
+      "id": "obs-b20261203-04-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The close view shows tiny grouped brown dots and thin branching red vessels on a pale background."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261203-04",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261203-04-clinical",
+        "obs-b20261203-04-dermoscopy"
+      ],
+      "text": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Nodular basal cell carcinoma",
+      "supportingFeatures": [
+        "Both lesions in the source comparison can be pigmented and show branching vessels."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "A single vessel shape or pigment structure does not settle this comparison."
+    },
+    {
+      "diagnosis": "Trichoblastoma",
+      "supportingFeatures": [
+        "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261203-04-a",
+      "title": "Observe before interpreting",
+      "text": "Compare the location of pigment and the configuration of vessels before naming the lesion."
+    },
+    {
+      "id": "tp-b20261203-04-b",
+      "title": "Evidence from the source",
+      "text": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "closestMimic": {
+    "name": "Nodular basal cell carcinoma",
+    "whyClosest": "Both lesions in the source comparison can be pigmented and show branching vessels."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small pink-tan bump is visible below the lower lid.",
+    "dermoscopicObservation": "The close view shows tiny grouped brown dots and thin branching red vessels on a pale background.",
+    "addedValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+    "reasoningImpact": "Compare the location of pigment and the configuration of vessels before naming the lesion.",
+    "limits": "The clinical crop retains only the lesion and nearby closed-lid skin. The publisher arrows are guides, not features; the appearances overlap with the companion lesion.",
+    "informationGain": "dermoscopy_remains_equivocal",
+    "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small pink-tan bump is visible below the lower lid.",
+      "dermoscopicClue": "The close view shows tiny grouped brown dots and thin branching red vessels on a pale background.",
+      "addedInformation": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+      "diagnosticConflict": "Both lesions in the source comparison can be pigmented and show branching vessels.",
+      "teachingRule": "A single vessel shape or pigment structure does not settle this comparison."
+    }
+  },
+  "modalityIntegration": "A small pink-tan bump is visible below the lower lid. The close view shows tiny grouped brown dots and thin branching red vessels on a pale background.",
+  "compareWith": [
+    "cmp-lid-bcc-trichoblastoma"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-b20261203-05",
+  "slug": "b20261203-05",
+  "title": "A small pink bump near a lower lid",
+  "diagnosisLabel": "Nodular basal cell carcinoma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Keratinocyte cancers",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower eyelid region, face"
+  },
+  "images": [
+    {
+      "id": "img-b20261203-05a",
+      "type": "clinical",
+      "src": "assets/media/cases/case-81-clinical.jpg",
+      "dimensions": {
+        "width": 224,
+        "height": 184
+      },
+      "alt": "A small pink nodule with a central crease lies near the lower eyelid.",
+      "caption": "A small pink nodule with a central crease lies near the lower eyelid.",
+      "source": "Sławińska et al., Cancers (2022), Figure 2c",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 2c, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 2 panel c, bcc2-550.jpg (publisher 550 px figure); source sha256 eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671; crop left 44, top 324, right 268, bottom 508; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 e17ea2fc6be9e4393e43965df8df580d50fe3433e27100c2f0776f1ef8517aa0.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    },
+    {
+      "id": "img-b20261203-05b",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/case-81-dermoscopy.jpg",
+      "dimensions": {
+        "width": 262,
+        "height": 243
+      },
+      "alt": "The close view shows a darker pigmented group and branching red vessels.",
+      "caption": "The close view shows a darker pigmented group and branching red vessels.",
+      "source": "Sławińska et al., Cancers (2022), Figure 2d",
+      "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+      "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sławińska et al., Cancers (2022), Figure 2d, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Figure 2 panel d, bcc2-550.jpg (publisher 550 px figure); source sha256 eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671; crop left 282, top 265, right 544, bottom 508; Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata; output sha256 239a90dcd2d4f5d575cc9dd8706c5044d991e875018096c9c6a5ce15028c5173.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The authors report signed consent for publication of the pictures. This crop is lesion-focused and does not show a recognizable face or open eye.",
+      "verificationMethod": "AI source re-check explicitly delegated by the project owner; not human verification",
+      "verificationEvidence": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Nodular basal cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "article_methods",
+    "confirmationNotes": "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced.",
+    "confidenceNote": "Source diagnosis; this Docutis case is an educational draft pending physician review."
+  },
+  "observations": [
+    {
+      "id": "obs-b20261203-05-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small pink nodule with a central crease lies near the lower eyelid."
+    },
+    {
+      "id": "obs-b20261203-05-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The close view shows a darker pigmented group and branching red vessels."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-b20261203-05",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-b20261203-05-clinical",
+        "obs-b20261203-05-dermoscopy"
+      ],
+      "text": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Trichoblastoma",
+      "supportingFeatures": [
+        "Both lesions in the source comparison can be pigmented and show branching vessels."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "A single vessel shape or pigment structure does not settle this comparison."
+    },
+    {
+      "diagnosis": "Nodular basal cell carcinoma",
+      "supportingFeatures": [
+        "The methods describe excised, histopathologically examined tumours. The figure caption identifies these panels and the diagnosis. No individual slide or lesion-specific pathology sentence is reproduced."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-b20261203-05-a",
+      "title": "Observe before interpreting",
+      "text": "Compare the location of pigment and the configuration of vessels before naming the lesion."
+    },
+    {
+      "id": "tp-b20261203-05-b",
+      "title": "Evidence from the source",
+      "text": "The assigned labels come from the histologically examined study cohort, not from an isolated dermoscopic clue."
+    }
+  ],
+  "closestMimic": {
+    "name": "Trichoblastoma",
+    "whyClosest": "Both lesions in the source comparison can be pigmented and show branching vessels."
+  },
+  "pairedModality": {
+    "clinicalObservation": "A small pink nodule with a central crease lies near the lower eyelid.",
+    "dermoscopicObservation": "The close view shows a darker pigmented group and branching red vessels.",
+    "addedValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+    "reasoningImpact": "Compare the location of pigment and the configuration of vessels before naming the lesion.",
+    "limits": "The source marks structures with colored arrows. The clinical crop is intentionally tight; the two tumors cannot be separated from the vessels alone.",
+    "informationGain": "dermoscopy_remains_equivocal",
+    "informationGainNote": "A single vessel shape or pigment structure does not settle this comparison. Not a validated metric.",
+    "comparison": {
+      "clinicalClue": "A small pink nodule with a central crease lies near the lower eyelid.",
+      "dermoscopicClue": "The close view shows a darker pigmented group and branching red vessels.",
+      "addedInformation": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+      "diagnosticConflict": "Both lesions in the source comparison can be pigmented and show branching vessels.",
+      "teachingRule": "A single vessel shape or pigment structure does not settle this comparison."
+    }
+  },
+  "modalityIntegration": "A small pink nodule with a central crease lies near the lower eyelid. The close view shows a darker pigmented group and branching red vessels.",
+  "compareWith": [
+    "cmp-lid-bcc-trichoblastoma"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null

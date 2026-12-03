@@ -4591,6 +4591,302 @@ row({
   "dateChecked": "2026-12-02",
   "integrated": false,
   "caseId": null
+}),
+row({
+  "id": "cand-b20261203-01",
+  "goal": 34,
+  "diagnosisLabel": "Subungual melanoma in situ",
+  "sourceLabel": "Hobelsberger et al., Dermatology (2022), Figure 4, panels ab",
+  "sourceUrl": "https://doi.org/10.1159/000524347",
+  "partnerUrl": null,
+  "author": "Sarah Hobelsberger, Jörg Laske, Roland Aschoff and Stefan Beissert",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Nail unit",
+  "verificationStrength": "histopathology_in_case_text",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_case_text",
+  "dermoscopicTeachingValue": "The close view separates uneven brown pigment on the fold from pigment on the plate.",
+  "specialSiteValue": "nail",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/case-77-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 4",
+      "panel": "a",
+      "sourceFile": "TU Dresden repository copy of publisher PDF, page 7 embedded RGB page raster, object 30",
+      "sourceSha256": "d899279aaefa209c069309e1ba7cfa06c3a904131cbe4d937096117f38e61867",
+      "box": [
+        84,
+        175,
+        226,
+        357
+      ],
+      "method": "Decoded RGB pixel buffer; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "1d8a22f1b09937d03ba1f3520ae42c86cafbd4cb4f983736aef455d21f289eb2"
+    },
+    {
+      "asset": "assets/media/cases/case-77-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 4",
+      "panel": "b",
+      "sourceFile": "TU Dresden repository copy of publisher PDF, page 7 embedded RGB page raster, object 30",
+      "sourceSha256": "d899279aaefa209c069309e1ba7cfa06c3a904131cbe4d937096117f38e61867",
+      "box": [
+        231,
+        175,
+        503,
+        357
+      ],
+      "method": "Decoded RGB pixel buffer; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "e56b6b31a85cbc03194f19188b111eb4708fd5dc16e0df617f97f6e777f75acb"
+    }
+  ],
+  "status": "accepted",
+  "reason": "The publisher provides CC BY 4.0, states written consent to publish the cases, and links Figure 4 panels a and b to the biopsy-confirmed lesion.",
+  "dateChecked": "2026-12-03",
+  "integrated": true,
+  "caseId": "case-b20261203-01",
+  "revisitsCandidateId": "cand-g27-oct-haematoma"
+}),
+row({
+  "id": "cand-b20261203-02",
+  "goal": 34,
+  "diagnosisLabel": "Trichoblastoma",
+  "sourceLabel": "Sławińska et al., Cancers (2022), Figure 3, panels ab",
+  "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+  "partnerUrl": null,
+  "author": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Nasal ala, face",
+  "verificationStrength": "histopathology_in_article_methods",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_article_methods",
+  "dermoscopicTeachingValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+  "specialSiteValue": "face",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/case-78-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 3",
+      "panel": "a",
+      "sourceFile": "bcc3-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491",
+      "box": [
+        6,
+        4,
+        221,
+        202
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "5d50381e22ba950a2ea2338726c0fce90babfffa54951afa39e0a1830cbf1c47"
+    },
+    {
+      "asset": "assets/media/cases/case-78-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 3",
+      "panel": "b",
+      "sourceFile": "bcc3-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491",
+      "box": [
+        229,
+        4,
+        541,
+        202
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "f7aa91a91a5ba74c91cca0b59d99b8e3a292f1bd9643ee5b4f0edd37df8a729c"
+    }
+  ],
+  "status": "accepted",
+  "reason": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown.",
+  "dateChecked": "2026-12-03",
+  "integrated": true,
+  "caseId": "case-b20261203-02"
+}),
+row({
+  "id": "cand-b20261203-03",
+  "goal": 34,
+  "diagnosisLabel": "Nodulo-infiltrative basal cell carcinoma",
+  "sourceLabel": "Sławińska et al., Cancers (2022), Figure 3, panels cd",
+  "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+  "partnerUrl": null,
+  "author": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Nasal ala, face",
+  "verificationStrength": "histopathology_in_article_methods",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_article_methods",
+  "dermoscopicTeachingValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+  "specialSiteValue": "face",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/case-79-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 3",
+      "panel": "c",
+      "sourceFile": "bcc3-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491",
+      "box": [
+        6,
+        211,
+        221,
+        435
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "6de73fad0524bb0606a8e9cb5eae968bdb1d588cab0541ad19f3eb2d8fe4f612"
+    },
+    {
+      "asset": "assets/media/cases/case-79-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 3",
+      "panel": "d",
+      "sourceFile": "bcc3-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "59a8230b7c167c79be23d815619502617f2832fd0571b18da4c2d9e01dbf2491",
+      "box": [
+        229,
+        211,
+        541,
+        435
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "1345130c105edda244502b6bd533d71b62830a67ec199d69f8f88a1037b57c26"
+    }
+  ],
+  "status": "accepted",
+  "reason": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown.",
+  "dateChecked": "2026-12-03",
+  "integrated": true,
+  "caseId": "case-b20261203-03"
+}),
+row({
+  "id": "cand-b20261203-04",
+  "goal": 34,
+  "diagnosisLabel": "Trichoblastoma",
+  "sourceLabel": "Sławińska et al., Cancers (2022), Figure 2, panels ab",
+  "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+  "partnerUrl": null,
+  "author": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Lower eyelid region, face",
+  "verificationStrength": "histopathology_in_article_methods",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_article_methods",
+  "dermoscopicTeachingValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+  "specialSiteValue": "face",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/case-80-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 2",
+      "panel": "a",
+      "sourceFile": "bcc2-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671",
+      "box": [
+        12,
+        84,
+        268,
+        248
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "b21bb1617b5f90239f8d63c060c8da2f2c3e3be34791a6cbf63bed99daaf0156"
+    },
+    {
+      "asset": "assets/media/cases/case-80-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 2",
+      "panel": "b",
+      "sourceFile": "bcc2-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671",
+      "box": [
+        282,
+        4,
+        544,
+        249
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "0dec3abfd68554d62efd52bc70e453d65e5edf25299f365e6397c60ce5ad772d"
+    }
+  ],
+  "status": "accepted",
+  "reason": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown.",
+  "dateChecked": "2026-12-03",
+  "integrated": true,
+  "caseId": "case-b20261203-04"
+}),
+row({
+  "id": "cand-b20261203-05",
+  "goal": 34,
+  "diagnosisLabel": "Nodular basal cell carcinoma",
+  "sourceLabel": "Sławińska et al., Cancers (2022), Figure 2, panels cd",
+  "sourceUrl": "https://doi.org/10.3390/cancers14163964",
+  "partnerUrl": null,
+  "author": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "same_lesion_confirmed",
+  "site": "Lower eyelid region, face",
+  "verificationStrength": "histopathology_in_article_methods",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_article_methods",
+  "dermoscopicTeachingValue": "Dermoscopy makes pigment distribution and vessel branching more distinct without resolving the overlap.",
+  "specialSiteValue": "face",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/case-81-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 2",
+      "panel": "c",
+      "sourceFile": "bcc2-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671",
+      "box": [
+        44,
+        324,
+        268,
+        508
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "e17ea2fc6be9e4393e43965df8df580d50fe3433e27100c2f0776f1ef8517aa0"
+    },
+    {
+      "asset": "assets/media/cases/case-81-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 2",
+      "panel": "d",
+      "sourceFile": "bcc2-550.jpg (publisher 550 px figure)",
+      "sourceSha256": "eadcc8e8c4a8403f613e6d915bcc5bcc8465f139b0116f2658340d116ffa8671",
+      "box": [
+        282,
+        265,
+        544,
+        508
+      ],
+      "method": "Publisher JPEG bytes; Pillow crop and JPEG quality 90, no metadata",
+      "assetSha256": "239a90dcd2d4f5d575cc9dd8706c5044d991e875018096c9c6a5ce15028c5173"
+    }
+  ],
+  "status": "accepted",
+  "reason": "The CC BY 4.0 publisher article states that signed consent was obtained for publication of the photographs. Figure and methods identify the images; no third-party credit is shown.",
+  "dateChecked": "2026-12-03",
+  "integrated": true,
+  "caseId": "case-b20261203-05"
 })
     ])
   });

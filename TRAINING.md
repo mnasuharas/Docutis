@@ -63,7 +63,7 @@ Lengths are 5 (default), 8, and 12 lesions. They are practical options, not a va
 
 ## Nail limitation
 
-The accepted dataset has no histopathology-confirmed nail melanoma with onychoscopy, and the nail haemorrhage labels are weakly verified. The caption-only nail melanoma (`case-g26-07`), the uploader-labelled thumb melanoma (`case-g18-12`), and both nail haemorrhages (`case-g22-01`, `case-g27-06`) are context only. The histopathology-confirmed nail nevi are core. Every nail case carries a nail-unit evidence note after reveal, so nail teaching is never shown as equal in evidence to the acral melanoma cases. The special-sites blueprint may hold one context case, labelled only after reveal so the label cannot give away the answer.
+The collection includes one biopsy-confirmed nail melanoma in situ with clinical photography and onychoscopy (`case-b20261203-01`). It is context only because the clinical crop is small and the record does not use structured pattern links. Earlier nail melanoma and nail haemorrhage labels below have weaker source confirmation. The caption-only nail melanoma (`case-g26-07`), the uploader-labelled thumb melanoma (`case-g18-12`), and both nail haemorrhages (`case-g22-01`, `case-g27-06`) are context only. The histopathology-confirmed nail nevi are core. Every nail case carries a nail-unit evidence note after reveal, so nail teaching is never shown as equal in evidence to the acral melanoma cases. The special-sites blueprint may hold one context case, labelled only after reveal so the label cannot give away the answer.
 
 ## Blueprints
 
