@@ -2,7 +2,7 @@
 const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), crypto = require("node:crypto");
 const root = path.join(__dirname, "..");
 function load(context, app = false) {
-  for (const name of ["case-data.js", "early-clue-data.js", "contrast-lab-media.js", "contrast-lab-data.js", ...(app ? ["contrast-lab-app.js"] : [])]) vm.runInNewContext(fs.readFileSync(path.join(root, name), "utf8"), context, { filename: name });
+  for (const name of ["case-data.js", "early-clue-data.js", "contrast-lab-media.js", "contrast-lab-data.js", "pink-media.js", "pink-case-data.js", "contrast-pink-data.js", ...(app ? ["contrast-lab-app.js"] : [])]) vm.runInNewContext(fs.readFileSync(path.join(root, name), "utf8"), context, { filename: name });
 }
 test("six comparisons preserve source confirmation, limits and legal editorial review regions", () => {
   const context = { window: {} }; load(context);
@@ -92,4 +92,50 @@ test("pair order and side placement can reverse, and invalid or blocked storage 
   observe(h); h.click("Reveal and"); h.choose("What will you revisit?", "quality"); h.click("Save reflection");
   assert.ok(h.app.textContent.includes("Browser storage unavailable")); assert.ok(h.button("Repeat my revisit"));
   const corrupted = harness("bad-json"); assert.ok(corrupted.button("Start six"));
+});
+test("pink track compares existing licensed panels with three distinct benign mimics and preserves supplied evidence", () => {
+  const context = { window: {} }; load(context);
+  const originals = new Map(context.window.DOCUTIS_PINK_CASES.map(item => [item.id, item]));
+  const lessons = context.window.DOCUTIS_PINK_CONTRASTS;
+  assert.equal(lessons.length, 3);
+  assert.equal(new Set(lessons.flatMap(lesson => lesson.cases)).size, 6);
+  for (const lesson of lessons) {
+    assert.equal(lesson.reviewStatus, "clinician review required");
+    assert.equal(lesson.clinicalReview, null);
+    assert.ok(lesson.lesson.en && lesson.lesson.tr);
+    assert.equal(originals.get(lesson.cases[0]).diagnosis, "melanoma");
+    assert.ok(["pg", "nevus", "lplk"].includes(originals.get(lesson.cases[1]).diagnosis));
+    assert.doesNotMatch(lesson.sides[0].label.en, /in situ/i);
+    for (const side of lesson.sides) {
+      const original = originals.get(side.id);
+      const asset = original.images.find(image => image.type === "dermoscopy");
+      for (const key of ["src", "license", "licenseUrl"]) assert.equal(side.image[key], asset[key]);
+      assert.equal(side.image.creator, asset.credit);
+      assert.equal(side.source, original.source);
+      assert.equal(side.evidence, original.evidence);
+      assert.equal(side.limit, original.limit);
+      assert.equal(side.region, undefined);
+      assert.ok(fs.existsSync(path.join(root, side.image.src)));
+    }
+  }
+});
+test("pink track stays blind, preserves uncertainty, and shows sources and limitations only on reveal", () => {
+  const h = harness();
+  h.click("Start pink");
+  const pair = h.context.window.DOCUTIS_PINK_CONTRASTS[0];
+  assert.ok(h.app.textContent.includes("1 / 3"));
+  assert.ok(!h.app.textContent.includes(pair.sides[0].label.en));
+  assert.ok(!h.app.querySelectorAll("a").some(link => link.href === pair.sides[0].source));
+  assert.equal(h.button("Reveal and").disabled, true);
+  observe(h, true); h.click("Reveal and");
+  assert.ok(h.app.textContent.includes(pair.sides[0].label.en));
+  assert.ok(h.app.textContent.includes(pair.sides[1].limit.en));
+  assert.ok(h.app.querySelectorAll("a").some(link => link.href === pair.sides[0].source));
+  assert.equal(h.app.querySelectorAll(".contrast-zoom").length, 0);
+  h.context.document.documentElement.lang = "tr"; h.language.dispatch("change");
+  assert.ok(h.app.textContent.includes(pair.sides[0].label.tr));
+  assert.ok(h.app.textContent.includes(pair.sides[1].limit.tr));
+  h.choose("Neyi yeniden çalışacaksınız?", "quality"); h.click("Değerlendirmeyi kaydet");
+  h.click("Tanıları açmadan geç"); h.click("Tanıları açmadan geç");
+  h.click("Bu seriyi yeniden başlat"); assert.ok(h.app.textContent.includes("1 / 3"));
 });

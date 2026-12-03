@@ -88,11 +88,11 @@ test("each group loads with the groups it builds on and nothing else", async () 
     sources: ["sources"],
     pattern: ["core", "pattern"],
     clues: ["core", "clues"],
-    contrast: ["core", "clues", "contrast"],
-    pink: ["core", "pink"],
+    contrast: ["core", "clues", "pink-assets", "contrast"],
+    pink: ["core", "pink-assets", "pink"],
     context: ["core", "context"],
-    mimic: ["core", "pink", "mimic"],
-    lessons: ["core", "clues", "contrast", "lessons"]
+    mimic: ["core", "pink-assets", "pink", "mimic"],
+    lessons: ["core", "clues", "pink-assets", "contrast", "lessons"]
   };
   for (const [group, groups] of Object.entries(expected)) {
     const { requested, window } = boot({ caseScripts: entries });
@@ -120,7 +120,7 @@ test("a group that builds on another waits for it, even when both are requested 
   assert.equal(new Set(order).size, order.length, "no file is requested twice");
   assert.deepEqual([...order].sort(), entries.map(entry => entry.src).sort());
   const groupOf = src => entries.find(entry => entry.src === src).group;
-  const needs = { cases: ["core"], training: ["core"], pattern: ["core"], clues: ["core"], contrast: ["core", "clues"], pink: ["core"], context: ["core"], mimic: ["core", "pink"], lessons: ["core", "contrast", "clues"] };
+  const needs = { cases: ["core"], training: ["core"], pattern: ["core"], clues: ["core"], contrast: ["core", "clues", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["core", "contrast", "clues"] };
   order.forEach((src, index) => {
     for (const need of needs[groupOf(src)] || []) {
       const lastNeeded = Math.max(...order.map((other, position) => groupOf(other) === need ? position : -1));

@@ -1,9 +1,11 @@
 (function () {
   "use strict";
-  const root = document.getElementById("contrastLabApp"), lessons = window.DOCUTIS_CONTRAST_LAB;
+  const root = document.getElementById("contrastLabApp"), earlyLessons = window.DOCUTIS_CONTRAST_LAB;
+  const pinkLessons = window.DOCUTIS_PINK_CONTRASTS || [];
+  const lessons = [...(earlyLessons || []), ...pinkLessons];
   if (!root || !lessons || !lessons.length) return;
   const key = "docutis-contrast-lab-revisit-v1";
-  let queue = [], index = 0, sides = [], answers = [{}, {}], decision = "", reflection = "", revealed = false, completed = [], saved = [], remember = false, storageFailed = false;
+  let queue = [], index = 0, sides = [], answers = [{}, {}], decision = "", reflection = "", revealed = false, completed = [], saved = [], remember = false, storageFailed = false, currentSet = [];
   try {
     const value = JSON.parse(window.localStorage.getItem(key) || "null");
     if (value && value.version === 1 && Array.isArray(value.ids)) { remember = true; saved = [...new Set(value.ids.filter(id => lessons.some(lesson => lesson.id === id)))]; }
@@ -40,7 +42,7 @@
   }
   function focus() { root.querySelector("h3").focus(); }
   function prepare() { sides = shuffle(queue[index].sides); answers = [{}, {}]; decision = ""; reflection = ""; revealed = false; }
-  function start(items) { queue = shuffle(items); index = 0; completed = []; prepare(); render(); focus(); }
+  function start(items) { if (!items.length) return; currentSet = items; queue = shuffle(items); index = 0; completed = []; prepare(); render(); focus(); }
   function next() {
     const lesson = queue[index];
     // "Both" can be reasonable: this revisit flag is reflection, never a clinical error score.
@@ -80,7 +82,11 @@
         render();
       });
       node("p", say("Without this option the list lasts only in this tab. No images, answers or personal data are uploaded. Clearing browser storage removes the list.", "Bu seçenek kapalıysa liste yalnızca bu sekmede kalır. Görseller, yanıtlar veya kişisel veriler yüklenmez. Tarayıcı verilerini temizlemek listeyi siler."), root);
-      button("Start six comparisons", "Altı karşılaştırmaya başla", root, () => start(lessons));
+      button("Start six early melanoma comparisons", "Altı erken melanom karşılaştırmasına başla", root, () => start(earlyLessons));
+      if (pinkLessons.length) {
+        node("p", say("Pink track: compare amelanotic or hypomelanotic melanoma with benign mimics. Some source melanomas are thick and none in this track is an in-situ example.", "Pembe seri: amelanotik veya hipomelanotik melanomu benign taklitleriyle karşılaştırın. Kaynaktaki bazı melanomlar kalındır; bu seride in situ örneği yoktur."), root);
+        button("Start pink lesion comparisons", "Pembe lezyon karşılaştırmalarına başla", root, () => start(pinkLessons));
+      }
       if (saved.length) button("Practise my revisit list", "Tekrar listemi çalış", root, () => start(lessons.filter(lesson => saved.includes(lesson.id))));
     } else if (index >= queue.length) {
       node("h4", say("Session reflection", "Oturum Değerlendirmesi"), root);
@@ -88,7 +94,8 @@
       completed.forEach((result, i) => node("p", say("Comparison ", "Karşılaştırma ") + (i + 1) + " · " + (result.revisit ? say("Revisit", "Yeniden çalış") : say("Reviewed", "Çalışıldı")), root));
       const revisit = lessons.filter(lesson => saved.includes(lesson.id));
       if (revisit.length) button("Repeat my revisit list", "Tekrar listemi yeniden çalış", root, () => start(revisit));
-      button("Restart all six", "Altı karşılaştırmayı yeniden başlat", root, () => start(lessons));
+      button("Restart this set", "Bu seriyi yeniden başlat", root, () => start(currentSet));
+      button("Choose another set", "Başka seri seç", root, () => { queue = []; render(); focus(); });
     } else {
       const lesson = queue[index];
       node("p", say("Comparison ", "Karşılaştırma ") + (index + 1) + " / " + queue.length, root);
@@ -118,7 +125,8 @@
           node("p", say("Your finding: ", "Seçtiğiniz bulgu: ") + say(chosen[1], chosen[2]), panel);
           if (answers[i].visibility === "uncertain") node("p", say("Your uncertainty remains recorded; no region is inferred.", "Belirsizliğiniz kayıtlı kalır; bölge varsayılmaz."), panel);
           else photo(side.image, panel, regionBox(answers[i].region), say("Your selected region", "Seçtiğiniz bölge"));
-          photo(side.image, panel, side.region, say("Suggested review region · unreviewed", "Önerilen inceleme bölgesi · inceleme bekliyor"));
+          if (side.region) photo(side.image, panel, side.region, say("Suggested review region · unreviewed", "Önerilen inceleme bölgesi · inceleme bekliyor"));
+          if (side.limit) node("p", text(side.limit), panel);
           const source = node("a", say("Original source and evidence", "Özgün kaynak ve kanıt"), panel); source.href = side.source; source.target = "_blank"; source.rel = "noopener noreferrer";
         }
       });
