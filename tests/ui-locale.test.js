@@ -88,3 +88,32 @@ test("reference aliases, coding chips, photo metadata and numeric patient ages s
   assert.equal(translate("Age: 54 years, per the figure caption"), "Yaş: 54 (şekil açıklamasına göre)");
   assert.equal(translate("Age: 32 years at these photographs, per the source case text"), "Yaş: 32 (fotoğraflar çekildiğinde) (kaynak vaka metnine göre)");
 });
+
+test("Turkish clinical quiz covers all questions, feedback, and image accessibility labels", () => {
+  const context = loadLocale();
+  const repo = path.join(__dirname, "..");
+  for (const name of ["quiz-data.js", "media-data.js"]) {
+    vm.runInNewContext(fs.readFileSync(path.join(repo, name), "utf8"), context);
+  }
+  const { DOCUTIS_LOCALE: { translate }, DOCUTIS_QUIZ: quiz, DOCUTIS_MEDIA: media } = context.window;
+  function expectTranslation(english) {
+    const turkish = translate(english);
+    assert.ok(turkish && turkish !== english, english);
+    return turkish;
+  }
+  for (const [index, question] of quiz.questions.entries()) {
+    assert.equal(translate(`Question ${index + 1} of 8`), `Soru ${index + 1} / 8`);
+    for (const english of [question.prompt, ...question.options, question.explanation]) expectTranslation(english);
+    const answer = question.options[question.correctIndex];
+    assert.ok(translate(`Not quite. The best answer is: ${answer}.`).includes(expectTranslation(answer)));
+    for (const id of question.mediaIds || (question.mediaId ? [question.mediaId] : [])) {
+      const item = media.items.find(entry => entry.id === id);
+      assert.equal(translate("Enlarge image: " + item.alt), "Görseli büyüt: " + expectTranslation(item.alt));
+      expectTranslation(item.caption);
+      expectTranslation(item.attribution);
+    }
+  }
+  assert.equal(translate("Correct."), "Doğru.");
+  assert.equal(translate("7 of 8 correct"), "8 sorudan 7 doğru");
+  assert.match(translate("Educational pattern recognition only. This quiz is not clinical decision support and does not replace professional judgment. Check the review status shown with each quiz item."), /Klinik karar desteği değildir ve mesleki değerlendirmenin yerine geçmez/);
+});
