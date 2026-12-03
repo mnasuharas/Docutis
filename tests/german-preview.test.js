@@ -442,3 +442,13 @@ test("German covers case pattern labels, specificity notes, and pattern-library 
   vm.runInContext(read("german-locale.js"), en.context);
   assert.notEqual(en.locale.translate(pattern.label), de.locale.translate(pattern.label));
 });
+
+test("German training metadata preserves age, sex, and the original evidence source", () => {
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  assert.equal(de.locale.translate("Age: 76 years, per the case text"), "Alter: 76 Jahre, laut Falltext");
+  assert.equal(de.locale.translate("Sex: Male, per the case text"), "Geschlecht: männlich, laut Falltext");
+  assert.equal(de.locale.translate("Sex: Female, per the case text"), "Geschlecht: weiblich, laut Falltext");
+  assert.equal(de.locale.translate("Age: 64 years, per the figure caption"), "Alter: 64 Jahre, laut Bildunterschrift");
+  assert.notEqual(fixture("en").locale.translate("Age: 76 years, per the case text"), "Alter: 76 Jahre, laut Falltext");
+});
