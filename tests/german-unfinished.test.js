@@ -7,7 +7,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const context = {window: {DOCUTIS_LOCALE: {refresh() {}}}};
 vm.createContext(context);
-for (const file of ["german-locale.js", "source-study-data.js", "insitu-notes.js", "insitu-images.js"]) {
+for (const file of ["german-locale.js", "source-study-data.js", "insitu-data.js", "insitu-notes.js", "insitu-images.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
 }
 const dictionary = context.window.DOCUTIS_GERMAN_LOCALE;
@@ -22,10 +22,12 @@ function missing(value) {
   walk(value);
   return [...found].filter(text => !dictionary[text]);
 }
-test("first five source studies have German prose for every bilingual field", () => {
-  assert.deepEqual(missing(context.window.DOCUTIS_SOURCE_STUDIES.slice(0, 5)), []);
+test("all 25 source studies have German prose for every bilingual teaching field", () => {
+  assert.equal(context.window.DOCUTIS_SOURCE_STUDIES.length, 25);
+  assert.deepEqual(missing(context.window.DOCUTIS_SOURCE_STUDIES), []);
 });
 test("In Situ Hunter image labels and visual notes are fully translated", () => {
+  assert.deepEqual(missing(context.window.DOCUTIS_INSITU), []);
   assert.deepEqual(missing(context.window.DOCUTIS_INSITU_NOTES), []);
   assert.deepEqual(missing(context.window.DOCUTIS_INSITU_IMAGES), []);
 });
