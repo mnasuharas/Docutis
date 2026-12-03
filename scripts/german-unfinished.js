@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const context = {window: {DOCUTIS_LOCALE: {refresh() {}}}};
 vm.createContext(context);
-for (const file of ["german-locale.js", "source-study-data.js", "insitu-data.js", "insitu-notes.js", "insitu-images.js", "praxis-catalog-data.js", "praxis-chapters-de.js", "data.js"]) {
+for (const file of ["german-locale.js", "german-reference-locale.js", "source-study-data.js", "insitu-data.js", "insitu-notes.js", "insitu-images.js", "praxis-catalog-data.js", "praxis-chapters-de.js", "data.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, {filename: file});
 }
 const dictionary = context.window.DOCUTIS_GERMAN_LOCALE;
@@ -46,5 +46,6 @@ function collectEnglish(value) {
   });
 }
 for (const row of diseases) for (const field of ["description", "clinical", "dermoscopy", "differential", "treatment", "followup"]) collectEnglish(row[field]);
-console.log(`Reference educational strings in scope: ${reference.size}; without an exact German dictionary entry: ${[...reference].filter(text => !dictionary[text]).length} (dynamic formatting may cover some).`);
-console.log("Separate audit still required: Praxis chapter translations and dynamically assembled interface prose. Turkish-only patient handouts are intentionally excluded.");
+const referenceDictionary = context.window.DOCUTIS_GERMAN_REFERENCE;
+console.log(`Reference educational strings in scope: ${reference.size}; without an exact German dictionary entry: ${[...reference].filter(text => !referenceDictionary[text] && !dictionary[text]).length}.`);
+console.log("A browser audit is still required for dynamically assembled copy across the site. Turkish-only patient handouts are intentionally excluded.");

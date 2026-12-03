@@ -1,0 +1,93 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const read = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+
+function fixture(saved = "en") {
+  let languageChange;
+  let ready;
+  let mutations;
+  const scripts = [];
+  const control = { value: saved, addEventListener(_type, callback) { languageChange = callback; } };
+  const body = {
+    dataset: { studioView: "home" }, nodeType: 1, tagName: "BODY", childNodes: [],
+    hasAttribute() { return false; }, getAttribute() { return null; }
+  };
+  const document = {
+    body, title: "Docutis", documentElement: {}, readyState: "loading",
+    head: { appendChild(script) { scripts.push(script); } }, createElement() { return {}; },
+    getElementById(id) { return id === "docutisLanguage" ? control : null; },
+    addEventListener(_event, callback) { ready = callback; }, querySelectorAll() { return []; }, querySelector() { return null; }
+  };
+  const context = vm.createContext({
+    window: {}, document, localStorage: { getItem() { return saved; }, setItem() {} },
+    MutationObserver: function (callback) { mutations = callback; this.observe = function () {}; }
+  });
+  const load = file => vm.runInContext(read(file), context, { filename: file });
+  for (const file of ["data.js", "clinical-locale.js", "profile-locale.js", "differential-locale.js", "remainder-locale.js"]) load(file);
+  load("locale.js");
+  ready();
+  return {
+    load, scripts, body, w: context.window,
+    go(view) {
+      body.dataset.studioView = view;
+      mutations([{ target: body, type: "attributes", attributeName: "data-studio-view", addedNodes: [] }]);
+    },
+    language(lang) { control.value = lang; languageChange(); }
+  };
+}
+
+test("all reference records have German core prose, separate from the source records", () => {
+  const page = fixture("de");
+  page.go("reference");
+  page.load("german-locale.js");
+  page.load("german-reference-locale.js");
+  const dictionary = page.w.DOCUTIS_GERMAN_REFERENCE;
+  const fields = ["description", "clinical", "dermoscopy", "differential", "treatment", "followup"];
+  assert.ok(page.w.DOCUTIS_DATA.diseases.length >= 65);
+  for (const record of page.w.DOCUTIS_DATA.diseases) {
+    for (const field of fields) {
+      const en = record[field];
+      const de = page.w.DOCUTIS_LOCALE.translate(en);
+      assert.ok(de && de !== en, record.id + ": " + field);
+    }
+    assert.ok(Object.hasOwn(dictionary, record.name), record.id + ": name");
+    assert.match(page.w.DOCUTIS_LOCALE.translate("Alternative name: " + record.alternative), /^Alternativbezeichnung:/);
+    for (const source of record.references) {
+      assert.equal(page.w.DOCUTIS_LOCALE.translate(source.title + " (opens in a new tab)"),
+        source.title + " (öffnet sich in einem neuen Tab)", source.url);
+    }
+  }
+});
+
+test("German reference translations load once on the reference screen and never replace English or Turkish strings", () => {
+  const page = fixture();
+  const en = page.w.DOCUTIS_DATA.diseases.find(disease => disease.id === "actinic-keratosis").description;
+  const node = { nodeType: 3, nodeValue: en };
+  page.body.childNodes.push(node);
+  page.go("reference");
+  assert.equal(page.scripts.length, 0);
+  page.language("tr");
+  assert.equal(page.scripts.length, 0);
+  const tr = node.nodeValue;
+  assert.notEqual(tr, en);
+  page.go("home");
+  page.language("de");
+  assert.equal(page.scripts.length, 1);
+  page.go("reference");
+  assert.equal(page.scripts.filter(script => /^german-reference-locale\.js\?v=/.test(script.src)).length, 1);
+  page.load("german-locale.js");
+  page.load("german-reference-locale.js");
+  assert.match(node.nodeValue, /Neoplasie/i);
+  page.go("home");
+  page.go("reference");
+  assert.equal(page.scripts.length, 2);
+  page.language("en");
+  assert.equal(node.nodeValue, en);
+  page.language("tr");
+  assert.equal(node.nodeValue, tr);
+});
