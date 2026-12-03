@@ -1336,9 +1336,14 @@
   const localizedAttributes = ["placeholder", "aria-label", "title", "alt", "aria-valuetext"];
   function german(value) {
     const dictionary = window.DOCUTIS_GERMAN_LOCALE;
+    const reference = window.DOCUTIS_GERMAN_REFERENCE;
+    const text = String(value).replace(/\s+/g, " ").trim();
+    if (reference) {
+      if (Object.hasOwn(reference, value)) return reference[value];
+      if (text !== value && Object.hasOwn(reference, text)) return reference[text];
+    }
     if (!dictionary) return "";
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
-    const text = String(value).replace(/\s+/g, " ").trim();
     if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
     const caseTextAge = /^Age: (\d+) years, per the case text$/.exec(text);
     if (caseTextAge) return `Alter: ${caseTextAge[1]} Jahre, laut Falltext`;
@@ -1361,18 +1366,54 @@
     }
     match = text.match(/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review)(, step (\d+) of (\d+))?$/);
     if (match) return `${match[1]}. ${dictionary[match[2]] || match[2]}${match[3] ? `, Schritt ${match[4]} von ${match[5]}` : ""}`;
+    if (reference) {
+      const known = part => reference[part] || dictionary[part] || part;
+      const citation = /^(.+) \(opens in a new tab\)$/.exec(text);
+      if (citation && window.DOCUTIS_DATA?.diseases?.some(record => record.references.some(source => source.title === citation[1]))) {
+        return citation[1] + " (öffnet sich in einem neuen Tab)";
+      }
+      if ((match = /^Alternative name: (.+)$/.exec(text))) return `Andere Bezeichnung: ${match[1]}`;
+      if ((match = /^Close details for (.+)$/.exec(text))) return `Details schließen: ${known(match[1])}`;
+      if ((match = /^Clinical review status: (.+)$/.exec(text))) return `Ärztlicher Prüfstatus: ${known(match[1])}`;
+      if ((match = /^Reviewed: (\d{4}-\d{2}-\d{2})$/.exec(text))) return `Geprüft: ${match[1]}`;
+      if ((match = /^(\d+) sources? attached$/.exec(text))) return match[1] === "1" ? "1 Quelle hinterlegt" : `${match[1]} Quellen hinterlegt`;
+      if ((match = /^View (\d+) traceable sources?$/.exec(text))) return match[1] === "1" ? "1 nachvollziehbare Quelle anzeigen" : `${match[1]} nachvollziehbare Quellen anzeigen`;
+      if ((match = /^Evidence for (.+) \((\d+)\)$/.exec(text))) return `Evidenz zu ${known(match[1])} (${match[2]})`;
+      if ((match = /^Source supporting ([^:]+): (.+) \(opens in a new tab\)$/.exec(text))) return `Quelle zu ${known(match[1])}: ${match[2]} (öffnet sich in einem neuen Tab)`;
+      if ((match = /^Organization or journal: ((?:(?! · ).)+)$/.exec(text))) return `Organisation oder Zeitschrift: ${match[1]}`;
+      if ((match = /^Source type: ((?:(?! · ).)+)$/.exec(text))) return `Quellentyp: ${known(match[1])}`;
+      if ((match = /^Publication year: (\d{4})$/.exec(text))) return `Publikationsjahr: ${match[1]}`;
+      if ((match = /^(.+) review status: (.+)$/.exec(text))) return `Prüfstatus für ${known(match[1])}: ${known(match[2])}`;
+    }
     // Structured sentences win before the separator split, so "Title · Lesion 1 of 5" stays one sentence.
     const formatted = window.DOCUTIS_GERMAN_FORMAT?.(text) || "";
     if (formatted) return formatted;
     // Composite metadata has fixed separators; clinical prose keeps its English fallback.
+    if (reference && text.includes(" — ")) {
+      const separator = text.indexOf(" — ");
+      const left = text.slice(0, separator);
+      const right = text.slice(separator + 3);
+      const translatedRight = german(right);
+      if (translatedRight) return (reference[left] || dictionary[left] || left) + " — " + translatedRight;
+    }
     if (text.includes(" · ")) {
       const parts = text.split(" · ");
-      const localized = parts.map(part => dictionary[part] || part);
+      const localized = parts.map(part => reference ? german(part) || part : dictionary[part] || part);
       if (localized.some((part, index) => part !== parts[index])) return localized.join(" · ");
     }
     return "";
   }
   let germanPending = false;
+  let germanReferencePending = false;
+  function loadGermanReference() {
+    if (language !== "de" || document.body.dataset?.studioView !== "reference" ||
+      window.DOCUTIS_GERMAN_REFERENCE || germanReferencePending) return;
+    germanReferencePending = true;
+    const script = document.createElement("script");
+    script.src = "german-reference-locale.js?v=german-reference-20261203";
+    script.onerror = function () { germanReferencePending = false; script.remove(); };
+    document.head.appendChild(script);
+  }
   let language = "en";
   try { language = ["tr", "de"].includes(localStorage.getItem("docutis-language")) ? localStorage.getItem("docutis-language") : "en"; } catch (error) { /* Storage may be disabled. */ }
 
@@ -1437,6 +1478,7 @@
 
   function applyLanguage() {
     document.documentElement.lang = language;
+    loadGermanReference();
     const notice = document.getElementById("germanPreviewNotice");
     if (notice) notice.hidden = language !== "de";
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
@@ -1477,6 +1519,7 @@
     applyLanguage();
     new MutationObserver(function (records) {
       records.forEach(function (record) {
+        if (record.attributeName === "data-studio-view") { loadGermanReference(); return; }
         const element = record.target.nodeType === 1 ? record.target : record.target.parentElement;
         if (element?.closest("script, style")) return;
         if (element?.closest("[data-no-translate]") && !element.closest("[data-en][data-tr]")) return;
@@ -1484,7 +1527,7 @@
         record.addedNodes.forEach(translate);
         if (record.type === "characterData") translate(record.target);
       });
-    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributeFilter: localizedAttributes });
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributeFilter: localizedAttributes.concat("data-studio-view") });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

@@ -123,10 +123,17 @@
     const query = normalizeSearch(searchInput.value);
     const entries = searchIndex.filter(({ disease }) => activeCategory === "all" || disease.category === activeCategory);
     if (!query) return entries.map(({ disease }) => disease);
-    const phraseMatches = entries.filter(({ fields }) => fields.some(field => field.includes(query)));
+    const de = document.documentElement?.lang === "de" && window.DOCUTIS_GERMAN_REFERENCE;
+    const searchable = de ? entries.map(({ disease, fields }) => ({
+      disease,
+      fields: fields.concat([disease.name, categoryTitle(disease.category), subcategoryTitle(disease.subcategory)]
+        .map(label => de[label] || window.DOCUTIS_GERMAN_LOCALE?.[label])
+        .filter(Boolean).map(normalizeSearch))
+    })) : entries;
+    const phraseMatches = searchable.filter(({ fields }) => fields.some(field => field.includes(query)));
     if (phraseMatches.length) return phraseMatches.map(({ disease }) => disease);
     const terms = query.split(" ");
-    return entries.filter(({ fields }) => terms.every(term => fields.some(field => field.includes(term))))
+    return searchable.filter(({ fields }) => terms.every(term => fields.some(field => field.includes(term))))
       .map(({ disease }) => disease);
   }
 

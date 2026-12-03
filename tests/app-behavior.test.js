@@ -144,6 +144,17 @@ test("Turkish search ignores diacritics and matches translated condition names",
   assert.equal(searchFor(elements, "aktinik keratoz").some(card => /actinic keratosis/i.test(textOf(card))), true);
 });
 
+test("German reference search finds titles added by the late dictionary without changing English search", () => {
+  const { document, elements, window } = createHarness();
+  document.documentElement = { lang: "de" };
+  window.DOCUTIS_GERMAN_REFERENCE = { "Basal Cell Carcinoma": "Hautbasaliom" };
+  assert.equal(searchFor(elements, "Hautbasaliom").length, 1);
+  assert.match(textOf(searchFor(elements, "Hautbasaliom")[0]), /Basal Cell Carcinoma/);
+  document.documentElement.lang = "en";
+  assert.equal(searchFor(elements, "Hautbasaliom").length, 0);
+  assert.equal(searchFor(elements, "BCC").length, 1);
+});
+
 test("initial rendering creates all cards and ten category sections", () => {
   const { elements } = createHarness();
   assert.equal(elements.cards.querySelectorAll(".card").length, 65);
