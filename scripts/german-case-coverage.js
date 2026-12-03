@@ -92,6 +92,28 @@ function modalityEntries(item) {
   }
   return entries;
 }
+function casePatternEntries(item) {
+  const entries = [];
+  const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
+  (item.patterns || []).forEach((pattern, index) => {
+    if (!pattern) return;
+    add(`patterns.${index}.label`, pattern.label);
+    add(`patterns.${index}.specificityNote`, pattern.specificityNote);
+  });
+  return entries;
+}
+function patternLibraryEntries(library) {
+  const entries = [];
+  const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
+  add("disclaimer", library.disclaimer);
+  const fields = ["displayName", "definition", "lookFor", "supports", "limitsOfClaim"];
+  const arrays = ["morphologyClues", "commonContexts", "malignantAssociations", "benignAssociations", "mimics", "traps", "doesNotProve"];
+  (library.patterns || []).forEach((pattern, index) => {
+    for (const field of fields) add(`library.${index}.${field}`, pattern[field]);
+    for (const field of arrays) (pattern[field] || []).forEach((value, item) => add(`library.${index}.${field}.${item}`, value));
+  });
+  return entries;
+}
 function imageEntries(item) {
   const entries = [];
   const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
@@ -122,4 +144,4 @@ if (require.main === module) {
   const rows = coverage(loadCaseData().cases, loadDictionary());
   console.log(JSON.stringify({ scope: "Existing observations, interpretations, prompts, hints, teaching-point titles/text and five synthesis fields. Other case fields are excluded.", starter: rows.filter(row => starterIds.includes(row.id)), complete: rows.filter(row => row.complete).length, total: rows.length, next: rows.filter(row => !row.complete).slice(0, 10).map(row => row.id) }, null, 2));
 }
-module.exports = { starterIds, proseFields, explanationEntries, differentialEntries, managementEntries, confirmationEntries, modalityEntries, imageEntries, coverageFor, coverage, loadDictionary };
+module.exports = { starterIds, proseFields, explanationEntries, differentialEntries, managementEntries, confirmationEntries, modalityEntries, imageEntries, casePatternEntries, patternLibraryEntries, coverageFor, coverage, loadDictionary };
