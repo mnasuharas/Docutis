@@ -11,7 +11,7 @@ const cases = new Set(context.window.DOCUTIS_CASES.cases.map(item => item.id));
 const notes = context.window.DOCUTIS_HOW_TO_THINK;
 
 test("bilingual how-to-think samples meet editorial limits and have valid case IDs", () => {
-  assert.equal(Object.keys(notes).length, 63);
+  assert.equal(Object.keys(notes).length, 73);
   for (const [id, note] of Object.entries(notes)) {
     assert.ok(cases.has(id), `unknown case ${id}`);
     assert.equal(note.status, "educational draft; clinician review required");
