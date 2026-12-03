@@ -1,6 +1,6 @@
 # German translation checkpoint
 
-Branch: cursor/german-differentials-management-b474. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: cursor/german-confirmation-modality-b474, stacked on cursor/german-differentials-management-b474. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -8,7 +8,7 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 - How-to-think notes translated: 100/100
 - Notes remaining: 0
-- Dictionary entries, including notes: 3684
+- Dictionary entries, including notes: 4866
 - Explicit bilingual labels on the main page with a German draft: 75/75 (other dynamic and static text remains partially untranslated)
 - Cases with all existing fields in the core explanation scope translated: 100/100
 - Starter cases covered in that scope: 12/12
@@ -18,12 +18,16 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Cases with stored management fields fully translated: 98/98
 - Cases with no management field in this scope: 2
 - Management fields translated: 779/779
+- Cases with all existing confirmation fields translated: 100/100
+- Confirmation fields translated: 300/300
+- Cases with all existing modality and title fields translated: 100/100
+- Modality, title, and diagnosis-label fields translated: 1009/1009
 
-Latest batch: differentials and management text for all 100 cases. The core explanation scope remains complete. Pattern details, diagnostic confirmation notes, modality comparisons, image descriptions, reference records and specialized modules remain partly or wholly untranslated.
+Latest batch: diagnostic confirmation notes, modality comparisons, case titles, and diagnosis labels. Differentials and management text stay covered. Pattern details, image descriptions, reference records, and specialized modules remain partly or wholly untranslated.
 
 ## Explanation scope
 
-Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Missing source fields are not invented. Pattern details, diagnostic confirmation notes, modality comparisons, image descriptions, reference records and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Missing source fields are not invented. Pattern details, image descriptions, reference records, and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
 
 | Starter case | Translated fields | Existing fields in scope |
 | --- | ---: | ---: |

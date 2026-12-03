@@ -63,6 +63,35 @@ function managementEntries(item) {
   });
   return entries;
 }
+function confirmationEntries(item) {
+  const groundTruth = item.diagnosticGroundTruth || {};
+  const entries = [];
+  const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
+  add("diagnosticGroundTruth.confirmationNotes", groundTruth.confirmationNotes);
+  add("diagnosticGroundTruth.confidenceNote", groundTruth.confidenceNote);
+  add("diagnosticGroundTruth.confirmedDiagnosis", groundTruth.confirmedDiagnosis);
+  return entries;
+}
+function modalityEntries(item) {
+  const entries = [];
+  const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
+  add("title", item.title);
+  add("diagnosisLabel", item.diagnosisLabel);
+  add("modalityIntegration", item.modalityIntegration);
+  const block = item.pairedModality;
+  if (block && typeof block === "object") {
+    for (const key of ["clinicalObservation", "dermoscopicObservation", "addedValue", "reasoningImpact", "limits", "informationGainNote"]) {
+      add(`pairedModality.${key}`, block[key]);
+    }
+    const comparison = block.comparison;
+    if (comparison && typeof comparison === "object") {
+      for (const key of ["clinicalClue", "dermoscopicClue", "addedInformation", "diagnosticConflict", "teachingRule"]) {
+        add(`pairedModality.comparison.${key}`, comparison[key]);
+      }
+    }
+  }
+  return entries;
+}
 function coverageFor(cases, dictionary, entriesFor) {
   return cases.map(item => {
     const entries = entriesFor(item);
@@ -83,4 +112,4 @@ if (require.main === module) {
   const rows = coverage(loadCaseData().cases, loadDictionary());
   console.log(JSON.stringify({ scope: "Existing observations, interpretations, prompts, hints, teaching-point titles/text and five synthesis fields. Other case fields are excluded.", starter: rows.filter(row => starterIds.includes(row.id)), complete: rows.filter(row => row.complete).length, total: rows.length, next: rows.filter(row => !row.complete).slice(0, 10).map(row => row.id) }, null, 2));
 }
-module.exports = { starterIds, proseFields, explanationEntries, differentialEntries, managementEntries, coverageFor, coverage, loadDictionary };
+module.exports = { starterIds, proseFields, explanationEntries, differentialEntries, managementEntries, confirmationEntries, modalityEntries, coverageFor, coverage, loadDictionary };

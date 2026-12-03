@@ -358,3 +358,35 @@ test("German covers every stored differential and management field without chang
     assert.notEqual(other.locale.translate(brief), de.locale.translate(brief));
   }
 });
+
+test("German covers confirmation notes, modality comparisons, titles, and diagnosis labels", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {confirmationEntries, modalityEntries, coverageFor} = require("../scripts/german-case-coverage");
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  const cases = loadCaseData().cases;
+  const dictionary = de.context.window.DOCUTIS_GERMAN_LOCALE;
+  const confirmations = coverageFor(cases, dictionary, confirmationEntries);
+  const modalities = coverageFor(cases, dictionary, modalityEntries);
+  assert.equal(confirmations.reduce((sum, row) => sum + row.translated, 0), 300);
+  assert.equal(confirmations.reduce((sum, row) => sum + row.total, 0), 300);
+  assert.equal(confirmations.filter(row => row.total > 0 && row.complete).length, confirmations.filter(row => row.total > 0).length);
+  assert.equal(modalities.reduce((sum, row) => sum + row.translated, 0), 1009);
+  assert.equal(modalities.reduce((sum, row) => sum + row.total, 0), 1009);
+  const sample = cases.find(item => item.pairedModality && item.pairedModality.comparison);
+  const clue = sample.pairedModality.comparison.clinicalClue;
+  assert.match(de.locale.translate(`Clinical clue: ${clue}`), /^Klinischer Hinweis: /);
+  const summary = `${sample.title}. Recorded diagnosis: ${sample.diagnosisLabel}.`;
+  assert.match(de.locale.translate(summary), /Dokumentierte Diagnose: /);
+  const evidence = de.locale.translate("Evidence type on record: Histopathology.");
+  assert.notEqual(evidence, "Evidence type on record: Histopathology.");
+  assert.match(evidence, /Histopathologie/);
+  const note = cases.find(item => item.diagnosticGroundTruth.confirmationNotes).diagnosticGroundTruth.confirmationNotes;
+  assert.ok(de.locale.translate(note) && de.locale.translate(note) !== note);
+  const en = fixture("en");
+  vm.runInContext(read("german-locale.js"), en.context);
+  assert.notEqual(en.locale.translate(note), de.locale.translate(note));
+  const tr = fixture("tr");
+  vm.runInContext(read("german-locale.js"), tr.context);
+  assert.notEqual(tr.locale.translate(note), de.locale.translate(note));
+});
