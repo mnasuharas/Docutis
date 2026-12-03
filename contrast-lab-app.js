@@ -11,8 +11,10 @@
     if (value && value.version === 1 && Array.isArray(value.ids)) { remember = true; saved = [...new Set(value.ids.filter(id => lessons.some(lesson => lesson.id === id)))]; }
   } catch (error) { /* Bad or blocked storage must not prevent practice. */ }
   const tr = () => document.documentElement.lang === "tr";
-  const say = (en, turkish) => tr() ? turkish : en;
-  const text = value => value[tr() ? "tr" : "en"];
+  const de = () => document.documentElement.lang === "de";
+  const german = en => en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE?.translate(en) || en);
+  const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
+  const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
   const findingOptions = [["white", "White lines / white areas", "Beyaz çizgiler / beyaz alanlar"], ["network", "Network architecture / darker focus", "Ağ mimarisi / koyu odak"], ["follicles", "Pigment around follicular openings", "Foliküler açıklık çevresinde pigment"], ["acral", "Pigment across acral skin markings", "Akral deri çizgilerine göre pigment"], ["vessels", "Vessels / pink areas", "Damarlar / pembe alanlar"], ["surface", "Scale / crust / artifacts", "Skuam / krut / artefaktlar"], ["uncertain", "Cannot assess", "Değerlendirilemiyor"]];
   const visibilityOptions = [["clear", "Clear", "Net"], ["possible", "Possible", "Olası"], ["uncertain", "Cannot assess", "Değerlendirilemiyor"]];
   const regions = [["1", "Top left", "Sol üst"], ["2", "Top center", "Üst orta"], ["3", "Top right", "Sağ üst"], ["4", "Middle left", "Sol orta"], ["5", "Center", "Merkez"], ["6", "Middle right", "Sağ orta"], ["7", "Bottom left", "Sol alt"], ["8", "Bottom center", "Alt orta"], ["9", "Bottom right", "Sağ alt"]];
@@ -150,6 +152,6 @@
     }
     if (storageFailed) node("p", say("Browser storage unavailable; the revisit list remains in this tab only.", "Tarayıcı depolaması kullanılamıyor; tekrar listesi yalnızca bu sekmede kalır."), root);
   }
-  function initialize() { render(); const language = document.getElementById("docutisLanguage"); if (language) language.addEventListener("change", render); }
+  function initialize() { render(); const language = document.getElementById("docutisLanguage"); if (language) language.addEventListener("change", render); window.addEventListener?.("docutis:locale-ready", render); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize); else initialize();
 })();

@@ -106,6 +106,8 @@
           if (language.value !== "tr") add(item, "span", entry.germanName).lang = "de";
         } else if (language.value === "tr") {
           link(item, titlesTr.chapters[id] || entry.turkishName, "?chapter=" + encodeURIComponent(id), "tr");
+        } else if (language.value === "de") {
+          link(item, entry.germanName, "?chapter=" + encodeURIComponent(id), "de");
         } else {
           const a = link(item, entry.germanName, "?chapter=" + encodeURIComponent(id), "de");
           add(a, "span", entry.turkishName).lang = "tr";
@@ -131,7 +133,10 @@
         const links = add(root, "ul", "", "praxis-sources");
         links.setAttribute("aria-label", say("Related Docutis Reference Pages", "İlgili Docutis Tanı Sayfaları"));
         for (const id of chapter.conditions) {
-          link(add(links, "li"), say(diseases.get(id).name, titlesTr.conditions[id] || diseases.get(id).name), "index.html?condition=" + encodeURIComponent(id) + "#detail-praxis", say("en", "tr"));
+          const name = diseases.get(id).name;
+          const localizedName = language.value === "tr" ? (titlesTr.conditions[id] || name)
+            : language.value === "de" ? (window.DOCUTIS_GERMAN_REFERENCE?.[name] || name) : name;
+          link(add(links, "li"), localizedName, "index.html?condition=" + encodeURIComponent(id) + "#detail-praxis", language.value);
         }
       }
       mountChapter(root, chapterId);

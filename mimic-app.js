@@ -25,7 +25,9 @@
   ];
   const uncertainty = ["Uncertain", "Kararsızım"];
   let lesson, sides, responses, stage, focusTarget;
-  const local = pair => pair[document.documentElement.lang === "tr" ? 1 : 0];
+  const lang = () => document.documentElement.lang === "tr" ? "tr" : document.documentElement.lang === "de" ? "de" : "en";
+  const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;
+  const local = pair => lang() === "tr" ? pair[1] : lang() === "de" ? (pair[2] || german(pair[0])) : pair[0];
   const t = (en, tr) => local([en, tr]);
 
   function add(parent, tag, content, className) {
@@ -96,7 +98,7 @@
     search.setAttribute("aria-label", t("Filter terms", "Terimleri filtrele"));
     search.placeholder = t("Filter terms", "Terimleri filtrele");
     const list = add(details, "ul");
-    const rows = terms.slice(0, -1).map(term => add(list, "li", (document.documentElement.lang === "tr" ? [term[1], term[0]] : [term[1], term[0], term[2]]).join(" · ")));
+    const rows = terms.slice(0, -1).map(term => add(list, "li", (document.documentElement.lang === "tr" ? [term[1], term[0]] : lang() === "de" ? [term[2], term[0], term[1]] : [term[1], term[0], term[2]]).join(" · ")));
     search.addEventListener("input", () => {
       const needle = search.value.trim().toLocaleLowerCase();
       rows.forEach(row => { row.hidden = !row.textContent.toLocaleLowerCase().includes(needle); });
@@ -180,6 +182,7 @@
   function initialize() {
     render();
     document.getElementById("docutisLanguage")?.addEventListener("change", render);
+    window.addEventListener?.("docutis:locale-ready", render);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
   else initialize();

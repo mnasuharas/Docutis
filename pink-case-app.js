@@ -5,8 +5,10 @@
   if (!root || !window.DOCUTIS_PINK_CASES) return;
   const cases = window.DOCUTIS_PINK_CASES;
   const tr = () => document.documentElement.lang === "tr";
-  const say = (en, turkish) => tr() ? turkish : en;
-  const text = value => value[tr() ? "tr" : "en"];
+  const de = () => document.documentElement.lang === "de";
+  const german = en => en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE?.translate(en) || en);
+  const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
+  const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
   let queue = [], index = 0, phase = "intro", answers = {}, results = [];
   const dx = [["melanoma", "Melanoma spectrum", "Melanom spektrumu"], ["bcc", "Basal cell carcinoma", "Bazal hücreli karsinom"], ["bowen", "Bowen disease / SCC in situ", "Bowen hastalığı / SCC in situ"], ["scc", "Invasive SCC", "İnvaziv SCC"], ["pg", "Pyogenic granuloma", "Piyojenik granülom"], ["nevus", "Nevus / inflammatory nevus", "Nevüs / inflamasyonlu nevüs"], ["lplk", "Lichenoid keratosis", "Likenoid keratoz"], ["other", "Other / uncertain", "Diğer / belirsiz"]];
   const confidence = [["low", "Low", "Düşük"], ["moderate", "Moderate", "Orta"], ["high", "High", "Yüksek"]];
@@ -178,6 +180,7 @@
     render();
     const language = document.getElementById("docutisLanguage");
     if (language) language.addEventListener("change", render);
+    window.addEventListener?.("docutis:locale-ready", render);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
   else initialize();

@@ -67,8 +67,10 @@
     return clinical && dermoscopy && record.differentials?.length >= 3 ? [{ ...spec, record, clinical, dermoscopy }] : [];
   });
   const tr = () => document.documentElement.lang === "tr";
-  const t = (en, turkish) => tr() ? turkish : en;
-  const label = pair => pair[tr() ? 1 : 0];
+  const de = () => document.documentElement.lang === "de";
+  const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;
+  const t = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
+  const label = pair => tr() ? pair[1] : de() ? german(pair[0]) : pair[0];
   const alternativeNames = {
     "Melanocytic nevus with cytologic atypia": "Sitolojik atipili melanositik nevüs", "Solar lentigo": "Solar lentigo",
     "Nodular basal cell carcinoma": "Nodüler bazal hücreli karsinom", "Inflamed or traumatized benign papule": "İnflame veya travmatize benign papül",
@@ -78,7 +80,7 @@
     "Melanocytic lesion, including melanoma": "Melanom dahil melanositik lezyon", "Morpheaform basal cell carcinoma": "Morfeaform bazal hücreli karsinom",
     "Nail-unit melanoma": "Tırnak ünitesi melanomu", "Subungual haemorrhage": "Subungual kanama"
   };
-  const alternativeLabel = name => tr() ? (alternativeNames[name] || name) : name;
+  const alternativeLabel = name => tr() ? (alternativeNames[name] || name) : de() ? german(name) : name;
   const storageKey = "docutis-transfer-missed-v1";
   let missed = [];
   try { missed = JSON.parse(window.localStorage?.getItem(storageKey) || "[]").filter(id => cases.some(item => item.id === id)); } catch (_) { missed = []; }
@@ -171,5 +173,6 @@
     button(root, queue.length ? t("Next unseen case", "Sonraki görülmemiş vaka") : t("Finish round", "Turu bitir"), next);
   }
   document.getElementById("docutisLanguage")?.addEventListener("change", render);
+  window.addEventListener?.("docutis:locale-ready", render);
   render();
 }());

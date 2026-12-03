@@ -5,7 +5,9 @@
   if (!root) return;
   const lessons = window.DOCUTIS_PATTERN_CONTEXT;
   const isTurkish = () => document.documentElement.lang === "tr";
-  const copy = ([en, tr]) => isTurkish() ? tr : en;
+  const isGerman = () => document.documentElement.lang === "de";
+  const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;
+  const copy = ([en, tr]) => isTurkish() ? tr : isGerman() ? german(en) : en;
   const say = (en, tr) => copy([en, tr]);
   const uncertain = ["Cannot assess", "Değerlendirilemiyor"];
   const regions = [
@@ -195,5 +197,6 @@
   }
 
   document.getElementById("docutisLanguage")?.addEventListener("change", render);
+  window.addEventListener?.("docutis:locale-ready", render);
   render();
 })();

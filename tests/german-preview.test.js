@@ -452,3 +452,37 @@ test("German training metadata preserves age, sex, and the original evidence sou
   assert.equal(de.locale.translate("Age: 64 years, per the figure caption"), "Alter: 64 Jahre, laut Bildunterschrift");
   assert.notEqual(fixture("en").locale.translate("Age: 76 years, per the case text"), "Alter: 76 Jahre, laut Falltext");
 });
+
+test("German covers auxiliary exercise modules, melanoma staging, and remaining main-page disclosures", () => {
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  const tr = text => de.locale.translate(text);
+  const expected = [
+    ["Pink lesions: vessels before labels", "Rosa Läsionen: Gefäße vor Etiketten"],
+    ["Close mimics: weigh the clue", "Enge Differenzialdiagnosen: den Hinweis gewichten"],
+    ["Pattern and context", "Muster und Kontext"],
+    ["Key patterns in real images", "Wichtige Muster in echten Bildern"],
+    ["Blind Transfer Round", "Verblindete Transferrunde"],
+    ["Pattern terminology · TR / EN / DE", "Musterterminologie · DE / EN / TR"],
+    ["Open follow-up group", "Nachsorgegruppe öffnen"],
+    ["Open the stage IA follow-up row", "Nachsorgezeile Stadium IA öffnen"],
+    ["e.g. 0.9", "z. B. 0,9"],
+    ["Three things to take away", "Drei Punkte zum Mitnehmen"],
+    ["Repeat missed cases (3)", "Verpasste Fälle wiederholen (3)"],
+    ["Case 2 of 10 · Describe visible features first", "Fall 2 von 10 · Zuerst sichtbare Merkmale beschreiben"],
+    ["4 cases", "4 Fälle"],
+    ["Finding A", "Befund A"],
+    ["Visibility B", "Sichtbarkeit B"],
+    ["Region A", "Region A"],
+    ["Dermoscopy B", "Dermatoskopie B"],
+    ["Stage cannot be assigned. Missing: N / M.", "Stadium kann nicht zugeordnet werden. Fehlend: N / M."],
+    ["Clinical stage, N0/cM0: IB.", "Klinisches Stadium, N0/cM0: IB."],
+    ["Pathological stage: IA.", "Pathologisches Stadium: IA."]
+  ];
+  for (const [en, german] of expected) assert.equal(tr(en), german, en);
+  for (const file of ["mimic-app.js", "pink-case-app.js", "contrast-lab-app.js", "pattern-context-app.js", "pattern-lessons.js", "transfer-practice.js", "followup-app.js"]) {
+    const source = read(file);
+    assert.match(source, /DOCUTIS_LOCALE/, file + " uses DOCUTIS_LOCALE");
+    assert.match(source, /docutis:locale-ready/, file + " refreshes when German finishes loading");
+  }
+});

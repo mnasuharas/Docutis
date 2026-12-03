@@ -47,8 +47,10 @@
   });
 
   const isTurkish = () => document.documentElement.lang === "tr";
-  const t = (en, tr) => isTurkish() ? tr : en;
-  const text = item => item[isTurkish() ? "tr" : "en"];
+  const isGerman = () => document.documentElement.lang === "de";
+  const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;
+  const t = (en, tr) => isTurkish() ? tr : isGerman() ? german(en) : en;
+  const text = item => isTurkish() ? item.tr : isGerman() ? (item.de || german(item.en)) : item.en;
   const localized = pair => t(...pair);
   let active, answer, step, heading, choiceOrder, distribution = "", context = "", revisit = [];
   const revisitKey = "docutis-pattern-revisit-v1";
@@ -210,6 +212,7 @@
   function initialize() {
     render();
     document.getElementById("docutisLanguage")?.addEventListener("change", render);
+    window.addEventListener?.("docutis:locale-ready", render);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
   else initialize();

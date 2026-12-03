@@ -194,11 +194,14 @@
     renderReview(protocol, provenance);
 
     if (announce) {
-      const turkish = document.documentElement?.lang === "tr" && window.DOCUTIS_LOCALE;
-      const tl = text => (turkish && typeof window.DOCUTIS_LOCALE.translate === "function" && window.DOCUTIS_LOCALE.translate(text)) || text;
-      status.textContent = turkish
+      const lang = document.documentElement?.lang;
+      const localized = (lang === "tr" || lang === "de") && window.DOCUTIS_LOCALE;
+      const tl = text => (localized && typeof window.DOCUTIS_LOCALE.translate === "function" && window.DOCUTIS_LOCALE.translate(text)) || text;
+      status.textContent = lang === "tr"
         ? `${tl(protocol.diseaseLabel)}, ${tl(group.label)}, ${tl(period.label)} gösteriliyor.`
-        : `Showing ${protocol.diseaseLabel}, ${group.label}, ${period.label}.`;
+        : lang === "de"
+          ? `${tl(protocol.diseaseLabel)}, ${tl(group.label)}, ${tl(period.label)} wird angezeigt.`
+          : `Showing ${protocol.diseaseLabel}, ${group.label}, ${period.label}.`;
     }
   }
 
@@ -237,7 +240,8 @@
     let groupToOpen = null;
     let submitted = false;
     const languageControl = document.getElementById("docutisLanguage");
-    const say = (en, tr) => languageControl?.value === "tr" ? tr : en;
+    const currentLang = () => languageControl?.value || document.documentElement?.lang || "en";
+    const say = (en, tr) => currentLang() === "tr" ? tr : currentLang() === "de" ? (window.DOCUTIS_LOCALE?.translate(en) || en) : en;
 
     function readCategory() {
       if (method.value === "category") return { category: get("T").value };
@@ -277,7 +281,7 @@
         distant: get("M").value,
         resection: get("R").value
       });
-      const thickness = t.roundedThickness ? ` · Breslow (AJCC 8): ${say(t.roundedThickness, t.roundedThickness.replace(".", ","))} mm` : "";
+      const thickness = t.roundedThickness ? ` · Breslow (AJCC 8): ${currentLang() === "en" ? t.roundedThickness : t.roundedThickness.replace(".", ",")} mm` : "";
       append(stageResult, "p", `${say("T category", "T kategorisi")}: ${t.category}${thickness}`, "melanoma-staging-category");
       if (assessment.kind === "outside-scope") {
         append(stageResult, "p", say("Regional or distant metastases fall outside this tool’s stage range (0–IIC).", "Bölgesel veya uzak metastazlar aracın evre aralığı (0–IIC) dışındadır."));
@@ -317,10 +321,12 @@
       if (thickness) thickness.placeholder = say("e.g. 0.9", "ör. 0,9");
     }
     syncPlaceholder();
-    languageControl?.addEventListener("change", () => {
+    const refreshLanguage = () => {
       syncPlaceholder();
       if (submitted && !draft.hidden) renderAssessment();
-    });
+    };
+    languageControl?.addEventListener("change", refreshLanguage);
+    window.addEventListener?.("docutis:locale-ready", refreshLanguage);
 
     followUpButton.addEventListener("click", () => {
       if (!groupToOpen || selectedProtocol().id !== "cutaneous-melanoma-de") return;
