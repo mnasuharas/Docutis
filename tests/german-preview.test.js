@@ -45,7 +45,7 @@ test("all German thought drafts refer to existing English notes without changing
   vm.runInContext(read("german-locale.js"), f.context);
   vm.runInContext(read("how-to-think-data.js"), f.context);
   const translated = Object.values(f.context.window.DOCUTIS_HOW_TO_THINK).filter(note => f.locale.translate(note.en));
-  assert.equal(translated.length, 78);
+  assert.equal(translated.length, Object.keys(f.context.window.DOCUTIS_HOW_TO_THINK).length);
   for (const note of translated) {
     assert.match(note.status, /clinician review required/);
     assert.ok(f.locale.translate(note.en).split(/\s+/).length >= 80);

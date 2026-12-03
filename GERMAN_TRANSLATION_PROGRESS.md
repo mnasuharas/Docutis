@@ -1,29 +1,22 @@
 # German translation checkpoint
 
-Branch: codex/german-preview. PR: https://github.com/mnasuharas/Docutis/pull/165
-
-Status: partial translation preview; educational drafts requiring clinician review. English fallback is intentional for untranslated sections.
+Status: published in stages. German clinical translations are educational drafts, not physician-approved content. English fallback is intentional for gaps.
 
 ## Coverage
 
-- How-to-think notes translated: 78/100
-- Notes remaining: 22
-- Dictionary entries, including notes: 222
+- How-to-think notes translated: 100/100
+- Notes remaining: 0
+- Dictionary entries, including notes: 244
 
-## Resume
+## Scope and next stages
 
-1. Fetch codex/german-preview and read AGENTS.md.
-2. Run node scripts/german-coverage.js; take the next untranslated IDs below in order.
-3. Translate existing English notes faithfully into german-locale.js, keyed by their exact English source. Preserve uncertainty and source evidence limitations.
-4. Update tests/german-preview.test.js coverage count; run node --test tests/*.test.js.
-5. Run node scripts/german-coverage.js --write, bump changed asset versions, commit and save the branch to GitHub.
-6. Update PR coverage. Check mobile/desktop rendering and GitHub validation before publication.
+1. Case reasoning notes: check the per-case list below.
+2. Knowledge quiz and shared feedback: verify questions, options, feedback, controls and results.
+3. Case catalogue and learning: check case titles, observations, source details, comparisons and guided exercises.
+4. Clinical reference and follow-up: localize search, filters, profiles and explanatory text. Preserve official reference titles, drug names, numbers, units and guideline terminology.
+5. Practice material, standalone pages, and project/clinical-transparency information: verify coverage and accessibility before removing the preview label.
 
-Do not change existing English/Turkish notes, clinical review records, fingerprints, sources, licenses or diagnoses.
-
-## Checks and limitations
-
-Dependency-free tests include language switching, persistence, coverage and first-load budget. German interface coverage is partial, including the home page, navigation, starter lesson labels and mobile finding-to-explanation controls. Full case explanations, reference records and specialized modules still need translation.
+Keep English and Turkish source text, clinical review decisions, fingerprints, external references, licenses and diagnoses intact. Run `node scripts/german-coverage.js --write`, the full test suite and browser checks at phone and desktop sizes for each staged PR.
 
 ## Translated note IDs
 
@@ -50,6 +43,28 @@ Dependency-free tests include language switching, persistence, coverage and firs
 - case-b20261202-16
 - case-b20261202-17
 - case-b20261202-18
+- case-b20261203-01
+- case-b20261203-02
+- case-b20261203-03
+- case-b20261203-04
+- case-b20261203-05
+- case-b20261203-06
+- case-b20261203-07
+- case-b20261203-08
+- case-b20261203-09
+- case-b20261203-10
+- case-b20261203-11
+- case-b20261203-12
+- case-b20261203-13
+- case-b20261203-14
+- case-b20261203-15
+- case-b20261203-16
+- case-b20261203-17
+- case-b20261203-18
+- case-b20261203-19
+- case-b20261203-20
+- case-b20261203-21
+- case-b20261203-22
 - case-bcc-nodular-dermoscopy
 - case-bcc-pigmented-dermoscopy
 - case-g18-01
@@ -108,25 +123,4 @@ Dependency-free tests include language switching, persistence, coverage and firs
 
 ## Remaining note IDs
 
-- case-b20261203-01
-- case-b20261203-02
-- case-b20261203-03
-- case-b20261203-04
-- case-b20261203-05
-- case-b20261203-06
-- case-b20261203-07
-- case-b20261203-08
-- case-b20261203-09
-- case-b20261203-10
-- case-b20261203-11
-- case-b20261203-12
-- case-b20261203-13
-- case-b20261203-14
-- case-b20261203-15
-- case-b20261203-16
-- case-b20261203-17
-- case-b20261203-18
-- case-b20261203-19
-- case-b20261203-20
-- case-b20261203-21
-- case-b20261203-22
+None.
