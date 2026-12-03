@@ -216,3 +216,21 @@ test("German case batch b20261202-01 through 10 covers existing explanation fiel
   }
   assert.equal(fields, 70);
 });
+
+
+test("German next batch covers all existing core explanation fields", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {explanationEntries} = require("../scripts/german-case-coverage");
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  let fields = 0;
+  for (const id of ["case-b20261202-11", "case-b20261202-12", "case-b20261202-13", "case-b20261202-14", "case-b20261202-15", "case-b20261202-16", "case-b20261202-17", "case-b20261202-18", "case-b20261203-01", "case-b20261203-02"]) {
+    const item = loadCaseData().cases.find(item => item.id === id);
+    assert.ok(item, id);
+    for (const entry of explanationEntries(item)) {
+      assert.ok(f.locale.translate(entry.en), `${id}: ${entry.field}`);
+      fields += 1;
+    }
+  }
+  assert.equal(fields, 70);
+});
