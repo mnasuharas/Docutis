@@ -1410,7 +1410,7 @@
       window.DOCUTIS_GERMAN_REFERENCE || germanReferencePending) return;
     germanReferencePending = true;
     const script = document.createElement("script");
-    script.src = "german-reference-locale.js?v=german-reference-20261203";
+    script.src = "german-reference-locale.js?v=german-reference-profile-20261203";
     script.onerror = function () { germanReferencePending = false; script.remove(); };
     document.head.appendChild(script);
   }
