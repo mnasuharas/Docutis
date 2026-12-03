@@ -1340,6 +1340,10 @@
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
     const text = String(value).replace(/\s+/g, " ").trim();
     if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
+    const caseTextAge = /^Age: (\d+) years, per the case text$/.exec(text);
+    if (caseTextAge) return `Alter: ${caseTextAge[1]} Jahre, laut Falltext`;
+    const caseTextSex = /^Sex: (Female|Male), per the case text$/.exec(text);
+    if (caseTextSex) return `Geschlecht: ${caseTextSex[1] === "Female" ? "weiblich" : "männlich"}, laut Falltext`;
     let match = text.match(/^(\d+) cases? shown\. Diagnosis stays hidden until you reveal it inside a case\.$/);
     if (match) return `${match[1]} ${match[1] === "1" ? "Fall angezeigt" : "Fälle angezeigt"}. Die Diagnose bleibt verborgen, bis du sie im Fall aufdeckst.`;
     match = text.match(/^Starter path · Case (\d+) of (\d+)$/);
