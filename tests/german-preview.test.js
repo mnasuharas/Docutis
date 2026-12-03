@@ -286,3 +286,11 @@ test("all 100 cases have German translations for every existing core explanation
   }
   assert.equal(coverage(cases, f.context.window.DOCUTIS_GERMAN_LOCALE).filter(row => row.complete).length, cases.length);
 });
+
+test("every explicitly localized main-page label has a German translation", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const html = read("index.html");
+  const labels = [...html.matchAll(/data-en="([^"]+)"/g)].map(match => match[1].replace(/&amp;/g, "&"));
+  for (const label of labels) assert.ok(f.locale.translate(label), `Missing German: ${label}`);
+});
