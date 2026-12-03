@@ -1,6 +1,6 @@
 # German translation checkpoint
 
-Branch: codex/german-batch-57. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: codex/german-batch-77. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -8,12 +8,12 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 - How-to-think notes translated: 100/100
 - Notes remaining: 0
-- Dictionary entries, including notes: 965
-- Cases with all existing fields in the core explanation scope translated: 57/100
+- Dictionary entries, including notes: 1232
+- Cases with all existing fields in the core explanation scope translated: 77/100
 - Starter cases covered in that scope: 12/12
 - Starter explanation fields translated: 174/174
 
-Latest batch: case-b20261203-03 through case-b20261203-22; 20 cases and 140 existing fields covered.
+Latest batch: the two BCC dermoscopy cases, case-g18-01 through case-g18-16 and case-g21-01 through case-g21-02; 20 cases and 310 existing fields covered.
 
 ## Explanation scope
 
@@ -52,16 +52,16 @@ Run the complete test suite for current validation counts. Syntax, whitespace an
 
 ## Next case IDs with missing explanation fields in scope
 
-- case-bcc-nodular-dermoscopy: 4/12 fields
-- case-bcc-pigmented-dermoscopy: 3/12 fields
-- case-g18-01: 2/16 fields
-- case-g18-02: 2/16 fields
-- case-g18-03: 2/16 fields
-- case-g18-04: 2/16 fields
-- case-g18-05: 2/16 fields
-- case-g18-06: 2/16 fields
-- case-g18-07: 2/16 fields
-- case-g18-08: 2/16 fields
+- case-g21-03: 2/15 fields
+- case-g21-04: 2/15 fields
+- case-g21-05: 2/15 fields
+- case-g21-06: 2/15 fields
+- case-g21-07: 2/15 fields
+- case-g21-08: 2/15 fields
+- case-g22-01: 0/15 fields
+- case-g24-01: 1/16 fields
+- case-g24-02: 1/16 fields
+- case-g25-03: 2/16 fields
 
 ## Translated note IDs
 

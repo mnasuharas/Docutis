@@ -252,3 +252,21 @@ test("German twenty-case batch covers existing core explanation fields", () => {
   }
   assert.equal(fields, 140);
 });
+
+
+test("German next twenty-case batch reaches 77 core explanations", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {explanationEntries} = require("../scripts/german-case-coverage");
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  let fields = 0;
+  for (const id of ["case-bcc-nodular-dermoscopy", "case-bcc-pigmented-dermoscopy", "case-g18-01", "case-g18-02", "case-g18-03", "case-g18-04", "case-g18-05", "case-g18-06", "case-g18-07", "case-g18-08", "case-g18-09", "case-g18-10", "case-g18-11", "case-g18-12", "case-g18-13", "case-g18-14", "case-g18-15", "case-g18-16", "case-g21-01", "case-g21-02"]) {
+    const item = loadCaseData().cases.find(item => item.id === id);
+    assert.ok(item, id);
+    for (const entry of explanationEntries(item)) {
+      assert.ok(f.locale.translate(entry.en), `${id}: ${entry.field}`);
+      fields += 1;
+    }
+  }
+  assert.equal(fields, 310);
+});
