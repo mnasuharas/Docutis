@@ -15,6 +15,43 @@
   const ZOOM_MIN = 1;
   const ZOOM_MAX = 2.5;
   const ZOOM_STEP = 0.25;
+  // Coordinates refer to the displayed, diagnosis-neutral image, not the source composite.
+  // Keep this small registry separate from case evidence and clinical review decisions.
+  const IMAGE_CALLOUTS = Object.freeze({
+    "img-g25-01b": Object.freeze([{ x: 52, y: 55, en: "Darker central area", tr: "Daha koyu merkezî alan" }]),
+    "img-g25-02b": Object.freeze([{ x: 64, y: 43, en: "Uneven brown network", tr: "Düzensiz kahverengi ağ" }])
+  });
+  function appendImageCallouts(container, image) {
+    const items = IMAGE_CALLOUTS[image.id];
+    if (!diagnosisRevealed || !items) return null;
+    const overlay = element("div", undefined, "case-image-callouts");
+    overlay.setAttribute("aria-hidden", "true");
+    items.forEach(item => {
+      const circle = element("span", undefined, "case-image-callout");
+      circle.style.left = `${item.x}%`;
+      circle.style.top = `${item.y}%`;
+      overlay.appendChild(circle);
+    });
+    overlay.hidden = true;
+    container.appendChild(overlay);
+    return { overlay, items };
+  }
+  function appendCalloutToggle(parent, callouts) {
+    if (!callouts) return;
+    const button = bilingual("button", ["Show finding marker", "Bulgu işaretini göster"], "case-button case-button-secondary case-callout-toggle");
+    button.type = "button";
+    button.setAttribute("aria-pressed", "false");
+    const description = bilingual("p", [callouts.items.map(item => item.en).join("; "), callouts.items.map(item => item.tr).join("; ")], "case-callout-description");
+    description.hidden = true;
+    button.addEventListener("click", () => {
+      const visible = callouts.overlay.hidden;
+      callouts.overlay.hidden = !visible;
+      description.hidden = !visible;
+      button.setAttribute("aria-pressed", String(visible));
+    });
+    parent.appendChild(button);
+    parent.appendChild(description);
+  }
   // Governed image.src stays in the clinical payload: caseFingerprint hashes it
   // (only accessDate and metadataCheckedAt are removed). These public paths are
   // byte-identical copies with clinically meaningless names, not a new image.
@@ -753,9 +790,7 @@
     img.loading = "lazy";
     function applyZoom() {
       const scale = zoomScales[image.id] || 1;
-      img.style.width = `${Math.round(scale * 100)}%`;
-      img.style.maxWidth = "none";
-      img.style.height = "auto";
+      imageLayer.style.width = `${Math.round(scale * 100)}%`;
       zoomStatus.textContent = `Image zoom ${Math.round(scale * 100)} percent`;
       zoomOut.disabled = scale <= ZOOM_MIN;
       zoomIn.disabled = scale >= ZOOM_MAX;
@@ -776,14 +811,18 @@
       viewport.scrollBy({ left: delta[0], top: delta[1] });
       if (typeof event.preventDefault === "function") event.preventDefault();
     });
+    const imageLayer = element("div", undefined, "case-annotated-image");
+    imageLayer.appendChild(img);
+    const callouts = appendImageCallouts(imageLayer, image);
     applyZoom();
     controls.appendChild(zoomOut);
     controls.appendChild(zoomIn);
     controls.appendChild(zoomReset);
     controls.appendChild(zoomStatus);
-    viewport.appendChild(img);
+    viewport.appendChild(imageLayer);
     figure.appendChild(controls);
     figure.appendChild(viewport);
+    appendCalloutToggle(figure, callouts);
     const site = caseItem.patientContext && caseItem.patientContext.anatomicalSite || "Site not recorded";
     const caption = element("figcaption", `${imageKindLabel(image)} · ${site}. Diagnostic caption stays hidden until you reveal the diagnosis.`);
     figure.appendChild(caption);
@@ -2069,6 +2108,7 @@
         trigger.appendChild(img);
         frame.appendChild(trigger);
       } else frame.appendChild(img);
+      const callouts = appendImageCallouts(frame, image);
       if (image === markable) {
         const marker = element("span", undefined, "case-quick-marker");
         marker.setAttribute("aria-hidden", "true");
@@ -2103,6 +2143,7 @@
         frame.appendChild(picker);
       }
       figure.appendChild(frame);
+      appendCalloutToggle(figure, callouts);
       figure.appendChild(bilingual("figcaption", image.type === "dermoscopy" ? ["Dermoscopic image", "Dermoskopik görüntü"] : ["Clinical image", "Klinik görüntü"]));
       images.appendChild(figure);
     });
