@@ -34,3 +34,15 @@ test("every schematic has a Turkish variant with the same geometry", () => {
   assert.match(quiz, /quiz-media-grid/);
   assert.doesNotMatch(quiz, /data-schematic-src/);
 });
+
+test("German schematics preserve geometry and localize embedded labels", () => {
+  const directory = path.join(root, "assets/media");
+  for (const name of fs.readdirSync(directory).filter(name => /-schematic\.svg$/.test(name))) {
+    const source = fs.readFileSync(path.join(directory, name), "utf8");
+    const german = fs.readFileSync(path.join(directory, name.replace(/\.svg$/, ".de.svg")), "utf8");
+    assert.equal(nonText(german), nonText(source), name);
+    assert.doesNotMatch(german, /Educational schematic · clinician review required/);
+    assert.match(german, /ärztliche Prüfung erforderlich/);
+  }
+  assert.match(fs.readFileSync(path.join(root, "locale.js"), "utf8"), /language === "de" \? base\.replace\(\/\\\.svg\$\/, "\.de\.svg"\)/);
+});

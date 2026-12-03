@@ -1433,7 +1433,7 @@
     }
     document.querySelectorAll("img[data-schematic-src]").forEach(function (img) {
       const base = img.getAttribute("data-schematic-src");
-      const next = language === "tr" ? base.replace(/\.svg$/, ".tr.svg") : base;
+      const next = language === "tr" ? base.replace(/\.svg$/, ".tr.svg") : language === "de" ? base.replace(/\.svg$/, ".de.svg") : base;
       if (img.getAttribute("src") !== next) img.src = next;
     });
     document.title = (language === "de" ? german(englishTitle) : language === "tr" && translated(englishTitle)) || englishTitle;
