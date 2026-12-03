@@ -1,6 +1,6 @@
 # German translation checkpoint
 
-Branch: codex/german-case-batches. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: codex/german-next-ten. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -8,10 +8,12 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 - How-to-think notes translated: 100/100
 - Notes remaining: 0
-- Dictionary entries, including notes: 785
-- Cases with all existing fields in the core explanation scope translated: 17/100
+- Dictionary entries, including notes: 846
+- Cases with all existing fields in the core explanation scope translated: 27/100
 - Starter cases covered in that scope: 12/12
 - Starter explanation fields translated: 174/174
+
+Latest batch: case-b20261202-01 through case-b20261202-10; 70 existing fields translated.
 
 ## Explanation scope
 
@@ -50,16 +52,16 @@ Run the complete test suite for current validation counts. Syntax, whitespace an
 
 ## Next case IDs with missing explanation fields in scope
 
-- case-b20261202-01: 0/7 fields
-- case-b20261202-02: 0/7 fields
-- case-b20261202-03: 0/7 fields
-- case-b20261202-04: 0/7 fields
-- case-b20261202-05: 0/7 fields
-- case-b20261202-06: 0/7 fields
-- case-b20261202-07: 0/7 fields
-- case-b20261202-08: 0/7 fields
-- case-b20261202-09: 0/7 fields
-- case-b20261202-10: 0/7 fields
+- case-b20261202-11: 1/7 fields
+- case-b20261202-12: 1/7 fields
+- case-b20261202-13: 1/7 fields
+- case-b20261202-14: 1/7 fields
+- case-b20261202-15: 1/7 fields
+- case-b20261202-16: 1/7 fields
+- case-b20261202-17: 1/7 fields
+- case-b20261202-18: 1/7 fields
+- case-b20261203-01: 0/7 fields
+- case-b20261203-02: 0/7 fields
 
 ## Translated note IDs
 

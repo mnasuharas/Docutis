@@ -19,7 +19,7 @@ const starter = starterIds.map(id => cases.find(row => row.id === id));
 const untranslated = cases.filter(row => !row.complete).sort((a, b) => a.id.localeCompare(b.id));
 const report = `# German translation checkpoint
 
-Branch: codex/german-case-batches. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: codex/german-next-ten. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -31,6 +31,8 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Cases with all existing fields in the core explanation scope translated: ${cases.filter(row => row.complete).length}/${cases.length}
 - Starter cases covered in that scope: ${starter.filter(row => row.complete).length}/${starter.length}
 - Starter explanation fields translated: ${starter.reduce((sum, row) => sum + row.translated, 0)}/${starter.reduce((sum, row) => sum + row.total, 0)}
+
+Latest batch: case-b20261202-01 through case-b20261202-10; 70 existing fields translated.
 
 ## Explanation scope
 
