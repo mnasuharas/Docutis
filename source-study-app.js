@@ -66,7 +66,7 @@
   function render(focus = false) {
     root.replaceChildren();
     const heading = node("h3", say("Published Case Studies", "Kaynaklı Vaka Çalışmaları"), root); heading.tabIndex = -1;
-    node("p", studies.length + say(" supplemental published-case studies, alongside 78 cases in the main case collection · describe, compare, then reveal. Educational drafts; physician review required.", " ek kaynaklı vaka çalışması; ana vaka arşivinde ayrıca 78 vaka var · tarif et, karşılaştır, sonra tanıyı aç. Eğitsel taslaklar; hekim incelemesi gerekli."), root);
+    node("p", studies.length + say(" supplemental published-case studies, alongside 83 cases in the main case collection · describe, compare, then reveal. Educational drafts; physician review required.", " ek kaynaklı vaka çalışması; ana vaka arşivinde ayrıca 83 vaka var · tarif et, karşılaştır, sonra tanıyı aç. Eğitsel taslaklar; hekim incelemesi gerekli."), root);
     if (!active) {
       const localPhrase = localCount === 1
         ? say(" study includes licensed local images. ", " çalışmada lisanslı görseller burada bulunur. ")

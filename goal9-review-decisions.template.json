@@ -1444,6 +1444,71 @@
       "requiredCorrections": [],
       "approvedReplacementWording": null,
       "reviewerNotes": null
+    },
+    {
+      "id": null,
+      "assetId": "case-b20261203-01",
+      "assetType": "case",
+      "contentFingerprint": "sha256-v1:97b08ed666d66fa7f9f047fc7d566cc2bfd2fbd3c00d31f5ba56fb7728fa7e0b",
+      "schemaVersion": 1,
+      "reviewedSections": [],
+      "evidenceSourcesChecked": [],
+      "verdict": null,
+      "requiredCorrections": [],
+      "approvedReplacementWording": null,
+      "reviewerNotes": null
+    },
+    {
+      "id": null,
+      "assetId": "case-b20261203-02",
+      "assetType": "case",
+      "contentFingerprint": "sha256-v1:2e3521be947481da24a8890e6224777fc4dfce1939152ee4df5ee9175337a74a",
+      "schemaVersion": 1,
+      "reviewedSections": [],
+      "evidenceSourcesChecked": [],
+      "verdict": null,
+      "requiredCorrections": [],
+      "approvedReplacementWording": null,
+      "reviewerNotes": null
+    },
+    {
+      "id": null,
+      "assetId": "case-b20261203-03",
+      "assetType": "case",
+      "contentFingerprint": "sha256-v1:bfc40ac96056d61a31b4d6f1121c4a0f9e5548acf6998790e797b35edcd648b9",
+      "schemaVersion": 1,
+      "reviewedSections": [],
+      "evidenceSourcesChecked": [],
+      "verdict": null,
+      "requiredCorrections": [],
+      "approvedReplacementWording": null,
+      "reviewerNotes": null
+    },
+    {
+      "id": null,
+      "assetId": "case-b20261203-04",
+      "assetType": "case",
+      "contentFingerprint": "sha256-v1:2de95737e268cf8dc140d56ef3ae27344bf83841ff5c523bc24f96047c83feda",
+      "schemaVersion": 1,
+      "reviewedSections": [],
+      "evidenceSourcesChecked": [],
+      "verdict": null,
+      "requiredCorrections": [],
+      "approvedReplacementWording": null,
+      "reviewerNotes": null
+    },
+    {
+      "id": null,
+      "assetId": "case-b20261203-05",
+      "assetType": "case",
+      "contentFingerprint": "sha256-v1:500b2c3a4e25f8194f0125665f941f72e427c0154cafdb67b86b5459e4f64a58",
+      "schemaVersion": 1,
+      "reviewedSections": [],
+      "evidenceSourcesChecked": [],
+      "verdict": null,
+      "requiredCorrections": [],
+      "approvedReplacementWording": null,
+      "reviewerNotes": null
     }
   ]
 }

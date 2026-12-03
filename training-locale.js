@@ -5,6 +5,9 @@
   // These drafts are not clinician reviewed. They do not change review status,
   // provenance or licensing, and they do not score or diagnose.
   const entries = {
+  "Nail unit": "Tırnak ünitesi",
+  "Nasal ala, face": "Yüz, burun kanadı",
+  "Lower eyelid region, face": "Yüz, alt göz kapağı bölgesi",
   "Verification": "Doğrulama",
   "Linked record": "Bağlantılı kayıt",
   "Recorded case category": "Kayıtlı vaka kategorisi",
@@ -252,7 +255,7 @@
   "Stored pre-reveal text names a diagnosis, so the lesion cannot be shown blind.": "Açma öncesi kayıtlı metin bir tanı adlandırır; bu nedenle lezyon tanı gizlenerek gösterilemez.",
   "The smallest stored image side is under the training minimum, so structures may not be judgeable.": "Kayıtlı görüntünün en küçük kenarı eğitim alt sınırının altındadır; bu nedenle yapılar değerlendirilemeyebilir.",
   "The file is a plate of several photographs, not one lesion.": "Dosya, tek bir lezyon değil, birkaç fotoğraftan oluşan bir levhadır.",
-  "Nail-unit evidence note: the accepted dataset holds no histopathology-confirmed nail melanoma with onychoscopy, and the nail haemorrhage labels are weakly verified. Nail cases here teach description and comparison. They are not equal in evidence to the acral melanoma cases.": "Tırnak ünitesi kanıt notu: kabul edilen veri kümesinde onikoskopiyle birlikte histopatolojiyle doğrulanmış tırnak melanomu yoktur ve tırnak kanaması etiketleri zayıf doğrulanmıştır. Buradaki tırnak vakaları betimleme ve karşılaştırma öğretir. Kanıt bakımından akral melanom vakalarına eşit değildir.",
+  "Nail-unit evidence note: one paired nail melanoma in situ is biopsy-confirmed and retained for context. Earlier nail melanoma and haemorrhage examples have weaker confirmation. Check the source evidence for each case.": "Tırnak ünitesi kanıt notu: klinik ve dermoskopik görüntüsü eşleşen bir tırnak melanomu in situ biyopsiyle doğrulanmış olup bağlam örneğidir. Önceki tırnak melanomu ve kanama örneklerinin doğrulaması daha sınırlıdır. Her vakanın kaynak kanıtını ayrı değerlendir.",
   "Context case. Shown for comparison and description, not as a core screening anchor.": "Bağlam vakası. Karşılaştırma ve betimleme için gösterilir, çekirdek bir tarama dayanağı olarak değil.",
   "When a case stores disposition teaching, it appears after reveal as educational next-step language. It is not offered for every lesion, is not scored, and is not a protocol.": "Bir vaka sonraki adım öğretimi kaydettiğinde, bu metin tanı açıldıktan sonra eğitim amaçlı sonraki adım dili olarak görünür. Her lezyon için sunulmaz, puanlanmaz ve bir protokol değildir.",
   "development curriculum": "Geliştirme müfredatı",

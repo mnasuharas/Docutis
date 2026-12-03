@@ -6464,6 +6464,291 @@
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-b20261203-01",
+      "assetType": "case",
+      "title": "A brown area beside a proximal nail fold",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:97b08ed666d66fa7f9f047fc7d566cc2bfd2fbd3c00d31f5ba56fb7728fa7e0b",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1159/000524347"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Hobelsberger et al., Dermatology (2022), Figure 4a",
+          "organization": "Hobelsberger et al., Dermatology (2022), Figure 4a, https://doi.org/10.1159/000524347, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1159/000524347",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "Hobelsberger et al., Dermatology (2022), Figure 4b",
+          "organization": "Hobelsberger et al., Dermatology (2022), Figure 4b, https://doi.org/10.1159/000524347, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1159/000524347",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261203-02",
+      "assetType": "case",
+      "title": "A partly pigmented bump on a nasal ala",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2e3521be947481da24a8890e6224777fc4dfce1939152ee4df5ee9175337a74a",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/cancers14163964"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 3a",
+          "organization": "Sławińska et al., Cancers (2022), Figure 3a, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 3b",
+          "organization": "Sławińska et al., Cancers (2022), Figure 3b, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261203-03",
+      "assetType": "case",
+      "title": "A pink nasal bump with a dark edge",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:bfc40ac96056d61a31b4d6f1121c4a0f9e5548acf6998790e797b35edcd648b9",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/cancers14163964"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 3c",
+          "organization": "Sławińska et al., Cancers (2022), Figure 3c, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 3d",
+          "organization": "Sławińska et al., Cancers (2022), Figure 3d, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261203-04",
+      "assetType": "case",
+      "title": "A small bump below a lower eyelid",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2de95737e268cf8dc140d56ef3ae27344bf83841ff5c523bc24f96047c83feda",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/cancers14163964"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 2a",
+          "organization": "Sławińska et al., Cancers (2022), Figure 2a, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 2b",
+          "organization": "Sławińska et al., Cancers (2022), Figure 2b, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-b20261203-05",
+      "assetType": "case",
+      "title": "A small pink bump near a lower lid",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:500b2c3a4e25f8194f0125665f941f72e427c0154cafdb67b86b5459e4f64a58",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/cancers14163964"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 2c",
+          "organization": "Sławińska et al., Cancers (2022), Figure 2c, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        },
+        {
+          "title": "Sławińska et al., Cancers (2022), Figure 2d",
+          "organization": "Sławińska et al., Cancers (2022), Figure 2d, https://doi.org/10.3390/cancers14163964, CC BY 4.0. Cropped by Docutis.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/cancers14163964",
+          "metadataCheckedAt": "2026-12-03"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 }
