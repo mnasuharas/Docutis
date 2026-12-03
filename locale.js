@@ -1317,7 +1317,8 @@
   }
   window.DOCUTIS_LOCALE = Object.freeze({
     conditionName: window.DOCUTIS_LOCALE.conditionName,
-    translate: function (value) { return translated(value); },
+    translate: function (value) { return language === "de" ? german(value) : translated(value); },
+    refresh: function () { applyLanguage(); },
     chipSource: chipSource,
     // Lets other modules register English-to-Turkish strings they already own.
     // Existing entries win; a re-translate runs when the language is Turkish.
@@ -1332,13 +1333,15 @@
   const originalAttributes = new WeakMap();
   const englishTitle = document.title;
   const localizedAttributes = ["placeholder", "aria-label", "title", "alt", "aria-valuetext"];
+  function german(value) { return (window.DOCUTIS_GERMAN_LOCALE || {})[value] || ""; }
+  let germanPending = false;
   let language = "en";
-  try { language = localStorage.getItem("docutis-language") === "tr" ? "tr" : "en"; } catch (error) { /* Storage may be disabled. */ }
+  try { language = ["tr", "de"].includes(localStorage.getItem("docutis-language")) ? localStorage.getItem("docutis-language") : "en"; } catch (error) { /* Storage may be disabled. */ }
 
   function displayValue(value, previous) {
     const english = previous && value === previous.rendered ? previous.english : value;
     const trimmed = english.trim();
-    const turkish = language === "tr" && (translated(trimmed) || translated(trimmed.replace(/\s+/g, " ")));
+    const turkish = language === "de" ? german(trimmed) : language === "tr" && (translated(trimmed) || translated(trimmed.replace(/\s+/g, " ")));
     return { english, rendered: turkish ? english.replace(trimmed, function () { return turkish; }) : english };
   }
 
@@ -1376,6 +1379,12 @@
       if (node.nodeValue !== next.rendered) node.nodeValue = next.rendered;
       return;
     }
+    if (node.nodeType === 1 && node.hasAttribute("data-en") && node.hasAttribute("data-tr")) {
+      const english = node.getAttribute("data-en");
+      const text = language === "tr" ? node.getAttribute("data-tr") : language === "de" ? german(english) || english : english;
+      if (node.textContent !== text) node.textContent = text;
+      return;
+    }
     if (node.nodeType !== 1 || ["SCRIPT", "STYLE"].includes(node.tagName) || node.hasAttribute("data-no-translate")) return;
     translateAttributes(node);
     Array.from(node.childNodes).forEach(translate);
@@ -1383,12 +1392,21 @@
 
   function applyLanguage() {
     document.documentElement.lang = language;
+    const notice = document.getElementById("germanPreviewNotice");
+    if (notice) notice.hidden = language !== "de";
+    if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
+      germanPending = true;
+      const script = document.createElement("script");
+      script.src = "german-locale.js?v=de-preview-20261203";
+      script.onerror = function () { germanPending = false; script.remove(); };
+      document.head.appendChild(script);
+    }
     document.querySelectorAll("img[data-schematic-src]").forEach(function (img) {
       const base = img.getAttribute("data-schematic-src");
       const next = language === "tr" ? base.replace(/\.svg$/, ".tr.svg") : base;
       if (img.getAttribute("src") !== next) img.src = next;
     });
-    document.title = (language === "tr" && translated(englishTitle)) || englishTitle;
+    document.title = (language === "de" ? german(englishTitle) : language === "tr" && translated(englishTitle)) || englishTitle;
     const description = document.querySelector('meta[name="description"]');
     if (description) {
       const english = description.getAttribute("data-english") || description.getAttribute("content") || "";
@@ -1404,7 +1422,7 @@
   function start() {
     const control = document.getElementById("docutisLanguage");
     if (control) control.addEventListener("change", function () {
-      language = control.value === "tr" ? "tr" : "en";
+      language = ["tr", "de"].includes(control.value) ? control.value : "en";
       try { localStorage.setItem("docutis-language", language); } catch (error) { /* Continue without persistence. */ }
       applyLanguage();
     });
@@ -1412,7 +1430,8 @@
     new MutationObserver(function (records) {
       records.forEach(function (record) {
         const element = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-        if (element?.closest("[data-no-translate], script, style")) return;
+        if (element?.closest("script, style")) return;
+        if (element?.closest("[data-no-translate]") && !element.closest("[data-en][data-tr]")) return;
         if (record.type === "attributes") translateAttributes(element);
         record.addedNodes.forEach(translate);
         if (record.type === "characterData") translate(record.target);

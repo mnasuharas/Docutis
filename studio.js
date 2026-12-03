@@ -4,7 +4,7 @@
   const home = document.getElementById("studioHome");
   if (!home) return;
   const tr = () => document.documentElement.lang === "tr";
-  const say = (en, turkish) => tr() ? turkish : en;
+  const say = (en, turkish) => tr() ? turkish : document.documentElement.lang === "de" ? window.DOCUTIS_LOCALE.translate(en) || en : en;
   const catalog = [
     { id: "trainingModule", group: "learn", alsoIn: ["patterns"], art: "mixed", title: ["One Lesion at a Time", "Her Seferinde Bir Lezyon"], description: ["Build an impression, open the available views, then compare with the source.", "İlk izlenimini seç, mevcut görüntüleri aç ve kaynakla karşılaştır."], tag: ["Mixed case practice", "Karma vaka çalışması"] },
     { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Start with twelve paired cases in five short lessons, or browse the full collection.", "Beş kısa derste 12 eşleşmiş vakayla başla veya tüm koleksiyona göz at."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
@@ -27,7 +27,7 @@
     if (parent) parent.appendChild(el); return el;
   }
   function translate() {
-    document.querySelectorAll("[data-en][data-tr]").forEach(el => { el.textContent = el.getAttribute(tr() ? "data-tr" : "data-en"); });
+    document.querySelectorAll("[data-en][data-tr]").forEach(el => { el.textContent = say(el.getAttribute("data-en"), el.getAttribute("data-tr")); });
     document.querySelectorAll("[data-en-alt][data-tr-alt]").forEach(el => {
       el.setAttribute("alt", el.getAttribute(tr() ? "data-tr-alt" : "data-en-alt"));
     });
