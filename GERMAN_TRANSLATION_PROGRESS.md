@@ -1,22 +1,65 @@
 # German translation checkpoint
 
-Status: published in stages. German clinical translations are educational drafts, not physician-approved content. English fallback is intentional for gaps.
+Branch: codex/german-case-batches. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+
+Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
 ## Coverage
 
 - How-to-think notes translated: 100/100
 - Notes remaining: 0
-- Dictionary entries, including notes: 371
+- Dictionary entries, including notes: 785
+- Cases with all existing fields in the core explanation scope translated: 17/100
+- Starter cases covered in that scope: 12/12
+- Starter explanation fields translated: 174/174
 
-## Scope and next stages
+## Explanation scope
 
-1. Case reasoning notes: check the per-case list below.
-2. Knowledge quiz: all eight questions, answer explanations, image labels, controls, score and quiz feedback are covered. Original publication titles are retained.
-3. Case catalogue and learning: check case titles, observations, source details, comparisons and guided exercises.
-4. Clinical reference and follow-up: localize search, filters, profiles and explanatory text. Preserve official reference titles, drug names, numbers, units and guideline terminology.
-5. Practice material, standalone pages, and project/clinical-transparency information: verify coverage and accessibility before removing the preview label.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Missing source fields are not invented. This is not full translation of every case record: differentials, pattern details, diagnostic confirmation notes, modality comparisons, management text, image descriptions, reference records and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
 
-Keep English and Turkish source text, clinical review decisions, fingerprints, external references, licenses and diagnoses intact. Run `node scripts/german-coverage.js --write`, the full test suite and browser checks at phone and desktop sizes for each staged PR.
+| Starter case | Translated fields | Existing fields in scope |
+| --- | ---: | ---: |
+| case-g25-02 | 16 | 16 |
+| case-g25-01 | 16 | 16 |
+| case-g25-06 | 16 | 16 |
+| case-g25-05 | 16 | 16 |
+| case-g30-01 | 16 | 16 |
+| case-g26-02 | 16 | 16 |
+| case-g26-01 | 16 | 16 |
+| case-g30-02 | 16 | 16 |
+| case-g32-01 | 7 | 7 |
+| case-g33-01 | 7 | 7 |
+| case-g27-05 | 16 | 16 |
+| case-g26-06 | 16 | 16 |
+
+## Resume
+
+1. Read AGENTS.md and check local commits before fetching. Do not overwrite local-only work.
+2. Run node scripts/german-coverage.js and node scripts/german-case-coverage.js.
+3. Translate existing English prose faithfully into german-locale.js, keyed by its exact source. Preserve uncertainty, timing and source-evidence limitations.
+4. Extend the next case IDs below, or complete the remaining fields outside the starter explanation scope. Add regression coverage for each completed group.
+5. Run node --test tests/*.test.js, node scripts/review-governance.js, syntax and whitespace checks.
+6. Run node scripts/german-coverage.js --write; bump changed assets and sw.js. Save a local commit and refresh the recovery patch. Push and publish after validation, as authorized.
+7. Complete mobile/desktop browser verification and GitHub validation before publication.
+
+Do not change existing English/Turkish notes, clinical review records, fingerprints, sources, licenses or diagnoses. These German translations are educational drafts, not clinician approval.
+
+## Checks and limitations
+
+Run the complete test suite for current validation counts. Syntax, whitespace and governance validation passed (132 assets). Existing translations from current main, including clinical quiz formatting and the 100 case notes, were preserved. Automated tests cover all how-to-think notes, the twelve starter cases, live language switching back to existing English/Turkish prose, interface controls and first-load budget. Visual browser checks remain pending: Chromium's executable was missing and its download previously returned HTTP 403. No rendering review is claimed.
+
+## Next case IDs with missing explanation fields in scope
+
+- case-b20261202-01: 0/7 fields
+- case-b20261202-02: 0/7 fields
+- case-b20261202-03: 0/7 fields
+- case-b20261202-04: 0/7 fields
+- case-b20261202-05: 0/7 fields
+- case-b20261202-06: 0/7 fields
+- case-b20261202-07: 0/7 fields
+- case-b20261202-08: 0/7 fields
+- case-b20261202-09: 0/7 fields
+- case-b20261202-10: 0/7 fields
 
 ## Translated note IDs
 

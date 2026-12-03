@@ -1337,7 +1337,25 @@
   function german(value) {
     const dictionary = window.DOCUTIS_GERMAN_LOCALE;
     if (!dictionary) return "";
-    return Object.hasOwn(dictionary, value) ? dictionary[value] : window.DOCUTIS_GERMAN_FORMAT?.(value) || "";
+    if (Object.hasOwn(dictionary, value)) return dictionary[value];
+    const text = String(value);
+    let match = text.match(/^(\d+) cases? shown\. Diagnosis stays hidden until you reveal it inside a case\.$/);
+    if (match) return `${match[1]} ${match[1] === "1" ? "Fall angezeigt" : "Fälle angezeigt"}. Die Diagnose bleibt verborgen, bis du sie im Fall aufdeckst.`;
+    match = text.match(/^Starter path · Case (\d+) of (\d+)$/);
+    if (match) return `Einstiegslernpfad · Fall ${match[1]} von ${match[2]}`;
+    match = text.match(/^Image zoom (\d+) percent$/);
+    if (match) return `Bildvergrößerung ${match[1]} Prozent`;
+    match = text.match(/^Step (\d+) of (\d+): (.+)$/);
+    if (match && dictionary[match[3]]) return `Schritt ${match[1]} von ${match[2]}: ${dictionary[match[3]]}`;
+    match = text.match(/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review)(, step (\d+) of (\d+))?$/);
+    if (match) return `${match[1]}. ${dictionary[match[2]] || match[2]}${match[3] ? `, Schritt ${match[4]} von ${match[5]}` : ""}`;
+    // Composite metadata has fixed separators; clinical prose keeps its English fallback.
+    if (text.includes(" · ")) {
+      const parts = text.split(" · ");
+      const localized = parts.map(part => dictionary[part] || part);
+      if (localized.some((part, index) => part !== parts[index])) return localized.join(" · ");
+    }
+    return window.DOCUTIS_GERMAN_FORMAT?.(value) || "";
   }
   let germanPending = false;
   let language = "en";
@@ -1409,7 +1427,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-clinical-quiz-20261203";
+      script.src = "german-locale.js?v=de-case-batches-20261203";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
