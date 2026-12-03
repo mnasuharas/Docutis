@@ -42,7 +42,7 @@ test("case data, exercises, source studies and the Turkish drafts stay out of th
   const lazy = [
     "case-data.js", "pattern-data.js", "case-app.js", "source-study-data.js", "source-study-app.js", "pattern-exercise.js",
     "training-data.js", "training-engine.js", "training-app.js", "subtle-clue-data.js", "early-clue-data.js", "subtle-clue-app.js", "balanced-clue-app.js",
-    "contrast-lab-media.js", "contrast-lab-data.js", "contrast-lab-app.js", "pink-media.js", "pink-case-data.js", "pink-case-app.js",
+    "contrast-lab-media.js", "contrast-lab-data.js", "contrast-pink-data.js", "contrast-lab-app.js", "pink-media.js", "pink-case-data.js", "pink-case-app.js",
     "pattern-context-data.js", "pattern-context-app.js", "mimic-data.js", "mimic-app.js", "pattern-lessons.js", "transfer-practice.js",
     "training-locale.js", "case-prose-locale.js", "insitu-app.js", "insitu-data.js", "insitu-images.js"
   ];

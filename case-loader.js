@@ -15,8 +15,9 @@
     pattern: ["core"],
     training: ["core"],
     clues: ["core"],
-    contrast: ["core", "clues"],
-    pink: ["core"],
+    contrast: ["core", "clues", "pink-assets"],
+    "pink-assets": ["core"],
+    pink: ["pink-assets"],
     context: ["core"],
     mimic: ["core", "pink"],
     lessons: ["core", "contrast", "clues"]
