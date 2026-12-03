@@ -270,3 +270,19 @@ test("German next twenty-case batch reaches 77 core explanations", () => {
   }
   assert.equal(fields, 310);
 });
+
+
+test("all 100 cases have German translations for every existing core explanation field", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {explanationEntries, coverage} = require("../scripts/german-case-coverage");
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const cases = loadCaseData().cases;
+  assert.equal(cases.length, 100);
+  for (const item of cases) {
+    for (const entry of explanationEntries(item)) {
+      assert.ok(f.locale.translate(entry.en), `${item.id}: ${entry.field}`);
+    }
+  }
+  assert.equal(coverage(cases, f.context.window.DOCUTIS_GERMAN_LOCALE).filter(row => row.complete).length, cases.length);
+});
