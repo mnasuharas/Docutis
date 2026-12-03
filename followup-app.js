@@ -199,9 +199,7 @@
       const tl = text => (localized && typeof window.DOCUTIS_LOCALE.translate === "function" && window.DOCUTIS_LOCALE.translate(text)) || text;
       status.textContent = lang === "tr"
         ? `${tl(protocol.diseaseLabel)}, ${tl(group.label)}, ${tl(period.label)} gösteriliyor.`
-        : lang === "de"
-          ? `${tl(protocol.diseaseLabel)}, ${tl(group.label)}, ${tl(period.label)} wird angezeigt.`
-          : `Showing ${protocol.diseaseLabel}, ${group.label}, ${period.label}.`;
+        : tl(`Showing ${protocol.diseaseLabel}, ${group.label}, ${period.label}.`);
     }
   }
 

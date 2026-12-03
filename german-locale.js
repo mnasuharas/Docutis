@@ -8003,6 +8003,7 @@
     if ((match = /^Stage cannot be assigned\. Missing: (.+)\.$/.exec(value))) return "Stadium kann nicht zugeordnet werden. Fehlend: " + match[1] + ".";
     if ((match = /^Clinical stage, N0\/cM0: (.+)\.$/.exec(value))) return "Klinisches Stadium, N0/cM0: " + match[1] + ".";
     if ((match = /^Pathological stage: (.+)\.$/.exec(value))) return "Pathologisches Stadium: " + match[1] + ".";
+    if ((match = /^Showing (.+), (.+), (.+)\.$/.exec(value))) return label(match[1]) + ", " + label(match[2]) + ", " + label(match[3]) + " wird angezeigt.";
     return "";
   };
   window.DOCUTIS_LOCALE.refresh();
