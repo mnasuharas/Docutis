@@ -1427,7 +1427,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-next-ten-20261203";
+      script.src = "german-locale.js?v=de-batch-37-20261203";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
