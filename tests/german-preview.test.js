@@ -272,13 +272,13 @@ test("German next twenty-case batch reaches 77 core explanations", () => {
 });
 
 
-test("all 105 cases have German translations for every existing core explanation field", () => {
+test("all 115 cases have German translations for every existing core explanation field", () => {
   const {loadCaseData} = require("../scripts/case");
   const {explanationEntries, coverage} = require("../scripts/german-case-coverage");
   const f = fixture("de");
   vm.runInContext(read("german-locale.js"), f.context);
   const cases = loadCaseData().cases;
-  assert.equal(cases.length, 105);
+  assert.equal(cases.length, 115);
   for (const item of cases) {
     for (const entry of explanationEntries(item)) {
       assert.ok(f.locale.translate(entry.en), `${item.id}: ${entry.field}`);
@@ -316,11 +316,11 @@ test("German covers every stored differential and management field without chang
   const dictionary = de.context.window.DOCUTIS_GERMAN_LOCALE;
   const differentials = coverageFor(cases, dictionary, differentialEntries);
   const management = coverageFor(cases, dictionary, managementEntries);
-  assert.equal(differentials.filter(row => row.complete).length, 105);
-  assert.equal(differentials.reduce((sum, row) => sum + row.translated, 0), 1113);
-  assert.equal(management.filter(row => row.total > 0 && row.complete).length, 103);
+  assert.equal(differentials.filter(row => row.complete).length, 115);
+  assert.equal(differentials.reduce((sum, row) => sum + row.translated, 0), 1143);
+  assert.equal(management.filter(row => row.total > 0 && row.complete).length, 113);
   assert.equal(management.filter(row => row.total === 0).length, 2);
-  assert.equal(management.reduce((sum, row) => sum + row.translated, 0), 784);
+  assert.equal(management.reduce((sum, row) => sum + row.translated, 0), 794);
   let fields = 0;
   for (const item of cases) {
     for (const entry of [...differentialEntries(item), ...managementEntries(item)]) {
@@ -344,7 +344,7 @@ test("German covers every stored differential and management field without chang
       if (row && row.mimic) assert.match(de.locale.translate(`Why not: ${row.mimic}`), /^Warum nicht: /);
     }
   }
-  assert.equal(fields, 1897);
+  assert.equal(fields, 1937);
   const measured = "The source reports that biopsy result, including Breslow thickness 1.4 mm.";
   assert.match(de.locale.translate(measured), /1,4 mm/);
   const brief = cases.find(item => item.managementBrief && item.managementBrief.includes("not a probability")).managementBrief;
@@ -368,11 +368,11 @@ test("German covers confirmation notes, modality comparisons, titles, and diagno
   const dictionary = de.context.window.DOCUTIS_GERMAN_LOCALE;
   const confirmations = coverageFor(cases, dictionary, confirmationEntries);
   const modalities = coverageFor(cases, dictionary, modalityEntries);
-  assert.equal(confirmations.reduce((sum, row) => sum + row.translated, 0), 315);
-  assert.equal(confirmations.reduce((sum, row) => sum + row.total, 0), 315);
+  assert.equal(confirmations.reduce((sum, row) => sum + row.translated, 0), 345);
+  assert.equal(confirmations.reduce((sum, row) => sum + row.total, 0), 345);
   assert.equal(confirmations.filter(row => row.total > 0 && row.complete).length, confirmations.filter(row => row.total > 0).length);
-  assert.equal(modalities.reduce((sum, row) => sum + row.translated, 0), 1079);
-  assert.equal(modalities.reduce((sum, row) => sum + row.total, 0), 1079);
+  assert.equal(modalities.reduce((sum, row) => sum + row.translated, 0), 1219);
+  assert.equal(modalities.reduce((sum, row) => sum + row.total, 0), 1219);
   const sample = cases.find(item => item.pairedModality && item.pairedModality.comparison);
   const clue = sample.pairedModality.comparison.clinicalClue;
   assert.match(de.locale.translate(`Clinical clue: ${clue}`), /^Klinischer Hinweis: /);
@@ -398,9 +398,9 @@ test("German covers every stored case image alt text and caption", () => {
   vm.runInContext(read("german-locale.js"), de.context);
   const cases = loadCaseData().cases;
   const rows = coverageFor(cases, de.context.window.DOCUTIS_GERMAN_LOCALE, imageEntries);
-  assert.equal(rows.reduce((sum, row) => sum + row.translated, 0), 360);
-  assert.equal(rows.reduce((sum, row) => sum + row.total, 0), 360);
-  assert.equal(rows.filter(row => row.complete).length, 105);
+  assert.equal(rows.reduce((sum, row) => sum + row.translated, 0), 400);
+  assert.equal(rows.reduce((sum, row) => sum + row.total, 0), 400);
+  assert.equal(rows.filter(row => row.complete).length, 115);
   const image = cases.find(item => (item.images || []).some(entry => entry.caption)).images.find(entry => entry.caption);
   const line = `Image caption on record: ${image.caption}`;
   const german = de.locale.translate(line);
