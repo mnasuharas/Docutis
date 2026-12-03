@@ -38,6 +38,7 @@
   const HISTOPATHOLOGY_SOURCE_LABELS = Object.freeze({
     figure_caption: "Histopathology is stated for this lesion in the source figure caption.",
     case_text: "Histopathology is stated for this lesion in the source case text.",
+    dataset_metadata: "The public dataset metadata records histopathology as the confirmation method for this lesion. The pathology slide is not shown.",
     article_methods: "Histopathology is stated at study level in the article methods, not in a sentence about this lesion."
   });
   const POLE_LABELS = Object.freeze({

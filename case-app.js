@@ -1770,7 +1770,7 @@
       if (current) { current.addEventListener("load", loaded, { once: true }); return; }
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=nail-bcc-20261203";
+      script.src = "how-to-think-data.js?v=hiba-100-20261203";
       script.onload = loaded;
       script.onerror = () => script.remove();
       document.head.appendChild(script);

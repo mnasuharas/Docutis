@@ -146,3 +146,7 @@ Schema version stays 1. When a PDF stores a figure losslessly, PDF extractors re
 ## Goal 28 training eligibility
 
 Schema version stays 1. No case field was added or changed, so every case fingerprint stays put. Training eligibility is computed in `training-engine.js` from stored fields (images and public paths, provenance, ground truth and confirmation method, review status, differentials, closest mimic and pattern links, pre-reveal prompts, image size, pair provenance and information gain) plus one curated entry in `training-data.js`. It is `core_training`, `context_only`, or `excluded`, always with reasons. It is a curriculum call, not a clinical approval status. See [TRAINING.md](TRAINING.md). Clinical review remains deferred. All new clinical content remains review required.
+
+### Image-level confirmation from a published dataset
+
+Use `dataset_metadata` only when the source explicitly records histopathology as the confirmation method for the specific lesion, not merely for part of its cohort. A clinical–dermoscopic pair must share that lesion identifier in the public archive; two images from one patient are not enough. Keep both source image IDs and URLs, archive release and license, and each actual image transformation in the acquisition ledger. The original tissue report is not represented as independently reviewed.
