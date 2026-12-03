@@ -4,8 +4,10 @@
   const studies = window.DOCUTIS_SOURCE_STUDIES;
   if (!root || !Array.isArray(studies)) return;
   const tr = () => document.documentElement.lang === "tr";
-  const say = (en, turkish) => tr() ? turkish : en;
-  const text = value => value[tr() ? "tr" : "en"];
+  const de = () => document.documentElement.lang === "de";
+  const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;
+  const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
+  const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
   let active = null, phase = 0, answers = {}, dermoscopy = false;
   const completed = new Set();
   const externalCount = studies.filter(item => item.mode === "source_link").length;
@@ -146,6 +148,7 @@
     render();
     const control = document.getElementById("docutisLanguage");
     if (control) control.addEventListener("change", () => render());
+    if (typeof window.addEventListener === "function") window.addEventListener("docutis:locale-ready", () => { if (de()) render(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
   else initialize();
