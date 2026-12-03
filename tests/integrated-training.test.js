@@ -515,6 +515,6 @@ test("documentation describes the published training as review required, not cli
   assert.match(readme, /Goal 28/);
   assert.doesNotMatch(readme, /live site (?:now )?(?:includes|contains|has) (?:the )?(?:Goal 28|mixed-case)/i);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /<script src="training-engine\.js" data-group="training"><\/script>/);
+  assert.match(html, /<script src="training-engine\.js(?:\?v=[^"]+)?" data-group="training"><\/script>/);
   assert.match(html, /href="#trainingModule"/);
 });

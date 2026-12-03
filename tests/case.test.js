@@ -172,7 +172,7 @@ const caseUiFiles = ["data.js", "case-data.js", "review-status.js", "oss-feedbac
 test("case learning flow hides diagnosis until reveal and keeps five cases review required", () => {
   const harness = caseHarness(caseUiFiles);
   const cases = harness.window.DOCUTIS_CASES.cases;
-  assert.equal(cases.length, 78);
+  assert.equal(cases.length, 100);
   assert.ok(cases.every(item => item.reviewStatus === "clinician review required" && item.clinicalReview === null));
   const listText = caseText(harness.root);
   for (const item of cases) assert.equal(listText.includes(item.diagnosisLabel), false);
@@ -180,7 +180,7 @@ test("case learning flow hides diagnosis until reveal and keeps five cases revie
   for (const name of diseaseNames) assert.equal(listText.includes(name), false, `case list leaked disease name: ${name}`);
   assert.doesNotMatch(listText, /Linked condition/);
   assert.match(listText, /Review required/);
-  assert.match(listText, /78 cases shown/);
+  assert.match(listText, /100 cases shown/);
 
   const start = caseFind(harness.root, node => node.tagName === "BUTTON" && node.getAttribute("aria-label") === "Start case: Large plantar pigmented macule")[0];
   start.dispatch("click");
@@ -300,7 +300,7 @@ test("case UI keeps zoom, reveal and noscript guards without a scored quiz", () 
     assert.equal(current.activeDecisionId, published.activeDecisionId);
   }
   const caseAssets = built.assets.filter(item => item.assetType === "case");
-  assert.equal(caseAssets.length, 78);
+  assert.equal(caseAssets.length, 100);
   assert.ok(caseAssets.every(item => item.status === "review required"));
   assert.ok(caseAssets.every(item => {
     const published = statusFile.assets.find(asset => asset.assetType === "case" && asset.id === item.id);
@@ -465,7 +465,7 @@ test("case filters stay in place and returning from a paired case restores focus
   modality.dispatch("change");
   assert.equal(document.activeElement, modality);
   assert.equal(filter("modality"), modality);
-  assert.match(caseText(root), /46 cases shown/);
+  assert.match(caseText(root), /68 cases shown/);
   const site = filter("anatomicalSite");
   site.value = "back of ";
   site.dispatch("input");
@@ -484,7 +484,7 @@ test("case filters stay in place and returning from a paired case restores focus
 
   const reset = find(node => node.textContent === "Reset case filters");
   reset.dispatch("click");
-  assert.match(caseText(root), /78 cases shown/);
+  assert.match(caseText(root), /100 cases shown/);
   assert.equal(document.activeElement.textContent, "Reset case filters");
 });
 
@@ -633,7 +633,7 @@ function controlLeakSurface(node) {
 test("diagnosis-bearing source links stay off interactive controls until reveal", () => {
   const harness = caseHarness(caseUiFiles);
   const cases = harness.window.DOCUTIS_CASES.cases;
-  assert.equal(cases.length, 78);
+  assert.equal(cases.length, 100);
   const filenameFragments = [
     "Photography_of_a_large_acral_lentiginous_melanoma",
     "Dermatoskopie_eines_nodulären_Basalzellkarzinoms",
@@ -674,7 +674,7 @@ test("diagnosis-bearing source links stay off interactive controls until reveal"
     openCase(item);
     const leaks = [];
     for (const image of item.images) {
-      leaks.push(decodeURIComponent(image.sourceUrl).split("/").pop());
+      leaks.push(decodeURIComponent(image.sourceUrl).split("/").filter(Boolean).pop());
       leaks.push(image.src.split("/").pop());
     }
     leaks.push(item.id);
@@ -755,9 +755,9 @@ test("pre-reveal case images use diagnosis-neutral public paths", () => {
     tab.dispatch("click");
   }
 
-  assert.equal(cases.length, 78);
+  assert.equal(cases.length, 100);
   const histoBatchCases = new Set(["case-b20261130-04", "case-b20261130-05"]);
-  const pairedImageCases = new Set(["case-b20261130-01", "case-g21-08", "case-g24-01", "case-g24-02", "case-g25-01", "case-g25-02", "case-g25-03", "case-g25-04", "case-g25-05", "case-g25-06", "case-g26-01", "case-g26-02", "case-g26-03", "case-g26-04", "case-g26-05", "case-g26-06", "case-g26-07", "case-g27-01", "case-g27-02", "case-g27-03", "case-g27-04", "case-g27-05", "case-g27-06", "case-g30-01", "case-g30-02", "case-g31-01", "case-g32-01", "case-g33-01", "case-b20261202-01", "case-b20261202-02", "case-b20261202-03", "case-b20261202-04", "case-b20261202-05", "case-b20261202-06", "case-b20261202-07", "case-b20261202-08", "case-b20261202-09", "case-b20261202-10", "case-b20261202-11", "case-b20261202-12", "case-b20261202-13", "case-b20261202-14", "case-b20261202-15", "case-b20261202-16", "case-b20261202-17", "case-b20261202-18"]);
+  const pairedImageCases = new Set(["case-b20261130-01", "case-g21-08", "case-g24-01", "case-g24-02", "case-g25-01", "case-g25-02", "case-g25-03", "case-g25-04", "case-g25-05", "case-g25-06", "case-g26-01", "case-g26-02", "case-g26-03", "case-g26-04", "case-g26-05", "case-g26-06", "case-g26-07", "case-g27-01", "case-g27-02", "case-g27-03", "case-g27-04", "case-g27-05", "case-g27-06", "case-g30-01", "case-g30-02", "case-g31-01", "case-g32-01", "case-g33-01", "case-b20261202-01", "case-b20261202-02", "case-b20261202-03", "case-b20261202-04", "case-b20261202-05", "case-b20261202-06", "case-b20261202-07", "case-b20261202-08", "case-b20261202-09", "case-b20261202-10", "case-b20261202-11", "case-b20261202-12", "case-b20261202-13", "case-b20261202-14", "case-b20261202-15", "case-b20261202-16", "case-b20261202-17", "case-b20261202-18", "case-b20261203-01", "case-b20261203-02", "case-b20261203-03", "case-b20261203-04", "case-b20261203-05", "case-b20261203-06", "case-b20261203-07", "case-b20261203-08", "case-b20261203-09", "case-b20261203-10", "case-b20261203-11", "case-b20261203-12", "case-b20261203-13", "case-b20261203-14", "case-b20261203-15", "case-b20261203-16", "case-b20261203-17", "case-b20261203-18", "case-b20261203-19", "case-b20261203-20", "case-b20261203-21", "case-b20261203-22"]);
   for (const item of cases) {
     assert.equal(item.images.length, (pairedImageCases.has(item.id) || histoBatchCases.has(item.id)) ? 2 : 1, item.id);
     if (!governedSrc[item.id]) continue;
@@ -1021,7 +1021,7 @@ test("location search handles Turkish İ/ı casing and diacritics for other site
   expectSame("kulak", "ear", 1);
   expectSame("KULAK", "EAR", 1);
   assert.equal(siteResults("zzz-no-match").count, 0);
-  assert.equal(siteResults("").count, 78);
+  assert.equal(siteResults("").count, 100);
 });
 
 test("Turkish case filters label the all option Tümü and leave no English filter option", () => {

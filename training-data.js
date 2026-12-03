@@ -111,7 +111,7 @@
       "low-resolution": "The smallest stored image side is under the training minimum, so structures may not be judgeable.",
       "multi-panel-plate": "The file is a plate of several photographs, not one lesion."
     },
-    nailUnitNote: "Nail-unit evidence note: the accepted dataset holds no histopathology-confirmed nail melanoma with onychoscopy, and the nail haemorrhage labels are weakly verified. Nail cases here teach description and comparison. They are not equal in evidence to the acral melanoma cases.",
+    nailUnitNote: "Nail-unit evidence note: one paired nail melanoma in situ is biopsy-confirmed and retained for context. Earlier nail melanoma and haemorrhage examples have weaker confirmation. Check the source evidence for each case.",
     contextCaseNote: "Context case. Shown for comparison and description, not as a core screening anchor.",
     dispositionNote: "When a case stores disposition teaching, it appears after reveal as educational next-step language. It is not offered for every lesion, is not scored, and is not a protocol.",
     minImageSide: 200

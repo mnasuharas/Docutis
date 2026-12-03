@@ -87,12 +87,14 @@ test("each group loads with the groups it builds on and nothing else", async () 
     cases: ["core", "cases"],
     sources: ["sources"],
     pattern: ["core", "pattern"],
-    clues: ["core", "clues"],
-    contrast: ["core", "clues", "pink-assets", "contrast"],
+    cluedata: ["core", "cluedata"],
+    clues: ["core", "cluedata", "clues"],
+    contrastdata: ["core", "cluedata", "contrastdata"],
+    contrast: ["core", "cluedata", "contrastdata", "pink-assets", "contrast"],
     pink: ["core", "pink-assets", "pink"],
     context: ["core", "context"],
     mimic: ["core", "pink-assets", "pink", "mimic"],
-    lessons: ["core", "clues", "pink-assets", "contrast", "lessons"]
+    lessons: ["core", "cluedata", "contrastdata", "lessons"]
   };
   for (const [group, groups] of Object.entries(expected)) {
     const { requested, window } = boot({ caseScripts: entries });
@@ -133,7 +135,7 @@ test("the template keeps each group after the groups it builds on", () => {
   const entries = templateEntries("caseScripts");
   const first = group => entries.findIndex(entry => entry.group === group);
   const last = group => entries.map(entry => entry.group).lastIndexOf(group);
-  for (const [group, needs] of Object.entries({ cases: ["core"], training: ["core"], contrast: ["clues"], mimic: ["pink"], lessons: ["contrast", "clues"] })) {
+  for (const [group, needs] of Object.entries({ cases: ["core"], training: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], mimic: ["pink"], lessons: ["contrastdata"] })) {
     for (const need of needs) assert.ok(last(need) < first(group), group + " after " + need);
   }
   const studio = read("studio.js");

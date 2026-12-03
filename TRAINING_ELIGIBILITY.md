@@ -6,9 +6,9 @@ Eligibility uses stored case metadata: local image and diagnosis-neutral public 
 
 ## Summary
 
-- Total cases in development dataset: 78
+- Total cases in development dataset: 100
 - Core-training eligible: 43
-- Context-only: 35
+- Context-only: 57
 - Excluded: 0
 - Core benign: 18
 - Core malignant: 23
@@ -108,6 +108,28 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-b20261202-16: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
 - case-b20261202-17: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
 - case-b20261202-18: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. The smallest stored image side is under the training minimum, so structures may not be judgeable.
+- case-b20261203-02: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. The smallest stored image side is under the training minimum, so structures may not be judgeable.
+- case-b20261203-03: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-04: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. The smallest stored image side is under the training minimum, so structures may not be judgeable.
+- case-b20261203-05: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. The smallest stored image side is under the training minimum, so structures may not be judgeable.
+- case-b20261203-06: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-07: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-08: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-09: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-10: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-11: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-12: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-13: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-14: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-15: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-16: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-17: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-18: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-19: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-20: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-21: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
+- case-b20261203-22: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.
 
 ## Excluded cases
 
@@ -153,7 +175,7 @@ Counts describe coverage. They are not prevalence and they are not a score.
 
 ## Limits
 
-- Nail-unit evidence note: the accepted dataset holds no histopathology-confirmed nail melanoma with onychoscopy, and the nail haemorrhage labels are weakly verified. Nail cases here teach description and comparison. They are not equal in evidence to the acral melanoma cases.
+- Nail-unit evidence note: one paired nail melanoma in situ is biopsy-confirmed and retained for context. Earlier nail melanoma and haemorrhage examples have weaker confirmation. Check the source evidence for each case.
 - When a case stores disposition teaching, it appears after reveal as educational next-step language. It is not offered for every lesion, is not scored, and is not a protocol.
 - A session takes at most one case per source group (same source page, same source figure, or same image file). Lesion identity across crops is taken from source captions, so the engine does not try to prove two crops are different lesions.
 - Pigmented versus non-pigmented is not a stored field, so it is not used for composition.

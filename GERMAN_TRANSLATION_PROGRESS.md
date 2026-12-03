@@ -2,12 +2,12 @@
 
 Branch: codex/german-preview. PR: https://github.com/mnasuharas/Docutis/pull/165
 
-Status: partial translation preview; educational drafts requiring clinician review. Not published. English fallback is intentional for untranslated sections.
+Status: partial translation preview; educational drafts requiring clinician review. English fallback is intentional for untranslated sections.
 
 ## Coverage
 
-- How-to-think notes translated: 78/78
-- Notes remaining: 0
+- How-to-think notes translated: 78/100
+- Notes remaining: 22
 - Dictionary entries, including notes: 222
 
 ## Resume
@@ -23,7 +23,7 @@ Do not change existing English/Turkish notes, clinical review records, fingerpri
 
 ## Checks and limitations
 
-Dependency-free tests include language switching, persistence, coverage and first-load budget. Visual browser checks remain pending: Chromium was unavailable and installation failed in this environment. German interface coverage is partial, including the home page, navigation, starter lesson labels and mobile finding-to-explanation controls. Full case explanations, reference records and specialized modules still need translation.
+Dependency-free tests include language switching, persistence, coverage and first-load budget. German interface coverage is partial, including the home page, navigation, starter lesson labels and mobile finding-to-explanation controls. Full case explanations, reference records and specialized modules still need translation.
 
 ## Translated note IDs
 
@@ -108,4 +108,25 @@ Dependency-free tests include language switching, persistence, coverage and firs
 
 ## Remaining note IDs
 
-
+- case-b20261203-01
+- case-b20261203-02
+- case-b20261203-03
+- case-b20261203-04
+- case-b20261203-05
+- case-b20261203-06
+- case-b20261203-07
+- case-b20261203-08
+- case-b20261203-09
+- case-b20261203-10
+- case-b20261203-11
+- case-b20261203-12
+- case-b20261203-13
+- case-b20261203-14
+- case-b20261203-15
+- case-b20261203-16
+- case-b20261203-17
+- case-b20261203-18
+- case-b20261203-19
+- case-b20261203-20
+- case-b20261203-21
+- case-b20261203-22
