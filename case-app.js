@@ -98,6 +98,13 @@
   let caseListResults = null;
   let teacherFilters = null;
   let activeStep = 0;
+  let quickRegion = null;
+  let quickRegionOpen = false;
+  const quickFindings = Object.freeze([
+    ["Colour variation", "Renk farklılığı"], ["Uneven outline", "Düzensiz sınır"],
+    ["Scale or crust", "Skuam veya krut"], ["Vessel pattern", "Damar paterni"],
+    ["Pigment structure", "Pigment yapısı"], ["Cannot assess", "Değerlendiremiyorum"]
+  ]);
   let diagnosisRevealed = false;
   let openComparisonId = null;
   let zoomScales = Object.create(null);
@@ -1689,6 +1696,48 @@
     renderPairComparison(parent, caseItem);
   }
 
+  function renderTeachingPoints(parent, caseItem) {
+    const teachingPoints = asList(caseItem.teachingPoints);
+    const teaching = element("section", undefined, "case-teaching");
+    teaching.appendChild(element("h5", "Teaching points"));
+    if (!teachingPoints.length) {
+      teaching.appendChild(element("p", "No teaching points are recorded for this case. None were added.", "case-empty"));
+    } else {
+      teachingPoints.forEach(point => {
+        if (!point) return;
+        teaching.appendChild(element("h6", point.title || "Teaching point"));
+        if (point.text) teaching.appendChild(element("p", point.text));
+      });
+    }
+    parent.appendChild(teaching);
+  }
+
+  function renderThought(parent, caseItem) {
+    const thoughtSlot = element("div", undefined, "case-how-to-think-slot");
+    parent.appendChild(thoughtSlot);
+    function appendThought() {
+      const thought = window.DOCUTIS_HOW_TO_THINK && window.DOCUTIS_HOW_TO_THINK[caseItem.id];
+      if (!thought || thoughtSlot.children.length) return;
+      const box = element("details", undefined, "case-how-to-think");
+      box.appendChild(bilingual("summary", ["How to think", "Nasıl düşünmeli?"]));
+      box.appendChild(bilingual("p", ["Educational draft, clinician review required", "Eğitim taslağı, hekim incelemesi bekliyor"], "case-review-note"));
+      box.appendChild(bilingual("p", [thought.en, thought.tr]));
+      thoughtSlot.appendChild(box);
+    }
+    appendThought();
+    if (document.head && !window.DOCUTIS_HOW_TO_THINK) {
+      const current = document.getElementById("howToThinkDataScript");
+      const loaded = () => { if (thoughtSlot.isConnected) appendThought(); };
+      if (current) { current.addEventListener("load", loaded, { once: true }); return; }
+      const script = document.createElement("script");
+      script.id = "howToThinkDataScript";
+      script.src = "how-to-think-data.js?v=batch-08-20261203";
+      script.onload = loaded;
+      script.onerror = () => script.remove();
+      document.head.appendChild(script);
+    }
+  }
+
   function renderReview(parent, caseItem) {
     parent.appendChild(element("p", "This step uses only teaching points and confirmation text already stored on the case. It does not add a new reason for the diagnosis.", "case-step-intro"));
     if (!diagnosisRevealed) {
@@ -1715,39 +1764,8 @@
     }
     renderObserve(parent, caseItem);
     renderPatternStudy(parent, caseItem);
-    const teachingPoints = asList(caseItem.teachingPoints);
-    const teaching = element("section", undefined, "case-teaching");
-    teaching.appendChild(element("h5", "Teaching points"));
-    if (!teachingPoints.length) {
-      teaching.appendChild(element("p", "No teaching points are recorded for this case. None were added.", "case-empty"));
-    } else {
-      teachingPoints.forEach(point => {
-        if (!point) return;
-        teaching.appendChild(element("h6", point.title || "Teaching point"));
-        if (point.text) teaching.appendChild(element("p", point.text));
-      });
-    }
-    parent.appendChild(teaching);
-    const thoughtSlot = element("div", undefined, "case-how-to-think-slot");
-    parent.appendChild(thoughtSlot);
-    function appendThought() {
-      const thought = window.DOCUTIS_HOW_TO_THINK && window.DOCUTIS_HOW_TO_THINK[caseItem.id];
-      if (!thought || thoughtSlot.children.length) return;
-      const box = element("details", undefined, "case-how-to-think");
-      box.appendChild(bilingual("summary", ["How to think", "Nasıl düşünmeli?"]));
-      box.appendChild(bilingual("p", ["Educational draft, clinician review required", "Eğitim taslağı, hekim incelemesi bekliyor"], "case-review-note"));
-      box.appendChild(bilingual("p", [thought.en, thought.tr]));
-      thoughtSlot.appendChild(box);
-    }
-    appendThought();
-    if (document.head && !window.DOCUTIS_HOW_TO_THINK && !document.getElementById("howToThinkDataScript")) {
-      const script = document.createElement("script");
-      script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=batch-08-20261203";
-      script.onload = () => { if (thoughtSlot.isConnected) appendThought(); };
-      script.onerror = () => script.remove();
-      document.head.appendChild(script);
-    }
+    renderTeachingPoints(parent, caseItem);
+    renderThought(parent, caseItem);
     renderAcademyReview(parent, caseItem);
     const summary = element("section", undefined, "case-summary");
     summary.appendChild(element("h5", "Summary"));
@@ -1874,6 +1892,155 @@
     if (guided) parent.appendChild(notice);
   }
 
+  function quickCaseEnabled() {
+    return (!guided || guided.pathway.starter) && typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 700px)").matches;
+  }
+
+  function renderQuickCase(parent, caseItem, focusTarget) {
+    const section = element("section", undefined, "case-quick");
+    const heading = bilingual("h4", ["Inspect the images", "Görüntüleri İncele"]);
+    heading.tabIndex = -1;
+    section.appendChild(heading);
+    const images = element("div", undefined, "case-quick-images");
+    const views = asList(caseItem.images).filter(image => image && image.type !== "histopathology" && publicCaseImageSrc(image));
+    const markable = views.find(image => image.type === "dermoscopy") || views[0];
+    let picker;
+    views.forEach(image => {
+      const figure = element("figure", undefined, "case-quick-figure");
+      const frame = element("div", undefined, "case-quick-frame");
+      const img = document.createElement("img");
+      img.src = publicCaseImageSrc(image);
+      img.alt = inspectAlt(caseItem, image);
+      if (image.dimensions) { img.width = image.dimensions.width; img.height = image.dimensions.height; }
+      img.loading = "lazy";
+      frame.appendChild(img);
+      if (image === markable) {
+        const marker = element("span", undefined, "case-quick-marker");
+        marker.setAttribute("aria-hidden", "true");
+        marker.hidden = quickRegion === null;
+        const showMarker = () => {
+          marker.hidden = quickRegion === null;
+          if (!marker.hidden) {
+            marker.style.left = `${(quickRegion % 3 + .5) / 3 * 100}%`;
+            marker.style.top = `${(Math.floor(quickRegion / 3) + .5) / 3 * 100}%`;
+          }
+        };
+        showMarker();
+        frame.appendChild(marker);
+        picker = element("div", undefined, "case-quick-region-grid");
+        picker.id = "caseQuickRegionGrid";
+        picker.hidden = !quickRegionOpen;
+        const select = cell => {
+          quickRegion = quickRegion === cell ? null : cell;
+          Array.from(picker.children).forEach((button, index) => button.setAttribute("aria-pressed", String(quickRegion === index)));
+          showMarker();
+        };
+        const rows = [["Top", "Üst"], ["Middle", "Orta"], ["Bottom", "Alt"]];
+        const cols = [["left", "sol"], ["centre", "orta"], ["right", "sağ"]];
+        rows.forEach((row, r) => cols.forEach((col, c) => {
+          const index = r * 3 + c;
+          const cell = bilingual("button", [row[0] + " " + col[0], row[1] + " " + col[1]], "case-quick-cell");
+          cell.type = "button";
+          cell.setAttribute("aria-pressed", String(quickRegion === index));
+          cell.addEventListener("click", () => select(index));
+          picker.appendChild(cell);
+        }));
+        frame.appendChild(picker);
+      }
+      figure.appendChild(frame);
+      figure.appendChild(bilingual("figcaption", image.type === "dermoscopy" ? ["Dermoscopic image", "Dermoskopik görüntü"] : ["Clinical image", "Klinik görüntü"]));
+      images.appendChild(figure);
+    });
+    if (!views.length) images.appendChild(bilingual("p", ["No image is available for this case.", "Bu vaka için görüntü yok."]));
+
+    if (picker) {
+      const mark = bilingual("button", ["Mark region (optional)", "İstersen işaretle"], "case-button case-button-secondary case-quick-mark");
+      mark.type = "button";
+      mark.setAttribute("aria-controls", picker.id);
+      mark.setAttribute("aria-expanded", String(quickRegionOpen));
+      mark.addEventListener("click", () => {
+        quickRegionOpen = !quickRegionOpen;
+        picker.hidden = !quickRegionOpen;
+        mark.setAttribute("aria-expanded", String(quickRegionOpen));
+        if (quickRegionOpen) picker.children[quickRegion ?? 0]?.focus();
+      });
+      // The control precedes its grid in DOM and keyboard order.
+      section.appendChild(mark);
+    }
+    section.appendChild(images);
+
+    const choices = element("fieldset", undefined, "case-quick-findings");
+    choices.appendChild(bilingual("legend", ["Choose a finding", "Bir Bulgu Seç"]));
+    const options = element("div", undefined, "case-quick-options");
+    const reveal = bilingual("button", ["Open explanation", "Açıklamayı Aç"], "case-button case-quick-reveal");
+    reveal.type = "button";
+    reveal.disabled = !descriptions[caseItem.id] || diagnosisRevealed;
+    reveal.setAttribute("aria-expanded", String(diagnosisRevealed));
+    quickFindings.forEach(words => {
+      const button = bilingual("button", words, "case-button case-button-secondary");
+      button.type = "button";
+      button.disabled = diagnosisRevealed;
+      button.setAttribute("aria-pressed", String(descriptions[caseItem.id] === words[0]));
+      button.addEventListener("click", () => {
+        descriptions[caseItem.id] = words[0];
+        Array.from(options.children).forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+        reveal.disabled = false;
+      });
+      options.appendChild(button);
+    });
+    choices.appendChild(options);
+    section.appendChild(choices);
+    if (!diagnosisRevealed) {
+      reveal.addEventListener("click", () => {
+        if (!descriptions[caseItem.id]) return;
+        diagnosisRevealed = true;
+        activeStep = STEPS.length - 1;
+        if (guided) guided.furthestStep = activeStep;
+        renderDetail(caseItem, "quick-result");
+      });
+      section.appendChild(reveal);
+    }
+
+    let resultHeading;
+    if (diagnosisRevealed) {
+      const result = element("section", undefined, "case-quick-explanation case-diagnosis-panel");
+      resultHeading = bilingual("h4", ["Recorded diagnosis", "Kayıtlı Tanı"], "case-quick-result");
+      resultHeading.tabIndex = -1;
+      result.appendChild(resultHeading);
+      result.appendChild(element("h5", caseItem.diagnosisLabel || "No diagnosis label is recorded for this case."));
+      renderThought(result, caseItem);
+      renderStarterReview(result, caseItem);
+      renderTeachingPoints(result, caseItem);
+      const sources = element("details", undefined, "case-disclosure case-quick-sources");
+      sources.appendChild(bilingual("summary", ["Source details", "Kaynak Ayrıntıları"]));
+      appendEvidence(sources, caseItem);
+      appendHeldSourceNotes(sources, caseItem);
+      asList(caseItem.images).forEach(image => {
+        if (!image) return;
+        if (image.type === "histopathology") { renderZoomableImage(sources, caseItem, image); return; }
+        renderProvenance(sources, image);
+        if (image.caption) sources.appendChild(element("p", `Image caption on record: ${image.caption}`, "case-attribution"));
+      });
+      renderAcademyReview(sources, caseItem);
+      result.appendChild(sources);
+      section.appendChild(result);
+      if (guided?.pathway.starter) {
+        const more = guided.index < guided.items.length - 1;
+        const next = bilingual("button", more ? ["Next case", "Sonraki Vaka"] : ["Finish lesson", "Dersi Bitir"], "case-button");
+        next.type = "button";
+        next.addEventListener("click", () => {
+          if (more) { guided.index += 1; startGuidedCase("step"); }
+          else { completedPathway = guided.pathway.title; returnToCaseList(); }
+        });
+        section.appendChild(next);
+      }
+    }
+    parent.appendChild(section);
+    if (focusTarget === "quick-result") resultHeading?.focus();
+    else if (focusTarget !== "none") heading.focus();
+  }
+
   function renderDetail(caseItem, focusTarget) {
     try {
       if (!caseItem || !caseItem.id) {
@@ -1912,6 +2079,10 @@
       live.setAttribute("role", "status");
       live.setAttribute("aria-live", "polite");
       root.appendChild(live);
+      if (quickCaseEnabled()) {
+        renderQuickCase(root, caseItem, focusTarget);
+        return;
+      }
       renderStepNav(root, caseItem);
       const region = element("div", undefined, "case-step");
       region.setAttribute("role", "region");
@@ -2014,11 +2185,7 @@
         if (item.id === listEntryId) listEntryButton = open;
         open.addEventListener("click", () => {
           listEntryId = item.id;
-          activeId = item.id;
-          activeStep = 0;
-          diagnosisRevealed = false;
-          openComparisonId = null;
-          zoomScales = Object.create(null);
+          initializeCase(item);
           renderDetail(item, "step");
         });
         card.appendChild(open);
@@ -2057,6 +2224,9 @@
   }
 
   function initializeCase(item) {
+    quickRegion = null;
+    quickRegionOpen = false;
+    if (quickCaseEnabled()) delete descriptions[item.id];
     activeId = item.id;
     activeStep = 0;
     diagnosisRevealed = false;
