@@ -26,11 +26,57 @@ const images = coverageFor(loadedCases, dictionary, imageEntries);
 const casePatterns = coverageFor(loadedCases, dictionary, casePatternEntries);
 const libraryEntries = patternLibraryEntries(context.window.DOCUTIS_PATTERNS);
 const libraryMissing = libraryEntries.filter(entry => !dictionary[entry.en]);
+for (const name of ["followup-data.js", "subtle-clue-data.js", "early-clue-data.js", "training-data.js", "media-data.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(root, name), "utf8"), context);
+}
+function plainFollowUp(note) {
+  return String(note).replace(/\s*\(soll\)/g, "").replace(/\s*\(sollte\)/g, "").replace(/\s*\(kann,\s*bedarfsorientiert\)/g, "").replace(/\s*\(kann\)/g, "").replace(/\bis soll\b/g, "is a strong recommendation").replace(/\bis kann\b/g, "may be used").replace(/\bNachsorge\b/g, "follow-up").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").trim();
+}
+function collectFollowUp(value, bucket) {
+  if (!value || typeof value !== "object") return;
+  if (Array.isArray(value)) return value.forEach(item => collectFollowUp(item, bucket));
+  for (const [key, item] of Object.entries(value)) {
+    if (["id", "url", "doi", "src", "license", "licenseUrl", "sourceUrl", "guidelineSystem", "registerNumber", "version", "publishedAt", "sourceMetadataCheckedAt", "evidenceScope", "timingStatus", "kind", "modality", "status", "character", "consensus", "sourceIds", "protocolId"].includes(key)) continue;
+    if (key === "title" && (value.sourceUrl || value.url || value.organization)) continue;
+    if (typeof item === "string" && ["label", "description", "note", "text", "title", "recommendationLocation"].includes(key)) bucket.add(plainFollowUp(item));
+    else if (key === "notes" && Array.isArray(item)) item.forEach(note => typeof note === "string" && bucket.add(plainFollowUp(note)));
+    else collectFollowUp(item, bucket);
+  }
+}
+function collectDual(value, bucket) {
+  if (!value || typeof value !== "object") return;
+  if (typeof value.en === "string" && typeof value.tr === "string") { bucket.add(value.en.replace(/\s+/g, " ").trim()); return; }
+  if (Array.isArray(value)) return value.forEach(item => collectDual(item, bucket));
+  Object.values(value).forEach(item => collectDual(item, bucket));
+}
+function collectTraining(value, key, bucket) {
+  if (typeof value === "string") { if (!["id", "schemaVersion"].includes(key) && /[A-Za-z]/.test(value)) bucket.add(value.replace(/\s+/g, " ").trim()); return; }
+  if (Array.isArray(value)) return value.forEach(item => collectTraining(item, key, bucket));
+  if (value && typeof value === "object") Object.entries(value).forEach(([name, item]) => { if (name !== "id" && name !== "categoryFamilies") collectTraining(item, name, bucket); });
+}
+const followUp = new Set();
+collectFollowUp(context.window.DOCUTIS_FOLLOW_UP_DATA, followUp);
+const subtle = new Set();
+collectDual(context.window.DOCUTIS_SUBTLE_CLUES, subtle);
+const training = new Set();
+collectTraining(context.window.DOCUTIS_TRAINING_DATA, "", training);
+const media = new Set();
+for (const item of context.window.DOCUTIS_MEDIA.items) {
+  for (const key of ["title", "caption", "alt", "educationalDescription", "consentBasis"]) if (item[key]) media.add(item[key]);
+}
+const countSet = bucket => {
+  const rows = [...bucket].filter(text => text.length > 2 && text !== "S100B" && /[A-Za-z]/.test(text) && !/^https?:/.test(text));
+  return { total: rows.length, translated: rows.filter(text => dictionary[text]).length };
+};
+const followUpCoverage = countSet(followUp);
+const subtleCoverage = countSet(subtle);
+const trainingCoverage = countSet(training);
+const mediaCoverage = countSet(media);
 const sum = rows => rows.reduce((total, row) => total + row.translated, 0);
 const sumTotal = rows => rows.reduce((total, row) => total + row.total, 0);
 const report = `# German translation checkpoint
 
-Branch: cursor/german-patterns-b474, based on main after #185. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: cursor/german-followup-lessons-b474, based on main after #186. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -58,12 +104,16 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Cases with no stored pattern label or note: ${casePatterns.filter(row => row.total === 0).length}
 - Case pattern labels and specificity notes translated: ${sum(casePatterns)}/${sumTotal(casePatterns)}
 - Pattern-library teaching fields translated: ${libraryEntries.length - libraryMissing.length}/${libraryEntries.length}
+- Follow-up labels, notes, and context text translated: ${followUpCoverage.translated}/${followUpCoverage.total}
+- Subtle-clue and early-clue lesson text translated: ${subtleCoverage.translated}/${subtleCoverage.total}
+- Training curriculum text translated: ${trainingCoverage.translated}/${trainingCoverage.total}
+- Educational media captions and descriptions translated: ${mediaCoverage.translated}/${mediaCoverage.total}
 
-Latest batch: case pattern labels, specificity notes, and pattern-library teaching prose. Citation titles stay original. Reference records and the other specialized modules remain partly or wholly untranslated.
+Latest batch: follow-up prose, subtle-clue and early-clue lessons, training curriculum text, and educational media captions. Citation titles stay original. Praxis catalogue, source studies, In Situ Hunter lesson cards, and reference records remain partly or wholly untranslated.
 
 ## Explanation scope
 
-Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Image coverage includes each stored case-image alt text and caption. Image attribution and citation titles stay in the original language. Case pattern coverage includes each stored label and specificity note. Pattern-library coverage includes the disclaimer, display name, definition, what to look for, supports, limits, recognition clues, contexts, associations, mimics, traps, and limits of proof. International terms and citation titles stay in the original language. Missing source fields are not invented. Reference records and the other specialized modules remain partly or wholly untranslated.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Image coverage includes each stored case-image alt text and caption. Image attribution and citation titles stay in the original language. Case pattern coverage includes each stored label and specificity note. Pattern-library coverage includes the disclaimer, display name, definition, what to look for, supports, limits, recognition clues, contexts, associations, mimics, traps, and limits of proof. International terms and citation titles stay in the original language. Follow-up coverage includes stored labels, descriptions, notes, and context sentences after the plain-English display rewrite. Subtle-clue coverage includes each stored English lesson field. Training coverage includes the curriculum strings. Media coverage includes each title, caption, alt text, educational description, and consent basis. Citation titles stay in the original language. Missing source fields are not invented. Praxis catalogue, source studies, In Situ Hunter lesson cards, and reference records remain partly or wholly untranslated.
 
 | Starter case | Translated fields | Existing fields in scope |
 | --- | ---: | ---: |
@@ -98,4 +148,4 @@ ${completed.map(id => "- " + id).join("\n")}
 ${remaining.length ? remaining.map(id => "- " + id).join("\n") : "None."}
 `;
 if (process.argv.includes("--write")) fs.writeFileSync(path.join(root, "GERMAN_TRANSLATION_PROGRESS.md"), report);
-console.log(JSON.stringify({translated: completed.length, total: ids.length, remaining: remaining.length, starterExplanations: starter.filter(row => row.complete).length, totalExplanations: cases.filter(row => row.complete).length, differentialCases: differentials.filter(row => row.complete).length, differentialFields: `${sum(differentials)}/${sumTotal(differentials)}`, managementCases: management.filter(row => row.complete).length, managementFields: `${sum(management)}/${sumTotal(management)}`, confirmationFields: `${sum(confirmations)}/${sumTotal(confirmations)}`, modalityFields: `${sum(modalities)}/${sumTotal(modalities)}`, imageFields: `${sum(images)}/${sumTotal(images)}`, casePatternFields: `${sum(casePatterns)}/${sumTotal(casePatterns)}`, libraryFields: `${libraryEntries.length - libraryMissing.length}/${libraryEntries.length}`, next: untranslated.slice(0, 10).map(row => row.id)}));
+console.log(JSON.stringify({translated: completed.length, total: ids.length, remaining: remaining.length, starterExplanations: starter.filter(row => row.complete).length, totalExplanations: cases.filter(row => row.complete).length, differentialCases: differentials.filter(row => row.complete).length, differentialFields: `${sum(differentials)}/${sumTotal(differentials)}`, managementCases: management.filter(row => row.complete).length, managementFields: `${sum(management)}/${sumTotal(management)}`, confirmationFields: `${sum(confirmations)}/${sumTotal(confirmations)}`, modalityFields: `${sum(modalities)}/${sumTotal(modalities)}`, imageFields: `${sum(images)}/${sumTotal(images)}`, casePatternFields: `${sum(casePatterns)}/${sumTotal(casePatterns)}`, libraryFields: `${libraryEntries.length - libraryMissing.length}/${libraryEntries.length}`, followUp: `${followUpCoverage.translated}/${followUpCoverage.total}`, subtleClues: `${subtleCoverage.translated}/${subtleCoverage.total}`, training: `${trainingCoverage.translated}/${trainingCoverage.total}`, media: `${mediaCoverage.translated}/${mediaCoverage.total}`, next: untranslated.slice(0, 10).map(row => row.id)}));

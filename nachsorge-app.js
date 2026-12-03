@@ -8,7 +8,12 @@
   const NO_TIMETABLE_EN = "The guideline has no year-by-year follow-up timetable, so no interval is shown.";
 
   function pair(en, tr) { return { en, tr }; }
-  function line(item, lang) { return lang === "tr" ? item.tr : item.en; }
+  function line(item, lang) {
+    if (!item) return "";
+    if (lang === "tr") return item.tr;
+    if (lang === "de" && window.DOCUTIS_LOCALE) return window.DOCUTIS_LOCALE.translate(item.en) || item.en;
+    return item.en;
+  }
 
   const catalog = Object.freeze([
     { id: "cutaneous-melanoma", protocolId: "cutaneous-melanoma-de", en: "Cutaneous melanoma", tr: "Kutanöz melanom", aliases: "melanom melanoma" },
@@ -367,13 +372,14 @@
 
   function cellCopy(recommendation, language) {
     const note = recommendation.note ? noteText(recommendation.note, language) : "";
-    if (recommendation.status === "not_specified") return { lead: language === "tr" ? "Belirtilmemiş" : "Not specified", note };
+    const ui = (en, tr) => language === "tr" ? tr : language === "de" && window.DOCUTIS_LOCALE ? (window.DOCUTIS_LOCALE.translate(en) || en) : en;
+    if (recommendation.status === "not_specified") return { lead: ui("Not specified", "Belirtilmemiş"), note };
     if (recommendation.status === "not_routinely_scheduled" && note) {
-      return { lead: note, note: language === "tr" ? "Öneri cümlesinde sayısal aralık yok." : "No numeric interval in the recommendation sentence." };
+      return { lead: note, note: ui("No numeric interval in the recommendation sentence.", "Öneri cümlesinde sayısal aralık yok.") };
     }
-    if (recommendation.status === "not_routinely_scheduled") return { lead: language === "tr" ? "Rutin aralık yok" : "Not routinely scheduled", note };
+    if (recommendation.status === "not_routinely_scheduled") return { lead: ui("Not routinely scheduled", "Rutin aralık yok"), note };
     const frequency = frequencyText(recommendation.frequency, language);
-    if (recommendation.status === "conditional") return { lead: `${frequency}${language === "tr" ? " · koşullu" : " · conditional"}`, note };
+    if (recommendation.status === "conditional") return { lead: `${frequency}${ui(" · conditional", " · koşullu")}`, note };
     return { lead: frequency, note };
   }
 
@@ -589,7 +595,7 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     });
-    const prompt = lang() === "tr" ? window.DOCUTIS_LOCALE?.translate?.(oss.FEEDBACK_PROMPT) : oss.FEEDBACK_PROMPT;
+    const prompt = lang() === "en" ? oss.FEEDBACK_PROMPT : (window.DOCUTIS_LOCALE?.translate?.(oss.FEEDBACK_PROMPT) || oss.FEEDBACK_PROMPT);
     add(box, "p", prompt || oss.FEEDBACK_PROMPT, "clinical-feedback-help");
     const details = add(parent, "p", null, "follow-up-note");
     const link = add(details, "a", say("Review status and sources", "İnceleme durumu ve kaynaklar"));
@@ -635,6 +641,7 @@
     if (groupSelect) groupSelect.addEventListener("change", render);
     const language = document.getElementById("docutisLanguage");
     if (language) language.addEventListener("change", render);
+    window.addEventListener("docutis:locale-ready", () => render());
     window.addEventListener("popstate", () => {
       if (search) search.value = "";
       render({ fromHistory: true, preferUrl: true });

@@ -9,8 +9,12 @@
   const cases = window.DOCUTIS_BALANCED_CASE_IDS.map(id => window.DOCUTIS_CASES.cases.find(item => item.id === id));
   if (cases.some(item => !item || item.diagnosticGroundTruth.confirmationMethod !== "histopathology")) return;
   let queue = [], index = 0, revealed = false, selected = {};
-  const tr = () => document.documentElement.lang === "tr";
-  const say = (en, turkish) => tr() ? turkish : en;
+  const lang = () => {
+    const value = document.documentElement.lang;
+    return value === "tr" || value === "de" ? value : "en";
+  };
+  const german = en => lang() !== "de" ? en : en === "Clear" ? "Deutlich sichtbar" : ((window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate(en)) || en);
+  const say = (en, turkish) => lang() === "tr" ? turkish : german(en);
   function node(tag, text, parent) {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -39,7 +43,7 @@
       button(say("Shuffle and restart", "Karıştır ve yeniden başla"), root, start); return;
     }
     const item = queue[index];
-    node("p", say("Lesion ", "Lezyon ") + (index + 1) + " / " + queue.length, root);
+    node("p", lang() === "de" ? german("Lesion " + (index + 1) + " / " + queue.length) : say("Lesion ", "Lezyon ") + (index + 1) + " / " + queue.length, root);
     const asset = item.images.find(image => image.type === "dermoscopy");
     const frame = node("figure", "", root); frame.className = "subtle-panel";
     const image = node("img", "", frame); image.src = asset.src; image.alt = say("Dermoscopic image for independent observation.", "Bağımsız gözlem için dermoskopik görsel.");

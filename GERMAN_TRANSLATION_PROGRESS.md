@@ -1,6 +1,6 @@
 # German translation checkpoint
 
-Branch: cursor/german-patterns-b474, based on main after #185. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: cursor/german-followup-lessons-b474, based on main after #186. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -8,7 +8,7 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 - How-to-think notes translated: 100/100
 - Notes remaining: 0
-- Dictionary entries, including notes: 6014
+- Dictionary entries, including notes: 6553
 - Explicit bilingual labels on the main page with a German draft: 75/75 (other dynamic and static text remains partially untranslated)
 - Cases with all existing fields in the core explanation scope translated: 100/100
 - Starter cases covered in that scope: 12/12
@@ -28,12 +28,16 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Cases with no stored pattern label or note: 50
 - Case pattern labels and specificity notes translated: 248/248
 - Pattern-library teaching fields translated: 633/633
+- Follow-up labels, notes, and context text translated: 105/105
+- Subtle-clue and early-clue lesson text translated: 80/80
+- Training curriculum text translated: 54/54
+- Educational media captions and descriptions translated: 42/42
 
-Latest batch: case pattern labels, specificity notes, and pattern-library teaching prose. Citation titles stay original. Reference records and the other specialized modules remain partly or wholly untranslated.
+Latest batch: follow-up prose, subtle-clue and early-clue lessons, training curriculum text, and educational media captions. Citation titles stay original. Praxis catalogue, source studies, In Situ Hunter lesson cards, and reference records remain partly or wholly untranslated.
 
 ## Explanation scope
 
-Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Image coverage includes each stored case-image alt text and caption. Image attribution and citation titles stay in the original language. Case pattern coverage includes each stored label and specificity note. Pattern-library coverage includes the disclaimer, display name, definition, what to look for, supports, limits, recognition clues, contexts, associations, mimics, traps, and limits of proof. International terms and citation titles stay in the original language. Missing source fields are not invented. Reference records and the other specialized modules remain partly or wholly untranslated.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Image coverage includes each stored case-image alt text and caption. Image attribution and citation titles stay in the original language. Case pattern coverage includes each stored label and specificity note. Pattern-library coverage includes the disclaimer, display name, definition, what to look for, supports, limits, recognition clues, contexts, associations, mimics, traps, and limits of proof. International terms and citation titles stay in the original language. Follow-up coverage includes stored labels, descriptions, notes, and context sentences after the plain-English display rewrite. Subtle-clue coverage includes each stored English lesson field. Training coverage includes the curriculum strings. Media coverage includes each title, caption, alt text, educational description, and consent basis. Citation titles stay in the original language. Missing source fields are not invented. Praxis catalogue, source studies, In Situ Hunter lesson cards, and reference records remain partly or wholly untranslated.
 
 | Starter case | Translated fields | Existing fields in scope |
 | --- | ---: | ---: |
