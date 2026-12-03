@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const context = {window: {DOCUTIS_LOCALE: {refresh() {}}}};
 vm.createContext(context);
-for (const file of ["german-locale.js", "source-study-data.js", "insitu-data.js", "insitu-notes.js", "insitu-images.js", "praxis-catalog-data.js", "data.js"]) {
+for (const file of ["german-locale.js", "source-study-data.js", "insitu-data.js", "insitu-notes.js", "insitu-images.js", "praxis-catalog-data.js", "praxis-chapters-de.js", "data.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, {filename: file});
 }
 const dictionary = context.window.DOCUTIS_GERMAN_LOCALE;
@@ -34,7 +34,8 @@ for (const [label, data] of [
 ]) console.log(`${label}: ${JSON.stringify(audit(data))}`);
 const chapters = Object.values(context.window.DOCUTIS_PRAXIS_CATALOG.chapters);
 const praxisFields = ["appearance", "diagnosis", "alerts", "approach"];
-console.log(`Praxis chapters with Turkish-only teaching prose: ${chapters.filter(row => praxisFields.some(field => row[field])).length}/${chapters.length}`);
+const praxisDe = context.window.DOCUTIS_PRAXIS_DE;
+console.log(`Praxis chapters with Turkish-only teaching prose: ${Object.entries(context.window.DOCUTIS_PRAXIS_CATALOG.chapters).filter(([id, row]) => praxisFields.some(field => row[field] && !praxisDe[id]?.[field])).length}/${chapters.length}`);
 const diseases = context.window.DOCUTIS_DATA.diseases;
 const reference = new Set();
 function collectEnglish(value) {

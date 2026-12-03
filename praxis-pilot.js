@@ -6,6 +6,16 @@
   const byCondition = new Map(Object.entries(chapters).flatMap(([id, chapter]) =>
     chapter.conditions.map(condition => [condition, id])));
   const titlesTr = window.DOCUTIS_PRAXIS_TITLES_TR?.chapters || {};
+  let germanPending = false;
+  function ensureGerman() {
+    if (!de() || window.DOCUTIS_PRAXIS_DE || germanPending) return;
+    germanPending = true;
+    const script = document.createElement("script");
+    script.src = "praxis-chapters-de.js?v=german-praxis-20261203";
+    script.onload = () => { germanPending = false; if (activeView) render(activeView); };
+    script.onerror = () => { germanPending = false; script.remove(); };
+    document.head.appendChild(script);
+  }
   const handouts = { ...addedHandouts };
   for (const [id, chapter] of Object.entries(chapters)) {
     const record = detailed[chapter.verifiedCard];
@@ -21,7 +31,26 @@
   };
   const notesFor = id => [...(Object.hasOwn(handouts, id) ? [id] : []), ...(extraNotes[id] || [])];
   const current = () => document.documentElement.lang === "tr" ? 1 : 0;
-  const say = (en, tr) => current() ? tr : en;
+  const de = () => document.documentElement.lang === "de";
+  const germanLabels = {
+    "Typical Appearance": "Typisches Erscheinungsbild", "First Assessment": "Erste Beurteilung",
+    "Treatment Considerations": "Therapieüberlegungen", "Red Flags and Pitfalls": "Warnzeichen und Fallstricke",
+    "Practice Card": "Praxiskarte", "References": "Quellen",
+    "Germany · Educational draft awaiting clinician review": "Deutschland · Lehrentwurf, ärztliche Prüfung ausstehend",
+    "Product-specific prescriptions, doses and authorisation statements await individual verification.": "Präparatespezifische Verordnungen, Dosierungen und Zulassungsangaben müssen einzeln geprüft werden.",
+    "Source-based clinical text in Turkish.": "Quellenbasierter klinischer Text auf Türkisch; deutsche Übersetzung ausstehend.",
+    "Initial Approach": "Erster Ansatz", "Follow-Up and Red Flags": "Nachsorge und Warnzeichen",
+    "Prescription Example, Authorisation and Skin Care": "Verordnungsbeispiel, Zulassung und Hautpflege",
+    "Product-Specific Example": "Präparatespezifisches Beispiel",
+    "Authorisation and Off-Label Checks": "Zulassung und Off-Label-Prüfung",
+    "Supportive Care": "Begleitende Pflege",
+    "Turkish Patient Information": "Türkische Patienteninformation",
+    "Clinician preview · Patient distribution awaits approval.": "Vorschau für Ärztinnen und Ärzte · Weitergabe an Patienten erfordert Freigabe.",
+    "Open the Turkish draft": "Türkischen Entwurf öffnen",
+    "DDG · Guideline overview": "DDG · Leitlinienübersicht",
+    "Praxis guide v2 (18 Nov 2026), p. ": "Praxisleitfaden Version 2 (18. Nov. 2026), S. "
+  };
+  const say = (en, tr) => current() ? tr : de() ? germanLabels[en] || en : en;
   let activeView;
 
   function add(parent, tag, value, className) {
@@ -53,29 +82,34 @@
     if (language) text.lang = language;
   }
 
-  function verifiedContent(card, record, wasOpen) {
+  function verifiedContent(card, record, wasOpen, id) {
     const lang = current();
+    const translated = de() && window.DOCUTIS_PRAXIS_DE_CARDS?.[id];
+    const field = name => translated?.[name] || record[name][lang];
     const overview = add(card, "dl", "", "praxis-overview");
-    pair(overview, say("Initial Approach", "İlk Yaklaşım"), record.approach[lang]);
-    pair(overview, say("Follow-Up and Red Flags", "Kontrol ve Kırmızı Bayraklar"), record.followUp[lang]);
+    pair(overview, say("Initial Approach", "İlk Yaklaşım"), field("approach"));
+    pair(overview, say("Follow-Up and Red Flags", "Kontrol ve Kırmızı Bayraklar"), field("followUp"));
     const prescribing = add(card, "details", "", "praxis-disclosure");
     prescribing.open = wasOpen;
     add(prescribing, "summary", say("Prescription Example, Authorisation and Skin Care", "Reçete Örneği, Ruhsat ve Bakım"));
     add(prescribing, "h4", say("Product-Specific Example", "Preparata Özgü Örnek"));
-    add(prescribing, "p", record.example[lang]);
+    add(prescribing, "p", field("example"));
     add(prescribing, "h4", say("Authorisation and Off-Label Checks", "Ruhsat ve Off-label Kontrolü"));
-    add(prescribing, "p", record.scope[lang]);
+    add(prescribing, "p", field("scope"));
     add(prescribing, "h4", say("Supportive Care", "Destekleyici Bakım"));
-    add(prescribing, "p", record.care[lang]);
+    add(prescribing, "p", field("care"));
   }
 
-  function adaptedContent(card, record) {
-    if (!current()) add(card, "p", "Source-based clinical text in Turkish.", "praxis-source-note");
+  function adaptedContent(card, record, id) {
+    const translated = de() && window.DOCUTIS_PRAXIS_DE?.[id];
+    if (!current() && !translated) add(card, "p", say("Source-based clinical text in Turkish.", ""), "praxis-source-note");
     const overview = add(card, "dl", "", "praxis-overview");
-    pair(overview, say("Typical Appearance", "Tipik Görünüm"), record.appearance, "tr");
-    pair(overview, say("First Assessment", "İlk Değerlendirme"), record.diagnosis, "tr");
-    pair(overview, say("Treatment Considerations", "Tedavi Değerlendirmesi"), record.approach, "tr");
-    if (record.alerts) pair(overview, say("Red Flags and Pitfalls", "Kırmızı Bayraklar ve Tuzaklar"), record.alerts, "tr");
+    const value = field => translated?.[field] || record[field];
+    const valueLang = translated ? "de" : "tr";
+    pair(overview, say("Typical Appearance", "Tipik Görünüm"), value("appearance"), valueLang);
+    pair(overview, say("First Assessment", "İlk Değerlendirme"), value("diagnosis"), valueLang);
+    pair(overview, say("Treatment Considerations", "Tedavi Değerlendirmesi"), value("approach"), valueLang);
+    if (record.alerts) pair(overview, say("Red Flags and Pitfalls", "Kırmızı Bayraklar ve Tuzaklar"), value("alerts"), valueLang);
     add(card, "p", say(
       "Product-specific prescriptions, doses and authorisation statements await individual verification.",
       "Preparata özgü reçete, doz ve ruhsat bilgileri ayrı doğrulama bekliyor."
@@ -109,6 +143,7 @@
   }
 
   function render({ card, patient, id, noteIds }) {
+    ensureGerman();
     const focused = document.activeElement;
     const focusedCard = card?.contains(focused);
     const focusedNote = patient?.contains(focused) ? focused.closest("details")?.dataset.note : null;
@@ -121,8 +156,8 @@
       const subtitle = add(card, "p", current() ? titlesTr[id] || chapter.turkishName : chapter.germanName, "praxis-german");
       subtitle.lang = current() ? "tr" : "de";
       add(card, "p", say("Germany · Educational draft awaiting clinician review", "Almanya · Hekim incelemesi bekleyen eğitim taslağı"), "praxis-status");
-      if (record) verifiedContent(card, record, wasOpen);
-      else adaptedContent(card, chapter);
+      if (record) verifiedContent(card, record, wasOpen, chapter.verifiedCard);
+      else adaptedContent(card, chapter, id);
       const sources = add(card, "ul", "", "praxis-sources");
       sources.setAttribute("aria-label", say("References", "Kaynaklar"));
       for (const [label, href] of (record || chapter).sources) source(sources, label, href);
