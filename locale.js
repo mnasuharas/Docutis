@@ -1353,6 +1353,12 @@
         delete previous[attribute];
         return;
       }
+      const explicitEnglish = node.getAttribute("data-en-" + attribute);
+      if (explicitEnglish !== null) {
+        const rendered = language === "tr" ? node.getAttribute("data-tr-" + attribute) || explicitEnglish : language === "de" ? german(explicitEnglish) || explicitEnglish : explicitEnglish;
+        if (current !== rendered) node.setAttribute(attribute, rendered);
+        return;
+      }
       const next = displayValue(current, previous[attribute]);
       previous[attribute] = next;
       if (current !== next.rendered) node.setAttribute(attribute, next.rendered);
@@ -1370,7 +1376,7 @@
     if (node.nodeType === 3) {
       const next = displayValue(node.nodeValue, originalText.get(node));
       const headingCase = window.DOCUTIS_HEADING_CASE;
-      if (headingCase && isRecordHeading(node.parentElement)) {
+      if (language !== "de" && headingCase && isRecordHeading(node.parentElement)) {
         const text = next.rendered.trim();
         const cased = language === "tr" && text !== next.english.trim() ? headingCase.tr(text) : headingCase.en(text);
         next.rendered = next.rendered.replace(text, function () { return cased; });
@@ -1380,6 +1386,7 @@
       return;
     }
     if (node.nodeType === 1 && node.hasAttribute("data-en") && node.hasAttribute("data-tr")) {
+      translateAttributes(node);
       const english = node.getAttribute("data-en");
       const text = language === "tr" ? node.getAttribute("data-tr") : language === "de" ? german(english) || english : english;
       if (node.textContent !== text) node.textContent = text;
@@ -1397,7 +1404,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-batch2-20261203";
+      script.src = "german-locale.js?v=de-all-notes-20261203";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
@@ -1411,10 +1418,13 @@
     if (description) {
       const english = description.getAttribute("data-english") || description.getAttribute("content") || "";
       if (!description.getAttribute("data-english")) description.setAttribute("data-english", english);
-      const turkish = language === "tr" && translated(english);
+      const turkish = language === "de" ? german(english) : language === "tr" && translated(english);
       description.setAttribute("content", turkish || english);
     }
     translate(document.body);
+    // Explicit bilingual nodes may live in sections that opt out of generic prose translation.
+    document.querySelectorAll("[data-en][data-tr]").forEach(translate);
+    document.querySelectorAll("[data-en-alt], [data-en-aria-label]").forEach(translateAttributes);
     const control = document.getElementById("docutisLanguage");
     if (control) control.value = language;
   }

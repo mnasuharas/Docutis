@@ -32,7 +32,7 @@ test("German loads on demand, persists, restores English and Turkish, and falls 
   const en = fixture("en"); en.locale.refresh(); assert.equal(en.scripts.length, 0);
   const tr = fixture("tr"); tr.locale.refresh(); assert.equal(tr.scripts.length, 0);
   assert.equal(tr.context.document.documentElement.lang, "tr");
-  const node = {nodeType: 1, textContent: "Cases", hasAttribute(name) {return ["data-en", "data-tr"].includes(name);}, getAttribute(name) {return name === "data-en" ? "Cases" : "Vakalar";}};
+  const node = {nodeType: 1, textContent: "Cases", hasAttribute(name) {return ["data-en", "data-tr"].includes(name);}, getAttribute(name) {return name === "data-en" ? "Cases" : name === "data-tr" ? "Vakalar" : null;}};
   f.nodes.push(node);
   for (const [lang, text] of [["de", "Fälle"], ["tr", "Vakalar"], ["en", "Cases"], ["de", "Fälle"]]) {
     f.control.value = lang; f.handlers.change();
@@ -40,14 +40,40 @@ test("German loads on demand, persists, restores English and Turkish, and falls 
     assert.equal(f.context.localStorage.getItem(), lang);
   }
 });
-test("fifteen German thought drafts refer to existing English notes without changing review records", () => {
+test("all German thought drafts refer to existing English notes without changing review records", () => {
   const f = fixture("de");
   vm.runInContext(read("german-locale.js"), f.context);
   vm.runInContext(read("how-to-think-data.js"), f.context);
   const translated = Object.values(f.context.window.DOCUTIS_HOW_TO_THINK).filter(note => f.locale.translate(note.en));
-  assert.equal(translated.length, 15);
+  assert.equal(translated.length, 78);
   for (const note of translated) {
     assert.match(note.status, /clinician review required/);
     assert.ok(f.locale.translate(note.en).split(/\s+/).length >= 80);
+    assert.ok(f.locale.translate(note.en).split(/\s+/).length <= 150);
   }
+});
+
+test("German covers the mobile finding-to-explanation controls", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  for (const label of ["Choose a finding", "Open explanation", "Mark region (optional)", "Source details", "How to think", "Next case", "Colour variation", "Uneven outline", "Scale or crust", "Vessel pattern", "Pigment structure", "Cannot assess", "Close image", "Zoom in", "Zoom out", "Reset zoom"]) {
+    assert.ok(f.locale.translate(label), label);
+  }
+});
+test("explicit bilingual nodes inside opt-out sections refresh after a late dictionary load", () => {
+  const f = fixture("de");
+  const attributes = {"data-en": "Cases", "data-tr": "Vakalar", "aria-label": "Open explanation", "data-en-aria-label": "Open explanation", "data-tr-aria-label": "Açıklamayı Aç"};
+  const child = {nodeType: 1, textContent: "Cases", hasAttribute(name) {return Object.hasOwn(attributes, name);}, getAttribute(name) {return attributes[name] ?? null;}, setAttribute(name, value) {attributes[name] = value;}};
+  f.context.document.querySelectorAll = selector => selector === "[data-en][data-tr]" ? [child] : [];
+  f.locale.refresh();
+  assert.equal(child.textContent, "Cases");
+  vm.runInContext(read("german-locale.js"), f.context);
+  assert.equal(child.textContent, "Fälle");
+  assert.equal(attributes["aria-label"], "Erklärung öffnen");
+  f.control.value = "tr"; f.handlers.change();
+  assert.equal(child.textContent, "Vakalar");
+  assert.equal(attributes["aria-label"], "Açıklamayı Aç");
+  f.control.value = "en"; f.handlers.change();
+  assert.equal(child.textContent, "Cases");
+  assert.equal(attributes["aria-label"], "Open explanation");
 });

@@ -215,5 +215,6 @@
     if (papers) papers.addEventListener("toggle", loadPapers);
     const language = document.getElementById("docutisLanguage"); if (language) language.addEventListener("change", translate);
   }
+  window.addEventListener("docutis:locale-ready", translate);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize); else initialize();
 })();

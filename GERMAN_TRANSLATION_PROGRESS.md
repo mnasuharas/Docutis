@@ -6,9 +6,9 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 ## Coverage
 
-- How-to-think notes translated: 15/78
-- Notes remaining: 63
-- Dictionary entries, including notes: 65
+- How-to-think notes translated: 78/78
+- Notes remaining: 0
+- Dictionary entries, including notes: 222
 
 ## Resume
 
@@ -23,7 +23,7 @@ Do not change existing English/Turkish notes, clinical review records, fingerpri
 
 ## Checks and limitations
 
-Dependency-free tests include language switching, persistence, coverage and first-load budget. Visual browser checks remain pending: Chromium was unavailable and installation failed in this environment. German interface coverage is partial, including the home navigation and selected case labels. Full case explanations, reference records and specialized modules still need translation.
+Dependency-free tests include language switching, persistence, coverage and first-load budget. Visual browser checks remain pending: Chromium was unavailable and installation failed in this environment. German interface coverage is partial, including the home page, navigation, starter lesson labels and mobile finding-to-explanation controls. Full case explanations, reference records and specialized modules still need translation.
 
 ## Translated note IDs
 
@@ -37,14 +37,6 @@ Dependency-free tests include language switching, persistence, coverage and firs
 - case-b20261202-03
 - case-b20261202-04
 - case-b20261202-05
-- case-b20261202-16
-- case-b20261202-17
-- case-b20261202-18
-- case-g24-01
-- case-g24-02
-
-## Remaining note IDs
-
 - case-b20261202-06
 - case-b20261202-07
 - case-b20261202-08
@@ -55,6 +47,9 @@ Dependency-free tests include language switching, persistence, coverage and firs
 - case-b20261202-13
 - case-b20261202-14
 - case-b20261202-15
+- case-b20261202-16
+- case-b20261202-17
+- case-b20261202-18
 - case-bcc-nodular-dermoscopy
 - case-bcc-pigmented-dermoscopy
 - case-g18-01
@@ -82,6 +77,8 @@ Dependency-free tests include language switching, persistence, coverage and firs
 - case-g21-07
 - case-g21-08
 - case-g22-01
+- case-g24-01
+- case-g24-02
 - case-g25-01
 - case-g25-02
 - case-g25-03
@@ -108,3 +105,7 @@ Dependency-free tests include language switching, persistence, coverage and firs
 - case-g32-01
 - case-g33-01
 - case-scc-ak-paraspinal
+
+## Remaining note IDs
+
+
