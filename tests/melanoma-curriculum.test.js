@@ -37,7 +37,7 @@ test("melanoma curriculum keeps prior melanoma cases and does not use a melanoma
   }
   const academyCases = data.cases.filter(item => item.academy);
   assert.equal(academyCases.length, 46);
-  assert.equal(data.cases.length, 100);
+  assert.equal(data.cases.length, 105);
   for (const item of academyCases) {
     assert.equal(item.reviewStatus, "clinician review required");
     assert.equal(item.clinicalReview, null);
@@ -56,7 +56,7 @@ test("melanoma curriculum keeps prior melanoma cases and does not use a melanoma
     assert.ok(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"].includes(item.images[0].license));
   }
   const outside = data.cases.filter(item => !curriculum.entries.some(entry => entry.caseId === item.id)).map(item => item.id);
-  assert.equal(outside.slice().sort().join("|"), "case-ak-field-hand|case-b20261130-01|case-b20261130-04|case-b20261130-05|case-b20261202-01|case-b20261202-02|case-b20261202-03|case-b20261202-04|case-b20261202-05|case-b20261202-06|case-b20261202-07|case-b20261202-08|case-b20261202-09|case-b20261202-10|case-b20261202-11|case-b20261202-12|case-b20261202-13|case-b20261202-14|case-b20261202-15|case-b20261202-16|case-b20261202-17|case-b20261202-18|case-b20261203-01|case-b20261203-02|case-b20261203-03|case-b20261203-04|case-b20261203-05|case-b20261203-06|case-b20261203-07|case-b20261203-08|case-b20261203-09|case-b20261203-10|case-b20261203-11|case-b20261203-12|case-b20261203-13|case-b20261203-14|case-b20261203-15|case-b20261203-16|case-b20261203-17|case-b20261203-18|case-b20261203-19|case-b20261203-20|case-b20261203-21|case-b20261203-22|case-g29-01|case-g30-01|case-g30-02|case-g31-01|case-g32-01|case-g33-01|case-scc-ak-paraspinal");
+  assert.equal(outside.slice().sort().join("|"), "case-ak-field-hand|case-b20261130-01|case-b20261130-04|case-b20261130-05|case-b20261202-01|case-b20261202-02|case-b20261202-03|case-b20261202-04|case-b20261202-05|case-b20261202-06|case-b20261202-07|case-b20261202-08|case-b20261202-09|case-b20261202-10|case-b20261202-11|case-b20261202-12|case-b20261202-13|case-b20261202-14|case-b20261202-15|case-b20261202-16|case-b20261202-17|case-b20261202-18|case-b20261203-01|case-b20261203-02|case-b20261203-03|case-b20261203-04|case-b20261203-05|case-b20261203-06|case-b20261203-07|case-b20261203-08|case-b20261203-09|case-b20261203-10|case-b20261203-11|case-b20261203-12|case-b20261203-13|case-b20261203-14|case-b20261203-15|case-b20261203-16|case-b20261203-17|case-b20261203-18|case-b20261203-19|case-b20261203-20|case-b20261203-21|case-b20261203-22|case-g29-01|case-g30-01|case-g30-02|case-g31-01|case-g32-01|case-g33-01|case-scc-ak-paraspinal|case-t20261203-01|case-t20261203-02|case-t20261203-03|case-t20261203-04|case-t20261203-05");
 });
 
 test("pilot case payloads keep their pre-Goal-18 fingerprints", () => {
@@ -129,7 +129,7 @@ test("Learn Melanoma pathway orders the next case and keeps teacher filters clos
   }
   const teacher = find(node => node.tagName === "DETAILS")[0];
   assert.equal(teacher.open, false);
-  assert.match(text(document.root), /100 cases shown/);
+  assert.match(text(document.root), /105 cases shown/);
   const pathway = find(node => node.tagName === "BUTTON" && node.getAttribute("aria-label") === "Learn Melanoma pathway")[0];
   pathway.dispatch("click");
   assert.match(text(document.root), /49 cases shown/);

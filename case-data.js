@@ -2118,6 +2118,71 @@ Object.freeze({
   ],
   "informationGain": "dermoscopy_adds_support",
   "informationGainNote": "Describe the pale center and the brown halo before assigning a name. Not a validated metric."
+}),
+Object.freeze({
+  "caseId": "case-t20261203-01",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Matching public ISIC records identify lesion IL_6961144 and distinguish the clinical and dermoscopic views.",
+  "clinicalImageIds": [
+    "img-t20261203-01-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-t20261203-01-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Compare the dark center with the unequal lighter extensions before assigning a name."
+}),
+Object.freeze({
+  "caseId": "case-t20261203-02",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Matching public ISIC records identify lesion IL_9587318 and distinguish the clinical and dermoscopic views.",
+  "clinicalImageIds": [
+    "img-t20261203-02-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-t20261203-02-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Respect the limited focus when describing fine red lines and pale surface areas."
+}),
+Object.freeze({
+  "caseId": "case-t20261203-03",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Matching public ISIC records identify lesion IL_3865867 and distinguish the clinical and dermoscopic views.",
+  "clinicalImageIds": [
+    "img-t20261203-03-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-t20261203-03-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Describe the central focus and the surrounding surface separately; neither establishes invasion."
+}),
+Object.freeze({
+  "caseId": "case-t20261203-04",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Matching public ISIC records identify lesion IL_2147560 and distinguish the clinical and dermoscopic views.",
+  "clinicalImageIds": [
+    "img-t20261203-04-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-t20261203-04-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Compare the surface folds and small dark openings with the overall outline."
+}),
+Object.freeze({
+  "caseId": "case-t20261203-05",
+  "provenance": "same_lesion_confirmed",
+  "basis": "Matching public ISIC records identify lesion IL_3312003 and distinguish the clinical and dermoscopic views.",
+  "clinicalImageIds": [
+    "img-t20261203-05-clinical"
+  ],
+  "dermoscopicImageIds": [
+    "img-t20261203-05-dermoscopy"
+  ],
+  "informationGain": "dermoscopy_adds_support",
+  "informationGainNote": "Describe the uneven pigment arrangement without equating unevenness with malignancy."
 })
     ]),
     comparisons: Object.freeze([
@@ -20508,6 +20573,751 @@ freezeCase({
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null
+}),
+freezeCase({
+  "id": "case-t20261203-01",
+  "slug": "t20261203-01",
+  "title": "An uneven dark patch with a lighter projection",
+  "diagnosisLabel": "Cutaneous melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Malignant melanocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk"
+  },
+  "images": [
+    {
+      "id": "img-t20261203-01-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261203-trilingual/01-clinical.jpg",
+      "dimensions": {
+        "width": 855,
+        "height": 661
+      },
+      "alt": "A dark brown patch has an uneven outline and a lighter brown projection along its upper edge.",
+      "caption": "A dark brown patch has an uneven outline and a lighter brown projection along its upper edge.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0094098 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0094098/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0094098, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0094098.jpg as served by ISIC, SHA-256 a902bd64663f4fed7081a0ee538e49876c32649098e708a46e8e5685fcb480ce; oriented box left 0, top 0, right 855, bottom 661; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 855 by 661 px; output SHA-256 73d47b2a83fbad5adcdb9c7ecbdb87362036f0c3375a8de57cabc2f7c0ee5bb1.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_0094098; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    },
+    {
+      "id": "img-t20261203-01-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261203-trilingual/01-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 690
+      },
+      "alt": "The close view shows an off-center very dark area and unequal brown extensions around it; hairs cross the field.",
+      "caption": "The close view shows an off-center very dark area and unequal brown extensions around it; hairs cross the field.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_1452632 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_1452632/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_1452632, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_1452632.jpg as served by ISIC, SHA-256 55893f385b4fb9ed5d4eec0c0986e0c02ea6703db653161f304e1f8535dd4921; oriented box left 0, top 0, right 4032, bottom 1960; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 690 px; output SHA-256 6b24ea374d62a927c66acfd2547552f282450ab7b2cae380d770a663b4879246.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_1452632; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included.",
+    "confidenceNote": "Source confirmation is separate from Docutis clinician review; this case remains an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-t20261203-01-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A dark brown patch has an uneven outline and a lighter brown projection along its upper edge."
+    },
+    {
+      "id": "obs-t20261203-01-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The close view shows an off-center very dark area and unequal brown extensions around it; hairs cross the field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-t20261203-01",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-t20261203-01-clinical",
+        "obs-t20261203-01-dermoscopy"
+      ],
+      "text": "Compare the distribution of pigment across the whole lesion; a dark center alone does not distinguish melanoma from a nevus."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanocytic nevus",
+      "supportingFeatures": [
+        "A dark brown patch has an uneven outline and a lighter brown projection along its upper edge."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Compare the distribution of pigment across the whole lesion; a dark center alone does not distinguish melanoma from a nevus."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-t20261203-01-a",
+      "title": "Describe before interpreting",
+      "text": "Compare the distribution of pigment across the whole lesion; a dark center alone does not distinguish melanoma from a nevus."
+    },
+    {
+      "id": "tp-t20261203-01-b",
+      "title": "Keep evidence levels separate",
+      "text": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A dark brown patch has an uneven outline and a lighter brown projection along its upper edge.",
+    "dermoscopicObservation": "The close view shows an off-center very dark area and unequal brown extensions around it; hairs cross the field.",
+    "addedValue": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+    "reasoningImpact": "Compare the dark center with the unequal lighter extensions before assigning a name.",
+    "limits": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Compare the dark center with the unequal lighter extensions before assigning a name.",
+    "comparison": {
+      "clinicalClue": "A dark brown patch has an uneven outline and a lighter brown projection along its upper edge.",
+      "dermoscopicClue": "The close view shows an off-center very dark area and unequal brown extensions around it; hairs cross the field.",
+      "addedInformation": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+      "diagnosticConflict": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+      "teachingRule": "Compare the dark center with the unequal lighter extensions before assigning a name."
+    }
+  },
+  "modalityIntegration": "A dark brown patch has an uneven outline and a lighter brown projection along its upper edge. The close view shows an off-center very dark area and unequal brown extensions around it; hairs cross the field.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+freezeCase({
+  "id": "case-t20261203-02",
+  "slug": "t20261203-02",
+  "title": "A pale pink patch among skin folds",
+  "diagnosisLabel": "Basal cell carcinoma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Malignant epithelial",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk"
+  },
+  "images": [
+    {
+      "id": "img-t20261203-02-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261203-trilingual/02-clinical.jpg",
+      "dimensions": {
+        "width": 1064,
+        "height": 1420
+      },
+      "alt": "A pale pink area with fine white surface material lies among horizontal skin folds.",
+      "caption": "A pale pink area with fine white surface material lies among horizontal skin folds.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0119854 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0119854/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0119854, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0119854.jpg as served by ISIC, SHA-256 2b100c96260330c2a45ba45826107514f86b0e1cf37c4623f5ed765b54dfac89; oriented box left 0, top 0, right 1526, bottom 2036; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1064 by 1420 px; output SHA-256 b0343db3dcbea61b459a00c189e8df139218f5396a961046b67054a3fc57cadb.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_0119854; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    },
+    {
+      "id": "img-t20261203-02-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261203-trilingual/02-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "The closer view is predominantly pink with fine red lines and scattered pale white areas; the image is soft in focus.",
+      "caption": "The closer view is predominantly pink with fine red lines and scattered pale white areas; the image is soft in focus.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_8102884 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_8102884/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_8102884, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_8102884.jpg as served by ISIC, SHA-256 5e0f379e8fa4477b20043efbfff912dfb3b06fa05bd12fcd614c356794e35c60; oriented box left 0, top 0, right 2184, bottom 2912; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 48908fecce88f886d4beabe34b2b93f409fd591826e3193682ec6b58134e290c.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_8102884; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Basal cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included.",
+    "confidenceNote": "Source confirmation is separate from Docutis clinician review; this case remains an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-t20261203-02-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A pale pink area with fine white surface material lies among horizontal skin folds."
+    },
+    {
+      "id": "obs-t20261203-02-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The closer view is predominantly pink with fine red lines and scattered pale white areas; the image is soft in focus."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-t20261203-02",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-t20261203-02-clinical",
+        "obs-t20261203-02-dermoscopy"
+      ],
+      "text": "Do not label fine red lines as arborizing vessels when focus does not resolve their branching."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Actinic keratosis",
+      "supportingFeatures": [
+        "A pale pink area with fine white surface material lies among horizontal skin folds."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Do not label fine red lines as arborizing vessels when focus does not resolve their branching."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-t20261203-02-a",
+      "title": "Describe before interpreting",
+      "text": "Do not label fine red lines as arborizing vessels when focus does not resolve their branching."
+    },
+    {
+      "id": "tp-t20261203-02-b",
+      "title": "Keep evidence levels separate",
+      "text": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A pale pink area with fine white surface material lies among horizontal skin folds.",
+    "dermoscopicObservation": "The closer view is predominantly pink with fine red lines and scattered pale white areas; the image is soft in focus.",
+    "addedValue": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+    "reasoningImpact": "Respect the limited focus when describing fine red lines and pale surface areas.",
+    "limits": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Respect the limited focus when describing fine red lines and pale surface areas.",
+    "comparison": {
+      "clinicalClue": "A pale pink area with fine white surface material lies among horizontal skin folds.",
+      "dermoscopicClue": "The closer view is predominantly pink with fine red lines and scattered pale white areas; the image is soft in focus.",
+      "addedInformation": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+      "diagnosticConflict": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+      "teachingRule": "Respect the limited focus when describing fine red lines and pale surface areas."
+    }
+  },
+  "modalityIntegration": "A pale pink area with fine white surface material lies among horizontal skin folds. The closer view is predominantly pink with fine red lines and scattered pale white areas; the image is soft in focus.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+freezeCase({
+  "id": "case-t20261203-03",
+  "slug": "t20261203-03",
+  "title": "A small dark focus within a pink scaly field",
+  "diagnosisLabel": "Squamous cell carcinoma",
+  "diseaseId": "cutaneous-squamous-cell-carcinoma",
+  "category": "Malignant keratinocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Head and neck"
+  },
+  "images": [
+    {
+      "id": "img-t20261203-03-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261203-trilingual/03-clinical.jpg",
+      "dimensions": {
+        "width": 784,
+        "height": 588
+      },
+      "alt": "A small dark red-brown focus lies within a pink area with scattered white surface flakes and crossing pale hairs.",
+      "caption": "A small dark red-brown focus lies within a pink area with scattered white surface flakes and crossing pale hairs.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_3289563 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_3289563/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_3289563, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_3289563.jpg as served by ISIC, SHA-256 018a6949bdc7e73e6318c1b35604787c4dc178cde4894d61f6b41467c117c3f0; oriented box left 0, top 0, right 784, bottom 588; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 784 by 588 px; output SHA-256 f600d0c229233b295173fbc44e65d304826eb7a7eb738d4ca3c2b141d83db933.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_3289563; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    },
+    {
+      "id": "img-t20261203-03-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261203-trilingual/03-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "The close view shows a dark central focus, surrounding pink-white areas and irregular red lines.",
+      "caption": "The close view shows a dark central focus, surrounding pink-white areas and irregular red lines.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0342851 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0342851/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0342851, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0342851.jpg as served by ISIC, SHA-256 074c5528f3b3be5ec485f096b482959a9c915206fa99940d3c11df55b99fac63; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 acc7f4215a60123168f1f09748f3fd54c3dad25f5044170dffad387b258fd2ee.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_0342851; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Squamous cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included.",
+    "confidenceNote": "Source confirmation is separate from Docutis clinician review; this case remains an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-t20261203-03-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small dark red-brown focus lies within a pink area with scattered white surface flakes and crossing pale hairs."
+    },
+    {
+      "id": "obs-t20261203-03-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The close view shows a dark central focus, surrounding pink-white areas and irregular red lines."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-t20261203-03",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-t20261203-03-clinical",
+        "obs-t20261203-03-dermoscopy"
+      ],
+      "text": "A central dark focus and scale do not establish invasion; the dataset does not specify the SCC subtype."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Actinic keratosis",
+      "supportingFeatures": [
+        "A small dark red-brown focus lies within a pink area with scattered white surface flakes and crossing pale hairs."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "A central dark focus and scale do not establish invasion; the dataset does not specify the SCC subtype."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-t20261203-03-a",
+      "title": "Describe before interpreting",
+      "text": "A central dark focus and scale do not establish invasion; the dataset does not specify the SCC subtype."
+    },
+    {
+      "id": "tp-t20261203-03-b",
+      "title": "Keep evidence levels separate",
+      "text": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A small dark red-brown focus lies within a pink area with scattered white surface flakes and crossing pale hairs.",
+    "dermoscopicObservation": "The close view shows a dark central focus, surrounding pink-white areas and irregular red lines.",
+    "addedValue": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+    "reasoningImpact": "Describe the central focus and the surrounding surface separately; neither establishes invasion.",
+    "limits": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Describe the central focus and the surrounding surface separately; neither establishes invasion.",
+    "comparison": {
+      "clinicalClue": "A small dark red-brown focus lies within a pink area with scattered white surface flakes and crossing pale hairs.",
+      "dermoscopicClue": "The close view shows a dark central focus, surrounding pink-white areas and irregular red lines.",
+      "addedInformation": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+      "diagnosticConflict": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+      "teachingRule": "Describe the central focus and the surrounding surface separately; neither establishes invasion."
+    }
+  },
+  "modalityIntegration": "A small dark red-brown focus lies within a pink area with scattered white surface flakes and crossing pale hairs. The close view shows a dark central focus, surrounding pink-white areas and irregular red lines.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+freezeCase({
+  "id": "case-t20261203-04",
+  "slug": "t20261203-04",
+  "title": "A raised brown bump with a folded surface",
+  "diagnosisLabel": "Seborrheic keratosis",
+  "diseaseId": "seborrheic-keratosis",
+  "category": "Benign keratinocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk"
+  },
+  "images": [
+    {
+      "id": "img-t20261203-04-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261203-trilingual/04-clinical.jpg",
+      "dimensions": {
+        "width": 853,
+        "height": 693
+      },
+      "alt": "A round raised brown lesion has a folded surface and a sharply visible lower border.",
+      "caption": "A round raised brown lesion has a folded surface and a sharply visible lower border.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_8539737 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_8539737/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_8539737, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_8539737.jpg as served by ISIC, SHA-256 ac2585a6f6c1876f5a66d87031c97df7ff511ce0dab27424dfd5a2a86cc92926; oriented box left 0, top 0, right 853, bottom 693; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 853 by 693 px; output SHA-256 5af03bf9dd06acdc811ae9edd295e662fc7b559ec0fc606930a35bffe24e3f09.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_8539737; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    },
+    {
+      "id": "img-t20261203-04-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261203-trilingual/04-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "The close view shows a lobulated tan-brown area with small darker round openings near its center.",
+      "caption": "The close view shows a lobulated tan-brown area with small darker round openings near its center.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0135184 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0135184/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0135184, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0135184.jpg as served by ISIC, SHA-256 83e031fdb0146f86ada1a8459ef3dca0ad4ec71781dadd7d1fe6d11f4cffb69b; oriented box left 0, top 0, right 3333, bottom 2499; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 ae08c2cbfd75599ef09795082fb608a752eb9a59e616b84ca9c753b742d9bc61.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_0135184; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Seborrheic keratosis",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included.",
+    "confidenceNote": "Source confirmation is separate from Docutis clinician review; this case remains an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-t20261203-04-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A round raised brown lesion has a folded surface and a sharply visible lower border."
+    },
+    {
+      "id": "obs-t20261203-04-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The close view shows a lobulated tan-brown area with small darker round openings near its center."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-t20261203-04",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-t20261203-04-clinical",
+        "obs-t20261203-04-dermoscopy"
+      ],
+      "text": "Surface folds and dark openings support a keratinocytic comparison, but do not make a brown lesion automatically benign."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma",
+      "supportingFeatures": [
+        "A round raised brown lesion has a folded surface and a sharply visible lower border."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Surface folds and dark openings support a keratinocytic comparison, but do not make a brown lesion automatically benign."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-t20261203-04-a",
+      "title": "Describe before interpreting",
+      "text": "Surface folds and dark openings support a keratinocytic comparison, but do not make a brown lesion automatically benign."
+    },
+    {
+      "id": "tp-t20261203-04-b",
+      "title": "Keep evidence levels separate",
+      "text": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A round raised brown lesion has a folded surface and a sharply visible lower border.",
+    "dermoscopicObservation": "The close view shows a lobulated tan-brown area with small darker round openings near its center.",
+    "addedValue": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+    "reasoningImpact": "Compare the surface folds and small dark openings with the overall outline.",
+    "limits": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Compare the surface folds and small dark openings with the overall outline.",
+    "comparison": {
+      "clinicalClue": "A round raised brown lesion has a folded surface and a sharply visible lower border.",
+      "dermoscopicClue": "The close view shows a lobulated tan-brown area with small darker round openings near its center.",
+      "addedInformation": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+      "diagnosticConflict": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+      "teachingRule": "Compare the surface folds and small dark openings with the overall outline."
+    }
+  },
+  "modalityIntegration": "A round raised brown lesion has a folded surface and a sharply visible lower border. The close view shows a lobulated tan-brown area with small darker round openings near its center.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}),
+freezeCase({
+  "id": "case-t20261203-05",
+  "slug": "t20261203-05",
+  "title": "A small brown patch with an uneven darker center",
+  "diagnosisLabel": "Melanocytic nevus",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign melanocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lateral trunk"
+  },
+  "images": [
+    {
+      "id": "img-t20261203-05-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261203-trilingual/05-clinical.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1283
+      },
+      "alt": "A small brown oval patch is visible among hairs; its center is darker than its outer edge.",
+      "caption": "A small brown oval patch is visible among hairs; its center is darker than its outer edge.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_6925301 (clinical)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_6925301/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_6925301, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_6925301.jpg as served by ISIC, SHA-256 403cef165b28f3659caf4ec85c4cf9563a92b1347f89e83c539ae1906c22108c; oriented box left 0, top 0, right 1705, bottom 1540; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1283 px; output SHA-256 e6767cccfd2ae07a723e9c0bb585c174aae2ba7d98cb3b70c4a98bf2bded7688.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_6925301; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    },
+    {
+      "id": "img-t20261203-05-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261203-trilingual/05-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1065,
+        "height": 1420
+      },
+      "alt": "The close view shows small brown dots around a darker central area, with an uneven outer contour and crossing hairs.",
+      "caption": "The close view shows small brown dots around a darker central area, with an uneven outer contour and crossing hairs.",
+      "source": "HIBA Skin Lesions, ISIC ISIC_0115851 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_0115851/",
+      "creator": "Hospital Italiano de Buenos Aires",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Hospital Italiano de Buenos Aires, ISIC_0115851, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_0115851.jpg as served by ISIC, SHA-256 326d283d9d9e78544d75a971e82b9a223a3ec3edd5f118284a64d7c040c97d4b; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 46f274dce9967bec0cdea6d6678f72dcbf02d01f8f336c9ad0a71b6f4e30c221.",
+      "accessDate": "2026-12-03",
+      "metadataCheckedAt": "2026-12-03",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features.",
+      "verificationMethod": "AI-assisted source and metadata check; not clinician review",
+      "verificationEvidence": "Public ISIC ISIC_0115851; collection 251; per-image CC-BY; matching lesion identifier and histopathology confirmation checked against the paired record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanocytic nevus",
+    "confirmationMethod": "histopathology",
+    "histopathologySource": "dataset_metadata",
+    "confirmationNotes": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included.",
+    "confidenceNote": "Source confirmation is separate from Docutis clinician review; this case remains an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-t20261203-05-clinical",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small brown oval patch is visible among hairs; its center is darker than its outer edge."
+    },
+    {
+      "id": "obs-t20261203-05-dermoscopy",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The close view shows small brown dots around a darker central area, with an uneven outer contour and crossing hairs."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-t20261203-05",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-t20261203-05-clinical",
+        "obs-t20261203-05-dermoscopy"
+      ],
+      "text": "Uneven pigmentation is an observation, not a melanoma diagnosis; assess its arrangement and the source evidence separately."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma",
+      "supportingFeatures": [
+        "A small brown oval patch is visible among hairs; its center is darker than its outer edge."
+      ],
+      "contradictingFeatures": [],
+      "teachingDistinction": "Uneven pigmentation is an observation, not a melanoma diagnosis; assess its arrangement and the source evidence separately."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-t20261203-05-a",
+      "title": "Describe before interpreting",
+      "text": "Uneven pigmentation is an observation, not a melanoma diagnosis; assess its arrangement and the source evidence separately."
+    },
+    {
+      "id": "tp-t20261203-05-b",
+      "title": "Keep evidence levels separate",
+      "text": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included."
+    }
+  ],
+  "pairedModality": {
+    "clinicalObservation": "A small brown oval patch is visible among hairs; its center is darker than its outer edge.",
+    "dermoscopicObservation": "The close view shows small brown dots around a darker central area, with an uneven outer contour and crossing hairs.",
+    "addedValue": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+    "reasoningImpact": "Describe the uneven pigment arrangement without equating unevenness with malignancy.",
+    "limits": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Describe the uneven pigment arrangement without equating unevenness with malignancy.",
+    "comparison": {
+      "clinicalClue": "A small brown oval patch is visible among hairs; its center is darker than its outer edge.",
+      "dermoscopicClue": "The close view shows small brown dots around a darker central area, with an uneven outer contour and crossing hairs.",
+      "addedInformation": "Dermoscopy resolves the distribution of color and surface detail; the source tissue diagnosis remains a separate piece of evidence.",
+      "diagnosticConflict": "A single image pair cannot establish change over time, histological subtype or invasion depth.",
+      "teachingRule": "Describe the uneven pigment arrangement without equating unevenness with malignancy."
+    }
+  },
+  "modalityIntegration": "A small brown oval patch is visible among hairs; its center is darker than its outer edge. The close view shows small brown dots around a darker central area, with an uneven outer contour and crossing hairs.",
+  "compareWith": [],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
 })
     ])
   });

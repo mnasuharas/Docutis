@@ -4,6 +4,11 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Five cases in English, Turkish and German
+
+- Add five previously unused HIBA clinical–dermoscopy pairs: melanoma, BCC, SCC, seborrheic keratosis and melanocytic nevus. Matching public lesion identifiers and histopathology metadata support each source diagnosis; reports and slides are not included. All five retain clinician-review-required status.
+- Add trilingual case prose and reasoning notes, preserve all 100 earlier clinical fingerprints, and refresh offline assets and generated review manifests. The collection now contains 105 cases and 73 true pairs. The case-screen compressed-data allowance increases from 200 to 205 KB for the expanded registry; the home-page allowance is unchanged.
+
 ### Ten clinical and dermoscopy pairs
 
 - Add 10 true clinical-dermoscopy pairs from CC BY 4.0 articles with a stated consent sentence: two lentigo maligna, one melanoma in situ, one invasive scalp melanoma, three basal cell carcinoma (one nasal, two collision tumours with dermatofibroma), one blue nevus, one nevus on idiopathic guttate hypomelanosis, and one dermatofibroma with a cutaneous horn. Descriptions name only structures visible in the stored frames. New clinical text is an educational draft pending physician review. Existing review records were not edited by hand.
