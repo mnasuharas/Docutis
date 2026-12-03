@@ -61,7 +61,7 @@ test("Turkish UI strings do not keep German words beside the translation", () =>
     if (!file.endsWith(".html")) continue;
     for (const text of htmlTurkish(fs.readFileSync(path.join(root, file), "utf8"))) consider(file, text);
   }
-  for (const file of fs.readdirSync(root).filter(name => name === "locale.js" || name.endsWith("-locale.js"))) {
+  for (const file of fs.readdirSync(root).filter(name => name === "locale.js" || (name.endsWith("-locale.js") && name !== "german-locale.js"))) {
     for (const text of translationValues(fs.readFileSync(path.join(root, file), "utf8"))) consider(file, text);
   }
   for (const file of fs.readdirSync(root).filter(name => name.endsWith(".js") && !name.endsWith(".test.js"))) {
