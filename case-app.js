@@ -2034,6 +2034,20 @@
           else { completedPathway = guided.pathway.title; returnToCaseList(); }
         });
         section.appendChild(next);
+      } else if (!guided) {
+        const filtered = cases();
+        const index = filtered.findIndex(item => item.id === caseItem.id);
+        const nextCase = index < 0 ? null : filtered[index + 1];
+        if (nextCase) {
+          const next = bilingual("button", ["Next case", "Sonraki Vaka"], "case-button");
+          next.type = "button";
+          next.addEventListener("click", () => {
+            listEntryId = nextCase.id;
+            initializeCase(nextCase);
+            renderDetail(nextCase, "step");
+          });
+          section.appendChild(next);
+        }
       }
     }
     parent.appendChild(section);

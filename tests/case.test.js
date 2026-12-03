@@ -1219,3 +1219,36 @@ test("phone region marking is visible, keyboard-focusable, optional and cleared 
   assert.equal(find(node => node.className === "case-quick-marker").hidden, true);
   assert.equal(button("Open explanation").disabled, true);
 });
+
+test("regular phone cases continue in filtered list order with a fresh hidden diagnosis and stop at the last result", () => {
+  const harness = caseHarness([...caseUiFiles.slice(0, -1), "how-to-think-data.js", "case-app.js"]);
+  harness.window.matchMedia = () => ({ matches: true });
+  const find = predicate => caseFind(harness.root, predicate)[0];
+  const button = text => find(node => node.tagName === "BUTTON" && node.textContent === text);
+  const title = () => find(node => node.tagName === "H3").textContent;
+  const siteField = () => find(node => node.getAttribute?.("data-filter-key") === "anatomicalSite");
+  siteField().value = "scalp";
+  siteField().dispatch("input");
+  const starts = caseFind(harness.root, node => node.getAttribute?.("aria-label")?.startsWith("Start case: "));
+  assert.equal(starts.length, 3);
+  starts[0].dispatch("click");
+  const expected = ["A pink papule in the scalp", "A dark plaque on the scalp", "A small dark spot on the scalp"];
+  expected.forEach((name, i) => {
+    assert.equal(title(), name);
+    assert.equal(button("Next case"), undefined, "finish the case before continuing");
+    assert.equal(button("Open explanation").disabled, true, "the finding does not carry over");
+    assert.equal(find(node => node.className === "case-quick-explanation case-diagnosis-panel"), undefined);
+    assert.equal(find(node => node.className === "case-how-to-think"), undefined);
+    assert.equal(find(node => node.id === "caseQuickRegionGrid").hidden, true);
+    button("Colour variation").dispatch("click");
+    button("Open explanation").dispatch("click");
+    assert.ok(find(node => node.className === "case-how-to-think"));
+    if (i < expected.length - 1) {
+      button("Next case").dispatch("click");
+      assert.equal(harness.document.activeElement.textContent, "Inspect the images");
+    } else assert.equal(button("Next case"), undefined, "do not wrap or leave the filter");
+  });
+  button("Back to case list").dispatch("click");
+  assert.equal(siteField().value, "scalp");
+  assert.equal(harness.document.activeElement.getAttribute("aria-label"), "Start case: " + expected[2]);
+});
