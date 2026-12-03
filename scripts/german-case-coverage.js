@@ -22,12 +22,56 @@ function explanationEntries(item) {
   });
   return entries;
 }
-function coverage(cases, dictionary) {
+function differentialEntries(item) {
+  const entries = [];
+  const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
+  (item.differentials || []).forEach((diff, index) => {
+    if (!diff) return;
+    add(`differentials.${index}.diagnosis`, diff.diagnosis);
+    add(`differentials.${index}.teachingDistinction`, diff.teachingDistinction);
+    (diff.supportingFeatures || []).forEach((value, feature) => add(`differentials.${index}.supportingFeatures.${feature}`, value));
+    (diff.contradictingFeatures || []).forEach((value, feature) => add(`differentials.${index}.contradictingFeatures.${feature}`, value));
+  });
+  return entries;
+}
+function managementEntries(item) {
+  const entries = [];
+  const add = (field, en) => { if (typeof en === "string" && en.trim()) entries.push({ field, en }); };
+  add("managementBrief", item.managementBrief);
+  add("clinicalAction", item.clinicalAction);
+  const disposition = item.dispositionTeaching;
+  if (disposition) {
+    add("dispositionTeaching.summary", disposition.summary);
+    add("dispositionTeaching.limitation", disposition.limitation);
+    (disposition.options || []).forEach((option, index) => {
+      if (!option) return;
+      add(`dispositionTeaching.options.${index}.label`, option.label);
+      add(`dispositionTeaching.options.${index}.rationale`, option.rationale);
+    });
+  }
+  if (item.closestMimic) {
+    add("closestMimic.name", item.closestMimic.name);
+    add("closestMimic.whyClosest", item.closestMimic.whyClosest);
+  }
+  (item.whyNot || []).forEach((row, index) => {
+    if (!row) return;
+    if (typeof row === "string") add(`whyNot.${index}`, row);
+    else {
+      add(`whyNot.${index}.mimic`, row.mimic);
+      add(`whyNot.${index}.text`, row.text);
+    }
+  });
+  return entries;
+}
+function coverageFor(cases, dictionary, entriesFor) {
   return cases.map(item => {
-    const entries = explanationEntries(item);
+    const entries = entriesFor(item);
     const missing = entries.filter(entry => !dictionary[entry.en]);
     return { id: item.id, total: entries.length, translated: entries.length - missing.length, missing: missing.map(entry => entry.field), complete: entries.length > 0 && missing.length === 0 };
   });
+}
+function coverage(cases, dictionary) {
+  return coverageFor(cases, dictionary, explanationEntries);
 }
 function loadDictionary() {
   const context = { window: { DOCUTIS_LOCALE: { refresh() {} } } };
@@ -39,4 +83,4 @@ if (require.main === module) {
   const rows = coverage(loadCaseData().cases, loadDictionary());
   console.log(JSON.stringify({ scope: "Existing observations, interpretations, prompts, hints, teaching-point titles/text and five synthesis fields. Other case fields are excluded.", starter: rows.filter(row => starterIds.includes(row.id)), complete: rows.filter(row => row.complete).length, total: rows.length, next: rows.filter(row => !row.complete).slice(0, 10).map(row => row.id) }, null, 2));
 }
-module.exports = { starterIds, proseFields, explanationEntries, coverage, loadDictionary };
+module.exports = { starterIds, proseFields, explanationEntries, differentialEntries, managementEntries, coverageFor, coverage, loadDictionary };

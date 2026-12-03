@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const {loadCaseData} = require("./case");
-const {coverage, starterIds} = require("./german-case-coverage");
+const {coverage, coverageFor, differentialEntries, managementEntries, starterIds} = require("./german-case-coverage");
 const root = path.join(__dirname, "..");
 const context = {window: {DOCUTIS_LOCALE: {refresh() {}}}};
 vm.createContext(context);
@@ -14,12 +14,17 @@ const dictionary = context.window.DOCUTIS_GERMAN_LOCALE;
 const ids = Object.keys(notes).sort();
 const completed = ids.filter(id => dictionary[notes[id].en]);
 const remaining = ids.filter(id => !dictionary[notes[id].en]);
-const cases = coverage(loadCaseData().cases, dictionary);
+const loadedCases = loadCaseData().cases;
+const cases = coverage(loadedCases, dictionary);
 const starter = starterIds.map(id => cases.find(row => row.id === id));
 const untranslated = cases.filter(row => !row.complete).sort((a, b) => a.id.localeCompare(b.id));
+const differentials = coverageFor(loadedCases, dictionary, differentialEntries);
+const management = coverageFor(loadedCases, dictionary, managementEntries);
+const sum = rows => rows.reduce((total, row) => total + row.translated, 0);
+const sumTotal = rows => rows.reduce((total, row) => total + row.total, 0);
 const report = `# German translation checkpoint
 
-Branch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Branch: cursor/german-differentials-management-b474. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
@@ -31,13 +36,18 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Explicit bilingual labels on the main page with a German draft: 75/75 (other dynamic and static text remains partially untranslated)
 - Cases with all existing fields in the core explanation scope translated: ${cases.filter(row => row.complete).length}/${cases.length}
 - Starter cases covered in that scope: ${starter.filter(row => row.complete).length}/${starter.length}
-- Starter explanation fields translated: ${starter.reduce((sum, row) => sum + row.translated, 0)}/${starter.reduce((sum, row) => sum + row.total, 0)}
+- Starter explanation fields translated: ${starter.reduce((total, row) => total + row.translated, 0)}/${starter.reduce((total, row) => total + row.total, 0)}
+- Cases with all existing differential fields translated: ${differentials.filter(row => row.complete).length}/${differentials.length}
+- Differential fields translated: ${sum(differentials)}/${sumTotal(differentials)}
+- Cases with stored management fields fully translated: ${management.filter(row => row.total > 0 && row.complete).length}/${management.filter(row => row.total > 0).length}
+- Cases with no management field in this scope: ${management.filter(row => row.total === 0).length}
+- Management fields translated: ${sum(management)}/${sumTotal(management)}
 
-Latest batch: all 23 remaining cases in the core explanation scope; 357 existing fields covered. The core scope is complete for all 100 cases. Other case-record fields and specialized modules remain partly untranslated.
+Latest batch: differentials and management text for all 100 cases. The core explanation scope remains complete. Pattern details, diagnostic confirmation notes, modality comparisons, image descriptions, reference records and specialized modules remain partly or wholly untranslated.
 
 ## Explanation scope
 
-Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Missing source fields are not invented. This is not full translation of every case record: differentials, pattern details, diagnostic confirmation notes, modality comparisons, management text, image descriptions, reference records and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Missing source fields are not invented. Pattern details, diagnostic confirmation notes, modality comparisons, image descriptions, reference records and specialized modules remain partly or wholly untranslated. Original citation titles and attribution headings are retained.
 
 | Starter case | Translated fields | Existing fields in scope |
 | --- | ---: | ---: |
@@ -72,4 +82,4 @@ ${completed.map(id => "- " + id).join("\n")}
 ${remaining.length ? remaining.map(id => "- " + id).join("\n") : "None."}
 `;
 if (process.argv.includes("--write")) fs.writeFileSync(path.join(root, "GERMAN_TRANSLATION_PROGRESS.md"), report);
-console.log(JSON.stringify({translated: completed.length, total: ids.length, remaining: remaining.length, starterExplanations: starter.filter(row => row.complete).length, totalExplanations: cases.filter(row => row.complete).length, next: untranslated.slice(0, 10).map(row => row.id)}));
+console.log(JSON.stringify({translated: completed.length, total: ids.length, remaining: remaining.length, starterExplanations: starter.filter(row => row.complete).length, totalExplanations: cases.filter(row => row.complete).length, differentialCases: differentials.filter(row => row.complete).length, differentialFields: `${sum(differentials)}/${sumTotal(differentials)}`, managementCases: management.filter(row => row.complete).length, managementFields: `${sum(management)}/${sumTotal(management)}`, next: untranslated.slice(0, 10).map(row => row.id)}));
