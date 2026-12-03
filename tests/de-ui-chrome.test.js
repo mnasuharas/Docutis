@@ -102,9 +102,9 @@ test("German mobile UI chrome has no English on the main tabs or a case review",
   chrome.stderr.on("data", chunk => { browserError = (browserError + chunk.toString()).slice(-4000); });
   try {
     let version = "";
-    for (let attempt = 0; attempt < 80 && !version; attempt += 1) {
+    for (let attempt = 0; attempt < 150 && !version; attempt += 1) {
       try { version = await get("http://127.0.0.1:9338/json/version"); }
-      catch (error) { await new Promise(resolve => setTimeout(resolve, 150)); }
+      catch (error) { await new Promise(resolve => setTimeout(resolve, 200)); }
     }
     if (!version) {
       if (process.env.CI) assert.fail(`Headless Chrome did not start (${bin}, exit ${chrome.exitCode}): ${browserError}`);
