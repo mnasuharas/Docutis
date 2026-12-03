@@ -34,9 +34,28 @@
   });
   const available = lessons.filter(lesson => pairImages(lesson).every(item => item && (item.dermoscopy || item.clinical) && item.record.diagnosticGroundTruth));
   if (!available.length) return;
-  const language = () => document.documentElement.lang === "tr" ? "tr" : "en";
-  const say = (en, tr) => language() === "tr" ? tr : en;
-  const label = value => value[language()];
+  const language = () => {
+    const value = document.documentElement.lang;
+    return value === "tr" || value === "de" ? value : "en";
+  };
+  // "Clear" is already the reset-button label. Visibility uses the longer phrase.
+  const german = en => language() === "de"
+    ? (en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate(en)) || en)
+    : en;
+  const say = (en, tr) => language() === "tr" ? tr : german(en);
+  const prefixed = (en, tr, rest) => {
+    if (language() === "tr") return tr + rest;
+    if (language() !== "de") return en + rest;
+    const label = (german(en.trim()) || en.trim()).replace(/\s+$/, "");
+    const body = german(rest) || rest;
+    return label + (/[:.]$/.test(label) ? " " : "") + body;
+  };
+  const label = value => {
+    if (!value) return "";
+    if (typeof value === "string") return language() === "tr" ? value : german(value);
+    if (language() === "tr") return value.tr || value.en || "";
+    return german(value.en || "");
+  };
   function node(tag, content, className) {
     const el = document.createElement(tag);
     if (content !== undefined) el.textContent = content;
@@ -278,7 +297,7 @@
       prompt.value = "";
       region.appendChild(prompt);
       regions.forEach((item, n) => {
-        const option = node("option", language() === "tr" ? item[1] : item[0]);
+        const option = node("option", language() === "tr" ? item[1] : german(item[0]));
         option.value = String(n);
         region.appendChild(option);
       });
@@ -325,14 +344,14 @@
       ), "subtle-limit"));
       if (revealed) {
         const answer = node("div", undefined, "subtle-answer");
-        answer.appendChild(node("p", say("Source diagnosis: ", "Kaynak tanısı: ") + entry.record.diagnosticGroundTruth.confirmedDiagnosis));
+        answer.appendChild(node("p", prefixed("Source diagnosis: ", "Kaynak tanısı: ", entry.record.diagnosticGroundTruth.confirmedDiagnosis)));
         if (entry.record.provenance) {
           answer.appendChild(node("p", say(
             "Verification: source-reported histopathology; Docutis has not reviewed slides. Clinician review required. ",
             "Doğrulama: kaynağın bildirdiği histopatoloji; Docutis preparatları incelemedi. Hekim incelemesi gerekli. "
           ) + entry.record.provenance.author + " · " + entry.record.provenance.panel));
         }
-        answer.appendChild(node("p", say("Useful observation: ", "Yararlı gözlem: ") + label(lesson.options[expected[index]])));
+        answer.appendChild(node("p", prefixed("Useful observation: ", "Yararlı gözlem: ", label(lesson.options[expected[index]]))));
         answer.appendChild(node("p", answerState.choice === String(expected[index])
           ? say("Your selection matches this observation.", "Seçiminiz bu gözlemle örtüşüyor.")
           : say("Compare your selection with the recorded observation. An image may still need closer assessment.", "Seçiminizi kayıtlı gözlemle karşılaştırın. Görsel yine de daha yakından değerlendirme gerektirebilir.")));
@@ -413,4 +432,5 @@
   render();
   const languageControl = document.getElementById("docutisLanguage");
   if (languageControl) languageControl.addEventListener("change", render);
+  if (typeof window.addEventListener === "function") window.addEventListener("docutis:locale-ready", render);
 })();

@@ -1357,13 +1357,16 @@
     }
     match = text.match(/^(\d+)\. (Inspect|Observe|Differential|Reveal|Review)(, step (\d+) of (\d+))?$/);
     if (match) return `${match[1]}. ${dictionary[match[2]] || match[2]}${match[3] ? `, Schritt ${match[4]} von ${match[5]}` : ""}`;
+    // Structured sentences win before the separator split, so "Title · Lesion 1 of 5" stays one sentence.
+    const formatted = window.DOCUTIS_GERMAN_FORMAT?.(text) || "";
+    if (formatted) return formatted;
     // Composite metadata has fixed separators; clinical prose keeps its English fallback.
     if (text.includes(" · ")) {
       const parts = text.split(" · ");
       const localized = parts.map(part => dictionary[part] || part);
       if (localized.some((part, index) => part !== parts[index])) return localized.join(" · ");
     }
-    return window.DOCUTIS_GERMAN_FORMAT?.(value) || "";
+    return "";
   }
   let germanPending = false;
   let language = "en";
@@ -1435,7 +1438,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-patterns-20261203";
+      script.src = "german-locale.js?v=de-lessons-20261203b";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

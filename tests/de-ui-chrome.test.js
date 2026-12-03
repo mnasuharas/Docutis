@@ -46,13 +46,19 @@ function startServer() {
   });
 }
 
-// UI chrome only. Clinical record bodies stay out of this check until their own translation batch.
-const collect = `() => {
+// UI chrome plus screens translated in the follow-up, subtle-clue, training, and media batch.
+// Disease cards, closed citations, and the In Situ clue grid stay out until their own batches.
+const collect = `(rootSelector) => {
   const english = /\\b(?:the|and|with|your|this|that|these|those|from|for|are|is|were|have|has|not|but|of|to|into|through|before|after|when|where|which|what|would|start|review|records|categories|shown|conditions|search|browse|daily|session|due|streak|loading|retry|practise|practice|recognising|recognizing|cropped|choose|cannot|could|unavailable|please|required|disclaimer|learn|cases|patterns|home|about|clinical|reference|lesson|compare|find|diagnosis|reveal|step|inspect|observe|differential|follow-up)\\b/i;
   const allowed = /^(?:Docutis|GitHub|Deutsch \\(Vorschau\\)|English|Türkçe|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
-  const skip = "script, style, noscript, select, option, #cards, #details, #nachsorgeResult, .insitu-grid, .insitu-sources, .case-diff, .case-observation, .case-teaching, .case-pattern, .case-attribution, .card-description, .card-title, figcaption a";
+  const skip = rootSelector
+    ? "script, style, noscript, select, option"
+    : "script, style, noscript, select, option, #cards, #details, .insitu-grid, .insitu-sources, .case-diff, .case-observation, .case-teaching, .case-pattern, .case-attribution, .card-description, .card-title, figcaption a";
+  const root = rootSelector ? document.querySelector(rootSelector) : document.body;
+  if (!root) return ["missing " + rootSelector];
   const hidden = el => {
     if (!el || (el.closest && el.closest(skip))) return true;
+    if (el.closest && el.closest("a[href^='http']")) return true;
     if (el.closest && el.closest("details:not([open])") && !el.closest("summary")) return true;
     let node = el;
     while (node && node !== document.body) {
@@ -69,14 +75,14 @@ const collect = `() => {
     if (value.length < 3 || allowed.test(value) || /^https?:\\/\\//.test(value) || /^CC BY\\b/.test(value) || /\\bet al\\b/.test(value) || /\\bAJCC\\b/.test(value) || /\\bTables?\\s+\\d/.test(value) || /\\d{4};\\d+/.test(value)) return;
     if (english.test(value)) found.push(where + ": " + value.slice(0, 220));
   };
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
     const parent = node.parentElement;
     if (!parent || hidden(parent)) continue;
     push(node.nodeValue, parent.tagName.toLowerCase());
   }
-  document.querySelectorAll("[aria-label], [placeholder], [alt]").forEach(el => {
+  root.querySelectorAll("[aria-label], [placeholder], [alt]").forEach(el => {
     if (hidden(el)) return;
     push(el.getAttribute("aria-label"), "aria");
     push(el.getAttribute("placeholder"), "placeholder");
@@ -86,7 +92,7 @@ const collect = `() => {
   return [...new Set(found)];
 }`;
 
-test("German mobile UI chrome has no English on the main tabs or a case review", { timeout: 180000 }, async t => {
+test("German mobile UI chrome has no English on the main tabs, follow-up, lessons, training, media, or a case review", { timeout: 240000 }, async t => {
   const bin = chromeBin();
   if (!bin) {
     if (process.env.CI) assert.fail("Chromium/Chrome is required for the German UI chrome test in CI");
@@ -138,8 +144,8 @@ test("German mobile UI chrome has no English on the main tabs or a case review",
       await new Promise(resolve => setTimeout(resolve, 700));
     };
     const leaks = [];
-    const scan = async where => {
-      const found = await evaluate(`(${collect})()`);
+    const scan = async (where, rootSelector) => {
+      const found = await evaluate(`(${collect})(${rootSelector ? JSON.stringify(rootSelector) : "null"})`);
       for (const item of found || []) leaks.push(`${where}: ${item}`);
     };
 
@@ -153,11 +159,13 @@ test("German mobile UI chrome has no English on the main tabs or a case review",
       ["In-Situ-Trainer", "#inSituModule"],
       ["Nachsorge", "#nachsorgeModule"],
       ["Nachschlagewerk", "#searchPanel"],
-      ["Über Docutis", "#about"]
+      ["Über Docutis", "#about"],
+      ["Feine Hinweise", "#subtleClueModule"],
+      ["Training", "#trainingModule"]
     ];
     for (const [name, hash] of views) {
       await evaluate(`location.hash = ${JSON.stringify(hash)}; true`);
-      await new Promise(resolve => setTimeout(resolve, name === "In-Situ-Trainer" || name === "Nachschlagewerk" ? 1600 : 500));
+      await new Promise(resolve => setTimeout(resolve, name === "In-Situ-Trainer" || name === "Nachschlagewerk" || name === "Feine Hinweise" || name === "Training" || name === "Nachsorge" ? 1600 : 500));
       await scan(name);
     }
     await evaluate(`location.hash = "#caseModule"; true`);
@@ -177,6 +185,50 @@ test("German mobile UI chrome has no English on the main tabs or a case review",
     })()`);
     await new Promise(resolve => setTimeout(resolve, 400));
     await scan("Fallprüfung");
+
+    await evaluate(`location.hash = "#subtleClueModule"; true`);
+    await new Promise(resolve => setTimeout(resolve, 600));
+    await evaluate(`(() => {
+      const panel = document.querySelector("#subtleClueApp .subtle-panel");
+      if (!panel) return false;
+      const radio = panel.querySelector("input[type=radio]");
+      if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change")); }
+      const selects = panel.querySelectorAll("select");
+      if (selects[0]) { selects[0].value = "clear"; selects[0].dispatchEvent(new Event("change")); }
+      if (selects[1]) { selects[1].value = "4"; selects[1].dispatchEvent(new Event("change")); }
+      const reveal = document.querySelector("#subtleClueApp .subtle-reveal-button");
+      if (reveal && !reveal.disabled) reveal.click();
+      return true;
+    })()`);
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await evaluate(`(() => {
+      const panel = document.querySelectorAll("#subtleClueApp .subtle-panel")[1];
+      if (!panel) return false;
+      const radio = panel.querySelector("input[type=radio]");
+      if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change")); }
+      const selects = panel.querySelectorAll("select");
+      if (selects[0]) { selects[0].value = "possible"; selects[0].dispatchEvent(new Event("change")); }
+      if (selects[1]) { selects[1].value = "4"; selects[1].dispatchEvent(new Event("change")); }
+      const reveal = document.querySelector("#subtleClueApp .subtle-reveal-button");
+      if (reveal && !reveal.disabled) reveal.click();
+      return true;
+    })()`);
+    await new Promise(resolve => setTimeout(resolve, 500));
+    await scan("Feine Hinweise Vergleich");
+
+    await evaluate(`location.hash = "#trainingModule"; true`);
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await evaluate(`(() => {
+      const start = document.querySelector("#trainingApp .training-primary");
+      if (start) start.click();
+      return true;
+    })()`);
+    await new Promise(resolve => setTimeout(resolve, 700));
+    await scan("Training Fall");
+
+    await go(`http://127.0.0.1:${port}/index.html?condition=cutaneous-melanoma#detail-media`);
+    await new Promise(resolve => setTimeout(resolve, 800));
+    await scan("Medien", ".media-section");
 
     await go(`http://127.0.0.1:${port}/praxis.html`);
     await evaluate(`localStorage.setItem("docutis-language", "de"); const select = document.getElementById("praxisLanguage"); select.value = "de"; select.dispatchEvent(new Event("change")); true`);
