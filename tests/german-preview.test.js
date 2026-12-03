@@ -294,3 +294,15 @@ test("every explicitly localized main-page label has a German translation", () =
   const labels = [...html.matchAll(/data-en="([^"]+)"/g)].map(match => match[1].replace(/&amp;/g, "&"));
   for (const label of labels) assert.ok(f.locale.translate(label), `Missing German: ${label}`);
 });
+
+test("German covers reference, exercise, follow-up, and project navigation labels", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  for (const label of [
+    "Browse by category", "No matching condition found.", "Premalignant Lesions",
+    "Inflammatory and Eczematous Disorders", "Search conditions", "Your Findings",
+    "What dermoscopy adds", "Show the worked comparison", "Independent case",
+    "Dermato-Oncology Follow-Up", "Follow-up period or guidance", "Evidence Status",
+    "Clinical transparency", "Medical Disclaimer:", "Limitations"
+  ]) assert.ok(f.locale.translate(label), `Missing German: ${label}`);
+});
