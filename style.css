@@ -3136,6 +3136,13 @@ html[lang="tr"] [data-de-gloss] { display: none; }
 .case-quick-figure { margin: 0; min-width: 0; }
 .case-quick-figure figcaption { margin-top: .25rem; }
 .case-quick-frame { position: relative; }
+.case-annotated-image { position: relative; max-width: none; }
+.case-annotated-image img { display: block; width: 100%; height: auto; max-width: none; }
+.case-image-callouts { position: absolute; inset: 0; pointer-events: none; }
+.case-image-callouts[hidden], .case-callout-description[hidden] { display: none; }
+.case-image-callout { position: absolute; width: 2rem; height: 2rem; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px #154e69, 0 0 0 5px #fff; }
+.case-callout-toggle { margin-top: .5rem; min-height: 44px; }
+.case-callout-description { margin: .35rem 0; }
 .case-quick-frame img { display: block; width: 100%; height: auto; }
 .case-quick-region-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
 .case-quick [hidden] { display: none; }
