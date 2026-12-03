@@ -14,13 +14,15 @@
     sources: [],
     pattern: ["core"],
     training: ["core"],
-    clues: ["core"],
-    contrast: ["core", "clues", "pink-assets"],
+    cluedata: ["core"],
+    clues: ["cluedata"],
+    contrastdata: ["cluedata"],
+    contrast: ["contrastdata", "pink-assets"],
     "pink-assets": ["core"],
     pink: ["pink-assets"],
     context: ["core"],
     mimic: ["core", "pink"],
-    lessons: ["core", "contrast", "clues"]
+    lessons: ["contrastdata"]
   };
   const localePaths = sources(localeTemplate);
   const insituPaths = sources(insituTemplate);

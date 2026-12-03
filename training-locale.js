@@ -5,6 +5,11 @@
   // These drafts are not clinician reviewed. They do not change review status,
   // provenance or licensing, and they do not score or diagnose.
   const entries = {
+  "Anterior trunk": "Gövdenin ön yüzü",
+  "Back": "Sırt",
+  "Upper extremity": "Üst ekstremite",
+  "Lower extremity": "Alt ekstremite",
+  "Head and neck": "Baş ve boyun",
   "Nail unit": "Tırnak ünitesi",
   "Nasal ala, face": "Yüz, burun kanadı",
   "Lower eyelid region, face": "Yüz, alt göz kapağı bölgesi",
@@ -588,6 +593,7 @@
     "Female, per the figure caption": "Kadın (şekil açıklamasına göre)",
     "Male, per the figure caption": "Erkek (şekil açıklamasına göre)",
     "none": "yok",
+    "The public dataset metadata records histopathology as the confirmation method for this lesion. The pathology slide is not shown.": "Açık veri kümesi bu lezyonun doğrulama yöntemi olarak histopatolojiyi kaydediyor. Patoloji lamı gösterilmiyor.",
     "Histopathology is stated for this lesion in the source figure caption.": "Kaynak şekil açıklamasında bu lezyon için histopatoloji bilgisi veriliyor.",
     "The Figure 2 caption of De Giorgi and coauthors (Cancers 2026, doi:10.3390/cancers18142183), checked 2026-10-02, labels panels A and B as Case 1 and states: Histopathology confirmed melanoma in situ. No subtype, Breslow thickness, or stage is given for this lesion, and none was added.": "De Giorgi ve çalışma arkadaşlarının Cancers 2026 makalesindeki (doi:10.3390/cancers18142183) 2. şeklin, 2026-10-02 tarihinde kontrol edilen açıklaması A ve B panellerini Olgu 1 olarak tanımlar ve şu bilgiyi verir: Melanom in situ histopatolojiyle doğrulanmıştır. Bu lezyon için alt tip, Breslow kalınlığı veya evre belirtilmemiştir; bunlara dair ekleme yapılmamıştır.",
     "Source histopathology statement. Docutis did not see a slide. Not a Docutis clinician review.": "Kaynakta histopatoloji bildirimi. Docutis preparatı incelemedi. Bu, Docutis hekim değerlendirmesi değildir.",

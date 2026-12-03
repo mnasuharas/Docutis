@@ -25,6 +25,7 @@ const histopathologyValues = new Map([
   ["present_figure_caption", "figure_caption"],
   ["present_case_text", "case_text"],
   ["present_article_methods", "article_methods"],
+  ["present_dataset_metadata", "dataset_metadata"],
   ["absent", null],
   ["not_checked", null]
 ]);
@@ -93,13 +94,27 @@ function validateGoal25Row(row, cases) {
     const image = caseItem.images.find(entry => entry.src === item.asset);
     if (!image || image.type !== item.imageType) throw new Error(`${row.id}: extraction asset ${item.asset} is not that case image`);
     if (sha256File(item.asset) !== item.assetSha256) throw new Error(`${row.id}: ${item.asset} does not match its recorded sha256`);
-    if (image.modificationStatus !== "cropped") throw new Error(`${row.id}: a cropped panel must say cropped`);
+    const datasetFrame = expectedSource === "dataset_metadata";
+    const fullFrame = datasetFrame && item.transformation === "full-frame-reencode";
+    if (image.modificationStatus !== (fullFrame ? "other-described" : "cropped")) {
+      throw new Error(`${row.id}: the recorded image transformation does not match the stored status`);
+    }
+    const boundedResize = datasetFrame && Array.isArray(item.outputDimensions)
+      && item.outputDimensions.length === 2 && item.outputDimensions.every(Number.isInteger)
+      && item.outputDimensions[0] === image.dimensions.width && item.outputDimensions[1] === image.dimensions.height
+      && image.dimensions.width <= box[2] - box[0] && image.dimensions.height <= box[3] - box[1]
+      && Math.abs(image.dimensions.width * (box[3] - box[1]) - image.dimensions.height * (box[2] - box[0])) <= Math.max(box[2] - box[0], box[3] - box[1]);
+    if (datasetFrame && (!/^ISIC_[0-9]{7}\.jpg$/.test(item.sourceFile) ||
+      !image.sourceUrl.endsWith("/images/" + item.sourceFile.slice(0, -4) + "/") ||
+      !["full-frame-reencode", "crop-and-reencode"].includes(item.transformation))) {
+      throw new Error(`${row.id}: dataset extraction needs the matching public image ID and transformation`);
+    }
     const notes = image.modificationsNotes || "";
     if (!notes.includes(`left ${box[0]}, top ${box[1]}, right ${box[2]}, bottom ${box[3]}`) || !notes.includes(item.assetSha256) || !notes.includes(item.sourceSha256)) {
       throw new Error(`${row.id}: ${item.asset} notes do not reproduce the transformation`);
     }
     if (image.license !== row.license) throw new Error(`${row.id}: case image license does not match the ledger`);
-    if (image.dimensions.width !== box[2] - box[0] || image.dimensions.height !== box[3] - box[1]) {
+    if (!boundedResize && (image.dimensions.width !== box[2] - box[0] || image.dimensions.height !== box[3] - box[1])) {
       throw new Error(`${row.id}: ${item.asset} dimensions do not match the crop box`);
     }
     covered.add(item.asset);

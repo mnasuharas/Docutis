@@ -6,6 +6,11 @@
   // These drafts are not clinician reviewed and do not change review status.
   // Drug names, strengths, doses, frequencies' numbers, durations' numbers and units are preserved.
   const entries = {
+  "Anterior trunk": "Gövdenin ön yüzü",
+  "Back": "Sırt",
+  "Upper extremity": "Üst ekstremite",
+  "Lower extremity": "Alt ekstremite",
+  "Head and neck": "Baş ve boyun",
   "Nail unit": "Tırnak ünitesi",
   "Nasal ala, face": "Yüz, burun kanadı",
   "Lower eyelid region, face": "Yüz, alt göz kapağı bölgesi",

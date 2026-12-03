@@ -28,7 +28,7 @@ test("twenty-five studies preserve honest review status and source-linked figure
   const h = harness();
   const data = h.context.window.DOCUTIS_SOURCE_STUDIES;
   assert.equal(data.length, 25); assert.equal(new Set(data.map(item => item.id)).size, 25);
-  assert.match(h.app.textContent, /25 supplemental published-case studies, alongside 83 cases/);
+  assert.match(h.app.textContent, /25 supplemental published-case studies, alongside 100 cases/);
   for (const item of data) {
     assert.equal(item.reviewStatus, "clinician review required"); assert.equal(item.clinicalReview, null);
     for (const key of ["title", "context", "question", "figure", "accessNote", "observations", "diagnosis", "evidence", "lesson"]) assert.ok(item[key].en && item[key].tr, item.id + key);
@@ -111,7 +111,7 @@ test("Turkish switching preserves phase and selections without revealing an answ
 test("studies are lazily loaded inside the existing case collection", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const template = html.match(/<template id="caseScripts">([\s\S]*?)<\/template>/)[1];
-  assert.match(template, /source-study-data\.js\?v=20261202-6/); assert.match(template, /source-study-app\.js\?v=nail-bcc-20261203/);
+  assert.match(template, /source-study-data\.js\?v=20261202-6/); assert.match(template, /source-study-app\.js\?v=hiba-100-20261203/);
   const section = html.slice(html.indexOf('<section id="caseModule"'), html.indexOf('<section id="inSituModule"'));
   assert.match(section, /id="sourceStudyApp" data-no-translate/);
 });
