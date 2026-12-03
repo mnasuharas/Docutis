@@ -103,3 +103,97 @@ test("German clinical quiz covers all questions, answers, and accessible image d
   assert.equal(translate("Open Basal Cell Carcinoma reference"), "Eintrag öffnen: Basalzellkarzinom");
   assert.equal(translate("An original paper title (opens in a new tab)"), "An original paper title (öffnet sich in einem neuen Tab)");
 });
+
+test("German covers case filters and full-case interface without translating stored values", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  for (const label of ["Case type", "Image views", "Any view", "Paired clinical and dermoscopic", "Level", "Curriculum level", "Teaching type", "Site contains", "e.g. hand, back", "Teacher filters", "Spectrum", "Skill", "Pattern", "Review status", "Reset case filters", "Inspect the image", "Recorded observations", "Differentials", "Review the case", "Show recorded differentials", "Clinical photograph", "Microscopy image", "Histopathology", "Most noticeable finding", "Interpretations", "No answer recorded", "Source evidence on record", "Hide diagnosis", "Feature weights", "Closest mimic"]) {
+    assert.ok(f.locale.translate(label), label);
+  }
+  assert.equal(f.locale.translate("Teaching case · introductory"), "Lehrfall · Einstieg");
+  assert.equal(f.locale.translate("clinical"), "klinisch");
+  assert.equal(f.locale.translate("unknown-source-value"), "");
+});
+
+test("German translates changing case counts, progress and accessible steps", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  assert.equal(f.locale.translate("100 cases shown. Diagnosis stays hidden until you reveal it inside a case."), "100 Fälle angezeigt. Die Diagnose bleibt verborgen, bis du sie im Fall aufdeckst.");
+  assert.match(f.locale.translate("1 case shown. Diagnosis stays hidden until you reveal it inside a case."), /^1 Fall angezeigt/);
+  assert.equal(f.locale.translate("Starter path · Case 2 of 12"), "Einstiegslernpfad · Fall 2 von 12");
+  assert.equal(f.locale.translate("Image zoom 150 percent"), "Bildvergrößerung 150 Prozent");
+  assert.equal(f.locale.translate("Step 2 of 5: Recorded observations"), "Schritt 2 von 5: Dokumentierte Beobachtungen");
+  assert.equal(f.locale.translate("2. Observe, step 2 of 5"), "2. Beobachten, Schritt 2 von 5");
+  assert.equal(f.locale.translate("Source sentence: Observe this lesion"), "");
+  f.control.value = "en"; f.handlers.change();
+  assert.equal(f.context.document.documentElement.lang, "en");
+  f.control.value = "tr"; f.handlers.change();
+  assert.equal(f.context.document.documentElement.lang, "tr");
+});
+
+
+test("all twelve starter cases have German observations and core explanation fields", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {starterIds, explanationEntries, coverage} = require("../scripts/german-case-coverage");
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const cases = loadCaseData().cases;
+  const rows = coverage(cases, f.context.window.DOCUTIS_GERMAN_LOCALE);
+  assert.equal(starterIds.length, 12);
+  let fields = 0;
+  for (const id of starterIds) {
+    const item = cases.find(item => item.id === id);
+    assert.ok(item, id);
+    const row = rows.find(row => row.id === id);
+    assert.equal(row.complete, true, `${id}: ${row.missing.join(", ")}`);
+    for (const entry of explanationEntries(item)) {
+      assert.ok(f.locale.translate(entry.en), `${id}: ${entry.field}`);
+      fields += 1;
+    }
+  }
+  assert.equal(fields, 174);
+  const removed = {...f.context.window.DOCUTIS_GERMAN_LOCALE};
+  const source = explanationEntries(cases.find(item => item.id === starterIds[0]))[0].en;
+  delete removed[source];
+  assert.equal(coverage(cases, removed).find(row => row.id === starterIds[0]).complete, false);
+});
+
+test("case explanation text restores the original English and Turkish after German switching", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {starterIds, explanationEntries} = require("../scripts/german-case-coverage");
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  vm.runInContext(read("case-prose-locale.js"), f.context);
+  f.locale.extend(f.context.window.DOCUTIS_CASE_PROSE_LOCALE);
+  const source = explanationEntries(loadCaseData().cases.find(item => item.id === starterIds[0]))[0].en;
+  const node = {nodeType: 3, nodeValue: source, parentElement: null};
+  f.nodes.push(node);
+  f.locale.refresh();
+  assert.equal(node.nodeValue, f.locale.translate(source));
+  assert.notEqual(node.nodeValue, source);
+  f.control.value = "en"; f.handlers.change();
+  assert.equal(node.nodeValue, source);
+  f.control.value = "tr"; f.handlers.change();
+  assert.equal(node.nodeValue, f.locale.translate(source));
+  assert.notEqual(node.nodeValue, source);
+  f.control.value = "de"; f.handlers.change();
+  assert.equal(node.nodeValue, f.locale.translate(source));
+});
+
+
+test("the next five case explanations have German translations", () => {
+  const {loadCaseData} = require("../scripts/case");
+  const {explanationEntries} = require("../scripts/german-case-coverage");
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  let fields = 0;
+  for (const id of ["case-acral-melanoma-plantar", "case-ak-field-hand", "case-b20261130-01", "case-b20261130-04", "case-b20261130-05"]) {
+    const item = loadCaseData().cases.find(item => item.id === id);
+    assert.ok(item, id);
+    for (const entry of explanationEntries(item)) {
+      assert.ok(f.locale.translate(entry.en), `${id}: ${entry.field}`);
+      fields += 1;
+    }
+  }
+  assert.equal(fields, 51);
+});
