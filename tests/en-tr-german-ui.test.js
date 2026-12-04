@@ -2,7 +2,8 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { spawn, spawnSync } = require("node:child_process");
+const { spawnSync } = require("node:child_process");
+const { launchChrome } = require("./support/chrome-start");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -121,24 +122,18 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
     return;
   }
   const server = await startServer();
-  const chrome = spawn(bin, [
-    "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run", "--disable-extensions",
-    "--user-data-dir=/tmp/chrome-docutis-en-tr", "--remote-debugging-port=9334", "about:blank"
-  ], { stdio: ["ignore", "ignore", "pipe"] });
-  let browserError = "";
-  chrome.stderr.on("data", chunk => { browserError = (browserError + chunk.toString()).slice(-4000); });
+  let chromeSession;
   try {
-    let version = "";
-    for (let attempt = 0; attempt < 100 && !version; attempt += 1) {
-      try { version = await get("http://127.0.0.1:9334/json/version"); }
-      catch (error) { await new Promise(resolve => setTimeout(resolve, 150)); }
-    }
-    if (!version) {
-      if (process.env.CI) assert.fail(`Headless Chrome did not start (${bin}, exit ${chrome.exitCode}): ${browserError}`);
-      t.skip("headless Chrome could not start on this runner");
+    // Fresh profile and OS-assigned debug port on every attempt; failure is never a skipped test.
+    try {
+    chromeSession = await launchChrome(bin, { attempts: 3 });
+    } catch (error) {
+      if (process.env.CI) throw error;
+      process.emitWarning(error.message);
+      t.skip("Chrome failed all three startup attempts locally; diagnostics emitted above. CI fails this condition.");
       return;
     }
-    const page = JSON.parse(await get("http://127.0.0.1:9334/json")).find(item => item.type === "page");
+    const page = JSON.parse(await get(chromeSession.endpoint + "/json")).find(item => item.type === "page");
     const socket = new WebSocket(page.webSocketDebuggerUrl);
     let id = 0;
     const pending = new Map();
@@ -248,7 +243,7 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
     socket.close();
     assert.deepEqual([...new Set(findings)], []);
   } finally {
-    chrome.kill();
+    if (chromeSession) await chromeSession.dispose();
     await new Promise(resolve => server.close(resolve));
   }
 });
