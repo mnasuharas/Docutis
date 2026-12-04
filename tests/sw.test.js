@@ -8,6 +8,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 
+const IMAGE_CACHE = read("sw.js").match(/const IMAGE_CACHE = "([^\"]+)"/)[1];
 const CACHE_VERSION = read("sw.js").match(/const VERSION = "([^"]+)"/)[1];
 
 class FakeCache {
@@ -131,7 +132,7 @@ test("activate removes old worker caches only", async () => {
   assert.deepEqual(deleted, ["docutis-sw-0-shell"]);
 });
 
-test("fetch strategy: pages network first, stamped assets stale-while-revalidate, images cache first, everything else untouched", async () => {
+test("fetch strategy: pages network first, stamped assets and images stale-while-revalidate, everything else untouched", async () => {
   const { handlers, caches, fetched } = boot({ "index.html": "page", "a.js": "plain", "app.js": "stamped", "img/x.jpg": "pic" });
   assert.equal(fire(handlers, get("https://example.test/Docutis/a.js", { method: "POST" })), null);
   assert.equal(fire(handlers, get("https://other.test/a.js")), null);
@@ -149,7 +150,7 @@ test("fetch strategy: pages network first, stamped assets stale-while-revalidate
   await Promise.all(fire.waiting);
   assert.equal(fetched.length, before + 1, "and revalidated in the background");
   await fire(handlers, get("https://example.test/Docutis/img/x.jpg"));
-  assert.ok(caches.get(`${CACHE_VERSION}-images`));
+  assert.ok(caches.get(IMAGE_CACHE));
 });
 
 test("offline: the cached page and unstamped files are served, an uncached file fails cleanly", async () => {
@@ -181,4 +182,92 @@ test("how-to-think notes are precached for offline review", async () => {
   let done; handlers.install({ waitUntil: promise => { done = promise; } }); await done;
   const asset = read("case-app.js").match(/script\.src = "(how-to-think-data\.js\?v=[^"]+)"/)[1];
   assert.ok(await caches.get(`${CACHE_VERSION}-shell`).match(asset));
+});
+
+test("release installation reuses exact stamped assets but fetches changed and unstamped files", async () => {
+  const html = '<script src="same.js?v=1"></script><script src="changed.js?v=2"></script><script src="plain.js"></script>';
+  const { handlers, caches, fetched } = boot({ "index.html": html, "same.js": "same", "changed.js": "new", "plain.js": "new plain" });
+  const previous = new FakeCache();
+  const response = body => ({ ok: true, body, clone() { return this; } });
+  await previous.put("same.js?v=1", response("cached same"));
+  await previous.put("changed.js?v=1", response("old"));
+  await previous.put("plain.js", response("old plain"));
+  caches.set("docutis-sw-previous-shell", previous);
+  let done;
+  handlers.install({ waitUntil: promise => { done = promise; } });
+  await done;
+  const shell = caches.get(`${CACHE_VERSION}-shell`);
+  assert.equal((await shell.match("same.js?v=1")).body, "cached same");
+  assert.equal((await shell.match("changed.js?v=2")).body, "new");
+  assert.equal((await shell.match("plain.js")).body, "new plain");
+  assert.ok(!fetched.some(url => url.includes("same.js")), "unchanged file avoids a download");
+  assert.equal((await fire(handlers, get("https://example.test/Docutis/same.js?v=1"))).body, "cached same");
+  await Promise.all(fire.waiting);
+  assert.equal((await shell.match("same.js?v=1")).body, "same", "reuse preserves background freshness checks");
+});
+
+test("image cache survives releases and old photographs migrate without network requests", async () => {
+  const { handlers, caches, fetched, deleted } = boot({});
+  const previous = new FakeCache();
+  await previous.put("img/old.jpg", { ok: true, body: "offline photo" });
+  caches.set("docutis-sw-previous-images", previous);
+  const current = new FakeCache();
+  await current.put("img/current.jpg", { ok: true, body: "current photo" });
+  caches.set(IMAGE_CACHE, current);
+  let done;
+  handlers.activate({ waitUntil: promise => { done = promise; } });
+  await done;
+  assert.ok(deleted.includes("docutis-sw-previous-images"));
+  assert.ok(!deleted.includes(IMAGE_CACHE));
+  assert.equal(fetched.length, 0, "migration makes no network requests");
+  for (const name of ["old", "current"]) {
+    const response = await fire(handlers, get(`https://example.test/Docutis/img/${name}.jpg`));
+    assert.ok(response.ok);
+  }
+  await Promise.all(fire.waiting);
+});
+
+test("slow connections skip optional precaching and shell discovery", async () => {
+  for (const effectiveType of ["slow-2g", "2g", "3g"]) {
+    const html = '<script src="app.js?v=1"></script><template><script src="insitu-app.js?v=2"></script></template>';
+    const { handlers, caches, fetched } = boot({ "index.html": html, "app.js": "app" }, { navigator: { connection: { effectiveType } } });
+    let done;
+    handlers.install({ waitUntil: promise => { done = promise; } });
+    await done;
+    assert.ok(await caches.get(`${CACHE_VERSION}-shell`).match("app.js?v=1"));
+    assert.ok(!fetched.some(url => url.includes("insitu-app.js")), effectiveType);
+  }
+});
+
+test("persisted photographs refresh in the background and remain available offline", async () => {
+  const { handlers, caches } = boot({ "img/lesion.jpg": "updated photo" });
+  const photos = new FakeCache();
+  await photos.put("img/lesion.jpg", { ok: true, body: "cached photo" });
+  caches.set(IMAGE_CACHE, photos);
+  const url = "https://example.test/Docutis/img/lesion.jpg";
+  assert.equal((await fire(handlers, get(url))).body, "cached photo");
+  await Promise.all(fire.waiting);
+  assert.equal((await photos.match(url)).body, "updated photo");
+  fetchStub = async () => { throw new TypeError("offline"); };
+  assert.equal((await fire(handlers, get(url))).body, "updated photo");
+  await Promise.all(fire.waiting);
+});
+
+test("home-page precaching also limits concurrent downloads to six", async () => {
+  const scripts = Array.from({ length: 30 }, (_, index) => `eager${index}.js`);
+  const files = { "index.html": scripts.map(name => `<script src="${name}"></script>`).join("") };
+  scripts.forEach(name => { files[name] = name; });
+  const { handlers } = boot(files);
+  const inner = fetchStub;
+  let active = 0;
+  let peak = 0;
+  fetchStub = async request => {
+    active += 1; peak = Math.max(peak, active);
+    await new Promise(resolve => setImmediate(resolve));
+    try { return await inner(request); } finally { active -= 1; }
+  };
+  let done;
+  handlers.install({ waitUntil: promise => { done = promise; } });
+  await done;
+  assert.equal(peak, 6);
 });

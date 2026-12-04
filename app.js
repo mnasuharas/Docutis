@@ -119,17 +119,33 @@
       .flatMap(searchValues).filter(Boolean).map(normalizeSearch)
   }));
 
+  // Dictionaries arrive on demand. Rebuild only when one is replaced, rather
+  // than translating and normalizing every title on every search keystroke.
+  let germanSearchIndex;
+  let indexedGermanReference;
+  let indexedGermanLocale;
+  function currentSearchIndex() {
+    const reference = window.DOCUTIS_GERMAN_REFERENCE;
+    const locale = window.DOCUTIS_GERMAN_LOCALE;
+    if (document.documentElement?.lang !== "de" || !reference) return searchIndex;
+    if (!germanSearchIndex || reference !== indexedGermanReference || locale !== indexedGermanLocale) {
+      germanSearchIndex = searchIndex.map(({ disease, fields }) => ({
+        disease,
+        fields: fields.concat([disease.name, categoryTitle(disease.category), subcategoryTitle(disease.subcategory)]
+          .map(label => reference[label] || locale?.[label])
+          .filter(Boolean).map(normalizeSearch))
+      }));
+      indexedGermanReference = reference;
+      indexedGermanLocale = locale;
+    }
+    return germanSearchIndex;
+  }
+
   function filteredDiseases() {
     const query = normalizeSearch(searchInput.value);
-    const entries = searchIndex.filter(({ disease }) => activeCategory === "all" || disease.category === activeCategory);
-    if (!query) return entries.map(({ disease }) => disease);
-    const de = document.documentElement?.lang === "de" && window.DOCUTIS_GERMAN_REFERENCE;
-    const searchable = de ? entries.map(({ disease, fields }) => ({
-      disease,
-      fields: fields.concat([disease.name, categoryTitle(disease.category), subcategoryTitle(disease.subcategory)]
-        .map(label => de[label] || window.DOCUTIS_GERMAN_LOCALE?.[label])
-        .filter(Boolean).map(normalizeSearch))
-    })) : entries;
+    const searchable = (query ? currentSearchIndex() : searchIndex)
+      .filter(({ disease }) => activeCategory === "all" || disease.category === activeCategory);
+    if (!query) return searchable.map(({ disease }) => disease);
     const phraseMatches = searchable.filter(({ fields }) => fields.some(field => field.includes(query)));
     if (phraseMatches.length) return phraseMatches.map(({ disease }) => disease);
     const terms = query.split(" ");
@@ -192,7 +208,7 @@
 
   function renderCards(options = {}) {
     const matches = filteredDiseases();
-    cardsElement.replaceChildren();
+    const sections = [];
     data.categories.forEach(category => {
       const categoryDiseases = matches.filter(disease => disease.category === category.id);
       if (!categoryDiseases.length) return;
@@ -205,8 +221,10 @@
       grid.className = "category-grid";
       categoryDiseases.forEach(disease => grid.appendChild(createCard(disease)));
       section.appendChild(grid);
-      cardsElement.appendChild(section);
+      sections.push(section);
     });
+    // Build off-DOM, then publish the result in one mutation for the locale observer.
+    cardsElement.replaceChildren(...sections);
     noResultElement.style.display = matches.length ? "none" : "block";
     resultStatusElement.textContent = `${matches.length} condition${matches.length === 1 ? "" : "s"} shown.`;
     if (searchClear) searchClear.hidden = !searchInput.value;

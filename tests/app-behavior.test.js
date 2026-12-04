@@ -175,6 +175,46 @@ test("initial rendering creates all cards and ten category sections", () => {
   assert.match(textOf(elements.reviewDashboardCounts), /2026-09-23\s+Most recent valid human review/);
 });
 
+test("German search reuses translated fields and rebuilds when a late dictionary arrives", () => {
+  const { document, elements, window } = createHarness();
+  document.documentElement = { lang: "de" };
+  let lookups = 0;
+  window.DOCUTIS_GERMAN_REFERENCE = new Proxy({ "Basal Cell Carcinoma": "Hautbasaliom" }, {
+    get(target, key) { lookups += 1; return target[key]; }
+  });
+  assert.equal(searchFor(elements, "Hautbasaliom").length, 1);
+  const firstLookups = lookups;
+  assert.ok(firstLookups > 0);
+  searchFor(elements, "melanom");
+  searchFor(elements, "Hautbasaliom");
+  assert.equal(lookups, firstLookups, "typing does not re-read the dictionaries");
+  window.DOCUTIS_GERMAN_LOCALE = { "Basal Cell Carcinoma": "Basaliom" };
+  searchFor(elements, "Basaliom");
+  assert.ok(lookups > firstLookups, "the late UI dictionary invalidates the index");
+  window.DOCUTIS_GERMAN_REFERENCE = { "Basal Cell Carcinoma": "Basalzelltumor" };
+  assert.equal(searchFor(elements, "Basalzelltumor").length, 1);
+  assert.equal(searchFor(elements, "Hautbasaliom").length, 0);
+  document.documentElement.lang = "en";
+  assert.equal(searchFor(elements, "Basalzelltumor").length, 0);
+  assert.equal(searchFor(elements, "BCC").length, 1);
+});
+
+test("search publishes its complete card list in one DOM mutation", () => {
+  const { elements } = createHarness();
+  const container = elements.cards;
+  const replace = container.replaceChildren.bind(container);
+  let replacements = 0;
+  let appends = 0;
+  container.replaceChildren = (...sections) => { replacements += 1; replace(...sections); };
+  const append = container.appendChild.bind(container);
+  container.appendChild = section => { appends += 1; return append(section); };
+  const cards = searchFor(elements, "melanoma");
+  assert.ok(cards.length > 0);
+  assert.equal(replacements, 1);
+  // The fake replaceChildren calls appendChild internally; no additional live appends occur.
+  assert.equal(appends, container.children.length);
+});
+
 test("search covers names, aliases, categories, subcategories and both coding systems", () => {
   const { elements } = createHarness();
   assert.equal(searchFor(elements, "Merkel Cell Carcinoma").length, 1);
