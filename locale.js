@@ -1503,7 +1503,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=simpler-contrast-20261204";
+      script.src = "german-locale.js?v=more-contrast-20261204";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

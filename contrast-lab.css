@@ -17,6 +17,11 @@
 .contrast-about, .contrast-revisit-box, .contrast-detailed { margin-block: .5rem .85rem; border: 1px solid var(--color-border, #d7e1df); border-radius: .6rem; padding: .25rem .85rem; background: var(--color-surface-muted, #f7faf9); }
 .contrast-about summary, .contrast-revisit-box summary, .contrast-detailed summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
 .contrast-start-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .75rem; }
+.contrast-set-heading { margin: .75rem 0 .45rem; font-size: 1rem; }
+.contrast-set-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-bottom: .6rem; }
+#contrastLabApp .contrast-set-btn { min-height: 48px; margin: 0; padding: .65rem .9rem; text-align: left; font-weight: 600; border: 1px solid var(--color-border-strong, #aebfbb); border-radius: .6rem; background: var(--color-surface, #fff); color: var(--color-text, #182422); }
+#contrastLabApp .contrast-set-btn:hover { border-color: var(--color-accent, #176b61); background: var(--color-surface-accent, #edf5f3); }
+#contrastLabApp .contrast-primary-btn.contrast-set-btn { background: var(--color-accent-strong, #0d5149); border-color: var(--color-accent-strong, #0d5149); color: #fff; }
 .contrast-decision { margin-block: 1rem; }
 .contrast-decision h4 { margin: 0 0 .6rem; font-size: 1.05rem; }
 .contrast-biopsy-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
@@ -39,7 +44,7 @@
 #contrastLabApp select, #patternContextApp select { width: 100%; min-width: 0; min-height: 44px; }
 #contrastLabApp button, #patternContextApp button { min-height: 44px; white-space: normal; margin: .5rem .5rem .5rem 0; }
 #contrastLabApp :focus-visible, #patternContextApp :focus-visible { outline: 3px solid #0284c7; outline-offset: 3px; }
-@media (max-width: 700px) { .contrast-panels, .contrast-biopsy-options, .contrast-detailed-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .contrast-panels, .contrast-biopsy-options, .contrast-detailed-grid, .contrast-set-picker { grid-template-columns: minmax(0, 1fr); } }
 
 .context-image { max-width: min(100%, 27rem); }
 .context-image img { width: 100%; }
