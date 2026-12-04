@@ -649,6 +649,13 @@
     };
   }
 
+  function openCaseId(id) {
+    if (window.DOCUTIS_CASE_APP) window.DOCUTIS_CASE_APP.openCase?.(id);
+    else window.DOCUTIS_LOAD_CASES?.(["cases"]).then(() => {
+      if (window.location?.hash === "#caseModule") window.DOCUTIS_CASE_APP?.openCase?.(id);
+    }, () => {});
+  }
+
   function learningStep(parent, step) {
     const item = document.createElement("li");
     item.className = "learning-path-step";
@@ -666,12 +673,7 @@
         if (event && typeof event.preventDefault === "function") event.preventDefault();
         if (step.kind === "quiz") window.DOCUTIS_QUIZ_APP?.openQuestion?.(step.assetId);
         if (step.kind === "follow-up") window.DOCUTIS_NACHSORGE_APP?.openProtocol?.(step.assetId);
-        if (step.kind === "case") {
-          if (window.DOCUTIS_CASE_APP) window.DOCUTIS_CASE_APP.openCase?.(step.assetId);
-          else window.DOCUTIS_LOAD_CASES?.(["cases"]).then(() => {
-            if (window.location?.hash === "#caseModule") window.DOCUTIS_CASE_APP?.openCase?.(step.assetId);
-          }, () => {});
-        }
+        if (step.kind === "case") openCaseId(step.assetId);
         const target = document.getElementById(step.targetId);
         if (target) {
           if (target.tabIndex < 0) target.tabIndex = -1;
@@ -743,8 +745,7 @@
         a.addEventListener("click", event => {
           if (event?.preventDefault) event.preventDefault();
           window.location.hash = "#caseModule";
-          if (window.DOCUTIS_CASE_APP) window.DOCUTIS_CASE_APP.openCase?.(item.id);
-          else window.DOCUTIS_LOAD_CASES?.(["cases"]).then(() => window.DOCUTIS_CASE_APP?.openCase?.(item.id), () => {});
+          openCaseId(item.id);
         });
       }
       list.appendChild(li);
