@@ -215,7 +215,7 @@ test("the weekly trend buckets first answers by age, newest last", () => {
 });
 
 test("the study record keeps safe defaults and reads only what it understands", () => {
-  const fresh = { version: 1, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, days: [], daily: null, exams: [], activeExam: null };
+  const fresh = { version: 1, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, daily: null, exams: [], activeExam: null };
   assert.deepEqual(study.sanitizeStudy(null), fresh);
   assert.deepEqual(study.sanitizeStudy({ version: 9, prefs: { adaptive: false } }), study.emptyStudy());
   assert.equal(study.sanitizeStudy({ version: 1, prefs: { adaptive: false } }).prefs.adaptive, false);
@@ -223,11 +223,11 @@ test("the study record keeps safe defaults and reads only what it understands", 
   assert.equal(study.sanitizeStudy({ version: 1, prefs: { dailySize: 15 } }).prefs.dailySize, 15);
   assert.equal(study.sanitizeStudy({ version: 1, prefs: { dailySize: 99 } }).prefs.dailySize, 12);
   const clean = study.sanitizeStudy({ version: 1, days: ["2026-11-02", "bad", "2026-11-01", "2026-11-02", 5], daily: { date: "2026-11-02", size: 12, done: true, correct: 9, total: 99999 } });
-  assert.deepEqual(clean.days, ["2026-11-01", "2026-11-02"]);
+  assert.equal(Object.hasOwn(clean, "days"), false);
   assert.deepEqual(clean.daily, { date: "2026-11-02", size: 12, done: true, correct: 9, total: 80 });
   assert.equal(study.sanitizeStudy({ version: 1, daily: { date: "yesterday" } }).daily, null);
   const store = {}; const storage = { getItem: key => store[key] || null, setItem: (key, value) => { store[key] = value; } };
-  assert.equal(study.saveStudy(storage, { version: 1, prefs: { adaptive: false, dailySize: 10, examSize: 20 }, days: [], daily: null, exams: [], activeExam: null }), true);
+  assert.equal(study.saveStudy(storage, { version: 1, prefs: { adaptive: false, dailySize: 10, examSize: 20 }, daily: null, exams: [], activeExam: null }), true);
   assert.equal(study.loadStudy(storage).prefs.adaptive, false);
   assert.equal(study.loadStudy(storage).prefs.dailySize, 10);
   store[study.STUDY_KEY] = "{broken";
@@ -268,31 +268,6 @@ test("the daily review leans towards the weak groups when many images are due", 
   assert.ok(weak / total > (lm.length / images.length) * 1.5, (weak / total).toFixed(3));
 });
 
-test("the streak counts consecutive local days, stays alive until the end of the next day and remembers the best run", () => {
-  const at = (month, day, hour) => new Date(2026, month - 1, day, hour || 10).getTime();
-  const keys = (...days) => new Set(days.map(day => study.dayKey(at(11, day))));
-  const now = at(11, 29, 20);
-  assert.deepEqual(study.streak(keys(), now), { current: 0, best: 0, today: false, total: 0 });
-  assert.deepEqual(study.streak(keys(29), now), { current: 1, best: 1, today: true, total: 1 });
-  assert.deepEqual(study.streak(keys(26, 27, 28, 29), now), { current: 4, best: 4, today: true, total: 4 });
-  const alive = study.streak(keys(26, 27, 28), now);
-  assert.deepEqual([alive.current, alive.today], [3, false], "yesterday still counts until today ends");
-  const broken = study.streak(keys(10, 11, 12, 13, 14, 25, 26), now);
-  assert.deepEqual([broken.current, broken.best], [0, 5]);
-  assert.equal(study.streak(keys(10, 11, 12, 13, 14, 27, 28, 29), now).current, 3);
-  // Month and daylight-saving boundaries do not break a run.
-  const across = new Set([study.dayKey(at(10, 30)), study.dayKey(at(10, 31)), study.dayKey(at(11, 1)), study.dayKey(at(11, 2))]);
-  assert.equal(study.streak(across, at(11, 2, 23)).current, 4);
-  // Days come from the answer log and from the study record.
-  let state = engine.emptyState();
-  state = answer(state, images[0], true, at(11, 28));
-  const days = study.activeDays(state, { days: [study.dayKey(at(11, 27))] });
-  assert.deepEqual(Array.from(days).sort(), [study.dayKey(at(11, 27)), study.dayKey(at(11, 28))]);
-  const record = study.emptyStudy();
-  assert.equal(study.touchDay(record, at(11, 29)), true);
-  assert.equal(study.touchDay(record, at(11, 29, 22)), false);
-  assert.deepEqual(record.days, [study.dayKey(at(11, 29))]);
-});
 
 function fakeStorage(initial, failKey) {
   const store = Object.assign({}, initial);
@@ -303,6 +278,7 @@ function progress(count, offset) {
   for (let i = 0; i < count; i += 1) state = answer(state, images[i + (offset || 0)], i % 3 !== 0, NOW - (count - i) * 60000 * 7);
   return state;
 }
+
 
 test("a backup file round-trips every stored key and a replace restores it exactly", () => {
   const source = fakeStorage({
@@ -320,14 +296,14 @@ test("a backup file round-trips every stored key and a replace restores it exact
   assert.ok(!text.includes("secret") && !text.includes("docutis-language"));
   const parsed = study.parseBundle(text, images);
   assert.equal(parsed.ok, true);
-  assert.deepEqual(parsed.summary, { items: 30, answers: 30, days: 2, exams: 0, lists: 6, exportedAt: new Date(NOW).toISOString() });
+  assert.deepEqual(parsed.summary, { items: 30, answers: 30, exams: 0, lists: 6, exportedAt: new Date(NOW).toISOString() });
   const target = fakeStorage({ [engine.STORAGE_KEY]: JSON.stringify(progress(5, 100)) });
   const result = study.applyBundle(target, parsed.bundle, "replace", images);
   assert.deepEqual(result, { ok: true, written: study.BACKUP_KEYS.slice(), failed: [] });
   assert.deepEqual(JSON.parse(target.store[engine.STORAGE_KEY]), JSON.parse(source.store[engine.STORAGE_KEY]));
   assert.deepEqual(JSON.parse(target.store[study.STUDY_KEY]), study.sanitizeStudy(JSON.parse(source.store[study.STUDY_KEY])));
   assert.equal(JSON.parse(target.store[study.STUDY_KEY]).prefs.dailySize, 15);
-  assert.deepEqual(JSON.parse(target.store[study.STUDY_KEY]).days, ["2026-11-27", "2026-11-28"]);
+  assert.equal(Object.hasOwn(JSON.parse(target.store[study.STUDY_KEY]), "days"), false);
   assert.deepEqual(JSON.parse(target.store["docutis-subtle-revisit-v1"]), ["s1"]);
   assert.deepEqual(JSON.parse(target.store["docutis-contrast-lab-revisit-v1"]), { version: 1, ids: ["c1", "c2", "c3"] });
   assert.deepEqual(JSON.parse(target.store["docutis-training-revisit-v1"]).patternIds, ["p1", "p2"]);
@@ -360,7 +336,7 @@ test("merging a backup keeps both devices' answers, the newer record per image a
   assert.ok(merged.log.length >= 12 + 12, "answers of both devices stay");
   assert.deepEqual(merged.log.map(entry => entry.at), merged.log.map(entry => entry.at).slice().sort((x, y) => x - y));
   const studyRecord = JSON.parse(local.store[study.STUDY_KEY]);
-  assert.deepEqual(studyRecord.days, ["2026-11-20", "2026-11-21"]);
+  assert.equal(Object.hasOwn(studyRecord, "days"), false);
   assert.equal(studyRecord.prefs.adaptive, false, "merging keeps this device's preferences");
   assert.equal(studyRecord.daily.date, "2026-11-21");
   assert.deepEqual(JSON.parse(local.store["docutis-subtle-revisit-v1"]).sort(), ["s1", "s2", "s3"]);
@@ -401,7 +377,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const strip = require("../study-strip.js");
 
-test("the home strip reads the same days, streak and due count as the study layer", () => {
+test("the home strip reads the same due count as the study layer", () => {
   const at = (month, day, hour) => new Date(2026, month - 1, day, hour || 10).getTime();
   const now = at(11, 29, 20);
   let state = engine.emptyState();
@@ -409,27 +385,24 @@ test("the home strip reads the same days, streak and due count as the study laye
   state = answer(state, images[10], true, now - 6 * DAY);
   const record = { version: 1, prefs: { adaptive: true, dailySize: 12 }, days: [study.dayKey(at(11, 25))], daily: null };
   const mine = strip.summarize(JSON.stringify(state), JSON.stringify(record), now);
-  const theirs = study.streak(study.activeDays(state, record), now);
-  assert.equal(mine.streak, theirs.current);
-  assert.equal(mine.streak, 4, "the 25th to the 28th; the answer on the 23rd is cut off by the gap on the 24th");
   assert.equal(mine.due, engine.counts(state, images, now).due);
   assert.equal(mine.started, true);
   assert.equal(mine.done, false);
-  const done = strip.summarize(JSON.stringify(state), JSON.stringify({ version: 1, days: [], daily: { date: study.dayKey(now), done: true, correct: 1, total: 2, size: 2 } }), now);
+  const done = strip.summarize(JSON.stringify(state), JSON.stringify({ version: 1, daily: { date: study.dayKey(now), done: true, correct: 1, total: 2, size: 2 } }), now);
   assert.equal(done.done, true);
-  for (const bad of [null, "", "{oops", "[]", "123"]) assert.deepEqual(strip.summarize(bad, bad, now), { due: 0, streak: 0, done: false, started: false });
+  for (const bad of [null, "", "{oops", "[]", "123"]) assert.deepEqual(strip.summarize(bad, bad, now), { due: 0, done: false, started: false });
 });
 
-test("the home strip text is bilingual, names the due count and streak, and invites a first session", () => {
-  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: false }, true), "Günlük Tekrar: 12 görüntülük kısa bir oturumla başla");
-  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: false }, false), "Daily Review: start with a short 12-image session");
-  assert.equal(strip.text({ due: 7, streak: 3, done: false, started: true }, true), "Günlük Tekrar · 7 görüntünün zamanı geldi · Seri 3 gün");
-  assert.equal(strip.text({ due: 1, streak: 1, done: false, started: true }, false), "Daily Review · 1 image is due · Streak 1 day");
-  assert.equal(strip.text({ due: 4, streak: 2, done: true, started: true }, false), "Daily Review · today's review is done · Streak 2 days");
-  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: true }, true), "Günlük Tekrar · bugün için kısa bir tekrar seni bekliyor");
-  assert.equal(strip.text({ due: 0, streak: 0, done: false, started: false }, "de"), "Tägliche Wiederholung: Starte mit einer kurzen Sitzung aus 12 Bildern");
-  assert.equal(strip.text({ due: 1, streak: 1, done: false, started: true }, "de"), "Tägliche Wiederholung · 1 Bild ist fällig · Serie 1 Tag");
-  assert.equal(strip.text({ due: 4, streak: 2, done: true, started: true }, "de"), "Tägliche Wiederholung · die heutige Wiederholung ist erledigt · Serie 2 Tage");
+test("the home strip text is bilingual, names the due count, and invites a first session", () => {
+  assert.equal(strip.text({ due: 0, done: false, started: false }, true), "Günlük Tekrar: 12 görüntülük kısa bir oturumla başla");
+  assert.equal(strip.text({ due: 0, done: false, started: false }, false), "Daily Review: start with a short 12-image session");
+  assert.equal(strip.text({ due: 7, done: false, started: true }, true), "Günlük Tekrar · 7 görüntünün zamanı geldi");
+  assert.equal(strip.text({ due: 1, done: false, started: true }, false), "Daily Review · 1 image is due");
+  assert.equal(strip.text({ due: 4, done: true, started: true }, false), "Daily Review · today's review is done");
+  assert.equal(strip.text({ due: 0, done: false, started: true }, true), "Günlük Tekrar · bugün için kısa bir tekrar seni bekliyor");
+  assert.equal(strip.text({ due: 0, done: false, started: false }, "de"), "Tägliche Wiederholung: Starte mit einer kurzen Sitzung aus 12 Bildern");
+  assert.equal(strip.text({ due: 1, done: false, started: true }, "de"), "Tägliche Wiederholung · 1 Bild ist fällig");
+  assert.equal(strip.text({ due: 4, done: true, started: true }, "de"), "Tägliche Wiederholung · die heutige Wiederholung ist erledigt");
 });
 
 test("the home strip mounts into the page, opens the daily review and follows the language", () => {

@@ -136,13 +136,11 @@
     const state = api.getState(), record = api.getStudy();
     const now = Date.now();
     const counts = engine.counts(state, images, now);
-    const streak = study.streak(study.activeDays(state, record), now);
     const done = record.daily && record.daily.done && record.daily.date === study.dayKey(now) ? record.daily : null;
     add(panel, "h3", say("Daily Review", "Günlük Tekrar"), null, { tabindex: "-1", id: "insitu-study-title" });
     add(panel, "p", say("A short mixed set each day: images that are due for repetition come first, then new images, leaning towards your weak spots. Missed images return once in the same session.", "Her gün kısa, karışık bir set: önce tekrar zamanı gelen görüntüler, sonra zayıf noktalarına yönelen yeni görüntüler. Kaçırılan görüntüler aynı oturumda bir kez geri gelir."), "insitu-lead");
     const facts = add(panel, "ul", null, "insitu-facts insitu-daily-facts");
-    add(facts, "li", say("Streak: ", "Seri: ") + streak.current + say(streak.current === 1 ? " day" : " days", " gün") + " · " + say("best ", "en iyi ") + streak.best + say(streak.best === 1 ? " day" : " days", " gün"));
-    add(facts, "li", say("Today: ", "Bugün: ") + (done ? say("done, ", "tamamlandı, ") + done.correct + say(" of ", " / ") + done.total + say(" first tries correct", " ilk deneme doğru") : streak.today ? say("practised, daily review not finished", "çalışıldı, günlük tekrar bitmedi") : say("not started yet", "henüz başlamadı")));
+    add(facts, "li", say("Today: ", "Bugün: ") + (done ? say("done, ", "tamamlandı, ") + done.correct + say(" of ", " / ") + done.total + say(" first tries correct", " ilk deneme doğru") : state.log.some(entry => study.dayKey(entry.at) === study.dayKey(now)) ? say("practised, daily review not finished", "çalışıldı, günlük tekrar bitmedi") : say("not started yet", "henüz başlamadı")));
     add(facts, "li", say("Due for repetition: ", "Tekrar zamanı gelen: ") + counts.due + " · " + say("New images: ", "Yeni görüntü: ") + counts.new);
     const field = add(panel, "div", null, "insitu-field");
     add(field, "label", say("Images per session", "Oturum başına görüntü"), null, { for: "insitu-daily-size" });
@@ -155,7 +153,6 @@
       api.startQueue("daily", { en: "Daily Review", tr: "Günlük Tekrar" }, entries, "daily");
     }, "insitu-button insitu-primary");
     start.id = "insitu-daily-start";
-    add(panel, "p", say("The streak continues on any day you answer at least one image or open a case in Find the Clue. Everything stays in this browser.", "Seri, bir günde en az bir görüntüyü cevapladığında ya da İpucunu Görüntüde Bul'da bir vaka açtığında devam eder. Her şey bu tarayıcıda kalır."), "insitu-muted");
     add(panel, "h3", say("Waiting in Other Modules", "Diğer Modüllerde Bekleyenler"), "insitu-subtitle");
     const others = add(panel, "ul", null, "insitu-facts");
     otherModuleCounts(api).forEach(entry => {
@@ -235,7 +232,7 @@
     const { add, button, say, pick, study, images } = api;
     const note = (en, tr, tone) => { backupView.message = pick({ en, tr }); backupView.tone = tone || "ok"; api.view.refocus = "insitu-backup-status"; api.render(); };
     add(panel, "h3", say("Backup and Transfer", "Yedekleme ve Aktarma"), null, { tabindex: "-1", id: "insitu-study-title" });
-    add(panel, "p", say("Your progress lives only in this browser. To move it between your phone and your computer, save a backup file (or copy the text) here and import it on the other device. It contains your quiz progress, study days, exam results and saved revisit lists, and nothing else.", "İlerlemen yalnızca bu tarayıcıda durur. Telefonla bilgisayar arasında taşımak için burada bir yedek dosyası kaydet (ya da metni kopyala) ve diğer cihazda içe aktar. Yedek; sınav ilerlemeni, çalışma günlerini, sınav sonuçlarını ve kaydettiğin tekrar listelerini içerir, başka bir şey içermez."), "insitu-lead");
+    add(panel, "p", say("Your progress lives only in this browser. To move it between your phone and your computer, save a backup file (or copy the text) here and import it on the other device. It contains your quiz progress, exam results and saved revisit lists, and nothing else.", "İlerlemen yalnızca bu tarayıcıda durur. Telefonla bilgisayar arasında taşımak için burada bir yedek dosyası kaydet (ya da metni kopyala) ve diğer cihazda içe aktar. Yedek; sınav ilerlemeni, sınav sonuçlarını ve kaydettiğin tekrar listelerini içerir, başka bir şey içermez."), "insitu-lead");
     const status = add(panel, "p", backupView.message || "", backupView.tone === "error" ? "insitu-callout insitu-error" : backupView.message ? "insitu-callout" : "insitu-muted", { role: "status", id: "insitu-backup-status", tabindex: "-1" });
     if (!backupView.message) status.hidden = true;
 
@@ -284,7 +281,6 @@
       const list = add(box, "ul", null, "insitu-facts");
       add(list, "li", say("Images with progress: ", "İlerlemesi olan görüntü: ") + summary.items);
       add(list, "li", say("Saved answers: ", "Kayıtlı cevap: ") + summary.answers);
-      add(list, "li", say("Study days: ", "Çalışma günü: ") + summary.days);
       add(list, "li", say("Exam results: ", "Sınav sonucu: ") + summary.exams);
       add(list, "li", say("Revisit list entries: ", "Tekrar listesi kaydı: ") + summary.lists);
       if (summary.exportedAt) add(list, "li", say("Saved on: ", "Kaydedilme: ") + summary.exportedAt.slice(0, 10));

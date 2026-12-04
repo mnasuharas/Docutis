@@ -539,10 +539,7 @@ test("localisation hides diagnosis, requires structure and position, reveals dra
   page.root.buttons("Vaka Notlarını Aç")[0].click();
   assert.equal(page.root.byClass("insitu-notes").length, 1);
   assert.match(page.root.textContent, /uzman referansı değildir/);
-  const after = Object.assign({}, page.store); const studyAfter = JSON.parse(after["docutis-study-v1"]); delete after["docutis-study-v1"];
-  assert.equal(JSON.stringify(after), before, "no answer, location or score is saved");
-  assert.equal(studyAfter.days.length, 1, "only the study day (for the streak) is recorded");
-  assert.deepEqual(studyAfter, { version: 1, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, days: studyAfter.days, daily: null, exams: [], activeExam: null }, "nothing else is recorded");
+  assert.equal(JSON.stringify(page.store), before, "no answer, location, score or activity-day history is saved");
   assert.equal(page.doc.getElementById("insitu-pin-clue").disabled, true);
   page.root.buttons("Sonraki Görüntü")[0].click();
   assert.match(page.root.textContent, /Vaka 2 \/ 196/);
@@ -695,15 +692,14 @@ test("the Turkish weak-spot view uses the requested labels and no German", async
   assert.match(page.root.textContent, /Kaçırdıklarım Oturumu · Kart 1 \/ 6/);
 });
 
-// ---- Daily review, streak and backup ----------------------------------------------
+// ---- Daily review and backup ----------------------------------------------
 async function settle(page, rounds = 4) { for (let i = 0; i < rounds; i += 1) await page.flush(); }
 function answerCorrectly(page) { const image = currentImage(page); decide(page, image.cls === "in_situ" ? "biopsy" : "routine", image.cls); return image; }
 
-test("the daily review runs a fixed mixed set, records the day and shows the streak afterwards", async () => {
+test("the daily review runs a fixed mixed set, records completion without consecutive-day rewards", async () => {
   const page = build({ url: "https://example.org/Docutis/?insitu=daily" });
   await page.show();
   assert.match(page.root.textContent, /Daily Review/);
-  assert.match(page.root.textContent, /Streak: 0 days/);
   assert.match(page.root.textContent, /Today: not started yet/);
   assert.match(page.root.textContent, new RegExp("Due for repetition: 0 · New images: " + ALL));
   assert.match(page.root.textContent, /Waiting in Other Modules/);
@@ -717,20 +713,18 @@ test("the daily review runs a fixed mixed set, records the day and shows the str
   assert.equal(seen.size, 10);
   assert.match(page.root.textContent, /Daily Review · Finished/);
   assert.match(page.root.textContent, /First tries correct: 10 of 10 \(100%\)/);
-  assert.match(page.root.textContent, /Streak: 1 day · best 1 day/);
   const record = JSON.parse(page.store["docutis-study-v1"]);
-  assert.deepEqual(record.daily.correct, 10); assert.equal(record.daily.done, true); assert.equal(record.days.length, 1);
+  assert.deepEqual(record.daily.correct, 10); assert.equal(record.daily.done, true); assert.equal(Object.hasOwn(record, "days"), false);
   page.root.buttons("Back to Daily Review")[0].click();
   assert.match(page.root.textContent, /Today: done, 10 of 10 first tries correct/);
   assert.equal(page.root.buttons("One More Round").length, 1);
-  assert.match(page.root.textContent, /Streak: 1 day/);
 });
 
 test("ending the daily review early does not mark the day as done, and the Turkish view has no German", async () => {
   const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=daily" });
   await page.show();
   const text = page.root.textContent;
-  for (const phrase of ["Günlük Tekrar", "Seri: 0 gün", "Bugün: henüz başlamadı", "Oturum başına görüntü", "Bugünkü Tekrarı Başlat", "Diğer Modüllerde Bekleyenler"]) assert.ok(text.includes(phrase), phrase);
+  for (const phrase of ["Günlük Tekrar", "Bugün: henüz başlamadı", "Oturum başına görüntü", "Bugünkü Tekrarı Başlat", "Diğer Modüllerde Bekleyenler"]) assert.ok(text.includes(phrase), phrase);
   assert.doesNotMatch(text, /\b(und|nicht|oder|Befund)\b/);
   page.doc.getElementById("insitu-daily-start").click();
   answerCorrectly(page);
@@ -740,18 +734,8 @@ test("ending the daily review early does not mark the day as done, and the Turki
   assert.equal(JSON.parse(page.store["docutis-study-v1"] || "{\"daily\":null}").daily, null, "an unfinished review is not a finished day");
   page.root.buttons("Günlük Tekrara Dön")[0].click();
   assert.match(page.root.textContent, /Bugün: çalışıldı, günlük tekrar bitmedi/);
-  assert.match(page.root.textContent, /Seri: 1 gün/);
 });
 
-test("the streak counts days with answers from an earlier visit and the best run", async () => {
-  const day = 86400000, now = Date.now();
-  let state = realEngine.emptyState();
-  [3, 2, 1].forEach((age, index) => { state = realEngine.record(state, realImages[index], realImages[index].cls, now - age * day, { decision: "routine", assessment: "classification", observation: null }); });
-  const page = build({ url: "https://example.org/Docutis/?insitu=daily", store: { "docutis-insitu-v1": JSON.stringify(state) } });
-  await page.show();
-  assert.match(page.root.textContent, /Streak: 3 days · best 3 days/);
-  assert.match(page.root.textContent, /Today: not started yet/);
-});
 
 test("a backup can be copied or downloaded, and imported by merge or replace, with clear messages", async () => {
   const captured = {};
