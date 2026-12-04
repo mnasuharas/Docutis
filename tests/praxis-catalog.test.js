@@ -86,31 +86,64 @@ test("praxis page reuses the main site header, nav links and compact language sw
   assert.match(css, /\.praxis-catalog-tabs a\s*\{[^}]*min-height:\s*44px/);
 });
 
-test("every patient handout has a complete German version wired into the language-neutral handout area", () => {
+test("every patient handout has complete German and English versions wired into the language-neutral handout area", () => {
   const ctx = vm.createContext({ window: {} });
   vm.runInContext(read("praxis-handouts-de.js"), ctx);
+  vm.runInContext(read("praxis-handouts-en.js"), ctx);
   const german = ctx.window.DOCUTIS_PRAXIS_HANDOUTS_DE;
+  const english = ctx.window.DOCUTIS_PRAXIS_HANDOUTS_EN;
   const handoutIds = [...Object.keys(context.window.DOCUTIS_PRAXIS_CATALOG.handouts),
     ...Object.entries(rows).filter(([, row]) => pilot[row.verifiedCard]?.patient).map(([id]) => id)];
   assert.equal(handoutIds.length, 21);
   for (const id of handoutIds) {
-    const note = german[id];
-    assert.ok(note, id);
-    for (const field of ["title", "about", "treatment", "daily", "contact"]) {
-      assert.ok(note[field] && note[field].length > 10 || field === "title" && note.title, id + " " + field);
-      assert.doesNotMatch(note[field], /[çğışİ]/u, id + " " + field + " contains Turkish characters");
+    for (const [label, map] of [["de", german], ["en", english]]) {
+      const note = map[id];
+      assert.ok(note, `${id} ${label}`);
+      for (const field of ["title", "about", "treatment", "daily", "contact"]) {
+        assert.ok(note[field] && note[field].length > 10 || field === "title" && note.title, `${id} ${label} ${field}`);
+        assert.doesNotMatch(note[field], /[çğışİ]/u, `${id} ${label} ${field} contains Turkish characters`);
+      }
     }
     // Sie-form, not du-form.
-    assert.doesNotMatch([note.about, note.treatment, note.daily, note.contact].join(" "), /\b(?:du|dich|dir|dein\w*)\b/i, id);
+    assert.doesNotMatch([german[id].about, german[id].treatment, german[id].daily, german[id].contact].join(" "), /\b(?:du|dich|dir|dein\w*)\b/i, id);
   }
   assert.deepEqual(Object.keys(german).sort(), [...handoutIds].sort());
+  assert.deepEqual(Object.keys(english).sort(), [...handoutIds].sort());
   const script = read("praxis-pilot.js");
   assert.match(script, /DOCUTIS_PRAXIS_HANDOUTS_DE/);
+  assert.match(script, /DOCUTIS_PRAXIS_HANDOUTS_EN/);
   assert.match(script, /praxis-handouts-de\.js\?v=[\w-]+/);
-  assert.match(read("praxis.html"), /praxis-handouts-de\.js\?v=[\w-]+/);
+  assert.match(script, /praxis-handouts-en\.js\?v=[\w-]+/);
+  const praxisHtml = read("praxis.html");
+  assert.match(praxisHtml, /praxis-handouts-de\.js\?v=[\w-]+/);
+  assert.match(praxisHtml, /praxis-handouts-en\.js\?v=[\w-]+/);
 });
 
-test("Praxis treatment blocks are complete in Turkish and German, with dosing fields and sources", () => {
+test("every adapted Praxis chapter has a complete English translation wired into praxis-pilot", () => {
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(read("praxis-chapters-en.js"), ctx);
+  const english = ctx.window.DOCUTIS_PRAXIS_EN;
+  const adaptedIds = Object.entries(rows).filter(([, row]) => !row.verifiedCard).map(([id]) => id);
+  assert.equal(adaptedIds.length, 88);
+  assert.deepEqual(Object.keys(english).sort(), [...adaptedIds].sort());
+  for (const id of adaptedIds) {
+    const entry = english[id];
+    for (const field of ["appearance", "diagnosis", "approach"]) {
+      assert.ok(entry[field] && entry[field].length > 15, `${id} en ${field}`);
+      assert.doesNotMatch(entry[field], /[çğışİ]/u, `${id} en ${field} contains Turkish characters`);
+    }
+    if (rows[id].alerts) {
+      assert.ok(entry.alerts && entry.alerts.length > 10, `${id} en alerts`);
+      assert.doesNotMatch(entry.alerts, /[çğışİ]/u, `${id} en alerts contains Turkish characters`);
+    }
+  }
+  const script = read("praxis-pilot.js");
+  assert.match(script, /DOCUTIS_PRAXIS_EN/);
+  assert.match(script, /praxis-chapters-en\.js\?v=[\w-]+/);
+  assert.match(read("praxis.html"), /praxis-chapters-en\.js\?v=[\w-]+/);
+});
+
+test("Praxis treatment blocks are complete in Turkish, German, and English, with dosing fields and sources", () => {
   const ctx = vm.createContext({ window: {} });
   vm.runInContext(read("praxis-treatments.js"), ctx);
   const treatments = ctx.window.DOCUTIS_PRAXIS_TREATMENTS;
@@ -122,10 +155,12 @@ test("Praxis treatment blocks are complete in Turkish and German, with dosing fi
     assert.ok(entry.sources.length >= 1, id + " has sources");
     for (const [label, href] of entry.sources) assert.ok(label && /^https:\/\//.test(href), id + " source");
     for (const field of ["therapy", "escalate"]) {
-      for (const language of ["tr", "de"]) assert.ok(entry[field][language]?.length > 20, `${id} ${field} ${language}`);
-      // TODO(en): English is filled in a later pass; until then no EN text exists for these fields.
+      for (const language of ["tr", "de", "en"]) assert.ok(entry[field][language]?.length > 20, `${id} ${field} ${language}`);
+      const deMarkers = [...entry[field].de.matchAll(/\[(\d+)\]/g)].map(m => m[1]);
+      const enMarkers = [...entry[field].en.matchAll(/\[(\d+)\]/g)].map(m => m[1]);
+      assert.deepEqual(enMarkers, deMarkers, `${id} ${field} en markers match de`);
       // Markers must point into the chapter's source list; no inline citation text in the body.
-      for (const language of ["tr", "de"]) {
+      for (const language of ["tr", "de", "en"]) {
         for (const [, n] of entry[field][language].matchAll(/\[(\d+)\]/g)) assert.ok(Number(n) >= 1 && Number(n) <= entry.sources.length, `${id} ${field} marker ${n}`);
         assert.doesNotMatch(entry[field][language], /Fachinformation|et al\.|\(\d{4}\)|AWMF|https?:/, `${id} ${field} ${language} inline citation`);
       }
@@ -135,14 +170,15 @@ test("Praxis treatment blocks are complete in Turkish and German, with dosing fi
       prescriptions += 1;
       assert.ok(item.product, id + " product example");
       for (const field of ["substance", "use", "frequency", "duration", "cautions"]) {
-        for (const language of ["tr", "de"]) assert.ok(item[field]?.[language]?.length > 2, `${id} ${field} ${language}`);
+        for (const language of ["tr", "de", "en"]) assert.ok(item[field]?.[language]?.length > 2, `${id} ${field} ${language}`);
       }
-      if (item.maintenance) for (const language of ["tr", "de"]) assert.ok(item.maintenance[language], `${id} maintenance ${language}`);
+      if (item.maintenance) for (const language of ["tr", "de", "en"]) assert.ok(item.maintenance[language], `${id} maintenance ${language}`);
       assert.ok(item.refs.length >= 1 && item.refs.every(ref => entry.sources.includes(ref)), id + " prescription refs in chapter sources");
     }
   }
   assert.ok(prescriptions >= 16);
   const pilot = read("praxis-pilot.js");
   assert.match(pilot, /praxis-treatments\.js\?v=[\w-]+/);
-  assert.match(pilot, /TODO\(en\)/);
+  assert.doesNotMatch(pilot, /TODO\(en\)/);
+  assert.doesNotMatch(pilot, /currently available in Turkish and German/);
 });
