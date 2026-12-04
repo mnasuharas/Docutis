@@ -1,20 +1,45 @@
 #contrastLabModule, #patternContextModule { scroll-margin-top: 6rem; margin-block: 2rem; }
 #contrastLabApp, #patternContextApp { border: 1px solid var(--border, #cbd5e1); border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); }
-.contrast-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.contrast-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: .75rem 1rem; }
 .contrast-side { min-width: 0; }
-.contrast-photo { margin: 0 0 1rem; }
+.contrast-photo { margin: 0 0 .75rem; }
 .contrast-image { position: relative; width: fit-content; max-width: 100%; }
-.contrast-image img { display: block; max-width: 100%; height: auto; max-height: 32rem; width: auto; }
-.contrast-marker { position: absolute; border: 2px dashed #fff; box-shadow: inset 0 0 0 2px #075985, 0 0 0 1px #075985; pointer-events: none; box-sizing: border-box; }
+.contrast-image img { display: block; max-width: 100%; height: auto; max-height: 30rem; width: auto; border-radius: .5rem; }
+.contrast-marker { position: absolute; border: 2px dashed #fff; box-shadow: inset 0 0 0 2px #075985, 0 0 0 1px #075985; pointer-events: none; box-sizing: border-box; border-radius: .25rem; }
+.contrast-suggested-marker { border: 2px solid #f59e0b; box-shadow: 0 0 0 1px rgba(15, 23, 42, .65); }
 .contrast-zoom { width: min(100%, 24rem); position: relative; overflow: hidden; background: #e2e8f0; }
 .contrast-zoom img { position: absolute; max-width: none; height: auto; }
-.contrast-photo figcaption { font-size: .85rem; overflow-wrap: anywhere; margin-top: .5rem; }
-.contrast-storage { display: flex; align-items: center; gap: .75rem; padding-block: .75rem; }
-.contrast-storage input { width: 1.25rem; height: 1.25rem; }
+.contrast-photo figcaption { font-size: .85rem; overflow-wrap: anywhere; margin-top: .4rem; color: var(--color-text-secondary, #44524f); }
+.contrast-subtitle { margin: .25rem 0 .35rem; font-size: 1.05rem; font-weight: 500; }
+.contrast-disclaimer { margin: 0 0 .5rem; font-size: .875rem; color: var(--color-text-secondary, #44524f); font-weight: 600; }
+.contrast-muted { font-size: .9rem; color: var(--color-text-secondary, #44524f); }
+.contrast-progress { font-weight: 700; margin: .5rem 0 .25rem; }
+.contrast-about, .contrast-revisit-box, .contrast-detailed { margin-block: .5rem .85rem; border: 1px solid var(--color-border, #d7e1df); border-radius: .6rem; padding: .25rem .85rem; background: var(--color-surface-muted, #f7faf9); }
+.contrast-about summary, .contrast-revisit-box summary, .contrast-detailed summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.contrast-start-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .75rem; }
+.contrast-decision { margin-block: 1rem; }
+.contrast-decision h4 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.contrast-biopsy-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+#contrastLabApp .contrast-biopsy-btn { min-height: 48px; margin: 0; padding: .65rem .9rem; text-align: center; font-weight: 600; border: 1px solid var(--color-border-strong, #aebfbb); border-radius: .6rem; background: var(--color-surface, #fff); color: var(--color-text, #182422); }
+#contrastLabApp .contrast-biopsy-btn:hover:not(:disabled) { border-color: var(--color-accent, #176b61); background: var(--color-surface-accent, #edf5f3); }
+#contrastLabApp .contrast-biopsy-btn.is-selected, #contrastLabApp .contrast-biopsy-btn[aria-pressed="true"] { border-color: var(--color-accent-strong, #0d5149); background: var(--color-accent-strong, #0d5149); color: #fff; }
+#contrastLabApp .contrast-primary-btn { background: var(--color-accent-strong, #0d5149); border-color: var(--color-accent-strong, #0d5149); color: #fff; font-weight: 700; }
+#contrastLabApp .contrast-skip-btn { background: transparent; color: var(--color-text-secondary, #44524f); }
+.contrast-feedback { margin-block: 1rem; padding: 1rem; border-left: 4px solid var(--color-accent-strong, #0d5149); border-radius: .5rem; background: var(--color-surface-accent, #edf5f3); }
+.contrast-feedback-line { margin: 0 0 .45rem; font-weight: 700; }
+.contrast-takeaway { margin: 0 0 .75rem; }
+.contrast-diagnosis { margin: .5rem 0 .25rem; }
+.contrast-clue { margin: 0 0 .35rem; font-weight: 600; }
+.contrast-evidence, .contrast-limit { margin: 0 0 .35rem; font-size: .9rem; color: var(--color-text-secondary, #44524f); }
+.contrast-source-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+.contrast-detailed-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-bottom: .5rem; }
+.contrast-detailed-col { min-width: 0; }
+.contrast-storage { display: flex; align-items: center; gap: .75rem; padding-block: .5rem; min-height: 44px; }
+.contrast-storage input { width: 1.25rem; height: 1.25rem; flex: none; }
 #contrastLabApp select, #patternContextApp select { width: 100%; min-width: 0; min-height: 44px; }
 #contrastLabApp button, #patternContextApp button { min-height: 44px; white-space: normal; margin: .5rem .5rem .5rem 0; }
 #contrastLabApp :focus-visible, #patternContextApp :focus-visible { outline: 3px solid #0284c7; outline-offset: 3px; }
-@media (max-width: 700px) { .contrast-panels { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .contrast-panels, .contrast-biopsy-options, .contrast-detailed-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .context-image { max-width: min(100%, 27rem); }
 .context-image img { width: 100%; }
