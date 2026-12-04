@@ -2,6 +2,12 @@
 (function () {
   "use strict";
   window.DOCUTIS_GERMAN_LOCALE = Object.freeze({
+    "The backup file was created. Check your downloads or the share sheet.": "Die Sicherungsdatei wurde erstellt. Prüfe deine Downloads oder das Teilen-Menü.",
+    "Copying was not allowed here. The text is in the box below: select it and copy it by hand.": "Kopieren war hier nicht möglich. Der Text steht im Feld unten: Markiere und kopiere ihn manuell.",
+    "The backup text was copied.": "Der Sicherungstext wurde kopiert.",
+    "The file could not be read.": "Die Datei konnte nicht gelesen werden.",
+    "Some data could not be saved in this browser.": "Einige Daten konnten in diesem Browser nicht gespeichert werden.",
+    "Educational draft · clinician review required": "Lehrentwurf · ärztliche Prüfung erforderlich",
     "level not recorded": "Lernniveau nicht angegeben",
     "Clinical review": "Ärztliche Prüfung",
     "Independent case · clinical impression": "Unabhängiger Fall · klinischer Ersteindruck",
@@ -8509,6 +8515,45 @@
     if ((match = /^Showing (.+), (.+), (.+)\.$/.exec(value))) return label(match[1]) + ", " + label(match[2]) + ", " + label(match[3]) + " wird angezeigt.";
     return "";
   };
+  // Compatibility formatting retained from PR 195; current translations take precedence.
+  window.DOCUTIS_GERMAN_EXERCISE_FORMAT = function (text, german) {
+    let studyMatch = /^about (\d+) (minutes|years)$/.exec(text);
+    if (studyMatch) return "etwa " + studyMatch[1] + (studyMatch[2] === "minutes" ? " Minuten" : " Jahre");
+    studyMatch = /^(\d+) days?$/.exec(text);
+    if (studyMatch) return studyMatch[1] + (studyMatch[1] === "1" ? " Tag" : " Tage");
+    studyMatch = /^(\d+)–(\d+) days ago$/.exec(text);
+    if (studyMatch) return "vor " + studyMatch[1] + "–" + studyMatch[2] + " Tagen";
+    studyMatch = /^needs (\d+) answers in a group$/.exec(text);
+    if (studyMatch) return "mindestens " + studyMatch[1] + " Antworten in einer Gruppe erforderlich";
+    studyMatch = /^First tries correct: (\d+) of (\d+) \((.+)\)\.$/.exec(text);
+    if (studyMatch) return "Beim ersten Versuch richtig: " + studyMatch[1] + " von " + studyMatch[2] + " (" + studyMatch[3] + ").";
+    studyMatch = /^Storing images: (\d+) of (\d+)…$/.exec(text);
+    if (studyMatch) return "Bilder werden gespeichert: " + studyMatch[1] + " von " + studyMatch[2] + "…";
+    studyMatch = /^All (\d+) images are stored on this device\.$/.exec(text);
+    if (studyMatch) return "Alle " + studyMatch[1] + " Bilder sind auf diesem Gerät gespeichert.";
+    studyMatch = /^(\d+) images? (?:is|are) not answered and will count as wrong\. Finish the exam now\?$/.exec(text);
+    if (studyMatch) return studyMatch[1] + (studyMatch[1] === "1" ? " Bild ist" : " Bilder sind") + " nicht beantwortet und wird bzw. werden als falsch gewertet. Prüfung jetzt beenden?";
+    studyMatch = /^Correct: (\d+) of (\d+) \(([^)]+)\)(?:\. (\d+) not answered, counted as wrong)?\.$/.exec(text);
+    if (studyMatch) return "Richtig: " + studyMatch[1] + " von " + studyMatch[2] + " (" + studyMatch[3] + ")." + (studyMatch[4] ? " " + studyMatch[4] + " nicht beantwortet, als falsch gewertet." : "");
+    let transferMatch = /^Repeat missed cases \((\d+)\)$/.exec(text);
+    if (transferMatch) return "Nicht erkannte Fälle wiederholen (" + transferMatch[1] + ")";
+    transferMatch = /^Case (\d+) of (\d+) · Describe visible features first$/.exec(text);
+    if (transferMatch) return "Fall " + transferMatch[1] + " von " + transferMatch[2] + " · Zuerst sichtbare Befunde beschreiben";
+    transferMatch = /^Alternative you considered: (.+)$/.exec(text);
+    if (transferMatch) return "Deine erwogene Differenzialdiagnose: " + (german(transferMatch[1]) || transferMatch[1]);
+    const exerciseCounter = /^(Comparison|Case|Unknown lesion|Lesion|Image) (\d+(?: \/ \d+)?|[AB])(?: · (.+))?$/.exec(text);
+    if (exerciseCounter) {
+      const labels = {Comparison: "Vergleich", Case: "Fall", "Unknown lesion": "Unbekannte Läsion", Lesion: "Läsion", Image: "Bild"};
+      return labels[exerciseCounter[1]] + " " + exerciseCounter[2] + (exerciseCounter[3] ? " · " + (german(exerciseCounter[3]) || exerciseCounter[3]) : "");
+    }
+    const exercisePrefix = /^(Your finding:|Your assessment:|Teaching trap to examine:|Detail you chose ·) (.+)$/.exec(text);
+    if (exercisePrefix) {
+      const labels = {"Your finding:": "Dein Befund:", "Your assessment:": "Deine Einschätzung:", "Teaching trap to examine:": "Zu prüfender Denkfehler:", "Detail you chose ·": "Dein ausgewähltes Detail ·"};
+      return labels[exercisePrefix[1]] + " " + (german(exercisePrefix[2]) || exercisePrefix[2]);
+    }
+    return "";
+  };
+
   window.DOCUTIS_LOCALE.refresh();
   if (typeof window.dispatchEvent === "function") window.dispatchEvent(new Event("docutis:locale-ready"));
 })();

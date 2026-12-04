@@ -567,3 +567,13 @@ test("German case and pattern tasks translate generated headings, positions and 
   for (const [en, de] of samples) assert.equal(f.locale.translate(en), de, en);
   assert.equal(f.locale.translate("Original research title"), "", "publication titles keep their original wording");
 });
+
+
+test("German backup feedback retained from rebased PR 195", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  for (const en of ["The backup file was created. Check your downloads or the share sheet.", "Copying was not allowed here. The text is in the box below: select it and copy it by hand.", "The backup text was copied.", "The file could not be read.", "Some data could not be saved in this browser.", "Educational draft · clinician review required"]) {
+    const de = f.locale.translate(en);
+    assert.ok(de && de !== en, en);
+  }
+});
