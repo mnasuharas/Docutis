@@ -1334,6 +1334,24 @@
   const originalAttributes = new WeakMap();
   const englishTitle = document.title;
   const localizedAttributes = ["placeholder", "aria-label", "title", "alt", "aria-valuetext"];
+  // Display labels only; counts and clinician decisions still come from the public review registry.
+  const germanEvidenceLabels = Object.freeze({
+    "Total conditions": "Krankheitsbilder insgesamt",
+    "Structured clinical profiles": "Strukturierte klinische Profile",
+    "Clinician-reviewed records": "Ärztlich geprüfte Einträge",
+    "Partially reviewed records": "Teilweise geprüfte Einträge",
+    "Records requiring clinician review": "Einträge mit ausstehender ärztlicher Prüfung",
+    "Records with changes requested": "Einträge mit angeforderten Änderungen",
+    "Invalidated condition reviews": "Nicht mehr gültige Prüfungen von Krankheitseinträgen",
+    "Invalidated reviews of learning materials": "Nicht mehr gültige Prüfungen von Lernmaterialien",
+    "Reviewed quiz items": "Geprüfte Quizfragen",
+    "Reviewed visual items": "Geprüftes Bildmaterial",
+    "Reviewed follow-up protocols": "Geprüfte Nachsorgeprotokolle",
+    "Reviewed case units": "Geprüfte Falleinheiten",
+    "Most recent valid human review": "Letzte gültige ärztliche Prüfung",
+    "BCC dermoscopy quiz": "Quiz zur Dermatoskopie des Basalzellkarzinoms",
+    "Docutis does not replace professional clinical judgment, diagnosis, treatment decisions or current guidelines.": "Docutis ersetzt weder die fachliche klinische Beurteilung noch Diagnostik, Therapieentscheidungen oder die Konsultation aktueller Leitlinien."
+  });
   function german(value) {
     const dictionary = window.DOCUTIS_GERMAN_LOCALE;
     const reference = window.DOCUTIS_GERMAN_REFERENCE;
@@ -1343,6 +1361,7 @@
       if (text !== value && Object.hasOwn(reference, text)) return reference[text];
     }
     if (!dictionary) return "";
+    if (Object.hasOwn(germanEvidenceLabels, text)) return germanEvidenceLabels[text];
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
     if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
     const caseTextAge = /^Age: (\d+) years, per the case text$/.exec(text);
