@@ -1526,6 +1526,8 @@
     document.querySelectorAll("[data-en-alt], [data-en-aria-label]").forEach(translateAttributes);
     const control = document.getElementById("docutisLanguage");
     if (control) control.value = language;
+    const code = document.querySelector(".language-code");
+    if (code) code.textContent = language.toUpperCase();
   }
 
   function start() {

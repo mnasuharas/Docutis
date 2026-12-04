@@ -173,7 +173,12 @@
     document.querySelectorAll(".primary-links a").forEach(a => {
       const belongs = a.getAttribute("data-studio-nav") || (a.getAttribute("href") === "#about" ? "about" : "");
       const section = catalog.find(item => item.id === name)?.group || name;
-      if (belongs === section) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (belongs === section) {
+        a.setAttribute("aria-current", "page");
+        a.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      } else {
+        a.removeAttribute("aria-current");
+      }
     });
     toolbar();
     if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0], name);
