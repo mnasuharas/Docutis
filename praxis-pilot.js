@@ -6,14 +6,20 @@
   const byCondition = new Map(Object.entries(chapters).flatMap(([id, chapter]) =>
     chapter.conditions.map(condition => [condition, id])));
   const titlesTr = window.DOCUTIS_PRAXIS_TITLES_TR?.chapters || {};
-    // German chapter prose and German patient information load only when German is chosen.
-  const germanScripts = [
-    ["DOCUTIS_PRAXIS_DE", "praxis-chapters-de.js?v=german-praxis-20261203"],
-    ["DOCUTIS_PRAXIS_HANDOUTS_DE", "praxis-handouts-de.js?v=handouts-de-20261204"]
-  ];
-  const pendingGerman = new Set();
-  // Treatment blocks (TR/DE) load on demand the first time a chapter card is shown.
-  const TREATMENTS_SRC = "praxis-treatments.js?v=treatments-b1-20261204";
+    // English and German chapter prose and patient information load only when that language is chosen.
+  const localizedScripts = {
+    en: [
+      ["DOCUTIS_PRAXIS_EN", "praxis-chapters-en.js?v=praxis-en-20261204"],
+      ["DOCUTIS_PRAXIS_HANDOUTS_EN", "praxis-handouts-en.js?v=praxis-en-20261204"]
+    ],
+    de: [
+      ["DOCUTIS_PRAXIS_DE", "praxis-chapters-de.js?v=german-praxis-20261203"],
+      ["DOCUTIS_PRAXIS_HANDOUTS_DE", "praxis-handouts-de.js?v=handouts-de-20261204"]
+    ]
+  };
+  const pendingScripts = new Set();
+  // Treatment blocks (EN/TR/DE) load on demand the first time a chapter card is shown.
+  const TREATMENTS_SRC = "praxis-treatments.js?v=praxis-en-20261204";
   let treatmentsPending = false;
   function ensureTreatments() {
     if (window.DOCUTIS_PRAXIS_TREATMENTS || treatmentsPending) return;
@@ -24,20 +30,24 @@
     script.onerror = () => { treatmentsPending = false; script.remove(); };
     document.head.appendChild(script);
   }
-  function ensureGerman() {
-    if (!de()) return;
-    for (const [global, src] of germanScripts) {
-      if (window[global] || pendingGerman.has(global)) continue;
-      pendingGerman.add(global);
+  function ensureLocalized() {
+    const scripts = localizedScripts[document.documentElement.lang];
+    if (!scripts) return;
+    for (const [global, src] of scripts) {
+      if (window[global] || pendingScripts.has(global)) continue;
+      pendingScripts.add(global);
       const script = document.createElement("script");
       script.src = src;
-      script.onload = () => { pendingGerman.delete(global); if (activeView) render(activeView); };
-      script.onerror = () => { pendingGerman.delete(global); script.remove(); };
+      script.onload = () => { pendingScripts.delete(global); if (activeView) render(activeView); };
+      script.onerror = () => { pendingScripts.delete(global); script.remove(); };
       document.head.appendChild(script);
     }
   }
   // Patient information is language-neutral: each language shows its own version when one exists, otherwise the Turkish draft.
-  const handoutVersions = { de: () => window.DOCUTIS_PRAXIS_HANDOUTS_DE };
+  const handoutVersions = {
+    en: () => window.DOCUTIS_PRAXIS_HANDOUTS_EN,
+    de: () => window.DOCUTIS_PRAXIS_HANDOUTS_DE
+  };
   function handoutFor(id) {
     const language = document.documentElement.lang;
     const localized = handoutVersions[language]?.()?.[id];
@@ -45,14 +55,17 @@
     return { note: handouts[id], language: "tr" };
   }
   const handoutHeadings = {
+    en: ["What Is It?", "Treatment and Recommendations", "What Can You Do Yourself?", "When Should You Contact the Clinic?"],
     tr: ["Bu Nedir?", "Tedavi ve Öneriler", "Evde Neler Yapabilirsiniz?", "Ne Zaman Başvurmalısınız?"],
     de: ["Was ist das?", "Behandlung und Empfehlungen", "Was können Sie selbst tun?", "Wann sollten Sie sich melden?"]
   };
   const handoutFooter = {
+    en: "Draft awaiting clinician review · Source information sheet, p. ",
     tr: "Hekim incelemesi bekleyen taslak · Kaynak bilgi notu, s. ",
     de: "Entwurf, ärztliche Prüfung ausstehend · Vorlage-Informationsblatt, S. "
   };
   const isotretinoinSource = {
+    en: "BfArM · Official retinoid educational material",
     tr: "BfArM · Resmî retinoid eğitim materyali",
     de: "BfArM · Offizielles Schulungsmaterial zu Retinoiden"
   };
@@ -141,11 +154,11 @@
   }
 
   function adaptedContent(card, record, id) {
-    const translated = de() && window.DOCUTIS_PRAXIS_DE?.[id];
+    const translated = de() ? window.DOCUTIS_PRAXIS_DE?.[id] : !current() ? window.DOCUTIS_PRAXIS_EN?.[id] : null;
     if (!current() && !translated) add(card, "p", say("Source-based clinical text in Turkish.", ""), "praxis-source-note");
     const overview = add(card, "dl", "", "praxis-overview");
     const value = field => translated?.[field] || record[field];
-    const valueLang = translated ? "de" : "tr";
+    const valueLang = translated ? (de() ? "de" : "en") : "tr";
     pair(overview, say("Typical Appearance", "Tipik Görünüm"), value("appearance"), valueLang);
     pair(overview, say("First Assessment", "İlk Değerlendirme"), value("diagnosis"), valueLang);
     pair(overview, say("Treatment Considerations", "Tedavi Değerlendirmesi"), value("approach"), valueLang);
@@ -158,8 +171,9 @@
 
   function renderPatient(parent, noteIds, openById) {
     parent.replaceChildren();
-    const germanVersions = de() && noteIds.every(id => window.DOCUTIS_PRAXIS_HANDOUTS_DE?.[id]);
-    add(parent, "h3", germanVersions ? "Patienteninformation"
+    const localized = (de() && noteIds.every(id => window.DOCUTIS_PRAXIS_HANDOUTS_DE?.[id]))
+      || (!current() && !de() && noteIds.every(id => window.DOCUTIS_PRAXIS_HANDOUTS_EN?.[id]));
+    add(parent, "h3", localized ? (de() ? "Patienteninformation" : "Patient Information")
       : say("Turkish Patient Information", "Hasta Bilgilendirme")).id = parent.id + "-title";
     add(parent, "p", say("Clinician preview · Patient distribution awaits approval.", "Hekim önizlemesi · Hasta dağıtımı için onay bekleniyor."), "praxis-status");
     for (const id of noteIds) {
@@ -169,7 +183,7 @@
       preview.dataset.handoutLanguage = language;
       preview.open = openById.has(id);
       const summary = add(preview, "summary", noteIds.length === 1
-        ? (language === "de" ? "Patienteninformation öffnen" : say("Open the Turkish draft", "Türkçe taslağı aç"))
+        ? (language === "de" ? "Patienteninformation öffnen" : language === "en" ? "Open patient information" : say("Open the Turkish draft", "Türkçe taslağı aç"))
         : note.title);
       if (noteIds.length > 1) summary.lang = language;
       const sheet = add(preview, "article", "", "praxis-handout");
@@ -189,6 +203,7 @@
   }
 
   const treatmentLabels = {
+    en: { title: "Treatment", rx: "Example Prescription", example: "e.g. ", use: "Application", frequency: "Frequency", duration: "Duration", maintenance: "Maintenance / tapering", cautions: "Caution", escalate: "When to escalate or refer?", sources: "Sources", note: "Educational draft · clinician review pending · product names are examples only; check current product information before prescribing." },
     tr: { title: "Tedavi", rx: "Örnek Reçete", example: "ör. ", use: "Uygulama", frequency: "Sıklık", duration: "Süre", maintenance: "İdame / Azaltma", cautions: "Dikkat", escalate: "Ne Zaman Yükseltmeli veya Yönlendirmeli?", sources: "Kaynaklar", note: "Eğitim taslağı · hekim incelemesi bekliyor · ürün adları yalnızca örnektir; reçetelemeden önce güncel ürün bilgisini kontrol et." },
     de: { title: "Therapie", rx: "Beispielrezept", example: "z. B. ", use: "Anwendung", frequency: "Häufigkeit", duration: "Dauer", maintenance: "Erhaltung / Ausschleichen", cautions: "Vorsicht", escalate: "Wann eskalieren oder überweisen?", sources: "Quellen", note: "Lehrentwurf · ärztliche Prüfung ausstehend · Präparatenamen nur als Beispiele; vor der Verordnung die aktuelle Fachinformation prüfen." }
   };
@@ -208,15 +223,9 @@
 
   function treatmentContent(card, id) {
     const language = document.documentElement.lang;
-    if (language !== "tr" && language !== "de") {
-      // TODO(en): English treatment text is not written yet; see praxis-treatments.js.
-      if (!window.DOCUTIS_PRAXIS_TREATMENTS) { ensureTreatments(); return; }
-      if (window.DOCUTIS_PRAXIS_TREATMENTS[id]) add(card, "p", "Treatment options and example prescriptions for this chapter are currently available in Turkish and German.", "praxis-source-note");
-      return;
-    }
     const entry = window.DOCUTIS_PRAXIS_TREATMENTS?.[id];
     if (!entry) { ensureTreatments(); return; }
-    const labels = treatmentLabels[language];
+    const labels = treatmentLabels[language] || treatmentLabels.en;
     const prefix = card.id + "-tx-" + id.replace(/\W/g, "-");
     const block = add(card, "section", "", "praxis-treatment");
     block.lang = language;
@@ -257,7 +266,7 @@
   }
 
   function render({ card, patient, id, noteIds }) {
-    ensureGerman();
+    ensureLocalized();
     const focused = document.activeElement;
     const focusedCard = card?.contains(focused);
     const focusedNote = patient?.contains(focused) ? focused.closest("details")?.dataset.note : null;

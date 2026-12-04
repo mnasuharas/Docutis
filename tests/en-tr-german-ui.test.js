@@ -234,10 +234,16 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
       await evaluate(`localStorage.setItem("docutis-language", ${JSON.stringify(language)}); document.getElementById("praxisLanguage").value = ${JSON.stringify(language)}; document.getElementById("praxisLanguage").dispatchEvent(new Event("change")); true`);
       await new Promise(resolve => setTimeout(resolve, 300));
       await scan("praxis handouts", language);
-      await go(`http://127.0.0.1:${port}/praxis.html?chapter=1.2`);
+      for (const chapterId of ["1.2", "1.6", "1.43"]) {
+        await go(`http://127.0.0.1:${port}/praxis.html?chapter=${chapterId}`);
+        await evaluate(`localStorage.setItem("docutis-language", ${JSON.stringify(language)}); document.getElementById("praxisLanguage").value = ${JSON.stringify(language)}; document.getElementById("praxisLanguage").dispatchEvent(new Event("change")); true`);
+        await new Promise(resolve => setTimeout(resolve, 400));
+        await scan(`praxis chapter ${chapterId}`, language);
+      }
+      await go(`http://127.0.0.1:${port}/praxis.html?handout=isotretinoin`);
       await evaluate(`localStorage.setItem("docutis-language", ${JSON.stringify(language)}); document.getElementById("praxisLanguage").value = ${JSON.stringify(language)}; document.getElementById("praxisLanguage").dispatchEvent(new Event("change")); true`);
-      await new Promise(resolve => setTimeout(resolve, 300));
-      await scan("praxis chapter", language);
+      await new Promise(resolve => setTimeout(resolve, 350));
+      await scan("praxis handout isotretinoin", language);
     }
     socket.close();
     assert.deepEqual([...new Set(findings)], []);
