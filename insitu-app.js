@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "insitu-german-ui-20261204";
+  const STAMP = "insitu-scroll-20261204";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -28,7 +28,7 @@
   let data, images, engine, byId, notes, study;
   let state, studyState;
   const view = { part: "clues", quizView: "practice", current: null, answered: null, session: null, forced: null, loading: false, failed: false,
-    quizLoading: false, quizFailed: false, queue: null, studyLoading: false, studyFailed: false, region: "all", mode: "all", confidence: null, settingsOpen: false, compareOpen: false, compareIndex: 0, refocus: null };
+    quizLoading: false, quizFailed: false, queue: null, studyLoading: false, studyFailed: false, region: "all", mode: "all", confidence: null, observationsScroll: 0, settingsOpen: false, compareOpen: false, compareIndex: 0, refocus: null };
 
   function add(parent, tag, text, className, attributes) {
     const node = document.createElement(tag);
@@ -196,7 +196,7 @@
   function pool() { return engine.filterImages(images, state, { region: view.region, mode: view.mode }); }
   function nextCard() {
     view.confidence = null;
-    view.step = 1; view.structures = []; view.pattern = ""; view.symmetry = ""; view.clue = ""; view.classification = null; view.decision = null;
+    view.step = 1; view.structures = []; view.observationsScroll = 0; view.pattern = ""; view.symmetry = ""; view.clue = ""; view.classification = null; view.decision = null;
     view.compareOpen = false; view.compareIndex = 0;
     if (view.queue) {
       const entry = view.queue.entries[view.queue.index];
@@ -301,14 +301,15 @@
     const prompt = add(side, "h3", pick(data.quiz.questionPrompt), null, { tabindex: "-1", id: "insitu-question" });
     add(side, "p", say("Context: ", "Bağlam: ") + context(image), "insitu-context");
     add(side, "p", say("Step ", "Adım ") + view.step + " / 3", "insitu-progress");
-    function selectField(label, values, field) {
+    function selectField(label, values, field, afterChange) {
       const id = "insitu-" + field;
       add(side, "label", label, "insitu-field-label", { for: id });
       const select = add(side, "select", null, "insitu-select", { id });
       add(select, "option", say("Choose", "Seçin"), null, { value: "" });
       Object.entries(values).forEach(([key, pair]) => add(select, "option", pick(pair), null, { value: key }));
       select.value = view[field];
-      select.addEventListener("change", () => { view[field] = select.value; render("question"); });
+      select.addEventListener("change", () => { view[field] = select.value; if (afterChange) afterChange(); });
+      return select;
     }
     const unavailable = { en: "Cannot assess in this image", tr: "Bu görüntüde değerlendiremiyorum" };
     if (view.step === 1) {
@@ -316,65 +317,89 @@
       add(side, "p", say("Select only visible structures. Describe first, then interpret.", "Yalnızca gördüğün yapıları seç. Önce betimle, sonra yorumla."));
       const fields = add(side, "fieldset", null, "insitu-observations");
       add(fields, "legend", say("Visible structures", "Görülen yapılar"));
+      fields.addEventListener("scroll", () => { view.observationsScroll = fields.scrollTop || 0; });
       const options = Object.assign({}, notes.vocabulary.structures, { cannot_assess: unavailable });
+      const boxes = {};
+      let next;
       Object.entries(options).forEach(([key, pair]) => {
         const label = add(fields, "label", null, "insitu-observation");
         const input = add(label, "input", null, null, { type: "checkbox", value: key });
+        boxes[key] = input;
         input.checked = view.structures.includes(key);
         input.addEventListener("change", () => {
+          view.observationsScroll = fields.scrollTop || 0;
           view.structures = key === "cannot_assess" ? (input.checked ? [key] : []) : view.structures.filter(value => value !== key && value !== "cannot_assess").concat(input.checked ? [key] : []);
-          render("question");
+          Object.entries(boxes).forEach(([other, box]) => { box.checked = view.structures.includes(other); });
+          if (next) next.disabled = !view.structures.length;
         });
         add(label, "span", pick(pair));
       });
-      const next = button(side, say("Continue to Pattern", "Paterne Geç"), () => { if (!view.structures.length) return; if (!view.structures.includes(view.clue)) view.clue = ""; view.step = 2; render("question"); }, "insitu-button insitu-primary");
+      if (view.observationsScroll) fields.scrollTop = view.observationsScroll;
+      next = button(side, say("Continue to Pattern", "Paterne Geç"), () => { if (!view.structures.length) return; if (!view.structures.includes(view.clue)) view.clue = ""; view.step = 2; render("question"); }, "insitu-button insitu-primary");
       next.disabled = !view.structures.length;
       return prompt;
     }
     if (view.step === 2) {
       prompt.textContent = say("2. Pattern and Main Clue", "2. Patern ve Belirleyici Bulgu");
-      selectField(say("Overall pattern", "Genel patern"), Object.assign({}, notes.vocabulary.patterns, { cannot_assess: unavailable }), "pattern");
-      selectField(say("Symmetry of colour and structure", "Renk ve yapı simetrisi"), Object.assign({}, notes.vocabulary.symmetry, { cannot_assess: unavailable }), "symmetry");
+      let next;
+      const syncStep2 = () => { if (next) next.disabled = !view.pattern || !view.symmetry || !view.clue; };
+      selectField(say("Overall pattern", "Genel patern"), Object.assign({}, notes.vocabulary.patterns, { cannot_assess: unavailable }), "pattern", syncStep2);
+      selectField(say("Symmetry of colour and structure", "Renk ve yapı simetrisi"), Object.assign({}, notes.vocabulary.symmetry, { cannot_assess: unavailable }), "symmetry", syncStep2);
       const choices = {};
       view.structures.forEach(key => { choices[key] = notes.vocabulary.structures[key] || unavailable; });
       choices.cannot_assess = { en: "No single main clue / cannot assess", tr: "Tek belirleyici bulgu yok / değerlendiremiyorum" };
-      selectField(say("Which finding matters most?", "Hangi bulgu en belirleyici?"), choices, "clue");
+      selectField(say("Which finding matters most?", "Hangi bulgu en belirleyici?"), choices, "clue", syncStep2);
       button(side, say("Back to Structures", "Yapılara Dön"), () => { view.step = 1; render("question"); }, "insitu-button");
-      const next = button(side, say("Continue to Assessment", "Değerlendirmeye Geç"), () => { if (!view.pattern || !view.symmetry || !view.clue) return; view.step = 3; render("question"); }, "insitu-button insitu-primary");
-      next.disabled = !view.pattern || !view.symmetry || !view.clue;
+      next = button(side, say("Continue to Assessment", "Değerlendirmeye Geç"), () => { if (!view.pattern || !view.symmetry || !view.clue) return; view.step = 3; render("question"); }, "insitu-button insitu-primary");
+      syncStep2();
       return prompt;
     }
     prompt.textContent = say("3. Classification and Management", "3. Tanı Grubu ve Yönetim");
     add(side, "h4", say("Which diagnosis group do you favour?", "Hangi tanı grubunu düşünüyorsun?"));
     const diagnosisRow = add(side, "div", null, "insitu-classifications", { role: "group", "aria-label": say("Diagnosis group", "Tanı grubu") });
+    const classificationButtons = {};
+    const decisionButtons = {};
+    let reveal;
+    const syncStep3 = () => { if (reveal) reveal.disabled = !view.classification || !view.decision; };
     [["in_situ", say("Melanoma in situ", "Melanom in situ")], ["benign", say("Other diagnoses (nevi, keratoses, lentigines)", "Diğer tanılar (nevüsler, keratozlar, lentigolar)")]].forEach(([key, label]) => {
-      const b = button(diagnosisRow, label, () => { view.classification = key; render("question"); }, "insitu-button insitu-classification");
+      const b = button(diagnosisRow, label, () => {
+        view.classification = key;
+        Object.entries(classificationButtons).forEach(([other, node]) => node.setAttribute("aria-pressed", String(view.classification === other)));
+        syncStep3();
+      }, "insitu-button insitu-classification");
       b.dataset.classification = key;
       b.setAttribute("aria-pressed", String(view.classification === key));
+      classificationButtons[key] = b;
     });
     const sure = add(side, "div", null, "insitu-confidence", { role: "group", "aria-labelledby": "insitu-confidence-label" });
     add(sure, "span", pick(data.quiz.confidence.prompt), "insitu-confidence-label", { id: "insitu-confidence-label" });
     const toggles = {};
     engine.CONFIDENCE.forEach(level => {
+      const on = view.confidence === level;
       toggles[level] = button(sure, pick(data.quiz.confidence[level]), () => {
         view.confidence = view.confidence === level ? null : level;
-        engine.CONFIDENCE.forEach(other => { const on = view.confidence === other; toggles[other].setAttribute("aria-pressed", String(on)); toggles[other].classList.toggle("insitu-active", on); });
-      }, "insitu-button insitu-toggle");
-      toggles[level].setAttribute("aria-pressed", "false");
+        engine.CONFIDENCE.forEach(other => { const active = view.confidence === other; toggles[other].setAttribute("aria-pressed", String(active)); toggles[other].classList.toggle("insitu-active", active); });
+      }, "insitu-button insitu-toggle" + (on ? " insitu-active" : ""));
+      toggles[level].setAttribute("aria-pressed", String(on));
     });
     add(sure, "span", pick(data.quiz.confidence.hint), "insitu-muted insitu-confidence-hint");
     add(side, "h4", pick(data.quiz.questionPrompt));
     const row = add(side, "div", null, "insitu-answers", { role: "group", "aria-label": pick(data.quiz.questionPrompt) });
     engine.DECISIONS.forEach(decision => {
-      const b = button(row, pick(data.quiz.decisions[decision]), () => { view.decision = decision; render("question"); }, "insitu-button insitu-answer insitu-answer-" + decision);
+      const b = button(row, pick(data.quiz.decisions[decision]), () => {
+        view.decision = decision;
+        Object.entries(decisionButtons).forEach(([other, node]) => node.setAttribute("aria-pressed", String(view.decision === other)));
+        syncStep3();
+      }, "insitu-button insitu-answer insitu-answer-" + decision);
       b.dataset.decision = decision;
       b.setAttribute("aria-pressed", String(view.decision === decision));
+      decisionButtons[decision] = b;
     });
     add(side, "p", pick(data.quiz.decisionNote), "insitu-muted insitu-decision-note");
     button(side, say("Back to Pattern", "Paterne Dön"), () => { view.step = 2; render("question"); }, "insitu-button");
-    const reveal = button(side, say("Save and Reveal", "Kaydet ve Tanıyı Göster"), () => answer(view.decision), "insitu-button insitu-primary");
+    reveal = button(side, say("Save and Reveal", "Kaydet ve Tanıyı Göster"), () => answer(view.decision), "insitu-button insitu-primary");
     reveal.id = "insitu-submit";
-    reveal.disabled = !view.classification || !view.decision;
+    syncStep3();
     return prompt;
   }
 

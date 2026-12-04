@@ -1065,3 +1065,78 @@ test("German study screens localize their controls after loading the dictionary"
     assert.doesNotMatch(page.root.textContent, /My Weak Spots|Start Today's Review|Start Exam|Backup and Transfer|Built only from/);
   }
 });
+
+test("selecting visible structures in step 1 keeps the checklist in place and preserves scroll position", async () => {
+  const page = build({ lang: "tr", url: "https://example.org/Docutis/?insitu=quiz" });
+  await page.show();
+  const fields = page.root.byClass("insitu-observations")[0];
+  const inputs = fields.byTag("input");
+  const continueBtn = page.root.buttons("Paterne Geç")[0];
+  assert.equal(continueBtn.disabled, true);
+
+  fields.scrollTop = 180;
+  fields.dispatch("scroll");
+  const lower = inputs[inputs.length - 3];
+  const second = inputs[inputs.length - 2];
+  const cannotAssess = inputs.find(input => input.getAttribute("value") === "cannot_assess");
+  lower.focus();
+  lower.checked = true;
+  lower.dispatch("change");
+
+  assert.equal(page.root.byClass("insitu-observations")[0], fields, "the checklist node is not replaced");
+  assert.equal(fields.scrollTop, 180, "scroll offset does not jump back to the top");
+  assert.equal(page.doc.activeElement, lower, "focus stays on the checked box instead of jumping to the heading");
+  assert.equal(continueBtn.disabled, false);
+
+  second.checked = true;
+  second.dispatch("change");
+  assert.equal(fields.scrollTop, 180);
+  assert.equal(lower.checked, true);
+  assert.equal(second.checked, true);
+
+  cannotAssess.checked = true;
+  cannotAssess.dispatch("change");
+  assert.equal(lower.checked, false, "cannot_assess clears specific structure selections in place");
+  assert.equal(second.checked, false);
+  assert.equal(cannotAssess.checked, true);
+  assert.equal(fields.scrollTop, 180);
+
+  lower.checked = true;
+  lower.dispatch("change");
+  assert.equal(cannotAssess.checked, false, "choosing a structure clears cannot_assess in place");
+  assert.equal(lower.checked, true);
+
+  continueBtn.click();
+  assert.equal(page.doc.activeElement.id, "insitu-question", "step transition focuses the new step heading");
+  const pattern = page.doc.getElementById("insitu-pattern");
+  pattern.focus();
+  pattern.value = "reticular";
+  pattern.dispatch("change");
+  assert.equal(page.doc.activeElement, pattern, "changing a step 2 select keeps focus in place");
+
+  page.root.buttons("Yapılara Dön")[0].click();
+  assert.equal(page.root.byClass("insitu-observations")[0].scrollTop, 180, "returning to structures restores scroll position");
+
+  page.root.buttons("Paterne Geç")[0].click();
+  for (const [id, value] of [["pattern", "reticular"], ["symmetry", "asymmetric"], ["clue", lower.getAttribute("value")]]) {
+    const select = page.doc.getElementById("insitu-" + id);
+    select.value = value;
+    select.dispatch("change");
+  }
+  page.root.buttons("Değerlendirmeye Geç")[0].click();
+
+  const sureToggle = page.root.byClass("insitu-toggle")[0];
+  sureToggle.click();
+  assert.equal(sureToggle.getAttribute("aria-pressed"), "true");
+  const inSituBtn = page.root.byClass("insitu-classification")[0];
+  inSituBtn.focus();
+  inSituBtn.click();
+  assert.equal(page.doc.activeElement, inSituBtn, "choosing a diagnosis group keeps focus in place");
+  assert.equal(sureToggle.getAttribute("aria-pressed"), "true", "confidence selection stays active");
+  const biopsyBtn = page.root.byClass("insitu-answer")[0];
+  biopsyBtn.click();
+  assert.equal(page.doc.getElementById("insitu-submit").disabled, false);
+  page.doc.getElementById("insitu-submit").click();
+  page.root.buttons("Sonraki Görüntü")[0].click();
+  assert.equal(page.root.byClass("insitu-observations")[0].scrollTop || 0, 0, "next image starts at the top of the checklist");
+});
