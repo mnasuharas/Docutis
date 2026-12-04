@@ -1,0 +1,230 @@
+# Coverage gaps
+
+Generated from current registries by `node scripts/coverage-gaps.js --write`. Check with `node scripts/coverage-gaps.js --check`. No cases or observations are added by this report.
+
+## Scope and counting rules
+
+121 cases; 212 stored case images; 89 auditable same-lesion clinical–dermoscopy pairs; 52 between-case comparisons. Counts describe this curated library, not disease prevalence, competence or diagnostic performance. All cases remain clinician review required.
+
+Diagnosis counts use diseaseId (not substring matching of source diagnoses). Benign teaching diagnoses retain their recorded pole; other poles come from the existing pattern-library classification. Premalignant, uncertain-classification and unknown are not silently counted as benign. LPLK is separately included in the inflammatory-mimic inventory; infectious mimics use the recorded infectious-infestation category.
+
+Special-site groups use the existing explicit-site classifier and are mutually exclusive (nail before acral). “Head and neck” does not establish a facial site. Other or unspecified sites are reported separately. Pairing requires an accepted pairProvenance row; merely having two images is insufficient. Verification is the recorded confirmationMethod: dataset labels are never promoted to histopathology. A histopathology method recorded from dataset metadata still does not imply access to a report or slide.
+
+## Counts per diagnosis
+
+| Recorded diagnosis group | diseaseId | Cases | Pole | Same-lesion pairs | Recorded histopathology |
+| --- | --- | --- | --- | --- | --- |
+| Cutaneous Melanoma | cutaneous-melanoma | 24 | malignant | 13 | 11 |
+| Basal Cell Carcinoma | basal-cell-carcinoma | 17 | malignant | 12 | 12 |
+| Melanocytic nevus | melanocytic-nevus | 17 | benign | 16 | 14 |
+| Acral Melanoma | acral-melanoma | 12 | malignant | 10 | 10 |
+| Cutaneous Squamous Cell Carcinoma | cutaneous-squamous-cell-carcinoma | 9 | malignant | 8 | 8 |
+| Seborrheic keratosis | seborrheic-keratosis | 8 | benign | 5 | 6 |
+| Actinic Keratosis | actinic-keratosis | 5 | premalignant | 4 | 4 |
+| Dermatofibroma | dermatofibroma | 5 | benign | 4 | 4 |
+| Lentigo Maligna | lentigo-maligna | 3 | malignant | 3 | 3 |
+| Blue nevus | blue-nevus | 2 | benign | 1 | 1 |
+| Solar lentigo | solar-lentigo | 2 | benign | 1 | 1 |
+| Squamous Cell Carcinoma in Situ | squamous-cell-carcinoma-in-situ | 2 | malignant | 2 | 2 |
+| Subungual haemorrhage | subungual-haemorrhage | 2 | benign | 1 | 0 |
+| Subungual melanosis | subungual-melanosis | 2 | benign | 2 | 2 |
+| Trichoblastoma | trichoblastoma | 2 | benign | 2 | 2 |
+| Cherry angioma | cherry-angioma | 1 | benign | 0 | 0 |
+| Keratoacanthoma | keratoacanthoma | 1 | uncertain-classification | 0 | 0 |
+| Lentigo Maligna Melanoma | lentigo-maligna-melanoma | 1 | malignant | 0 | 0 |
+| Lichen planus-like keratosis | lichen-planus-like-keratosis | 1 | benign | 1 | 1 |
+| Malignant melanocytic matricoma | malignant-melanocytic-matricoma | 1 | malignant | 0 | 1 |
+| Melanoacanthoma | melanoacanthoma | 1 | benign | 1 | 1 |
+| Nodular Melanoma | nodular-melanoma | 1 | malignant | 1 | 1 |
+| Sebaceous hyperplasia | sebaceous-hyperplasia | 1 | benign | 1 | 0 |
+| Subcorneal haemorrhage | subcorneal-haemorrhage | 1 | benign | 1 | 0 |
+
+## Benign, malignant and other poles
+
+| Recorded pole | Cases |
+| --- | --- |
+| malignant | 70 |
+| benign | 45 |
+| benign-or-inflammatory | 0 |
+| premalignant | 5 |
+| uncertain-classification | 1 |
+| unknown | 0 |
+
+## Inflammatory and infectious mimics
+
+| Group | Cases | Case IDs |
+| --- | --- | --- |
+| inflammatory | 1 | case-g30-02 |
+| infectious | 0 | None |
+
+## Special sites
+
+| Explicit site group | Cases | With dermoscopy | Same-lesion pairs | Recorded histopathology |
+| --- | --- | --- | --- | --- |
+| acral | 15 | 14 | 14 | 13 |
+| nail | 11 | 9 | 9 | 7 |
+| face | 14 | 13 | 12 | 12 |
+| ear | 1 | 0 | 0 | 0 |
+| scalp | 3 | 3 | 3 | 3 |
+| unknown | 19 | 4 | 1 | 1 |
+| not-special | 58 | 52 | 50 | 48 |
+
+## Verification type
+
+| Recorded method | Cases | Same-lesion pairs |
+| --- | --- | --- |
+| histopathology | 84 | 81 |
+| source_dataset_diagnosis | 14 | 0 |
+| expert_diagnosis | 8 | 1 |
+| clinical_diagnosis | 15 | 7 |
+| other | 0 | 0 |
+
+Histopathology source detail (when explicitly recorded):
+
+| Source field | Cases |
+| --- | --- |
+| article_methods | 15 |
+| case_text | 23 |
+| dataset_metadata | 38 |
+| figure_caption | 7 |
+| not separately specified | 1 |
+
+## Explicitly equivocal pairs
+
+6 pair rows explicitly say `dermoscopy_remains_equivocal`. Missing informationGain is not treated as either equivocal or discriminating.
+
+| Case | Provenance | Recorded limitation |
+| --- | --- | --- |
+| case-g24-01 | source_documented_pair | Educational label only. The circular field shows the faint brown area again and does not add a structure clear enough to name. Not a validated metric and not a probability. |
+| case-g24-02 | source_documented_pair | Educational label only. The circular field shows pink and brown again and does not add a structure clear enough to name. Not a validated metric and not a probability. |
+| case-b20261203-02 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
+| case-b20261203-03 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
+| case-b20261203-04 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
+| case-b20261203-05 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
+
+Separately, 24 of 52 between-case comparisons have no recorded single discriminator. This is a documentation limit, not a finding of equivalence or evidence of benignity.
+
+| Comparison | Case A | Case B | Single discriminator recorded? |
+| --- | --- | --- | --- |
+| cmp-hiba-20261203-01 | case-b20261203-06 | case-b20261203-18 | No |
+| cmp-hiba-20261203-02 | case-b20261203-07 | case-b20261203-09 | No |
+| cmp-hiba-20261203-03 | case-b20261203-08 | case-b20261203-11 | No |
+| cmp-hiba-20261203-04 | case-b20261203-10 | case-b20261203-12 | No |
+| cmp-hiba-20261203-05 | case-b20261203-13 | case-b20261203-09 | No |
+| cmp-hiba-20261203-06 | case-b20261203-14 | case-b20261203-21 | No |
+| cmp-hiba-20261203-07 | case-b20261203-15 | case-b20261203-20 | No |
+| cmp-hiba-20261203-08 | case-b20261203-16 | case-b20261203-19 | No |
+| cmp-hiba-20261203-09 | case-b20261203-17 | case-b20261203-18 | No |
+| cmp-hiba-20261203-10 | case-b20261203-22 | case-b20261203-08 | No |
+| cmp-nail-fold-matrix-nevus | case-b20261203-01 | case-g27-05 | No |
+| cmp-nasal-bcc-trichoblastoma | case-b20261203-02 | case-b20261203-03 | No |
+| cmp-lid-bcc-trichoblastoma | case-b20261203-04 | case-b20261203-05 | No |
+| cmp-invasive-scc-bowen-erosion | case-g33-01 | case-g32-01 | Yes |
+| cmp-invasive-scc-pak-surface | case-g33-01 | case-g30-01 | Yes |
+| cmp-bowen-lplk-crust | case-g32-01 | case-g30-02 | Yes |
+| cmp-nevus-dark-papule | case-g21-01 | case-g18-08 | No |
+| cmp-sk-color | case-g21-02 | case-g18-03 | Yes |
+| cmp-sk-border | case-g21-02 | case-g18-02 | Yes |
+| cmp-sk-dermoscopy | case-g21-03 | case-g18-03 | Yes |
+| cmp-lentigo-broad-patch | case-g21-04 | case-g18-04 | Yes |
+| cmp-lmm-lentigo | case-g21-07 | case-g21-04 | Yes |
+| cmp-angioma-bcc | case-g21-05 | case-g18-15 | Yes |
+| cmp-blue-melanoma | case-g21-06 | case-g18-07 | Yes |
+| cmp-sebaceous-bcc | case-g21-08 | case-g18-15 | Yes |
+| cmp-nail-color | case-g22-01 | case-g18-12 | Yes |
+| cmp-g24-face-mark | case-g24-01 | case-g21-07 | Yes |
+| cmp-g24-back-color | case-g24-02 | case-g21-02 | Yes |
+| cmp-g25-network | case-g25-02 | case-g25-01 | No |
+| cmp-g25-pink-vessels | case-g25-03 | case-bcc-nodular-dermoscopy | Yes |
+| cmp-g25-face | case-g25-06 | case-g25-05 | Yes |
+| cmp-g30-pak-lm | case-g30-01 | case-g25-05 | Yes |
+| cmp-g26-heel | case-g26-02 | case-g26-01 | Yes |
+| cmp-g26-fibrillar | case-g26-02 | case-g26-03 | Yes |
+| cmp-g26-ridge | case-g26-02 | case-g25-04 | Yes |
+| cmp-g26-blood | case-g26-04 | case-g26-01 | Yes |
+| cmp-g26-nail-broad | case-g26-06 | case-g26-07 | Yes |
+| cmp-g26-nail-narrow | case-g26-05 | case-g26-07 | Yes |
+| cmp-g27-furrow-ridge-same-study | case-g27-02 | case-g25-04 | Yes |
+| cmp-g27-furrow-ridge-histology | case-g27-01 | case-g27-03 | Yes |
+| cmp-g27-furrow-both-poles | case-g27-01 | case-g27-04 | Yes |
+| cmp-g27-nail-adult-regular-irregular | case-g27-05 | case-g26-07 | Yes |
+| cmp-g27-nail-age-context | case-g27-05 | case-g26-06 | No |
+| cmp-g27-nail-blood-melanocytic | case-g27-06 | case-g26-07 | Yes |
+| cmp-x20261203-01 | case-x20261203-01 | case-x20261203-06 | No |
+| cmp-x20261203-02 | case-x20261203-02 | case-x20261203-10 | No |
+| cmp-x20261203-03 | case-x20261203-03 | case-x20261203-04 | No |
+| cmp-x20261203-04 | case-x20261203-05 | case-x20261203-09 | No |
+| cmp-x20261203-05 | case-x20261203-07 | case-x20261203-08 | No |
+| cmp-s20261204-01 | case-s20261204-01 | case-s20261204-02 | No |
+| cmp-s20261204-02 | case-s20261204-03 | case-s20261204-04 | No |
+| cmp-s20261204-03 | case-s20261204-05 | case-s20261204-06 | No |
+
+## Biggest gaps to consider next
+
+- Inflammatory/infectious mimics: 1 inflammatory-mimic cases and 0 infectious cases; expand source-verified mimics before adding more near-duplicate melanoma images.
+- Balance: 41 melanoma-spectrum cases versus 45 explicitly benign teaching cases and 0 benign-or-inflammatory condition cases. This is case-library balance, not a clinical frequency estimate.
+- Special-site depth: acral 15, nail 11, face 14; assess independent benign/malignant contrasts at these sites and preserve uncertain or missing site metadata. A source simply saying head/neck cannot fill a facial gap.
+- Underrepresented recorded diagnoses (at most two cases): Cherry angioma (1); Keratoacanthoma (1); Lentigo Maligna Melanoma (1); Lichen planus-like keratosis (1); Malignant melanocytic matricoma (1); Melanoacanthoma (1); Nodular Melanoma (1); Sebaceous hyperplasia (1); Subcorneal haemorrhage (1); Blue nevus (2); Solar lentigo (2); Squamous Cell Carcinoma in Situ (2); Subungual haemorrhage (2); Subungual melanosis (2); Trichoblastoma (2). Additional independent cases may be more useful than repeating a source cohort.
+- Equivocal examples: only 6 same-lesion pairs explicitly record that dermoscopy remains equivocal. Seek auditable paired examples whose limitations are documented, without inventing distinguishing findings.
+- Verification depth: 15 clinical-only labels and 14 dataset-diagnosis labels remain separate from 84 recorded histopathology methods. Strengthen provenance only when the source explicitly supports it.
+
+These are editorial priorities for owner review, not acquisition authorization or an arbitrary priority score. Every proposed addition must meet the value gate, compatible licensing and same-lesion provenance rules and remain review required. No new cases were added.
+
+## Condition records without a case
+
+Reference-guide coverage is not case coverage. The following 52 condition records currently have no case; not every monograph necessarily warrants a dermoscopy case.
+
+| Condition | diseaseId |
+| --- | --- |
+| Acne Vulgaris | acne-vulgaris |
+| Actinic Cheilitis | actinic-cheilitis |
+| Alopecia Areata | alopecia-areata |
+| Androgenetic Alopecia | androgenetic-alopecia |
+| Atopic Dermatitis | atopic-dermatitis |
+| Atypical Fibroxanthoma | atypical-fibroxanthoma |
+| Bacterial Folliculitis | bacterial-folliculitis |
+| Bullous Pemphigoid | bullous-pemphigoid |
+| Chronic Paronychia | chronic-paronychia |
+| Chronic Urticaria | chronic-urticaria |
+| Contact Dermatitis | contact-dermatitis |
+| Cutaneous Angiosarcoma | cutaneous-angiosarcoma |
+| Cutaneous Candidiasis | cutaneous-candidiasis |
+| Cutaneous Warts | cutaneous-warts |
+| Dermatitis Herpetiformis | dermatitis-herpetiformis |
+| Dermatofibrosarcoma Protuberans | dermatofibrosarcoma-protuberans |
+| Dermatomyositis | dermatomyositis |
+| Desmoplastic Melanoma | desmoplastic-melanoma |
+| Discoid Lupus Erythematosus | discoid-lupus-erythematosus |
+| Eccrine Porocarcinoma | eccrine-porocarcinoma |
+| Erysipelas | erysipelas |
+| Erythrasma | erythrasma |
+| Extramammary Paget Disease | extramammary-paget-disease |
+| Herpes Simplex | herpes-simplex |
+| Herpes Zoster | herpes-zoster |
+| Impetigo | impetigo |
+| Kaposi Sarcoma | kaposi-sarcoma |
+| Lichen Planus | lichen-planus |
+| Merkel Cell Carcinoma | merkel-cell-carcinoma |
+| Microcystic Adnexal Carcinoma | microcystic-adnexal-carcinoma |
+| Molluscum Contagiosum | molluscum-contagiosum |
+| Mucous Membrane Pemphigoid | mucous-membrane-pemphigoid |
+| Mycosis Fungoides | mycosis-fungoides |
+| Nail Lichen Planus | nail-lichen-planus |
+| Nail Psoriasis | nail-psoriasis |
+| Onychomycosis | onychomycosis |
+| Pemphigus Vulgaris | pemphigus-vulgaris |
+| Pityriasis Versicolor | pityriasis-versicolor |
+| Plaque Psoriasis | plaque-psoriasis |
+| Pleomorphic Dermal Sarcoma | pleomorphic-dermal-sarcoma |
+| Porokeratosis | porokeratosis |
+| Primary Cutaneous Anaplastic Large-Cell Lymphoma | primary-cutaneous-anaplastic-large-cell-lymphoma |
+| Rosacea | rosacea |
+| Scabies | scabies |
+| Sebaceous Carcinoma | sebaceous-carcinoma |
+| Seborrheic Dermatitis | seborrheic-dermatitis |
+| Sézary Syndrome | sezary-syndrome |
+| Tinea Capitis | tinea-capitis |
+| Tinea Corporis | tinea-corporis |
+| Tinea Cruris | tinea-cruris |
+| Tinea Pedis | tinea-pedis |
+| Vitiligo | vitiligo |
