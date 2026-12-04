@@ -1692,6 +1692,785 @@
           metadataCheckedAt: "2026-12-05"
         }
       ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "maculopapular-drug-exanthem",
+      name: "Maculopapular Drug Exanthem",
+      alternative: "Morbilliform drug eruption; drug-induced exanthem",
+      category: "inflammatory-eczematous",
+      subcategory: "urticarial-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L27.0", label: "Generalized skin eruption due to drugs and medicaments", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "The most common cutaneous adverse drug reaction, presenting as a symmetric morbilliform eruption of erythematous macules and papules typically 4–14 days after starting a culprit medication.",
+      clinical: "Presents with symmetric, pruritic, blanching erythematous macules and papules starting on the trunk and spreading centrifugally to the limbs. Construct a precise drug timeline covering the preceding 8 weeks (including over-the-counter and herbal agents). Always examine mucosae, palms/soles, lymph nodes, and vital signs to exclude severe cutaneous adverse reactions (SCARs) such as DRESS, SJS/TEN, or AGEP.",
+      dermoscopy: "Dermoscopy is not diagnostic; clinical morphology, drug timeline, and exclusion of SCAR danger signs govern evaluation.",
+      differential: "Consider viral exanthem (EBV, enterovirus, HIV seroconversion), DRESS syndrome (facial oedema, fever, eosinophilia, transaminitis), early SJS/TEN (skin pain, mucosal erosions, dusky/atypical targets, Nikolsky sign), secondary syphilis, and graft-versus-host disease.",
+      treatment: "Identify and discontinue the suspected culprit drug whenever clinically safe (arranging a safe alternative for essential therapy). Uncomplicated exanthems are managed symptomatically with bland emollients, moderate-to-potent topical corticosteroids, and oral antihistamines; any SCAR warning sign requires immediate cessation of all non-essential drugs and urgent hospital/specialist assessment.",
+      followup: "Reassess within 48–72 hours for progression; document the confirmed/suspected culprit drug clearly in the patient's medical record and allergy alert.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Symmetric blanching erythematous macules and papules coalescing on the trunk.",
+          commonSites: "Trunk and proximal extremities, spreading distally; mucosae spared in simple exanthem."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis based on drug exposure timeline (typically 4–14 days; up to 6–8 weeks for DRESS) and exclusion of SCARs.",
+          stagingOrWorkup: "Check FBC (eosinophilia), liver/renal function if fever, facial oedema, lymphadenopathy, or extensive rash is present."
+        },
+        management: {
+          firstLine: "Prompt withdrawal of the culprit drug plus symptomatic topical corticosteroids and oral antihistamines.",
+          alternatives: "Urgent inpatient/specialist care and systemic therapy if SCAR features (DRESS, SJS/TEN) are suspected."
+        },
+        redFlags: [
+          "Mucosal erosions, skin pain, blistering, or positive Nikolsky sign (SJS/TEN)",
+          "Facial oedema, high fever, lymphadenopathy, eosinophilia, or elevated transaminases (DRESS)",
+          "Widespread pustules (AGEP)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.2"]
+      },
+      references: [
+        {
+          title: "Morbilliform drug reaction",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/morbilliform-drug-reaction",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "fixed-drug-eruption",
+      name: "Fixed Drug Eruption",
+      alternative: "FDE; localised fixed drug reaction; generalised bullous fixed drug eruption",
+      category: "inflammatory-eczematous",
+      subcategory: "urticarial-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L27.0", label: "Generalized skin eruption due to drugs and medicaments", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A distinctive cell-mediated drug reaction that recurs at the exact same anatomical site(s) upon each re-exposure to the culprit drug, healing with residual hyperpigmentation.",
+      clinical: "Presents hours to days after drug intake as one or a few sharply demarcated, round-to-oval dusky-red or violaceous plaques—sometimes with central blistering—on the lips, genitalia, hands, feet, or trunk, leaving persistent slate-grey or brown post-inflammatory hyperpigmentation. Common culprits include NSAIDs, sulfonamides, tetracyclines, and paracetamol.",
+      dermoscopy: "May show brownish-grey dots/globules over a violaceous-erythematous background corresponding to dermal melanophages; clinical history of site-specific recurrence is key.",
+      differential: "Consider erythema multiforme, herpes simplex (especially on lips or genitalia), bullous pemphigoid, arthropod bite reaction, and—for generalised bullous FDE—SJS/TEN.",
+      treatment: "Discontinue and strictly avoid the culprit drug (and cross-reacting agents). Localised lesions are treated symptomatically with potent topical corticosteroids and bland wound care for erosions; generalised bullous FDE requires urgent specialist/inpatient evaluation to distinguish from SJS/TEN.",
+      followup: "Provide written drug-avoidance documentation; patch testing on the previously involved site may help confirm the culprit when multiple drugs are implicated.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Sharply demarcated, round-to-oval dusky-red/violaceous plaques (± central blister) recurring at identical sites.",
+          commonSites: "Lips, oral mucosa, genitalia, hands, feet, and trunk."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis from characteristic morphology and site-specific recurrence after drug exposure.",
+          stagingOrWorkup: "Detailed medication history (including intermittent OTC analgesics); biopsy if bullous or atypical."
+        },
+        management: {
+          firstLine: "Immediate cessation and permanent avoidance of the culprit drug plus potent topical corticosteroids.",
+          alternatives: "Urgent specialist care for generalised bullous fixed drug eruption or mucosal involvement."
+        },
+        redFlags: [
+          "Widespread blistering or mucosal erosions (generalised bullous FDE vs SJS/TEN)",
+          "Repeated recurrences from unrecognised intermittent OTC analgesic use",
+          "Fever or systemic toxicity"
+        ]
+      },
+      references: [
+        {
+          title: "Fixed drug eruption",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/fixed-drug-eruption",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "erythema-multiforme",
+      name: "Erythema Multiforme",
+      alternative: "EM; erythema multiforme minor; erythema multiforme major",
+      category: "inflammatory-eczematous",
+      subcategory: "urticarial-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L51.9", label: "Erythema multiforme, unspecified", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An acute, immune-mediated mucocutaneous reaction characterised by typical acrally distributed three-zone 'target' lesions, most commonly triggered by herpes simplex virus or Mycoplasma pneumoniae.",
+      clinical: "Presents with symmetrically distributed, sharply demarcated typical target ('iris') lesions with three concentric zones (dark/vesicular centre, pale oedematous middle ring, erythematous outer ring) favouring the dorsal hands, palms, soles, elbows, and knees. Distinguish EM minor (minimal/no mucosal involvement) from EM major (≥1 mucosal site—oral, ocular, or genital—with systemic symptoms).",
+      dermoscopy: "Dermoscopy is not routinely required; clinical recognition of typical three-zone targets and mucosal examination are central.",
+      differential: "Consider Stevens–Johnson syndrome / toxic epidermal necrolysis (flat atypical targets on trunk, widespread epidermal detachment), urticaria, fixed drug eruption, viral exanthem, and bullous pemphigoid.",
+      treatment: "Identify and treat underlying triggers (such as HSV or Mycoplasma pneumoniae) and stop any suspected culprit drug. Mild cutaneous EM is managed supportively with potent topical corticosteroids and oral antihistamines; EM major with painful oral/ocular erosions warrants prompt specialist assessment for systemic corticosteroids, hydration, and ophthalmology review. Recurrent HSV-associated EM may benefit from prophylactic oral antivirals.",
+      followup: "Monitor mucosal hydration and eye symptoms closely in EM major; evaluate frequent recurrences for subclinical HSV reactivation.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Typical raised three-zone concentric target lesions (± central vesicle/crust) and mucosal erosions in EM major.",
+          commonSites: "Dorsal hands, palms, soles, extensor limbs; oral, ocular, and genital mucosae in EM major."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis; HSV/Mycoplasma testing as indicated; biopsy if atypical to exclude SJS or autoimmune blistering disease.",
+          stagingOrWorkup: "Assess mucosal involvement (oral, ocular, genital) and systemic status to distinguish EM minor from EM major and SJS."
+        },
+        management: {
+          firstLine: "Treat underlying trigger (e.g. HSV/Mycoplasma) + potent topical corticosteroids and supportive care for EM minor.",
+          alternatives: "Systemic corticosteroids, specialist/ophthalmology care for EM major; suppressive oral aciclovir/valaciclovir for recurrent HSV-triggered EM."
+        },
+        redFlags: [
+          "Ocular pain, conjunctival injection, or visual symptoms (urgent ophthalmology)",
+          "Severe oral erosions impairing fluid intake",
+          "Atypical flat targets with trunk predominance or skin detachment (exclude SJS/TEN)"
+        ]
+      },
+      references: [
+        {
+          title: "Erythema multiforme",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/erythema-multiforme",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "erythema-migrans",
+      name: "Erythema Migrans",
+      alternative: "Cutaneous Lyme borreliosis; erythema chronicum migrans; EM",
+      category: "infectious-infestation",
+      subcategory: "bacterial-infection",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "A69.2", label: "Lyme disease", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "The hallmark early localised cutaneous manifestation of Lyme borreliosis (Borrelia burgdorferi sensu lato), presenting as an expanding erythematous patch 3–30 days after a tick bite.",
+      clinical: "Presents as a slowly centrifugally expanding, sharply demarcated erythematous macule or patch ≥5 cm in diameter (often with central clearing—'bull's-eye' appearance—or homogeneous erythema) 3–30 days after a tick bite. Serology is NOT required for typical erythema migrans and is frequently negative in early disease; treat promptly on clinical grounds.",
+      dermoscopy: "Dermoscopy is not diagnostic; clinical diameter (≥5 cm), centrifugal expansion, and exposure history guide diagnosis.",
+      differential: "Consider immediate arthropod bite hypersensitivity (<48 hours, <5 cm, pruritic), tinea corporis (has peripheral scale and positive KOH), granuloma annulare, fixed drug eruption, and erysipelas/cellulitis.",
+      treatment: "Per European/AWMF cutaneous Lyme borreliosis guidelines, treat clinically confirmed erythema migrans promptly with oral doxycycline (typically 100 mg twice daily for 10–14 days in non-pregnant adults and children ≥9 years) or oral amoxicillin (in young children and pregnancy) or cefuroxime axetil.",
+      followup: "Confirm resolution of erythema and monitor for disseminated signs (multiple erythema migrans, facial palsy, radiculitis, AV block, Lyme arthritis).",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Slowly expanding, sharply demarcated erythematous patch ≥5 cm (± central clearing) days to weeks after tick bite.",
+          commonSites: "Lower extremities, groin, axillae, trunk; head/neck in children."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis; do not wait for or rely on serology in typical early erythema migrans.",
+          stagingOrWorkup: "Screen for multiple lesions or neurological, cardiac, or articular symptoms."
+        },
+        management: {
+          firstLine: "Oral doxycycline (non-pregnant adults/≥9 years) or oral amoxicillin (pregnancy/<9 years) per guideline duration.",
+          alternatives: "Oral cefuroxime axetil if first-line agents are contraindicated."
+        },
+        redFlags: [
+          "Multiple erythema migrans lesions (early disseminated borreliosis)",
+          "Facial nerve palsy, radicular pain, or meningitis signs (neuroborreliosis)",
+          "Syncope, palpitations, or AV conduction block (Lyme carditis)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.9"]
+      },
+      references: [
+        {
+          title: "Lyme disease",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/lyme-disease",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "secondary-syphilis",
+      name: "Secondary Syphilis",
+      alternative: "Lues II; Treponema pallidum secondary stage",
+      category: "infectious-infestation",
+      subcategory: "bacterial-infection",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "A51.3", label: "Other secondary syphilis of skin and mucous membranes", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "The systemic haematogenous dissemination stage of Treponema pallidum infection, known as 'the great imitator', presenting with polymorphous mucocutaneous eruptions.",
+      clinical: "Develops weeks to months after primary chancre with a non-pruritic (occasionally pruritic) symmetric maculopapular or papulosquamous rash classically involving the palms and soles, alongside generalised lymphadenopathy, condylomata lata in moist folds, oral 'mucous patches', and 'moth-eaten' alopecia. Always screen for HIV and other STIs and ask about neurological, ocular, or otological symptoms.",
+      dermoscopy: "May show brownish-red macules/papules with a peripheral collarette of scale (Biett sign) and dotted/linear vessels on palmar/plantar lesions; diagnosis always requires serological confirmation.",
+      differential: "Consider pityriasis rosea, guttate psoriasis, drug exanthem, viral exanthem, lichen planus, and tinea.",
+      treatment: "Per AWMF S2k/STI guidelines, first-line treatment for early syphilis (primary, secondary, early latent) is a single intramuscular dose of benzathine benzylpenicillin 2.4 million IU (1.2 million IU in each buttock). Warn about the Jarisch–Herxheimer reaction; manage penicillin allergy, pregnancy, or neuro-/ocular syphilis per specialist STI protocols, and arrange partner notification/testing.",
+      followup: "Quantitative non-treponemal serology (RPR/VDRL) at 3, 6, and 12 months to document ≥4-fold titre decline; urgent CSF/specialist assessment if neuro-ocular/otological symptoms exist.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Symmetric copper-coloured maculopapular/papulosquamous rash with palmar/plantar lesions, condylomata lata, and mucous patches.",
+          commonSites: "Trunk, palms, soles, oral/genital mucosae, and scalp ('moth-eaten' alopecia)."
+        },
+        diagnostics: {
+          confirmation: "Combined treponemal (TPPA/FTA-ABS/ELISA) and quantitative non-treponemal (RPR/VDRL) serology.",
+          stagingOrWorkup: "Mandatory HIV and STI screening; assess for neurological, ocular, or otological involvement."
+        },
+        management: {
+          firstLine: "Single-dose intramuscular benzathine benzylpenicillin 2.4 million IU per STI guidelines.",
+          alternatives: "Doxycycline (non-pregnant penicillin-allergic adults) or desensitisation in pregnancy; IV penicillin for neurosyphilis."
+        },
+        redFlags: [
+          "Visual changes, uveitis, hearing loss, headache, or cranial nerve palsy (ocular/neurosyphilis)",
+          "Syphilis in pregnancy (risk of congenital syphilis; specialist management)",
+          "HIV co-infection"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.35"]
+      },
+      references: [
+        {
+          title: "AWMF S2k Guideline: Diagnostik und Therapie der Syphilis (059-002)",
+          organization: "AWMF / DSTIG / DDG",
+          type: "guideline",
+          year: 2021,
+          version: "059-002",
+          url: "https://register.awmf.org/de/leitlinien/detail/059-002",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "Syphilis",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/syphilis",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "pediculosis-capitis",
+      name: "Pediculosis Capitis",
+      alternative: "Head lice infestation; Pediculus humanus capitis",
+      category: "infectious-infestation",
+      subcategory: "parasitic-infestation",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "B85.0", label: "Pediculosis due to Pediculus humanus capitis", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An ectoparasitic scalp infestation caused by the human head louse (Pediculus humanus capitis), transmitted primarily by direct head-to-head contact.",
+      clinical: "Causes scalp pruritus (from sensitisation to louse saliva), excoriations, and occasional occipital/cervical lymphadenopathy or secondary impetiginisation, particularly behind the ears and at the nape of the neck. Active infestation requires finding live moving lice—most reliably via wet combing with conditioner and a fine-toothed nit comb—because empty egg cases (nits) alone may reflect past treated infestation.",
+      dermoscopy: "Entodermoscopy clearly distinguishes viable oval brown nits containing embryos from empty translucent egg cases and hair casts (pseudonits), and can visualise live lice.",
+      differential: "Consider seborrheic dermatitis (dandruff scales slide freely along the hair shaft), hair casts (pseudonits), piedra, and impetigo.",
+      treatment: "Treat only confirmed active infestation (live lice) using an approved pediculicide—such as physical-acting dimeticone or topical permethrin/pyrethrin per product label—combined with systematic wet combing, and repeat treatment on day 7–10 (typically day 8–10) to eliminate newly hatched nymphs. Screen close household contacts simultaneously and treat only those with live lice.",
+      followup: "Re-comb wet hair after completing the two-application cycle to confirm clearance; evaluate for resistance or re-infestation from untreated contacts if live lice persist.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Scalp pruritus, nape/postauricular excoriations, live lice, and firmly attached oval nits.",
+          commonSites: "Scalp, especially retroauricular and occipital areas."
+        },
+        diagnostics: {
+          confirmation: "Detection of live moving lice by wet combing with a fine-toothed nit comb (nits alone are insufficient).",
+          stagingOrWorkup: "Check household/close contacts; inspect for secondary bacterial impetiginisation."
+        },
+        management: {
+          firstLine: "Dimeticone or topical pediculicide per label + systematic wet combing, repeated after 7–10 days.",
+          alternatives: "Mechanical wet combing every 3–4 days for ≥2 weeks when chemical pediculicides are avoided."
+        },
+        redFlags: [
+          "Extensive scalp crusting, purulence, or fever (secondary bacterial infection)",
+          "Eyelash involvement (consider Pthirus pubis and assess context in children)",
+          "Persistent live lice despite adherent two-step treatment"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.27"]
+      },
+      references: [
+        {
+          title: "Head lice",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/head-lice",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "melasma",
+      name: "Melasma",
+      alternative: "Chloasma; mask of pregnancy",
+      category: "pigmentary",
+      subcategory: "benign-pigmented-lesion",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L81.1", label: "Chloasma", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A common acquired, chronic disorder of facial hyperpigmentation presenting as symmetric brown-to-grey-brown patches driven by UV/visible light, hormones, and genetic predisposition.",
+      clinical: "Presents as symmetric, irregularly bordered light-to-dark brown or grey-brown patches on the centrofacial (cheeks, forehead, upper lip, nose), malar, or mandibular areas, commonly triggered or worsened by sun exposure, pregnancy, or combined oral contraceptives. Ask about phototoxic drugs and irritating cosmetics.",
+      dermoscopy: "Shows a diffuse light-to-dark brown reticular or pseudo-reticular network sparing follicular openings and sweat-gland ostia, often with telangiectasia; absence of asymmetric follicular pigmentation helps distinguish from lentigo maligna.",
+      differential: "Consider post-inflammatory hyperpigmentation, solar lentigo, lentigo maligna (especially if unilateral or asymmetric), drug-induced pigmentation, and exogenous ochronosis.",
+      treatment: "Strict, daily broad-spectrum photoprotection covering UVA, UVB, and visible light (tinted sunscreens with iron oxides) is foundational. First-line topical lightening options include triple-combination cream (hydroquinone, tretinoin, mild corticosteroid) or azelaic acid, kojic acid, cysteamine, or thiamidol; avoid hydroquinone and retinoids in pregnancy.",
+      followup: "Set realistic expectations (chronic tendency to relapse with UV exposure) and reassess any unilateral, growing, or dermoscopically atypical facial macule to exclude lentigo maligna.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Symmetric, irregular light-to-dark brown or grey-brown macules and patches.",
+          commonSites: "Centrofacial (cheeks, forehead, upper lip, nose) and malar regions."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis supported by Wood's lamp and dermoscopy (sparing of follicular openings).",
+          stagingOrWorkup: "Review pregnancy, hormonal contraception, phototoxic drugs, and cosmetic irritation."
+        },
+        management: {
+          firstLine: "Strict daily broad-spectrum + visible-light (tinted iron-oxide) photoprotection.",
+          alternatives: "Topical depigmenting agents (e.g. triple-combination cream, azelaic acid, thiamidol, cysteamine); pregnancy-safe regimens only when pregnant."
+        },
+        redFlags: [
+          "Unilateral, asymmetric, or rapidly changing pigmented facial patch (exclude lentigo maligna)",
+          "Blue-black slate discolouration after prolonged unsupervised hydroquinone (exogenous ochronosis)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["1.28"]
+      },
+      references: [
+        {
+          title: "Melasma",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/melasma",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "morphea",
+      name: "Morphea",
+      alternative: "Localised scleroderma; circumscribed scleroderma",
+      category: "autoimmune-connective-immunobullous",
+      subcategory: "connective-tissue-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L94.0", label: "Localized scleroderma [morphea]", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An idiopathic fibrosing disorder of the skin and subcutaneous tissue—distinct from systemic sclerosis—causing indurated ivory-white plaques with an active violaceous border.",
+      clinical: "Circumscribed morphea presents with one or more oval, indurated, hairless, shiny ivory-white plaques surrounded by a violaceous-erythematous 'lilac ring' during the active inflammatory phase. Linear morphea ('en coup de sabre' on the scalp/forehead or across extremity joints) and generalised/deep subtypes can cause limb-length discrepancy, joint contractures, facial hemiatrophy, or ocular/CNS involvement.",
+      dermoscopy: "May show whitish fibrotic beams, structureless ivory areas, loss of follicular openings, and linear vessels; deep/linear extent is assessed clinically and with ultrasound or MRI.",
+      differential: "Consider systemic sclerosis (assess for Raynaud phenomenon, sclerodactyly, nailfold capillaroscopy, visceral involvement), lichen sclerosus, lipodermatosclerosis, erythema migrans, and radiation fibrosis.",
+      treatment: "Per AWMF S2k guidelines, active superficial circumscribed plaques are treated with potent topical corticosteroids (or topical calcineurin inhibitors) and/or UVA1/NB-UVB phototherapy. Active linear, deep, generalised, or functionally threatening morphea requires early systemic therapy—typically methotrexate (often with an initial systemic corticosteroid bridge)—plus physiotherapy to prevent contractures.",
+      followup: "Monitor disease activity (lilac ring, new/expanding lesions) versus residual damage (atrophy, dyspigmentation); involve neurology, ophthalmology, or orthopaedics for craniofacial or periarticular linear disease.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Indurated ivory-white plaques with a violaceous ('lilac') active border; linear bands in linear morphea.",
+          commonSites: "Trunk (circumscribed); limbs or forehead/scalp ('en coup de sabre' in linear subtype)."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis supported by deep skin biopsy (including subcutis) when uncertain; ultrasound/MRI for deep/linear disease.",
+          stagingOrWorkup: "Exclude systemic sclerosis (Raynaud, nailfold capillaroscopy); ophthalmology/neurology MRI if craniofacial linear morphea."
+        },
+        management: {
+          firstLine: "Potent topical corticosteroids or phototherapy (UVA1/NB-UVB) for limited active plaque morphea.",
+          alternatives: "Early systemic methotrexate (± systemic corticosteroid bridge) for active linear, deep, or generalised morphea."
+        },
+        redFlags: [
+          "Linear plaque crossing a joint (risk of contracture or limb growth disturbance)",
+          "Craniofacial 'en coup de sabre' lesion (risk of ocular or CNS involvement)",
+          "Raynaud phenomenon, sclerodactyly, or dysphagia (exclude systemic sclerosis)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.39"]
+      },
+      references: [
+        {
+          title: "AWMF S2k Guideline: Diagnostik und Therapie der zirkumskripten Sklerodermie (013-066)",
+          organization: "AWMF / DDG",
+          type: "guideline",
+          year: 2016,
+          version: "013-066",
+          url: "https://register.awmf.org/de/leitlinien/detail/013-066",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "Morphoea",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/morphoea",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "cutaneous-sarcoidosis",
+      name: "Cutaneous Sarcoidosis",
+      alternative: "Skin sarcoidosis; lupus pernio; scar sarcoidosis",
+      category: "autoimmune-connective-immunobullous",
+      subcategory: "connective-tissue-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "D86.3", label: "Sarcoidosis of skin", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "Cutaneous manifestations of sarcoidosis—a multisystem non-caseating granulomatous disorder—presenting with polymorphous red-brown papules, plaques, or infiltrated scars.",
+      clinical: "Specific lesions (containing non-caseating granulomas) include red-brown or violaceous papules/plaques on the face, trunk, or old scars/tattoos, and violaceous nose/cheek plaques (lupus pernio, associated with upper airway/pulmonary disease). Erythema nodosum is the most common non-specific reactive skin sign (Löfgren syndrome with hilar lymphadenopathy and arthritis).",
+      dermoscopy: "Classically shows translucent yellowish-orange ('apple-jelly') globules or structureless areas with linear/branching vessels; biopsy is required to confirm non-caseating granulomas and exclude infections.",
+      differential: "Consider cutaneous tuberculosis (lupus vulgaris), granuloma annulare, rosacea/granulomatous rosacea, cutaneous lymphoma, foreign-body granuloma, and leprosy.",
+      treatment: "Screen all patients for systemic involvement (chest imaging, pulmonary function, ECG, serum calcium/ACE, liver/renal tests, and ophthalmology). Limited cutaneous lesions may respond to potent/intralesional corticosteroids or topical tacrolimus; disfiguring (lupus pernio) or systemic disease requires oral corticosteroids and steroid-sparing agents (methotrexate, hydroxychloroquine, or anti-TNF therapy).",
+      followup: "Regular multidisciplinary follow-up for pulmonary, ocular, cardiac, and calcium monitoring, as systemic disease can evolve over time.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Red-brown or violaceous 'apple-jelly' papules, plaques, infiltrated old scars, or lupus pernio.",
+          commonSites: "Face (nose, cheeks, eyelids), old scars/tattoos, neck, and upper back."
+        },
+        diagnostics: {
+          confirmation: "Skin biopsy showing non-caseating ('naked') epithelioid granulomas with exclusion of mycobacterial/fungal infection.",
+          stagingOrWorkup: "Mandatory systemic screen: chest X-ray/CT, ECG, ophthalmology exam, serum calcium, renal/liver panel, and pulmonary assessment."
+        },
+        management: {
+          firstLine: "Potent topical or intralesional corticosteroids for limited cutaneous lesions.",
+          alternatives: "Hydroxychloroquine, methotrexate, or systemic corticosteroids (plus anti-TNF in refractory lupus pernio/systemic disease)."
+        },
+        redFlags: [
+          "Visual symptoms or uveitis (ocular sarcoidosis)",
+          "Palpitations, syncope, or conduction block (cardiac sarcoidosis)",
+          "Dyspnoea, hypercalcaemia, or lupus pernio (upper airway involvement)"
+        ]
+      },
+      references: [
+        {
+          title: "Sarcoidosis",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/sarcoidosis",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "primary-hyperhidrosis",
+      name: "Primary Hyperhidrosis",
+      alternative: "Primary focal hyperhidrosis; idiopathic focal hyperhidrosis",
+      category: "other",
+      subcategory: "seborrheic-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "R61.0", label: "Localized hyperhidrosis", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "Idiopathic, bilateral symmetric excessive sweating exceeding thermoregulatory needs, most commonly affecting the axillae, palms, soles, or craniofacial skin.",
+      clinical: "Diagnostic criteria include focal, visible, excessive sweating for ≥6 months without an apparent secondary cause, plus at least two of: bilateral symmetry, impairment of daily activities, ≥1 episode/week, onset before age 25, positive family history, and cessation during sleep. Assess severity with the Hyperhidrosis Disease Severity Scale (HDSS).",
+      dermoscopy: "Dermoscopy is not useful for primary hyperhidrosis; diagnosis is clinical, supported by Minor starch–iodine test or gravimetry when mapping treatment fields.",
+      differential: "Always exclude secondary hyperhidrosis (hyperthyroidism, diabetes/hypoglycaemia, phaeochromocytoma, lymphoma/malignancy, chronic infection, medications such as SSRIs/antidepressants, or neurological causes if asymmetric/unilateral).",
+      treatment: "Per AWMF S1 guidelines, first-line treatment is topical aluminium chloride hexahydrate antiperspirants (applied to dry skin at night). Second-line options by site include tap-water iontophoresis (palms/soles), intradermal botulinum toxin A (axillae/palms), topical anticholinergics (glycopyrronium), or oral anticholinergics/microwave thermolysis; surgical sympathectomy is reserved for severe refractory cases.",
+      followup: "Review efficacy and local irritation; investigate promptly if night sweats, weight loss, fever, or unilateral sweating develop.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Bilateral symmetric excessive focal sweating with normal skin (or secondary maceration), absent during sleep.",
+          commonSites: "Axillae, palms, soles, and forehead/scalp."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis using focal diagnostic criteria and HDSS; Minor starch–iodine test if mapping.",
+          stagingOrWorkup: "Exclude secondary hyperhidrosis if late-onset, generalised, asymmetric, or accompanied by night sweats."
+        },
+        management: {
+          firstLine: "Topical aluminium chloride antiperspirants applied to dry skin at bedtime.",
+          alternatives: "Tap-water iontophoresis (palms/soles), intradermal botulinum toxin A (axillae), topical/oral anticholinergics."
+        },
+        redFlags: [
+          "Nocturnal sweating (night sweats), unexplained weight loss, or fever",
+          "Asymmetric or unilateral sweating (neurological/thoracic lesion)",
+          "Late onset in adulthood or generalised sweating"
+        ]
+      },
+      crossLinks: {
+        praxis: ["1.18"],
+        handouts: ["1.18"]
+      },
+      references: [
+        {
+          title: "AWMF S1 Guideline: Definition und Therapie der primären Hyperhidrose (013-044)",
+          organization: "AWMF / DDG",
+          type: "guideline",
+          year: 2023,
+          version: "013-044",
+          url: "https://register.awmf.org/de/leitlinien/detail/013-044",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "Hyperhidrosis",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/hyperhidrosis",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "venous-leg-ulcer",
+      name: "Venous Leg Ulcer",
+      alternative: "Ulcus cruris venosum; venous stasis ulcer",
+      category: "other",
+      subcategory: "vascular-neoplasm",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "I83.0", label: "Varicose veins of lower extremities with ulcer", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A chronic, full-thickness skin defect of the lower leg—most often around the medial malleolus—caused by sustained ambulatory venous hypertension.",
+      clinical: "Typically presents as a shallow, irregularly shaped, granulating or fibrinous ulcer over the medial gaiter area, surrounded by stasis dermatitis, haemosiderin pigmentation, lipodermatosclerosis, or atrophie blanche. Always assess arterial perfusion (pedal pulses and ankle-brachial index, ABI) and venous duplex ultrasound before initiating compression.",
+      dermoscopy: "Dermoscopy is not the primary tool for venous ulcers, though it may help inspect wound-edge atypia when Marjolin ulcer (squamous cell carcinoma) or basal cell carcinoma is suspected; biopsy any refractory or rolled-edge ulcer.",
+      differential: "Consider arterial or mixed arteriovenous ulcer, diabetic/neuropathic ulcer, pyoderma gangrenosum (violaceous undermined border, pathergy), vasculitic ulcer, and ulcerated squamous or basal cell carcinoma.",
+      treatment: "Per AWMF S2k venous leg ulcer guidelines, cornerstone therapy is medical compression therapy (multi-component bandages or ulcer stocking systems) once significant peripheral arterial disease is excluded, paired with moist wound care, debridement, periwound skin protection, and early superficial venous intervention (endovenous ablation/sclerotherapy) to accelerate healing and prevent recurrence.",
+      followup: "Monitor ulcer size every 4 weeks; biopsy any ulcer failing to improve after 6–12 weeks of adequate compression or showing raised/rolled margins to exclude malignancy.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Shallow irregular ulcer with surrounding stasis changes (haemosiderin, lipodermatosclerosis, atrophie blanche).",
+          commonSites: "Medial malleolus and lower gaiter area of the leg."
+        },
+        diagnostics: {
+          confirmation: "Clinical evaluation + venous duplex ultrasound + mandatory ABI/arterial assessment before compression.",
+          stagingOrWorkup: "Biopsy non-healing (>6–12 weeks) or atypical ulcers to exclude SCC, BCC, or pyoderma gangrenosum."
+        },
+        management: {
+          firstLine: "Medical compression therapy (after excluding critical arterial ischaemia) + moist wound dressings + periwound barrier care.",
+          alternatives: "Vascular/phlebology referral for superficial venous ablation; modified light compression in mixed arterial-venous disease."
+        },
+        redFlags: [
+          "Severe pain, cold/pale foot, absent pulses, or ABI <0.5 (critical limb ischaemia)",
+          "Spreading cellulitis, fever, or systemic sepsis",
+          "Rolled/exophytic border or failure to heal after 3 months (biopsy to exclude Marjolin ulcer / SCC)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.37"]
+      },
+      references: [
+        {
+          title: "AWMF S2k Guideline: Diagnostik und Therapie des Ulcus cruris venosum (091-001)",
+          organization: "AWMF / DGP / DDG",
+          type: "guideline",
+          year: 2024,
+          version: "091-001",
+          url: "https://register.awmf.org/de/leitlinien/detail/091-001",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "Leg ulcer",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/leg-ulcer",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
     }
   ];
 
