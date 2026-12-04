@@ -111,15 +111,30 @@
     node("p", say("Educational use only. Not a substitute for diagnosis.", "Eğitim amaçlıdır. Tanı yerine geçmez."), root, "contrast-disclaimer");
     const about = node("details", "", root, "contrast-about");
     node("summary", say("About these comparisons", "Bu karşılaştırmalar hakkında"), about);
-    node("p", say("Teaching draft · clinician review required. Six curated comparisons include five in-situ and one 0.75 mm invasive melanoma, with non-melanoma controls. Two newly imported lesions belong to the same patient; some controls repeat. This is not an independent test set, screening prevalence or a diagnostic score.", "Eğitim taslağı · hekim incelemesi gerekir. Altı seçilmiş karşılaştırma, melanom dışı karşı örneklerle birlikte beş in situ ve bir 0,75 mm invaziv melanom içerir. Yeni aktarılan iki lezyon aynı hastaya aittir; bazı karşı örnekler tekrarlanır. Bu bağımsız test seti, tarama sıklığı veya tanısal puanlama değildir."), about);
+    node("p", say("Teaching draft · clinician review required. Curated comparisons pair histopathology-confirmed melanomas with source-confirmed non-melanoma look-alikes across face, acral, trunk/limb and pink/amelanotic sets. Some controls repeat; this is not an independent test set, screening prevalence or a diagnostic score.", "Eğitim taslağı · hekim incelemesi gerekir. Seçilmiş karşılaştırmalar yüz, akral, gövde/ekstremite ve pembe/amelanotik serilerinde histopatolojiyle doğrulanmış melanomları kaynakla doğrulanmış melanom dışı benzerleriyle eşleştirir. Bazı karşı örnekler tekrarlanır; bu bağımsız test seti, tarama sıklığı veya tanısal puanlama değildir."), about);
     node("p", say("Full images remain above. Zoom enlarges source pixels; it adds no detail. Suggested regions are editorial teaching drafts, not validated physician annotations, lesion boundaries or a grading target. Sources and devices differ; an image cannot prove Breslow or in-situ status. Source histopathology is separate from Docutis clinical review.", "Tam görseller yukarıda kalır. Büyütme kaynak piksellerini büyütür; ayrıntı eklemez. Önerilen bölgeler eğitsel taslaktır; doğrulanmış hekim anotasyonu, lezyon sınırı veya puanlama hedefi değildir. Kaynaklar ve cihazlar farklıdır; görüntü Breslow veya in situ durumunu kanıtlayamaz. Kaynak histopatolojisi Docutis klinik incelemesinden ayrıdır."), about);
     if (!queue.length) {
-      const startRow = node("div", "", root, "contrast-start-actions");
-      const earlyBtn = button("Start six early melanoma comparisons", "Altı erken melanom karşılaştırmasına başla", startRow, () => start(earlyLessons));
-      earlyBtn.classList.add("contrast-primary-btn");
+      const sets = [
+        ["face", "Face / lentigo maligna", "Yüz / lentigo maligna", (earlyLessons || []).filter(item => item.set === "face")],
+        ["acral", "Acral (palm & sole)", "Akral (el ve ayak tabanı)", (earlyLessons || []).filter(item => item.set === "acral")],
+        ["trunk", "Trunk & limb", "Gövde ve ekstremite", (earlyLessons || []).filter(item => item.set === "trunk")],
+        ["pink", "Pink / amelanotic", "Pembe / amelanotik", pinkLessons]
+      ].filter(([, , , items]) => items.length >= 3);
+      node("h4", say("Choose a comparison set", "Bir karşılaştırma serisi seçin"), root, "contrast-set-heading");
+      const setGrid = node("div", "", root, "contrast-set-picker");
+      sets.forEach(([setId, enName, trName, items]) => {
+        const labelText = say(enName, trName) + " · " + items.length + " " + say("pairs", "çift");
+        const setBtn = node("button", labelText, setGrid, "subtle-button contrast-set-btn");
+        setBtn.type = "button";
+        setBtn.setAttribute("data-set", setId);
+        setBtn.addEventListener("click", () => start(items));
+      });
+      const allBtn = node("button", say("All comparisons", "Tüm karşılaştırmalar") + " · " + lessons.length + " " + say("pairs", "çift"), setGrid, "subtle-button contrast-primary-btn contrast-set-btn");
+      allBtn.type = "button";
+      allBtn.setAttribute("data-set", "all");
+      allBtn.addEventListener("click", () => start(lessons));
       if (pinkLessons.length) {
-        button("Start pink lesion comparisons", "Pembe lezyon karşılaştırmalarına başla", startRow, () => start(pinkLessons));
-        node("p", say("Pink track: compare amelanotic or hypomelanotic melanoma with benign mimics. Some source melanomas are thick and none in this track is an in-situ example.", "Pembe seri: amelanotik veya hipomelanotik melanomu benign taklitleriyle karşılaştırın. Kaynaktaki bazı melanomlar kalındır; bu seride in situ örneği yoktur."), root, "contrast-muted");
+        node("p", say("Pink / amelanotic set: some source melanomas are thick and none in this set is an in-situ example.", "Pembe / amelanotik seri: kaynaktaki bazı melanomlar kalındır ve bu seride in situ örneği yoktur."), root, "contrast-muted");
       }
       const revisitBox = node("details", "", root, "contrast-revisit-box");
       node("summary", say("Revisit list (optional)", "Tekrar listesi (isteğe bağlı)") + (saved.length ? ` (${saved.length})` : ""), revisitBox);
