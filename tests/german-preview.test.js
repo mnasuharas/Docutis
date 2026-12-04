@@ -583,3 +583,18 @@ test("German backup feedback retained from rebased PR 195", () => {
     assert.ok(de && de !== en, en);
   }
 });
+
+test("German language option uses full Deutsch label without preview banner", () => {
+  const indexHtml = read("index.html");
+  const praxisHtml = read("praxis.html");
+  assert.doesNotMatch(indexHtml, /germanPreviewNotice/);
+  assert.doesNotMatch(indexHtml, /Deutsch \(Vorschau\)/);
+  assert.doesNotMatch(praxisHtml, /Deutsch \(Vorschau\)/);
+  assert.match(indexHtml, /<option value="de"[^>]*>Deutsch<\/option>/);
+  assert.match(praxisHtml, /<option value="de">Deutsch<\/option>/);
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  assert.equal(f.locale.translate("Start lesson 1"), "Lektion 1 starten");
+  assert.equal(f.locale.translate("Curriculum level 3: Pattern integration"), "Lehrplanstufe 3: Musterintegration");
+  assert.equal(f.locale.translate("Learn Melanoma"), "Melanom lernen");
+});

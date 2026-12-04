@@ -1372,6 +1372,10 @@
     if (match) return `${match[1]} ${match[1] === "1" ? "Fall angezeigt" : "Fälle angezeigt"}. Die Diagnose bleibt verborgen, bis du sie im Fall aufdeckst.`;
     match = text.match(/^Starter path · Case (\d+) of (\d+)$/);
     if (match) return `Einstiegslernpfad · Fall ${match[1]} von ${match[2]}`;
+    match = text.match(/^Start lesson (\d+)$/);
+    if (match) return `Lektion ${match[1]} starten`;
+    match = text.match(/^Curriculum level (\d+): (.+)$/);
+    if (match) return `Lehrplanstufe ${match[1]}: ${dictionary[match[2]] || match[2]}`;
     match = text.match(/^Image zoom (\d+) percent$/);
     if (match) return `Bildvergrößerung ${match[1]} Prozent`;
     match = text.match(/^Step (\d+) of (\d+): (.+)$/);
@@ -1498,12 +1502,10 @@
   function applyLanguage() {
     document.documentElement.lang = language;
     loadGermanReference();
-    const notice = document.getElementById("germanPreviewNotice");
-    if (notice) notice.hidden = language !== "de";
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=biopsy-guide-20261204";
+      script.src = "german-locale.js?v=german-complete-20261204";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
