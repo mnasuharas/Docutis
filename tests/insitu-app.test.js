@@ -87,7 +87,7 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
 }
 
 const ALL = require("../insitu-images.js").length;
-const SCRIPTS_BASE = ["insitu-data.js"];
+const SCRIPTS_BASE = ["insitu-data.js", "insitu-clue-media.js"];
 const SCRIPTS_QUIZ = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
 const names = page => page.doc.loaded.map(s => s.split("?")[0]);
 
@@ -155,7 +155,7 @@ test("nothing loads until the screen opens; the quiz data waits until the quiz t
   assert.deepEqual(names(page), SCRIPTS_BASE.concat(SCRIPTS_QUIZ));
   assert.equal(page.root.byClass("insitu-answer").length, 0, "diagnosis and management wait until after observation");
   await page.show();
-  assert.equal(page.doc.loaded.length, 1 + SCRIPTS_QUIZ.length, "a second visit does not reload scripts");
+  assert.equal(page.doc.loaded.length, SCRIPTS_BASE.length + SCRIPTS_QUIZ.length, "a second visit does not reload scripts");
 });
 
 test("the Turkish interface shows the requested titles, disclaimer and facial clue cards", async () => {

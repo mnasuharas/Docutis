@@ -5,8 +5,8 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "no-gamification-20261204c";
-  const BASE_SCRIPTS = ["insitu-data.js"];
+  const STAMP = "insitu-clues-media-20261205";
+  const BASE_SCRIPTS = ["insitu-data.js", "insitu-clue-media.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
   const STUDY_VIEWS = ["weak", "daily", "exam", "backup"];
@@ -24,10 +24,11 @@
   const pick = pair => {
     if (!pair || typeof pair !== "object") return pair || "";
     if (lang() === "tr") return pair.tr || pair.en || "";
-    if (lang() === "de") return german(pair.en || "");
+    if (lang() === "de") return pair.de || german(pair.en || "");
     return pair.en || "";
   };
   const say = (en, tr) => lang() === "tr" ? tr : german(en);
+  const say3 = (en, tr, de) => lang() === "tr" ? tr : (lang() === "de" ? de : en);
   window.addEventListener("docutis:locale-ready", () => { if (data) render(); });
 
   let data, images, engine, byId, notes, study;
@@ -104,6 +105,115 @@
     return keys;
   }
 
+  function clueMarkersSvg(markers, className) {
+    if (!markers || !markers.length || typeof document.createElementNS !== "function") return null;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("class", className);
+    svg.setAttribute("aria-hidden", "true");
+    markers.forEach(m => {
+      if (m.type === "circle") {
+        const c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", String(m.cx));
+        c.setAttribute("cy", String(m.cy));
+        c.setAttribute("r", String(m.r || 14));
+        svg.appendChild(c);
+      }
+    });
+    return svg;
+  }
+
+  function openClueZoom(imageRec, item, opener) {
+    const zoomImg = {
+      id: pick(imageRec.diagnosisLabel),
+      file: imageRec.file,
+      width: imageRec.width,
+      height: imageRec.height,
+      markers: item.markers || null,
+      caption: pick(item.caption)
+    };
+    if (engine) {
+      openZoom(zoomImg, false, opener);
+      return;
+    }
+    loadScripts(["insitu-engine.js"]).then(() => {
+      engine = window.DOCUTIS_INSITU_ENGINE;
+      openZoom(zoomImg, false, opener);
+    });
+  }
+
+  function clueGallery(card, clue) {
+    const media = window.DOCUTIS_INSITU_CLUE_MEDIA;
+    const entry = media && media.clues && media.clues[clue.id];
+    if (!entry) return;
+    const wrap = add(card, "div", null, "insitu-clue-media");
+    add(wrap, "h5", say3("Visual examples", "Görsel örnekler", "Bildbeispiele"));
+    if (entry.note) add(wrap, "p", pick(entry.note), "insitu-clue-note");
+    const items = entry.items || [];
+    if (!items.length) return;
+
+    const grid = add(wrap, "div", null, "insitu-clue-gallery");
+    const roleLabels = {
+      contrast: say3("Contrast", "Karşılaştırma", "Kontrast"),
+      overview: say3("Overview", "Genel görünüm", "Übersicht"),
+      sequential: say3("Follow-up", "Takip", "Verlauf")
+    };
+    const uniqueImages = [];
+    const seenIds = new Set();
+
+    items.forEach(item => {
+      const rec = media.images[item.imageId];
+      if (!rec) return;
+      if (!seenIds.has(rec.id)) {
+        seenIds.add(rec.id);
+        uniqueImages.push(rec);
+      }
+      const isWide = item.role === "sequential" || (rec.width / rec.height > 1.8);
+      const fig = add(grid, "figure", null, "insitu-clue-figure" + (isWide ? " insitu-clue-figure-wide" : ""));
+      const thumbBtn = add(fig, "button", null, "insitu-clue-thumb-btn", {
+        type: "button",
+        "aria-label": say3("Enlarge: ", "Büyüt: ", "Vergrößern: ") + pick(rec.diagnosisLabel)
+      });
+      const box = add(thumbBtn, "span", null, "insitu-clue-thumb-box" + (isWide ? " insitu-clue-thumb-wide" : ""));
+      add(box, "img", null, "insitu-clue-thumb-img", {
+        src: rec.file,
+        alt: pick(item.caption),
+        loading: "lazy",
+        width: String(rec.width),
+        height: String(rec.height)
+      });
+      if (!isWide && item.markers && item.markers.length) {
+        const svg = clueMarkersSvg(item.markers, "insitu-clue-overlay");
+        if (svg) box.appendChild(svg);
+      }
+      if (item.role && roleLabels[item.role]) {
+        add(box, "span", roleLabels[item.role], "insitu-clue-badge");
+      }
+      add(box, "span", "⤢", "insitu-clue-zoom-pill", { "aria-hidden": "true" });
+      thumbBtn.addEventListener("click", () => openClueZoom(rec, item, thumbBtn));
+      add(fig, "figcaption", pick(item.caption), "insitu-clue-caption");
+    });
+
+    if (uniqueImages.length) {
+      const credits = add(wrap, "details", null, "insitu-source-list insitu-clue-credits");
+      add(credits, "summary", say3(
+        "Image credits (" + uniqueImages.length + ")",
+        "Görsel kaynakları (" + uniqueImages.length + ")",
+        "Bildnachweise (" + uniqueImages.length + ")"
+      ));
+      const list = add(credits, "ol");
+      uniqueImages.forEach(rec => {
+        const li = add(list, "li");
+        add(li, "span", pick(rec.diagnosisLabel) + " — " + rec.attribution + " (");
+        link(li, rec.license.name, rec.license.url);
+        add(li, "span", ") · ");
+        link(li, say3("Source", "Kaynak", "Quelle"), rec.sourceUrl);
+      });
+    }
+  }
+
   function clueCard(parent, clue, index) {
     const card = add(parent, "article", null, "insitu-card");
     const head = add(card, "h4", null, "insitu-card-title");
@@ -113,6 +223,7 @@
     add(card, "p", pick(clue.looks));
     add(card, "h5", pick(data.ui.whyHeading));
     add(card, "p", pick(clue.why));
+    clueGallery(card, clue);
     chips(card, clue.sources);
   }
 
@@ -558,7 +669,12 @@
     const level = add(bar, "output", "×1", "insitu-zoom-level", { "aria-label": pick(z.level) });
     const controls = add(bar, "div", null, "insitu-zoom-controls");
     const frame = add(overlay, "div", null, "insitu-zoom-frame", { tabindex: "0", role: "group", "aria-label": pick(z.title) + ": " + (hideId ? say("Dermoscopy image to classify", "Sınıflandırılacak dermoskopi görüntüsü") : image.id) });
-    const picture = add(frame, "img", null, "insitu-zoom-image", { src: image.file, alt: hideId ? say("Dermoscopy image to classify", "Sınıflandırılacak dermoskopi görüntüsü") : say("Dermoscopy image ", "Dermoskopi görüntüsü ") + image.id, draggable: "false" });
+    const stage = add(frame, "div", null, "insitu-zoom-stage");
+    const picture = add(stage, "img", null, "insitu-zoom-image", { src: image.file, alt: hideId ? say("Dermoscopy image to classify", "Sınıflandırılacak dermoskopi görüntüsü") : say("Dermoscopy image ", "Dermoskopi görüntüsü ") + image.id, draggable: "false" });
+    if (image.markers && image.markers.length) {
+      const overlaySvg = clueMarkersSvg(image.markers, "insitu-zoom-overlay");
+      if (overlaySvg) stage.appendChild(overlaySvg);
+    }
     add(overlay, "p", pick(z.hint), "insitu-zoom-hint");
     const status = add(overlay, "p", null, "insitu-zoom-status insitu-muted", { role: "status" });
 
@@ -569,12 +685,12 @@
       st.frame = { width: Math.max(1, rect.width), height: Math.max(1, rect.height) };
       const fit = Math.min(st.frame.width / st.natural.width, st.frame.height / st.natural.height);
       st.content = { width: st.natural.width * fit, height: st.natural.height * fit };
-      picture.style.width = st.content.width + "px";
-      picture.style.height = st.content.height + "px";
+      stage.style.width = st.content.width + "px";
+      stage.style.height = st.content.height + "px";
     }
     function apply(next) {
       st.view = engine.clampView(next, st.content, st.frame);
-      picture.style.transform = "translate(" + st.view.x + "px," + st.view.y + "px) scale(" + st.view.scale + ")";
+      stage.style.transform = "translate(" + st.view.x + "px," + st.view.y + "px) scale(" + st.view.scale + ")";
       level.textContent = "×" + (Math.round(st.view.scale * 10) / 10).toString().replace(".", lang() === "tr" ? "," : ".");
     }
     const centre = () => ({ x: st.frame.width / 2, y: st.frame.height / 2 });
@@ -629,6 +745,9 @@
     frame.addEventListener("pointercancel", release);
     frame.addEventListener("wheel", event => { event.preventDefault(); zoomTo(st.view.scale * Math.exp(-event.deltaY * 0.0018), local(event)); }, { passive: false });
 
+    if (image.caption) {
+      add(overlay, "p", image.caption, "insitu-zoom-note");
+    }
     if (image.original && image.original.url) {
       const mb = (image.original.bytes / 1048576).toFixed(1).replace(".", lang() === "tr" ? "," : ".");
       const original = button(overlay, pick(z.original), () => {
