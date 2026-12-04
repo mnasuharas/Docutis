@@ -106,16 +106,47 @@
 
 .praxis-catalog-header select { margin-inline-start: .4rem; }
 
-.praxis-catalog-tabs a,
-.praxis-catalog-list a {
-  display: block;
-  padding: .65rem .8rem;
+.praxis-catalog-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .65rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.praxis-catalog-header a:hover {
+  background: var(--color-surface-accent);
+  text-decoration: none;
+}
+
+.praxis-catalog-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.praxis-catalog-tabs a:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-accent);
+  color: var(--color-accent-strong);
+  text-decoration: none;
 }
 
 .praxis-catalog-tabs a[aria-current="page"] {
-  background: var(--color-surface-accent);
-  border-radius: .35rem;
-  font-weight: 650;
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: #ffffff;
 }
 
 .praxis-search {
@@ -126,31 +157,107 @@
 
 .praxis-search input {
   min-width: 0;
-  padding: .6rem;
+  min-height: 44px;
+  padding: .6rem .85rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .praxis-catalog-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: .6rem;
+  gap: .75rem;
   padding: 0;
   list-style: none;
 }
 
 .praxis-catalog-list li {
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: .45rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(15, 35, 31, 0.04);
   overflow-wrap: anywhere;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
-.praxis-catalog-list span {
-  color: var(--color-text-secondary);
+.praxis-catalog-list li:hover,
+.praxis-catalog-list li:focus-within {
+  border-color: var(--color-accent);
+  background: var(--color-surface-accent);
+  box-shadow: 0 6px 18px rgba(15, 35, 31, 0.08);
+  transform: translateY(-1px);
+}
+
+.praxis-catalog-list a {
   display: block;
-  font-size: .9rem;
+  position: relative;
+  min-height: 44px;
+  padding: .85rem 2.25rem .85rem 1rem;
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.praxis-catalog-list a::after {
+  content: "→";
+  position: absolute;
+  right: .9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  font-weight: 400;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.praxis-catalog-list a:hover,
+.praxis-catalog-list a:focus-visible {
+  color: var(--color-accent-strong);
   text-decoration: none;
 }
 
-.praxis-catalog-list li > span { padding: 0 .8rem .65rem; }
+.praxis-catalog-list a:hover::after,
+.praxis-catalog-list a:focus-visible::after {
+  color: var(--color-accent);
+  transform: translate(2px, -50%);
+}
+
+.praxis-catalog-list a:focus-visible,
+.praxis-catalog-tabs a:focus-visible,
+.praxis-catalog-header a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.praxis-catalog-list span {
+  margin-top: .2rem;
+  color: var(--color-text-secondary);
+  display: block;
+  font-size: .875rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.praxis-catalog-list li > span { padding: 0 1rem .8rem; margin-top: -.35rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .praxis-catalog-header a,
+  .praxis-catalog-tabs a,
+  .praxis-catalog-list li,
+  .praxis-catalog-list a::after {
+    transition: none;
+  }
+
+  .praxis-catalog-list li:hover,
+  .praxis-catalog-list li:focus-within,
+  .praxis-catalog-list a:hover::after,
+  .praxis-catalog-list a:focus-visible::after {
+    transform: none;
+  }
+}
 
 /* Long compound German chapter names must wrap on a 390px screen. */
 .praxis-catalog h1,

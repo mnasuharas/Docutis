@@ -55,3 +55,9 @@ test("source-derived chapters do not gain product-specific prescriptions by impo
       /\d+\s*(?:mg|µg)\b|\[OFF-LABEL\]|\bRp\./i, id);
   }
 });
+
+test("praxis catalogue topic cards remove default link underlines and keep visible keyboard focus", () => {
+  const css = read("praxis-pilot.css");
+  assert.match(css, /\.praxis-catalog-list a\s*\{[^}]*text-decoration:\s*none;/);
+  assert.match(css, /\.praxis-catalog-list a:focus-visible/);
+});
