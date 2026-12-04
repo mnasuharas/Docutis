@@ -132,11 +132,34 @@
 .insitu-zoom-step { min-width: 44px; font-size: 1.3rem; padding: 4px 12px; }
 .insitu-zoom-frame { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: var(--radius-md); background: #000; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .insitu-zoom-frame:active { cursor: grabbing; }
-.insitu-zoom-image { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.insitu-zoom-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.insitu-zoom-image { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; pointer-events: none; }
+.insitu-zoom-overlay, .insitu-clue-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.insitu-zoom-overlay circle, .insitu-clue-overlay circle { fill: none; stroke: #ffd54a; stroke-width: 1.8; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px rgba(0,0,0,0.85)); }
 .insitu-zoom-hint, .insitu-zoom-status, .insitu-zoom-note { margin: 0; font-size: .85rem; color: #c3ccd2; }
 .insitu-zoom .insitu-muted { color: #c3ccd2; }
 .insitu-zoom-original { align-self: flex-start; min-height: 44px; }
-@media (prefers-reduced-motion: reduce) { .insitu-zoom-image { will-change: auto; } }
+@media (prefers-reduced-motion: reduce) { .insitu-zoom-stage, .insitu-zoom-image { will-change: auto; } }
+
+/* Clue card visual gallery */
+.insitu-clue-media { margin-top: 12px; }
+.insitu-clue-note { margin: 4px 0 8px; padding: 8px 10px; border-left: 3px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); font-size: .86rem; color: var(--color-text-secondary); }
+.insitu-clue-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 4px; }
+.insitu-clue-figure { margin: 0; min-width: 0; display: grid; gap: 5px; align-content: start; }
+.insitu-clue-figure-wide { grid-column: 1 / -1; }
+.insitu-clue-thumb-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: #14191e; cursor: zoom-in; overflow: hidden; }
+.insitu-clue-thumb-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.insitu-clue-thumb-box { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+.insitu-clue-thumb-box.insitu-clue-thumb-wide { aspect-ratio: auto; max-height: 210px; background: #14191e; }
+.insitu-clue-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.insitu-clue-thumb-wide .insitu-clue-thumb-img { height: auto; max-height: 210px; object-fit: contain; }
+.insitu-clue-badge { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 999px; background: rgba(13, 17, 20, 0.84); color: #fff; font-size: .72rem; font-weight: 700; line-height: 1.3; pointer-events: none; }
+.insitu-clue-zoom-pill { position: absolute; right: 6px; bottom: 6px; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: rgba(13, 17, 20, 0.78); color: #fff; font-size: .78rem; pointer-events: none; }
+.insitu-clue-caption { font-size: .82rem; line-height: 1.35; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.insitu-clue-credits { margin-top: 4px; }
+@media (max-width: 520px) {
+  .insitu-clue-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 800px) {
   .insitu-compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

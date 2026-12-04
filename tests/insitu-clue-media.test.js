@@ -1,0 +1,55 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+
+function loadInSituGlobals() {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "insitu-data.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(root, "insitu-clue-media.js"), "utf8"), ctx);
+  return ctx.window;
+}
+
+test("every In Situ trunk and face clue has at least 2 verified, licensed images", () => {
+  const win = loadInSituGlobals();
+  const data = win.DOCUTIS_INSITU;
+  const media = win.DOCUTIS_INSITU_CLUE_MEDIA;
+  assert.ok(data && media, "Expected DOCUTIS_INSITU and DOCUTIS_INSITU_CLUE_MEDIA");
+
+  const allClues = [...(data.trunkClues || []), ...(data.faceClues || [])];
+  assert.equal(allClues.length, 14);
+
+  for (const clue of allClues) {
+    const entry = media.clues[clue.id];
+    assert.ok(entry, `Missing clue media entry for ${clue.id}`);
+    assert.ok(Array.isArray(entry.items) && entry.items.length >= 2, `Expected >= 2 images for ${clue.id}`);
+
+    for (const item of entry.items) {
+      const rec = media.images[item.imageId];
+      assert.ok(rec, `Missing image record ${item.imageId} referenced by ${clue.id}`);
+      assert.ok(rec.file && fs.existsSync(path.join(root, rec.file)), `Missing file ${rec.file}`);
+      if (rec.file.startsWith("assets/media/insitu-clues/")) {
+        const size = fs.statSync(path.join(root, rec.file)).size;
+        assert.ok(size <= 120 * 1024, `${rec.file} exceeds 120 KB (${size} bytes)`);
+      }
+      assert.ok(rec.width > 0 && rec.height > 0, `Invalid dimensions for ${rec.id}`);
+      assert.ok(rec.license && rec.license.name && rec.license.url, `Missing license for ${rec.id}`);
+      assert.ok(rec.attribution, `Missing attribution for ${rec.id}`);
+      assert.ok(rec.sourceUrl && rec.sourceUrl.startsWith("https://"), `Missing sourceUrl for ${rec.id}`);
+      for (const lang of ["en", "tr", "de"]) {
+        assert.ok(rec.diagnosisLabel && rec.diagnosisLabel[lang], `Missing diagnosisLabel.${lang} for ${rec.id}`);
+        assert.ok(item.caption && item.caption[lang], `Missing caption.${lang} for ${clue.id}/${item.imageId}`);
+      }
+    }
+  }
+});
+
+test("insitu-app.js lazy-loads insitu-clue-media.js in BASE_SCRIPTS", () => {
+  const src = fs.readFileSync(path.join(root, "insitu-app.js"), "utf8");
+  assert.match(src, /const BASE_SCRIPTS = \[[^\]]*"insitu-clue-media\.js"/);
+});
