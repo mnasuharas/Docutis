@@ -6,8 +6,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317324e'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ED%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Dermatoloji polikliniği için tanı, tedavi ve takip notları; hekim incelemesi bekleyen eğitim taslakları ve Türkçe hasta bilgilendirme metinleri.">
   <title>Docutis · Poliklinik Rehberi</title>
-  <link rel="stylesheet" href="style.css?v=hc-1">
-  <link rel="stylesheet" href="praxis-pilot.css?v=praxis-cards-20261204">
+  <link rel="stylesheet" href="style.css?v=image-callouts-20261203">
+  <link rel="stylesheet" href="studio.css?v=clean-top-nav-20261204">
+  <link rel="stylesheet" href="praxis-pilot.css?v=praxis-restyle-20261204">
   <script src="data.js" defer></script>
   <script src="praxis-pilot-data.js?v=tr-no-german-20261128b" defer></script>
   <script src="praxis-catalog-data.js?v=natural-tr-20261204" defer></script>
@@ -15,21 +16,38 @@
   <script src="german-reference-locale.js?v=german-reference-profiles-complete-20261203" defer></script>
   <script src="praxis-title-tr.js?v=tr-titles-1" defer></script>
   <script src="praxis-pilot.js?v=natural-tr-20261204" defer></script>
-  <script src="praxis-catalog.js?v=poliklinik-tr-20261204" defer></script>
+  <script src="praxis-catalog.js?v=praxis-restyle-20261204" defer></script>
 </head>
 <body>
   <a href="#praxis-content" class="skip-link" id="praxisSkipLink">İçeriğe geç</a>
-  <main class="praxis-catalog" id="praxis-content">
-    <header class="praxis-catalog-header">
-      <a href="./">← Docutis</a>
-      <label for="praxisLanguage"><span id="praxisLanguageLabel">Dil / Language</span>
-        <select id="praxisLanguage">
-          <option value="tr">Türkçe</option>
+  <header class="site-header">
+    <nav class="nav" id="praxisNav" aria-label="Ana gezinme">
+      <a class="brand" href="index.html#mainContent" aria-label="Docutis">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="logo">Docutis</span>
+      </a>
+      <div class="primary-links">
+        <a href="praxis.html" data-nav="practice" aria-current="page">Poliklinik</a>
+        <a href="index.html#mainContent" data-nav="home">Ana Sayfa</a>
+        <a href="index.html#learn" data-nav="cases">Vakalar</a>
+        <a href="index.html#patterns" data-nav="patterns">Paternler</a>
+        <a href="index.html#inSituModule" data-nav="insitu">In Situ Avcısı</a>
+        <a href="index.html#nachsorgeModule" data-nav="followup">Tümör Takibi</a>
+        <a href="index.html#biopsyExcisionModule" data-nav="biopsy">Biyopsi ve Eksizyon</a>
+        <a href="index.html#searchPanel" data-nav="reference">Tanı Rehberi</a>
+        <a href="index.html#about" data-nav="about">Hakkında</a>
+      </div>
+      <label class="language-switch" for="praxisLanguage"><span class="language-label" id="praxisLanguageLabel">Dil</span><select id="praxisLanguage" aria-label="Dil">
           <option value="en">English</option>
+          <option value="tr" selected>Türkçe</option>
           <option value="de">Deutsch</option>
-        </select>
-      </label>
-    </header>
+        </select><span class="language-pill" aria-hidden="true"><svg class="language-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="language-code">TR</span><span class="language-caret">&#9662;</span></span></label>
+      <div class="nav-oss" aria-label="Open-source project links">
+        <a href="https://github.com/mnasuharas/Docutis" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main class="praxis-catalog" id="praxis-content" tabindex="-1">
     <div id="praxisCatalogApp"></div>
     <noscript><p>Poliklinik rehberini görüntülemek için JavaScript gerekir. JavaScript is required for the practice catalogue.</p></noscript>
   </main>

@@ -20,6 +20,8 @@
     "Docutis · Practice": "Docutis · Praxis",
     "Practice archive of treatment considerations for German dermatology. Educational draft pending clinician review.": "Praxisarchiv mit Behandlungsüberlegungen für die Dermatologie in Deutschland. Lehrentwurf, ärztliche Prüfung ausstehend.",
     "Language": "Sprache",
+    "Primary navigation": "Hauptnavigation",
+    "Open-source project links": "Links zum Open-Source-Projekt",
     "Skip to content": "Zum Inhalt springen",
     "Turkish Patient Information": "Türkische Patienteninformation",
     "Practice Catalogue": "Praxisverzeichnis",
@@ -35,6 +37,18 @@
     "Related Docutis Reference Pages": "Zugehörige Docutis-Nachschlageeinträge",
     "← All Patient Notes": "← Alle Patientenhinweise"
   };
+  // Same labels as the main site's top navigation, so the two pages read as one site.
+  const navLabels = {
+    practice: ["Practice", "Poliklinik", "Praxis"],
+    home: ["Home", "Ana Sayfa", "Startseite"],
+    cases: ["Cases", "Vakalar", "Fälle"],
+    patterns: ["Patterns", "Paternler", "Muster"],
+    insitu: ["In Situ Hunter", "In Situ Avcısı", "In-Situ-Trainer"],
+    followup: ["Follow-Up", "Tümör Takibi", "Nachsorge"],
+    biopsy: ["Biopsy & Excision", "Biyopsi ve Eksizyon", "Biopsie & Exzision"],
+    reference: ["Reference", "Tanı Rehberi", "Nachschlagewerk"],
+    about: ["About", "Hakkında", "Über Docutis"]
+  };
   const say = (en, tr) => language.value === "tr" ? tr : language.value === "de" ? (deChrome[en] || en) : en;
   function localize() {
     document.documentElement.lang = language.value;
@@ -45,6 +59,13 @@
       "Dermatoloji polikliniği için tanı, tedavi ve takip notları; hekim incelemesi bekleyen eğitim taslakları ve Türkçe hasta bilgilendirme metinleri."
     ));
     document.getElementById("praxisLanguageLabel").textContent = say("Language", "Dil");
+    language.setAttribute("aria-label", say("Language", "Dil"));
+    const code = document.querySelector(".language-code");
+    if (code) code.textContent = language.value.toUpperCase();
+    const index = language.value === "tr" ? 1 : language.value === "de" ? 2 : 0;
+    for (const item of document.querySelectorAll("[data-nav]")) item.textContent = navLabels[item.dataset.nav][index];
+    document.getElementById("praxisNav").setAttribute("aria-label", say("Primary navigation", "Ana gezinme"));
+    document.querySelector(".nav-oss")?.setAttribute("aria-label", say("Open-source project links", "Açık kaynak proje bağlantıları"));
     document.getElementById("praxisSkipLink").textContent = say("Skip to content", "İçeriğe geç");
   }
 
@@ -71,22 +92,25 @@
   function showDirectory() {
     const entries = handoutList ? Object.entries(handouts).sort((a, b) =>
       parseInt(a[1].page, 10) - parseInt(b[1].page, 10)) : Object.entries(chapters);
-    add(root, "h1", handoutList ? say("Turkish Patient Information", "Türkçe Hasta Bilgilendirme")
+    const hero = add(root, "section", "", "praxis-hero");
+    add(hero, "p", say("Practice", "Poliklinik"), "eyebrow").setAttribute("aria-hidden", "true");
+    add(hero, "h1", handoutList ? say("Turkish Patient Information", "Türkçe Hasta Bilgilendirme")
       : say("Practice Catalogue", "Poliklinik Rehberi"));
-    add(root, "p", handoutList
+    add(hero, "p", handoutList
       ? say("Clinician previews. Distribution awaits physician review.", "Hekim önizlemeleri. Hasta dağıtımı için hekim onayı bekleniyor.")
-      : say("Treatment considerations, red flags and sources for German dermatology practice.", "Almanya’da dermatoloji polikliniğinde tanı, tedavi ve takip için kısa bilgiler, alarm bulguları ve kaynaklar."));
+      : say("Treatment considerations, red flags and sources for German dermatology practice.", "Almanya’da dermatoloji polikliniğinde tanı, tedavi ve takip için kısa bilgiler, alarm bulguları ve kaynaklar."), "studio-lead");
     const tabs = add(root, "nav", "", "praxis-catalog-tabs");
     tabs.setAttribute("aria-label", say("Practice", "Poliklinik"));
     const chapterTab = link(tabs, say("Chapters", "Hastalıklar") + " · " + Object.keys(chapters).length, "praxis.html");
     const handoutTab = link(tabs, say("Patient Information", "Hasta Bilgilendirme") + " · " + Object.keys(handouts).length, "praxis.html?view=handouts");
     (handoutList ? handoutTab : chapterTab).setAttribute("aria-current", "page");
 
-    const label = add(root, "label", say("Search in German or Turkish", "Tanı veya konu ara"), "praxis-search");
+    const label = add(root, "label", "", "praxis-search");
+    add(label, "span", say("Search in German or Turkish", "Tanı veya konu ara"), "praxis-search-label");
     const input = add(label, "input");
     input.type = "search";
     input.value = query;
-    const status = add(root, "p", "", "praxis-source-note");
+    const status = add(root, "p", "", "praxis-source-note praxis-result-count");
     status.setAttribute("role", "status");
     const list = add(root, "ul", "", "praxis-catalog-list");
 
@@ -125,9 +149,10 @@
   function render() {
     localize();
     root.replaceChildren();
+    root.classList.toggle("praxis-detail", Boolean((chapterId && Object.hasOwn(chapters, chapterId)) || (handoutId && Object.hasOwn(handouts, handoutId))));
     if (chapterId && Object.hasOwn(chapters, chapterId)) {
       const chapter = chapters[chapterId];
-      link(root, say("← All Practice Chapters", "← Poliklinik Rehberine Dön"), "praxis.html");
+      link(root, say("← All Practice Chapters", "← Poliklinik Rehberine Dön"), "praxis.html").className = "praxis-back";
       add(root, "h1", say(chapter.germanName, titlesTr.chapters[chapterId] || chapter.turkishName)).lang = say("de", "tr");
       if (chapter.conditions.length) {
         const links = add(root, "ul", "", "praxis-sources");
@@ -141,7 +166,7 @@
       }
       mountChapter(root, chapterId);
     } else if (handoutId && Object.hasOwn(handouts, handoutId)) {
-      link(root, say("← All Patient Notes", "← Tüm Hasta Notları"), "praxis.html?view=handouts");
+      link(root, say("← All Patient Notes", "← Tüm Hasta Notları"), "praxis.html?view=handouts").className = "praxis-back";
       add(root, "h1", handouts[handoutId].title).lang = "tr";
       mountOnlyHandout(root, handoutId);
     } else {
