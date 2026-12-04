@@ -4,6 +4,7 @@
   if (!caseTemplate) return;
   const insituTemplate = document.getElementById("insituScripts");
   const biopsyTemplate = document.getElementById("biopsyScripts");
+  const referenceTemplate = document.getElementById("referenceScripts");
   const localeTemplate = document.getElementById("localeScripts");
   const scriptNodes = template => template ? Array.from(template.content.querySelectorAll("script[src]")) : [];
   const sources = template => scriptNodes(template).map(script => script.getAttribute("src"));
@@ -28,6 +29,7 @@
   const localePaths = sources(localeTemplate);
   const insituPaths = sources(insituTemplate);
   const biopsyPaths = sources(biopsyTemplate);
+  const referencePaths = sources(referenceTemplate);
   const localeGlobals = ["DOCUTIS_TRAINING_LOCALE", "DOCUTIS_CASE_PROSE_LOCALE"];
   const running = new Map();
   const preloaded = new Set();
@@ -35,6 +37,7 @@
   let localePending;
   let insituPending;
   let biopsyPending;
+  let referencePending;
   let redispatching = false;
   let localeReady = false;
 
@@ -147,6 +150,17 @@
       throw error;
     });
     return biopsyPending;
+  };
+  window.DOCUTIS_LOAD_REFERENCE = function () {
+    if (!referencePaths.length) return Promise.resolve();
+    if (!referencePending) referencePending = (async () => {
+      preload(referencePaths);
+      for (const path of referencePaths) await loadScript(path);
+    })().catch(error => {
+      referencePending = null;
+      throw error;
+    });
+    return referencePending;
   };
 
   function turkish() {

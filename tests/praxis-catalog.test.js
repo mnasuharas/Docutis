@@ -8,7 +8,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const context = vm.createContext({ window: {} });
-for (const name of ["data.js", "praxis-pilot-data.js", "praxis-catalog-data.js"]) {
+for (const name of ["data.js", "outpatient-data.js", "praxis-pilot-data.js", "praxis-catalog-data.js"]) {
   vm.runInContext(read(name), context);
 }
 const { DOCUTIS_DATA: diseases, DOCUTIS_PRAXIS_CATALOG: catalog, DOCUTIS_PRAXIS_PILOT: pilot } = context.window;

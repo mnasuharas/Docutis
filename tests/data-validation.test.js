@@ -352,3 +352,61 @@ test("nail and immunobullous extension records retain primary sources, coding an
     for (const doi of dois) assert.ok(condition(id).references.some(reference => reference.doi === doi), `${id} is missing ${doi}`);
   }
 });
+
+test("lazy-loaded outpatient records match schema, review gate, Turkish/German translations, and resolvable cross-links", () => {
+  const ctx = { window: {} };
+  vm.runInNewContext(source, ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "outpatient-data.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "outpatient-locale.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "case-data.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "pattern-data.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "early-clue-data.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "contrast-lab-media.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "contrast-lab-data.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "praxis-catalog-data.js"), "utf8"), ctx);
+
+  const outpatientIds = ctx.window.DOCUTIS_OUTPATIENT_IDS;
+  assert.ok(Array.isArray(outpatientIds) && outpatientIds.length >= 14);
+  const all = ctx.window.DOCUTIS_DATA.diseases;
+  assert.equal(new Set(all.map(d => d.id)).size, all.length, "disease IDs remain unique");
+
+  const categoryIds = new Set(ctx.window.DOCUTIS_DATA.categories.map(c => c.id));
+  const subcategoryIds = new Set(ctx.window.DOCUTIS_DATA.subcategories.map(s => s.id));
+  const caseIds = new Set(ctx.window.DOCUTIS_CASES.cases.map(c => c.id));
+  const patternIds = new Set(ctx.window.DOCUTIS_PATTERNS.patterns.map(p => p.id));
+  const contrastIds = new Set(ctx.window.DOCUTIS_CONTRAST_LAB.map(c => c.id));
+  const praxisChapters = ctx.window.DOCUTIS_PRAXIS_CATALOG.chapters;
+  const praxisHandouts = ctx.window.DOCUTIS_PRAXIS_CATALOG.handouts;
+  const trProse = ctx.window.DOCUTIS_OUTPATIENT_LOCALE;
+  const trNames = ctx.window.DOCUTIS_OUTPATIENT_NAMES;
+
+  for (const id of outpatientIds) {
+    const disease = all.find(d => d.id === id);
+    assert.ok(disease, `missing outpatient record ${id}`);
+    for (const field of requiredFields) {
+      assert.ok(field in disease, `${id} missing ${field}`);
+      assert.ok(typeof disease[field] === "object" || String(disease[field]).trim(), `${id} empty ${field}`);
+    }
+    assert.ok(categoryIds.has(disease.category), `${id} unknown category ${disease.category}`);
+    assert.ok(subcategoryIds.has(disease.subcategory), `${id} unknown subcategory ${disease.subcategory}`);
+    assert.equal(disease.reviewStatus, "clinician review required");
+    assert.equal(disease.clinicalReview, null);
+    assert.ok(disease.references.length >= 2, `${id} needs >= 2 references`);
+    for (const ref of disease.references) {
+      for (const sf of sourceFields) assert.ok(sf in ref, `${id} ref missing ${sf}`);
+      assert.ok(allowedSourceTypes.has(ref.type), `${id} invalid ref type ${ref.type}`);
+      assert.match(ref.url, /^https:\/\//, `${id} ref url must be https`);
+    }
+    assert.ok(trNames[disease.name], `${id} missing Turkish condition name`);
+    for (const field of ["description", "clinical", "dermoscopy", "differential", "treatment", "followup"]) {
+      assert.ok(trProse[disease[field]], `${id} missing Turkish translation for ${field}`);
+    }
+    if (disease.crossLinks) {
+      for (const cid of disease.crossLinks.cases || []) assert.ok(caseIds.has(cid), `${id} bad case link ${cid}`);
+      for (const pid of disease.crossLinks.patterns || []) assert.ok(patternIds.has(pid), `${id} bad pattern link ${pid}`);
+      for (const xid of disease.crossLinks.contrast || []) assert.ok(contrastIds.has(xid), `${id} bad contrast link ${xid}`);
+      for (const chid of disease.crossLinks.praxis || []) assert.ok(Object.hasOwn(praxisChapters, chid), `${id} bad praxis link ${chid}`);
+      for (const hid of disease.crossLinks.handouts || []) assert.ok(Object.hasOwn(praxisHandouts, hid), `${id} bad handout link ${hid}`);
+    }
+  }
+});

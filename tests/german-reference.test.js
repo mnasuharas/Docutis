@@ -41,14 +41,16 @@ function fixture(saved = "en") {
   };
 }
 
-test("all reference records have German core prose, separate from the source records", () => {
+test("all reference records (including lazy-loaded outpatient records) have German core prose, separate from the source records", () => {
   const page = fixture("de");
+  page.load("outpatient-data.js");
+  page.load("outpatient-locale.js");
   page.go("reference");
   page.load("german-locale.js");
   page.load("german-reference-locale.js");
   const dictionary = page.w.DOCUTIS_GERMAN_REFERENCE;
   const fields = ["description", "clinical", "dermoscopy", "differential", "treatment", "followup"];
-  assert.ok(page.w.DOCUTIS_DATA.diseases.length >= 65);
+  assert.ok(page.w.DOCUTIS_DATA.diseases.length >= 79);
   for (const record of page.w.DOCUTIS_DATA.diseases) {
     for (const field of fields) {
       const en = record[field];
