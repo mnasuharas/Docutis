@@ -72,7 +72,7 @@ const collect = `(rootSelector) => {
   const found = [];
   const push = (text, where) => {
     const value = String(text || "").replace(/\\s+/g, " ").trim();
-    if (value.length < 3 || allowed.test(value) || /^https?:\\/\\//.test(value) || /^CC BY\\b/.test(value) || /\\bet al\\b/.test(value) || /\\bAJCC\\b/.test(value) || /\\bTables?\\s+\\d/.test(value) || /\\d{4};\\d+/.test(value)) return;
+    if (value.length < 3 || allowed.test(value) || /^https?:\\/\\//.test(value) || /^CC BY\\b/.test(value) || /\\bet al\\b/.test(value) || /\\bAJCC\\b/.test(value) || /\\bPMC\\d+\\b/.test(value) || /\\bTables?\\s+\\d/.test(value) || /\\d{4};\\d+/.test(value)) return;
     if (english.test(value)) found.push(where + ": " + value.slice(0, 220));
   };
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
