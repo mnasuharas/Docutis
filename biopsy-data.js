@@ -1,4 +1,4 @@
-/* Biopsy & Excision teaching data (EN/TR; German translations live in german-locale.js).
+/* Biopsy & Excision outpatient resident atlas (EN/TR; German translations live in german-locale.js).
    Educational use only. Does not replace supervised surgical training or local guidelines. */
 (function () {
   "use strict";
@@ -118,6 +118,174 @@
     }
   ];
 
+  const photos = {
+    "punch-4mm": {
+      src: "assets/media/biopsy/biopsy-punch-4mm.jpg",
+      width: 960,
+      height: 720,
+      creator: "Ajay Kumar Chaurasiya",
+      title: "Disposable Biopsy Punch-4 mm",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Disposable_Biopsy_Punch-4_mm.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      consentBasis: "Instrument photograph only; no patient depicted. Released under CC BY-SA 4.0 on Wikimedia Commons."
+    },
+    "punch-defects": {
+      src: "assets/media/biopsy/biopsy-punch-defects.jpg",
+      width: 960,
+      height: 640,
+      creator: "Zpuckr200",
+      title: "A human skin explant with punch biopsies removed",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:A_human_skin_explant_with_punch_biopsies_removed.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      consentBasis: "De-identified ex vivo skin explant tissue sample; no identifiable person. Released under CC BY-SA 4.0 on Wikimedia Commons."
+    },
+    "punch-formalin": {
+      src: "assets/media/biopsy/biopsy-punch-formalin.jpg",
+      width: 960,
+      height: 720,
+      creator: "Ajay Kumar Chaurasiya",
+      title: "Punch Biopsy",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Punch_Biopsy.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      consentBasis: "Specimen container photograph only; no patient depicted. Released under CC BY-SA 4.0 on Wikimedia Commons."
+    },
+    "marking-defect": {
+      src: "assets/media/biopsy/biopsy-marking-defect.jpg",
+      width: 620,
+      height: 372,
+      creator: "Forgood2",
+      title: "Mohs Surgery Excision Defect Below the Right Eye",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Mohs_Surgery_Excision_Defect_Below_the_Right_Eye.png",
+      license: "CC0 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      consentBasis: "Author-contributed surgical close-up with no full-face identification, dedicated to the public domain under CC0 1.0 on Wikimedia Commons."
+    },
+    "primary-closure": {
+      src: "assets/media/biopsy/biopsy-primary-closure.jpg",
+      width: 762,
+      height: 448,
+      creator: "Forgood2",
+      title: "Mohs Surgery Primary Closure Below the Right Eye",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Mohs_Surgery_Primary_Closure_Below_the_Right_Eye.png",
+      license: "CC0 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      consentBasis: "Author-contributed surgical close-up with no full-face identification, dedicated to the public domain under CC0 1.0 on Wikimedia Commons."
+    },
+    "eyelid-suturing": {
+      src: "assets/media/biopsy/biopsy-eyelid-suturing.jpg",
+      width: 960,
+      height: 640,
+      creator: "Richard Balikian MD",
+      title: "Upper Blepharoplasty Suture Closure",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Upper_Blepharoplasty_Suture_Closure.jpg",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+      consentBasis: "Intraoperative close-up of eyelid crease suturing only; no identifiable face. Released under CC BY 4.0 on Wikimedia Commons."
+    },
+    "scalp-closure": {
+      src: "assets/media/biopsy/biopsy-scalp-closure.jpg",
+      width: 886,
+      height: 1332,
+      creator: "A.prkic",
+      title: "Forehead scalp defect picture 3",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Forehead_scalp_defect_picture_3.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      consentBasis: "Eyes and lower face masked by the source author; released under CC BY-SA 3.0 on Wikimedia Commons."
+    },
+    "shoulder-closure": {
+      src: "assets/media/biopsy/biopsy-shoulder-closure.jpg",
+      width: 960,
+      height: 720,
+      creator: "Whoisjohngalt",
+      title: "Mohs Shoulder 66 Year Old",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Mohs_Shoulder_66_Year_Old.jpg",
+      license: "CC0 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      consentBasis: "Close-up of shoulder wound only; no face or identifying features. Dedicated to the public domain under CC0 1.0 on Wikimedia Commons."
+    },
+    "nail-melanoma": {
+      src: "assets/media/cases/case-45-clinical.jpg",
+      width: 590,
+      height: 525,
+      creator: "Emi Dika and coauthors",
+      title: "Nail-unit melanoma clinical photograph",
+      sourceUrl: "https://doi.org/10.3390/jcm10030478",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      consentBasis: "The article states that written informed consent was obtained from the patients. The frame shows a toe only."
+    },
+    "acral-sole": {
+      src: "assets/media/cases/case-46-clinical.jpg",
+      width: 394,
+      height: 300,
+      creator: "Akari Terada and coauthors",
+      title: "Agminated melanocytic nevi of the sole",
+      sourceUrl: "https://doi.org/10.1016/j.jdcr.2026.05.048",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      consentBasis: "The article states that written consent was obtained from the patient. The frame shows sole skin only."
+    },
+    "scalp-defect": {
+      src: "assets/media/biopsy/biopsy-scalp-defect.jpg",
+      width: 886,
+      height: 1332,
+      creator: "A.prkic",
+      title: "Forehead scalp defect picture 1",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Forehead_scalp_defect_picture_1.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      consentBasis: "Eyes and lower face masked by the source author; released under CC BY-SA 3.0 on Wikimedia Commons."
+    },
+    "scalp-healed": {
+      src: "assets/media/biopsy/biopsy-scalp-healed.jpg",
+      width: 886,
+      height: 1332,
+      creator: "A.prkic",
+      title: "Forehead scalp defect picture 4",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Forehead_scalp_defect_picture_4.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      consentBasis: "Eyes and lower face masked by the source author; released under CC BY-SA 3.0 on Wikimedia Commons."
+    },
+    "specimen-formalin": {
+      src: "assets/media/biopsy/biopsy-specimen-formalin.jpg",
+      width: 960,
+      height: 720,
+      creator: "Ajay Kumar Chaurasiya",
+      title: "Biopsy in formalin",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Biopsy_in_formalin.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      consentBasis: "Specimen container photograph only; no patient depicted. Released under CC BY-SA 4.0 on Wikimedia Commons."
+    },
+    "gross-sectioning": {
+      src: "assets/media/biopsy/biopsy-gross-sectioning.jpg",
+      width: 960,
+      height: 968,
+      creator: "Mikael Häggström, M.D.",
+      title: "Tissue selection from skin excision with 4-8 mm suspected malignant lesion",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Tissue_selection_from_skin_excision_with_4-8_mm_suspected_malignant_lesion.png",
+      license: "CC0 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      consentBasis: "Gross pathology specimen diagram/photograph dedicated to the public domain under CC0 1.0 on Wikimedia Commons."
+    },
+    "bread-loafing": {
+      src: "assets/media/biopsy/biopsy-bread-loafing.jpg",
+      width: 640,
+      height: 480,
+      creator: "Northerncedar",
+      title: "Bread loafing",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Bread_loafing.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      consentBasis: "Gross pathology sectioning photograph; no patient depicted. Released under CC BY-SA 3.0 on Wikimedia Commons."
+    }
+  };
+
   const modules = [
     {
       id: "technique",
@@ -127,42 +295,81 @@
         en: "Match the biopsy or excision method to the suspected diagnosis, depth requirement, and anatomical site so the pathologist receives an interpretable specimen.",
         tr: "Biyopsi veya eksizyon yöntemini ön tanıya, gereken derinliğe ve anatomik bölgeye göre seçin; böylece patolojiye yorumlanabilir bir örnek ulaşsın."
       },
-      svg: "biopsy-angles",
+      steps: [
+        {
+          photoId: "punch-4mm",
+          caption: {
+            en: "Select a 3–4 mm disposable punch for diagnostic sampling of non-melanoma tumours or inflammatory dermatoses.",
+            tr: "Melanom dışı tümörlerde veya inflamatuvar dermatozlarda tanısal örnekleme için 3–4 mm tek kullanımlık punch seçin."
+          },
+          alt: {
+            en: "Sterile 4 mm disposable skin biopsy punch in blister pack",
+            tr: "Ambalajında steril 4 mm tek kullanımlık deri biyopsi punch'ı"
+          }
+        },
+        {
+          photoId: "punch-defects",
+          caption: {
+            en: "Rotate the punch perpendicular (90°) down to the subcutis so epidermis, dermis, and fat stay intact.",
+            tr: "Epidermis, dermis ve yağ dokusunun bütün kalması için punch'ı 90° dik açıyla subkutise dek döndürerek ilerletin."
+          },
+          alt: {
+            en: "Full-thickness circular punch biopsy defects on skin",
+            tr: "Deride tam kat yuvarlak punch biyopsi defektleri"
+          }
+        },
+        {
+          photoId: "punch-formalin",
+          caption: {
+            en: "Lift the core gently without crushing and place it immediately into 10% buffered formalin.",
+            tr: "Doku silindirini ezmeden nazikçe kaldırın ve hemen %10 tamponlu formaline koyun."
+          },
+          alt: {
+            en: "Cylindrical skin punch biopsy core submerged in formalin vial",
+            tr: "Formalin şişesi içinde silindirik punch biyopsi örneği"
+          }
+        }
+      ],
       cards: [
         {
           title: { en: "Shave & Deep Saucerization", tr: "Tıraş (Shave) ve Derin Saucerization" },
           body: {
             en: "Superficial shave removes epidermis and upper dermis for clearly benign exophytic lesions (e.g. seborrheic keratosis, skin tags) or superficial basal cell carcinoma confirmation. Deep saucerization reaches the reticular dermis but still risks transecting the base of an invasive tumour.",
             tr: "Yüzeyel tıraş (shave) biyopsi, açıkça benign ekzofitik lezyonlarda (ör. seboreik keratoz, akrokordon) veya yüzeyel bazal hücreli karsinom doğrulamasında epidermis ve üst dermisi alır. Derin saucerization retiküler dermise ulaşır ancak invaziv bir tümörün tabanını kesme riskini hâlâ taşır."
-          }
+          },
+          citationIds: ["pmc-alguire", "awmf-bcc"]
         },
         {
           title: { en: "Curettage — When NOT to Use", tr: "Küretaj — Ne Zaman UYGULANMAZ" },
           body: {
             en: "Curettage fragments tissue and destroys architectural orientation and deep margins. Never curette suspected melanoma, invasive squamous cell carcinoma, or infiltrative/morpheaform basal cell carcinoma.",
             tr: "Küretaj dokuyu parçalar; yapısal bütünlüğü ve derin cerrahi sınır değerlendirmesini ortadan kaldırır. Melanom şüphesi, invaziv skuamöz hücreli karsinom veya infiltratif/morfeiform bazal hücreli karsinomda asla küretaj yapmayın."
-          }
+          },
+          citationIds: ["awmf-melanoma", "awmf-cscc", "awmf-bcc"]
         },
         {
           title: { en: "Punch Biopsy (3–4 mm Typical)", tr: "Punch Biyopsi (Genellikle 3–4 mm)" },
           body: {
             en: "A 3–4 mm cylindrical punch captures epidermis, dermis, and superficial subcutis, making it standard for inflammatory dermatoses (sample the active border), alopecia (4 mm parallel to hair shafts), and confirming non-melanoma skin cancer before definitive planning.",
             tr: "3–4 mm silindirik punch; epidermis, dermis ve yüzeyel subkutisi birlikte alır. İnflamatuvar dermatozlarda (aktif kenardan), alopeside (kıl şaftlarına paralel 4 mm) ve kesin cerrahi öncesi melanom dışı deri kanseri doğrulamasında standarttır."
-          }
+          },
+          citationIds: ["pmc-alguire"]
         },
         {
           title: { en: "Incisional vs Excisional Biopsy", tr: "İnsizyonel ve Eksizyonel Biyopsi" },
           body: {
             en: "Excisional biopsy removes the entire lesion into subcutis with a narrow margin (around 2 mm for suspected melanoma) and is preferred whenever feasible. Incisional biopsy is reserved for large or cosmetically sensitive lesions (e.g. facial lentigo maligna, large acral lesions) where immediate complete excision is impractical.",
             tr: "Eksizyonel biyopsi lezyonun tamamını subkutise dek dar bir sınırla (melanom şüphesinde yaklaşık 2 mm) çıkarır ve mümkün olduğunda tercih edilir. İnsizyonel biyopsi, doğrudan tam eksizyonun pratik olmadığı büyük veya kozmetik açıdan hassas lezyonlara (ör. yüzde lentigo maligna, büyük akral lezyonlar) saklanır."
-          }
+          },
+          citationIds: ["awmf-melanoma", "eado-melanoma"]
         }
       ],
       table: {
         title: { en: "Technique Selection by Clinical Scenario", tr: "Klinik Senaryoya Göre Teknik Seçimi" },
+        citationIds: ["awmf-melanoma", "eado-melanoma", "awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "pmc-alguire", "pmc-grover-nail", "pmc-dika-nail"],
         headers: {
-          en: ["Suspected Lesion", "Preferred Approach", "Avoid / Red Flag", "Source"],
-          tr: ["Şüphelenilen Lezyon", "Önerilen Yaklaşım", "Kaçınılacak / Kırmızı Bayrak", "Kaynak"]
+          en: ["Suspected Lesion", "Preferred Approach", "Avoid / Red Flag"],
+          tr: ["Şüphelenilen Lezyon", "Önerilen Yaklaşım", "Kaçınılacak / Kırmızı Bayrak"]
         },
         rows: [
           {
@@ -170,14 +377,12 @@
               en: [
                 "Suspected melanoma",
                 "Complete excisional biopsy with ~2 mm lateral margin into subcutis.",
-                "Avoid superficial shave or curettage; partial punch only for large facial/acral lesions.",
-                "AWMF S3 Melanoma (2020); EADO (2025)"
+                "Avoid superficial shave or curettage; partial punch only for large facial/acral lesions."
               ],
               tr: [
                 "Melanom şüphesi",
                 "Subkutise uzanan ~2 mm lateral sınırla tam eksizyonel biyopsi.",
-                "Yüzeyel shave ve küretajdan kaçının; kısmi punch yalnızca büyük yüz/akral lezyonlarda.",
-                "AWMF S3 Melanom (2020); EADO (2025)"
+                "Yüzeyel shave ve küretajdan kaçının; kısmi punch yalnızca büyük yüz/akral lezyonlarda."
               ]
             },
             citationIds: ["awmf-melanoma", "eado-melanoma"]
@@ -187,14 +392,12 @@
               en: [
                 "Basal cell carcinoma (BCC)",
                 "3–4 mm punch or deep shave to confirm subtype; primary excision (3–5 mm) for small low-risk lesions.",
-                "Superficial shave can miss deep infiltrative/morpheaform components.",
-                "AWMF S2k BCC (2023); EADO (2023)"
+                "Superficial shave can miss deep infiltrative/morpheaform components."
               ],
               tr: [
                 "Bazal hücreli karsinom (BCC)",
                 "Alt tipi doğrulamak için 3–4 mm punch veya derin shave; küçük düşük riskli lezyonda 3–5 mm primer eksizyon.",
-                "Yüzeyel shave derin infiltratif/morfeiform bileşeni atlayabilir.",
-                "AWMF S2k BCC (2023); EADO (2023)"
+                "Yüzeyel shave derin infiltratif/morfeiform bileşeni atlayabilir."
               ]
             },
             citationIds: ["awmf-bcc", "eado-bcc"]
@@ -204,14 +407,12 @@
               en: [
                 "cSCC / Keratoacanthoma",
                 "Excisional or deep incisional biopsy reaching subcutis to assess invasion depth.",
-                "Superficial shave cannot distinguish keratoacanthoma from invasive cSCC.",
-                "AWMF S3 AK & cSCC (2023); EADO (2023)"
+                "Superficial shave cannot distinguish keratoacanthoma from invasive cSCC."
               ],
               tr: [
                 "cSCC / Keratoakantom",
                 "İnvazyon derinliğini değerlendirmek için subkutise ulaşan eksizyonel veya derin insizyonel biyopsi.",
-                "Yüzeyel shave, keratoakantomu invaziv cSCC'den ayıramaz.",
-                "AWMF S3 AK & cSCC (2023); EADO (2023)"
+                "Yüzeyel shave, keratoakantomu invaziv cSCC'den ayıramaz."
               ]
             },
             citationIds: ["awmf-cscc", "eado-cscc"]
@@ -221,14 +422,12 @@
               en: [
                 "Inflammatory dermatoses",
                 "4 mm punch from an active, untreated border (include subcutis if panniculitis suspected).",
-                "Avoid excoriated, secondary-infected, or resolving lesions.",
-                "Alguire & Mathes (1998)"
+                "Avoid excoriated, secondary-infected, or resolving lesions."
               ],
               tr: [
                 "İnflamatuvar dermatozlar",
                 "Aktif, tedavi edilmemiş kenardan 4 mm punch (pannikülit şüphesinde subkutisi dahil edin).",
-                "Ekskoriye, sekonder enfekte veya gerilemekte olan lezyonlardan kaçının.",
-                "Alguire & Mathes (1998)"
+                "Ekskoriye, sekonder enfekte veya gerilemekte olan lezyonlardan kaçının."
               ]
             },
             citationIds: ["pmc-alguire"]
@@ -238,14 +437,12 @@
               en: [
                 "Nail unit / Acral pigment",
                 "Matrix punch (<=3 mm) for narrow bands; lateral longitudinal excision for wider or lateral lesions.",
-                "Do not biopsy only the nail plate; refer complex matrix lesions.",
-                "Grover & Bansal (2018); Dika et al. (2023)"
+                "Do not biopsy only the nail plate; refer complex matrix lesions."
               ],
               tr: [
                 "Tırnak ünitesi / Akral pigment",
                 "Dar bantlarda <=3 mm matriks punch; geniş veya lateral lezyonlarda lateral longitudinal eksizyon.",
-                "Yalnızca tırnak plağından biyopsi almayın; karmaşık matriks lezyonlarını yönlendirin.",
-                "Grover & Bansal (2018); Dika et al. (2023)"
+                "Yalnızca tırnak plağından biyopsi almayın; karmaşık matriks lezyonlarını yönlendirin."
               ]
             },
             citationIds: ["pmc-grover-nail", "pmc-dika-nail"]
@@ -255,14 +452,12 @@
               en: [
                 "Scalp alopecia",
                 "4 mm punch oriented strictly parallel to emerging hair shafts into subcutis.",
-                "Oblique angles transect follicles and reduce diagnostic yield.",
-                "Alguire & Mathes (1998)"
+                "Oblique angles transect follicles and reduce diagnostic yield."
               ],
               tr: [
                 "Saçlı deri alopesisi",
                 "Çıkan kıl şaftlarına tam paralel yönde subkutise kadar 4 mm punch.",
-                "Eğik açılar folikülleri keser ve tanısal verimi düşürür.",
-                "Alguire & Mathes (1998)"
+                "Eğik açılar folikülleri keser ve tanısal verimi düşürür."
               ]
             },
             citationIds: ["pmc-alguire"]
@@ -286,6 +481,15 @@
           }
         ]
       },
+      refer: {
+        title: { en: "When to Refer", tr: "Ne Zaman Sevk Edilmeli" },
+        items: [
+          {
+            en: "Large facial lentigo maligna, nail-matrix lesions, or lesions near free margins where partial sampling or reconstruction requires specialist dermatosurgery.",
+            tr: "Kısmi örnekleme veya onarım için uzman dermatoşirürji gerektiren büyük yüz lentigo maligna, tırnak matriksi veya serbest kenar lezyonları."
+          }
+        ]
+      },
       sourceIds: ["awmf-melanoma", "eado-melanoma", "awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "pmc-alguire", "pmc-grover-nail", "pmc-dika-nail"]
     },
     {
@@ -297,34 +501,62 @@
         tr: "Lokal anestezi anatomiyi bozmadan önce lezyon sınırlarını, güvenlik payını ve gerilim çizgilerini işaretleyin; örneği hem onarım hem patoloji için yönlendirin."
       },
       svg: "ellipse-rstl",
+      steps: [
+        {
+          photoId: "marking-defect",
+          caption: {
+            en: "Mark the fusiform ellipse along relaxed skin tension lines before infiltration; here, purple markings align with the cheek/nasolabial crease.",
+            tr: "İnfiltrasyon öncesi fuziform elipsi gevşek deri gerilim çizgileri boyunca işaretleyin; burada mor çizgiler yanak/nazolabial olukla hizalanmıştır."
+          },
+          alt: {
+            en: "Purple surgical skin markings around a fusiform excision defect below the right eye",
+            tr: "Sağ göz altında fuziform eksizyon defekti çevresinde mor cerrahi işaretleme çizgileri"
+          }
+        },
+        {
+          photoId: "primary-closure",
+          caption: {
+            en: "After excision into subcutis, verify tension-free linear approximation without distorting adjacent free margins.",
+            tr: "Subkutise dek eksizyon sonrası komşu serbest kenarları çekmeden gerilimsiz doğrusal kapanmayı doğrulayın."
+          },
+          alt: {
+            en: "Primary linear suture closure of the infraorbital defect aligned with facial crease",
+            tr: "Yüz çizgisiyle hizalanmış infraorbital defektin primer doğrusal sütür kapatması"
+          }
+        }
+      ],
       cards: [
         {
           title: { en: "Mark Before Anaesthesia", tr: "Anestezi Öncesi İşaretleme" },
           body: {
             en: "Outline the clinical/dermoscopic lesion border first, then draw the planned surgical margin and ellipse with a surgical skin marker before injecting local anaesthetic. Infiltration swells tissues and epinephrine blanches erythema, obscuring true borders.",
             tr: "Lokal anestezik enjekte etmeden önce klinik/dermoskopik lezyon sınırını, ardından planlanan cerrahi sınırı ve elipsi cerrahi kalemle çizin. İnfiltrasyon dokuyu şişirir, adrenalin ise eritemi soldurarak gerçek sınırları gizler."
-          }
+          },
+          citationIds: ["pmc-alguire"]
         },
         {
           title: { en: "Ellipse Geometry (3:1–4:1, <=30°)", tr: "Elips Geometrisi (3:1–4:1, <=30°)" },
           body: {
-            en: "Classic fusiform excisions use a length-to-width ratio of 3:1 to 4:1 with apical (vertex) angles of 30° or less to prevent standing-cone ('dog-ear') deformities. Mathematical modelling (Zou et al., 2023) notes that exact 3:1 geometry can yield wider angles depending on curvature, so check apices visually before incising.",
-            tr: "Klasik fuziform eksizyonlarda 'köpek kulağı' (standing-cone) deformitesini önlemek için 3:1–4:1 uzunluk:genişlik oranı ve <=30° tepe açısı kullanılır. Matematiksel modellemeler (Zou ve ark., 2023) eğriliğe bağlı olarak 3:1 oranın daha geniş açılar verebildiğini gösterdiğinden kesi öncesi uçları görsel olarak kontrol edin."
-          }
+            en: "Classic fusiform excisions use a length-to-width ratio of 3:1 to 4:1 with apical (vertex) angles of 30° or less to prevent standing-cone ('dog-ear') deformities. Mathematical modelling notes that exact 3:1 geometry can yield wider angles depending on curvature, so check apices visually before incising.",
+            tr: "Klasik fuziform eksizyonlarda 'köpek kulağı' (standing-cone) deformitesini önlemek için 3:1–4:1 uzunluk:genişlik oranı ve <=30° tepe açısı kullanılır. Matematiksel modellemeler eğriliğe bağlı olarak 3:1 oranın daha geniş açılar verebildiğini gösterdiğinden kesi öncesi uçları görsel olarak kontrol edin."
+          },
+          citationIds: ["pmc-kang-dogear", "pmc-zou-ellipse"]
         },
         {
           title: { en: "RSTL & Melanoma Limb Exception", tr: "RSTL ve Ekstremite Melanomu İstisnası" },
           body: {
             en: "Orient standard excisions parallel to Relaxed Skin Tension Lines (RSTLs) to minimize closure tension and scar widening. Exception: for suspected melanoma on the extremities, orient the diagnostic excision longitudinally along the limb axis (considering lymphatic drainage and future wide re-excision).",
             tr: "Standart eksizyonları kapatma gerilimini ve skar genişlemesini azaltmak için Gevşek Deri Gerilim Çizgilerine (RSTL) paralel planlayın. İstisna: ekstremitelerde melanom şüphesinde, lenfatik drenaj ve olası geniş re-eksizyon nedeniyle tanısal eksizyonu ekstremite aksına paralel (longitudinal) yönlendirin."
-          }
+          },
+          citationIds: ["awmf-melanoma", "pmc-alguire"]
         },
         {
           title: { en: "Orientation Suture for Pathology", tr: "Patoloji İçin Yön Sütürü" },
           body: {
             en: "Place a single non-absorbable orientation stitch (for example at 12 o'clock / superior) immediately upon excision and record its exact anatomical meaning on the pathology request form.",
             tr: "Eksizyonun hemen ardından tek bir emilmeyen yön sütürü (örneğin saat 12 / süperior) koyun ve bunun tam anatomik karşılığını patoloji istem formuna yazın."
-          }
+          },
+          citationIds: ["awmf-melanoma"]
         }
       ],
       pitfalls: {
@@ -344,6 +576,15 @@
           }
         ]
       },
+      refer: {
+        title: { en: "When to Refer", tr: "Ne Zaman Sevk Edilmeli" },
+        items: [
+          {
+            en: "When planned margins or ellipse length would cross a cosmetic subunit boundary, pull a free margin (eyelid, lip, nasal ala), or require a local flap.",
+            tr: "Planlanan sınır veya elips uzunluğu kozmetik alt ünite sınırını aşacaksa, serbest kenarı (göz kapağı, dudak, burun kanadı) çekecekse ya da lokal flep gerektirecekse."
+          }
+        ]
+      },
       sourceIds: ["awmf-melanoma", "pmc-kang-dogear", "pmc-zou-ellipse", "pmc-alguire"]
     },
     {
@@ -354,48 +595,111 @@
         en: "Anatomical landmarks, cosmetic subunits, danger zones, and closure considerations across six outpatient body regions.",
         tr: "Poliklinik pratiğinde altı anatomik bölgede önemli işaret noktaları, kozmetik alt üniteler, tehlike bölgeleri ve kapatma yaklaşımları."
       },
+      steps: [
+        {
+          photoId: "eyelid-suturing",
+          caption: {
+            en: "Face / Periocular: place fine 5-0 or 6-0 monofilament sutures along natural creases without tension on free margins.",
+            tr: "Yüz / Periorbital: serbest kenarlarda gerilim oluşturmadan doğal kıvrımlar boyunca ince 5-0 veya 6-0 monofilaman sütürler koyun."
+          },
+          alt: {
+            en: "Intraoperative fine suture closure along the upper eyelid crease",
+            tr: "Üst göz kapağı kıvrımı boyunca intraoperatif ince sütür kapatması"
+          }
+        },
+        {
+          photoId: "scalp-closure",
+          caption: {
+            en: "Scalp / Forehead: bevel incisions parallel to hair shafts and control brisk galeal bleeding; larger defects require flap planning.",
+            tr: "Saçlı deri / Alın: kesileri kıl şaftlarına paralel açıyla yapın ve galea kanamasını kontrol edin; geniş defektler flep planlaması gerektirir."
+          },
+          alt: {
+            en: "Interrupted suture closure of a forehead and scalp reconstruction",
+            tr: "Alın ve saçlı deri rekonstrüksiyonunun tek tek sütürlerle kapatılması"
+          }
+        },
+        {
+          photoId: "shoulder-closure",
+          caption: {
+            en: "Trunk & Shoulder: high resting tension requires buried dermal sutures and 10–14 days of epidermal support to limit scar widening.",
+            tr: "Gövde ve Omuz: yüksek istirahat gerilimi skar genişlemesini önlemek için gömülü dermal sütür ve 10–14 günlük epidermal destek gerektirir."
+          },
+          alt: {
+            en: "Closed surgical incision on the shoulder one week after excision",
+            tr: "Eksizyondan bir hafta sonra omuzdaki kapalı cerrahi kesi"
+          }
+        },
+        {
+          photoId: "nail-melanoma",
+          caption: {
+            en: "Nail Unit: longitudinal melanonychia or nail-plate dystrophy requires matrix evaluation; refer suspected nail melanoma.",
+            tr: "Tırnak Ünitesi: longitudinal melanonişi veya plak distrofisi matriks değerlendirmesi gerektirir; tırnak melanomu şüphesini sevk edin."
+          },
+          alt: {
+            en: "Clinical photograph of longitudinal melanonychia with nail plate dystrophy",
+            tr: "Tırnak plağı distrofisiyle birlikte longitudinal melanonişi klinik fotoğrafı"
+          }
+        },
+        {
+          photoId: "acral-sole",
+          caption: {
+            en: "Acral Sole: thick stratum corneum and minimal laxity limit primary closure; plan biopsy orientation carefully.",
+            tr: "Akral Taban: kalın stratum korneum ve sınırlı deri gevşekliği primer kapatmayı sınırlar; biyopsi yönünü dikkatle planlayın."
+          },
+          alt: {
+            en: "Clinical photograph of pigmented macules on plantar skin",
+            tr: "Plantar deride pigmente maküllerin klinik fotoğrafı"
+          }
+        }
+      ],
       cards: [
         {
           title: { en: "Face: Subunits, Free Margins & Nerve Danger Zones", tr: "Yüz: Alt Üniteler, Serbest Kenarlar ve Sinir Tehlike Bölgeleri" },
           body: {
             en: "Respect cosmetic subunits and avoid distorting free margins (eyelid, lip, nasal ala). Temporal branch of CN VII: runs superficially over the zygomatic arch inside the triangle (0.5 cm below tragus to 1.5–2.0 cm above lateral brow and 1.5–2.0 cm lateral to outer canthus) — injury causes frontalis paralysis. Marginal mandibular branch: runs up to 1–2 cm below the inferior mandibular border posterior to the facial vessels — injury causes asymmetric smile/lower lip drop.",
             tr: "Kozmetik alt ünitelere uyun ve serbest kenarları (göz kapağı, dudak, burun kanadı) çekmeyin. Fasiyal sinirin temporal dalı: zigomatik ark üzerinde yüzeyel seyreder (tragustan 0,5 cm aşağıdan lateral kaşın 1,5–2,0 cm üstüne ve dış kantusun 1,5–2,0 cm lateraline uzanan üçgen) — yaralanması frontalis felcine yol açar. Marjinal mandibular dal: fasiyal damarların posteriorunda mandibula alt kenarının 1–2 cm altına dek inebilir — yaralanması asimetrik gülümsemeye yol açar."
-          }
+          },
+          citationIds: ["pmc-myckatyn-nerve"]
         },
         {
           title: { en: "Scalp: Vascularity, Hair Direction & Closure", tr: "Saçlı Deri: Damarlanma, Kıl Yönü ve Kapatma" },
           body: {
             en: "Rich vascularity leads to brisk bleeding; bevel incisions parallel to hair shafts to avoid permanent follicular transection and alopecia. Galeal inelasticity limits primary closure of larger defects; subgaleal undermining or referral for flap/secondary intention healing may be needed.",
             tr: "Zengin damarlanma hızlı kanamaya yol açar; kalıcı folikül kesisi ve alopesiyi önlemek için kesileri kıl şaftlarına paralel açıyla yapın. Galea esnekliğinin az olması büyük defektlerde primer kapatmayı sınırlar; subgaleal undermining veya flep/sekonder iyileşme için yönlendirme gerekebilir."
-          }
+          },
+          citationIds: ["pmc-alguire"]
         },
         {
           title: { en: "Trunk & Back: Tension & Spread Scars", tr: "Gövde ve Sırt: Gerilim ve Genişleyen Skarlar" },
           body: {
             en: "Thick dermis and high resting tension (especially upper back and shoulders) predispose to widened scars and dehiscence. Buried dermal absorbable sutures are essential to offload tension, and epidermal sutures often remain 10–14 days on the back.",
             tr: "Kalın dermis ve yüksek istirahat gerilimi (özellikle üst sırt ve omuzlar) skar genişlemesine ve yara ayrılmasına zemin hazırlar. Gerilimi azaltmak için gömülü dermal emilebilir sütürler şarttır; sırtta epidermal dikişler sıklıkla 10–14 gün bırakılır."
-          }
+          },
+          citationIds: ["pmc-alguire"]
         },
         {
           title: { en: "Extremities: Lymphatics & Dependent Oedema", tr: "Ekstremiteler: Lenfatikler ve Bağımlı Ödem" },
           body: {
             en: "Lower legs heal more slowly due to lower vascularity, thin subcutaneous tissue over the shin, and dependent oedema. For suspected melanoma on limbs, orient diagnostic excisions longitudinally along the extremity.",
             tr: "Alt ekstremiteler daha düşük damarlanma, tibia ön yüzünde ince subkutis ve bağımlı ödem nedeniyle daha yavaş iyileşir. Ekstremitelerde melanom şüphesinde tanısal eksizyonu ekstremite aksına paralel (longitudinal) planlayın."
-          }
+          },
+          citationIds: ["awmf-melanoma", "pmc-alguire"]
         },
         {
           title: { en: "Hands, Feet & Acral Skin", tr: "Eller, Ayaklar ve Akral Deri" },
           body: {
             en: "Thick stratum corneum and minimal skin laxity make primary closure tight; avoid deep blind dissection near digital nerves and tendons. For suspected acral melanoma, orient excisions carefully and refer complex plantar/digital reconstructions.",
             tr: "Kalın stratum korneum ve sınırlı deri gevşekliği primer kapatmayı gergin kılar; dijital sinirler ve tendonlar yakınında kör derin diseksiyondan kaçının. Akral melanom şüphesinde eksizyon yönünü dikkatle planlayın ve karmaşık plantar/dijital onarımları yönlendirin."
-          }
+          },
+          citationIds: ["awmf-melanoma"]
         },
         {
           title: { en: "Nail Unit: Matrix Preservation & Referral", tr: "Tırnak Ünitesi: Matriks Korunması ve Yönlendirme" },
           body: {
             en: "Narrow longitudinal melanonychia (<=3 mm) in the distal matrix may be sampled with a <=3 mm matrix punch; wider bands or lateral lesions often require lateral longitudinal excision. Refer proximal matrix lesions, suspected nail melanoma, or patients without local nail-surgery experience.",
             tr: "Distal matriksteki dar longitudinal melanonişi (<=3 mm) <=3 mm matriks punch ile örneklenebilir; daha geniş bantlar veya lateral lezyonlar sıklıkla lateral longitudinal eksizyon gerektirir. Proksimal matriks lezyonlarını, tırnak melanomu şüphesini veya cerrahi deneyimi olmayan olguları yönlendirin."
-          }
+          },
+          citationIds: ["pmc-grover-nail", "pmc-dika-nail"]
         }
       ],
       pitfalls: {
@@ -408,6 +712,15 @@
           {
             en: "Skipping buried dermal sutures on the upper back, leading to wound dehiscence after suture removal.",
             tr: "Üst sırtta gömülü dermal sütür koymamak; dikiş alımı sonrası yara ayrılmasına yol açar."
+          }
+        ]
+      },
+      refer: {
+        title: { en: "When to Refer", tr: "Ne Zaman Sevk Edilmeli" },
+        items: [
+          {
+            en: "Facial H-zone tumours, proximal nail-matrix lesions, large scalp defects needing flap/graft closure, or acral lesions near tendons and digital nerves.",
+            tr: "Yüzün H-zonu tümörleri, proksimal tırnak matriksi lezyonları, flep/greft gerektiren geniş saçlı deri defektleri veya tendon/dijital sinir komşuluğundaki akral lezyonlar."
           }
         ]
       },
@@ -427,21 +740,24 @@
           body: {
             en: "Plain lidocaine: maximum 4.5 mg/kg (commonly capped at ~300–350 mg). Lidocaine with epinephrine: maximum 7 mg/kg (commonly capped at ~500 mg). Aspirate before injecting in vascular zones and monitor for early systemic toxicity (perioral numbness, tinnitus).",
             tr: "Adrenalinsiz lidokain: maksimum 4,5 mg/kg (genellikle ~300–350 mg üst sınır). Adrenalinli lidokain: maksimum 7 mg/kg (genellikle ~500 mg üst sınır). Damarlı bölgelerde enjeksiyon öncesi aspire edin ve erken sistemik toksisite bulgularını (perioral uyuşma, kulak çınlaması) izleyin."
-          }
+          },
+          citationIds: ["pmc-alguire"]
         },
         {
           title: { en: "Epinephrine in Digits & Nose", tr: "Parmak ve Burunda Adrenalin Kullanımı" },
           body: {
-            en: "Prospective series (Lalonde et al., 2005: 3,110 consecutive finger/hand cases) show standard commercial lidocaine with epinephrine (1:100,000–1:200,000) is safe in healthy digits and nose, with phentolamine available as a reversal agent. Avoid or use extreme caution in severe peripheral vascular disease, active Raynaud's phenomenon, or thromboangiitis obliterans.",
-            tr: "Prospektif seriler (Lalonde ve ark., 2005: 3.110 ardışık el/parmak vakası), standart ticari adrenalinli lidokainin (1:100.000–1:200.000) sağlıklı parmak ve burunda güvenli olduğunu, gerekirse fentolamin ile geri döndürülebileceğini göstermektedir. Ağır periferik arter hastalığı, aktif Raynaud fenomeni veya tromboanjiitis obliteransta kaçının."
-          }
+            en: "Large prospective series show standard commercial lidocaine with epinephrine (1:100,000–1:200,000) is safe in healthy digits and nose, with phentolamine available as a reversal agent. Avoid or use extreme caution in severe peripheral vascular disease, active Raynaud's phenomenon, or thromboangiitis obliterans.",
+            tr: "Geniş prospektif seriler standart ticari adrenalinli lidokainin (1:100.000–1:200.000) sağlıklı parmak ve burunda güvenli olduğunu, gerekirse fentolamin ile geri döndürülebileceğini göstermektedir. Ağır periferik arter hastalığı, aktif Raynaud fenomeni veya tromboanjiitis obliteransta kaçının."
+          },
+          citationIds: ["pmc-lalonde-epi"]
         },
         {
           title: { en: "Anticoagulants & Antiplatelets", tr: "Antikoagülan ve Antiagreganlar" },
           body: {
-            en: "Scherer et al. (2021) and dermatologic surgery reviews support continuing single antiplatelet therapy (e.g. aspirin) and therapeutic warfarin (INR <=3.0–3.5) for minor cutaneous procedures, as stopping them raises thromboembolic risk. DOACs (apixaban, rivaroxaban, dabigatran, edoxaban) are also frequently continued for low-risk minor excisions with meticulous haemostasis; coordinate complex or dual-therapy patients with the prescribing physician.",
-            tr: "Scherer ve ark. (2021) ve dermatolojik cerrahi derlemeleri, kesilmesinin tromboembolik riski artırması nedeniyle minör kutanöz işlemlerde tekli antiagreganın (ör. aspirin) ve terapötik varfarinin (INR <=3,0–3,5) devamını destekler. DOAK'lar (apiksaban, rivaroksaban, dabigatran, edoksaban) da düşük kanama riskli minör eksizyonlarda özenli hemostazla sıklıkla devam ettirilir; karmaşık veya ikili tedavili hastaları reçete eden hekimle koordine edin."
-          }
+            en: "Systematic reviews support continuing single antiplatelet therapy (e.g. aspirin) and therapeutic warfarin (INR <=3.0–3.5) for minor cutaneous procedures, as stopping them raises thromboembolic risk. DOACs (apixaban, rivaroxaban, dabigatran, edoxaban) are also frequently continued for low-risk minor excisions with meticulous haemostasis; coordinate complex or dual-therapy patients with the prescribing physician.",
+            tr: "Sistematik derlemeler, kesilmesinin tromboembolik riski artırması nedeniyle minör kutanöz işlemlerde tekli antiagreganın (ör. aspirin) ve terapötik varfarinin (INR <=3,0–3,5) devamını destekler. DOAK'lar (apiksaban, rivaroksaban, dabigatran, edoksaban) da düşük kanama riskli minör eksizyonlarda özenli hemostazla sıklıkla devam ettirilir; karmaşık veya ikili tedavili hastaları reçete eden hekimle koordine edin."
+          },
+          citationIds: ["scherer-antithrombotic"]
         }
       ],
       pitfalls: {
@@ -457,6 +773,15 @@
           }
         ]
       },
+      refer: {
+        title: { en: "When to Refer", tr: "Ne Zaman Sevk Edilmeli" },
+        items: [
+          {
+            en: "High bleeding-risk procedures on dual antiplatelet/anticoagulant therapy, severe coagulopathy, or extensive reconstructions exceeding safe local anaesthetic dosing.",
+            tr: "İkili antiagregan/antikoagülan altında yüksek kanama riskli işlemler, ağır koagülopati veya güvenli lokal anestezik doz sınırını aşan geniş rekonstrüksiyonlar."
+          }
+        ]
+      },
       sourceIds: ["pmc-lalonde-epi", "scherer-antithrombotic", "pmc-alguire"]
     },
     {
@@ -467,11 +792,36 @@
         en: "Layered closure reduces tension and scar spread. Select suture calibre and removal timing by anatomical region.",
         tr: "Katmanlı kapatma gerilimi ve skar genişlemesini azaltır. Sütür kalınlığını ve dikiş alma zamanını anatomik bölgeye göre belirleyin."
       },
+      steps: [
+        {
+          photoId: "eyelid-suturing",
+          caption: {
+            en: "Approximate wound edges gently with fine monofilament sutures without strangulating oedematous tissue.",
+            tr: "Ödemli dokuyu boğmadan yara dudaklarını ince monofilaman sütürlerle nazikçe yaklaştırın."
+          },
+          alt: {
+            en: "Fine monofilament suture placement with needle driver and forceps",
+            tr: "Portegü ve penset ile ince monofilaman sütür yerleştirilmesi"
+          }
+        },
+        {
+          photoId: "shoulder-closure",
+          caption: {
+            en: "On high-tension trunk or shoulder sites, use buried dermal sutures and keep epidermal sutures 10–14 days.",
+            tr: "Yüksek gerilimli gövde veya omuz bölgelerinde gömülü dermal sütür kullanın ve epidermal dikişleri 10–14 gün tutun."
+          },
+          alt: {
+            en: "Healing shoulder excision scar one week post-operatively",
+            tr: "Ameliyattan bir hafta sonra omuzda iyileşen eksizyon skarı"
+          }
+        }
+      ],
       table: {
         title: { en: "Suture Material, Size & Removal Timing by Region", tr: "Bölgeye Göre Sütür Materyali, Kalınlığı ve Alım Zamanı" },
+        citationIds: ["pmc-alguire"],
         headers: {
-          en: ["Region", "Deep Dermal (Absorbable)", "Epidermal (Non-absorbable)", "Removal Timing", "Notes / Source"],
-          tr: ["Bölge", "Derin Dermal (Emilebilir)", "Epidermal (Emilmeyen)", "Alım Zamanı", "Notlar / Kaynak"]
+          en: ["Region", "Deep Dermal (Absorbable)", "Epidermal (Non-absorbable)", "Removal Timing", "Notes"],
+          tr: ["Bölge", "Derin Dermal (Emilebilir)", "Epidermal (Emilmeyen)", "Alım Zamanı", "Notlar"]
         },
         rows: [
           {
@@ -481,14 +831,14 @@
                 "5-0 absorbable (e.g. polyglactin) if tension present",
                 "5-0 or 6-0 monofilament (nylon / polypropylene)",
                 "3–5 days",
-                "Early removal prevents cross-hatch track marks (Alguire & Mathes, 1998)."
+                "Early removal prevents cross-hatch track marks."
               ],
               tr: [
                 "Yüz",
                 "Gerilim varsa 5-0 emilebilir (ör. poliglaktin)",
                 "5-0 veya 6-0 monofilaman (naylon / polipropilen)",
                 "3–5 gün",
-                "Erken alım dikiş izi (tren rayı) oluşumunu önler (Alguire & Mathes, 1998)."
+                "Erken alım dikiş izi (tren rayı) oluşumunu önler."
               ]
             },
             citationIds: ["pmc-alguire"]
@@ -500,14 +850,14 @@
                 "4-0 absorbable (optional; galeal if deep)",
                 "4-0 or 5-0 monofilament (or staples)",
                 "7–10 days",
-                "Good vascularity; choose high-contrast suture colour in dark hair (Alguire & Mathes, 1998)."
+                "Good vascularity; choose high-contrast suture colour in dark hair."
               ],
               tr: [
                 "Saçlı deri",
                 "4-0 emilebilir (gerekirse; derinse galeal)",
                 "4-0 veya 5-0 monofilaman (veya stapler)",
                 "7–10 gün",
-                "Damarlanması iyidir; koyu saçta kontrast renkli sütür seçin (Alguire & Mathes, 1998)."
+                "Damarlanması iyidir; koyu saçta kontrast renkli sütür seçin."
               ]
             },
             citationIds: ["pmc-alguire"]
@@ -519,14 +869,14 @@
                 "3-0 or 4-0 absorbable buried dermal",
                 "3-0 or 4-0 monofilament",
                 "7–14 days (10–14 days on back)",
-                "Sources vary (7–10 vs 10–14 days) depending on back tension and deep sutures (Alguire & Mathes, 1998)."
+                "Duration varies (7–10 vs 10–14 days) depending on back tension and deep sutures."
               ],
               tr: [
                 "Gövde ve Sırt",
                 "3-0 veya 4-0 emilebilir gömülü dermal",
                 "3-0 veya 4-0 monofilaman",
                 "7–14 gün (sırtta 10–14 gün)",
-                "Kaynaklar sırt gerilimi ve derin sütür varlığına göre 7–10 ila 10–14 gün arası değişir (Alguire & Mathes, 1998)."
+                "Süre sırt gerilimi ve derin sütür varlığına göre 7–10 ila 10–14 gün arası değişir."
               ]
             },
             citationIds: ["pmc-alguire"]
@@ -538,14 +888,14 @@
                 "4-0 absorbable buried dermal",
                 "3-0 or 4-0 monofilament",
                 "7–10 days",
-                "Extend toward 10–14 days over joints (Alguire & Mathes, 1998)."
+                "Extend toward 10–14 days over joints."
               ],
               tr: [
                 "Üst Ekstremiteler",
                 "4-0 emilebilir gömülü dermal",
                 "3-0 veya 4-0 monofilaman",
                 "7–10 gün",
-                "Eklem üzerlerinde 10–14 güne uzatın (Alguire & Mathes, 1998)."
+                "Eklem üzerlerinde 10–14 güne uzatın."
               ]
             },
             citationIds: ["pmc-alguire"]
@@ -557,14 +907,14 @@
                 "4-0 absorbable buried dermal",
                 "3-0 or 4-0 monofilament",
                 "10–14 days",
-                "Slower healing and dependent oedema require longer support (Alguire & Mathes, 1998)."
+                "Slower healing and dependent oedema require longer support."
               ],
               tr: [
                 "Alt Ekstremiteler",
                 "4-0 emilebilir gömülü dermal",
                 "3-0 veya 4-0 monofilaman",
                 "10–14 gün",
-                "Yavaş iyileşme ve bağımlı ödem nedeniyle daha uzun destek gerekir (Alguire & Mathes, 1998)."
+                "Yavaş iyileşme ve bağımlı ödem nedeniyle daha uzun destek gerekir."
               ]
             },
             citationIds: ["pmc-alguire"]
@@ -577,7 +927,8 @@
           body: {
             en: "Keep the wound clean and moist (e.g. plain petrolatum) under a light dressing; avoid tension-inducing exercise until sutures are out. Monitor for haematoma (strict haemostasis + pressure dressing), infection (asepsis), and wound dehiscence (buried dermal sutures).",
             tr: "Yarayı hafif bir pansuman altında temiz ve nemli tutun (ör. sade vazelin); dikişler alınana kadar gerilim yaratacak egzersizlerden kaçının. Hematom (tam hemostaz + baskılı pansuman), enfeksiyon (asepsi) ve yara ayrılması (gömülü dermal sütürler) açısından izleyin."
-          }
+          },
+          citationIds: ["pmc-alguire", "pmc-kang-dogear"]
         }
       ],
       pitfalls: {
@@ -593,6 +944,15 @@
           }
         ]
       },
+      refer: {
+        title: { en: "When to Refer", tr: "Ne Zaman Sevk Edilmeli" },
+        items: [
+          {
+            en: "Defects that cannot be closed primarily without excessive tension, dog-ears requiring complex revision, or post-operative wound dehiscence.",
+            tr: "Aşırı gerilim olmadan primer kapatılamayan defektler, karmaşık revizyon gerektiren köpek kulağı deformiteleri veya ameliyat sonrası yara ayrılması."
+          }
+        ]
+      },
       sourceIds: ["pmc-alguire", "pmc-kang-dogear"]
     },
     {
@@ -603,27 +963,54 @@
         en: "Concrete guideline criteria for referring to Microscopically Controlled Surgery (MKC / Mohs-equivalent), dermatosurgery, or plastic/maxillofacial surgery.",
         tr: "Mikroskobik Kontrollü Cerrahi (MKC / Mohs eşdeğeri), dermatoşirürji veya plastik/maksillofasiyal cerrahiye sevk için somut kılavuz ölçütleri."
       },
+      steps: [
+        {
+          photoId: "scalp-defect",
+          caption: {
+            en: "Large forehead/scalp defects where primary closure is impossible require specialist flap or graft planning after margin control.",
+            tr: "Primer kapatmanın mümkün olmadığı geniş alın/saçlı deri defektleri, sınır kontrolü sonrası uzman flep veya greft planlaması gerektirir."
+          },
+          alt: {
+            en: "Large forehead and scalp surgical defect with flap markings",
+            tr: "Flep işaretlemeleriyle geniş alın ve saçlı deri cerrahi defekti"
+          }
+        },
+        {
+          photoId: "scalp-healed",
+          caption: {
+            en: "Specialist reconstruction preserves eyebrow symmetry and facial nerve function once R0 margins are confirmed.",
+            tr: "R0 sınırları doğrulandıktan sonra yapılan uzman rekonstrüksiyon kaş simetrisini ve fasiyal sinir fonksiyonunu korur."
+          },
+          alt: {
+            en: "Healed postoperative outcome following forehead and scalp reconstruction",
+            tr: "Alın ve saçlı deri rekonstrüksiyonu sonrası iyileşmiş sonuç"
+          }
+        }
+      ],
       cards: [
         {
           title: { en: "High-Risk Anatomical Sites & Free Margins", tr: "Yüksek Riskli Anatomik Bölgeler ve Serbest Kenarlar" },
           body: {
             en: "Refer lesions in the facial H-zone (eyelids, nose, lips, ears, periorbital/canthal areas), nail unit, or genitalia, especially when primary closure would distort free margins.",
             tr: "Yüzün H-zonundaki (göz kapakları, burun, dudaklar, kulaklar, periorbital/kantal bölgeler), tırnak ünitesindeki veya genital bölgedeki lezyonları, özellikle primer kapatma serbest kenarları bozacaksa sevk edin."
-          }
+          },
+          citationIds: ["awmf-bcc", "eado-bcc"]
         },
         {
-          title: { en: "Tumour Factors (AWMF / EADO Criteria)", tr: "Tümör Faktörleri (AWMF / EADO Ölçütleri)" },
+          title: { en: "Tumour Factors (MKC / Mohs Criteria)", tr: "Tümör Faktörleri (MKC / Mohs Ölçütleri)" },
           body: {
             en: "Refer for MKC (3D paraffin histology or Mohs) in recurrent BCC/cSCC, poorly defined clinical borders, high-risk BCC subtypes (infiltrative, morpheaform/sclerosing), or high-risk cSCC (diameter >=2 cm, thickness >6 mm or invasion beyond subcutis, perineural invasion, or poor differentiation G3/G4).",
             tr: "Nüks BCC/cSCC, belirsiz klinik sınırlar, yüksek riskli BCC alt tipleri (infiltratif, morfeiform/sklerozan) veya yüksek riskli cSCC (çap >=2 cm, kalınlık >6 mm veya subkutis ötesi invazyon, perinöral invazyon, kötü diferansiasyon G3/G4) durumlarında MKC (3D parafin histoloji veya Mohs) için sevk edin."
-          }
+          },
+          citationIds: ["awmf-bcc", "awmf-cscc", "eado-cscc"]
         },
         {
           title: { en: "Reconstruction & Trainee Experience", tr: "Onarım İhtiyacı ve Asistan Deneyimi" },
           body: {
-            en: "Refer whenever closure requires local flaps or skin grafts, when R0 confirmation is needed before complex reconstruction (AWMF advises against immediate flap closure before tumour-free margins are confirmed in high-risk facial tumours), or when the procedure exceeds your supervised surgical experience.",
-            tr: "Kapatma lokal flep veya deri grefti gerektiriyorsa, karmaşık onarım öncesi R0 doğrulaması şartsa (AWMF, yüksek riskli yüz tümörlerinde tümörsüz sınır doğrulanmadan hemen flep kapatmasını önermez) veya işlem gözetimli cerrahi deneyiminizi aşıyorsa sevk edin."
-          }
+            en: "Refer whenever closure requires local flaps or skin grafts, when R0 confirmation is needed before complex reconstruction (guidelines advise against immediate flap closure before tumour-free margins are confirmed in high-risk facial tumours), or when the procedure exceeds your supervised surgical experience.",
+            tr: "Kapatma lokal flep veya deri grefti gerektiriyorsa, karmaşık onarım öncesi R0 doğrulaması şartsa (kılavuzlar, yüksek riskli yüz tümörlerinde tümörsüz sınır doğrulanmadan hemen flep kapatmasını önermez) veya işlem gözetimli cerrahi deneyiminizi aşıyorsa sevk edin."
+          },
+          citationIds: ["awmf-bcc", "eado-bcc"]
         }
       ],
       pitfalls: {
@@ -639,6 +1026,15 @@
           }
         ]
       },
+      refer: {
+        title: { en: "Immediate Referral Triggers", tr: "Doğrudan Sevk Gerekçeleri" },
+        items: [
+          {
+            en: "High-risk H-zone tumours, recurrent or perineural cSCC, nail-unit melanoma, or any defect requiring flap or graft reconstruction.",
+            tr: "Yüksek riskli H-zonu tümörleri, nüks veya perinöral cSCC, tırnak ünitesi melanomu ya da flep/greft onarımı gerektiren tüm defektler."
+          }
+        ]
+      },
       sourceIds: ["awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "awmf-melanoma", "eado-melanoma"]
     },
     {
@@ -649,27 +1045,65 @@
         en: "Give the dermatopathologist the clinical, dermoscopic, and orientation context needed for an accurate report.",
         tr: "Dermatopatoloğa doğru bir rapor için gereken klinik, dermoskopik ve yönelim bilgilerini eksiksiz iletin."
       },
+      steps: [
+        {
+          photoId: "specimen-formalin",
+          caption: {
+            en: "Immerse the oriented specimen immediately in an adequate volume of 10% buffered formalin and label the container at the bedside.",
+            tr: "Yönlendirilmiş örneği hemen yeterli hacimde %10 tamponlu formaline koyun ve kabı hasta başında etiketleyin."
+          },
+          alt: {
+            en: "Surgical skin excision specimen submerged in a labelled formalin container",
+            tr: "Etiketli formalin kabı içinde cerrahi deri eksizyon örneği"
+          }
+        },
+        {
+          photoId: "gross-sectioning",
+          caption: {
+            en: "Pathology slices oriented ellipses serially (bread-loafing) to assess central depth and lateral/deep margins.",
+            tr: "Patoloji, santral derinliği ve lateral/derin sınırları değerlendirmek için yönlendirilmiş elipsi seri dilimler (bread-loafing)."
+          },
+          alt: {
+            en: "Serial gross sectioning diagram of an elliptical skin excision specimen",
+            tr: "Elips şeklindeki deri eksizyon örneğinin seri makroskopik kesit şeması"
+          }
+        },
+        {
+          photoId: "bread-loafing",
+          caption: {
+            en: "Standard bread-loafing samples representative cross-sections; 3D margin-controlled histology evaluates the entire outer perimeter.",
+            tr: "Standart bread-loafing temsili kesitleri inceler; 3D sınır kontrollü histoloji ise tüm dış çevreyi değerlendirir."
+          },
+          alt: {
+            en: "Gross pathology photograph illustrating bread-loafing cross-sections",
+            tr: "Bread-loafing kesitlerini gösteren makroskopik patoloji fotoğrafı"
+          }
+        }
+      ],
       cards: [
         {
           title: { en: "Clinical & Dermoscopic Context", tr: "Klinik ve Dermoskopik Bağlam" },
           body: {
             en: "Include age, sex, exact anatomical site, lesion size, duration/change, immunosuppression, and your leading dermoscopic suspicion (e.g. 'pigmented lesion with atypical network, rule out melanoma' or 'suspected infiltrative BCC').",
             tr: "Yaş, cinsiyet, tam anatomik yerleşim, lezyon boyutu, süre/değişim öyküsü, immünsüpresyon durumu ve başlıca dermoskopik şüphenizi (ör. 'atipik ağlı pigmente lezyon, melanom ekartasyonu' veya 'infiltratif BCC şüphesi') yazın."
-          }
+          },
+          citationIds: ["awmf-melanoma", "eado-melanoma"]
         },
         {
           title: { en: "Orientation & Margin Mapping", tr: "Yönelim ve Sınır İşaretleme" },
           body: {
             en: "State the orientation stitch position (e.g. 'long suture at 12 o'clock / superior') and include a simple anatomical sketch so any positive margin can be re-excised accurately.",
             tr: "Yön sütürünün yerini (ör. 'uzun sütür saat 12 / süperior') belirtin ve pozitif bir sınır saptandığında doğru yerden re-eksizyon yapılabilmesi için basit bir anatomik kroki ekleyin."
-          }
+          },
+          citationIds: ["awmf-melanoma"]
         },
         {
           title: { en: "Specimen Capability by Technique", tr: "Tekniğe Göre Örnek Yeterliliği" },
           body: {
             en: "Complete excision enables full Breslow thickness, Clark level, ulceration, and lateral/deep margin assessment. Punch biopsy assesses epidermal/dermal architecture but only samples one focal area; superficial shave cannot assess deep invasion.",
             tr: "Tam eksizyon; Breslow kalınlığı, Clark düzeyi, ülserasyon ve lateral/derin sınır değerlendirmesini sağlar. Punch biyopsi epidermal/dermal mimariyi gösterir ancak yalnızca tek bir odağı örnekler; yüzeyel shave derin invazyonu değerlendiremez."
-          }
+          },
+          citationIds: ["pmc-alguire", "awmf-melanoma"]
         }
       ],
       pitfalls: {
@@ -685,6 +1119,15 @@
           }
         ]
       },
+      refer: {
+        title: { en: "When to Refer", tr: "Ne Zaman Sevk Edilmeli" },
+        items: [
+          {
+            en: "R1 / positive margins in high-risk sites or recurrent tumours requiring 3D margin-controlled re-excision.",
+            tr: "Yüksek riskli bölgelerde R1 / pozitif cerrahi sınırlar veya 3D sınır kontrollü re-eksizyon gerektiren nüks tümörler."
+          }
+        ]
+      },
       sourceIds: ["awmf-melanoma", "eado-melanoma", "pmc-alguire"]
     }
   ];
@@ -695,6 +1138,7 @@
       tr: "Eğitim amaçlıdır. Gözetimli cerrahi eğitimin ve yerel kılavuzların yerini tutmaz."
     },
     sources: Object.freeze(sources),
+    photos: Object.freeze(photos),
     modules: Object.freeze(modules)
   });
 }());
