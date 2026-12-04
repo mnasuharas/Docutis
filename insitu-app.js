@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "insitu-scroll-20261204";
+  const STAMP = "pr195-rebased-20261204";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -15,7 +15,12 @@
     const value = document.documentElement.lang;
     return value === "tr" || value === "de" ? value : "en";
   };
-  const german = en => (lang() === "de" && window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate(en)) || en;
+  const german = en => {
+    if (lang() !== "de" || typeof en !== "string") return en;
+    const trimmed = en.trim();
+    const translated = window.DOCUTIS_LOCALE?.translate(en) || window.DOCUTIS_LOCALE?.translate(trimmed);
+    return translated ? en.replace(trimmed, () => translated.trim()) : en;
+  };
   const pick = pair => {
     if (!pair || typeof pair !== "object") return pair || "";
     if (lang() === "tr") return pair.tr || pair.en || "";
