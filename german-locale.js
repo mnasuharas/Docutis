@@ -8572,7 +8572,22 @@
   "Specimen Capability by Technique": "Aussagekraft je nach Entnahmetechnik",
   "Complete excision enables full Breslow thickness, Clark level, ulceration, and lateral/deep margin assessment. Punch biopsy assesses epidermal/dermal architecture but only samples one focal area; superficial shave cannot assess deep invasion.": "Die vollständige Exzision ermöglicht Breslow-Dicke, Clark-Level, Ulzeration und komplette Randbeurteilung. Die Stanze erfasst die epidermale/dermale Architektur fokal; eine oberflächliche Shave-Biopsie kann tiefe Invasion nicht beurteilen.",
   "Sending 'skin lesion, rule out malignancy' without site, age, or dermoscopic suspicion.": "Einsendung mit ‚Hautläsion, Malignomausschluss‘ ohne Lokalisation, Alter oder dermatoskopischen Verdacht.",
-  "Forgetting to document the orientation suture on the form, rendering a positive margin report unlocalizable.": "Fehlende Angabe des Orientierungsfadens auf dem Einsendeschein, sodass ein positiver Schnittrand nicht lokalisiert werden kann."
+  "Forgetting to document the orientation suture on the form, rendering a positive margin report unlocalizable.": "Fehlende Angabe des Orientierungsfadens auf dem Einsendeschein, sodass ein positiver Schnittrand nicht lokalisiert werden kann.",
+  "Learn Melanoma": "Melanom lernen",
+  "Educational progressive disclosure only. Cases are not clinical decision support and do not replace professional judgment. Image interpretation is not physician attestation.": "Nur schrittweise Offenlegung zu Bildungszwecken. Fälle sind keine klinische Entscheidungshilfe und ersetzen keine ärztliche Beurteilung. Die Bilddeutung ist keine ärztliche Bestätigung.",
+  "Learn Melanoma is a teaching sequence. It does not certify competence, estimate a probability, or act as a diagnostic device. New cases stay review required. Teaching type is a lesson shape, not a diagnosis and not a score.": "Melanom lernen ist eine Lernfolge. Sie bescheinigt keine Kompetenz, schätzt keine Wahrscheinlichkeit und dient nicht als Diagnoseinstrument. Neue Fälle bleiben prüfungsbedürftig. Der Lehrtyp beschreibt die Lektionsform, keine Diagnose und keinen Score.",
+  "Recognition": "Erkennung",
+  "Differentiation": "Differenzierung",
+  "Pattern integration": "Musterintegration",
+  "Diagnostic traps": "Diagnostische Fallstricke",
+  "Advanced reasoning": "Vertiefte Beurteilung",
+  "Start guided cases": "Geführte Fälle starten",
+  "peer-reviewed review": "Peer-Review-Übersichtsarbeit",
+  "systematic review": "Systematische Übersichtsarbeit",
+  "Assign the fourth character from the documented primary anatomic site.": "Vierte Stelle entsprechend der dokumentierten primären anatomischen Lokalisation zuordnen.",
+  "Assign the fourth character from the documented anatomic site.": "Vierte Stelle entsprechend der dokumentierten anatomischen Lokalisation zuordnen.",
+  "ICD-10 WHO 2019 uses site-based skin coding; assign the fourth character from the documented site.": "Die ICD-10 WHO 2019 verwendet eine lokalisationsbezogene Hautkodierung; vierte Stelle entsprechend der dokumentierten Lokalisation zuordnen.",
+  "Assign the fourth character from the documented site or distribution.": "Vierte Stelle entsprechend der dokumentierten Lokalisation oder Verteilung zuordnen."
 });
 // Dynamic quiz text and public review labels. Keep publication titles and IDs unchanged.
   window.DOCUTIS_GERMAN_FORMAT = function (value) {

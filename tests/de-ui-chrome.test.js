@@ -50,7 +50,7 @@ function startServer() {
 // Disease cards, closed citations, and the In Situ clue grid stay out until their own batches.
 const collect = `(rootSelector) => {
   const english = /\\b(?:the|and|with|your|this|that|these|those|from|for|are|is|were|have|has|not|but|of|to|into|through|before|after|when|where|which|what|would|start|review|records|categories|shown|conditions|search|browse|daily|session|due|streak|loading|retry|practise|practice|recognising|recognizing|cropped|choose|cannot|could|unavailable|please|required|disclaimer|learn|cases|patterns|home|about|clinical|reference|lesson|compare|find|diagnosis|reveal|step|inspect|observe|differential|follow-up)\\b/i;
-  const allowed = /^(?:Docutis|GitHub|Deutsch \\(Vorschau\\)|English|Türkçe|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
+  const allowed = /^(?:Docutis|GitHub|Deutsch|English|Türkçe|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
   const skip = rootSelector
     ? "script, style, noscript, select, option"
     : "script, style, noscript, select, option, #cards, #details, .insitu-grid, .insitu-sources, .case-diff, .case-observation, .case-teaching, .case-pattern, .case-attribution, .card-description, .card-title, figcaption a";
@@ -155,9 +155,12 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     const views = [
       ["Startseite", "#mainContent"],
       ["Fälle", "#learn"],
+      ["Geführte Fälle", "#caseModule"],
       ["Muster", "#patterns"],
+      ["Vergleiche", "#contrastLabModule"],
       ["In-Situ-Trainer", "#inSituModule"],
       ["Nachsorge", "#nachsorgeModule"],
+      ["Biopsie & Exzision", "#biopsyExcisionModule"],
       ["Nachschlagewerk", "#searchPanel"],
       ["Über Docutis", "#about"],
       ["Feine Hinweise", "#subtleClueModule"],
@@ -165,9 +168,12 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     ];
     for (const [name, hash] of views) {
       await evaluate(`location.hash = ${JSON.stringify(hash)}; true`);
-      await new Promise(resolve => setTimeout(resolve, name === "In-Situ-Trainer" || name === "Nachschlagewerk" || name === "Feine Hinweise" || name === "Training" || name === "Nachsorge" ? 1600 : 500));
+      await new Promise(resolve => setTimeout(resolve, ["In-Situ-Trainer", "Nachschlagewerk", "Feine Hinweise", "Training", "Nachsorge", "Geführte Fälle", "Vergleiche", "Biopsie & Exzision"].includes(name) ? 1600 : 500));
       await scan(name);
     }
+    const previewMeta = await evaluate(`({ notice: Boolean(document.getElementById("germanPreviewNotice")), deOption: document.querySelector('#docutisLanguage option[value="de"]')?.textContent?.trim() })`);
+    assert.equal(previewMeta.notice, false, "German preview notice should be removed");
+    assert.equal(previewMeta.deOption, "Deutsch", "German language option should be Deutsch without Vorschau");
     await evaluate(`location.hash = "#caseModule"; true`);
     await new Promise(resolve => setTimeout(resolve, 1600));
     await evaluate(`(() => {
