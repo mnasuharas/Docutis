@@ -99,7 +99,7 @@
   "Identify the missing evidence": "Eksik kanıtı belirle",
   "No answer recorded": "Yanıt kayıtlı değil",
   "These answers stay in this tab. This comparison is not clinician review.": "Bu yanıtlar bu sekmede kalır. Bu karşılaştırma hekim incelemesi değildir.",
-  "No verified management decision is recorded. Compare your proposed next step with the source evidence below.": "Doğrulanmış bir yönetim kararı kayıtlı değildir. Önerdiğiniz sonraki adımı aşağıdaki kaynak kanıtıyla karşılaştırın.",
+  "No verified management decision is recorded. Compare your proposed next step with the source evidence below.": "Doğrulanmış bir klinik yaklaşım kararı kaydedilmemiştir. Önerdiğiniz sonraki adımı aşağıdaki kaynak bilgileriyle karşılaştırın.",
   "These are differentials already stored for this case. Opening the list is optional. It is not a scored quiz and it does not confirm a diagnosis. Order is a teaching rank, not a probability.": "Bunlar bu vaka için önceden kayıtlı ayırıcı tanılardır. Listeyi açmak isteğe bağlıdır. Puanlanan bir test değildir ve bir tanıyı doğrulamaz. Sıra bir öğretim sıralamasıdır, bir olasılık değildir.",
   "This is the initial differential from the clinical photograph. No score is stored. The dermoscopic frame is still hidden.": "Bu, klinik fotoğraftan çıkan ilk ayırıcı tanıdır. Puan kayıtlı değildir. Dermoskopik kare hâlâ gizlidir.",
   "No differentials are recorded for this case. None were added.": "Bu vaka için ayırıcı tanı kayıtlı değildir. Hiçbiri eklenmemiştir.",
@@ -222,7 +222,7 @@
   "Review the heel comparison": "Topuk karşılaştırmasını gözden geçir",
   "Dermoscopy of pink lesion ": "Pembe lezyonun dermoskopisi ",
   "Mark what you see in two cases, compare your reasoning with the teaching examples, then try an independent case.": "İki vakada gördüklerinizi işaretleyin, akıl yürütmenizi eğitici örneklerle karşılaştırın, sonra bağımsız bir vaka deneyin.",
-  "Case-based screening practice (Hautkrebsscreening)": "Vaka temelli tarama pratiği (Hautkrebsscreening)",
+  "Case-based screening practice (Hautkrebsscreening)": "Vaka Temelli Deri Kanseri Tarama Eğitimi (Hautkrebsscreening)",
   "Training, not a diagnostic device, an exam, or a certificate. Every lesion comes from the existing Docutis case library. The app does not diagnose your choices or grade them. Clinical review of this teaching material is still required.": "Eğitimdir; bir tanı cihazı, bir sınav veya bir sertifika değildir. Her lezyon var olan Docutis vaka kütüphanesinden gelir. Uygulama seçimlerinize tanı koymaz ve onları notlamaz. Bu eğitim materyali için hekim incelemesi gerekli olmaya devam eder.",
   "Curated for education. Cases are chosen for teaching coverage, not for how often lesions occur. The mix of benign and malignant lesions in a session says nothing about prevalence, screening yield, or predictive value.": "Eğitim için derlenmiştir. Vakalar, lezyonların ne sıklıkla görüldüğüne göre değil, öğretim kapsamına göre seçilir. Bir oturumdaki benign ve malign lezyon karışımı prevalans, tarama verimi veya prediktif değer hakkında bir şey söylemez.",
   "Your notes and choices stay in this browser tab by default. They are not scored or sent anywhere. An optional local revisit list can be kept in this browser only; it never leaves the device and is not an account.": "Notlarınız ve seçimleriniz varsayılan olarak bu tarayıcı sekmesinde kalır. Puanlanmaz ve hiçbir yere gönderilmez. İsteğe bağlı yerel bir yeniden gözden geçirme listesi yalnızca bu tarayıcıda tutulabilir; cihazdan hiç çıkmaz ve bir hesap değildir.",
@@ -253,9 +253,9 @@
   "Special sites": "Özel yerleşimler",
   "Acral, nail, and facial lesions that meet the core eligibility rules. Nail evidence is weaker, and one context case may appear; it is labelled after reveal.": "Çekirdek uygunluk kurallarını karşılayan akral, tırnak ve yüz lezyonları. Tırnak kanıtı daha zayıftır ve bir bağlam vakası görünebilir; açıldıktan sonra etiketlenir.",
   "The file is a plate of five separate photographs, not one lesion, so it cannot anchor a single-lesion screening inference.": "Dosya, tek bir lezyon değil, beş ayrı fotoğraftan oluşan bir levhadır; bu nedenle tek lezyonlu bir tarama çıkarımına dayanak olamaz.",
-  "Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.": "Kayıtlı en çok benzeyen tanı veya patern bağlantısı olmayan eski pilot vaka. Açma adımı benzer lezyon ve karşıtlık öğretimini taşıyamaz; bu nedenle çekirdek bir dayanak değildir.",
+  "Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor.": "Eski pilot vakada benzer tanı veya patern bağlantısı kaydedilmemiştir. Tanı açıklandığında benzer lezyonlarla karşılaştırma yapılamadığı için temel eğitim vakaları arasında yer almaz.",
   "Nail-unit case without histopathology. Its label comes from a caption or a clinical description, so it cannot anchor a nail screening rule.": "Histopatolojisi olmayan tırnak ünitesi vakası. Etiketi bir şekil açıklamasından veya klinik bir betimlemeden gelir; bu nedenle bir tırnak tarama kuralına dayanak olamaz.",
-  "Clinical-diagnosis label with a paired view that the case itself records as equivocal. Useful to look at, too weak to anchor a screening inference.": "Vakanın kendisinin belirsiz (equivocal) kaydettiği eşleşmiş görünümü olan klinik tanı etiketi. Bakmak için yararlıdır, bir tarama çıkarımına dayanak olmak için fazla zayıftır.",
+  "Clinical-diagnosis label with a paired view that the case itself records as equivocal. Useful to look at, too weak to anchor a screening inference.": "Klinik tanıya dayalı bu vakada eşleştirilmiş görüntü belirsiz olarak kaydedilmiştir. Görsel inceleme için yararlıdır; taramada tanısal bir kural çıkarmak için yeterli değildir.",
   "Fewer than two stored differentials, so there is no usable comparison to reason through.": "Kayıtlı ayırıcı tanı sayısı ikiden azdır; bu nedenle üzerinden akıl yürütülecek kullanılabilir bir karşılaştırma yoktur.",
   "Stored pre-reveal text names a diagnosis, so the lesion cannot be shown blind.": "Açma öncesi kayıtlı metin bir tanı adlandırır; bu nedenle lezyon tanı gizlenerek gösterilemez.",
   "The smallest stored image side is under the training minimum, so structures may not be judgeable.": "Kayıtlı görüntünün en küçük kenarı eğitim alt sınırının altındadır; bu nedenle yapılar değerlendirilemeyebilir.",
@@ -1350,7 +1350,7 @@
   "In the source, pathology distinguished in-situ disease from a lesion that looked invasive.": "Kaynakta patoloji, invaziv görünen lezyonun in situ olduğunu ayırt etmiştir.",
   "Tissue examination resolved the uncertain distinction in the figure caption.": "Doku incelemesi şekil açıklamasındaki belirsiz ayrımı netleştirmiştir.",
   "Diagnostics 2024, Figure 1 a–b; German S3 AK/cSCC guideline, diagnostic work-up.": "Diagnostics 2024, Şekil 1 a–b; Alman S3 aktinik keratoz/kutanöz skuamöz hücreli karsinom kılavuzu, tanısal değerlendirme.",
-  "Educational review of the published example. No individual management recommendation.": "Yayımlanmış örneğin eğitim amaçlı incelemesidir. Kişiye özel yönetim önerisi içermez.",
+  "Educational review of the published example. No individual management recommendation.": "Yayımlanmış örneğin eğitim amaçlı incelemesidir. Hastaya özel tanı, tedavi veya takip önerisi içermez.",
   "Not reported for this figure": "Bu şekil için belirtilmemiş",
   "The figure shows a lesion at the left upper eyelid margin. Growth history and palpation are unavailable.": "Şekil sol üst göz kapağı kenarındaki lezyonu gösterir. Büyüme öyküsü ve palpasyon bilgisi yoktur.",
   "Di Stefani et al. label the upper-eyelid lesion SCC in Figure 3, provide its histopathology in panel d and discuss invasive SCC with direct reference to this figure in the Results.": "Di Stefani ve arkadaşları Şekil 3'te üst göz kapağı lezyonunu skuamöz hücreli karsinom olarak adlandırır, d panelinde histopatolojisini verir ve Bulgular bölümünde bu şekle doğrudan atıfla invaziv karsinomu tartışır.",
@@ -1366,7 +1366,7 @@
   "The study used histopathology to establish the lesion diagnosis. The clinical and dermoscopic images supported assessment of the visible morphology.": "Çalışmada tanı histopatolojiyle belirlenmiştir. Klinik ve dermoskopik görüntüler görünür morfolojinin değerlendirilmesini desteklemiştir.",
   "The tissue result in Figure 3 resolved the lesion diagnosis and is available in the source.": "Şekil 3'teki doku sonucu tanıyı netleştirmiştir ve kaynakta mevcuttur.",
   "Di Stefani et al., Figure 3 and Results.": "Di Stefani ve arkadaşları, Şekil 3 ve Bulgular bölümü.",
-  "Educational account of one published case. No individual management recommendation.": "Yayımlanmış tek vakanın eğitim amaçlı anlatımıdır. Kişiye özel yönetim önerisi içermez."
+  "Educational account of one published case. No individual management recommendation.": "Yayımlanmış tek vakanın eğitim amaçlı anlatımıdır. Hastaya özel tanı, tedavi veya takip önerisi içermez."
 });
   Object.assign(entries, {
   "Describe shape, border and color before naming a diagnosis.": "Tanıyı adlandırmadan önce şekil, kenar ve rengi tanımlayın.",

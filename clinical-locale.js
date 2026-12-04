@@ -145,7 +145,7 @@
       clinical: "Sert göz kapağı nodülü, kalıcı şalazyon benzeri lezyon veya göz dışındaki deride nodül ya da plak şeklinde görülebilir.",
       dermoscopy: "Dermoskopik paternler özgül değildir. Tanı doku incelemesi gerektirir.",
       differential: "Şalazyon, bazal hücreli karsinom, kutanöz skuamöz hücreli karsinom ve diğer göz kapağı veya adneksiyal tümörler.",
-      treatment: "Genellikle histopatolojik sınır değerlendirmesiyle tam eksizyon ve uzman yönetimi gerekir. Evreleme tümör özelliklerine ve yerleşime bağlıdır. Muir–Torre/Lynch sendromu değerlendirmesi riske göre yapılır ve genetik uzmanlığı gerektirebilir.",
+      treatment: "Genellikle histopatolojik sınır değerlendirmesiyle tam eksizyon gerekir; değerlendirme ve takip uzman tarafından yürütülür. Evreleme tümör özelliklerine ve yerleşime bağlıdır. Muir–Torre/Lynch sendromu değerlendirmesi riske göre yapılır ve genetik uzmanlığı gerektirebilir.",
       followup: "Lokal nüks, bölgesel veya uzak yayılım olabildiğinden izlem bireyselleştirilir. Perioküler ve ekstraoküler hastalıkta izlem yaklaşımı farklı olabilir."
     },
     "dermatofibrosarcoma-protuberans": {
@@ -185,7 +185,7 @@
       clinical: "Morumsu, kırmızı-kahverengi veya koyu renkli makül, plak ya da nodüller görülebilir. Dağılım ve sistemik tutulum alt tipe göre değişir.",
       dermoscopy: "Çok renkli veya gökkuşağı benzeri görünüm tanımlanmıştır. Bu bulgu özgül değildir ve biyopsinin yerine geçmez.",
       differential: "Purpura, anjiyom, basiller anjiyomatoz ve diğer vasküler veya iğsi hücreli tümörler.",
-      treatment: "Yaklaşım alt tipe, yaygınlığa, semptomlara ve bağışıklık durumuna bağlıdır. Altta yatan durumun yönetimi, lokal tedavi veya sistemik tedavi değerlendirilebilir.",
+      treatment: "Yaklaşım alt tipe, yaygınlığa, semptomlara ve bağışıklık durumuna bağlıdır. Altta yatan hastalığa yönelik yaklaşım, lokal tedavi veya sistemik tedavi değerlendirilebilir.",
       followup: "İzlem hastalığın yaygınlığına, tedaviye ve altta yatan klinik duruma göre bireyselleştirilir."
     },
     "extramammary-paget-disease": {
@@ -233,7 +233,7 @@
       clinical: "Tipik olarak hızla gelişen, kırmızı veya morumsu bir ya da birden fazla papül, nodül veya tümör görülür. Ülserasyon olabilir.",
       dermoscopy: "Bildirilen vasküler ve yapısız bulgular özgül değildir. Tanı histopatoloji ve immünfenotipleme gerektirir.",
       differential: "Lenfomatoid papüloz, deri tutulumlu sistemik anaplastik büyük hücreli lenfoma, kutanöz skuamöz hücreli karsinom ve enfeksiyonlar.",
-      treatment: "Yönetim lezyon sayısına, dağılıma ve ekstrakutanöz değerlendirmeye bağlıdır. Lokalize ve multifokal hastalık farklı uzman yaklaşımları gerektirir.",
+      treatment: "Klinik yaklaşım lezyon sayısına, dağılımına ve deri dışı tutulumun değerlendirilmesine bağlıdır. Lokalize ve multifokal hastalık farklı uzman yaklaşımları gerektirir.",
       followup: "Kutanöz nüks veya ekstrakutanöz hastalığı saptamak için uzun dönem izlem uygundur."
     },
     "atopic-dermatitis": {
@@ -281,7 +281,7 @@
       clinical: "Yüzün merkezinde eritem ve ataklar halinde kızarma tek başına veya inflamatuvar papül ve püstüllerle görülebilir. Komedonlar tipik değildir. Oküler belirtiler ve fimatöz değişiklik ayrıca değerlendirilir.",
       dermoscopy: "Dermoskopi telenjiektatik damar paternlerini ve foliküler değişiklikleri gösterebilir. Bulgular tanıyı destekler.",
       differential: "Akne vulgaris, seboreik dermatit, periorifisyal dermatit, kontakt dermatit, kutanöz lupus eritematozus ve diğer yüz eritemi veya flushing nedenleri.",
-      treatment: "Nazik deri bakımı, güneşten korunma ve kişide doğrulanmış tetikleyicilerin yönetimi uygundur. Baskın fenotipe göre topikal, oral veya damar hedefli cihaz tedavisi seçilebilir. Oküler hastalıkta oftalmolojik değerlendirme gerekebilir.",
+      treatment: "Nazik deri bakımı, güneşten korunma ve kişide tetikleyici olduğu doğrulanmış etkenlere yönelik önlemler uygundur. Baskın fenotipe göre topikal, oral veya damar hedefli cihaz tedavisi seçilebilir. Oküler hastalıkta oftalmolojik değerlendirme gerekebilir.",
       followup: "Fenotipe özgü yanıt, oküler belirtiler, tolerans ve yaşam kalitesi değerlendirilir. Atipik, tek taraflı veya tedaviye dirençli olgularda tanı gözden geçirilir."
     },
     "chronic-urticaria": {
@@ -465,7 +465,7 @@
       clinical: "El bileği, ayak bileği, gövde veya mukozada ince beyaz çizgiler içeren kaşıntılı, morumsu ve düz tepeli papüller tipiktir. Wickham çizgileri görülebilir. Oral, genital, saçlı deri veya tırnak tutulumu görünümü değiştirir ve ağrı, skarlı alopesi ya da tırnak yıkımına yol açabilir.",
       dermoscopy: "Kutanöz lezyonlarda beyazımsı retiküler yapılar, komedon benzeri açıklıklar ve merkezi gri noktalar görülebilir. Mukozal hastalık sıklıkla klinik ve histolojik olarak değerlendirilir.",
       differential: "Likenoid ilaç erüpsiyonu, liken sklerozus, psoriazis, pitriyazis rozea, lupus eritematozus, sekonder sifiliz, greft-versus-host hastalığı ve kutanöz lenfoma.",
-      treatment: "Sınırlı ve belirtisiz hastalık izlenebilir. Semptomatik kutanöz hastalıkta bölgeye ve şiddete göre güçlü topikal antiinflamatuvar tedavi sık kullanılır. Mukozal, tırnak, saçlı deri veya yaygın hastalık uzman yönetimi gerektirir. Fototerapi veya sistemik immünomodülasyon değerlendirilebilir.",
+      treatment: "Sınırlı ve belirtisiz hastalık izlenebilir. Semptomatik kutanöz hastalıkta bölgeye ve şiddete göre güçlü topikal antiinflamatuvar tedavi sık kullanılır. Mukozal, tırnak, saçlı deri veya yaygın hastalık uzman değerlendirmesi ve takibi gerektirir. Fototerapi veya sistemik immünomodülasyon değerlendirilebilir.",
       followup: "Eroziv mukozal hastalık, skarlı alopesi, tırnak distrofisi ve tedavi toleransı yeniden değerlendirilir. Kalıcı eroziv oral veya genital lezyonlarda uzman incelemesi gerekir. Kılavuzlarda malign dönüşüm riski tartışılır ancak bireysel risk belirsizdir."
     },
     "alopecia-areata": {

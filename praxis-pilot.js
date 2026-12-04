@@ -88,7 +88,7 @@
     const field = name => translated?.[name] || record[name][lang];
     const overview = add(card, "dl", "", "praxis-overview");
     pair(overview, say("Initial Approach", "İlk Yaklaşım"), field("approach"));
-    pair(overview, say("Follow-Up and Red Flags", "Kontrol ve Kırmızı Bayraklar"), field("followUp"));
+    pair(overview, say("Follow-Up and Red Flags", "Takip ve Alarm Bulguları"), field("followUp"));
     const prescribing = add(card, "details", "", "praxis-disclosure");
     prescribing.open = wasOpen;
     add(prescribing, "summary", say("Prescription Example, Authorisation and Skin Care", "Reçete Örneği, Ruhsat ve Bakım"));
@@ -109,7 +109,7 @@
     pair(overview, say("Typical Appearance", "Tipik Görünüm"), value("appearance"), valueLang);
     pair(overview, say("First Assessment", "İlk Değerlendirme"), value("diagnosis"), valueLang);
     pair(overview, say("Treatment Considerations", "Tedavi Değerlendirmesi"), value("approach"), valueLang);
-    if (record.alerts) pair(overview, say("Red Flags and Pitfalls", "Kırmızı Bayraklar ve Tuzaklar"), value("alerts"), valueLang);
+    if (record.alerts) pair(overview, say("Red Flags and Pitfalls", "Alarm Bulguları ve Tanıda Dikkat Edilecek Noktalar"), value("alerts"), valueLang);
     add(card, "p", say(
       "Product-specific prescriptions, doses and authorisation statements await individual verification.",
       "Preparata özgü reçete, doz ve ruhsat bilgileri ayrı doğrulama bekliyor."

@@ -234,7 +234,7 @@ test("Turkish follow-up headings use title case and question punctuation", () =>
   document.documentElement.lang = "tr";
   elements.docutisLanguage.dispatch("change");
   const headings = elements.nachsorgeResult.children.filter(item => item.tagName === "H3").map(item => item.textContent);
-  for (const title of ["Her Ziyarette Ne Yapılır?", "Görüntüleme ve Laboratuvar", "Kırmızı Bayraklar", "Hasta Eğitimi"]) {
+  for (const title of ["Her Ziyarette Ne Yapılır?", "Görüntüleme ve Laboratuvar", "Alarm Bulguları", "Hasta Eğitimi"]) {
     assert.ok(headings.includes(title), title);
   }
 });

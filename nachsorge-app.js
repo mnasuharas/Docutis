@@ -36,7 +36,7 @@
       sourcePublished: "2020-07",
       sourceRegister: "032/024OL",
       sourceLocation: pair("Recommendation 8.1 and the explanatory text on dysplastic nevus syndrome and familial melanoma", "Öneri 8.1 ve displastik nevüs sendromu ile ailesel melanom hakkındaki açıklayıcı metin"),
-      body: pair("No year-by-year table is stated for people who have not had a melanoma. Recommendation 8.1 is for someone who has had a melanoma: risk-adapted follow-up should last 10 years, then regular self-examination and an annual whole-body examination for a second melanoma. Explanatory text, not table 23: permanent examinations every 6 months (half-yearly) should be adopted at least for dysplastic nevus syndrome and familial melanoma. No imaging interval is stated.", "Melanom geçirmemiş kişiler için yıl yıl bir tablo belirtilmemiştir. Öneri 8.1 melanom geçirmiş kişi içindir: riske uyarlanmış takip 10 yıl sürmelidir; ardından ikinci bir melanom için düzenli kendi kendine muayene ve yılda bir tüm vücut muayenesi. Açıklayıcı metin, tablo 23 değil: displastik nevüs sendromu ve ailesel melanom için kalıcı olarak 6 ayda bir muayene öneri olarak devralınmalıdır. Görüntüleme aralığı belirtilmemiştir.")
+      body: pair("No year-by-year table is stated for people who have not had a melanoma. Recommendation 8.1 is for someone who has had a melanoma: risk-adapted follow-up should last 10 years, then regular self-examination and an annual whole-body examination for a second melanoma. Explanatory text, not table 23: permanent examinations every 6 months (half-yearly) should be adopted at least for dysplastic nevus syndrome and familial melanoma. No imaging interval is stated.", "Melanom geçirmemiş kişiler için yıl yıl bir tablo belirtilmemiştir. Öneri 8.1 melanom geçirmiş kişi içindir: riske uyarlanmış takip 10 yıl sürmelidir; ardından ikinci bir melanom için düzenli kendi kendine muayene ve yılda bir tüm vücut muayenesi. Tablo 23 dışındaki açıklayıcı metinde, displastik nevüs sendromu ve ailesel melanom için 6 ayda bir muayeneye süresiz devam edilmesi önerilir. Görüntüleme aralığı belirtilmemiştir.")
     }
   ]);
 
@@ -129,15 +129,15 @@
   ];
 
   const redFlags = Object.freeze({
-    "cutaneous-melanoma": pair("No separate red-flag catalogue is stated in the cited follow-up section. This page does not add one.", "Anılan takip bölümünde ayrı bir kırmızı bayrak listesi belirtilmemiştir. Bu sayfa liste eklemez."),
-    "lentigo-maligna": pair("No separate red-flag catalogue is stated for melanoma in situ. This page does not add one.", "Melanom in situ için ayrı bir kırmızı bayrak listesi belirtilmemiştir. Bu sayfa liste eklemez."),
-    "basal-cell-carcinoma": pair("A new BCC or recurrence does not automatically qualify for the reduced annual frequency. Continue every 3 months until more than 2 years without a new BCC or recurrence.", "Yeni bir BHK veya nüks, kendiliğinden azaltılmış yıllık sıklığa hak kazandırmaz. Her 3 ayda bir sürdürün, yeni BHK veya nüks olmadan 2 yıldan uzun süreye kadar."),
-    "cutaneous-squamous-cell-carcinoma": pair("No separate red-flag catalogue is stated. Findings suspicious for metastasis are diagnostic work-up, not a fixed surveillance interval.", "Ayrı bir kırmızı bayrak listesi belirtilmemiştir. Metastaz kuşkusu veren bulgular tanısal incelemedir, sabit bir izlem aralığı değildir."),
-    "actinic-keratosis": pair("No red-flag interval is stated. Do not borrow the invasive SCC timetable.", "Bir kırmızı bayrak aralığı belirtilmemiştir. İnvaziv SHK çizelgesi ödünç alınmaz."),
-    "squamous-cell-carcinoma-in-situ": pair("No separate red-flag list is stated for Bowen disease or SCC in situ.", "Bowen hastalığı veya in situ SHK için ayrı bir kırmızı bayrak listesi belirtilmemiştir."),
-    "merkel-cell-carcinoma": pair("The 2022 follow-up chapter does not publish a separate red-flag catalogue. If a recurrence has occurred, the text does not authorize stepping down to the longer interval.", "2022 takip bölümü ayrı bir kırmızı bayrak listesi yayımlamaz. Nüks olduysa metin, daha uzun aralığa geçmeye izin vermez."),
-    "dermatofibrosarcoma-protuberans": pair("No current S3 or S2k red-flag interval is stated.", "Güncel bir S3 veya S2k kırmızı bayrak aralığı belirtilmemiştir."),
-    "high-risk-nevus": pair("No red-flag catalogue is stated for this explanatory note.", "Bu açıklayıcı not için bir kırmızı bayrak listesi belirtilmemiştir.")
+    "cutaneous-melanoma": pair("No separate red-flag catalogue is stated in the cited follow-up section. This page does not add one.", "Anılan takip bölümünde ayrı bir alarm bulguları listesi belirtilmemiştir. Bu sayfada da ek bir liste sunulmamaktadır."),
+    "lentigo-maligna": pair("No separate red-flag catalogue is stated for melanoma in situ. This page does not add one.", "Melanom in situ için ayrı bir alarm bulguları listesi belirtilmemiştir. Bu sayfada da ek bir liste sunulmamaktadır."),
+    "basal-cell-carcinoma": pair("A new BCC or recurrence does not automatically qualify for the reduced annual frequency. Continue every 3 months until more than 2 years without a new BCC or recurrence.", "Yeni bir BHK veya nüks varsa yıllık takibe otomatik olarak geçilmez. Takip 3 ayda bir sürdürülür; bu sıklık, yeni BHK veya nüks görülmeden 2 yıldan uzun süre geçene kadar korunur."),
+    "cutaneous-squamous-cell-carcinoma": pair("No separate red-flag catalogue is stated. Findings suspicious for metastasis are diagnostic work-up, not a fixed surveillance interval.", "Ayrı bir alarm bulguları listesi belirtilmemiştir. Metastaz şüphesi uyandıran bulgular tanısal değerlendirme gerektirir; bu değerlendirme rutin takip takviminden ayrı ele alınır."),
+    "actinic-keratosis": pair("No red-flag interval is stated. Do not borrow the invasive SCC timetable.", "Alarm bulguları için ayrı bir değerlendirme aralığı belirtilmemiştir. İnvaziv SHK takip takvimi bu hastalığa uygulanmamalıdır."),
+    "squamous-cell-carcinoma-in-situ": pair("No separate red-flag list is stated for Bowen disease or SCC in situ.", "Bowen hastalığı veya in situ SHK için ayrı bir alarm bulguları listesi belirtilmemiştir."),
+    "merkel-cell-carcinoma": pair("The 2022 follow-up chapter does not publish a separate red-flag catalogue. If a recurrence has occurred, the text does not authorize stepping down to the longer interval.", "2022 tarihli takip bölümünde ayrı bir alarm bulguları listesi yer almamaktadır. Nüks sonrası takip aralıklarının uzatılması bu metne dayanılarak önerilemez."),
+    "dermatofibrosarcoma-protuberans": pair("No current S3 or S2k red-flag interval is stated.", "Güncel S3 veya S2k kılavuzlarında alarm bulguları için ayrı bir değerlendirme aralığı belirtilmemiştir."),
+    "high-risk-nevus": pair("No red-flag catalogue is stated for this explanatory note.", "Bu açıklayıcı not için bir alarm bulguları listesi belirtilmemiştir.")
   });
 
   const education = Object.freeze({
@@ -182,7 +182,7 @@
     "According to the individual risk profile.": "Bireysel risk profiline göre.",
     "After locally advanced or metastatic cSCC; also for diagnostic work-up of findings suspicious for metastasis.": "Lokal ileri veya metastatik kSHK sonrası; ayrıca metastaz kuşkusu veren bulguların tanısal incelemesi için.",
     "Patients shall be taught self-examination of the locoregional skin and lymph drainage pathways (soll).": "Hastalara lokorejyonel deri ve lenf drenaj yollarının kendi kendine muayenesi öğretilmelidir (güçlü öneri).",
-    "The 2022 Nachsorge chapter does not publish a separate red-flag catalogue. If a recurrence has occurred, the text does not authorize stepping down to the longer interval.": "2022 takip bölümü ayrı bir kırmızı bayrak listesi yayımlamaz. Nüks olduysa metin, daha uzun aralığa geçmeye izin vermez.",
+    "The 2022 Nachsorge chapter does not publish a separate red-flag catalogue. If a recurrence has occurred, the text does not authorize stepping down to the longer interval.": "2022 tarihli takip bölümünde ayrı bir alarm bulguları listesi yer almamaktadır. Nüks sonrası takip aralıklarının uzatılması bu metne dayanılarak önerilemez.",
     "Immunosuppression may require the interval to be adjusted. No alternate number is stated.": "İmmünsüpresyon aralığın ayarlanmasını gerektirebilir. Alternatif bir sayı belirtilmemiştir.",
     "No published scientifically secured studies on Merkel-cell follow-up are cited. Intervals follow the 2022 recommendation sentences and are not taken from the expired 2018 text.": "Merkel hücresi takibi için yayımlanmış, bilimsel olarak güvenceye alınmış bir çalışma anılmaz. Aralıklar 2022 öneri cümlelerini izler ve süresi dolmuş 2018 metninden alınmaz.",
     "Stage I–II visits include clinical examination with lymph-node palpation and regional lymph-node ultrasound.": "Evre I–II ziyaretleri, lenf düğümü palpasyonu ve bölgesel lenf düğümü ultrasonu ile klinik muayeneyi içerir.",
@@ -545,7 +545,7 @@
         });
       });
     }
-    add(result, "h3", say("Red Flags", "Kırmızı Bayraklar"));
+    add(result, "h3", say("Red Flags", "Alarm Bulguları"));
     add(result, "p", line(redFlags[entry.id], lang()));
     add(result, "h3", say("Patient Education", "Hasta Eğitimi"));
     add(result, "p", line(education[entry.id], lang()));

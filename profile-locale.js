@@ -127,7 +127,7 @@
     "Limit antibiotic exposure and combine antibiotic therapy appropriately with topical treatment.": "Antibiyotik maruziyeti sınırlanır ve antibiyotik tedavisi topikal tedaviyle uygun biçimde birleştirilir.",
     "Systemic, hormonal or isotretinoin therapy requires indication-specific assessment, contraindication review and monitoring.": "Sistemik, hormonal veya izotretinoin tedavisi endikasyona özgü değerlendirme, kontrendikasyon gözden geçirmesi ve izlem gerektirir.",
     "Select topical, oral or vascular-device treatment according to the dominant phenotype.": "Baskın fenotipe göre topikal, oral veya damar cihazı tedavisi seçilir.",
-    "Gentle skin care, photoprotection and management of individually confirmed triggers.": "Nazik deri bakımı, fotoproteksiyon ve bireysel olarak doğrulanmış tetikleyicilerin yönetimi.",
+    "Gentle skin care, photoprotection and management of individually confirmed triggers.": "Nazik deri bakımı, fotoproteksiyon ve kişide tetikleyici olduğu doğrulanmış etkenlere yönelik önlemler.",
     "Appropriate topical antifungal for localized disease after diagnostic assessment.": "Tanısal değerlendirmeden sonra lokalize hastalık için uygun topikal antifungal.",
     "Consider systemic treatment for extensive, refractory, follicular or immunocompromised presentations after diagnostic confirmation and safety review.": "Tanı doğrulandıktan ve güvenlilik gözden geçirildikten sonra yaygın, dirençli, foliküler veya immünkompromize tablolarda sistemik tedavi düşünülür.",
     "Avoid corticosteroid monotherapy and address potential untreated animal or household sources.": "Kortikosteroid monoterapisinden kaçınılır. Tedavi edilmemiş olası hayvan veya ev içi kaynaklar ele alınır.",
