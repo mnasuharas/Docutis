@@ -50,7 +50,7 @@ test("all reference records (including lazy-loaded outpatient records) have Germ
   page.load("german-reference-locale.js");
   const dictionary = page.w.DOCUTIS_GERMAN_REFERENCE;
   const fields = ["description", "clinical", "dermoscopy", "differential", "treatment", "followup"];
-  assert.ok(page.w.DOCUTIS_DATA.diseases.length >= 79);
+  assert.ok(page.w.DOCUTIS_DATA.diseases.length >= 89);
   for (const record of page.w.DOCUTIS_DATA.diseases) {
     for (const field of fields) {
       const en = record[field];

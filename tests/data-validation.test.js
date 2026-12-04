@@ -366,7 +366,7 @@ test("lazy-loaded outpatient records match schema, review gate, Turkish/German t
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "praxis-catalog-data.js"), "utf8"), ctx);
 
   const outpatientIds = ctx.window.DOCUTIS_OUTPATIENT_IDS;
-  assert.ok(Array.isArray(outpatientIds) && outpatientIds.length >= 14);
+  assert.ok(Array.isArray(outpatientIds) && outpatientIds.length >= 24);
   const all = ctx.window.DOCUTIS_DATA.diseases;
   assert.equal(new Set(all.map(d => d.id)).size, all.length, "disease IDs remain unique");
 

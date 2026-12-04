@@ -985,6 +985,713 @@
           metadataCheckedAt: "2026-12-05"
         }
       ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "perioral-dermatitis",
+      name: "Perioral Dermatitis",
+      alternative: "Periorificial dermatitis; steroid-induced perioral dermatitis",
+      category: "acneiform-sebaceous",
+      subcategory: "rosacea",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L71.0", label: "Perioral dermatitis", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A benign, chronic inflammatory facial eruption of clustered monomorphic papules and papulopustules around the mouth, nostrils, or eyes, often triggered by topical corticosteroids.",
+      clinical: "Typically affects young women and children, presenting with 1–2 mm erythematous papules, papulovesicles, or papulopustules on erythematous or slightly scaly skin around the mouth, nasolabial folds, or periocularly, characteristically sparing a narrow zone immediately adjacent to the vermilion border. Ask specifically about all topical, inhaled, or nasal corticosteroids and occlusive facial cosmetics.",
+      dermoscopy: "Dermoscopy is supportive rather than diagnostic, showing diffuse erythema, follicular-centred papules, fine scaling, and occasional linear vessels without comedones.",
+      differential: "Consider rosacea, acne vulgaris, allergic or irritant contact dermatitis, seborrheic dermatitis, and granulomatous periorificial dermatitis (especially in children) or sarcoidosis.",
+      treatment: "Discontinue topical corticosteroids and unnecessary facial cosmetics ('zero therapy'), warning the patient that a temporary rebound flare can occur for 1–2 weeks after stopping steroids. For persistent or moderate-to-severe disease, topical metronidazole, azelaic acid, erythromycin, or pimecrolimus—or oral tetracyclines (doxycycline/minocycline in adults and adolescents >8 years; oral erythromycin in younger children/pregnancy)—may be considered.",
+      followup: "Review after 4–6 weeks to assess rebound resolution and adherence to steroid cessation; re-evaluate if granulomatous nodules or systemic signs appear.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Clustered 1–2 mm erythematous papules and papulopustules sparing the vermilion border.",
+          commonSites: "Perioral, nasolabial, perinasal, and periocular facial skin."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis supported by history of topical corticosteroid or heavy cosmetic exposure.",
+          stagingOrWorkup: "Exclude steroid-induced rosacea and granulomatous variants; biopsy only if atypical or refractory."
+        },
+        management: {
+          firstLine: "Cessation of topical corticosteroids and occlusive facial products ('zero therapy').",
+          alternatives: "Topical metronidazole, azelaic acid, pimecrolimus, or short-course oral doxycycline (when age/pregnancy permits)."
+        },
+        redFlags: [
+          "Granulomatous nodules in children (granulomatous periorificial dermatitis vs sarcoidosis)",
+          "Severe rebound flare after abrupt potent topical steroid withdrawal",
+          "Ocular involvement or systemic symptoms"
+        ]
+      },
+      crossLinks: {
+        praxis: ["1.35"]
+      },
+      references: [
+        {
+          title: "Periorificial dermatitis",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/periorificial-dermatitis",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "hidradenitis-suppurativa",
+      name: "Hidradenitis Suppurativa",
+      alternative: "Acne inversa; Verneuil disease; HS",
+      category: "acneiform-sebaceous",
+      subcategory: "acneiform-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L73.2", label: "Hidradenitis suppurativa", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A chronic, recurrent inflammatory follicular disease of apocrine-bearing intertriginous skin causing painful nodules, abscesses, sinus tracts, and scarring.",
+      clinical: "Diagnosed clinically by typical lesions (deep-seated painful nodules, abscesses, draining sinus tracts/tunnels, bridged scars, and double-ended comedones) in characteristic sites (axillae, groins, inframammary, perineal/gluteal) with chronicity (≥2 recurrences in 6 months). Stage severity using Hurley staging and IHS4, and assess pain, quality of life, smoking, obesity, and metabolic or spondyloarthritis comorbidities.",
+      dermoscopy: "May demonstrate double-ended pseudocomedones, follicular widening, keratin plugs, and violaceous/erythematous halos; high-frequency ultrasound is more informative for mapping deep sinus tracts and fluid collections.",
+      differential: "Consider bacterial furunculosis/carbuncle, epidermoid cyst, Crohn disease (perianal/cutaneous), actinomycosis, lymphogranuloma venereum, and squamous cell carcinoma arising in chronic sinus tracts.",
+      treatment: "Per AWMF S2k guidelines, combine smoking cessation/weight management and wound care with stage-adapted therapy: topical clindamycin (1%) for mild localised disease; systemic tetracyclines (doxycycline) or clindamycin-rifampicin for moderate inflammatory disease; and biologics (adalimumab, secukinumab, bimekizumab per current approvals) plus wide surgical excision/deroofing of chronic sinus tracts and scars.",
+      followup: "Regular monitoring of inflammatory activity (IHS4), pain, metabolic/cardiovascular risk, and vigilance for squamous cell carcinoma in long-standing perianal or gluteal tracts.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Recurrent painful deep nodules, abscesses, draining sinus tracts, bridged scars, and double-ended comedones.",
+          commonSites: "Axillae, inguinal folds, inframammary creases, perineal, and gluteal regions."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis based on lesion morphology, intertriginous distribution, and chronic/recurrent course; ultrasound maps tunnels.",
+          stagingOrWorkup: "Hurley stage and IHS4 score; screen for smoking, metabolic syndrome, depression, and inflammatory bowel or joint disease."
+        },
+        management: {
+          firstLine: "Mild: topical clindamycin 1% and antiseptics; moderate-to-severe: oral tetracyclines or clindamycin-rifampicin plus deroofing/surgery.",
+          alternatives: "Approved biologics (adalimumab, secukinumab, bimekizumab) and specialist surgical reconstruction for refractory/Hurley II–III disease."
+        },
+        redFlags: [
+          "Non-healing ulcerating mass in chronic gluteal/perianal tracts (exclude squamous cell carcinoma)",
+          "Acute fluctuant abscess with systemic fever or spreading cellulitis",
+          "Severe pain, depression, or rapid progression of scarring"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.13"]
+      },
+      references: [
+        {
+          title: "AWMF S2k Guideline: Therapie der Hidradenitis suppurativa / Acne inversa (013/019)",
+          organization: "AWMF / DDG",
+          type: "guideline",
+          year: 2024,
+          version: "013/019",
+          url: "https://register.awmf.org/de/leitlinien/detail/013-019",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "Hidradenitis suppurativa",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/hidradenitis-suppurativa",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "lichen-sclerosus",
+      name: "Lichen Sclerosus",
+      alternative: "Lichen sclerosus et atrophicus; LS; balanitis xerotica obliterans",
+      category: "autoimmune-connective-immunobullous",
+      subcategory: "lichenoid-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L90.0", label: "Lichen sclerosus et atrophicus", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A chronic, lymphocyte-mediated inflammatory dermatosis predominantly affecting anogenital skin, causing ivory-white atrophy, scarring, and elevated risk of squamous cell carcinoma.",
+      clinical: "Presents with porcelain-white, atrophic, wrinkled ('cigarette-paper') or sclerotic plaques, purpura, fissures, and progressive architectural loss (labial fusion/resorption, clitoral phimosis, or male phimosis/meatal stenosis), accompanied by intense pruritus, soreness, or dyspareunia. Extragenital lesions occur on the trunk or neck as ivory-white macules with follicular plugging.",
+      dermoscopy: "Shows bright white-to-ivory structureless areas, comedo-like follicular openings (in extragenital lesions), linear/dotted vessels, and purpuric globules; dermoscopy supports assessment but does not replace biopsy when dysplasia or carcinoma is suspected.",
+      differential: "Consider genital lichen planus, vitiligo, candidiasis, contact dermatitis, psoriasis, and differentiated vulval/penile intraepithelial neoplasia (dVIN/PeIN) or invasive squamous cell carcinoma.",
+      treatment: "Per European/AWMF S3 guidelines, first-line treatment for anogenital lichen sclerosus is an ultrapotent topical corticosteroid (such as clobetasol propionate 0.05% ointment) applied in a structured induction course followed by individualised maintenance, alongside bland emollients and soap substitutes. Topical calcineurin inhibitors are second-line; surgical intervention is reserved for symptomatic scarring/phimosis or malignancy.",
+      followup: "Long-term follow-up is essential to maintain remission, preserve anatomy, and detect early squamous cell carcinoma; biopsy any persistent hyperkeratotic plaque, indurated nodule, or non-healing erosion/ulcer.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Porcelain-white atrophic or sclerotic plaques with ecchymoses, fissures, and scarring.",
+          commonSites: "Vulvar, perianal ('figure-of-eight'), and penile (glans/prepuce) skin; less commonly extragenital trunk."
+        },
+        diagnostics: {
+          confirmation: "Often clinical when classic; biopsy mandatory for atypical, treatment-resistant, hyperkeratotic, or ulcerated areas to exclude dVIN/SCC.",
+          stagingOrWorkup: "Document anatomical architecture, urinary/sexual symptoms, and screen for associated autoimmune thyroid disease if clinically indicated."
+        },
+        management: {
+          firstLine: "Ultrapotent topical corticosteroid (e.g. clobetasol propionate 0.05% ointment) induction plus maintenance and barrier emollients.",
+          alternatives: "Topical calcineurin inhibitors (second-line); circumcision or surgical adhesiolysis for irreversible phimosis/scarring."
+        },
+        redFlags: [
+          "Persistent hyperkeratosis, indurated nodule, or non-healing ulcer/erosion (exclude SCC/dVIN)",
+          "Progressive anatomical fusion or urinary outflow obstruction",
+          "Failure to respond to adherent potent topical corticosteroid therapy"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.22"]
+      },
+      references: [
+        {
+          title: "AWMF S3 Guideline: Lichen sclerosus (013/105)",
+          organization: "AWMF / DDG / DGGG",
+          type: "guideline",
+          year: 2023,
+          version: "013/105",
+          url: "https://register.awmf.org/de/leitlinien/detail/013-105",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "Lichen sclerosus",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/lichen-sclerosus",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "pityriasis-rosea",
+      name: "Pityriasis Rosea",
+      alternative: "Gibert disease; PR",
+      category: "inflammatory-eczematous",
+      subcategory: "papulosquamous-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L42", label: "Pityriasis rosea", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An acute, self-limiting papulosquamous eruption—associated with HHV-6/HHV-7 reactivation—classically starting with a herald patch followed by a 'Christmas-tree' trunk rash.",
+      clinical: "Often begins with a single 2–5 cm oval salmon-coloured herald patch with a trailing collarette of scale, followed 1–2 weeks later by smaller oval plaques aligned along Langer skin cleavage lines on the trunk and proximal limbs ('Christmas-tree' pattern). Usually resolves spontaneously within 6–8 weeks.",
+      dermoscopy: "May show yellowish-orange background with peripheral whitish collarette scaling and scattered dotted vessels; useful mainly to support exclusion of guttate psoriasis or tinea.",
+      differential: "Consider secondary syphilis (mandatory serology if palmar/plantar lesions, mucosal involvement, lymphadenopathy, or atypical course), drug-induced pityriasis rosea-like eruption, guttate psoriasis, tinea corporis, and nummular eczema.",
+      treatment: "Reassurance and emollients are sufficient for most patients because the condition is self-limiting. For bothersome pruritus, mild-to-moderate topical corticosteroids and oral antihistamines may provide symptomatic relief; refer or co-manage if occurring during pregnancy.",
+      followup: "Re-evaluate and perform syphilis serology (plus drug review or biopsy) if the eruption persists beyond 10–12 weeks or involves palms, soles, or mucosae.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Oval salmon-coloured plaques with an inner collarette of fine scale following a larger herald patch.",
+          commonSites: "Trunk ('Christmas-tree' distribution) and proximal extremities; face, palms, and soles typically spared."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis; perform syphilis serology in any atypical, persistent, mucosal, or palmoplantar presentation.",
+          stagingOrWorkup: "Review recent medications (pityriasis rosea-like drug eruption) and pregnancy status."
+        },
+        management: {
+          firstLine: "Reassurance (spontaneous resolution in 6–8 weeks) and bland emollients.",
+          alternatives: "Mild-to-moderate topical corticosteroids or oral antihistamines for significant pruritus."
+        },
+        redFlags: [
+          "Palmar, plantar, or mucosal lesions (exclude secondary syphilis)",
+          "Persistence beyond 10–12 weeks without resolution",
+          "Onset during pregnancy (obstetric/specialist assessment)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.30"]
+      },
+      references: [
+        {
+          title: "Pityriasis rosea",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/pityriasis-rosea",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "granuloma-annulare",
+      name: "Granuloma Annulare",
+      alternative: "GA; localised granuloma annulare; generalised granuloma annulare",
+      category: "inflammatory-eczematous",
+      subcategory: "papulosquamous-disorder",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L92.0", label: "Granuloma annulare", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A benign, non-infectious granulomatous dermatosis presenting most often as annular, non-scaly dermal plaques on the dorsal hands and feet.",
+      clinical: "Localised GA presents as smooth, skin-coloured, pink, or violaceous firm papules coalescing into annular rings with a normal, non-scaly epidermal surface—characteristically over knuckles, dorsal hands, or feet. Generalised, subcutaneous, and perforating variants also occur; spontaneous resolution is common in localised disease.",
+      dermoscopy: "May show unfocussed vessels on a pinkish-reddish background with yellowish-orange structureless areas reflecting dermal granulomas, without surface scaling.",
+      differential: "Consider tinea corporis (has surface scale and positive KOH), annular lichen planus, subacute cutaneous lupus erythematosus, necrobiosis lipoidica, cutaneous sarcoidosis, and erythema annulare centrifugum.",
+      treatment: "Asymptomatic localised GA can be observed given high rates of spontaneous resolution. For symptomatic or cosmetically distressing lesions, potent topical or intralesional corticosteroids (or cryotherapy) may be used; generalised refractory disease may require phototherapy or specialist systemic immunomodulators.",
+      followup: "Reassess atypical, scaly, ulcerating, or rapidly progressive lesions with biopsy; in generalised GA, review metabolic/lipid history as clinically appropriate.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Annular rings of firm, smooth, non-scaly skin-coloured to violaceous dermal papules.",
+          commonSites: "Dorsum of hands and feet, knuckles, ankles, and elbows (localised); trunk/limbs (generalised)."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis supported by absence of scale (KOH negative); biopsy (palisading granulomas with mucin) if atypical.",
+          stagingOrWorkup: "Distinguish localised from generalised GA; exclude tinea and sarcoidosis."
+        },
+        management: {
+          firstLine: "Observation and reassurance for asymptomatic localised lesions; potent topical or intralesional corticosteroids if treated.",
+          alternatives: "Cryotherapy for small localised rings; phototherapy or specialist systemic therapy for widespread refractory disease."
+        },
+        redFlags: [
+          "Surface scaling, ulceration, or facial involvement (exclude tinea, sarcoidosis, or mycosis fungoides)",
+          "Deep subcutaneous nodules mimicking rheumatoid nodules or sarcoma",
+          "Rapidly progressive generalised eruption in older adults"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.12"]
+      },
+      references: [
+        {
+          title: "Granuloma annulare",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/granuloma-annulare",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "prurigo-nodularis",
+      name: "Prurigo Nodularis",
+      alternative: "Chronic nodular prurigo; CNPG; Picker nodules",
+      category: "inflammatory-eczematous",
+      subcategory: "eczematous-dermatitis",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L28.1", label: "Prurigo nodularis", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "A chronic, intensely pruritic neuro-inflammatory skin disease characterised by multiple firm, hyperkeratotic or excoriated nodules driven by the itch–scratch cycle.",
+      clinical: "Presents with numerous symmetric, discrete, firm, dome-shaped hyperkeratotic, crusted, or excoriated nodules on the extensor limbs and accessible trunk, classically sparing the unreachable mid-upper back ('butterfly sign'). Screen for underlying causes of chronic pruritus including atopic dermatitis, chronic kidney or liver disease, iron deficiency, HIV, diabetes, and occult malignancy.",
+      dermoscopy: "Typically shows a central pearly-white starburst/fibrotic pattern with peripheral hyperpigmentation and haemorrhagic crusts; dermoscopy helps distinguish nodules from squamous cell carcinoma or hypertrophic lichen planus.",
+      differential: "Consider hypertrophic lichen planus, nodular pemphigoid, perforating dermatoses, multiple keratoacanthomas/squamous cell carcinoma, and nodular scabies.",
+      treatment: "Combine gentle barrier care and itch–scratch interruption with potent-to-ultrapotent topical corticosteroids (often under occlusion) or intralesional triamcinolone for thicker nodules. Moderate-to-severe refractory disease may benefit from phototherapy (NB-UVB) or specialist systemic therapy (including approved biologics such as dupilumab or nemolizumab, or neuromodulators per chronic prurigo guidelines).",
+      followup: "Monitor itch intensity, sleep quality, and underlying systemic workup; biopsy solitary enlarging, ulcerating, or treatment-refractory nodules to exclude squamous cell carcinoma or nodular pemphigoid.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Multiple symmetric, firm, hyperkeratotic, excoriated nodules with sparing of the mid-upper back ('butterfly sign').",
+          commonSites: "Extensor arms and legs, upper back, shoulders, and buttocks."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis; biopsy if atypical, solitary, or to exclude nodular pemphigoid/hypertrophic lichen planus.",
+          stagingOrWorkup: "Targeted chronic pruritus screen (FBC, renal/liver function, TSH, fasting glucose, ferritin, HIV/age-appropriate malignancy screen as indicated)."
+        },
+        management: {
+          firstLine: "Potent/ultrapotent topical corticosteroids (including occlusive dressings) or intralesional steroids plus emollients.",
+          alternatives: "NB-UVB phototherapy, systemic neuromodulators/immunosuppressants, or approved biologics (dupilumab, nemolizumab) in refractory disease."
+        },
+        redFlags: [
+          "Systemic symptoms (weight loss, night sweats, lymphadenopathy) suggesting lymphoma or internal malignancy",
+          "Solitary rapidly growing or ulcerating nodule (exclude squamous cell carcinoma)",
+          "Severe sleep deprivation or depression"
+        ]
+      },
+      crossLinks: {
+        praxis: ["2.33"]
+      },
+      references: [
+        {
+          title: "Nodular prurigo",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/nodular-prurigo",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "nummular-eczema",
+      name: "Nummular Eczema",
+      alternative: "Discoid eczema; nummular dermatitis",
+      category: "inflammatory-eczematous",
+      subcategory: "eczematous-dermatitis",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L30.0", label: "Nummular dermatitis", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An eczematous dermatosis characterised by sharply demarcated, coin-shaped, weeping or crusted itchy plaques, often on dry skin of the extremities.",
+      clinical: "Presents as 1–5 cm round or oval ('coin-shaped') erythematous plaques studded with papulovesicles, serous oozing, and crusting—or dry scaly plaques in chronic stages—most commonly on the lower legs, extensor arms, and trunk, frequently worsened by xerosis in winter.",
+      dermoscopy: "Shows clustered dotted vessels, yellowish crusts/serous exudate ('yellow clod sign'), and patchy white scaling; dermoscopy helps exclude Bowen disease (glomerular vessels) or tinea.",
+      differential: "Consider tinea corporis (KOH/culture), plaque psoriasis, allergic contact dermatitis, Bowen disease (squamous cell carcinoma in situ for a solitary refractory plaque), and stasis dermatitis.",
+      treatment: "Restore the skin barrier with frequent bland emollients and gentle soap-free cleansing, combined with potent topical corticosteroids during flares (or topical calcineurin inhibitors for maintenance). Treat secondary bacterial impetiginisation when clinically evident, and patch test if chronic or recurrent.",
+      followup: "Review response after 2–4 weeks; if a solitary plaque persists despite potent topical corticosteroids, perform KOH/mycology and consider biopsy to exclude Bowen disease.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Sharply demarcated, coin-shaped (1–5 cm) weeping, crusted, or scaly erythematous plaques.",
+          commonSites: "Lower legs, extensor forearms, dorsum of hands, and trunk."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis; KOH/fungal culture to exclude tinea; patch testing if recurrent or refractory.",
+          stagingOrWorkup: "Biopsy any solitary, treatment-resistant plaque to exclude Bowen disease."
+        },
+        management: {
+          firstLine: "Potent topical corticosteroids for acute flares alongside liberal emollients and trigger avoidance.",
+          alternatives: "Topical calcineurin inhibitors for maintenance; NB-UVB phototherapy for widespread refractory disease."
+        },
+        redFlags: [
+          "Solitary plaque failing to clear with potent topical steroids (exclude Bowen disease or tinea)",
+          "Honey-coloured crusting, spreading warmth, or purulence (secondary bacterial infection)",
+          "Generalised exfoliative spread"
+        ]
+      },
+      crossLinks: {
+        praxis: ["1.32"]
+      },
+      references: [
+        {
+          title: "Discoid eczema",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/discoid-eczema",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "dyshidrotic-hand-eczema",
+      name: "Dyshidrotic Hand Eczema",
+      alternative: "Pompholyx; acute and recurrent vesicular hand eczema; dyshidrosis",
+      category: "inflammatory-eczematous",
+      subcategory: "eczematous-dermatitis",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L30.1", label: "Dyshidrosis [pompholyx]", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An intensely pruritic vesicular eczema of the palms, lateral fingers, and soles characterised by deep-seated 'tapioca-like' vesicles.",
+      clinical: "Presents acutely with symmetric crops of deep-seated, tense, clear vesicles along the lateral aspects of the fingers, palms, and sometimes soles, followed by desquamation and painful fissures. Evaluate for atopy, wet-work/irritant exposure, allergic contact dermatitis (metals, fragrances, preservatives), and concomitant tinea pedis (which can trigger a vesicular 'id' reaction on the hands).",
+      dermoscopy: "Dermoscopy is of limited value; it may visualise clear deep-seated vesicles beneath thick stratum corneum and excludes palmar warts or scabies burrows.",
+      differential: "Consider bullous tinea pedis/manuum (perform KOH/culture), palmoplantar pustulosis, allergic contact dermatitis, herpes simplex, and scabies.",
+      treatment: "Per AWMF S2k hand eczema guidelines, start with potent-to-ultrapotent topical corticosteroids (ointment or cream under short-term occlusion if needed), cool compresses for acute weeping/bullae, soap substitutes, and protective gloves with cotton liners. Refractory chronic cases may require phototherapy (PUVA/NB-UVB) or oral alitretinoin/systemic immunomodulators.",
+      followup: "Arrange patch testing and mycological exclusion if recurrent or lasting >3 months; monitor for secondary bacterial infection (pustules, increasing pain, cellulitis).",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Intensely itchy, deep-seated 'tapioca-like' vesicles on palms and lateral fingers, evolving to scaling and fissures.",
+          commonSites: "Lateral fingers, palms, and soles."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis; examine feet and perform KOH/culture to exclude tinea or an id reaction.",
+          stagingOrWorkup: "Patch testing for allergic contact dermatitis in chronic or recurrent courses; assess occupational wet work."
+        },
+        management: {
+          firstLine: "Potent-to-ultrapotent topical corticosteroids, barrier emollients, and irritant/allergen avoidance.",
+          alternatives: "Topical calcineurin inhibitors, phototherapy (PUVA/UVB), or oral alitretinoin in severe chronic hand eczema."
+        },
+        redFlags: [
+          "Increasing pain, purulence, honey-coloured crusting, or ascending erythema (secondary infection)",
+          "Occupational disability or fissuring preventing hand use",
+          "Unilateral vesicular/bullous eruption (exclude bullous tinea or herpes)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["1.10"]
+      },
+      references: [
+        {
+          title: "AWMF S2k Guideline: Diagnostik, Prävention und Therapie des Handekzems (013-053)",
+          organization: "AWMF / DDG",
+          type: "guideline",
+          year: 2023,
+          version: "013-053",
+          url: "https://register.awmf.org/de/leitlinien/detail/013-053",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "Dyshidrotic eczema",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/dyshidrotic-eczema",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "stasis-dermatitis",
+      name: "Stasis Dermatitis",
+      alternative: "Venous eczema; gravitational dermatitis; stasis eczema",
+      category: "inflammatory-eczematous",
+      subcategory: "eczematous-dermatitis",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "I83.1", label: "Varicose veins of lower extremities with inflammation", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An inflammatory eczematous dermatosis of the lower legs caused by chronic venous hypertension and impaired venous return.",
+      clinical: "Presents with pruritic erythema, scaling, weeping, and haemosiderin brown pigmentation around the medial malleolus and lower shins, accompanied by pitting oedema, varicosities, atrophie blanche, or lipodermatosclerosis. Bilateral warm red legs are frequently misdiagnosed as cellulitis/erysipelas.",
+      dermoscopy: "May show glomerular or dotted vessels, haemosiderin brownish-orange dots/globules, and white scaling; vascular duplex ultrasound and ankle-brachial index (ABI) are the key diagnostic tests.",
+      differential: "Consider cellulitis/erysipelas (usually unilateral, acute, tender, febrile), deep vein thrombosis (acute unilateral swelling/pain), allergic contact dermatitis (very common from topical leg treatments), and asteatotic eczema.",
+      treatment: "Address underlying venous hypertension with leg elevation and graduated compression therapy—only after excluding significant peripheral arterial disease (check pulses/ABI). Treat active eczema flares with mild-to-moderate or potent topical corticosteroids and bland emollients, avoiding common sensitising topical antibiotics or lanolin.",
+      followup: "Monitor for skin breakdown into venous leg ulcers, secondary infection, or superimposed contact allergy (patch test if worsening despite compression and topical steroids).",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Erythema, scaling, oedema, and brown haemosiderin pigmentation around the lower leg and medial malleolus.",
+          commonSites: "Distal lower legs, especially gaiter area and medial malleolus (often bilateral)."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis supported by venous duplex ultrasound; measure ABI before initiating compression.",
+          stagingOrWorkup: "Patch testing if dermatitis worsens with topical leg dressings/creams; exclude DVT in acute unilateral swelling."
+        },
+        management: {
+          firstLine: "Graduated compression therapy (once arterial inflow confirmed) + leg elevation + emollients + topical corticosteroids for flares.",
+          alternatives: "Vascular/phlebology referral for superficial venous ablation when indicated."
+        },
+        redFlags: [
+          "Acute unilateral painful leg swelling (exclude deep vein thrombosis)",
+          "Fever, chills, or rapidly spreading tender erythema (cellulitis/erysipelas)",
+          "Absent pedal pulses or low ABI (contraindication to standard compression)"
+        ]
+      },
+      crossLinks: {
+        praxis: ["1.45"]
+      },
+      references: [
+        {
+          title: "Venous eczema",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/venous-eczema",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
+    },
+    {
+      reviewStatus: "clinician review required",
+      clinicalReview: null,
+      id: "intertrigo",
+      name: "Intertrigo",
+      alternative: "Intertriginous dermatitis; skin-fold dermatitis",
+      category: "inflammatory-eczematous",
+      subcategory: "eczematous-dermatitis",
+      coding: {
+        diagnoses: [
+          { system: "ICD-10 WHO", version: "2019", code: "L30.4", label: "Erythema intertrigo", note: null }
+        ],
+        icdo: null,
+        icdoApplicability: "not established",
+        verificationNote: null
+      },
+      description: "An inflammatory dermatitis of opposing skin folds driven by moisture, friction, and heat, frequently complicated by secondary Candida, dermatophyte, or bacterial colonisation.",
+      clinical: "Presents as symmetric erythematous, macerated, or fissured plaques in warm skin folds (inframammary, inguinal, axillary, abdominal pannus, or interdigital spaces) with burning or itching. Satellite papules/pustules suggest secondary Candida; coral-red Wood's lamp fluorescence suggests erythrasma; a sharp scaly border suggests tinea.",
+      dermoscopy: "Dermoscopy is of limited value; clinical inspection, Wood's lamp examination, and KOH/microbiology swabs guide differentiation from candidiasis, erythrasma, and inverse psoriasis.",
+      differential: "Consider cutaneous candidiasis, tinea cruris/pedis, erythrasma, inverse psoriasis, seborrheic dermatitis, Hailey–Hailey disease, and extramammary Paget disease (for persistent unilateral anogenital/axillary plaques).",
+      treatment: "Core management is keeping folds clean, dry, and separated (moisture-wicking cotton/gauze barriers, zinc oxide barrier paste, breathable clothing, and addressing obesity/hyperhidrosis). Treat confirmed secondary infection with targeted topical antifungals or antibacterials, and use short courses of mild topical corticosteroids only for non-infectious inflammation.",
+      followup: "Re-evaluate any fold plaque that fails to respond to barrier and antimicrobial measures with biopsy to exclude inverse psoriasis, Hailey–Hailey disease, or extramammary Paget disease.",
+      clinicalProfile: {
+        schemaVersion: 1,
+        presentation: {
+          typicalLesions: "Symmetric erythematous, macerated, or fissured patches in opposing skin folds.",
+          commonSites: "Inframammary, inguinal, axillary, abdominal pannus, and toe webs."
+        },
+        diagnostics: {
+          confirmation: "Clinical diagnosis; Wood's lamp (erythrasma) and KOH/swab when secondary fungal or bacterial infection is suspected.",
+          stagingOrWorkup: "Biopsy persistent, unilateral, or refractory plaques to exclude inverse psoriasis or extramammary Paget disease."
+        },
+        management: {
+          firstLine: "Skin-fold separation, moisture reduction, gentle cleansing, and zinc oxide or barrier pastes.",
+          alternatives: "Targeted topical antifungal/antibacterial therapy if secondarily infected; mild topical corticosteroid for pure inflammatory intertrigo."
+        },
+        redFlags: [
+          "Persistent unilateral, oozing, or eczematous fold plaque (exclude extramammary Paget disease)",
+          "Spreading warmth, pain, or fever (cellulitis)",
+          "Recalcitrant fissured plaques with family history (exclude Hailey–Hailey disease)"
+        ]
+      },
+      references: [
+        {
+          title: "Intertrigo",
+          organization: "DermNet",
+          type: "clinical reference",
+          year: null,
+          version: null,
+          url: "https://dermnetnz.org/topics/intertrigo",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        },
+        {
+          title: "ICD-10 Version: 2019",
+          organization: "World Health Organization",
+          type: "official classification",
+          year: null,
+          version: "2019",
+          url: "https://icd.who.int/browse10/2019/en",
+          doi: null,
+          metadataCheckedAt: "2026-12-05"
+        }
+      ]
     }
   ];
 
