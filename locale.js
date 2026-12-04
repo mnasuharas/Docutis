@@ -1342,13 +1342,13 @@
     "Partially reviewed records": "Teilweise geprüfte Einträge",
     "Records requiring clinician review": "Einträge mit ausstehender ärztlicher Prüfung",
     "Records with changes requested": "Einträge mit angeforderten Änderungen",
-    "Invalidated condition reviews": "Nicht mehr gültige Prüfungen von Krankheitseinträgen",
-    "Invalidated reviews of learning materials": "Nicht mehr gültige Prüfungen von Lernmaterialien",
+    "Invalidated condition reviews": "Ungültige Prüfungen von Krankheitseinträgen",
+    "Invalidated reviews of learning materials": "Ungültige Prüfungen von Lernmaterialien",
     "Reviewed quiz items": "Geprüfte Quizfragen",
     "Reviewed visual items": "Geprüftes Bildmaterial",
     "Reviewed follow-up protocols": "Geprüfte Nachsorgeprotokolle",
     "Reviewed case units": "Geprüfte Falleinheiten",
-    "Most recent valid human review": "Letzte gültige ärztliche Prüfung",
+    "Most recent valid human review": "Letzte gültige Prüfung durch ärztliches Personal",
     "BCC dermoscopy quiz": "Quiz zur Dermatoskopie des Basalzellkarzinoms",
     "Docutis does not replace professional clinical judgment, diagnosis, treatment decisions or current guidelines.": "Docutis ersetzt weder die fachliche klinische Beurteilung noch Diagnostik, Therapieentscheidungen oder die Konsultation aktueller Leitlinien."
   });
