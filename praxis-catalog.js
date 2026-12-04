@@ -3,7 +3,7 @@
 
   const root = document.getElementById("praxisCatalogApp");
   const language = document.getElementById("praxisLanguage");
-  const { chapters, handouts, mountChapter, mountOnlyHandout } = window.DOCUTIS_PRAXIS;
+  const { chapters, handouts, handoutFor, mountChapter, mountOnlyHandout } = window.DOCUTIS_PRAXIS;
   const titlesTr = window.DOCUTIS_PRAXIS_TITLES_TR || { chapters: {}, conditions: {} };
   const diseases = new Map(window.DOCUTIS_DATA.diseases.map(disease => [disease.id, disease]));
   const params = new URLSearchParams(window.location.search);
@@ -23,7 +23,7 @@
     "Primary navigation": "Hauptnavigation",
     "Open-source project links": "Links zum Open-Source-Projekt",
     "Skip to content": "Zum Inhalt springen",
-    "Turkish Patient Information": "Türkische Patienteninformation",
+    "Turkish Patient Information": "Patienteninformation",
     "Practice Catalogue": "Praxisverzeichnis",
     "Clinician previews. Distribution awaits physician review.": "Vorschau für Ärztinnen und Ärzte. Die Weitergabe wartet auf ärztliche Prüfung.",
     "Treatment considerations, red flags and sources for German dermatology practice.": "Behandlungsüberlegungen, Warnzeichen und Quellen für die dermatologische Praxis in Deutschland.",
@@ -94,7 +94,7 @@
       parseInt(a[1].page, 10) - parseInt(b[1].page, 10)) : Object.entries(chapters);
     const hero = add(root, "section", "", "praxis-hero");
     add(hero, "p", say("Practice", "Poliklinik"), "eyebrow").setAttribute("aria-hidden", "true");
-    add(hero, "h1", handoutList ? say("Turkish Patient Information", "Türkçe Hasta Bilgilendirme")
+    add(hero, "h1", handoutList ? say("Turkish Patient Information", "Hasta Bilgilendirme")
       : say("Practice Catalogue", "Poliklinik Rehberi"));
     add(hero, "p", handoutList
       ? say("Clinician previews. Distribution awaits physician review.", "Hekim önizlemeleri. Hasta dağıtımı için hekim onayı bekleniyor.")
@@ -118,7 +118,8 @@
       query = input.value;
       const terms = normalize(query).trim().split(/\s+/);
       const matches = entries.filter(([id, entry]) => {
-        const text = normalize([id, entry.germanName, titlesTr.chapters[id] || "", entry.turkishName || entry.title, entry.group || ""].join(" "));
+        const germanTitle = handoutList ? window.DOCUTIS_PRAXIS_HANDOUTS_DE?.[id]?.title || "" : "";
+        const text = normalize([id, entry.germanName, germanTitle, titlesTr.chapters[id] || "", entry.turkishName || entry.title, entry.group || ""].join(" "));
         return terms.every(term => text.includes(term));
       });
       status.textContent = matches.length + say(" results", " sonuç");
@@ -126,8 +127,9 @@
       for (const [id, entry] of matches) {
         const item = add(list, "li");
         if (handoutList) {
-          link(item, entry.title, "?handout=" + encodeURIComponent(id), "tr");
-          if (language.value !== "tr") add(item, "span", entry.germanName).lang = "de";
+          const { note, language: noteLanguage } = handoutFor(id);
+          link(item, note.title, "?handout=" + encodeURIComponent(id), noteLanguage);
+          if (language.value === "en") add(item, "span", entry.germanName).lang = "de";
         } else if (language.value === "tr") {
           link(item, titlesTr.chapters[id] || entry.turkishName, "?chapter=" + encodeURIComponent(id), "tr");
         } else if (language.value === "de") {
@@ -167,7 +169,8 @@
       mountChapter(root, chapterId);
     } else if (handoutId && Object.hasOwn(handouts, handoutId)) {
       link(root, say("← All Patient Notes", "← Tüm Hasta Notları"), "praxis.html?view=handouts").className = "praxis-back";
-      add(root, "h1", handouts[handoutId].title).lang = "tr";
+      const { note, language: noteLanguage } = handoutFor(handoutId);
+      add(root, "h1", note.title).lang = noteLanguage;
       mountOnlyHandout(root, handoutId);
     } else {
       showDirectory();

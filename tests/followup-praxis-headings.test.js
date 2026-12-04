@@ -50,7 +50,8 @@ test("Praxis Turkish mode hides the German title but search still matches it", (
   assert.match(catalog, /titlesTr/);
   assert.match(catalog, /chapter\.germanName/); // still part of the search text
   assert.match(pilot, /current\(\) \? titlesTr\[id\] \|\| chapter\.turkishName : chapter\.germanName/);
-  assert.match(pilot, /if \(!current\(\)\) add\(sheet, ?"p", ?note\.germanName/);
+  // Turkish mode never shows the German title; a localized (e.g. German) handout replaces the Turkish draft instead.
+  assert.match(pilot, /if \(!current\(\) && language === "tr"\) add\(sheet, ?"p", ?note\.germanName/);
 });
 
 test("Tümör Takibi has one disclaimer, an English-only EN banner and a diagnosis placeholder", () => {

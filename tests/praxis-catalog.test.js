@@ -85,3 +85,27 @@ test("praxis page reuses the main site header, nav links and compact language sw
   assert.match(css, /\.praxis-back:focus-visible/);
   assert.match(css, /\.praxis-catalog-tabs a\s*\{[^}]*min-height:\s*44px/);
 });
+
+test("every patient handout has a complete German version wired into the language-neutral handout area", () => {
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(read("praxis-handouts-de.js"), ctx);
+  const german = ctx.window.DOCUTIS_PRAXIS_HANDOUTS_DE;
+  const handoutIds = [...Object.keys(context.window.DOCUTIS_PRAXIS_CATALOG.handouts),
+    ...Object.entries(rows).filter(([, row]) => pilot[row.verifiedCard]?.patient).map(([id]) => id)];
+  assert.equal(handoutIds.length, 21);
+  for (const id of handoutIds) {
+    const note = german[id];
+    assert.ok(note, id);
+    for (const field of ["title", "about", "treatment", "daily", "contact"]) {
+      assert.ok(note[field] && note[field].length > 10 || field === "title" && note.title, id + " " + field);
+      assert.doesNotMatch(note[field], /[çğışİ]/u, id + " " + field + " contains Turkish characters");
+    }
+    // Sie-form, not du-form.
+    assert.doesNotMatch([note.about, note.treatment, note.daily, note.contact].join(" "), /\b(?:du|dich|dir|dein\w*)\b/i, id);
+  }
+  assert.deepEqual(Object.keys(german).sort(), [...handoutIds].sort());
+  const script = read("praxis-pilot.js");
+  assert.match(script, /DOCUTIS_PRAXIS_HANDOUTS_DE/);
+  assert.match(script, /praxis-handouts-de\.js\?v=[\w-]+/);
+  assert.match(read("praxis.html"), /praxis-handouts-de\.js\?v=[\w-]+/);
+});
