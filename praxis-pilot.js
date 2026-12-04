@@ -152,7 +152,7 @@
       const record = detailed[chapter.verifiedCard];
       const wasOpen = card.querySelector("details")?.open || false;
       card.replaceChildren();
-      add(card, "h3", say("Practice Card", "Uygulama Kartı")).id = card.id + "-title";
+      add(card, "h3", say("Practice Card", "Poliklinik Notu")).id = card.id + "-title";
       const subtitle = add(card, "p", current() ? titlesTr[id] || chapter.turkishName : chapter.germanName, "praxis-german");
       subtitle.lang = current() ? "tr" : "de";
       add(card, "p", say("Germany · Educational draft awaiting clinician review", "Almanya · Hekim incelemesi bekleyen eğitim taslağı"), "praxis-status");

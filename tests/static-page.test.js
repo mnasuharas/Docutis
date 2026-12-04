@@ -279,9 +279,9 @@ function isTurkishTitleCase(text) {
 test("Turkish navigation labels use title case", () => {
   const nav = html.match(/<div class="primary-links">[\s\S]*?<\/div>/)[0];
   const labels = [...nav.matchAll(/data-tr="([^"]+)"/g)].map(item => item[1]);
-  assert.deepEqual(labels, ["Uygulama", "Ana Sayfa", "Vakalar", "Paternler", "In Situ Avcısı", "Tümör Takibi", "Tanı Rehberi"]);
+  assert.deepEqual(labels, ["Poliklinik", "Ana Sayfa", "Vakalar", "Paternler", "In Situ Avcısı", "Tümör Takibi", "Tanı Rehberi"]);
   for (const label of labels) assert.ok(isTurkishTitleCase(label), label);
-  assert.match(html, /data-en="Practice" data-tr="Uygulama"[^>]*>Practice<\/a>/);
+  assert.match(html, /data-en="Practice" data-tr="Poliklinik"[^>]*>Practice<\/a>/);
   assert.match(html, /<a href="#about">About<\/a>/);
   assert.match(fs.readFileSync(path.join(root, "locale.js"), "utf8"), /"About": "Hakkında"/);
   assert.match(html, /data-tr="Klinik Vakalar"/);

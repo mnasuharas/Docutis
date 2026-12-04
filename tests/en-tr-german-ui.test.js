@@ -104,7 +104,7 @@ test("English interface labels in source files do not use German glosses", () =>
   assert.match(html, /data-en="Follow-Up"/);
   assert.match(html, /data-tr="Tümör Takibi"/);
   assert.match(html, /data-en="Practice"/);
-  assert.match(html, /data-tr="Uygulama"/);
+  assert.match(html, /data-tr="Poliklinik"/);
   assert.match(html, /data-en="Determine the stage from the report"/);
   assert.match(html, />Show stage</);
   assert.doesNotMatch(html, /data-en="[^"]*(?:Nachsorge|Stadium aus|Befund ermitteln|Stadium anzeigen|T-Kategorie|Ärztliche Prüfung)/);
