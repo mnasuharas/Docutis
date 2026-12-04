@@ -61,3 +61,27 @@ test("praxis catalogue topic cards remove default link underlines and keep visib
   assert.match(css, /\.praxis-catalog-list a\s*\{[^}]*text-decoration:\s*none;/);
   assert.match(css, /\.praxis-catalog-list a:focus-visible/);
 });
+
+test("praxis page reuses the main site header, nav links and compact language switch", () => {
+  const html = read("praxis.html");
+  const home = read("index.html");
+  assert.match(html, /<link rel="stylesheet" href="studio\.css\?v=[\w-]+">/);
+  assert.match(html, /<header class="site-header">\s*<nav class="nav"/);
+  assert.match(html, /<a href="praxis\.html" data-nav="practice" aria-current="page">/);
+  for (const hash of ["mainContent", "learn", "patterns", "inSituModule", "nachsorgeModule", "biopsyExcisionModule", "searchPanel", "about"]) {
+    assert.ok(html.includes(`href="index.html#${hash}"`), hash);
+    assert.ok(home.includes(`href="#${hash}"`), hash);
+  }
+  // Same compact pill as the home page; the select keeps its id and values.
+  assert.match(html, /<select id="praxisLanguage"/);
+  for (const value of ["tr", "en", "de"]) assert.match(html, new RegExp(`<option value="${value}"`));
+  assert.match(html, /class="language-pill"[\s\S]*class="language-code"/);
+  assert.match(html, /class="language-label"/);
+  const script = read("praxis-catalog.js");
+  assert.match(script, /navLabels/);
+  assert.match(script, /\.language-code/);
+  const css = read("praxis-pilot.css");
+  assert.match(css, /\.praxis-hero\b/);
+  assert.match(css, /\.praxis-back:focus-visible/);
+  assert.match(css, /\.praxis-catalog-tabs a\s*\{[^}]*min-height:\s*44px/);
+});

@@ -6,9 +6,9 @@
 .praxis-status {
   width: fit-content;
   margin-block: .4rem 1rem;
-  padding: .3rem .65rem;
+  padding: .3rem .75rem;
   border: 1px solid var(--color-border);
-  border-radius: .35rem;
+  border-radius: 999px;
   color: var(--color-text-secondary);
   background: var(--color-surface-accent);
   font-size: .875rem;
@@ -42,7 +42,10 @@
 
 .praxis-disclosure summary {
   cursor: pointer;
-  padding-block: .75rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .5rem;
   color: var(--color-focus);
   font-weight: 650;
 }
@@ -57,7 +60,8 @@
   max-width: 47rem;
   padding: clamp(.85rem, 2.5vw, 1.5rem);
   border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
 }
 
 .praxis-handout h5 {
@@ -83,92 +87,111 @@
   }
 }
 
+/* Praxis page shell: the shared site header (studio.css) plus the same card, type and spacing system as the main site. */
 .praxis-catalog {
-  max-width: 58rem;
+  max-width: var(--content-width);
   margin-inline: auto;
-  padding: clamp(.9rem, 3vw, 2rem);
+  padding: clamp(18px, 3.5vw, 40px) clamp(14px, 2.5vw, 24px) clamp(32px, 5vw, 64px);
 }
 
-.praxis-catalog-header,
+.praxis-catalog:focus { outline: none; }
+
+.praxis-hero {
+  margin: 0 0 clamp(18px, 3vw, 28px);
+  padding: clamp(24px, 4.5vw, 52px);
+  border-radius: 24px;
+  background: linear-gradient(118deg, #142e49, #1a4261);
+  color: #f6fbff;
+}
+
+.praxis-hero .eyebrow { color: #b8dfef; letter-spacing: .1em; }
+
+.praxis-hero h1 {
+  margin: 10px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.praxis-hero .studio-lead { max-width: 60ch; }
+
 .praxis-catalog-tabs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .75rem 1.2rem;
+  gap: .6rem;
   margin-block-end: 1rem;
-}
-
-.praxis-catalog-header {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--color-border);
-  padding-block-end: .75rem;
-}
-
-.praxis-catalog-header select { margin-inline-start: .4rem; }
-
-.praxis-catalog-header a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: .4rem .65rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.praxis-catalog-header a:hover {
-  background: var(--color-surface-accent);
-  text-decoration: none;
 }
 
 .praxis-catalog-tabs a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: .5rem 1rem;
+  padding: .5rem 1.1rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
   color: var(--color-text-secondary);
-  font-weight: 600;
+  font-size: .9rem;
+  font-weight: 650;
   text-decoration: none;
   transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .praxis-catalog-tabs a:hover {
-  border-color: var(--color-accent);
-  background: var(--color-surface-accent);
+  border-color: var(--color-border-strong);
+  background: var(--color-accent-soft);
   color: var(--color-accent-strong);
   text-decoration: none;
 }
 
 .praxis-catalog-tabs a[aria-current="page"] {
-  background: var(--color-accent-strong);
-  border-color: var(--color-accent-strong);
+  background: #17324e;
+  border-color: #17324e;
   color: #ffffff;
 }
 
 .praxis-search {
   display: grid;
-  gap: .3rem;
-  width: min(100%, 33rem);
+  gap: .4rem;
+  width: min(100%, 36rem);
+  margin-block-end: .25rem;
+  color: var(--color-text-secondary);
+  font-size: .9rem;
+  font-weight: 650;
 }
 
 .praxis-search input {
   min-width: 0;
-  min-height: 44px;
-  padding: .6rem .85rem;
+  min-height: 48px;
+  padding: .65rem 1rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
   color: var(--color-text);
+  font: inherit;
+  font-weight: 400;
 }
+
+.praxis-search input:focus-visible,
+.praxis-back:focus-visible,
+.praxis-catalog-tabs a:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.praxis-result-count { margin-block: .4rem 1rem; }
 
 .praxis-catalog-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: 14px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -176,41 +199,41 @@
 .praxis-catalog-list li {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: 0 1px 2px rgba(15, 35, 31, 0.04);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
   overflow-wrap: anywhere;
-  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease, transform 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .praxis-catalog-list li:hover,
 .praxis-catalog-list li:focus-within {
-  border-color: var(--color-accent);
-  background: var(--color-surface-accent);
-  box-shadow: 0 6px 18px rgba(15, 35, 31, 0.08);
-  transform: translateY(-1px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-raised);
 }
 
 .praxis-catalog-list a {
   display: block;
   position: relative;
-  min-height: 44px;
-  padding: .85rem 2.25rem .85rem 1rem;
+  min-height: 56px;
+  padding: 1rem 2.5rem 1rem 1.1rem;
   color: var(--color-text);
-  font-weight: 600;
+  font-size: .98rem;
+  font-weight: 650;
+  letter-spacing: -.01em;
   line-height: 1.35;
   text-decoration: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 
 .praxis-catalog-list a::after {
   content: "→";
   position: absolute;
-  right: .9rem;
+  right: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-text-muted);
+  color: var(--color-accent);
   font-weight: 400;
-  transition: transform 150ms ease, color 150ms ease;
+  transition: transform 150ms ease;
 }
 
 .praxis-catalog-list a:hover,
@@ -221,41 +244,120 @@
 
 .praxis-catalog-list a:hover::after,
 .praxis-catalog-list a:focus-visible::after {
-  color: var(--color-accent);
   transform: translate(2px, -50%);
 }
 
-.praxis-catalog-list a:focus-visible,
-.praxis-catalog-tabs a:focus-visible,
-.praxis-catalog-header a:focus-visible {
+.praxis-catalog-list a:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 .praxis-catalog-list span {
-  margin-top: .2rem;
+  margin-top: .25rem;
   color: var(--color-text-secondary);
   display: block;
-  font-size: .875rem;
+  font-size: .85rem;
   font-weight: 400;
   text-decoration: none;
 }
 
-.praxis-catalog-list li > span { padding: 0 1rem .8rem; margin-top: -.35rem; }
+.praxis-catalog-list li > span { padding: 0 1.1rem 1rem; margin-top: -.5rem; }
+
+/* Chapter and handout pages: a readable column under the shared header. */
+.praxis-detail {
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+.praxis-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block-end: .75rem;
+  padding: .45rem .95rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-accent-strong);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.praxis-back:hover { border-color: var(--color-border-strong); background: var(--color-accent-soft); text-decoration: none; }
+
+.praxis-detail > h1 {
+  margin: .25rem 0 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.praxis-detail > ul.praxis-sources {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  gap: .5rem;
+}
+
+.praxis-detail > ul.praxis-sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-accent);
+  color: var(--color-accent-strong);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.praxis-detail > ul.praxis-sources a:hover { border-color: var(--color-border-strong); }
+
+.praxis-detail .praxis-pilot {
+  margin-block: 0 1rem;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
+}
+
+.praxis-detail .praxis-pilot > h3 {
+  margin: 0 0 .25rem;
+  font-size: 1.25rem;
+  letter-spacing: -.02em;
+}
+
+.praxis-detail .praxis-overview dt { color: var(--color-text-secondary); }
+
+.praxis-detail .praxis-disclosure {
+  margin-block: .5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.praxis-detail .praxis-sources a { text-underline-offset: 2px; }
+
+@media (max-width: 700px) {
+  .praxis-hero { border-radius: 18px; }
+  .praxis-catalog-tabs a { flex: 1 1 auto; justify-content: center; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .praxis-catalog-header a,
   .praxis-catalog-tabs a,
   .praxis-catalog-list li,
   .praxis-catalog-list a::after {
     transition: none;
   }
 
-  .praxis-catalog-list li:hover,
-  .praxis-catalog-list li:focus-within,
   .praxis-catalog-list a:hover::after,
   .praxis-catalog-list a:focus-visible::after {
-    transform: none;
+    transform: translateY(-50%);
   }
 }
 
