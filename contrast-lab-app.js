@@ -5,7 +5,7 @@
   const lessons = [...(earlyLessons || []), ...pinkLessons];
   if (!root || !lessons || !lessons.length) return;
   const key = "docutis-contrast-lab-revisit-v1";
-  let queue = [], index = 0, sides = [], answers = [{}, {}], decision = "", reflection = "", revealed = false, completed = [], saved = [], remember = false, storageFailed = false, currentSet = [];
+  let queue = [], index = 0, sides = [], answers = [{}, {}], decision = "", reflection = "", revealed = false, detailedOpen = false, completed = [], saved = [], remember = false, storageFailed = false, currentSet = [];
   try {
     const value = JSON.parse(window.localStorage.getItem(key) || "null");
     if (value && value.version === 1 && Array.isArray(value.ids)) { remember = true; saved = [...new Set(value.ids.filter(id => lessons.some(lesson => lesson.id === id)))]; }
@@ -13,7 +13,7 @@
   const tr = () => document.documentElement.lang === "tr";
   const de = () => document.documentElement.lang === "de";
   const german = en => en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE?.translate(en) || en);
-  const say = (en, turkish, deutsch) => tr() ? turkish : de() ? (deutsch || german(en)) : en;
+  const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
   const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
   const findingOptions = [["white", "White lines / white areas", "Beyaz çizgiler / beyaz alanlar"], ["network", "Network architecture / darker focus", "Ağ mimarisi / koyu odak"], ["follicles", "Pigment around follicular openings", "Foliküler açıklık çevresinde pigment"], ["acral", "Pigment across acral skin markings", "Akral deri çizgilerine göre pigment"], ["vessels", "Vessels / pink areas", "Damarlar / pembe alanlar"], ["surface", "Scale / crust / artifacts", "Skuam / krut / artefaktlar"], ["uncertain", "Cannot assess", "Değerlendirilemiyor"]];
   const visibilityOptions = [["clear", "Clear", "Net"], ["possible", "Possible", "Olası"], ["uncertain", "Cannot assess", "Değerlendirilemiyor"]];
@@ -22,15 +22,15 @@
     const el = document.createElement(tag); if (content) el.textContent = content;
     if (className) el.className = className; if (parent) parent.appendChild(el); return el;
   }
-  function button(en, turkish, parent, action, deutsch) {
-    const el = node("button", say(en, turkish, deutsch), parent, "subtle-button"); el.type = "button"; el.addEventListener("click", action); return el;
+  function button(en, turkish, parent, action) {
+    const el = node("button", say(en, turkish), parent, "subtle-button"); el.type = "button"; el.addEventListener("click", action); return el;
   }
-  function pick(en, turkish, options, value, parent, action, lock = true, deutsch) {
+  function pick(en, turkish, options, value, parent, action, lock = true) {
     const label = node("label", "", parent, "subtle-field");
-    const caption = node("span", say(en, turkish, deutsch), label);
+    const caption = node("span", say(en, turkish), label);
     const select = node("select", "", label); select.setAttribute("aria-label", caption.textContent);
     const prompt = node("option", say("Choose", "Seçin"), select); prompt.value = "";
-    options.forEach(([id, english, translated, deutsch]) => { const option = node("option", say(english, translated, deutsch), select); option.value = id; });
+    options.forEach(([id, english, translated]) => { const option = node("option", say(english, translated), select); option.value = id; });
     select.value = value || ""; select.disabled = revealed && lock;
     select.addEventListener("change", () => action(select.value)); return select;
   }
@@ -48,34 +48,82 @@
   function next() {
     const lesson = queue[index];
     // "Both" can be reasonable: this revisit flag is reflection, never a clinical error score.
-    const revisit = decision === "both" || decision === "uncertain" || sides[Number(decision)]?.id !== lesson.cases[0] || answers.some(answer => answer.visibility !== "clear" || answer.finding === "uncertain") || reflection !== "understood";
+    const detailedUncertain = answers.some(answer => answer.visibility && answer.visibility !== "clear") || answers.some(answer => answer.finding === "uncertain") || (reflection && reflection !== "understood");
+    const revisit = decision === "both" || decision === "uncertain" || sides[Number(decision)]?.id !== lesson.cases[0] || detailedUncertain;
     completed.push({ lesson, revisit });
     saved = saved.filter(id => id !== lesson.id); if (revisit) saved.push(lesson.id); save();
     index++; if (index < queue.length) prepare(); render(); focus();
   }
   function regionBox(value) { const n = Number(value) - 1; return [(n % 3) / 3, Math.floor(n / 3) / 3, 1 / 3, 1 / 3]; }
-  function photo(asset, parent, region, regionLabel) {
+  function appendOutline(frame, box, className) {
+    const [x, y, w, h] = box;
+    const mark = node("span", "", frame, className);
+    mark.style.left = (x * 100) + "%"; mark.style.top = (y * 100) + "%";
+    mark.style.width = (w * 100) + "%"; mark.style.height = (h * 100) + "%";
+    mark.setAttribute("aria-hidden", "true");
+    return mark;
+  }
+  function photo(asset, parent, suggestedRegion, userRegion) {
     const figure = node("figure", "", parent, "contrast-photo");
-    const frame = node("div", "", figure, region ? "contrast-zoom" : "contrast-image");
+    const frame = node("div", "", figure, "contrast-image");
     const img = node("img", "", frame); img.src = asset.src; img.width = asset.dimensions.width; img.height = asset.dimensions.height;
-    img.alt = regionLabel || say("Unknown lesion for independent comparison", "Bağımsız karşılaştırma için tanısı gizli lezyon");
-    if (region) {
-      const [x, y, w, h] = region; frame.style.aspectRatio = String((asset.dimensions.width * w) / (asset.dimensions.height * h));
-      img.style.width = (100 / w) + "%"; img.style.left = (-x / w * 100) + "%"; img.style.top = (-y / h * 100) + "%";
-    }
+    img.alt = say("Unknown lesion for independent comparison", "Bağımsız karşılaştırma için tanısı gizli lezyon");
+    if (suggestedRegion) appendOutline(frame, suggestedRegion, "contrast-marker contrast-suggested-marker");
+    if (userRegion) appendOutline(frame, userRegion, "contrast-marker contrast-user-marker");
     img.addEventListener("error", () => { img.hidden = true; node("p", say("Image unavailable; keep assessment uncertain or skip.", "Görsel yüklenemedi; belirsiz bırakın veya geçin."), figure); });
-    const credit = node("figcaption", (regionLabel ? regionLabel + " · " : "") + asset.creator + " · ", figure);
+    const credit = node("figcaption", asset.creator + " · ", figure);
     const license = node("a", asset.license, credit); license.href = asset.licenseUrl; license.target = "_blank"; license.rel = "noopener noreferrer";
+    if (suggestedRegion) node("span", " · " + say("Suggested region · unreviewed", "Önerilen bölge · inceleme bekliyor"), credit, "contrast-region-note");
     return frame;
+  }
+  function melanomaFeedback(lesson) {
+    const melanomaSide = sides.findIndex(side => side.id === lesson.cases[0]);
+    const letter = melanomaSide === 0 ? "A" : "B";
+    if (decision === "both") {
+      return say(
+        `You chose both lesions — Lesion ${letter} was the melanoma. Choosing both is a reasonable safety-first option.`,
+        `İki lezyonu da seçtin — melanom Lezyon ${letter} idi. İkisini birden seçmek güvenli bir yaklaşımdır.`
+      );
+    }
+    if (decision === "uncertain") {
+      return say(
+        `You marked this pair as uncertain — Lesion ${letter} was the melanoma.`,
+        `Bu çifti belirsiz olarak işaretledin — melanom Lezyon ${letter} idi.`
+      );
+    }
+    if (Number(decision) === melanomaSide) {
+      return say(
+        `Lesion ${letter} was the melanoma — included in your biopsy choice.`,
+        `Melanom Lezyon ${letter} idi — biyopsi seçiminde yer aldı.`
+      );
+    }
+    const pickedLetter = decision === "0" ? "A" : "B";
+    return say(
+      `Lesion ${letter} was the melanoma (you chose Lesion ${pickedLetter}). Compare the clues above.`,
+      `Melanom Lezyon ${letter} idi (sen Lezyon ${pickedLetter} seçtin). Yukarıdaki ipuçlarını karşılaştır.`
+    );
   }
   function render() {
     root.replaceChildren();
     const shortcut = document.getElementById("contrastLabLink"); if (shortcut) shortcut.textContent = say("Compare early melanomas", "Erken melanomları karşılaştır");
-    const heading = node("h3", say("Close mimics: weigh the clue", "Yakın Taklitçiler: İpucunun Ağırlığını Değerlendir"), root); heading.tabIndex = -1; heading.setAttribute("aria-level", "2");
-    node("p", say("Teaching draft · clinician review required. Six curated comparisons include five in-situ and one 0.75 mm invasive melanoma, with non-melanoma controls. Two newly imported lesions belong to the same patient; some controls repeat. This is not an independent test set, screening prevalence or a diagnostic score.", "Eğitim taslağı · hekim incelemesi gerekir. Altı seçilmiş karşılaştırma, melanom dışı karşı örneklerle birlikte beş in situ ve bir 0,75 mm invaziv melanom içerir. Yeni aktarılan iki lezyon aynı hastaya aittir; bazı karşı örnekler tekrarlanır. Bu bağımsız test seti, tarama sıklığı veya tanısal puanlama değildir."), root);
+    const heading = node("h3", say("Which one is melanoma? Compare two look-alike lesions", "Hangisi melanom? İki benzer lezyonu karşılaştır"), root); heading.tabIndex = -1; heading.setAttribute("aria-level", "2");
+    node("p", say("Look at both images and pick which lesion you would biopsy. Details open as soon as you tap.", "İki görüntüye bak ve hangisinden biyopsi alacağını seç. Ayrıntılar seçiminle hemen açılır."), root, "contrast-subtitle");
+    node("p", say("Educational use only. Not a substitute for diagnosis.", "Eğitim amaçlıdır. Tanı yerine geçmez."), root, "contrast-disclaimer");
+    const about = node("details", "", root, "contrast-about");
+    node("summary", say("About these comparisons", "Bu karşılaştırmalar hakkında"), about);
+    node("p", say("Teaching draft · clinician review required. Six curated comparisons include five in-situ and one 0.75 mm invasive melanoma, with non-melanoma controls. Two newly imported lesions belong to the same patient; some controls repeat. This is not an independent test set, screening prevalence or a diagnostic score.", "Eğitim taslağı · hekim incelemesi gerekir. Altı seçilmiş karşılaştırma, melanom dışı karşı örneklerle birlikte beş in situ ve bir 0,75 mm invaziv melanom içerir. Yeni aktarılan iki lezyon aynı hastaya aittir; bazı karşı örnekler tekrarlanır. Bu bağımsız test seti, tarama sıklığı veya tanısal puanlama değildir."), about);
+    node("p", say("Full images remain above. Zoom enlarges source pixels; it adds no detail. Suggested regions are editorial teaching drafts, not validated physician annotations, lesion boundaries or a grading target. Sources and devices differ; an image cannot prove Breslow or in-situ status. Source histopathology is separate from Docutis clinical review.", "Tam görseller yukarıda kalır. Büyütme kaynak piksellerini büyütür; ayrıntı eklemez. Önerilen bölgeler eğitsel taslaktır; doğrulanmış hekim anotasyonu, lezyon sınırı veya puanlama hedefi değildir. Kaynaklar ve cihazlar farklıdır; görüntü Breslow veya in situ durumunu kanıtlayamaz. Kaynak histopatolojisi Docutis klinik incelemesinden ayrıdır."), about);
     if (!queue.length) {
-      node("p", say("Compare two unknown lesions, select structures and a region on each, then decide which needs closer assessment. Both and Cannot assess are valid options. Source arrows may remain. Diagnoses and suggested review regions open only after your choices.", "Tanısı gizli iki lezyonu karşılaştırın, her birinde yapı ve bölge seçin; ardından hangisinin daha yakından değerlendirilmesi gerektiğini belirtin. İkisi de ve Değerlendirilemiyor seçenekleri vardır. Kaynak okları bulunabilir. Tanılar ve önerilen inceleme bölgeleri seçimlerden sonra açılır."), root);
-      const label = node("label", "", root, "contrast-storage");
+      const startRow = node("div", "", root, "contrast-start-actions");
+      const earlyBtn = button("Start six early melanoma comparisons", "Altı erken melanom karşılaştırmasına başla", startRow, () => start(earlyLessons));
+      earlyBtn.classList.add("contrast-primary-btn");
+      if (pinkLessons.length) {
+        button("Start pink lesion comparisons", "Pembe lezyon karşılaştırmalarına başla", startRow, () => start(pinkLessons));
+        node("p", say("Pink track: compare amelanotic or hypomelanotic melanoma with benign mimics. Some source melanomas are thick and none in this track is an in-situ example.", "Pembe seri: amelanotik veya hipomelanotik melanomu benign taklitleriyle karşılaştırın. Kaynaktaki bazı melanomlar kalındır; bu seride in situ örneği yoktur."), root, "contrast-muted");
+      }
+      const revisitBox = node("details", "", root, "contrast-revisit-box");
+      node("summary", say("Revisit list (optional)", "Tekrar listesi (isteğe bağlı)") + (saved.length ? ` (${saved.length})` : ""), revisitBox);
+      const label = node("label", "", revisitBox, "contrast-storage");
       const checkbox = node("input", "", label); checkbox.type = "checkbox"; checkbox.checked = remember;
       node("span", say("Keep only my revisit list in this browser (optional)", "Yalnızca tekrar listemi bu tarayıcıda sakla (isteğe bağlı)"), label);
       checkbox.addEventListener("change", () => {
@@ -83,83 +131,105 @@
         if (remember) save(); else { try { window.localStorage.removeItem(key); } catch (error) { storageFailed = true; } }
         render();
       });
-      node("p", say("Without this option the list lasts only in this tab. No images, answers or personal data are uploaded. Clearing browser storage removes the list.", "Bu seçenek kapalıysa liste yalnızca bu sekmede kalır. Görseller, yanıtlar veya kişisel veriler yüklenmez. Tarayıcı verilerini temizlemek listeyi siler."), root);
-      button("Start six early melanoma comparisons", "Altı erken melanom karşılaştırmasına başla", root, () => start(earlyLessons));
-      if (pinkLessons.length) {
-        node("p", say("Pink track: compare amelanotic or hypomelanotic melanoma with benign mimics. Some source melanomas are thick and none in this track is an in-situ example.", "Pembe seri: amelanotik veya hipomelanotik melanomu benign taklitleriyle karşılaştırın. Kaynaktaki bazı melanomlar kalındır; bu seride in situ örneği yoktur."), root);
-        button("Start pink lesion comparisons", "Pembe lezyon karşılaştırmalarına başla", root, () => start(pinkLessons));
-      }
-      if (saved.length) button("Practise my revisit list", "Tekrar listemi çalış", root, () => start(lessons.filter(lesson => saved.includes(lesson.id))));
+      node("p", say("Without this option the list lasts only in this tab. No images, answers or personal data are uploaded. Clearing browser storage removes the list.", "Bu seçenek kapalıysa liste yalnızca bu sekmede kalır. Görseller, yanıtlar veya kişisel veriler yüklenmez. Tarayıcı verilerini temizlemek listeyi siler."), revisitBox, "contrast-muted");
+      if (saved.length) button("Practise my revisit list", "Tekrar listemi çalış", revisitBox, () => start(lessons.filter(lesson => saved.includes(lesson.id))));
     } else if (index >= queue.length) {
       node("h4", say("Session reflection", "Oturum Değerlendirmesi"), root);
       node("p", say("No accuracy or competence score is calculated. Choosing Both may be appropriate; it is recorded for reflection, not graded wrong.", "Doğruluk veya yetkinlik puanı hesaplanmaz. İkisi de seçimi uygun olabilir; yanlış sayılmaz, değerlendirme için kaydedilir."), root);
       completed.forEach((result, i) => node("p", say("Comparison ", "Karşılaştırma ") + (i + 1) + " · " + (result.revisit ? say("Revisit", "Yeniden çalış") : say("Reviewed", "Çalışıldı")), root));
       const revisit = lessons.filter(lesson => saved.includes(lesson.id));
-      if (revisit.length) button("Repeat my revisit list", "Tekrar listemi yeniden çalış", root, () => start(revisit));
-      button("Restart this set", "Bu seriyi yeniden başlat", root, () => start(currentSet));
-      button("Choose another set", "Başka seri seç", root, () => { queue = []; render(); focus(); });
+      const endRow = node("div", "", root, "contrast-start-actions");
+      button("Restart this set", "Bu seriyi yeniden başlat", endRow, () => start(currentSet)).classList.add("contrast-primary-btn");
+      button("Choose another set", "Başka seri seç", endRow, () => { queue = []; render(); focus(); });
+      if (revisit.length) button("Repeat my revisit list", "Tekrar listemi yeniden çalış", endRow, () => start(revisit));
     } else {
       const lesson = queue[index];
-      node("p", say("Comparison ", "Karşılaştırma ") + (index + 1) + " / " + queue.length, root);
+      node("p", say("Comparison ", "Karşılaştırma ") + (index + 1) + " / " + queue.length, root, "contrast-progress");
       const panels = node("div", "", root, "contrast-panels");
-      let reveal;
-      const ready = () => Boolean(decision) && answers.every(answer => answer.finding && answer.visibility && (answer.visibility === "uncertain" || answer.region));
-      const update = () => { reveal.disabled = !ready(); };
+      const frames = [];
       sides.forEach((side, i) => {
         const panel = node("section", "", panels, "contrast-side");
         node("h4", say("Lesion ", "Lezyon ") + (i === 0 ? "A" : "B"), panel);
-        const frame = photo(side.image, panel);
-        function marker() {
-          const old = frame.querySelector(".contrast-marker"); if (old) old.remove();
-          if (answers[i].region && answers[i].visibility !== "uncertain") {
-            const [x, y, w, h] = regionBox(answers[i].region);
-            const mark = node("span", "", frame, "contrast-marker"); mark.style.left = (x * 100) + "%"; mark.style.top = (y * 100) + "%"; mark.style.width = (w * 100) + "%"; mark.style.height = (h * 100) + "%"; mark.setAttribute("aria-hidden", "true");
-          }
-        }
-        marker();
-        pick("Finding " + (i === 0 ? "A" : "B"), "Bulgu " + (i === 0 ? "A" : "B"), findingOptions, answers[i].finding, panel, value => { answers[i].finding = value; update(); });
-        pick("Visibility " + (i === 0 ? "A" : "B"), "Görülebilirlik " + (i === 0 ? "A" : "B"), visibilityOptions, answers[i].visibility, panel, value => { answers[i].visibility = value; marker(); update(); });
-        pick("Region " + (i === 0 ? "A" : "B"), "Bölge " + (i === 0 ? "A" : "B"), regions, answers[i].region, panel, value => { answers[i].region = value; marker(); update(); });
+        const userRegion = answers[i].region && answers[i].visibility !== "uncertain" ? regionBox(answers[i].region) : null;
+        const frame = photo(side.image, panel, revealed ? side.region : null, userRegion);
+        frames.push(frame);
         if (revealed) {
-          node("h4", text(side.label), panel); node("p", text(side.evidence), panel);
-          node("p", text(side.observation), panel);
-          const chosen = findingOptions.find(option => option[0] === answers[i].finding);
-          node("p", say("Your finding: ", "Seçtiğiniz bulgu: ") + say(chosen[1], chosen[2]), panel);
-          if (answers[i].visibility === "uncertain") node("p", say("Your uncertainty remains recorded; no region is inferred.", "Belirsizliğiniz kayıtlı kalır; bölge varsayılmaz."), panel);
-          else photo(side.image, panel, regionBox(answers[i].region), say("Your selected region", "Seçtiğiniz bölge"));
-          if (side.region) photo(side.image, panel, side.region, say("Suggested review region · unreviewed", "Önerilen inceleme bölgesi · inceleme bekliyor"));
-          if (side.limit) node("p", text(side.limit), panel);
-          const source = node("a", say("Original source and evidence", "Özgün kaynak ve kanıt"), panel); source.href = side.source; source.target = "_blank"; source.rel = "noopener noreferrer";
+          node("h4", text(side.label), panel, "contrast-diagnosis");
+          node("p", text(side.observation), panel, "contrast-clue");
+          node("p", text(side.evidence), panel, "contrast-evidence");
+          if (side.limit) node("p", text(side.limit), panel, "contrast-limit");
+          const source = node("a", say("Original source and evidence", "Özgün kaynak ve kanıt"), panel, "contrast-source-link"); source.href = side.source; source.target = "_blank"; source.rel = "noopener noreferrer";
         }
       });
-      const selected = [["0", "Lesion A", "Lezyon A"], ["1", "Lesion B", "Lezyon B"], ["both", "Both need closer assessment", "İkisi de daha yakından değerlendirilmeli"], ["uncertain", "Cannot decide from these images", "Bu görüntülerle karar veremem"]];
-      pick("Which needs closer assessment, and where did the clue change your impression?", "Hangisi daha yakından değerlendirilmeli; ipucu nerede izleniminizi değiştirdi?", selected, decision, root, value => { decision = value; update(); });
-      reveal = button("Reveal and compare regions", "Tanıları aç ve bölgeleri karşılaştır", root, () => { revealed = true; render(); root.querySelector(".contrast-feedback").focus(); });
-      reveal.disabled = revealed || !ready();
+
+      const decisionBox = node("section", "", root, "contrast-decision");
+      node("h4", say("Which lesion would you biopsy?", "Hangisinden biyopsi alırsın?"), decisionBox);
+      const optionsRow = node("div", "", decisionBox, "contrast-biopsy-options");
+      optionsRow.setAttribute("role", "group");
+      optionsRow.setAttribute("aria-label", say("Which lesion would you biopsy?", "Hangisinden biyopsi alırsın?"));
+      const choices = [
+        ["0", "Lesion A", "Lezyon A"],
+        ["1", "Lesion B", "Lezyon B"],
+        ["both", "Both", "İkisi de"],
+        ["uncertain", "Can't decide from these images", "Bu görüntülerle karar veremem"]
+      ];
+      choices.forEach(([value, en, turkish]) => {
+        const btn = button(en, turkish, optionsRow, () => {
+          if (revealed) return;
+          decision = value;
+          revealed = true;
+          render();
+          root.querySelector(".contrast-feedback")?.focus();
+        });
+        btn.classList.add("contrast-biopsy-btn");
+        if (decision === value) btn.classList.add("is-selected");
+        btn.setAttribute("aria-pressed", String(decision === value));
+        btn.disabled = revealed;
+      });
+
       if (revealed) {
         const feedback = node("section", "", root, "contrast-feedback subtle-comparison"); feedback.tabIndex = -1;
-        node("h4", say("Why the clue does not decide alone", "İpucu Neden Tek Başına Tanı Koydurmaz?"), feedback);
-        node("p", text(lesson.lesson), feedback);
-        const chosen = selected.find(option => option[0] === decision);
-        node("p", say("Your assessment: ", "Değerlendirmeniz: ") + say(chosen[1], chosen[2]), feedback);
-        node("p", say("Full images remain above. Zoom enlarges source pixels; it adds no detail. Suggested regions are editorial teaching drafts, not validated physician annotations, lesion boundaries or a grading target. Sources and devices differ; an image cannot prove Breslow or in-situ status. Source histopathology is separate from Docutis clinical review.", "Tam görseller yukarıda kalır. Büyütme kaynak piksellerini büyütür; ayrıntı eklemez. Önerilen bölgeler eğitsel taslaktır; doğrulanmış hekim anotasyonu, lezyon sınırı veya puanlama hedefi değildir. Kaynaklar ve cihazlar farklıdır; görüntü Breslow veya in situ durumunu kanıtlayamaz. Kaynak histopatolojisi Docutis klinik incelemesinden ayrıdır."), feedback);
-        let nextButton;
-        // Reflection remains selectable after reveal; the observation selectors stay locked.
-        const helper = node("p", say("Choose the dermoscopic assessment skill you would like to improve.", "Geliştirmek istediğiniz dermoskopik değerlendirme becerisini seçin.", "Wählen Sie die Fähigkeit zur dermatoskopischen Beurteilung aus, die Sie verbessern möchten."), feedback);
-        helper.id = "contrast-reflection-help";
-        const reflectionSelect = pick("What did you find difficult in this comparison?", "Bu karşılaştırmada hangi konuda zorlandınız?", [
-          ["finding", "I found it difficult to recognize dermoscopic structures.", "Dermoskopik yapıları tanımakta zorlandım.", "Es fiel mir schwer, dermatoskopische Strukturen zu erkennen."],
-          ["weight", "I gave too much weight to a single finding.", "Tek bir bulguya gereğinden fazla önem verdim.", "Ich habe einem einzelnen Befund zu viel Gewicht beigemessen."],
-          ["quality", "I found it difficult to assess the image or felt unsure.", "Görüntüyü değerlendirmekte zorlandım veya kararsız kaldım.", "Es fiel mir schwer, das Bild zu beurteilen, oder ich war unsicher."],
-          ["understood", "I had no difficulty and understood the difference between the lesions.", "Zorlanmadım, lezyonlar arasındaki farkı anladım.", "Ich hatte keine Schwierigkeiten und habe den Unterschied zwischen den Läsionen verstanden."]
-        ], reflection, feedback, value => { reflection = value; nextButton.disabled = !value; }, false, "Was fiel Ihnen bei diesem Vergleich schwer?");
-        reflectionSelect.setAttribute("aria-describedby", helper.id);
-        nextButton = button("Save and go to the next comparison", "Kaydet ve sonraki karşılaştırmaya geç", feedback, next, "Speichern und zum nächsten Vergleich"); nextButton.disabled = !reflection;
-        button("Continue without saving", "Kaydetmeden devam et", feedback, () => { index++; if (index < queue.length) prepare(); render(); focus(); }, "Ohne Speichern fortfahren");
+        node("p", melanomaFeedback(lesson), feedback, "contrast-feedback-line");
+        node("p", text(lesson.lesson), feedback, "contrast-takeaway");
+        const nextButton = button("Next comparison", "Sonraki karşılaştırma", feedback, next);
+        nextButton.classList.add("contrast-primary-btn", "contrast-next-btn");
       }
-      if (!revealed) button("Skip without revealing", "Tanıları açmadan geç", root, () => { index++; if (index < queue.length) prepare(); render(); focus(); });
+
+      const detailed = node("details", "", root, "contrast-detailed");
+      detailed.open = detailedOpen;
+      detailed.addEventListener("toggle", () => { detailedOpen = Boolean(detailed.open); });
+      node("summary", say("Detailed mode", "Detaylı mod"), detailed);
+      node("p", say("Optional: record structures, visibility, region, or a reflection note.", "İsteğe bağlı: yapıları, görülebilirliği, bölgeyi veya bir değerlendirme notunu kaydet."), detailed, "contrast-muted");
+      const detailedGrid = node("div", "", detailed, "contrast-detailed-grid");
+      sides.forEach((side, i) => {
+        const col = node("div", "", detailedGrid, "contrast-detailed-col");
+        function marker() {
+          const frame = frames[i]; if (!frame) return;
+          const old = frame.querySelector(".contrast-user-marker"); if (old) old.remove();
+          if (answers[i].region && answers[i].visibility !== "uncertain") {
+            appendOutline(frame, regionBox(answers[i].region), "contrast-marker contrast-user-marker");
+          }
+        }
+        pick("Finding " + (i === 0 ? "A" : "B"), "Bulgu " + (i === 0 ? "A" : "B"), findingOptions, answers[i].finding, col, value => { answers[i].finding = value; });
+        pick("Visibility " + (i === 0 ? "A" : "B"), "Görülebilirlik " + (i === 0 ? "A" : "B"), visibilityOptions, answers[i].visibility, col, value => { answers[i].visibility = value; marker(); });
+        pick("Region " + (i === 0 ? "A" : "B"), "Bölge " + (i === 0 ? "A" : "B"), regions, answers[i].region, col, value => { answers[i].region = value; marker(); });
+        if (revealed && answers[i].finding) {
+          const chosen = findingOptions.find(option => option[0] === answers[i].finding);
+          if (chosen) node("p", say("Your finding: ", "Seçtiğiniz bulgu: ") + say(chosen[1], chosen[2]), col, "contrast-muted");
+          if (answers[i].visibility === "uncertain") node("p", say("Your uncertainty remains recorded; no region is inferred.", "Belirsizliğiniz kayıtlı kalır; bölge varsayılmaz."), col, "contrast-muted");
+        }
+      });
+      if (revealed) {
+        // Reflection remains optional inside Detailed mode; observation selectors stay locked.
+        pick("What will you revisit?", "Neyi yeniden çalışacaksınız?", [["finding", "Recognizing the structure", "Yapıyı tanıma"], ["weight", "How much weight I gave one clue", "Tek ipucuna verdiğim ağırlık"], ["quality", "Image quality / uncertainty", "Görüntü kalitesi / belirsizlik"], ["understood", "Comparison understood for now", "Karşılaştırmayı şimdilik anladım"]], reflection, detailed, value => { reflection = value; }, false);
+      }
+
+      if (!revealed) {
+        const skipBtn = button("Skip without revealing", "Tanıları açmadan geç", root, () => { index++; if (index < queue.length) prepare(); render(); focus(); });
+        skipBtn.classList.add("contrast-skip-btn");
+      }
     }
-    if (storageFailed) node("p", say("Browser storage unavailable; the revisit list remains in this tab only.", "Tarayıcı depolaması kullanılamıyor; tekrar listesi yalnızca bu sekmede kalır."), root);
+    if (storageFailed) node("p", say("Browser storage unavailable; the revisit list remains in this tab only.", "Tarayıcı depolaması kullanılamıyor; tekrar listesi yalnızca bu sekmede kalır."), root, "contrast-muted");
   }
   function initialize() { render(); const language = document.getElementById("docutisLanguage"); if (language) language.addEventListener("change", render); window.addEventListener?.("docutis:locale-ready", render); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize); else initialize();

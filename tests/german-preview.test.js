@@ -462,7 +462,11 @@ test("German covers auxiliary exercise modules, melanoma staging, and remaining 
   const tr = text => de.locale.translate(text);
   const expected = [
     ["Pink lesions: vessels before labels", "Rosa Läsionen: Gefäße vor Etiketten"],
-    ["Close mimics: weigh the clue", "Enge Differenzialdiagnosen: den Hinweis gewichten"],
+    ["Which one is melanoma? Compare two look-alike lesions", "Welches ist ein Melanom? Zwei ähnliche Läsionen vergleichen"],
+    ["Which lesion would you biopsy?", "Welche Läsion würdest du biopsieren?"],
+    ["Detailed mode", "Detailmodus"],
+    ["Next comparison", "Nächster Vergleich"],
+    ["About these comparisons", "Über diese Vergleiche"],
     ["Pattern and context", "Muster und Kontext"],
     ["Key patterns in real images", "Wichtige Muster in echten Bildern"],
     ["Blind Transfer Round", "Verblindete Transferrunde"],
