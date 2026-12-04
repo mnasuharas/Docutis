@@ -70,10 +70,10 @@ test("interactive modules explain a disabled JavaScript environment without medi
     assert.ok(html.includes(idClass), `missing ${idClass}`);
   }
   const blocks = [...html.matchAll(/<noscript>([\s\S]*?)<\/noscript>/g)].map(match => match[1].trim());
-  assert.equal(blocks.length, 13);
+  assert.equal(blocks.length, 14);
   assert.ok(blocks.some(block => block.includes("Patern ve Bağlam için JavaScript gerekir.")));
   const generic = blocks.filter(block => block.includes("This interactive section requires JavaScript."));
-  assert.equal(generic.length, 6);
+  assert.equal(generic.length, 7);
   for (const block of generic) {
     assert.equal(block, '<p class="js-fallback">This interactive section requires JavaScript. Bu etkileşimli bölüm JavaScript gerektirir.</p>');
     assert.doesNotMatch(block, /melanoma|basal cell|actinic|diagnosis|ICD/i);

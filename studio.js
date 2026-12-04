@@ -20,7 +20,7 @@
   ];
   const reference = document.querySelector(".reference-library");
   const screens = { home: [home], learn: [document.getElementById("learn")], patterns: [document.getElementById("patterns")], reference: [document.getElementById("searchPanel"), reference] };
-  [...catalog.map(item => item.id), "evidenceStatus", "about", "nachsorgeModule", "inSituModule"].forEach(id => { screens[id] = [document.getElementById(id)]; });
+  [...catalog.map(item => item.id), "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule"].forEach(id => { screens[id] = [document.getElementById(id)]; });
   let current = "home";
   function node(tag, content, parent, className) {
     const el = document.createElement(tag); if (content) el.textContent = content; if (className) el.className = className;
@@ -86,7 +86,7 @@
     const item = catalog.find(item => item.id === current), group = item ? item.group : "home";
     back.href = group === "home" ? "#mainContent" : "#" + group;
     back.textContent = group === "home" ? say("← Home", "← Ana Sayfa") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
-    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : say("About & Evidence", "Proje ve Kanıtlar");
+    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
       // Every screen except the landing page needs one level-1 heading; the toolbar label is hidden on small screens and the hubs have no toolbar.
@@ -148,6 +148,24 @@
     });
   }
 
+  function prepareBiopsyScreen(screen) {
+    if (!screen || !window.DOCUTIS_LOAD_BIOPSY) return;
+    const holder = screen.querySelector("#biopsyExcisionApp");
+    if (holder && !holder.firstChild) {
+      const status = node("p", say("Loading Biopsy & Excision…", "Biyopsi ve Eksizyon yükleniyor…"), holder, "insitu-status");
+      status.setAttribute("role", "status");
+    }
+    window.DOCUTIS_LOAD_BIOPSY().catch(() => {
+      if (holder && !holder.querySelector("button")) {
+        holder.replaceChildren();
+        node("p", say("Biopsy & Excision could not load.", "Biyopsi ve Eksizyon yüklenemedi."), holder, "insitu-status").setAttribute("role", "status");
+        const retry = node("button", say("Retry", "Tekrar dene"), holder, "filter-button");
+        retry.type = "button";
+        retry.addEventListener("click", () => { holder.replaceChildren(); prepareBiopsyScreen(screen); });
+      }
+    });
+  }
+
   function show(name, focus = false, targetId) {
     current = name;
     Object.entries(screens).forEach(([key, elements]) => elements.forEach(el => { if (el) el.hidden = key !== name; }));
@@ -160,6 +178,7 @@
     toolbar();
     if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0], name);
     if (name === "inSituModule") prepareInSituScreen(screens[name]?.[0]);
+    if (name === "biopsyExcisionModule") prepareBiopsyScreen(screens[name]?.[0]);
     if (focus) {
       const target = document.getElementById(targetId) || screens[name]?.find(Boolean);
       if (target) { target.tabIndex = -1; try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); } target.scrollIntoView({ block: "start", behavior: "auto" }); }

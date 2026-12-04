@@ -40,6 +40,7 @@
       <a href="#patterns" data-studio-nav="patterns" data-en="Patterns" data-tr="Paternler" data-no-translate>Patterns</a>
       <a href="#inSituModule" data-studio-nav="inSituModule" data-en="In Situ Hunter" data-tr="In Situ Avcısı" data-no-translate>In Situ Hunter</a>
       <a href="#nachsorgeModule" data-studio-nav="nachsorgeModule" data-en="Follow-Up" data-tr="Tümör Takibi" data-no-translate>Follow-Up</a>
+      <a href="#biopsyExcisionModule" data-studio-nav="biopsyExcisionModule" data-en="Biopsy &amp; Excision" data-tr="Biyopsi ve Eksizyon" data-no-translate>Biopsy &amp; Excision</a>
       <a href="#searchPanel" data-studio-nav="reference" data-en="Reference" data-tr="Tanı Rehberi" data-no-translate>Reference</a>
       <a href="#about">About</a>
     </div>
@@ -304,6 +305,11 @@
     <noscript><p class="js-fallback">This follow-up section requires JavaScript. Bu takip bölümü JavaScript gerektirir.</p></noscript>
   </section>
 
+  <section id="biopsyExcisionModule" tabindex="-1" aria-label="Biopsy &amp; Excision" data-en-aria-label="Biopsy &amp; Excision" data-tr-aria-label="Biyopsi ve Eksizyon" data-no-translate>
+    <noscript><p class="js-fallback">This interactive section requires JavaScript. Bu etkileşimli bölüm JavaScript gerektirir.</p></noscript>
+    <div id="biopsyExcisionApp" class="js-only"></div>
+  </section>
+
   <section id="followUpModule" tabindex="-1" class="follow-up-module" aria-labelledby="followUpTitle" hidden aria-hidden="true" data-legacy-engine>
     <div class="follow-up-heading">
       <div>
@@ -537,7 +543,7 @@
 <script src="coding-locale.js?v=leaks-1"></script>
 <script src="locale-core.js?v=nail-bcc-20261203"></script>
 <script src="heading-case.js?v=hc-1"></script>
-<script src="locale.js?v=no-gamification-20261204c"></script>
+<script src="locale.js?v=biopsy-guide-20261204"></script>
 <template id="localeScripts">
 <script src="training-locale.js?v=natural-tr-20261204"></script>
 <script src="case-prose-locale.js?v=natural-tr-20261204"></script>
@@ -573,7 +579,11 @@
 <template id="insituScripts">
 <script src="insitu-app.js?v=no-gamification-20261204c"></script>
 </template>
-<script src="case-loader.js?v=hiba-100-20261203"></script>
+<template id="biopsyScripts">
+<script src="biopsy-data.js?v=biopsy-guide-20261204"></script>
+<script src="biopsy-app.js?v=biopsy-guide-20261204"></script>
+</template>
+<script src="case-loader.js?v=biopsy-guide-20261204"></script>
 <script src="praxis-pilot-data.js?v=tr-no-german-20261128b"></script>
 <script src="praxis-catalog-data.js?v=natural-tr-20261204"></script>
 <script src="praxis-title-tr.js?v=tr-titles-1"></script>
@@ -584,7 +594,7 @@
 <script src="nachsorge-app.js?v=natural-tr-20261204"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
 <script src="study-strip.js?v=no-gamification-20261204c"></script>
-<script src="studio.js?v=de-ui-chrome-20261203"></script>
+<script src="studio.js?v=biopsy-guide-20261204"></script>
 <script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { var register = function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }; window.setTimeout(function () { if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 8000 }); else register(); }, 3000); });</script>
 
 
