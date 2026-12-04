@@ -53,7 +53,7 @@ const collect = `(rootSelector) => {
   const allowed = /^(?:Docutis|GitHub|Deutsch|English|Türkçe|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
   const skip = rootSelector
     ? "script, style, noscript, select, option"
-    : "script, style, noscript, select, option, #cards, #details, .insitu-grid, .insitu-sources, .case-diff, .case-observation, .case-teaching, .case-pattern, .case-attribution, .card-description, .card-title, figcaption a";
+    : "script, style, noscript, select, option, #cards, #details, .insitu-grid, .insitu-sources, .biopsy-sources, .case-diff, .case-observation, .case-teaching, .case-pattern, .case-attribution, .card-description, .card-title, figcaption a";
   const root = rootSelector ? document.querySelector(rootSelector) : document.body;
   if (!root) return ["missing " + rootSelector];
   const hidden = el => {
