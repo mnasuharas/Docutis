@@ -544,7 +544,9 @@ test("explicit bilingual UI controls across modules have German labels", () => {
     for (const match of source.matchAll(/\b(?:say|pair|L)\(\s*("(?:[^"\\\n]|\\.)*")\s*,/g)) {
       const english = JSON.parse(match[1]);
       if (!english.trim() || ["S100B", "de"].includes(english) || localKeys.has(english)) continue;
-      if (!f.locale.translate(english)) gaps.push(file + ": " + english);
+      // A third literal argument supplies German directly in trilingual controls.
+      const inlineGerman = /^\s*"(?:[^"\\\n]|\\.)*"\s*,\s*"(?:[^"\\\n]|\\.)+"/.test(source.slice(match.index + match[0].length));
+      if (!inlineGerman && !f.locale.translate(english)) gaps.push(file + ": " + english);
     }
   }
   assert.deepEqual(gaps, []);

@@ -13,7 +13,7 @@
   const tr = () => document.documentElement.lang === "tr";
   const de = () => document.documentElement.lang === "de";
   const german = en => en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE?.translate(en) || en);
-  const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
+  const say = (en, turkish, deutsch) => tr() ? turkish : de() ? (deutsch || german(en)) : en;
   const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
   const findingOptions = [["white", "White lines / white areas", "Beyaz çizgiler / beyaz alanlar"], ["network", "Network architecture / darker focus", "Ağ mimarisi / koyu odak"], ["follicles", "Pigment around follicular openings", "Foliküler açıklık çevresinde pigment"], ["acral", "Pigment across acral skin markings", "Akral deri çizgilerine göre pigment"], ["vessels", "Vessels / pink areas", "Damarlar / pembe alanlar"], ["surface", "Scale / crust / artifacts", "Skuam / krut / artefaktlar"], ["uncertain", "Cannot assess", "Değerlendirilemiyor"]];
   const visibilityOptions = [["clear", "Clear", "Net"], ["possible", "Possible", "Olası"], ["uncertain", "Cannot assess", "Değerlendirilemiyor"]];
@@ -22,15 +22,15 @@
     const el = document.createElement(tag); if (content) el.textContent = content;
     if (className) el.className = className; if (parent) parent.appendChild(el); return el;
   }
-  function button(en, turkish, parent, action) {
-    const el = node("button", say(en, turkish), parent, "subtle-button"); el.type = "button"; el.addEventListener("click", action); return el;
+  function button(en, turkish, parent, action, deutsch) {
+    const el = node("button", say(en, turkish, deutsch), parent, "subtle-button"); el.type = "button"; el.addEventListener("click", action); return el;
   }
-  function pick(en, turkish, options, value, parent, action, lock = true) {
+  function pick(en, turkish, options, value, parent, action, lock = true, deutsch) {
     const label = node("label", "", parent, "subtle-field");
-    const caption = node("span", say(en, turkish), label);
+    const caption = node("span", say(en, turkish, deutsch), label);
     const select = node("select", "", label); select.setAttribute("aria-label", caption.textContent);
     const prompt = node("option", say("Choose", "Seçin"), select); prompt.value = "";
-    options.forEach(([id, english, translated]) => { const option = node("option", say(english, translated), select); option.value = id; });
+    options.forEach(([id, english, translated, deutsch]) => { const option = node("option", say(english, translated, deutsch), select); option.value = id; });
     select.value = value || ""; select.disabled = revealed && lock;
     select.addEventListener("change", () => action(select.value)); return select;
   }
@@ -145,8 +145,17 @@
         node("p", say("Full images remain above. Zoom enlarges source pixels; it adds no detail. Suggested regions are editorial teaching drafts, not validated physician annotations, lesion boundaries or a grading target. Sources and devices differ; an image cannot prove Breslow or in-situ status. Source histopathology is separate from Docutis clinical review.", "Tam görseller yukarıda kalır. Büyütme kaynak piksellerini büyütür; ayrıntı eklemez. Önerilen bölgeler eğitsel taslaktır; doğrulanmış hekim anotasyonu, lezyon sınırı veya puanlama hedefi değildir. Kaynaklar ve cihazlar farklıdır; görüntü Breslow veya in situ durumunu kanıtlayamaz. Kaynak histopatolojisi Docutis klinik incelemesinden ayrıdır."), feedback);
         let nextButton;
         // Reflection remains selectable after reveal; the observation selectors stay locked.
-        pick("What will you revisit?", "Neyi yeniden çalışacaksınız?", [["finding", "Recognizing the structure", "Yapıyı tanıma"], ["weight", "How much weight I gave one clue", "Tek ipucuna verdiğim ağırlık"], ["quality", "Image quality / uncertainty", "Görüntü kalitesi / belirsizlik"], ["understood", "Comparison understood for now", "Karşılaştırmayı şimdilik anladım"]], reflection, feedback, value => { reflection = value; nextButton.disabled = !value; }, false);
-        nextButton = button("Save reflection and continue", "Değerlendirmeyi kaydet ve devam et", feedback, next); nextButton.disabled = !reflection;
+        const helper = node("p", say("Choose the dermoscopic assessment skill you would like to improve.", "Geliştirmek istediğiniz dermoskopik değerlendirme becerisini seçin.", "Wählen Sie die Fähigkeit zur dermatoskopischen Beurteilung aus, die Sie verbessern möchten."), feedback);
+        helper.id = "contrast-reflection-help";
+        const reflectionSelect = pick("What did you find difficult in this comparison?", "Bu karşılaştırmada hangi konuda zorlandınız?", [
+          ["finding", "I found it difficult to recognize dermoscopic structures.", "Dermoskopik yapıları tanımakta zorlandım.", "Es fiel mir schwer, dermatoskopische Strukturen zu erkennen."],
+          ["weight", "I gave too much weight to a single finding.", "Tek bir bulguya gereğinden fazla önem verdim.", "Ich habe einem einzelnen Befund zu viel Gewicht beigemessen."],
+          ["quality", "I found it difficult to assess the image or felt unsure.", "Görüntüyü değerlendirmekte zorlandım veya kararsız kaldım.", "Es fiel mir schwer, das Bild zu beurteilen, oder ich war unsicher."],
+          ["understood", "I had no difficulty and understood the difference between the lesions.", "Zorlanmadım, lezyonlar arasındaki farkı anladım.", "Ich hatte keine Schwierigkeiten und habe den Unterschied zwischen den Läsionen verstanden."]
+        ], reflection, feedback, value => { reflection = value; nextButton.disabled = !value; }, false, "Was fiel Ihnen bei diesem Vergleich schwer?");
+        reflectionSelect.setAttribute("aria-describedby", helper.id);
+        nextButton = button("Save and go to the next comparison", "Kaydet ve sonraki karşılaştırmaya geç", feedback, next, "Speichern und zum nächsten Vergleich"); nextButton.disabled = !reflection;
+        button("Continue without saving", "Kaydetmeden devam et", feedback, () => { index++; if (index < queue.length) prepare(); render(); focus(); }, "Ohne Speichern fortfahren");
       }
       if (!revealed) button("Skip without revealing", "Tanıları açmadan geç", root, () => { index++; if (index < queue.length) prepare(); render(); focus(); });
     }

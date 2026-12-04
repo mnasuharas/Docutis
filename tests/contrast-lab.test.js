@@ -69,9 +69,9 @@ test("choices gate diagnosis and zooms; uncertain observations never acquire a m
   assert.ok(!h.app.textContent.includes(first.sides[0].label.en)); assert.equal(h.app.querySelectorAll(".contrast-zoom").length, 0);
   assert.equal(h.button("Reveal and").disabled, true); observe(h, true); h.click("Reveal and");
   assert.ok(h.app.textContent.includes(first.sides[0].label.en)); assert.equal(h.app.querySelectorAll(".contrast-zoom").length, 2);
-  assert.ok(h.app.textContent.includes("no region is inferred")); assert.equal(h.button("Save reflection").disabled, true);
+  assert.ok(h.app.textContent.includes("no region is inferred")); assert.equal(h.button("Save and go").disabled, true);
   assert.ok(h.app.querySelectorAll("select").filter(el => el["aria-label"].startsWith("Finding")).every(el => el.disabled));
-  h.choose("What will you revisit?", "quality"); h.click("Save reflection");
+  h.choose("What did you find difficult in this comparison?", "quality"); h.click("Save and go");
   assert.ok(h.app.textContent.includes("2 / 6")); assert.equal(h.store.size, 0);
 });
 test("language changes preserve choices and selected/source crops; reflection drives an opt-in revisit list", () => {
@@ -80,7 +80,7 @@ test("language changes preserve choices and selected/source crops; reflection dr
   assert.equal(h.app.querySelectorAll("select").find(el => el["aria-label"] === "Bölge A").value, "5");
   h.context.document.documentElement.lang = "en"; h.language.dispatch("change"); h.click("Reveal and");
   assert.equal(h.app.querySelectorAll(".contrast-zoom").length, 4);
-  h.choose("What will you revisit?", "weight"); h.click("Save reflection");
+  h.choose("What did you find difficult in this comparison?", "weight"); h.click("Save and go");
   const stored = JSON.parse(h.store.get("docutis-contrast-lab-revisit-v1")); assert.deepEqual(stored.ids, ["contrast-01"]); assert.deepEqual(Object.keys(stored).sort(), ["ids", "version"]);
   const resumed = harness(JSON.stringify(stored)); resumed.click("Practise my revisit"); assert.ok(resumed.app.textContent.includes("1 / 1"));
 });
@@ -89,7 +89,7 @@ test("pair order and side placement can reverse, and invalid or blocked storage 
   h.click("Practise my revisit");
   const asset = h.app.querySelector("img").src;
   assert.equal(asset, "assets/media/cases/case-54-dermoscopy.jpg");
-  observe(h); h.click("Reveal and"); h.choose("What will you revisit?", "quality"); h.click("Save reflection");
+  observe(h); h.click("Reveal and"); h.choose("What did you find difficult in this comparison?", "quality"); h.click("Save and go");
   assert.ok(h.app.textContent.includes("Browser storage unavailable")); assert.ok(h.button("Repeat my revisit"));
   const corrupted = harness("bad-json"); assert.ok(corrupted.button("Start six"));
 });
@@ -135,7 +135,36 @@ test("pink track stays blind, preserves uncertainty, and shows sources and limit
   h.context.document.documentElement.lang = "tr"; h.language.dispatch("change");
   assert.ok(h.app.textContent.includes(pair.sides[0].label.tr));
   assert.ok(h.app.textContent.includes(pair.sides[1].limit.tr));
-  h.choose("Neyi yeniden çalışacaksınız?", "quality"); h.click("Değerlendirmeyi kaydet");
+  h.choose("Bu karşılaştırmada hangi konuda zorlandınız?", "quality"); h.click("Kaydet ve sonraki");
   h.click("Tanıları açmadan geç"); h.click("Tanıları açmadan geç");
   h.click("Bu seriyi yeniden başlat"); assert.ok(h.app.textContent.includes("1 / 3"));
+});
+
+test("reflection copy and selections survive switching among all three languages", () => {
+  const h = harness(); h.click("Start six"); observe(h); h.click("Reveal and");
+  const titles = { en: "What did you find difficult in this comparison?", tr: "Bu karşılaştırmada hangi konuda zorlandınız?", de: "Was fiel Ihnen bei diesem Vergleich schwer?" };
+  h.choose(titles.en, "weight");
+  for (const lang of ["tr", "de", "en"]) {
+    h.context.document.documentElement.lang = lang; h.language.dispatch("change");
+    const select = h.app.querySelectorAll("select").find(el => el["aria-label"] === titles[lang]);
+    assert.ok(select); assert.equal(select.value, "weight"); assert.equal(select.disabled, false);
+    assert.deepEqual(select.children.map(option => option.value), ["", "finding", "weight", "quality", "understood"]);
+    assert.equal(select["aria-describedby"], "contrast-reflection-help");
+    if (lang === "tr") assert.ok(select.textContent.includes("Zorlanmadım, lezyonlar arasındaki farkı anladım."));
+    if (lang === "de") assert.ok(select.textContent.includes("Ich habe einem einzelnen Befund zu viel Gewicht beigemessen."));
+  }
+});
+
+test("continuing without saving preserves the stored revisit list with or without a reflection", () => {
+  for (const selected of [false, true]) {
+    const stored = JSON.stringify({ version: 1, ids: ["contrast-01"] });
+    const h = harness(stored); h.click("Start six"); observe(h); h.click("Reveal and");
+    assert.equal(h.button("Save and go").disabled, true);
+    if (selected) h.choose("What did you find difficult in this comparison?", "understood");
+    h.click("Continue without saving");
+    assert.ok(h.app.textContent.includes("2 / 6"));
+    assert.equal(h.store.get("docutis-contrast-lab-revisit-v1"), stored);
+    observe(h); h.click("Reveal and");
+    assert.equal(h.button("Save and go").disabled, true);
+  }
 });
