@@ -2,14 +2,15 @@
    - Pages: network first (fresh when online), the last good copy when offline.
    - Assets with a ?v= stamp: served from the cache at once and revalidated in the background, so a file edited without a new
      stamp is fresh on the next visit instead of staying stale.
-   - Images: cache first, trimmed to the most recent entries.
+   - Images: served from cache at once, revalidated in the background, and kept across UI releases.
    - Other same-origin files without a stamp: network first, cached copy as the offline fallback.
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
 "use strict";
 
-const VERSION = "docutis-sw-german-ui-audit-20261204";
+const VERSION = "docutis-sw-performance-20261204";
 const SHELL_CACHE = VERSION + "-shell";
-const IMAGE_CACHE = VERSION + "-images";
+// Photographs have stable URLs: a UI release must not discard the image library.
+const IMAGE_CACHE = "docutis-sw-media-v1-images";
 const IMAGE_LIMIT = 700;
 const SHELL_LIMIT = 400;
 const IMAGE_PATTERN = /\.(?:jpe?g|png|webp|gif|svg|avif)$/i;
@@ -33,9 +34,9 @@ function assetsFromInsitu(source) {
 
 // Files the home page loads itself come first; the on-demand screens follow in small batches so the download does not crowd out
 // what the reader is doing. On a data saver the on-demand files are left to cache the first time a screen asks for them.
-function dataSaver() {
+function constrainedConnection() {
   const connection = typeof self.navigator === "object" && self.navigator ? self.navigator.connection : null;
-  return Boolean(connection && connection.saveData);
+  return Boolean(connection && (connection.saveData || /(^|-)(2g|3g)$/.test(String(connection.effectiveType || ""))));
 }
 
 async function precache() {
@@ -49,18 +50,39 @@ async function precache() {
   // The review note must be available offline even when data saver skips optional modules.
   eager.add("how-to-think-data.js?v=screening-six-20261204");
   eager.forEach(url => lazy.delete(url));
+  // Avoid even fetching the optional shell to discover its dependencies on slow links.
+  const constrained = constrainedConnection();
   try {
-    const shell = await fetch("insitu-app.js?v=" + ((html.match(/insitu-app\.js\?v=([\w-]+)/) || [])[1] || ""), { cache: "reload" });
-    if (shell.ok) assetsFromInsitu(await shell.text()).forEach(url => { if (!eager.has(url)) lazy.add(url); });
+    if (!constrained) {
+      const shell = await fetch("insitu-app.js?v=" + ((html.match(/insitu-app\.js\?v=([\w-]+)/) || [])[1] || ""), { cache: "reload" });
+      if (shell.ok) assetsFromInsitu(await shell.text()).forEach(url => { if (!eager.has(url)) lazy.add(url); });
+    }
   } catch (error) { /* The In Situ data caches the first time the screen opens. */ }
   // One failing file must not abort the rest, so each is added on its own.
   // The page fetched its own files moments ago, so they come from the browser cache instead of the network a second time.
   // The on-demand files were not fetched yet, so they are always requested fresh.
-  const add = (url, mode) => cache.add(new Request(url, { cache: mode })).catch(() => {});
-  await Promise.all([...eager].map(url => add(url, "default")));
-  if (dataSaver()) return;
-  const rest = [...lazy];
-  for (let index = 0; index < rest.length; index += PRECACHE_BATCH) await Promise.all(rest.slice(index, index + PRECACHE_BATCH).map(url => add(url, "reload")));
+  const previous = (await caches.keys()).filter(name => name.startsWith("docutis-sw-") && name.endsWith("-shell") && name !== SHELL_CACHE);
+  const add = async (url, mode) => {
+    try {
+      // Reuse only an exact stamped URL. Unstamped and changed URLs must be fetched.
+      // Normal page requests still revalidate reused assets in the background.
+      if (/[?&]v=/.test(url)) {
+        for (const name of previous) {
+          const hit = await (await caches.open(name)).match(url);
+          if (hit && hit.ok) { await cache.put(url, hit.clone()); return; }
+        }
+      }
+      await cache.add(new Request(url, { cache: mode }));
+    } catch (error) { /* One missing file must not abort offline setup. */ }
+  };
+  const addBatch = async (urls, mode) => {
+    for (let index = 0; index < urls.length; index += PRECACHE_BATCH) {
+      await Promise.all(urls.slice(index, index + PRECACHE_BATCH).map(url => add(url, mode)));
+    }
+  };
+  await addBatch([...eager], "default");
+  if (constrained) return;
+  await addBatch([...lazy], "reload");
 }
 
 self.addEventListener("install", event => {
@@ -70,7 +92,23 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keep = new Set([SHELL_CACHE, IMAGE_CACHE]);
-    for (const key of await caches.keys()) if (key.startsWith("docutis-sw-") && !keep.has(key)) await caches.delete(key);
+    const images = await caches.open(IMAGE_CACHE);
+    for (const key of await caches.keys()) {
+      if (!key.startsWith("docutis-sw-") || keep.has(key)) continue;
+      if (key.endsWith("-images")) {
+        // Migrate earlier releases once, without downloading the photos again.
+        const old = await caches.open(key);
+        try {
+          for (const request of await old.keys()) {
+            if (await images.match(request)) continue;
+            const response = await old.match(request);
+            if (response) await images.put(request, response);
+          }
+        } catch (error) { continue; } // Retain the old cache if storage is temporarily full.
+      }
+      await caches.delete(key);
+    }
+    await trim(images, IMAGE_LIMIT);
     await self.clients.claim();
   })());
 });
@@ -100,28 +138,16 @@ function networkFirst(request, cache, key, timeoutMs, ignoreSearch) {
 
 // The refresh runs inside event.waitUntil: without it the browser may stop the worker as soon as the cached copy has been
 // returned, and the cache would never catch up with an edited file.
-async function staleWhileRevalidate(event, cacheName) {
+async function staleWhileRevalidate(event, cacheName, limit = SHELL_LIMIT, onlyStamped = true) {
   const request = event.request;
   const cache = await caches.open(cacheName);
   const hit = await cache.match(request);
   const refresh = fetch(new Request(request.url, { cache: "no-cache" })).then(async response => {
-    if (response && response.ok && response.type === "basic") { await cache.put(request, response.clone()).catch(() => {}); trim(cache, SHELL_LIMIT, true).catch(() => {}); }
+    if (response && response.ok && response.type === "basic") { await cache.put(request, response.clone()).catch(() => {}); trim(cache, limit, onlyStamped).catch(() => {}); }
     return response;
   });
   if (hit) { event.waitUntil(refresh.catch(() => {})); return hit; }
   return refresh;
-}
-
-async function cacheFirst(request, cacheName, shouldTrim) {
-  const cache = await caches.open(cacheName);
-  const hit = await cache.match(request);
-  if (hit) return hit;
-  const response = await fetch(request);
-  if (response && response.ok && response.type === "basic") {
-    await cache.put(request, response.clone()).catch(() => {});
-    if (shouldTrim) trim(cache, IMAGE_LIMIT).catch(() => {});
-  }
-  return response;
 }
 
 self.addEventListener("fetch", event => {
@@ -137,7 +163,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(caches.open(SHELL_CACHE).then(cache => networkFirst(request, cache, key, NAVIGATION_TIMEOUT_MS, true)));
     return;
   }
-  if (IMAGE_PATTERN.test(url.pathname)) { event.respondWith(cacheFirst(request, IMAGE_CACHE, true)); return; }
+  if (IMAGE_PATTERN.test(url.pathname)) { event.respondWith(staleWhileRevalidate(event, IMAGE_CACHE, IMAGE_LIMIT, false)); return; }
   if (url.pathname.endsWith("/sw.js")) return;
   if (url.searchParams.has("v")) { event.respondWith(staleWhileRevalidate(event, SHELL_CACHE)); return; }
   event.respondWith(caches.open(SHELL_CACHE).then(cache => networkFirst(request, cache, request, 0)));
