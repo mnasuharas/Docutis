@@ -279,7 +279,7 @@ function isTurkishTitleCase(text) {
 test("Turkish navigation labels use title case", () => {
   const nav = html.match(/<div class="primary-links">[\s\S]*?<\/div>/)[0];
   const labels = [...nav.matchAll(/data-tr="([^"]+)"/g)].map(item => item[1]);
-  assert.deepEqual(labels, ["Poliklinik", "Ana Sayfa", "Vakalar", "Paternler", "In Situ Avcısı", "Tümör Takibi", "Tanı Rehberi"]);
+  assert.deepEqual(labels, ["Poliklinik", "Ana Sayfa", "Vakalar", "Paternler", "In Situ Avcısı", "Tümör Takibi", "Biyopsi ve Eksizyon", "Tanı Rehberi"]);
   for (const label of labels) assert.ok(isTurkishTitleCase(label), label);
   assert.match(html, /data-en="Practice" data-tr="Poliklinik"[^>]*>Practice<\/a>/);
   assert.match(html, /<a href="#about">About<\/a>/);
@@ -312,7 +312,7 @@ function isEnglishTitleCase(text) {
 test("English navigation labels use title case", () => {
   const nav = html.match(/<div class="primary-links">[\s\S]*?<\/div>/)[0];
   const labels = [...nav.matchAll(/data-en="([^"]+)"/g)].map(item => item[1]);
-  assert.deepEqual(labels, ["Practice", "Home", "Cases", "Patterns", "In Situ Hunter", "Follow-Up", "Reference"]);
+  assert.deepEqual(labels, ["Practice", "Home", "Cases", "Patterns", "In Situ Hunter", "Follow-Up", "Biopsy &amp; Excision", "Reference"]);
   for (const label of labels) assert.ok(isEnglishTitleCase(label), label);
   assert.match(html, />Practice<\/a>/);
   assert.match(html, /data-en="What Would You Like to Study\?"/);
