@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const data = window.DOCUTIS_DATA;
+  let data = window.DOCUTIS_DATA;
   const mediaData = window.DOCUTIS_MEDIA || { items: [] };
   const cardsElement = document.getElementById("cards");
   const detailsElement = document.getElementById("details");
@@ -112,12 +112,13 @@
     return turkish && turkish !== text ? [text, turkish] : [text];
   }
 
-  const searchIndex = data.diseases.map(disease => ({
+  const buildSearchIndex = () => data.diseases.map(disease => ({
     disease,
     fields: [disease.name, window.DOCUTIS_LOCALE?.conditionName(disease.name), disease.alternative, disease.description, categoryTitle(disease.category),
       subcategoryTitle(disease.subcategory), ...(praxis?.aliases(disease.id) || []), ...codingSearchText(disease.coding), ...clinicalProfileSearchText(disease.clinicalProfile)]
       .flatMap(searchValues).filter(Boolean).map(normalizeSearch)
   }));
+  let searchIndex = buildSearchIndex();
 
   // Dictionaries arrive on demand. Rebuild only when one is replaced, rather
   // than translating and normalizing every title on every search keystroke.
@@ -716,6 +717,42 @@
     return true;
   }
 
+  function addCrossLinks(parent, disease) {
+    const links = disease.crossLinks;
+    if (!links) return;
+    const entries = [
+      ...(links.cases || []).map(id => ({ label: "Practice case", href: "#caseModule", kind: "case", id })),
+      ...(links.patterns || []).map(id => ({ label: "Dermoscopy pattern", href: "#guidedPatternModule", kind: "pattern", id })),
+      ...(links.contrast || []).map(id => ({ label: "Compare mimics", href: "#contrastLabModule", kind: "contrast", id })),
+      ...(links.praxis || []).map(id => ({ label: "Praxis chapter", href: `praxis.html?chapter=${encodeURIComponent(id)}`, kind: "praxis", id })),
+      ...(links.handouts || []).map(id => ({ label: "Patient information", href: `praxis.html?handout=${encodeURIComponent(id)}`, kind: "handout", id }))
+    ];
+    if (!entries.length) return;
+    const section = document.createElement("section");
+    section.className = "detail-section";
+    section.id = "detail-cross-links";
+    appendTextElement(section, "h3", "Related on Docutis");
+    const list = document.createElement("ul");
+    list.className = "learning-path-list";
+    for (const item of entries) {
+      const li = document.createElement("li");
+      li.className = "learning-path-step";
+      const a = appendTextElement(li, "a", `${item.label}: ${item.id}`, "learning-path-link");
+      a.href = item.href;
+      if (item.kind === "case") {
+        a.addEventListener("click", event => {
+          if (event?.preventDefault) event.preventDefault();
+          window.location.hash = "#caseModule";
+          if (window.DOCUTIS_CASE_APP) window.DOCUTIS_CASE_APP.openCase?.(item.id);
+          else window.DOCUTIS_LOAD_CASES?.(["cases"]).then(() => window.DOCUTIS_CASE_APP?.openCase?.(item.id), () => {});
+        });
+      }
+      list.appendChild(li);
+    }
+    section.appendChild(list);
+    parent.appendChild(section);
+  }
+
   function addLearningPath(parent, disease) {
     const comparisonId = Object.hasOwn(recordComparisons, disease.id) && recordComparisons[disease.id];
     if (comparisonId) return addFocusedLearningPath(parent, disease, comparisonId);
@@ -915,6 +952,7 @@
     }
 
     const hasLearningPath = addLearningPath(detailsElement, disease);
+    addCrossLinks(detailsElement, disease);
     const hasMedia = (mediaData.items || []).some(item => item.diseaseId === disease.id);
     const hasOncology = Boolean(disease.clinicalProfile?.oncology);
     addDetailNavigation(hasMedia, hasOncology, hasLearningPath, praxis?.has(disease.id), praxis?.hasHandout(disease.id));
@@ -1084,5 +1122,15 @@
       return;
     }
     showDisease(displayedCondition);
+  };
+  window.DOCUTIS_REFRESH_REFERENCE = function () {
+    data = window.DOCUTIS_DATA;
+    searchIndex = buildSearchIndex();
+    germanSearchIndex = null;
+    renderLibraryStats();
+    renderReviewDashboard();
+    renderFilters();
+    renderCards({ preserveUrl: true });
+    syncConditionFromUrl({ initial: true });
   };
 }());

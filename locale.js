@@ -1323,10 +1323,16 @@
     chipSource: chipSource,
     // Lets other modules register English-to-Turkish strings they already own.
     // Existing entries win; a re-translate runs when the language is Turkish.
-    extend: function (map) {
+    extend: function (map, names) {
+      if (names) Object.assign(conditionNames, names);
       Object.keys(map).forEach(function (key) {
         if (!Object.prototype.hasOwnProperty.call(translations, key)) translations[key] = map[key];
       });
+      if (names) {
+        Object.keys(names).forEach(function (key) {
+          if (!Object.prototype.hasOwnProperty.call(translations, key)) translations[key] = names[key];
+        });
+      }
       if (language === "tr" && document.body) translate(document.body);
     }
   });

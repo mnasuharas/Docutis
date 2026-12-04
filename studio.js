@@ -184,6 +184,7 @@
     if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0], name);
     if (name === "inSituModule") prepareInSituScreen(screens[name]?.[0]);
     if (name === "biopsyExcisionModule") prepareBiopsyScreen(screens[name]?.[0]);
+    if (name === "reference") window.DOCUTIS_LOAD_REFERENCE?.().catch(() => {});
     if (focus) {
       const target = document.getElementById(targetId) || screens[name]?.find(Boolean);
       if (target) { target.tabIndex = -1; try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); } target.scrollIntoView({ block: "start", behavior: "auto" }); }
