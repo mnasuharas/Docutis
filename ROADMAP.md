@@ -2,11 +2,32 @@
 
 Docutis is an early-stage educational dermatology reference. This roadmap separates implemented work from work that still requires engineering, editorial, or clinical review. Dates are intentionally not promised until maintainers and reviewers are available.
 
+<!-- BEGIN GENERATED CASE COUNTS -->
+### Current case registry — generated
+
+121 cases, 212 stored case image records, 89 true clinical-dermoscopic pairs and 45 canonical patterns.
+
+The separate, multi-asset clinical-governance register contains 153 review units; 148 are review required. Its reference-asset decisions do not approve case or pattern teaching.
+
+| Registry measure | Current count |
+| --- | --- |
+| Cases | 121 |
+| Stored case image records | 212 |
+| Auditable clinical–dermoscopy same-lesion pairs | 89 |
+| Canonical patterns derived from cases | 45 |
+
+Case review status: 121 review_required (clinician review required).
+
+Pattern review status: 45 review_required (clinician review required).
+
+Generated from `case-data.js` and `pattern-data.js` by `node scripts/project-docs.js --write`; check with `node scripts/project-docs.js --check`. Historical milestone counts below describe their original batches, not today's totals. Publication and editorial eligibility are not clinical review. Pair counts require explicit same-lesion provenance; clinical photographs do not establish dermoscopic structures.
+<!-- END GENERATED CASE COUNTS -->
+
 ## Current baseline
 
 ### Goals 18 to 28 release
 
-The Goal 18 to 27 items and the Goal 28 training below were developed in stacked pull requests (#24 to #30 and #32 to #35) and released to `main` and the live site through one integration pull request (#36). No new version tag was created. The previous preview tag `v0.2.0-preview.1` (commit `c28f1de`) had 50 condition records, five pilot cases, and 28 review units (5 clinician reviewed, 23 review required). Current development branch has 121 cases, 89 true clinical-dermoscopic pairs, and 153 review units (4 clinician reviewed, 148 review required, 1 review invalidated after quiz content changed). Publication is not clinical approval. Clinical review is deferred for all Goal 18 to 27 content: no case or pattern from those Goals is clinician reviewed, and a consolidated physician review is planned after the curriculum matures.
+The Goal 18 to 27 items and the Goal 28 training below were developed in stacked pull requests (#24 to #30 and #32 to #35) and released to `main` and the live site through one integration pull request (#36). No new version tag was created. The previous preview tag `v0.2.0-preview.1` (commit `c28f1de`) had 50 condition records, five pilot cases, and 28 review units (5 clinician reviewed, 23 review required). The current case/pattern totals and review states are generated from the registries above. The release-stage counts in the milestone notes below are historical. Publication is not clinical approval. Clinical review is deferred for all Goal 18 to 27 content: no case or pattern from those Goals is clinician reviewed, and a consolidated physician review is planned after the curriculum matures.
 
 ### Implemented
 

@@ -1405,7 +1405,7 @@
       if ((match = /^(.+) review status: (.+)$/.exec(text))) return `Prüfstatus für ${known(match[1])}: ${known(match[2])}`;
     }
     // Structured sentences win before the separator split, so "Title · Lesion 1 of 5" stays one sentence.
-    const formatted = window.DOCUTIS_GERMAN_FORMAT?.(text) || "";
+    const formatted = window.DOCUTIS_GERMAN_FORMAT?.(text) || window.DOCUTIS_GERMAN_EXERCISE_FORMAT?.(text, german) || "";
     if (formatted) return formatted;
     // Composite metadata has fixed separators; clinical prose keeps its English fallback.
     if (reference && text.includes(" — ")) {
@@ -1503,7 +1503,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=german-ui-audit-20261204";
+      script.src = "german-locale.js?v=no-gamification-20261204c";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

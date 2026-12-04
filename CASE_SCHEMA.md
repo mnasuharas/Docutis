@@ -2,6 +2,27 @@
 
 Structured educational cases live in `case-data.js` as `window.DOCUTIS_CASES` (schemaVersion 1). Rendering belongs in `case-app.js`. Offline validation and fingerprinting use `node scripts/case.js`. Cases are independent Goal 9 review units (`assetType: case`).
 
+<!-- BEGIN GENERATED CASE COUNTS -->
+### Current case registry — generated
+
+121 cases, 212 stored case image records, 89 true clinical-dermoscopic pairs and 45 canonical patterns.
+
+The separate, multi-asset clinical-governance register contains 153 review units; 148 are review required. Its reference-asset decisions do not approve case or pattern teaching.
+
+| Registry measure | Current count |
+| --- | --- |
+| Cases | 121 |
+| Stored case image records | 212 |
+| Auditable clinical–dermoscopy same-lesion pairs | 89 |
+| Canonical patterns derived from cases | 45 |
+
+Case review status: 121 review_required (clinician review required).
+
+Pattern review status: 45 review_required (clinician review required).
+
+Generated from `case-data.js` and `pattern-data.js` by `node scripts/project-docs.js --write`; check with `node scripts/project-docs.js --check`. Historical milestone counts below describe their original batches, not today's totals. Publication and editorial eligibility are not clinical review. Pair counts require explicit same-lesion provenance; clinical photographs do not establish dermoscopic structures.
+<!-- END GENERATED CASE COUNTS -->
+
 ## Principles
 
 - Prefer observable visual facts before interpretation or diagnosis reveal.

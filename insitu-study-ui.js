@@ -305,7 +305,7 @@
   const clock = seconds => { const total = Math.max(0, Math.round(seconds)); return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0"); };
   const remaining = active => Math.max(0, (active.startedAt + active.limitSec * 1000 - Date.now()) / 1000);
   function stopTimer() { if (examUi.timer) { clearInterval(examUi.timer); examUi.timer = null; } }
-  const dateText = (at, say) => new Date(at).toLocaleDateString(say("en-GB", "tr-TR"), { day: "numeric", month: "short", year: "numeric" });
+  const dateText = (at, say) => new Date(at).toLocaleDateString(document.documentElement.lang === "de" ? "de-DE" : say("en-GB", "tr-TR"), { day: "numeric", month: "short", year: "numeric" });
 
   function finishActive(api) {
     const record = api.getStudy(), active = record.activeExam;
