@@ -361,6 +361,47 @@
   }
 }
 
+/* Treatment blocks: options, example prescriptions, escalation and a collapsed source list. */
+.praxis-treatment {
+  margin-block: 1.25rem .5rem;
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.praxis-treatment > h4 { margin: 1rem 0 .4rem; font-size: 1.05rem; letter-spacing: -.01em; }
+.praxis-treatment > h4:first-child { margin-top: 0; }
+.praxis-treatment > p { max-width: 70ch; line-height: 1.6; }
+
+.praxis-rx-list { display: grid; gap: 12px; }
+
+.praxis-rx {
+  padding: clamp(12px, 2.5vw, 18px);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+}
+
+.praxis-rx h5 { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; }
+.praxis-rx-product { color: var(--color-text-secondary); font-weight: 500; }
+.praxis-rx-facts { margin-block: 0; }
+
+.praxis-ref { font-size: .7em; line-height: 0; margin-inline-start: 1px; }
+.praxis-ref a {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 .15em;
+  color: var(--color-accent-strong);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.praxis-ref a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-radius: 3px; }
+
+.praxis-treatment-sources ol { margin: .25rem 0 .75rem; padding-inline-start: 1.4rem; font-size: .88rem; }
+.praxis-treatment-sources li { margin-block: .3rem; overflow-wrap: anywhere; }
+.praxis-treatment-sources li:target { background: var(--color-accent-soft); border-radius: 4px; }
+
 /* Long compound German chapter names must wrap on a 390px screen. */
 .praxis-catalog h1,
 .praxis-catalog h2,

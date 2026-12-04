@@ -109,3 +109,40 @@ test("every patient handout has a complete German version wired into the languag
   assert.match(script, /praxis-handouts-de\.js\?v=[\w-]+/);
   assert.match(read("praxis.html"), /praxis-handouts-de\.js\?v=[\w-]+/);
 });
+
+test("Praxis treatment blocks are complete in Turkish and German, with dosing fields and sources", () => {
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(read("praxis-treatments.js"), ctx);
+  const treatments = ctx.window.DOCUTIS_PRAXIS_TREATMENTS;
+  const ids = Object.keys(treatments);
+  assert.ok(ids.length >= 12, "batch 1 covers at least 12 chapters");
+  let prescriptions = 0;
+  for (const [id, entry] of Object.entries(treatments)) {
+    assert.ok(Object.hasOwn(rows, id), id + " is a Praxis chapter");
+    assert.ok(entry.sources.length >= 1, id + " has sources");
+    for (const [label, href] of entry.sources) assert.ok(label && /^https:\/\//.test(href), id + " source");
+    for (const field of ["therapy", "escalate"]) {
+      for (const language of ["tr", "de"]) assert.ok(entry[field][language]?.length > 20, `${id} ${field} ${language}`);
+      // TODO(en): English is filled in a later pass; until then no EN text exists for these fields.
+      // Markers must point into the chapter's source list; no inline citation text in the body.
+      for (const language of ["tr", "de"]) {
+        for (const [, n] of entry[field][language].matchAll(/\[(\d+)\]/g)) assert.ok(Number(n) >= 1 && Number(n) <= entry.sources.length, `${id} ${field} marker ${n}`);
+        assert.doesNotMatch(entry[field][language], /Fachinformation|et al\.|\(\d{4}\)|AWMF|https?:/, `${id} ${field} ${language} inline citation`);
+      }
+    }
+    assert.ok(entry.prescriptions.length >= 1, id);
+    for (const item of entry.prescriptions) {
+      prescriptions += 1;
+      assert.ok(item.product, id + " product example");
+      for (const field of ["substance", "use", "frequency", "duration", "cautions"]) {
+        for (const language of ["tr", "de"]) assert.ok(item[field]?.[language]?.length > 2, `${id} ${field} ${language}`);
+      }
+      if (item.maintenance) for (const language of ["tr", "de"]) assert.ok(item.maintenance[language], `${id} maintenance ${language}`);
+      assert.ok(item.refs.length >= 1 && item.refs.every(ref => entry.sources.includes(ref)), id + " prescription refs in chapter sources");
+    }
+  }
+  assert.ok(prescriptions >= 16);
+  const pilot = read("praxis-pilot.js");
+  assert.match(pilot, /praxis-treatments\.js\?v=[\w-]+/);
+  assert.match(pilot, /TODO\(en\)/);
+});
