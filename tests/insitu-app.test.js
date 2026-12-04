@@ -73,10 +73,11 @@ function build({ lang = "en", url = "https://example.org/Docutis/", failScripts 
   const observers = [];
   class MutationObserver { constructor(callback) { this.callback = callback; observers.push(this); } observe() {} }
   const history = { replaceState(state, title, value) { win.location.href = value; } };
-  const win = { location: { href: url }, history, addEventListener() {}, removeEventListener() {}, localStorage: {
+  const windowListeners = {};
+  const win = { location: { href: url }, history, addEventListener(type, fn) { (windowListeners[type] ||= []).push(fn); }, removeEventListener(type, fn) { windowListeners[type] = (windowListeners[type] || []).filter(item => item !== fn); }, dispatchEvent(event) { (windowListeners[event.type] || []).forEach(fn => fn(event)); }, localStorage: {
     getItem: key => (key in store ? store[key] : null), setItem: (key, value) => { store[key] = value; }, removeItem: key => { delete store[key]; } },
     confirm: () => true };
-  const context = vm.createContext(Object.assign({ window: win, document: doc, URL, MutationObserver, setImmediate, setTimeout, setInterval: (fn, ms) => { const handle = setInterval(fn, ms); handle.unref(); return handle; }, clearInterval, Intl, Date, Math, JSON, Map, Set, Promise, console, Blob, Number, Array, Object, String, Image: class { set src(value) { this._src = value; } } }, extras));
+  const context = vm.createContext(Object.assign({ window: win, document: doc, URL, MutationObserver, Event, setImmediate, setTimeout, setInterval: (fn, ms) => { const handle = setInterval(fn, ms); handle.unref(); return handle; }, clearInterval, Intl, Date, Math, JSON, Map, Set, Promise, console, Blob, Number, Array, Object, String, Image: class { set src(value) { this._src = value; } } }, extras));
   win.document = doc;
   vm.runInContext(read("insitu-app.js"), context);
   const flush = () => new Promise(resolve => setImmediate(() => setImmediate(() => setImmediate(resolve))));
@@ -1023,4 +1024,44 @@ test("offline preparation becomes available when the worker takes control and de
   await settle(page, 12);
   assert.match(page.doc.getElementById("insitu-offline-status").textContent, new RegExp("Stored 0 of " + ALL));
   assert.match(page.root.textContent, /free storage/);
+});
+
+function loadGermanUI(page) {
+  page.win.DOCUTIS_LOCALE = { refresh() {}, translate(value) {
+    return page.win.DOCUTIS_GERMAN_LOCALE?.[value] || page.win.DOCUTIS_GERMAN_FORMAT?.(value.trim()) || "";
+  } };
+  vm.runInContext(read("german-locale.js"), page.context);
+}
+
+test("German quiz refreshes after a late dictionary load and keeps all three steps translated", async () => {
+  const page = build({ lang: "de", url: "https://example.org/Docutis/?insitu=quiz" });
+  await page.show();
+  assert.match(page.root.textContent, /Which Structures Can You See/);
+  loadGermanUI(page);
+  assert.match(page.root.textContent, /1\. Welche Strukturen sind sichtbar\?/);
+  assert.match(page.root.textContent, /Schritt1 \/ 3|Schritt 1 \/ 3/);
+  assert.match(page.root.textContent, /Klinische Angaben:/);
+  assert.doesNotMatch(page.root.textContent, /Which Structures|Visible structures|Context:|about \d+ years|Step /);
+  const input = page.root.byClass("insitu-observations")[0].byTag("input")[0];
+  input.checked = true; input.dispatch("change");
+  page.root.buttons("Weiter zum Muster")[0].click();
+  assert.match(page.root.textContent, /2\. Muster und entscheidender Hinweis/);
+  for (const id of ["insitu-pattern", "insitu-symmetry", "insitu-clue"]) {
+    const select = page.doc.getElementById(id);
+    select.value = select.children.find(node => node.attrs.value).attrs.value;
+    select.dispatch("change");
+  }
+  page.root.buttons("Weiter zur Beurteilung")[0].click();
+  assert.match(page.root.textContent, /3\. Diagnosegruppe und weiteres Vorgehen/);
+  assert.ok(page.root.buttons("Speichern und auflösen").length);
+  assert.doesNotMatch(page.root.textContent, /Classification and Management|Which diagnosis group|Save and Reveal/);
+});
+
+test("German study screens localize their controls after loading the dictionary", async () => {
+  for (const [view, title] of [["daily", "Tägliche Wiederholung"], ["weak", "Meine Schwachstellen"], ["exam", "Prüfungsmodus"], ["backup", "Sicherung und Übertragung"]]) {
+    const page = build({ lang: "de", url: "https://example.org/Docutis/?insitu=" + view });
+    await page.show(); loadGermanUI(page);
+    assert.ok(page.root.textContent.includes(title), view);
+    assert.doesNotMatch(page.root.textContent, /My Weak Spots|Start Today's Review|Start Exam|Backup and Transfer|Built only from/);
+  }
 });

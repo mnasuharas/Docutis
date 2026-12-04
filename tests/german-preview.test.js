@@ -502,3 +502,29 @@ test("German evidence dashboard covers its live counters without localizing valu
   assert.match(f.locale.translate("Docutis does not replace professional clinical judgment, diagnosis, treatment decisions or current guidelines."), /ersetzt weder.*aktueller Leitlinien/);
   for (const value of ["0", "7/110", "2026-12-03"]) assert.equal(f.locale.translate(value), "");
 });
+
+test("In-Situ-Trainer translates its rendered controls and variable metadata in German", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const tr = value => f.locale.translate(value);
+  for (const file of ["insitu-app.js", "insitu-study-ui.js"]) {
+    for (const match of read(file).matchAll(/say\(\s*("(?:[^"\\]|\\.)*")\s*,/g)) {
+      const english = JSON.parse(match[1]);
+      assert.ok(tr(english), file + ": " + english);
+      if (!["Melanoma in situ", "Region", "Reset"].includes(english)) assert.notEqual(tr(english), english, file + ": " + english);
+    }
+  }
+  const expected = new Map([
+    ["1. Which Structures Can You See?", "1. Welche Strukturen sind sichtbar?"],
+    ["Visible structures", "Sichtbare Strukturen"],
+    ["Step 1 / 3", "Schritt 1 / 3"],
+    ["about 80 years", "etwa 80 Jahre"],
+    ["about 10 minutes", "etwa 10 Minuten"],
+    ["1 day", "1 Tag"], ["21 days", "21 Tage"],
+    ["First tries correct: 3 of 5 (60%).", "Beim ersten Versuch richtig: 3 von 5 (60%)."],
+    ["Correct: 3 of 5 (60%). 1 not answered, counted as wrong.", "Richtig: 3 von 5 (60%). 1 unbeantwortet und als falsch gewertet."],
+    ["All 229 images are stored on this device.", "Alle 229 Bilder sind auf diesem Gerät gespeichert."]
+  ]);
+  for (const [en, de] of expected) assert.equal(tr(en), de, en);
+  assert.equal(tr("unknown UI string"), "");
+});

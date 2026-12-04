@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "de-ui-chrome-20261203";
+  const STAMP = "insitu-german-ui-20261204";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -23,6 +23,7 @@
     return pair.en || "";
   };
   const say = (en, tr) => lang() === "tr" ? tr : german(en);
+  window.addEventListener("docutis:locale-ready", () => { if (data) render(); });
 
   let data, images, engine, byId, notes, study;
   let state, studyState;
