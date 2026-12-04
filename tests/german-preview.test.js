@@ -450,6 +450,9 @@ test("German training metadata preserves age, sex, and the original evidence sou
   assert.equal(de.locale.translate("Sex: Male, per the case text"), "Geschlecht: männlich, laut Falltext");
   assert.equal(de.locale.translate("Sex: Female, per the case text"), "Geschlecht: weiblich, laut Falltext");
   assert.equal(de.locale.translate("Age: 64 years, per the figure caption"), "Alter: 64 Jahre, laut Bildunterschrift");
+  assert.equal(de.locale.translate("Age: 13 years, per the source case text"), "Alter: 13 Jahre, laut Falltext");
+  assert.equal(de.locale.translate("Sex: Female, per the source case text"), "Geschlecht: weiblich, laut Falltext");
+  assert.equal(de.locale.translate("Sex: Male, per the source case text"), "Geschlecht: männlich, laut Falltext");
   assert.notEqual(fixture("en").locale.translate("Age: 76 years, per the case text"), "Alter: 76 Jahre, laut Falltext");
 });
 

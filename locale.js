@@ -1364,9 +1364,9 @@
     if (Object.hasOwn(germanEvidenceLabels, text)) return germanEvidenceLabels[text];
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
     if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
-    const caseTextAge = /^Age: (\d+) years, per the case text$/.exec(text);
+    const caseTextAge = /^Age: (\d+) years, per the (?:source )?case text$/.exec(text);
     if (caseTextAge) return `Alter: ${caseTextAge[1]} Jahre, laut Falltext`;
-    const caseTextSex = /^Sex: (Female|Male), per the case text$/.exec(text);
+    const caseTextSex = /^Sex: (Female|Male), per the (?:source )?case text$/.exec(text);
     if (caseTextSex) return `Geschlecht: ${caseTextSex[1] === "Female" ? "weiblich" : "männlich"}, laut Falltext`;
     let match = text.match(/^(\d+) cases? shown\. Diagnosis stays hidden until you reveal it inside a case\.$/);
     if (match) return `${match[1]} ${match[1] === "1" ? "Fall angezeigt" : "Fälle angezeigt"}. Die Diagnose bleibt verborgen, bis du sie im Fall aufdeckst.`;
