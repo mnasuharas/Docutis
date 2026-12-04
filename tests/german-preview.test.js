@@ -486,3 +486,19 @@ test("German covers auxiliary exercise modules, melanoma staging, and remaining 
     assert.match(source, /docutis:locale-ready/, file + " refreshes when German finishes loading");
   }
 });
+
+test("German evidence dashboard covers its live counters without localizing values or dates", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const dashboard = read("app.js").split("function renderReviewDashboard()")[1].split("function clearSearch()")[0];
+  const stats = dashboard.split("const stats = [")[1].split("];")[0];
+  const labels = Array.from(stats.matchAll(/, "([^"]+)"\],?\s*(?:\n|$)/g), match => match[1]);
+  assert.equal(labels.length, 13);
+  for (const label of labels) {
+    const translated = f.locale.translate(label);
+    assert.ok(translated && translated !== label, label);
+  }
+  assert.equal(f.locale.translate("BCC dermoscopy quiz"), "Quiz zur Dermatoskopie des Basalzellkarzinoms");
+  assert.match(f.locale.translate("Docutis does not replace professional clinical judgment, diagnosis, treatment decisions or current guidelines."), /ersetzt weder.*aktueller Leitlinien/);
+  for (const value of ["0", "7/110", "2026-12-03"]) assert.equal(f.locale.translate(value), "");
+});

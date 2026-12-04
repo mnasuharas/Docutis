@@ -7,7 +7,7 @@
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
 "use strict";
 
-const VERSION = "docutis-sw-natural-tr-20261204";
+const VERSION = "docutis-sw-de-evidence-20261204";
 const SHELL_CACHE = VERSION + "-shell";
 const IMAGE_CACHE = VERSION + "-images";
 const IMAGE_LIMIT = 700;
