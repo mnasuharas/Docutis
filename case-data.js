@@ -867,9 +867,1367 @@
     });
   }
 
+  // Editorial value gates: evidence references only, not clinical findings or review decisions.
+  const valueGates = {
+  "case-acral-melanoma-plantar": {
+    "criteria": [
+      "special_site_gap"
+    ],
+    "justification": "Explicit acral site in patientContext. Clinical morphology only; no dermoscopic inference.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-bcc-nodular-dermoscopy": {
+    "criteria": [
+      "teachable_diagnostic_structure"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "arborizing-vessels",
+        "token": "arborizing_vessels",
+        "imageId": "img-bcc-nodular-dermoscopy"
+      },
+      {
+        "canonicalId": "telangiectasia",
+        "token": "telangiectasia",
+        "imageId": "img-bcc-nodular-dermoscopy"
+      }
+    ],
+    "comparisonIds": []
+  },
+  "case-bcc-pigmented-dermoscopy": {
+    "criteria": [
+      "teachable_diagnostic_structure"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "maple-leaf-like-areas",
+        "token": "maple_leaf_areas",
+        "imageId": "img-bcc-pigmented-dermoscopy"
+      },
+      {
+        "canonicalId": "blue-gray-ovoid-nests",
+        "token": "blue_gray_ovoid_nests",
+        "imageId": "img-bcc-pigmented-dermoscopy"
+      }
+    ],
+    "comparisonIds": []
+  },
+  "case-ak-field-hand": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "No documented histopathology-confirmed same-lesion pair, linked benign/malignant comparison, explicit acral/nail/facial gap, or structured diagnostic observation establishes a gate from existing records."
+  },
+  "case-scc-ak-paraspinal": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "No documented histopathology-confirmed same-lesion pair, linked benign/malignant comparison, explicit acral/nail/facial gap, or structured diagnostic observation establishes a gate from existing records."
+  },
+  "case-g18-01": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-02": {
+    "criteria": [
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing opposite-pole comparison: cmp-sk-border.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "notched-border",
+        "casePatternId": "pat-g18-02",
+        "imageId": "img-g18-02"
+      },
+      {
+        "canonicalId": "color-variegation",
+        "casePatternId": "pat-g18-02-color",
+        "imageId": "img-g18-02"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-sk-border"
+    ]
+  },
+  "case-g18-03": {
+    "criteria": [
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing opposite-pole comparison: cmp-sk-color, cmp-sk-dermoscopy.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "color-variegation",
+        "casePatternId": "pat-g18-03",
+        "imageId": "img-g18-03"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-sk-color",
+      "cmp-sk-dermoscopy"
+    ]
+  },
+  "case-g18-04": {
+    "criteria": [
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing opposite-pole comparison: cmp-lentigo-broad-patch.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "peripheral-dark-focus",
+        "casePatternId": "pat-g18-04-edge",
+        "imageId": "img-g18-04"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-lentigo-broad-patch"
+    ]
+  },
+  "case-g18-05": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-06": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-07": {
+    "criteria": [
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing opposite-pole comparison: cmp-blue-melanoma.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "flat-area-with-raised-focus",
+        "casePatternId": "pat-g18-07",
+        "imageId": "img-g18-07"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-blue-melanoma"
+    ]
+  },
+  "case-g18-08": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-09": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-10": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-11": {
+    "criteria": [
+      "teachable_diagnostic_structure"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "polymorphous-vessels",
+        "casePatternId": "pat-g18-11",
+        "imageId": "img-g18-11"
+      },
+      {
+        "canonicalId": "polymorphous-vessels",
+        "token": "polymorphous_vessels",
+        "imageId": "img-g18-11"
+      }
+    ],
+    "comparisonIds": []
+  },
+  "case-g18-12": {
+    "criteria": [
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing opposite-pole comparison: cmp-nail-color. Explicit nail site in patientContext. Clinical morphology only; no dermoscopic inference.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "nail-plate-destruction",
+        "casePatternId": "pat-g18-12",
+        "imageId": "img-g18-12"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-nail-color"
+    ]
+  },
+  "case-g18-13": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-14": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-15": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g18-16": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g21-01": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g21-02": {
+    "criteria": [
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing opposite-pole comparison: cmp-sk-color, cmp-sk-border, cmp-g24-back-color.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "stuck-on-rough-surface",
+        "casePatternId": "pat-g21-02-surface",
+        "imageId": "img-g21-02"
+      },
+      {
+        "canonicalId": "color-variegation",
+        "casePatternId": "pat-g21-02-color",
+        "imageId": "img-g21-02"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-sk-color",
+      "cmp-sk-border",
+      "cmp-g24-back-color"
+    ]
+  },
+  "case-g21-03": {
+    "criteria": [
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-sk-dermoscopy.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "cerebriform-surface",
+        "casePatternId": "pat-g21-03-ridges",
+        "imageId": "img-g21-03"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-sk-dermoscopy"
+    ]
+  },
+  "case-g21-04": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g21-05": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g21-06": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g21-07": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g21-08": {
+    "criteria": [
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-sebaceous-bcc.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "yellow-white-lobules",
+        "casePatternId": "pat-g21-08-lobules",
+        "imageId": "img-g21-08b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-sebaceous-bcc"
+    ]
+  },
+  "case-g22-01": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g24-01": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g24-02": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g25-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and figure_caption histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g25-network.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "atypical-pigment-network",
+        "casePatternId": "pat-g25-01-network",
+        "imageId": "img-g25-01b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g25-network"
+    ]
+  },
+  "case-g25-02": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and figure_caption histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g25-network.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "atypical-pigment-network",
+        "casePatternId": "pat-g25-02-network",
+        "imageId": "img-g25-02b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g25-network"
+    ]
+  },
+  "case-g25-03": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and figure_caption histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "polymorphous-vessels",
+        "casePatternId": "pat-g25-03-vessels",
+        "imageId": "img-g25-03b"
+      }
+    ],
+    "comparisonIds": []
+  },
+  "case-g25-04": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-ridge, cmp-g27-furrow-ridge-same-study. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "parallel-ridge-pattern",
+        "casePatternId": "pat-g25-04-ridges",
+        "imageId": "img-g25-04b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-ridge",
+      "cmp-g27-furrow-ridge-same-study"
+    ]
+  },
+  "case-g25-05": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing source_documented_pair registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g25-face. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "perifollicular-gray-dots",
+        "casePatternId": "pat-g25-05-gray",
+        "imageId": "img-g25-05b"
+      },
+      {
+        "canonicalId": "facial-pseudonetwork",
+        "casePatternId": "pat-g25-05-pseudo",
+        "imageId": "img-g25-05b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g25-face"
+    ]
+  },
+  "case-g25-06": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing source_documented_pair registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g25-face. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "facial-pseudonetwork",
+        "casePatternId": "pat-g25-06-pseudo",
+        "imageId": "img-g25-06b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g25-face"
+    ]
+  },
+  "case-g26-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing source_documented_pair registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-heel, cmp-g26-blood. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "irregular-acral-pigmentation",
+        "casePatternId": "pat-g26-01-irregular",
+        "imageId": "img-g26-01b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-heel",
+      "cmp-g26-blood"
+    ]
+  },
+  "case-g26-02": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing source_documented_pair registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-heel, cmp-g26-fibrillar, cmp-g26-ridge. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "fibrillar-pattern",
+        "casePatternId": "pat-g26-02-fibrillar",
+        "imageId": "img-g26-02b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-heel",
+      "cmp-g26-fibrillar",
+      "cmp-g26-ridge"
+    ]
+  },
+  "case-g26-03": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-fibrillar. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "fibrillar-pattern",
+        "casePatternId": "pat-g26-03-fibrillar",
+        "imageId": "img-g26-03b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-fibrillar"
+    ]
+  },
+  "case-g26-04": {
+    "criteria": [
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-blood. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "hemorrhagic-structureless-area",
+        "casePatternId": "pat-g26-04-blood",
+        "imageId": "img-g26-04b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-blood"
+    ]
+  },
+  "case-g26-05": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-nail-narrow. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "longitudinal-nail-plate-lines",
+        "casePatternId": "pat-g26-05-lines",
+        "imageId": "img-g26-05b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-nail-narrow"
+    ]
+  },
+  "case-g26-06": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-nail-broad. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "longitudinal-nail-plate-lines",
+        "casePatternId": "pat-g26-06-lines",
+        "imageId": "img-g26-06b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-nail-broad"
+    ]
+  },
+  "case-g26-07": {
+    "criteria": [
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g26-nail-broad, cmp-g26-nail-narrow, cmp-g27-nail-adult-regular-irregular, cmp-g27-nail-blood-melanocytic. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "longitudinal-nail-plate-lines",
+        "casePatternId": "pat-g26-07-lines",
+        "imageId": "img-g26-07b"
+      },
+      {
+        "canonicalId": "nail-plate-destruction",
+        "casePatternId": "pat-g26-07-plate",
+        "imageId": "img-g26-07a"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g26-nail-broad",
+      "cmp-g26-nail-narrow",
+      "cmp-g27-nail-adult-regular-irregular",
+      "cmp-g27-nail-blood-melanocytic"
+    ]
+  },
+  "case-g27-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing source_documented_pair registry and case_text histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g27-furrow-ridge-histology, cmp-g27-furrow-both-poles. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "parallel-furrow-pattern",
+        "casePatternId": "pat-g27-01-furrow",
+        "imageId": "img-g27-01b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g27-furrow-ridge-histology",
+      "cmp-g27-furrow-both-poles"
+    ]
+  },
+  "case-g27-02": {
+    "criteria": [
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g27-furrow-ridge-same-study. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "parallel-furrow-pattern",
+        "casePatternId": "pat-g27-02-furrow",
+        "imageId": "img-g27-02b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g27-furrow-ridge-same-study"
+    ]
+  },
+  "case-g27-03": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and figure_caption histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g27-furrow-ridge-histology. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "parallel-ridge-pattern",
+        "casePatternId": "pat-g27-03-ridge",
+        "imageId": "img-g27-03b"
+      },
+      {
+        "canonicalId": "irregular-acral-pigmentation",
+        "casePatternId": "pat-g27-03-uneven",
+        "imageId": "img-g27-03b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g27-furrow-ridge-histology"
+    ]
+  },
+  "case-g27-04": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g27-furrow-both-poles. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "parallel-furrow-pattern",
+        "casePatternId": "pat-g27-04-furrow",
+        "imageId": "img-g27-04b"
+      },
+      {
+        "canonicalId": "irregular-acral-pigmentation",
+        "casePatternId": "pat-g27-04-blotch",
+        "imageId": "img-g27-04b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g27-furrow-both-poles"
+    ]
+  },
+  "case-g27-05": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and figure_caption histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-nail-fold-matrix-nevus, cmp-g27-nail-adult-regular-irregular. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "longitudinal-nail-plate-lines",
+        "casePatternId": "pat-g27-05-lines",
+        "imageId": "img-g27-05b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-nail-fold-matrix-nevus",
+      "cmp-g27-nail-adult-regular-irregular"
+    ]
+  },
+  "case-g27-06": {
+    "criteria": [
+      "teachable_diagnostic_structure",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Existing opposite-pole comparison: cmp-g27-nail-blood-melanocytic. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "hemorrhagic-structureless-area",
+        "casePatternId": "pat-g27-06-blood",
+        "imageId": "img-g27-06b"
+      }
+    ],
+    "comparisonIds": [
+      "cmp-g27-nail-blood-melanocytic"
+    ]
+  },
+  "case-g29-01": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g30-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure",
+      "special_site_gap"
+    ],
+    "justification": "Existing source_documented_pair registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "facial-pseudonetwork",
+        "casePatternId": "pat-g30-01-pseudo",
+        "imageId": "img-g30-01b"
+      }
+    ],
+    "comparisonIds": []
+  },
+  "case-g30-02": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate."
+  },
+  "case-g31-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "teachable_diagnostic_structure"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Existing positive case-pattern/token observations map to diagnostic structures on a stored dermoscopic image, not its caption.",
+    "diagnosticStructures": [
+      {
+        "canonicalId": "cerebriform-surface",
+        "casePatternId": "pat-g31-01-ridges",
+        "imageId": "img-g31-01b"
+      }
+    ],
+    "comparisonIds": []
+  },
+  "case-g32-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and figure_caption histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-bowen-lplk-crust.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-bowen-lplk-crust"
+    ]
+  },
+  "case-g33-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and figure_caption histopathology confirmation; no slide or report is newly inferred. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261130-01": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing source_documented_pair registry and case_text histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261130-04": {
+    "criteria": [
+      "special_site_gap"
+    ],
+    "justification": "Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261130-05": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "No documented histopathology-confirmed same-lesion pair, linked benign/malignant comparison, explicit acral/nail/facial gap, or structured diagnostic observation establishes a gate from existing records."
+  },
+  "case-b20261202-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-02": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-03": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-04": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-05": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-06": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-07": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-08": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-09": {
+    "criteria": [
+      "needs_review"
+    ],
+    "justification": "No documented histopathology-confirmed same-lesion pair, linked benign/malignant comparison, explicit acral/nail/facial gap, or structured diagnostic observation establishes a gate from existing records."
+  },
+  "case-b20261202-10": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-11": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-12": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-13": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-14": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-15": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Explicit acral site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-16": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-17": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261202-18": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and case_text histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-nail-fold-matrix-nevus. Explicit nail site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-nail-fold-matrix-nevus"
+    ]
+  },
+  "case-b20261203-02": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-nasal-bcc-trichoblastoma. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-nasal-bcc-trichoblastoma"
+    ]
+  },
+  "case-b20261203-03": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-nasal-bcc-trichoblastoma. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-nasal-bcc-trichoblastoma"
+    ]
+  },
+  "case-b20261203-04": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-lid-bcc-trichoblastoma. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-lid-bcc-trichoblastoma"
+    ]
+  },
+  "case-b20261203-05": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast",
+      "special_site_gap"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and article_methods histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-lid-bcc-trichoblastoma. Explicit face site in patientContext. Dermoscopy is stored separately.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-lid-bcc-trichoblastoma"
+    ]
+  },
+  "case-b20261203-06": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-07": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-08": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-10.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-10"
+    ]
+  },
+  "case-b20261203-09": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-05.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-05"
+    ]
+  },
+  "case-b20261203-10": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-04.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-04"
+    ]
+  },
+  "case-b20261203-11": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-12": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-04.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-04"
+    ]
+  },
+  "case-b20261203-13": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-05.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-05"
+    ]
+  },
+  "case-b20261203-14": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-15": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-07.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-07"
+    ]
+  },
+  "case-b20261203-16": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-17": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-18": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-19": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-20": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-07.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-07"
+    ]
+  },
+  "case-b20261203-21": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-b20261203-22": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-hiba-20261203-10.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-hiba-20261203-10"
+    ]
+  },
+  "case-t20261203-01": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-t20261203-02": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-t20261203-03": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-t20261203-04": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-t20261203-05": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-01": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-02": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-03": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-x20261203-03.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-x20261203-03"
+    ]
+  },
+  "case-x20261203-04": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-x20261203-03.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-x20261203-03"
+    ]
+  },
+  "case-x20261203-05": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-06": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-07": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-08": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-09": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-x20261203-10": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-s20261204-01": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-s20261204-01.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-s20261204-01"
+    ]
+  },
+  "case-s20261204-02": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-s20261204-01.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-s20261204-01"
+    ]
+  },
+  "case-s20261204-03": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-s20261204-02.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-s20261204-02"
+    ]
+  },
+  "case-s20261204-04": {
+    "criteria": [
+      "histopath_confirmed_pair",
+      "benign_malignant_contrast"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. Existing opposite-pole comparison: cmp-s20261204-02.",
+    "diagnosticStructures": [],
+    "comparisonIds": [
+      "cmp-s20261204-02"
+    ]
+  },
+  "case-s20261204-05": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  },
+  "case-s20261204-06": {
+    "criteria": [
+      "histopath_confirmed_pair"
+    ],
+    "justification": "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred.",
+    "diagnosticStructures": [],
+    "comparisonIds": []
+  }
+};
+
   function freezeCase(item) {
     const frozen = {
       ...item,
+      valueGate: valueGates[item.id] ? Object.freeze({ ...valueGates[item.id], criteria: Object.freeze([...valueGates[item.id].criteria]), diagnosticStructures: Object.freeze((valueGates[item.id].diagnosticStructures || []).map(ref => Object.freeze({ ...ref }))), comparisonIds: Object.freeze([...(valueGates[item.id].comparisonIds || [])]) }) : undefined,
       patientContext: Object.freeze({ ...item.patientContext }),
       images: Object.freeze(item.images.map(freezeImage)),
       diagnosticGroundTruth: Object.freeze({ ...item.diagnosticGroundTruth }),
