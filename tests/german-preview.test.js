@@ -508,7 +508,7 @@ test("In-Situ-Trainer translates its rendered controls and variable metadata in 
   vm.runInContext(read("german-locale.js"), f.context);
   const tr = value => f.locale.translate(value);
   for (const file of ["insitu-app.js", "insitu-study-ui.js"]) {
-    for (const match of read(file).matchAll(/say\(\s*("(?:[^"\\]|\\.)*")\s*,/g)) {
+    for (const match of read(file).matchAll(/say\(\s*("(?:[^"\\\n]|\\.)*")\s*,/g)) {
       const english = JSON.parse(match[1]);
       assert.ok(tr(english), file + ": " + english);
       if (!["Melanoma in situ", "Region", "Reset"].includes(english)) assert.notEqual(tr(english), english, file + ": " + english);
@@ -527,4 +527,40 @@ test("In-Situ-Trainer translates its rendered controls and variable metadata in 
   ]);
   for (const [en, de] of expected) assert.equal(tr(en), de, en);
   assert.equal(tr("unknown UI string"), "");
+});
+
+test("explicit bilingual UI controls across modules have German labels", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const files = fs.readdirSync(path.join(__dirname, "..")).filter(name => name.endsWith(".js") && !/(?:german|locale|data|notes|images|engine|schema|study\.js)/.test(name));
+  const gaps = [];
+  for (const file of files) {
+    const source = read(file);
+    // Praxis has dedicated German dictionaries, independent of the shared locale.
+    const localKeys = new Set([...source.matchAll(/("(?:[^"\\\n]|\\.)*")\s*:\s*"(?:[^"\\\n]|\\.)*"/g)].map(match => JSON.parse(match[1])));
+    for (const match of source.matchAll(/\b(?:say|pair|L)\(\s*("(?:[^"\\\n]|\\.)*")\s*,/g)) {
+      const english = JSON.parse(match[1]);
+      if (!english.trim() || ["S100B", "de"].includes(english) || localKeys.has(english)) continue;
+      if (!f.locale.translate(english)) gaps.push(file + ": " + english);
+    }
+  }
+  assert.deepEqual(gaps, []);
+});
+
+test("German case and pattern tasks translate generated headings, positions and summaries", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const samples = [
+    ["Case 2 · clinical impression", "Fall 2 · klinischer Eindruck"],
+    ["Pattern marking · Case 1 of 2", "Muster markieren · Fall 1 von 2"],
+    ["Finding 2 (optional)", "Befund 2 (optional)"],
+    ["Finding 1 marked 43% from the left, 54% from the top.", "Befund 1 markiert: 43 % von links, 54 % von oben."],
+    ["Place mark 2 on image", "Markierung 2 im Bild setzen"],
+    ["Your impression before dermoscopy: not recorded", "Dein Eindruck vor der Dermatoskopie: Nicht dokumentiert"],
+    ["3 linked source(s)", "3 verlinkte Quellen"],
+    ["Original research title (new tab)", "Original research title (neuer Tab)"],
+    ["Comparison with Melanocytic nevus", "Vergleich mit Melanozytärer Nävus"]
+  ];
+  for (const [en, de] of samples) assert.equal(f.locale.translate(en), de, en);
+  assert.equal(f.locale.translate("Original research title"), "", "publication titles keep their original wording");
 });

@@ -2,6 +2,169 @@
 (function () {
   "use strict";
   window.DOCUTIS_GERMAN_LOCALE = Object.freeze({
+    "level not recorded": "Lernniveau nicht angegeben",
+    "Clinical review": "Ärztliche Prüfung",
+    "Independent case · clinical impression": "Unabhängiger Fall · klinischer Ersteindruck",
+    "Evidence status / clinical review area": "Bereich für Evidenzstatus und ärztliche Prüfung",
+    "Training cannot run because JavaScript is unavailable. No diagnosis or teaching text is substituted.": "Das Training kann ohne JavaScript nicht gestartet werden. Es werden keine Ersatzdiagnosen oder Ersatzlehrtexte angezeigt.",
+    "Cases cannot be shown because JavaScript is unavailable. No diagnosis, observation or teaching text is substituted. The published pilot cases remain clinician review required.": "Die Fälle können ohne JavaScript nicht angezeigt werden. Es werden keine Ersatzdiagnosen, Beobachtungen oder Lehrtexte angezeigt. Die veröffentlichten Pilotfälle müssen weiterhin ärztlich geprüft werden.",
+    "Work through lesion images step by step or find a condition in the reference library.": "Betrachte Läsionsbilder Schritt für Schritt oder suche im Nachschlagewerk nach einem Krankheitsbild.",
+
+    "Quiz": "Quiz",
+    "Choose a region or tap the image": "Wähle eine Region oder tippe auf das Bild",
+    "Upper center": "Oben mittig",
+    "Lower center": "Unten mittig",
+    "Main uncertainty": "Wichtigste Unsicherheit",
+    "No selection": "Keine Auswahl",
+    "Uniform network": "Regelmäßiges Pigmentnetz",
+    "Structureless area": "Strukturloses Areal",
+    "Image detail": "Bilddetail",
+    "Missing history": "Fehlende Anamnese",
+    "Your clinical impression": "Dein klinischer Ersteindruck",
+    "Asymmetric outline": "Asymmetrische Begrenzung",
+    "Surface change": "Oberflächenveränderung",
+    "Coiled vessels": "Gewundene Gefäße",
+    "Your Reasoning": "Deine diagnostischen Überlegungen",
+    "Diagnostic pitfall": "Diagnostische Fehlerquelle",
+    "This image has no diagnosis-neutral public file. The stored filename was not used.": "Für dieses Bild ist keine öffentliche Datei mit diagnoseneutralem Namen vorhanden. Der gespeicherte Dateiname wurde nicht verwendet.",
+    "Clinical and dermoscopy, after the diagnosis": "Klinische Aufnahme und Dermatoskopie nach der Diagnoseauflösung",
+    "Colour distribution": "Farbverteilung",
+    "Border": "Begrenzung",
+    "Surface": "Oberfläche",
+    "Pigment pattern": "Pigmentmuster",
+    "Inspect both images. Select the vessel pattern and your leading diagnosis for each image.": "Betrachte beide Bilder. Wähle für jedes Bild das Gefäßmuster und deine führende Verdachtsdiagnose.",
+    "Compare vessels in two pink lesions": "Gefäße in zwei rosa Läsionen vergleichen",
+    "Your observations and reasoning": "Deine Beobachtungen und Überlegungen",
+    "Which finding separates these cases?": "Welcher Befund unterscheidet diese Fälle?",
+    "Another heel lesion": "Eine weitere Fersenläsion",
+    "Examine this second lesion before comparing it with the previous heel case.": "Beurteile diese zweite Läsion, bevor du sie mit dem vorherigen Fersenfall vergleichst.",
+    "Your assessment of the second lesion": "Deine Beurteilung der zweiten Läsion",
+    "What you wanted to check again": "Was du erneut prüfen wolltest",
+    "What distinguishes these two images?": "Was unterscheidet diese beiden Bilder?",
+    "Feature to check again (optional)": "Erneut zu prüfendes Merkmal (optional)",
+    "How much weight does the shared pattern carry?": "Welches diagnostische Gewicht hat das gemeinsame Muster?",
+    "Reinforced it": "Bestätigt",
+    "Changed it": "Verändert",
+    "Still uncertain": "Weiterhin unsicher",
+    "How has dermoscopy changed or reinforced your impression?": "Wie hat die Dermatoskopie deinen Ersteindruck verändert oder bestätigt?",
+    "Differential diagnosis": "Differenzialdiagnose",
+    "Uncategorized": "Nicht zugeordnet",
+    "condition records": "Krankheitseinträge",
+    "clinical categories": "klinische Kategorien",
+    "oncology follow-up protocols": "dermatoonkologische Nachsorgeprotokolle",
+    "Thicker, darker central network": "Kräftigeres, dunkleres Pigmentnetz im Zentrum",
+    "Fainter lines toward the edge": "Schwächere Linien zum Rand hin",
+    "Darker network near the center": "Dunkleres Pigmentnetz nahe dem Zentrum",
+    "Lighter lines above the center": "Hellere Linien oberhalb des Zentrums",
+    "Eccentric dark blotch": "Exzentrischer dunkler Pigmentfleck",
+    "Compare the central network with the lighter edge. Its unevenness raises concern in this image. The second case shows why the network alone cannot settle the differential.": "Vergleiche das zentrale Pigmentnetz mit dem helleren Rand. Die Unregelmäßigkeit ist in diesem Bild verdächtig. Der zweite Fall zeigt, warum das Pigmentnetz allein die Differenzialdiagnose nicht klärt.",
+    "The network varies across this lesion too. Air bubbles and hairs cross the field. The source reports a nevus with cytologic atypia despite the atypical network.": "Auch in dieser Läsion ist das Pigmentnetz unterschiedlich ausgeprägt. Luftblasen und Haare überlagern das Bild. Trotz des atypischen Pigmentnetzes berichtet die Quelle einen Nävus mit zytologischer Atypie.",
+    "On this heel, the off-center blotch and uneven pigment carry the comparison. Broad parallel ridge bands are not visible in this frame. The source identifies the lesion as an acral melanoma, with histopathology documented at study level.": "Bei dieser Ferse sind der exzentrische Pigmentfleck und die ungleichmäßige Pigmentierung für den Vergleich entscheidend. Breite parallele Leistenbänder sind in dieser Aufnahme nicht sichtbar. Die Quelle bezeichnet die Läsion als akrales Melanom; die histopathologische Bestätigung ist auf Studienebene dokumentiert.",
+    "Your marks are numbered. Teaching marks begin with E and identify example regions. Compare the reasoning as well as the locations.": "Deine Markierungen sind nummeriert. Mit E beginnende Lehrmarkierungen zeigen Beispielregionen. Vergleiche neben den Positionen auch die Begründungen.",
+    "Compare your leading diagnoses. Which finding is shared, and what could you distinguish from the images alone?": "Vergleiche deine führenden Verdachtsdiagnosen. Welcher Befund ist gemeinsam, und welche Unterschiede lassen sich allein aus den Bildern erkennen?",
+    "Annually": "Jährlich",
+    "At least annually": "Mindestens jährlich",
+    "Not specified in the guideline": "In der Leitlinie nicht angegeben",
+    "Risk-adapted": "Risikoadaptiert",
+    "Guideline basis and clinical governance": "Leitliniengrundlage und klinischer Prüfstatus",
+    "Open the official guideline (new tab)": "Offizielle Leitlinie öffnen (neuer Tab)",
+    "Supporting Context Sources": "Ergänzende Quellen zur Einordnung",
+    "German expert-practice context": "Deutscher Expertenkonsens zur klinischen Praxis",
+    "German stage-based clinical context": "Klinische Einordnung nach Stadium in Deutschland",
+    "Training could not load. The case library is unavailable.": "Das Training konnte nicht geladen werden. Die Fallbibliothek ist nicht verfügbar.",
+    "Hide looking hint": "Beobachtungshinweis ausblenden",
+    "Show a looking hint": "Beobachtungshinweis anzeigen",
+    "Dermoscopy shown": "Dermatoskopie geöffnet",
+    "No single discriminator is recorded for this pair.": "Für dieses Bildpaar ist kein einzelnes Unterscheidungsmerkmal dokumentiert.",
+    "Finish and open debrief": "Abschließen und Nachbesprechung öffnen",
+    "Next unknown lesion": "Nächste unbekannte Läsion",
+    "What do the images leave uncertain about invasion, and what evidence would resolve it?": "Welche Fragen zur Invasion bleiben anhand der Bilder offen, und welche Untersuchung würde sie klären?",
+    "Second Line Or Alternative": "Zweite Wahl oder Alternative",
+    "Course": "Verlauf",
+    "Etiology / pathogenesis": "Ätiologie / Pathogenese",
+    "Structured findings": "Strukturierte Befunde",
+    "Typical size": "Typische Größe",
+    "Typical age groups": "Typische Altersgruppen",
+    "Sex distribution": "Geschlechterverteilung",
+    "Risk groups": "Risikogruppen",
+    "Prevalence / rarity": "Prävalenz / Seltenheit",
+    "Seasonal / environmental associations": "Jahreszeitliche und umweltbezogene Zusammenhänge",
+    "Re Excision": "Nachexzision",
+    "Recurrence Metastasis": "Rezidiv / Metastasierung",
+    "Media": "Bildmaterial",
+    "Schematic": "Schemazeichnung",
+    "Follow-up protocol": "Nachsorgeprotokoll",
+    "Case": "Fall",
+    "Pilot case": "Pilotfall",
+    "The guided series is the case path for this record. The full case library stays under Clinical Cases. Notes stay in this tab. Every guided case remains clinician review required.": "Die geführte Serie ist der Lernpfad zu diesem Eintrag. Alle Fälle findest du unter „Klinische Fälle“. Notizen bleiben in diesem Tab. Jeder geführte Fall muss noch ärztlich geprüft werden.",
+    "No original schematic is published for this record.": "Für diesen Eintrag ist keine eigene Schemazeichnung veröffentlicht.",
+    "No quiz item is published for this record.": "Für diesen Eintrag ist keine Quizfrage veröffentlicht.",
+    "No German follow-up protocol is published for this record.": "Für diesen Eintrag ist kein deutsches Nachsorgeprotokoll veröffentlicht.",
+    "No pilot case is published for this record.": "Für diesen Eintrag ist kein Pilotfall veröffentlicht.",
+    "illustration": "Illustration",
+    "clinical reference": "klinisches Nachschlagewerk",
+    "guideline": "Leitlinie",
+    "consensus": "Konsens",
+    "No single discriminator is recorded.": "Kein einzelnes Unterscheidungsmerkmal dokumentiert.",
+    "This browser blocked local storage, so the revisit list could not be saved.": "Dieser Browser hat den lokalen Speicher blockiert. Die Wiederholungsliste konnte daher nicht gespeichert werden.",
+    "Multiple rough spots on a sun-damaged field illustrate field change rather than an isolated lesion.": "Mehrere raue Stellen auf lichtgeschädigter Haut veranschaulichen eine Feldveränderung anstelle einer isolierten Läsion.",
+    "A more concerning hypertrophic focus sits beside an adjacent flatter keratotic change in damaged skin.": "Ein verdächtigerer hyperkeratotischer Herd liegt neben einer flacheren keratotischen Veränderung auf lichtgeschädigter Haut.",
+    "Modality on screen: dermoscopic image. No clinical photograph of this lesion is stored.": "Angezeigt wird ein dermatoskopisches Bild. Für diese Läsion ist keine klinische Aufnahme gespeichert.",
+    "Modality on screen: clinical photograph. No dermoscopic image of this lesion is stored.": "Angezeigt wird eine klinische Aufnahme. Für diese Läsion ist kein dermatoskopisches Bild gespeichert.",
+    "Modality on screen: the stored images. This case is not a documented pair.": "Angezeigt werden die gespeicherten Bilder. Dieser Fall enthält kein dokumentiertes Bildpaar.",
+    "Dermoscopy is closed. Only the clinical photograph is on screen.": "Die Dermatoskopie ist geschlossen. Angezeigt wird nur die klinische Aufnahme.",
+    "Diagnostic conflict: none stored. The two frames do not record different impressions.": "Kein diagnostischer Widerspruch dokumentiert. Die beiden Aufnahmen enthalten keine unterschiedlichen Einschätzungen.",
+    "No image is recorded for this case. None was added.": "Für diesen Fall ist kein Bild hinterlegt. Es wurde keines ergänzt.",
+    "Start with the clinical photograph. The dermoscopic view opens in Observe.": "Beginne mit der klinischen Aufnahme. Die Dermatoskopie öffnet sich im Schritt „Beobachten“.",
+    "Certainty and weight belong to this case. Clinical morphology, dermoscopic structure, and image context are separate. A pattern note does not replace the case weight.": "Sicherheit und diagnostisches Gewicht beziehen sich auf diesen Fall. Klinische Morphologie, dermatoskopische Struktur und Bildkontext werden getrennt erfasst. Eine Musterbeschreibung ersetzt die fallbezogene Gewichtung nicht.",
+    "A named look is not a diagnosis. Clinical morphology, dermoscopic structure, and image marks are listed separately.": "Eine beschriebene Erscheinungsform ist keine Diagnose. Klinische Morphologie, dermatoskopische Strukturen und Bildmarkierungen werden getrennt aufgeführt.",
+    "Image marks stay in the context section. They are not part of the paired diagnostic comparison.": "Bildmarkierungen bleiben im Abschnitt zum Bildkontext. Sie gehören nicht zum diagnostischen Vergleich des Bildpaares.",
+    "This is the initial differential from the clinical photograph. No score is stored. The dermoscopic frame is still hidden.": "Dies ist die erste Differenzialdiagnose anhand der klinischen Aufnahme. Es wird keine Bewertung gespeichert. Das dermatoskopische Bild bleibt zunächst verborgen.",
+    "The microscopy image opens after the diagnosis is revealed.": "Das mikroskopische Bild wird nach der Diagnoseauflösung angezeigt.",
+    "Modality on screen: dermoscopic and microscopy images. No clinical photograph of this lesion is stored.": "Angezeigt werden dermatoskopische und mikroskopische Bilder. Für diese Läsion ist keine klinische Aufnahme gespeichert.",
+    "Modality on screen: dermoscopic image. The microscopy image opens after the diagnosis is revealed. No clinical photograph of this lesion is stored.": "Angezeigt wird ein dermatoskopisches Bild. Das mikroskopische Bild öffnet sich nach der Diagnoseauflösung. Für diese Läsion ist keine klinische Aufnahme gespeichert.",
+    "No single discriminator is stored for this pair.": "Für dieses Bildpaar ist kein einzelnes Unterscheidungsmerkmal dokumentiert.",
+    "Modality: dermoscopic image. A clinical photograph cannot supply this structure.": "Bildtyp: Dermatoskopie. Eine klinische Aufnahme kann diese Struktur nicht zeigen.",
+    "Modality: clinical photograph. This is not a dermoscopic structure.": "Bildtyp: klinische Aufnahme. Dies ist keine dermatoskopische Struktur.",
+    "Modality: clinical or dermoscopic, only when that frame is actually stored.": "Bildtyp: klinische Aufnahme oder Dermatoskopie, jeweils nur bei tatsächlich gespeicherter Aufnahme.",
+    "Modality: not a skin image. This is context or an image mark.": "Bildtyp: kein Hautbild. Es handelt sich um Bildkontext oder eine Markierung.",
+    "This case records the feature and does not add a region.": "Für diesen Fall ist das Merkmal dokumentiert; eine Region wird nicht ergänzt.",
+    "This case records the feature and does not record a Goal 19 certainty or weight. The pattern definition does not add either.": "Für diesen Fall ist das Merkmal dokumentiert, jedoch keine Sicherheit oder Gewichtung nach Goal 19. Die Musterdefinition ergänzt diese Angaben nicht.",
+    "This is the only structured example in the current library. One exposure is not mastery.": "Dies ist das einzige strukturierte Beispiel in der aktuellen Bibliothek. Ein einmaliges Betrachten bedeutet noch keine sichere Beherrschung.",
+    "Other cases encode this pattern. Their diagnoses stay hidden until you reveal them there. One extra case is not mastery.": "Weitere Fälle enthalten dieses Muster. Ihre Diagnosen bleiben verborgen, bis du sie im jeweiligen Fall aufdeckst. Ein weiterer Fall allein bedeutet noch keine sichere Beherrschung.",
+    "This observation is not linked to a reusable pattern. Nothing was inferred.": "Diese Beobachtung ist keinem wiederverwendbaren Muster zugeordnet. Es wurde keines abgeleitet.",
+    "Pattern library did not load. No pattern teaching was invented for this view.": "Die Musterbibliothek konnte nicht geladen werden. Für diese Ansicht wurden keine Mustererklärungen ergänzt.",
+    "Educational cases only. Not clinical decision support.": "Nur Lehrfälle. Keine klinische Entscheidungsunterstützung.",
+    "Follow-up protocol review status": "Prüfstatus des Nachsorgeprotokolls",
+    "Clinical review: Required": "Ärztliche Prüfung: erforderlich",
+    "The physician review applies to this protocol version and does not replace individual clinical judgment.": "Die ärztliche Prüfung gilt für diese Protokollversion und ersetzt nicht die individuelle klinische Beurteilung.",
+    "This follow-up protocol has not yet completed physician review. Source and schema checks are not clinical review.": "Dieses Nachsorgeprotokoll wurde noch nicht vollständig ärztlich geprüft. Quellen- und Strukturprüfungen sind keine klinische Prüfung.",
+    "Thickness": "Dicke",
+    "Dermoscopy image. Record any visible structures and their distribution.": "Dermatoskopisches Bild. Dokumentiere sichtbare Strukturen und ihre Verteilung.",
+    "Clinical photograph for the current case.": "Klinische Aufnahme des aktuellen Falls.",
+    "Select one or two findings. Use the image or the location menu to place each mark.": "Wähle ein oder zwei Befunde. Platziere jede Markierung im Bild oder über das Positionsmenü.",
+    "Place mark ": "Markierung setzen ",
+    "Tap the image to place mark ": "Tippe auf das Bild für Markierung ",
+    "Dermoscopy of a second heel lesion.": "Dermatoskopie einer zweiten Fersenläsion.",
+    "Review the heel comparison": "Fersenvergleich nachbesprechen",
+    "Dermoscopy of pink lesion ": "Dermatoskopie einer rosa Läsion ",
+    "Mark what you see in two cases, compare your reasoning with the teaching examples, then try an independent case.": "Markiere deine Beobachtungen in zwei Fällen, vergleiche deine Überlegungen mit den Lehrbeispielen und versuche anschließend einen unabhängigen Fall.",
+    "not updated": "nicht aktualisiert",
+    "dermoscopy not opened": "Dermatoskopie nicht geöffnet",
+    "none": "keine",
+    "changes requested": "Änderungen angefordert",
+    "review invalidated": "Prüfung ungültig",
+    "Physician in dermatology specialty training": "Arzt in dermatologischer Weiterbildung",
+    "Coding: verification required": "Kodierung: Überprüfung erforderlich",
+    "Human clinical review": "Ärztliche klinische Prüfung",
+    "diagnostic workflow": "diagnostisches Vorgehen",
+    "differential diagnosis": "Differenzialdiagnose",
+    "follow-up": "Nachsorge",
+    "red flags": "Warnzeichen",
+    "Open image source": "Bildquelle öffnen",
+    "Educational draft · clinician review required.": "Lehrentwurf · ärztliche Prüfung erforderlich.",
+    "Educational draft · clinician review required. Twelve selected cases: six melanomas and six mimics, including other cancers. Not screening prevalence, a diagnostic device or a competence test. Source image annotations may remain. Answers stay in this tab and reset on reload.": "Lehrentwurf · ärztliche Prüfung erforderlich. Zwölf ausgewählte Fälle: sechs Melanome und sechs ähnliche Läsionen, darunter andere Krebsarten. Die Auswahl bildet keine Screeningprävalenz ab und dient weder als Diagnosegerät noch als Kompetenzprüfung. Markierungen der Originalbilder können sichtbar bleiben. Antworten bleiben in diesem Tab und werden beim Neuladen zurückgesetzt.",
+
     "Mixed-Case Training": "Training mit gemischten Fällen",
     "Subtle Clues": "Subtile Hinweise",
     "Comparisons": "Vergleiche",
@@ -8164,6 +8327,40 @@
     const dictionary = window.DOCUTIS_GERMAN_LOCALE;
     const label = key => Object.hasOwn(dictionary, key) ? dictionary[key] : key;
     let match;
+    // Generated text in case training, pattern marking and reference panels.
+    const local = part => window.DOCUTIS_LOCALE?.translate?.(part) || label(part);
+    if ((match = /^Case (\d+)(?: · (.+))?$/.exec(value))) return "Fall " + match[1] + (match[2] ? " · " + local(match[2]) : "");
+    if ((match = /^Lesson (\d+) · (\d+) cases$/.exec(value))) return "Lektion " + match[1] + " · " + match[2] + " Fälle";
+    if ((match = /^Pattern marking · Case (\d+) of (\d+)$/.exec(value))) return "Muster markieren · Fall " + match[1] + " von " + match[2];
+    if ((match = /^Finding (\d+)( \(optional\))?$/.exec(value))) return "Befund " + match[1] + (match[2] ? " (optional)" : "");
+    if ((match = /^Finding (\d+) has no mark\.$/.exec(value))) return "Für Befund " + match[1] + " ist keine Markierung gesetzt.";
+    if ((match = /^Finding (\d+) marked (.+)\.$/.exec(value))) return "Befund " + match[1] + " markiert: " + local(match[2]) + ".";
+    if ((match = /^(\d+)% from the left, (\d+)% from the top$/.exec(value))) return match[1] + " % von links, " + match[2] + " % von oben";
+    if ((match = /^Place mark (\d+) on image$/.exec(value))) return "Markierung " + match[1] + " im Bild setzen";
+    if ((match = /^Tap the image to place mark (\d+)\. The location menu is available for keyboard entry\.$/.exec(value))) return "Tippe auf das Bild, um Markierung " + match[1] + " zu setzen. Für die Tastatureingabe steht das Positionsmenü zur Verfügung.";
+    if ((match = /^Dermoscopy of pink lesion (\d+)$/.exec(value))) return "Dermatoskopie der rosa Läsion " + match[1];
+    if ((match = /^(?:Start|Open) case: (.+)$/.exec(value))) return "Fall öffnen: " + local(match[1]);
+    if ((match = /^Comparison with (.+)$/.exec(value))) return "Vergleich mit " + local(match[1]);
+    if ((match = /^Zoom (.+)$/.exec(value))) return "Vergrößern: " + local(match[1]);
+    if ((match = /^Start guided cases(.*)$/.exec(value))) return "Geführte Fallserie starten" + match[1];
+    if ((match = /^(.+) \(new tab\)$/.exec(value))) return label(match[1]) + " (neuer Tab)";
+    if ((match = /^(\d+) linked source\(s\)$/.exec(value))) return match[1] + (match[1] === "1" ? " verlinkte Quelle" : " verlinkte Quellen");
+    if ((match = /^Media review: Reviewed by a physician in (.+) on (\d{4}-\d{2}-\d{2})$/.exec(value))) return "Bildprüfung: ärztlich geprüft im Fachgebiet " + local(match[1]) + " am " + match[2];
+    if ((match = /^Media review: (.+)$/.exec(value))) return "Bildprüfung: " + local(match[1]);
+    if ((match = /^(Clinical review: )?Reviewed by a physician in (.+)$/.exec(value))) return "Ärztlich geprüft im Fachgebiet " + local(match[2]);
+    if ((match = /^Your impression( before dermoscopy)?: (.+)$/.exec(value))) return "Dein Eindruck" + (match[1] ? " vor der Dermatoskopie" : "") + ": " + local(match[2]);
+    if ((match = /^Your lesion family: (.+)$/.exec(value))) return "Deine Läsionsgruppe: " + local(match[1]);
+    if ((match = /^Your working diagnosis: (.+)$/.exec(value))) return "Deine Verdachtsdiagnose: " + local(match[1]);
+    if ((match = /^Recorded case category: (.+)$/.exec(value))) return "Dokumentierte Fallkategorie: " + local(match[1]);
+    if ((match = /^Recorded pole: (.+)$/.exec(value))) return "Dokumentierte diagnostische Einordnung: " + local(match[1]);
+    if ((match = /^Linked record: (.+)$/.exec(value))) return "Verknüpfter Eintrag: " + local(match[1]);
+    if ((match = /^pattern: (.+)$/.exec(value))) return "Muster: " + local(match[1]);
+    if ((match = /^Certainty: (.+)\. Case weight: (.+)\.$/.exec(value))) return "Sicherheit: " + local(match[1]) + ". Fallbezogenes Gewicht: " + local(match[2]) + ".";
+    if ((match = /^Usual teaching role, not this case's weight: (.+)\.$/.exec(value))) return "Übliche Rolle im Unterricht, keine fallbezogene Gewichtung: " + local(match[1]) + ".";
+    if ((match = /^(.+) \(educational focus for this case\)$/.exec(value))) return local(match[1]) + " (Lernschwerpunkt dieses Falls)";
+    if ((match = /^Take-home rule \(review required\): (.+)$/.exec(value))) return "Merksatz (Prüfung erforderlich): " + local(match[1]);
+    if ((match = /^Verification of that case: (.+)$/.exec(value))) return "Diagnosebestätigung dieses Falls: " + local(match[1]);
+    if ((match = /^Other recorded poles: (.+)$/.exec(value))) return "Weitere dokumentierte diagnostische Einordnungen: " + local(match[1]);
     // In-Situ-Trainer: variable ages, repetition intervals and session summaries.
     if ((match = /^about (\d+) years$/.exec(value))) return "etwa " + match[1] + " Jahre";
     if ((match = /^about (\d+) minutes$/.exec(value))) return "etwa " + match[1] + (match[1] === "1" ? " Minute" : " Minuten");
