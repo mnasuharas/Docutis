@@ -230,6 +230,22 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     await new Promise(resolve => setTimeout(resolve, 800));
     await scan("Medien", ".media-section");
 
+    for (const lang of ["en", "tr", "de"]) {
+      await evaluate(`(() => { const s = document.getElementById("docutisLanguage"); s.value = ${JSON.stringify(lang)}; s.dispatchEvent(new Event("change")); return true; })()`);
+      await new Promise(resolve => setTimeout(resolve, 300));
+      const navCheck = await evaluate(`(() => {
+        const items = [...document.querySelectorAll(".primary-links a")];
+        const heights = items.map(a => Math.round(a.getBoundingClientRect().height));
+        const tops = items.map(a => Math.round(a.getBoundingClientRect().top));
+        const code = document.querySelector(".language-code")?.textContent?.trim();
+        return { heights, tops, code };
+      })()`);
+      assert.equal(navCheck.code, lang.toUpperCase(), `compact language code for ${lang}`);
+      assert.equal(new Set(navCheck.heights).size, 1, `nav items must have uniform height in ${lang}`);
+      assert.ok(navCheck.heights[0] >= 44 && navCheck.heights[0] <= 48, `single-line 44px nav item height in ${lang}: ${navCheck.heights[0]}`);
+      assert.equal(new Set(navCheck.tops).size, 1, `primary nav items must stay on one row in ${lang}`);
+    }
+
     await go(`http://127.0.0.1:${port}/praxis.html`);
     await evaluate(`localStorage.setItem("docutis-language", "de"); const select = document.getElementById("praxisLanguage"); select.value = "de"; select.dispatchEvent(new Event("change")); true`);
     await new Promise(resolve => setTimeout(resolve, 400));
