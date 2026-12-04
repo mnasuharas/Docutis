@@ -228,38 +228,10 @@
     return entriesOf(shuffle(picked.map(image => image.id), rng));
   }
 
-  // ---- Study days and streak ------------------------------------------------------------
+  // ---- Daily review dates ------------------------------------------------------------
   const pad = value => String(value).padStart(2, "0");
   const dayKey = ms => { const date = new Date(ms); return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()); };
-  const shiftDay = (ms, days) => { const date = new Date(ms); return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12).getTime(); };
   const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
-
-  // Days with any recorded answer (from the answer log) plus days marked by activities that are not logged.
-  function activeDays(state, study) {
-    const days = new Set(study && Array.isArray(study.days) ? study.days : []);
-    for (const entry of state.log) days.add(dayKey(entry.at));
-    return days;
-  }
-  function streak(days, now) {
-    const today = dayKey(now);
-    let cursor = days.has(today) ? now : shiftDay(now, -1);
-    let current = 0;
-    while (days.has(dayKey(cursor))) { current += 1; cursor = shiftDay(cursor, -1); }
-    let best = 0, run = 0, previous = null;
-    for (const key of Array.from(days).filter(value => DAY_KEY.test(value)).sort()) {
-      const [y, m, d] = key.split("-").map(Number);
-      const at = new Date(y, m - 1, d, 12).getTime();
-      run = previous !== null && dayKey(shiftDay(previous, 1)) === key ? run + 1 : 1;
-      previous = at;
-      if (run > best) best = run;
-    }
-    return { current, best: Math.max(best, current), today: days.has(today), total: days.size };
-  }
-  function touchDay(study, now) {
-    const key = dayKey(now);
-    if (!study.days.includes(key)) { study.days.push(key); study.days.sort(); if (study.days.length > MAX_DAYS) study.days.splice(0, study.days.length - MAX_DAYS); return true; }
-    return false;
-  }
 
   // ---- Exam mode ---------------------------------------------------------------------
   const EXAM_SIZES = Object.freeze([20, 40]);
@@ -357,9 +329,8 @@
     return next;
   }
 
-  // ---- Study record: preferences, study days, the daily review and exams ---------
-  const MAX_DAYS = 800;
-  const emptyStudy = () => ({ version: STUDY_VERSION, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, days: [], daily: null, exams: [], activeExam: null });
+  // ---- Study record: preferences, the daily review and exams ---------
+  const emptyStudy = () => ({ version: STUDY_VERSION, prefs: { adaptive: true, dailySize: 12, examSize: 20 }, daily: null, exams: [], activeExam: null });
   const cleanItems = list => Array.isArray(list) ? list.filter(item => item && typeof item.id === "string" && ID_PATTERN.test(item.id)).slice(0, 40)
     .map(item => ({ id: item.id, answer: item.answer === "in_situ" || item.answer === "benign" ? item.answer : null, confidence: engine.CONFIDENCE.includes(item.confidence) && (item.answer === "in_situ" || item.answer === "benign") ? item.confidence : null })) : [];
   const whole = (value, max) => Math.min(max, Math.max(0, Math.trunc(value) || 0));
@@ -379,7 +350,6 @@
       if (DAILY_SIZES.includes(raw.prefs.dailySize)) study.prefs.dailySize = raw.prefs.dailySize;
       if (EXAM_SIZES.includes(raw.prefs.examSize)) study.prefs.examSize = raw.prefs.examSize;
     }
-    if (Array.isArray(raw.days)) study.days = Array.from(new Set(raw.days.filter(value => typeof value === "string" && DAY_KEY.test(value)))).sort().slice(-MAX_DAYS);
     const daily = raw.daily;
     if (daily && typeof daily === "object" && typeof daily.date === "string" && DAY_KEY.test(daily.date)) {
       study.daily = { date: daily.date, size: whole(daily.size, 40), done: daily.done === true, correct: whole(daily.correct, 80), total: whole(daily.total, 80) };
@@ -433,7 +403,6 @@
     return { ok: true, bundle, summary: {
       items: bundle.insitu ? Object.keys(bundle.insitu.items).length : 0,
       answers: bundle.insitu ? bundle.insitu.log.length : 0,
-      days: bundle.study ? bundle.study.days.length : 0,
       exams: bundle.study ? bundle.study.exams.length : 0,
       lists: (bundle.training ? bundle.training.patternIds.length : 0) + (bundle.subtle ? bundle.subtle.length : 0) + (bundle.contrast ? bundle.contrast.ids.length : 0),
       exportedAt: typeof raw.exportedAt === "string" ? raw.exportedAt.slice(0, 40) : null
@@ -456,7 +425,7 @@
     return { version: engine.VERSION, items, log: log.slice(-engine.MAX_LOG) };
   }
   function mergeStudy(local, incoming) {
-    const merged = sanitizeStudy({ version: STUDY_VERSION, prefs: local.prefs, days: local.days.concat(incoming.days), daily: null });
+    const merged = sanitizeStudy({ version: STUDY_VERSION, prefs: local.prefs, daily: null });
     const dailies = [local.daily, incoming.daily].filter(Boolean).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || (a.done ? 1 : 0) - (b.done ? 1 : 0));
     merged.daily = dailies.length ? dailies[dailies.length - 1] : null;
     const seen = new Set();
@@ -485,6 +454,6 @@
   }
 
   return Object.freeze({ STUDY_KEY, STUDY_VERSION, DAY, MIN_GROUP, QUEUE_SIZE, DIMENSIONS, DAILY_SIZES, EXAM_SIZES, EXAM_SECONDS_PER_ITEM, MAX_EXAMS, BACKUP_KEYS, BACKUP_FORMAT, shuffle, weightedOrder, weightedPick, profile, imageWeight, pickAdaptive,
-    entriesOf, groupQueue, missedQueue, overconfidentIds, overconfidentQueue, cluePool, clueOrder, weakSpots, trend, dailyQueue, dayKey, activeDays, streak, touchDay, examLimitSeconds, buildExam, scoreExam, compareExams, finishExam,
+    entriesOf, groupQueue, missedQueue, overconfidentIds, overconfidentQueue, cluePool, clueOrder, weakSpots, trend, dailyQueue, dayKey, examLimitSeconds, buildExam, scoreExam, compareExams, finishExam,
     emptyStudy, sanitizeStudy, loadStudy, saveStudy, exportBundle, parseBundle, mergeInsitu, mergeStudy, applyBundle });
 });

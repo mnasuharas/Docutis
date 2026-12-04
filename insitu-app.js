@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "insitu-scroll-20261204";
+  const STAMP = "no-gamification-20261204b";
   const BASE_SCRIPTS = ["insitu-data.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -802,7 +802,7 @@
     const photo = add(frame, "img", null, "insitu-pin-photo", { src: image.file, width: image.width, height: image.height, alt: say("Dermoscopy image; diagnosis hidden", "Dermoskopi görüntüsü; tanı gizli") });
     const marker = add(frame, "span", "+", "insitu-pin-marker", { "aria-hidden": "true" });
     const status = add(panel, "p", "", "insitu-muted", { role: "status", "aria-live": "polite" });
-    const reveal = button(panel, say("Reveal Case Notes", "Vaka Notlarını Aç"), () => { if (!pinView.clue || !pinView.point) return; pinView.revealed = true; if (study.touchDay(studyState, Date.now())) study.saveStudy(storage(), studyState); render(); }, "insitu-button insitu-primary");
+    const reveal = button(panel, say("Reveal Case Notes", "Vaka Notlarını Aç"), () => { if (!pinView.clue || !pinView.point) return; pinView.revealed = true; render(); }, "insitu-button insitu-primary");
     function paint() {
       marker.hidden = !pinView.point;
       if (pinView.point) {
@@ -863,15 +863,12 @@
     if (queue.kind === "daily" && queue.completed && !queue.recorded) {
       queue.recorded = true;
       studyState.daily = { date: study.dayKey(Date.now()), size: total, done: true, correct: right, total };
-      study.touchDay(studyState, Date.now());
       study.saveStudy(storage(), studyState);
     }
     add(panel, "h3", pick(queue.label) + " · " + say("Finished", "Tamamlandı"), null, { tabindex: "-1", id: "insitu-queue-summary" });
     add(panel, "p", total ? say("First tries correct: " + right + " of " + total + " (" + percent(right / total) + ").", "İlk denemede doğru: " + total + " görüntüden " + right + " (" + percent(right / total) + ").") : say("No images were answered in this session.", "Bu oturumda hiçbir görüntü cevaplanmadı."), "insitu-callout", { role: "status" });
     add(panel, "p", say("Missed images returned once in the same session. Your review boxes were updated like in normal practice.", "Kaçırılan görüntüler aynı oturumda bir kez geri geldi. Tekrar kutuların normal çalışmadaki gibi güncellendi."), "insitu-muted");
     if (queue.kind === "daily") {
-      const streak = study.streak(study.activeDays(state, studyState), Date.now());
-      add(panel, "p", say("Streak: ", "Seri: ") + streak.current + say(streak.current === 1 ? " day" : " days", " gün") + " · " + say("best ", "en iyi ") + streak.best + say(streak.best === 1 ? " day" : " days", " gün"), "insitu-callout", { role: "status" });
     }
     const row = add(panel, "div", null, "insitu-row");
     button(row, queue.tab === "daily" ? say("Back to Daily Review", "Günlük Tekrara Dön") : queue.tab === "exam" ? say("Back to Exam Mode", "Sınav Moduna Dön") : say("Back to My Weak Spots", "Zayıf Noktalarıma Dön"), () => selectQuizView(queue.tab), "insitu-button insitu-primary");
