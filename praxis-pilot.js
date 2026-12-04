@@ -6,16 +6,44 @@
   const byCondition = new Map(Object.entries(chapters).flatMap(([id, chapter]) =>
     chapter.conditions.map(condition => [condition, id])));
   const titlesTr = window.DOCUTIS_PRAXIS_TITLES_TR?.chapters || {};
-  let germanPending = false;
+    // German chapter prose and German patient information load only when German is chosen.
+  const germanScripts = [
+    ["DOCUTIS_PRAXIS_DE", "praxis-chapters-de.js?v=german-praxis-20261203"],
+    ["DOCUTIS_PRAXIS_HANDOUTS_DE", "praxis-handouts-de.js?v=handouts-de-20261204"]
+  ];
+  const pendingGerman = new Set();
   function ensureGerman() {
-    if (!de() || window.DOCUTIS_PRAXIS_DE || germanPending) return;
-    germanPending = true;
-    const script = document.createElement("script");
-    script.src = "praxis-chapters-de.js?v=german-praxis-20261203";
-    script.onload = () => { germanPending = false; if (activeView) render(activeView); };
-    script.onerror = () => { germanPending = false; script.remove(); };
-    document.head.appendChild(script);
+    if (!de()) return;
+    for (const [global, src] of germanScripts) {
+      if (window[global] || pendingGerman.has(global)) continue;
+      pendingGerman.add(global);
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => { pendingGerman.delete(global); if (activeView) render(activeView); };
+      script.onerror = () => { pendingGerman.delete(global); script.remove(); };
+      document.head.appendChild(script);
+    }
   }
+  // Patient information is language-neutral: each language shows its own version when one exists, otherwise the Turkish draft.
+  const handoutVersions = { de: () => window.DOCUTIS_PRAXIS_HANDOUTS_DE };
+  function handoutFor(id) {
+    const language = document.documentElement.lang;
+    const localized = handoutVersions[language]?.()?.[id];
+    if (localized) return { note: { ...handouts[id], ...localized }, language };
+    return { note: handouts[id], language: "tr" };
+  }
+  const handoutHeadings = {
+    tr: ["Bu Nedir?", "Tedavi ve Öneriler", "Evde Neler Yapabilirsiniz?", "Ne Zaman Başvurmalısınız?"],
+    de: ["Was ist das?", "Behandlung und Empfehlungen", "Was können Sie selbst tun?", "Wann sollten Sie sich melden?"]
+  };
+  const handoutFooter = {
+    tr: "Hekim incelemesi bekleyen taslak · Kaynak bilgi notu, s. ",
+    de: "Entwurf, ärztliche Prüfung ausstehend · Vorlage-Informationsblatt, S. "
+  };
+  const isotretinoinSource = {
+    tr: "BfArM · Resmî retinoid eğitim materyali",
+    de: "BfArM · Offizielles Schulungsmaterial zu Retinoiden"
+  };
   const handouts = { ...addedHandouts };
   for (const [id, chapter] of Object.entries(chapters)) {
     const record = detailed[chapter.verifiedCard];
@@ -118,27 +146,33 @@
 
   function renderPatient(parent, noteIds, openById) {
     parent.replaceChildren();
-    add(parent, "h3", say("Turkish Patient Information", "Türkçe Hasta Bilgilendirme")).id = parent.id + "-title";
+    const germanVersions = de() && noteIds.every(id => window.DOCUTIS_PRAXIS_HANDOUTS_DE?.[id]);
+    add(parent, "h3", germanVersions ? "Patienteninformation"
+      : say("Turkish Patient Information", "Hasta Bilgilendirme")).id = parent.id + "-title";
     add(parent, "p", say("Clinician preview · Patient distribution awaits approval.", "Hekim önizlemesi · Hasta dağıtımı için onay bekleniyor."), "praxis-status");
     for (const id of noteIds) {
-      const note = handouts[id];
+      const { note, language } = handoutFor(id);
       const preview = add(parent, "details", "", "praxis-disclosure");
       preview.dataset.note = id;
+      preview.dataset.handoutLanguage = language;
       preview.open = openById.has(id);
-      const summary = add(preview, "summary", noteIds.length === 1 ? say("Open the Turkish draft", "Türkçe taslağı aç") : note.title);
-      if (noteIds.length > 1) summary.lang = "tr";
+      const summary = add(preview, "summary", noteIds.length === 1
+        ? (language === "de" ? "Patienteninformation öffnen" : say("Open the Turkish draft", "Türkçe taslağı aç"))
+        : note.title);
+      if (noteIds.length > 1) summary.lang = language;
       const sheet = add(preview, "article", "", "praxis-handout");
-      sheet.lang = "tr";
+      sheet.lang = language;
       add(sheet, "h4", note.title);
-      if (!current()) add(sheet, "p", note.germanName, "praxis-german").lang = "de";
-      for (const [title, name] of [["Bu Nedir?", "about"], ["Tedavi ve Öneriler", "treatment"], ["Evde Neler Yapabilirsiniz?", "daily"], ["Ne Zaman Başvurmalısınız?", "contact"]]) {
-        add(sheet, "h5", title);
+      if (!current() && language === "tr") add(sheet, "p", note.germanName, "praxis-german").lang = "de";
+      const headings = handoutHeadings[language];
+      ["about", "treatment", "daily", "contact"].forEach((name, index) => {
+        add(sheet, "h5", headings[index]);
         add(sheet, "p", note[name]);
-      }
+      });
       if (id === "isotretinoin") {
-        source(add(sheet, "ul"), "BfArM · Resmî retinoid eğitim materyali", "https://www.bfarm.de/SharedDocs/Downloads/DE/Arzneimittel/Pharmakovigilanz/Risikoinformationen/EducationMaterial/Anlagen/a-f/acitretin-alitretinoin-isotretinoin-aerzte-harm.pdf?__blob=publicationFile");
+        source(add(sheet, "ul"), isotretinoinSource[language], "https://www.bfarm.de/SharedDocs/Downloads/DE/Arzneimittel/Pharmakovigilanz/Risikoinformationen/EducationMaterial/Anlagen/a-f/acitretin-alitretinoin-isotretinoin-aerzte-harm.pdf?__blob=publicationFile");
       }
-      add(sheet, "p", "Hekim incelemesi bekleyen taslak · Kaynak bilgi notu, s. " + note.page, "praxis-source-note");
+      add(sheet, "p", handoutFooter[language] + note.page, "praxis-source-note");
     }
   }
 
@@ -186,6 +220,7 @@
   window.DOCUTIS_PRAXIS = {
     chapters,
     handouts,
+    handoutFor,
     aliases(condition) {
       const chapter = chapters[byCondition.get(condition)];
       if (!chapter) return [];
