@@ -332,3 +332,80 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .studio-art figcaption { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; }
 .studio-art figcaption a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .studio-home-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Biopsy & Excision photo-led atlas */
+.biopsy-steps {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.biopsy-step-card {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.biopsy-step-figure { margin: 0; display: flex; flex-direction: column; height: 100%; }
+.biopsy-step-img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+.biopsy-step-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px 6px;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+.biopsy-step-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-accent-strong, #0d5149);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.biopsy-step-credit {
+  margin: auto 0 0;
+  padding: 4px 14px 10px;
+  font-size: .78rem;
+  color: var(--color-text-secondary);
+}
+.biopsy-step-credit a { display: inline-flex; align-items: center; min-height: 28px; }
+.biopsy-sup { margin-left: 3px; font-size: .75em; line-height: 0; }
+.biopsy-sup a { color: var(--color-accent-strong, #0d5149); text-decoration: none; font-weight: 700; padding: 2px; }
+.biopsy-sup a:hover { text-decoration: underline; }
+.biopsy-table-caption {
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+.biopsy-refer-box {
+  margin-top: 14px;
+  border-left: 4px solid #b45309;
+  background: #fffbeb;
+}
+.biopsy-sources-list { list-style: none; padding-left: 0; margin: 8px 0 0; }
+.biopsy-sources-list li { margin-bottom: 6px; font-size: .88rem; }
+@media (max-width: 700px) {
+  .biopsy-steps { grid-template-columns: minmax(0, 1fr); }
+  .biopsy-step-img { height: auto; max-height: 260px; }
+}

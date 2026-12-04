@@ -1505,7 +1505,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=german-complete-20261204";
+      script.src = "german-locale.js?v=biopsy-atlas-20261204";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

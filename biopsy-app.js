@@ -1,4 +1,4 @@
-/* Biopsy & Excision outpatient resident guide. Presentation only; content lives in biopsy-data.js. */
+/* Biopsy & Excision outpatient resident atlas. Presentation only; content lives in biopsy-data.js. */
 (function () {
   "use strict";
   const root = document.getElementById("biopsyExcisionApp");
@@ -46,55 +46,8 @@
     return el;
   }
 
-  function renderBiopsyAnglesSvg(container) {
-    const wrap = add(container, "div", "", "insitu-card");
-    wrap.style.marginBottom = "16px";
-    add(wrap, "h4", say("Schematic: Biopsy Depth & Angle", "Şematik: Biyopsi Derinliği ve Açısı"), "insitu-card-title");
-    const svg = svgEl("svg", {
-      viewBox: "0 0 640 190",
-      width: "100%",
-      role: "img",
-      "aria-label": say("Schematic comparison of shave, punch, and excisional biopsy depth", "Tıraş, punch ve eksizyonel biyopsi derinliklerinin şematik karşılaştırması")
-    }, wrap);
-    svg.style.maxWidth = "640px";
-    svg.style.height = "auto";
-    svg.style.display = "block";
-
-    // Skin layers background
-    svgEl("rect", { x: 10, y: 40, width: 620, height: 22, fill: "#f4d7c4", stroke: "#c49a7e" }, svg);
-    svgEl("rect", { x: 10, y: 62, width: 620, height: 60, fill: "#f9e7dc", stroke: "#d4b098" }, svg);
-    svgEl("rect", { x: 10, y: 122, width: 620, height: 55, fill: "#fdf3c7", stroke: "#dec97a" }, svg);
-
-    const layerLabel = (x, y, text) => {
-      const t = svgEl("text", { x, y, "font-size": 11, fill: "#4a3b32", "font-family": "system-ui, sans-serif" }, svg);
-      t.textContent = text;
-    };
-    layerLabel(16, 55, say("Epidermis", "Epidermis"));
-    layerLabel(16, 96, say("Dermis", "Dermis"));
-    layerLabel(16, 152, say("Subcutis", "Subkutis"));
-
-    // 1. Shave
-    svgEl("path", { d: "M 130 40 Q 175 72 220 40", fill: "none", stroke: "#17324e", "stroke-width": 2.5, "stroke-dasharray": "4,3" }, svg);
-    svgEl("ellipse", { cx: 175, cy: 38, rx: 28, ry: 7, fill: "#b06a50" }, svg);
-    const t1 = svgEl("text", { x: 175, y: 20, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg);
-    t1.textContent = say("Shave / Saucerization", "Tıraş / Saucerization");
-
-    // 2. Punch
-    svgEl("rect", { x: 335, y: 28, width: 32, height: 104, fill: "rgba(23,50,78,0.12)", stroke: "#17324e", "stroke-width": 2.5 }, svg);
-    svgEl("ellipse", { cx: 351, cy: 38, rx: 14, ry: 6, fill: "#8c3b2b" }, svg);
-    const t2 = svgEl("text", { x: 351, y: 20, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg);
-    t2.textContent = say("Punch (90° into subcutis)", "Punch (90° subkutise)");
-
-    // 3. Excision
-    svgEl("path", { d: "M 470 40 L 535 142 L 600 40", fill: "rgba(17,94,89,0.12)", stroke: "#115e59", "stroke-width": 2.5 }, svg);
-    svgEl("ellipse", { cx: 535, cy: 38, rx: 24, ry: 7, fill: "#5a2b2b" }, svg);
-    const t3 = svgEl("text", { x: 535, y: 20, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#115e59", "font-family": "system-ui, sans-serif" }, svg);
-    t3.textContent = say("Excision (~2 mm + subcutis)", "Eksizyon (~2 mm + subkutis)");
-  }
-
   function renderEllipseRstlSvg(container) {
     const grid = add(container, "div", "", "insitu-grid");
-    // Left card: Ellipse geometry
     const c1 = add(grid, "div", "", "insitu-card");
     add(c1, "h4", say("Schematic: Ellipse Geometry & Orientation", "Şematik: Elips Geometrisi ve Yönelim"), "insitu-card-title");
     const svg1 = svgEl("svg", {
@@ -107,16 +60,12 @@
     svg1.style.height = "auto";
     svg1.style.display = "block";
 
-    // RSTL dashed background lines
     for (let y = 30; y <= 150; y += 30) {
       svgEl("line", { x1: 15, y1: y, x2: 305, y2: y, stroke: "#cbd5e1", "stroke-dasharray": "5,4", "stroke-width": 1.5 }, svg1);
     }
-    // Fusiform ellipse
     svgEl("path", { d: "M 40 90 Q 160 22 280 90 Q 160 158 40 90 Z", fill: "rgba(23,50,78,0.08)", stroke: "#17324e", "stroke-width": 2.5 }, svg1);
-    // Margin circle & lesion
     svgEl("circle", { cx: 160, cy: 90, r: 28, fill: "none", stroke: "#0f766e", "stroke-width": 1.5, "stroke-dasharray": "3,3" }, svg1);
     svgEl("circle", { cx: 160, cy: 90, r: 16, fill: "#7c3f2c" }, svg1);
-    // 12 o'clock suture
     svgEl("line", { x1: 160, y1: 54, x2: 160, y2: 36, stroke: "#b91c1c", "stroke-width": 2.5 }, svg1);
     const st = svgEl("text", { x: 168, y: 42, "font-size": 11, "font-weight": 700, fill: "#b91c1c", "font-family": "system-ui, sans-serif" }, svg1);
     st.textContent = say("12h stitch", "Saat 12 sütürü");
@@ -125,7 +74,6 @@
     const ratio = svgEl("text", { x: 160, y: 170, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg1);
     ratio.textContent = say("L:W = 3:1 to 4:1 · Parallel to RSTL", "U:G = 3:1–4:1 · RSTL'ye paralel");
 
-    // Right card: RSTL map (Face & Trunk)
     const c2 = add(grid, "div", "", "insitu-card");
     add(c2, "h4", say("Schematic: RSTL Map (Face & Trunk)", "Şematik: RSTL Haritası (Yüz ve Gövde)"), "insitu-card-title");
     const svg2 = svgEl("svg", {
@@ -138,18 +86,14 @@
     svg2.style.height = "auto";
     svg2.style.display = "block";
 
-    // Stylized face outline (left)
     svgEl("ellipse", { cx: 85, cy: 90, rx: 46, ry: 60, fill: "#f8fafc", stroke: "#475569", "stroke-width": 2 }, svg2);
-    // Forehead horizontal RSTLs
     svgEl("path", { d: "M 55 50 Q 85 45 115 50", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
     svgEl("path", { d: "M 52 58 Q 85 53 118 58", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
-    // Crow's feet / nasolabial
     svgEl("path", { d: "M 55 95 Q 48 112 58 128", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
     svgEl("path", { d: "M 115 95 Q 122 112 112 128", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
     const fl = svgEl("text", { x: 85, y: 168, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg2);
     fl.textContent = say("Face: follow creases", "Yüz: kırışıklık hatları");
 
-    // Stylized trunk outline (right)
     svgEl("rect", { x: 185, y: 35, width: 95, height: 110, rx: 14, fill: "#f8fafc", stroke: "#475569", "stroke-width": 2 }, svg2);
     for (let y = 55; y <= 125; y += 22) {
       svgEl("path", { d: `M 195 ${y} Q 232 ${y + 8} 270 ${y}`, fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
@@ -158,32 +102,49 @@
     tl.textContent = say("Trunk: transverse arcs", "Gövde: transvers yaylar");
   }
 
+  function appendSupRefs(parent, citationIds, modId, sourceIndexMap, getDetails) {
+    const nums = [...new Set((citationIds || []).map(id => sourceIndexMap.get(id)).filter(Boolean))].sort((a, b) => a - b);
+    if (!nums.length) return;
+    const sup = add(parent, "sup", "", "biopsy-sup");
+    nums.forEach((num, idx) => {
+      if (idx > 0) add(sup, "span", ",");
+      const a = add(sup, "a", `[${num}]`, null, {
+        href: `#biopsy-src-${modId}-${num}`,
+        "aria-label": say("Source", "Kaynak") + " " + num
+      });
+      a.addEventListener("click", () => {
+        const details = getDetails();
+        if (details) details.open = true;
+      });
+    });
+  }
+
   function render() {
     const data = window.DOCUTIS_BIOPSY_DATA;
     if (!data) return;
 
     const sourceMap = new Map(data.sources.map(s => [s.id, s]));
+    const photos = data.photos || {};
     root.replaceChildren();
 
     const header = add(root, "header", "", "insitu-header");
-    add(header, "p", say("Outpatient Surgery · Resident Guide", "Poliklinik Cerrahisi · Asistan Rehberi"), "eyebrow");
+    add(header, "p", say("Outpatient Surgery · Resident Atlas", "Poliklinik Cerrahisi · Asistan Atlası"), "eyebrow");
     add(header, "h2", say("Biopsy & Excision", "Biyopsi ve Eksizyon"));
     add(header, "p", say(
-      "Practical, decision-oriented outpatient surgical guidance for dermatology residents. Every numeric parameter and clinical rule is linked to published guidelines or open-access reviews.",
-      "Dermatoloji asistanları için pratik ve karar odaklı poliklinik cerrahisi rehberi. Her sayısal ölçüt ve klinik kural güncel kılavuzlara veya açık erişimli derlemelere dayandırılmıştır."
+      "Photo-led outpatient surgical atlas for dermatology residents. Clinical recommendations follow published guidelines and open-access surgical references.",
+      "Dermatoloji asistanları için fotoğraf odaklı poliklinik cerrahisi atlası. Klinik öneriler güncel kılavuzlara ve açık erişimli cerrahi kaynaklara dayanır."
     ), "insitu-lead");
 
     const banner = add(header, "div", "", "insitu-banner");
     add(banner, "p", pick(data.disclaimer), "insitu-disclaimer", { role: "note" });
 
-    // Module tabs
     const tabs = add(root, "div", "", "insitu-tabs", {
       role: "tablist",
       "aria-label": say("Biopsy and excision modules", "Biyopsi ve eksizyon modülleri")
     });
     tabs.style.gridTemplateColumns = "repeat(auto-fit, minmax(170px, 1fr))";
 
-    const tabButtons = data.modules.map((mod, idx) => {
+    data.modules.forEach((mod, idx) => {
       const selected = idx === state.activeIndex;
       const btn = add(tabs, "button", "", "insitu-tab", {
         type: "button",
@@ -211,10 +172,13 @@
         render();
         document.getElementById("biopsy-tab-" + data.modules[state.activeIndex].id)?.focus();
       });
-      return btn;
     });
 
     const mod = data.modules[state.activeIndex] || data.modules[0];
+    const sourceIndexMap = new Map(mod.sourceIds.map((id, idx) => [id, idx + 1]));
+    let sourceDetails = null;
+    const getDetails = () => sourceDetails;
+
     const panel = add(root, "section", "", "insitu-panel", {
       role: "tabpanel",
       id: "biopsy-panel-" + mod.id,
@@ -225,7 +189,29 @@
     add(panel, "h3", `${mod.number}. ${pick(mod.title)}`, "insitu-part-title");
     add(panel, "p", pick(mod.summary), "insitu-lead");
 
-    if (mod.svg === "biopsy-angles") renderBiopsyAnglesSvg(panel);
+    if (mod.steps && mod.steps.length) {
+      add(panel, "h4", say("Key steps", "Temel adımlar"), "insitu-subtitle");
+      const seq = add(panel, "ol", "", "biopsy-steps");
+      mod.steps.forEach((step, idx) => {
+        const photo = photos[step.photoId];
+        if (!photo) return;
+        const li = add(seq, "li", "", "biopsy-step-card");
+        const fig = add(li, "figure", "", "biopsy-step-figure");
+        add(fig, "img", "", "biopsy-step-img", {
+          src: photo.src,
+          width: String(photo.width),
+          height: String(photo.height),
+          alt: pick(step.alt),
+          loading: "lazy"
+        });
+        const cap = add(fig, "figcaption", "", "biopsy-step-caption");
+        add(cap, "span", String(idx + 1), "biopsy-step-num", { "aria-hidden": "true" });
+        add(cap, "span", pick(step.caption), "biopsy-step-text");
+        const credit = add(fig, "p", `${photo.creator} · `, "biopsy-step-credit");
+        add(credit, "a", photo.license, null, { href: photo.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
+      });
+    }
+
     if (mod.svg === "ellipse-rstl") renderEllipseRstlSvg(panel);
 
     if (mod.cards && mod.cards.length) {
@@ -233,14 +219,16 @@
       mod.cards.forEach(card => {
         const box = add(grid, "article", "", "insitu-card");
         add(box, "h4", pick(card.title), "insitu-card-title");
-        add(box, "p", pick(card.body));
+        const p = add(box, "p", pick(card.body));
+        if (card.citationIds) appendSupRefs(p, card.citationIds, mod.id, sourceIndexMap, getDetails);
       });
     }
 
     if (mod.table) {
-      add(panel, "h4", pick(mod.table.title), "insitu-subtitle");
       const wrap = add(panel, "div", "", "nachsorge-table-wrap");
       const table = add(wrap, "table", "", "insitu-table");
+      const caption = add(table, "caption", pick(mod.table.title), "biopsy-table-caption");
+      if (mod.table.citationIds) appendSupRefs(caption, mod.table.citationIds, mod.id, sourceIndexMap, getDetails);
       const thead = add(table, "thead");
       const headRow = add(thead, "tr");
       const headers = lang() === "tr" ? mod.table.headers.tr : mod.table.headers.en.map(h => german(h));
@@ -264,21 +252,27 @@
       mod.pitfalls.items.forEach(item => add(ul, "li", pick(item)));
     }
 
-    // Sources for this module
-    const details = add(panel, "details", "", "insitu-source-list", { open: "" });
-    add(details, "summary", say("Sources for this module", "Bu modülün kaynakları"));
-    const ul = add(details, "ul");
-    mod.sourceIds.forEach(id => {
+    if (mod.refer) {
+      const box = add(panel, "aside", "", "insitu-callout biopsy-refer-box");
+      add(box, "h4", pick(mod.refer.title), "insitu-card-title");
+      const ul = add(box, "ul", "", "insitu-facts");
+      mod.refer.items.forEach(item => add(ul, "li", pick(item)));
+    }
+
+    // Sources for this module (collapsed by default)
+    sourceDetails = add(panel, "details", "", "insitu-source-list", { id: `biopsy-sources-${mod.id}` });
+    add(sourceDetails, "summary", say("Sources", "Kaynaklar"));
+    const ol = add(sourceDetails, "ol", "", "biopsy-sources-list");
+    mod.sourceIds.forEach((id, idx) => {
       const s = sourceMap.get(id);
       if (!s) return;
-      const li = add(ul, "li");
-      add(li, "strong", `${s.short} — `);
+      const li = add(ol, "li", "", null, { id: `biopsy-src-${mod.id}-${idx + 1}` });
+      add(li, "strong", `[${idx + 1}] ${s.short} — `);
       add(li, "span", `${s.title} (${s.authors}, ${s.year}). `);
       add(li, "a", s.url, null, { href: s.url, target: "_blank", rel: "noopener noreferrer" });
     });
 
     add(root, "p", pick(data.disclaimer), "insitu-disclaimer insitu-disclaimer-foot", { role: "note" });
-    void tabButtons;
   }
 
   window.addEventListener("docutis:locale-ready", render);

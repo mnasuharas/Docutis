@@ -112,12 +112,29 @@ test("every module has at least 1 valid source, tables have citations, and discl
     assert.ok(mod.sourceIds.length >= 1, `${mod.id} needs at least one source`);
     for (const id of mod.sourceIds) assert.ok(sourceMap.has(id), `unknown source ${id} in ${mod.id}`);
     assert.ok(mod.pitfalls && mod.pitfalls.items.length >= 1, `${mod.id} needs pitfalls`);
+    assert.ok(mod.refer && mod.refer.items.length >= 1, `${mod.id} needs when-to-refer`);
+    for (const c of mod.cards || []) {
+      for (const l of ["en", "tr"]) assert.doesNotMatch(c.body[l], /\([A-Z][a-z]+(?:\s+et\s+al\.|&\s+[A-Z][a-z]+)?,\s*\d{4}/, `inline citation in ${mod.id}`);
+    }
     if (mod.table) {
+      assert.ok(mod.table.citationIds && mod.table.citationIds.length >= 1, `table in ${mod.id} missing citationIds`);
       for (const row of mod.table.rows) {
         assert.ok(row.citationIds && row.citationIds.length >= 1, `table row in ${mod.id} missing citationIds`);
         for (const cid of row.citationIds) assert.ok(sourceMap.has(cid), `unknown table citation ${cid}`);
+        for (const l of ["en", "tr"]) {
+          for (const cell of row.cells[l]) assert.doesNotMatch(cell, /Alguire|AWMF|EADO|Grover|Dika/, `inline source in table cell of ${mod.id}`);
+        }
       }
     }
+  }
+  const photos = Object.entries(data.photos || {});
+  assert.ok(photos.length >= 15, "expected photo-led atlas assets");
+  for (const [id, p] of photos) {
+    for (const k of ["src", "creator", "title", "sourceUrl", "license", "licenseUrl", "consentBasis"]) assert.ok(p[k], `photo ${id} missing ${k}`);
+    assert.ok(p.width > 0 && p.height > 0, `photo ${id} missing dimensions`);
+    const fullPath = path.join(root, p.src);
+    assert.ok(fs.existsSync(fullPath), `missing local photo ${p.src}`);
+    assert.ok(fs.statSync(fullPath).size <= 150 * 1024, `photo ${p.src} exceeds 150 KB`);
   }
 });
 
@@ -141,11 +158,13 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
     }
     const tabs = app.querySelectorAll('[role="tab"]');
     assert.equal(tabs.length, 7);
-    assert.ok(app.querySelectorAll("svg").length >= 1, "Module 1 renders schematic SVG");
+    assert.equal(app.querySelectorAll("svg").length, 0, "Module 1 is photo-led without schematic SVG");
+    const sourcesBox = app.children.find(c => c.tagName === "SECTION")?.children.find(c => c.tagName === "DETAILS");
+    assert.ok(sourcesBox && sourcesBox.getAttribute("open") === null, "Sources details should be collapsed by default");
 
     // Switch to module 2 and verify ellipse/RSTL SVGs
     tabs[1].eventListeners.get("click")[0]();
-    assert.ok(app.querySelectorAll("svg").length >= 2, "Module 2 renders 2 schematic SVGs");
+    assert.equal(app.querySelectorAll("svg").length, 2, "Module 2 renders 2 schematic SVGs");
   }
 
   // Verify every English string in biopsy-data.js is present in german-locale.js
@@ -159,6 +178,10 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
   for (const mod of data.modules) {
     assert.ok(dict[mod.title.en], `Missing DE title: ${mod.title.en}`);
     assert.ok(dict[mod.summary.en], `Missing DE summary: ${mod.summary.en}`);
+    for (const s of mod.steps || []) {
+      assert.ok(dict[s.caption.en], `Missing DE step caption: ${s.caption.en}`);
+      assert.ok(dict[s.alt.en], `Missing DE step alt: ${s.alt.en}`);
+    }
     for (const c of mod.cards || []) {
       assert.ok(dict[c.title.en], `Missing DE card title: ${c.title.en}`);
       assert.ok(dict[c.body.en], `Missing DE card body: ${c.body.en}`);
@@ -166,12 +189,15 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
     for (const p of mod.pitfalls.items) {
       assert.ok(dict[p.en], `Missing DE pitfall: ${p.en}`);
     }
+    for (const r of mod.refer.items) {
+      assert.ok(dict[r.en], `Missing DE refer: ${r.en}`);
+    }
     if (mod.table) {
       assert.ok(dict[mod.table.title.en], `Missing DE table title: ${mod.table.title.en}`);
       for (const h of mod.table.headers.en) assert.ok(dict[h], `Missing DE table header: ${h}`);
       for (const r of mod.table.rows) {
-        for (let i = 0; i < r.cells.en.length - 1; i++) {
-          assert.ok(dict[r.cells.en[i]], `Missing DE table cell: ${r.cells.en[i]}`);
+        for (const cell of r.cells.en) {
+          assert.ok(dict[cell], `Missing DE table cell: ${cell}`);
         }
       }
     }
