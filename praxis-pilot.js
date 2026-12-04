@@ -12,6 +12,18 @@
     ["DOCUTIS_PRAXIS_HANDOUTS_DE", "praxis-handouts-de.js?v=handouts-de-20261204"]
   ];
   const pendingGerman = new Set();
+  // Treatment blocks (TR/DE) load on demand the first time a chapter card is shown.
+  const TREATMENTS_SRC = "praxis-treatments.js?v=treatments-b1-20261204";
+  let treatmentsPending = false;
+  function ensureTreatments() {
+    if (window.DOCUTIS_PRAXIS_TREATMENTS || treatmentsPending) return;
+    treatmentsPending = true;
+    const script = document.createElement("script");
+    script.src = TREATMENTS_SRC;
+    script.onload = () => { treatmentsPending = false; if (activeView) render(activeView); };
+    script.onerror = () => { treatmentsPending = false; script.remove(); };
+    document.head.appendChild(script);
+  }
   function ensureGerman() {
     if (!de()) return;
     for (const [global, src] of germanScripts) {
@@ -176,6 +188,74 @@
     }
   }
 
+  const treatmentLabels = {
+    tr: { title: "Tedavi", rx: "Örnek Reçete", example: "ör. ", use: "Uygulama", frequency: "Sıklık", duration: "Süre", maintenance: "İdame / Azaltma", cautions: "Dikkat", escalate: "Ne Zaman Yükseltmeli veya Yönlendirmeli?", sources: "Kaynaklar", note: "Eğitim taslağı · hekim incelemesi bekliyor · ürün adları yalnızca örnektir; reçetelemeden önce güncel ürün bilgisini kontrol et." },
+    de: { title: "Therapie", rx: "Beispielrezept", example: "z. B. ", use: "Anwendung", frequency: "Häufigkeit", duration: "Dauer", maintenance: "Erhaltung / Ausschleichen", cautions: "Vorsicht", escalate: "Wann eskalieren oder überweisen?", sources: "Quellen", note: "Lehrentwurf · ärztliche Prüfung ausstehend · Präparatenamen nur als Beispiele; vor der Verordnung die aktuelle Fachinformation prüfen." }
+  };
+
+  // Body text carries [n] markers; they become small superscript links to the collapsed source list.
+  function marked(parent, tag, text, prefix) {
+    const node = add(parent, tag);
+    for (const part of text.split(/(\[\d+\])/)) {
+      const match = part.match(/^\[(\d+)\]$/);
+      if (!match) { if (part) node.appendChild(document.createTextNode(part)); continue; }
+      const sup = add(node, "sup", "", "praxis-ref");
+      const link = add(sup, "a", match[1]);
+      link.href = "#" + prefix + "-src-" + match[1];
+    }
+    return node;
+  }
+
+  function treatmentContent(card, id) {
+    const language = document.documentElement.lang;
+    if (language !== "tr" && language !== "de") {
+      // TODO(en): English treatment text is not written yet; see praxis-treatments.js.
+      if (!window.DOCUTIS_PRAXIS_TREATMENTS) { ensureTreatments(); return; }
+      if (window.DOCUTIS_PRAXIS_TREATMENTS[id]) add(card, "p", "Treatment options and example prescriptions for this chapter are currently available in Turkish and German.", "praxis-source-note");
+      return;
+    }
+    const entry = window.DOCUTIS_PRAXIS_TREATMENTS?.[id];
+    if (!entry) { ensureTreatments(); return; }
+    const labels = treatmentLabels[language];
+    const prefix = card.id + "-tx-" + id.replace(/\W/g, "-");
+    const block = add(card, "section", "", "praxis-treatment");
+    block.lang = language;
+    add(block, "h4", labels.title);
+    marked(block, "p", entry.therapy[language], prefix);
+    add(block, "h4", labels.rx);
+    const list = add(block, "div", "", "praxis-rx-list");
+    for (const item of entry.prescriptions) {
+      const rx = add(list, "article", "", "praxis-rx");
+      const heading = add(rx, "h5", item.substance[language]);
+      add(heading, "span", " · " + labels.example + item.product, "praxis-rx-product");
+      for (const [label, href] of item.refs) {
+        const index = entry.sources.findIndex(([, url]) => url === href) + 1;
+        const sup = add(heading, "sup", "", "praxis-ref");
+        const link = add(sup, "a", String(index));
+        link.href = "#" + prefix + "-src-" + index;
+        link.title = label;
+      }
+      const facts = add(rx, "dl", "", "praxis-overview praxis-rx-facts");
+      for (const name of ["use", "frequency", "duration", "maintenance", "cautions"]) {
+        if (item[name]) pair(facts, labels[name], item[name][language]);
+      }
+    }
+    add(block, "h4", labels.escalate);
+    marked(block, "p", entry.escalate[language], prefix);
+    const sources = add(block, "details", "", "praxis-disclosure praxis-treatment-sources");
+    add(sources, "summary", labels.sources + " (" + entry.sources.length + ")");
+    const ol = add(sources, "ol");
+    entry.sources.forEach(([label, href], index) => {
+      const li = add(ol, "li");
+      li.id = prefix + "-src-" + (index + 1);
+      const link = add(li, "a", label);
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+    add(block, "p", labels.note, "praxis-source-note");
+  }
+
   function render({ card, patient, id, noteIds }) {
     ensureGerman();
     const focused = document.activeElement;
@@ -192,6 +272,7 @@
       add(card, "p", say("Germany · Educational draft awaiting clinician review", "Almanya · Hekim incelemesi bekleyen eğitim taslağı"), "praxis-status");
       if (record) verifiedContent(card, record, wasOpen, chapter.verifiedCard);
       else adaptedContent(card, chapter, id);
+      treatmentContent(card, id);
       const sources = add(card, "ul", "", "praxis-sources");
       sources.setAttribute("aria-label", say("References", "Kaynaklar"));
       for (const [label, href] of (record || chapter).sources) source(sources, label, href);
