@@ -179,6 +179,45 @@ test("Praxis treatment blocks are complete in Turkish, German, and English, with
   assert.ok(prescriptions >= 16);
   const pilot = read("praxis-pilot.js");
   assert.match(pilot, /praxis-treatments\.js\?v=[\w-]+/);
+  assert.match(pilot, /praxis-treatments-b1\.js\?v=[\w-]+/);
   assert.doesNotMatch(pilot, /TODO\(en\)/);
   assert.doesNotMatch(pilot, /currently available in Turkish and German/);
+});
+
+test("Praxis Batch 1 treatment blocks (20 chapters) are complete in TR/DE/EN without language leakage", () => {
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(read("praxis-treatments.js"), ctx);
+  vm.runInContext(read("praxis-treatments-b1.js"), ctx);
+  const treatments = ctx.window.DOCUTIS_PRAXIS_TREATMENTS;
+  const batch1Ids = [
+    "1.1", "1.2", "1.3", "1.4", "1.5", "1.8", "1.9", "1.10", "1.11", "1.12",
+    "1.13", "1.14", "1.15", "1.18", "1.19", "1.20", "1.21", "1.22", "1.25", "1.26"
+  ];
+  for (const id of batch1Ids) {
+    const entry = treatments[id];
+    assert.ok(entry, `Missing Batch 1 treatment block ${id}`);
+    assert.ok(Object.hasOwn(rows, id), `${id} is a Praxis chapter`);
+    assert.ok(Array.isArray(entry.sources) && entry.sources.length >= 1, `${id} has sources`);
+    for (const [label, href] of entry.sources) assert.ok(label && /^https:\/\//.test(href), `${id} source`);
+    for (const field of ["therapy", "escalate"]) {
+      for (const language of ["tr", "de", "en"]) assert.ok(entry[field][language]?.length > 20, `${id} ${field} ${language}`);
+      const deMarkers = [...entry[field].de.matchAll(/\[(\d+)\]/g)].map(m => m[1]);
+      const enMarkers = [...entry[field].en.matchAll(/\[(\d+)\]/g)].map(m => m[1]);
+      assert.deepEqual(enMarkers, deMarkers, `${id} ${field} en markers match de`);
+      for (const language of ["tr", "de", "en"]) {
+        for (const [, n] of entry[field][language].matchAll(/\[(\d+)\]/g)) assert.ok(Number(n) >= 1 && Number(n) <= entry.sources.length, `${id} ${field} marker ${n}`);
+        assert.doesNotMatch(entry[field][language], /Fachinformation|et al\.|\(\d{4}\)|AWMF|https?:/, `${id} ${field} ${language} inline citation`);
+      }
+      assert.doesNotMatch(entry[field].tr, /\b(Zweimal|Einmal|Wochen|Tage|Überempfindlichkeit|Schwangerschaft)\b/);
+      assert.doesNotMatch(entry[field].en, /\b(Zweimal|Einmal|Wochen|Tage|Günde|kez|hafta)\b/);
+    }
+    assert.ok(Array.isArray(entry.prescriptions), `${id} prescriptions is array`);
+    for (const item of entry.prescriptions) {
+      assert.ok(item.product, `${id} product`);
+      for (const field of ["substance", "use", "frequency", "duration", "cautions"]) {
+        for (const language of ["tr", "de", "en"]) assert.ok(item[field]?.[language]?.length > 2, `${id} ${field} ${language}`);
+      }
+      assert.ok(item.refs.length >= 1 && item.refs.every(ref => entry.sources.includes(ref)), `${id} prescription refs in chapter sources`);
+    }
+  }
 });
