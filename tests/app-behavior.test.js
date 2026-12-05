@@ -121,7 +121,7 @@ function createHarness(transformData, transformMedia, initialHref = "https://exa
     }
   }
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8"), context);
-  return { document, elements: document.elements, window, history: window.history };
+  return { document, elements: document.elements, window, history: window.history, context };
 }
 
 function textOf(element) {
@@ -173,6 +173,22 @@ test("initial rendering creates all cards and ten category sections", () => {
   assert.match(textOf(elements.reviewDashboardCounts), /1\/9\s+Reviewed visual items/);
   assert.match(textOf(elements.reviewDashboardCounts), /1\/7\s+Reviewed follow-up protocols/);
   assert.match(textOf(elements.reviewDashboardCounts), /2026-09-23\s+Most recent valid human review/);
+});
+
+test("late outpatient records refresh the filters and counts without duplicates", () => {
+  const { elements, window, context } = createHarness();
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "outpatient-data.js"), "utf8"), context);
+  assert.equal(window.DOCUTIS_DATA.diseases.length, 100);
+  assert.equal(elements.cards.querySelectorAll(".card").length, 100);
+  assert.equal(elements.categoryFilters.querySelectorAll("button").length, 11);
+  assert.equal(elements.categoryFilters.querySelectorAll("button").filter(button => button.dataset.category === "all").length, 1);
+  assert.match(textOf(elements.categoryFilters.querySelectorAll("button")[0]), /All conditions\s+100/);
+  assert.equal(elements.libraryStats.querySelectorAll(".stat-item").length, 3);
+  assert.equal(elements.reviewDashboardCounts.querySelectorAll(".review-stat").length, 13);
+  window.DOCUTIS_REFRESH_REFERENCE();
+  assert.equal(elements.categoryFilters.querySelectorAll("button").length, 11);
+  assert.equal(elements.libraryStats.querySelectorAll(".stat-item").length, 3);
+  assert.equal(elements.reviewDashboardCounts.querySelectorAll(".review-stat").length, 13);
 });
 
 test("German search reuses translated fields and rebuilds when a late dictionary arrives", () => {
