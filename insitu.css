@@ -238,3 +238,60 @@
 .insitu-textarea { width: 100%; box-sizing: border-box; min-height: 96px; padding: 8px 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: .85rem/1.4 ui-monospace, Menlo, monospace; }
 .insitu-field input[type="file"] { min-height: 44px; max-width: 100%; }
 .insitu-error { border-left-color: var(--color-danger, #9b2c2c); background: #fdf1f1; color: #5c1a1a; }
+
+/* Bedside algorithm flowchart & printable pocket card */
+.insitu-flow-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.insitu-flow-bar .insitu-lead { margin: 0; flex: 1 1 320px; }
+.insitu-flow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.insitu-flow { display: grid; gap: 10px; }
+.insitu-flow-entry { background: var(--color-surface-accent); border-color: var(--color-accent-strong); }
+.insitu-flow-list { margin: 6px 0 0 1.1rem; padding: 0; display: grid; gap: 4px; }
+.insitu-flow-split-label { margin: 10px 0 0; font-size: .86rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--color-accent-strong); text-align: center; }
+.insitu-flow-fork { display: block; width: 100%; max-width: 520px; height: 26px; margin: -6px auto -4px; }
+.insitu-flow-fork path { fill: none; stroke: var(--color-accent-strong); stroke-width: 2; }
+.insitu-flow-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.insitu-flow-branch { background: var(--color-surface-muted); }
+.insitu-flow-branch-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 10px; }
+.insitu-flow-branch-title { margin: 0; font-size: 1.04rem; color: var(--color-accent-strong); }
+.insitu-flow-jump { min-height: 44px; padding: 4px 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-accent-strong); font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
+.insitu-flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.insitu-flow-step { padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); }
+.insitu-flow-step h5 { margin: 0 0 4px; font-size: .92rem; text-transform: none; letter-spacing: 0; color: var(--color-text); }
+.insitu-flow-step p { margin: 0; font-size: .9rem; color: var(--color-text-secondary); }
+.insitu-sup-refs { margin-left: 3px; font-size: .75rem; font-weight: 700; }
+.insitu-sup-refs a { text-decoration: none; }
+.insitu-outcomes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.insitu-outcome-biopsy { border-color: #c9a3a3; background: #fcf6f6; }
+.insitu-outcome-follow-up { border-color: #9ec0d6; background: #f2f8fc; }
+.insitu-outcome-routine { border-color: #9dc0a8; background: #f3f9f5; }
+.insitu-flow-thumbs { margin-top: 14px; }
+.insitu-flow-thumbs h5 { margin: 0 0 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-muted); }
+.insitu-flow-thumb-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.insitu-flow-thumb-link { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-muted); color: var(--color-text); font: inherit; font-size: .82rem; font-weight: 600; text-align: left; cursor: pointer; }
+.insitu-flow-thumb-link img { width: 42px; height: 42px; flex: 0 0 auto; object-fit: cover; border-radius: 4px; background: #14191e; }
+.insitu-flow-thumb-link:focus-visible, .insitu-flow-jump:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .insitu-outcomes-grid { grid-template-columns: minmax(0, 1fr); }
+  .insitu-flow-thumb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .insitu-flow-branches { grid-template-columns: minmax(0, 1fr); }
+  .insitu-flow-fork { display: none; }
+}
+
+@media print {
+  @page { size: A5 portrait; margin: 7mm; }
+  body > header, body > nav, body > footer, .skip-link, .studio-crumbs, .studio-nav, .studio-strip, .insitu-tabs, .insitu-banner, .insitu-draft, .insitu-print-hide, .insitu-source-list, main > section:not(#inSituModule), .site-header, .site-footer { display: none !important; }
+  #inSituModule { margin: 0 !important; }
+  .insitu-header h2 { font-size: 14pt; margin: 0 0 4pt; }
+  .insitu-header .insitu-lead { font-size: 8.5pt; margin: 0 0 6pt; }
+  .insitu-panel { padding: 0; border: 0; box-shadow: none; }
+  .insitu-flow { gap: 6pt; font-size: 8pt; line-height: 1.28; }
+  .insitu-card, .insitu-flow-step { padding: 6pt 8pt; break-inside: avoid; }
+  .insitu-flow-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6pt; }
+  .insitu-outcomes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6pt; }
+  .insitu-flow-step h5, .insitu-card-title { font-size: 8.5pt; }
+  .insitu-flow-step p, .insitu-outcome li { font-size: 7.5pt; }
+  .insitu-callout { margin-top: 6pt; padding: 5pt 8pt; font-size: 7.8pt; }
+}
