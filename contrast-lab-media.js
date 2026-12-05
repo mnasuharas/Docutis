@@ -1,3 +1,4 @@
+/* Auto-generated from contrast-lab-media.json. */
 window.DOCUTIS_CONTRAST_MEDIA = [
   {
     "id": "contrast-new-01",
@@ -95,14 +96,14 @@ window.DOCUTIS_CONTRAST_MEDIA = [
     "id": "ISIC_0010396",
     "src": "assets/media/insitu/ISIC_0010396.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 540
+      "width": 1024,
+      "height": 768
     },
     "creator": "Anonymous",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_0010396/",
-    "sha256": "dde147ec5764dac41c260bcd07f5ab03cf0e14c47234183c5ce69e908cfb15bb",
+    "sha256": "c4c76161113d1ecc4d5399e5f452802654130a610d6d6dcecdfb5da24c129ba0",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
@@ -127,14 +128,14 @@ window.DOCUTIS_CONTRAST_MEDIA = [
     "id": "ISIC_0010076",
     "src": "assets/media/insitu/ISIC_0010076.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 540
+      "width": 1024,
+      "height": 768
     },
     "creator": "Anonymous",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_0010076/",
-    "sha256": "a292d780572e025f77d0c8822d4fc9dec4f93c3f15cb63c02b6b187565e873c3",
+    "sha256": "065e7ab8ceec5ce2e43c82dd31e13ec591a1d8dbef1d726d38f22b8e9dd37556",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
