@@ -8649,7 +8649,8 @@
 // Dynamic quiz text and public review labels. Keep publication titles and IDs unchanged.
   window.DOCUTIS_GERMAN_FORMAT = function (value) {
     const dictionary = window.DOCUTIS_GERMAN_LOCALE;
-    const label = key => Object.hasOwn(dictionary, key) ? dictionary[key] : key;
+    const reference = () => window.DOCUTIS_GERMAN_REFERENCE;
+    const label = key => Object.hasOwn(dictionary, key) ? dictionary[key] : (reference() && Object.hasOwn(reference(), key) ? reference()[key] : key);
     let match;
     // Generated text in case training, pattern marking and reference panels.
     const local = part => window.DOCUTIS_LOCALE?.translate?.(part) || label(part);
