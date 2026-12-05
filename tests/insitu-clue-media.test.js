@@ -24,6 +24,22 @@ test("every In Situ trunk and face clue has at least 2 verified, licensed images
   const allClues = [...(data.trunkClues || []), ...(data.faceClues || [])];
   assert.equal(allClues.length, 14);
 
+  function assertImageRec(rec) {
+    assert.ok(rec, "Missing image record");
+    assert.ok(rec.file && fs.existsSync(path.join(root, rec.file)), `Missing file ${rec.file}`);
+    if (rec.file.startsWith("assets/media/insitu-clues/")) {
+      const size = fs.statSync(path.join(root, rec.file)).size;
+      assert.ok(size <= 120 * 1024, `${rec.file} exceeds 120 KB (${size} bytes)`);
+    }
+    assert.ok(rec.width > 0 && rec.height > 0, `Invalid dimensions for ${rec.id}`);
+    assert.ok(rec.license && rec.license.name && rec.license.url, `Missing license for ${rec.id}`);
+    assert.ok(rec.attribution, `Missing attribution for ${rec.id}`);
+    assert.ok(rec.sourceUrl && rec.sourceUrl.startsWith("https://"), `Missing sourceUrl for ${rec.id}`);
+    for (const lang of ["en", "tr", "de"]) {
+      assert.ok(rec.diagnosisLabel && rec.diagnosisLabel[lang], `Missing diagnosisLabel.${lang} for ${rec.id}`);
+    }
+  }
+
   for (const clue of allClues) {
     const entry = media.clues[clue.id];
     assert.ok(entry, `Missing clue media entry for ${clue.id}`);
@@ -31,19 +47,39 @@ test("every In Situ trunk and face clue has at least 2 verified, licensed images
 
     for (const item of entry.items) {
       const rec = media.images[item.imageId];
-      assert.ok(rec, `Missing image record ${item.imageId} referenced by ${clue.id}`);
-      assert.ok(rec.file && fs.existsSync(path.join(root, rec.file)), `Missing file ${rec.file}`);
-      if (rec.file.startsWith("assets/media/insitu-clues/")) {
-        const size = fs.statSync(path.join(root, rec.file)).size;
-        assert.ok(size <= 120 * 1024, `${rec.file} exceeds 120 KB (${size} bytes)`);
+      assertImageRec(rec);
+      for (const lang of ["en", "tr", "de"]) {
+        assert.ok(item.caption && item.caption[lang], `Missing caption.${lang} for ${clue.id}/${item.imageId}`);
       }
-      assert.ok(rec.width > 0 && rec.height > 0, `Invalid dimensions for ${rec.id}`);
+    }
+  }
+});
+
+test("every In Situ inverse mimic card has >= 3 images (>= 600px long side) plus a comparison row", () => {
+  const win = loadInSituGlobals();
+  const data = win.DOCUTIS_INSITU;
+  const media = win.DOCUTIS_INSITU_CLUE_MEDIA;
+  const mimics = data.inverse && data.inverse.mimics;
+  assert.ok(Array.isArray(mimics) && mimics.length === 3, "Expected 3 inverse mimic cards");
+
+  for (const mimic of mimics) {
+    const entry = media.inverse && media.inverse[mimic.id];
+    assert.ok(entry, `Missing inverse media entry for ${mimic.id}`);
+    assert.ok(Array.isArray(entry.items) && entry.items.length >= 3, `Expected >= 3 images for ${mimic.id}`);
+    assert.ok(entry.compare && entry.compare.mimic && entry.compare.lm, `Missing comparison row for ${mimic.id}`);
+
+    const allItems = [...entry.items, entry.compare.mimic, entry.compare.lm];
+    for (const item of allItems) {
+      const rec = media.images[item.imageId];
+      assert.ok(rec, `Missing image record ${item.imageId} in ${mimic.id}`);
+      assert.ok(rec.file && fs.existsSync(path.join(root, rec.file)), `Missing file ${rec.file}`);
+      assert.ok(Math.max(rec.width, rec.height) >= 600, `Expected >= 600px long side for ${rec.id} (${rec.width}x${rec.height})`);
       assert.ok(rec.license && rec.license.name && rec.license.url, `Missing license for ${rec.id}`);
       assert.ok(rec.attribution, `Missing attribution for ${rec.id}`);
       assert.ok(rec.sourceUrl && rec.sourceUrl.startsWith("https://"), `Missing sourceUrl for ${rec.id}`);
       for (const lang of ["en", "tr", "de"]) {
         assert.ok(rec.diagnosisLabel && rec.diagnosisLabel[lang], `Missing diagnosisLabel.${lang} for ${rec.id}`);
-        assert.ok(item.caption && item.caption[lang], `Missing caption.${lang} for ${clue.id}/${item.imageId}`);
+        assert.ok(item.caption && item.caption[lang], `Missing caption.${lang} for ${mimic.id}/${item.imageId}`);
       }
     }
   }
