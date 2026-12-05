@@ -63,14 +63,14 @@
     "id": "ISIC_0010469",
     "src": "assets/media/insitu/ISIC_0010469.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 540
+      "width": 1024,
+      "height": 768
     },
     "creator": "Anonymous",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_0010469/",
-    "sha256": "a622885a53088dd8b0d349407d46e3dd23bc75562d569f72cb694f945ce6c5f6",
+    "sha256": "10fb6d75604a7edcebe7921b76a493271b87dba49f9e01b0cc2c4497503b144a",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
@@ -79,14 +79,14 @@
     "id": "ISIC_0021314",
     "src": "assets/media/insitu/ISIC_0021314.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 540
+      "width": 1600,
+      "height": 1200
     },
     "creator": "Anonymous",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_0021314/",
-    "sha256": "86610ca88ea5b488465981dee8b1275b76e09ea0135996f42297de81ca8d7168",
+    "sha256": "94b1e7144768fc67cb0188f7e39fc953d89c9657ed8a3081d49f67be25f8d1e5",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
@@ -111,14 +111,14 @@
     "id": "ISIC_0011609",
     "src": "assets/media/insitu/ISIC_0011609.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 478
+      "width": 1600,
+      "height": 1062
     },
     "creator": "Anonymous",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_0011609/",
-    "sha256": "687ba731503b5901ffad63351cdd0192b066c8bfe4b7873ddc19500496c89fb3",
+    "sha256": "40ab70faa322f43fc26ac6051a9ca69bf864420aefa58ca2ae74966fcc7ab396",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
@@ -191,14 +191,14 @@
     "id": "ISIC_0015280",
     "src": "assets/media/insitu/ISIC_0015280.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 471
+      "width": 1600,
+      "height": 1048
     },
     "creator": "Anonymous",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_0015280/",
-    "sha256": "d85b8bacfbfa603864bee9292687f470efbc1018f790d938482bd78d702ecb86",
+    "sha256": "d3fb883cf958c15cb89f21a2e977c3996912ff26c4737393d5c658f3c22d81c0",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
