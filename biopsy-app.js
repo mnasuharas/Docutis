@@ -325,6 +325,47 @@
       add(li, "a", s.url, null, { href: s.url, target: "_blank", rel: "noopener noreferrer" });
     });
 
+    if (data.pocketCard) {
+      const pc = add(root, "section", "", "insitu-panel biopsy-pocket-card", { id: "biopsyPocketCard" });
+      const bar = add(pc, "div", "", "insitu-flow-bar");
+      add(bar, "h3", pick(data.pocketCard.title), "insitu-part-title");
+      const actions = add(bar, "div", "", "insitu-flow-actions insitu-print-hide");
+      const printBtn = add(actions, "button", pick(data.pocketCard.printButton), "insitu-button insitu-primary", { type: "button" });
+      printBtn.addEventListener("click", () => { if (typeof window.print === "function") window.print(); });
+      add(actions, "span", pick(data.pocketCard.printHint), "insitu-muted");
+      const pGrid = add(pc, "div", "", "insitu-grid");
+      data.pocketCard.cards.forEach(card => {
+        const box = add(pGrid, "article", "", "insitu-card");
+        add(box, "h4", pick(card.title), "insitu-card-title");
+        const ul = add(box, "ul", "", "insitu-facts");
+        card.items.forEach(item => add(ul, "li", pick(item)));
+      });
+    }
+
+    const photoEntries = Object.entries(photos);
+    if (photoEntries.length) {
+      const gal = add(root, "details", "", "insitu-source-list biopsy-atlas-gallery", { id: "biopsyAtlasGallery" });
+      add(gal, "summary", say(
+        `Atlas Photo Index (${photoEntries.length} open-licence clinical & surgical photos)`,
+        `Atlas Fotoğraf Dizini (${photoEntries.length} açık lisanslı klinik ve cerrahi fotoğraf)`,
+        `Atlas-Bildverzeichnis (${photoEntries.length} offen lizenzierte klinische und chirurgische Fotos)`
+      ));
+      const gGrid = add(gal, "div", "", "insitu-grid");
+      photoEntries.forEach(([id, p]) => {
+        const card = add(gGrid, "article", "", "insitu-card");
+        add(card, "img", "", "biopsy-step-img", {
+          src: p.src,
+          width: String(p.width),
+          height: String(p.height),
+          alt: p.title,
+          loading: "lazy"
+        });
+        add(card, "h5", p.title, "insitu-card-title");
+        const meta = add(card, "p", `${p.creator} · `, "biopsy-step-credit");
+        add(meta, "a", p.license, null, { href: p.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
+      });
+    }
+
     add(root, "p", pick(data.disclaimer), "insitu-disclaimer insitu-disclaimer-foot", { role: "note" });
   }
 
