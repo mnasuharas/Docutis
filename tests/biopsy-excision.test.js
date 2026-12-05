@@ -167,37 +167,51 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
     assert.equal(app.querySelectorAll("svg").length, 2, "Module 2 renders 2 schematic SVGs");
   }
 
-  // Verify every English string in biopsy-data.js is present in german-locale.js
+  // Verify every English string in biopsy-data.js has a German translation (inline .de or german-locale.js)
   const { ctx } = makeDom("en");
   ctx.window.DOCUTIS_LOCALE = { translate: s => s, refresh: () => {} };
   vm.runInContext(read("biopsy-data.js"), ctx);
   vm.runInContext(germanSource, ctx);
   const dict = ctx.window.DOCUTIS_GERMAN_LOCALE;
   const data = ctx.window.DOCUTIS_BIOPSY_DATA;
-  assert.ok(dict[data.disclaimer.en], "Missing DE disclaimer");
+  const hasDe = pair => Boolean((pair && pair.de) || dict[pair?.en]);
+  assert.ok(hasDe(data.disclaimer), "Missing DE disclaimer");
   for (const mod of data.modules) {
-    assert.ok(dict[mod.title.en], `Missing DE title: ${mod.title.en}`);
-    assert.ok(dict[mod.summary.en], `Missing DE summary: ${mod.summary.en}`);
+    assert.ok(hasDe(mod.title), `Missing DE title: ${mod.title.en}`);
+    assert.ok(hasDe(mod.summary), `Missing DE summary: ${mod.summary.en}`);
     for (const s of mod.steps || []) {
-      assert.ok(dict[s.caption.en], `Missing DE step caption: ${s.caption.en}`);
-      assert.ok(dict[s.alt.en], `Missing DE step alt: ${s.alt.en}`);
+      assert.ok(hasDe(s.caption), `Missing DE step caption: ${s.caption.en}`);
+      assert.ok(hasDe(s.alt), `Missing DE step alt: ${s.alt.en}`);
+    }
+    for (const t of mod.techniques || []) {
+      assert.ok(t.title.en && t.title.tr && hasDe(t.title), `Missing translations on technique ${t.id}`);
+      assert.ok(t.indication.en && t.indication.tr && hasDe(t.indication), `Missing indication on ${t.id}`);
+      assert.ok(t.contraindication.en && t.contraindication.tr && hasDe(t.contraindication), `Missing contraindication on ${t.id}`);
+      assert.ok(t.equipment.length >= 2 && t.steps.length >= 3 && t.pitfalls.length >= 3 && t.refer.length >= 1, `Incomplete sections on ${t.id}`);
+      for (const s of t.steps) {
+        assert.ok(s.caption.en && s.caption.tr && hasDe(s.caption), `Missing step translations on ${t.id}`);
+        if (/\d/.test(s.caption.en)) assert.ok(s.citationIds && s.citationIds.length >= 1, `Step with number missing citationIds in ${t.id}`);
+        if (s.photoId) assert.ok(data.photos[s.photoId], `Unknown photoId ${s.photoId} in ${t.id}`);
+      }
     }
     for (const c of mod.cards || []) {
-      assert.ok(dict[c.title.en], `Missing DE card title: ${c.title.en}`);
-      assert.ok(dict[c.body.en], `Missing DE card body: ${c.body.en}`);
+      assert.ok(hasDe(c.title), `Missing DE card title: ${c.title.en}`);
+      assert.ok(hasDe(c.body), `Missing DE card body: ${c.body.en}`);
     }
     for (const p of mod.pitfalls.items) {
-      assert.ok(dict[p.en], `Missing DE pitfall: ${p.en}`);
+      assert.ok(hasDe(p), `Missing DE pitfall: ${p.en}`);
     }
     for (const r of mod.refer.items) {
-      assert.ok(dict[r.en], `Missing DE refer: ${r.en}`);
+      assert.ok(hasDe(r), `Missing DE refer: ${r.en}`);
     }
     if (mod.table) {
-      assert.ok(dict[mod.table.title.en], `Missing DE table title: ${mod.table.title.en}`);
-      for (const h of mod.table.headers.en) assert.ok(dict[h], `Missing DE table header: ${h}`);
+      assert.ok(hasDe(mod.table.title), `Missing DE table title: ${mod.table.title.en}`);
+      for (const h of mod.table.headers.en) assert.ok(mod.table.headers.de || dict[h], `Missing DE table header: ${h}`);
       for (const r of mod.table.rows) {
-        for (const cell of r.cells.en) {
-          assert.ok(dict[cell], `Missing DE table cell: ${cell}`);
+        if (r.cells.de) {
+          assert.equal(r.cells.de.length, r.cells.en.length, `DE table row length mismatch in ${mod.id}`);
+        } else {
+          for (const cell of r.cells.en) assert.ok(dict[cell], `Missing DE table cell: ${cell}`);
         }
       }
     }
