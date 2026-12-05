@@ -123,6 +123,30 @@
       authors: "MDPI Dermatopathology Contributors",
       year: 2026,
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511405/"
+    },
+    {
+      id: "pmc-nadir-la",
+      short: "Nadir et al. (2026, PMC13187960)",
+      title: "How to minimize pain with local anesthesia and improve patient experiences: a review (An Bras Dermatol, PMC13187960)",
+      authors: "Nadir U, Scaburi A, Cerci FB",
+      year: 2026,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13187960/"
+    },
+    {
+      id: "fachinfo-articaine",
+      short: "Fachinformation Ultracain (Articain)",
+      title: "Zusammenfassung der Merkmale des Arzneimittels: Ultracain D-S / Ultracain D (Articainhydrochlorid 40 mg/ml)",
+      authors: "Septodont GmbH",
+      year: 2025,
+      url: "https://www.ultracain.de/"
+    },
+    {
+      id: "fachinfo-mepivacaine",
+      short: "Fachinformation Scandicain (Mepivacain)",
+      title: "Fachinformation Scandicain 1% / 2% Injektionslösung (Mepivacainhydrochlorid)",
+      authors: "Aspen Germany GmbH",
+      year: 2025,
+      url: "https://www.fachinfo.de/"
     }
   ];
 
@@ -206,8 +230,8 @@
     },
     "eyelid-suturing": {
       src: "assets/media/biopsy/biopsy-eyelid-suturing.jpg",
-      width: 960,
-      height: 640,
+      width: 1200,
+      height: 800,
       creator: "Richard Balikian MD",
       title: "Upper Blepharoplasty Suture Closure",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Upper_Blepharoplasty_Suture_Closure.jpg",
@@ -228,14 +252,36 @@
     },
     "shoulder-closure": {
       src: "assets/media/biopsy/biopsy-shoulder-closure.jpg",
-      width: 960,
-      height: 720,
+      width: 1200,
+      height: 900,
       creator: "Whoisjohngalt",
       title: "Mohs Shoulder 66 Year Old",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Mohs_Shoulder_66_Year_Old.jpg",
       license: "CC0 1.0",
       licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
       consentBasis: "Close-up of shoulder wound only; no face or identifying features. Dedicated to the public domain under CC0 1.0 on Wikimedia Commons."
+    },
+    "mohs-ear": {
+      src: "assets/media/biopsy/biopsy-mohs-ear.webp",
+      width: 679,
+      height: 1200,
+      creator: "Cullen328",
+      title: "Mohs surgical defect of the ear",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Mohs_ear.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      consentBasis: "Close-up surgical photograph of the ear only; no full face depicted. Released under CC BY-SA 3.0 on Wikimedia Commons."
+    },
+    "simple-interrupted": {
+      src: "assets/media/biopsy/biopsy-simple-interrupted.webp",
+      width: 1200,
+      height: 798,
+      creator: "U.S. Navy / Wikimedia Commons",
+      title: "Simple interrupted suture placement training",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:US_Navy_100925-N-6070S-072_Members_of_U.S._Coast_Guard_Tactical_Law_Enforcement,_Det._404_practice_simple_interrupted_sutures_during_combat_casualt.jpg",
+      license: "Public domain",
+      licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+      consentBasis: "U.S. Federal Government public domain training photograph; no patient depicted."
     },
     "nail-melanoma": {
       src: "assets/media/cases/case-45-clinical.jpg",
@@ -853,6 +899,20 @@
           }
         },
         {
+          photoId: "mohs-ear",
+          caption: {
+            en: "Ear & Nose: thin skin over cartilage and free rims creates high distortion risk; refer cartilage-involving or subunit-crossing defects for Mohs/MKC.",
+            tr: "Kulak ve Burun: kıkırdak üzerindeki ince deri ve serbest kenarlar yüksek çekilme riski taşır; kıkırdak veya alt ünite defektlerini Mohs/MKC'ye yönlendirin.",
+            de: "Ohr und Nase: Dünne Haut über Knorpel und freien Rändern birgt hohes Verziehungsrisiko; knorpelnahe Defekte für MKC/Mohs überweisen."
+          },
+          alt: {
+            en: "Post-Mohs surgical defect of the ear showing exposed cartilage contour",
+            tr: "Kıkırdak konturunu gösteren kulak Mohs cerrahi defekti",
+            de: "Mohs-Operationsdefekt am Ohr mit Knorpelkontur"
+          },
+          citationIds: ["awmf-bcc"]
+        },
+        {
           photoId: "scalp-closure",
           caption: {
             en: "Scalp / Forehead: bevel incisions parallel to hair shafts and control brisk galeal bleeding; larger defects require flap planning.",
@@ -903,6 +963,19 @@
           body: {
             en: "Respect cosmetic subunits and avoid distorting free margins (eyelid, lip, nasal ala). Temporal branch of CN VII: runs superficially over the zygomatic arch inside the triangle (0.5 cm below tragus to 1.5–2.0 cm above lateral brow and 1.5–2.0 cm lateral to outer canthus) — injury causes frontalis paralysis. Marginal mandibular branch: runs up to 1–2 cm below the inferior mandibular border posterior to the facial vessels — injury causes asymmetric smile/lower lip drop.",
             tr: "Kozmetik alt ünitelere uyun ve serbest kenarları (göz kapağı, dudak, burun kanadı) çekmeyin. Fasiyal sinirin temporal dalı: zigomatik ark üzerinde yüzeyel seyreder (tragustan 0,5 cm aşağıdan lateral kaşın 1,5–2,0 cm üstüne ve dış kantusun 1,5–2,0 cm lateraline uzanan üçgen) — yaralanması frontalis felcine yol açar. Marjinal mandibular dal: fasiyal damarların posteriorunda mandibula alt kenarının 1–2 cm altına dek inebilir — yaralanması asimetrik gülümsemeye yol açar."
+          },
+          citationIds: ["pmc-myckatyn-nerve"]
+        },
+        {
+          title: {
+            en: "Posterior Cervical Triangle: Spinal Accessory Nerve (CN XI)",
+            tr: "Arka Servikal Üçgen: Spinal Aksesuar Sinir (CN XI)",
+            de: "Hinteres Halsdreieck: Nervus accessorius (N. XI)"
+          },
+          body: {
+            en: "In the posterior cervical triangle, the spinal accessory nerve courses superficially beneath skin and subcutaneous fat along the posterior border of the sternocleidomastoid toward the trapezius. Deep excision or blind undermining here risks trapezius palsy and winging/shoulder drop; keep biopsies superficial or refer.",
+            tr: "Arka servikal üçgende spinal aksesuar sinir sternokleidomastoid kasın arka kenarından trapeziusa doğru deri ve subkutan yağ dokusunun hemen altında yüzeyel seyreder. Burada derin eksizyon veya kör undermining trapezius felcine yol açabilir; biyopsiyi yüzeyel tutun veya sevk edin.",
+            de: "Im hinteren Halsdreieck verläuft der N. accessorius oberflächlich unter Haut und Subkutis vom Hinterrand des M. sternocleidomastoideus zum M. trapezius. Tiefe Exzisionen oder blindes Unterminieren riskieren eine Trapeziusparese; Eingriffe oberflächlich halten oder überweisen."
           },
           citationIds: ["pmc-myckatyn-nerve"]
         },
@@ -969,7 +1042,7 @@
           }
         ]
       },
-      sourceIds: ["pmc-myckatyn-nerve", "awmf-melanoma", "pmc-grover-nail", "pmc-dika-nail", "pmc-alguire"]
+      sourceIds: ["pmc-myckatyn-nerve", "awmf-melanoma", "awmf-bcc", "pmc-grover-nail", "pmc-dika-nail", "pmc-alguire"]
     },
     {
       id: "anaesthesia",
@@ -978,6 +1051,106 @@
       summary: {
         en: "Safe maximum lidocaine dosing, modern evidence on epinephrine in digits and nose, and evidence-based antithrombotic management.",
         tr: "Güvenli maksimum lidokain dozları, parmak ve burunda adrenalin kullanımına dair güncel kanıtlar ve kanıta dayalı antikoagülan/antiagregan yönetimi."
+      },
+      techniques: [
+        {
+          id: "local-anaesthesia-infiltration",
+          title: {
+            en: "Local Infiltration, Buffering & Field Block",
+            tr: "Lokal İnfiltrasyon, Tamponlama ve Alan Bloğu",
+            de: "Lokale Infiltration, Pufferung und Feldblockade"
+          },
+          indication: {
+            en: "Outpatient skin biopsies, excisions, and repair; field block (ring infiltration around the perimeter) is preferred when direct intralesional injection would distort anatomy or spread infection.",
+            tr: "Poliklinik deri biyopsileri, eksizyonlar ve onarım; doğrudan lezyon içi enjeksiyonun anatomiyi bozacağı veya enfeksiyonu yayacağı durumlarda alan bloğu tercih edilir.",
+            de: "Ambulante Hautbiopsien, Exzisionen und Wundverschluss; die Feldblockade wird bevorzugt, wenn eine direkte Infiltration die Anatomie verzieht oder eine Infektion verschleppt."
+          },
+          indicationCitations: ["pmc-nadir-la", "pmc-alguire"],
+          contraindication: {
+            en: "True amide anaesthetic allergy or exceeding weight-based maximum doses; avoid epinephrine in active Raynaud's phenomenon, severe peripheral arterial disease, or thromboangiitis obliterans.",
+            tr: "Gerçek amid lokal anestezik alerjisi veya kiloya göre maksimum dozun aşılması; aktif Raynaud, ağır periferik arter hastalığı veya tromboanjiitis obliteransta adrenalinden kaçının.",
+            de: "Echte Amid-Allergie oder Überschreiten der gewichtsbezogenen Maximaldosis; bei aktivem Raynaud-Syndrom, schwerer pAVK oder Endangiitis obliterans auf Adrenalin verzichten."
+          },
+          contraindicationCitations: ["pmc-lalonde-epi", "fachinfo-articaine"],
+          equipment: [
+            { en: "30G (or 27G) fine needle and 3–5 ml syringe", tr: "30G (veya 27G) ince iğne ve 3–5 ml enjektör", de: "30G- (oder 27G-) Kanüle und 3–5-ml-Spritze" },
+            { en: "Lidocaine 1%–2%, articaine 4%, or mepivacaine 1%–2% (± epinephrine 1:100,000–1:200,000)", tr: "Lidokain %1–2, artikain %4 veya mepivakain %1–2 (± adrenalin 1:100.000–1:200.000)", de: "Lidocain 1–2 %, Articain 4 % oder Mepivacain 1–2 % (± Adrenalin 1:100.000–1:200.000)" },
+            { en: "Optional sodium bicarbonate 8.4% (1:9–1:10) for buffering acidic epinephrine solutions", tr: "Asidik adrenalinli çözeltileri tamponlamak için isteğe bağlı %8,4 sodyum bikarbonat (1:9–1:10)", de: "Optional Natriumbicarbonat 8,4 % (1:9–1:10) zur Pufferung saurer Adrenalin-Lösungen" }
+          ],
+          steps: [
+            {
+              caption: { en: "Calculate the patient's weight-based maximum dose before drawing up solution and mark the lesion border prior to injection.", tr: "Çözeltiyi çekmeden önce kiloya göre maksimum dozu hesaplayın ve enjeksiyon öncesi lezyon sınırını işaretleyin.", de: "Vor dem Aufziehen gewichtsbezogene Maximaldosis berechnen und Läsionsgrenzen markieren." },
+              citationIds: ["pmc-alguire", "fachinfo-articaine"]
+            },
+            {
+              caption: { en: "Warm the solution toward body temperature and buffer acidic lidocaine-epinephrine (1:9–1:10 with 8.4% sodium bicarbonate) to reduce injection sting.", tr: "Enjeksiyon yanmasını azaltmak için çözeltiyi vücut sıcaklığına yaklaştırın ve asidik adrenalinli lidokaini (%8,4 bikarbonat ile 1:9–1:10) tamponlayın.", de: "Lösung anwärmen und saure Lidocain-Adrenalin-Lösung (1:9–1:10 mit Natriumbicarbonat 8,4 %) puffern, um den Injektionsschmerz zu senken." },
+              citationIds: ["pmc-nadir-la"]
+            },
+            {
+              caption: { en: "Insert a 30G needle into the subdermal plane, aspirate in vascular zones, and inject slowly while advancing (or perform a perimeter field block).", tr: "30G iğneyi subdermal plana yerleştirin, damarlı bölgelerde aspire edin ve yavaşça ilerleterek enjekte edin (veya çevre alan bloğu yapın).", de: "30G-Kanüle subdermal einführen, in gefäßreichen Zonen aspirieren und langsam injizieren (bzw. Feldblockade um das Areal setzen)." },
+              citationIds: ["pmc-nadir-la", "pmc-alguire"]
+            },
+            {
+              caption: { en: "Wait 7–10 minutes after epinephrine-containing infiltration before incising so vasoconstriction reaches peak haemostatic effect.", tr: "Vazokonstriktif hemostazın tepe etkisine ulaşması için adrenalinli infiltrasyondan sonra kesi öncesi 7–10 dakika bekleyin.", de: "Nach Adrenalin-haltiger Infiltration 7–10 Minuten bis zum Schnitt warten, damit die Vasokonstriktion voll einsetzt." },
+              citationIds: ["pmc-lalonde-epi"]
+            }
+          ],
+          pitfalls: [
+            { en: "Injecting rapidly into the tight superficial dermis, causing unnecessary pain.", tr: "Sıkı yüzeyel dermise hızlı enjeksiyon yaparak gereksiz ağrı oluşturmak.", de: "Zu rasche Injektion in die straffe oberflächliche Dermis (starker Schmerz)." },
+            { en: "Incising immediately before epinephrine vasoconstriction takes effect.", tr: "Adrenalin vazokonstriksiyonu başlamadan hemen kesi yapmak.", de: "Sofortige Inzision vor Eintritt der Adrenalin-Vasokonstriktion." },
+            { en: "Forgetting to aspirate or exceeding maximum mg/kg limits in elderly or low-weight patients.", tr: "Yaşlı veya düşük kilolu hastalarda aspirasyonu unutmak ya da mg/kg üst sınırını aşmak.", de: "Fehlende Aspiration oder Überschreiten der mg/kg-Grenze bei älteren oder untergewichtigen Patienten." }
+          ],
+          refer: [
+            { en: "Extensive field reconstructions exceeding safe local anaesthetic limits or suspected true amide allergy.", tr: "Güvenli lokal anestezik doz sınırını aşan geniş onarımlar veya gerçek amid alerjisi şüphesi.", de: "Ausgedehnte Rekonstruktionen oberhalb der LA-Maximaldosis oder Verdacht auf echte Amid-Allergie." }
+          ]
+        }
+      ],
+      table: {
+        title: {
+          en: "Maximum Single-Session Local Anaesthetic Doses (Adults)",
+          tr: "Erişkinlerde Tek Seans Maksimum Lokal Anestezik Dozları",
+          de: "Maximale Einzeldosen von Lokalanästhetika (Erwachsene)"
+        },
+        citationIds: ["pmc-alguire", "fachinfo-articaine", "fachinfo-mepivacaine"],
+        headers: {
+          en: ["Agent", "Max Weight-Based Dose", "Typical Adult Cap", "Notes"],
+          tr: ["Ajan", "Maks. Kiloya Göre Doz", "Tipik Erişkin Üst Sınır", "Notlar"],
+          de: ["Wirkstoff", "Max. Dosis (kg KG)", "Übliche Obergrenze", "Hinweise"]
+        },
+        rows: [
+          {
+            cells: {
+              en: ["Lidocaine (plain)", "4.5 mg/kg", "~300–350 mg", "Always use the lowest effective dose."],
+              tr: ["Lidokain (adrenalinsiz)", "4,5 mg/kg", "~300–350 mg", "Her zaman etkili en düşük dozu kullanın."],
+              de: ["Lidocain (ohne Adrenalin)", "4,5 mg/kg", "~300–350 mg", "Stets kleinste wirksame Dosis verwenden."]
+            },
+            citationIds: ["pmc-alguire"]
+          },
+          {
+            cells: {
+              en: ["Lidocaine + epinephrine", "7 mg/kg", "~500 mg", "Wait 7–10 min for vasoconstriction."],
+              tr: ["Lidokain + adrenalin", "7 mg/kg", "~500 mg", "Vazokonstriksiyon için 7–10 dk bekleyin."],
+              de: ["Lidocain + Adrenalin", "7 mg/kg", "~500 mg", "7–10 Min. bis zur Vasokonstriktion warten."]
+            },
+            citationIds: ["pmc-alguire"]
+          },
+          {
+            cells: {
+              en: ["Articaine + epinephrine (40 mg/ml)", "7 mg/kg", "500 mg (12.5 ml)", "With aspiration control; 4 mg/kg without epinephrine."],
+              tr: ["Artikain + adrenalin (40 mg/ml)", "7 mg/kg", "500 mg (12,5 ml)", "Aspirasyon kontrolüyle; adrenalinsiz 4 mg/kg."],
+              de: ["Articain + Adrenalin (40 mg/ml)", "7 mg/kg", "500 mg (12,5 ml)", "Unter Aspirationskontrolle; ohne Adrenalin 4 mg/kg."]
+            },
+            citationIds: ["fachinfo-articaine"]
+          },
+          {
+            cells: {
+              en: ["Mepivacaine (1%–2%)", "~3 mg/kg (ENT) / ~6 mg/kg (periph.)", "200 mg (ENT) / 400 mg (periph.)", "Lower doses in frail or hepatic-impaired patients."],
+              tr: ["Mepivakain (%1–2)", "~3 mg/kg (KBB) / ~6 mg/kg (perif.)", "200 mg (KBB) / 400 mg (perif.)", "Düşkün veya karaciğer yetmezlikli hastalarda doz azaltın."],
+              de: ["Mepivacain (1–2 %)", "~3 mg/kg (HNO) / ~6 mg/kg (periph.)", "200 mg (HNO) / 400 mg (periph.)", "Reduzierte Dosis bei geschwächten oder leberkranken Patienten."]
+            },
+            citationIds: ["fachinfo-mepivacaine"]
+          }
+        ]
       },
       cards: [
         {
@@ -1027,7 +1200,7 @@
           }
         ]
       },
-      sourceIds: ["pmc-lalonde-epi", "scherer-antithrombotic", "pmc-alguire"]
+      sourceIds: ["pmc-lalonde-epi", "scherer-antithrombotic", "pmc-alguire", "pmc-nadir-la", "fachinfo-articaine", "fachinfo-mepivacaine"]
     },
     {
       id: "closure",
@@ -1038,6 +1211,20 @@
         tr: "Katmanlı kapatma gerilimi ve skar genişlemesini azaltır. Sütür kalınlığını ve dikiş alma zamanını anatomik bölgeye göre belirleyin."
       },
       steps: [
+        {
+          photoId: "simple-interrupted",
+          caption: {
+            en: "Simple interrupted sutures allow precise edge eversion and individual tension adjustment along straight or curved defects.",
+            tr: "Basit tek tek sütürler düz veya kavisli defektlerde hassas kenar eversiyonu ve her dikişte ayrı gerginlik ayarı sağlar.",
+            de: "Einzelknopfnähte ermöglichen eine präzise Wundrand-Eversion und individuelle Spannungsanpassung."
+          },
+          alt: {
+            en: "Placement of simple interrupted sutures with needle driver and forceps",
+            tr: "Portegü ve penset ile basit tek tek sütür yerleştirilmesi",
+            de: "Platzierung von Einzelknopfnähten mit Nadelhalter und Pinzette"
+          },
+          citationIds: ["pmc-alguire"]
+        },
         {
           photoId: "eyelid-suturing",
           caption: {
@@ -1059,6 +1246,106 @@
             en: "Healing shoulder excision scar one week post-operatively",
             tr: "Ameliyattan bir hafta sonra omuzda iyileşen eksizyon skarı"
           }
+        }
+      ],
+      techniques: [
+        {
+          id: "under-buried-dermal",
+          title: {
+            en: "Haemostasis, Undermining & Deep Dermal Buried Sutures",
+            tr: "Hemostaz, Undermining ve Derin Dermal Gömülü Sütürler",
+            de: "Blutstillung, Unterminierung und tief-dermale versenkte Naht"
+          },
+          indication: {
+            en: "High-tension wounds (trunk, back, extremities) and defects >5–6 mm wide to offload epidermal tension and prevent scar widening.",
+            tr: "Epidermal gerilimi azaltmak ve skar genişlemesini önlemek için yüksek gerilimli yaralar (gövde, sırt, ekstremite) ve >5–6 mm defektler.",
+            de: "Spannungsreiche Wunden (Rumpf, Rücken, Extremitäten) und Defekte >5–6 mm Breite zur Entlastung der Epidermis und Vermeidung breiter Narben."
+          },
+          indicationCitations: ["pmc-alguire", "pmc-kang-dogear"],
+          contraindication: {
+            en: "Infected/contaminated wounds or thin-dermis areas (e.g. pretibial elderly skin) where buried sutures tear through or spit.",
+            tr: "Enfekte/kontamine yaralar veya gömülü sütürün yırtılacağı/dışarı atılacağı ince dermisli alanlar (ör. yaşlı pretibial deri).",
+            de: "Infizierte Wunden oder sehr dünne Dermis (z. B. atrophe Unterschenkelhaut), wo versenkte Nähte ausreißen."
+          },
+          contraindicationCitations: ["pmc-alguire"],
+          equipment: [
+            { en: "Bipolar/monopolar cautery or ligation for haemostasis; blunt-tipped undermining scissors", tr: "Hemostaz için bipolar/monopolar koter veya ligasyon; küt uçlu undermining makası", de: "Bipolare/monopolare Koagulation zur Blutstillung; stumpfe Präparierschere" },
+            { en: "Absorbable braided or monofilament dermal suture (3-0 to 5-0 by region)", tr: "Bölgeye göre emilebilir örgülü veya monofilaman dermal sütür (3-0 – 5-0)", de: "Resorbierbares Nahtmaterial (3-0 bis 5-0 je nach Region)" }
+          ],
+          steps: [
+            {
+              caption: { en: "Achieve meticulous haemostasis before undermining or closing so dead space does not collect a haematoma.", tr: "Ölü boşlukta hematom birikmemesi için undermining ve kapatma öncesinde özenli hemostaz sağlayın.", de: "Vor dem Unterminieren und Verschluss sorgfältige Blutstillung zur Hämatomprophylaxe." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Undermine symmetrically in the superficial subcutaneous fat plane (avoiding superficial facial/neck nerve danger zones).", tr: "Yüzeyel subkutan yağ planında simetrik undermining yapın (yüz/boyun sinir tehlike bölgelerinden kaçının).", de: "Symmetrisches Unterminieren in der oberflächlichen Subkutis (Nerven-Gefahrenzonen aussparen)." },
+              citationIds: ["pmc-myckatyn-nerve", "pmc-alguire"]
+            },
+            {
+              caption: { en: "Place inverted buried dermal sutures (deep-to-superficial on far side, superficial-to-deep on near side) so the knot sits deep.", tr: "Düğümün derinde kalması için ters gömülü dermal sütürler atın (karşıda derinden yüzeye, yakında yüzeyden derine).", de: "Versenkte tief-dermale Einzelknopfnähte legen (tief-oberflächlich, dann oberflächlich-tief), sodass der Knoten in der Tiefe liegt." },
+              photoId: "shoulder-closure",
+              alt: { en: "Healing shoulder excision scar one week post-operatively", tr: "Ameliyattan bir hafta sonra omuzda iyileşen eksizyon skarı", de: "Abheilende Schulterexzisionsnarbe eine Woche postoperativ" },
+              citationIds: ["pmc-alguire"]
+            }
+          ],
+          pitfalls: [
+            { en: "Placing the buried knot too superficially, causing suture spitting through the epidermis.", tr: "Gömülü düğümü çok yüzeyel bırakmak; epidermisten sütür atmasına (spitting) yol açar.", de: "Zu oberflächliche Knotenlage mit späterer Fadenabstoßung." },
+            { en: "Deep blind undermining in the temple or posterior cervical triangle.", tr: "Şakak bölgesinde veya arka servikal üçgende kör derin undermining yapmak.", de: "Tiefes blindes Unterminieren an Schläfe oder lateralem Halsdreieck." },
+            { en: "Closing over active oozing without pressure or cautery.", tr: "Aktif sızıntı üzerine baskı veya koter olmadan kapatmak.", de: "Verschluss über aktiver Sickerblutung ohne Blutstillung." }
+          ],
+          refer: [
+            { en: "Persistent arterial bleeding or large defects still under high tension after proper undermining.", tr: "Durmayan arteriyel kanama veya uygun undermining sonrası hâlâ yüksek gerilim altında kalan geniş defektler.", de: "Persistierende arterielle Blutung oder große Defekte trotz korrekter Unterminierung unter starker Spannung." }
+          ]
+        },
+        {
+          id: "epidermal-suture-types",
+          title: {
+            en: "Simple Interrupted, Mattress & Running Subcuticular Sutures",
+            tr: "Basit Tek, Matris ve Devamlı Subkutiküler Sütürler",
+            de: "Einzelknopf-, Rückstich- und fortlaufende Intrakutannaht"
+          },
+          indication: {
+            en: "Simple interrupted: versatile standard closure. Vertical mattress (Donati): strong edge eversion on thick/inverted skin. Horizontal mattress: distributes tension on friable edges. Running subcuticular: avoids track marks on low-tension linear wounds.",
+            tr: "Basit tek: çok yönlü standart kapatma. Vertikal matris (Donati): kalın/içe dönük kenarlarda güçlü eversiyon. Horizontal matris: frajil kenarlarda gerilimi dağıtır. Devamlı subkutiküler: düşük gerilimli düz yaralarda dikiş izini önler.",
+            de: "Einzelknopfnaht: universeller Standard. Vertikale Rückstichnaht (Donati): kräftige Eversion bei dicker Haut. Horizontale Rückstichnaht: Spannungsverteilung bei fragilen Rändern. Fortlaufende Intrakutannaht: keine Stichkanalmarken bei geringer Spannung."
+          },
+          indicationCitations: ["pmc-alguire"],
+          contraindication: {
+            en: "Avoid tight running subcuticular sutures on high-tension or contaminated wounds where localized drainage/release may be needed.",
+            tr: "Lokal drenaj veya tek dikiş alımı gerekebilecek yüksek gerilimli veya kontamine yaralarda sıkı devamlı subkutiküler sütürden kaçının.",
+            de: "Keine fortlaufende Intrakutannaht bei hoher Spannung oder kontaminierten Wunden, bei denen einzelne Fäden gelöst werden müssten."
+          },
+          contraindicationCitations: ["pmc-alguire"],
+          equipment: [
+            { en: "Needle driver, toothed/atraumatic forceps, suture scissors", tr: "Portegü, dişli/atravmatik penset, sütür makası", de: "Nadelhalter, chirurgische/atraumatische Pinzette, Fadenschere" },
+            { en: "Non-absorbable monofilament (3-0 to 6-0) or absorbable monofilament for subcuticular closure", tr: "Emilmeyen monofilaman (3-0 – 6-0) veya subkutiküler kapatma için emilebilir monofilaman", de: "Nicht-resorbierbares Monofilament (3-0 bis 6-0) oder resorbierbares Monofilament intrakutan" }
+          ],
+          steps: [
+            {
+              caption: { en: "Enter the skin perpendicularly at 90° with equal bite depth and width on both sides to achieve natural edge eversion.", tr: "Doğal kenar eversiyonu için her iki tarafta eşit derinlik ve genişlikte 90° dik açıyla girin.", de: "Senkrechter Einstich im 90°-Winkel mit symmetrischer Stichbreite und -tiefe für eine natürliche Eversion." },
+              photoId: "simple-interrupted",
+              alt: { en: "Placement of simple interrupted sutures with needle driver and forceps", tr: "Portegü ve penset ile basit tek tek sütür yerleştirilmesi", de: "Platzierung von Einzelknopfnähten mit Nadelhalter und Pinzette" },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Use vertical mattress ('far-far, near-near') when edges tend to invert, or horizontal mattress for friable skin.", tr: "Kenarlar içe dönüyorsa vertikal matris ('uzak-uzak, yakın-yakın'), frajil deride horizontal matris kullanın.", de: "Vertikale Rückstichnaht ('weit-weit, nah-nah') bei einrollenden Rändern, horizontale Rückstichnaht bei fragiler Haut." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "In cosmetic facial creases, place fine 5-0 or 6-0 monofilament sutures and remove in 3–5 days.", tr: "Kozmetik yüz kıvrımlarında ince 5-0 veya 6-0 monofilaman sütürler koyun ve 3–5 günde alın.", de: "In fazialen Falten feines 5-0/6-0 Monofilament verwenden und nach 3–5 Tagen entfernen." },
+              photoId: "eyelid-suturing",
+              alt: { en: "Fine monofilament suture placement along the upper eyelid crease", tr: "Üst göz kapağı kıvrımı boyunca ince monofilaman sütür yerleştirilmesi", de: "Feine Monofilamentnaht in der Oberlidumschlagfalte" },
+              citationIds: ["pmc-alguire"]
+            }
+          ],
+          pitfalls: [
+            { en: "Tying knots too tightly, strangulating oedematous wound edges.", tr: "Düğümleri aşırı sıkı bağlayarak ödemli yara kenarlarını boğmak.", de: "Zu fest geknotete Nähte mit Strangulation ödematöser Wundränder." },
+            { en: "Leaving facial sutures beyond 5 days, causing permanent railroad track marks.", tr: "Yüz dikişlerini 5 günden uzun bırakarak kalıcı tren rayı izine yol açmak.", de: "Belassen von Gesichtsnähten über 5 Tage hinaus (Stichkanalnarben)." },
+            { en: "Uneven bite depths creating a step-off deformity across the scar.", tr: "Eşitsiz dikiş derinlikleriyle skarda basamaklanma (step-off) oluşturmak.", de: "Ungleiche Stichtiefen mit Stufenbildung entlang der Narbe." }
+          ],
+          refer: [
+            { en: "Wound edges that cannot approximate without blanching, or complex multi-layer facial subunit repairs.", tr: "Soluklaşma olmadan yaklaşmayan yara dudakları veya karmaşık çok katmanlı yüz alt ünite onarımları.", de: "Wundränder, die sich nicht ohne Abblassung adaptieren lassen, oder komplexe faziale Untereinheiten." }
+          ]
         }
       ],
       table: {
