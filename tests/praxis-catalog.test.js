@@ -184,12 +184,13 @@ test("Praxis treatment blocks are complete in Turkish, German, and English, with
   assert.doesNotMatch(pilot, /currently available in Turkish and German/);
 });
 
-test("Praxis Batch 1-3 treatment blocks (60 chapters) are complete in TR/DE/EN without language leakage", () => {
+test("Praxis Batch 1-4 treatment blocks (79 chapters) are complete in TR/DE/EN without language leakage", () => {
   const ctx = vm.createContext({ window: {} });
   vm.runInContext(read("praxis-treatments.js"), ctx);
   vm.runInContext(read("praxis-treatments-b1.js"), ctx);
   vm.runInContext(read("praxis-treatments-b2.js"), ctx);
   vm.runInContext(read("praxis-treatments-b3.js"), ctx);
+  vm.runInContext(read("praxis-treatments-b4.js"), ctx);
   const treatments = ctx.window.DOCUTIS_PRAXIS_TREATMENTS;
   const batchIds = [
     "1.1", "1.2", "1.3", "1.4", "1.5", "1.8", "1.9", "1.10", "1.11", "1.12",
@@ -197,7 +198,9 @@ test("Praxis Batch 1-3 treatment blocks (60 chapters) are complete in TR/DE/EN w
     "1.28", "1.29", "1.30", "1.31", "1.32", "1.33", "1.34", "1.35", "1.36", "1.38",
     "1.40", "1.42", "1.44", "1.45", "1.46", "1.47", "1.50", "1.51", "1.52", "1.53",
     "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10",
-    "2.11", "2.12", "2.13", "2.14", "2.15", "2.16", "2.17", "2.18", "2.19", "2.20"
+    "2.11", "2.12", "2.13", "2.14", "2.15", "2.16", "2.17", "2.18", "2.19", "2.20",
+    "2.21", "2.22", "2.23", "2.24", "2.25", "2.26", "2.27", "2.28", "2.29", "2.30",
+    "2.31", "2.32", "2.33", "2.34", "2.35", "2.36", "2.37", "2.38", "2.39"
   ];
   for (const id of batchIds) {
     const entry = treatments[id];
