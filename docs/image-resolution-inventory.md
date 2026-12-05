@@ -4,7 +4,7 @@ Total referenced images with long edge < 800 px: **339** (split into 3 equal bat
 
 - **Batch 1 (`#1`–`#113`):** 113 images (`biopsy`, `cases`, `contrast-lab`, `insitu-clues`, `insitu` ISIC_0000000–ISIC_0027930) — **19 upgraded (`720x540 -> 1024x768` WebP)**, **94 no higher-res source**
 - **Batch 2 (`#114`–`#226`):** 113 images (`insitu` `ISIC_0010467`–`ISIC_0065874`) — **113 upgraded (WebP, 1024–1600 px long edge)**, **0 no higher-res source**
-- **Batch 3 (`#227`–`#339`):** 113 images (`insitu` ISIC_0065890–ISIC_9997614, `pink`, `quiz`)
+- **Batch 3 (`#227`–`#339`):** 113 images (`insitu` `ISIC_1504885`–`ISIC_9997614`, `pink`, `quiz`) — **96 upgraded (WebP, 1024–1600 px long edge)**, **17 no higher-res source**
 
 | # | Batch | Path | Original Size | Used In | Recorded Source / Licence | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -234,116 +234,116 @@ Total referenced images with long edge < 800 px: **339** (split into 3 equal bat
 | 224 | 2 | `assets/media/insitu/ISIC_1212424.jpg` | 720x405 (36.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1212424/ | upgraded (720x405 -> 1600x900 WebP, 103 KB) |
 | 225 | 2 | `assets/media/insitu/ISIC_1327512.jpg` | 720x540 (44.3 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1327512/ | upgraded (720x540 -> 1600x1200 WebP, 79.2 KB) |
 | 226 | 2 | `assets/media/insitu/ISIC_1440160.jpg` | 720x405 (25 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1440160/ | upgraded (720x405 -> 1600x900 WebP, 58.2 KB) |
-| 227 | 3 | `assets/media/insitu/ISIC_1546866.jpg` | 720x540 (30.3 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_1546866/ | pending |
-| 228 | 3 | `assets/media/insitu/ISIC_1558504.jpg` | 720x540 (31.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1558504/ | pending |
-| 229 | 3 | `assets/media/insitu/ISIC_1632949.jpg` | 720x538 (26.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1632949/ | pending |
-| 230 | 3 | `assets/media/insitu/ISIC_1685962.jpg` | 720x540 (41.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1685962/ | pending |
-| 231 | 3 | `assets/media/insitu/ISIC_1703885.jpg` | 720x540 (46.6 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_1703885/ | pending |
-| 232 | 3 | `assets/media/insitu/ISIC_1819418.jpg` | 720x540 (37.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1819418/ | pending |
-| 233 | 3 | `assets/media/insitu/ISIC_1833509.jpg` | 720x540 (39.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1833509/ | pending |
-| 234 | 3 | `assets/media/insitu/ISIC_1879385.jpg` | 720x538 (32.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1879385/ | pending |
-| 235 | 3 | `assets/media/insitu/ISIC_2074649.jpg` | 720x480 (15.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2074649/ | pending |
-| 236 | 3 | `assets/media/insitu/ISIC_2185005.jpg` | 720x540 (30.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2185005/ | pending |
-| 237 | 3 | `assets/media/insitu/ISIC_2225182.jpg` | 720x405 (39.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2225182/ | pending |
-| 238 | 3 | `assets/media/insitu/ISIC_2248597.jpg` | 640x480 (26.5 KB) | contrast-lab-media.js, contrast-lab-media.json, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2248597/ | pending |
-| 239 | 3 | `assets/media/insitu/ISIC_2251334.jpg` | 720x405 (20.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2251334/ | pending |
-| 240 | 3 | `assets/media/insitu/ISIC_2310935.jpg` | 720x540 (35.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2310935/ | pending |
-| 241 | 3 | `assets/media/insitu/ISIC_2438481.jpg` | 720x405 (19 KB) | contrast-lab-media.js, contrast-lab-media.json, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2438481/ | pending |
-| 242 | 3 | `assets/media/insitu/ISIC_2818959.jpg` | 720x540 (49.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2818959/ | pending |
-| 243 | 3 | `assets/media/insitu/ISIC_2850215.jpg` | 720x540 (34.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2850215/ | pending |
-| 244 | 3 | `assets/media/insitu/ISIC_2884038.jpg` | 720x540 (40.9 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2884038/ | pending |
-| 245 | 3 | `assets/media/insitu/ISIC_2884058.jpg` | 720x405 (39.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2884058/ | pending |
-| 246 | 3 | `assets/media/insitu/ISIC_2891360.jpg` | 720x540 (41.4 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_2891360/ | pending |
-| 247 | 3 | `assets/media/insitu/ISIC_3118406.jpg` | 720x405 (34 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3118406/ | pending |
-| 248 | 3 | `assets/media/insitu/ISIC_3450017.jpg` | 720x538 (33.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3450017/ | pending |
-| 249 | 3 | `assets/media/insitu/ISIC_3450746.jpg` | 720x540 (26.8 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_3450746/ | pending |
-| 250 | 3 | `assets/media/insitu/ISIC_3512744.jpg` | 720x540 (46 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3512744/ | pending |
-| 251 | 3 | `assets/media/insitu/ISIC_3635644.jpg` | 720x540 (29.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3635644/ | pending |
-| 252 | 3 | `assets/media/insitu/ISIC_3807635.jpg` | 720x540 (34.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_3807635/ | pending |
-| 253 | 3 | `assets/media/insitu/ISIC_3842916.jpg` | 720x540 (33.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3842916/ | pending |
-| 254 | 3 | `assets/media/insitu/ISIC_3919941.jpg` | 720x540 (32 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3919941/ | pending |
-| 255 | 3 | `assets/media/insitu/ISIC_3937563.jpg` | 720x405 (31.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3937563/ | pending |
-| 256 | 3 | `assets/media/insitu/ISIC_3945700.jpg` | 720x538 (40.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3945700/ | pending |
-| 257 | 3 | `assets/media/insitu/ISIC_3980802.jpg` | 720x540 (54.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3980802/ | pending |
-| 258 | 3 | `assets/media/insitu/ISIC_3993924.jpg` | 720x538 (26.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3993924/ | pending |
-| 259 | 3 | `assets/media/insitu/ISIC_4046072.jpg` | 720x538 (30 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4046072/ | pending |
-| 260 | 3 | `assets/media/insitu/ISIC_4207959.jpg` | 720x540 (43.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4207959/ | pending |
-| 261 | 3 | `assets/media/insitu/ISIC_4212546.jpg` | 720x540 (33.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4212546/ | pending |
-| 262 | 3 | `assets/media/insitu/ISIC_4235197.jpg` | 720x540 (39.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4235197/ | pending |
-| 263 | 3 | `assets/media/insitu/ISIC_4320764.jpg` | 720x540 (37.7 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4320764/ | pending |
-| 264 | 3 | `assets/media/insitu/ISIC_4359352.jpg` | 720x540 (48 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4359352/ | pending |
-| 265 | 3 | `assets/media/insitu/ISIC_4409740.jpg` | 720x540 (31 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4409740/ | pending |
-| 266 | 3 | `assets/media/insitu/ISIC_4510530.jpg` | 720x540 (25.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4510530/ | pending |
-| 267 | 3 | `assets/media/insitu/ISIC_4545112.jpg` | 720x538 (27.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4545112/ | pending |
-| 268 | 3 | `assets/media/insitu/ISIC_4784469.jpg` | 720x540 (63.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4784469/ | pending |
-| 269 | 3 | `assets/media/insitu/ISIC_4810485.jpg` | 720x540 (36.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_4810485/ | pending |
-| 270 | 3 | `assets/media/insitu/ISIC_4846741.jpg` | 720x540 (25.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4846741/ | pending |
-| 271 | 3 | `assets/media/insitu/ISIC_4889696.jpg` | 720x540 (35 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4889696/ | pending |
-| 272 | 3 | `assets/media/insitu/ISIC_4891204.jpg` | 720x540 (45.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4891204/ | pending |
-| 273 | 3 | `assets/media/insitu/ISIC_4985027.jpg` | 720x540 (29.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4985027/ | pending |
-| 274 | 3 | `assets/media/insitu/ISIC_5015551.jpg` | 720x540 (59 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5015551/ | pending |
-| 275 | 3 | `assets/media/insitu/ISIC_5086349.jpg` | 720x540 (37.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5086349/ | pending |
-| 276 | 3 | `assets/media/insitu/ISIC_5312996.jpg` | 540x720 (39.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5312996/ | pending |
-| 277 | 3 | `assets/media/insitu/ISIC_5350216.jpg` | 720x540 (37.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5350216/ | pending |
-| 278 | 3 | `assets/media/insitu/ISIC_5388184.jpg` | 720x540 (49.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5388184/ | pending |
-| 279 | 3 | `assets/media/insitu/ISIC_5534730.jpg` | 720x540 (33.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5534730/ | pending |
-| 280 | 3 | `assets/media/insitu/ISIC_5849354.jpg` | 720x540 (29 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5849354/ | pending |
-| 281 | 3 | `assets/media/insitu/ISIC_5864088.jpg` | 720x540 (37.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5864088/ | pending |
-| 282 | 3 | `assets/media/insitu/ISIC_5889844.jpg` | 720x540 (33.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5889844/ | pending |
-| 283 | 3 | `assets/media/insitu/ISIC_6004197.jpg` | 720x540 (46.7 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_6004197/ | pending |
-| 284 | 3 | `assets/media/insitu/ISIC_6014600.jpg` | 720x540 (67.7 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6014600/ | pending |
-| 285 | 3 | `assets/media/insitu/ISIC_6073897.jpg` | 720x540 (47.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6073897/ | pending |
-| 286 | 3 | `assets/media/insitu/ISIC_6138020.jpg` | 720x540 (29.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6138020/ | pending |
-| 287 | 3 | `assets/media/insitu/ISIC_6184891.jpg` | 720x540 (39.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6184891/ | pending |
-| 288 | 3 | `assets/media/insitu/ISIC_6228536.jpg` | 720x538 (28.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6228536/ | pending |
-| 289 | 3 | `assets/media/insitu/ISIC_6299036.jpg` | 720x540 (34.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6299036/ | pending |
-| 290 | 3 | `assets/media/insitu/ISIC_6434212.jpg` | 720x540 (42 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_6434212/ | pending |
-| 291 | 3 | `assets/media/insitu/ISIC_6585351.jpg` | 540x720 (25.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6585351/ | pending |
-| 292 | 3 | `assets/media/insitu/ISIC_6674797.jpg` | 720x540 (41.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_6674797/ | pending |
-| 293 | 3 | `assets/media/insitu/ISIC_6875745.jpg` | 720x540 (38.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6875745/ | pending |
-| 294 | 3 | `assets/media/insitu/ISIC_7011923.jpg` | 720x540 (44.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7011923/ | pending |
-| 295 | 3 | `assets/media/insitu/ISIC_7081220.jpg` | 720x540 (36.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7081220/ | pending |
-| 296 | 3 | `assets/media/insitu/ISIC_7399648.jpg` | 720x540 (40.1 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_7399648/ | pending |
-| 297 | 3 | `assets/media/insitu/ISIC_7654194.jpg` | 720x540 (37.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7654194/ | pending |
-| 298 | 3 | `assets/media/insitu/ISIC_7716941.jpg` | 720x540 (33 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7716941/ | pending |
-| 299 | 3 | `assets/media/insitu/ISIC_7898880.jpg` | 720x540 (40.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7898880/ | pending |
-| 300 | 3 | `assets/media/insitu/ISIC_8080515.jpg` | 720x540 (46 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8080515/ | pending |
-| 301 | 3 | `assets/media/insitu/ISIC_8133350.jpg` | 720x540 (63.7 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8133350/ | pending |
-| 302 | 3 | `assets/media/insitu/ISIC_8423078.jpg` | 720x540 (51.7 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8423078/ | pending |
-| 303 | 3 | `assets/media/insitu/ISIC_8497457.jpg` | 720x540 (31.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8497457/ | pending |
-| 304 | 3 | `assets/media/insitu/ISIC_8661226.jpg` | 720x540 (27.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8661226/ | pending |
-| 305 | 3 | `assets/media/insitu/ISIC_8711662.jpg` | 720x540 (41.7 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8711662/ | pending |
-| 306 | 3 | `assets/media/insitu/ISIC_8727047.jpg` | 720x480 (28 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8727047/ | pending |
-| 307 | 3 | `assets/media/insitu/ISIC_8790782.jpg` | 720x405 (39 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8790782/ | pending |
-| 308 | 3 | `assets/media/insitu/ISIC_8806986.jpg` | 720x540 (52.1 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8806986/ | pending |
-| 309 | 3 | `assets/media/insitu/ISIC_8892662.jpg` | 720x540 (40.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8892662/ | pending |
-| 310 | 3 | `assets/media/insitu/ISIC_8952876.jpg` | 720x405 (40.5 KB) | contrast-lab-media.js, contrast-lab-media.json, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8952876/ | pending |
-| 311 | 3 | `assets/media/insitu/ISIC_9045599.jpg` | 720x540 (41.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9045599/ | pending |
-| 312 | 3 | `assets/media/insitu/ISIC_9088073.jpg` | 720x540 (30.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9088073/ | pending |
-| 313 | 3 | `assets/media/insitu/ISIC_9152603.jpg` | 720x480 (37 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9152603/ | pending |
-| 314 | 3 | `assets/media/insitu/ISIC_9219356.jpg` | 720x540 (35.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9219356/ | pending |
-| 315 | 3 | `assets/media/insitu/ISIC_9274936.jpg` | 720x540 (40.6 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9274936/ | pending |
-| 316 | 3 | `assets/media/insitu/ISIC_9301005.jpg` | 720x540 (41.1 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9301005/ | pending |
-| 317 | 3 | `assets/media/insitu/ISIC_9345094.jpg` | 720x405 (22.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9345094/ | pending |
-| 318 | 3 | `assets/media/insitu/ISIC_9499185.jpg` | 720x480 (19.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9499185/ | pending |
-| 319 | 3 | `assets/media/insitu/ISIC_9553857.jpg` | 720x538 (29.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9553857/ | pending |
-| 320 | 3 | `assets/media/insitu/ISIC_9626070.jpg` | 720x538 (25.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9626070/ | pending |
-| 321 | 3 | `assets/media/insitu/ISIC_9677559.jpg` | 720x540 (31.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9677559/ | pending |
-| 322 | 3 | `assets/media/insitu/ISIC_9699383.jpg` | 720x540 (26.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9699383/ | pending |
-| 323 | 3 | `assets/media/insitu/ISIC_9997614.jpg` | 720x540 (24.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9997614/ | pending |
-| 324 | 3 | `assets/media/pink/pink-01-clinical.jpg` | 664x515 (96.8 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 325 | 3 | `assets/media/pink/pink-01-dermoscopy.jpg` | 664x515 (67.9 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 326 | 3 | `assets/media/pink/pink-02-clinical.jpg` | 420x310 (55 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 327 | 3 | `assets/media/pink/pink-02-dermoscopy.jpg` | 560x633 (67.2 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 328 | 3 | `assets/media/pink/pink-03-clinical.jpg` | 415x635 (46.6 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 329 | 3 | `assets/media/pink/pink-03-dermoscopy.jpg` | 652x635 (74.3 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 330 | 3 | `assets/media/pink/pink-04-clinical.jpg` | 664x515 (77.5 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 331 | 3 | `assets/media/pink/pink-04-dermoscopy.jpg` | 664x515 (58 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | pending |
-| 332 | 3 | `assets/media/pink/pink-05-clinical.jpg` | 147x199 (11 KB) | pink-media.js, pink-media.json | CC BY — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7075/5808376/43b15baeb39c/dp0801a14g001.jpg | pending |
-| 333 | 3 | `assets/media/pink/pink-05-dermoscopy.jpg` | 480x480 (57.8 KB) | pink-media.js, pink-media.json | CC BY — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7075/5808376/43b15baeb39c/dp0801a14g001.jpg | pending |
-| 334 | 3 | `assets/media/pink/pink-07-clinical.jpg` | 598x797 (155.7 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 3.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/49fb/5707864/15ee48d688ae/IDOJ-8-523-g001.jpg | pending |
-| 335 | 3 | `assets/media/pink/pink-07-dermoscopy.jpg` | 598x573 (164 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 3.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/49fb/5707864/6c36423be183/IDOJ-8-523-g002.jpg | pending |
-| 336 | 3 | `assets/media/pink/pink-08-clinical.jpg` | 550x420 (76.5 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 4.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6c77/9549545/2da1d75ae5d1/IDOJ-13-434-g001.jpg | pending |
-| 337 | 3 | `assets/media/pink/pink-08-dermoscopy.jpg` | 539x390 (52.2 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 4.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6c77/9549545/61f2262892ab/IDOJ-13-434-g002.jpg | pending |
-| 338 | 3 | `assets/media/pink/pink-09-dermoscopy.jpg` | 755x700 (65.2 KB) | pink-media.js, pink-media.json | CC BY 4.0 — https://www.mdpi.com/cancers/cancers-18-00153/article_deploy/html/images/cancers-18-00153-g007.png | pending |
-| 339 | 3 | `assets/media/quiz/psoriasis-extensor-plaques.jpg` | 609x705 (64 KB) | media-data.js | CC BY 4.0 — https://commons.wikimedia.org/wiki/File:2702_Psoriasis.jpg | pending |
+| 227 | 3 | `assets/media/insitu/ISIC_1546866.jpg` | 720x540 (30.3 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_1546866/ | upgraded (720x540 -> 1600x1200 WebP, 51 KB) |
+| 228 | 3 | `assets/media/insitu/ISIC_1558504.jpg` | 720x540 (31.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1558504/ | upgraded (720x540 -> 1600x1200 WebP, 50.3 KB) |
+| 229 | 3 | `assets/media/insitu/ISIC_1632949.jpg` | 720x538 (26.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1632949/ | upgraded (720x538 -> 1600x1195 WebP, 46.9 KB) |
+| 230 | 3 | `assets/media/insitu/ISIC_1685962.jpg` | 720x540 (41.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1685962/ | upgraded (720x540 -> 1600x1200 WebP, 72.8 KB) |
+| 231 | 3 | `assets/media/insitu/ISIC_1703885.jpg` | 720x540 (46.6 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_1703885/ | upgraded (720x540 -> 1600x1200 WebP, 88 KB) |
+| 232 | 3 | `assets/media/insitu/ISIC_1819418.jpg` | 720x540 (37.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1819418/ | upgraded (720x540 -> 1600x1200 WebP, 65.3 KB) |
+| 233 | 3 | `assets/media/insitu/ISIC_1833509.jpg` | 720x540 (39.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1833509/ | upgraded (720x540 -> 1600x1200 WebP, 68.7 KB) |
+| 234 | 3 | `assets/media/insitu/ISIC_1879385.jpg` | 720x538 (32.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1879385/ | upgraded (720x538 -> 1600x1195 WebP, 67.9 KB) |
+| 235 | 3 | `assets/media/insitu/ISIC_2074649.jpg` | 720x480 (15.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2074649/ | upgraded (720x480 -> 1600x1067 WebP, 27.1 KB) |
+| 236 | 3 | `assets/media/insitu/ISIC_2185005.jpg` | 720x540 (30.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2185005/ | upgraded (720x540 -> 1600x1200 WebP, 49.5 KB) |
+| 237 | 3 | `assets/media/insitu/ISIC_2225182.jpg` | 720x405 (39.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2225182/ | upgraded (720x405 -> 1600x900 WebP, 110.5 KB) |
+| 238 | 3 | `assets/media/insitu/ISIC_2248597.jpg` | 640x480 (26.5 KB) | contrast-lab-media.js, contrast-lab-media.json, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2248597/ | no higher-res source |
+| 239 | 3 | `assets/media/insitu/ISIC_2251334.jpg` | 720x405 (20.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2251334/ | upgraded (720x405 -> 1600x900 WebP, 37.5 KB) |
+| 240 | 3 | `assets/media/insitu/ISIC_2310935.jpg` | 720x540 (35.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2310935/ | upgraded (720x540 -> 1600x1200 WebP, 57.1 KB) |
+| 241 | 3 | `assets/media/insitu/ISIC_2438481.jpg` | 720x405 (19 KB) | contrast-lab-media.js, contrast-lab-media.json, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2438481/ | upgraded (720x405 -> 1600x900 WebP, 42.3 KB) |
+| 242 | 3 | `assets/media/insitu/ISIC_2818959.jpg` | 720x540 (49.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2818959/ | upgraded (720x540 -> 1600x1200 WebP, 101.3 KB) |
+| 243 | 3 | `assets/media/insitu/ISIC_2850215.jpg` | 720x540 (34.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2850215/ | upgraded (720x540 -> 1600x1200 WebP, 60.4 KB) |
+| 244 | 3 | `assets/media/insitu/ISIC_2884038.jpg` | 720x540 (40.9 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2884038/ | upgraded (720x540 -> 1600x1200 WebP, 74.6 KB) |
+| 245 | 3 | `assets/media/insitu/ISIC_2884058.jpg` | 720x405 (39.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2884058/ | upgraded (720x405 -> 1600x900 WebP, 102.6 KB) |
+| 246 | 3 | `assets/media/insitu/ISIC_2891360.jpg` | 720x540 (41.4 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_2891360/ | upgraded (720x540 -> 1600x1200 WebP, 68.4 KB) |
+| 247 | 3 | `assets/media/insitu/ISIC_3118406.jpg` | 720x405 (34 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3118406/ | upgraded (720x405 -> 1600x900 WebP, 65 KB) |
+| 248 | 3 | `assets/media/insitu/ISIC_3450017.jpg` | 720x538 (33.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3450017/ | upgraded (720x538 -> 1600x1195 WebP, 59.7 KB) |
+| 249 | 3 | `assets/media/insitu/ISIC_3450746.jpg` | 720x540 (26.8 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_3450746/ | upgraded (720x540 -> 1600x1200 WebP, 38.8 KB) |
+| 250 | 3 | `assets/media/insitu/ISIC_3512744.jpg` | 720x540 (46 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3512744/ | upgraded (720x540 -> 1167x875 WebP, 54.7 KB) |
+| 251 | 3 | `assets/media/insitu/ISIC_3635644.jpg` | 720x540 (29.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3635644/ | upgraded (720x540 -> 1600x1200 WebP, 45.4 KB) |
+| 252 | 3 | `assets/media/insitu/ISIC_3807635.jpg` | 720x540 (34.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_3807635/ | upgraded (720x540 -> 1600x1200 WebP, 56.2 KB) |
+| 253 | 3 | `assets/media/insitu/ISIC_3842916.jpg` | 720x540 (33.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3842916/ | upgraded (720x540 -> 1600x1200 WebP, 57.1 KB) |
+| 254 | 3 | `assets/media/insitu/ISIC_3919941.jpg` | 720x540 (32 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3919941/ | upgraded (720x540 -> 1600x1200 WebP, 49.7 KB) |
+| 255 | 3 | `assets/media/insitu/ISIC_3937563.jpg` | 720x405 (31.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3937563/ | upgraded (720x405 -> 1600x900 WebP, 89.8 KB) |
+| 256 | 3 | `assets/media/insitu/ISIC_3945700.jpg` | 720x538 (40.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3945700/ | upgraded (720x538 -> 1600x1195 WebP, 79.9 KB) |
+| 257 | 3 | `assets/media/insitu/ISIC_3980802.jpg` | 720x540 (54.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3980802/ | upgraded (720x540 -> 1600x1200 WebP, 111.5 KB) |
+| 258 | 3 | `assets/media/insitu/ISIC_3993924.jpg` | 720x538 (26.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_3993924/ | upgraded (720x538 -> 1600x1195 WebP, 43.1 KB) |
+| 259 | 3 | `assets/media/insitu/ISIC_4046072.jpg` | 720x538 (30 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4046072/ | upgraded (720x538 -> 1600x1195 WebP, 51.8 KB) |
+| 260 | 3 | `assets/media/insitu/ISIC_4207959.jpg` | 720x540 (43.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4207959/ | upgraded (720x540 -> 1600x1200 WebP, 76.8 KB) |
+| 261 | 3 | `assets/media/insitu/ISIC_4212546.jpg` | 720x540 (33.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4212546/ | upgraded (720x540 -> 1600x1200 WebP, 54.5 KB) |
+| 262 | 3 | `assets/media/insitu/ISIC_4235197.jpg` | 720x540 (39.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4235197/ | upgraded (720x540 -> 1600x1200 WebP, 67.1 KB) |
+| 263 | 3 | `assets/media/insitu/ISIC_4320764.jpg` | 720x540 (37.7 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4320764/ | upgraded (720x540 -> 1600x1200 WebP, 63.5 KB) |
+| 264 | 3 | `assets/media/insitu/ISIC_4359352.jpg` | 720x540 (48 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4359352/ | upgraded (720x540 -> 1600x1200 WebP, 87.3 KB) |
+| 265 | 3 | `assets/media/insitu/ISIC_4409740.jpg` | 720x540 (31 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4409740/ | upgraded (720x540 -> 1600x1200 WebP, 50.1 KB) |
+| 266 | 3 | `assets/media/insitu/ISIC_4510530.jpg` | 720x540 (25.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4510530/ | upgraded (720x540 -> 1600x1200 WebP, 36.3 KB) |
+| 267 | 3 | `assets/media/insitu/ISIC_4545112.jpg` | 720x538 (27.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4545112/ | upgraded (720x538 -> 1600x1195 WebP, 41.5 KB) |
+| 268 | 3 | `assets/media/insitu/ISIC_4784469.jpg` | 720x540 (63.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4784469/ | upgraded (720x540 -> 768x576 WebP, 52.3 KB) |
+| 269 | 3 | `assets/media/insitu/ISIC_4810485.jpg` | 720x540 (36.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_4810485/ | upgraded (720x540 -> 1600x1200 WebP, 63.8 KB) |
+| 270 | 3 | `assets/media/insitu/ISIC_4846741.jpg` | 720x540 (25.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4846741/ | upgraded (720x540 -> 1600x1200 WebP, 36 KB) |
+| 271 | 3 | `assets/media/insitu/ISIC_4889696.jpg` | 720x540 (35 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4889696/ | upgraded (720x540 -> 1158x869 WebP, 37.5 KB) |
+| 272 | 3 | `assets/media/insitu/ISIC_4891204.jpg` | 720x540 (45.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4891204/ | upgraded (720x540 -> 1600x1200 WebP, 80.7 KB) |
+| 273 | 3 | `assets/media/insitu/ISIC_4985027.jpg` | 720x540 (29.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_4985027/ | upgraded (720x540 -> 1600x1200 WebP, 47.4 KB) |
+| 274 | 3 | `assets/media/insitu/ISIC_5015551.jpg` | 720x540 (59 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5015551/ | upgraded (720x540 -> 1600x1200 WebP, 124.8 KB) |
+| 275 | 3 | `assets/media/insitu/ISIC_5086349.jpg` | 720x540 (37.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5086349/ | upgraded (720x540 -> 1600x1200 WebP, 64 KB) |
+| 276 | 3 | `assets/media/insitu/ISIC_5312996.jpg` | 540x720 (39.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5312996/ | upgraded (540x720 -> 1200x1600 WebP, 71.6 KB) |
+| 277 | 3 | `assets/media/insitu/ISIC_5350216.jpg` | 720x540 (37.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5350216/ | upgraded (720x540 -> 1600x1200 WebP, 66.8 KB) |
+| 278 | 3 | `assets/media/insitu/ISIC_5388184.jpg` | 720x540 (49.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5388184/ | upgraded (720x540 -> 1600x1200 WebP, 103 KB) |
+| 279 | 3 | `assets/media/insitu/ISIC_5534730.jpg` | 720x540 (33.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5534730/ | upgraded (720x540 -> 1600x1200 WebP, 53.5 KB) |
+| 280 | 3 | `assets/media/insitu/ISIC_5849354.jpg` | 720x540 (29 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5849354/ | upgraded (720x540 -> 1600x1200 WebP, 47 KB) |
+| 281 | 3 | `assets/media/insitu/ISIC_5864088.jpg` | 720x540 (37.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5864088/ | upgraded (720x540 -> 1600x1200 WebP, 64 KB) |
+| 282 | 3 | `assets/media/insitu/ISIC_5889844.jpg` | 720x540 (33.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_5889844/ | upgraded (720x540 -> 1600x1200 WebP, 58 KB) |
+| 283 | 3 | `assets/media/insitu/ISIC_6004197.jpg` | 720x540 (46.7 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_6004197/ | upgraded (720x540 -> 1600x1200 WebP, 85.2 KB) |
+| 284 | 3 | `assets/media/insitu/ISIC_6014600.jpg` | 720x540 (67.7 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6014600/ | upgraded (720x540 -> 1600x1200 WebP, 208.3 KB) |
+| 285 | 3 | `assets/media/insitu/ISIC_6073897.jpg` | 720x540 (47.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6073897/ | upgraded (720x540 -> 1600x1200 WebP, 88.1 KB) |
+| 286 | 3 | `assets/media/insitu/ISIC_6138020.jpg` | 720x540 (29.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6138020/ | upgraded (720x540 -> 1600x1200 WebP, 46.7 KB) |
+| 287 | 3 | `assets/media/insitu/ISIC_6184891.jpg` | 720x540 (39.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6184891/ | upgraded (720x540 -> 1600x1200 WebP, 70 KB) |
+| 288 | 3 | `assets/media/insitu/ISIC_6228536.jpg` | 720x538 (28.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6228536/ | upgraded (720x538 -> 1600x1195 WebP, 47.1 KB) |
+| 289 | 3 | `assets/media/insitu/ISIC_6299036.jpg` | 720x540 (34.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6299036/ | upgraded (720x540 -> 1600x1200 WebP, 58 KB) |
+| 290 | 3 | `assets/media/insitu/ISIC_6434212.jpg` | 720x540 (42 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_6434212/ | upgraded (720x540 -> 1600x1200 WebP, 74.7 KB) |
+| 291 | 3 | `assets/media/insitu/ISIC_6585351.jpg` | 540x720 (25.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6585351/ | upgraded (540x720 -> 1200x1600 WebP, 48 KB) |
+| 292 | 3 | `assets/media/insitu/ISIC_6674797.jpg` | 720x540 (41.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_6674797/ | upgraded (720x540 -> 1600x1200 WebP, 72.4 KB) |
+| 293 | 3 | `assets/media/insitu/ISIC_6875745.jpg` | 720x540 (38.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_6875745/ | upgraded (720x540 -> 1600x1200 WebP, 68.6 KB) |
+| 294 | 3 | `assets/media/insitu/ISIC_7011923.jpg` | 720x540 (44.6 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7011923/ | upgraded (720x540 -> 1600x1200 WebP, 85.4 KB) |
+| 295 | 3 | `assets/media/insitu/ISIC_7081220.jpg` | 720x540 (36.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7081220/ | upgraded (720x540 -> 1600x1200 WebP, 62.6 KB) |
+| 296 | 3 | `assets/media/insitu/ISIC_7399648.jpg` | 720x540 (40.1 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_7399648/ | upgraded (720x540 -> 1600x1200 WebP, 70.9 KB) |
+| 297 | 3 | `assets/media/insitu/ISIC_7654194.jpg` | 720x540 (37.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7654194/ | upgraded (720x540 -> 1600x1200 WebP, 62.7 KB) |
+| 298 | 3 | `assets/media/insitu/ISIC_7716941.jpg` | 720x540 (33 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7716941/ | upgraded (720x540 -> 1600x1200 WebP, 51.6 KB) |
+| 299 | 3 | `assets/media/insitu/ISIC_7898880.jpg` | 720x540 (40.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7898880/ | upgraded (720x540 -> 1600x1200 WebP, 70.9 KB) |
+| 300 | 3 | `assets/media/insitu/ISIC_8080515.jpg` | 720x540 (46 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8080515/ | upgraded (720x540 -> 1600x1200 WebP, 88 KB) |
+| 301 | 3 | `assets/media/insitu/ISIC_8133350.jpg` | 720x540 (63.7 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8133350/ | upgraded (720x540 -> 1600x1200 WebP, 139.3 KB) |
+| 302 | 3 | `assets/media/insitu/ISIC_8423078.jpg` | 720x540 (51.7 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8423078/ | upgraded (720x540 -> 1600x1200 WebP, 101.4 KB) |
+| 303 | 3 | `assets/media/insitu/ISIC_8497457.jpg` | 720x540 (31.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8497457/ | upgraded (720x540 -> 1600x1200 WebP, 51 KB) |
+| 304 | 3 | `assets/media/insitu/ISIC_8661226.jpg` | 720x540 (27.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8661226/ | upgraded (720x540 -> 1600x1200 WebP, 42.2 KB) |
+| 305 | 3 | `assets/media/insitu/ISIC_8711662.jpg` | 720x540 (41.7 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8711662/ | upgraded (720x540 -> 1600x1200 WebP, 74.8 KB) |
+| 306 | 3 | `assets/media/insitu/ISIC_8727047.jpg` | 720x480 (28 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8727047/ | upgraded (720x480 -> 1600x1067 WebP, 49.6 KB) |
+| 307 | 3 | `assets/media/insitu/ISIC_8790782.jpg` | 720x405 (39 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8790782/ | upgraded (720x405 -> 1600x900 WebP, 110.7 KB) |
+| 308 | 3 | `assets/media/insitu/ISIC_8806986.jpg` | 720x540 (52.1 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8806986/ | upgraded (720x540 -> 1600x1200 WebP, 102.7 KB) |
+| 309 | 3 | `assets/media/insitu/ISIC_8892662.jpg` | 720x540 (40.9 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8892662/ | upgraded (720x540 -> 1600x1200 WebP, 72.9 KB) |
+| 310 | 3 | `assets/media/insitu/ISIC_8952876.jpg` | 720x405 (40.5 KB) | contrast-lab-media.js, contrast-lab-media.json, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_8952876/ | upgraded (720x405 -> 1600x900 WebP, 132.9 KB) |
+| 311 | 3 | `assets/media/insitu/ISIC_9045599.jpg` | 720x540 (41.1 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9045599/ | upgraded (720x540 -> 1600x1200 WebP, 70.9 KB) |
+| 312 | 3 | `assets/media/insitu/ISIC_9088073.jpg` | 720x540 (30.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9088073/ | upgraded (720x540 -> 1600x1200 WebP, 48.4 KB) |
+| 313 | 3 | `assets/media/insitu/ISIC_9152603.jpg` | 720x480 (37 KB) | insitu-clue-media.js, insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9152603/ | upgraded (720x480 -> 1600x1067 WebP, 77.2 KB) |
+| 314 | 3 | `assets/media/insitu/ISIC_9219356.jpg` | 720x540 (35.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9219356/ | upgraded (720x540 -> 1600x1200 WebP, 63.2 KB) |
+| 315 | 3 | `assets/media/insitu/ISIC_9274936.jpg` | 720x540 (40.6 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9274936/ | upgraded (720x540 -> 1600x1200 WebP, 73.3 KB) |
+| 316 | 3 | `assets/media/insitu/ISIC_9301005.jpg` | 720x540 (41.1 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9301005/ | upgraded (720x540 -> 1600x1200 WebP, 74.6 KB) |
+| 317 | 3 | `assets/media/insitu/ISIC_9345094.jpg` | 720x405 (22.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9345094/ | upgraded (720x405 -> 1600x900 WebP, 38.7 KB) |
+| 318 | 3 | `assets/media/insitu/ISIC_9499185.jpg` | 720x480 (19.2 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9499185/ | upgraded (720x480 -> 1600x1067 WebP, 28.6 KB) |
+| 319 | 3 | `assets/media/insitu/ISIC_9553857.jpg` | 720x538 (29.5 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9553857/ | upgraded (720x538 -> 1600x1195 WebP, 52.5 KB) |
+| 320 | 3 | `assets/media/insitu/ISIC_9626070.jpg` | 720x538 (25.3 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9626070/ | upgraded (720x538 -> 1600x1195 WebP, 39.2 KB) |
+| 321 | 3 | `assets/media/insitu/ISIC_9677559.jpg` | 720x540 (31.4 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9677559/ | upgraded (720x540 -> 1600x1200 WebP, 52.5 KB) |
+| 322 | 3 | `assets/media/insitu/ISIC_9699383.jpg` | 720x540 (26.5 KB) | insitu-images.js | CC0 1.0 — https://api.isic-archive.com/images/ISIC_9699383/ | upgraded (720x540 -> 1600x1200 WebP, 39.9 KB) |
+| 323 | 3 | `assets/media/insitu/ISIC_9997614.jpg` | 720x540 (24.8 KB) | insitu-images.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_9997614/ | upgraded (720x540 -> 1600x1200 WebP, 37.2 KB) |
+| 324 | 3 | `assets/media/pink/pink-01-clinical.jpg` | 664x515 (96.8 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 325 | 3 | `assets/media/pink/pink-01-dermoscopy.jpg` | 664x515 (67.9 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 326 | 3 | `assets/media/pink/pink-02-clinical.jpg` | 420x310 (55 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 327 | 3 | `assets/media/pink/pink-02-dermoscopy.jpg` | 560x633 (67.2 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 328 | 3 | `assets/media/pink/pink-03-clinical.jpg` | 415x635 (46.6 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 329 | 3 | `assets/media/pink/pink-03-dermoscopy.jpg` | 652x635 (74.3 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 330 | 3 | `assets/media/pink/pink-04-clinical.jpg` | 664x515 (77.5 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 331 | 3 | `assets/media/pink/pink-04-dermoscopy.jpg` | 664x515 (58 KB) | pink-media.js, pink-media.json | CC BY-NC 4.0 — https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en | no higher-res source |
+| 332 | 3 | `assets/media/pink/pink-05-clinical.jpg` | 147x199 (11 KB) | pink-media.js, pink-media.json | CC BY — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7075/5808376/43b15baeb39c/dp0801a14g001.jpg | no higher-res source |
+| 333 | 3 | `assets/media/pink/pink-05-dermoscopy.jpg` | 480x480 (57.8 KB) | pink-media.js, pink-media.json | CC BY — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7075/5808376/43b15baeb39c/dp0801a14g001.jpg | no higher-res source |
+| 334 | 3 | `assets/media/pink/pink-07-clinical.jpg` | 598x797 (155.7 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 3.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/49fb/5707864/15ee48d688ae/IDOJ-8-523-g001.jpg | no higher-res source |
+| 335 | 3 | `assets/media/pink/pink-07-dermoscopy.jpg` | 598x573 (164 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 3.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/49fb/5707864/6c36423be183/IDOJ-8-523-g002.jpg | no higher-res source |
+| 336 | 3 | `assets/media/pink/pink-08-clinical.jpg` | 550x420 (76.5 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 4.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6c77/9549545/2da1d75ae5d1/IDOJ-13-434-g001.jpg | no higher-res source |
+| 337 | 3 | `assets/media/pink/pink-08-dermoscopy.jpg` | 539x390 (52.2 KB) | pink-media.js, pink-media.json | CC BY-NC-SA 4.0 — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6c77/9549545/61f2262892ab/IDOJ-13-434-g002.jpg | no higher-res source |
+| 338 | 3 | `assets/media/pink/pink-09-dermoscopy.jpg` | 755x700 (65.2 KB) | pink-media.js, pink-media.json | CC BY 4.0 — https://www.mdpi.com/cancers/cancers-18-00153/article_deploy/html/images/cancers-18-00153-g007.png | no higher-res source |
+| 339 | 3 | `assets/media/quiz/psoriasis-extensor-plaques.jpg` | 609x705 (64 KB) | media-data.js | CC BY 4.0 — https://commons.wikimedia.org/wiki/File:2702_Psoriasis.jpg | no higher-res source |

@@ -144,14 +144,14 @@ window.DOCUTIS_CONTRAST_MEDIA = [
     "id": "ISIC_2438481",
     "src": "assets/media/insitu/ISIC_2438481.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 405
+      "width": 1600,
+      "height": 900
     },
     "creator": "Department of Dermatology, University of Athens, Andreas Syggros Hospital of Skin and Venereal Diseases, Alexander Stratigos, Konstantinos Liopyris",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_2438481/",
-    "sha256": "6ba8493949c7d2b745d367819ab03797e20ba6d98da30388718ca5c12b9eb558",
+    "sha256": "09a615e28fbdf00ecd2f827d2be0e7ec9033674aafeebd0c33cbe97455280bf2",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
@@ -176,14 +176,14 @@ window.DOCUTIS_CONTRAST_MEDIA = [
     "id": "ISIC_8952876",
     "src": "assets/media/insitu/ISIC_8952876.jpg",
     "dimensions": {
-      "width": 720,
-      "height": 405
+      "width": 1600,
+      "height": 900
     },
     "creator": "Department of Dermatology, University of Athens, Andreas Syggros Hospital of Skin and Venereal Diseases, Alexander Stratigos, Konstantinos Liopyris",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "sourceUrl": "https://api.isic-archive.com/images/ISIC_8952876/",
-    "sha256": "d10e106ac539157191f5e85c329afd7c2be20f19d50331cc2dba952650ca9cca",
+    "sha256": "f4a4d33c3a1b1308ade850bb2c2dcae8a13757efc3a4074234005101b0b27662",
     "modifications": "Downscaled to a maximum edge of 720 px and re-encoded as a progressive JPEG (quality 78) by Docutis. No cropping, retouching, colour change or annotation.",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
