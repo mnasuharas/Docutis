@@ -270,7 +270,8 @@ test("coverage does not call one example broad, and pilots stay untouched", () =
   for (const id of PILOTS) {
     const item = data.cases.find(entry => entry.id === id);
     assert.equal(caseFingerprint(item), status.assets.find(asset => asset.assetType === "case" && asset.id === id).currentFingerprint);
-    assert.equal(JSON.stringify(item).includes("canonicalId"), false);
+    const { valueGate, ...clinical } = item;
+    assert.equal(JSON.stringify(clinical).includes("canonicalId"), false, "editorial gate references are separate from clinical content");
     assert.equal(item.clinicalReview, null);
     assert.equal(item.reviewStatus, "clinician review required");
   }

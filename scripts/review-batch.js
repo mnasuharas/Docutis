@@ -17,7 +17,11 @@ function assetContent(asset) {
   if (asset.assetType === "disease") return loadData().diseases.find(item => item.id === asset.id);
   if (asset.assetType === "quiz") return loadQuizData().questions.find(item => item.id === asset.id);
   if (asset.assetType === "visual") return loadMediaData().items.find(item => item.id === asset.id);
-  if (asset.assetType === "case") return loadCaseData().cases.find(item => item.id === asset.id);
+  if (asset.assetType === "case") {
+    // Editorial eligibility is audited separately; the physician packet stays clinical.
+    const { valueGate, ...clinical } = loadCaseData().cases.find(item => item.id === asset.id);
+    return clinical;
+  }
   return loadFollowUpData().protocols.find(item => item.id === asset.id);
 }
 

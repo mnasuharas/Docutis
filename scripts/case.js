@@ -45,7 +45,7 @@ function stripImageDates(image) {
 }
 
 function caseClinicalContent(caseItem) {
-  const { reviewStatus, clinicalReview, images, ...rest } = caseItem;
+  const { reviewStatus, clinicalReview, images, valueGate, ...rest } = caseItem; // Editorial eligibility is outside the clinical fingerprint.
   return {
     ...rest,
     images: (images || []).map(stripImageDates)
@@ -509,6 +509,7 @@ function validateCaseData(caseData = loadCaseData(), diseaseData = loadDiseaseDa
   validateContrastiveLayer(caseData);
   const { validatePairProvenance } = require("./paired-modality");
   validatePairProvenance(caseData);
+  require("./value-gate").validateValueGates(caseData, undefined, diseaseData);
   const { validatePatternLibrary } = require("./pattern");
   validatePatternLibrary(undefined, caseData);
   const gate = primaryPathGate(caseData);

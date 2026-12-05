@@ -171,3 +171,15 @@ Schema version stays 1. No case field was added or changed, so every case finger
 ### Image-level confirmation from a published dataset
 
 Use `dataset_metadata` only when the source explicitly records histopathology as the confirmation method for the specific lesion, not merely for part of its cohort. A clinical–dermoscopic pair must share that lesion identifier in the public archive; two images from one patient are not enough. Keep both source image IDs and URLs, archive release and license, and each actual image transformation in the acquisition ledger. The original tissue report is not represented as independently reviewed.
+
+## Required editorial value gate
+
+Every case has a `valueGate` object: a non-empty `criteria` array and a short, case-specific `justification`. Allowed criteria are `histopath_confirmed_pair`, `teachable_diagnostic_structure`, `benign_malignant_contrast`, and `special_site_gap` (explicit acral, nail or face site). `needs_review` is an exclusive unresolved state, not a passed gate. Never infer a facial site from “head and neck”.
+
+Pattern-rich records (non-empty `patterns` or `dermoscopicFeatures`) need `diagnosticStructures` referencing existing positive case-pattern IDs or tokens, canonical diagnostic structures, and the stored modality-compatible image IDs. Clinical morphology references stay clinical. The teachable dermoscopic structure criterion requires a dermoscopic image; clinical photographs, captions, context, annotation artifacts and uncertain/not-visible patterns cannot establish it. Ambiguous multi-image assignments stay unassigned. No ROIs or locations are created.
+
+A histopathology-confirmed pair requires the existing same-lesion provenance registry and recorded histopathology method. A dataset metadata statement remains a dataset metadata statement; the gate does not supply missing slides, reports, Breslow depth, stage or subtype. Contrast gates reference existing opposite-pole `comparisonIds`. Special-site gates do not imply dermoscopy when only a clinical frame exists.
+
+`node scripts/case.js` enforces these requirements. `node scripts/value-gate.js --write` regenerates [the editorial audit](docs/VALUE_GATE_AUDIT.md), and `node scripts/value-gate.js` checks freshness. Gate entries are explicit in `case-data.js`, not auto-approved at validation time. The conservative initial proposal uses only existing structured records. The owner decides the future of `needs_review` cases; none are deleted here.
+
+This editorial metadata is excluded from clinical fingerprints. It must not change source evidence, findings, verification strength or `clinician review required` status. Passing the gate is not physician approval.
