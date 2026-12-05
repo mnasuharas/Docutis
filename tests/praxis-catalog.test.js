@@ -184,16 +184,19 @@ test("Praxis treatment blocks are complete in Turkish, German, and English, with
   assert.doesNotMatch(pilot, /currently available in Turkish and German/);
 });
 
-test("Praxis Batch 1 treatment blocks (20 chapters) are complete in TR/DE/EN without language leakage", () => {
+test("Praxis Batch 1 & 2 treatment blocks (40 chapters) are complete in TR/DE/EN without language leakage", () => {
   const ctx = vm.createContext({ window: {} });
   vm.runInContext(read("praxis-treatments.js"), ctx);
   vm.runInContext(read("praxis-treatments-b1.js"), ctx);
+  vm.runInContext(read("praxis-treatments-b2.js"), ctx);
   const treatments = ctx.window.DOCUTIS_PRAXIS_TREATMENTS;
-  const batch1Ids = [
+  const batchIds = [
     "1.1", "1.2", "1.3", "1.4", "1.5", "1.8", "1.9", "1.10", "1.11", "1.12",
-    "1.13", "1.14", "1.15", "1.18", "1.19", "1.20", "1.21", "1.22", "1.25", "1.26"
+    "1.13", "1.14", "1.15", "1.18", "1.19", "1.20", "1.21", "1.22", "1.25", "1.26",
+    "1.28", "1.29", "1.30", "1.31", "1.32", "1.33", "1.34", "1.35", "1.36", "1.38",
+    "1.40", "1.42", "1.44", "1.45", "1.46", "1.47", "1.50", "1.51", "1.52", "1.53"
   ];
-  for (const id of batch1Ids) {
+  for (const id of batchIds) {
     const entry = treatments[id];
     assert.ok(entry, `Missing Batch 1 treatment block ${id}`);
     assert.ok(Object.hasOwn(rows, id), `${id} is a Praxis chapter`);
