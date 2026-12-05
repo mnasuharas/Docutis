@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "insitu-clues-media-20261205";
+  const STAMP = "insitu-inverse-media-20261205";
   const BASE_SCRIPTS = ["insitu-data.js", "insitu-clue-media.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -144,26 +144,27 @@
     });
   }
 
-  function clueGallery(card, clue) {
+  function clueGallery(card, clue, section) {
     const media = window.DOCUTIS_INSITU_CLUE_MEDIA;
-    const entry = media && media.clues && media.clues[clue.id];
+    const bucket = media && media[section || "clues"];
+    const entry = bucket && bucket[clue.id];
     if (!entry) return;
     const wrap = add(card, "div", null, "insitu-clue-media");
     add(wrap, "h5", say3("Visual examples", "Görsel örnekler", "Bildbeispiele"));
     if (entry.note) add(wrap, "p", pick(entry.note), "insitu-clue-note");
     const items = entry.items || [];
-    if (!items.length) return;
+    if (!items.length && !entry.compare) return;
 
-    const grid = add(wrap, "div", null, "insitu-clue-gallery");
     const roleLabels = {
       contrast: say3("Contrast", "Karşılaştırma", "Kontrast"),
       overview: say3("Overview", "Genel görünüm", "Übersicht"),
-      sequential: say3("Follow-up", "Takip", "Verlauf")
+      sequential: say3("Follow-up", "Takip", "Verlauf"),
+      clinical: say3("Clinical", "Klinik", "Klinisch")
     };
     const uniqueImages = [];
     const seenIds = new Set();
 
-    items.forEach(item => {
+    function renderThumb(targetGrid, item, badgeText, badgeExtraClass) {
       const rec = media.images[item.imageId];
       if (!rec) return;
       if (!seenIds.has(rec.id)) {
@@ -171,7 +172,7 @@
         uniqueImages.push(rec);
       }
       const isWide = item.role === "sequential" || (rec.width / rec.height > 1.8);
-      const fig = add(grid, "figure", null, "insitu-clue-figure" + (isWide ? " insitu-clue-figure-wide" : ""));
+      const fig = add(targetGrid, "figure", null, "insitu-clue-figure" + (isWide ? " insitu-clue-figure-wide" : ""));
       const thumbBtn = add(fig, "button", null, "insitu-clue-thumb-btn", {
         type: "button",
         "aria-label": say3("Enlarge: ", "Büyüt: ", "Vergrößern: ") + pick(rec.diagnosisLabel)
@@ -188,13 +189,26 @@
         const svg = clueMarkersSvg(item.markers, "insitu-clue-overlay");
         if (svg) box.appendChild(svg);
       }
-      if (item.role && roleLabels[item.role]) {
-        add(box, "span", roleLabels[item.role], "insitu-clue-badge");
+      const label = badgeText || (item.role && roleLabels[item.role]);
+      if (label) {
+        add(box, "span", label, "insitu-clue-badge" + (badgeExtraClass ? " " + badgeExtraClass : ""));
       }
       add(box, "span", "⤢", "insitu-clue-zoom-pill", { "aria-hidden": "true" });
       thumbBtn.addEventListener("click", () => openClueZoom(rec, item, thumbBtn));
       add(fig, "figcaption", pick(item.caption), "insitu-clue-caption");
-    });
+    }
+
+    if (items.length) {
+      const grid = add(wrap, "div", null, "insitu-clue-gallery");
+      items.forEach(item => renderThumb(grid, item));
+    }
+
+    if (entry.compare && entry.compare.mimic && entry.compare.lm) {
+      add(wrap, "h5", say3("Compare with lentigo maligna", "Lentigo maligna ile karşılaştır", "Vergleich mit Lentigo maligna"));
+      const cmpGrid = add(wrap, "div", null, "insitu-compare-row");
+      renderThumb(cmpGrid, entry.compare.mimic, say3("Mimic", "Taklitçi", "Imitator"));
+      renderThumb(cmpGrid, entry.compare.lm, say3("Lentigo maligna", "Lentigo maligna", "Lentigo maligna"), "insitu-clue-badge-lm");
+    }
 
     if (uniqueImages.length) {
       const credits = add(wrap, "details", null, "insitu-source-list insitu-clue-credits");
@@ -249,6 +263,7 @@
       add(card, "p", pick(mimic.looks));
       add(card, "h5", pick(data.ui.whyHeading));
       add(card, "p", pick(mimic.why));
+      clueGallery(card, mimic, "inverse");
       chips(card, mimic.sources);
     });
     sourceList(panel, usedSources([].concat(data.faceClues, data.inverse.mimics, [data.inverse])));

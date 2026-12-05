@@ -154,6 +154,8 @@
 .insitu-clue-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .insitu-clue-thumb-wide .insitu-clue-thumb-img { height: auto; max-height: 210px; object-fit: contain; }
 .insitu-clue-badge { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 999px; background: rgba(13, 17, 20, 0.84); color: #fff; font-size: .72rem; font-weight: 700; line-height: 1.3; pointer-events: none; }
+.insitu-clue-badge-lm { background: rgba(139, 38, 53, 0.92); }
+.insitu-compare-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 4px; }
 .insitu-clue-zoom-pill { position: absolute; right: 6px; bottom: 6px; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: rgba(13, 17, 20, 0.78); color: #fff; font-size: .78rem; pointer-events: none; }
 .insitu-clue-caption { font-size: .82rem; line-height: 1.35; color: var(--color-text-secondary); overflow-wrap: anywhere; }
 .insitu-clue-credits { margin-top: 4px; }

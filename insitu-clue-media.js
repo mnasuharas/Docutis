@@ -72,6 +72,21 @@
       attribution: "Rubegni et al., Diagnostics 2024, Figure 1d",
       sourceUrl: "https://doi.org/10.3390/diagnostics14222571"
     }),
+    "case-53-clin": Object.freeze({
+      id: "case-53-clin",
+      file: "assets/media/cases/case-53-clinical.jpg",
+      width: 676,
+      height: 507,
+      diagnosisLabel: Object.freeze({
+        en: "Pigmented actinic keratosis (clinical)",
+        tr: "Pigmente aktinik keratoz (klinik)",
+        de: "Pigmentierte aktinische Keratose (klinisch)"
+      }),
+      confirmType: "histopathology",
+      license: CC_BY_4,
+      attribution: "Rubegni et al., Diagnostics 2024",
+      sourceUrl: "https://doi.org/10.3390/diagnostics14222571"
+    }),
     "case-53-derm": Object.freeze({
       id: "case-53-derm",
       file: "assets/media/cases/case-53-dermoscopy.jpg",
@@ -416,6 +431,156 @@
       license: CC_BY_4,
       attribution: "Salerni G et al., Dermatol Pract Concept 2014, Figure 3 (row 4)",
       sourceUrl: "https://doi.org/10.5826/dpc.0404a07"
+    }),
+    "ISIC_0023861": Object.freeze({
+      id: "ISIC_0023861",
+      file: "assets/media/insitu/ISIC_0023861.jpg",
+      width: 720,
+      height: 598,
+      diagnosisLabel: Object.freeze({
+        en: "Solar or actinic keratosis",
+        tr: "Solar veya aktinik keratoz",
+        de: "Solare bzw. aktinische Keratose"
+      }),
+      confirmType: "histopathology",
+      license: CC0_1,
+      attribution: "Anonymous (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_0023861/"
+    }),
+    "ISIC_0717152": Object.freeze({
+      id: "ISIC_0717152",
+      file: "assets/media/insitu/ISIC_0717152.jpg",
+      width: 720,
+      height: 540,
+      diagnosisLabel: Object.freeze({
+        en: "Solar or actinic keratosis",
+        tr: "Solar veya aktinik keratoz",
+        de: "Solare bzw. aktinische Keratose"
+      }),
+      confirmType: "histopathology",
+      license: CC_BY_4,
+      attribution: "Memorial Sloan Kettering Cancer Center (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_0717152/"
+    }),
+    "ISIC_0011609": Object.freeze({
+      id: "ISIC_0011609",
+      file: "assets/media/insitu/ISIC_0011609.jpg",
+      width: 720,
+      height: 478,
+      diagnosisLabel: Object.freeze({
+        en: "Solar or actinic keratosis",
+        tr: "Solar veya aktinik keratoz",
+        de: "Solare bzw. aktinische Keratose"
+      }),
+      confirmType: "histopathology",
+      license: CC0_1,
+      attribution: "Anonymous (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_0011609/"
+    }),
+    "ISIC_0023729": Object.freeze({
+      id: "ISIC_0023729",
+      file: "assets/media/insitu/ISIC_0023729.jpg",
+      width: 720,
+      height: 540,
+      diagnosisLabel: Object.freeze({
+        en: "Actinic keratosis, lichenoid",
+        tr: "Likenoid aktinik keratoz",
+        de: "Lichenoide aktinische Keratose"
+      }),
+      confirmType: "histopathology",
+      license: CC0_1,
+      attribution: "Anonymous (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_0023729/"
+    }),
+    "ISIC_0021715": Object.freeze({
+      id: "ISIC_0021715",
+      file: "assets/media/insitu/ISIC_0021715.jpg",
+      width: 720,
+      height: 540,
+      diagnosisLabel: Object.freeze({
+        en: "Actinic keratosis, lichenoid",
+        tr: "Likenoid aktinik keratoz",
+        de: "Lichenoide aktinische Keratose"
+      }),
+      confirmType: "histopathology",
+      license: CC0_1,
+      attribution: "Anonymous (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_0021715/"
+    }),
+    "ISIC_9152603": Object.freeze({
+      id: "ISIC_9152603",
+      file: "assets/media/insitu/ISIC_9152603.jpg",
+      width: 720,
+      height: 480,
+      diagnosisLabel: Object.freeze({
+        en: "Solar lentigo",
+        tr: "Solar lentigo",
+        de: "Lentigo solaris"
+      }),
+      confirmType: "histopathology",
+      license: CC_BY_4,
+      attribution: "Memorial Sloan Kettering Cancer Center (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_9152603/"
+    }),
+    "ISIC_4320764": Object.freeze({
+      id: "ISIC_4320764",
+      file: "assets/media/insitu/ISIC_4320764.jpg",
+      width: 720,
+      height: 540,
+      diagnosisLabel: Object.freeze({
+        en: "Solar lentigo",
+        tr: "Solar lentigo",
+        de: "Lentigo solaris"
+      }),
+      confirmType: "histopathology",
+      license: CC_BY_4,
+      attribution: "Memorial Sloan Kettering Cancer Center (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_4320764/"
+    }),
+    "ISIC_4889696": Object.freeze({
+      id: "ISIC_4889696",
+      file: "assets/media/insitu/ISIC_4889696.jpg",
+      width: 720,
+      height: 540,
+      diagnosisLabel: Object.freeze({
+        en: "Seborrheic keratosis, clonal type",
+        tr: "Seboreik keratoz, klonal tip",
+        de: "Seborrhoische Keratose, klonaler Typ"
+      }),
+      confirmType: "histopathology",
+      license: CC_BY_4,
+      attribution: "Dr. Cristian Navarrete et al. (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_4889696/"
+    }),
+    "ISIC_0022815": Object.freeze({
+      id: "ISIC_0022815",
+      file: "assets/media/insitu/ISIC_0022815.jpg",
+      width: 720,
+      height: 720,
+      diagnosisLabel: Object.freeze({
+        en: "Seborrheic keratosis",
+        tr: "Seboreik keratoz",
+        de: "Seborrhoische Keratose"
+      }),
+      confirmType: "histopathology",
+      license: CC0_1,
+      attribution: "Anonymous (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_0022815/"
+    }),
+    "ISIC_1327512": Object.freeze({
+      id: "ISIC_1327512",
+      file: "assets/media/insitu/ISIC_1327512.jpg",
+      width: 720,
+      height: 540,
+      diagnosisLabel: Object.freeze({
+        en: "Seborrheic keratosis",
+        tr: "Seboreik keratoz",
+        de: "Seborrhoische Keratose"
+      }),
+      confirmType: "histopathology",
+      license: CC_BY_4,
+      attribution: "Memorial Sloan Kettering Cancer Center (ISIC Archive)",
+      sourceUrl: "https://api.isic-archive.com/images/ISIC_1327512/"
     })
   });
 
@@ -881,5 +1046,192 @@
     })
   });
 
-  window.DOCUTIS_INSITU_CLUE_MEDIA = Object.freeze({ images, clues });
+  const inverse = Object.freeze({
+    "pigmented-ak": Object.freeze({
+      items: Object.freeze([
+        {
+          imageId: "ISIC_0023861",
+          role: "example",
+          caption: {
+            en: "Actinic keratosis: prominent white circles around follicular openings within a tan pseudonetwork.",
+            tr: "Aktinik keratoz: açık kahve psödo-ağ içinde folikül ağızlarını çevreleyen belirgin beyaz halkalar.",
+            de: "Aktinische Keratose: deutliche weiße Kreise um Follikelöffnungen in einem hellbraunen Pseudonetz."
+          },
+          markers: [{ type: "circle", cx: 40, cy: 48, r: 16 }]
+        },
+        {
+          imageId: "ISIC_0717152",
+          role: "example",
+          caption: {
+            en: "Actinic keratosis: red strawberry-like background erythema with patchy brown pigment.",
+            tr: "Aktinik keratoz: yamalı kahverengi pigmentin eşlik ettiği kırmızı çilek benzeri zemin eritemi.",
+            de: "Aktinische Keratose: rotes erdbeerartiges Hintergrunderythem mit fleckigem braunem Pigment."
+          },
+          markers: [{ type: "circle", cx: 48, cy: 48, r: 18 }]
+        },
+        {
+          imageId: "ISIC_0023729",
+          role: "example",
+          caption: {
+            en: "Actinic keratosis (lichenoid): central white surface scales on an erythematous base.",
+            tr: "Aktinik keratoz (likenoid): eritemli zeminde santral beyaz yüzey skuamları.",
+            de: "Aktinische Keratose (lichenoid): zentrale weiße Oberflächenschuppen auf erythematösem Grund."
+          },
+          markers: [{ type: "circle", cx: 48, cy: 62, r: 14 }]
+        },
+        {
+          imageId: "ISIC_0011609",
+          role: "example",
+          caption: {
+            en: "Actinic keratosis: inner grey-brown halo around ostia with red background and fine scale.",
+            tr: "Aktinik keratoz: kırmızı zemin ve ince skuam ile birlikte ostium çevresinde iç gri-kahve halo.",
+            de: "Aktinische Keratose: innerer grau-brauner Halo um die Ostien bei rotem Grund und feiner Schuppung."
+          },
+          markers: [{ type: "circle", cx: 46, cy: 52, r: 16 }]
+        },
+        {
+          imageId: "case-53-clin",
+          role: "clinical",
+          caption: {
+            en: "Clinical view (pigmented AK): ill-defined flat brown macule on sun-damaged cheek skin.",
+            tr: "Klinik görünüm (pigmente AK): güneş hasarlı yanak derisinde belirsiz sınırlı düz kahverengi makül.",
+            de: "Klinisches Bild (pigmentierte AK): unscharf begrenzte flache braune Makula auf sonnengeschädigter Wange."
+          }
+        }
+      ]),
+      compare: Object.freeze({
+        mimic: {
+          imageId: "ISIC_0023861",
+          caption: {
+            en: "Pigmented AK: white circles, red erythema and symmetric ostia favour AK.",
+            tr: "Pigmente AK: beyaz halkalar, kırmızı eritem ve simetrik ostiumlar AK lehinedir.",
+            de: "Pigmentierte AK: weiße Kreise, rotes Erythem und symmetrische Ostien sprechen für AK."
+          }
+        },
+        lm: {
+          imageId: "case-60-derm",
+          caption: {
+            en: "Lentigo maligna: asymmetric dark follicular rims, grey granules and rhomboids.",
+            tr: "Lentigo maligna: asimetrik koyu folikül kenarları, gri granüller ve romboid yapılar.",
+            de: "Lentigo maligna: asymmetrische dunkle Follikelsäume, graue Granula und Rhomboide."
+          }
+        }
+      })
+    }),
+
+    "solar-lentigo-flat-sk": Object.freeze({
+      items: Object.freeze([
+        {
+          imageId: "ISIC_9152603",
+          role: "example",
+          caption: {
+            en: "Solar lentigo: sharply demarcated, scalloped ('moth-eaten') border with uniform light-brown pigment.",
+            tr: "Solar lentigo: homojen açık kahve pigmentli, keskin ve oyuntulu ('güve yeniği') sınır.",
+            de: "Lentigo solaris: scharf begrenzter, bogig eingekerbter ('mottenfraßartiger') Rand mit homogenem Hellbraun."
+          },
+          markers: [{ type: "circle", cx: 49, cy: 54, r: 13 }]
+        },
+        {
+          imageId: "ISIC_4889696",
+          role: "example",
+          caption: {
+            en: "Flat/clonal seborrheic keratosis: fingerprint-like parallel tan ridges and sharp demarcation.",
+            tr: "Düz/klonal seboreik keratoz: parmak izi benzeri paralel açık kahve sırtlar ve keskin sınır.",
+            de: "Flache/klonale seborrhoische Keratose: fingerabdruckartige parallele Leisten und scharfe Begrenzung."
+          },
+          markers: [{ type: "circle", cx: 22, cy: 44, r: 16 }]
+        },
+        {
+          imageId: "ISIC_0022815",
+          role: "example",
+          caption: {
+            en: "Seborrheic keratosis: bright white-yellow milia-like cysts within a sharply bordered brown plaque.",
+            tr: "Seboreik keratoz: keskin sınırlı kahverengi plakta parlak beyaz-sarı milia benzeri kistler.",
+            de: "Seborrhoische Keratose: helle weiß-gelbe milienartige Zysten in einer scharf begrenzten braunen Plaque."
+          },
+          markers: [{ type: "circle", cx: 48, cy: 54, r: 16 }]
+        },
+        {
+          imageId: "ISIC_1327512",
+          role: "example",
+          caption: {
+            en: "Seborrheic keratosis: comedo-like openings (dark keratotic plugs) and well-demarcated border.",
+            tr: "Seboreik keratoz: komedon benzeri açıklıklar (koyu keratotik tıkaçlar) ve belirgin sınır.",
+            de: "Seborrhoische Keratose: komedonenartige Öffnungen (dunkle Hornpfröpfe) und scharfer Rand."
+          },
+          markers: [{ type: "circle", cx: 45, cy: 65, r: 14 }]
+        }
+      ]),
+      compare: Object.freeze({
+        mimic: {
+          imageId: "ISIC_4320764",
+          caption: {
+            en: "Solar lentigo: sharp scalloped border and uniform tan pseudonetwork without grey dots.",
+            tr: "Solar lentigo: gri nokta olmadan keskin oyuntulu sınır ve homojen açık kahve psödo-ağ.",
+            de: "Lentigo solaris: scharfer bogiger Rand und gleichmäßiges hellbraunes Pseudonetz ohne graue Punkte."
+          }
+        },
+        lm: {
+          imageId: "ISIC_0023021",
+          caption: {
+            en: "Lentigo maligna: blurred border with eccentric dark crescents and slate-grey dots.",
+            tr: "Lentigo maligna: belirsiz sınır, eksantrik koyu hilaller ve arduvaz grisi noktalar.",
+            de: "Lentigo maligna: unscharfer Rand mit exzentrischen dunklen Halbmonden und schiefergrauen Punkten."
+          }
+        }
+      })
+    }),
+
+    "lichenoid-keratosis": Object.freeze({
+      items: Object.freeze([
+        {
+          imageId: "ISIC_0011633",
+          role: "example",
+          caption: {
+            en: "Lichenoid keratosis: coarse, evenly distributed grey dots across the entire lesion field.",
+            tr: "Likenoid keratoz: tüm lezyon alanına eşit dağılmış kaba gri noktalar.",
+            de: "Lichenoide Keratose: grobe, gleichmäßig über das gesamte Läsionsfeld verteilte graue Punkte."
+          }
+        },
+        {
+          imageId: "ISIC_0021715",
+          role: "example",
+          caption: {
+            en: "Lichenoid keratosis: widespread coarse grey-brown granules over pale regression-like skin.",
+            tr: "Likenoid keratoz: soluk regresyon benzeri zeminde yaygın kaba gri-kahve granüller.",
+            de: "Lichenoide Keratose: großflächige grobe grau-braune Granula auf blassem regressionsartigem Grund."
+          }
+        },
+        {
+          imageId: "ISIC_0023729",
+          role: "example",
+          caption: {
+            en: "Lichenoid keratosis: residual tan scale/erythema beside grey-brown stippling — biopsy still settles doubt.",
+            tr: "Likenoid keratoz: gri-kahve noktalanma yanında kalıntı skuam/eritem; şüphede biyopsi karar verir.",
+            de: "Lichenoide Keratose: verbliebene Schuppung/Erythem neben grau-brauner Tüpfelung; bei Zweifel Biopsie."
+          }
+        }
+      ]),
+      compare: Object.freeze({
+        mimic: {
+          imageId: "ISIC_0011633",
+          caption: {
+            en: "Lichenoid keratosis: coarser, regular grey dots spread diffusely across the field.",
+            tr: "Likenoid keratoz: alana yaygın ve düzenli dağılmış daha kaba gri noktalar.",
+            de: "Lichenoide Keratose: gröbere, regelmäßig und diffus verteilte graue Punkte."
+          }
+        },
+        lm: {
+          imageId: "ISIC_2884038",
+          caption: {
+            en: "Lentigo maligna: finer focal grey granules forming asymmetric rings around follicles.",
+            tr: "Lentigo maligna: foliküller çevresinde asimetrik halkalar yapan ince odaksal gri granüller.",
+            de: "Lentigo maligna: feinere fokale graue Granula als asymmetrische Ringe um Follikel."
+          }
+        }
+      })
+    })
+  });
+
+  window.DOCUTIS_INSITU_CLUE_MEDIA = Object.freeze({ images, clues, inverse });
 })();
