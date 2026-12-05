@@ -238,3 +238,20 @@ test("Turkish follow-up headings use title case and question punctuation", () =>
     assert.ok(headings.includes(title), title);
   }
 });
+
+test("German follow-up finds the displayed diagnosis and localizes the no-timetable state", () => {
+  const { elements, document, win } = load("https://example.test/#nachsorgeModule");
+  document.documentElement.lang = "de";
+  const de = {
+    "Basal cell carcinoma": "Basalzellkarzinom",
+    "The guideline has no year-by-year follow-up timetable, so no interval is shown.": "Der Nachsorgeplan enthält keine Jahresintervalle."
+  };
+  win.DOCUTIS_LOCALE = { translate: key => de[key] || "" };
+  elements.nachsorgeSearch.value = "Basalzellkarzinom";
+  elements.nachsorgeSearch.dispatch("input");
+  assert.equal(elements.nachsorgeDisease.value, "basal-cell-carcinoma");
+  elements.nachsorgeSearch.value = "";
+  elements.nachsorgeDisease.value = "high-risk-nevus";
+  elements.nachsorgeDisease.dispatch("change");
+  assert.match(textOf(elements.nachsorgeResult), /Der Nachsorgeplan enthält keine Jahresintervalle/);
+});

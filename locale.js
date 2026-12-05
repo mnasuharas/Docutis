@@ -1358,6 +1358,10 @@
     "BCC dermoscopy quiz": "Quiz zur Dermatoskopie des Basalzellkarzinoms",
     "Docutis does not replace professional clinical judgment, diagnosis, treatment decisions or current guidelines.": "Docutis ersetzt weder die fachliche klinische Beurteilung noch Diagnostik, Therapieentscheidungen oder die Konsultation aktueller Leitlinien."
   });
+  const germanFollowUpLabels = new Map([
+    ["AJCC 8 · Tables 2, 5 and 6", "AJCC 8 · Tabellen 2, 5 und 6"],
+    ["The guideline has no year-by-year follow-up timetable, so no interval is shown.", "Die Leitlinie enthält keinen nach Jahren gegliederten Nachsorgeplan. Deshalb wird kein Intervall angezeigt."]
+  ]);
   function german(value) {
     const dictionary = window.DOCUTIS_GERMAN_LOCALE;
     const reference = window.DOCUTIS_GERMAN_REFERENCE;
@@ -1368,6 +1372,7 @@
     }
     if (!dictionary) return "";
     if (Object.hasOwn(germanEvidenceLabels, text)) return germanEvidenceLabels[text];
+    if (germanFollowUpLabels.has(text)) return germanFollowUpLabels.get(text);
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
     if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
     const caseTextAge = /^Age: (\d+) years, per the (?:source )?case text$/.exec(text);
