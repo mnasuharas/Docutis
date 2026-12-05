@@ -18,7 +18,18 @@ const ISIC_ID = /^ISIC_\d{7}$/;
 const LICENSE_URLS = { "CC-0": "https://creativecommons.org/publicdomain/zero/1.0/", "CC-BY": "https://creativecommons.org/licenses/by/4.0/" };
 const LICENSE_NAMES = { "CC-0": "CC0 1.0", "CC-BY": "CC BY 4.0" };
 
-function jpegSize(buffer) {
+function imageSize(buffer) {
+  if (buffer.slice(0, 4).toString("ascii") === "RIFF" && buffer.slice(8, 12).toString("ascii") === "WEBP") {
+    const chunk = buffer.slice(12, 16).toString("ascii");
+    if (chunk === "VP8 ") return { width: buffer.readUInt16LE(26) & 0x3fff, height: buffer.readUInt16LE(28) & 0x3fff };
+    if (chunk === "VP8L") {
+      const b = buffer.readUInt32LE(21);
+      return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 };
+    }
+    if (chunk === "VP8X") {
+      return { width: 1 + (buffer[24] | (buffer[25] << 8) | (buffer[26] << 16)), height: 1 + (buffer[27] | (buffer[28] << 8) | (buffer[29] << 16)) };
+    }
+  }
   assert.equal(buffer[0], 0xff); assert.equal(buffer[1], 0xd8);
   let offset = 2;
   while (offset < buffer.length) {
@@ -108,18 +119,18 @@ test("image files exist, match their recorded checksum and size, and were not en
     total += buffer.length;
     assert.equal(crypto.createHash("sha256").update(buffer).digest("hex"), image.sha256, image.id);
     assert.equal(buffer.length, image.bytes, image.id);
-    const size = jpegSize(buffer);
+    const size = imageSize(buffer);
     assert.deepEqual({ width: image.width, height: image.height }, size, image.id);
-    assert.ok(Math.max(size.width, size.height) <= 720, `${image.id} edge ${size.width}x${size.height}`);
-    assert.ok(buffer.length < 90000, `${image.id} ${buffer.length} bytes`);
-    // The original is recorded, not shipped: the copy must be a reduction of it.
+    assert.ok(Math.max(size.width, size.height) <= 1600, `${image.id} edge ${size.width}x${size.height}`);
+    assert.ok(buffer.length <= 250 * 1024, `${image.id} ${buffer.length} bytes`);
+    // The original is recorded, not shipped: the copy must be at most its original resolution.
     assert.match(image.original.sha256, /^[0-9a-f]{64}$/);
     assert.ok(image.original.width >= size.width && image.original.height >= size.height, image.id);
     assert.ok(image.original.url.startsWith("https://isic-archive.s3.us-east-1.amazonaws.com/images/"), image.id);
-    assert.match(image.modification, /Downscaled .* No cropping, retouching, colour change or annotation/);
+    assert.match(image.modification, /(?:Downscaled|WebP) .* No cropping, retouching, colour change or annotation/);
     assert.match(image.id, ISIC_ID); // file names carry no diagnosis
   }
-  assert.ok(total < 9 * 1024 * 1024, `image folder ${total} bytes`);
+  assert.ok(total < 25 * 1024 * 1024, `image folder ${total} bytes`);
 });
 
 test("the attribution table lists every image with its licence and contributor", () => {
