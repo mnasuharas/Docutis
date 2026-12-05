@@ -19,16 +19,27 @@
   };
   const pendingScripts = new Set();
   // Treatment blocks (EN/TR/DE) load on demand the first time a chapter card is shown.
-  const TREATMENTS_SRC = "praxis-treatments.js?v=praxis-en-20261204";
+  const TREATMENTS_SCRIPTS = [
+    "praxis-treatments.js?v=praxis-en-20261204",
+    "praxis-treatments-b1.js?v=praxis-b1-20261205"
+  ];
   let treatmentsPending = false;
   function ensureTreatments() {
-    if (window.DOCUTIS_PRAXIS_TREATMENTS || treatmentsPending) return;
+    if (window.DOCUTIS_PRAXIS_TREATMENTS?.["1.1"] || treatmentsPending) return;
     treatmentsPending = true;
-    const script = document.createElement("script");
-    script.src = TREATMENTS_SRC;
-    script.onload = () => { treatmentsPending = false; if (activeView) render(activeView); };
-    script.onerror = () => { treatmentsPending = false; script.remove(); };
-    document.head.appendChild(script);
+    const loadNext = index => {
+      if (index >= TREATMENTS_SCRIPTS.length) {
+        treatmentsPending = false;
+        if (activeView) render(activeView);
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = TREATMENTS_SCRIPTS[index];
+      script.onload = () => loadNext(index + 1);
+      script.onerror = () => { treatmentsPending = false; script.remove(); };
+      document.head.appendChild(script);
+    };
+    loadNext(0);
   }
   function ensureLocalized() {
     const scripts = localizedScripts[document.documentElement.lang];
@@ -231,22 +242,24 @@
     block.lang = language;
     add(block, "h4", labels.title);
     marked(block, "p", entry.therapy[language], prefix);
-    add(block, "h4", labels.rx);
-    const list = add(block, "div", "", "praxis-rx-list");
-    for (const item of entry.prescriptions) {
-      const rx = add(list, "article", "", "praxis-rx");
-      const heading = add(rx, "h5", item.substance[language]);
-      add(heading, "span", " · " + labels.example + item.product, "praxis-rx-product");
-      for (const [label, href] of item.refs) {
-        const index = entry.sources.findIndex(([, url]) => url === href) + 1;
-        const sup = add(heading, "sup", "", "praxis-ref");
-        const link = add(sup, "a", String(index));
-        link.href = "#" + prefix + "-src-" + index;
-        link.title = label;
-      }
-      const facts = add(rx, "dl", "", "praxis-overview praxis-rx-facts");
-      for (const name of ["use", "frequency", "duration", "maintenance", "cautions"]) {
-        if (item[name]) pair(facts, labels[name], item[name][language]);
+    if (entry.prescriptions && entry.prescriptions.length) {
+      add(block, "h4", labels.rx);
+      const list = add(block, "div", "", "praxis-rx-list");
+      for (const item of entry.prescriptions) {
+        const rx = add(list, "article", "", "praxis-rx");
+        const heading = add(rx, "h5", item.substance[language]);
+        add(heading, "span", " · " + labels.example + item.product, "praxis-rx-product");
+        for (const [label, href] of item.refs) {
+          const index = entry.sources.findIndex(([, url]) => url === href) + 1;
+          const sup = add(heading, "sup", "", "praxis-ref");
+          const link = add(sup, "a", String(index));
+          link.href = "#" + prefix + "-src-" + index;
+          link.title = label;
+        }
+        const facts = add(rx, "dl", "", "praxis-overview praxis-rx-facts");
+        for (const name of ["use", "frequency", "duration", "maintenance", "cautions"]) {
+          if (item[name]) pair(facts, labels[name], item[name][language]);
+        }
       }
     }
     add(block, "h4", labels.escalate);
