@@ -147,6 +147,14 @@
       authors: "Aspen Germany GmbH",
       year: 2025,
       url: "https://www.fachinfo.de/"
+    },
+    {
+      id: "pmc-biopsy-opt",
+      short: "Dermatopathology (2026, PMC13605635)",
+      title: "Basic Principles of Skin Biopsy Optimization in Dermatopathology (Dermatopathology, PMC13605635)",
+      authors: "MDPI Dermatopathology Contributors",
+      year: 2026,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605635/"
     }
   ];
 
@@ -329,8 +337,8 @@
     },
     "specimen-formalin": {
       src: "assets/media/biopsy/biopsy-specimen-formalin.jpg",
-      width: 960,
-      height: 720,
+      width: 1200,
+      height: 900,
       creator: "Ajay Kumar Chaurasiya",
       title: "Biopsy in formalin",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Biopsy_in_formalin.jpg",
@@ -340,14 +348,25 @@
     },
     "gross-sectioning": {
       src: "assets/media/biopsy/biopsy-gross-sectioning.jpg",
-      width: 960,
-      height: 968,
+      width: 1190,
+      height: 1200,
       creator: "Mikael Häggström, M.D.",
       title: "Tissue selection from skin excision with 4-8 mm suspected malignant lesion",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Tissue_selection_from_skin_excision_with_4-8_mm_suspected_malignant_lesion.png",
       license: "CC0 1.0",
       licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
       consentBasis: "Gross pathology specimen diagram/photograph dedicated to the public domain under CC0 1.0 on Wikimedia Commons."
+    },
+    "orientation-ink": {
+      src: "assets/media/biopsy/biopsy-orientation-ink.webp",
+      width: 1335,
+      height: 1400,
+      creator: "Dermatopathology (PMC13605635)",
+      title: "Pigmented lesion orientation marking (derm-dotting) for pathology correlation",
+      sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605635/",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      consentBasis: "Open-access specimen orientation figure from PMC13605635 under CC BY 4.0; no identifiable patient."
     },
     "bread-loafing": {
       src: "assets/media/biopsy/biopsy-bread-loafing.jpg",
@@ -1346,6 +1365,52 @@
           refer: [
             { en: "Wound edges that cannot approximate without blanching, or complex multi-layer facial subunit repairs.", tr: "Soluklaşma olmadan yaklaşmayan yara dudakları veya karmaşık çok katmanlı yüz alt ünite onarımları.", de: "Wundränder, die sich nicht ohne Abblassung adaptieren lassen, oder komplexe faziale Untereinheiten." }
           ]
+        },
+        {
+          id: "wound-care-complications",
+          title: {
+            en: "Dressings, Aftercare & Complication Management",
+            tr: "Pansuman, Ameliyat Sonrası Bakım ve Komplikasyon Yönetimi",
+            de: "Verband, Nachsorge und Komplikationsmanagement"
+          },
+          indication: {
+            en: "All closed or secondary-intention dermatologic wounds require a moist, clean dressing for the first 24–48 hours and clear written aftercare instructions.",
+            tr: "Primer kapatılan veya sekonder iyileşmeye bırakılan tüm dermatolojik yaralar ilk 24–48 saatte nemli, temiz pansuman ve net yazılı bakım talimatı gerektirir.",
+            de: "Alle primär verschlossenen oder sekundär heilenden Wunden benötigen in den ersten 24–48 Stunden einen sauberen, feuchten Verband und klare schriftliche Hinweise."
+          },
+          indicationCitations: ["pmc-alguire"],
+          contraindication: {
+            en: "Avoid tight circumferential dressings on digits/extremities or occlusive potent topical steroids on fresh sutured wounds.",
+            tr: "Parmak/ekstremitelerde sıkı dairesel sargılardan veya taze sütürlü yaralarda oklüziv güçlü topikal steroidlerden kaçının.",
+            de: "Keine zirkulär einschnürenden Verbände an Fingern/Extremitäten und keine potenten topischen Steroide auf frischen Nahtwunden."
+          },
+          contraindicationCitations: ["pmc-alguire"],
+          equipment: [
+            { en: "Plain petrolatum ointment, non-adherent pad, breathable tape/pressure dressing", tr: "Sade vazelin pomad, yapışmayan steril ped, nefes alan flaster/baskılı pansuman", de: "Neutrale Vaseline, nicht-haftende Wundauflage, atmungsaktives Pflaster/Druckverband" },
+            { en: "Written suture-removal date and red-flag contact instructions", tr: "Yazılı dikiş alım tarihi ve acil başvuru belirtileri", de: "Schriftlicher Fadenzug-Termin und Warnzeichen-Merkblatt" }
+          ],
+          steps: [
+            {
+              caption: { en: "Apply a thin layer of plain petrolatum and a pressure dressing for 24–48 hours to minimize oozing and haematoma.", tr: "Sızıntı ve hematomu azaltmak için ince tabaka sade vazelin ve 24–48 saat baskılı pansuman uygulayın.", de: "Dünn Vaseline auftragen und für 24–48 Stunden einen Druckverband gegen Nachblutung/Hämatom anlegen." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Allow gentle showering after 24–48 hours; pat dry and keep moist with petrolatum until suture removal (avoid soaking/swimming).", tr: "24–48 saat sonra nazik duşa izin verin; tamponlayarak kurulayın ve dikiş alımına kadar vazelinle nemli tutun (küvet/havuzdan kaçının).", de: "Nach 24–48 Stunden kurzes Duschen erlauben; vorsichtig abtupfen und bis zum Fadenzug feucht halten (kein Vollbad/Schwimmen)." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Recognize early complications: expanding tense haematoma (evacuate + control bleeder), purulent infection (culture + targeted antibiotic), dehiscence (secondary healing vs. delayed closure), spitting suture (trim exposed loop), and hypertrophic scar/keloid (silicone/intralesional steroid after healing).", tr: "Erken komplikasyonları tanıyın: büyüyen gergin hematom (boşalt + kanamayı durdur), pürülan enfeksiyon (kültür + uygun antibiyotik), yara ayrılması (sekonder iyileşme/geç kapatma), sütür atması (çıkan halkayı kes) ve hipertrofik skar/keloid (iyileşme sonrası silikon/lezyon içi steroid).", de: "Komplikationen erkennen: expandierendes Hämatom (Entlastung + Blutstillung), eitrige Infektion (Abstrich + Antibiose), Dehiszenz (sekundäre Heilung), Fadenabstoßung (Fadenende kürzen) und hypertrophe Narbe/Keloid (Silikon/intraläsionales Steroid nach Abheilung)." },
+              citationIds: ["pmc-alguire", "pmc-kang-dogear"]
+            }
+          ],
+          pitfalls: [
+            { en: "Discharging a patient on antithrombotics without a 24-hour pressure dressing or bleeding instructions.", tr: "Antitrombotik kullanan hastayı 24 saatlik baskılı pansuman ve kanama talimatı olmadan göndermek.", de: "Entlassung unter Antikoagulation ohne Druckverband und Verhaltensregeln bei Nachblutung." },
+            { en: "Confusing normal mild peri-incisional erythema (first 48 h) with wound infection and prescribing unnecessary antibiotics.", tr: "İlk 48 saatteki normal hafif yara kenarı kızarıklığını enfeksiyonla karıştırıp gereksiz antibiyotik başlamak.", de: "Verwechslung eines milden frühen Nahterythems (erste 48 h) mit einer Wundinfektion." },
+            { en: "Re-suturing a contaminated, dehisced wound instead of allowing secondary intention healing.", tr: "Kontamine ve ayrılmış bir yarayı sekonder iyileşmeye bırakmak yerine hemen yeniden dikmek.", de: "Sofortige Sekundärnaht einer kontaminierten, dehiszenten Wunde statt offener Heilung." }
+          ],
+          refer: [
+            { en: "Expanding haematoma with skin necrosis risk, deep surgical-site infection, or refractory keloids.", tr: "Deri nekrozu riski taşıyan büyüyen hematom, derin cerrahi alan enfeksiyonu veya dirençli keloidler.", de: "Expandierendes Hämatom mit Hautnekroserisiko, tiefe Wundinfektion oder therapierefraktäre Keloide." }
+          ]
         }
       ],
       table: {
@@ -1610,6 +1675,20 @@
             en: "Gross pathology photograph illustrating bread-loafing cross-sections",
             tr: "Bread-loafing kesitlerini gösteren makroskopik patoloji fotoğrafı"
           }
+        },
+        {
+          photoId: "orientation-ink",
+          caption: {
+            en: "Where precise margin or focal orientation is needed, pair a 12 o'clock suture (or dual-colour surgical inking/derm-dotting) with a labelled diagram.",
+            tr: "Hassas sınır veya odak yönelimi gerektiğinde saat 12 sütürünü (veya çift renkli cerrahi mürekkep/derm-dotting) etiketli bir krokiyle eşleştirin.",
+            de: "Bei Bedarf an präziser Rand- oder Fokusorientierung 12-Uhr-Faden (oder zweifarbige Tusche/Derm-Dotting) mit einer beschrifteten Skizze kombinieren."
+          },
+          alt: {
+            en: "Pigmented skin excision specimen oriented with dual-colour marking for pathology correlation",
+            tr: "Patoloji korelasyonu için çift renkli işaretlemeyle yönlendirilmiş pigmente deri eksizyon örneği",
+            de: "Zweifarbig orientiertes Exzidatgewebe zur pathologischen Korrelation"
+          },
+          citationIds: ["pmc-biopsy-opt"]
         }
       ],
       cards: [
@@ -1660,9 +1739,60 @@
           }
         ]
       },
-      sourceIds: ["awmf-melanoma", "eado-melanoma", "pmc-alguire"]
+      sourceIds: ["awmf-melanoma", "eado-melanoma", "pmc-alguire", "pmc-biopsy-opt"]
     }
   ];
+
+  const pocketCard = {
+    title: {
+      en: "OP-Day Pocket Card (One-Screen Summary)",
+      tr: "OP-Günü Cep Kartı (Tek Ekran Özeti)",
+      de: "OP-Tag Kitteltaschenkarte (Ein-Seiten-Übersicht)"
+    },
+    printButton: {
+      en: "Print Pocket Card",
+      tr: "Cep Kartını Yazdır",
+      de: "Kitteltaschenkarte drucken"
+    },
+    printHint: {
+      en: "Compact checklist for outpatient surgical days (educational aid).",
+      tr: "Poliklinik cerrahi günleri için kompakt kontrol listesi (eğitim amaçlı).",
+      de: "Kompakte Checkliste für den ambulanten OP-Tag (Ausbildungshilfe)."
+    },
+    cards: [
+      {
+        title: { en: "1. Mark & Anaesthesia", tr: "1. İşaretleme ve Anestezi", de: "1. Anzeichnen & Anästhesie" },
+        items: [
+          { en: "Mark border + 3:1–4:1 ellipse (<=30° apex) along RSTL BEFORE LA.", tr: "LA ÖNCESİ sınırı ve RSTL boyunca 3:1–4:1 elipsi (<=30° tepe) çizin.", de: "VOR LA Grenzen + 3:1–4:1-Ellipse (<=30°) entlang RSTL anzeichnen." },
+          { en: "Wait 7–10 min for epinephrine vasoconstriction.", tr: "Adrenalin vazokonstriksiyonu için 7–10 dk bekleyin.", de: "7–10 Min. auf Adrenalin-Vasokonstriktion warten." },
+          { en: "Max LA: Lidocaine 4.5 mg/kg plain / 7 mg/kg + epi; Articaine 7 mg/kg + epi.", tr: "Maks LA: Lidokain 4,5 mg/kg sade / 7 mg/kg + adr.; Artikain 7 mg/kg + adr.", de: "Max. LA: Lidocain 4,5 mg/kg pur / 7 mg/kg + Adr.; Articain 7 mg/kg + Adr." }
+        ]
+      },
+      {
+        title: { en: "2. Margins & Technique", tr: "2. Sınırlar ve Teknik", de: "2. Abstände & Technik" },
+        items: [
+          { en: "Suspected melanoma: ~2 mm excision into subcutis (no superficial shave).", tr: "Melanom şüphesi: subkutise ~2 mm eksizyon (yüzeyel shave yok).", de: "Melanomverdacht: ~2 mm Exzision bis Subkutis (kein oberfl. Shave)." },
+          { en: "Low-risk BCC: 3–5 mm; cSCC: 5 mm (low-risk) / 6–10 mm (high-risk).", tr: "Düşük risk BCC: 3–5 mm; cSCC: 5 mm (düşük) / 6–10 mm (yüksek).", de: "Low-Risk-BCC: 3–5 mm; cSCC: 5 mm (Low-Risk) / 6–10 mm (High-Risk)." },
+          { en: "Place 12 o'clock stitch + sketch for pathology.", tr: "Saat 12 sütürü + patoloji isteminde anatomik kroki.", de: "12-Uhr-Faden + Skizze für die Pathologie." }
+        ]
+      },
+      {
+        title: { en: "3. Suture & Removal", tr: "3. Sütür ve Dikiş Alımı", de: "3. Naht & Fadenzug" },
+        items: [
+          { en: "Face: 5-0/6-0 monofilament, remove 3–5 days.", tr: "Yüz: 5-0/6-0 monofilaman, 3–5 günde alın.", de: "Gesicht: 5-0/6-0 Monofilament, Fadenzug nach 3–5 Tagen." },
+          { en: "Scalp / Upper limb: 7–10 days; Trunk / Back / Lower limb: 10–14 days.", tr: "Saçlı deri / Üst ekst.: 7–10 gün; Gövde / Sırt / Alt ekst.: 10–14 gün.", de: "Kopf / ob. Extremität: 7–10 Tage; Rumpf / unt. Extremität: 10–14 Tage." },
+          { en: "Buried dermal sutures offload tension on trunk/back.", tr: "Gömülü dermal sütürler gövde/sırtta gerilimi azaltır.", de: "Versenkte Dermisnaht entlastet Rumpf/Rücken." }
+        ]
+      },
+      {
+        title: { en: "4. Red Flags & Referral", tr: "4. Kırmızı Bayrak ve Sevk", de: "4. Warnzeichen & Überweisung" },
+        items: [
+          { en: "Facial H-zone, free margins (eyelid/lip/ala), or nerve danger zones -> MKC/specialist.", tr: "Yüz H-zonu, serbest kenar (kapak/dudak/kanat) veya sinir bölgesi -> MKC/uzman.", de: "H-Zone, freie Ränder (Lid/Lippe/Nasenflügel), Nervenzonen -> MKC/Facharzt." },
+          { en: "24–48 h pressure dressing; return if expanding haematoma or purulent drainage.", tr: "24–48 saat baskılı pansuman; büyüyen hematom veya pürülan akıntıda kontrol.", de: "24–48 h Druckverband; Wiedervorstellung bei Hämatom/Eiterung." }
+        ]
+      }
+    ]
+  };
 
   window.DOCUTIS_BIOPSY_DATA = Object.freeze({
     disclaimer: {
@@ -1671,6 +1801,7 @@
     },
     sources: Object.freeze(sources),
     photos: Object.freeze(photos),
-    modules: Object.freeze(modules)
+    modules: Object.freeze(modules),
+    pocketCard: Object.freeze(pocketCard)
   });
 }());

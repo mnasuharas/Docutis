@@ -216,4 +216,10 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
       }
     }
   }
+  assert.ok(data.pocketCard && data.pocketCard.cards.length >= 4, "OP-Day pocketCard present");
+  assert.ok(hasDe(data.pocketCard.title) && data.pocketCard.title.tr, "pocketCard title TR/DE/EN");
+  for (const card of data.pocketCard.cards) {
+    assert.ok(card.title.en && card.title.tr && hasDe(card.title), "pocketCard card title TR/DE/EN");
+    for (const item of card.items) assert.ok(item.en && item.tr && hasDe(item), "pocketCard item TR/DE/EN");
+  }
 });
