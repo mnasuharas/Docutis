@@ -21,11 +21,12 @@
   // Treatment blocks (EN/TR/DE) load on demand the first time a chapter card is shown.
   const TREATMENTS_SCRIPTS = [
     "praxis-treatments.js?v=praxis-en-20261204",
-    "praxis-treatments-b1.js?v=praxis-b1-20261205"
+    "praxis-treatments-b1.js?v=praxis-b1-20261205",
+    "praxis-treatments-b2.js?v=praxis-b2-20261205"
   ];
   let treatmentsPending = false;
   function ensureTreatments() {
-    if (window.DOCUTIS_PRAXIS_TREATMENTS?.["1.1"] || treatmentsPending) return;
+    if (window.DOCUTIS_PRAXIS_TREATMENTS?.["1.28"] || treatmentsPending) return;
     treatmentsPending = true;
     const loadNext = index => {
       if (index >= TREATMENTS_SCRIPTS.length) {
