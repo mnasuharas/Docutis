@@ -105,6 +105,8 @@ jobs:
           git diff --exit-code -- review-status.json review-status.js GOAL9_HUMAN_REVIEW_GATE.md goal9-review-decisions.template.json
 
       - name: Run dependency-free tests
+        env:
+          CI: "true" # Browser startup exhaustion must fail the job, never skip.
         run: node --test tests/*.test.js
 
       - name: Check whitespace errors

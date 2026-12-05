@@ -2,7 +2,9 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { spawn, spawnSync } = require("node:child_process");
+const { spawnSync } = require("node:child_process");
+const { launchChrome } = require("./support/chrome-start");
+const { DEMOGRAPHIC_LABEL } = require("./support/ui-language");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -50,6 +52,7 @@ function startServer() {
 // Disease cards, closed citations, and the In Situ clue grid stay out until their own batches.
 const collect = `(rootSelector) => {
   const english = /\\b(?:the|and|with|your|this|that|these|those|from|for|are|is|were|have|has|not|but|of|to|into|through|before|after|when|where|which|what|would|start|review|records|categories|shown|conditions|search|browse|daily|session|due|streak|loading|retry|practise|practice|recognising|recognizing|cropped|choose|cannot|could|unavailable|please|required|disclaimer|learn|cases|patterns|home|about|clinical|reference|lesson|compare|find|diagnosis|reveal|step|inspect|observe|differential|follow-up)\\b/i;
+  const demographic = ${DEMOGRAPHIC_LABEL};
   const allowed = /^(?:Docutis|GitHub|Deutsch|English|Türkçe|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
   const skip = rootSelector
     ? "script, style, noscript, select, option"
@@ -73,7 +76,7 @@ const collect = `(rootSelector) => {
   const push = (text, where) => {
     const value = String(text || "").replace(/\\s+/g, " ").trim();
     if (value.length < 3 || allowed.test(value) || /^https?:\\/\\//.test(value) || /^CC BY\\b/.test(value) || /\\bet al\\b/.test(value) || /\\bAJCC\\b/.test(value) || /\\bPMC\\d+\\b/.test(value) || /\\bTables?\\s+\\d/.test(value) || /\\d{4};\\d+/.test(value)) return;
-    if (english.test(value)) found.push(where + ": " + value.slice(0, 220));
+    if (english.test(value) || demographic.test(value)) found.push(where + ": " + value.slice(0, 220));
   };
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let node;
@@ -100,24 +103,18 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     return;
   }
   const server = await startServer();
-  const chrome = spawn(bin, [
-    "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--no-first-run", "--disable-extensions",
-    "--user-data-dir=/tmp/chrome-docutis-de-ui", "--remote-debugging-port=9338", "about:blank"
-  ], { stdio: ["ignore", "ignore", "pipe"] });
-  let browserError = "";
-  chrome.stderr.on("data", chunk => { browserError = (browserError + chunk.toString()).slice(-4000); });
+  let chromeSession;
   try {
-    let version = "";
-    for (let attempt = 0; attempt < 150 && !version; attempt += 1) {
-      try { version = await get("http://127.0.0.1:9338/json/version"); }
-      catch (error) { await new Promise(resolve => setTimeout(resolve, 200)); }
-    }
-    if (!version) {
-      if (process.env.CI) assert.fail(`Headless Chrome did not start (${bin}, exit ${chrome.exitCode}): ${browserError}`);
-      t.skip("headless Chrome could not start on this runner");
+    // Fresh profile and OS-assigned debug port on every attempt; failure is never a skipped test.
+    try {
+    chromeSession = await launchChrome(bin, { attempts: 3 });
+    } catch (error) {
+      if (process.env.CI) throw error;
+      process.emitWarning(error.message);
+      t.skip("Chrome failed all three startup attempts locally; diagnostics emitted above. CI fails this condition.");
       return;
     }
-    const page = JSON.parse(await get("http://127.0.0.1:9338/json")).find(item => item.type === "page");
+    const page = JSON.parse(await get(chromeSession.endpoint + "/json")).find(item => item.type === "page");
     const socket = new WebSocket(page.webSocketDebuggerUrl);
     let id = 0;
     const pending = new Map();
@@ -260,7 +257,7 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     socket.close();
     assert.deepEqual([...new Set(leaks)], []);
   } finally {
-    chrome.kill();
+    if (chromeSession) await chromeSession.dispose();
     await new Promise(resolve => server.close(resolve));
   }
 });
