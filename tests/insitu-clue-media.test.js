@@ -89,3 +89,36 @@ test("insitu-app.js lazy-loads insitu-clue-media.js in BASE_SCRIPTS", () => {
   const src = fs.readFileSync(path.join(root, "insitu-app.js"), "utf8");
   assert.match(src, /const BASE_SCRIPTS = \[[^\]]*"insitu-clue-media\.js"/);
 });
+
+test("decisionFlow provides complete EN/TR/DE algorithm content and print pocket card CSS", () => {
+  const win = loadInSituGlobals();
+  const flow = win.DOCUTIS_INSITU_CLUE_MEDIA.decisionFlow;
+  assert.ok(flow && flow.entry && flow.branches.length === 2 && flow.outcomes.length === 3);
+
+  const css = fs.readFileSync(path.join(root, "insitu.css"), "utf8");
+  assert.match(css, /@media print/);
+  assert.match(css, /\.insitu-flow-branches/);
+
+  const trAll = [];
+  const deAll = [];
+  const enAll = [];
+  function collect(obj) {
+    if (!obj || typeof obj !== "object") return;
+    if ("en" in obj && "tr" in obj && "de" in obj) {
+      assert.ok(obj.en && obj.tr && obj.de, "Missing translation in decisionFlow");
+      enAll.push(obj.en);
+      trAll.push(obj.tr);
+      deAll.push(obj.de);
+      return;
+    }
+    Object.values(obj).forEach(collect);
+  }
+  collect(flow);
+
+  const trText = trAll.join(" ");
+  const enText = enAll.join(" ");
+  const deText = deAll.join(" ");
+  assert.doesNotMatch(trText, /\b(Taschenkarte|Untersuchungszimmer|Verlaufskontrolle|Lokalisation)\b/);
+  assert.doesNotMatch(enText, /\b(Taschenkarte|Cep kartını|Untersuchungszimmer|Muayene)\b/);
+  assert.doesNotMatch(deText, /\b(Print pocket card|Short-Interval Digital Follow-Up|Cep kartını)\b/);
+});

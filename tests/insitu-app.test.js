@@ -178,9 +178,10 @@ test("the deep link picks the part and tab changes update the address", async ()
   await page.show();
   assert.deepEqual(names(page), SCRIPTS_BASE);
   assert.match(page.root.textContent, /Bedside Decision Card/);
-  assert.equal(page.root.byTag("input").length, 3 + 3 + 4 + 2 + 3);
-  assert.match(page.root.textContent, /Biopsy Indication/);
-  assert.match(page.root.textContent, /Short-Interval Digital Dermoscopic Follow-Up \(e\.g\., 3 Months\)/);
+  assert.equal(page.root.byTag("input").length, 0, "interactive checkboxes are replaced by a read-at-a-glance algorithm");
+  assert.match(page.root.textContent, /Print pocket card/);
+  assert.match(page.root.textContent, /Biopsy \/ Adequate Excision/);
+  assert.match(page.root.textContent, /Short-Interval Digital Follow-Up \(3 Months\)/);
   page.root.byClass("insitu-tab")[2].click();
   assert.match(page.win.location.href, /[?&]insitu=quiz/);
   const tab = page.root.byClass("insitu-tab")[3];

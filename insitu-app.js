@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "insitu-inverse-media-20261205";
+  const STAMP = "insitu-decision-flow-20261205";
   const BASE_SCRIPTS = ["insitu-data.js", "insitu-clue-media.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -98,6 +98,7 @@
     add(details, "summary", pick(data.ui.sourcesHeading) + " (" + keys.length + ")");
     const list = add(details, "ol");
     keys.forEach(key => fullCitation(list, data.sources[key]));
+    return details;
   }
   function usedSources(blocks) {
     const keys = [];
@@ -269,40 +270,110 @@
     sourceList(panel, usedSources([].concat(data.faceClues, data.inverse.mimics, [data.inverse])));
   }
 
+  function supRefs(parent, keys, orderedKeys, getSourceDetails) {
+    if (!keys || !keys.length) return;
+    const sup = add(parent, "sup", null, "insitu-sup-refs");
+    keys.forEach((key, idx) => {
+      const num = orderedKeys.indexOf(key) + 1;
+      if (!num) return;
+      if (idx) add(sup, "span", ",");
+      const a = add(sup, "a", "[" + num + "]", null, { href: "#insitu-src-" + key });
+      a.addEventListener("click", event => {
+        const details = getSourceDetails && getSourceDetails();
+        if (details) details.open = true;
+      });
+    });
+  }
+
   function renderCard(panel) {
     const card = data.decisionCard;
-    add(panel, "p", pick(card.intro), "insitu-lead");
-    const steps = add(panel, "ol", null, "insitu-steps");
-    card.steps.forEach(step => {
-      const li = add(steps, "li", null, "insitu-step");
-      add(li, "h4", pick(step.title));
-      const list = add(li, "ul", null, "insitu-checklist");
-      step.items.forEach((item, index) => {
-        const row = add(list, "li");
-        const label = add(row, "label");
-        const box = add(label, "input", null, null, { type: "checkbox" });
-        box.id = "insitu-check-" + step.id + "-" + index;
-        add(label, "span", pick(item));
+    const media = window.DOCUTIS_INSITU_CLUE_MEDIA;
+    const flow = media && media.decisionFlow;
+    if (!flow) {
+      add(panel, "p", pick(card.intro), "insitu-lead");
+      add(panel, "p", pick(card.caution), "insitu-callout");
+      sourceList(panel, usedSources([].concat(card.steps, card.outcomes)));
+      return;
+    }
+
+    const orderedKeys = usedSources([].concat(card.steps, card.outcomes));
+    let sourceDetailsNode = null;
+    const getSourceDetails = () => sourceDetailsNode;
+
+    const topBar = add(panel, "div", null, "insitu-flow-bar");
+    add(topBar, "p", pick(flow.intro), "insitu-lead");
+    const printWrap = add(topBar, "div", null, "insitu-flow-actions insitu-print-hide");
+    button(printWrap, pick(flow.printButton), () => window.print(), "insitu-button insitu-primary");
+    add(printWrap, "span", pick(flow.printHint), "insitu-muted");
+
+    const flowEl = add(panel, "div", null, "insitu-flow");
+
+    const entryCard = add(flowEl, "section", null, "insitu-card insitu-flow-entry");
+    const entryHead = add(entryCard, "h4", null, "insitu-card-title");
+    add(entryHead, "span", flow.entry.step, "insitu-number", { "aria-hidden": "true" });
+    add(entryHead, "span", pick(flow.entry.title));
+    const entryList = add(entryCard, "ul", null, "insitu-flow-list");
+    flow.entry.bullets.forEach(b => {
+      const li = add(entryList, "li");
+      add(li, "span", pick(b.text));
+      supRefs(li, b.sources, orderedKeys, getSourceDetails);
+    });
+    add(entryCard, "p", pick(flow.entry.splitLabel), "insitu-flow-split-label");
+
+    if (typeof document.createElementNS === "function") {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 200 26");
+      svg.setAttribute("class", "insitu-flow-fork");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", "M100 0 V13 M45 13 H155 M45 13 V25 M155 13 V25");
+      svg.appendChild(path);
+      flowEl.appendChild(svg);
+    }
+
+    const branchGrid = add(flowEl, "div", null, "insitu-flow-branches");
+    flow.branches.forEach(branch => {
+      const box = add(branchGrid, "section", null, "insitu-card insitu-flow-branch");
+      const head = add(box, "div", null, "insitu-flow-branch-head");
+      add(head, "h4", pick(branch.badge), "insitu-flow-branch-title");
+      const jump = button(head, pick(branch.tabLink), () => setPart(branch.tabTarget), "insitu-flow-jump insitu-print-hide");
+      jump.setAttribute("aria-label", pick(branch.badge) + " — " + pick(branch.tabLink));
+      const stepsEl = add(box, "ol", null, "insitu-flow-steps");
+      branch.steps.forEach(st => {
+        const li = add(stepsEl, "li", null, "insitu-flow-step");
+        const stTitle = add(li, "h5", pick(st.title));
+        supRefs(stTitle, st.sources, orderedKeys, getSourceDetails);
+        add(li, "p", pick(st.body));
       });
-      chips(li, step.sources);
     });
-    add(panel, "h3", pick(data.ui.headings.checklistLeads), "insitu-subtitle");
-    const outcomes = add(panel, "div", null, "insitu-grid insitu-outcomes");
-    card.outcomes.forEach(outcome => {
-      const box = add(outcomes, "article", null, "insitu-card insitu-outcome insitu-outcome-" + outcome.id);
-      add(box, "h4", pick(outcome.title), "insitu-card-title");
-      add(box, "p", pick(outcome.summary), "insitu-lead");
+
+    add(flowEl, "h3", pick(flow.outcomesHeading), "insitu-subtitle");
+    const outcomes = add(flowEl, "div", null, "insitu-outcomes-grid");
+    flow.outcomes.forEach(outcome => {
+      const box = add(outcomes, "article", null, "insitu-card insitu-outcome insitu-outcome-" + outcome.tone);
+      const h = add(box, "h4", pick(outcome.title), "insitu-card-title");
+      supRefs(h, outcome.sources, orderedKeys, getSourceDetails);
       const list = add(box, "ul");
-      outcome.items.forEach(item => add(list, "li", pick(item)));
-      if (outcome.cautions) {
-        add(box, "h5", pick(data.ui.headings.cautions));
-        const cautions = add(box, "ul", null, "insitu-cautions");
-        outcome.cautions.forEach(item => add(cautions, "li", pick(item)));
-      }
-      chips(box, outcome.sources);
+      outcome.points.forEach(pt => add(list, "li", pick(pt)));
     });
+
+    if (flow.quickThumbs && flow.quickThumbs.length && media.images) {
+      const thumbSection = add(panel, "div", null, "insitu-flow-thumbs insitu-print-hide");
+      add(thumbSection, "h5", say3("Quick visual reference", "Hızlı görsel başvuru", "Kurze Bildreferenz"));
+      const strip = add(thumbSection, "div", null, "insitu-flow-thumb-strip");
+      flow.quickThumbs.forEach(qt => {
+        const rec = media.images[qt.imageId];
+        if (!rec) return;
+        const btn = button(strip, "", () => setPart(qt.tab), "insitu-flow-thumb-link");
+        btn.setAttribute("aria-label", pick(qt.label));
+        add(btn, "img", null, null, { src: rec.file, alt: pick(qt.label), loading: "lazy", width: String(rec.width), height: String(rec.height) });
+        add(btn, "span", pick(qt.label));
+      });
+    }
+
     add(panel, "p", pick(card.caution), "insitu-callout");
-    sourceList(panel, usedSources([].concat(card.steps, card.outcomes)));
+    sourceDetailsNode = sourceList(panel, orderedKeys);
   }
 
   // ---- Quiz -------------------------------------------------------------
