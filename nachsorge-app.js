@@ -333,7 +333,9 @@
   function entryById(id) { return catalog.find(item => item.id === id) || null; }
   function matches(entry, query) {
     if (!query) return true;
-    const haystack = normalize([entry.en, entry.tr, entry.aliases, entry.id].filter(Boolean).join(" "));
+    // Search the German name shown in the selector, not just the English and Turkish source labels.
+    const localizedName = lang() === "de" ? line(entry, "de") : "";
+    const haystack = normalize([localizedName, entry.en, entry.tr, entry.aliases, entry.id].filter(Boolean).join(" "));
     return query.split(" ").every(part => haystack.includes(part));
   }
   function pairedCopy() {
@@ -478,14 +480,14 @@
     if (entry.body) {
       add(result, "h3", say("Schedule", "Çizelge"));
       const highRiskNotice = add(result, "div", null, "nachsorge-no-timetable");
-      add(highRiskNotice, "strong", lang() === "tr" ? NO_TIMETABLE_TR : NO_TIMETABLE_EN);
+      add(highRiskNotice, "strong", say(NO_TIMETABLE_EN, NO_TIMETABLE_TR));
       add(highRiskNotice, "p", line(entry.body, lang()));
     } else if (protocol && group && lacksTimetable(group)) {
       add(result, "p", noteText(group.description, lang()));
       add(result, "h3", say("Schedule", "Çizelge"));
       const notice = add(result, "div", null, "nachsorge-no-timetable");
       notice.setAttribute?.("role", "note");
-      add(notice, "strong", lang() === "tr" ? NO_TIMETABLE_TR : NO_TIMETABLE_EN);
+      add(notice, "strong", say(NO_TIMETABLE_EN, NO_TIMETABLE_TR));
       const reason = group.notes?.[0] || group.periods?.[0]?.recommendations?.[0]?.note;
       if (reason) add(notice, "p", noteText(reason, lang()));
       (protocol.notes || []).filter(note => note !== reason).forEach(note => add(result, "p", noteText(note, lang()), "follow-up-note"));

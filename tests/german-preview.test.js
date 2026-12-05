@@ -598,3 +598,10 @@ test("German language option uses full Deutsch label without preview banner", ()
   assert.equal(f.locale.translate("Curriculum level 3: Pattern integration"), "Lehrplanstufe 3: Musterintegration");
   assert.equal(f.locale.translate("Learn Melanoma"), "Melanom lernen");
 });
+
+test("German follow-up preserves the AJCC table numbers and translates the missing-timetable warning", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  assert.equal(f.locale.translate("AJCC 8 · Tables 2, 5 and 6"), "AJCC 8 · Tabellen 2, 5 und 6");
+  assert.match(f.locale.translate("The guideline has no year-by-year follow-up timetable, so no interval is shown."), /kein Intervall angezeigt/);
+});

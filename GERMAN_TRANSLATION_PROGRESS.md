@@ -1,31 +1,31 @@
 # German translation checkpoint
 
-Branch: cursor/german-followup-lessons-b474, based on main after #186. Previous core batch: codex/german-core-complete. Previous preview PR: https://github.com/mnasuharas/Docutis/pull/165
+Published preview baseline: PR #165. Run the coverage and rendered-language checks against current main rather than an older translation branch.
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
 ## Coverage
 
-- How-to-think notes translated: 100/100
+- How-to-think notes translated: 121/121
 - Notes remaining: 0
-- Dictionary entries, including notes: 6553
+- Dictionary entries, including notes: 8573
 - Explicit bilingual labels on the main page with a German draft: 75/75 (other dynamic and static text remains partially untranslated)
-- Cases with all existing fields in the core explanation scope translated: 100/100
+- Cases with all existing fields in the core explanation scope translated: 121/121
 - Starter cases covered in that scope: 12/12
 - Starter explanation fields translated: 174/174
-- Cases with all existing differential fields translated: 100/100
-- Differential fields translated: 1098/1098
-- Cases with stored management fields fully translated: 98/98
+- Cases with all existing differential fields translated: 121/121
+- Differential fields translated: 1161/1161
+- Cases with stored management fields fully translated: 119/119
 - Cases with no management field in this scope: 2
-- Management fields translated: 779/779
-- Cases with all existing confirmation fields translated: 100/100
-- Confirmation fields translated: 300/300
-- Cases with all existing modality and title fields translated: 100/100
-- Modality, title, and diagnosis-label fields translated: 1009/1009
-- Cases with all stored image alt texts and captions translated: 100/100
-- Image alt texts and captions translated: 340/340
+- Management fields translated: 800/800
+- Cases with all existing confirmation fields translated: 121/121
+- Confirmation fields translated: 363/363
+- Cases with all existing modality and title fields translated: 121/121
+- Modality, title, and diagnosis-label fields translated: 1303/1303
+- Cases with all stored image alt texts and captions translated: 121/121
+- Image alt texts and captions translated: 424/424
 - Cases with all stored pattern labels and specificity notes translated: 50/50
-- Cases with no stored pattern label or note: 50
+- Cases with no stored pattern label or note: 71
 - Case pattern labels and specificity notes translated: 248/248
 - Pattern-library teaching fields translated: 633/633
 - Follow-up labels, notes, and context text translated: 105/105
@@ -33,13 +33,13 @@ Status: partial translation preview; educational drafts requiring clinician revi
 - Training curriculum text translated: 54/54
 - Educational media captions and descriptions translated: 42/42
 
-Latest batch: follow-up prose, subtle-clue and early-clue lessons, training curriculum text, and educational media captions. Citation titles stay original. Praxis catalogue, source studies, In Situ Hunter lesson cards, and reference records remain partly or wholly untranslated.
+Current follow-up UI batch: the displayed German diagnosis names are searchable, the notice for a missing year-by-year schedule is localized, and the AJCC table link label is localized without changing its target. Original citation titles stay unchanged. See GERMAN_REMAINING.md for related content scopes and pending rendered audits.
 
 Additional verified surface: the public Evidence Status dashboard includes German labels for all 13 live counters, the invalidated BCC quiz label and the clinical disclaimer. Counts, dates, source links and clinical review decisions are unchanged.
 
 ## Explanation scope
 
-Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Image coverage includes each stored case-image alt text and caption. Image attribution and citation titles stay in the original language. Case pattern coverage includes each stored label and specificity note. Pattern-library coverage includes the disclaimer, display name, definition, what to look for, supports, limits, recognition clues, contexts, associations, mimics, traps, and limits of proof. International terms and citation titles stay in the original language. Follow-up coverage includes stored labels, descriptions, notes, and context sentences after the plain-English display rewrite. Subtle-clue coverage includes each stored English lesson field. Training coverage includes the curriculum strings. Media coverage includes each title, caption, alt text, educational description, and consent basis. Citation titles stay in the original language. Missing source fields are not invented. Praxis catalogue, source studies, In Situ Hunter lesson cards, and reference records remain partly or wholly untranslated.
+Coverage includes existing observations, interpretations, observation prompts, hints, teaching-point titles/text, synthesis, evidence weighting, diagnostic traps, mentor notes and take-home rules. Differential coverage includes each stored diagnosis, teaching distinction, supporting feature and contradicting feature. Management coverage includes each stored management brief, clinical action, disposition summary, limitation, option label, rationale, closest-mimic name and reason, and why-not name and text. Confirmation coverage includes each stored confirmation note, confidence note, and confirmed diagnosis. Modality coverage includes each stored integration sentence, paired clinical and dermoscopic observations, added value, reasoning impact, limits, information-gain note, comparison clues, case title, and diagnosis label. Image coverage includes each stored case-image alt text and caption. Image attribution and citation titles stay in the original language. Case pattern coverage includes each stored label and specificity note. Pattern-library coverage includes the disclaimer, display name, definition, what to look for, supports, limits, recognition clues, contexts, associations, mimics, traps, and limits of proof. International terms and citation titles stay in the original language. Follow-up coverage includes stored labels, descriptions, notes, and context sentences after the plain-English display rewrite. Subtle-clue coverage includes each stored English lesson field. Training coverage includes the curriculum strings. Media coverage includes each title, caption, alt text, educational description, and consent basis. Citation titles stay in the original language. Missing source fields are not invented. Run scripts/german-unfinished.js for the current inventory outside the core case scope.
 
 | Starter case | Translated fields | Existing fields in scope |
 | --- | ---: | ---: |
@@ -177,7 +177,28 @@ None in this scope. Continue with the remaining record fields listed above.
 - case-g31-01
 - case-g32-01
 - case-g33-01
+- case-s20261204-01
+- case-s20261204-02
+- case-s20261204-03
+- case-s20261204-04
+- case-s20261204-05
+- case-s20261204-06
 - case-scc-ak-paraspinal
+- case-t20261203-01
+- case-t20261203-02
+- case-t20261203-03
+- case-t20261203-04
+- case-t20261203-05
+- case-x20261203-01
+- case-x20261203-02
+- case-x20261203-03
+- case-x20261203-04
+- case-x20261203-05
+- case-x20261203-06
+- case-x20261203-07
+- case-x20261203-08
+- case-x20261203-09
+- case-x20261203-10
 
 ## Remaining note IDs
 
