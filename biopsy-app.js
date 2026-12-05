@@ -22,12 +22,14 @@
   function pick(pair) {
     if (!pair || typeof pair !== "object") return pair || "";
     if (lang() === "tr") return pair.tr || pair.en || "";
-    if (lang() === "de") return german(pair.en || "");
+    if (lang() === "de") return pair.de || german(pair.en || "");
     return pair.en || "";
   }
 
-  function say(en, tr) {
-    return lang() === "tr" ? tr : german(en);
+  function say(en, tr, de) {
+    if (lang() === "tr") return tr;
+    if (lang() === "de") return de || german(en);
+    return en;
   }
 
   function add(parent, tag, text, className, attrs) {
@@ -189,26 +191,77 @@
     add(panel, "h3", `${mod.number}. ${pick(mod.title)}`, "insitu-part-title");
     add(panel, "p", pick(mod.summary), "insitu-lead");
 
-    if (mod.steps && mod.steps.length) {
-      add(panel, "h4", say("Key steps", "Temel adımlar"), "insitu-subtitle");
-      const seq = add(panel, "ol", "", "biopsy-steps");
-      mod.steps.forEach((step, idx) => {
-        const photo = photos[step.photoId];
-        if (!photo) return;
+    function renderStepList(container, steps) {
+      const seq = add(container, "ol", "", "biopsy-steps");
+      steps.forEach((step, idx) => {
+        const photo = step.photoId ? photos[step.photoId] : null;
         const li = add(seq, "li", "", "biopsy-step-card");
-        const fig = add(li, "figure", "", "biopsy-step-figure");
-        add(fig, "img", "", "biopsy-step-img", {
-          src: photo.src,
-          width: String(photo.width),
-          height: String(photo.height),
-          alt: pick(step.alt),
-          loading: "lazy"
-        });
-        const cap = add(fig, "figcaption", "", "biopsy-step-caption");
-        add(cap, "span", String(idx + 1), "biopsy-step-num", { "aria-hidden": "true" });
-        add(cap, "span", pick(step.caption), "biopsy-step-text");
-        const credit = add(fig, "p", `${photo.creator} · `, "biopsy-step-credit");
-        add(credit, "a", photo.license, null, { href: photo.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
+        if (photo) {
+          const fig = add(li, "figure", "", "biopsy-step-figure");
+          add(fig, "img", "", "biopsy-step-img", {
+            src: photo.src,
+            width: String(photo.width),
+            height: String(photo.height),
+            alt: pick(step.alt),
+            loading: "lazy"
+          });
+          const cap = add(fig, "figcaption", "", "biopsy-step-caption");
+          add(cap, "span", String(idx + 1), "biopsy-step-num", { "aria-hidden": "true" });
+          const txt = add(cap, "span", pick(step.caption), "biopsy-step-text");
+          if (step.citationIds) appendSupRefs(txt, step.citationIds, mod.id, sourceIndexMap, getDetails);
+          const credit = add(fig, "p", `${photo.creator} · `, "biopsy-step-credit");
+          add(credit, "a", photo.license, null, { href: photo.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
+        } else {
+          const cap = add(li, "div", "", "biopsy-step-caption");
+          add(cap, "span", String(idx + 1), "biopsy-step-num", { "aria-hidden": "true" });
+          const txt = add(cap, "span", pick(step.caption), "biopsy-step-text");
+          if (step.citationIds) appendSupRefs(txt, step.citationIds, mod.id, sourceIndexMap, getDetails);
+        }
+      });
+    }
+
+    if (mod.steps && mod.steps.length) {
+      add(panel, "h4", say("Key steps", "Temel adımlar", "Wichtige Schritte"), "insitu-subtitle");
+      renderStepList(panel, mod.steps);
+    }
+
+    if (mod.techniques && mod.techniques.length) {
+      mod.techniques.forEach(tech => {
+        const sec = add(panel, "section", "", "biopsy-technique-section");
+        add(sec, "h4", pick(tech.title), "insitu-subtitle");
+        const metaGrid = add(sec, "div", "", "insitu-grid");
+        const indCard = add(metaGrid, "article", "", "insitu-card");
+        add(indCard, "h5", say("Indication", "Endikasyon", "Indikation"), "insitu-card-title");
+        const indP = add(indCard, "p", pick(tech.indication));
+        if (tech.indicationCitations) appendSupRefs(indP, tech.indicationCitations, mod.id, sourceIndexMap, getDetails);
+
+        const contraCard = add(metaGrid, "article", "", "insitu-card");
+        add(contraCard, "h5", say("When NOT to use", "Ne zaman UYGULANMAZ", "Wann NICHT anwenden"), "insitu-card-title");
+        const contraP = add(contraCard, "p", pick(tech.contraindication));
+        if (tech.contraindicationCitations) appendSupRefs(contraP, tech.contraindicationCitations, mod.id, sourceIndexMap, getDetails);
+
+        if (tech.equipment && tech.equipment.length) {
+          const eqBox = add(sec, "div", "", "insitu-card");
+          add(eqBox, "h5", say("Equipment", "Gerekli malzemeler", "Instrumentarium"), "insitu-card-title");
+          const ul = add(eqBox, "ul", "", "insitu-facts");
+          tech.equipment.forEach(item => add(ul, "li", pick(item)));
+        }
+        if (tech.steps && tech.steps.length) {
+          add(sec, "h5", say("Step-by-step", "Adım adım uygulama", "Schrittweise Durchführung"), "insitu-card-title");
+          renderStepList(sec, tech.steps);
+        }
+        if (tech.pitfalls && tech.pitfalls.length) {
+          const det = add(sec, "details", "", "insitu-callout insitu-outcome-biopsy");
+          add(det, "summary", say("Common pitfalls", "Sık hatalar", "Häufige Fehler"));
+          const ul = add(det, "ul", "", "insitu-facts");
+          tech.pitfalls.forEach(item => add(ul, "li", pick(item)));
+        }
+        if (tech.refer && tech.refer.length) {
+          const det = add(sec, "details", "", "insitu-callout biopsy-refer-box");
+          add(det, "summary", say("When to refer", "Ne zaman sevk edilmeli", "Wann überweisen"));
+          const ul = add(det, "ul", "", "insitu-facts");
+          tech.refer.forEach(item => add(ul, "li", pick(item)));
+        }
       });
     }
 
@@ -261,7 +314,7 @@
 
     // Sources for this module (collapsed by default)
     sourceDetails = add(panel, "details", "", "insitu-source-list", { id: `biopsy-sources-${mod.id}` });
-    add(sourceDetails, "summary", say("Sources", "Kaynaklar"));
+    add(sourceDetails, "summary", say("Sources", "Kaynaklar", "Quellen"));
     const ol = add(sourceDetails, "ol", "", "biopsy-sources-list");
     mod.sourceIds.forEach((id, idx) => {
       const s = sourceMap.get(id);

@@ -115,14 +115,22 @@
       authors: "Scherer FD, Dressler C, Avila Valle G, Nast A",
       year: 2021,
       url: "https://doi.org/10.1111/ddg.14579"
+    },
+    {
+      id: "pmc-curettage-melanoma",
+      short: "Dermatopathology (2026, PMC13511405)",
+      title: "Surgical Management of Cutaneous Neoplasms: Biopsy Strategies, Margin Assessment, and Special Considerations (Dermatopathology, PMC13511405)",
+      authors: "MDPI Dermatopathology Contributors",
+      year: 2026,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511405/"
     }
   ];
 
   const photos = {
     "punch-4mm": {
       src: "assets/media/biopsy/biopsy-punch-4mm.jpg",
-      width: 960,
-      height: 720,
+      width: 1200,
+      height: 900,
       creator: "Ajay Kumar Chaurasiya",
       title: "Disposable Biopsy Punch-4 mm",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Disposable_Biopsy_Punch-4_mm.jpg",
@@ -132,8 +140,8 @@
     },
     "punch-defects": {
       src: "assets/media/biopsy/biopsy-punch-defects.jpg",
-      width: 960,
-      height: 640,
+      width: 1200,
+      height: 800,
       creator: "Zpuckr200",
       title: "A human skin explant with punch biopsies removed",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:A_human_skin_explant_with_punch_biopsies_removed.jpg",
@@ -143,14 +151,36 @@
     },
     "punch-formalin": {
       src: "assets/media/biopsy/biopsy-punch-formalin.jpg",
-      width: 960,
-      height: 720,
+      width: 1200,
+      height: 900,
       creator: "Ajay Kumar Chaurasiya",
       title: "Punch Biopsy",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Punch_Biopsy.jpg",
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
       consentBasis: "Specimen container photograph only; no patient depicted. Released under CC BY-SA 4.0 on Wikimedia Commons."
+    },
+    "marking-melanoma": {
+      src: "assets/media/biopsy/biopsy-marking-melanoma.webp",
+      width: 1080,
+      height: 1440,
+      creator: "Nakos histopathology",
+      title: "Melanoma in situ on operation room (preoperative excision marking)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Melanoma_in_situ_on_operation_room.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      consentBasis: "De-identified operating room skin marking photograph; no face or identifying features. Released under CC BY-SA 4.0 on Wikimedia Commons."
+    },
+    "curettage-melanoma": {
+      src: "assets/media/biopsy/biopsy-curettage-melanoma.webp",
+      width: 1251,
+      height: 444,
+      creator: "Dermatopathology (PMC13511405)",
+      title: "Unintended curettage of malignant melanoma resulting in fragmented specimen",
+      sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511405/",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      consentBasis: "Open-access clinical/histopathologic teaching figure from PMC13511405 under CC BY 4.0; no identifiable patient."
     },
     "marking-defect": {
       src: "assets/media/biopsy/biopsy-marking-defect.jpg",
@@ -330,6 +360,168 @@
           }
         }
       ],
+      techniques: [
+        {
+          id: "shave-saucerization",
+          title: {
+            en: "Shave Biopsy & Deep Saucerization",
+            tr: "Tıraş (Shave) Biyopsi ve Derin Saucerization",
+            de: "Shave-Biopsie und tiefe Saucerisation"
+          },
+          indication: {
+            en: "Elevated, clearly benign exophytic lesions (e.g. seborrheic keratosis, skin tags) or superficial basal cell carcinoma confirmation; deep saucerization reaches the reticular dermis.",
+            tr: "Kabarık, açıkça benign ekzofitik lezyonlar (ör. seboreik keratoz, akrokordon) veya yüzeyel BCC doğrulaması; derin saucerization retiküler dermise ulaşır.",
+            de: "Exophytische, eindeutig benigne Läsionen (z. B. seborrhoische Keratose, Fibrom) oder Sicherung eines superfiziellen Basalzellkarzinoms; tiefe Saucerisation erreicht die retikuläre Dermis."
+          },
+          indicationCitations: ["pmc-alguire", "awmf-bcc"],
+          contraindication: {
+            en: "Never use superficial shave or curettage for suspected melanoma or invasive cSCC, because base transection prevents Breslow thickness or invasion-depth staging.",
+            tr: "Melanom şüphesi veya invaziv cSCC'de asla yüzeyel shave veya küretaj uygulamayın; tabanın kesilmesi Breslow kalınlığı veya invazyon derinliği evrelemesini engeller.",
+            de: "Niemals oberflächliche Shave-Biopsie oder Kürettage bei Melanomverdacht oder invasivem cSCC anwenden, da eine Basisdurchtrennung die Breslow- oder Eindringtiefenbestimmung verhindert."
+          },
+          contraindicationCitations: ["awmf-melanoma", "awmf-cscc", "pmc-curettage-melanoma"],
+          equipment: [
+            { en: "Flexible razor blade or #15 scalpel blade", tr: "Esnek tıraş bıçağı veya 15 numara bistüri", de: "Flexible Rasierklinge oder 15er-Skalpell" },
+            { en: "Local anaesthetic with epinephrine (unless contraindicated)", tr: "Adrenalinli lokal anestezik (kontrendike değilse)", de: "Lokalanästhetikum mit Adrenalin (sofern nicht kontraindiziert)" },
+            { en: "Aluminium chloride 20%–35% or electrocautery for haemostasis, plus 10% buffered formalin vial", tr: "Hemostaz için %20–35 alüminyum klorür veya koter, ayrıca %10 tamponlu formalin şişesi", de: "Aluminiumchlorid 20–35 % oder Kauter zur Blutstillung sowie 10-%-Formalin-Gefäß" }
+          ],
+          steps: [
+            {
+              caption: { en: "Mark the lesion border prior to anaesthesia and create an intradermal wheal to elevate the lesion.", tr: "Anestezi öncesi lezyon sınırını işaretleyin ve lezyonu kabartmak için intradermal kabarcık oluşturun.", de: "Läsionsgrenze vor Anästhesie markieren und Läsion durch intradermale Quaddel anheben." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Hold the blade parallel (superficial shave) or curved gently downward (saucerization) and glide smoothly under the lesion base.", tr: "Bıçağı paralel (yüzeyel shave) veya hafif içbükey eğimle (saucerization) tutarak lezyon tabanının altından tek hamlede ilerletin.", de: "Klinge parallel (oberflächlicher Shave) oder leicht konvex nach unten geführt (Saucerisation) gleichmäßig unter der Läsionsbasis durchziehen." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Transfer the specimen flat into 10% buffered formalin without forceps crush.", tr: "Örneği pensle ezmeden düz biçimde %10 tamponlu formaline aktarın.", de: "Präparat ohne Quetschung plan in 10 % gepuffertes Formalin überführen." },
+              photoId: "punch-formalin",
+              alt: { en: "Skin biopsy specimen submerged in 10% buffered formalin", tr: "%10 tamponlu formalin şişesi içinde deri biyopsi örneği", de: "Hautbiopsiepräparat in gepuffertem Formalin" },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Avoid curettage on pigmented or suspicious lesions: fragmented specimens destroy margin and depth assessment.", tr: "Pigmente veya şüpheli lezyonlarda küretajdan kaçının: parçalanmış doku sınır ve derinlik değerlendirmesini bozar.", de: "Kürettage bei pigmentierten oder suspekten Läsionen vermeiden: fragmentiertes Gewebe verhindert Rand- und Tiefenbeurteilung." },
+              photoId: "curettage-melanoma",
+              alt: { en: "Fragmented melanoma specimen after unintended curettage", tr: "İstenmeyen küretaj sonrası parçalanmış melanom örneği", de: "Fragmentiertes Melanompräparat nach versehentlicher Kürettage" },
+              citationIds: ["pmc-curettage-melanoma"]
+            }
+          ],
+          pitfalls: [
+            { en: "Transecting the base of an invasive melanoma or cSCC, making re-excision and sentinel node planning unreliable.", tr: "İnvaziv melanom veya cSCC tabanını keserek re-eksizyon ve sentinel lenf nodu planlamasını bozmak.", de: "Durchtrennung der Basis eines invasiven Melanoms oder cSCC, was Nachresektion und Sentinel-Planung erschwert." },
+            { en: "Sawing back and forth, leaving ragged epidermal ridges that heal poorly.", tr: "Testere gibi ileri-geri keserek düzensiz ve kötü iyileşen epidermal kenar bırakmak.", de: "Sägende Schnittführung mit ausgefransten Epidermisrändern und schlechterer Abheilung." },
+            { en: "Using curettage on a flat pigmented patch mistaken for seborrheic keratosis or Bowen disease.", tr: "Seboreik keratoz veya Bowen hastalığı sanılan yassı pigmente lezyona küretaj uygulamak.", de: "Kürettage einer flachen pigmentierten Läsion bei Verwechslung mit seborrhoischer Keratose oder Morbus Bowen." }
+          ],
+          refer: [
+            { en: "Any lesion with melanoma suspicion or deep nodular induration (perform complete excisional biopsy or refer).", tr: "Melanom şüphesi veya derin nodüler endürasyon taşıyan tüm lezyonlar (tam eksizyonel biyopsi yapın veya sevk edin).", de: "Jede Läsion mit Melanomverdacht oder tiefer nodulärer Induration (komplette Exzisionsbiopsie oder Überweisung)." }
+          ]
+        },
+        {
+          id: "punch-biopsy",
+          title: {
+            en: "Punch Biopsy (2–8 mm)",
+            tr: "Punch Biyopsi (2–8 mm)",
+            de: "Stanzbiopsie (2–8 mm)"
+          },
+          indication: {
+            en: "Inflammatory dermatoses (typically 4 mm from an active untreated border), alopecia (4 mm parallel to hair shafts), and diagnostic sampling of non-melanoma skin cancer (3–4 mm).",
+            tr: "İnflamatuvar dermatozlar (genellikle aktif tedavi edilmemiş kenardan 4 mm), alopesi (kıl şaftlarına paralel 4 mm) ve melanom dışı deri kanseri doğrulaması (3–4 mm).",
+            de: "Entzündliche Dermatosen (typisch 4 mm vom aktiven unbehandelten Rand), Alopezie (4 mm parallel zum Haarschaft) und diagnostische Probenahme bei nicht-melanozytärem Hautkrebs (3–4 mm)."
+          },
+          indicationCitations: ["pmc-alguire", "awmf-bcc"],
+          contraindication: {
+            en: "Do not use a small partial punch as a substitute for complete excisional biopsy in suspected melanoma unless the lesion is too large or in a cosmetically sensitive area (e.g. facial lentigo maligna).",
+            tr: "Lezyon çok büyük veya kozmetik açıdan hassas bölgede (ör. yüzde lentigo maligna) değilse, melanom şüphesinde tam eksizyonel biyopsi yerine küçük kısmi punch kullanmayın.",
+            de: "Keine kleine Teilstanze als Ersatz für eine komplette Exzisionsbiopsie bei Melanomverdacht, außer bei sehr großen Läsionen oder empfindlichen Lokalisationen (z. B. Lentigo maligna im Gesicht)."
+          },
+          contraindicationCitations: ["awmf-melanoma", "eado-melanoma"],
+          equipment: [
+            { en: "Disposable cylindrical biopsy punch (2–8 mm; 3–4 mm standard)", tr: "Tek kullanımlık silindirik biyopsi punch'ı (2–8 mm; standart 3–4 mm)", de: "Einmal-Hautstanze (2–8 mm; Standard 3–4 mm)" },
+            { en: "Fine atraumatic forceps, iris scissors, and 10% buffered formalin vial", tr: "İnce atravmatik penset, iris makası ve %10 tamponlu formalin şişesi", de: "Feine atraumatische Pinzette, Irisschere und 10-%-Formalin-Gefäß" },
+            { en: "Simple interrupted suture (for >=4 mm defects) or haemostatic dressing", tr: ">=4 mm defektler için basit tek sütür veya hemostatik pansuman", de: "Einzelknopfnaht (bei Defekten >=4 mm) oder hämostatischer Verband" }
+          ],
+          steps: [
+            {
+              caption: { en: "Select a 3–4 mm disposable punch (2 mm only for delicate cosmetic sites; 6–8 mm for larger deeper cores).", tr: "3–4 mm tek kullanımlık punch seçin (hassas kozmetik alanlarda 2 mm; daha geniş derin silindir için 6–8 mm).", de: "3–4 mm Einmalstanze wählen (2 mm nur an sensiblen Lokalisationen; 6–8 mm für größere tiefe Zylinder)." },
+              photoId: "punch-4mm",
+              alt: { en: "Sterile 4 mm disposable skin biopsy punch in blister pack", tr: "Ambalajında steril 4 mm tek kullanımlık deri biyopsi punch'ı", de: "Sterile 4-mm-Einmal-Hautstanze" },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Stretch the skin perpendicular to RSTL before rotating the punch 90° down to the subcutis so the defect relaxes into an oval.", tr: "Punch'ı 90° dik açıyla subkutise ilerletmeden önce deriyi RSTL'ye dik gerin; böylece defekt ovalleşerek daha kolay kapanır.", de: "Haut vor der senkrechten (90°) Drehung bis in die Subkutis quer zu den RSTL spannen, damit ein ovaler Defekt entsteht." },
+              photoId: "punch-defects",
+              alt: { en: "Full-thickness circular punch biopsy defects on skin", tr: "Deride tam kat yuvarlak punch biyopsi defektleri", de: "Vollständige runde Stanzbiopsiedefekte der Haut" },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Elevate the core gently by its deep fat/dermis base and snip at the subcutis level without crushing the epidermis.", tr: "Doku silindirini derin yağ/dermis tabanından nazikçe kaldırıp subkutis düzeyinden kesin; epidermisi ezmeyin.", de: "Gewebezylinder an der tiefen Basis vorsichtig anheben und subkutan absetzen, ohne die Epidermis zu quetschen." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Place immediately into 10% buffered formalin and close >=4 mm defects with 1–2 simple interrupted sutures if needed.", tr: "Örneği hemen %10 tamponlu formaline koyun; >=4 mm defektleri gerekirse 1–2 tek sütürle kapatın.", de: "Sofort in 10 % gepuffertes Formalin einlegen; Defekte >=4 mm bei Bedarf mit 1–2 Einzelknopfnähten verschließen." },
+              photoId: "punch-formalin",
+              alt: { en: "Cylindrical skin punch biopsy core submerged in formalin vial", tr: "Formalin şişesi içinde silindirik punch biyopsi örneği", de: "Hautstanzzylinder in gepuffertem Formalin" },
+              citationIds: ["pmc-alguire"]
+            }
+          ],
+          pitfalls: [
+            { en: "Crushing the epidermis with toothed forceps, creating histopathologic crush artifact.", tr: "Dişli pensetle epidermisi sıkarak histopatolojik ezilme artefaktı oluşturmak.", de: "Quetschen der Epidermis mit chirurgischer Pinzette (Quetschartefakt in der Histologie)." },
+            { en: "Stopping too shallow in the mid-dermis when panniculitis or deep vasculitis is suspected.", tr: "Pannikülit veya derin vaskülit şüphesinde orta dermiste çok yüzeyel kalmak.", de: "Zu oberflächliche Entnahme in der mittleren Dermis bei Verdacht auf Pannikulitis oder tiefe Vaskulitis." },
+            { en: "Sampling a central necrotic crust or excoriated lesion instead of the active border.", tr: "Aktif kenar yerine ortadaki nekrotik krut veya ekskoriye alanı örneklemek.", de: "Probenahme aus zentraler Nekrose/Exkoriation statt aus dem aktiven Randbereich." }
+          ],
+          refer: [
+            { en: "Nail-matrix lesions (>3 mm bands) or periorbital/nasal ala defects needing specialist repair.", tr: "Tırnak matriksi lezyonları (>3 mm bantlar) veya uzman onarımı gerektiren periorbital/burun kanadı defektleri.", de: "Nagelmatrixläsionen (>3 mm Bandbreite) oder Defekte an Lid/Nasenflügel mit Bedarf an plastischer Rekonstruktion." }
+          ]
+        },
+        {
+          id: "incisional-excisional",
+          title: {
+            en: "Incisional vs. Excisional Biopsy",
+            tr: "İnsizyonel ve Eksizyonel Biyopsi",
+            de: "Inzisions- vs. Exzisionsbiopsie"
+          },
+          indication: {
+            en: "Excisional biopsy (complete removal into subcutis, ~2 mm margin for suspected melanoma) is preferred whenever feasible; incisional biopsy samples the thickest/most atypical area of large facial or acral lesions.",
+            tr: "Mümkün olan her durumda subkutise dek tam eksizyonel biyopsi (melanom şüphesinde ~2 mm sınır) tercih edilir; insizyonel biyopsi büyük yüz/akral lezyonların en kalın/en atipik alanına saklanır.",
+            de: "Die Exzisionsbiopsie (komplette Entfernung bis in die Subkutis, ~2 mm Abstand bei Melanomverdacht) ist Methode der Wahl; die Inzisionsbiopsie bleibt großen fazialen oder akralen Läsionen vorbehalten."
+          },
+          indicationCitations: ["awmf-melanoma", "eado-melanoma"],
+          contraindication: {
+            en: "Avoid incisional sampling of small (<1.5–2 cm) pigmented lesions where complete excision is straightforward.",
+            tr: "Tam eksizyonun kolaylıkla yapılabileceği küçük (<1,5–2 cm) pigmente lezyonlarda insizyonel örneklemeden kaçının.",
+            de: "Keine Inzisionsbiopsie bei kleinen (<1,5–2 cm) pigmentierten Läsionen, die problemlos komplett exzidiert werden können."
+          },
+          contraindicationCitations: ["awmf-melanoma"],
+          equipment: [
+            { en: "Surgical skin marker, #15 scalpel, skin hooks or atraumatic forceps", tr: "Cerrahi işaretleme kalemi, 15 numara bistüri, deri çengeli veya atravmatik penset", de: "Hautmarkierungsstift, 15er-Skalpell, Hautkaken oder atraumatische Pinzette" },
+            { en: "Non-absorbable orientation suture (e.g. 12 o'clock) and 10% buffered formalin", tr: "Emilmeyen yön sütürü (ör. saat 12) ve %10 tamponlu formalin", de: "Nicht-resorbierbarer Orientierungsfaden (z. B. 12 Uhr) und 10 % Formalin" }
+          ],
+          steps: [
+            {
+              caption: { en: "Outline the lesion and planned margin (~2 mm for suspected melanoma) before injecting local anaesthetic.", tr: "Lokal anestezik enjekte etmeden önce lezyonu ve planlanan sınırı (melanom şüphesinde ~2 mm) çizin.", de: "Läsion und Sicherheitsabstand (~2 mm bei Melanomverdacht) vor Lokalanästhesie anzeichnen." },
+              photoId: "marking-melanoma",
+              alt: { en: "Preoperative surgical marking around a melanoma in situ lesion", tr: "Melanoma in situ lezyonu çevresinde preoperatif cerrahi işaretleme", de: "Präoperative chirurgische Anzeichnung um ein Melanoma in situ" },
+              citationIds: ["awmf-melanoma", "pmc-alguire"]
+            },
+            {
+              caption: { en: "Incise vertically at 90° down to the subcutis (never bevel inward) so the deep margin stays intact.", tr: "Derin sınırın sağlam kalması için bistüriyi 90° dik tutarak subkutise inin (asla içe doğru eğmeyin).", de: "Senkrechte Inzision im 90°-Winkel bis in die Subkutis (nie nach innen abschrägen), um den tiefen Schnittrand zu sichern." },
+              citationIds: ["pmc-alguire"]
+            },
+            {
+              caption: { en: "Dissect cleanly along the superficial subcutis plane, place a 12 o'clock orientation suture, and submit in formalin.", tr: "Yüzeyel subkutis planında temizce serbestleştirin, saat 12 yön sütürü koyun ve formaline gönderin.", de: "Sauber in der oberflächlichen Subkutis abpräparieren, 12-Uhr-Faden setzen und in Formalin einsenden." },
+              citationIds: ["awmf-melanoma"]
+            }
+          ],
+          pitfalls: [
+            { en: "Taking an overly wide initial margin (>5 mm) before histology, which can distort lymphatic drainage for later sentinel node biopsy.", tr: "Histoloji öncesi aşırı geniş (>5 mm) ilk sınır almak; sonraki sentinel lenf nodu biyopsisi için lenfatik drenajı bozabilir.", de: "Zu weiter primärer Sicherheitsabstand (>5 mm) vor Histologie, was die Lymphabflusswege für eine spätere Sentinel-Biopsie stören kann." },
+            { en: "Closing with excessive tension or without deep dermal approximation on high-tension trunk/limb wounds.", tr: "Yüksek gerilimli gövde/ekstremite yaralarını derin dermal yaklaşım olmadan aşırı gerilimle kapatmak.", de: "Verschluss unter zu hoher Spannung ohne tiefe Dermisnaht an Rumpf oder Extremitäten." },
+            { en: "Forgetting to document the exact orientation suture meaning on the pathology request.", tr: "Yön sütürünün tam anatomik karşılığını patoloji istemine yazmayı unutmak.", de: "Fehlende Dokumentation der Fadenmarkierung auf dem Einsendeschein." }
+          ],
+          refer: [
+            { en: "Confirmed invasive melanoma requiring wide re-excision, sentinel node staging, or tumour board review.", tr: "Geniş re-eksizyon, sentinel lenf nodu evrelemesi veya tümör kurulu gerektiren doğrulanmış invaziv melanom.", de: "Gesichertes invasives Melanom mit Bedarf an Nachresektion, Sentinel-Lymphknotenbiopsie oder Tumorboard." }
+          ]
+        }
+      ],
       cards: [
         {
           title: { en: "Shave & Deep Saucerization", tr: "Tıraş (Shave) ve Derin Saucerization" },
@@ -490,7 +682,7 @@
           }
         ]
       },
-      sourceIds: ["awmf-melanoma", "eado-melanoma", "awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "pmc-alguire", "pmc-grover-nail", "pmc-dika-nail"]
+      sourceIds: ["awmf-melanoma", "eado-melanoma", "awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "pmc-alguire", "pmc-grover-nail", "pmc-dika-nail", "pmc-curettage-melanoma"]
     },
     {
       id: "planning",
@@ -502,6 +694,20 @@
       },
       svg: "ellipse-rstl",
       steps: [
+        {
+          photoId: "marking-melanoma",
+          caption: {
+            en: "Outline the lesion border and planned excision margin with a sterile surgical marker prior to local anaesthetic infiltration.",
+            tr: "Lokal anestezik infiltrasyonundan önce lezyon sınırını ve planlanan eksizyon payını steril cerrahi kalemle çizin.",
+            de: "Läsionsrand und geplanten Exzisionsabstand vor Infiltration der Lokalanästhesie steril markieren."
+          },
+          alt: {
+            en: "Preoperative surgical marking around a melanoma in situ lesion",
+            tr: "Melanoma in situ lezyonu çevresinde preoperatif cerrahi işaretleme",
+            de: "Präoperative chirurgische Anzeichnung um ein Melanoma in situ"
+          },
+          citationIds: ["awmf-melanoma", "pmc-alguire"]
+        },
         {
           photoId: "marking-defect",
           caption: {
@@ -525,6 +731,45 @@
           }
         }
       ],
+      table: {
+        title: {
+          en: "Diagnostic Excision vs. Definitive Re-Excision Margins",
+          tr: "Tanısal Eksizyon ve Kesin Re-Eksizyon Sınırları",
+          de: "Diagnostische Exzision vs. definitive Nachresektion"
+        },
+        citationIds: ["awmf-melanoma", "eado-melanoma", "awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc"],
+        headers: {
+          en: ["Tumour / Situation", "Initial / Diagnostic", "Definitive Margin (Guideline)"],
+          tr: ["Tümör / Durum", "Başlangıç / Tanısal", "Kesin Güvenlik Sınırı (Kılavuz)"],
+          de: ["Tumor / Situation", "Initial / Diagnostisch", "Definitiver Sicherheitsabstand (Leitlinie)"]
+        },
+        rows: [
+          {
+            cells: {
+              en: ["Melanoma (in situ or invasive)", "Complete excision with ~2 mm margin", "In situ: 5 mm; Breslow <=2 mm: 10 mm; >2 mm: 20 mm"],
+              tr: ["Melanom (in situ veya invaziv)", "~2 mm sınırla tam eksizyon", "İn situ: 5 mm; Breslow <=2 mm: 10 mm; >2 mm: 20 mm"],
+              de: ["Melanom (in situ oder invasiv)", "Komplette Exzision mit ~2 mm Abstand", "In situ: 5 mm; Breslow <=2 mm: 10 mm; >2 mm: 20 mm"]
+            },
+            citationIds: ["awmf-melanoma", "eado-melanoma"]
+          },
+          {
+            cells: {
+              en: ["Basal cell carcinoma (low-risk)", "3–4 mm punch or primary excision", "3–5 mm (or margin-controlled / Mohs for high-risk)"],
+              tr: ["Bazal hücreli karsinom (düşük risk)", "3–4 mm punch veya primer eksizyon", "3–5 mm (yüksek riskte mikrografik / Mohs)"],
+              de: ["Basalzellkarzinom (Low-Risk)", "3–4 mm Stanze oder Primärexzision", "3–5 mm (High-Risk: mikrographisch kontrolliert)"]
+            },
+            citationIds: ["awmf-bcc", "eado-bcc"]
+          },
+          {
+            cells: {
+              en: ["Cutaneous SCC (cSCC)", "Excisional or deep incisional biopsy", "Low-risk: 5 mm; High-risk: 6–10 mm (or margin-controlled)"],
+              tr: ["Kutanöz SCC (cSCC)", "Eksizyonel veya derin insizyonel biyopsi", "Düşük risk: 5 mm; Yüksek risk: 6–10 mm (veya sınır kontrollü)"],
+              de: ["Kutanes Plattenepithelkarzinom (cSCC)", "Exzisions- oder tiefe Inzisionsbiopsie", "Low-Risk: 5 mm; High-Risk: 6–10 mm (oder mikrographisch)"]
+            },
+            citationIds: ["awmf-cscc", "eado-cscc"]
+          }
+        ]
+      },
       cards: [
         {
           title: { en: "Mark Before Anaesthesia", tr: "Anestezi Öncesi İşaretleme" },
@@ -585,7 +830,7 @@
           }
         ]
       },
-      sourceIds: ["awmf-melanoma", "pmc-kang-dogear", "pmc-zou-ellipse", "pmc-alguire"]
+      sourceIds: ["awmf-melanoma", "eado-melanoma", "awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "pmc-kang-dogear", "pmc-zou-ellipse", "pmc-alguire"]
     },
     {
       id: "regions",
