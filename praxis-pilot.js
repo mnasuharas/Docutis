@@ -23,11 +23,12 @@
     "praxis-treatments.js?v=praxis-en-20261204",
     "praxis-treatments-b1.js?v=praxis-b1-20261205",
     "praxis-treatments-b2.js?v=praxis-b2-20261205",
-    "praxis-treatments-b3.js?v=praxis-b3-20261205"
+    "praxis-treatments-b3.js?v=praxis-b3-20261205",
+    "praxis-treatments-b4.js?v=praxis-b4-20261205"
   ];
   let treatmentsPending = false;
   function ensureTreatments() {
-    if (window.DOCUTIS_PRAXIS_TREATMENTS?.["2.1"] || treatmentsPending) return;
+    if (window.DOCUTIS_PRAXIS_TREATMENTS?.["2.21"] || treatmentsPending) return;
     treatmentsPending = true;
     const loadNext = index => {
       if (index >= TREATMENTS_SCRIPTS.length) {
