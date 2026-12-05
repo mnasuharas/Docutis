@@ -1001,6 +1001,7 @@
   }
 
   function renderFilters() {
+    filtersElement.replaceChildren();
     [{ id: "all", title: "All conditions" }, ...data.categories].forEach(category => {
       const button = document.createElement("button");
       button.className = "filter-button";
@@ -1021,6 +1022,7 @@
 
   function renderLibraryStats() {
     if (!libraryStatsElement) return;
+    libraryStatsElement.replaceChildren();
     const followUpCount = window.DOCUTIS_FOLLOW_UP_DATA?.protocols?.length || 0;
     const stats = [
       [`${data.diseases.length}`, "condition records"],
@@ -1038,6 +1040,7 @@
 
   function renderReviewDashboard() {
     if (!reviewDashboardCounts) return;
+    reviewDashboardCounts.replaceChildren();
     const followUps = window.DOCUTIS_FOLLOW_UP_DATA?.protocols || [];
     const mediaItems = mediaData.items || [];
     const publicAssets = reviewUi?.registry.assets || [];
