@@ -1252,7 +1252,7 @@
     intro: Object.freeze({
       en: "One-screen examination algorithm for provisional biopsy or short-interval follow-up decisions. It does not establish a diagnosis.",
       tr: "Geçici biyopsi veya kısa aralıklı takip kararları için tek ekranlık muayene algoritması. Tanı koymaz.",
-      de: "Ein-Bildschirm-Algorithmus für vorläufige Biopsie- oder Verlaufsentscheidungen. Er stellt keine Diagnose."
+      de: "Kompakter Untersuchungsalgorithmus als Hilfe bei der vorläufigen Entscheidung zwischen Biopsie und kurzfristiger Verlaufskontrolle. Er stellt keine Diagnose."
     }),
     entry: Object.freeze({
       step: "1",
@@ -1266,7 +1266,7 @@
           text: {
             en: "Ugly duckling: does the lesion differ from the patient's other lesions?",
             tr: "Çirkin ördek yavrusu: lezyon hastanın diğer lezyonlarından farklı mı?",
-            de: "Hässliches Entlein: Weicht die Läsion von den übrigen Nävi ab?"
+            de: "Hässliches Entlein: Weicht die Läsion von den übrigen Läsionen derselben Person ab?"
           },
           sources: ["gaudy2017"]
         },
@@ -1288,16 +1288,16 @@
     branches: Object.freeze([
       {
         id: "trunk",
-        badge: { en: "Trunk, Limbs & Acral", tr: "Gövde, Ekstremite ve Akral", de: "Rumpf, Extremitäten & Akral" },
+        badge: { en: "Trunk, Limbs & Acral", tr: "Gövde, Ekstremite ve Akral", de: "Rumpf, Extremitäten und akrale Areale" },
         tabTarget: "clues",
-        tabLink: { en: "Open trunk clues →", tr: "Gövde ipuçlarını aç →", de: "Rumpf-Kriterien öffnen →" },
+        tabLink: { en: "Open trunk clues →", tr: "Gövde ipuçlarını aç →", de: "Hinweise am Rumpf öffnen →" },
         steps: [
           {
-            title: { en: "TADA: Rule out unequivocal benign", tr: "TADA: Kesin benigni dışla", de: "TADA: Eindeutig Benignes ausschließen" },
+            title: { en: "TADA: Rule out unequivocal benign", tr: "TADA: Kesin benigni dışla", de: "TADA: Eindeutig benigne Befunde vorab erkennen" },
             body: {
               en: "Angioma, dermatofibroma or unequivocal seborrheic keratosis → routine check. Otherwise check TADA criteria (sensitivity 94.8%, specificity 72.3%): architectural disorder, starburst, blue-black/grey, white structures, negative network, ulcer, vessels.",
               tr: "Anjiyom, dermatofibrom veya kesin seboreik keratoz → rutin kontrol. Değilse TADA ölçütlerini ara (duyarlılık %94,8, özgüllük %72,3): mimari düzensizlik, yıldız patlaması, mavi-siyah/gri, beyaz yapılar, negatif ağ, ülser, damarlar.",
-              de: "Angiom, Dermatofibrom oder eindeutige seborrhoische Keratose → Routine. Sonst TADA-Kriterien prüfen (Sensitivität 94,8 %, Spezifität 72,3 %): Architekturstörung, Starburst, Blau-Schwarz/Grau, weiße Strukturen, negatives Netz, Ulkus, Gefäße."
+              de: "Angiom, Dermatofibrom oder eindeutige seborrhoische Keratose → Routinekontrolle. Sonst TADA-Kriterien prüfen (Sensitivität 94,8 %, Spezifität 72,3 %): Architekturstörung, Starburst, Blau-Schwarz/Grau, weiße Strukturen, negatives Netz, Ulkus, Gefäße."
             },
             sources: ["rogers2016"]
           },
@@ -1306,7 +1306,7 @@
             body: {
               en: "Chaos (pattern/colour asymmetry, not shape) + ≥ 1 clue (eccentric structureless area, thick reticular lines, grey dots, peripheral black dots/clods, segmental radial lines/pseudopods, white lines, polymorphous vessels, parallel ridge pattern) → adequate, preferably excisional biopsy (unless unequivocal SK).",
               tr: "Chaos (şekle değil patern/renk asimetrisi) + ≥ 1 ipucu (eksantrik yapısız alan, kalın retiküler çizgiler, gri noktalar, periferik siyah nokta/globül, segmental radyal çizgi/psödopod, beyaz çizgiler, polimorf damarlar, paralel sırt) → yeterli, tercihen eksizyonel biyopsi (kesin SK değilse).",
-              de: "Chaos (Muster-/Farbasymmetrie, nicht Form) + ≥ 1 Kriterium (exzentrisch strukturlos, dicke Netzlinien, graue Punkte, periphere schwarze Punkte/Schollen, radiäre Linien/Pseudopodien, weiße Linien, polymorphe Gefäße, paralleles Leistenmuster) → adäquate, möglichst exzisionale Biopsie."
+              de: "Chaos (Muster-/Farbasymmetrie, nicht Form) + ≥ 1 Kriterium (exzentrisches strukturloses Areal, dicke Netzlinien, graue Punkte, periphere schwarze Punkte/Schollen, segmentale radiäre Linien/Pseudopodien, weiße Linien, polymorphe Gefäße, paralleles Leistenmuster) → adäquate, vorzugsweise exzisionale Biopsie (außer bei eindeutiger seborrhoischer Keratose)."
             },
             sources: ["rosendahl2012"]
           },
@@ -1315,7 +1315,7 @@
             body: {
               en: "Still consider biopsy for: (1) changing lesion in an adult, (2) dermoscopic grey on head/neck, (3) nodular pigmented lesion, (4) acral parallel ridge pattern. (Three-Point Checklist ≥ 2: screening aid, sensitivity 96.3%, specificity 32.8% in non-experts.)",
               tr: "Şunlarda yine biyopsi düşün: (1) erişkinde değişen lezyon, (2) baş/boyunda dermoskopik gri, (3) nodüler pigmentli lezyon, (4) akral paralel sırt paterni. (Üç Noktalı Kontrol Listesi ≥ 2: tarama yardımı, uzman olmayanlarda duyarlılık %96,3, özgüllük %32,8.)",
-              de: "Dennoch Biopsie erwägen bei: (1) sich verändernder Läsion im Erwachsenenalter, (2) dermatoskopischem Grau an Kopf/Hals, (3) nodulärer pigmentierter Läsion, (4) akralem parallelem Leistenmuster. (3-Punkte-Checkliste ≥ 2: Screening-Hilfe, Sensitivität 96,3 %, Spezifität 32,8 %.)"
+              de: "Dennoch Biopsie erwägen bei: (1) sich verändernder Läsion im Erwachsenenalter, (2) dermatoskopischem Grau an Kopf/Hals, (3) nodulärer pigmentierter Läsion, (4) akralem parallelem Leistenmuster. (3-Punkte-Checkliste ≥ 2: Screening-Hilfe; bei Untersuchenden ohne Expertenkenntnisse: Sensitivität 96,3 %, Spezifität 32,8 %.)"
             },
             sources: ["rosendahl2012", "soyer2004", "dermoscopedia_3pt"]
           }
@@ -1365,7 +1365,7 @@
         points: [
           { en: "Chaos + ≥ 1 clue (Chaos & Clues), or any of its 4 exceptions", tr: "En az 1 ipucuyla chaos veya 4 istisnadan biri", de: "Chaos + ≥ 1 Kriterium oder eine der 4 Ausnahmen" },
           { en: "≥ 1 TADA criterion (if not an unequivocal benign pattern)", tr: "Kesin benign olmayan lezyonda ≥ 1 TADA ölçütü", de: "≥ 1 TADA-Kriterium (sofern nicht eindeutig benigne)" },
-          { en: "Facial LM clues, dermoscopic grey, or neither clues nor benign pattern", tr: "Yüzde LM ipuçları, dermoskopik gri veya belirsiz patern", de: "Faziale LM-Kriterien, dermatoskopisches Grau oder unklares Muster" },
+          { en: "Facial LM clues, dermoscopic grey, or neither clues nor benign pattern", tr: "Yüzde LM ipuçları, dermoskopik gri veya belirsiz patern", de: "Hinweise auf Lentigo maligna im Gesicht, dermatoskopisches Grau oder weder verdächtige Hinweise noch ein benignes Muster" },
           { en: "Three-Point score ≥ 2 (screening prompt for closer assessment)", tr: "Üç Noktalı puan ≥ 2 (yakın değerlendirme uyarısı)", de: "3-Punkte-Score ≥ 2 (Screening-Hinweis zur Abklärung)" }
         ],
         sources: ["rosendahl2012", "rogers2016", "soyer2004", "dermoscopedia_lm"]
@@ -1375,10 +1375,10 @@
         tone: "follow-up",
         title: { en: "Short-Interval Digital Follow-Up (3 Months)", tr: "Kısa Aralıklı Dijital Takip (3 Ay)", de: "Kurzfristige digitale Verlaufskontrolle (3 Monate)" },
         points: [
-          { en: "Mildly/moderately atypical flat lesions without melanoma-specific features: 3 months (median 3.0, range 2.5–4.5 mo; 6 weeks did not replace it)", tr: "Melanoma özgü özelliği olmayan hafif/orta atipik düz lezyonlar: 3 ay (ortanca 3,0, aralık 2,5–4,5 ay; 6 hafta yerini almadı)", de: "Leicht/mäßig atypische flache Läsionen ohne spezifische Melanommerkmale: 3 Monate (Median 3,0, Spanne 2,5–4,5 Mo.)" },
-          { en: "Any morphological change → excision; unchanged at 3 mo → 99.2% benign on later follow-up", tr: "Herhangi bir morfolojik değişim → eksizyon; 3. ayda değişmeyenler %99,2 benign", de: "Jede morphologische Änderung → Exzision; unverändert nach 3 Mo. → 99,2 % benigne" },
-          { en: "Graded schedule (multiple atypical lesions): 3 mo (84% compliance), 6 mo (63%), annual (30%)", tr: "Dereceli program (çoklu atipik lezyon): 3 ay (%84 uyum), 6 ay (%63), yıllık (%30)", de: "Gestufter Plan (multiple atypische Nävi): 3 Mo. (84 % Adhärenz), 6 Mo. (63 %), jährlich (30 %)" },
-          { en: "Caution: 3-mo SDDI detected 75% of LM melanomas vs 93% of other in situ melanomas — do not rely on 3 mo for suspicious facial lesions", tr: "Uyarı: 3 aylık SDDI LM melanomların %75'ini, diğer in situ'ların %93'ünü saptadı — şüpheli yüz lezyonunda 3 aya güvenme", de: "Warnung: 3-Mo.-SDDI erkannte 75 % der LM-Melanome vs. 93 % anderer In-situ-Melanome — bei Gesichtsläsionen nicht darauf verlassen" }
+          { en: "Mildly/moderately atypical flat lesions without melanoma-specific features: 3 months (median 3.0, range 2.5–4.5 mo; 6 weeks did not replace it)", tr: "Melanoma özgü özelliği olmayan hafif/orta atipik düz lezyonlar: 3 ay (ortanca 3,0, aralık 2,5–4,5 ay; 6 hafta yerini almadı)", de: "Leicht/mäßig atypische flache Läsionen ohne spezifische Melanommerkmale: 3 Monate (Median 3,0 Monate, Spanne 2,5–4,5 Monate; 6 Wochen ersetzten das 3-Monats-Intervall nicht)" },
+          { en: "Any morphological change → excision; unchanged at 3 mo → 99.2% benign on later follow-up", tr: "Herhangi bir morfolojik değişim → eksizyon; 3. ayda değişmeyenler %99,2 benign", de: "Jede morphologische Änderung → Exzision; nach 3 Monaten unverändert → 99,2 % im weiteren Verlauf benigne" },
+          { en: "Graded schedule (multiple atypical lesions): 3 mo (84% compliance), 6 mo (63%), annual (30%)", tr: "Dereceli program (çoklu atipik lezyon): 3 ay (%84 uyum), 6 ay (%63), yıllık (%30)", de: "Gestufter Plan (mehrere atypische Läsionen): 3 Mo. (84 % Adhärenz), 6 Mo. (63 %), jährlich (30 %)" },
+          { en: "Caution: 3-mo SDDI detected 75% of LM melanomas vs 93% of other in situ melanomas — do not rely on 3 mo for suspicious facial lesions", tr: "Uyarı: 3 aylık SDDI LM melanomların %75'ini, diğer in situ'ların %93'ünü saptadı — şüpheli yüz lezyonunda 3 aya güvenme", de: "Warnung: 3-Mo.-SDDI erkannte 75 % der LM-Melanome vs. 93 % anderer In-situ-Melanome — bei suspekten Gesichtsläsionen nicht auf das 3-Monats-Intervall verlassen" }
         ],
         sources: ["menzies2001", "altamura2008", "argenziano2008", "argenziano2010"]
       },
@@ -1387,8 +1387,8 @@
         tone: "routine",
         title: { en: "Routine Check / Orderly Benign Pattern", tr: "Rutin Kontrol / Düzenli Benign Patern", de: "Routinekontrolle / Geordnetes benignes Muster" },
         points: [
-          { en: "Unequivocal angioma, dermatofibroma, or seborrheic keratosis (TADA / Chaos & Clues)", tr: "Kesin anjiyom, dermatofibrom veya seboreik keratoz", de: "Eindeutiges Angiom, Dermatofibrom oder seborrhoische Keratose" },
-          { en: "Orderly benign pattern with no chaos, no clue, no adult change and no exceptions", tr: "Chaos, ipucu, erişkinde değişim ve istisna içermeyen düzenli benign patern", de: "Geordnetes benignes Muster ohne Chaos, Kriterium, Veränderung oder Ausnahme" },
+          { en: "Unequivocal angioma, dermatofibroma, or seborrheic keratosis (TADA / Chaos & Clues)", tr: "Kesin anjiyom, dermatofibrom veya seboreik keratoz", de: "Eindeutiges Angiom, Dermatofibrom oder seborrhoische Keratose (TADA / Chaos & Clues)" },
+          { en: "Orderly benign pattern with no chaos, no clue, no adult change and no exceptions", tr: "Chaos, ipucu, erişkinde değişim ve istisna içermeyen düzenli benign patern", de: "Geordnetes benignes Muster ohne Chaos, verdächtige Hinweise, Veränderung bei Erwachsenen oder Ausnahme" },
           { en: "Facial lesion with a convincing benign inverse pattern (PAK or solar lentigo / flat SK)", tr: "İnandırıcı benign ters patern gösteren yüz lezyonu (PAK veya solar lentigo / düz SK)", de: "Gesichtsläsion mit überzeugendem benignem Inversemuster (PAK oder Lentigo solaris / flache SK)" }
         ],
         sources: ["rogers2016", "rosendahl2012", "lallas2021"]
