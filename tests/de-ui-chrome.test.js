@@ -254,6 +254,22 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     await new Promise(resolve => setTimeout(resolve, 400));
     await scan("Praxis");
 
+    // A module may fail independently of the locale script; its German guide must keep a real heading.
+    await send("Network.enable");
+    await send("Network.setBypassServiceWorker", { bypass: true });
+    await send("Network.setBlockedURLs", { urls: ["*pattern-lessons.js*"] });
+    await go(`http://127.0.0.1:${port}/index.html#guidedPatternModule`);
+    const guide = '[data-for="guidedPatternApp"]';
+    for (let i = 0; i < 30; i++) {
+      if (await evaluate(`document.querySelector(${JSON.stringify(guide)})?.dataset.previewLocale === "de"`)) break;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    const headings = await evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(guide + " h2")}), node => node.textContent)`);
+    assert.deepEqual(headings, ["Wichtige dermatoskopische Muster"]);
+    const description = await evaluate(`document.querySelector(${JSON.stringify(guide + " p")})?.textContent`);
+    assert.match(description, /Suche in einem verlinkten Dermatoskopiebild/);
+    await send("Network.setBlockedURLs", { urls: [] });
+
     socket.close();
     assert.deepEqual([...new Set(leaks)], []);
   } finally {
