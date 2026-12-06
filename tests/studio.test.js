@@ -60,9 +60,9 @@ test("Turkish hubs change immediately without resetting an active module",()=>{
 test("deferred initialization and unknown fragments keep a usable home",()=>{
  const h=harness("https://example.org/Docutis/#unknown",true);assert.equal(h.events.click,undefined);h.events.DOMContentLoaded.forEach(cb=>cb());assert.equal(h.elements.studioHome.hidden,false);
 });
-test("presentation has four landing paths, responsive grids and preserved medical disclosure",()=>{
+test("presentation has three primary landing paths, responsive grids and preserved medical disclosure",()=>{
  const html=fs.readFileSync(path.join(root,"index.html"),"utf8"), css=fs.readFileSync(path.join(root,"studio.css"),"utf8");
- assert.equal((html.match(/class="studio-path"/g)||[]).length,4);assert.match(html,/id="patternModule"/);assert.match(html,/studio-context[\s\S]*case-disclaimer/);
+ assert.equal((html.match(/class="studio-path"/g)||[]).length,3);assert.match(html,/id="patternModule"/);assert.match(html,/studio-context[\s\S]*case-disclaimer/);
  assert.match(css,/@media \(max-width: 700px\)/);assert.match(css,/\.studio-paths, \.studio-course-grid \{ grid-template-columns: minmax\(0, 1fr\)/);assert.match(css,/\[hidden\] \{ display: none !important/);
 });
 

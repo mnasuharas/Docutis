@@ -2480,7 +2480,19 @@ footer {
     padding: var(--space-4);
   }
 
-  .case-step-tab,
+  .case-steps {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding: 3px 2px 8px;
+  }
+
+  .case-steps li { flex: 0 0 auto; scroll-snap-align: start; }
+  .case-step-tab { min-height: 48px; white-space: nowrap; }
+  .case-zoom-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-zoom-controls .case-zoom-button { min-width: 0; min-height: 48px; padding-inline: 5px; }
+
   .case-pager .case-button,
   .case-pager .case-button-secondary,
   .case-reveal .case-button,

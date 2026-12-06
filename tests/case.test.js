@@ -282,7 +282,7 @@ test("case UI keeps zoom, reveal and noscript guards without a scored quiz", () 
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const app = fs.readFileSync(path.join(root, "case-app.js"), "utf8");
   const css = fs.readFileSync(path.join(root, "style.css"), "utf8");
-  assert.match(html, /<noscript>[\s\S]*Cases cannot be shown because JavaScript is unavailable/);
+  assert.match(html, /class="module-preview" data-for="caseApp"[^>]*>[^<]*<p>Choose a guided lesson/);
   assert.match(app, /=== "histopathology"/);
   assert.match(app, /aria-expanded/);
   assert.match(app, /Zoom in/);

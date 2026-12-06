@@ -237,7 +237,7 @@ test("result status and footer meet WCAG AA normal-text contrast", () => {
 
 test("Turkish reference library labels use Tanı Rehberi", () => {
   assert.match(html, /data-en="Reference" data-tr="Tanı Rehberi"/);
-  assert.match(html, /data-en="Clinical Reference" data-tr="Tanı Rehberi"/);
+  assert.match(html, /data-en="Search the reference" data-tr="Referans ara"/);
   assert.match(html, /href="#searchPanel" data-studio-nav="reference"/);
   assert.doesNotMatch(html, /data-tr="Başvuru"|data-tr="Klinik başvuru"/);
   assert.match(fs.readFileSync(path.join(root, "locale.js"), "utf8"), /"Reference Library": "Tanı Rehberi"/);
@@ -284,8 +284,8 @@ test("Turkish navigation labels use title case", () => {
   assert.match(html, /data-en="Practice" data-tr="Poliklinik"[^>]*>Practice<\/a>/);
   assert.match(html, /<a href="#about">About<\/a>/);
   assert.match(fs.readFileSync(path.join(root, "locale.js"), "utf8"), /"About": "Hakkında"/);
-  assert.match(html, /data-tr="Klinik Vakalar"/);
-  assert.match(html, /data-tr="Dermoskopi Paternleri"/);
+  assert.match(html, /data-tr="Hızlı vaka çalış"/);
+  assert.match(html, /data-tr="Patern öğren"/);
   assert.match(html, /data-tr="Bugün Ne Çalışmak İstersin\?"/);
 });
 
@@ -316,7 +316,15 @@ test("English navigation labels use title case", () => {
   for (const label of labels) assert.ok(isEnglishTitleCase(label), label);
   assert.match(html, />Practice<\/a>/);
   assert.match(html, /data-en="What Would You Like to Study\?"/);
-  assert.match(html, /data-en="Clinical Cases"/);
-  assert.match(html, /data-en="Dermoscopy Patterns"/);
-  assert.match(html, /data-en="Clinical Reference"/);
+  assert.match(html, /data-en="Practise a quick case"/);
+  assert.match(html, /data-en="Learn patterns"/);
+  assert.match(html, /data-en="Search the reference"/);
+});
+
+test("landing choices and static study guides remain usable before modules load", () => {
+  const paths = html.match(/<div class="studio-paths">([\s\S]*?)<\/div>/)[1];
+  assert.deepEqual([...paths.matchAll(/class="studio-path" href="#([^"]+)"/g)].map(match => match[1]), ["trainingModule", "patterns", "searchPanel"]);
+  for (const id of ["trainingApp", "caseApp", "guidedPatternApp", "patternContextApp", "reviewDashboardCounts"]) {
+    assert.match(html, new RegExp(`class="module-preview" data-for="${id}"`));
+  }
 });

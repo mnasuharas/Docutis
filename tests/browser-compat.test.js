@@ -70,16 +70,16 @@ test("interactive modules explain a disabled JavaScript environment without medi
     assert.ok(html.includes(idClass), `missing ${idClass}`);
   }
   const blocks = [...html.matchAll(/<noscript>([\s\S]*?)<\/noscript>/g)].map(match => match[1].trim());
-  assert.equal(blocks.length, 14);
-  assert.ok(blocks.some(block => block.includes("Patern ve Bağlam için JavaScript gerekir.")));
+  assert.equal(blocks.length, 6);
+  for (const id of ["caseApp", "trainingApp", "guidedPatternApp", "patternContextApp", "reviewDashboardCounts"]) {
+    assert.match(html, new RegExp(`class="module-preview" data-for="${id}"`));
+  }
   const generic = blocks.filter(block => block.includes("This interactive section requires JavaScript."));
-  assert.equal(generic.length, 7);
+  assert.equal(generic.length, 5);
   for (const block of generic) {
     assert.equal(block, '<p class="js-fallback">This interactive section requires JavaScript. Bu etkileşimli bölüm JavaScript gerektirir.</p>');
     assert.doesNotMatch(block, /melanoma|basal cell|actinic|diagnosis|ICD/i);
   }
-  assert.ok(blocks.some(block => /Cases cannot be shown because JavaScript is unavailable/.test(block)));
-  assert.ok(blocks.some(block => /Training cannot run because JavaScript is unavailable/.test(block)));
 });
 
 test("the condition search, status and result cards have no unrelated module between them", () => {
