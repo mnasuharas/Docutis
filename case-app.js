@@ -788,6 +788,7 @@
       img.height = image.dimensions.height;
     }
     img.loading = "lazy";
+    img.decoding = "async";
     function applyZoom() {
       const scale = zoomScales[image.id] || 1;
       imageLayer.style.width = `${Math.round(scale * 100)}%`;
@@ -1945,6 +1946,8 @@
     const enlarged = document.createElement("img");
     enlarged.src = image.src;
     enlarged.alt = image.alt;
+    if (image.dimensions) { enlarged.width = image.dimensions.width; enlarged.height = image.dimensions.height; }
+    enlarged.decoding = "async";
     enlarged.draggable = false;
     viewport.appendChild(enlarged);
 
@@ -2089,6 +2092,7 @@
       img.alt = inspectAlt(caseItem, image);
       if (image.dimensions) { img.width = image.dimensions.width; img.height = image.dimensions.height; }
       img.loading = "lazy";
+      img.decoding = "async";
       if (canOpenImage) {
         const trigger = document.createElement("button");
         const labels = image.type === "dermoscopy"

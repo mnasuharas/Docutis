@@ -3,6 +3,21 @@
   "use strict";
   const home = document.getElementById("studioHome");
   if (!home) return;
+  const previewMarkup = new Map([...document.querySelectorAll(".module-preview[data-for]")].map(preview => [preview, preview.innerHTML]));
+  // Keep the static guide visible through slow or failed script loads.
+  document.querySelectorAll(".module-preview[data-for]").forEach(preview => {
+    const app = document.getElementById(preview.dataset.for);
+    if (!app) return;
+    const dismissWhenReady = () => {
+      if (app.childElementCount || app.textContent.trim()) {
+        preview.remove();
+        observer.disconnect();
+      }
+    };
+    const observer = new MutationObserver(dismissWhenReady);
+    observer.observe(app, { childList: true, subtree: true, characterData: true });
+    dismissWhenReady();
+  });
   const tr = () => document.documentElement.lang === "tr";
   const say = (en, turkish) => tr() ? turkish : document.documentElement.lang === "de" ? window.DOCUTIS_LOCALE.translate(en) || en : en;
   const catalog = [
@@ -27,6 +42,11 @@
     if (parent) parent.appendChild(el); return el;
   }
   function translate() {
+    previewMarkup.forEach((markup, preview) => {
+      if (!preview.isConnected) return;
+      if (document.documentElement.lang === "de") preview.textContent = preview.dataset.de || "";
+      else if (preview.innerHTML !== markup) preview.innerHTML = markup;
+    });
     document.querySelectorAll("[data-en][data-tr]").forEach(el => { el.textContent = say(el.getAttribute("data-en"), el.getAttribute("data-tr")); });
     document.querySelectorAll("[data-en-alt][data-tr-alt]").forEach(el => {
       el.setAttribute("alt", say(el.getAttribute("data-en-alt"), el.getAttribute("data-tr-alt")));
