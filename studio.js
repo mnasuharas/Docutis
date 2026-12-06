@@ -44,8 +44,16 @@
   function translate() {
     previewMarkup.forEach((markup, preview) => {
       if (!preview.isConnected) return;
-      if (document.documentElement.lang === "de") preview.textContent = preview.dataset.de || "";
-      else if (preview.innerHTML !== markup) preview.innerHTML = markup;
+      if (document.documentElement.lang === "de" && preview.dataset.de) {
+        if (preview.dataset.previewLocale === "de") return;
+        preview.replaceChildren();
+        if (preview.dataset.deTitle) node("h2", preview.dataset.deTitle, preview);
+        node("p", preview.dataset.de, preview);
+        preview.dataset.previewLocale = "de";
+      } else if (preview.dataset.previewLocale === "de") {
+        preview.innerHTML = markup;
+        delete preview.dataset.previewLocale;
+      }
     });
     document.querySelectorAll("[data-en][data-tr]").forEach(el => { el.textContent = say(el.getAttribute("data-en"), el.getAttribute("data-tr")); });
     document.querySelectorAll("[data-en-alt][data-tr-alt]").forEach(el => {
