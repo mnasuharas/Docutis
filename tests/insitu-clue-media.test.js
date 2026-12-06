@@ -122,3 +122,17 @@ test("decisionFlow provides complete EN/TR/DE algorithm content and print pocket
   assert.doesNotMatch(enText, /\b(Taschenkarte|Cep kartını|Untersuchungszimmer|Muayene)\b/);
   assert.doesNotMatch(deText, /\b(Print pocket card|Short-Interval Digital Follow-Up|Cep kartını)\b/);
 });
+
+test("German pocket card retains the clinical qualifications from the source", () => {
+  const win = loadInSituGlobals();
+  const flow = win.DOCUTIS_INSITU_CLUE_MEDIA.decisionFlow;
+  assert.match(flow.intro.de, /kurzfristiger Verlaufskontrolle.*keine Diagnose/);
+  assert.match(flow.entry.bullets[0].text.de, /übrigen Läsionen derselben Person/);
+  const trunk = flow.branches.find(branch => branch.id === "trunk");
+  assert.match(trunk.steps[1].body.de, /segmentale.*außer bei eindeutiger seborrhoischer Keratose/);
+  assert.match(trunk.steps[2].body.de, /bei Untersuchenden ohne Expertenkenntnisse/);
+  const followup = flow.outcomes.find(outcome => outcome.id === "follow-up");
+  assert.match(followup.points[0].de, /6 Wochen ersetzten das 3-Monats-Intervall nicht/);
+  assert.match(followup.points[1].de, /99,2 % im weiteren Verlauf/);
+  assert.match(followup.points[3].de, /suspekten Gesichtsläsionen/);
+});

@@ -282,16 +282,38 @@
 
 @media print {
   @page { size: A5 portrait; margin: 7mm; }
-  body > header, body > nav, body > footer, .skip-link, .studio-crumbs, .studio-nav, .studio-strip, .insitu-tabs, .insitu-banner, .insitu-draft, .insitu-print-hide, .insitu-source-list, main > section:not(#inSituModule), .site-header, .site-footer { display: none !important; }
-  #inSituModule { margin: 0 !important; }
+  body > header, body > nav, body > footer, .skip-link, .studio-crumbs, .studio-nav, .studio-strip, .insitu-tabs, .insitu-print-hide, .insitu-source-list, main > section:not(#inSituModule), .site-header, .site-footer { display: none !important; }
+  body:has(.insitu-flow) main { width: auto; max-width: none; margin: 0; padding: 0; }
+  body:has(.insitu-flow) #inSituModule { margin: 0 !important; padding: 0; }
+  body:has(.insitu-flow) .studio-toolbar,
+  body:has(.insitu-flow) main > .notice,
+  body:has(.insitu-flow) .insitu-header .eyebrow,
+  body:has(.insitu-flow) .insitu-header h2,
+  body:has(.insitu-flow) .insitu-header .insitu-lead,
+  body:has(.insitu-flow) .insitu-disclaimer-foot { display: none !important; }
+  .insitu-header, .insitu-flow-bar { margin-bottom: 4pt; }
+  .insitu-flow-bar .insitu-lead { font-size: 8pt; line-height: 1.2; }
+  .insitu-part-title, .insitu-flow .insitu-subtitle { margin: 3pt 0; font-size: 10pt; line-height: 1.2; }
+  .insitu-flow > * { margin-bottom: 4pt; }
+  .insitu-flow-branch-head { margin: 0 0 3pt; }
+  .insitu-flow-branch-title { font-size: 8.5pt; }
+  .insitu-flow-steps { gap: 3pt; }
+  .insitu-flow-split-label { font-size: 8pt; }
+  .insitu-flow-fork { display: none; }
+  .insitu-outcome ul { margin: 3pt 0 0 8pt; }
+  .insitu-sup-refs { font-size: 6.5pt; }
+  .insitu-card p { margin-bottom: 1pt; }
+  .insitu-banner { display: block; padding: 3pt 5pt; margin: 0 0 4pt; break-inside: avoid; }
+  .insitu-banner .insitu-disclaimer, .insitu-banner .insitu-draft { font-size: 7pt; line-height: 1.2; margin: 0; }
   .insitu-header h2 { font-size: 14pt; margin: 0 0 4pt; }
   .insitu-header .insitu-lead { font-size: 8.5pt; margin: 0 0 6pt; }
   .insitu-panel { padding: 0; border: 0; box-shadow: none; }
-  .insitu-flow { gap: 6pt; font-size: 8pt; line-height: 1.28; }
-  .insitu-card, .insitu-flow-step { padding: 6pt 8pt; break-inside: avoid; }
+  .insitu-flow { display: block; font-size: 8pt; line-height: 1.2; }
+  .insitu-card, .insitu-flow-step { padding: 4pt 5pt; break-inside: avoid; }
   .insitu-flow-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6pt; }
   .insitu-outcomes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6pt; }
-  .insitu-flow-step h5, .insitu-card-title { font-size: 8.5pt; }
+  .insitu-flow-step h5, .insitu-card-title { font-size: 8.5pt; line-height: 1.15; }
+  .insitu-flow-step h5 { margin: 0 0 2pt; }
   .insitu-flow-step p, .insitu-outcome li { font-size: 7.5pt; }
   .insitu-callout { margin-top: 6pt; padding: 5pt 8pt; font-size: 7.8pt; }
 }
