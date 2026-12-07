@@ -8,7 +8,7 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 - How-to-think notes translated: 121/121
 - Notes remaining: 0
-- Dictionary entries, including notes: 8573
+- Dictionary entries, including notes: 8581
 - Explicit bilingual labels on the main page with a German draft: 75/75 (other dynamic and static text remains partially untranslated)
 - Cases with all existing fields in the core explanation scope translated: 121/121
 - Starter cases covered in that scope: 12/12

@@ -574,4 +574,12 @@ test("mixed-case training offers pre-reveal image zoom without leaks and clear r
   quickStart.dispatch("click");
   assert.equal(app.doc.activeElement.tagName, "H3");
   assert.match(app.doc.activeElement.textContent, /^Unknown lesion 1 of /);
+
+  const img = app.find(node => node.tagName === "IMG")[0];
+  const imgZoom = app.buttonNamed("Zoom in");
+  assert.ok(img && imgZoom);
+  img.dispatch("error");
+  assert.equal(img.hidden, true);
+  assert.equal(imgZoom.hidden, true);
+  assert.match(app.visibleText(), /Image unavailable/);
 });

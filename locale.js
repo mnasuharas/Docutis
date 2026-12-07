@@ -919,6 +919,7 @@
     "Working impression": "Ön değerlendirme",
     "Your impression from the clinical photograph": "Klinik fotoğrafa dayalı değerlendirmeniz",
     "Dermoscopy shown": "Dermoskopi gösterildi",
+    "Image unavailable": "Görsel kullanılamıyor",
     "Showing dermoscopy does not reveal the diagnosis.": "Dermoskopi açıldığında tanı gizli kalır.",
     "Update your impression after dermoscopy (optional)": "Dermoskopi sonrası değerlendirmenizi güncelleyin (isteğe bağlı)",
     "Reveal source diagnosis": "Kaynakta belirtilen tanıyı göster",

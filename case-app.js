@@ -2049,9 +2049,12 @@
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) viewport.addEventListener(type, drop);
     viewport.tabIndex = 0;
     viewport.setAttribute("role", "region");
-    viewport.setAttribute("aria-label", document.documentElement.lang === "tr"
-      ? "Görüntüyü incelemek için ok tuşlarını kullanın."
-      : "Use the arrow keys to pan around the image.");
+    const panLabel = "Use the arrow keys to pan around the image.";
+    const panLabelTr = "Görüntüyü incelemek için ok tuşlarını kullanın.";
+    const lang = document.documentElement.lang;
+    viewport.setAttribute("data-en-aria-label", panLabel);
+    viewport.setAttribute("data-tr-aria-label", panLabelTr);
+    viewport.setAttribute("aria-label", lang === "tr" ? panLabelTr : lang === "de" ? (window.DOCUTIS_LOCALE?.translate(panLabel) || panLabel) : panLabel);
     viewport.addEventListener("keydown", event => {
       const shifts = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] };
       const shift = shifts[event.key];
@@ -2107,10 +2110,14 @@
         trigger.setAttribute("aria-haspopup", "dialog");
         trigger.setAttribute("data-en-aria-label", labels[0]);
         trigger.setAttribute("data-tr-aria-label", labels[1]);
-        trigger.setAttribute("aria-label", document.documentElement.lang === "tr" ? labels[1] : labels[0]);
+        const labelFor = () => {
+          const lang = document.documentElement.lang;
+          return lang === "tr" ? labels[1] : lang === "de" ? (window.DOCUTIS_LOCALE?.translate(labels[0]) || labels[0]) : labels[0];
+        };
+        trigger.setAttribute("aria-label", labelFor());
         // Read the current language on activation as it may have changed without a rerender.
         trigger.addEventListener("click", () => {
-          trigger.setAttribute("aria-label", document.documentElement.lang === "tr" ? labels[1] : labels[0]);
+          trigger.setAttribute("aria-label", labelFor());
           openQuickImageViewer(img, trigger);
         });
         trigger.appendChild(img);

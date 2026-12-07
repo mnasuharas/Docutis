@@ -116,7 +116,7 @@ Medical content contributions should include appropriate references. Legacy embe
 
 ## Clinical governance
 
-Clinical review governance distinguishes automated source/schema validation from a physician's personal review of a specific content version. Legacy embedded `reviewStatus` fields on disease records remain `clinician review required` for all 65 records. The authoritative public Goal 9 layer (`review-status.json`) currently marks **4** assets as `clinician reviewed` (actinic keratosis and basal cell carcinoma records, BCC follow-up and BCC schematic). The revised BCC quiz is invalidated. The other 84 units require review.
+Clinical review governance distinguishes automated source/schema validation from a physician's personal review of a specific content version. Legacy embedded `reviewStatus` fields on disease records remain `clinician review required` for all 65 records. The authoritative public Goal 9 layer (`review-status.json`) currently marks **4** assets as `clinician reviewed` (actinic keratosis and basal cell carcinoma records, BCC follow-up and BCC schematic). The revised BCC quiz is invalidated. The other 148 units require review.
 
 `clinicalReview` is null until a physician review is documented. A reviewed record stores the date, physician role, specialty and a deterministic content fingerprint. Local validation and CI reject stale fingerprints after clinical changes; contributors must obtain re-review or reset the record to review-required. A matching hash does not establish reviewer credentials or guarantee correctness. See [CLINICAL_REVIEW.md](CLINICAL_REVIEW.md) for the human procedure and the read-only `node scripts/clinical-review.js "Acne Vulgaris"` utility.
 
@@ -147,7 +147,7 @@ Current development priorities include:
 - Preparing multilingual support
 - Developing educational visual content with appropriate licensing
 
-Case-learning capabilities on this branch: a five-step case flow (inspect, observe, differential, reveal, review) in which a true pair shows the clinical frame and an initial differential before the dermoscopic frame, pair provenance for every case, reusable pattern objects with case-level certainty and weight, explicit contrastive comparisons, and a source acquisition ledger. Current metrics: 115 cases, 83 true clinical-dermoscopic pairs (22 pattern-rich, 6 equivocal), 22 histopathology-confirmed true paired melanoma cases, and 147 independent review units across records and teaching media. Run `node scripts/paired-modality.js` for the current list. These are qualitative teaching counts, not a score and not evidence of educational efficacy.
+Case-learning capabilities on this branch: a five-step case flow (inspect, observe, differential, reveal, review) in which a true pair shows the clinical frame and an initial differential before the dermoscopic frame, pair provenance for every case, reusable pattern objects with case-level certainty and weight, explicit contrastive comparisons, and a source acquisition ledger. Current metrics: 121 cases, 89 true clinical-dermoscopic pairs (22 pattern-rich, 6 equivocal), 24 histopathology-confirmed true paired melanoma cases, and 153 independent review units across records and teaching media. Run `node scripts/paired-modality.js` for the current list. These are qualitative teaching counts, not a score and not evidence of educational efficacy.
 
 See [ROADMAP.md](ROADMAP.md) for completed foundations, known gaps, the medical review workflow and release direction.
 
