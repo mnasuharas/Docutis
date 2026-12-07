@@ -62,7 +62,7 @@ test("the worker reads scripts and styles from the page and the In Situ shell", 
   const { context } = boot({});
   const html = read("index.html");
   const assets = context.assetsFromHtml(html);
-  for (const name of ["style.css", "studio.js", "case-data.js", "insitu-app.js", "locale-core.js", "training-locale.js"]) assert.ok(assets.some(url => url.split("?")[0] === name), name);
+  for (const name of ["style.css", "studio.js", "case-data.js", "insitu-app.js", "locale-core.js", "clinical-locale.js", "differential-locale.js", "profile-locale.js", "remainder-locale.js", "coding-locale.js", "training-locale.js", "case-prose-locale.js"]) assert.ok(assets.some(url => url.split("?")[0] === name), name);
   assert.ok(assets.every(url => /\.(js|css)(\?|$)/.test(url)));
   const shell = context.assetsFromInsitu(read("insitu-app.js"));
   const stamp = read("insitu-app.js").match(/const STAMP = "([\w-]+)"/)[1];

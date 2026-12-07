@@ -125,7 +125,13 @@
   let germanSearchIndex;
   let indexedGermanReference;
   let indexedGermanLocale;
+  let indexedTurkishLocale;
   function currentSearchIndex() {
+    if (document.documentElement?.lang === "tr" && window.DOCUTIS_CLINICAL_LOCALE && window.DOCUTIS_CLINICAL_LOCALE !== indexedTurkishLocale) {
+      indexedTurkishLocale = window.DOCUTIS_CLINICAL_LOCALE;
+      searchIndex = buildSearchIndex();
+      germanSearchIndex = null;
+    }
     const reference = window.DOCUTIS_GERMAN_REFERENCE;
     const locale = window.DOCUTIS_GERMAN_LOCALE;
     if (document.documentElement?.lang !== "de" || !reference) return searchIndex;
@@ -1086,7 +1092,15 @@
     searchInput.focus();
   }
 
-  searchInput.addEventListener("input", renderCards);
+  function ensureTurkishSearchLocale() {
+    if (document.documentElement?.lang !== "tr" || window.DOCUTIS_CLINICAL_LOCALE || !window.DOCUTIS_LOAD_LOCALE) return;
+    window.DOCUTIS_LOAD_LOCALE().then(() => { if (searchInput.value) renderCards({ preserveUrl: true }); }).catch(() => {});
+  }
+  searchInput.addEventListener("focus", ensureTurkishSearchLocale);
+  searchInput.addEventListener("input", () => {
+    ensureTurkishSearchLocale();
+    renderCards();
+  });
   searchInput.addEventListener("keydown", event => {
     if (event.key === "Escape" && searchInput.value) {
       if (event.preventDefault) event.preventDefault();

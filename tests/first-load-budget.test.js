@@ -21,10 +21,10 @@ const sum = files => files.reduce((total, file) => total + gzip(file), 0);
 const caseEntries = [...page.match(/<template id="caseScripts">([\s\S]+?)<\/template>/)[1].matchAll(/<script src="([^"]+)" data-group="(\w+)"><\/script>/g)].map(match => ({ file: bare(match[1]), group: match[2] }));
 const KB = 1024;
 
-test("the home page downloads at most 360 KB of HTML, scripts and styles, plus its two photographs, before it is usable", () => {
+test("the home page downloads at most 300 KB of HTML, scripts and styles, plus its two photographs, before it is usable", () => {
   const html = zlib.gzipSync(Buffer.from(eagerPage), { level: 9 }).length;
   const code = html + sum(eagerScripts) + sum(eagerStyles);
-  assert.ok(code <= 360 * KB, `HTML, scripts and styles weigh ${(code / KB).toFixed(1)} KB gzipped, over 360 KB`);
+  assert.ok(code <= 300 * KB, `HTML, scripts and styles weigh ${(code / KB).toFixed(1)} KB gzipped, over 300 KB`);
   assert.ok(sum(eagerImages) <= 45 * KB, `home images weigh ${(sum(eagerImages) / KB).toFixed(1)} KB, over 45 KB`);
   assert.ok(eagerImages.length <= 2, "the home page shows two photographs at most");
 });
@@ -44,6 +44,7 @@ test("case data, exercises, source studies and the Turkish drafts stay out of th
     "training-data.js", "training-engine.js", "training-app.js", "subtle-clue-data.js", "early-clue-data.js", "subtle-clue-app.js", "balanced-clue-app.js",
     "contrast-lab-media.js", "contrast-lab-data.js", "contrast-pink-data.js", "contrast-lab-app.js", "pink-media.js", "pink-case-data.js", "pink-case-app.js",
     "pattern-context-data.js", "pattern-context-app.js", "mimic-data.js", "mimic-app.js", "pattern-lessons.js", "transfer-practice.js",
+    "clinical-locale.js", "differential-locale.js", "profile-locale.js", "remainder-locale.js", "coding-locale.js",
     "training-locale.js", "case-prose-locale.js", "insitu-app.js", "insitu-data.js", "insitu-images.js"
   ];
   for (const file of lazy) assert.ok(!eagerScripts.includes(file), `${file} must load on demand`);
