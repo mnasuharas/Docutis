@@ -95,9 +95,17 @@
     if (!localePending) {
       localePending = (async () => {
         preload(localePaths);
-        for (const path of localePaths) await loadScript(path);
-        const locale = window.DOCUTIS_LOCALE;
-        if (locale && typeof locale.extend === "function") localeGlobals.forEach(name => { if (window[name]) locale.extend(window[name]); });
+        // Register each dictionary as soon as it arrives, so reference text in Turkish does not wait for the two large
+        // case dictionaries that follow it in the list.
+        const extended = new Set();
+        const extendReady = () => {
+          const locale = window.DOCUTIS_LOCALE;
+          if (!locale || typeof locale.extend !== "function") return;
+          localeGlobals.forEach(name => {
+            if (window[name] && !extended.has(name)) { extended.add(name); locale.extend(window[name]); }
+          });
+        };
+        for (const path of localePaths) { await loadScript(path); extendReady(); }
       })().then(() => { localeReady = true; }).catch(error => {
         localePending = null;
         throw error;

@@ -310,5 +310,7 @@ test("switching DE -> EN -> TR loads the lazy Turkish locale scripts only upon s
   scriptsOf(requested)[1].onload();
   await settle();
   await settle();
-  assert.deepEqual(extended, [["b"], ["a"]], "merges DOCUTIS_CODING_LOCALE before DOCUTIS_CLINICAL_LOCALE");
+  // Each dictionary is registered as soon as its script arrives (file order), so Turkish reference text does not
+  // wait for the large case dictionaries. No key shared by these dictionaries has conflicting values.
+  assert.deepEqual(extended, [["a"], ["b"]], "registers DOCUTIS_CLINICAL_LOCALE as soon as it arrives, then DOCUTIS_CODING_LOCALE");
 });
