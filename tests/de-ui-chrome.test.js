@@ -168,6 +168,22 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
       await new Promise(resolve => setTimeout(resolve, ["In-Situ-Trainer", "Nachschlagewerk", "Feine Hinweise", "Training", "Nachsorge", "Geführte Fälle", "Vergleiche", "Biopsie & Exzision"].includes(name) ? 1600 : 500));
       await scan(name);
     }
+    await evaluate(`location.hash = "#biopsyExcisionModule"; true`);
+    for (let i = 0; i < 30; i++) {
+      if (await evaluate(`Boolean(document.getElementById("biopsyPocketCard"))`)) break;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    await send("Emulation.setEmulatedMedia", { media: "print" });
+    const printAtlas = await evaluate(`(() => {
+      const shown = selector => Boolean(document.querySelector(selector)?.getClientRects().length);
+      return {
+        card: shown("#biopsyPocketCard"),
+        disclaimer: shown("#biopsyExcisionApp .insitu-banner"),
+        tab: shown('#biopsyExcisionApp [role="tabpanel"]')
+      };
+    })()`);
+    assert.deepEqual(printAtlas, { card: true, disclaimer: true, tab: false });
+    await send("Emulation.setEmulatedMedia", { media: "screen" });
     const previewMeta = await evaluate(`({ notice: Boolean(document.getElementById("germanPreviewNotice")), deOption: document.querySelector('#docutisLanguage option[value="de"]')?.textContent?.trim() })`);
     assert.equal(previewMeta.notice, false, "German preview notice should be removed");
     assert.equal(previewMeta.deOption, "Deutsch", "German language option should be Deutsch without Vorschau");
