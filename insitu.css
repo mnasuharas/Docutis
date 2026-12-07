@@ -282,8 +282,8 @@
   .insitu-flow-fork { display: none; }
 }
 
+@page docutis-pocket-card { size: A5 portrait; margin: 7mm; }
 @media print {
-  @page { size: A5 portrait; margin: 7mm; }
   body > header, body > nav, body > footer, .skip-link, .studio-crumbs, .studio-nav, .studio-strip, .insitu-tabs, .insitu-print-hide, .insitu-source-list, .site-header, .site-footer { display: none !important; }
   body[data-studio-view="inSituModule"] main > section:not(#inSituModule),
   body[data-studio-view="biopsyExcisionModule"] main > section:not(#biopsyExcisionModule) { display: none !important; }
@@ -312,7 +312,7 @@
   .insitu-header h2 { font-size: 14pt; margin: 0 0 4pt; }
   .insitu-header .insitu-lead { font-size: 8.5pt; margin: 0 0 6pt; }
   .insitu-panel { padding: 0; border: 0; box-shadow: none; }
-  .insitu-flow { display: block; font-size: 8pt; line-height: 1.2; }
+  .insitu-flow { display: block; font-size: 8pt; line-height: 1.2; page: docutis-pocket-card; }
   .insitu-card, .insitu-flow-step { padding: 4pt 5pt; break-inside: avoid; }
   .insitu-flow-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6pt; }
   .insitu-outcomes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6pt; }
@@ -328,6 +328,7 @@
   #biopsyExcisionApp > :not(.insitu-header):not(#biopsyPocketCard),
   #biopsyExcisionApp .insitu-header .eyebrow,
   #biopsyExcisionApp .insitu-header .insitu-lead { display: none !important; }
+  #biopsyPocketCard { page: docutis-pocket-card; }
   #biopsyPocketCard .insitu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5pt; }
   #biopsyPocketCard .insitu-facts { font-size: 8pt; line-height: 1.25; }
 }

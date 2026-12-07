@@ -1316,4 +1316,20 @@ test("the optional mobile image viewer magnifies without touching the finding, m
   assert.equal(find(node => node.className === "case-quick-explanation case-diagnosis-panel"), undefined);
   reveal.dispatch("click");
   assert.ok(find(node => node.className === "case-quick-explanation case-diagnosis-panel"));
+
+  harness.document.documentElement.lang = "de";
+  harness.window.DOCUTIS_LOCALE = {
+    translate: text => ({
+      "Open dermoscopic image full screen": "Dermatoskopisches Bild im Vollbild öffnen",
+      "Use the arrow keys to pan around the image.": "Verschiebe den Bildausschnitt mit den Pfeiltasten."
+    }[text] || text)
+  };
+  assert.equal(harness.window.DOCUTIS_CASE_APP.openCase("case-bcc-nodular-dermoscopy"), true);
+  const deTrigger = find(node => node.className === "case-quick-image-trigger");
+  assert.equal(deTrigger.getAttribute("aria-label"), "Dermatoskopisches Bild im Vollbild öffnen");
+  deTrigger.dispatch("click");
+  assert.equal(deTrigger.getAttribute("aria-label"), "Dermatoskopisches Bild im Vollbild öffnen");
+  const deViewport = caseFind(harness.document.body.children[0], node => node.getAttribute?.("role") === "region")[0];
+  assert.equal(deViewport.getAttribute("data-en-aria-label"), "Use the arrow keys to pan around the image.");
+  assert.equal(deViewport.getAttribute("aria-label"), "Verschiebe den Bildausschnitt mit den Pfeiltasten.");
 });

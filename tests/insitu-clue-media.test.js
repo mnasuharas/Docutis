@@ -96,6 +96,9 @@ test("decisionFlow provides complete EN/TR/DE algorithm content and print pocket
   assert.ok(flow && flow.entry && flow.branches.length === 2 && flow.outcomes.length === 3);
 
   const css = fs.readFileSync(path.join(root, "insitu.css"), "utf8");
+  assert.match(css, /@page docutis-pocket-card\s*\{\s*size:\s*A5 portrait;/);
+  assert.match(css, /\.insitu-flow\s*\{[^}]*page:\s*docutis-pocket-card;/);
+  assert.match(css, /#biopsyPocketCard\s*\{\s*page:\s*docutis-pocket-card;\s*\}/);
   assert.match(css, /@media print/);
   assert.match(css, /\.insitu-flow-branches/);
 

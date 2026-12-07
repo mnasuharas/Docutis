@@ -55,6 +55,7 @@ class Element {
 function createHarness(transformData, transformMedia, initialHref = "https://example.test/Docutis/", extras = {}) {
   const document = {
     activeElement: null,
+    documentElement: { lang: extras.lang || "en" },
     elements: {},
     listeners: {},
     createElement(tagName) { return new Element(tagName, document); },
@@ -675,4 +676,29 @@ test("five expanded records link their differential and available teaching cases
       assert.ok(caseLinks.some(link => link.getAttribute("data-asset-id") === item.id && link.textContent === item.title));
     }
   }
+});
+
+test("educational media selects the German schematic variant when rendered in German", () => {
+  const { elements, document } = createHarness(null, media => ({
+    ...media,
+    items: [{
+      id: "bcc-schematic", diseaseId: "basal-cell-carcinoma", type: "diagram",
+      src: "assets/media/bcc-clues-schematic.svg", dimensions: { width: 1200, height: 900 },
+      caption: "BCC schematic", alt: "BCC educational diagram",
+      anatomicalSite: null, diagnosis: "Basal Cell Carcinoma",
+      educationalDescription: "Used to validate localized schematic paths.",
+      patientIdentifiable: false,
+      consentBasis: "Not applicable — project-owned non-patient educational diagram",
+      source: "Docutis test fixture", license: "Project-owned", attribution: "Docutis contributors",
+      sourceUrl: "https://example.org/media", metadataCheckedAt: "2026-09-17",
+      reviewStatus: "clinician review required", clinicalReview: null
+    }]
+  }), undefined, { lang: "de" });
+  const card = elements.cards.querySelectorAll(".card").find(item => textOf(item).includes("Basal Cell Carcinoma"));
+  card.dispatch("click");
+  const img = elements.details.querySelectorAll("img")[0];
+  assert.equal(img.src, "assets/media/bcc-clues-schematic.de.svg");
+  document.documentElement.lang = "tr";
+  card.dispatch("click");
+  assert.equal(elements.details.querySelectorAll("img")[0].src, "assets/media/bcc-clues-schematic.tr.svg");
 });

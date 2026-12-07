@@ -553,8 +553,8 @@
       figure.className = "media-item";
       const image = document.createElement("img");
       if (/-schematic\.svg$/.test(item.src)) image.setAttribute("data-schematic-src", item.src);
-      const turkishSchematic = /-schematic\.svg$/.test(item.src) && document.documentElement && document.documentElement.lang === "tr";
-      image.src = turkishSchematic ? item.src.replace(/\.svg$/, ".tr.svg") : item.src;
+      const lang = document.documentElement?.lang;
+      image.src = /-schematic\.svg$/.test(item.src) && (lang === "tr" || lang === "de") ? item.src.replace(/\.svg$/, `.${lang}.svg`) : item.src;
       image.alt = item.alt;
       image.loading = "lazy";
       image.decoding = "async";

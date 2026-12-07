@@ -286,6 +286,9 @@
     if (view.width) img.setAttribute("width", String(view.width));
     if (view.height) img.setAttribute("height", String(view.height));
     frame.appendChild(img);
+    const unavailable = element("p", "Image unavailable", "training-hint");
+    unavailable.hidden = true;
+    frame.appendChild(unavailable);
     figure.appendChild(frame);
     const caption = element("figcaption", view.modality);
     figure.appendChild(caption);
@@ -295,6 +298,11 @@
       zoomButton.setAttribute("aria-pressed", String(zoomed));
     }, "training-button training-quiet training-zoom-button");
     zoomButton.setAttribute("aria-pressed", "false");
+    img.addEventListener("error", () => {
+      img.hidden = true;
+      unavailable.hidden = false;
+      zoomButton.hidden = true;
+    });
     figure.appendChild(zoomButton);
     parent.appendChild(figure);
   }
