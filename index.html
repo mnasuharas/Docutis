@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script>document.documentElement.classList.remove("no-js");</script>
+  <script>(function () { try { if (localStorage.getItem("docutis-language") !== "tr") return; var l; l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "clinical-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "differential-locale.js?v=tr-chips-20261127"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "profile-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "remainder-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "coding-locale.js?v=leaks-1"; document.head.appendChild(l); if (window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317324e'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ED%3C/text%3E%3C/svg%3E">
 
@@ -579,7 +580,8 @@
 <script src="outpatient-data.js?v=outpatient-b3-20261205"></script>
 <script src="outpatient-locale.js?v=outpatient-b3-20261205"></script>
 </template>
-<script src="case-loader.js?v=first-load-diet-20261208"></script>
+<script src="case-loader.js?v=tr-locale-early-20261208"></script>
+  <script>(function () { try { if (localStorage.getItem("docutis-language") === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
 <script src="praxis-pilot-data.js?v=tr-no-german-20261128b"></script>
 <script src="praxis-catalog-data.js?v=outpatient-b3-20261205"></script>
 <script src="praxis-title-tr.js?v=tr-titles-1"></script>
