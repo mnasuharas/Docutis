@@ -255,11 +255,19 @@
     revisitBox.appendChild(preferWrap);
     if (revisit.patternIds.length) {
       addList(revisitBox, revisit.patternIds.map(id => context.patterns.get(id).displayName), "training-list");
-      revisitBox.appendChild(button("Clear local revisit list", () => {
+      const revisitActions = element("div", undefined, "training-actions");
+      revisitActions.appendChild(button("Start session with saved patterns", () => {
+        state.useRevisitBias = true;
+        startSession();
+      }, "training-button training-primary"));
+      revisitActions.appendChild(button("Clear local revisit list", () => {
         clearRevisitStore();
         state.useRevisitBias = false;
         rerender("setup-heading");
       }, "training-button training-quiet"));
+      revisitBox.appendChild(revisitActions);
+    } else {
+      revisitBox.appendChild(element("p", "Finish a session and save patterns in the debrief to build a revisit list.", "training-hint"));
     }
     wrapper.appendChild(revisitBox);
     const start = button("Start session", startSession, "training-button training-primary");
@@ -269,6 +277,7 @@
 
   function renderImage(parent, view) {
     const figure = element("figure", undefined, "training-figure");
+    const frame = element("div", undefined, "training-figure-frame");
     const img = element("img");
     img.src = view.src;
     img.alt = view.alt;
@@ -276,8 +285,17 @@
     img.decoding = "async";
     if (view.width) img.setAttribute("width", String(view.width));
     if (view.height) img.setAttribute("height", String(view.height));
-    figure.appendChild(img);
-    figure.appendChild(element("figcaption", view.modality));
+    frame.appendChild(img);
+    figure.appendChild(frame);
+    const caption = element("figcaption", view.modality);
+    figure.appendChild(caption);
+    const zoomButton = button("Zoom in", () => {
+      const zoomed = figure.classList.toggle("training-figure-zoomed");
+      zoomButton.textContent = zoomed ? "Reset zoom" : "Zoom in";
+      zoomButton.setAttribute("aria-pressed", String(zoomed));
+    }, "training-button training-quiet training-zoom-button");
+    zoomButton.setAttribute("aria-pressed", "false");
+    figure.appendChild(zoomButton);
     parent.appendChild(figure);
   }
 
@@ -624,15 +642,19 @@
     revisit.appendChild(element("p", "Drawn from what appeared in this session and from lesions you marked uncertain or where your impression and the recorded pole differed. Not a performance measure.", "training-hint"));
     addList(revisit, debrief.revisit.map(entry => entry.name)) || revisit.appendChild(element("p", "Nothing specific to revisit from this session.", "training-small"));
     if (debrief.revisit.length) {
-      revisit.appendChild(button("Save these patterns for later sessions in this browser", () => {
+      const saveStatus = element("p", "", "training-hint");
+      saveStatus.setAttribute("role", "status");
+      const saveButton = button("Save these patterns for later sessions in this browser", () => {
         const existing = readRevisitStore().patternIds;
         const merged = [...new Set([...existing, ...debrief.revisit.map(entry => entry.id)])];
         const ok = writeRevisitStore(merged);
-        const note = element("p", ok
+        saveStatus.textContent = ok
           ? `Saved ${merged.length} pattern${merged.length === 1 ? "" : "s"} locally. Nothing was scored or sent.`
-          : "This browser blocked local storage, so the revisit list could not be saved.", "training-hint");
-        revisit.appendChild(note);
-      }, "training-button training-quiet"));
+          : "This browser blocked local storage, so the revisit list could not be saved.";
+        if (ok) saveButton.disabled = true;
+      }, "training-button training-quiet");
+      revisit.appendChild(saveButton);
+      revisit.appendChild(saveStatus);
     }
 
     const actions = element("div", undefined, "training-actions");

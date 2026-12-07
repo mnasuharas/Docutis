@@ -1246,9 +1246,12 @@ test("regular phone cases continue in filtered list order with a fresh hidden di
     if (i < expected.length - 1) {
       button("Next case").dispatch("click");
       assert.equal(harness.document.activeElement.textContent, "Inspect the images");
-    } else assert.equal(button("Next case"), undefined, "do not wrap or leave the filter");
+    } else {
+      assert.equal(button("Next case"), undefined, "do not wrap or leave the filter");
+      assert.equal(caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Back to case list").length, 2);
+    }
   });
-  button("Back to case list").dispatch("click");
+  caseFind(harness.root, node => node.tagName === "BUTTON" && node.textContent === "Back to case list")[1].dispatch("click");
   assert.equal(siteField().value, "scalp");
   assert.equal(harness.document.activeElement.getAttribute("aria-label"), "Start case: " + expected[2]);
 });
@@ -1290,10 +1293,20 @@ test("the optional mobile image viewer magnifies without touching the finding, m
   assert.equal(dialog.open, true);
   const viewerFind = predicate => caseFind(dialog, predicate)[0];
   assert.equal(viewerFind(node => node.tagName === "IMG").src, trigger.children[0].src);
-  viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Yakınlaştır").dispatch("click");
+  const zoomOutBtn = viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Uzaklaştır");
+  const zoomInBtn = viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Yakınlaştır");
+  const resetZoomBtn = viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Yakınlaştırmayı Sıfırla");
+  assert.equal(zoomOutBtn.disabled, true);
+  assert.equal(zoomInBtn.disabled, false);
+  assert.equal(resetZoomBtn.disabled, true);
+  zoomInBtn.dispatch("click");
   assert.equal(viewerFind(node => node.tagName === "OUTPUT").textContent, "150%");
-  viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Yakınlaştırmayı Sıfırla").dispatch("click");
+  assert.equal(zoomOutBtn.disabled, false);
+  assert.equal(resetZoomBtn.disabled, false);
+  resetZoomBtn.dispatch("click");
   assert.equal(viewerFind(node => node.tagName === "OUTPUT").textContent, "100%");
+  assert.equal(zoomOutBtn.disabled, true);
+  assert.equal(resetZoomBtn.disabled, true);
   viewerFind(node => node.tagName === "BUTTON" && node.textContent === "Görüntüyü Kapat").dispatch("click");
   assert.equal(harness.document.body.children.length, 0);
   assert.equal(harness.document.activeElement, trigger);

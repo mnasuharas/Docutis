@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "de-biopsy-atlas-20261207";
+  const STAMP = "audit-b1-20261207";
   const BASE_SCRIPTS = ["insitu-data.js", "insitu-clue-media.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -660,7 +660,9 @@
     const grid = add(box, "div", null, "insitu-compare-grid");
     [[image, c.thisImage], [partner, c.otherImage]].forEach(([item, label]) => {
       const cell = add(grid, "figure", null, "insitu-compare-cell");
+      add(cell, "p", pick(label), "insitu-compare-badge");
       add(cell, "img", null, null, { src: item.file, width: item.width, height: item.height, loading: "lazy", decoding: "async", alt: label[lang()] + " · " + item.id });
+      button(cell, pick(data.quiz.zoom.open), event => openZoom(item, false, event.currentTarget), "insitu-button insitu-compare-zoom");
       const caption = add(cell, "figcaption");
       add(caption, "strong", pick(label));
       add(caption, "span", pick(item.diagnosis), "insitu-compare-diagnosis");

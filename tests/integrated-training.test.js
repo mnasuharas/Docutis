@@ -58,16 +58,37 @@ class Node {
   addEventListener(type, listener) { (this.listeners[type] ||= []).push(listener); }
   dispatch(type) { for (const listener of this.listeners[type] || []) listener({ type, target: this, preventDefault() {} }); }
   focus() { this.ownerDocument.activeElement = this; }
+  get classList() {
+    const node = this;
+    const names = () => node.className.split(" ").filter(Boolean);
+    const write = list => { node.className = list.join(" "); };
+    return {
+      contains: name => names().includes(name),
+      add: name => { if (!names().includes(name)) write(names().concat(name)); },
+      remove: name => write(names().filter(n => n !== name)),
+      toggle: (name, force) => {
+        const has = names().includes(name);
+        const on = force === undefined ? !has : force;
+        write(on ? (has ? names() : names().concat(name)) : names().filter(n => n !== name));
+        return on;
+      }
+    };
+  }
 }
 
-function createApp(seedValues) {
+function createApp(seedValues, store = {}) {
   const doc = { activeElement: null };
   doc.createElement = tag => new Node(tag, doc);
   doc.root = doc.createElement("div");
   doc.getElementById = id => (id === "trainingApp" ? doc.root : null);
   const seeds = [...seedValues];
   const window = {
-    crypto: { getRandomValues(array) { array[0] = seeds.length ? seeds.shift() : 7; return array; } }
+    crypto: { getRandomValues(array) { array[0] = seeds.length ? seeds.shift() : 7; return array; } },
+    localStorage: {
+      getItem: key => (Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null),
+      setItem: (key, value) => { store[key] = String(value); },
+      removeItem: key => { delete store[key]; }
+    }
   };
   const context = { window, document: doc, Uint32Array, Date, Math, JSON };
   for (const file of ["data.js", "case-data.js", "pattern-data.js", "training-data.js", "training-engine.js", "training-app.js"]) {
@@ -517,4 +538,40 @@ test("documentation describes the published training as review required, not cli
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(html, /<script src="training-engine\.js(?:\?v=[^"]+)?" data-group="training"><\/script>/);
   assert.match(html, /href="#trainingModule"/);
+});
+
+test("mixed-case training offers pre-reveal image zoom without leaks and clear revisit list flows", () => {
+  const store = {};
+  const app = createApp([17], store);
+  assert.match(app.visibleText(), /Finish a session and save patterns in the debrief to build a revisit list\./);
+  assert.equal(app.buttonNamed("Start session with saved patterns"), undefined);
+
+  app.buttonNamed("Start session").dispatch("click");
+  const zoom = app.buttonNamed("Zoom in");
+  assert.ok(zoom);
+  assert.equal(zoom.getAttribute("aria-pressed"), "false");
+  zoom.dispatch("click");
+  assert.equal(zoom.textContent, "Reset zoom");
+  assert.equal(zoom.getAttribute("aria-pressed"), "true");
+  assert.ok(app.find(node => node.tagName === "FIGURE")[0].classList.contains("training-figure-zoomed"));
+  assert.doesNotMatch(preRevealChrome(app.visibleText(), loadAll().trainingData), buildContext() && engine.LEAK_PATTERN);
+
+  app.choose("training-pre", "uncertain");
+  app.buttonNamed("Reveal source diagnosis").dispatch("click");
+  app.buttonNamed("End session").dispatch("click");
+
+  const save = app.buttonNamed("Save these patterns for later sessions in this browser");
+  assert.ok(save);
+  save.dispatch("click");
+  assert.equal(save.disabled, true);
+  const statuses = app.find(node => node.getAttribute("role") === "status");
+  assert.equal(statuses.length, 1);
+  assert.match(statuses[0].textContent, /Saved \d+ patterns? locally\. Nothing was scored or sent\./);
+
+  app.buttonNamed("Start a new session").dispatch("click");
+  const quickStart = app.buttonNamed("Start session with saved patterns");
+  assert.ok(quickStart);
+  quickStart.dispatch("click");
+  assert.equal(app.doc.activeElement.tagName, "H3");
+  assert.match(app.doc.activeElement.textContent, /^Unknown lesion 1 of /);
 });
