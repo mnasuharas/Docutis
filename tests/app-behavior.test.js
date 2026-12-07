@@ -702,3 +702,27 @@ test("educational media selects the German schematic variant when rendered in Ge
   card.dispatch("click");
   assert.equal(elements.details.querySelectorAll("img")[0].src, "assets/media/bcc-clues-schematic.tr.svg");
 });
+
+test("Turkish search triggers lazy locale loading on focus/input and finds conditions with lazy clinical terms", async () => {
+  let resolveLocale;
+  let loadCalls = 0;
+  const { elements, context } = createHarness(undefined, undefined, undefined, { lang: "tr" });
+  context.window.DOCUTIS_LOAD_LOCALE = () => {
+    loadCalls += 1;
+    return new Promise(resolve => { resolveLocale = resolve; });
+  };
+  elements.searchInput.dispatch("focus");
+  assert.equal(loadCalls, 1);
+  elements.searchInput.value = "lazy-tr-test-token";
+  elements.searchInput.dispatch("input");
+  assert.equal(elements.cards.querySelectorAll(".card").length, 0);
+
+  context.window.DOCUTIS_CLINICAL_LOCALE = { "Other malignant neoplasms of skin": "lazy-tr-test-token" };
+  context.window.DOCUTIS_LOCALE = {
+    conditionName: name => name,
+    translate: value => context.window.DOCUTIS_CLINICAL_LOCALE[value] || value
+  };
+  resolveLocale();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.ok(elements.cards.querySelectorAll(".card").some(card => /Basal Cell Carcinoma/.test(textOf(card))));
+});

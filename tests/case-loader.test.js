@@ -276,3 +276,39 @@ test("studio.js asks for the In Situ Hunter shell when its screen opens", () => 
   assert.match(source, /if \(name === "inSituModule"\) prepareInSituScreen/);
   assert.match(source, /window\.DOCUTIS_LOAD_INSITU\(\)/);
 });
+
+test("switching DE -> EN -> TR loads the lazy Turkish locale scripts only upon switching to TR and merges all 7 globals", async () => {
+  const extended = [];
+  const changes = [];
+  const control = { value: "de", addEventListener: (type, fn) => changes.push(fn), dispatchEvent: () => true };
+  const requested = [];
+  const events = {};
+  const window = {
+    addEventListener: (type, fn) => { events[type] = fn; },
+    DOCUTIS_LOCALE: { extend: map => extended.push(Object.keys(map)) }
+  };
+  const document = fakeDocument({ caseScripts: ["case-data.js"], localeScripts: ["clinical-locale.js", "coding-locale.js"] }, requested);
+  document.readyState = "complete";
+  document.getElementById = id => id === "docutisLanguage" ? control : id === "caseScripts" ? { content: { querySelectorAll: () => [{ getAttribute: name => name === "src" ? "case-data.js" : "core" }] } } : id === "localeScripts" ? { content: { querySelectorAll: () => [{ getAttribute: () => "clinical-locale.js" }, { getAttribute: () => "coding-locale.js" }] } } : null;
+  vm.runInNewContext(read("case-loader.js"), { window, document, localStorage: { getItem: () => "de" }, Event: class { constructor(type) { this.type = type; } } });
+
+  assert.equal(requested.length, 0, "DE startup does not request Turkish dictionaries");
+  control.value = "en";
+  changes.forEach(fn => fn());
+  await settle();
+  assert.equal(requested.length, 0, "DE -> EN does not request Turkish dictionaries");
+
+  control.value = "tr";
+  changes.forEach(fn => fn());
+  await settle();
+  assert.deepEqual(scriptsOf(requested).map(s => s.src), ["clinical-locale.js"]);
+  window.DOCUTIS_CLINICAL_LOCALE = { a: "tr-a" };
+  scriptsOf(requested)[0].onload();
+  await settle();
+  assert.deepEqual(scriptsOf(requested).map(s => s.src), ["clinical-locale.js", "coding-locale.js"]);
+  window.DOCUTIS_CODING_LOCALE = { b: "tr-b" };
+  scriptsOf(requested)[1].onload();
+  await settle();
+  await settle();
+  assert.deepEqual(extended, [["b"], ["a"]], "merges DOCUTIS_CODING_LOCALE before DOCUTIS_CLINICAL_LOCALE");
+});

@@ -30,7 +30,15 @@
   const insituPaths = sources(insituTemplate);
   const biopsyPaths = sources(biopsyTemplate);
   const referencePaths = sources(referenceTemplate);
-  const localeGlobals = ["DOCUTIS_TRAINING_LOCALE", "DOCUTIS_CASE_PROSE_LOCALE"];
+  const localeGlobals = [
+    "DOCUTIS_CODING_LOCALE",
+    "DOCUTIS_REMAINDER_LOCALE",
+    "DOCUTIS_PROFILE_LOCALE",
+    "DOCUTIS_DIFFERENTIAL_LOCALE",
+    "DOCUTIS_CLINICAL_LOCALE",
+    "DOCUTIS_TRAINING_LOCALE",
+    "DOCUTIS_CASE_PROSE_LOCALE"
+  ];
   const running = new Map();
   const preloaded = new Set();
   const requests = new Map();

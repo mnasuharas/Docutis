@@ -54,6 +54,18 @@ test("core plus the lazily extended drafts translate exactly like loading everyt
     assert.equal(lazy.DOCUTIS_LOCALE.translate(key), eager.DOCUTIS_LOCALE.translate(key), key);
     assert.equal(lazy.DOCUTIS_LOCALE.chipSource(key), eager.DOCUTIS_LOCALE.chipSource(key), key);
   }
+
+  // Also verify moving all five reference dictionaries behind #localeScripts matches eager loading key-for-key.
+  const trCtx = context();
+  const deferred = run(trCtx, ["locale-core.js", "locale.js"]);
+  run(trCtx, [...EARLY, "training-locale.js", "case-prose-locale.js"]);
+  for (const g of ["DOCUTIS_CODING_LOCALE", "DOCUTIS_REMAINDER_LOCALE", "DOCUTIS_PROFILE_LOCALE", "DOCUTIS_DIFFERENTIAL_LOCALE", "DOCUTIS_CLINICAL_LOCALE", "DOCUTIS_TRAINING_LOCALE", "DOCUTIS_CASE_PROSE_LOCALE"]) {
+    deferred.DOCUTIS_LOCALE.extend(deferred[g]);
+  }
+  for (const key of keys) {
+    assert.equal(deferred.DOCUTIS_LOCALE.translate(key), eager.DOCUTIS_LOCALE.translate(key), key);
+    assert.equal(deferred.DOCUTIS_LOCALE.chipSource(key), eager.DOCUTIS_LOCALE.chipSource(key), key);
+  }
 });
 
 test("index.html loads only the small core eagerly and keeps the full drafts behind the loader", () => {
@@ -61,10 +73,10 @@ test("index.html loads only the small core eagerly and keeps the full drafts beh
   const template = page.match(/<template id="localeScripts">([\s\S]+?)<\/template>/);
   assert.ok(template);
   const lazy = [...template[1].matchAll(/src="([^"]+)"/g)].map(match => match[1].split("?")[0]);
-  assert.deepEqual(lazy, ["training-locale.js", "case-prose-locale.js"]);
+  assert.deepEqual(lazy, [...EARLY, "training-locale.js", "case-prose-locale.js"]);
   const eager = page.replace(/<template[\s\S]+?<\/template>/g, "");
-  assert.doesNotMatch(eager, /src="(training|case-prose)-locale\.js/);
-  const order = ["coding-locale.js", "locale-core.js", "heading-case.js", "locale.js", "case-loader.js"].map(name => eager.indexOf('src="' + name));
+  assert.doesNotMatch(eager, /src="(?:clinical|differential|profile|remainder|coding|training|case-prose)-locale\.js/);
+  const order = ["locale-core.js", "heading-case.js", "locale.js", "case-loader.js"].map(name => eager.indexOf('src="' + name));
   assert.ok(order.every(index => index > 0));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.ok(page.indexOf('id="localeScripts"') < page.indexOf('src="case-loader.js'));
