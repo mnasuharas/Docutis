@@ -906,6 +906,8 @@
     "Session focus": "Oturumun konusu",
     "Local revisit preference": "Tekrar ayarı",
     "No saved revisit patterns in this browser yet": "Bu tarayıcıda tekrar için kaydedilmiş patern yok",
+    "Finish a session and save patterns in the debrief to build a revisit list.": "Tekrar listesi oluşturmak için bir oturumu tamamlayıp değerlendirme ekranında paternleri kaydedin.",
+    "Start session with saved patterns": "Kaydedilen paternlerle oturumu başlat",
     "Clear local revisit list": "Tekrar listesini temizle",
     "Start session": "Oturumu başlat",
     "End session": "Oturumu bitir",
@@ -1516,7 +1518,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=progressive-guide-20261206";
+      script.src = "german-locale.js?v=audit-b1-20261207";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

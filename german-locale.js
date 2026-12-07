@@ -7076,6 +7076,8 @@
   "Lower right": "Unten rechts",
   "Start a screening-style session": "Eine Sitzung im Screening-Stil starten",
   "Local revisit preference": "Lokale Präferenz zum erneuten Ansehen",
+  "Finish a session and save patterns in the debrief to build a revisit list.": "Schließe eine Sitzung ab und speichere Muster in der Auswertung, um eine Wiederholungsliste aufzubauen.",
+  "Start session with saved patterns": "Sitzung mit gespeicherten Mustern starten",
   "Curated for teaching coverage, not for prevalence.": "Für die Abdeckung der Lehre zusammengestellt, nicht für die Prävalenz.",
   "Most noticeable finding (optional)": "Auffälligster Befund (optional)",
   "Working diagnosis (optional). The same list is offered for every lesion.": "Arbeitsdiagnose (optional). Dieselbe Liste wird für jede Läsion angeboten.",

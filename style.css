@@ -2833,13 +2833,26 @@ footer {
   margin: 0;
 }
 
+.training-figure-frame {
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
 .training-figure img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-muted);
+}
+
+.training-figure-zoomed .training-figure-frame img {
+  width: 175%;
+  max-width: none;
+}
+
+.training-zoom-button {
+  margin-top: var(--space-1);
 }
 
 .training-figure figcaption {

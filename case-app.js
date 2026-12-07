@@ -1989,11 +1989,15 @@
       x = bound(x, Math.max(0, (enlarged.offsetWidth * scale - viewport.clientWidth) / 2));
       y = bound(y, Math.max(0, (enlarged.offsetHeight * scale - viewport.clientHeight) / 2));
       enlarged.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      smaller.disabled = scale <= 1;
+      larger.disabled = scale >= maxScale;
+      reset.disabled = scale === 1;
       if (announce) {
         const value = Math.round(scale * 100) + "%";
         if (status.textContent !== value) status.textContent = value;
       }
     }
+    paint(true);
 
     function scaleTo(value) {
       const old = scale;
@@ -2246,6 +2250,11 @@
             renderDetail(nextCase, "step");
           });
           section.appendChild(next);
+        } else {
+          const back = bilingual("button", ["Back to case list", "Vaka listesine dön"], "case-button case-button-secondary");
+          back.type = "button";
+          back.addEventListener("click", returnToCaseList);
+          section.appendChild(back);
         }
       }
     }

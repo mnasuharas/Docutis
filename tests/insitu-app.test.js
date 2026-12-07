@@ -293,8 +293,23 @@ test("compare shows a similar case of the other class with its licence, and the 
   assert.ok(panel.textContent.includes(partner.diagnosis.en) && panel.textContent.includes(partner.id) && panel.textContent.includes(partner.attribution));
   assert.equal(panel.byTag("img").length, 2);
   assert.ok(panel.byTag("img").every(i => i.getAttribute("loading") === "lazy"));
-  assert.equal(page.doc.activeElement.id, "insitu-compare-toggle");
+  const compareCells = panel.byClass("insitu-compare-cell");
+  assert.equal(compareCells.length, 2);
+  assert.equal(compareCells[0].children[0].className, "insitu-compare-badge");
+  assert.equal(compareCells[0].children[0].textContent, "This image");
+  assert.equal(compareCells[1].children[0].textContent, "Similar case");
+  const compareZooms = panel.byClass("insitu-compare-zoom");
+  assert.equal(compareZooms.length, 2);
+  compareZooms[1].click();
+  const compareDialog = page.doc.body.byClass("insitu-zoom")[0];
+  assert.ok(compareDialog);
+  assert.equal(compareDialog.byTag("img")[0].getAttribute("src"), partner.file);
+  page.doc.handlers.keydown.forEach(callback => callback({ key: "Escape", preventDefault() {}, stopPropagation() {} }));
+  assert.equal(page.doc.body.byClass("insitu-zoom").length, 0);
+  const css = read("insitu.css");
+  assert.match(css, /@media \(max-width: 520px\)[\s\S]*\.insitu-compare-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   page.root.buttons("Hide the Comparison")[0].click();
+  assert.equal(page.doc.activeElement.id, "insitu-compare-toggle");
   assert.equal(page.root.byClass("insitu-compare").length, 0);
 
   // Zoom

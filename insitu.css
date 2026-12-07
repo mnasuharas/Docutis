@@ -113,7 +113,9 @@
 .insitu-compare h4 { margin: 6px 0 4px; }
 .insitu-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
 .insitu-compare-cell { margin: 0; min-width: 0; }
+.insitu-compare-badge { margin: 0 0 6px; font-size: .82rem; font-weight: 700; color: var(--color-text); }
 .insitu-compare-cell img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); background: #111; }
+.insitu-compare-zoom { margin-top: 6px; min-height: 44px; font-size: .88rem; }
 .insitu-compare-cell figcaption { display: grid; gap: 2px; margin-top: 6px; font-size: .85rem; overflow-wrap: anywhere; }
 .insitu-compare-diagnosis { font-weight: 600; }
 .insitu-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: .92rem; }
@@ -159,12 +161,12 @@
 .insitu-clue-zoom-pill { position: absolute; right: 6px; bottom: 6px; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: rgba(13, 17, 20, 0.78); color: #fff; font-size: .78rem; pointer-events: none; }
 .insitu-clue-caption { font-size: .82rem; line-height: 1.35; color: var(--color-text-secondary); overflow-wrap: anywhere; }
 .insitu-clue-credits { margin-top: 4px; }
-@media (max-width: 520px) {
-  .insitu-clue-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 800px) {
   .insitu-compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .insitu-clue-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insitu-compare-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
   .insitu-settings-row { grid-template-columns: minmax(0, 1fr); }
