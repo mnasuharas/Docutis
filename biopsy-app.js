@@ -26,6 +26,12 @@
     return pair.en || "";
   }
 
+  function pickCells(pair) {
+    if (lang() === "tr") return pair.tr;
+    if (lang() === "de") return pair.de || pair.en.map(german);
+    return pair.en;
+  }
+
   function say(en, tr, de) {
     if (lang() === "tr") return tr;
     if (lang() === "de") return de || german(en);
@@ -284,13 +290,13 @@
       if (mod.table.citationIds) appendSupRefs(caption, mod.table.citationIds, mod.id, sourceIndexMap, getDetails);
       const thead = add(table, "thead");
       const headRow = add(thead, "tr");
-      const headers = lang() === "tr" ? mod.table.headers.tr : mod.table.headers.en.map(h => german(h));
+      const headers = pickCells(mod.table.headers);
       headers.forEach(h => add(headRow, "th", h, null, { scope: "col" }));
 
       const tbody = add(table, "tbody");
       mod.table.rows.forEach(row => {
         const tr = add(tbody, "tr");
-        const cells = lang() === "tr" ? row.cells.tr : row.cells.en.map(c => german(c));
+        const cells = pickCells(row.cells);
         cells.forEach((cell, cIdx) => {
           if (cIdx === 0) add(tr, "th", cell, null, { scope: "row" });
           else add(tr, "td", cell);
@@ -351,16 +357,17 @@
         `Atlas-Bildverzeichnis (${photoEntries.length} offen lizenzierte klinische und chirurgische Fotos)`
       ));
       const gGrid = add(gal, "div", "", "insitu-grid");
-      photoEntries.forEach(([id, p]) => {
+      photoEntries.forEach(([, p]) => {
+        const title = lang() === "de" ? p.titleDe || p.title : p.title;
         const card = add(gGrid, "article", "", "insitu-card");
         add(card, "img", "", "biopsy-step-img", {
           src: p.src,
           width: String(p.width),
           height: String(p.height),
-          alt: p.title,
+          alt: title,
           loading: "lazy"
         });
-        add(card, "h5", p.title, "insitu-card-title");
+        add(card, "h5", title, "insitu-card-title");
         const meta = add(card, "p", `${p.creator} · `, "biopsy-step-credit");
         add(meta, "a", p.license, null, { href: p.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
       });

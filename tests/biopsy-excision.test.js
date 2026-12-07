@@ -223,3 +223,29 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
     for (const item of card.items) assert.ok(item.en && item.tr && hasDe(item), "pocketCard item TR/DE/EN");
   }
 });
+
+test("German atlas uses dedicated table strings and gallery image labels", () => {
+  const { ctx, app } = makeDom("de");
+  ctx.window.DOCUTIS_LOCALE = { translate: s => ctx.window.DOCUTIS_GERMAN_LOCALE[s] || s, refresh: () => {} };
+  vm.runInContext(read("german-locale.js"), ctx);
+  vm.runInContext(read("biopsy-data.js"), ctx);
+  vm.runInContext(read("biopsy-app.js"), ctx);
+  const data = ctx.window.DOCUTIS_BIOPSY_DATA;
+  data.modules.forEach((mod, ix) => {
+    if (!mod.table?.headers.de) return;
+    app.querySelectorAll('[role="tab"]')[ix].eventListeners.get("click")[0]();
+    const actual = app.querySelectorAll("th, td").map(cell => cell.textContent);
+    assert.deepEqual(actual, Array.from(mod.table.headers.de).concat(mod.table.rows.flatMap(row => Array.from(row.cells.de))));
+  });
+
+  const gallery = ctx.document.getElementById("biopsyAtlasGallery");
+  const cards = gallery.children.find(el => el.className === "insitu-grid").children;
+  assert.equal(cards.length, Object.keys(data.photos).length);
+  Object.values(data.photos).forEach(({ title, titleDe, creator, license }, i) => {
+    assert.ok(titleDe && titleDe !== title);
+    assert.equal(cards[i].children.find(el => el.tagName === "H5").textContent, titleDe);
+    assert.equal(cards[i].children.find(el => el.tagName === "IMG").getAttribute("alt"), titleDe);
+    assert.match(cards[i].textContent, new RegExp(license));
+    assert.ok(cards[i].textContent.includes(creator));
+  });
+});
