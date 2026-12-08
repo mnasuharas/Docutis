@@ -35,7 +35,7 @@
   ];
   const reference = document.querySelector(".reference-library");
   const screens = { home: [home], learn: [document.getElementById("learn")], patterns: [document.getElementById("patterns")], reference: [document.getElementById("searchPanel"), reference] };
-  [...catalog.map(item => item.id), "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule", "nailChangesModule"].forEach(id => { screens[id] = [document.getElementById(id)]; });
+  [...catalog.map(item => item.id), "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule", "nailChangesModule", "scalpHairModule"].forEach(id => { screens[id] = [document.getElementById(id)]; });
   let current = "home";
   function node(tag, content, parent, className) {
     const el = document.createElement(tag); if (content) el.textContent = content; if (className) el.className = className;
@@ -117,12 +117,12 @@
   function toolbar() {
     const bar = document.getElementById("studioToolbar"), back = document.getElementById("studioBack"), label = document.getElementById("studioScreenLabel");
     bar.hidden = ["home", "learn", "patterns"].includes(current);
-    const item = catalog.find(item => item.id === current), group = current === "nailChangesModule" ? "reference" : (item ? item.group : "home");
+    const item = catalog.find(item => item.id === current), group = current === "nailChangesModule" || current === "scalpHairModule" ? "reference" : (item ? item.group : "home");
     back.href = group === "reference" ? "#searchPanel" : group === "home" ? "#mainContent" : "#" + group;
     back.textContent = group === "reference"
       ? say("← Reference", "← Tanı Rehberi", "← Nachschlagewerk")
       : group === "home" ? say("← Home", "← Ana Sayfa") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
-    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
+    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "scalpHairModule" ? say("Scalp & Hair", "Saçlı Deri ve Saç Hastalıkları", "Kopfhaut & Haare") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
       // Every screen except the landing page needs one level-1 heading; the toolbar label is hidden on small screens and the hubs have no toolbar.
@@ -220,13 +220,31 @@
     });
   }
 
+  function prepareHairScreen(screen) {
+    if (!screen || !window.DOCUTIS_LOAD_HAIR) return;
+    const holder = screen.querySelector("#scalpHairApp");
+    if (holder && !holder.firstChild) {
+      const status = node("p", say("Loading Scalp & Hair…", "Saçlı Deri ve Saç Hastalıkları yükleniyor…", "Kopfhaut & Haare werden geladen…"), holder, "insitu-status");
+      status.setAttribute("role", "status");
+    }
+    window.DOCUTIS_LOAD_HAIR().catch(() => {
+      if (holder && !holder.querySelector("button")) {
+        holder.replaceChildren();
+        node("p", say("Scalp & Hair could not load.", "Saçlı Deri ve Saç Hastalıkları yüklenemedi.", "Kopfhaut & Haare konnten nicht geladen werden."), holder, "insitu-status").setAttribute("role", "status");
+        const retry = node("button", say("Retry", "Tekrar dene", "Erneut versuchen"), holder, "filter-button");
+        retry.type = "button";
+        retry.addEventListener("click", () => { holder.replaceChildren(); prepareHairScreen(screen); });
+      }
+    });
+  }
+
   function show(name, focus = false, targetId) {
     current = name;
     Object.entries(screens).forEach(([key, elements]) => elements.forEach(el => { if (el) el.hidden = key !== name; }));
     document.body.dataset.studioView = name;
     document.querySelectorAll(".primary-links a").forEach(a => {
       const belongs = a.getAttribute("data-studio-nav") || (a.getAttribute("href") === "#about" ? "about" : "");
-      const section = name === "nailChangesModule" ? "reference" : (catalog.find(item => item.id === name)?.group || name);
+      const section = name === "nailChangesModule" || name === "scalpHairModule" ? "reference" : (catalog.find(item => item.id === name)?.group || name);
       if (belongs === section) {
         a.setAttribute("aria-current", "page");
         a.scrollIntoView?.({ block: "nearest", inline: "nearest" });
@@ -239,6 +257,7 @@
     if (name === "inSituModule") prepareInSituScreen(screens[name]?.[0]);
     if (name === "biopsyExcisionModule") prepareBiopsyScreen(screens[name]?.[0]);
     if (name === "nailChangesModule") prepareNailScreen(screens[name]?.[0]);
+    if (name === "scalpHairModule") prepareHairScreen(screens[name]?.[0]);
     if (name === "reference") {
       window.DOCUTIS_LOAD_REFERENCE?.().catch(() => {});
       if (document.documentElement?.lang === "tr") window.DOCUTIS_LOAD_LOCALE?.().catch(() => {});

@@ -503,7 +503,14 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .biopsy-step-img { height: auto; max-height: 260px; }
 }
 
-/* Nail Changes Reference Module (lives inside Reference / Tanı Rehberi) */
+/* Nail Changes & Scalp/Hair Reference Modules (live inside Reference / Tanı Rehberi) */
+.guide-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.guide-entry-grid .nail-entry-card { margin-top: 0; }
 .nail-entry-card {
   display: flex;
   align-items: center;
@@ -633,7 +640,21 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .nail-sources summary { cursor: pointer; font-weight: 700; color: var(--brand-ink); min-height: 36px; display: flex; align-items: center; }
 .nail-sources-list { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: .86rem; line-height: 1.5; color: var(--color-text-secondary); }
 
+.hair-basics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hair-basics-item { padding: 14px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; }
+.hair-basics-item h4 { margin: 0 0 6px; font-size: .96rem; font-weight: 800; color: var(--brand-ink); }
+.hair-basics-item p { margin: 0; font-size: .89rem; line-height: 1.55; color: var(--color-text-secondary); }
+.hair-biopsy-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: .9rem; font-weight: 700; color: var(--brand-red-strong); text-decoration: none; }
+.hair-biopsy-link:hover, .hair-biopsy-link:focus-visible { text-decoration: underline; }
+.hair-finding-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hair-finding-chip { padding: 5px 11px; border: 1px solid var(--color-border-strong); border-radius: 999px; background: var(--color-surface); color: var(--brand-ink); font-size: .84rem; font-weight: 600; cursor: pointer; }
+.hair-finding-chip:hover, .hair-finding-chip:focus-visible { border-color: var(--brand-red); color: var(--brand-red-strong); }
+.hair-lab-box { margin: 18px 0; padding: 18px 20px; border: 1px solid var(--color-border); border-left: 4px solid var(--brand-ink); border-radius: var(--radius-lg); background: var(--color-surface); }
+.hair-lab-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: .9rem; line-height: 1.5; color: var(--brand-ink); }
+
 @media (max-width: 760px) {
+  .guide-entry-grid { grid-template-columns: minmax(0, 1fr); }
+  .hair-basics-grid { grid-template-columns: minmax(0, 1fr); }
   .nail-anatomy-grid { grid-template-columns: minmax(0, 1fr); }
   .nail-detail { padding: 16px; }
 }

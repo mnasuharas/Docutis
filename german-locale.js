@@ -3,9 +3,12 @@
   "use strict";
   window.DOCUTIS_GERMAN_LOCALE = Object.freeze({
     "Nail Changes": "Nagelveränderungen",
+    "Scalp & Hair": "Kopfhaut & Haare",
     "For educational purposes only; not a substitute for diagnosis or treatment.": "Nur zu Bildungszwecken; ersetzt keine ärztliche Diagnose oder Behandlung.",
     "Nail Changes — Finding-to-Diagnosis Guide": "Nagelveränderungen — Vom Befund zur Diagnose",
     "Colour, shape/surface findings, anatomy diagram, onychodermoscopy & red flags": "Farb-, Form-/Oberflächenbefunde, Anatomieschema, Onychodermatoskopie & Warnzeichen",
+    "Scalp & Hair — Trichoscopy & Alopecia Guide": "Kopfhaut & Haare — Trichoskopie- & Alopezie-Leitfaden",
+    "Follicle basics, pull test, trichoscopy findings & scarring red flags": "Follikel-Grundlagen, Zupftest, Trichoskopie-Befunde & Vernarbungs-Warnzeichen",
     "The backup file was created. Check your downloads or the share sheet.": "Die Sicherungsdatei wurde erstellt. Prüfe deine Downloads oder das Teilen-Menü.",
     "Copying was not allowed here. The text is in the box below: select it and copy it by hand.": "Kopieren war hier nicht möglich. Der Text steht im Feld unten: Markiere und kopiere ihn manuell.",
     "The backup text was copied.": "Der Sicherungstext wurde kopiert.",
