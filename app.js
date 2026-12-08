@@ -307,7 +307,7 @@
 
   function addClinicalPresentationSection(parent, disease) {
     const profile = disease.clinicalProfile;
-    if (!profile) return addDetailSection(parent, "Clinical features", disease.clinical, "detail-clinical");
+    if (!profile?.presentation?.morphology) return addDetailSection(parent, "Clinical features", disease.clinical, "detail-clinical");
     const section = document.createElement("section");
     section.className = "detail-section structured-section";
     section.id = "detail-clinical";
@@ -352,7 +352,7 @@
     section.className = "detail-section structured-section";
     section.id = "detail-dermoscopy";
     appendTextElement(section, "h3", "Diagnosis and dermoscopy");
-    if (profile.diagnostics) {
+    if (Array.isArray(profile.diagnostics)) {
       appendTextElement(section, "h4", "Diagnostic approach");
       const list = document.createElement("ul");
       list.className = "structured-list diagnostic-list";

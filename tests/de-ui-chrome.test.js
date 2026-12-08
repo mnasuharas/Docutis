@@ -273,6 +273,30 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     // A module may fail independently of the locale script; its German guide must keep a real heading.
     await send("Network.enable");
     await send("Network.setBypassServiceWorker", { bypass: true });
+    // The Praxis catalogue must render chapters linked to lazily loaded reference records.
+    const praxisChapter = `http://127.0.0.1:${port}/praxis.html?chapter=1.27`;
+    const relatedLinks = () => evaluate(`Array.from(document.querySelectorAll('#praxisCatalogApp > ul.praxis-sources a'), node => [node.textContent, node.getAttribute("href")])`);
+    await go(praxisChapter);
+    for (let i = 0; i < 30 && (await relatedLinks()).length !== 2; i++) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    const related = await relatedLinks();
+    assert.equal(related.length, 2);
+    assert.ok(related.every(([label]) => label.includes("Nävus")));
+    assert.match(related[0][1], /condition=common-acquired-melanocytic-nevus#detail-praxis$/);
+    assert.equal(await evaluate(`document.querySelector("#detail-praxis h3")?.textContent`), "Praxiskarte");
+    await go(`http://127.0.0.1:${port}/${related[0][1]}`);
+    const detailVisible = () => evaluate(`document.getElementById("details")?.hidden === false && document.getElementById("diseaseDetailsTitle")?.textContent.includes("Nävus")`);
+    for (let i = 0; i < 30 && !(await detailVisible()); i++) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    assert.equal(await detailVisible(), true, "the linked outpatient reference renders its existing clinical prose");
+
+    await send("Network.setBlockedURLs", { urls: ["*outpatient-data.js*"] });
+    await go(praxisChapter + "&offline-reference=1");
+    assert.equal(await evaluate(`document.querySelector("#detail-praxis h3")?.textContent`), "Praxiskarte");
+    assert.deepEqual(await relatedLinks(), []);
+
     await send("Network.setBlockedURLs", { urls: ["*pattern-lessons.js*"] });
     await go(`http://127.0.0.1:${port}/index.html#guidedPatternModule`);
     const guide = '[data-for="guidedPatternApp"]';
