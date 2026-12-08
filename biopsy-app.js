@@ -217,6 +217,9 @@
           if (step.citationIds) appendSupRefs(txt, step.citationIds, mod.id, sourceIndexMap, getDetails);
           const credit = add(fig, "p", `${photo.creator} · `, "biopsy-step-credit");
           add(credit, "a", photo.license, null, { href: photo.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
+          if (/BY-SA/i.test(photo.license || "")) {
+            add(credit, "span", say(` · Adapted — licensed under ${photo.license}`, ` · Düzenlendi — ${photo.license} ile lisanslıdır`, ` · Bearbeitet — lizenziert unter ${photo.license}`));
+          }
         } else {
           const cap = add(li, "div", "", "biopsy-step-caption");
           add(cap, "span", String(idx + 1), "biopsy-step-num", { "aria-hidden": "true" });
@@ -370,6 +373,9 @@
         add(card, "h5", title, "insitu-card-title");
         const meta = add(card, "p", `${p.creator} · `, "biopsy-step-credit");
         add(meta, "a", p.license, null, { href: p.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
+        if (/BY-SA/i.test(p.license || "")) {
+          add(meta, "span", say(` · Adapted — licensed under ${p.license}`, ` · Düzenlendi — ${p.license} ile lisanslıdır`, ` · Bearbeitet — lizenziert unter ${p.license}`));
+        }
       });
     }
 

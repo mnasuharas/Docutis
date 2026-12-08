@@ -68,6 +68,14 @@
     document.getElementById("praxisNav").setAttribute("aria-label", say("Primary navigation", "Ana gezinme"));
     document.querySelector(".nav-oss")?.setAttribute("aria-label", say("Open-source project links", "Açık kaynak proje bağlantıları"));
     document.getElementById("praxisSkipLink").textContent = say("Skip to content", "İçeriğe geç");
+    const footerDisc = document.getElementById("praxisFooterDisclaimer");
+    if (footerDisc) {
+      footerDisc.textContent = language === "de"
+        ? "Nur zu Bildungszwecken; ersetzt keine ärztliche Diagnose oder Behandlung."
+        : language === "tr"
+          ? "Eğitim amaçlıdır; tanı ve tedavinin yerini tutmaz."
+          : "For educational purposes only; not a substitute for diagnosis or treatment.";
+    }
   }
 
   function add(parent, tag, value, className) {

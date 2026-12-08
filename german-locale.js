@@ -3,6 +3,7 @@
   "use strict";
   window.DOCUTIS_GERMAN_LOCALE = Object.freeze({
     "Nail Changes": "Nagelveränderungen",
+    "For educational purposes only; not a substitute for diagnosis or treatment.": "Nur zu Bildungszwecken; ersetzt keine ärztliche Diagnose oder Behandlung.",
     "Nail Changes — Finding-to-Diagnosis Guide": "Nagelveränderungen — Vom Befund zur Diagnose",
     "Colour, shape/surface findings, anatomy diagram, onychodermoscopy & red flags": "Farb-, Form-/Oberflächenbefunde, Anatomieschema, Onychodermatoskopie & Warnzeichen",
     "The backup file was created. Check your downloads or the share sheet.": "Die Sicherungsdatei wurde erstellt. Prüfe deine Downloads oder das Teilen-Menü.",
