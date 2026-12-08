@@ -502,3 +502,135 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .biopsy-steps { grid-template-columns: minmax(0, 1fr); }
   .biopsy-step-img { height: auto; max-height: 260px; }
 }
+
+/* Nail Changes Reference Module (lives inside Reference / Tanı Rehberi) */
+.nail-entry-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--brand-red);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--brand-ink);
+  text-decoration: none;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.nail-entry-card:hover { border-color: var(--brand-red); transform: translateY(-1px); text-decoration: none; }
+.nail-entry-card:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.nail-entry-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.nail-entry-copy strong { font-size: 1rem; font-weight: 800; color: var(--brand-ink); }
+.nail-entry-copy span { font-size: .875rem; color: var(--color-text-secondary); line-height: 1.4; }
+.nail-entry-arrow { font-size: 1.25rem; font-weight: 700; color: var(--brand-red); flex-shrink: 0; }
+
+.nail-module { max-width: 1120px; margin: 0 auto 48px; }
+.nail-header { margin-bottom: 18px; }
+.nail-main-title { margin: 6px 0 8px; font-family: var(--brand-heading-font); font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; color: var(--brand-ink); }
+.nail-lead { margin: 0 0 10px; font-size: 1rem; line-height: 1.55; color: var(--color-text-secondary); max-width: 72ch; }
+.nail-disclaimer { margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: #fffbeb; border: 1px solid #f59e0b; color: #78350f; font-size: .86rem; line-height: 1.45; }
+
+.nail-anatomy-card {
+  margin: 18px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
+}
+.nail-section-h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 800; color: var(--brand-ink); }
+.nail-muted { margin: 0 0 14px; font-size: .9rem; color: var(--color-text-secondary); }
+.nail-anatomy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.nail-anatomy-fig { margin: 0; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; }
+.nail-anatomy-cap { font-size: .82rem; font-weight: 700; color: var(--color-text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+
+.nail-redflags {
+  margin: 18px 0 22px;
+  padding: 18px 20px;
+  border: 1px solid #f59e0b;
+  border-left: 5px solid #b45309;
+  border-radius: var(--radius-md);
+  background: #fffbeb;
+}
+.nail-redflags-title { margin: 0 0 6px; font-size: 1.1rem; font-weight: 800; color: #78350f; }
+.nail-redflags-intro { margin: 0 0 10px; font-size: .9rem; color: #78350f; line-height: 1.5; }
+.nail-redflags-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: .9rem; line-height: 1.5; color: var(--brand-ink); }
+
+.nail-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
+.nail-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.nail-search-wrap { flex: 1 1 240px; min-width: 200px; }
+.nail-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--brand-ink);
+  font-size: .95rem;
+}
+.nail-count { margin: 0; font-size: .85rem; font-weight: 600; color: var(--color-text-secondary); }
+.nail-empty { padding: 24px; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); text-align: center; color: var(--color-text-secondary); }
+
+.nail-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.nail-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--brand-ink);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.nail-card:hover { border-color: var(--brand-red); transform: translateY(-2px); }
+.nail-card:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.nail-card-thumb { width: 100%; height: 156px; background: #f4f1ed; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.nail-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nail-thumb-ph { font-size: .8rem; font-weight: 600; color: var(--color-text-secondary); padding: 8px 12px; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-sm); background: #fff; }
+.nail-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.nail-badge { display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: var(--brand-red-soft); color: var(--brand-red-strong); font-size: .74rem; font-weight: 700; }
+.nail-card-title { margin: 2px 0 0; font-size: 1.02rem; font-weight: 800; color: var(--brand-ink); line-height: 1.3; }
+.nail-card-sub { margin: 0; font-size: .86rem; color: var(--color-text-secondary); line-height: 1.45; }
+.nail-card-cta { margin-top: auto; padding-top: 6px; font-size: .84rem; font-weight: 700; color: var(--brand-red-strong); }
+
+.nail-detail { padding: 22px 24px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-subtle); }
+.nail-detail-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.nail-detail-title { margin: 0 0 6px; font-family: var(--brand-heading-font); font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 800; color: var(--brand-ink); }
+.nail-detail-sub { margin: 0 0 16px; font-size: .98rem; color: var(--color-text-secondary); }
+.nail-detail-figure { margin: 0 0 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: #fff; }
+.nail-detail-img { display: block; width: 100%; max-height: 380px; object-fit: contain; background: #f4f1ed; }
+.nail-detail-cap { padding: 10px 14px; font-size: .84rem; line-height: 1.45; color: var(--color-text-secondary); }
+.nail-credit { display: block; margin-top: 4px; font-size: .78rem; }
+.nail-img-placeholder { padding: 28px 16px; text-align: center; background: #faf7f4; display: flex; flex-direction: column; gap: 4px; color: var(--color-text-secondary); font-size: .88rem; }
+.nail-img-placeholder strong { color: var(--brand-ink); }
+
+.nail-detail-sec { margin: 0 0 16px; }
+.nail-detail-sec h4 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; color: var(--brand-ink); }
+.nail-detail-sec p { margin: 0; font-size: .94rem; line-height: 1.6; color: var(--color-text); }
+.nail-diff-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: .93rem; line-height: 1.5; }
+.nail-table-wrap { overflow-x: auto; }
+.nail-compare-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.nail-compare-table th, .nail-compare-table td { padding: 8px 10px; border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.nail-compare-table thead th { background: var(--brand-paper); font-weight: 700; color: var(--brand-ink); }
+.nail-biopsy-callout { padding: 14px 16px; border-left: 4px solid #b45309; border-radius: var(--radius-sm); background: #fffbeb; }
+.nail-patient-callout { padding: 14px 16px; border-left: 4px solid var(--brand-red); border-radius: var(--radius-sm); background: var(--brand-paper); }
+
+.nail-sup { margin-left: 3px; font-size: .74em; line-height: 0; }
+.nail-sup a { color: var(--brand-red-strong); text-decoration: none; font-weight: 700; padding: 1px 2px; }
+.nail-sup a:hover { text-decoration: underline; }
+.nail-sources { margin-top: 22px; padding: 14px 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.nail-sources summary { cursor: pointer; font-weight: 700; color: var(--brand-ink); min-height: 36px; display: flex; align-items: center; }
+.nail-sources-list { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: .86rem; line-height: 1.5; color: var(--color-text-secondary); }
+
+@media (max-width: 760px) {
+  .nail-anatomy-grid { grid-template-columns: minmax(0, 1fr); }
+  .nail-detail { padding: 16px; }
+}

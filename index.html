@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="pink-case.css?v=brand-b2-20261208">
   <link rel="stylesheet" href="source-study.css?v=20261202-1">
   <link rel="stylesheet" href="contrast-lab.css?v=brand-b2-20261208">
-  <link rel="stylesheet" href="studio.css?v=logo-fix-20261208">
+  <link rel="stylesheet" href="studio.css?v=nails-b1-20261208">
   <link rel="stylesheet" href="mimic.css?v=blind-transfer-1">
   <link rel="stylesheet" href="insitu.css?v=brand-b2-20261208">
   <link rel="stylesheet" href="praxis-pilot.css?v=brand-b2-20261208">
@@ -158,6 +158,13 @@
     </div>
     <p id="searchHelp" class="search-help js-only">Examples: melanoma, shingles, eczema, C43</p>
     <div id="categoryFilters" class="category-filters js-only" aria-label="Filter conditions by category"></div>
+    <a class="nail-entry-card js-only" href="#nailChangesModule" data-no-translate>
+      <span class="nail-entry-copy">
+        <strong data-en="Nail Changes — Finding-to-Diagnosis Guide" data-tr="Tırnak Değişiklikleri — Bulgudan Tanıya Rehber" data-de="Nagelveränderungen — Vom Befund zur Diagnose">Nail Changes — Finding-to-Diagnosis Guide</strong>
+        <span data-en="Colour, shape/surface findings, anatomy diagram, onychodermoscopy &amp; red flags" data-tr="Renk, şekil/yüzey bulguları, anatomi şeması, onikodermoskopi ve kırmızı bayraklar" data-de="Farb-, Form-/Oberflächenbefunde, Anatomieschema, Onychodermatoskopie &amp; Warnzeichen">Colour, shape/surface findings, anatomy diagram, onychodermoscopy &amp; red flags</span>
+      </span>
+      <span class="nail-entry-arrow" aria-hidden="true">→</span>
+    </a>
     <p id="resultStatus" class="result-status js-only" role="status" aria-live="polite"></p>
   </section>
 
@@ -318,6 +325,11 @@
   <section id="biopsyExcisionModule" tabindex="-1" aria-label="Biopsy &amp; Excision" data-en-aria-label="Biopsy &amp; Excision" data-tr-aria-label="Biyopsi ve Eksizyon" data-no-translate>
     <noscript><p class="js-fallback">This interactive section requires JavaScript. Bu etkileşimli bölüm JavaScript gerektirir.</p></noscript>
     <div id="biopsyExcisionApp" class="js-only"></div>
+  </section>
+
+  <section id="nailChangesModule" class="nail-module" tabindex="-1" aria-label="Nail Changes" data-en-aria-label="Nail Changes" data-tr-aria-label="Tırnak Değişiklikleri" data-de-aria-label="Nagelveränderungen" data-no-translate>
+    <noscript><p class="js-fallback">This interactive section requires JavaScript. Bu etkileşimli bölüm JavaScript gerektirir.</p></noscript>
+    <div id="nailChangesApp" class="js-only"></div>
   </section>
 
   <section id="followUpModule" tabindex="-1" class="follow-up-module" aria-labelledby="followUpTitle" hidden aria-hidden="true" data-legacy-engine>
@@ -593,11 +605,15 @@
 <script src="biopsy-data.js?v=de-biopsy-atlas-20261207"></script>
 <script src="biopsy-app.js?v=de-biopsy-atlas-20261207"></script>
 </template>
+<template id="nailScripts">
+<script src="nail-data.js?v=nails-b1-20261208"></script>
+<script src="nail-app.js?v=nails-b1-20261208"></script>
+</template>
 <template id="referenceScripts">
 <script src="outpatient-data.js?v=outpatient-b3-20261205"></script>
 <script src="outpatient-locale.js?v=outpatient-b3-20261205"></script>
 </template>
-<script src="case-loader.js?v=tr-locale-early-20261208"></script>
+<script src="case-loader.js?v=nails-b1-20261208"></script>
   <script>(function () { try { if (localStorage.getItem("docutis-language") === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
 <script src="praxis-pilot-data.js?v=tr-no-german-20261128b"></script>
 <script src="praxis-catalog-data.js?v=outpatient-b3-20261205"></script>
@@ -609,7 +625,7 @@
 <script src="nachsorge-app.js?v=de-followup-search-20261205"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
 <script src="study-strip.js?v=no-gamification-20261204c"></script>
-<script src="studio.js?v=edge-audit-20261208"></script>
+<script src="studio.js?v=nails-b1-20261208"></script>
 <script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { var register = function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }; window.setTimeout(function () { if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 8000 }); else register(); }, 3000); });</script>
 
 
