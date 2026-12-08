@@ -277,7 +277,7 @@
       const num = orderedKeys.indexOf(key) + 1;
       if (!num) return;
       if (idx) add(sup, "span", ",");
-      const a = add(sup, "a", "[" + num + "]", null, { href: "#insitu-src-" + key });
+      const a = add(sup, "a", String(num), null, { href: "#insitu-src-" + key });
       a.addEventListener("click", event => {
         const details = getSourceDetails && getSourceDetails();
         if (details) details.open = true;
@@ -342,9 +342,9 @@
       const stepsEl = add(box, "ol", null, "insitu-flow-steps");
       branch.steps.forEach(st => {
         const li = add(stepsEl, "li", null, "insitu-flow-step");
-        const stTitle = add(li, "h5", pick(st.title));
-        supRefs(stTitle, st.sources, orderedKeys, getSourceDetails);
-        add(li, "p", pick(st.body));
+        add(li, "h5", pick(st.title));
+        const stBody = add(li, "p", pick(st.body));
+        supRefs(stBody, st.sources, orderedKeys, getSourceDetails);
       });
     });
 
@@ -352,10 +352,12 @@
     const outcomes = add(flowEl, "div", null, "insitu-outcomes-grid");
     flow.outcomes.forEach(outcome => {
       const box = add(outcomes, "article", null, "insitu-card insitu-outcome insitu-outcome-" + outcome.tone);
-      const h = add(box, "h4", pick(outcome.title), "insitu-card-title");
-      supRefs(h, outcome.sources, orderedKeys, getSourceDetails);
+      add(box, "h4", pick(outcome.title), "insitu-card-title");
       const list = add(box, "ul");
-      outcome.points.forEach(pt => add(list, "li", pick(pt)));
+      outcome.points.forEach((pt, idx) => {
+        const ptLi = add(list, "li", pick(pt));
+        if (idx === 0) supRefs(ptLi, outcome.sources, orderedKeys, getSourceDetails);
+      });
     });
 
     if (flow.quickThumbs && flow.quickThumbs.length && media.images) {

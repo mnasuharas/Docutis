@@ -101,3 +101,17 @@ test("DOCUTIS_NAIL_DATA has valid trilingual schema, sources, red flags and lice
     }
   }
 });
+
+test("headings have no inline citation superscripts and superscripts use bare comma-separated numbers without brackets", () => {
+  const nailApp = fs.readFileSync(path.join(root, "nail-app.js"), "utf8");
+  const biopsyApp = fs.readFileSync(path.join(root, "biopsy-app.js"), "utf8");
+  const insituApp = fs.readFileSync(path.join(root, "insitu-app.js"), "utf8");
+  const studioCss = fs.readFileSync(path.join(root, "studio.css"), "utf8");
+
+  assert.doesNotMatch(nailApp, /appendCitations\(\s*titleH/, "nail detail title must not carry citation superscripts");
+  assert.doesNotMatch(nailApp, /`\[\$\{id\}\]`/, "nail citations must not use square brackets");
+  assert.doesNotMatch(biopsyApp, /`\[\$\{num\}\]`/, "biopsy citations must not use square brackets");
+  assert.doesNotMatch(insituApp, /"\["\s*\+\s*num\s*\+\s*"\]"/, "insitu citations must not use square brackets");
+  assert.doesNotMatch(insituApp, /supRefs\(\s*(?:stTitle|h)\s*,/, "insitu headings must not carry citation superscripts");
+  assert.match(studioCss, /\.nail-detail-title\[tabindex="-1"\]:focus[^{]*\{[^}]*outline:\s*none/, "programmatic heading focus outline must be suppressed");
+});
