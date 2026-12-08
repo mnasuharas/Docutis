@@ -18,8 +18,11 @@ function ruleBody(selector) {
 
 test("focus, surface and shadow tokens used by the UI are defined", () => {
   const rootRule = ruleBody(":root");
-  assert.match(rootRule, /--color-focus:\s*#0d5149/);
-  assert.match(rootRule, /--color-surface-subtle:\s*#f7faf9/);
+  assert.match(rootRule, /--brand-ink:\s*#141517/);
+  assert.match(rootRule, /--brand-red:\s*#c8101a/);
+  assert.match(rootRule, /--brand-paper:\s*#faf7f4/);
+  assert.match(rootRule, /--color-focus:\s*var\(--brand-red\)/);
+  assert.match(rootRule, /--color-surface-subtle:\s*#faf7f4/);
   assert.match(rootRule, /--shadow-sm:\s*0 1px 2px/);
   assert.match(ruleBody(".quiz-option:focus-within"), /outline:\s*3px solid var\(--color-focus\)/);
   assert.match(ruleBody(".public-review-summary:focus-visible"), /outline:\s*3px solid var\(--color-focus\)/);

@@ -1,27 +1,34 @@
 :root {
   color-scheme: light;
-  --color-canvas: #f4f7f8;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f7faf9;
-  --color-surface-subtle: #f7faf9;
-  --color-surface-accent: #edf5f3;
-  --color-focus: #0d5149;
-  --color-text: #182422;
-  --color-text-secondary: #44524f;
-  --color-text-muted: #5f6f6c;
-  --color-border: #d7e1df;
-  --color-border-strong: #aebfbb;
-  --color-accent: #176b61;
-  --color-accent-strong: #0d5149;
-  --color-accent-soft: #dcefeb;
-  --color-info: #245d82;
-  --color-success: #246746;
-  --color-warning: #8a5a0a;
-  --color-warning-soft: #fff8df;
-  --color-danger: #9b2c2c;
-  --shadow-subtle: 0 1px 2px rgba(15, 35, 31, 0.04), 0 10px 28px rgba(15, 35, 31, 0.05);
-  --shadow-sm: 0 1px 2px rgba(15, 35, 31, 0.04), 0 10px 28px rgba(15, 35, 31, 0.05);
-  --shadow-raised: 0 14px 38px rgba(15, 35, 31, 0.09);
+  --brand-ink: #141517;
+  --brand-red: #c8101a;
+  --brand-red-strong: #a80d16;
+  --brand-red-soft: #fbecee;
+  --brand-paper: #faf7f4;
+  --brand-surface: #ffffff;
+  --brand-heading-font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-canvas: var(--brand-paper);
+  --color-surface: var(--brand-surface);
+  --color-surface-muted: #f5f1ec;
+  --color-surface-subtle: #faf7f4;
+  --color-surface-accent: var(--brand-red-soft);
+  --color-focus: var(--brand-red);
+  --color-text: var(--brand-ink);
+  --color-text-secondary: #4a4644;
+  --color-text-muted: #5e5855;
+  --color-border: #e4ddd7;
+  --color-border-strong: #b8afa8;
+  --color-accent: var(--brand-red);
+  --color-accent-strong: var(--brand-red-strong);
+  --color-accent-soft: var(--brand-red-soft);
+  --color-info: #285675;
+  --color-success: #1f6a45;
+  --color-warning: #92400e;
+  --color-warning-soft: #fef6e4;
+  --color-danger: #991b1b;
+  --shadow-subtle: 0 1px 2px rgba(20, 21, 23, 0.04), 0 10px 28px rgba(20, 21, 23, 0.05);
+  --shadow-sm: 0 1px 2px rgba(20, 21, 23, 0.04), 0 10px 28px rgba(20, 21, 23, 0.05);
+  --shadow-raised: 0 14px 38px rgba(20, 21, 23, 0.09);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -49,9 +56,9 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f7f8;
-  color: #182422;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, Helvetica, sans-serif;
+  background: #faf7f4;
+  color: #141517;
   font-size: 16px;
   line-height: 1.55;
 }
@@ -133,22 +140,20 @@ html.no-js .js-only {
 }
 
 .brand-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  background: var(--color-accent);
-  border-radius: 9px 3px 9px 3px;
-  color: #ffffff;
-  font-weight: 800;
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff url("assets/brand/icon-180.png") center / cover no-repeat;
+  flex-shrink: 0;
 }
 
-.brand-mark::before { content: "D"; }
-
 .logo {
-  font-size: 23px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-family: var(--brand-heading-font);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--brand-ink);
 }
 
 .primary-links {
@@ -353,7 +358,7 @@ kbd {
 
 #searchInput:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(23, 107, 97, 0.16);
+  box-shadow: 0 0 0 3px rgba(200, 16, 26, 0.16);
 }
 
 #searchInput::-webkit-search-decoration,
@@ -442,7 +447,7 @@ kbd {
 .result-status {
   min-height: 1.5em;
   margin: var(--space-4) 0 0;
-  color: #526360;
+  color: #5e5855;
   font-size: 14px;
   font-weight: 700;
 }
@@ -1732,7 +1737,7 @@ footer {
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-border);
   text-align: center;
-  color: #526360;
+  color: #5e5855;
   font-size: 14px;
 }
 
@@ -2087,7 +2092,7 @@ footer {
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-border);
   text-align: center;
-  color: #526360;
+  color: #5e5855;
   font-size: 14px;
 }
 
