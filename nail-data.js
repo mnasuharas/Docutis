@@ -573,7 +573,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "Yellow nails are most commonly caused by fungal infection, psoriasis, or dark nail polish. A simple nail clipping test for fungus helps ensure the right treatment."
       },
       sourceIds: [1, 2, 3, 6, 7],
-      image: null
+      image: {
+        src: "assets/media/nails/yellow-nail.webp",
+        alt: {
+          tr: "Sarı Tırnak Sendromunda kalınlaşmış, dışbükey ve sarı renkli el tırnakları",
+          de: "Verdickte, gewölbte und gelb verfärbte Fingernägel beim Yellow-Nail-Syndrom",
+          en: "Thickened, overcurved yellow fingernails in Yellow Nail Syndrome"
+        },
+        caption: {
+          tr: "Sarı tırnak (ksantonişi): kalınlaşmış, aşırı dışbükey sarı tırnak plakları (Figür 1a'dan kırpıldı).",
+          de: "Gelbe Nägel (Xanthonychie): verdickte, stark gewölbte gelbe Nagelplatten (aus Abb. 1a zugeschnitten).",
+          en: "Yellow nails (xanthonychia): thickened, overcurved yellow nail plates (cropped from Fig. 1a)."
+        },
+        author: "Shamsuzzaman et al. (Cureus)",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12869345/"
+      }
     },
     {
       id: "splinter-hemorrhage",
@@ -1287,7 +1303,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "Sandpaper nails reflect superficial inflammation at the nail root; they do not cause permanent scarring and often improve on their own, especially in children."
       },
       sourceIds: [1, 8, 9],
-      image: null
+      image: {
+        src: "assets/media/nails/trachyonychia.webp",
+        alt: {
+          tr: "El tırnaklarında mat, pürüzlü, zımpara benzeri yüzey değişikliği (trakionişi)",
+          de: "Matte, raue, sandpapierartige Fingernägel bei Trachyonychie",
+          en: "Dull, rough sandpaper-like fingernails in trachyonychia"
+        },
+        caption: {
+          tr: "Trakionişi (zımpara tırnak): mat, pürüzlü ve ince uzunlamasına çizgili tırnak plakları (Figür 1A–B'den kırpıldı).",
+          de: "Trachyonychie (Sandpapiernägel): matte, raue Nagelplatten mit feiner Längsriffelung (aus Abb. 1A–B zugeschnitten).",
+          en: "Trachyonychia (sandpaper nails): dull, rough nail plates with fine longitudinal ridging (cropped from Fig. 1A–B)."
+        },
+        author: "Zang et al. (Front Med)",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13724647/"
+      }
     },
     {
       id: "onychoschizia",
@@ -1362,7 +1394,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "Peeling nail tips in layers usually result from frequent wet-dry cycles, detergents, and polish removers. Wearing gloves and moisturising consistently improve nail strength over a few months."
       },
       sourceIds: [1, 2],
-      image: null
+      image: {
+        src: "assets/media/nails/onychoschizia.webp",
+        alt: {
+          tr: "Başparmak tırnaklarının distal serbest kenarında katmanlı soyulma (onikoşizi) ve boyuna çizgilenme",
+          de: "Distale lamelläre Nagelsplitterung (Onychoschisis) und Längsrillen an beiden Daumennägeln",
+          en: "Distal lamellar splitting (onychoschizia) with longitudinal ridging on both thumbnails"
+        },
+        caption: {
+          tr: "Onikoşizi: serbest kenarda yatay katmanlar hâlinde soyulma ve eşlik eden onikoreksis.",
+          de: "Onychoschisis: horizontales schichtweises Abblättern am freien Nagelrand mit begleitender Onychorrhexis.",
+          en: "Onychoschizia: horizontal lamellar splitting at the free edge with accompanying onychorrhexis."
+        },
+        author: "Baroz et al.",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805246/"
+      }
     },
     {
       id: "longitudinal-ridging",
@@ -1437,7 +1485,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "Fine longitudinal ridges become common with age and are usually completely harmless. However, a deep groove on one nail or marked thinning and splitting should be checked by a dermatologist."
       },
       sourceIds: [1, 2, 8],
-      image: null
+      image: {
+        src: "assets/media/nails/longitudinal-ridging.webp",
+        alt: {
+          tr: "Onikodermoskopide belirgin uzunlamasına çizgilenme ve fissürler (onikoreksis)",
+          de: "Onychodermatoskopie mit ausgeprägten Längsrillen und Längsfissuren (Onychorrhexis)",
+          en: "Onychodermoscopy showing prominent longitudinal ridging and fissuring (onychorrhexis)"
+        },
+        caption: {
+          tr: "Onikodermoskopide longitudinal çizgilenme (onikoreksis) ve yüzeyel fissürler.",
+          de: "Onychodermatoskopische Darstellung von Längsrillen (Onychorrhexis) und feinen Fissuren.",
+          en: "Onychodermoscopic view of longitudinal ridging (onychorrhexis) and fine fissures."
+        },
+        author: "Sol et al. (Cureus)",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13590247/"
+      }
     },
 
     // ======================== DIAGNOSES (10) ========================
@@ -1969,7 +2033,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "A glomus tumour is a rare, benign growth under the nail that causes sharp pain with cold or light touch. Surgical removal typically relieves the pain completely."
       },
       sourceIds: [1, 10, 11],
-      image: null
+      image: {
+        src: "assets/media/nails/glomus-tumor.webp",
+        alt: {
+          tr: "Tırnak plağı kaldırıldıktan sonra tırnak yatağında görülen kırmızımsı subungual glomus tümörü",
+          de: "Intraoperative Ansicht eines rötlichen subungualen Glomustumors im Nagelbett nach Plattenhebung",
+          en: "Intraoperative view of a reddish subungual glomus tumour exposed in the nail bed"
+        },
+        caption: {
+          tr: "Subungual glomus tümörü: tırnak plağı kaldırıldığında ortaya çıkan kırmızımsı vasküler nodül (Figür 2A'dan kırpıldı).",
+          de: "Subungualer Glomustumor: rötlicher Gefäßknoten im freigelegten Nagelbett (aus Abb. 2A zugeschnitten).",
+          en: "Subungual glomus tumour: reddish vascular nodule exposed in the nail bed (cropped from Fig. 2A)."
+        },
+        author: "Albeshlawy & Osman (Cureus)",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13306353/"
+      }
     },
     {
       id: "subungual-exostosis",
@@ -2226,7 +2306,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "A new or widening dark nail band—or a non-healing bleeding spot under the nail—can occasionally indicate skin cancer. Only a targeted tissue biopsy can clarify this, so early assessment is vital."
       },
       sourceIds: [1, 3, 4, 5, 10],
-      image: null
+      image: {
+        src: "assets/media/nails/subungual-melanoma.webp",
+        alt: {
+          tr: "Başparmak tırnağını kaldıran ve yıkıma uğratan kırmızımsı amelanotik subungual melanom nodülü",
+          de: "Amelanotisches subunguales Melanom als rötlicher, die Daumennagelplatte anhebender Knoten",
+          en: "Amelanotic subungual melanoma presenting as a reddish nodule elevating the thumbnail"
+        },
+        caption: {
+          tr: "Amelanotik subungual melanom: tırnak plağını kaldıran, iyileşmeyen subungual nodül — tanı biyopsi ile konur (Figür 1a'dan kırpıldı).",
+          de: "Amelanotisches subunguales Melanom: nicht heilender subungualer Knoten — Sicherung mittels Biopsie (aus Abb. 1a zugeschnitten).",
+          en: "Amelanotic subungual melanoma: non-healing subungual nodule — confirmed by biopsy (cropped from Fig. 1a)."
+        },
+        author: "Wang et al. (Front Med)",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13690673/"
+      }
     },
     {
       id: "nail-unit-scc-bowen",
