@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="pink-case.css?v=brand-b2-20261208">
   <link rel="stylesheet" href="source-study.css?v=20261202-1">
   <link rel="stylesheet" href="contrast-lab.css?v=brand-b2-20261208">
-  <link rel="stylesheet" href="studio.css?v=nail-refs-20261208">
+  <link rel="stylesheet" href="studio.css?v=hair-b1-20261208">
   <link rel="stylesheet" href="mimic.css?v=blind-transfer-1">
   <link rel="stylesheet" href="insitu.css?v=nail-refs-20261208">
   <link rel="stylesheet" href="praxis-pilot.css?v=brand-b2-20261208">
@@ -158,13 +158,22 @@
     </div>
     <p id="searchHelp" class="search-help js-only">Examples: melanoma, shingles, eczema, C43</p>
     <div id="categoryFilters" class="category-filters js-only" aria-label="Filter conditions by category"></div>
-    <a class="nail-entry-card js-only" href="#nailChangesModule" data-no-translate>
-      <span class="nail-entry-copy">
-        <strong data-en="Nail Changes — Finding-to-Diagnosis Guide" data-tr="Tırnak Değişiklikleri — Bulgudan Tanıya Rehber" data-de="Nagelveränderungen — Vom Befund zur Diagnose">Nail Changes — Finding-to-Diagnosis Guide</strong>
-        <span data-en="Colour, shape/surface findings, anatomy diagram, onychodermoscopy &amp; red flags" data-tr="Renk, şekil/yüzey bulguları, anatomi şeması, onikodermoskopi ve kırmızı bayraklar" data-de="Farb-, Form-/Oberflächenbefunde, Anatomieschema, Onychodermatoskopie &amp; Warnzeichen">Colour, shape/surface findings, anatomy diagram, onychodermoscopy &amp; red flags</span>
-      </span>
-      <span class="nail-entry-arrow" aria-hidden="true">→</span>
-    </a>
+    <div class="guide-entry-grid js-only">
+      <a class="nail-entry-card js-only" href="#nailChangesModule" data-no-translate>
+        <span class="nail-entry-copy">
+          <strong data-en="Nail Changes — Finding-to-Diagnosis Guide" data-tr="Tırnak Değişiklikleri — Bulgudan Tanıya Rehber" data-de="Nagelveränderungen — Vom Befund zur Diagnose">Nail Changes — Finding-to-Diagnosis Guide</strong>
+          <span data-en="Colour, shape/surface findings, anatomy diagram, onychodermoscopy &amp; red flags" data-tr="Renk, şekil/yüzey bulguları, anatomi şeması, onikodermoskopi ve kırmızı bayraklar" data-de="Farb-, Form-/Oberflächenbefunde, Anatomieschema, Onychodermatoskopie &amp; Warnzeichen">Colour, shape/surface findings, anatomy diagram, onychodermoscopy &amp; red flags</span>
+        </span>
+        <span class="nail-entry-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="nail-entry-card hair-entry-card js-only" href="#scalpHairModule" data-no-translate>
+        <span class="nail-entry-copy">
+          <strong data-en="Scalp &amp; Hair — Trichoscopy &amp; Alopecia Guide" data-tr="Saçlı Deri ve Saç Hastalıkları — Trikoskopi ve Alopesi Rehberi" data-de="Kopfhaut &amp; Haare — Trichoskopie- &amp; Alopezie-Leitfaden">Scalp &amp; Hair — Trichoscopy &amp; Alopecia Guide</strong>
+          <span data-en="Follicle basics, pull test, trichoscopy findings &amp; scarring red flags" data-tr="Folikül temelleri, çekme testi, trikoskopi bulguları ve skatrisyel kırmızı bayraklar" data-de="Follikel-Grundlagen, Zupftest, Trichoskopie-Befunde &amp; Vernarbungs-Warnzeichen">Follicle basics, pull test, trichoscopy findings &amp; scarring red flags</span>
+        </span>
+        <span class="nail-entry-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
     <p id="resultStatus" class="result-status js-only" role="status" aria-live="polite"></p>
   </section>
 
@@ -329,6 +338,10 @@
 
   <section id="nailChangesModule" class="nail-module" tabindex="-1" aria-label="Nail Changes" data-en-aria-label="Nail Changes" data-tr-aria-label="Tırnak Değişiklikleri" data-de-aria-label="Nagelveränderungen" data-no-translate>
     <div id="nailChangesApp" class="js-only"></div>
+  </section>
+
+  <section id="scalpHairModule" class="nail-module hair-module" tabindex="-1" aria-label="Scalp &amp; Hair" data-en-aria-label="Scalp &amp; Hair" data-tr-aria-label="Saçlı Deri ve Saç Hastalıkları" data-de-aria-label="Kopfhaut &amp; Haare" data-no-translate>
+    <div id="scalpHairApp" class="js-only"></div>
   </section>
 
   <section id="followUpModule" tabindex="-1" class="follow-up-module" aria-labelledby="followUpTitle" hidden aria-hidden="true" data-legacy-engine>
@@ -560,7 +573,7 @@
 <script src="review-ui.js?v=tr-chips-20261127"></script>
 <script src="locale-core.js?v=nail-bcc-20261203"></script>
 <script src="heading-case.js?v=hc-1"></script>
-<script src="locale.js?v=hwg-clean-20261208"></script>
+<script src="locale.js?v=hair-b1-20261208"></script>
 <template id="localeScripts">
 <script src="clinical-locale.js?v=natural-tr-20261204"></script>
 <script src="differential-locale.js?v=tr-chips-20261127"></script>
@@ -609,11 +622,15 @@
 <script src="nail-data.js?v=nails-scc-20261208"></script>
 <script src="nail-app.js?v=legal-fix-20261208"></script>
 </template>
+<template id="hairScripts">
+<script src="hair-data.js?v=hair-b1-20261208"></script>
+<script src="hair-app.js?v=hair-b1-20261208"></script>
+</template>
 <template id="referenceScripts">
 <script src="outpatient-data.js?v=outpatient-b3-20261205"></script>
 <script src="outpatient-locale.js?v=outpatient-b3-20261205"></script>
 </template>
-<script src="case-loader.js?v=nails-b1-20261208"></script>
+<script src="case-loader.js?v=hair-b1-20261208"></script>
   <script>(function () { try { if (localStorage.getItem("docutis-language") === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
 <script src="praxis-pilot-data.js?v=legal-inn-20261208"></script>
 <script src="praxis-catalog-data.js?v=outpatient-b3-20261205"></script>
@@ -625,7 +642,7 @@
 <script src="nachsorge-app.js?v=de-followup-search-20261205"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
 <script src="study-strip.js?v=no-gamification-20261204c"></script>
-<script src="studio.js?v=nails-b1-20261208"></script>
+<script src="studio.js?v=hair-b1-20261208"></script>
 <script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { var register = function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }; window.setTimeout(function () { if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 8000 }); else register(); }, 3000); });</script>
 
 
