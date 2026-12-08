@@ -307,7 +307,7 @@
 
   function addClinicalPresentationSection(parent, disease) {
     const profile = disease.clinicalProfile;
-    if (!profile) return addDetailSection(parent, "Clinical features", disease.clinical, "detail-clinical");
+    if (!profile?.presentation?.morphology) return addDetailSection(parent, "Clinical features", disease.clinical, "detail-clinical");
     const section = document.createElement("section");
     section.className = "detail-section structured-section";
     section.id = "detail-clinical";
@@ -352,7 +352,7 @@
     section.className = "detail-section structured-section";
     section.id = "detail-dermoscopy";
     appendTextElement(section, "h3", "Diagnosis and dermoscopy");
-    if (profile.diagnostics) {
+    if (Array.isArray(profile.diagnostics)) {
       appendTextElement(section, "h4", "Diagnostic approach");
       const list = document.createElement("ul");
       list.className = "structured-list diagnostic-list";
@@ -732,7 +732,7 @@
       ...(links.cases || []).map(id => ({ label: "Practice case", href: "#caseModule", kind: "case", id })),
       ...(links.patterns || []).map(id => ({ label: "Dermoscopy pattern", href: "#guidedPatternModule", kind: "pattern", id })),
       ...(links.contrast || []).map(id => ({ label: "Compare mimics", href: "#contrastLabModule", kind: "contrast", id })),
-      ...(links.praxis || []).map(id => ({ label: "Praxis chapter", href: `praxis.html?chapter=${encodeURIComponent(id)}`, kind: "praxis", id })),
+      ...(links.praxis || []).map(id => ({ label: "Practice chapter", href: `praxis.html?chapter=${encodeURIComponent(id)}`, kind: "praxis", id })),
       ...(links.handouts || []).map(id => ({ label: "Patient information", href: `praxis.html?handout=${encodeURIComponent(id)}`, kind: "handout", id }))
     ];
     if (!entries.length) return;

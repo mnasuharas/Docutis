@@ -436,7 +436,21 @@
   function piece(value) {
     return Object.prototype.hasOwnProperty.call(translations, value) ? translations[value] : value;
   }
+  const crossLinkLabels = new Map([
+    ["Practice case", ["Çalışma vakası", "Übungsfall"]],
+    ["Dermoscopy pattern", ["Dermoskopi paterni", "Dermatoskopisches Muster"]],
+    ["Compare mimics", ["Taklitçileri karşılaştır", "Ähnliche Befunde vergleichen"]],
+    ["Practice chapter", ["Poliklinik bölümü", "Praxiskapitel"]],
+    ["Patient information", ["Hasta bilgilendirme", "Patienteninformation"]]
+  ]);
+  function localizedCrossLink(text, languageIndex) {
+    const match = /^([^:]+): ([\w.-]+)$/.exec(text);
+    const labels = match && crossLinkLabels.get(match[1]);
+    return labels ? labels[languageIndex] + ": " + match[2] : "";
+  }
   function translated(value) {
+    const crossLink = localizedCrossLink(value, 0);
+    if (crossLink) return crossLink;
     if (Object.prototype.hasOwnProperty.call(translations, value)) return translations[value];
     for (const [pattern, replacement] of variableTranslations) {
       const source = pattern.source;
@@ -1376,6 +1390,8 @@
     if (!dictionary) return "";
     if (Object.hasOwn(germanEvidenceLabels, text)) return germanEvidenceLabels[text];
     if (germanFollowUpLabels.has(text)) return germanFollowUpLabels.get(text);
+    const crossLink = localizedCrossLink(text, 1);
+    if (crossLink) return crossLink;
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
     if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
     const caseTextAge = /^Age: (\d+) years, per the (?:source )?case text$/.exec(text);

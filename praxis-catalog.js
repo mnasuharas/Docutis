@@ -5,7 +5,8 @@
   const language = document.getElementById("praxisLanguage");
   const { chapters, handouts, handoutFor, mountChapter, mountOnlyHandout } = window.DOCUTIS_PRAXIS;
   const titlesTr = window.DOCUTIS_PRAXIS_TITLES_TR || { chapters: {}, conditions: {} };
-  const diseases = new Map(window.DOCUTIS_DATA.diseases.map(disease => [disease.id, disease]));
+  const conditionById = id => window.DOCUTIS_DATA.diseases.find(disease => disease.id === id);
+  let outpatientRequest;
   const params = new URLSearchParams(window.location.search);
   const chapterId = params.get("chapter");
   const handoutId = params.get("handout");
@@ -148,6 +149,47 @@
     }
   }
 
+  function loadOutpatientConditions() {
+    if (!outpatientRequest) {
+      outpatientRequest = new Promise(resolve => {
+        const script = document.createElement("script");
+        script.src = "outpatient-data.js?v=outpatient-b3-20261205";
+        script.onload = () => resolve(true);
+        script.onerror = () => {
+          script.remove();
+          outpatientRequest = null;
+          resolve(false);
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return outpatientRequest;
+  }
+
+  function showRelatedConditions(chapter) {
+    if (!chapter.conditions.length) return;
+    const links = add(root, "ul", "", "praxis-sources");
+    links.setAttribute("aria-label", say("Related Docutis Reference Pages", "İlgili Docutis Tanı Sayfaları"));
+    const fill = () => {
+      if (!links.isConnected) return;
+      links.replaceChildren();
+      for (const id of chapter.conditions) {
+        const condition = conditionById(id);
+        if (!condition) continue;
+        const name = condition.name;
+        const localizedName = language.value === "tr" ? (titlesTr.conditions[id] || name)
+          : language.value === "de" ? (window.DOCUTIS_GERMAN_REFERENCE?.[name] || name) : name;
+        link(add(links, "li"), localizedName, "index.html?condition=" + encodeURIComponent(id) + "#detail-praxis", language.value);
+      }
+      links.hidden = links.childElementCount === 0;
+    };
+    fill();
+    // Read the reference bundle only for chapters that need it; the chapter itself must render even offline.
+    if (!window.DOCUTIS_OUTPATIENT_IDS && chapter.conditions.some(id => !conditionById(id))) {
+      loadOutpatientConditions().then(loaded => { if (loaded) fill(); });
+    }
+  }
+
   function render() {
     localize();
     root.replaceChildren();
@@ -156,16 +198,7 @@
       const chapter = chapters[chapterId];
       link(root, say("← All Practice Chapters", "← Poliklinik Rehberine Dön"), "praxis.html").className = "praxis-back";
       add(root, "h1", say(chapter.germanName, titlesTr.chapters[chapterId] || chapter.turkishName)).lang = say("de", "tr");
-      if (chapter.conditions.length) {
-        const links = add(root, "ul", "", "praxis-sources");
-        links.setAttribute("aria-label", say("Related Docutis Reference Pages", "İlgili Docutis Tanı Sayfaları"));
-        for (const id of chapter.conditions) {
-          const name = diseases.get(id).name;
-          const localizedName = language.value === "tr" ? (titlesTr.conditions[id] || name)
-            : language.value === "de" ? (window.DOCUTIS_GERMAN_REFERENCE?.[name] || name) : name;
-          link(add(links, "li"), localizedName, "index.html?condition=" + encodeURIComponent(id) + "#detail-praxis", language.value);
-        }
-      }
+      showRelatedConditions(chapter);
       mountChapter(root, chapterId);
     } else if (handoutId && Object.hasOwn(handouts, handoutId)) {
       link(root, say("← All Patient Notes", "← Tüm Hasta Notları"), "praxis.html?view=handouts").className = "praxis-back";
