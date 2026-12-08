@@ -141,10 +141,10 @@ html.no-js .js-only {
 
 .brand-mark {
   display: inline-block;
-  width: 34px;
-  height: 34px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: transparent url("assets/brand/dermatoscope-mark.png") center / contain no-repeat;
+  background: #ffffff url("assets/brand/docutis-logo-header.webp") center / contain no-repeat;
   flex-shrink: 0;
 }
 
