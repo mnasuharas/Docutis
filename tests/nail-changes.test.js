@@ -50,7 +50,10 @@ test("DOCUTIS_NAIL_DATA has valid trilingual schema, sources, red flags and lice
     assert.ok(item.sourceIds.every(id => sourceIds.has(id)));
   }
 
-  assert.ok(Array.isArray(data.records) && data.records.length >= 15);
+  assert.ok(Array.isArray(data.records) && data.records.length >= 25);
+  assert.ok(data.records.filter(r => r.group === "color").length >= 6);
+  assert.ok(data.records.filter(r => r.group === "shape").length >= 9);
+  assert.ok(data.records.filter(r => r.group === "diagnosis").length >= 10);
   const ids = new Set();
   const allowedLic = /^(CC BY|CC-BY|CC0|Public domain|PD)/i;
 

@@ -56,6 +56,16 @@ window.DOCUTIS_NAIL_DATA = {
       id: 10,
       citation: "Haneke E. Nail biopsies — indications, techniques, and pitfalls. J Dtsch Dermatol Ges. 2014;12(5):365–376.",
       url: "https://pubmed.ncbi.nlm.nih.gov/24797743/"
+    },
+    {
+      id: 11,
+      citation: "Richert B, Di Chiacchio N, Haneke E. Nail Surgery. Informa Healthcare / CRC Press; 2011.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/?term=Richert+Nail+Surgery"
+    },
+    {
+      id: 12,
+      citation: "Starace M, Alessandrini A, Dika E, Piraccini BM. Squamous cell carcinoma of the nail unit. Dermatol Pract Concept. 2018;8(3):238–244.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/30116671/"
     }
   ],
   redFlags: {
@@ -731,7 +741,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "Tiny pinpoint dents on the nail surface reflect mild inflammation at the nail root, most commonly seen with psoriasis, alopecia areata, or hand eczema."
       },
       sourceIds: [1, 3, 6],
-      image: null
+      image: {
+        src: "assets/media/nails/nail-pitting.webp",
+        alt: {
+          tr: "Tırnak plağı yüzeyinde çok sayıda toplu iğne başı çukurlaşma (pitting)",
+          de: "Zahlreiche stecknadelkopfgroße Grübchen (Tüpfelnägel) auf der Nagelplatte",
+          en: "Multiple pinpoint surface depressions (nail pitting) on the nail plate"
+        },
+        caption: {
+          tr: "Tırnakta çukurlaşma (pitting): dorsal tırnak plağında fokal çöküntüler.",
+          de: "Tüpfelnägel (Pitting): punktförmige Grübchen der dorsalen Nagelplatte.",
+          en: "Nail pitting: punctate depressions across the dorsal nail plate."
+        },
+        author: "Benutzer:Goodbye",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Gruebchenbildung.jpg"
+      }
     },
     {
       id: "beaus-lines",
@@ -1411,6 +1437,870 @@ window.DOCUTIS_NAIL_DATA = {
         en: "Fine longitudinal ridges become common with age and are usually completely harmless. However, a deep groove on one nail or marked thinning and splitting should be checked by a dermatologist."
       },
       sourceIds: [1, 2, 8],
+      image: null
+    },
+
+    // ======================== DIAGNOSES (10) ========================
+    {
+      id: "onychomycosis",
+      group: "diagnosis",
+      title: {
+        tr: "Onikomikoz (DLSO, SWO, PSO)",
+        de: "Onychomykose (DLSO, SWO, PSO)",
+        en: "Onychomycosis (DLSO, SWO, PSO)"
+      },
+      subtitle: {
+        tr: "Tırnak plağının dermatofit, maya veya küf mantarı enfeksiyonu",
+        de: "Pilzinfektion der Nagelplatte durch Dermatophyten, Hefen oder Schimmelpilze",
+        en: "Fungal infection of the nail unit caused by dermatophytes, yeasts, or moulds"
+      },
+      definition: {
+        tr: "Başlıca dermatofitlerin (en sık Trichophyton rubrum), daha nadir maya veya non-dermatofit küflerin neden olduğu tırnak enfeksiyonudur. Klinik alt tipleri: distal-lateral subungual (DLSO — en sık), yüzeyel beyaz (SWO) ve proksimal subungual onikomikoz (PSO).",
+        de: "Infektion der Nageleinheit meist durch Dermatophyten (v. a. Trichophyton rubrum), seltener Hefen oder Schimmelpilze. Klinische Formen: distal-laterale subunguale (DLSO — häufigste Form), weiße superfizielle (SWO) und proximale subunguale Onychomykose (PSO).",
+        en: "Fungal infection of the nail unit most commonly due to dermatophytes (especially Trichophyton rubrum), less often yeasts or non-dermatophyte moulds. Clinical subtypes: distal-lateral subungual (DLSO — most common), superficial white (SWO), and proximal subungual onychomycosis (PSO)."
+      },
+      typicalAppearance: {
+        tr: "DLSO'da distal/lateral kenardan başlayan sarı-beyaz renk değişikliği, onikoliz ve ufalanan subungual hiperkeratoz. SWO'da dorsal yüzeyde kazınabilir tebeşirimsi beyaz lekeler. PSO'da proksimal kıvrım altından çıkan beyazlık (immünsüpresyon açısından uyarıcı olabilir).",
+        de: "DLSO: gelb-weiße Verfärbung ab dem freien/seitlichen Rand mit Onycholyse und krümeliger subungualer Hyperkeratose. SWO: kreidige, abkratzbare weiße Oberflächenflecken. PSO: proximale Weißfärbung ab dem Nagelfalz (ggf. Immunsuppression prüfen).",
+        en: "DLSO: yellow-white distal/lateral discolouration, onycholysis, and crumbly subungual hyperkeratosis. SWO: chalky, friable white surface patches. PSO: proximal white plaque emerging from beneath the fold (consider immunosuppression)."
+      },
+      onychodermoscopy: {
+        tr: "Tırtıklı proksimal onikoliz sınırı ('jagged edge'), sarı-beyaz uzunlamasına çizgiler ('aurora borealis' paterni), distal serbest kenarda harabe/ufalanma ('ruin appearance') ve bazen dermatofitoma uyan yoğun sarı-turuncu homojen bant.",
+        de: "Gezackte proximale Onycholysegrenze ('Jagged Edge'), gelb-weiße Längsstreifen ('Aurora-borealis'-Muster), bröckeliger freier Rand ('Ruin Appearance') sowie ggf. kompaktes gelb-oranges Dermatophytom.",
+        en: "Jagged proximal onycholytic border with spikes, yellow-white longitudinal striae ('aurora borealis' pattern), crumbly distal hyperkeratosis ('ruin appearance'), and occasionally dense yellow-orange dermatophytoma."
+      },
+      differentials: {
+        tr: ["Tırnak psoriazisi (onikomikozların yarısı sanılan tırnakların önemli bölümü psoriazistir)", "Travmatik onikodistrofi / ayakkabı basısı", "Tırnak liken planusu", "Yeşil tırnak (Pseudomonas — sekonder eşlik edebilir)", "Subungual SCC/Bowen (tek tırnakta tedaviye yanıtsız olgularda)"],
+        de: ["Nagelpsoriasis (wichtigste Differentialdiagnose)", "Traumatische Onychodystrophie / Schuhdruck", "Nagellichen planus", "Grüner Nagel (Pseudomonas — oft Mischbesiedlung)", "Subunguales SCC / Morbus Bowen (bei refraktärem Einzelnagelbefall)"],
+        en: ["Nail psoriasis (the most common clinical mimic)", "Traumatic onychodystrophy / footwear friction", "Nail lichen planus", "Green nail syndrome (may coexist)", "Subungual SCC/Bowen (in refractory single-digit dystrophy)"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Alt Tip", "Başlangıç Yeri", "Öne Çıkan Özellik"],
+          de: ["Subtyp", "Beginn", "Leitmerkmal"],
+          en: ["Subtype", "Origin", "Key Feature"]
+        },
+        rows: [
+          {
+            tr: ["DLSO", "Distal / lateral serbest kenar", "En sık; sarı-beyaz çizgiler + subungual hiperkeratoz"],
+            de: ["DLSO", "Distaler / lateraler Rand", "Am häufigsten; gelb-weiße Streifen + subunguale Hyperkeratose"],
+            en: ["DLSO", "Distal / lateral free edge", "Most common; yellow-white spikes + subungual hyperkeratosis"]
+          },
+          {
+            tr: ["SWO", "Dorsal tırnak yüzeyi", "Tebeşirimsi, yüzeyden kazınabilir beyaz plaklar"],
+            de: ["SWO", "Dorsale Nageloberfläche", "Kreidige, oberflächlich abkratzbare weiße Flecken"],
+            en: ["SWO", "Dorsal nail plate surface", "Chalky, easily scraped white surface patches"]
+          },
+          {
+            tr: ["PSO", "Proksimal tırnak kıvrımı altı", "Nadir; immünsüpresyon / HIV veya travma sorgulanmalı"],
+            de: ["PSO", "Unter dem proximalen Falz", "Selten; an Immunsuppression denken"],
+            en: ["PSO", "Beneath proximal nail fold", "Rare; consider immunosuppression"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Sistemik antifungal başlamadan önce mutlaka mikolojik doğrulama (KOH, kültür, PCR veya PAS boyalı tırnak plağı histopatolojisi) yapılmalıdır. Tek tırnakta kanıtlanmış mantar yokken ilerleyen distrofi/ülserasyon varsa biyopsi/sevk gerekir.",
+        de: "Vor jeder systemischen Therapie zwingend mykologische Sicherung (KOH, Kultur, PCR oder PAS-Histologie). Bei fehlendem Pilznachweis und progredienter Einzelnageldystrophie Biopsie/Überweisung prüfen.",
+        en: "Always confirm mycology (KOH, culture, PCR, or PAS nail clipping) before systemic antifungals. Refer for biopsy if single-digit dystrophy progresses despite negative mycology."
+      },
+      management: {
+        tr: "Matriks tutulumu olmayan sınırlı distal (<%40–50) olgularda topikal antifungal cila (siklopiroks, amorolfin) + atravmatik tırnak inceltme; matriks tutulumu veya çoklu yaygın tutulumda mikoloji sonrası sistemik tedavi (dermatofitte terbinafin ilk seçenek; ilaç etkileşimi ve karaciğer güvenliği gözetilerek). Tinea pedis eşzamanlı tedavi edilir.",
+        de: "Bei begrenztem distalem Befall ohne Matrixbeteiligung topische Antimykotika (Ciclopirox, Amorolfin) plus atraumatische Nagelreduktion. Bei Matrixbefall oder ausgedehnter Onychomykose nach Erregernachweis systemische Therapie (bei Dermatophyten meist Terbinafin unter Beachtung von Interaktionen). Begleitende Tinea pedis mitbehandeln.",
+        en: "Limited distal disease without matrix involvement can be treated with topical lacquers (ciclopirox, amorolfine) plus atraumatic debridement. Matrix involvement or extensive disease warrants systemic therapy after mycology (terbinafine first-line for dermatophytes, checking interactions/liver safety) plus concurrent tinea pedis care."
+      },
+      patientExplanation: {
+        tr: "Tırnak mantarı benzer görünümlü sedef veya darbe kaynaklı değişikliklerle kolayca karışabildiği için tedavi öncesi tırnaktan mantar testi yapılması gerekir. İyileşme yeni sağlıklı tırnak uzadıkça aylarca sürer.",
+        de: "Da Nagelpilz leicht mit Psoriasis oder Druckschäden verwechselt wird, sollte vor einer Therapie immer eine Nagelprobe untersucht werden. Bis ein gesunder Nagel vollständig nachwächst, vergehen mehrere Monate.",
+        en: "Because nail fungus closely mimics psoriasis or shoe trauma, confirming it with a nail sample before treatment is essential. Full clearance takes months as a healthy nail grows in."
+      },
+      sourceIds: [1, 3, 7],
+      image: {
+        src: "assets/media/nails/onychomycosis.webp",
+        alt: {
+          tr: "Ayak tırnağında sarı-kahverengi kalınlaşma ve subungual hiperkeratoz ile onikomikoz",
+          de: "Onychomykose des Zehennagels mit gelb-brauner Verdickung und subungualer Hyperkeratose",
+          en: "Onychomycosis of a toenail with yellow-brown thickening and subungual hyperkeratosis"
+        },
+        caption: {
+          tr: "Onikomikoz (DLSO): distal kalınlaşma, sarı renk değişikliği ve subungual hiperkeratoz.",
+          de: "Onychomykose (DLSO): distale Verdickung, Gelbfärbung und subunguale Hyperkeratose.",
+          en: "Onychomycosis (DLSO): distal thickening, yellow discolouration, and subungual hyperkeratosis."
+        },
+        author: "Medguy at English Wikipedia",
+        license: "Public domain",
+        licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Toefungus.jpg"
+      }
+    },
+    {
+      id: "nail-psoriasis",
+      group: "diagnosis",
+      title: {
+        tr: "Tırnak Psoriazisi",
+        de: "Nagelpsoriasis",
+        en: "Nail Psoriasis"
+      },
+      subtitle: {
+        tr: "Matriks (pitting, lökonişi) ve tırnak yatağı (yağ damlası, onikoliz, hiperkeratoz) bulguları",
+        de: "Matrixzeichen (Tüpfel, Leukonychie) und Nagelbettzeichen (Ölfleck, Onycholyse, Hyperkeratose)",
+        en: "Matrix signs (pitting, crumbling) and nail bed signs (oil-drop patch, onycholysis, hyperkeratosis)"
+      },
+      definition: {
+        tr: "Psoriazis hastalarının yaklaşık yarısında yaşam boyu görülen, deri lezyonları minimal veya hiç yokken de ortaya çıkabilen ve psoriatik artrit (özellikle DIP eklem enteziti) için önemli bir klinik belirteç olan inflamatuvar tırnak tutulumudur.",
+        de: "Entzündliche Nagelbeteiligung bei rund der Hälfte aller Psoriasis-Patienten — auch bei minimalem oder fehlendem Hautbefall möglich und ein wichtiger Risikoindikator für eine Psoriasis-Arthritis.",
+        en: "Inflammatory nail involvement occurring in roughly half of patients with psoriasis—even with minimal or absent skin plaques—and an important clinical predictor of psoriatic arthritis."
+      },
+      typicalAppearance: {
+        tr: "Matriks bulguları: derin düzensiz pitting, lökonişi, kırmızı lunula lekeleri, tırnak plağında ufalanma. Tırnak yatağı bulguları: somon/sarı-turuncu 'yağ damlası' lekeleri, eritemli kenarlı onikoliz, splinter hemorajiler ve subungual hiperkeratoz.",
+        de: "Matrixzeichen: tiefe unregelmäßige Tüpfel, Leukonychie, rote Lunulaflecken, Krümelnägel. Nagelbettzeichen: lachsfarbene Ölflecken, Onycholyse mit rotem Saum, Splitterblutungen und subunguale Hyperkeratose.",
+        en: "Matrix signs: deep irregular pitting, leukonychia, red spots in the lunula, nail plate crumbling. Nail bed signs: salmon-coloured oil-drop patches, onycholysis with an erythematous rim, splinter haemorrhages, and subungual hyperkeratosis."
+      },
+      onychodermoscopy: {
+        tr: "Kuru dermoskopide derin düzensiz çukurlar; jel ile sarı-turuncu yağ damlası alanları, onikoliz proksimalinde ince kırmızı-turuncu bant, splinter hemorajiler ve proksimal kıvrım/hiponişyumda genişlemiş kıvrımlı kapillerler.",
+        de: "Trocken tiefe unregelmäßige Tüpfel; mit Gel gelb-orange Ölflecken, schmaler roter Saum an der Onycholysegrenze, Splitterblutungen sowie dilatierte, gewundene Kapillaren am Hyponychium.",
+        en: "Dry dermoscopy shows deep irregular pits; gel dermoscopy highlights yellow-orange oil-drop patches, a thin red-orange rim bordering onycholysis, splinter haemorrhages, and dilated tortuous capillaries."
+      },
+      differentials: {
+        tr: ["Onikomikoz (tırnak psoriazisine sıkça eşlik de edebilir — mikoloji önemli)", "Tırnak liken planusu", "Alopesi areata (daha sığ düzenli pitting)", "Kronik el ekzeması / paronişi", "Reaktif artrit veya bazal/skuamöz malignite (tek tırnakta)"],
+        de: ["Onychomykose (kann gleichzeitig vorliegen — Mykologie prüfen)", "Nagellichen planus", "Alopecia areata (flachere, geordnete Tüpfel)", "Chronisches Handekzem / Paronychie", "Reaktive Arthritis oder Einzelnageltumor"],
+        en: ["Onychomycosis (frequently coexists — test mycology)", "Nail lichen planus", "Alopecia areata (shallower, geometric pitting)", "Chronic hand eczema / paronychia", "Reactive arthritis or focal malignancy (single digit)"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Özellik", "Tırnak Psoriazisi", "Onikomikoz"],
+          de: ["Merkmal", "Nagelpsoriasis", "Onychomykose"],
+          en: ["Feature", "Nail Psoriasis", "Onychomycosis"]
+        },
+        rows: [
+          {
+            tr: ["Yağ damlası + derin pitting", "Karakteristik", "Yok"],
+            de: ["Ölfleck + tiefe Tüpfel", "Charakteristisch", "Fehlt"],
+            en: ["Oil-drop + deep pitting", "Characteristic", "Absent"]
+          },
+          {
+            tr: ["Onikoliz proksimal sınırı", "İnce kırmızı-turuncu bant", "Tırtıklı sarı-beyaz sivri uzantılar"],
+            de: ["Proximaler Onycholyserand", "Schmaler rot-oranger Saum", "Gezackte gelb-weiße Spitzen"],
+            en: ["Proximal onycholysis border", "Thin erythematous-orange rim", "Jagged yellow-white spikes"]
+          },
+          {
+            tr: ["Eklem / deri ipucu", "Saçlı deri, dirsek, rima ani, DIP eklem ağrısı", "Tinea pedis, ayak parmak arası maserasyon"],
+            de: ["Haut-/Gelenkhinweis", "Kopfhaut, Ellbogen, Rima ani, DIP-Arthritis", "Tinea pedis, Zehenzwischenraummykose"],
+            en: ["Skin / joint clue", "Scalp, elbows, gluteal cleft, DIP joint pain", "Tinea pedis, interdigital scaling"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Eklem ağrısı, sabah tutukluğu veya daktilit varsa psoriatik artrit açısından romatoloji/dermatoloji sevki gerekir. Yaşam kalitesini bozan veya >3 tırnağı tutan olgularda sistemik/biyolojik seçenekler için dermatoloji değerlendirmesi önerilir.",
+        de: "Bei Gelenkschmerzen, Morgensteifigkeit oder Daktylitis rheumatologisch-dermatologische Abklärung (Psoriasis-Arthritis). Bei starker Einschränkung oder Befall > 3 Nägel dermatologische Therapieplanung.",
+        en: "Refer for rheumatology/dermatology evaluation if joint pain, morning stiffness, or dactylitis suggests psoriatic arthritis. Dermatology referral is recommended for >3 involved nails or high functional impact."
+      },
+      management: {
+        tr: "Köbner fenomenini azaltmak için tırnakları kısa tutma, eldiven kullanımı ve travmadan kaçınma temeldir. Sınırlı tutulumda (≤3 tırnak) topikal yüksek potent steroid ± kalsipotriol veya intralezyonel steroid; yaygın/ağır veya artritli olgularda sistemik/biyolojik tedaviler kılavuza göre değerlendirilir.",
+        de: "Traumaschutz (Köbner-Phänomen vermeiden), Nägel kurz halten. Bei begrenztem Befall (≤ 3 Nägel) topische potente Steroide ± Calcipotriol oder intraläsionale Steroide; bei schwerem Befall oder Arthritis systemische bzw. Biologika-Therapie.",
+        en: "Minimise Koebner trauma by keeping nails short and wearing gloves. For limited disease (≤3 nails), topical potent corticosteroid ± calcipotriol or intralesional steroid; for severe disease or concomitant arthritis, systemic/biologic therapy per guidelines."
+      },
+      patientExplanation: {
+        tr: "Sedef hastalığı tırnak kökünü veya tırnak yatağını etkileyerek çukurlaşma, sarımsı yağ damlası lekeleri ve uçta ayrılmaya yol açabilir. Tırnağı darbelerden korumak ve eklem ağrısı varsa hekime bildirmek önemlidir.",
+        de: "Psoriasis kann Nagelwurzel und Nagelbett betreffen und zu Grübchen, gelblichen Ölflecken oder Nagelablösung führen. Schutz vor Stößen sowie die Abklärung möglicher Gelenkschmerzen sind besonders wichtig.",
+        en: "Psoriasis can affect the nail root or nail bed, causing pitting, yellowish oil-drop spots, or lifting. Protecting nails from knocks and reporting any joint pain are key parts of care."
+      },
+      sourceIds: [1, 3, 6],
+      image: {
+        src: "assets/media/nails/nail-psoriasis.webp",
+        alt: {
+          tr: "Tırnak psoriazisinde yağ damlası renk değişikliği, onikoliz ve tırnak plağı değişiklikleri",
+          de: "Nagelpsoriasis mit Ölfleckverfärbung, Onycholyse und Plattenveränderungen",
+          en: "Nail psoriasis showing oil-drop discolouration, onycholysis, and plate changes"
+        },
+        caption: {
+          tr: "Tırnak psoriazisi: tırnak yatağı renk değişikliği, onikoliz ve yüzey bozukluğu.",
+          de: "Nagelpsoriasis: Nagelbettverfärbung, Onycholyse und Oberflächenveränderung.",
+          en: "Nail psoriasis: nail bed discolouration, onycholysis, and surface changes."
+        },
+        author: "JVO27",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:NailPsoriasis.JPG"
+      }
+    },
+    {
+      id: "nail-lichen-planus",
+      group: "diagnosis",
+      title: {
+        tr: "Tırnak Liken Planusu",
+        de: "Nagellichen planus",
+        en: "Nail Lichen Planus"
+      },
+      subtitle: {
+        tr: "İncelme, uzunlamasına yarılma ve dorsal pterijium (kalıcı skar) riski",
+        de: "Ausdünnung, Längsspaltung und Risiko eines dorsalen Pterygiums (Vernarbung)",
+        en: "Plate thinning, longitudinal fissuring, and risk of scarring dorsal pterygium"
+      },
+      definition: {
+        tr: "Tırnak matriksinde lenfositik inflamasyonla seyreden, erken tanı ve tedavi edilmediğinde kalıcı matriks skarı (dorsal pterijium) ve tırnak kaybına (anonişi) yol açabilen inflamatuvar tırnak hastalığıdır.",
+        de: "Entzündliche Erkrankung der Nagelmatrix, die ohne rechtzeitige Behandlung zu irreversibler Vernarbung (dorsales Pterygium) und dauerhaftem Nagelverlust (Anonychie) führen kann.",
+        en: "Inflammatory lymphocytic disorder of the nail matrix that can lead to irreversible scarring (dorsal pterygium) and permanent nail loss (anonychia) if not recognised and treated promptly."
+      },
+      typicalAppearance: {
+        tr: "Tırnak plağında belirgin incelme, derin uzunlamasına çizgilenme ve distal çatlama (onikoreksis), trakionişi ve ilerlediğinde proksimal tırnak kıvrımının tırnak yatağına yapışarak plağı ikiye böldüğü V şeklinde dorsal pterijium.",
+        de: "Deutliche Ausdünnung der Nagelplatte, tiefe Längsrillen und distale Spaltung (Onychorrhexis), Trachyonychie sowie im fortgeschrittenen Stadium ein V-förmiges dorsales Pterygium.",
+        en: "Marked plate thinning, deep longitudinal ridging and distal fissuring (onychorrhexis), trachyonychia, and in progressive disease a V-shaped dorsal pterygium fusing the proximal fold to the nail bed."
+      },
+      onychodermoscopy: {
+        tr: "Plak incelmesi, derin uzunlamasına fissürler, fragmente/kırık tırnak plağı, eritemli lunula ve erken dönemde proksimal kıvrımın tırnak yatağına doğru üçgen biçiminde uzandığı erken pterijium görünümü.",
+        de: "Ausgedünnte Platte mit tiefen Längsfissuren, Fragmentierung, erythematöser Lunula und keilförmigem Vorwachsen des proximalen Falzes als Frühzeichen eines Pterygiums.",
+        en: "Thinned plate with deep longitudinal fissures, plate fragmentation, erythematous lunula, and wedge-shaped extension of the proximal fold signalling early pterygium."
+      },
+      differentials: {
+        tr: ["Tırnak psoriazisi (daha kalın plak, yağ damlası, pterijium yapmaz)", "Alopesi areata / izole trakionişi (skarsız)", "Onikomikoz (kalınlaşma ön planda)", "Graft-versus-host hastalığı (GVHD)", "Travmatik skar / yanık sonrası psödopterijium"],
+        de: ["Nagelpsoriasis (eher Verdickung, Ölflecken, kein Pterygium)", "Alopecia areata / isolierte Trachyonychie (nicht vernarbend)", "Onychomykose (Hyperkeratose führend)", "Graft-versus-Host-Erkrankung (GVHD)", "Traumatisches Pseudopterygium"],
+        en: ["Nail psoriasis (thickening/oil-drop, non-scarring)", "Alopecia areata / isolated trachyonychia (non-scarring)", "Onychomycosis (thickening predominant)", "Graft-versus-host disease (GVHD)", "Post-traumatic pseudopterygium"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Özellik", "Tırnak Liken Planusu", "Tırnak Psoriazisi"],
+          de: ["Merkmal", "Nagellichen planus", "Nagelpsoriasis"],
+          en: ["Feature", "Nail Lichen Planus", "Nail Psoriasis"]
+        },
+        rows: [
+          {
+            tr: ["Plak kalınlığı", "İncelme + derin yarılma", "Genellikle normal veya kalınlaşma"],
+            de: ["Plattendicke", "Ausdünnung + tiefe Spaltung", "Meist normal oder verdickt"],
+            en: ["Plate thickness", "Thinning + deep fissuring", "Normal or thickened"]
+          },
+          {
+            tr: ["Kalıcı skar (pterijium)", "Yüksek risk — acil tedavi gerekir", "Görülmez"],
+            de: ["Vernarbung (Pterygium)", "Hohes Risiko — früh behandeln", "Kein Pterygium"],
+            en: ["Permanent scarring (pterygium)", "High risk — treat early", "Does not occur"]
+          },
+          {
+            tr: ["Eşlik eden muayene", "Ağız mukozası, saçlı deri, bilekler", "Saçlı deri, dirsek/diz, eklemler"],
+            de: ["Begleituntersuchung", "Mundschleimhaut, Kopfhaut, Beugeseiten", "Kopfhaut, Streckseiten, Gelenke"],
+            en: ["Associated exam", "Oral mucosa, scalp, flexural wrists", "Scalp, extensors, joints"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Tırnak liken planusu şüphesi 'dermatolojik öncelik' taşır: kalıcı skar (pterijium) gelişmeden erken dermatoloji sevki gerekir. Deri veya mukoza lezyonu yoksa tanıyı doğrulamak için tırnak matriksi biyopsisi planlanabilir.",
+        de: "Verdacht auf Nagellichen planus erfordert eine zeitnahe dermatologische Vorstellung vor Entstehung einer irreversiblen Vernarbung. Ohne typische Haut-/Schleimhautläsionen kann eine Matrixbiopsie zur Sicherung indiziert sein.",
+        en: "Suspected nail lichen planus warrants prompt dermatology referral before irreversible scarring occurs. Without classic skin/mucosal lesions, a nail matrix biopsy may be needed to confirm diagnosis."
+      },
+      management: {
+        tr: "Amaç matriks inflamasyonunu hızla baskılayıp kalıcı skarı önlemektir. Uzman konsensüsüne göre intralezyonel kortikosteroid (triamsinolon) veya kısa süreli sistemik kortikosteroid ilk basamak seçenekler arasındadır; dirençli olgularda sistemik retinoid veya immünmodülatörler dermatoloji tarafından yönetilir.",
+        de: "Ziel ist die rasche Entzündungskontrolle zur Verhinderung von Narben. Erstlinientherapie nach Expertenkonsens sind intraläsionale oder kurzzeitige systemische Glukokortikoide; bei Therapieresistenz dermatologische Systemtherapie.",
+        en: "The goal is rapid suppression of matrix inflammation to prevent scarring. First-line options per expert consensus include intralesional or short-course systemic corticosteroids; refractory cases require specialist systemic therapy."
+      },
+      patientExplanation: {
+        tr: "Tırnak liken planusu, tırnak kökünde bağışıklık kaynaklı bir inflamasyondur. Erken dönemde dermatoloji tedavisi başlanması, tırnakta kalıcı incelme veya iz kalmasını önlemek açısından çok önemlidir.",
+        de: "Nagellichen planus ist eine entzündliche Erkrankung der Nagelwurzel. Eine frühzeitige hautärztliche Behandlung ist entscheidend, um dauerhafte Vernarbungen oder Nagelverlust zu verhindern.",
+        en: "Nail lichen planus is an inflammatory condition of the nail root. Starting dermatology treatment early is crucial to prevent permanent thinning or scarring."
+      },
+      sourceIds: [1, 8, 10],
+      image: {
+        src: "assets/media/nails/nail-lichen-planus.webp",
+        alt: {
+          tr: "El tırnaklarında incelme, uzunlamasına çizgilenme ve çatlama ile tırnak liken planusu",
+          de: "Nagellichen planus der Fingernägel mit Ausdünnung, Längsrillen und Spaltung",
+          en: "Nail lichen planus of fingernails showing thinning, longitudinal ridging, and splitting"
+        },
+        caption: {
+          tr: "Tırnak liken planusu: belirgin tırnak plağı incelmesi ve uzunlamasına yarılma.",
+          de: "Nagellichen planus: ausgeprägte Ausdünnung und Längsfissuren.",
+          en: "Nail lichen planus: marked plate thinning and longitudinal fissuring."
+        },
+        author: "Dimitrios Malamos",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Lichen_planus_in_finger_nails.JPG"
+      }
+    },
+    {
+      id: "paronychia",
+      group: "diagnosis",
+      title: {
+        tr: "Akut ve Kronik Paronişi",
+        de: "Akute und chronische Paronychie",
+        en: "Acute & Chronic Paronychia"
+      },
+      subtitle: {
+        tr: "Tırnak kıvrımlarının akut enfeksiyöz veya kronik irritan inflamasyonu",
+        de: "Akute infektiöse oder chronische irritative Entzündung des Nagelfalzes",
+        en: "Acute infectious or chronic irritant inflammation of the nail folds"
+      },
+      definition: {
+        tr: "Proksimal ve/veya lateral tırnak kıvrımlarının inflamasyonudur. Akut paronişi (<6 hafta) çoğunlukla tırnak eti hasarı sonrası bakteriyel (Staphylococcus aureus) enfeksiyondur; kronik paronişi (≥6 hafta) ise nem/irritan maruziyetine bağlı kütikül bariyer kaybıyla gelişen ekzematöz inflamasyondur.",
+        de: "Entzündung des proximalen und/oder lateralen Nagelfalzes. Akute Paronychie (< 6 Wochen) ist meist bakteriell bedingt (v. a. S. aureus); chronische Paronychie (≥ 6 Wochen) beruht primär auf einer irritativen Ekzemreaktion bei Feuchtarbeit und Verlust der Kutikula.",
+        en: "Inflammation of the proximal and/or lateral nail folds. Acute paronychia (<6 weeks) is usually bacterial (Staphylococcus aureus) after cuticle trauma; chronic paronychia (≥6 weeks) is primarily an irritant/allergic dermatitis from wet work and cuticle loss."
+      },
+      typicalAppearance: {
+        tr: "Akut formda hızlı gelişen ağrılı kızarıklık, şişlik ve bazen fluktuan pürülan apse. Kronik formda proksimal kıvrımda yastıksı ödem, kütikülün tamamen kaybolması, hafif hassasiyet ve tırnak plağında enine dalgalanma/Beau çizgileri.",
+        de: "Akut: rasch einsetzende schmerzhafte Rötung, Schwellung und ggf. eitrige Einschmelzung. Chronisch: kissenartige Schwellung des proximalen Falzes, Verlust der Kutikula und quere Nagelwellen/Beau-Linien.",
+        en: "Acute: rapid painful erythema, swelling, and sometimes fluctuant purulent abscess. Chronic: boggy proximal fold swelling, complete cuticle loss, mild tenderness, and transverse nail plate ridging."
+      },
+      onychodermoscopy: {
+        tr: "Akut formda proksimal/lateral kıvrımda yoğun eritem, sarı-beyaz pürülan koleksiyon ve genişlemiş kapillerler. Kronik formda kütikül yokluğu, proksimal kıvrımda skuam ve sekonder Candida/Pseudomonas kolonizasyonuna bağlı renk değişiklikleri.",
+        de: "Akut: starkes Erythem, gelbliche Eiteransammlung und erweiterte Kapillaren. Chronisch: fehlende Kutikula, Schuppung am proximalen Falz sowie ggf. sekundäre Verfärbungen.",
+        en: "Acute: intense fold erythema, yellow-white purulent collection, and dilated vessels. Chronic: absent cuticle, fold scaling, and occasional secondary discolouration."
+      },
+      differentials: {
+        tr: ["Herpetik dolama (vezikül/püstül kümeleri + orantısız ağrı — insizyon yapılmamalı!)", "İlaç kaynaklı paronişi / piyojenik granülom (EGFR inhibitörleri, retinoidler)", "Batık tırnak (lateral kıvrımda granülasyon dokusu)", "Alerjik kontakt dermatit (akrilatlar, oje)", "Kronik tek parmak paronişisinde subungual SCC veya amelanotik melanom"],
+        de: ["Herpetisches Panaritium (Bläschen + starker Schmerz — nicht inzidieren!)", "Medikamenteninduzierte Paronychie (EGFR-Inhibitoren, Retinoide)", "Eingewachsener Nagel (Unguis incarnatus)", "Allergische Kontaktdermatitis (Acrylate)", "Subunguales SCC oder amelanotisches Melanom (bei refraktärer Einzelfinger-Paronychie)"],
+        en: ["Herpetic whitlow (grouped vesicles + severe pain — do NOT incise!)", "Drug-induced paronychia / pyogenic granuloma (EGFR inhibitors, retinoids)", "Ingrown nail with lateral granulation tissue", "Allergic contact dermatitis (acrylates)", "Subungual SCC or amelanotic melanoma (refractory single-digit chronic paronychia)"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Özellik", "Akut Paronişi", "Kronik Paronişi"],
+          de: ["Merkmal", "Akute Paronychie", "Chronische Paronychie"],
+          en: ["Feature", "Acute Paronychia", "Chronic Paronychia"]
+        },
+        rows: [
+          {
+            tr: ["Süre / Seyir", "Günler (< 6 hafta), ağrılı, apseleşebilir", "≥ 6 hafta, alevlenmeli, kütikül yok"],
+            de: ["Dauer / Verlauf", "Tage (< 6 Wochen), schmerzhaft, oft Abszess", "≥ 6 Wochen, schubhaft, fehlende Kutikula"],
+            en: ["Duration / Course", "Days (<6 weeks), painful, may form abscess", "≥6 weeks, relapsing, absent cuticle"]
+          },
+          {
+            tr: ["Temel neden", "Bakteriyel enfeksiyon (S. aureus)", "Nem/irritan dermatiti (sekonder Candida)"],
+            de: ["Hauptursache", "Bakterielle Infektion (S. aureus)", "Irritative Dermatitis (sekundär Candida)"],
+            en: ["Primary driver", "Bacterial infection (S. aureus)", "Wet-work irritant dermatitis (secondary Candida)"]
+          },
+          {
+            tr: ["İlk basamak tedavi", "Ilık antiseptik banyo ± drenaj", "Kuru tutma/eldiven + topikal kortikosteroid"],
+            de: ["Erstlinientherapie", "Antiseptische Bäder ± Inzision/Drainage", "Nässeschutz/Handschuhe + topisches Steroid"],
+            en: ["First-line management", "Warm antiseptic soaks ± drainage", "Dry protection/gloves + topical corticosteroid"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Derin fleksör tendon kılıfı enfeksiyonu (felon/tenosinovit), yayılan lenfanjit veya diyabet/immünsüpresyonda acil cerrahi/medikal değerlendirme gerekir. Tek parmakta tedaviye yanıtsız kronik paronişide malignite (SCC/melanom) açısından biyopsi düşünülmelidir.",
+        de: "Bei Verdacht auf tiefes Panaritium/Beugesehnenscheideninfektion, Lymphangitis oder Diabetes rasche chirurgische Vorstellung. Bei therapierefraktärer chronischer Einzelfinger-Paronychie Biopsie zum Malignitätsausschluss erwägen.",
+        en: "Urgent surgical/medical care is required for deep space infection (felon/tenosynovitis), spreading cellulitis, or diabetes/immunosuppression. Biopsy refractory chronic single-digit paronychia to exclude SCC/melanoma."
+      },
+      management: {
+        tr: "Akut apsesiz olgularda ılık antiseptik banyolar ve topikal antibiyotik; fluktuan apse varsa steril drenaj esastır (herpetik dolama dışlandıktan sonra!). Kronik paronişide temel tedavi nemden korunma (eldiven), kütikülü kesmeme/itmeme ve topikal orta-yüksek potent kortikosteroiddir (tek başına antifungal genellikle yetersizdir).",
+        de: "Akut ohne Abszess: warme antiseptische Bäder und lokale Antiseptika/Antibiotika; bei Fluktuation sterile Drainage (nach Ausschluss eines Herpetischen Panaritiums). Chronisch: konsequenter Nässeschutz, Kutikula schonen und topische Glukokortikoide (Antimykotika allein reichen meist nicht).",
+        en: "Acute without abscess: warm antiseptic soaks and topical antimicrobials; fluctuant abscess requires sterile drainage (after ruling out herpetic whitlow). Chronic: strict wet-work avoidance with gloves, leave cuticles intact, and topical corticosteroids (antifungals alone are usually insufficient)."
+      },
+      patientExplanation: {
+        tr: "Akut dolama genellikle tırnak kenarındaki küçük bir yırtıktan giren bakterilere bağlıdır ve iltihap birikmişse boşaltılması gerekir. Uzun süren tırnak dibi şişliklerinde ise asıl sorun su ve deterjanla koruyucu kütikül bariyerinin bozulmasıdır; elleri eldivenle korumak tedavinin temelidir.",
+        de: "Eine akute Nagelbettentzündung entsteht meist durch Bakterien an kleinen Einrissen. Bei chronischer Schwellung am Nagelfalz liegt fast immer ein gestörter Schutz durch häufige Feuchtarbeit vor — Handschuhe und entzündungshemmende Cremes stehen im Vordergrund.",
+        en: "Acute nail-fold infection usually follows a tiny hangnail tear and may need simple drainage if pus collects. Long-standing swelling at the nail base is usually irritant inflammation from wet work, so glove protection and anti-inflammatory creams are key."
+      },
+      sourceIds: [1, 10, 11],
+      image: {
+        src: "assets/media/nails/paronychia.webp",
+        alt: {
+          tr: "Lateral tırnak kıvrımında kızarıklık, şişlik ve pürülan koleksiyon ile akut paronişi",
+          de: "Akute Paronychie mit Rötung, Schwellung und Eiteransammlung am lateralen Nagelfalz",
+          en: "Acute paronychia with erythema, swelling, and purulent collection at the lateral nail fold"
+        },
+        caption: {
+          tr: "Akut paronişi: tırnak kıvrımında ağrılı eritem, ödem ve pürülan odak.",
+          de: "Akute Paronychie: schmerzhafte Rötung, Schwellung und Eiterherd am Nagelfalz.",
+          en: "Acute paronychia: painful fold erythema, swelling, and purulent focus."
+        },
+        author: "Mohammad2018",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Acute_paronychia.jpg"
+      }
+    },
+    {
+      id: "ingrown-toenail",
+      group: "diagnosis",
+      title: {
+        tr: "Batık Tırnak (Unguis Incarnatus)",
+        de: "Eingewachsener Zehennagel (Unguis incarnatus)",
+        en: "Ingrown Toenail (Unguis Incarnatus)"
+      },
+      subtitle: {
+        tr: "Lateral tırnak plağının yumuşak dokuya batması ve granülasyon dokusu",
+        de: "Einwachsen der seitlichen Nagelplatte in den Nagelfalz mit Granulationsgewebe",
+        en: "Penetration of the lateral nail plate into periungual soft tissue"
+      },
+      definition: {
+        tr: "Genellikle ayak başparmağında tırnak plağının yan kenarının (spikül) lateral tırnak kıvrımına gömülerek ağrı, ödem, sekonder enfeksiyon ve hipergranülasyon dokusu oluşturmasıdır (onikokriptoz).",
+        de: "Eindringen des seitlichen Nagelplattenrandes in den lateralen Nagelfalz (meist Großzehe) mit Schmerz, Entzündung, sekundärer Infektion und Hypergranulationsgewebe (Onychokryptose).",
+        en: "Impingement of the lateral nail edge into the periungual fold (typically the great toe), triggering pain, inflammation, secondary infection, and hypergranulation tissue (onychocryptosis)."
+      },
+      typicalAppearance: {
+        tr: "Evre 1: ağrı, kızarıklık ve hafif ödem. Evre 2: belirgin şişlik, pürülan akıntı ve enfeksiyon. Evre 3: tırnak kenarını örten kronik hipergranülasyon dokusu ve kıvrım hipertrofisi.",
+        de: "Stadium 1: Schmerz, Rötung, leichte Schwellung. Stadium 2: deutliche Entzündung und Sekretion/Infektion. Stadium 3: chronisches Hypergranulationsgewebe und Falzhypertrophie.",
+        en: "Stage 1: pain, erythema, mild oedema. Stage 2: marked swelling, drainage, and infection. Stage 3: chronic hypergranulation tissue overlapping the plate and fold hypertrophy."
+      },
+      onychodermoscopy: {
+        tr: "Lateral kıvrımda gömülü keskin tırnak spikülü, parlak kırmızı vasküler hipergranülasyon dokusu ve yüzeyel hemorajik krutlar; pigmentli bant veya atipik keratotik tümör bulgusu yoktur.",
+        de: "Im lateralen Falz eingespiesster Nagelsporn, hellrotes gefäßreiches Granulationsgewebe und hämorrhagische Krusten ohne Pigmentband.",
+        en: "Embedded lateral nail spicule with bright red vascular granulation tissue and haemorrhagic crusts without a pigmented band."
+      },
+      differentials: {
+        tr: ["Akut/kronik paronişi", "İlaç kaynaklı periungual piyojenik granülom (EGFR inhibitörleri, izotretinoin)", "Subungual ekzostoz (plağı yukarı itip batmaya yol açabilir)", "Amelanotik subungual melanom veya SCC (iyileşmeyen kanamalı granülasyon dokusu!)", "Retronişi (proksimal kıvrımda büyüme durması ve inflamasyon)"],
+        de: ["Akute/chronische Paronychie", "Medikamentöses periunguales Granuloma pyogenicum (EGFR-Inhibitoren, Retinoide)", "Subunguale Exostose (drückt Platte nach oben)", "Amelanotisches Melanom oder SCC (bei nicht heilendem blutendem Granulationsgewebe!)", "Retronychie (proximale Einwachsung mit Wachstumsstopp)"],
+        en: ["Acute/chronic paronychia", "Drug-induced periungual pyogenic granuloma (EGFR inhibitors, retinoids)", "Subungual exostosis (elevates plate and mimics ingrowth)", "Amelanotic subungual melanoma or SCC (non-healing bleeding granulation tissue!)", "Retronychia (proximal ingrowth with arrested growth)"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Evre", "Klinik Bulgu", "Uygun Yaklaşım"],
+          de: ["Stadium", "Klinisches Bild", "Geeignetes Vorgehen"],
+          en: ["Stage", "Clinical Finding", "Appropriate Approach"]
+        },
+        rows: [
+          {
+            tr: ["Evre 1 (Hafif)", "Eritem, ağrı, akıntı yok", "Konservatif: düz kesim, geniş ayakkabı, bantlama/pamuk tampon"],
+            de: ["Stadium 1 (Mild)", "Rötung, Schmerz, keine Sekretion", "Konservativ: gerader Schnitt, weite Schuhe, Taping/Tamponade"],
+            en: ["Stage 1 (Mild)", "Erythema, pain, no drainage", "Conservative: straight trim, wide footwear, taping/gutter"]
+          },
+          {
+            tr: ["Evre 2 (Orta)", "Ödem + pürülan akıntı", "Antiseptik banyo + spikül giderme / kısmi avülsiyon değerlendirmesi"],
+            de: ["Stadium 2 (Mäßig)", "Schwellung + Sekretion", "Antiseptische Bäder + ggf. partielle Nagelextraktion"],
+            en: ["Stage 2 (Moderate)", "Swelling + purulent drainage", "Antiseptic soaks + spicule removal / partial avulsion"]
+          },
+          {
+            tr: ["Evre 3 (Tekrarlayan)", "Hipergranülasyon + hipertrofi", "Kısmi tırnak avülsiyonu + kimyasal matrisektomi (fenol/NaOH)"],
+            de: ["Stadium 3 (Rezidiv)", "Hypergranulation + Hypertrophie", "Partielle Nagelentfernung + chemische Matrixektomie (z. B. Phenol)"],
+            en: ["Stage 3 (Recurrent)", "Hypergranulation + hypertrophy", "Partial nail avulsion + chemical matricectomy (phenol/NaOH)"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Diyabet, periferik arter hastalığı veya nöropati varlığında enfeksiyon hızla derinleşebileceğinden erken uzman değerlendirmesi gerekir. Tedaviye rağmen iyileşmeyen, aşırı kanamalı granülasyon dokusunda amelanotik melanom veya SCC'yi dışlamak için biyopsi alınmalıdır.",
+        de: "Bei Diabetes, pAVK oder Neuropathie frühzeitige fachärztliche Behandlung (hohes Infektionsrisiko). Nicht abheilendes, leicht blutendes Granulationsgewebe immer bioptisch abklären (Ausschluss amelanotisches Melanom/SCC).",
+        en: "Early specialist care is essential in diabetes, peripheral arterial disease, or neuropathy. Biopsy non-healing or friable bleeding granulation tissue to exclude amelanotic melanoma or SCC."
+      },
+      management: {
+        tr: "Hafif evrede tırnak köşelerini derin yuvarlatmadan düz kesme, dar ayakkabıdan kaçınma, ılık antiseptik banyo ve lateral kıvrımı ayırma (taping veya pamuk/gutter desteği). Tekrarlayan veya evre 2–3 olgularda parsiyel avülsiyon + lateral kimyasal matrisektomi (fenol) yüksek başarı ve düşük nüks sağlar; rutin oral antibiyotik yalnızca yayılan selülitte gerekir.",
+        de: "Im Frühstadium Nägel gerade schneiden (Ecken nicht rund tief ausschneiden), weites Schuhwerk, antiseptische Fußbäder und Taping/Tamponade. Bei Stadium 2–3 oder Rezidiven partielle Nagelentfernung mit chemischer Matrixektomie; systemische Antibiotika nur bei ausgeprägter Phlegmone.",
+        en: "Early stage: straight nail trimming (avoid digging corners), wide shoes, warm antiseptic soaks, and taping/gutter splinting. Recurrent or stage 2–3 cases respond best to partial avulsion plus chemical matricectomy; reserve oral antibiotics for spreading cellulitis."
+      },
+      patientExplanation: {
+        tr: "Batık tırnak çoğunlukla tırnak köşelerinin çok derin yuvarlatılarak kesilmesi ve dar ayakkabı basısıyla gelişir. Erken dönemde doğru kesim ve koruyucu bakımla düzelebilir; tekrarlayan iltihaplı olgularda küçük bir lokal işlem kalıcı çözüm sağlar.",
+        de: "Eingewachsene Zehennägel entstehen meist durch zu rundes, tiefes Schneiden der Ecken und enge Schuhe. Frühstadien lassen sich oft schonend behandeln; bei wiederkehrender Entzündung hilft ein kleiner lokaler Eingriff dauerhaft.",
+        en: "Ingrown toenails usually result from rounding nail corners too deeply and tight footwear. Early stages often settle with conservative care, while recurrent inflamed cases are effectively resolved by a minor local procedure."
+      },
+      sourceIds: [1, 10, 11],
+      image: {
+        src: "assets/media/nails/ingrown-toenail.webp",
+        alt: {
+          tr: "Ayak başparmağı lateral kıvrımında batık tırnak ve periungual inflamasyon",
+          de: "Eingewachsener Großzehennagel (Unguis incarnatus) mit periungualer Entzündung",
+          en: "Ingrown great toenail (unguis incarnatus) with lateral fold inflammation"
+        },
+        caption: {
+          tr: "Batık tırnak (unguis incarnatus): lateral kıvrımda inflamasyon ve doku hipertrofisi.",
+          de: "Eingewachsener Zehennagel: laterale Falzentzündung und Gewebehypertrophie.",
+          en: "Ingrown toenail: lateral fold inflammation and soft-tissue hypertrophy."
+        },
+        author: "Dr. Harry Gouvas",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Ingrown_Toenail,_Onychocryptosis,_Wedge_Resection_01.JPG"
+      }
+    },
+    {
+      id: "glomus-tumor",
+      group: "diagnosis",
+      title: {
+        tr: "Glomus Tümörü",
+        de: "Glomustumor",
+        en: "Glomus Tumour"
+      },
+      subtitle: {
+        tr: "Soğukla tetiklenen, noktasal çok şiddetli subungual ağrı ve mavi-kırmızı leke",
+        de: "Kältegetriggerter, punktförmiger starker subungualer Schmerz mit blau-rotem Fleck",
+        en: "Pinpoint severe subungual pain triggered by cold with a blue-red macule"
+      },
+      definition: {
+        tr: "Tırnak yatağındaki nöromiyoarteriyel glomus cisimciklerinden köken alan, nadir fakat tipik kliniğiyle tanınabilen benign vasküler tümördür; çoğunlukla el parmaklarında ve tek tırnakta görülür.",
+        de: "Seltener, gutartiger Gefäßtumor ausgehend von den neuromyoarteriellen Glomuskörperchen des Nagelbetts — meist an einem einzelnen Finger mit sehr charakteristischer Schmerzsymptomatik.",
+        en: "Uncommon benign vascular tumour arising from neuromyoarterial glomus bodies in the nail bed, typically affecting a single fingernail with a classic pain triad."
+      },
+      typicalAppearance: {
+        tr: "Klasik üçlü: (1) paroksismal şiddetli ağrı, (2) noktasal bası hassasiyeti (Love testi), (3) soğuğa aşırı duyarlılık. Tırnak plağı altında 2–6 mm çapında soluk mavi-kırmızı leke veya uzunlamasına eritronişi/distal çentiklenme görülebilir; bazen dışarıdan hiç görülmez.",
+        de: "Klassische Trias: (1) anfallsartiger starker Schmerz, (2) punktförmige Druckdolenz (Love-Test), (3) ausgeprägte Kälteempfindlichkeit. Oft kleiner blau-roter Fleck unter der Platte oder longitudinale Erythonychie; teils äußerlich unauffällig.",
+        en: "Classic triad: (1) paroxysmal severe pain, (2) pinpoint tenderness (Love test), and (3) marked cold hypersensitivity. May show a 2–6 mm blue-red subungual macule or longitudinal erythronychia, or look externally normal."
+      },
+      onychodermoscopy: {
+        tr: "Tırnak plağı altında sınırları nispeten seçilebilen mor-mavi veya kırmızımsı pembe homojen alan ve bazen distalde lineer vasküler yapılar; eşlik eden uzunlamasına eritronişi bulunabilir.",
+        de: "Subunguales violett-blaues bis rötliches Areal mit teils feinen Gefäßstrukturen oder begleitender longitudinaler Erythonychie.",
+        en: "Subungual violaceous-blue or reddish-pink structureless area, sometimes with linear vessels or associated longitudinal erythronychia."
+      },
+      differentials: {
+        tr: ["Subungual hematom (ağrı soğukla tetiklenmez, distale göç eder)", "Onikopapillom (uzunlamasına eritronişi yapar, şiddetli soğuk ağrısı yoktur)", "Subungual ekzostoz (sert kemik çıkıntı, röntgende görülür)", "Nöroma, schwanomma veya osteoid osteoma", "Subungual melanom veya SCC (ağrılı subungual nodülde dışlanmalı)"],
+        de: ["Subunguales Hämatom (wächst heraus, kein Kälteschmerz)", "Onychopapillom (longitudinale Erythonychie ohne starken Kälteschmerz)", "Subunguale Exostose (knöcherner Auswuchs im Röntgen)", "Neurom, Schwannom oder Osteoidosteom", "Subunguales Melanom oder SCC (bei schmerzhaftem Knoten ausschließen)"],
+        en: ["Subungual haematoma (migrates distally, no cold pain)", "Onychopapilloma (longitudinal erythronychia without severe cold pain)", "Subungual exostosis (bony projection on X-ray)", "Neuroma, schwannoma, or osteoid osteoma", "Subungual melanoma or SCC (must exclude in painful nodules)"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Test / Bulgu", "Glomus Tümörü", "Subungual Ekzostoz"],
+          de: ["Test / Befund", "Glomustumor", "Subunguale Exostose"],
+          en: ["Test / Finding", "Glomus Tumour", "Subungual Exostosis"]
+        },
+        rows: [
+          {
+            tr: ["Soğuk hassasiyeti + Love testi", "Çok belirgin ve tipik", "Yok"],
+            de: ["Kälteempfindlichkeit + Love-Test", "Sehr typisch und ausgeprägt", "Fehlt"],
+            en: ["Cold sensitivity + Love test", "Marked and classic", "Absent"]
+          },
+          {
+            tr: ["Klinik görünüm", "Mavi-kırmızı leke veya normal plak", "Tırnağı kaldıran sert beyaz-pembe nodül"],
+            de: ["Klinisches Bild", "Blau-roter Fleck oder unauffällige Platte", "Derber Knoten, der die Platte anhebt"],
+            en: ["Clinical look", "Blue-red macule or normal plate", "Firm nodule elevating the nail plate"]
+          },
+          {
+            tr: ["İlk görüntüleme", "Yüksek çözünürlüklü MRG veya Doppler USG", "İki yönlü direkt röntgen"],
+            de: ["Bildgebung der Wahl", "Hochauflösendes MRT oder Doppler-Sonografie", "Konventionelles Röntgen in 2 Ebenen"],
+            en: ["Imaging of choice", "High-resolution MRI or Doppler ultrasound", "Plain X-ray (2 views)"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Klinik üçlü (noktasal ağrı + soğuk duyarlılığı + Love/Hildreth testi) varsa yüksek çözünürlüklü MRG veya Doppler ultrasonografi sonrası tam cerrahi eksizyon için el cerrahisi veya deneyimli tırnak cerrahisi merkezine sevk gerekir.",
+        de: "Bei klinischer Trias hochauflösendes MRT oder Doppler-Sonografie veranlassen und zur vollständigen chirurgischen Exzision an Hand- oder Nagelchirurgie überweisen.",
+        en: "When the clinical triad is present, arrange high-resolution MRI or Doppler ultrasound and refer to hand or nail surgery for complete surgical excision."
+      },
+      management: {
+        tr: "Kesin tedavi tümörün cerrahi olarak tamamen çıkarılmasıdır; eksizyon sonrası ağrı genellikle dramatik biçimde geçer ve histopatolojik doğrulama sağlanır. Eksik çıkarım nükse yol açabilir.",
+        de: "Die vollständige chirurgische Exzision ist kurativ, führt meist zu sofortiger Schmerzfreiheit und sichert die Diagnose histopathologisch.",
+        en: "Complete surgical excision is curative, typically providing immediate pain relief and histopathological confirmation; incomplete excision risks recurrence."
+      },
+      patientExplanation: {
+        tr: "Glomus tümörü, tırnak yatağındaki ısı düzenleyici küçük yapılardan gelişen iyi huylu fakat soğukla ve hafif dokunmayla çok şiddetli ağrı yapan nadir bir kitledir. Görüntüleme sonrası cerrahi olarak çıkarıldığında ağrı kalıcı olarak düzelir.",
+        de: "Ein Glomustumor ist ein seltener, gutartiger kleiner Gefäßknoten unter dem Nagel, der besonders bei Kälte oder leichtem Druck starke Schmerzen auslöst. Nach operativer Entfernung verschwinden die Beschwerden in der Regel vollständig.",
+        en: "A glomus tumour is a rare, benign growth under the nail that causes sharp pain with cold or light touch. Surgical removal typically relieves the pain completely."
+      },
+      sourceIds: [1, 10, 11],
+      image: null
+    },
+    {
+      id: "subungual-exostosis",
+      group: "diagnosis",
+      title: {
+        tr: "Subungual Ekzostoz",
+        de: "Subunguale Exostose",
+        en: "Subungual Exostosis"
+      },
+      subtitle: {
+        tr: "Distal falankstan kaynaklanan, tırnak plağını yukarı iten sert osteokartilajinöz kitle",
+        de: "Von der Endphalanx ausgehende derbe knöcherne Vorwölbung unter der Nagelplatte",
+        en: "Firm osteocartilaginous outgrowth from the distal phalanx elevating the nail plate"
+      },
+      definition: {
+        tr: "Çoğunlukla genç erişkin ve ergenlerde ayak başparmağının distal falanksından gelişen, tırnak plağını yukarı doğru kaldıran benign osteokartilajinöz büyümedir; sıklıkla travma öyküsü eşlik eder.",
+        de: "Gutartige osteokartilaginäre Wucherung der Endphalanx (meist Großzehe bei Jugendlichen und jungen Erwachsenen), die die Nagelplatte anhebt und verdrängt.",
+        en: "Benign osteocartilaginous outgrowth arising from the distal phalanx (most commonly the great toe in adolescents and young adults) that elevates and deforms the nail plate."
+      },
+      typicalAppearance: {
+        tr: "Distal tırnak plağı altında sert, ağrılı, pembe-beyaz veya hiperkeratotik nodül; zamanla onikoliz, batık tırnak benzeri deformite veya yüzeyel ülserasyon gelişebilir.",
+        de: "Derber, druckschmerzhafter rötlich-weißer oder hyperkeratotischer Knoten unter dem distalen Nagelrand mit sekundärer Onycholyse, Deformation oder Ulzeration.",
+        en: "Firm, tender pink-white or hyperkeratotic nodule beneath the distal nail plate causing progressive onycholysis, nail elevation, or secondary ulceration."
+      },
+      onychodermoscopy: {
+        tr: "Sarı-beyaz hiperkeratoz, üzerinde genişlemiş vasküler ektaziler ve bazen yüzeyel ülserasyon/krut; kemik sertliği palpasyonla hissedilir ancak kesin ayrım radyografiyle yapılır.",
+        de: "Gelb-weiße Hyperkeratose, vaskuläre Ektasien und teils Ulzeration; die knöcherne Konsistenz ist tastbar, die Sicherung erfolgt radiologisch.",
+        en: "Yellow-white hyperkeratosis, vascular ectasias, and occasional ulceration; bony firmness is palpable, while definitive diagnosis relies on radiography."
+      },
+      differentials: {
+        tr: ["Subungual verruka (siğil — yumuşak, röntgende kemik çıkıntısı yok)", "Subungual SCC / Bowen (yaşlı erişkinde ülsere kitle — mutlaka dışlanmalı)", "Amelanotik subungual melanom", "Piyojenik granülom / batık tırnak", "Enkondrom veya osteokondrom"],
+        de: ["Subunguale Verruca vulgaris (weicher, kein Knochenauswuchs im Röntgen)", "Subunguales SCC / Morbus Bowen (bei älteren Patienten ausschließen)", "Amelanotisches Melanom", "Granuloma pyogenicum / Unguis incarnatus", "Enchondrom oder Osteochondrom"],
+        en: ["Subungual wart (softer, no bony projection on X-ray)", "Subungual SCC/Bowen (must exclude in older adults)", "Amelanotic subungual melanoma", "Pyogenic granuloma / ingrown toenail", "Enchondroma or osteochondroma"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Özellik", "Subungual Ekzostoz", "Subungual Siğil (Verruka)"],
+          de: ["Merkmal", "Subunguale Exostose", "Subunguale Warze"],
+          en: ["Feature", "Subungual Exostosis", "Subungual Wart"]
+        },
+        rows: [
+          {
+            tr: ["Kıvam", "Taş/kemik sertliğinde", "Sert-keratotik fakat kemik sertliğinde değil"],
+            de: ["Konsistenz", "Knochenhart", "Keratotisch, aber nicht knochenhart"],
+            en: ["Consistency", "Bony hard", "Hyperkeratotic but not bony hard"]
+          },
+          {
+            tr: ["Direkt röntgen", "Distal falankstan çıkan trabeküler kemik çıkıntı", "Normal kemik"],
+            de: ["Röntgenbild", "Knöcherner Auswuchs der Endphalanx", "Unauffälliger Knochen"],
+            en: ["Plain X-ray", "Trabecular bony outgrowth from distal phalanx", "Normal bone"]
+          },
+          {
+            tr: ["Tedavi", "Tabanıyla birlikte cerrahi eksizyon", "Kriyoterapi / topikal keratolitik (koter/asit)"],
+            de: ["Therapie", "Chirurgische Abtragung bis zur Basis", "Topische Keratolyse / Kryotherapie"],
+            en: ["Management", "Surgical excision down to base", "Keratolytics / cryotherapy"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "İki yönlü direkt röntgen tanıyı hızla destekler. Kesin tedavi ve histopatolojik doğrulama için ortopedi, el/ayak cerrahisi veya tırnak cerrahisine sevk edilmelidir.",
+        de: "Röntgen in 2 Ebenen sichert den Verdacht rasch. Überweisung an Orthopädie/Fuß- oder Nagelchirurgie zur vollständigen Exzision und Histopathologie.",
+        en: "Two-view plain X-ray rapidly supports the diagnosis. Refer to orthopaedics or nail surgery for complete excision and histopathological confirmation."
+      },
+      management: {
+        tr: "Tırnak yatağı korunarak lezyonun tabanıyla birlikte cerrahi eksizyonu ve küretajı gerekir; yalnızca yüzeyel tıraşlama yüksek nüks oranına yol açar.",
+        de: "Vollständige chirurgische Abtragung inklusive Basis unter Schonung des Nagelbetts; oberflächliches Abtragen führt häufig zu Rezidiven.",
+        en: "Surgical excision down to the bony base with nail bed preservation is required; superficial shaving carries a high recurrence rate."
+      },
+      patientExplanation: {
+        tr: "Subungual ekzostoz, tırnak altındaki parmak kemiğinden gelişen iyi huylu bir kemik çıkıntısıdır; siğil veya batık tırnakla karışabilir. Basit bir röntgenle saptanır ve cerrahi olarak çıkarıldığında düzelir.",
+        de: "Eine subunguale Exostose ist ein gutartiger kleiner Knochenauswuchs unter dem Nagel, der oft wie eine Warze oder ein eingewachsener Nagel wirkt. Ein einfaches Röntgenbild klärt den Befund.",
+        en: "A subungual exostosis is a benign small bony outgrowth beneath the nail that can mimic a wart or ingrown nail. A simple X-ray identifies it, and surgical removal resolves it."
+      },
+      sourceIds: [1, 10, 11],
+      image: {
+        src: "assets/media/nails/subungual-exostosis.webp",
+        alt: {
+          tr: "Ayak tırnağı distalini yukarı kaldıran sert subungual ekzostoz nodülü",
+          de: "Subunguale Exostose, die die distale Zehennagelplatte anhebt",
+          en: "Subungual exostosis elevating the distal toenail plate"
+        },
+        caption: {
+          tr: "Subungual ekzostoz: tırnak plağını yukarı iten sert distal subungual kitle.",
+          de: "Subunguale Exostose: derber Knoten mit Anhebung der Nagelplatte.",
+          en: "Subungual exostosis: firm subungual nodule elevating the nail plate."
+        },
+        author: "Jmarchn",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Subungual_exostosis_01.JPG"
+      }
+    },
+    {
+      id: "digital-myxoid-cyst",
+      group: "diagnosis",
+      title: {
+        tr: "Dijital Miksoid Kist",
+        de: "Digitale Mukoidzyste",
+        en: "Digital Myxoid Cyst"
+      },
+      subtitle: {
+        tr: "DIP eklem ile proksimal tırnak kıvrımı arasında yarı saydam kistik nodül ve tırnakta uzunlamasına oluk",
+        de: "Transluzentes Knötchen zwischen DIP-Gelenk und proximalem Falz mit Längsfurche im Nagel",
+        en: "Translucent nodule between the DIP joint and proximal fold with a longitudinal nail groove"
+      },
+      definition: {
+        tr: "Distal interfalangeal (DIP) eklem osteoartriti ile sık ilişkili, proksimal tırnak kıvrımı yakınında jelatinöz müsin içeren benign psödokisttir. Tırnak matriksine bası yaparak tırnak plağında karakteristik uzunlamasına çökük oluk oluşturur.",
+        de: "Gutartige, mit gallertartigem Muzin gefüllte Pseudozyste am proximalen Nagelfalz, häufig in Verbindung mit einer DIP-Gelenkarthrose. Durch Druck auf die Matrix entsteht oft eine charakteristische Längsfurche in der Nagelplatte.",
+        en: "Benign mucin-filled pseudocyst near the proximal nail fold, commonly linked to DIP joint osteoarthritis. Pressure on the nail matrix produces a characteristic longitudinal depression along the nail plate."
+      },
+      typicalAppearance: {
+        tr: "Orta-ileri yaşta, sıklıkla el parmaklarının dorsalinde DIP eklem ile proksimal tırnak kıvrımı arasında 3–10 mm çapında, pürüzsüz, yarı saydam, basmakla elastik nodül. Sıkıldığında şeffaf jölemsi sıvı çıkabilir; tırnakta aynı hizada uzunlamasına kanal görülür.",
+        de: "3–10 mm großes, glattes, durchscheinendes, prall-elastisches Knötchen dorsal zwischen DIP-Gelenk und Nagelfalz (meist ältere Erwachsene). Bei Punktion entleert sich klares Gel; distal davon verläuft oft eine Längsrinne im Nagel.",
+        en: "Smooth, translucent, dome-shaped 3–10 mm nodule on the dorsal digit between the DIP joint and proximal fold, typically in middle-aged or older adults. Often accompanied by a longitudinal groove directly distal to the cyst."
+      },
+      onychodermoscopy: {
+        tr: "Yarı saydam kırmızımsı-beyaz homojen yapı, içinde ince dallanan/lineer damarlar ve kistin hizasında tırnak plağı boyunca uzanan düzgün kenarlı uzunlamasına oluk. Transillüminasyon pozitiftir.",
+        de: "Transluzentes weißlich-rötliches Areal mit feinen linearen/verzweigten Gefäßen sowie eine scharf begrenzte Längsfurche der Nagelplatte distal der Zyste; positive Diaphanoskopie.",
+        en: "Translucent whitish-red structureless area with fine linear/arborising vessels and a smooth-edged longitudinal nail groove directly distal to the nodule; positive transillumination."
+      },
+      differentials: {
+        tr: ["Heberden nodülü (sert kemik çıkıntı, transillüminasyon negatif)", "Edinilmiş dijital fibrokeratom (sert, hiperkeratotik uçlu, sıvı içermez)", "Dev hücreli tendon kılıfı tümörü (opak, sert)", "Kronik paronişi", "Periungual SCC veya amelanotik melanom (atipik/ülsere lezyonda)"],
+        de: ["Heberden-Knoten (knöchern hart, keine Transillumination)", "Erworbenes digitales Fibrokeratom (derb mit keratotischer Spitze)", "Riesenzelltumor der Sehnenscheide (solide, opak)", "Chronische Paronychie", "Periunguales SCC / amelanotisches Melanom (bei Ulzeration/Atypie)"],
+        en: ["Heberden node (bony hard, does not transilluminate)", "Acquired digital fibrokeratoma (firm with hyperkeratotic tip)", "Giant cell tumour of tendon sheath (solid, opaque)", "Chronic paronychia", "Periungual SCC or amelanotic melanoma (if atypical/ulcerated)"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Özellik", "Dijital Miksoid Kist", "Dijital Fibrokeratom"],
+          de: ["Merkmal", "Digitale Mukoidzyste", "Digitales Fibrokeratom"],
+          en: ["Feature", "Digital Myxoid Cyst", "Digital Fibrokeratoma"]
+        },
+        rows: [
+          {
+            tr: ["Görünüm / Işık geçişi", "Yarı saydam, transillüminasyon pozitif", "Deri renginde, opak, uçta keratotik yakalık"],
+            de: ["Aussehen / Diaphanoskopie", "Transluzent, positiv", "Hautfarben, opak, keratotische Spitze"],
+            en: ["Look / Transillumination", "Translucent, positive", "Skin-coloured, opaque, keratotic tip"]
+          },
+          {
+            tr: ["İçerik", "Şeffaf jelatinöz müsin", "Solid fibröz doku"],
+            de: ["Inhalt", "Klares gelartiges Muzin", "Solides Bindegewebe"],
+            en: ["Contents", "Clear gelatinous mucin", "Solid fibrous tissue"]
+          },
+          {
+            tr: ["Tırnak plağı etkisi", "Basıya bağlı uzunlamasına oluk", "Benzer oluk yapabilir (matriks basısı)"],
+            de: ["Nagelveränderung", "Druckbedingte Längsfurche", "Ebenfalls Längsfurche möglich"],
+            en: ["Nail plate effect", "Pressure-induced longitudinal groove", "Can also cause longitudinal groove"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Tekrarlayan akıntı, enfeksiyon (septik artrit riski!), ağrı veya belirgin tırnak deformitesi varsa dermatoloji veya el cerrahisine sevk gerekir; evde sıkmaktan/delmekten kesinlikle kaçınılmalıdır.",
+        de: "Bei rezidivierender Entleerung, Infektionszeichen (Risiko einer septischen Arthritis!), Schmerzen oder ausgeprägter Nageldeformität Überweisung an Dermatologie/Handchirurgie; keinesfalls selbst aufstechen.",
+        en: "Refer to dermatology or hand surgery for recurrent drainage, infection risk (septic arthritis!), pain, or significant nail deformity; patients must never squeeze or puncture it at home."
+      },
+      management: {
+        tr: "Asemptomatik küçük kistler izlenebilir. Semptomatik olgularda kriyoterapi, skleroterapi veya en düşük nüks oranıyla eklem bağlantısının (osteofit/pedikül) cerrahi eksizyonu/bağlanması değerlendirilir.",
+        de: "Asymptomatische Zysten können beobachtet werden. Bei Beschwerden Kryotherapie, Sklerotherapie oder — mit geringster Rezidivrate — chirurgische Exzision inkl. Gelenkverbindung/Osteophyt.",
+        en: "Asymptomatic cysts can be observed. Symptomatic lesions may be treated with cryotherapy, sclerotherapy, or—for the lowest recurrence rate—surgical excision addressing the joint pedicle/osteophyte."
+      },
+      patientExplanation: {
+        tr: "Dijital miksoid kist, parmak uç eklemi yakınında gelişen ve içinde şeffaf jel benzeri sıvı bulunan iyi huylu bir keseciktir. Enfeksiyon riski nedeniyle evde sıkılmamalı veya delinmemelidir.",
+        de: "Eine digitale Mukoidzyste ist ein gutartiges, mit klarem Gel gefülltes Bläschen nahe dem Fingerendgelenk, das oft eine Längsrille im Nagel verursacht. Wegen Infektionsgefahr darf sie nicht selbst aufgestochen werden.",
+        en: "A digital myxoid cyst is a benign gel-filled bump near the fingertip joint that can press a groove into the nail. Because it can connect to the joint, it should never be squeezed or punctured at home."
+      },
+      sourceIds: [1, 3, 11],
+      image: {
+        src: "assets/media/nails/digital-myxoid-cyst.webp",
+        alt: {
+          tr: "Proksimal tırnak kıvrımında yarı saydam dijital miksoid kist",
+          de: "Transluzente digitale Mukoidzyste am proximalen Nagelfalz",
+          en: "Translucent digital myxoid cyst at the proximal nail fold"
+        },
+        caption: {
+          tr: "Dijital miksoid kist: proksimal tırnak kıvrımı komşuluğunda pürüzsüz kistik nodül.",
+          de: "Digitale Mukoidzyste: glattes zystisches Knötchen am proximalen Nagelfalz.",
+          en: "Digital myxoid cyst: smooth cystic nodule adjacent to the proximal nail fold."
+        },
+        author: "Jmarchn",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:DigitalMucousCyst_Toe.jpg"
+      }
+    },
+    {
+      id: "subungual-melanoma",
+      group: "diagnosis",
+      title: {
+        tr: "Subungual Melanom (Şüphe & Tanısal Yaklaşım)",
+        de: "Subunguales Melanom (Verdacht & Diagnostik)",
+        en: "Subungual Melanoma (Suspicion & Work-Up)"
+      },
+      subtitle: {
+        tr: "Tırnak matriksinden köken alan akral lentijinöz melanom — erken biyopsi kritik",
+        de: "Akral-lentiginöses Melanom der Nagelmatrix — frühzeitige Matrixbiopsie entscheidend",
+        en: "Acral lentiginous melanoma of the nail matrix — early matrix biopsy is critical"
+      },
+      definition: {
+        tr: "Tırnak matriksindeki melanositlerden gelişen, çoğunlukla başparmak, ayak başparmağı veya işaret parmağını tutan nadir fakat yüksek riskli bir melanom alt tipidir. Olguların önemli bir kısmı amelanotik (pigmentsiz) de olabilir ve sıkça hematom veya mantar ile karıştırılarak geç tanı alır.",
+        de: "Seltene, aber prognostisch ernste Melanomform ausgehend von der Nagelmatrix (häufig Daumen, Großzehe oder Zeigefinger). Ein relevanter Anteil verläuft amelanotisch und wird oft verzögert als Hämatom oder Nagelpilz fehlgedeutet.",
+        en: "Uncommon but high-risk melanoma arising from nail matrix melanocytes, most often on the thumb, hallux, or index finger. A substantial proportion is amelanotic and frequently misdiagnosed initially as haematoma or fungus."
+      },
+      typicalAppearance: {
+        tr: "Erişkinde tek tırnakta yeni başlayan veya genişleyen (>3 mm) heterojen kahverengi-siyah longitudinal melanonişi, proksimal/lateral kıvrıma taşan pigment (Hutchinson bulgusu), tırnak plağında yarılma/yıkım veya amelanotik olgularda iyileşmeyen kanamalı subungual nodül/ülser.",
+        de: "Neu auftretender oder breiter werdender (> 3 mm) inhomogener braun-schwarzer Längsstreifen an einem Nagel beim Erwachsenen, Pigmentausdehnung auf den Nagelfalz (Hutchinson-Zeichen), Plattenzerstörung oder (amelanotisch) ein nicht heilender blutender Knoten.",
+        en: "New or widening (>3 mm) heterogeneous brown-black longitudinal band on a single adult nail, pigment extending onto the proximal/lateral fold (Hutchinson sign), plate splitting/destruction, or (when amelanotic) a non-healing bleeding subungual nodule."
+      },
+      onychodermoscopy: {
+        tr: "Kahverengi-siyah zemin üzerinde renk, genişlik ve aralık açısından düzensiz, paralelliğini yitirmiş uzunlamasına çizgiler, proksimalde daha geniş üçgen bant, mikro-Hutchinson bulgusu; amelanotik formda atipik polimorf damarlar ve süt-kırmızı alanlar. Hiçbir dermoskopik bulgu tek başına biyopsinin yerini tutmaz.",
+        de: "Unregelmäßige braun-schwarze Längslinien mit wechselnder Breite, Farbe und Abstand, Parallelitätsverlust, dreieckige Bandform, Mikro-Hutchinson-Zeichen; amelanotisch polymorphe Gefäße und milchig-rote Areale. Dermatoskopie ersetzt bei Verdacht niemals die Biopsie.",
+        en: "Irregular brown-black longitudinal lines varying in colour, width, and spacing with loss of parallelism, triangular proximally wider band, micro-Hutchinson sign; in amelanotic lesions, polymorphic vessels and milky-red areas. Dermoscopy never replaces biopsy when suspicion exists."
+      },
+      differentials: {
+        tr: ["Benign tırnak matriksi nevüsü veya lentigo", "Subungual hematom (kanama melanomla birlikte de bulunabilir!)", "Fungal melanonişi", "Tırnak ünitesi SCC / Bowen hastalığı", "Piyojenik granülom veya batık tırnak (amelanotik melanom için kritik tuzak)"],
+        de: ["Benigner Nagelmatrixnävus oder Lentigo", "Subunguales Hämatom (Blutung schließt Melanom nicht aus!)", "Fungale Melanonychie", "Plattenepithelkarzinom (SCC) / Morbus Bowen", "Granuloma pyogenicum / eingewachsener Nagel (wichtige Falle bei amelanotischem Melanom)"],
+        en: ["Benign nail matrix nevus or lentigo", "Subungual haematoma (haemorrhage can coexist with melanoma!)", "Fungal melanonychia", "Nail unit SCC / Bowen disease", "Pyogenic granuloma or ingrown nail (key pitfall for amelanotic melanoma)"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Bulgu", "Düşük Şüpheli Bant", "Yüksek Şüphe (Biyopsi Endikasyonu)"],
+          de: ["Merkmal", "Wenig verdächtiges Band", "Hoher Verdacht (Biopsieindikation)"],
+          en: ["Feature", "Low-Suspicion Band", "High Suspicion (Biopsy Indication)"]
+        },
+        rows: [
+          {
+            tr: ["Sayı & Yaş", "Çoklu tırnak veya çocukluktan beri stabil", "Erişkinde tek tırnak, yeni/genişleyen"],
+            de: ["Anzahl & Alter", "Mehrere Nägel oder seit Kindheit stabil", "Einzelnagel beim Erwachsenen, neu/wachsend"],
+            en: ["Count & Age", "Multiple digits or stable since childhood", "Single adult digit, new/evolving"]
+          },
+          {
+            tr: ["Genişlik & Çizgiler", "< 3 mm, düzenli paralel çizgiler", "> 3 mm, düzensiz çizgiler, paralellik kaybı"],
+            de: ["Breite & Linien", "< 3 mm, regelmäßige parallele Linien", "> 3 mm, unregelmäßige nicht-parallele Linien"],
+            en: ["Width & Lines", "<3 mm, regular parallel lines", ">3 mm, irregular non-parallel lines"]
+          },
+          {
+            tr: ["Kıvrım & Plak", "Kıvrım temiz, plak sağlam", "Hutchinson bulgusu, yarılma, ülser/kanama"],
+            de: ["Falz & Platte", "Falz frei, Platte intakt", "Hutchinson-Zeichen, Spaltung, Ulkus/Blutung"],
+            en: ["Fold & Plate", "Fold clear, plate intact", "Hutchinson sign, splitting, ulcer/bleeding"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "ABCDEF kriterlerinden biri, onikodermoskopide düzensiz çizgiler, mikro/makro-Hutchinson bulgusu, tırnak plağı yıkımı veya iyileşmeyen amelanotik nodül/ülser varlığında gecikmeden dermatoloji / tırnak cerrahisi merkezine sevk ve tırnak matriksi biyopsisi gerekir.",
+        de: "Bei ABCDEF-Kriterien, unregelmäßigen dermatoskopischen Linien, Mikro-/Makro-Hutchinson-Zeichen, Plattenzerstörung oder nicht heilendem amelanotischem Knoten unverzügliche Überweisung zur Nagelmatrixbiopsie.",
+        en: "Promptly refer for nail matrix biopsy whenever ABCDEF criteria, irregular dermoscopic lines, micro/macro-Hutchinson sign, plate destruction, or a non-healing amelanotic nodule/ulcer is present."
+      },
+      management: {
+        tr: "Tanı mutlaka tırnak matriksini (veya amelanotik tümör kitlesini) kapsayan histopatolojik biyopsi ile konur. Kesinleşen olgularda evreleme, cerrahi sınırlar (in situ olgularda fonksiyonel tırnak ünitesi eksizyonu düşünülebilir) ve takip güncel melanom kılavuzlarına göre multidisipliner merkezde yürütülür.",
+        de: "Die Sicherung erfolgt zwingend histopathologisch mittels Matrix- bzw. Tumorbiopsie. Nach Diagnosesicherung richten sich Staging, funktionserhaltende oder radikale Exzision und Nachsorge nach aktuellen Melanomleitlinien.",
+        en: "Diagnosis requires histopathological biopsy sampling the nail matrix (or tumour bed). Confirmed cases undergo staging, guideline-concordant excision (functional nail-unit surgery may be considered for in situ disease), and multidisciplinary follow-up."
+      },
+      patientExplanation: {
+        tr: "Tırnak altında yeni başlayan, genişleyen koyu bir bant veya iyileşmeyen kanamalı bir yara nadiren ciddi bir cilt kanseri belirtisi olabilir. Kesin ayrım yalnızca tırnak kökünden alınacak küçük bir doku örneğiyle yapılabilir; erken başvuru çok değerlidir.",
+        de: "Ein neuer, breiter werdender dunkler Nagelstreifen oder eine nicht heilende blutende Stelle unter dem Nagel kann selten auf schwarzen Hautkrebs hinweisen. Nur eine gezielte Gewebeprobe schafft Sicherheit — frühe Abklärung ist entscheidend.",
+        en: "A new or widening dark nail band—or a non-healing bleeding spot under the nail—can occasionally indicate skin cancer. Only a targeted tissue biopsy can clarify this, so early assessment is vital."
+      },
+      sourceIds: [1, 3, 4, 5, 10],
+      image: null
+    },
+    {
+      id: "nail-unit-scc-bowen",
+      group: "diagnosis",
+      title: {
+        tr: "Tırnak Ünitesi Bowen Hastalığı / SCC",
+        de: "Morbus Bowen / Plattenepithelkarzinom (SCC) der Nageleinheit",
+        en: "Nail Unit Bowen Disease & Squamous Cell Carcinoma (SCC)"
+      },
+      subtitle: {
+        tr: "Tırnak ünitesinin en sık malign tümörü — inatçı tek tırnak siğil/mantar/paronişi taklitçisi",
+        de: "Häufigster maligner Tumor der Nageleinheit — imitiert hartnäckige Warzen, Pilz oder Paronychie",
+        en: "Most common malignancy of the nail unit — mimics refractory wart, fungus, or paronychia"
+      },
+      definition: {
+        tr: "Tırnak yatağı, lateral kıvrım veya matriksten köken alan intraepidermal (Bowen hastalığı / in situ SCC) veya invaziv skuamöz hücreli karsinomdur. Yüksek riskli HPV tipleri (özellikle HPV-16), kronik travma ve radyasyon ile ilişkilidir; çoğunlukla orta-ileri yaşta tek el parmağında görülür.",
+        de: "Intraepidermales (Morbus Bowen / SCC in situ) oder invasives Plattenepithelkarzinom von Nagelbett, Falz oder Matrix. Häufig assoziiert mit Hochrisiko-HPV (v. a. HPV-16) oder chronischer Irritation; meist an einem einzelnen Finger im mittleren bis höheren Alter.",
+        en: "In situ (Bowen disease) or invasive squamous cell carcinoma arising from the nail bed, lateral fold, or matrix. Often linked to high-risk HPV (notably HPV-16) or chronic trauma, usually presenting on a single fingernail in middle-aged or older adults."
+      },
+      typicalAppearance: {
+        tr: "Tek tırnakta aylarca-yıllarca tedaviye yanıtsız verüköz (siğil benzeri) hiperkeratotik plak, lokalize onikoliz, lateral kıvrımda krutlu/eroze paronişi benzeri şişlik, uzunlamasına eritronişi veya melanonişi; ileri dönemde ülserasyon ve tırnak plağı yıkımı.",
+        de: "Monodaktyle, monate- bis jahrelang therapierefraktäre verruköse Hyperkeratose, lokalisierte Onycholyse, verkrustete paronychieartige Falzschwellung, longitudinale Erythro- oder Melanonychie; später Ulzeration und Plattenzerstörung.",
+        en: "Months-to-years refractory single-digit verrucous hyperkeratosis, focal onycholysis, crusted paronychia-like lateral fold swelling, longitudinal erythronychia or melanonychia; later ulceration and plate destruction."
+      },
+      onychodermoscopy: {
+        tr: "Sarı-beyaz hiperkeratotik skuam, lokalize onikoliz, glomerüler/noktasal ve polimorf damarlar, yüzeyel hemorajik krutlar ve bazen eşlik eden düzensiz pigmentasyon. Bu bulgular şüphe uyandırır; kesin tanı biyopsi iledir.",
+        de: "Gelb-weiße Hyperkeratose, lokalisierte Onycholyse, glomeruläre/punktförmige und polymorphe Gefäße sowie hämorrhagische Krusten. Der Befund begründet eine Biopsieindikation.",
+        en: "Yellow-white hyperkeratosis, focal onycholysis, glomerular/dotted and polymorphic vessels, and haemorrhagic crusts. These findings support biopsy rather than definitive visual diagnosis."
+      },
+      differentials: {
+        tr: ["Periungual / subungual verruka vulgaris (en sık yanıltıcı taklitçi!)", "Kronik paronişi", "Onikomikoz (tek tırnakta mikoloji negatif veya tedaviye yanıtsız)", "Amelanotik subungual melanom", "Subungual ekzostoz veya keratoakantom"],
+        de: ["Peri-/subunguale Verruca vulgaris (häufigste Fehldiagnose!)", "Chronische Paronychie", "Onychomykose (Einzelnagel, therapierefraktär)", "Amelanotisches subunguales Melanom", "Subunguale Exostose oder Keratoakanthom"],
+        en: ["Periungual / subungual viral wart (most common misdiagnosis!)", "Chronic paronychia", "Onychomycosis (refractory single digit)", "Amelanotic subungual melanoma", "Subungual exostosis or keratoacanthoma"]
+      },
+      compareTable: {
+        headers: {
+          tr: ["Özellik", "Tırnak Ünitesi SCC / Bowen Şüphesi", "Periungual Siğil (Verruka)"],
+          de: ["Merkmal", "Verdacht auf SCC / Morbus Bowen", "Periunguale Warze"],
+          en: ["Feature", "Suspected Nail Unit SCC / Bowen", "Periungual Wart"]
+        },
+        rows: [
+          {
+            tr: ["Yaş & Süre", "Orta-ileri yaş, tek parmak, kronik/inatçı", "Her yaş, çoklu olabilir, tedaviye yanıt verir"],
+            de: ["Alter & Verlauf", "Mittleres/höheres Alter, Einzelfinger, chronisch", "Jedes Alter, oft multipel, spricht auf Therapie an"],
+            en: ["Age & Course", "Middle/older adult, single digit, chronic", "Any age, often multiple, responds to treatment"]
+          },
+          {
+            tr: ["Klinik seyir", "Siğil/mantar tedavisine yanıtsız, ülser/kanama", "Siyah tromboze kapiller noktalar, ülser beklenmez"],
+            de: ["Klinischer Verlauf", "Refraktär auf Warzen-/Pilztherapie, Ulkus/Blutung", "Schwarze Kapillarpunkte, keine Ulzeration"],
+            en: ["Clinical course", "Refractory to wart/fungal therapy, ulcer/bleeding", "Black thrombosed dots, no ulceration"]
+          },
+          {
+            tr: ["Gerekli adım", "Derin tırnak yatağı/kıvrım biyopsisi + röntgen", "Konservatif siğil tedavisi; yanıtsızsa biyopsi"],
+            de: ["Nächster Schritt", "Tiefe Nagelbett-/Falzbiopsie + ggf. Röntgen", "Konservative Warzentherapie; bei Versagen Biopsie"],
+            en: ["Required action", "Deep nail bed/fold biopsy + X-ray if bone risk", "Standard wart therapy; biopsy if refractory"]
+          }
+        ]
+      },
+      whenToBiopsyOrRefer: {
+        tr: "Erişkinde tek tırnakta 3–6 aylık standart tedaviye yanıt vermeyen siğil benzeri kitle, inatçı kronik paronişi, lokalize onikoliz veya kanamalı/ülsere lezyon mutlaka biyopsi için dermatoloji/tırnak cerrahisine sevk edilmelidir.",
+        de: "Jede therapierefraktäre (3–6 Monate) warzenartige Läsion, chronische Einzelfinger-Paronychie, lokalisierte Onycholyse oder Ulzeration beim Erwachsenen ist eine klare Biopsie- und Überweisungsindikation.",
+        en: "Any single-digit verrucous lesion, chronic paronychia, focal onycholysis, or ulcerated/bleeding change in an adult failing 3–6 months of standard therapy requires referral for biopsy."
+      },
+      management: {
+        tr: "Histopatolojik tanı sonrası kemik invazyonunu değerlendirmek için direkt röntgen/MRG çekilir. Mikrografik kontrollü cerrahi (Mohs) veya tam cerrahi eksizyon standart yaklaşımdır; kemik tutulumu yoksa parmak koruyucu cerrahi çoğunlukla mümkündür.",
+        de: "Nach bioptischer Sicherung Bildgebung (Röntgen/MRT) zum Ausschluss einer Knocheninfiltration. Standard ist die mikrographisch kontrollierte Chirurgie (Mohs) bzw. vollständige Exzision — ohne Knochenbefall meist fingererhaltend.",
+        en: "Following biopsy confirmation, obtain X-ray/MRI to assess bone involvement. Micrographically controlled surgery (Mohs) or complete excision is standard; digit-sparing surgery is usually feasible without bone invasion."
+      },
+      patientExplanation: {
+        tr: "Tek bir tırnakta uzun süre geçmeyen siğil benzeri kabarıklık, yara veya iltihap nadir de olsa skuamöz hücreli deri kanseri olabilir. İyileşmeyen tek tırnak sorunlarında doku örneği (biyopsi) alınması erken ve parmağı koruyan tedavi sağlar.",
+        de: "Eine hartnäckige warzenartige Veränderung oder Entzündung an nur einem Nagel kann selten ein weißer Hautkrebs der Nageleinheit sein. Eine gezielte Gewebeprobe ermöglicht eine frühzeitige, fingererhaltende Behandlung.",
+        en: "A persistent wart-like growth or sore on a single nail that does not heal can occasionally be squamous cell skin cancer. A targeted biopsy allows early, digit-sparing treatment."
+      },
+      sourceIds: [1, 3, 10, 12],
       image: null
     }
   ]
