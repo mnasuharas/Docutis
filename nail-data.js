@@ -2397,7 +2397,23 @@ window.DOCUTIS_NAIL_DATA = {
         en: "A persistent wart-like growth or sore on a single nail that does not heal can occasionally be squamous cell skin cancer. A targeted biopsy allows early, digit-sparing treatment."
       },
       sourceIds: [1, 3, 10, 12],
-      image: null
+      image: {
+        src: "assets/media/nails/nail-unit-scc-bowen.webp",
+        alt: {
+          tr: "İşaret parmağı proksimal tırnak kıvrımında koyu keratotik periungual skuamöz hücreli karsinom plağı",
+          de: "Periunguales Plattenepithelkarzinom als hyperkeratotische Plaque am proximalen Nagelfalz des Zeigefingers",
+          en: "Periungual squamous cell carcinoma presenting as a keratotic plaque at the proximal nail fold of the index finger"
+        },
+        caption: {
+          tr: "Periungual skuamöz hücreli karsinom: tek parmak proksimal tırnak kıvrımında kalıcı hiperkeratotik plak — kesin tanı biyopsi ile konur.",
+          de: "Periunguales Plattenepithelkarzinom: persistierende hyperkeratotische Plaque am proximalen Nagelfalz — Sicherung mittels Biopsie.",
+          en: "Periungual squamous cell carcinoma: persistent keratotic plaque at the proximal nail fold — confirmed by biopsy."
+        },
+        author: "Macedo-Pérez et al. (Oxf Med Case Reports)",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11952882/"
+      }
     }
   ]
 };
