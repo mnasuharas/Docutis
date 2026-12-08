@@ -85,6 +85,7 @@
   .detail-jump-nav a[href="#detail-patient-info"] {
     display: none !important;
   }
+  body { background: #ffffff; color: #141517; }
 }
 
 /* Praxis page shell: the shared site header (studio.css) plus the same card, type and spacing system as the main site. */
@@ -98,21 +99,25 @@
 
 .praxis-hero {
   margin: 0 0 clamp(18px, 3vw, 28px);
-  padding: clamp(24px, 4.5vw, 52px);
-  border-radius: 24px;
-  background: linear-gradient(118deg, #142e49, #1a4261);
-  color: #f6fbff;
+  padding: clamp(24px, 4.5vw, 44px);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--brand-red);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
+  color: var(--brand-ink);
 }
 
-.praxis-hero .eyebrow { color: #b8dfef; letter-spacing: .1em; }
+.praxis-hero .eyebrow { color: var(--brand-red-strong); font-weight: 700; letter-spacing: .1em; }
 
 .praxis-hero h1 {
   margin: 10px 0 14px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -.04em;
+  font-family: var(--brand-heading-font);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  color: var(--brand-ink);
   text-wrap: balance;
 }
 
@@ -150,8 +155,8 @@
 }
 
 .praxis-catalog-tabs a[aria-current="page"] {
-  background: #17324e;
-  border-color: #17324e;
+  background: var(--brand-red-strong);
+  border-color: var(--brand-red-strong);
   color: #ffffff;
 }
 

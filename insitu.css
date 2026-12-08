@@ -3,7 +3,7 @@
 #inSituApp { display: block; }
 .insitu-status { padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
 .insitu-header { margin-bottom: 18px; }
-.insitu-header h2 { margin: 6px 0 4px; font-family: Georgia, serif; font-weight: 500; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.035em; line-height: 1.12; }
+.insitu-header h2 { margin: 6px 0 4px; font-family: var(--brand-heading-font); font-weight: 800; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: -.035em; line-height: 1.1; color: var(--brand-ink); }
 .insitu-header h2:focus { outline: none; }
 .insitu-lead { margin: .35rem 0 1rem; max-width: 72ch; color: var(--color-text-secondary); }
 .insitu-banner { display: grid; gap: 8px; margin-top: 12px; }
@@ -55,7 +55,7 @@
 .insitu-chip { padding: 2px 10px; border-radius: 999px; background: var(--color-warning-soft); border: 1px solid var(--color-warning); color: #5c3b00; font-weight: 700; }
 .insitu-stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(14px, 3vw, 28px); align-items: start; }
 .insitu-figure { margin: 0; }
-.insitu-figure img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: var(--radius-md); background: #111; }
+.insitu-figure img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #111; }
 .insitu-question h3 { margin: 0 0 8px; font-size: 1.25rem; }
 .insitu-question h3:focus { outline: none; }
 .insitu-question h4 { margin: 14px 0 4px; font-size: 1rem; }
@@ -74,7 +74,7 @@
 .insitu-facts { margin: 10px 0 0 1.1rem; padding: 0; }
 .insitu-missed { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .insitu-missed li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-muted); overflow-wrap: anywhere; }
-.insitu-missed img { width: 96px; height: 96px; object-fit: cover; border-radius: var(--radius-sm); background: #111; }
+.insitu-missed img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: 2px solid var(--color-border-strong); background: #111; }
 .insitu-missed p { margin: 2px 0; }
 
 /* v2: practice settings, confidence, per-image notes, compare, zoom, tables */
@@ -114,7 +114,7 @@
 .insitu-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
 .insitu-compare-cell { margin: 0; min-width: 0; }
 .insitu-compare-badge { margin: 0 0 6px; font-size: .82rem; font-weight: 700; color: var(--color-text); }
-.insitu-compare-cell img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); background: #111; }
+.insitu-compare-cell img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: #111; }
 .insitu-compare-zoom { margin-top: 6px; min-height: 44px; font-size: .88rem; }
 .insitu-compare-cell figcaption { display: grid; gap: 2px; margin-top: 6px; font-size: .85rem; overflow-wrap: anywhere; }
 .insitu-compare-diagnosis { font-weight: 600; }
@@ -285,6 +285,7 @@
 
 @page docutis-pocket-card { size: A5 portrait; margin: 7mm; }
 @media print {
+  body { background: #ffffff; color: #141517; }
   body[data-studio-view="inSituModule"]:has(.insitu-flow),
   body[data-studio-view="biopsyExcisionModule"] { page: docutis-pocket-card; }
   body > header, body > nav, body > footer, .skip-link, .studio-crumbs, .studio-nav, .studio-strip, .insitu-tabs, .insitu-print-hide, .insitu-source-list, .site-header, .site-footer { display: none !important; }

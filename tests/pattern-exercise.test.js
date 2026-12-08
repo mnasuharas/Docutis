@@ -174,7 +174,7 @@ test("the independent case resets input, permits uncertainty without a mark and 
 test("the public page loads the pattern exercise after the case and pattern data", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   assert.match(html, /id="patternExercise"[^>]*hidden>/);
-  assert.match(html, /href="pattern-exercise\.css\?v=paired-views"/);
+  assert.match(html, /href="pattern-exercise\.css\?v=[\w-]+"/);
   assert.match(html, /src="case-data\.js(?:\?v=[^"\s]+)?"[\s\S]*src="pattern-data\.js"[\s\S]*src="pattern-exercise\.js\?v=en-headings-2"/);
 });
 

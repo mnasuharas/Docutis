@@ -2037,7 +2037,7 @@ footer {
   margin: var(--space-3) 0 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #526360;
+  color: var(--color-text-muted);
 }
 
 .about-section {
@@ -3172,10 +3172,10 @@ html[lang="tr"] [data-de-gloss] { display: none; }
 .case-annotated-image img { display: block; width: 100%; height: auto; max-width: none; }
 .case-image-callouts { position: absolute; inset: 0; pointer-events: none; }
 .case-image-callouts[hidden], .case-callout-description[hidden] { display: none; }
-.case-image-callout { position: absolute; width: 2rem; height: 2rem; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px #154e69, 0 0 0 5px #fff; }
+.case-image-callout { position: absolute; width: 2rem; height: 2rem; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--brand-red), 0 0 0 5px #fff; }
 .case-callout-toggle { margin-top: .5rem; min-height: 44px; }
 .case-callout-description { margin: .35rem 0; }
-.case-quick-frame img { display: block; width: 100%; height: auto; }
+.case-quick-frame img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
 .case-quick-region-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
 .case-quick [hidden] { display: none; }
 .case-quick-cell { border: 1px dashed white; background: rgb(0 0 0 / 24%); color: white; text-shadow: 0 1px 3px black; }

@@ -11,7 +11,7 @@
 .pink-record dd { margin: 0; }
 #pinkCaseApp select { width: 100%; min-width: 0; min-height: 44px; }
 #pinkCaseApp button { min-height: 44px; margin: .5rem .5rem .5rem 0; white-space: normal; }
-#pinkCaseApp :focus-visible { outline: 3px solid #0284c7; outline-offset: 3px; }
+#pinkCaseApp :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 @media (max-width: 700px) {
   .pink-panels, .pink-fields { grid-template-columns: minmax(0, 1fr); }
   .pink-record { grid-template-columns: minmax(0, 1fr); }
