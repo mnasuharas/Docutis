@@ -141,10 +141,10 @@ html.no-js .js-only {
 
 .brand-mark {
   display: inline-block;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #ffffff url("assets/brand/icon-180.png") center / cover no-repeat;
+  background: transparent url("assets/brand/dermatoscope-mark.png") center / contain no-repeat;
   flex-shrink: 0;
 }
 
