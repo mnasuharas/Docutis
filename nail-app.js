@@ -249,6 +249,15 @@
       const credit = el(cap, "span", "", "nail-credit");
       credit.appendChild(document.createTextNode(`${t(UI.creditPrefix)} ${record.image.author} · `));
       el(credit, "a", record.image.license, "", { href: record.image.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
+      if (/BY-SA/i.test(record.image.license || "")) {
+        const l = lang();
+        const saNote = l === "de"
+          ? ` (Bearbeitet — lizenziert unter ${record.image.license})`
+          : l === "tr"
+            ? ` (Düzenlendi — ${record.image.license} ile lisanslıdır)`
+            : ` (Adapted — licensed under ${record.image.license})`;
+        credit.appendChild(document.createTextNode(saNote));
+      }
       credit.appendChild(document.createTextNode(" · "));
       el(credit, "a", t(UI.sourceLink), "", { href: record.image.sourceUrl, target: "_blank", rel: "noopener noreferrer" });
     } else {

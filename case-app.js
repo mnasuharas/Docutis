@@ -753,7 +753,16 @@
     }
     attribution.appendChild(element("p", image.attribution, "case-attribution"));
     if (image.modificationStatus !== "unmodified" && image.modificationsNotes) {
-      attribution.appendChild(element("p", `Modification: ${image.modificationsNotes}`, "case-mod-note"));
+      let note = `Modification: ${image.modificationsNotes}`;
+      if (/BY-SA/i.test(image.license || "")) {
+        const lang = document.documentElement?.lang;
+        note += lang === "de"
+          ? ` · Bearbeitet — lizenziert unter ${image.license}.`
+          : lang === "tr"
+            ? ` · Düzenlendi — ${image.license} ile lisanslıdır.`
+            : ` · Adapted — licensed under ${image.license}.`;
+      }
+      attribution.appendChild(element("p", note, "case-mod-note"));
     }
     parent.appendChild(box);
   }
