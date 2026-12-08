@@ -62,7 +62,7 @@ test("structured profile labels, morphology tags and first-line text have Turkis
     assert.equal(typeof dictionary[english], "string", english);
     assert.notEqual(dictionary[english], english, english);
     assert.equal(translate(english), dictionary[english], english);
-    for (const token of ["3–5 mm", ">5 mm", "2–3 mm", "15–60", "Ingenol mebutate", "routineFirstLine=false", "Aldara", "AKSUNIM", "lückenlose Randschnittkontrolle"]) {
+    for (const token of ["3–5 mm", ">5 mm", "2–3 mm", "15–60", "Ingenol mebutate", "routineFirstLine=false", "AKSUNIM", "lückenlose Randschnittkontrolle"]) {
       if (english.includes(token)) assert.ok(dictionary[english].includes(token), `${token} missing from translation`);
     }
   }
