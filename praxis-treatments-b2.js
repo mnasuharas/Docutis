@@ -50,7 +50,7 @@
       prescriptions: [
         {
           substance: { tr: "Azelaik asit %15 (jel, melazmada endikasyon dışı/destekleyici)", de: "Azelainsäure 15 % (Gel; bei Melasma off-label/supportiv)", en: "Azelaic acid 15% (gel; off-label/supportive in melasma)" },
-          product: "Skinoren 15 %",
+          product: "Azelainsäure 15 %",
           use: { tr: "Temizlenmiş hiperpigmente yüz alanlarına ince tabaka halinde nazikçe yedir (~2,5 cm tüm yüz için); gündüz güneş koruyucu ile birleştir.", de: "Dünn auf die gereinigten hyperpigmentierten Gesichtsbereiche einreiben (ca. 2,5 cm für das gesamte Gesicht); tagsüber mit Sonnenschutz kombinieren.", en: "Rub thinly onto cleansed hyperpigmented facial areas (~2.5 cm for the whole face); combine with daytime sunscreen." },
           frequency: { tr: "Günde 2 kez (sabah ve akşam).", de: "Zweimal täglich (morgens und abends).", en: "Twice daily (morning and evening)." },
           duration: { tr: "Birkaç ay boyunca düzenli kullanım; düzelme yavaş gelişir.", de: "Regelmäßige Anwendung über mehrere Monate; Besserung tritt schrittweise ein.", en: "Regular use over several months; improvement develops gradually." },
@@ -105,7 +105,7 @@
       prescriptions: [
         {
           substance: { tr: "Kalsipotriol 50 µg/g + Betametazon 0,5 mg/g (köpük)", de: "Calcipotriol 50 ug/g + Betamethason 0,5 mg/g (Schaum)", en: "Calcipotriol 50 ug/g + betamethasone 0.5 mg/g (foam)" },
-          product: "Enstilar",
+          product: "Calcipotriol / Betamethason",
           use: { tr: "Tırnak kıvrımı ve etkilenen proksimal deri alanına günde 1 kez ince tabaka (tırnak tutulumunda sınırlı penetrasyon; onikomikoz dışlanmalıdır).", de: "Einmal täglich dünn auf den Nagelfalz/periungual auftragen (eingeschränkte Penetration bei Nagelbefall; Onychomykose vorher ausschließen).", en: "Apply thinly once daily to the nail fold/periungual skin (limited nail-plate penetration; exclude onychomycosis first)." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Önerilen başlangıç süresi 4 hafta; ardından haftada 2 gün idame değerlendirilebilir.", de: "Empfohlene Initialdauer 4 Wochen; danach ggf. Erhaltung an 2 Tagen pro Woche.", en: "Recommended initial course 4 weeks; twice-weekly maintenance may be considered afterwards." },
@@ -130,7 +130,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g (krem / merhem)", de: "Mometasonfuroat 1 mg/g (Creme / Salbe)", en: "Mometasone furoate 1 mg/g (cream / ointment)" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Para şeklindeki egzama plaklarına ince tabaka halinde uygula.", de: "Dünn auf die münzförmigen Ekzemherde auftragen.", en: "Apply thinly to the coin-shaped eczematous plaques." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "3 haftadan uzun veya vücut yüzeyinin %20’sinden geniş uygulamadan kaçın; iyileşince kademeli azalt.", de: "Länger als 3 Wochen oder auf >20 % KOF vermeiden; nach Besserung ausschleichen.", en: "Avoid > 3 weeks or > 20% BSA; taper upon improvement." },
@@ -155,7 +155,7 @@
       prescriptions: [
         {
           substance: { tr: "Siklopiroks 80 mg/g (%8 tıbbi tırnak cilası)", de: "Ciclopirox 80 mg/g (8 % wirkstoffhaltiger Nagellack)", en: "Ciclopirox 80 mg/g (8% medicated nail lacquer)" },
-          product: "Ciclopoli",
+          product: "Ciclopirox 8 %",
           use: { tr: "Temiz ve kuru tırnak plağının tamamına, 5 mm çevre deriye ve mümkünse serbest tırnak altına ince tabaka sür (suyla çözünen baz; törpüleme gerekmez).", de: "Dünn auf die gesamte saubere, trockene Nagelplatte, 5 mm umgebende Haut und möglichst unter den freien Nagelrand auftragen.", en: "Apply thinly to the entire clean, dry nail plate, 5 mm surrounding skin, and under the free edge if possible." },
           frequency: { tr: "Günde 1 kez (tercihen akşam).", de: "Einmal täglich (vorzugsweise abends).", en: "Once daily (preferably in the evening)." },
           duration: { tr: "El tırnaklarında genellikle ~6 ay, ayak tırnaklarında 9–12 ay (sağlıklı tırnak uzayana dek).", de: "Fingernägel meist ca. 6 Monate, Fußnägel 9–12 Monate bis zum gesunden Herauswachsen.", en: "Usually ~6 months for fingernails and 9–12 months for toenails until healthy nail grows out." },
@@ -164,7 +164,7 @@
         },
         {
           substance: { tr: "Amorolfin %5 (tıbbi tırnak cilası)", de: "Amorolfin 5 % (Nagellack)", en: "Amorolfine 5% (medicated nail lacquer)" },
-          product: "Loceryl",
+          product: "Amorolfin 5 %",
           use: { tr: "İlk uygulamadan önce hastalıklı tırnak yüzeyini törpüle, alkollü mendille temizle ve cilayı sür.", de: "Vor Erstanwendung erkrankte Nagelbereiche abfeilen, mit Alkoholtupfer reinigen und Lack auftragen.", en: "File down affected nail areas before initial use, cleanse with an alcohol swab, and apply lacquer." },
           frequency: { tr: "Haftada 1 kez.", de: "Einmal wöchentlich.", en: "Once weekly." },
           duration: { tr: "El tırnaklarında ~6 ay, ayak tırnaklarında 9–12 ay.", de: "Fingernägel ca. 6 Monate, Fußnägel 9–12 Monate.", en: "Approximately 6 months for fingernails and 9–12 months for toenails." },
@@ -204,7 +204,7 @@
       prescriptions: [
         {
           substance: { tr: "Pimekrolimus 10 mg/g (krem; perioral dermatitte endikasyon dışı)", de: "Pimecrolimus 10 mg/g (Creme; bei perioraler Dermatitis off-label)", en: "Pimecrolimus 10 mg/g (cream; off-label in perioral dermatitis)" },
-          product: "Elidel",
+          product: "Pimecrolimus 1 %",
           use: { tr: "Steroid kesilmesine bağlı şiddetli reboundda etkilenen perioral bölgeye çok ince tabaka halinde sür; başka kozmetik ekleme.", de: "Bei ausgeprägtem Steroid-Rebound sehr dünn auf die periorale Haut auftragen; keine weiteren Kosmetika verwenden.", en: "Apply very thinly to the affected perioral area during severe steroid-withdrawal rebound; avoid other cosmetics." },
           frequency: { tr: "Günde 2 kez.", de: "Zweimal täglich.", en: "Twice daily." },
           duration: { tr: "Belirtiler yatışana kadar kısa süreli; 6 haftada düzelme yoksa yeniden değerlendir.", de: "Kurzfristig bis zum Abklingen; ohne Besserung nach 6 Wochen neu bewerten.", en: "Short-term until symptoms settle; reassess if no improvement after 6 weeks." },
@@ -229,7 +229,7 @@
       prescriptions: [
         {
           substance: { tr: "Pimekrolimus 10 mg/g (krem; pitiriyazis albada endikasyon dışı)", de: "Pimecrolimus 10 mg/g (Creme; bei Pityriasis alba off-label)", en: "Pimecrolimus 10 mg/g (cream; off-label in pityriasis alba)" },
-          product: "Elidel",
+          product: "Pimecrolimus 1 %",
           use: { tr: "Yalnızca belirgin eritem/kaşıntı varsa ince tabaka halinde sür; aksi halde yalnızca nemlendirici ve güneş koruyucu yeterlidir.", de: "Nur bei deutlichem Erythem/Juckreiz dünn auftragen; sonst genügen Basispflege und Sonnenschutz.", en: "Apply thinly only if distinct erythema/pruritus is present; otherwise emollients and sunscreen suffice." },
           frequency: { tr: "Günde 2 kez.", de: "Zweimal täglich.", en: "Twice daily." },
           duration: { tr: "Eritem yatışana kadar kısa süreli; repigmentasyon aylar içinde kendiliğinden olur.", de: "Kurzfristig bis zum Abklingen des Erythems; Repigmentierung erfolgt spontan über Monate.", en: "Short-term until erythema settles; repigmentation occurs spontaneously over months." },
@@ -269,7 +269,7 @@
       prescriptions: [
         {
           substance: { tr: "İvermektin 10 mg/g (krem)", de: "Ivermectin 10 mg/g (Creme)", en: "Ivermectin 10 mg/g (cream)" },
-          product: "Soolantra",
+          product: "Ivermectin 1 %",
           use: { tr: "Yüzün beş bölgesine (alın, çene, burun, iki yanak) birer bezelye büyüklüğünde ince tabaka halinde sür; göz ve dudaklardan kaçın.", de: "Je eine erbsengroße Menge auf Stirn, Kinn, Nase und beide Wangen dünn auftragen; Augen und Lippen aussparen.", en: "Apply a pea-sized amount thinly to each of the five facial zones (forehead, chin, nose, both cheeks); avoid eyes and lips." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "4 aya kadar günlük kullanım (tekrarlanabilir); 3 ayda düzelme yoksa tedaviyi kes.", de: "Täglich bis zu 4 Monate (wiederholbar); bei ausbleibender Besserung nach 3 Monaten absetzen.", en: "Daily for up to 4 months (may be repeated); discontinue if no improvement after 3 months." },
@@ -278,7 +278,7 @@
         },
         {
           substance: { tr: "Azelaik asit %15 (jel)", de: "Azelainsäure 15 % (Gel)", en: "Azelaic acid 15% (gel)" },
-          product: "Skinoren 15 %",
+          product: "Azelainsäure 15 %",
           use: { tr: "Temizlenmiş yüz derisine (~0,5 g = 2,5 cm) ince tabaka halinde nazikçe yedir.", de: "Dünn auf die gereinigte Gesichtshaut auftragen (ca. 0,5 g = 2,5 cm Gelstrang).", en: "Rub gently as a thin layer onto cleansed facial skin (~0.5 g = 2.5 cm gel)." },
           frequency: { tr: "Günde 2 kez (sabah ve akşam).", de: "Zweimal täglich (morgens und abends).", en: "Twice daily (morning and evening)." },
           duration: { tr: "Klinik yanıta göre genellikle 4–8 haftadan itibaren değerlendirilir.", de: "Beurteilung je nach Ansprechen meist ab 4–8 Wochen.", en: "Response is typically assessed from 4–8 weeks onwards." },
@@ -318,7 +318,7 @@
       prescriptions: [
         {
           substance: { tr: "Prednikarbat 2,5 mg/g (krem; şiddetli akut eritemde kısa süreli)", de: "Prednicarbat 2,5 mg/g (Creme; kurzfristig bei starkem Erythem)", en: "Prednicarbate 2.5 mg/g (cream; short-term for marked erythema)" },
-          product: "Dermatop",
+          product: "Prednicarbat 0,25 %",
           use: { tr: "Güneş yanığı eritemine ince tabaka halinde sür; geniş yüzey ve açık büllü alanlarda dikkatli ol.", de: "Dünn auf das akut entzündete Erythem auftragen; bei großen Flächen und offenen Blasen zurückhaltend.", en: "Apply thinly to acutely inflamed erythema; use cautiously over large areas or open blisters." },
           frequency: { tr: "Günde 1 kez.", de: "1-mal täglich.", en: "Once daily." },
           duration: { tr: "Yalnızca birkaç gün (akut faz yatışana kadar; 4 haftayı aşma).", de: "Nur wenige Tage bis zum Abklingen der Akutphase.", en: "Only a few days until the acute phase settles." },
@@ -343,7 +343,7 @@
       prescriptions: [
         {
           substance: { tr: "Prednikarbat 2,5 mg/g (krem)", de: "Prednicarbat 2,5 mg/g (Creme)", en: "Prednicarbate 2.5 mg/g (cream)" },
-          product: "Dermatop",
+          product: "Prednicarbat 0,25 %",
           use: { tr: "Alt ekstremitedeki egzamatöz staz alanlarına ince tabaka halinde sür; eş zamanlı nemlendirici ve kompresyonu sürdür.", de: "Dünn auf die entzündeten Stauungsareale am Unterschenkel auftragen; Basispflege und Kompression fortführen.", en: "Apply thinly to inflamed lower-leg stasis areas; continue emollients and compression." },
           frequency: { tr: "Günde 1 kez (gerekirse günde 2 kez).", de: "1-mal täglich (bei Bedarf 2-mal täglich).", en: "Once daily (may increase to twice daily if needed)." },
           duration: { tr: "Kısa süreli (1–2 hafta); 4 haftadan uzun kesintisiz uygulamadan kaçın.", de: "Kurzfristig (1–2 Wochen); ununterbrochene Dauer über 4 Wochen vermeiden.", en: "Short-term (1–2 weeks); avoid continuous use beyond 4 weeks." },
@@ -398,7 +398,7 @@
       prescriptions: [
         {
           substance: { tr: "Asiklovir 800 mg (tablet; yüksek riskli varisella/zoster grubunda)", de: "Aciclovir 800 mg (Tabletten; bei Risiko-Varizellen/Zoster)", en: "Aciclovir 800 mg (tablets; for high-risk varicella/zoster)" },
-          product: "Aciclovir 089pharm",
+          product: "Aciclovir",
           use: { tr: "Döküntü başlangıcından itibaren ilk 24 saat içinde başlanır; bol sıvı alımı sağlanır (böbrek fonksiyonuna göre doz ayarlanır).", de: "Möglichst innerhalb von 24 Stunden nach Exanthembeginn einnehmen; ausreichende Hydratation sichern (Nierenfunktion beachten).", en: "Start ideally within 24 hours of rash onset; maintain adequate hydration (adjust dose for renal function)." },
           frequency: { tr: "Günde 5 kez 800 mg (~4 saat arayla, gece dozu hariç).", de: "5-mal täglich 800 mg (ca. alle 4 Stunden, nachts Pause).", en: "800 mg 5 times daily (~every 4 hours, omitting the night dose)." },
           duration: { tr: "5–7 gün (kılavuza ve immün duruma göre).", de: "5 bis 7 Tage (je nach Leitlinie und Immunstatus).", en: "5 to 7 days depending on guideline and immune status." },
@@ -416,14 +416,14 @@
 
     "1.51": {
       therapy: {
-        tr: "Kutanöz siğillerin çoğu 1–2 yıl içinde kendiliğinden geriler; aktif tedavi gerekirse salisilik asit veya salisilik asit + 5-florourasil solüsyonu (ör. Verrumal) ya da kriyoterapi ilk basamaktır.[1][2]",
-        de: "Viele kutane Warzen bilden sich innerhalb von 1–2 Jahren spontan zurück; bei Therapiebedarf sind Salicylsäure, Salicylsäure + 5-Fluorouracil (z. B. Verrumal) oder Kryotherapie Erstlinie.[1][2]",
-        en: "Many cutaneous warts resolve spontaneously within 1–2 years; when treatment is desired, salicylic acid, salicylic acid + 5-fluorouracil (e.g. Verrumal), or cryotherapy are first-line.[1][2]"
+        tr: "Kutanöz siğillerin çoğu 1–2 yıl içinde kendiliğinden geriler; aktif tedavi gerekirse salisilik asit veya salisilik asit + 5-florourasil solüsyonu ya da kriyoterapi ilk basamaktır.[1][2]",
+        de: "Viele kutane Warzen bilden sich innerhalb von 1–2 Jahren spontan zurück; bei Therapiebedarf sind Salicylsäure, Salicylsäure + 5-Fluorouracil oder Kryotherapie Erstlinie.[1][2]",
+        en: "Many cutaneous warts resolve spontaneously within 1–2 years; when treatment is desired, salicylic acid, salicylic acid + 5-fluorouracil, or cryotherapy are first-line.[1][2]"
       },
       prescriptions: [
         {
           substance: { tr: "5-Fluorourasil %0,5 + Salisilik asit %10 (solüsyon)", de: "Fluorouracil 0,5 % + Salicylsäure 10 % (Lösung)", en: "Fluorouracil 0.5% + salicylic acid 10% (solution)" },
-          product: "Verrumal",
+          product: "5-Fluorouracil 0,5 % / Salicylsäure 10 %",
           use: { tr: "Yalnızca siğilin üzerine noktasal sür (çevre sağlam deriye taşırma; öncesinde oluşan beyaz filmi soy).", de: "Nur punktuell auf jede Warze auftragen (umgebende gesunde Haut schützen; Film vorher abziehen).", en: "Apply strictly to each wart only (protect surrounding healthy skin; peel off old film before reapplying)." },
           frequency: { tr: "Günde 2–3 kez.", de: "2- bis 3-mal täglich.", en: "2 to 3 times daily." },
           duration: { tr: "Ortalama 6 hafta; iyileşme sonrası yaklaşık 1 hafta daha devam edilir.", de: "Durchschnittlich 6 Wochen; nach Abheilung noch ca. 1 Woche fortführen.", en: "Average 6 weeks; continue for about 1 week after clearance." },
@@ -448,7 +448,7 @@
       prescriptions: [
         {
           substance: { tr: "Ruksolitinib 15 mg/g (krem; ≥ 12 yaş non-segmental vitiligo)", de: "Ruxolitinib 15 mg/g (Creme; nicht-segmentale Vitiligo ab 12 Jahren)", en: "Ruxolitinib 15 mg/g (cream; non-segmental vitiligo aged ≥ 12)" },
-          product: "Opzelura",
+          product: "Ruxolitinib 1,5 %",
           use: { tr: "Vücut yüzeyinin en fazla %10’una kadar depigmente alanlara ince tabaka halinde sür; iki uygulama arasında en az 8 saat bırak.", de: "Dünn auf depigmentierte Areale bis maximal 10 % der Körperoberfläche auftragen; mindestens 8 Stunden Abstand zwischen zwei Anwendungen.", en: "Apply thinly to depigmented areas up to a maximum of 10% BSA; leave at least 8 hours between applications." },
           frequency: { tr: "Günde 2 kez.", de: "Zweimal täglich.", en: "Twice daily." },
           duration: { tr: "Uzman hekim başlatır ve izler; tatmin edici repigmentasyon çoğu hastada 24 hafta ve üzerinde değerlendirilir.", de: "Einleitung und Überwachung fachärztlich; Ansprechen wird oft ab 24 Wochen beurteilt.", en: "Initiated and monitored by specialists; satisfactory repigmentation is typically assessed at 24+ weeks." },
@@ -473,7 +473,7 @@
       prescriptions: [
         {
           substance: { tr: "Prednikarbat 2,5 mg/g (krem; asteatotik egzama alevlenmesinde)", de: "Prednicarbat 2,5 mg/g (Creme; bei Exsikkationsekzem)", en: "Prednicarbate 2.5 mg/g (cream; for asteatotic eczema flare)" },
-          product: "Dermatop",
+          product: "Prednicarbat 0,25 %",
           use: { tr: "Çatlak, kızarık egzamatöz alanlara ince tabaka halinde sür; düzenli üre/lipid nemlendirici ile birlikte kullan.", de: "Dünn auf gerötete, rissige Ekzemareale auftragen; parallel tägliche Basispflege fortführen.", en: "Apply thinly to fissured, erythematous eczematous areas; continue daily emollients alongside." },
           frequency: { tr: "Günde 1 kez.", de: "1-mal täglich.", en: "Once daily." },
           duration: { tr: "Kısa süreli (1–2 hafta); 4 haftadan uzun kesintisiz uygulamadan kaçın.", de: "Kurzfristig (1–2 Wochen); nicht länger als 4 Wochen ununterbrochen anwenden.", en: "Short-term (1–2 weeks); avoid continuous treatment beyond 4 weeks." },

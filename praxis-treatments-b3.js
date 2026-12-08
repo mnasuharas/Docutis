@@ -51,7 +51,7 @@
       prescriptions: [
         {
           substance: { tr: "Adrenalin (epinefrin) 300 µg i.m. oto-enjektör (≥ 25 kg)", de: "Adrenalin (Epinephrin) 300 ug i.m. Autoinjektor (ab 25 kg KG)", en: "Adrenaline (epinephrine) 300 ug i.m. auto-injector (≥ 25 kg)" },
-          product: "Fastjekt",
+          product: "Epinephrin (Adrenalin) Autoinjektor",
           use: { tr: "Acil durumda uyluğun dış yan kasına dik açıyla enjekte edilir (7,5–25 kg çocuklarda 150 µg Junior formu).", de: "Im Notfall senkrecht in die Außenseite des Oberschenkels injizieren (bei 7,5–25 kg KG: 150 ug Junior-Pen).", en: "Inject perpendicularly into the outer thigh in an emergency (150 ug Junior pen for 7.5–25 kg)." },
           frequency: { tr: "Tek doz; 5–15 dakikada düzelme olmazsa ikinci enjektörle tekrarlanabilir.", de: "Einmalgabe; bei fehlender Besserung nach 5–15 Minuten ggf. mit zweitem Pen wiederholen.", en: "Single dose; may repeat after 5–15 minutes with a second pen if no improvement." },
           duration: { tr: "Acil müdahale; sonrasında acil servis gözlemi gerekir.", de: "Akutnotfall; anschließende notfallmedizinische Überwachung obligat.", en: "Emergency intervention; subsequent emergency medical observation is mandatory." },
@@ -91,7 +91,7 @@
       prescriptions: [
         {
           substance: { tr: "İmikimod %5 (krem; erişkinde küçük yüzeyel BCC)", de: "Imiquimod 5 % (Creme; kleines superfizielles BCC bei Erwachsenen)", en: "Imiquimod 5% (cream; small superficial BCC in adults)" },
-          product: "Aldara",
+          product: "Imiquimod 5 %",
           use: { tr: "Yüzeyel BCC ve çevresindeki 1 cm sağlam deriye yatmadan önce ince tabaka sür; 8 saat sonra su ve hafif sabunla yıka.", de: "Vor dem Zubettgehen dünn auf das superfizielle BCC plus 1 cm Randbereich auftragen; nach 8 Stunden abwaschen.", en: "Apply thinly to superficial BCC plus 1 cm margin before bedtime; wash off after 8 hours." },
           frequency: { tr: "Haftada 5 gün (ör. Pazartesi–Cuma).", de: "5-mal wöchentlich (z. B. Mo–Fr).", en: "5 times weekly (e.g. Mon–Fri)." },
           duration: { tr: "6 hafta.", de: "6 Wochen.", en: "6 weeks." },
@@ -116,7 +116,7 @@
       prescriptions: [
         {
           substance: { tr: "Klobetazol propiyonat 0,5 mg/g (krem; yüksek güçlü sınıf IV)", de: "Clobetasolpropionat 0,5 mg/g (Creme; Klasse IV)", en: "Clobetasol propionate 0.5 mg/g (cream; class IV)" },
-          product: "Dermoxin",
+          product: "Clobetasolpropionat 0,05 %",
           use: { tr: "Kılavuzda büllöz pemfigoidde lezyonlara ve çevre deriye (yüz hariç) günde 1–2 kez uygulanır; ürün bilgisi normalde 2 haftayı aşan sürekli kullanımı sınırlar (uzman izlemi).", de: "Leitliniengemäß bei BP großflächig (ohne Gesicht) auftragen; Fachinformation begrenzt sonst ununterbrochene Dauer über 2 Wochen (fachärztliche Steuerung).", en: "Applied per BP guideline over affected and surrounding skin (sparing face); SmPC otherwise limits continuous use > 2 weeks (specialist supervision)." },
           frequency: { tr: "Kılavuza göre başlangıçta günde 1–2 kez.", de: "Initial 1- bis 2-mal täglich gemäß Leitlinie.", en: "Initially once to twice daily per guideline." },
           duration: { tr: "Hastalık kontrolünden sonra aylarca kademeli azaltılır.", de: "Nach Krankheitskontrolle über Monate ausschleichen.", en: "Tapered gradually over months after disease control." },
@@ -141,7 +141,7 @@
       prescriptions: [
         {
           substance: { tr: "Dapson 100 mg (tablet)", de: "Dapson 100 mg (Tabletten)", en: "Dapsone 100 mg (tablets)" },
-          product: "Dapson Zentiva",
+          product: "Dapson",
           use: { tr: "Ağızdan alınır; başlangıç öncesi mutlaka G6PD eksikliği, tam kan sayımı ve karaciğer/böbrek fonksiyonları kontrol edilmelidir.", de: "Oral einnehmen; vor Therapiebeginn G6PD-Mangel ausschließen sowie Blutbild und Leber-/Nierenwerte prüfen.", en: "Take orally; exclude G6PD deficiency and check CBC and liver/renal function before starting." },
           frequency: { tr: "1 hafta günde 100 mg ile başlanır (gerekirse 200 mg/güne çıkılabilir), ardından en düşük etkin idame dozuna (ör. 50 mg/gün) inilir.", de: "Initial 1 Woche 100 mg/Tag (Steigerung bis 200 mg/Tag möglich), dann auf niedrigste Erhaltungsdosis (z. B. 50 mg/Tag) reduzieren.", en: "Start at 100 mg/day for 1 week (may increase to 200 mg/day if needed), then taper to lowest effective maintenance dose (e.g. 50 mg/day)." },
           duration: { tr: "Glutensiz diyetle remisyon sağlanana dek.", de: "Bis zur Remission unter glutenfreier Diät.", en: "Until remission is achieved on a gluten-free diet." },
@@ -181,7 +181,7 @@
       prescriptions: [
         {
           substance: { tr: "Valasiklovir 500 mg (tablet; hafif-orta immünkompetan olgularda)", de: "Valaciclovir 500 mg (Tabletten; bei leichtem/mäßigem Verlauf)", en: "Valaciclovir 500 mg (tablets; for mild-to-moderate immunocompetent cases)" },
-          product: "Valaciclovir HEXAL",
+          product: "Valaciclovir",
           use: { tr: "Ağızdan bol suyla alınır; ağır, ateşli, yaygın veya göz çevresi tutulumunda oral yerine hastanede i.v. asiklovir başlanır.", de: "Oral mit ausreichend Flüssigkeit einnehmen; bei schwerem Verlauf, Fieber oder Augenbeteiligung i.v.-Aciclovir stationär.", en: "Take orally with adequate fluids; switch to inpatient i.v. acyclovir for severe, febrile, widespread, or periocular disease." },
           frequency: { tr: "HSV enfeksiyonlarında erişkinde genellikle günde 2 kez 500 mg.", de: "Bei HSV-Infektionen bei Erwachsenen meist 2-mal täglich 500 mg.", en: "In adults with HSV infection, typically 500 mg twice daily." },
           duration: { tr: "Klinik düzelmeye göre genellikle 5–10 gün.", de: "Je nach klinischem Verlauf meist 5–10 Tage.", en: "Typically 5 to 10 days depending on clinical response." },
@@ -206,7 +206,7 @@
       prescriptions: [
         {
           substance: { tr: "Sefuroksim aksetil 250–500 mg (tablet; hafif-orta selülitte)", de: "Cefuroximaxetil 250–500 mg (Tabletten; bei begrenzter Phlegmone)", en: "Cefuroxime axetil 250–500 mg (tablets; in mild-to-moderate cellulitis)" },
-          product: "Cefuroxim 1 A Pharma",
+          product: "Cefuroxim",
           use: { tr: "Emilimi artırmak için yemekten hemen sonra ağızdan yutulur.", de: "Zur optimalen Resorption direkt nach einer Mahlzeit einnehmen.", en: "Take orally immediately after a meal for optimal absorption." },
           frequency: { tr: "Günde 2 kez 250–500 mg (ağır yumuşak doku enfeksiyonunda i.v. tedavi gerekir).", de: "2-mal täglich 250–500 mg (bei schwerem Verlauf i.v.-Therapie).", en: "250–500 mg twice daily (intravenous therapy required for severe infection)." },
           duration: { tr: "Klinik yanıta göre genellikle 7–10 gün.", de: "Meist 7 bis 10 Tage je nach klinischem Ansprechen.", en: "Usually 7 to 10 days depending on clinical response." },
@@ -231,7 +231,7 @@
       prescriptions: [
         {
           substance: { tr: "Doksisiklin 100 mg (tablet; erişkin ve > 8 yaş / > 50 kg)", de: "Doxycyclin 100 mg (Tabletten; ab > 8 Jahre und > 50 kg KG)", en: "Doxycycline 100 mg (tablets; > 8 years and > 50 kg)" },
-          product: "Doxycyclin 1 A Pharma",
+          product: "Doxycyclin",
           use: { tr: "Özofagus irritasyonunu önlemek için dik pozisyonda bol suyla (süt ürünlerinden ayrı) alınır.", de: "Mit reichlich Wasser in aufrechter Haltung einnehmen (Abstand zu Milchprodukten).", en: "Take upright with plenty of water (separate from dairy products) to prevent oesophageal irritation." },
           frequency: { tr: "Günde 2 kez 100 mg (veya günde 1 kez 200 mg).", de: "2-mal täglich 100 mg (oder 1-mal täglich 200 mg).", en: "100 mg twice daily (or 200 mg once daily)." },
           duration: { tr: "Kılavuza göre genellikle 10–14 gün.", de: "Gemäß Leitlinie in der Regel 10 bis 14 Tage.", en: "Usually 10 to 14 days per guideline." },
@@ -271,7 +271,7 @@
       prescriptions: [
         {
           substance: { tr: "Doksisiklin 100 mg (tablet; komplike olmayan ürogenital klamidyada)", de: "Doxycyclin 100 mg (Tabletten; unkomplizierte Chlamydien-Infektion)", en: "Doxycycline 100 mg (tablets; uncomplicated Chlamydia infection)" },
-          product: "Doxycyclin 1 A Pharma",
+          product: "Doxycyclin",
           use: { tr: "Dik pozisyonda bol suyla alınır; tedavi süresince ve sonrasında cinsel perhiz ve partner tedavisi gerekir (LGV’de 21 gün).[2]", de: "Mit reichlich Wasser aufrecht einnehmen; Karenz bis Abschluss der Partnertherapie (bei LGV 21 Tage).[2]", en: "Take upright with plenty of water; abstain until partner treatment completes (21 days for LGV).[2]" },
           frequency: { tr: "Günde 2 kez 100 mg.", de: "2-mal täglich 100 mg.", en: "100 mg twice daily." },
           duration: { tr: "7 gün (lenfogranüloma venereumda 21 gün).", de: "7 Tage (bei Lymphogranuloma venereum 21 Tage).", en: "7 days (21 days for lymphogranuloma venereum)." },
@@ -296,7 +296,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g (krem / merhem)", de: "Mometasonfuroat 1 mg/g (Creme / Salbe)", en: "Mometasone furoate 1 mg/g (cream / ointment)" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Halka şeklindeki papüler sınıra ince tabaka halinde sür.", de: "Dünn auf den anulären Randwall auftragen.", en: "Apply thinly to the annular papular border." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "3 haftadan uzun kesintisiz uygulamadan kaçın.", de: "Ununterbrochene Dauer über 3 Wochen vermeiden.", en: "Avoid continuous use longer than 3 weeks." },
@@ -321,7 +321,7 @@
       prescriptions: [
         {
           substance: { tr: "Doksisiklin 100 mg (tablet; orta şiddetli inflamatuvar HS’de)", de: "Doxycyclin 100 mg (Tabletten; bei mittelschwerer entzündlicher HS)", en: "Doxycycline 100 mg (tablets; for moderate inflammatory HS)" },
-          product: "Doxycyclin 1 A Pharma",
+          product: "Doxycyclin",
           use: { tr: "Dik pozisyonda bol suyla alınır.", de: "Mit reichlich Wasser in aufrechter Haltung einnehmen.", en: "Take upright with plenty of water." },
           frequency: { tr: "Günde 1–2 kez 100 mg.", de: "1- bis 2-mal täglich 100 mg.", en: "100 mg once or twice daily." },
           duration: { tr: "Kılavuza göre genellikle 12 hafta değerlendirme süresiyle.", de: "Gemäß Leitlinie meist über 12 Wochen bis zur Reevaluation.", en: "Typically for 12 weeks before reassessment per guideline." },
@@ -376,7 +376,7 @@
       prescriptions: [
         {
           substance: { tr: "Setirizin dihidroklorür 10 mg (tablet)", de: "Cetirizindihydrochlorid 10 mg (Filmtabletten)", en: "Cetirizine dihydrochloride 10 mg (film-coated tablets)" },
-          product: "Cetirizin AbZ",
+          product: "Cetirizin 10 mg",
           use: { tr: "12 yaş ve üzeri günde 1 kez 10 mg (6–12 yaş: günde 2 kez 5 mg).", de: "Ab 12 Jahren 1-mal täglich 10 mg (6–12 Jahre: 2-mal täglich 5 mg).", en: "Aged ≥ 12 years: 10 mg once daily (ages 6–12: 5 mg twice daily)." },
           frequency: { tr: "Günde 1 kez (semptom kontrolüne göre).", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Semptomlar devam ettiği sürece.", de: "Solange Symptome bestehen.", en: "As long as symptoms persist." },
@@ -401,7 +401,7 @@
       prescriptions: [
         {
           substance: { tr: "Hidroksiklorokin sülfat 200 mg (tablet)", de: "Hydroxychloroquinsulfat 200 mg (Filmtabletten)", en: "Hydroxychloroquine sulfate 200 mg (film-coated tablets)" },
-          product: "Quensyl",
+          product: "Hydroxychloroquin 200 mg",
           use: { tr: "Yemekle veya sütle ağızdan alınır; retinopati riskini azaltmak için doz ideal vücut ağırlığına göre hesaplanır.", de: "Mit einer Mahlzeit einnehmen; Dosierung zur Minimierung des Retinopathie-Risikos nach Idealgewicht berechnen.", en: "Take with food; calculate dose by ideal body weight to minimise retinopathy risk." },
           frequency: { tr: "İdeal ağırlığa göre günde 1–2 tablet (uzman hekimce belirlenir).", de: "Je nach Idealgewicht meist 1–2 Tabletten täglich (fachärztliche Festlegung).", en: "Usually 1–2 tablets daily based on ideal body weight (specialist-determined)." },
           duration: { tr: "Etki 4–12 haftada gelişir; düzenli oftalmolojik tarama altında uzun süreli.", de: "Wirkungseintritt nach 4–12 Wochen; Langzeittherapie unter regelmäßiger augenärztlicher Kontrolle.", en: "Onset over 4–12 weeks; long-term therapy with regular ophthalmological screening." },
@@ -441,7 +441,7 @@
       prescriptions: [
         {
           substance: { tr: "İvermektin 3 mg (tablet; ≥ 15 kg)", de: "Ivermectin 3 mg (Tabletten; ab 15 kg KG)", en: "Ivermectin 3 mg (tablets; ≥ 15 kg)" },
-          product: "Scabioral",
+          product: "Ivermectin 3 mg",
           use: { tr: "Ağızdan 200 µg/kg tek doz olarak aç karnına alınır (ör. 60 kg için 12 mg = 4 tablet).", de: "200 ug/kg KG als orale Einmalgabe nüchtern einnehmen (z. B. 12 mg = 4 Tabletten bei 60 kg KG).", en: "Take 200 ug/kg orally as a single dose on an empty stomach (e.g. 12 mg = 4 tablets for 60 kg)." },
           frequency: { tr: "Tek doz (nüks olursa tekrarlanabilir).", de: "Einmalgabe (bei Persistenz ggf. wiederholbar).", en: "Single dose (may repeat if persistent)." },
           duration: { tr: "1 gün (tek doz).", de: "1 Tag (Einmalgabe).", en: "1 day (single dose)." },

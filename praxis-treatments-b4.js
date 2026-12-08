@@ -41,7 +41,7 @@
       prescriptions: [
         {
           substance: { tr: "Klobetazol propionat 0,5 mg/g krem", de: "Clobetasolpropionat 0,5 mg/g Creme", en: "Clobetasol propionate 0.5 mg/g cream" },
-          product: "Dermoxin",
+          product: "Clobetasolpropionat 0,05 %",
           use: { tr: "Deri lezyonlarına ince tabaka halinde", de: "Dünn auf die betroffenen Hautstellen auftragen", en: "Apply thinly to affected skin lesions" },
           frequency: { tr: "Günde 1–2 kez [2]", de: "1–2x täglich [2]", en: "1–2 times daily [2]" },
           duration: { tr: "En fazla 2–3 hafta (maks. 50 g/hafta) [2]", de: "Maximal 2–3 Wochen (max. 50 g/Woche) [2]", en: "Maximum 2–3 weeks (max. 50 g/week) [2]" },
@@ -65,7 +65,7 @@
       prescriptions: [
         {
           substance: { tr: "Klobetazol propionat 0,5 mg/g krem", de: "Clobetasolpropionat 0,5 mg/g Creme", en: "Clobetasol propionate 0.5 mg/g cream" },
-          product: "Dermoxin",
+          product: "Clobetasolpropionat 0,05 %",
           use: { tr: "Anogenital etkilenen alana bezelye büyüklüğünde ince tabaka", de: "Dünn auf die betroffenen anogenitalen Areale auftragen", en: "Apply thinly to affected anogenital areas" },
           frequency: { tr: "Günde 1 kez [1]", de: "1x täglich [1]", en: "Once daily [1]" },
           duration: { tr: "4–12 hafta indüksiyon (SmPC deri sınırı 2–3 hafta; anogenital uzun süreli şema kılavuz kapsamındadır) [1][2]", de: "4–12 Wochen Induktion (Fachinfo-Grenze 2–3 Wochen; längeres Anogenital-Schema gemäß Leitlinie) [1][2]", en: "4–12 weeks induction (SmPC skin limit 2–3 weeks; extended anogenital regimen per guideline) [1][2]" },
@@ -145,7 +145,7 @@
       prescriptions: [
         {
           substance: { tr: "Dimetikon %4 veya Permetrin %0,5 solüsyon", de: "Dimeticon 4 % oder Permethrin 0,5 % Lösung", en: "Dimeticone 4% or Permethrin 0.5% solution" },
-          product: "NYDA / InfectoPedicul",
+          product: "Dimeticon / Permethrin",
           use: { tr: "Kuru veya nemli (ürüne göre) saç derisi ve tüm saça tam doyurma, ardından ıslak tarama", de: "Kopfhaut und Haar vollständig benetzen (gemäß Präparat), anschließend nass auskämmen", en: "Saturate scalp and hair per product instructions, followed by wet combing" },
           frequency: { tr: "1. gün uygulama, 8–10. günde 1 kez tekrar [1]", de: "Anwendung an Tag 1, Wiederholung 1x an Tag 8–10 [1]", en: "Apply on day 1, repeat once on day 8–10 [1]" },
           duration: { tr: "2 kür (1. ve 8.–10. gün); her 3–4 günde ıslak tarama [1]", de: "2 Anwendungen (Tag 1 und Tag 8–10); nasses Auskämmen alle 3–4 Tage [1]", en: "2 applications (day 1 and day 8–10); wet combing every 3–4 days [1]" },
@@ -183,7 +183,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g krem", de: "Mometasonfuroat 1 mg/g Creme", en: "Mometasone furoate 1 mg/g cream" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Akut eritemli inflamatuvar alana ince tabaka halinde", de: "Dünn auf akut entzündete Hautareale auftragen", en: "Apply thinly to acutely inflamed areas" },
           frequency: { tr: "Günde 1 kez [2]", de: "1x täglich [2]", en: "Once daily [2]" },
           duration: { tr: "Kısa süreli (genellikle 5–7 gün; yüzde maks. 5 gün) [2]", de: "Kurzzeitig (meist 5–7 Tage; Gesicht max. 5 Tage) [2]", en: "Short-term (typically 5–7 days; face max. 5 days) [2]" },
@@ -207,7 +207,7 @@
       prescriptions: [
         {
           substance: { tr: "Setirizin dihidroklorür 10 mg film tablet", de: "Cetirizindihydrochlorid 10 mg Filmtabletten", en: "Cetirizine dihydrochloride 10 mg film-coated tablets" },
-          product: "Cetirizin AbZ",
+          product: "Cetirizin 10 mg",
           use: { tr: "Belirgin kaşıntıda oral semptomatik rahatlama için", de: "Zur symptomatischen Juckreizlinderung oral", en: "Oral symptomatic relief of pruritus" },
           frequency: { tr: "12 yaş üzeri: günde 1 kez 10 mg (6–12 yaş: günde 2 kez 5 mg) [2]", de: "Ab 12 Jahren: 1x täglich 10 mg (6–12 Jahre: 2x täglich 5 mg) [2]", en: "Age 12+: 10 mg once daily (age 6–12: 5 mg twice daily) [2]" },
           duration: { tr: "Kaşıntı süresince semptomatik [1][2]", de: "Symptomatisch für die Dauer des Pruritus [1][2]", en: "Symptomatic while pruritus persists [1][2]" },
@@ -245,7 +245,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g krem", de: "Mometasonfuroat 1 mg/g Creme", en: "Mometasone furoate 1 mg/g cream" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Akut kaşıntılı güneş gören alanlara ince tabaka halinde", de: "Dünn auf akut betroffene lichtexponierte Areale auftragen", en: "Apply thinly to acutely affected sun-exposed areas" },
           frequency: { tr: "Günde 1 kez [2]", de: "1x täglich [2]", en: "Once daily [2]" },
           duration: { tr: "Kısa süreli (5–7 gün; yüzde maks. 5 gün) [2]", de: "Kurzzeitig (5–7 Tage; Gesicht max. 5 Tage) [2]", en: "Short-term (5–7 days; face max. 5 days) [2]" },
@@ -254,7 +254,7 @@
         },
         {
           substance: { tr: "Setirizin dihidroklorür 10 mg film tablet", de: "Cetirizindihydrochlorid 10 mg Filmtabletten", en: "Cetirizine dihydrochloride 10 mg film-coated tablets" },
-          product: "Cetirizin AbZ",
+          product: "Cetirizin 10 mg",
           use: { tr: "Akut dönemde kaşıntının azaltılması için oral", de: "Oral zur Juckreizlinderung im akuten Schub", en: "Oral relief of acute pruritus" },
           frequency: { tr: "12 yaş üzeri: günde 1 kez 10 mg [3]", de: "Ab 12 Jahren: 1x täglich 10 mg [3]", en: "Age 12+: 10 mg once daily [3]" },
           duration: { tr: "Akut şikayet süresince [1][3]", de: "Für die Dauer akuter Beschwerden [1][3]", en: "During acute symptoms [1][3]" },
@@ -278,7 +278,7 @@
       prescriptions: [
         {
           substance: { tr: "Klobetazol propionat 0,5 mg/g krem", de: "Clobetasolpropionat 0,5 mg/g Creme", en: "Clobetasol propionate 0.5 mg/g cream" },
-          product: "Dermoxin",
+          product: "Clobetasolpropionat 0,05 %",
           use: { tr: "Yalnızca kalınlaşmış hiperkeratotik nodüller üzerine ince tabaka", de: "Dünn gezielt auf verdickte hyperkeratotische Knoten auftragen", en: "Apply thinly to thickened hyperkeratotic nodules only" },
           frequency: { tr: "Günde 1–2 kez [2]", de: "1–2x täglich [2]", en: "1–2 times daily [2]" },
           duration: { tr: "En fazla 2–3 hafta (maks. 50 g/hafta) [2]", de: "Maximal 2–3 Wochen (max. 50 g/Woche) [2]", en: "Maximum 2–3 weeks (max. 50 g/week) [2]" },
@@ -316,7 +316,7 @@
       prescriptions: [
         {
           substance: { tr: "Benzatin benzilpenisilin 2,4 Mio. I.E.", de: "Benzathin-Benzylpenicillin 2,4 Mio. I.E.", en: "Benzathine benzylpenicillin 2.4 million IU" },
-          product: "Tardocillin / Benzathin-Benzylpenicillin",
+          product: "Benzathin-Benzylpenicillin",
           use: { tr: "Erken sifiliz (primer, sekonder, <1 yıl erken latent): derin intramusküler enjeksiyon", de: "Frühsyphilis (primär, sekundär, <1 Jahr frühlatent): tief intramuskulär", en: "Early syphilis (primary, secondary, <1 year early latent): deep intramuscular injection" },
           frequency: { tr: "Tek doz (geç latent/bilinmeyen sürede: haftada 1 kez, gün 1, 8, 15) [1]", de: "Einmalgabe (bei Spätlatenz/unklarer Dauer: 1x wöchentlich an Tag 1, 8, 15) [1]", en: "Single dose (late latent/unknown duration: once weekly on days 1, 8, 15) [1]" },
           duration: { tr: "1 gün (geç latentte 3 hafta) [1]", de: "1 Tag (bei Spätlatenz 3 Wochen) [1]", en: "1 day (3 weeks in late latent) [1]" },
@@ -378,7 +378,7 @@
       prescriptions: [
         {
           substance: { tr: "Çinko oksit bariyer pastası (Candida varsa Nistatin 100.000 I.E./g + Çinko oksit)", de: "Zinkoxid-Schutzpaste (bei Candida: Nystatin 100.000 I.E./g + Zinkoxid)", en: "Zinc oxide barrier paste (if Candida: Nystatin 100,000 IU/g + zinc oxide)" },
-          product: "Multilind / Zinkpaste",
+          product: "Nystatin / Zinkoxid",
           use: { tr: "Temiz ve kuru bez bölgesine ince koruyucu tabaka halinde", de: "Dünn auf die gereinigte, trockene Windelregion auftragen", en: "Apply thinly to clean, dry diaper area" },
           frequency: { tr: "Her bez değişiminde (antimikotik eklenirse günde 2–4 kez) [1]", de: "Bei jedem Windelwechsel (mit Antimykotikum 2–4x täglich) [1]", en: "With every diaper change (if antifungal added: 2–4 times daily) [1]" },
           duration: { tr: "Belirtiler gerileyene kadar (Candida için iyileşme sonrası birkaç gün daha) [1]", de: "Bis zur Abheilung (bei Candida einige Tage darüber hinaus) [1]", en: "Until resolution (for Candida, continue a few days past clearance) [1]" },
@@ -402,7 +402,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g krem", de: "Mometasonfuroat 1 mg/g Creme", en: "Mometasone furoate 1 mg/g cream" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Aktif lila kenarlı yüzeysel morfea plaklarına ince tabaka", de: "Dünn auf aktive oberflächliche Plaques (Lilac Ring) auftragen", en: "Apply thinly to active superficial plaques (lilac ring)" },
           frequency: { tr: "Günde 1 kez [2]", de: "1x täglich [2]", en: "Once daily [2]" },
           duration: { tr: "3–4 hafta değerlendirme; uzun süreli kullanımda dermatoloji takibi [1][2]", de: "3–4 Wochen; längere Anwendung nur unter fachärztlicher Verlaufskontrolle [1][2]", en: "3–4 weeks review; longer courses under dermatology follow-up [1][2]" },

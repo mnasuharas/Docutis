@@ -19,8 +19,8 @@
         "Yaklaşık 12. haftada yanıtı, toleransı ve uygulama düzenini değerlendir. Derin ağrılı nodüller, devam eden skar oluşumu veya belirgin psikososyal yük varsa daha erken değerlendir."
       ],
       example: [
-        "Epiduo 0.1%/2.5% gel. For acne with comedones, papules and pustules from age 9. As a thin film once daily in the evening on affected areas. Contraindicated during pregnancy and when planning pregnancy. The prescriber determines duration.",
-        "Epiduo %0,1/%2,5 jel. Komedon, papül ve püstüllerin birlikte bulunduğu aknede 9 yaş ve üzeri için. Etkilenen alanlara akşamları günde bir kez ince tabaka halinde. Gebelikte ve gebelik planında kontrendikedir. Süreyi reçeteleyen hekim belirler."
+        "Adapalene 0.1% / benzoyl peroxide 2.5% gel. For acne with comedones, papules and pustules from age 9. As a thin film once daily in the evening on affected areas. Contraindicated during pregnancy and when planning pregnancy. The prescriber determines duration.",
+        "Adapalen %0,1 / benzoil peroksit %2,5 jel. Komedon, papül ve püstüllerin birlikte bulunduğu aknede 9 yaş ve üzeri için. Etkilenen alanlara akşamları günde bir kez ince tabaka halinde. Gebelikte ve gebelik planında kontrendikedir. Süreyi reçeteleyen hekim belirler."
       ],
       scope: [
         "The product information applies to this strength. Check the chosen product separately when changing strength, formulation or age group.",
@@ -92,8 +92,8 @@
         "Yanıtı ve toleransı kontrol et, göz yakınmalarını sor. Göz ağrısı, fotofobi veya görme değişikliği gecikmeden değerlendirilir."
       ],
       example: [
-        "Soolantra 10 mg/g cream for inflammatory papulopustular rosacea lesions in adults. Apply once daily for up to 4 months. The product information advises stopping if there is no improvement after 3 months.",
-        "Soolantra 10 mg/g krem, erişkinde papülopüstüler rozaseanın inflamatuvar lezyonları için. En fazla 4 ay, günde bir kez. Ürün bilgisi, 3 ayda düzelme olmazsa tedavinin sonlandırılmasını önerir."
+        "Ivermectin 10 mg/g cream for inflammatory papulopustular rosacea lesions in adults. Apply once daily for up to 4 months. The product information advises stopping if there is no improvement after 3 months.",
+        "İvermektin 10 mg/g krem, erişkinde papülopüstüler rozaseanın inflamatuvar lezyonları için. En fazla 4 ay, günde bir kez. Ürün bilgisi, 3 ayda düzelme olmazsa tedavinin sonlandırılmasını önerir."
       ],
       scope: [
         "This product indication covers inflammatory lesions in adults. Consult the product information for pregnancy and severe liver impairment. Ocular symptoms require their own assessment.",
@@ -122,8 +122,8 @@
         "Lokal reaksiyon yatışınca yanıtı değerlendir. Kalıcı veya değişen lezyonu yeniden incele. Tirbanibulin örneğinde ürün bilgisi, tedavi başlangıcından yaklaşık 8 hafta sonra yanıt değerlendirmesini belirtir."
       ],
       example: [
-        "Klisyri 10 mg/g ointment. Field therapy for Olsen grade 1 lesions of the face or scalp in adults, non-hyperkeratotic and non-hypertrophic. Apply once daily for 5 consecutive days to a field of up to 25 cm² under this EU product information.",
-        "Klisyri 10 mg/g merhem. Erişkinde yüz veya saçlı deride hiperkeratotik ve hipertrofik olmayan Olsen derece 1 lezyonlar için alan tedavisi. Bu AB ürün bilgisine göre en fazla 25 cm² alana, art arda 5 gün boyunca günde bir kez."
+        "Tirbanibulin 10 mg/g ointment. Field therapy for Olsen grade 1 lesions of the face or scalp in adults, non-hyperkeratotic and non-hypertrophic. Apply once daily for 5 consecutive days to a field of up to 25 cm² under this EU product information.",
+        "Tirbanibulin 10 mg/g merhem. Erişkinde yüz veya saçlı deride hiperkeratotik ve hipertrofik olmayan Olsen derece 1 lezyonlar için alan tedavisi. Bu AB ürün bilgisine göre en fazla 25 cm² alana, art arda 5 gün boyunca günde bir kez."
       ],
       scope: [
         "Verify the licensed site, lesion grade and treatment area before using a field product. Reassess suspicion of malignancy before field therapy.",
