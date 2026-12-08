@@ -561,3 +561,9 @@ Total third-party raster media files catalogued: **552**.
 | `assets/media/pink/pink-09-dermoscopy.jpg` | Pink Cases (pink-media.js) | " | CC BY 4.0 | [Source](https://www.mdpi.com/cancers/cancers-18-00153/article_deploy/html/images/cancers-18-00153-g007.png) |
 | `assets/media/quiz/acne-comedonal-forehead.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
 | `assets/media/quiz/psoriasis-extensor-plaques.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
+| `assets/media/hair/exclamation-mark-hairs.webp` | Scalp & Hair (hair-data.js) | Wikimedia Commons contributor | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Trichoscopy_AA.png) |
+| `assets/media/hair/androgenetic-alopecia.webp` | Scalp & Hair (hair-data.js) | BlaiserPascal | CC BY-SA 4.0 (adapted to WebP) | [Source](https://commons.wikimedia.org/wiki/File:Male-pattern_hair_loss.jpg) |
+| `assets/media/hair/alopecia-areata.webp` | Scalp & Hair (hair-data.js) | Kevlaraz | CC0 | [Source](https://commons.wikimedia.org/wiki/File:Alopecia_areata_bald_spot.jpg) |
+| `assets/media/hair/tinea-capitis.webp` | Scalp & Hair (hair-data.js) | Gzzz | CC BY-SA 4.0 (adapted to WebP) | [Source](https://commons.wikimedia.org/wiki/File:Teigne_tondante_enfant.jpg) |
+| `assets/media/hair/frontal-fibrosing-alopecia.webp` | Scalp & Hair (hair-data.js) | Tziotzios, C., Petridis, C., Dand, N. et al. | CC BY 4.0 | [Source](https://commons.wikimedia.org/wiki/File:Frontal_fibrosing_alopecia.webp) |
+| `assets/media/hair/scalp-seborrheic-dermatitis.webp` | Scalp & Hair (hair-data.js) | Mohammad2018 | CC BY-SA 4.0 (adapted to WebP) | [Source](https://commons.wikimedia.org/wiki/File:Cradle_cap_new_photo_help_in_diagnosis.jpg) |

@@ -47,7 +47,7 @@ test("Praxis treatment blocks use INN/Wirkstoff only in public clinical fields (
 
 test("Praxis pilot, chapters, handouts, Nail Changes and Biopsy public copy contain no drug brand names", () => {
   const hits = [];
-  for (const file of ["praxis-pilot-data.js", "praxis-chapters-de.js", "praxis-chapters-en.js", "praxis-handouts-de.js", "praxis-handouts-en.js", "nail-data.js", "biopsy-data.js"]) {
+  for (const file of ["praxis-pilot-data.js", "praxis-chapters-de.js", "praxis-chapters-en.js", "praxis-handouts-de.js", "praxis-handouts-en.js", "nail-data.js", "hair-data.js", "biopsy-data.js"]) {
     const lines = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
     lines.forEach((line, idx) => {
       if (/https?:\/\/|citation:|Fachinformation|EPAR|sourceUrl|url:/i.test(line)) return;

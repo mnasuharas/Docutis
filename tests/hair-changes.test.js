@@ -37,6 +37,7 @@ test("DOCUTIS_HAIR_DATA has valid trilingual schema, basics, red flags, sources,
     assert.ok(data.disclaimer[lang] && data.disclaimer[lang].length > 30, `missing disclaimer.${lang}`);
     assert.ok(data.basics.title[lang] && data.basics.intro[lang], `missing basics header.${lang}`);
     assert.ok(data.redFlags.title[lang] && data.redFlags.intro[lang], `missing redFlags header.${lang}`);
+    assert.ok(data.labPanel.title[lang] && data.labPanel.intro[lang], `missing labPanel header.${lang}`);
   }
 
   assert.ok(Array.isArray(data.sources) && data.sources.length >= 8);
@@ -65,9 +66,21 @@ test("DOCUTIS_HAIR_DATA has valid trilingual schema, basics, red flags, sources,
     assert.ok(item.sourceIds.every(id => sourceIds.has(id)));
   }
 
-  assert.ok(Array.isArray(data.records) && data.records.length >= 12);
+  assert.ok(Array.isArray(data.labPanel.items) && data.labPanel.items.length >= 4);
+  for (const item of data.labPanel.items) {
+    for (const lang of ["tr", "de", "en"]) {
+      assert.ok(item.label[lang] && item.text[lang]);
+      assert.doesNotMatch(item.text[lang], BRAND_RE, `brand name in labPanel.${lang}`);
+    }
+    assert.ok(item.sourceIds.every(id => sourceIds.has(id)));
+  }
+
+  assert.ok(Array.isArray(data.records) && data.records.length >= 22);
   const findingIds = new Set(data.records.filter(r => r.group === "finding").map(r => r.id));
+  const diagnosisIds = new Set(data.records.filter(r => r.group === "diagnosis").map(r => r.id));
   assert.ok(findingIds.size >= 12, "at least 12 trichoscopy finding records required");
+  assert.ok(diagnosisIds.size >= 10, "at least 10 diagnosis records required");
+  assert.ok(data.records.filter(r => r.image !== null).length >= 6, "at least 6 verified licensed images expected");
 
   const ids = new Set();
   const allowedLic = /^(CC BY|CC-BY|CC0|Public domain|PD)/i;

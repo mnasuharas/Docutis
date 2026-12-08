@@ -60,8 +60,107 @@
         id: 10,
         citation: "Stefanato CM. Histopathology of alopecia: a clinicopathological approach to diagnosis. Histopathology. 2010;56(1):24-38.",
         url: "https://pubmed.ncbi.nlm.nih.gov/20055903/"
+      },
+      {
+        id: 11,
+        citation: "Meah N, Wall D, York K, et al. The Alopecia Areata Consensus of Experts (ACE) study: Results of an international expert opinion on treatments for alopecia areata. J Am Acad Dermatol. 2020;83(1):123-130.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/32165196/"
+      },
+      {
+        id: 12,
+        citation: "Mayser P, Nenoff P, Reinel D, et al. S1 guidelines: Tinea capitis. J Dtsch Dermatol Ges. 2020;18(2):161-179.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/32073732/"
+      },
+      {
+        id: 13,
+        citation: "Vañó-Galván S, Molina-Ruiz AM, Serrano-Falcón C, et al. Frontal fibrosing alopecia: a multicenter review of 355 patients. J Am Acad Dermatol. 2014;70(4):670-678.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/24508293/"
+      },
+      {
+        id: 14,
+        citation: "Nast A, Altenburg A, Augustin M, et al. German S3-Guideline on the treatment of Psoriasis vulgaris, adapted from EuroGuiDerm — Part 2: Treatment monitoring and specific clinical or comorbid situations. J Dtsch Dermatol Ges. 2021;19(7):1092-1115.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/34288424/"
       }
     ],
+    labPanel: {
+      title: {
+        tr: "Laboratuvar İncelemeleri: Ne Zaman İstenir, Ne Zaman Gereksizdir?",
+        de: "Labordiagnostik: Wann sinnvoll, wann entbehrlich?",
+        en: "Laboratory Workup: When to Order, When Unnecessary"
+      },
+      intro: {
+        tr: "Yaygın (diffüz) veya açıklanamayan saç dökülmesinde hedefe yönelik temel testler seçilir; klinik olarak tipik olgularda geniş tarama panelleri genellikle gereksizdir.",
+        de: "Bei diffusem oder unklarem Haarausfall werden gezielte Basistests gewählt; bei klinisch eindeutigen Bildern sind breite Routinepanels meist entbehrlich.",
+        en: "In diffuse or unexplained hair loss, targeted baseline tests are helpful; broad untargeted screening panels are generally unnecessary when the clinical diagnosis is clear."
+      },
+      items: [
+        {
+          label: {
+            tr: "Ferritin ve tam kan sayımı",
+            de: "Ferritin & kleines Blutbild",
+            en: "Ferritin & complete blood count"
+          },
+          text: {
+            tr: "Diffüz telojen effluvium, kadın tipi dökülme, menstruasyon kaybı, vejetaryen beslenme veya yorgunluk öyküsünde demir depolarını değerlendirmek için temel testtir (inflamasyon varlığında CRP ile birlikte yorumlanır).",
+            de: "Basistest bei diffusem Telogeneffluvium, weiblicher Alopezie, starker Menstruation, fleischarmer Ernährung oder Müdigkeit (bei Entzündung zusammen mit CRP bewerten).",
+            en: "Core test in diffuse telogen effluvium, female-pattern thinning, heavy menses, restrictive diets, or fatigue (interpret alongside CRP if inflammation is possible)."
+          },
+          sourceIds: [8]
+        },
+        {
+          label: {
+            tr: "TSH (tiroid fonksiyonu)",
+            de: "TSH (Schilddrüsenfunktion)",
+            en: "TSH (thyroid function)"
+          },
+          text: {
+            tr: "Diffüz kronik dökülme, eşlik eden tiroid belirtileri veya otoimmün yatkınlık (ör. alopecia areata'da klinik kuşku varsa) durumlarında istenir.",
+            de: "Indiziert bei chronischem diffusem Effluvium, Schilddrüsensymptomen oder klinischem Verdacht auf Autoimmunerkrankungen (z. B. bei Alopecia areata mit Hinweisen).",
+            en: "Ordered for chronic diffuse shedding, thyroid symptoms, or clinical suspicion of autoimmune comorbidity (e.g. symptomatic alopecia areata)."
+          },
+          sourceIds: [8, 9]
+        },
+        {
+          label: {
+            tr: "25-OH D vitamini (ve seçilmiş olgularda çinko/B12)",
+            de: "25-OH-Vitamin D (ggf. Zink/Vitamin B12 bei Risiko)",
+            en: "25-OH Vitamin D (zinc/B12 only if risk factors)"
+          },
+          text: {
+            tr: "Beslenme kısıtlılığı, malabsorpsiyon, düşük güneş maruziyeti veya kronik diffüz dökülmede destekleyici olarak değerlendirilebilir; tek başına spesifik tanı testi değildir.",
+            de: "Ergänzend sinnvoll bei Mangelernährung, Malabsorption, geringer Sonnenexposition oder chronischem diffusem Haarausfall; kein spezifischer Einzeltest.",
+            en: "May be considered as an adjunct in restricted diets, malabsorption, low sun exposure, or chronic diffuse shedding; not a standalone diagnostic test."
+          },
+          sourceIds: [8]
+        },
+        {
+          label: {
+            tr: "Hormon paneli (yalnızca seçilmiş olgularda)",
+            de: "Hormonstatus (nur bei klinischem Verdacht)",
+            en: "Hormone panel (selected cases only)"
+          },
+          text: {
+            tr: "Yalnızca kadınlarda hiperandrojenizm ipuçları varsa (düzensiz adet, hirsutizm, şiddetli/dirençli akne, virilizasyon, infertilite): sabah erken fazda total/serbest testosteron, DHEA-S, prolaktin ve gerekirse 17-OH-progesteron değerlendirilir.",
+            de: "Nur bei Frauen mit Hinweisen auf Hyperandrogenämie (Zyklusstörungen, Hirsutismus, schwere Akne, Virilisierung, Kinderwunsch): morgens frühzyklisch Testosteron (gesamt/frei), DHEA-S, Prolaktin, ggf. 17-OH-Progesteron.",
+            en: "Only in women with clinical clues of hyperandrogenism (irregular menses, hirsutism, severe/refractory acne, virilisation, infertility): early-morning follicular-phase total/free testosterone, DHEA-S, prolactin, and 17-OH-progesterone as indicated."
+          },
+          sourceIds: [8]
+        },
+        {
+          label: {
+            tr: "Ne zaman gereksizdir?",
+            de: "Wann sind Laborwerte entbehrlich?",
+            en: "When is lab testing unnecessary?"
+          },
+          text: {
+            tr: "Tipik erkek tipi androgenetik alopesi, ek sistemik bulgusu olmayan sınırlı alopecia areata, net bir akut tetikleyici (doğum, yüksek ateş, cerrahi) sonrası kendiliğinden gerileyen akut telojen effluvium veya belirgin tinea capitis/trikotillomani olgularında rutin geniş kan paneli gerekmez.",
+            de: "Bei typischer männlicher androgenetischer Alopezie, begrenzter Alopecia areata ohne Begleitsymptome, selbstlimitierendem akutem Telogeneffluvium nach klarem Auslöser (Geburt, Fieber, OP) oder eindeutiger Tinea capitis/Trichotillomanie sind breite Blutpanels nicht erforderlich.",
+            en: "Broad blood panels are unnecessary in classic male-pattern androgenetic alopecia, limited asymptomatic alopecia areata, self-resolving acute telogen effluvium after a clear trigger (postpartum, febrile illness, surgery), or clear tinea capitis/trichotillomania."
+          },
+          sourceIds: [8, 9, 12]
+        }
+      ]
+    },
     basics: {
       title: {
         tr: "Temel Bilgiler: Anatomi, Saç Siklusu ve Muayene",
@@ -341,7 +440,23 @@
           en: "These hairs form when a follicle abruptly pauses during active growth; they signal current activity but do not mean the follicle has been destroyed."
         },
         sourceIds: [1, 2, 9],
-        image: null
+        image: {
+          src: "assets/media/hair/exclamation-mark-hairs.webp",
+          alt: {
+            tr: "Trikoskopide proksimali incelmiş kısa ünlem işareti saçlar",
+            de: "Trichoskopie mit proximal verschmälerten Ausrufezeichenhaaren",
+            en: "Trichoscopy showing short proximally tapered exclamation mark hairs"
+          },
+          caption: {
+            tr: "Alopecia areata'da tipik ünlem işareti saçların trikoskopik görünümü.",
+            de: "Typische Ausrufezeichenhaare in der Trichoskopie bei Alopecia areata.",
+            en: "Classic exclamation mark hairs on trichoscopy in alopecia areata."
+          },
+          author: "Wikimedia Commons contributor",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          sourceUrl: "https://commons.wikimedia.org/wiki/File:Trichoscopy_AA.png"
+        }
       },
       {
         id: "broken-hairs",
@@ -797,6 +912,706 @@
           en: "Microscopic blood-vessel patterns on trichoscopy help distinguish inflammatory conditions such as seborrheic dermatitis, psoriasis, and lupus; when uncertain, a biopsy provides clarity."
         },
         sourceIds: [1, 4, 7],
+        image: null
+      },
+      {
+        id: "androgenetic-alopecia",
+        group: "diagnosis",
+        title: {
+          tr: "Androgenetik Alopesi (Erkek ve Kadın Tipi)",
+          de: "Androgenetische Alopezie (Männliches & Weibliches Muster)",
+          en: "Androgenetic Alopecia (Male & Female Pattern)"
+        },
+        subtitle: {
+          tr: "Genetik-hormonal duyarlılığa bağlı ilerleyici folikül minyatürizasyonu",
+          de: "Genetisch-hormonell bedingte fortschreitende Follikelminiaturisierung",
+          en: "Progressive patterned follicular miniaturisation"
+        },
+        clinicalClues: {
+          tr: "Erkeklerde bitemporal gerileme ve verteks seyrelmesi (Hamilton-Norwood paterni); kadınlarda ön saç çizgisi genellikle korunurken santral ayrım çizgisinde genişleme (Ludwig/Sinclair paterni). Genellikle skarsız, yavaş ilerleyici ve semptomsuzdur; çekme testi çoğunlukla negatiftir.",
+          de: "Bei Männern bitemporale Geheimratsecken und Tonsur (Hamilton-Norwood); bei Frauen meist erhaltener frontaler Haaransatz mit Verbreiterung des Mittelscheitels (Ludwig/Sinclair). Langsam progredient, nicht vernarbend, meist symptomlos; Zupftest in der Regel negativ.",
+          en: "In men, bitemporal recession and vertex thinning (Hamilton-Norwood); in women, widening of the central part with relative preservation of the frontal hairline (Ludwig/Sinclair). Slowly progressive, non-scarring, usually asymptomatic, with a typically negative pull test."
+        },
+        trichoscopy: {
+          tr: "Frontal/verteks alanında >%20 saç çapı farklılığı (anizotrikozis), kısa vellus saçlarda artış, tek saçlı foliküler ünitelerin artması, peripilar kahverengi halo ve ileri evrede dağınık sarı noktalar. Oksipital kontrol alanına göre belirgin fark tanısal değeri artırır.",
+          de: "Frontal/Scheitel >20 % Haardurchmesser-Variabilität (Anisotrichose), Zunahme kurzer Vellushaare, mehr Einzelhaar-Einheiten, peripilärer brauner Halo und im fortgeschrittenen Stadium vereinzelte gelbe Punkte; deutlicher Kontrast zum okzipitalen Kontrollareal.",
+          en: ">20% hair shaft diameter diversity (anisotrichosis) over frontal/vertex scalp, increased short vellus hairs, more single-hair follicular units, brown peripilar sign, and scattered yellow dots in advanced stages; clear contrast versus occipital control."
+        },
+        findingIds: ["vellus-anisotrichosis", "peripilar-sign", "yellow-dots"],
+        differentials: {
+          tr: [
+            "Kronik telojen effluvium (yaygın dökülme, belirgin anizotrikozis yok)",
+            "Diffüz alopecia areata / incognita (sarı ve siyah noktalar belirgin)",
+            "Frontal fibrozan alopesi (ön saç çizgisinde vellus kaybı, kaş seyrelmesi, skatrisyel)",
+            "Demir eksikliği veya tiroid disfonksiyonuna bağlı diffüz seyrelme"
+          ],
+          de: [
+            "Chronisches Telogeneffluvium (diffus, ohne ausgeprägte Anisotrichose)",
+            "Diffuse Alopecia areata / incognita (gelbe und schwarze Punkte dominant)",
+            "Frontal fibrosierende Alopezie (Vellusverlust am Haaransatz, Augenbrauenverlust, vernarbend)",
+            "Diffuses Effluvium bei Eisenmangel oder Schilddrüsenstörung"
+          ],
+          en: [
+            "Chronic telogen effluvium (diffuse without marked anisotrichosis)",
+            "Diffuse alopecia areata / incognita (prominent yellow and black dots)",
+            "Frontal fibrosing alopecia (hairline vellus loss, eyebrow thinning, scarring)",
+            "Diffuse thinning secondary to iron deficiency or thyroid dysfunction"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Tipik klinik ve trikoskopi paterninde biyopsi gerekmez. Hızlı ilerleme, kadınlarda hiperandrojenizm belirtileri, perifoliküler eritem/skuam veya skatrisyel alan şüphesi varsa dermatoloji/endokrinoloji değerlendirmesi ve gerekirse 4 mm punch biyopsi düşünülür.",
+          de: "Bei typischem klinischem und trichoskopischem Bild keine Biopsie nötig. Bei rascher Progression, Hyperandrogenämie-Zeichen, perifollikulärem Erythem/Schuppung oder Vernarbungsverdacht dermatologische/endokrinologische Abklärung bzw. 4-mm-Stanze.",
+          en: "Biopsy is unnecessary in classic presentations. Consider dermatology/endocrine evaluation—or 4 mm punch biopsy—if progression is rapid, hyperandrogenism is suspected in women, or perifollicular inflammation/scarring appears."
+        },
+        management: {
+          tr: "Kanıta dayalı genel çerçeve (etken madde): topikal minoksidil (%2–%5 solüsyon/köpük) erkek ve kadınlarda ilk basamak seçeneklerdendir; erkeklerde oral finasterid (1 mg/gün) veya topikal finasterid; seçilmiş kadın olgularda uygun kontrasepsiyonla antiandrojen seçenekler (ör. spironolakton veya siproteron asetat) ve seçilmiş hastalarda saç nakli. Yanıt değerlendirmesi için en az 6–12 ay düzenli kullanım gerekir.",
+          de: "Evidenzbasierter Rahmen (Wirkstoffe): topisches Minoxidil (2–5 % Lösung/Schaum) bei Männern und Frauen als Erstlinienoption; bei Männern orales Finasterid (1 mg/Tag) bzw. topisches Finasterid; bei ausgewählten Frauen unter sicherer Kontrazeption ggf. Antiandrogene (z. B. Spironolacton) sowie Haartransplantation bei geeigneten Patienten. Beurteilung des Ansprechens nach mindestens 6–12 Monaten.",
+          en: "Evidence-based framework (INN): topical minoxidil (2–5% solution/foam) is a first-line option in men and women; oral finasteride (1 mg/day) or topical finasteride in men; selected women with reliable contraception may be considered for antiandrogens (e.g. spironolactone); hair transplantation in suitable candidates. Allow at least 6–12 months to judge response."
+        },
+        patientExplanation: {
+          tr: "Bu dökülme türünde saç kökleri kaybolmaz, zamanla küçülerek daha ince teller üretir. Düzenli ve uzun süreli kanıta dayalı yaklaşımlarla sürecin yavaşlatılması ve yoğunluğun korunması hedeflenir; etkiyi görmek genellikle 6 ay ve üzeri sürer.",
+          de: "Bei dieser Form gehen die Haarfollikel nicht verloren, sondern bilden schrittweise feinere Haare. Ziel evidenzbasierter Therapien ist es, das Fortschreiten zu bremsen und die Dichte zu stabilisieren; sichtbare Effekte brauchen meist mindestens 6 Monate.",
+          en: "In pattern hair thinning, follicles gradually shrink to produce finer hairs rather than disappearing abruptly. Evidence-based treatments aim to slow thinning and preserve density, typically requiring at least 6 months to assess."
+        },
+        sourceIds: [3, 8],
+        image: {
+          src: "assets/media/hair/androgenetic-alopecia.webp",
+          alt: {
+            tr: "Verteks bölgesinde erkek tipi androgenetik alopesi seyrelmesi",
+            de: "Ausdünnung im Scheitelbereich bei männlicher androgenetischer Alopezie",
+            en: "Vertex hair thinning in male-pattern androgenetic alopecia"
+          },
+          caption: {
+            tr: "Erkek tipi androgenetik alopeside verteks bölgesinde belirgin seyrelme.",
+            de: "Deutliche Tonsur-Ausdünnung bei männlicher androgenetischer Alopezie.",
+            en: "Characteristic vertex thinning in male-pattern androgenetic alopecia."
+          },
+          author: "BlaiserPascal",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          sourceUrl: "https://commons.wikimedia.org/wiki/File:Male-pattern_hair_loss.jpg"
+        }
+      },
+      {
+        id: "alopecia-areata",
+        group: "diagnosis",
+        title: {
+          tr: "Alopecia Areata (Saçkıran)",
+          de: "Alopecia areata (Kreisrunder Haarausfall)",
+          en: "Alopecia Areata"
+        },
+        subtitle: {
+          tr: "İmmün aracılı, skarsız, keskin sınırlı yamalı veya yaygın saç dökülmesi",
+          de: "Immunvermittelter, nicht vernarbender, umschriebener oder ausgedehnter Haarausfall",
+          en: "Immune-mediated, non-scarring patchy or extensive hair loss"
+        },
+        clinicalClues: {
+          tr: "Genellikle ani başlangıçlı, keskin sınırlı, pürüzsüz, skuamsız ve skarsız yuvarlak/oval plaklar; sakal, kaş, kirpik veya vücut kılları da tutulabilir. Tırnaklarda ince düzenli pitting (yüksük tırnak) eşlik edebilir. Aktif kenarda çekme testi pozitiftir.",
+          de: "Meist plötzlich auftretende, scharf begrenzte, glatte, schuppenfreie, nicht vernarbende Herde; auch Bart, Brauen, Wimpern oder Körperhaar können betroffen sein. Nagelbeteiligung (feine Tüpfel) möglich. Am aktiven Rand positiver Zupftest.",
+          en: "Typically sudden, sharply demarcated, smooth, non-scaling, non-scarring round/oval patches; beard, brows, lashes, or body hair may be involved. Fine geometric nail pitting can accompany it. Pull test is positive at the active border."
+        },
+        trichoscopy: {
+          tr: "Sarı noktalar, siyah noktalar, ünlem işareti saçlar (aktif hastalık göstergesi), kırık saçlar ve iyileşme döneminde kısa vellus / domuz kuyruğu (pigtail) yeniden uzayan saçlar; folikül ağızları korunmuştur.",
+          de: "Gelbe Punkte, schwarze Punkte, Ausrufezeichenhaare (Aktivitätsmarker), abgebrochene Haare sowie in der Abheilung kurze Vellus- bzw. Pigtail-Haare; Follikelostien bleiben erhalten.",
+          en: "Yellow dots, black dots, exclamation mark hairs (activity marker), broken hairs, and short vellus or pigtail regrowing hairs during recovery; follicular openings remain preserved."
+        },
+        findingIds: ["yellow-dots", "black-dots", "exclamation-mark-hairs", "broken-hairs"],
+        differentials: {
+          tr: [
+            "Tinea capitis (skuam, inflamasyon, virgül/tirbuşon saçlar — özellikle çocuklarda dışlanmalı)",
+            "Trikotillomani (düzensiz sınır, farklı boylarda kırıklar, alev saç, V işareti)",
+            "Sekonder sifiliz (güve yeniği patern — seroloji düşünülmeli)",
+            "Erken skatrisyel alopesi (folikül ağızlarında kayıp ve perifoliküler eritem/skuam)"
+          ],
+          de: [
+            "Tinea capitis (Schuppung, Entzündung, Komma-/Korkenzieherhaare — besonders bei Kindern ausschließen)",
+            "Trichotillomanie (unregelmäßiger Rand, variierende Bruchlängen, Flammenhaare, V-Zeichen)",
+            "Sekundäre Syphilis (Mottenfraß-Muster — Serologie erwägen)",
+            "Frühe vernarbende Alopezie (Ostienverlust und perifollikuläres Erythem/Schuppung)"
+          ],
+          en: [
+            "Tinea capitis (scaling, inflammation, comma/corkscrew hairs — rule out especially in children)",
+            "Trichotillomania (irregular border, variable breaks, flame hairs, V-sign)",
+            "Secondary syphilis (moth-eaten pattern — consider serology)",
+            "Early scarring alopecia (loss of ostia and perifollicular erythema/scale)"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Tipik olgularda biyopsi gerekmez; ancak diffüz (incognita) patern, skatrisyel kuşku veya tedaviye dirençli atipik plaklarda biyopsi düşünülebilir. Yaygın tutulum (SALT >%50), hızlı progresyon, ofiyazis paterni veya belirgin psikososyal etki durumlarında dermatoloji uzmanına sevk edilir.",
+          de: "Bei typischem Befund keine Biopsie nötig; bei diffuser Form (incognita), Vernarbungsverdacht oder atypischem Verlauf Biopsie erwägen. Bei ausgedehntem Befall (SALT >50 %), rascher Progression, Ophiasis-Muster oder hoher psychosozialer Belastung fachdermatologische Überweisung.",
+          en: "Biopsy is rarely needed in classic patches, though helpful in diffuse (incognita) or atypical/scarring-like cases. Refer to dermatology for extensive involvement (SALT >50%), rapid progression, ophiasis pattern, or significant psychosocial impact."
+        },
+        management: {
+          tr: "Sınırlı plaklarda spontan iyileşme sıktır; topikal yüksek potent kortikosteroidler (ör. klobetazol propionat) veya erişkinlerde intralezyonel triamsinolon asetonid sık tercih edilir. Geniş/kronik olgularda topikal immünoterapi (ör. difenilsiklopropenon) ve ağır erişkin/adolesan olgularda ruhsatlı oral JAK inhibitörleri (barisitinib, ritlecitinib) uzman takibinde değerlendirilir.",
+          de: "Bei begrenzten Herden häufig Spontanremission; topische hochpotente Kortikosteroide (z. B. Clobetasolpropionat) oder bei Erwachsenen intraläsionales Triamcinolonacetonid. Bei ausgedehntem/chronischem Verlauf topische Immuntherapie (z. B. Diphenylcyclopropenon) sowie bei schwerer Ausprägung zugelassene orale JAK-Inhibitoren (Baricitinib, Ritlecitinib) unter fachärztlicher Führung.",
+          en: "Limited patches frequently regrow spontaneously; potent topical corticosteroids (e.g. clobetasol propionate) or intralesional triamcinolone acetonide (in adults) are common options. Extensive or chronic disease may warrant topical immunotherapy (e.g. diphenylcyclopropenone) or, in severe cases, approved oral JAK inhibitors (baricitinib, ritlecitinib) under specialist care."
+        },
+        patientExplanation: {
+          tr: "Alopecia areata bulaşıcı değildir ve saç kökleri kalıcı olarak yok olmaz; bağışıklık sisteminin saç köklerine geçici olarak yönelmesiyle oluşur. Birçok sınırlı plakta saçlar aylar içinde kendiliğinden veya lokal destekle yeniden çıkabilir.",
+          de: "Alopecia areata ist nicht ansteckend und zerstört die Haarfollikel nicht dauerhaft; das Immunsystem hemmt vorübergehend das Wachstum. Bei begrenzten Herden wachsen die Haare oft innerhalb von Monaten wieder nach.",
+          en: "Alopecia areata is not contagious and does not permanently destroy hair follicles; the immune system temporarily pauses growth. Many limited patches regrow over months either spontaneously or with targeted therapy."
+        },
+        sourceIds: [1, 9, 11],
+        image: {
+          src: "assets/media/hair/alopecia-areata.webp",
+          alt: {
+            tr: "Oksipital saçlı deride keskin sınırlı pürüzsüz alopecia areata plağı",
+            de: "Scharf begrenzter glatter Herd einer Alopecia areata okzipital",
+            en: "Sharply demarcated smooth patch of alopecia areata on the occipital scalp"
+          },
+          caption: {
+            tr: "Oksipital saçlı deride keskin sınırlı, skuamsız ve skarsız alopecia areata plağı.",
+            de: "Scharf begrenzter, schuppenfreier, nicht vernarbender Herd einer Alopecia areata.",
+            en: "Sharply demarcated, non-scaly, non-scarring patch of alopecia areata."
+          },
+          author: "Kevlaraz",
+          license: "CC0",
+          licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          sourceUrl: "https://commons.wikimedia.org/wiki/File:Alopecia_areata_bald_spot.jpg"
+        }
+      },
+      {
+        id: "telogen-effluvium",
+        group: "diagnosis",
+        title: {
+          tr: "Telojen Effluvium",
+          de: "Telogeneffluvium",
+          en: "Telogen Effluvium"
+        },
+        subtitle: {
+          tr: "Tetikleyici sonrası 2–4 ayda başlayan yaygın, skarsız saç dökülmesi",
+          de: "Diffuser, nicht vernarbender Haarausfall 2–4 Monate nach einem Auslöser",
+          en: "Diffuse, non-scarring shedding beginning 2–4 months after a trigger"
+        },
+        clinicalClues: {
+          tr: "Yıkama ve tarama sırasında fark edilen yaygın yoğun dökülme; saçlı deride yamalı kellik veya skar yoktur. Öyküde 2–4 ay öncesinde yüksek ateş/enfeksiyon, doğum, cerrahi, hızlı kilo kaybı, yoğun stres veya yeni ilaç değişikliği sorgulanır. Akut fazda çekme testi diffüz olarak pozitiftir (telojen kökler).",
+          de: "Deutlich vermehrter diffuser Haarausfall beim Waschen/Kämmen ohne umschriebene kahle Areale oder Vernarbung. Anamnestisch Auslöser 2–4 Monate zuvor (Fieber/Infekt, Geburt, OP, Gewichtsverlust, starker Stress, Medikamentenwechsel). Im akuten Schub diffus positiver Zupftest.",
+          en: "Noticeable diffuse shedding during washing or brushing without discrete bald patches or scarring. Ask about triggers 2–4 months earlier (febrile illness, childbirth, surgery, rapid weight loss, major stress, medication changes). Pull test is diffusely positive in the acute phase."
+        },
+        trichoscopy: {
+          tr: "Tanı dışlama ile desteklenir: belirgin anizotrikozis (>%20) yoktur, folikül ağızları tamamen korunmuştur, sarı/siyah nokta veya skatrisyel bulgu yoktur. İyileşme döneminde çok sayıda kısa, dik, sivri uçlu yeniden uzayan saç ve geçici boş foliküller görülebilir.",
+          de: "Ausschlussdiagnose in der Trichoskopie: keine ausgeprägte Anisotrichose (>20 %), vollständig erhaltene Ostien, keine gelben/schwarzen Punkte oder Vernarbungszeichen. In der Erholungsphase zahlreiche kurze, aufrechte Nachwuchshaare.",
+          en: "Largely a trichoscopic diagnosis of exclusion: no marked anisotrichosis (>20%), fully preserved ostia, and no yellow/black dots or scarring signs. Numerous short, upright, tapered regrowing hairs appear during recovery."
+        },
+        findingIds: ["vellus-anisotrichosis", "peripilar-sign"],
+        differentials: {
+          tr: [
+            "Kadın tipi androgenetik alopesi (kronik seyir, frontal > oksipital anizotrikozis)",
+            "Diffüz alopecia areata / incognita (sarı noktalar ve kısa vellus kümeleri)",
+            "Anajen effluvium (tetikleyiciden günler-haftalar sonra çok hızlı dökülme)",
+            "Demir eksikliği, hipotiroidi/hipertiroidi veya ilaç ilişkili dökülme"
+          ],
+          de: [
+            "Weibliche androgenetische Alopezie (chronisch, frontal > okzipital Anisotrichose)",
+            "Diffuse Alopecia areata / incognita (gelbe Punkte und Vellus-Cluster)",
+            "Anageneffluvium (sehr rascher Verlust Tage bis Wochen nach Auslöser)",
+            "Eisenmangel, Schilddrüsenfunktionsstörung oder Medikamentennebenwirkung"
+          ],
+          en: [
+            "Female-pattern androgenetic alopecia (chronic, frontal > occipital anisotrichosis)",
+            "Diffuse alopecia areata / incognita (yellow dots and vellus clusters)",
+            "Anagen effluvium (rapid loss days to weeks after trigger)",
+            "Iron deficiency, thyroid dysfunction, or drug-induced shedding"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Biyopsi genellikle gerekmez. Dökülme 6 aydan uzun sürerse (kronik telojen effluvium), belirgin açılma/incelme eşlik ederse veya hedefli laboratuvarda (ferritin, TSH, D vitamini) anormallik saptanırsa ayrıntılı dermatoloji değerlendirmesi planlanır.",
+          de: "Biopsie in der Regel nicht erforderlich. Bei Dauer >6 Monate (chronisches Telogeneffluvium), sichtbarer Ausdünnung oder auffälligen Basislaborwerten (Ferritin, TSH, Vitamin D) gezielte fachärztliche Abklärung.",
+          en: "Biopsy is usually unnecessary. Refer or reassess if shedding persists beyond 6 months (chronic telogen effluvium), visible thinning progresses, or targeted baseline labs (ferritin, TSH, vitamin D) are abnormal."
+        },
+        management: {
+          tr: "Temel yaklaşım tetikleyicinin belirlenip düzeltilmesi (demir eksikliği, tiroid bozukluğu, beslenme açığı, sorumlu ilaç gözden geçirilmesi) ve hastanın rahatlatılmasıdır. Akut olgular çoğunlukla 3–6 ay içinde kendiliğinden toparlar; kronik veya AGA ile örtüşen olgularda topikal minoksidil değerlendirilebilir.",
+          de: "Im Vordergrund stehen Ursachenbehebung (Eisenmangel, Schilddrüse, Nährstoffdefizit, Medikamentencheck) und beruhigende Aufklärung. Akute Verläufe normalisieren sich meist binnen 3–6 Monaten; bei chronischem Verlauf oder begleitender AGA kann topisches Minoxidil erwogen werden.",
+          en: "Primary management is identifying and correcting triggers (iron deficiency, thyroid disorder, nutritional gap, medication review) plus reassurance. Acute episodes typically self-resolve over 3–6 months; topical minoxidil may be considered in chronic cases or overlapping AGA."
+        },
+        patientExplanation: {
+          tr: "Vücudunuzun birkaç ay önce yaşadığı bir stres, hastalık veya değişim nedeniyle normalden fazla saç aynı anda dinlenme fazına geçmiştir. Saç kökleri sağlamdır; tetikleyici ortadan kalktığında dökülme genellikle birkaç ay içinde yavaşlar ve yeni saçlar uzar.",
+          de: "Durch einen Auslöser vor einigen Monaten sind vorübergehend mehr Haare gleichzeitig in die Ruhephase gewechselt. Die Follikel sind intakt; nach Wegfall der Ursache beruhigt sich der Haarausfall meist innerhalb weniger Monate.",
+          en: "A trigger a few months ago shifted more follicles than usual into the resting phase at the same time. Your follicles remain healthy; once the trigger resolves, shedding typically eases over several months as new hairs grow."
+        },
+        sourceIds: [1, 4, 8],
+        image: null
+      },
+      {
+        id: "tinea-capitis",
+        group: "diagnosis",
+        title: {
+          tr: "Tinea Capitis (Saçlı Deri Mantarı)",
+          de: "Tinea capitis (Kopfhautmykose)",
+          en: "Tinea Capitis"
+        },
+        subtitle: {
+          tr: "Dermatofitlere bağlı skuamlı veya inflamatuvar saçlı deri enfeksiyonu",
+          de: "Dermatophyten-Infektion der Kopfhaut (schuppend bis entzündlich)",
+          en: "Dermatophyte fungal infection of the scalp and hair shafts"
+        },
+        clinicalClues: {
+          tr: "Özellikle çocuklarda skuamlı, kırık saçlı bir veya birden fazla plak (gri plak veya siyah nokta tipi) ya da püstüler, ağrılı, yumuşak şiş plak (kerion). Sıklıkla oksipital/servikal lenfadenopati eşlik eder; ev içi temaslılar ve evcil hayvan teması sorgulanır.",
+          de: "Besonders bei Kindern schuppende Herde mit kurz abgebrochenen Haaren oder stark entzündliche, pustulöse, druckdolente Schwellung (Kerion). Häufig okzipitale/zervikale Lymphadenopathie; Kontaktpersonen und Tierkontakte erfragen.",
+          en: "Especially in children, scaly patches with short broken hairs or a boggy, tender, pustular plaque (kerion). Often accompanied by occipital/cervical lymphadenopathy; ask about household contacts and pets."
+        },
+        trichoscopy: {
+          tr: "Virgül saçlar, tirbuşon saçlar, mors kodu (barkod) saçları, zikzak saçlar, siyah noktalar, kırık saçlar ve perifoliküler/yaygın beyazımsı skuam. Trikoskopi hızlı ön değerlendirme sağlar ancak mikolojik örneklemenin yerini almaz.",
+          de: "Kommahaare, Korkenzieherhaare, Morsecode-Haare, Zickzackhaare, schwarze Punkte, abgebrochene Haare und weißliche Schuppung. Die Trichoskopie lenkt rasch den Verdacht, ersetzt aber nicht die Mykologie.",
+          en: "Comma hairs, corkscrew hairs, Morse-code hairs, zigzag hairs, black dots, broken hairs, and whitish scaling. Trichoscopy provides rapid bedside orientation but does not replace mycological confirmation."
+        },
+        findingIds: ["comma-corkscrew-hairs", "black-dots", "broken-hairs"],
+        differentials: {
+          tr: [
+            "Alopecia areata (skuamsız, ünlem işareti saçlar)",
+            "Seboreik dermatit / Psoriazis (kırık saç ve virgül/tirbuşon saç yok)",
+            "Bakteriyel folikülit veya disekan selülit (kerion ile karışabilir; gereksiz cerrahi drenajdan kaçınılmalı)",
+            "Trikotillomani (alev saç, V işareti, mikoloji negatif)"
+          ],
+          de: [
+            "Alopecia areata (schuppenfrei, Ausrufezeichenhaare)",
+            "Seborrhoische Dermatitis / Psoriasis (keine Komma-/Korkenzieherhaare)",
+            "Bakterielle Follikulitis oder Cellulitis dissecans (Kerion nicht unnötig inzidieren)",
+            "Trichotillomanie (Flammenhaare, V-Zeichen, Mykologie negativ)"
+          ],
+          en: [
+            "Alopecia areata (non-scaly, exclamation mark hairs)",
+            "Seborrheic dermatitis / psoriasis (no comma/corkscrew hairs)",
+            "Bacterial folliculitis or dissecting cellulitis (avoid unnecessary incision/drainage of kerion)",
+            "Trichotillomania (flame hairs, V-sign, negative mycology)"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Tanı biyopsiden ziyade mikolojik örnekleme (skuam ve koparılan saç kökünden KOH, kültür ve/veya PCR) ile doğrulanır. Kerion varlığında, bebek/küçük çocuklarda, yaygın inflamasyonda veya tedavi yanıtı zayıfsa dermatoloji değerlendirmesi gerekir.",
+          de: "Die Sicherung erfolgt mykologisch (Schuppen und epilierte Haarwurzeln für Nativpräparat, Kultur und/oder PCR), nicht primär per Biopsie. Bei Kerion, Kleinkindern, starker Entzündung oder Therapieversagen dermatologische Vorstellung.",
+          en: "Confirmation relies on mycological sampling (scales and plucked hair roots for KOH, culture, and/or PCR) rather than biopsy. Refer to dermatology for kerion, infants, severe inflammation, or poor treatment response."
+        },
+        management: {
+          tr: "Tek başına topikal antifungal krem saç folikülü içine yeterince ulaşmaz; etken türe göre sistemik antifungal tedavi gerekir (ör. Trichophyton türlerinde terbinafin, Microsporum türlerinde itrakonazol veya griseofulvin; kilo ve güncel kılavuza göre). Yardımcı olarak ketokonazol veya selenyum sülfid içeren şampuanlar bulaşı azaltır; tarak/havlu hijyeni ve temaslı kontrolü önemlidir.",
+          de: "Eine rein topische Therapie dringt nicht ausreichend in den Follikel ein; erforderlich ist eine erregerangepasste systemische Antimykotika-Therapie (z. B. Terbinafin bei Trichophyton, Itraconazol oder Griseofulvin bei Microsporum gemäß Leitlinie/Körpergewicht). Begleitend antimykotische Shampoos (z. B. Ketoconazol oder Selendisulfid) zur Reduktion der Übertragung sowie Umgebungs- und Kontakthygiene.",
+          en: "Topical antifungals alone do not penetrate the hair follicle adequately; species-directed systemic antifungal therapy is required (e.g. terbinafine for Trichophyton; itraconazole or griseofulvin for Microsporum per guidelines/weight). Adjunctive ketoconazole or selenium sulfide shampoo helps reduce shedding; check contacts and shared combs/towels."
+        },
+        patientExplanation: {
+          tr: "Saçlı deri mantarı bulaşıcı ancak tedavi edilebilir bir enfeksiyondur; mantar saç kökünün derininde yerleştiği için şampuanlara ek olarak ağızdan mantar ilacı gerekir. Ev içi tarak, şapka ve yastık kılıfı paylaşımından kaçınmak önemlidir.",
+          de: "Kopfhautpilz ist ansteckend, aber gut behandelbar. Da der Pilz tief im Haarfollikel sitzt, sind zusätzlich zu medizinischem Shampoo Tabletten oder Saft erforderlich; Kämme, Mützen und Handtücher sollten nicht geteilt werden.",
+          en: "Scalp ringworm is contagious but treatable. Because the fungus sits deep inside the hair follicle, oral antifungal medication is needed alongside medicated shampoo; avoid sharing combs, hats, or towels."
+        },
+        sourceIds: [6, 12],
+        image: {
+          src: "assets/media/hair/tinea-capitis.webp",
+          alt: {
+            tr: "Çocuk saçlı derisinde skuamlı ve kırık saçlı tinea capitis plağı",
+            de: "Schuppender Herd mit abgebrochenen Haaren bei kindlicher Tinea capitis",
+            en: "Scaly patch with short broken hairs in childhood tinea capitis"
+          },
+          caption: {
+            tr: "Çocuk saçlı derisinde ince skuam ve kısa kırık saçlarla seyreden tinea capitis plağı.",
+            de: "Tinea capitis bei einem Kind mit feiner Schuppung und kurz abgebrochenen Haaren.",
+            en: "Childhood tinea capitis presenting with fine scaling and short broken hairs."
+          },
+          author: "Gzzz",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          sourceUrl: "https://commons.wikimedia.org/wiki/File:Teigne_tondante_enfant.jpg"
+        }
+      },
+      {
+        id: "lichen-planopilaris",
+        group: "diagnosis",
+        title: {
+          tr: "Liken Planopilaris (LPP)",
+          de: "Lichen planopilaris (LPP)",
+          en: "Lichen Planopilaris (LPP)"
+        },
+        subtitle: {
+          tr: "Lenfositik primer skatrisyel alopesi; perifoliküler skuam ve eritemle seyreder",
+          de: "Lymphozytäre primär vernarbende Alopezie mit perifollikulärer Schuppung & Erythem",
+          en: "Lymphocytic primary scarring alopecia with perifollicular scale and erythema"
+        },
+        clinicalClues: {
+          tr: "Genellikle verteks veya paryetal saçlı deride tek ya da birleşen düzensiz atrofik/skarlı yamalar; aktif kenarda kaşıntı, yanma, hassasiyet, perifoliküler eritem ve ince dikenimsi foliküler hiperkeratoz. Ağız mukozası, deri ve tırnaklarda liken planus bulguları kontrol edilmelidir.",
+          de: "Einzelne oder konfluierende, glänzend-atrophe narbige Areale (häufig Scheitel/parietal) mit Juckreiz, Brennen, Druckschmerz sowie perifollikulärem Erythem und follikulärer Hyperkeratose am aktiven Rand. Mundschleimhaut, Haut und Nägel auf Lichen planus mituntersuchen.",
+          en: "Single or coalescing irregular smooth scarring patches (often vertex/parietal) accompanied by itching, burning, tenderness, and perifollicular erythema/hyperkeratosis at the active border. Check oral mucosa, skin, and nails for lichen planus."
+        },
+        trichoscopy: {
+          tr: "Merkezde folikül ağızlarının kaybı ve fildişi-beyaz yapısız alanlar; aktif kenarda saç gövdesini saran kalın tübüler perifoliküler skuam/kılıflar, perifoliküler eritem ve yer yer mavi-gri hedefoid pigment noktaları.",
+          de: "Zentral Verlust der Follikelostien und elfenbeinweiße fibrotische Areale; am aktiven Rand ausgeprägte tubuläre perifollikuläre Schuppenmanschetten, perifollikuläres Erythem und teils blau-graue Pigmentpunkte.",
+          en: "Central loss of follicular openings with ivory-white fibrotic patches; at the active margin, thick tubular perifollicular scale casts, perifollicular erythema, and occasionally blue-grey targetoid dots."
+        },
+        findingIds: ["loss-follicular-openings", "perifollicular-scale-casts", "perifollicular-erythema"],
+        differentials: {
+          tr: [
+            "Frontal fibrozan alopesi (LPP varyantı; ön-temporal saç çizgisi ve kaş tutulumu)",
+            "Saçlı deri DLE (foliküler kırmızı noktalar, büyük sarı tıkaçlar, kalın dallanan damarlar)",
+            "Folikülitis dekalvans (püstüller, sarı krutlar, demet/tufted saçlar)",
+            "Santral santrifügal skatrisyel alopesi (CCCA)"
+          ],
+          de: [
+            "Frontal fibrosierende Alopezie (LPP-Variante am frontotemporalen Haaransatz und Brauen)",
+            "Diskoider Lupus erythematodes (follikuläre rote Punkte, große Keratinpfröpfe, dicke Gefäße)",
+            "Folliculitis decalvans (Pusteln, gelbe Krusten, Büschelhaare)",
+            "Zentrale zentrifugale vernarbende Alopezie (CCCA)"
+          ],
+          en: [
+            "Frontal fibrosing alopecia (LPP variant along frontotemporal hairline and brows)",
+            "Scalp DLE (follicular red dots, large keratotic plugs, thick arborising vessels)",
+            "Folliculitis decalvans (pustules, yellow crusts, tufted hairs)",
+            "Central centrifugal cicatricial alopecia (CCCA)"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Skatrisyel alopesi ön tanısında doğrulama için aktif inflamatuvar kenardan (perifoliküler skuam/eritem bulunan, saçlı bölgeden) 4 mm punch biyopsi ve dermatoloji uzman takibi önerilir.",
+          de: "Bei Verdacht auf vernarbende Alopezie sind eine 4-mm-Stanzbiopsie aus dem aktiven, noch behaarten Entzündungsrand (mit Schuppenmanschetten/Erythem) und fachdermatologische Betreuung indiziert.",
+          en: "Suspected scarring alopecia warrants a 4 mm punch biopsy from the active hair-bearing inflammatory edge (showing scale casts/erythema) and specialist dermatology follow-up."
+        },
+        management: {
+          tr: "Tedavi hedefi kaybolan folikülleri geri getirmekten çok aktif inflamasyonu durdurup kalan saçları korumaktır: yüksek potent topikal kortikosteroidler (ör. klobetazol propionat), intralezyonel triamsinolon asetonid, topikal kalsinörin inhibitörleri (takrolimus) ve ilerleyici/yaygın olgularda uzman kontrolünde sistemik seçenekler (ör. hidroksiklorokin, doksisiklin, metotreksat veya mikofenolat mofetil).",
+          de: "Therapieziel ist das Stoppen der Entzündung und der Erhalt verbliebener Follikel: hochpotente topische Kortikosteroide (z. B. Clobetasolpropionat), intraläsionales Triamcinolonacetonid, topisches Tacrolimus sowie bei progredientem Verlauf fachärztlich geführte Systemtherapien (z. B. Hydroxychloroquin, Doxycyclin, Methotrexat).",
+          en: "Management focuses on halting inflammation and preserving remaining follicles: potent topical corticosteroids (e.g. clobetasol propionate), intralesional triamcinolone acetonide, topical tacrolimus, and in progressive disease specialist-guided systemic options (e.g. hydroxychloroquine, doxycycline, methotrexate, or mycophenolate mofetil)."
+        },
+        patientExplanation: {
+          tr: "Liken planopilaris, saç köklerini çevreleyen kronik ve nedbeleşebilen bir inflamasyondur. Tedavide temel amaç, inflamasyonu erken kontrol altına alarak mevcut saç köklerinizi korumak ve dökülmenin ilerlemesini durdurmaktır.",
+          de: "Lichen planopilaris ist eine chronische, potenziell vernarbende Entzündung rund um die Haarfollikel. Das wichtigste Behandlungsziel ist es, die Entzündung früh zu bremsen und die verbliebenen Haare zu schützen.",
+          en: "Lichen planopilaris is a chronic inflammatory condition that can scar hair follicles. The main goal of early treatment is to calm the inflammation and protect your remaining hair."
+        },
+        sourceIds: [1, 4, 10],
+        image: null
+      },
+      {
+        id: "frontal-fibrosing-alopecia",
+        group: "diagnosis",
+        title: {
+          tr: "Frontal Fibrozan Alopesi (FFA)",
+          de: "Frontal fibrosierende Alopezie (FFA)",
+          en: "Frontal Fibrosing Alopecia (FFA)"
+        },
+        subtitle: {
+          tr: "Ön-temporal saç çizgisinde bant şeklinde gerileme ve kaş kaybı",
+          de: "Bandförmiger Rückgang des frontotemporalen Haaransatzes & Augenbrauenverlust",
+          en: "Band-like frontotemporal hairline recession with frequent eyebrow loss"
+        },
+        clinicalClues: {
+          tr: "En sık postmenopozal kadınlarda (daha seyrek premenopozal kadınlarda ve erkeklerde) alın ve şakak saç çizgisinde simetrik, soluk, parlak bant şeklinde gerileme; izole kalmış tek tük uzun saçlar (yalnız saç işareti), erken kaş seyrelmesi/kaybı ve yüz derisinde küçük deri rengi papüller görülebilir.",
+          de: "Vorwiegend bei postmenopausalen Frauen (seltener prämenopausal oder bei Männern): symmetrischer, blasser, glänzender bandförmiger Rückgang des frontotemporalen Haaransatzes, vereinzelte stehengebliebene Haare (Lonely-Hair-Sign), häufiger Augenbrauenverlust und teils feine Gesichtspapeln.",
+          en: "Most common in postmenopausal women (less often premenopausal women or men): symmetric, pale, shiny band-like recession of the frontotemporal hairline, isolated spared hairs (lonely hair sign), frequent eyebrow loss, and occasional subtle facial papules."
+        },
+        trichoscopy: {
+          tr: "Ön saç çizgisinde vellus saçların tamamen kaybolması (erken ipucu), folikül ağızlarının silinmesi, aktif kenarda kalan terminal saçların tabanında ince perifoliküler skuam ve hafif perifoliküler eritem.",
+          de: "Vollständiges Fehlen von Vellushaaren am frontalen Haaransatz (Frühzeichen), Verlust der Follikelostien sowie feine perifollikuläre Schuppung und diskretes perifollikuläres Erythem um die verbleibenden Terminalhaare am Rand.",
+          en: "Complete absence of vellus hairs along the frontal hairline (key early clue), loss of follicular openings, and subtle perifollicular scale and erythema around remaining terminal hairs along the border."
+        },
+        findingIds: ["loss-follicular-openings", "perifollicular-scale-casts", "perifollicular-erythema"],
+        differentials: {
+          tr: [
+            "Traksiyon alopesisi (sıkı toplama öyküsü; saç çizgisinde kısa kırık saçlar ve saç kılıfları, kaş kaybı yok)",
+            "Androgenetik alopesi (vellus saçlar ve anizotrikozis korunmuştur, skar yoktur)",
+            "Ofiyazis paterninde alopecia areata (sarı/siyah noktalar, folikül ağızları korunmuş)",
+            "Klasik liken planopilaris"
+          ],
+          de: [
+            "Traktionsalopezie (Zug-Anamnese; Haarbruch und Manschetten, kein Augenbrauenverlust)",
+            "Androgenetische Alopezie (Vellushaare und Anisotrichose erhalten, keine Vernarbung)",
+            "Alopecia areata vom Ophiasis-Typ (gelbe/schwarze Punkte, Ostien erhalten)",
+            "Klassischer Lichen planopilaris"
+          ],
+          en: [
+            "Traction alopecia (tight hairstyling history; broken hairs and casts, brows spared)",
+            "Androgenetic alopecia (vellus hairs and anisotrichosis preserved, no scarring)",
+            "Ophiasis alopecia areata (yellow/black dots, preserved follicular openings)",
+            "Classic lichen planopilaris"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Klinik ve trikoskopi çok tipikse tanı güçlüdür; ancak erken veya belirsiz olgularda aktif kenardan 4 mm punch biyopsi ile doğrulama ve ilerlemeyi ölçmek (alın çizgisi fotoğrafı/ölçümü) için dermatoloji takibi önerilir.",
+          de: "Bei sehr typischem Befund oft klinisch-trichoskopisch eindeutig; in frühen oder unklaren Fällen 4-mm-Stanzbiopsie am aktiven Rand sowie fachdermatologische Verlaufskontrolle mit Fotodokumentation/Vermessung.",
+          en: "Often recognisable clinically and trichoscopically, though a 4 mm punch biopsy from the active border clarifies early or uncertain cases; dermatology follow-up with serial hairline measurements tracks progression."
+        },
+        management: {
+          tr: "Amaç saç çizgisindeki gerilemeyi durdurmak veya yavaşlatmaktır: topikal yüksek potent kortikosteroidler, topikal takrolimus, aktif sınırda intralezyonel triamsinolon asetonid; uzman kontrolünde 5-alfa-redüktaz inhibitörleri (finasterid veya dutasterid — gebelik potansiyeli varsa kontrendike), hidroksiklorokin veya doksisiklin gibi sistemik seçenekler değerlendirilir.",
+          de: "Ziel ist die Stabilisierung des Haaransatzes: topische hochpotente Kortikosteroide, topisches Tacrolimus, intraläsionales Triamcinolonacetonid am aktiven Rand; unter fachärztlicher Führung ggf. 5-Alpha-Reduktase-Hemmer (Finasterid/Dutasterid — bei Gebärfähigkeit kontraindiziert), Hydroxychloroquin oder Doxycyclin.",
+          en: "Treatment aims to stabilise the hairline: potent topical corticosteroids, topical tacrolimus, and intralesional triamcinolone acetonide at the active border; specialist-guided systemic options include 5-alpha-reductase inhibitors (finasteride or dutasteride—contraindicated in pregnancy potential), hydroxychloroquine, or doxycycline."
+        },
+        patientExplanation: {
+          tr: "Frontal fibrozan alopesi ön saç çizgisinde yavaş ilerleyen nedbeleşen bir dökülme türüdür ve kaşları da etkileyebilir. Erken dönemde başlanan düzenli dermatolojik takip ve inflamasyon kontrolü, çizginin daha fazla gerilemesini önlemeye yardımcı olur.",
+          de: "Die frontal fibrosierende Alopezie führt zu einem langsam fortschreitenden Rückgang des vorderen Haaransatzes, oft begleitet von dünner werdenden Augenbrauen. Frühzeitige dermatologische Begleitung zielt darauf ab, den Verlauf zu stabilisieren.",
+          en: "Frontal fibrosing alopecia causes gradual scarring recession of the front hairline and often affects the eyebrows. Early dermatological follow-up focuses on calming inflammation to stabilise the hairline."
+        },
+        sourceIds: [4, 10, 13],
+        image: {
+          src: "assets/media/hair/frontal-fibrosing-alopecia.webp",
+          alt: {
+            tr: "Frontal fibrozan alopeside ön-temporal saç çizgisi gerilemesi ve kaş kaybı",
+            de: "Frontotemporaler Haaransatzrückgang und Augenbrauenverlust bei FFA",
+            en: "Frontotemporal hairline recession and eyebrow loss in frontal fibrosing alopecia"
+          },
+          caption: {
+            tr: "Frontal fibrozan alopeside bant şeklinde ön-temporal saç çizgisi gerilemesi, kaş kaybı ve perifoliküler lenfositik infiltrasyon (histopatoloji).",
+            de: "Bandförmiger frontotemporaler Haaransatzrückgang, Augenbrauenverlust und perifollikuläre Entzündung bei FFA.",
+            en: "Band-like frontotemporal hairline recession, eyebrow loss, and perifollicular inflammation in frontal fibrosing alopecia."
+          },
+          author: "Tziotzios, C., Petridis, C., Dand, N. et al.",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://commons.wikimedia.org/wiki/File:Frontal_fibrosing_alopecia.webp"
+        }
+      },
+      {
+        id: "scalp-dle",
+        group: "diagnosis",
+        title: {
+          tr: "Saçlı Deri Diskoid Lupus Eritematozus (DLE)",
+          de: "Diskoider Lupus erythematodes (DLE) der Kopfhaut",
+          en: "Scalp Discoid Lupus Erythematosus (DLE)"
+        },
+        subtitle: {
+          tr: "Eritematöz, keratotik tıkaçlı, atrofik ve pigment değişiklikli skatrisyel plaklar",
+          de: "Erythematöse, keratotische, atrophe Plaques mit Dyspigmentierung",
+          en: "Erythematous, keratotic-plugged, atrophic scarring plaques with dyspigmentation"
+        },
+        clinicalClues: {
+          tr: "Keskin sınırlı, eritematöz, yapışık skuamlı ve foliküler tıkaçlı plaklar; zamanla merkezde atrofi, hipopigmentasyon, telenjiektazi ve çevrede hiperpigmentasyon gelişir. Kulak konkasında (Shuster işareti) veya yüzde benzer lezyonlar ve fotosensitivite eşlik edebilir.",
+          de: "Scharf begrenzte, erythematöse Plaques mit fest haftender Schuppung und follikulären Keratinpfröpfen; im Verlauf zentrale Atrophie, Hypopigmentierung, Teleangiektasien und randbetonte Hyperpigmentierung. Häufig weitere Herde (Ohrmuschel/Gesicht) und Photosensitivität.",
+          en: "Well-demarcated erythematous plaques with adherent scale and follicular plugging, evolving into central atrophy, hypopigmentation, telangiectasia, and peripheral hyperpigmentation. Check conchal bowls, face, and photosensitivity history."
+        },
+        trichoscopy: {
+          tr: "Büyük sarı-kahverengi foliküler keratotik tıkaçlar, erken aktif lezyonlarda foliküler kırmızı noktalar, kalın dallanan (arborizan) damarlar, folikül ağızlarının kaybı, beyaz skar alanları ve benekli kahverengi pigmentasyon.",
+          de: "Große gelb-braune follikuläre Keratinpfröpfe, im frühen aktiven Stadium follikuläre rote Punkte, dicke verzweigte Gefäße, Ostienverlust, weiße Narbenareale und fleckige bräunliche Pigmentierung.",
+          en: "Large yellow-brown follicular keratotic plugs, follicular red dots in early active plaques, thick arborising vessels, loss of follicular openings, white scarred areas, and speckled brown dyspigmentation."
+        },
+        findingIds: ["red-dots-arborizing-loops", "loss-follicular-openings", "yellow-dots", "perifollicular-erythema"],
+        differentials: {
+          tr: [
+            "Liken planopilaris (tübüler perifoliküler kılıf baskın, büyük sarı tıkaç ve kalın dallanan damar daha az)",
+            "Saçlı deri psoriazisi (kıvrık kırmızı halkalar, skarsız)",
+            "Tinea capitis (özellikle inflamatuvar plaklarda mikoloji ile dışlanmalı)",
+            "Skuamöz hücreli karsinom (uzun süreli kronik DLE skarı üzerinde gelişen ülsere/büyüyen nodülde mutlaka dışlanmalı)"
+          ],
+          de: [
+            "Lichen planopilaris (tubuläre Schuppenmanschetten dominant, weniger große Pfröpfe/dicke Gefäße)",
+            "Kopfhautpsoriasis (gewundene Gefäßschlingen, nicht vernarbend)",
+            "Tinea capitis (bei entzündlichen Plaques mykologisch ausschließen)",
+            "Plattenepithelkarzinom (bei Knoten/Ulzeration in langjähriger DLE-Narbe zwingend ausschließen)"
+          ],
+          en: [
+            "Lichen planopilaris (tubular scale casts predominate; fewer large plugs or thick arborising vessels)",
+            "Scalp psoriasis (twisted red loops, non-scarring)",
+            "Tinea capitis (exclude mycologically in inflammatory plaques)",
+            "Cutaneous squamous cell carcinoma (must be excluded if a nodule or ulcer develops in a chronic DLE scar)"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Tanı doğrulaması için aktif eritematöz kenardan 4 mm punch biyopsi (histopatoloji + gerekirse direkt immünofloresan) ve sistemik lupus eritematozus (SLE) belirtilerinin taranması (gerekirse ANA, tam kan sayımı, idrar/böbrek değerlendirmesi) için dermatoloji sevki gerekir.",
+          de: "Zur Diagnosesicherung 4-mm-Stanzbiopsie am aktiven erythematösen Rand (Histologie + ggf. direkte Immunfluoreszenz) sowie fachdermatologische Abklärung einschließlich Screening auf systemischen Lupus erythematodes (z. B. ANA, Blutbild, Urinstatus).",
+          en: "Confirm with a 4 mm punch biopsy from the active erythematous border (histopathology plus direct immunofluorescence when indicated) and refer to dermatology for systemic lupus erythematosus screening (e.g. ANA, CBC, urinalysis as appropriate)."
+        },
+        management: {
+          tr: "Sıkı UV korunması (şapka, geniş spektrumlu güneş koruyucu) ve sigaradan kaçınma temeldir. Lokal olarak yüksek potent topikal kortikosteroidler, intralezyonel triamsinolon asetonid veya topikal kalsinörin inhibitörleri (takrolimus); yaygın veya hızla skarlaşan olgularda uzman kontrolünde antimalaryaller (hidroksiklorokin — oftalmolojik izlemle) ve gerektiğinde immünsüpresif seçenekler değerlendirilir.",
+          de: "Konsequenter UV-Schutz (Kopfbedeckung, Breitband-Sonnenschutz) und Rauchverzicht sind zentral. Lokal hochpotente Kortikosteroide, intraläsionales Triamcinolonacetonid oder topisches Tacrolimus; bei ausgedehntem oder rasch vernarbendem Verlauf fachärztlich geführte Systemtherapie (z. B. Hydroxychloroquin mit augenärztlicher Kontrolle).",
+          en: "Strict UV protection (hat, broad-spectrum sunscreen) and smoking cessation are foundational. Local options include potent topical corticosteroids, intralesional triamcinolone acetonide, or topical tacrolimus; widespread or rapidly scarring disease warrants specialist-managed systemic therapy (e.g. hydroxychloroquine with eye monitoring)."
+        },
+        patientExplanation: {
+          tr: "Diskoid lupus, bağışıklık sisteminin deride ve saç köklerinde güneş ışığıyla da tetiklenebilen kronik inflamasyon oluşturmasıdır. Erken tanı, güneşten korunma ve uzman takibiyle yeni nedbe alanlarının oluşması önemli ölçüde önlenebilir.",
+          de: "Beim diskoiden Lupus verursacht das Immunsystem eine chronische, oft lichtempfindliche Entzündung der Kopfhaut. Durch frühe Diagnose, konsequenten Sonnenschutz und fachärztliche Therapie lassen sich weitere Narben häufig verhindern.",
+          en: "Discoid lupus is a chronic, often sun-sensitive immune inflammation of the scalp. Early diagnosis, consistent sun protection, and specialist treatment help prevent new scarring."
+        },
+        sourceIds: [1, 7, 10],
+        image: null
+      },
+      {
+        id: "scalp-seborrheic-dermatitis",
+        group: "diagnosis",
+        title: {
+          tr: "Saçlı Deri Seboreik Dermatiti",
+          de: "Seborrhoische Dermatitis der Kopfhaut",
+          en: "Scalp Seborrheic Dermatitis"
+        },
+        subtitle: {
+          tr: "Sarımsı yağlı skuam ve kaşıntıyla seyreden yaygın, skarsız inflamasyon",
+          de: "Häufige, nicht vernarbende Entzündung mit gelblich-fettiger Schuppung",
+          en: "Common non-scarring scalp inflammation with yellowish greasy scale"
+        },
+        clinicalClues: {
+          tr: "Sınırları belirsiz eritem üzerinde sarımsı, yağlı, kolay ayrılan skuamlar ve kaşıntı; genellikle kaşlar, glabella, nazolabial oluklar ve kulak arkası da etkilenir. Kalıcı saç kaybı yapmaz; şiddetli alevlenmelerde geçici telojen dökülme eşlik edebilir.",
+          de: "Unscharf begrenzte Rötung mit gelblichen, fettigen, leicht löslichen Schuppen und Juckreiz; häufig Mitbeteiligung von Augenbrauen, Glabella, Nasolabialfalten und Retroaurikulärregion. Nicht vernarbend.",
+          en: "Ill-defined erythema with yellowish, greasy, loosely adherent scales and itch, often involving eyebrows, glabella, nasolabial folds, and retroauricular skin. Non-scarring, though flares may cause mild temporary shedding."
+        },
+        trichoscopy: {
+          tr: "İnce dallanan (arborizan) damarlar, atipik kırmızı damarlar, interfoliküler sarımsı yağlı skuamlar ve sarı noktalar; kıvrık kırmızı halkalar tipik değildir ve folikül ağızları tamamen korunmuştur.",
+          de: "Feine verzweigte (arborisierende) Gefäße, gelbliche fettige interfollikuläre Schuppen und vereinzelt gelbe Punkte; keine typischen gewundenen Gefäßschlingen, Follikelostien vollständig erhalten.",
+          en: "Thin arborising vessels, yellowish greasy interfollicular scale, and scattered yellow dots; lacks the classic twisted red loops of psoriasis, and follicular openings remain fully preserved."
+        },
+        findingIds: ["red-dots-arborizing-loops", "perifollicular-scale-casts"],
+        differentials: {
+          tr: [
+            "Saçlı deri psoriazisi (keskin sınırlı gümüşi plak, kıvrık kırmızı halkalar)",
+            "Tinea capitis (kırık saçlar, virgül/tirbuşon saçlar — özellikle çocuklarda dışlanmalı)",
+            "Alerjik kontakt dermatit (saç boyası/şampuan teması öyküsü)",
+            "Erken liken planopilaris (folikül kaybı ve tübüler kılıflar)"
+          ],
+          de: [
+            "Kopfhautpsoriasis (scharf begrenzte silbrige Plaques, gewundene rote Schlingen)",
+            "Tinea capitis (abgebrochene Haare, Komma-/Korkenzieherhaare — bei Kindern ausschließen)",
+            "Allergische Kontaktdermatitis (Anamnese mit Haarfärbemitteln/Kosmetika)",
+            "Früher Lichen planopilaris (Ostienverlust und tubuläre Manschetten)"
+          ],
+          en: [
+            "Scalp psoriasis (sharply demarcated silvery plaques, twisted red loops)",
+            "Tinea capitis (broken hairs, comma/corkscrew hairs — rule out in children)",
+            "Allergic contact dermatitis (history of hair dye or topical product exposure)",
+            "Early lichen planopilaris (ostial loss and tubular casts)"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Tipik seboreik dermatitte biyopsi gerekmez. Tedaviye dirençli, keskin plaklı, kalın kabuklu veya saç kaybı/skatrisyel bulgu eşlik eden olgularda psoriazis, tinea capitis veya skatrisyel alopesiyi dışlamak için dermatoloji değerlendirmesi önerilir.",
+          de: "Bei typischem Bild keine Biopsie nötig. Bei Therapieresistenz, scharf begrenzten Plaques, dicken Krusten oder Haarausfall/Vernarbungszeichen dermatologische Abklärung zum Ausschluss von Psoriasis, Tinea capitis oder vernarbender Alopezie.",
+          en: "Biopsy is unnecessary in classic cases. Refer to dermatology if refractory, sharply plaque-forming, heavily crusted, or accompanied by hair loss/scarring signs to exclude psoriasis, tinea capitis, or scarring alopecia."
+        },
+        management: {
+          tr: "Antifungal içerikli şampuanlar (ketokonazol %2, siklopiroks olamin, selenyum sülfid veya pirokton olamin — haftada 2–3 kez, birkaç dakika bekleterek) temel tedavidir. Alevlenmelerde kısa süreli düşük-orta potent topikal kortikosteroid solüsyon/köpük veya salisilik asitli keratolitik destek eklenebilir; kronik yineleyici doğası nedeniyle idame şampuan aralığı planlanır.",
+          de: "Basistherapie sind antimykotische Shampoos (z. B. Ketoconazol 2 %, Ciclopiroxolamin, Selendisulfid oder Pirocton-Olamin 2–3×/Woche mit kurzer Einwirkzeit). Bei Schüben kurzzeitig topische Kortikosteroid-Lösung/-Schaum oder keratolytische Unterstützung; anschließend Erhaltungstherapie wegen des chronisch-rezidivierenden Verlaufs.",
+          en: "Antifungal shampoos (e.g. ketoconazole 2%, ciclopirox olamine, selenium sulfide, or piroctone olamine 2–3×/week with short contact time) form the mainstay. Short courses of topical corticosteroid solution/foam or keratolytics help during flares, followed by maintenance washes for its chronic-relapsing course."
+        },
+        patientExplanation: {
+          tr: "Seboreik dermatit bulaşıcı değildir ve kalıcı kellik yapmaz; deride doğal bulunan mayalara karşı artmış hassasiyetle dönem dönem alevlenebilir. Düzenli medikal şampuan kullanımıyla kaşıntı ve kepeklenme etkili biçimde kontrol altında tutulabilir.",
+          de: "Die seborrhoische Dermatitis ist nicht ansteckend und verursacht keinen dauerhaften Haarausfall; sie verläuft schubweise. Mit regelmäßigen medizinischen Shampoos lassen sich Schuppung und Juckreiz meist gut kontrollieren.",
+          en: "Seborrheic dermatitis is not contagious and does not cause permanent balding; it tends to flare intermittently. Regular medicated shampoos keep flaking and itching well controlled."
+        },
+        sourceIds: [1, 4],
+        image: {
+          src: "assets/media/hair/scalp-seborrheic-dermatitis.webp",
+          alt: {
+            tr: "Saçlı deride sarımsı yağlı seboreik dermatit skuamları",
+            de: "Gelblich-fettige Schuppung der Kopfhaut bei seborrhoischer Dermatitis",
+            en: "Yellowish greasy scalp scales in seborrheic dermatitis"
+          },
+          caption: {
+            tr: "Saçlı deride sarımsı yağlı skuamlanma ile seyreden seboreik dermatit (infantil form).",
+            de: "Seborrhoische Dermatitis der Kopfhaut mit gelblich-fettiger Schuppung (Säuglingsform).",
+            en: "Scalp seborrheic dermatitis showing characteristic yellowish greasy scale (infantile form)."
+          },
+          author: "Mohammad2018",
+          license: "CC BY-SA 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          sourceUrl: "https://commons.wikimedia.org/wiki/File:Cradle_cap_new_photo_help_in_diagnosis.jpg"
+        }
+      },
+      {
+        id: "scalp-psoriasis",
+        group: "diagnosis",
+        title: {
+          tr: "Saçlı Deri Psoriazisi",
+          de: "Kopfhautpsoriasis (Psoriasis capitis)",
+          en: "Scalp Psoriasis"
+        },
+        subtitle: {
+          tr: "Keskin sınırlı eritematöz, kalın gümüşi-beyaz skuamlı plaklar",
+          de: "Scharf begrenzte erythematöse Plaques mit dicker silbrig-weißer Schuppung",
+          en: "Sharply demarcated erythematous plaques with thick silvery-white scale"
+        },
+        clinicalClues: {
+          tr: "Saç çizgisini 1–2 cm aşabilen (corona psoriatica), keskin sınırlı, kalın gümüşi-beyaz skuamlı plaklar; genellikle ense, retroauriküler alan ve alın sınırında belirgindir. Dirsek, diz, sakrum ve tırnak (pitting, yağ damlası, onikoliz) muayenesi tanıyı destekler.",
+          de: "Scharf begrenzte Plaques mit dicker silbrig-weißer Schuppung, oft 1–2 cm über den Haaransatz hinausreichend (Corona psoriatica), bevorzugt Nacken, retroaurikulär und Stirnrand. Ellenbogen, Knie, Rima ani und Nägel (Tüpfel, Ölfleck, Onycholyse) mitbeurteilen.",
+          en: "Well-demarcated plaques with thick silvery-white scale often extending 1–2 cm beyond the hairline (corona psoriatica), favouring the nape, retroauricular area, and frontal border. Examine elbows, knees, gluteal cleft, and nails (pitting, oil-drop, onycholysis)."
+        },
+        trichoscopy: {
+          tr: "Düzenli dağılımlı kırmızı noktalar/globüller ve yüksek büyütmede karakteristik kıvrık kırmızı halkalar (twisted red loops), beyaz-gümüşi yaygın skuam. Folikül ağızları korunmuştur (nadiren çok kronik ağır plaklarda geçici seyrelme olabilir).",
+          de: "Regelmäßig verteilte rote Punkte/Globuli und bei höherer Vergrößerung charakteristische gewundene rote Gefäßschlingen (twisted red loops) sowie silbrig-weiße Schuppen. Follikelostien erhalten.",
+          en: "Uniformly distributed red dots/globules and, at higher magnification, characteristic twisted red loops accompanied by silvery-white scale. Follicular openings remain preserved."
+        },
+        findingIds: ["red-dots-arborizing-loops", "perifollicular-scale-casts"],
+        differentials: {
+          tr: [
+            "Seboreik dermatit (ince dallanan damarlar, sarımsı yağlı skuam, sınır belirsiz)",
+            "Tinea capitis / Pityriasis amiantacea (mikolojik dışlama gerekebilir)",
+            "Saçlı deri DLE (folikül kaybı, skar ve kalın dallanan damarlar)",
+            "Kontakt dermatit veya liken simpleks kronikus"
+          ],
+          de: [
+            "Seborrhoische Dermatitis (feine verzweigte Gefäße, gelblich-fettige Schuppen, unscharf begrenzt)",
+            "Tinea capitis / Pityriasis amiantacea (ggf. mykologischer Ausschluss)",
+            "Diskoider Lupus erythematodes (Ostienverlust, Narbe, dicke verzweigte Gefäße)",
+            "Kontaktdermatitis oder Lichen simplex chronicus"
+          ],
+          en: [
+            "Seborrheic dermatitis (thin arborising vessels, yellowish greasy scale, ill-defined)",
+            "Tinea capitis / pityriasis amiantacea (mycological exclusion when uncertain)",
+            "Scalp DLE (ostial loss, scarring, thick arborising vessels)",
+            "Contact dermatitis or lichen simplex chronicus"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Tipik klinik ve trikoskopide biyopsi nadiren gerekir. Yaygın/şiddetli tutulum, topikal tedaviye direnç, tırnak/eklem tutulumu (psoriatik artrit bulguları) veya skatrisyel alopesi şüphesinde dermatoloji uzmanına sevk edilir.",
+          de: "Biopsie nur bei diagnostischer Unsicherheit. Bei ausgedehntem/schwerem Befall, Therapieresistenz, Nagel-/Gelenkbeteiligung (Psoriasis-Arthritis) oder Vernarbungsverdacht fachdermatologische Überweisung.",
+          en: "Biopsy is rarely needed when presentation is classic. Refer to dermatology for severe/extensive disease, refractory plaques, nail or joint symptoms (psoriatic arthritis), or suspected scarring."
+        },
+        management: {
+          tr: "Kalın skuam varsa önce nazik keratolitik yumuşatma (ör. salisilik asit veya üre içeren yağ/losyon; kazımadan — Köbner fenomeninden kaçınmak için), ardından topikal kortikosteroid (solüsyon, köpük, şampuan) ve/veya D vitamini analoğu (kalsipotriol + betametazon kombinasyonu). Orta-ağır veya sistemik tutulumlu olgularda uzman kontrolünde sistemik/biyolojik seçenekler değerlendirilir.",
+          de: "Bei dicker Schuppung zunächst schonende Keratolyse (z. B. Salicylsäure- oder Harnstoff-Präparate, nicht abkratzen wegen Köbner-Phänomen), gefolgt von topischen Kortikosteroiden (Lösung, Schaum, Shampoo) und/oder Vitamin-D-Analoga (Calcipotriol + Betamethason). Bei mittelschwerer bis schwerer Psoriasis fachärztliche Systemtherapie prüfen.",
+          en: "For thick scale, start with gentle keratolytics (e.g. salicylic acid or urea oil/lotion—avoid picking to prevent Koebnerisation), followed by topical corticosteroids (solution, foam, shampoo) and/or vitamin D analogues (calcipotriol + betamethasone). Moderate-to-severe or systemic disease warrants specialist-guided systemic options."
+        },
+        patientExplanation: {
+          tr: "Saçlı deri sedefi bulaşıcı değildir ve genellikle saç köklerine kalıcı zarar vermez. Kabukları tırnakla kazımak alevlenmeyi artırabileceği için yumuşatıcı ve reçeteli lokal uygulamalarla düzenli kontrol önerilir.",
+          de: "Kopfhautpsoriasis ist nicht ansteckend und schädigt die Haarfollikel meist nicht dauerhaft. Da Abkratzen der Schuppen neue Herde auslösen kann, helfen schonendes Ablösen und gezielte äußerliche Präparate.",
+          en: "Scalp psoriasis is not contagious and usually does not permanently damage hair follicles. Because picking scales can trigger flares, gentle scale softening and targeted topical treatments are preferred."
+        },
+        sourceIds: [1, 4, 14],
+        image: null
+      },
+      {
+        id: "trichotillomania",
+        group: "diagnosis",
+        title: {
+          tr: "Trikotillomani",
+          de: "Trichotillomanie",
+          en: "Trichotillomania"
+        },
+        subtitle: {
+          tr: "Tekrarlayan saç koparmaya bağlı düzensiz sınırlı, farklı boylarda kırık saçlı yamalar",
+          de: "Unregelmäßig begrenzte Areale mit unterschiedlich lang abgebrochenen Haaren durch Ziehen",
+          en: "Irregularly bordered patches with variably broken hairs from repetitive pulling"
+        },
+        clinicalClues: {
+          tr: "Sıklıkla baskın elin kolay ulaştığı frontal-paryetal veya temporal alanda tuhaf/geometrik ya da düzensiz sınırlı, tam kel olmayan (farklı uzunlukta kısa saçlar içeren) plaklar; kaş ve kirpikler de etkilenebilir. Deri genellikle skarsız ve skuamsızdır; çekme testi tipik olarak negatiftir.",
+          de: "Meist im gut erreichbaren frontoparietalen oder temporalen Bereich bizarre/unregelmäßig begrenzte, nicht vollständig kahle Areale mit unterschiedlich langen kurzen Haaren; auch Brauen/Wimpern möglich. Haut meist glatt und nicht vernarbend; Zupftest typischerweise negativ.",
+          en: "Often over the easily reached frontoparietal or temporal scalp, bizarre or irregularly bordered, incompletely bald patches containing hairs of varying lengths; brows or lashes may be affected. Scalp skin is usually non-scarring and non-scaly; pull test is typically negative."
+        },
+        trichoscopy: {
+          tr: "Çok farklı uzunluklarda kırık saçlar, alev saçlar, V işareti, lale saçlar, saç tozu (hair powder), siyah noktalar, kıvrılmış saçlar (coiled/hook hairs); sarı noktalar nadirdir ve folikül ağızları korunmuştur.",
+          de: "Stark variierende Bruchlängen, Flammenhaare, V-Zeichen, Tulpenhaare, Haarpuder, schwarze Punkte und eingerollte/hakenförmige Haare; gelbe Punkte selten, Follikelostien erhalten.",
+          en: "Broken hairs of widely varying lengths, flame hairs, V-sign, tulip hairs, hair powder, black dots, and coiled/hook hairs; yellow dots are uncommon and follicular openings remain preserved."
+        },
+        findingIds: ["flame-hairs-v-sign", "broken-hairs", "black-dots"],
+        differentials: {
+          tr: [
+            "Alopecia areata (ünlem işareti saçlar ve düzenli sarı noktalar; iki tablo nadiren birlikte de bulunabilir)",
+            "Tinea capitis (virgül/tirbuşon saçlar ve skuam — çocuklarda mutlaka dışlanmalı)",
+            "Traksiyon alopesisi (saç çizgisi boyunca simetrik seyrelme)",
+            "Saç gövdesi anomalileri veya mekanik/termal kırılma"
+          ],
+          de: [
+            "Alopecia areata (Ausrufezeichenhaare und gelbe Punkte; selten Koexistenz möglich)",
+            "Tinea capitis (Komma-/Korkenzieherhaare und Schuppung — bei Kindern ausschließen)",
+            "Traktionsalopezie (entlang des Haaransatzes bei straffen Frisuren)",
+            "Haarschaftanomalien oder mechanisch-thermische Schädigung"
+          ],
+          en: [
+            "Alopecia areata (exclamation mark hairs and yellow dots; rarely both coexist)",
+            "Tinea capitis (comma/corkscrew hairs and scaling — always rule out in children)",
+            "Traction alopecia (symmetric thinning along tension margins)",
+            "Hair shaft disorders or mechanical/thermal breakage"
+          ]
+        },
+        whenToBiopsyOrRefer: {
+          tr: "Trikoskopi çoğu olguda biyopsi ihtiyacını ortadan kaldırır; ancak tanı belirsizse veya hasta/aileyle uzlaşma güçse biyopsi (pigment kümeleri, trichomalacia, inflamasyonsuz katagen artışı) yardımcı olabilir. Empatik yaklaşımla psikodermatoloji / psikiyatri veya bilişsel-davranışçı terapi yönlendirmesi planlanır.",
+          de: "Die Trichoskopie erspart meist eine Biopsie; bei Unklarheit kann eine Biopsie (Trichomalazie, Pigmentklumpen, vermehrte Katagenhaare ohne Entzündung) helfen. Wertfreie Überweisung an Psychodermatologie, Psychotherapie (Verhaltenstherapie) oder Kinder-/Jugendpsychiatrie.",
+          en: "Trichoscopy avoids biopsy in most cases; when uncertain, biopsy (trichomalacia, pigment casts, increased catagen hairs without inflammation) can clarify. Offer non-judgmental referral to psychodermatology, cognitive-behavioural therapy, or psychiatry."
+        },
+        management: {
+          tr: "Yargılayıcı olmayan, destekleyici iletişim esastır. İlk basamak kanıta dayalı yaklaşım alışkanlık tersine çevirme (habit reversal) temelli bilişsel-davranışçı terapidir; erişkinlerde seçilmiş olgularda uzman kontrolünde N-asetilsistein gibi destekleyici farmakolojik seçenekler literatürde tartışılmaktadır. Çocuklarda küçük yaş gruplarında kendiliğinden düzelme sıktır.",
+          de: "Entscheidend ist eine wertfreie, unterstützende Kommunikation. Evidenzbasierte Erstlinie ist Verhaltenstherapie (insbesondere Habit-Reversal-Training); bei Erwachsenen werden in ausgewählten Fällen fachärztlich begleitete medikamentöse Optionen (z. B. N-Acetylcystein) diskutiert. Im Kleinkindalter oft selbstlimitierend.",
+          en: "Supportive, non-judgmental communication is essential. Evidence-based first-line management is cognitive-behavioural therapy with habit-reversal training; in selected adults, specialist-guided pharmacologic adjuncts (such as N-acetylcysteine) are discussed in the literature. Very young children often outgrow the habit."
+        },
+        patientExplanation: {
+          tr: "Saç çekme davranışı stres, gerginlik veya alışkanlık döngüsüyle ilişkili olabilir ve utanılacak bir durum değildir. Saç kökleri çoğu zaman sağlam kaldığı için doğru davranışsal destekle saçlar yeniden uzayabilir.",
+          de: "Wiederholtes Haareziehen hängt oft mit Anspannung oder Gewohnheitsmustern zusammen und ist kein Grund für Scham. Da die Follikel meist unbeschädigt bleiben, können die Haare mit passender Unterstützung wieder nachwachsen.",
+          en: "Repetitive hair pulling often links to stress, tension, or habit loops and is nothing to be ashamed of. Because the follicles usually remain intact, hair can regrow with supportive behavioural care."
+        },
+        sourceIds: [4, 5],
         image: null
       }
     ]
