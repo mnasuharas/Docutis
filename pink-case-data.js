@@ -2,18 +2,12 @@
 (function () {
   "use strict";
   const t = (en, tr) => ({ en, tr });
-  const steglich = "https://doi.org/10.1590/S0365-05962012000600019";
   const records = [
     { id: "pink-01", diagnosis: "melanoma", label: t("Amelanotic melanoma", "Amelanotik melanom"), source: "https://doi.org/10.3390/life14091200", figure: "Figure 3a–b", reference: "Jurakić Tončić et al. · Life · 2024",
       history: t("Small pink lesion on the distal lower leg detected during digital dermoscopy follow-up. Age and exact evolution interval not stated in the figure caption.", "Dijital dermoskopi takibinde distal alt bacakta saptanan küçük pembe lezyon. Yaş ve tam değişim süresi şekil açıklamasında bildirilmemiş."),
       evidence: t("Published as histopathologically confirmed amelanotic melanoma in a digital dermoscopy follow-up series (Breslow thickness not stated in the figure caption).", "Dijital dermoskopi takip serisinde histopatolojik olarak doğrulanmış amelanotik melanom olarak yayımlanmıştır (Breslow kalınlığı şekil açıklamasında belirtilmemiştir)."),
       findings: t("Pink milky-red background with shiny white crystalline lines and central dotted/polymorphous vessels; source panel label remains.", "Pembe sütlü-kırmızı zeminde parlak beyaz çizgiler ve santral noktasal/polimorf damarlar; kaynak panel etiketi korunmuştur."),
       limit: t("Published photographs cannot establish invasion depth or substitute for complete excision histopathology.", "Yayımlanmış fotoğraflar invazyon derinliğini belirleyemez ve eksizyon histopatolojisinin yerini almaz."), trap: "no-pigment" },
-    { id: "pink-02", diagnosis: "melanoma", label: t("Nodular hypomelanotic melanoma", "Nodüler hipomelanotik melanom"), source: steglich, figure: "Case 2; Figure 4A, C", reference: "Steglich et al. · 2012",
-      history: t("63-year-old man; smooth pink left-flank papule; previous BCC and SCC. Evolution not reported.", "63 yaşında erkek; sol böğürde düzgün pembe papül; önceki BCC ve SCC öyküsü. Değişim bildirilmemiş."),
-      evidence: t("Case-text histopathology: Breslow 2.5 mm, Clark IV.", "Olgu metninde histopatoloji: Breslow 2,5 mm, Clark IV."),
-      findings: t("Irregular vessels, residual blue pigment, milky-red areas. Contact pressure changes the central color in this source.", "Düzensiz damarlar, kalan mavi pigment, sütlü kırmızı alanlar. Kaynakta temas basısı santral rengi değiştiriyor."),
-      limit: t("The clinical panel is small. Contact blanching limits vessel assessment.", "Klinik panel küçüktür. Temasla solma damar değerlendirmesini sınırlar."), trap: "bcc-anchor" },
     { id: "pink-03", diagnosis: "melanoma", label: t("Nodular melanoma (reddish-blue nodule)", "Nodüler melanom (kırmızımsı-mavi nodül)"), source: "https://doi.org/10.3390/cancers17162688", figure: "Figure 1a–b", reference: "Pizzichetta et al. · Cancers · 2025",
       history: t("60-year-old woman; symmetrical reddish-blue-black nodule on the left arm. Evolution not reported.", "60 yaşında kadın; sol kolda simetrik kırmızımsı-mavi-siyah nodül. Değişim öyküsü bildirilmemiş."),
       evidence: t("Figure caption and panel c histopathology: nodular melanoma, Breslow 2.3 mm, mitotic rate ≥1/mm².", "Şekil açıklaması ve c paneli histopatolojisi: nodüler melanom, Breslow 2,3 mm, mitotik oran ≥1/mm²."),
@@ -34,16 +28,6 @@
       evidence: t("Figure caption reports nodular melanoma, Breslow 5.5 mm. Source histopathology statement, not Docutis slide review.", "Şekil açıklaması nodüler melanom ve Breslow 5,5 mm bildiriyor. Kaynağın histopatoloji beyanıdır; Docutis lam incelemesi değildir."),
       findings: t("Fine dots and short irregular lines on pink; hairs obscure some detail. Vessel interpretation is tentative.", "Pembe zeminde ince noktalar ve kısa düzensiz çizgiler; kıllar bazı ayrıntıları örtüyor. Damar yorumu ihtiyatlıdır."),
       limit: t("Hairs, crust and image quality limit certainty. This is a thick melanoma.", "Kıllar, krut ve görüntü kalitesi kesinliği sınırlar. Bu kalın bir melanomdur."), trap: "no-pigment" },
-    { id: "pink-07", diagnosis: "pg", label: t("Pyogenic granuloma", "Piyojenik granülom"), source: "https://doi.org/10.4103/idoj.IDOJ_389_16", figure: "Figures 1–3, same scalp lesion", reference: "Jha, Sonthalia & Khopkar · Indian Dermatology Online Journal · 2017",
-      history: t("14-year-old girl; soft erythematous crusted scalp nodule. No invented growth interval.", "14 yaşında kız; skalpte yumuşak, eritemli, krutlu nodül. Büyüme süresi eklenmemiştir."),
-      evidence: t("Case histopathology shows lobular capillary proliferation in the upper dermis.", "Olgunun histopatolojisinde üst dermiste lobüler kapiller proliferasyon gösteriliyor."),
-      findings: t("Source describes homogeneous red areas, white rail lines, a white collarette and ulceration.", "Kaynak homojen kırmızı alanlar, beyaz ray çizgileri, beyaz kolaret ve ülserasyon bildiriyor."),
-      limit: t("A vascular-looking red nodule is not automatically benign; these findings alone cannot exclude melanoma.", "Damarsal görünen kırmızı nodül otomatik olarak benign değildir; bu bulgular tek başına melanomu dışlayamaz."), trap: "vascular-benign" },
-    { id: "pink-08", diagnosis: "nevus", label: t("Intradermal nevus with foreign-body granulomatous inflammation", "Yabancı cisim granülomatöz inflamasyonu ile intradermal nevüs"), source: "https://doi.org/10.4103/idoj.IDOJ_118_19", figure: "Figures 1–3; right cheek lesion", reference: "Behera et al. · Indian Dermatology Online Journal · 2022",
-      history: t("40-year-old man; longstanding right cheek swelling enlarged over one month; solid and cystic parts.", "40 yaşında erkek; sağ yanakta eski şişlikte bir aydır büyüme; solid ve kistik bölümler."),
-      evidence: t("Histopathology: maturing dermal nevus plus foreign-body granulomatous inflammation in the cystic component.", "Histopatoloji: matürasyon gösteren dermal nevüs ve kistik bileşende yabancı cisim granülomatöz inflamasyonu."),
-      findings: t("Yellow and pink-white areas with branching vessels; the source describes a BCC mimic.", "Sarı ve pembe-beyaz alanlar, dallanan damarlar; kaynak BCC taklidini tanımlıyor."),
-      limit: t("This unusual inflamed nevus is not a template for all benign nevi. Source arrows remain.", "Bu sıra dışı inflame nevüs tüm benign nevüsler için şablon değildir. Kaynak okları korunmuştur."), trap: "bcc-anchor" },
     { id: "pink-09", diagnosis: "bcc", label: t("Micronodular basal cell carcinoma", "Mikronodüler bazal hücreli karsinom"), source: "https://doi.org/10.3390/cancers18010153", figure: "Figure 7A–D; same lower-eyelid lesion", reference: "Orte Cano et al. · Cancers · 2026",
       history: t("49-year-old man; right lower-eyelid papule. Duration and growth not reported for this lesion.", "49 yaşında erkek; sağ alt göz kapağında papül. Bu lezyon için süre ve büyüme bildirilmemiş."),
       evidence: t("Figure 7 correlates the clinical and dermoscopic views with micronodular BCC histopathology in panel D.", "Şekil 7 klinik ve dermoskopik görüntüleri D panelindeki mikronodüler BCC histopatolojisiyle eşleştiriyor."),

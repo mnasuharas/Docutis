@@ -9,11 +9,11 @@ const root = path.join(__dirname, "..");
 function load(context, app = false) {
   for (const file of ["case-data.js", "pink-media.js", "pink-case-data.js", ...(app ? ["pink-case-app.js"] : [])]) vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
 }
-test("twelve unique matched cases retain histology evidence, review limits and per-image attribution", () => {
+test("nine unique matched cases retain histology evidence, review limits and per-image attribution", () => {
   const context = { window: {} }; load(context);
   const cases = context.window.DOCUTIS_PINK_CASES;
-  assert.equal(cases.length, 12); assert.equal(new Set(cases.map(item => item.id)).size, 12);
-  assert.equal(cases.filter(item => item.diagnosis === "melanoma").length, 6);
+  assert.equal(cases.length, 9); assert.equal(new Set(cases.map(item => item.id)).size, 9);
+  assert.equal(cases.filter(item => item.diagnosis === "melanoma").length, 5);
   assert.equal(cases.filter(item => item.existing).length, 4);
   for (const item of cases) {
     assert.equal(item.confirmationMethod, "histopathology");
@@ -35,7 +35,7 @@ test("new asset manifest matches runtime data and exact file hashes with reprodu
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "pink-media.json"), "utf8"));
   const context = { window: {} }; load(context);
   assert.equal(JSON.stringify(manifest.assets), JSON.stringify(context.window.DOCUTIS_PINK_MEDIA));
-  assert.equal(manifest.assets.length, 16);
+  assert.equal(manifest.assets.length, 10);
   for (const asset of manifest.assets) {
     assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(root, asset.src))).digest("hex"), asset.sha256, asset.src);
     assert.match(asset.sourceSha256, /^[a-f0-9]{64}$/); assert.ok(asset.sourceUrl.startsWith("https://"));
@@ -66,7 +66,7 @@ function harness(loading = false) {
 }
 test("all case phases gate evidence, preserve uncertainty and support repeat without text input", () => {
   const h = harness(); h.click("Start shuffled");
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 9; i++) {
     assert.equal(h.button("Save observations").disabled, true);
     assert.equal(h.app.querySelectorAll("input").length, 0);
     const cases = h.context.window.DOCUTIS_PINK_CASES;
@@ -86,7 +86,7 @@ test("all case phases gate evidence, preserve uncertainty and support repeat wit
     h.choose("reflection", "quality"); h.click("Save reflection");
   }
   assert.ok(h.app.textContent.includes("Session reflection")); assert.ok(h.button("Repeat uncertain"));
-  h.click("Repeat uncertain"); assert.ok(h.app.textContent.includes("1 / 12"));
+  h.click("Repeat uncertain"); assert.ok(h.app.textContent.includes("1 / 9"));
 });
 test("location selection marks the dermoscopic image and language changes keep answers and phase", () => {
   const h = harness(); h.click("Start shuffled");

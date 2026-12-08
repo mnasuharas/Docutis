@@ -93,7 +93,7 @@
     const shortcut = document.getElementById("pinkCaseLink");
     if (shortcut) shortcut.textContent = say("Practise pink lesions", "Pembe lezyonları çalış");
     const title = node("h3", say("Pink lesions: vessels before labels", "Pembe Lezyonlar: Tanıdan Önce Damarlar"), root); title.tabIndex = -1; title.setAttribute("aria-level", "2");
-    node("p", say("Educational draft · clinician review required. Twelve selected cases: six melanomas and six mimics, including other cancers. Not screening prevalence, a diagnostic device or a competence test. Source image annotations may remain. Answers stay in this tab and reset on reload.", "Eğitim taslağı · hekim incelemesi gerekir. Seçilmiş 12 vaka: altı melanom ve diğer kanserleri de içeren altı taklitçi. Tarama sıklığını temsil etmez; tanı cihazı veya yetkinlik sınavı değildir. Kaynak görsel işaretleri bulunabilir. Yanıtlar bu sekmede kalır ve yenilemede sıfırlanır."), root);
+    node("p", say("Educational draft · clinician review required. Nine selected cases: five melanomas and four mimics, including other cancers. Not screening prevalence, a diagnostic device or a competence test. Source image annotations may remain. Answers stay in this tab and reset on reload.", "Eğitim taslağı · hekim incelemesi gerekir. Seçilmiş 9 vaka: beş melanom ve diğer kanserleri de içeren dört taklitçi. Tarama sıklığını temsil etmez; tanı cihazı veya yetkinlik sınavı değildir. Kaynak görsel işaretleri bulunabilir. Yanıtlar bu sekmede kalır ve yenilemede sıfırlanır."), root);
     if (phase === "intro") {
       node("p", say("Observe the matched clinical and dermoscopic views, choose visible structures, commit to an impression, then open history. Compare with the source only afterwards. Some melanomas here are thick; this set is not a collection of early or in-situ melanoma.", "Eşleşmiş klinik ve dermoskopik görüntüleri inceleyin, görülen yapıları seçin, ilk izlenimi kaydedin; ardından öyküyü açın. Kaynakla sonra karşılaştırın. Buradaki bazı melanomlar kalındır; bu set erken veya in situ melanom dizisi değildir."), root);
       button("Start shuffled cases", "Karışık vakalara başla", root, () => start()); return;
@@ -104,7 +104,7 @@
       results.forEach((result, i) => node("p", say("Case ", "Vaka ") + (i + 1) + " · " + text(result.item.label) + " · " + (result.revisit ? say("Revisit uncertainty or disagreement", "Belirsizlik veya uyuşmazlığı yeniden çalışın") : say("Reviewed", "Çalışıldı")), root));
       const revisit = results.filter(result => result.revisit).map(result => result.item);
       if (revisit.length) button("Repeat uncertain or discordant cases", "Belirsiz veya uyuşmayan vakaları tekrarla", root, () => start(revisit));
-      button("Restart all twelve", "On iki vakayı yeniden başlat", root, () => start()); return;
+      button("Restart all nine", "Dokuz vakayı yeniden başlat", root, () => start()); return;
     }
     const item = queue[index];
     node("p", say("Unknown lesion ", "Tanısı gizli lezyon ") + (index + 1) + " / " + queue.length, root);

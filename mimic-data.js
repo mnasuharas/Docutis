@@ -50,7 +50,7 @@
 
   const traps = {
     network: ["Treating an atypical network as a diagnosis by itself.", "Atipik ağı tek başına tanı yerine koymak."],
-    pink: ["Treating a red scalp nodule as benign because brown pigment is absent.", "Kahverengi pigment görmeyince kırmızı saçlı deri nodülünü benign saymak."],
+    pink: ["Treating a pink lesion as benign because brown pigment is absent.", "Kahverengi pigment görmeyince pembe lezyonu benign saymak."],
     face: ["Assigning the diagnosis from facial pseudonetwork alone.", "Yüzde yalnızca psödoağa bakarak tanı koymak."],
     acral: ["Using a furrow pattern as a rule to exclude melanoma.", "Oluk paternini melanomu dışlama kuralı olarak kullanmak."],
     blood: ["Assuming a blood-like color explains the entire acral lesion.", "Kana benzeyen rengin bütün akral lezyonu açıkladığını varsaymak."],
@@ -63,7 +63,7 @@
     const comparison = collection.comparisons.find(item => item.id === comparisonId);
     const sides = comparison
       ? [standardSide(comparison.caseIdA, a), standardSide(comparison.caseIdB, b)]
-      : id === "pink" ? [pinkSide("pink-06"), pinkSide("pink-07")] : [];
+      : id === "pink" ? [pinkSide("pink-06"), pinkSide("pink-10")] : [];
     return sides.length === 2 && sides.every(side => side?.clinical && side.dermoscopy)
       ? [{ id, topic, sides, trap: traps[id], review, reviewStatus: "clinician review required" }] : [];
   });
