@@ -20,11 +20,11 @@
   const pendingScripts = new Set();
   // Treatment blocks (EN/TR/DE) load on demand the first time a chapter card is shown.
   const TREATMENTS_SCRIPTS = [
-    "praxis-treatments.js?v=praxis-en-20261204",
-    "praxis-treatments-b1.js?v=praxis-b1-20261205",
-    "praxis-treatments-b2.js?v=praxis-b2-20261205",
-    "praxis-treatments-b3.js?v=praxis-b3-20261205",
-    "praxis-treatments-b4.js?v=praxis-b4-20261205"
+    "praxis-treatments.js?v=legal-inn-20261208",
+    "praxis-treatments-b1.js?v=legal-inn-20261208",
+    "praxis-treatments-b2.js?v=legal-inn-20261208",
+    "praxis-treatments-b3.js?v=legal-inn-20261208",
+    "praxis-treatments-b4.js?v=legal-inn-20261208"
   ];
   let treatmentsPending = false;
   function ensureTreatments() {
@@ -251,7 +251,6 @@
       for (const item of entry.prescriptions) {
         const rx = add(list, "article", "", "praxis-rx");
         const heading = add(rx, "h5", item.substance[language]);
-        add(heading, "span", " · " + labels.example + item.product, "praxis-rx-product");
         for (const [label, href] of item.refs) {
           const index = entry.sources.findIndex(([, url]) => url === href) + 1;
           const sup = add(heading, "sup", "", "praxis-ref");

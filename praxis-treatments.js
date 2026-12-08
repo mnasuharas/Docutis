@@ -19,7 +19,7 @@
   // Mometasone fluoride cream: shared label facts used by several eczema chapters.
   const mometasone = (formTr, formDe, formEn, extraTr, extraDe, extraEn, childAge = 2) => ({
     substance: { tr: "Mometazon furoat 1 mg/g (" + formTr + ")", de: "Mometasonfuroat 1 mg/g (" + formDe + ")", en: "Mometasone furoate 1 mg/g (" + formEn + ")" },
-    product: "Ecural",
+    product: "Mometasonfuroat 0,1 %",
     use: { tr: "Etkilenen alanlara ince tabaka. " + extraTr, de: "Dünn auf die betroffenen Hautstellen auftragen. " + extraDe, en: "Apply thinly to the affected skin areas. " + extraEn },
     frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
     duration: {
@@ -42,7 +42,7 @@
 
   const terbinafineCream = (indicationTr, indicationDe, indicationEn, frequencyTr, frequencyDe, frequencyEn, durationTr, durationDe, durationEn) => ({
     substance: { tr: "Terbinafin hidroklorür 10 mg/g (krem) · " + indicationTr, de: "Terbinafinhydrochlorid 10 mg/g (Creme) · " + indicationDe, en: "Terbinafine hydrochloride 10 mg/g (cream) · " + indicationEn },
-    product: "Lamisil",
+    product: "Terbinafin 1 %",
     use: {
       tr: "Alanı ve elleri temizleyip kurula; ince tabakayı etkilenen ve çevre deriye hafifçe yedir. İntertriginöz alanlarda özellikle geceleri gazlı bezle ört. Uygulamadan sonra elleri yıka.",
       de: "Befallene Stellen und Hände reinigen und abtrocknen; dünn auf befallene und umgebende Haut auftragen und leicht einreiben. Bei intertriginösem Befall besonders nachts mit einem Gazestreifen abdecken. Danach Hände waschen.",
@@ -69,7 +69,7 @@
         mometasone("krem", "Fettcreme", "fatty cream", "Çok kuru, pullu ve çatlak alanlarda merhem formu tercih edilir.", "Für sehr trockene, schuppige und rissige Areale bevorzugt die Salbe.", "For very dry, scaly, and fissured areas, the ointment is preferred."),
         {
           substance: { tr: "Takrolimus %0,1 merhem (16 yaş ve üzeri); 2–16 yaşta yalnızca %0,03", de: "Tacrolimus 0,1 % Salbe (ab 16 Jahren); von 2 bis 16 Jahren ausschließlich 0,03 %", en: "Tacrolimus 0.1% ointment (aged 16 years and older); ages 2 to 16 years 0.03% only" },
-          product: "Protopic",
+          product: "Tacrolimus 0,1 %",
           use: { tr: "Etkilenen veya sık tutulan alanlara ince tabaka; mukozalar hariç, yüz, boyun ve fleksural alanlar dahil. Oklüzyon altında kullanılmaz.", de: "Dünn auf erkrankte oder üblicherweise betroffene Areale; außer Schleimhäuten auch an Gesicht, Hals und Beugen. Nicht unter Okklusion.", en: "Apply thinly to affected or commonly involved areas; excluding mucous membranes, including the face, neck, and flexures. Do not use under occlusion." },
           frequency: { tr: "Atakta günde 2 kez.", de: "Im Schub zweimal täglich.", en: "Twice daily during a flare." },
           duration: { tr: "Lezyonlar iyileşene veya hafif kalana dek; sürekli uzun süreli uygulanmaz. Düzelme genellikle ilk haftada başlar; 2 haftada düzelme yoksa başka seçenekleri değerlendir.", de: "Bis zur Abheilung oder nur noch leichten Läsionen; keine kontinuierliche Langzeitbehandlung. Besserung meist innerhalb einer Woche; ohne Besserung nach 2 Wochen andere Optionen erwägen.", en: "Until lesions clear or remain only mild; do not use as continuous long-term therapy. Improvement usually begins within the first week; if there is no improvement after 2 weeks, consider other options." },
@@ -122,7 +122,7 @@
       prescriptions: [
         {
           substance: { tr: "Kalsipotriol 50 µg/g + betametazon 0,5 mg/g (köpük), erişkin", de: "Calcipotriol 50 µg/g + Betamethason 0,5 mg/g (Schaum), Erwachsene", en: "Calcipotriol 50 µg/g + betamethasone 0.5 mg/g (foam), adults" },
-          product: "Enstilar",
+          product: "Calcipotriol / Betamethason",
           use: { tr: "Kutuyu çalkala, ciltten yaklaşık 3 cm uzaklıktan etkilenen plaklara uygula. 0,5 g köpük yaklaşık bir erişkin el yüzeyi kadar alanı kaplar. Uygulamadan sonra elleri yıka.", de: "Dose schütteln, aus etwa 3 cm Abstand auf die betroffenen Plaques sprühen. 0,5 g Schaum bedecken etwa die Fläche einer Erwachsenenhand. Danach Hände waschen.", en: "Shake the can and spray onto affected plaques from about 3 cm away. 0.5 g of foam covers roughly the area of an adult hand. Wash hands afterwards." },
           frequency: { tr: "Atakta günde 1 kez.", de: "Im Schub einmal täglich.", en: "Once daily during a flare." },
           duration: { tr: "Önerilen süre 4 hafta. Günlük en fazla 15 g (60 g’lık kutu en az 4 gün yetmeli); tedavi edilen alan vücut yüzeyinin %30’unu geçmemeli.", de: "Empfohlene Dauer 4 Wochen. Höchstens 15 g pro Tag (eine 60-g-Dose soll mindestens 4 Tage reichen); behandelte Fläche höchstens 30 % der Körperoberfläche.", en: "Recommended duration is 4 weeks. At most 15 g per day (a 60 g can should last at least 4 days); treated area must not exceed 30% of body surface area." },
@@ -132,7 +132,7 @@
         },
         {
           substance: { tr: "Mometazon furoat 1 mg/g solüsyon (saçlı deri)", de: "Mometasonfuroat 1 mg/g Lösung (Kopfhaut)", en: "Mometasone furoate 1 mg/g solution (scalp)" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Saçlı derideki etkilenen alanlara birkaç damla.", de: "Einige Tropfen auf die betroffenen behaarten Areale der Kopfhaut.", en: "Apply a few drops to the affected hairy areas of the scalp." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "3 haftadan uzun veya vücut yüzeyinin %20’sinden geniş uygulamadan kaçın. Çocuklarda (6 yaş üstü) en fazla 3 hafta, küçük alanda.", de: "Anwendung länger als 3 Wochen oder auf mehr als 20 % der Körperoberfläche vermeiden. Bei Kindern (über 6 Jahre) höchstens 3 Wochen und kleinflächig.", en: "Avoid use for longer than 3 weeks or on more than 20% of body surface area. In children (over 6 years of age), at most 3 weeks and on a small area." },
@@ -155,7 +155,7 @@
       },
       prescriptions: [{
         substance: { tr: "Ketokonazol %2 (krem)", de: "Ketoconazol 2 % (Creme)", en: "Ketoconazole 2% (cream)" },
-        product: "Terzolin",
+        product: "Ketoconazol 2 %",
         use: { tr: "Etkilenen deri ve çevresindeki yaklaşık 1–2 cm’lik alana sür, emilene dek parmakla yedir. Göze kaçırma.", de: "Auf die erkrankte Haut und etwa 1–2 cm Umgebung auftragen und einmassieren, bis sie eingezogen ist. Nicht in die Augen bringen.", en: "Apply to the affected skin and about 1–2 cm of surrounding skin and rub in until absorbed. Keep out of the eyes." },
         frequency: { tr: "Günde 1–2 kez.", de: "Ein- bis zweimal täglich.", en: "Once or twice daily." },
         duration: { tr: "Başlangıçta genellikle 2–4 hafta; yakınmalar geçtikten sonra birkaç gün daha sürdür.", de: "Anfangs üblicherweise 2–4 Wochen; einige Tage über das Abklingen der Beschwerden hinaus fortsetzen.", en: "Initially usually 2–4 weeks; continue for a few days after symptoms resolve." },
@@ -179,7 +179,7 @@
       prescriptions: [
         {
           substance: { tr: "Ketokonazol %2 (krem)", de: "Ketoconazol 2 % (Creme)", en: "Ketoconazole 2% (cream)" },
-          product: "Terzolin",
+          product: "Ketoconazol 2 %",
           use: { tr: "Etkilenen deri ve çevresindeki yaklaşık 1–2 cm’lik alana sür, emilene dek yedir.", de: "Auf die erkrankte Haut und etwa 1–2 cm Umgebung auftragen und einmassieren.", en: "Apply to the affected skin and about 1–2 cm of surrounding skin and rub in." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Genellikle 2–3 hafta; yakınmalar geçtikten sonra birkaç gün daha.", de: "Üblicherweise 2–3 Wochen; einige Tage über das Abklingen hinaus.", en: "Usually 2–3 weeks; continue for a few days after symptoms resolve." },
@@ -237,7 +237,7 @@
       },
       prescriptions: [{
         substance: { tr: "Valasiklovir 1000 mg (tablet), erişkin", de: "Valaciclovir 1000 mg (Tabletten), Erwachsene", en: "Valaciclovir 1000 mg (tablets), adults" },
-        product: "Valaciclovir HEXAL",
+        product: "Valaciclovir",
         use: { tr: "Ağızdan.", de: "Zum Einnehmen.", en: "Oral use." },
         frequency: { tr: "Günde 3 kez 1000 mg (günlük toplam 3000 mg).", de: "Dreimal täglich 1000 mg (Tagesgesamtdosis 3000 mg).", en: "1000 mg three times daily (total daily dose 3000 mg)." },
         duration: { tr: "İmmünkompetan: art arda 7 gün. İmmünsüpresif: en az 7 gün ve lezyonlar kabuklandıktan sonra 2 gün daha.", de: "Immunkompetent: 7 aufeinanderfolgende Tage. Immungeschwächt: mindestens 7 Tage und noch 2 Tage nach Verkrustung der Läsionen.", en: "Immunocompetent: 7 consecutive days. Immunocompromised: at least 7 days and for 2 days after crusting of lesions." },
@@ -259,7 +259,7 @@
       },
       prescriptions: [{
         substance: { tr: "Valasiklovir 1000 mg (tablet) · herpes labialis", de: "Valaciclovir 1000 mg (Tabletten) · Herpes labialis", en: "Valaciclovir 1000 mg (tablets) · herpes labialis" },
-        product: "Valaciclovir HEXAL",
+        product: "Valaciclovir",
         use: { tr: "Ağızdan; ikinci doz yaklaşık 12 saat sonra (6 saatten önce değil).", de: "Zum Einnehmen; zweite Dosis nach etwa 12 Stunden (nicht früher als nach 6 Stunden).", en: "Oral use; second dose about 12 hours later (not earlier than 6 hours)." },
         frequency: { tr: "Günde 2 kez 2000 mg.", de: "Zweimal 2000 mg an einem Tag.", en: "2000 mg twice on one day." },
         duration: { tr: "Yalnızca 1 gün; daha uzun tedavi ek yarar göstermemiştir.", de: "Nur 1 Tag; eine längere Behandlung zeigte keinen zusätzlichen Nutzen.", en: "1 day only; longer treatment has shown no additional benefit." },
@@ -282,7 +282,7 @@
       prescriptions: [
         {
           substance: { tr: "Permetrin %5 (krem)", de: "Permethrin 5 % (Creme)", en: "Permethrin 5% (cream)" },
-          product: "InfectoScab",
+          product: "Permethrin 5 %",
           use: {
             tr: "Tüm vücuda ince ve eşit sür: boyun, ense, avuç içi ve ayak tabanları dahil; parmak ve ayak parmağı araları, tırnak altları, el bilekleri, dirsek içleri, koltuk altları, dış genital ve kalçalara özen göster. Erişkinde baş ve yüz lezyon yoksa atlanabilir; çocuklarda ve 65 yaş üstünde yüz, kulaklar ve saçlı deri de (göz ve ağız çevresi hariç). Miktar: 12 yaş üstü en fazla 30 g, 6–12 yaş en fazla 15 g, 2 ay–5 yaş en fazla 7,5 g (rehber değerler).",
             de: "Gleichmäßig dünn auf den ganzen Körper auftragen, inkl. Hals, Nacken, Handflächen und Fußsohlen; besonders Finger- und Zehenzwischenräume, unter den Nägeln, Handgelenke, Ellenbeugen, Achseln, äußeres Genitale und Gesäß. Bei Erwachsenen Kopf und Gesicht nur bei Befall; bei Kindern und über 65-Jährigen auch Gesicht, Ohren und Kopfhaut (Augen- und Mundumgebung aussparen). Menge: über 12 Jahre bis 30 g, 6–12 Jahre bis 15 g, 2 Monate–5 Jahre bis 7,5 g (Richtwerte).",
@@ -295,7 +295,7 @@
         },
         {
           substance: { tr: "İvermektin 3 mg (tablet)", de: "Ivermectin 3 mg (Tabletten)", en: "Ivermectin 3 mg (tablets)" },
-          product: "Scabioral",
+          product: "Ivermectin 3 mg",
           use: { tr: "Ağızdan, 200 µg/kg vücut ağırlığı.", de: "Zum Einnehmen, 200 µg/kg Körpergewicht.", en: "Oral use, 200 µg/kg body weight." },
           frequency: { tr: "Tek doz.", de: "Einmalgabe.", en: "Single dose." },
           duration: {
@@ -322,7 +322,7 @@
       },
       prescriptions: [{
         substance: { tr: "Setirizin dihidroklorür 10 mg (tablet)", de: "Cetirizindihydrochlorid 10 mg (Filmtabletten)", en: "Cetirizine dihydrochloride 10 mg (film-coated tablets)" },
-        product: "Cetirizin AbZ",
+        product: "Cetirizin 10 mg",
         use: { tr: "Ağızdan. 6–12 yaş: günde 2 kez 5 mg (yarım tablet). 6 yaş altında tablet formu önerilmez.", de: "Zum Einnehmen. 6–12 Jahre: zweimal täglich 5 mg (eine halbe Tablette). Unter 6 Jahren ist die Tablettenform nicht empfohlen.", en: "Oral use. Ages 6–12 years: 5 mg twice daily (half a tablet). The tablet formulation is not recommended under 6 years of age." },
         frequency: { tr: "Erişkinde günde 1 kez 10 mg.", de: "Erwachsene einmal täglich 10 mg.", en: "Adults: 10 mg once daily." },
         duration: { tr: "Ürün bilgisi sabit bir süre vermez; yanıt ve gereksinime göre hekim belirler.", de: "Die Fachinformation nennt keine feste Dauer; Festlegung nach Ansprechen und Bedarf.", en: "The SmPC does not specify a fixed duration; determine according to response and need." },

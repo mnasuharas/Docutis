@@ -51,7 +51,7 @@
       prescriptions: [
         {
           substance: { tr: "Adapalen 0,1 % + Benzoil peroksit 2,5 % (jel)", de: "Adapalen 0,1 % + Benzoylperoxid 2,5 % (Gel)", en: "Adapalene 0.1% + benzoyl peroxide 2.5% (gel)" },
-          product: "Epiduo",
+          product: "Adapalen 0,1 % / Benzoylperoxid 2,5 %",
           use: { tr: "Temizlenmiş ve kurulanmış akne alanlarına ince tabaka; göz ve dudak temasından kaçın.", de: "Dünn auf die gereinigten, trockenen Akneareale auftragen; Augen- und Lippenkontakt meiden.", en: "Apply as a thin film to cleansed, dry acne-affected areas; avoid contact with eyes and lips." },
           frequency: { tr: "Günde 1 kez akşamları.", de: "Einmal täglich abends.", en: "Once daily in the evening." },
           duration: { tr: "Düzenli kullanım; tahriş gelişirse nemlendirici ekle veya uygulamayı seyrekleştir (ör. gün aşırı).", de: "Regelmäßige Anwendung; bei Reizung nicht-komedogene Pflege ergänzen oder seltener (z. B. alle 2 Tage) anwenden.", en: "Regular use; if irritation occurs, add a non-comedogenic moisturiser or reduce frequency (e.g. every other day)." },
@@ -60,7 +60,7 @@
         },
         {
           substance: { tr: "Azelaik asit %20 (krem)", de: "Azelainsäure 20 % (Creme)", en: "Azelaic acid 20% (cream)" },
-          product: "Skinoren",
+          product: "Azelainsäure 20 %",
           use: { tr: "Temizlenmiş ve kurulanmış etkilenen alanlara hafifçe yedir (tüm yüz için yaklaşık 2,5 cm krem).", de: "Auf gereinigte, trockene Areale sanft einreiben (ca. 2,5 cm Creme für das gesamte Gesicht).", en: "Rub gently into cleansed, dry affected skin (about 2.5 cm of cream for the entire face)." },
           frequency: { tr: "Günde 2 kez (sabah ve akşam).", de: "Zweimal täglich (morgens und abends).", en: "Twice daily (morning and evening)." },
           duration: { tr: "Belirgin düzelme genellikle yaklaşık 4 hafta sonra başlar; en iyi etki için birkaç ay düzenli sürdür.", de: "Besserung meist nach etwa 4 Wochen; für optimale Wirkung über mehrere Monate regelmäßig anwenden.", en: "Noticeable improvement usually begins after about 4 weeks; continue regularly for several months for best effect." },
@@ -85,7 +85,7 @@
       prescriptions: [
         {
           substance: { tr: "Diklofenak sodyum %3 (hiyalüronik asit jel)", de: "Diclofenac-Natrium 3 % (Gel)", en: "Diclofenac sodium 3% (gel)" },
-          product: "Solaraze",
+          product: "Diclofenac 3 %",
           use: { tr: "5 × 5 cm lezyon alanına yaklaşık 0,5 g (bezelye büyüklüğünde) hafifçe sür; günlük toplam en fazla 8 g (en fazla 200 cm²).", de: "Ca. 0,5 g (erbsengroß) auf 5 × 5 cm Läsionsfläche leicht einreiben; maximal 8 g/Tag (bis 200 cm²).", en: "Rub gently (about 0.5 g, pea-sized, per 5 × 5 cm area); maximum daily dose 8 g (up to 200 cm²)." },
           frequency: { tr: "Günde 2 kez.", de: "Zweimal täglich.", en: "Twice daily." },
           duration: { tr: "Genellikle 60–90 gün.", de: "Normalerweise 60 bis 90 Tage.", en: "Normally 60 to 90 days." },
@@ -94,7 +94,7 @@
         },
         {
           substance: { tr: "5-Fluorourasil 40 mg/g (krem)", de: "5-Fluorouracil 40 mg/g (Creme)", en: "5-Fluorouracil 40 mg/g (cream)" },
-          product: "Tolak",
+          product: "5-Fluorouracil 4 %",
           use: { tr: "Yüz, kulak veya saçlı derideki aktinik keratoz alanına ince tabaka halinde nazikçe masajla uygula; ardından elleri yıka.", de: "Dünn auf das gesamte betroffene Areal an Gesicht, Ohren oder Kopfhaut sanft einmassieren; danach Hände waschen.", en: "Massage thinly and evenly over the affected area of face, ears, or scalp; wash hands afterwards." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Genellikle 4 hafta (tolere edildiği ölçüde).", de: "In der Regel 4 Wochen (je nach Verträglichkeit).", en: "Usually 4 weeks (as tolerated)." },
@@ -119,7 +119,7 @@
       prescriptions: [
         {
           substance: { tr: "Minoksidil 50 mg/ml (%5) saçlı deri solüsyonu (18–65 yaş erkek)", de: "Minoxidil 50 mg/ml (5 %) Lösung für Männer (18–65 Jahre)", en: "Minoxidil 50 mg/ml (5%) scalp solution (men aged 18–65)" },
-          product: "Minoxidil Careforsons",
+          product: "Minoxidil 5 %",
           use: { tr: "Kuru saç ve saçlı deride etkilenen alanın ortasından başlayarak 1 ml (= 10 püskürtme) uygula.", de: "Auf trockenes Haar und trockene Kopfhaut 1 ml (= 10 Sprühstöße) von der Mitte des Areals ausgehend auftragen.", en: "Apply 1 ml (= 10 sprays) to dry hair and scalp starting from the centre of the affected area." },
           frequency: { tr: "Günde 2 kez (sabah ve akşam).", de: "Zweimal täglich (morgens und abends).", en: "Twice daily (morning and evening)." },
           duration: { tr: "Sürekli kullanım gerekir; ilk değerlendirme genellikle 3–4 ay sonra.", de: "Dauerhafte Anwendung erforderlich; erste Beurteilung meist nach 3–4 Monaten.", en: "Continuous use required; initial response is usually assessed after 3–4 months." },
@@ -128,7 +128,7 @@
         },
         {
           substance: { tr: "Finasterid 1 mg (film kaplı tablet, yalnızca erkekler)", de: "Finasterid 1 mg (Filmtabletten, nur für Männer)", en: "Finasteride 1 mg (film-coated tablets, men only)" },
-          product: "Finasterid 1 A Pharma",
+          product: "Finasterid 1 mg",
           use: { tr: "Aç veya tok karnına günde 1 tablet yutulur.", de: "1 Filmtablette täglich unabhängig von den Mahlzeiten einnehmen.", en: "Take 1 tablet daily with or without food." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Stabilizasyon için genellikle 3–6 ay; etkinin korunması için sürekli kullanım.", de: "Bis zur Stabilisierung meist 3–6 Monate; zur Erhaltung kontinuierliche Einnahme.", en: "Usually 3–6 months before stabilisation is seen; continuous use needed to maintain effect." },
@@ -153,7 +153,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g (solüsyon / krem)", de: "Mometasonfuroat 1 mg/g (Lösung / Creme)", en: "Mometasone furoate 1 mg/g (solution / cream)" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Saçlı derideki alopesik plaklara ince tabaka halinde uygula; gözle temas ettirme.", de: "Dünn auf die alopezischen Kopfhautareale auftragen; Augenkontakt vermeiden.", en: "Apply thinly to the alopecic scalp patches; avoid contact with the eyes." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "3 haftadan uzun kesintisiz uygulamadan kaçın; uzman kontrolünde aralıklı devam değerlendirilir.", de: "Ununterbrochene Anwendung über 3 Wochen vermeiden; weitere Intervalltherapie fachärztlich steuern.", en: "Avoid continuous use beyond 3 weeks; further interval therapy should be guided by a specialist." },
@@ -178,7 +178,7 @@
       prescriptions: [
         {
           substance: { tr: "Prednikarbat 2,5 mg/g (%0,25 krem)", de: "Prednicarbat 2,5 mg/g (Creme)", en: "Prednicarbate 2.5 mg/g (cream)" },
-          product: "Dermatop",
+          product: "Prednicarbat 0,25 %",
           use: { tr: "Temiz ve kuru perianal deriye ince tabaka halinde sür.", de: "Dünn auf die gereinigte, trockene perianale Haut auftragen.", en: "Apply thinly to clean, dry perianal skin." },
           frequency: { tr: "Günde 1 kez (gerekirse günde 2 kez).", de: "1-mal täglich (bei Bedarf 2-mal täglich).", en: "Once daily (may increase to twice daily if needed)." },
           duration: { tr: "Kısa süreli; 4 haftadan uzun kesintisiz uygulamadan kaçın.", de: "Kurzfristig; ununterbrochene Anwendung über 4 Wochen vermeiden.", en: "Short-term; avoid continuous treatment longer than 4 weeks." },
@@ -203,7 +203,7 @@
       prescriptions: [
         {
           substance: { tr: "İmikimod %5 (krem)", de: "Imiquimod 5 % (Creme)", en: "Imiquimod 5% (cream)" },
-          product: "Aldara",
+          product: "Imiquimod 5 %",
           use: { tr: "Yatmadan önce temizlenmiş siğillere ince tabaka sür; 6–10 saat sonra su ve hafif sabunla yıka.", de: "Vor dem Zubettgehen dünn auf die gereinigten Warzen auftragen; nach 6–10 Stunden mit Wasser und milder Seife abwaschen.", en: "Apply thinly to clean warts before bedtime; wash off with water and mild soap after 6–10 hours." },
           frequency: { tr: "Haftada 3 kez (ör. Pzt, Çar, Cum).", de: "Dreimal wöchentlich (z. B. Mo, Mi, Fr).", en: "Three times weekly (e.g. Mon, Wed, Fri)." },
           duration: { tr: "Görünür siğiller kaybolana kadar, en fazla 16 hafta.", de: "Bis zum Verschwinden der Warzen, maximal 16 Wochen.", en: "Until visible warts clear, for a maximum of 16 weeks." },
@@ -212,7 +212,7 @@
         },
         {
           substance: { tr: "Sinekateşin (yeşil çay ekstresi) %10 (merhem)", de: "Sinecatechine 10 % (Salbe)", en: "Sinecatechins 10% (ointment)" },
-          product: "Veregen",
+          product: "Sinecatechine 10 %",
           use: { tr: "Tüm dış genital/perianal siğillere tek dozda en fazla 250 mg (~0,5 cm şerit; günlük en fazla 750 mg) sür; yıkama gerekmez.", de: "Bis zu 250 mg (ca. 0,5 cm Salbenstrang; max. 750 mg/Tag) auf alle äußeren Warzen auftragen; nicht abwaschen.", en: "Apply up to 250 mg (~0.5 cm strand; max 750 mg/day) to all external warts; do not wash off." },
           frequency: { tr: "Günde 3 kez.", de: "Dreimal täglich.", en: "Three times daily." },
           duration: { tr: "Tam iyileşmeye kadar, toplamda en fazla 16 hafta.", de: "Bis zur Abheilung, insgesamt maximal 16 Wochen.", en: "Until complete clearance, for a maximum of 16 weeks total." },
@@ -252,7 +252,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g (krem / merhem)", de: "Mometasonfuroat 1 mg/g (Creme / Salbe)", en: "Mometasone furoate 1 mg/g (cream / ointment)" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Etkilenen avuç içi/ayak tabanı veya parmak yanlarına ince tabaka; kuru-çatlak fazda merhem tercih edilir.", de: "Dünn auf betroffene Handflächen/Fußsohlen oder Fingerseiten auftragen; bei trockener, rissiger Haut Salbe bevorzugen.", en: "Apply thinly to affected palms/soles or finger sides; ointment is preferred for dry, fissured skin." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "3 haftadan uzun kesintisiz uygulamadan kaçın; iyileşince aralıklı veya daha zayıf steroide geç.", de: "Anwendung länger als 3 Wochen vermeiden; nach Besserung Intervalltherapie oder schwächeres Steroid.", en: "Avoid continuous use longer than 3 weeks; step down to interval therapy or a weaker steroid upon improvement." },
@@ -292,7 +292,7 @@
       prescriptions: [
         {
           substance: { tr: "Klotrimazol 10 mg/g (%1 krem)", de: "Clotrimazol 10 mg/g (Creme)", en: "Clotrimazole 10 mg/g (cream)" },
-          product: "Canesten",
+          product: "Clotrimazol 1 %",
           use: { tr: "Etkilenen kıvrım bölgesine el ayası büyüklüğünde alan için yaklaşık 0,5 cm krem ince tabaka halinde yedirilir.", de: "Ca. 0,5 cm Cremestrang für eine handtellergroße Fläche dünn auftragen und einreiben.", en: "Apply thinly and rub in about a 0.5 cm strand per palm-sized area." },
           frequency: { tr: "Günde 2–3 kez.", de: "2- bis 3-mal täglich.", en: "2 to 3 times daily." },
           duration: { tr: "Eritrazmada genel tedavi süresi 2–4 haftadır.", de: "Allgemeine Therapiedauer bei Erythrasma: 2 bis 4 Wochen.", en: "Usual treatment duration for erythrasma is 2 to 4 weeks." },
@@ -301,7 +301,7 @@
         },
         {
           substance: { tr: "Eritromisin 20 mg/g (solüsyon)", de: "Erythromycin 20 mg/g (Lösung)", en: "Erythromycin 20 mg/g (solution)" },
-          product: "Aknemycin",
+          product: "Erythromycin 2 %",
           use: { tr: "Özel aplikatör ucuyla etkilenen deriye doğrudan uygulanır.", de: "Mit dem speziellen Applikator direkt auf die betroffene Haut auftragen.", en: "Apply directly to affected skin using the applicator bottle." },
           frequency: { tr: "Genellikle günde 2 kez.", de: "Im Allgemeinen zweimal täglich.", en: "Generally twice daily." },
           duration: { tr: "4–6 haftadan uzun sürmemelidir.", de: "Sollte nicht länger als 4–6 Wochen dauern.", en: "Treatment should not exceed 4 to 6 weeks." },
@@ -341,7 +341,7 @@
       prescriptions: [
         {
           substance: { tr: "Oktenidin dihidroklorür + Fenoksietanol (solüsyon)", de: "Octenidindihydrochlorid + Phenoxyethanol (Lösung)", en: "Octenidine dihydrochloride + phenoxyethanol (solution)" },
-          product: "octenisept",
+          product: "Octenidin / Phenoxyethanol",
           use: { tr: "Yalnızca yüzeyel uygulama: ilaca batırılmış gazlı bezle alanı tamamen ıslat; asla şırıngayla derin dokuya zerk etme.", de: "Nur oberflächlich anwenden: Areal mit getränktem Tupfer vollständig benetzen; niemals mittels Spritze ins tiefe Gewebe einbringen.", en: "Superficial use only: wet the area thoroughly with soaked swabs; never inject into deep tissue." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Yüzeyel lezyon yatışana kadar kısa süreli.", de: "Kurzfristig bis zum Abklingen der oberflächlichen Läsion.", en: "Short-term until superficial lesions settle." },
@@ -350,7 +350,7 @@
         },
         {
           substance: { tr: "Sefadroksil 1000 mg (tablet; > 40 kg yetişkin/ergen)", de: "Cefadroxil 1000 mg (Tabletten; > 40 kg)", en: "Cefadroxil 1000 mg (tablets; > 40 kg)" },
-          product: "Cefadroxil 1 A Pharma",
+          product: "Cefadroxil",
           use: { tr: "Komplike fronkül/karbonkülde drenaja ek olarak ağızdan alınır (çocuk ≥ 35 kg: 30–50 mg/kg/gün).", de: "Bei kompliziertem Furunkel/Karbunkel zusätzlich zur Drainage oral einnehmen (Kinder ≥ 35 kg: 30–50 mg/kg KG/Tag).", en: "Oral adjunct to drainage in complicated furuncle/carbuncle (children ≥ 35 kg: 30–50 mg/kg/day)." },
           frequency: { tr: "Günde 2 kez 1000 mg (ağır enfeksiyonda günde 3–4 g’a çıkılabilir).", de: "2-mal täglich 1000 mg (bei schwerer Infektion Steigerung auf 3–4 g/Tag möglich).", en: "1000 mg twice daily (may increase to 3–4 g/day in severe infection)." },
           duration: { tr: "Klinik yanıta ve kılavuza göre genellikle 5–7 gün.", de: "Je nach klinischem Verlauf leitliniengerecht meist 5–7 Tage.", en: "Usually 5–7 days depending on clinical response." },
@@ -383,14 +383,14 @@
 
     "1.18": {
       therapy: {
-        tr: "Primer fokal hiperhidrozda ilk basamak topikal alüminyum tuzlarıdır; ağır primer aksiller hiperhidrozda topikal glikopironyum bromür %1 krem (Axhidrox) ruhsatlıdır.[1][2] El-ayak tutulumunda musluk suyu iyontoforezi, aksillada botulinum toksin A enjeksiyonu sonraki basamaklardır.[2]",
-        de: "Bei primärer fokaler Hyperhidrose sind topische Aluminiumsalze Erstlinie; bei schwerer primärer axillärer Hyperhidrose ist Glycopyrroniumbromid-Creme (Axhidrox) zugelassen.[1][2] Bei palmoplantarem Befall folgt Leitungswasser-Iontophorese, axillär Botulinumtoxin A.[2]",
-        en: "In primary focal hyperhidrosis, topical aluminium salts are first-line; for severe primary axillary hyperhidrosis, topical glycopyrronium bromide cream (Axhidrox) is authorised.[1][2] Tap-water iontophoresis (palmoplantar) or botulinum toxin A (axillary) are next-line options.[2]"
+        tr: "Primer fokal hiperhidrozda ilk basamak topikal alüminyum tuzlarıdır; ağır primer aksiller hiperhidrozda topikal glikopironyum bromür %1 krem ruhsatlıdır.[1][2] El-ayak tutulumunda musluk suyu iyontoforezi, aksillada botulinum toksin A enjeksiyonu sonraki basamaklardır.[2]",
+        de: "Bei primärer fokaler Hyperhidrose sind topische Aluminiumsalze Erstlinie; bei schwerer primärer axillärer Hyperhidrose ist Glycopyrroniumbromid-Creme zugelassen.[1][2] Bei palmoplantarem Befall folgt Leitungswasser-Iontophorese, axillär Botulinumtoxin A.[2]",
+        en: "In primary focal hyperhidrosis, topical aluminium salts are first-line; for severe primary axillary hyperhidrosis, topical glycopyrronium bromide cream is authorised.[1][2] Tap-water iontophoresis (palmoplantar) or botulinum toxin A (axillary) are next-line options.[2]"
       },
       prescriptions: [
         {
           substance: { tr: "Glikopironyum bromür 2,2 mg/basım (krem, aksiller)", de: "Glycopyrroniumbromid 2,2 mg/Hub (Creme, axillär)", en: "Glycopyrronium bromide 2.2 mg/actuation (cream, axillary)" },
-          product: "Axhidrox",
+          product: "Glycopyrroniumbromid 1 %",
           use: { tr: "Yalnızca koltuk altına uygulanır: her aksillaya pompa 2 kez tam basılarak (540 mg krem = 4,4 mg glikopironyum) sürülür; sonra elleri yıka.", de: "Nur axillär anwenden: zwei volle Pumpenhübe pro Achselhöhle (= 540 mg Creme bzw. 4,4 mg Glycopyrronium) auftragen; danach Hände waschen.", en: "For axillary use only: apply two full pump actuations per axilla (= 540 mg cream / 4.4 mg glycopyrronium); wash hands afterwards." },
           frequency: { tr: "İlk 4 hafta günde 1 kez (tercihen akşam); ardından haftada en az 2 kez olacak şekilde azaltılabilir.", de: "In den ersten 4 Wochen einmal täglich (vorzugsweise abends); danach Reduktion auf mindestens zweimal wöchentlich möglich.", en: "Once daily for the first 4 weeks (preferably evening); may then be reduced to at least twice weekly." },
           duration: { tr: "Klinik yanıta göre idame.", de: "Erhaltungstherapie je nach klinischem Ansprechen.", en: "Maintenance according to clinical response." },
@@ -415,7 +415,7 @@
       prescriptions: [
         {
           substance: { tr: "Mupirosin 20 mg/g (%2 merhem; 4 haftalıktan büyük bebek ve erişkin)", de: "Mupirocin 20 mg/g (Salbe; ab 4. Lebenswoche)", en: "Mupirocin 20 mg/g (ointment; aged ≥ 4 weeks)" },
-          product: "InfectoPyoderm",
+          product: "Mupirocin 2 %",
           use: { tr: "Etkilenen deri alanlarına sürülür; istenirse gazlı bez/oklüzyonla kapatılabilir.", de: "Auf die betroffenen Hautpartien auftragen; bei Bedarf mit Wundverband abdecken.", en: "Apply to the affected skin areas; may be covered with a dressing if desired." },
           frequency: { tr: "Günde 2–3 kez.", de: "2- bis 3-mal täglich.", en: "2 to 3 times daily." },
           duration: { tr: "10 günden uzun kullanılmamalıdır.", de: "Nicht länger als 10 Tage anwenden.", en: "Do not use for longer than 10 days." },
@@ -440,7 +440,7 @@
       prescriptions: [
         {
           substance: { tr: "Setirizin dihidroklorür 10 mg (film kaplı tablet)", de: "Cetirizindihydrochlorid 10 mg (Filmtabletten)", en: "Cetirizine dihydrochloride 10 mg (film-coated tablets)" },
-          product: "Cetirizin AbZ",
+          product: "Cetirizin 10 mg",
           use: { tr: "12 yaş ve üzeri erişkin/ergenlerde ağızdan 1 tablet (6–12 yaş: günde 2 kez 5 mg).", de: "Erwachsene und Jugendliche ab 12 Jahren: 1 Tablette oral (6–12 Jahre: 2-mal täglich 5 mg).", en: "Adults and adolescents ≥ 12 years: 1 tablet orally (ages 6–12: 5 mg twice daily)." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Kaşıntı ve ödem gerileyene kadar kısa süreli.", de: "Kurzfristig bis zum Abklingen von Pruritus und Schwellung.", en: "Short-term until pruritus and swelling resolve." },
@@ -449,7 +449,7 @@
         },
         {
           substance: { tr: "Mometazon furoat 1 mg/g (krem)", de: "Mometasonfuroat 1 mg/g (Creme)", en: "Mometasone furoate 1 mg/g (cream)" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "İnflamatuvar sokma odağına ince tabaka halinde sür.", de: "Dünn auf die entzündliche Stichreaktion auftragen.", en: "Apply thinly to the inflamed bite site." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "Kısa süreli (birkaç gün; 3 haftayı aşma; yüzde en fazla 5 gün).", de: "Kurzfristig für wenige Tage (max. 3 Wochen; im Gesicht höchstens 5 Tage).", en: "Short-term for a few days (avoid > 3 weeks; face max 5 days)." },
@@ -474,7 +474,7 @@
       prescriptions: [
         {
           substance: { tr: "Triamsinolon asetonid (intrafokal/sublezyonel süspansiyon; hekim uygulaması)", de: "Triamcinolonacetonid (intraläsionale Injektion; ärztliche Anwendung)", en: "Triamcinolone acetonide (intralesional suspension; clinician-administered)" },
-          product: "Volon A 40 / A 10",
+          product: "Triamcinolonacetonid",
           use: { tr: "Skar dokusu içine (sublezyonel) ince iğneyle enjekte edilir; konsantrasyon ve hacim lezyon kalınlığına ve kılavuza göre ayarlanır.", de: "Streng intraläsional in das Narbengewebe injizieren; Konzentration und Volumen gemäß Leitlinie und Läsionsdicke anpassen.", en: "Inject strictly intralesionally into scar tissue; adjust concentration and volume to lesion thickness per guideline." },
           frequency: { tr: "Kılavuza göre genellikle 3–4 haftalık aralıklarla tekrarlanır.", de: "Gemäß Leitlinie meist alle 3–4 Wochen wiederholen.", en: "Usually repeated every 3–4 weeks per guideline." },
           duration: { tr: "Lezyon düzleşip semptomlar (kaşıntı/ağrı) yatışana kadar birkaç seans.", de: "Mehrere Sitzungen bis zur Abflachung und Beschwerdelinderung.", en: "Multiple sessions until flattening and symptom relief." },
@@ -529,7 +529,7 @@
       prescriptions: [
         {
           substance: { tr: "Mometazon furoat 1 mg/g (merhem)", de: "Mometasonfuroat 1 mg/g (Salbe)", en: "Mometasone furoate 1 mg/g (ointment)" },
-          product: "Ecural",
+          product: "Mometasonfuroat 0,1 %",
           use: { tr: "Likenifiye kalın plağa ince tabaka halinde sür; kaşımayı önlemek için bariyer örtü/flaster düşünülebilir.", de: "Dünn auf die lichenifizierte Plaque auftragen; zum Schutz vor Kratzen ggf. kurzfristig abdecken.", en: "Apply thinly to the lichenified plaque; a protective dressing may help prevent scratching." },
           frequency: { tr: "Günde 1 kez.", de: "Einmal täglich.", en: "Once daily." },
           duration: { tr: "3 haftadan uzun kesintisiz uygulamadan kaçın; yüz/genitalde en fazla 5 gün (perianal/genital kaşıntıda kontrendike).", de: "Länger als 3 Wochen vermeiden; im Gesicht höchstens 5 Tage (bei perianalem/genitalem Pruritus kontraindiziert).", en: "Avoid continuous use > 3 weeks; face max 5 days (contraindicated in perianal/genital pruritus)." },

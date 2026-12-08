@@ -533,7 +533,7 @@ window.DOCUTIS_PRAXIS_DE_CARDS = Object.freeze({
   "acne-vulgaris": {
     approach: "Anfangstherapie nach Morphologie, Schweregrad, Reizungs- und Narbenrisiko wählen. Bei leichter Akne kommen topische Retinoide, Benzoylperoxid (BPO) oder Azelainsäure infrage. Die fixe Kombination Adapalen/BPO ist eine Option bei entzündlicher papulopustulöser Akne.",
     followUp: "Ansprechen, Verträglichkeit und Anwendung nach etwa zwölf Wochen erneut beurteilen. Tiefe schmerzhafte Knoten, fortschreitende Narbenbildung oder erhebliche psychosoziale Belastung erfordern eine frühere Kontrolle.",
-    example: "Epiduo 0,1 %/2,5 % Gel. Bei Akne mit Komedonen, Papeln und Pusteln ab neun Jahren. Einmal täglich abends als dünnen Film auf die betroffenen Areale auftragen. In der Schwangerschaft und bei Schwangerschaftsplanung kontraindiziert. Die Dauer bestimmt die verordnende Person.",
+    example: "Adapalen 0,1 % / Benzoylperoxid 2,5 % Gel. Bei Akne mit Komedonen, Papeln und Pusteln ab neun Jahren. Einmal täglich abends als dünnen Film auf die betroffenen Areale auftragen. In der Schwangerschaft und bei Schwangerschaftsplanung kontraindiziert. Die Dauer bestimmt die verordnende Person.",
     scope: "Die Fachinformation gilt für diese Wirkstärke. Bei anderer Stärke, Formulierung oder Altersgruppe die gewählte Fachinformation gesondert prüfen.",
     care: "Sanfte Reinigung, nicht komedogene Feuchtigkeitspflege und bei Bedarf Sonnenschutz."
   },
@@ -547,14 +547,14 @@ window.DOCUTIS_PRAXIS_DE_CARDS = Object.freeze({
   rosacea: {
     approach: "Therapie nach Phänotyp wählen. Papulopustulöse Entzündung, persistierendes Erythem und Augenbeteiligung erfordern unterschiedliche Beurteilungen.",
     followUp: "Ansprechen und Verträglichkeit prüfen und nach Augenbeschwerden fragen. Augenschmerzen, Lichtscheu oder Sehveränderungen benötigen rasche Abklärung.",
-    example: "Soolantra 10 mg/g Creme für entzündliche papulopustulöse Rosazea-Läsionen bei Erwachsenen. Einmal täglich bis zu vier Monate anwenden. Laut Fachinformation bei fehlender Besserung nach drei Monaten beenden.",
+    example: "Ivermectin 10 mg/g Creme für entzündliche papulopustulöse Rosazea-Läsionen bei Erwachsenen. Einmal täglich bis zu vier Monate anwenden. Laut Fachinformation bei fehlender Besserung nach drei Monaten beenden.",
     scope: "Die Indikation des Präparats umfasst entzündliche Läsionen bei Erwachsenen. Fachinformation zu Schwangerschaft und schwerer Leberfunktionsstörung beachten. Augenbeschwerden gesondert beurteilen.",
     care: "Sanfte Hautpflege und gut verträglicher Sonnenschutz. Individuelle Auslöser und topische Steroidanwendung erfragen."
   },
   "actinic-keratosis": {
     approach: "Bei ausgewählten einzelnen Läsionen läsionsgerichtet, etwa mit Kryochirurgie, bei mehreren Läsionen in sonnengeschädigter Haut feldgerichtet behandeln. Atypische, verhärtete, rasch wachsende oder dauerhaft ulzerierte Läsion auf invasives Plattenepithelkarzinom prüfen.",
     followUp: "Ansprechen nach Abklingen der lokalen Reaktion kontrollieren. Persistierende oder sich verändernde Läsionen erneut beurteilen. Für das Tirbanibulin-Beispiel nennt die Fachinformation etwa acht Wochen ab Behandlungsbeginn zur Beurteilung des Ansprechens.",
-    example: "Klisyri 10 mg/g Salbe. Feldtherapie für Olsen-Grad-1-Läsionen an Gesicht oder Kopfhaut bei Erwachsenen, nicht hyperkeratotisch und nicht hypertroph. Nach dieser EU-Fachinformation einmal täglich an fünf aufeinanderfolgenden Tagen auf ein Feld bis 25 cm² auftragen.",
+    example: "Tirbanibulin 10 mg/g Salbe. Feldtherapie für Olsen-Grad-1-Läsionen an Gesicht oder Kopfhaut bei Erwachsenen, nicht hyperkeratotisch und nicht hypertroph. Nach dieser EU-Fachinformation einmal täglich an fünf aufeinanderfolgenden Tagen auf ein Feld bis 25 cm² auftragen.",
     scope: "Zugelassene Lokalisation, Läsionsgrad und Behandlungsfläche vor Anwendung eines Feldpräparats prüfen. Malignitätsverdacht vor der Feldtherapie erneut beurteilen.",
     care: "UV-Schutz durch Schatten, Kleidung und Sonnenschutzmittel. Anwendungsfläche und zu erwartende lokale Reaktion bei der Verordnung erläutern."
   }
