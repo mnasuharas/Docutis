@@ -9,7 +9,8 @@ const root = path.join(__dirname, "..");
 
 // Commercial drug brand names that must not appear in public-facing clinical content (HWG § 10).
 // Citation/source titles and Fachinformation URLs are intentionally excluded from this check.
-const BRAND_RE = /\b(Efudix|Actikerall|Aldara|Zyclara|Klisyri|Solaraze|Solacutan|Ameluz|Metvix|Erivedge|Odomzo|Libtayo|Ecural|Elocom|Elocon|Dermoxin|Advantan|Dermatop|Fucidine|Protopic|Elidel|Soolantra|Skinoren|Scabioral|InfectoScab|Lamisil|Loceryl|Ciclopoli|Canesten|Daivobet|Enstilar|Enstillar|Terzolin|Epiduo|Dupixent|Humira|Cosentyx|Skyrizi|Roaccutan|Roaccutane|Tolak|Veregen|Aknemycin|octenisept|Axhidrox|InfectoPyoderm|Verrumal|Opzelura|Fastjekt|Quensyl|NYDA|InfectoPedicul|Tardocillin|Multilind)\b/i;
+const BRAND_RE = /\b(Efudix|Actikerall|Aldara|AKSUNIM|Zyclara|Klisyri|Solaraze|Solacutan|Ameluz|Metvix|Erivedge|Odomzo|Libtayo|Ecural|Elocom|Elocon|Dermoxin|Advantan|Dermatop|Fucidine|Protopic|Elidel|Soolantra|Skinoren|Scabioral|InfectoScab|Lamisil|Loceryl|Ciclopoli|Canesten|Daivobet|Enstilar|Enstillar|Terzolin|Epiduo|Dupixent|Humira|Cosentyx|Skyrizi|Roaccutan|Roaccutane|Tolak|Veregen|Aknemycin|octenisept|Axhidrox|InfectoPyoderm|Verrumal|Opzelura|Fastjekt|Quensyl|NYDA|InfectoPedicul|Tardocillin|Multilind)\b/i;
+const SOURCE_TITLE_KEY_RE = /—\s*(?:German Fachinformation|EPAR Product Information|Fachinformation|Product Information)\b/i;
 
 function loadWin(file, existing) {
   const ctx = existing || { window: {} };
@@ -59,16 +60,67 @@ test("Praxis pilot, chapters, handouts, Nail Changes and Biopsy public copy cont
 
 test("German and Turkish reference locale output values strip commercial drug brand names", () => {
   const hits = [];
+  function walk(obj, file, pathLabel) {
+    if (typeof obj === "string") {
+      const bm = obj.match(BRAND_RE);
+      if (bm) hits.push(`${file} (${pathLabel}): ${bm[0]}`);
+      return;
+    }
+    if (Array.isArray(obj)) {
+      obj.forEach((item, idx) => walk(item, file, `${pathLabel}[${idx}]`));
+      return;
+    }
+    if (obj && typeof obj === "object") {
+      for (const [key, val] of Object.entries(obj)) {
+        if (SOURCE_TITLE_KEY_RE.test(key)) continue;
+        walk(val, file, key.slice(0, 60));
+      }
+    }
+  }
   for (const file of ["german-reference-locale.js", "remainder-locale.js", "profile-locale.js"]) {
-    const lines = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
-    lines.forEach((line, idx) => {
-      const m = line.match(/^\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"/);
-      if (!m) return;
-      const [, key, val] = m;
-      if (/Fachinformation|EPAR|Product Information|Produktinformation/i.test(key)) return;
-      const bm = val.match(BRAND_RE);
-      if (bm) hits.push(`${file}:${idx + 1}: ${bm[0]}`);
-    });
+    const ctx = loadWin(file);
+    for (const [name, obj] of Object.entries(ctx.window)) {
+      if (obj && typeof obj === "object") walk(obj, file, name);
+    }
   }
   assert.deepEqual(hits, []);
+});
+
+test("English display-time INN sanitizer strips brand names from rendered data.js clinical fields while keeping source titles intact", () => {
+  const dataCtx = loadWin("data.js");
+  const localeCtx = {
+    window: {},
+    document: { readyState: "loading", addEventListener() {}, documentElement: { lang: "en" } },
+    localStorage: { getItem: () => "en", setItem() {} },
+    MutationObserver: function () { return { observe() {} }; }
+  };
+  loadWin("locale.js", localeCtx);
+  const sanitize = localeCtx.window.DOCUTIS_LOCALE.sanitizeEnglishInn;
+  assert.equal(typeof sanitize, "function");
+
+  const hits = [];
+  for (const disease of dataCtx.window.DOCUTIS_DATA.diseases) {
+    for (const step of disease.clinicalProfile?.treatment?.steps || []) {
+      for (const item of step.interventions || []) {
+        if (item.details) {
+          const rendered = sanitize(item.details);
+          const m = rendered.match(BRAND_RE);
+          if (m) hits.push(`${disease.id}.details: ${m[0]}`);
+        }
+        for (const med of item.medications || []) {
+          for (const field of ["name", "contraindications", "precautions", "monitoring", "pregnancy"]) {
+            if (!med[field]) continue;
+            const rendered = sanitize(med[field]);
+            const m = rendered.match(BRAND_RE);
+            if (m) hits.push(`${disease.id}.med.${field}: ${m[0]}`);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(hits, []);
+
+  // Source citation titles must NOT be altered.
+  const citation = "Aldara 5% Cream — EPAR Product Information";
+  assert.equal(sanitize(citation), citation);
 });

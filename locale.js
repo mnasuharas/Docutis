@@ -1336,6 +1336,7 @@
   window.DOCUTIS_LOCALE = Object.freeze({
     conditionName: window.DOCUTIS_LOCALE.conditionName,
     translate: function (value) { return language === "de" ? german(value) : translated(value); },
+    sanitizeEnglishInn: sanitizeEnglishInn,
     refresh: function () { applyLanguage(); },
     chipSource: chipSource,
     // Lets other modules register English-to-Turkish strings they already own.
@@ -1463,18 +1464,34 @@
       window.DOCUTIS_GERMAN_REFERENCE || germanReferencePending) return;
     germanReferencePending = true;
     const script = document.createElement("script");
-    script.src = "german-reference-locale.js?v=lang-sweep-20261205";
+    script.src = "german-reference-locale.js?v=hwg-clean-20261208";
     script.onerror = function () { germanReferencePending = false; script.remove(); };
     document.head.appendChild(script);
   }
   let language = "en";
   try { language = ["tr", "de"].includes(localStorage.getItem("docutis-language")) ? localStorage.getItem("docutis-language") : "en"; } catch (error) { /* Storage may be disabled. */ }
 
+  function sanitizeEnglishInn(value) {
+    if (!value || /https?:\/\/|—\s*(?:German Fachinformation|EPAR Product Information|Fachinformation|Product Information)\b/i.test(value)) {
+      return value;
+    }
+    return value
+      .replace(/AKSUNIM and other AK-only imiquimod products are not Aldara-equivalent for BCC/g, "AK-only imiquimod products (e.g. 3.75%) are not equivalent to BCC-authorised imiquimod 5% preparations")
+      .replace(/Do not use the AK 3×\/week Aldara regimen for BCC\. AKSUNIM and other AK-only imiquimod creams/g, "Do not use the AK 3×/week imiquimod 5% regimen for BCC. AK-only imiquimod creams (e.g. 3.75%)")
+      .replace(/\bActikerall must not be used/g, "5-Fluorouracil 0.5% + salicylic acid 10% solution must not be used")
+      .replace(/\bKeep Ameluz separate from Metvix\/MAL\b/g, "Keep 5-ALA nanoemulsion gel separate from MAL (methyl aminolevulinate)")
+      .replace(/\bAmeluz\/5-ALA\b/g, "5-ALA nanoemulsion gel")
+      .replace(/\bOdomzo Pregnancy Prevention Programme\b/g, "Sonidegib Pregnancy Prevention Programme")
+      .replace(/\s*\((?:e\.g\.\s*)?(?:Tolak|Efudix|Actikerall|Aldara|Zyclara|Klisyri|Solaraze\s*\/\s*Solacutan|Ameluz|Metvix|Erivedge|Odomzo|Libtayo)\)/g, "");
+  }
+
   function displayValue(value, previous) {
     const english = previous && value === previous.rendered ? previous.english : value;
     const trimmed = english.trim();
-    const turkish = language === "de" ? german(trimmed) : language === "tr" && (translated(trimmed) || translated(trimmed.replace(/\s+/g, " ")));
-    return { english, rendered: turkish ? english.replace(trimmed, function () { return turkish; }) : english };
+    const localized = language === "de" ? german(trimmed)
+      : language === "tr" ? (translated(trimmed) || translated(trimmed.replace(/\s+/g, " ")))
+      : sanitizeEnglishInn(trimmed);
+    return { english, rendered: localized && localized !== trimmed ? english.replace(trimmed, function () { return localized; }) : english };
   }
 
   function translateAttributes(node) {
