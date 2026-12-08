@@ -70,9 +70,9 @@
     document.getElementById("praxisSkipLink").textContent = say("Skip to content", "İçeriğe geç");
     const footerDisc = document.getElementById("praxisFooterDisclaimer");
     if (footerDisc) {
-      footerDisc.textContent = language === "de"
+      footerDisc.textContent = language.value === "de"
         ? "Nur zu Bildungszwecken; ersetzt keine ärztliche Diagnose oder Behandlung."
-        : language === "tr"
+        : language.value === "tr"
           ? "Eğitim amaçlıdır; tanı ve tedavinin yerini tutmaz."
           : "For educational purposes only; not a substitute for diagnosis or treatment.";
     }
