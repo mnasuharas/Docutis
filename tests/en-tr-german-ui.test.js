@@ -185,7 +185,16 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
         if (!parent || parent.closest("script, style, noscript") || hidden(parent)) continue;
-        push(node.nodeValue);
+        // A citation's official title is not interface copy. Exempt only the exact
+        // source title attached to the matching URL, while still checking the link suffix.
+        let text = node.nodeValue;
+        const citation = parent.closest(".source-list a[href]");
+        if (citation) {
+          const ref = window.DOCUTIS_DATA?.diseases.flatMap(item => item.references || [])
+            .find(item => item.url === citation.href && text.startsWith(item.title));
+          if (ref) text = text.slice(ref.title.length);
+        }
+        push(text);
       }
       document.querySelectorAll("[aria-label], [title], [placeholder], [alt]").forEach(el => {
         if (hidden(el) || el.closest("script, style, noscript")) return;

@@ -732,7 +732,7 @@
       ...(links.cases || []).map(id => ({ label: "Practice case", href: "#caseModule", kind: "case", id })),
       ...(links.patterns || []).map(id => ({ label: "Dermoscopy pattern", href: "#guidedPatternModule", kind: "pattern", id })),
       ...(links.contrast || []).map(id => ({ label: "Compare mimics", href: "#contrastLabModule", kind: "contrast", id })),
-      ...(links.praxis || []).map(id => ({ label: "Praxis chapter", href: `praxis.html?chapter=${encodeURIComponent(id)}`, kind: "praxis", id })),
+      ...(links.praxis || []).map(id => ({ label: "Practice chapter", href: `praxis.html?chapter=${encodeURIComponent(id)}`, kind: "praxis", id })),
       ...(links.handouts || []).map(id => ({ label: "Patient information", href: `praxis.html?handout=${encodeURIComponent(id)}`, kind: "handout", id }))
     ];
     if (!entries.length) return;

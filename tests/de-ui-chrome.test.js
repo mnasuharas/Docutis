@@ -290,6 +290,8 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     for (let i = 0; i < 30 && !(await detailVisible()); i++) {
       await new Promise(resolve => setTimeout(resolve, 100));
     }
+    const crossLink = await evaluate(`document.querySelector('#detail-cross-links a[href="praxis.html?chapter=1.27"]')?.textContent`);
+    assert.equal(crossLink, "Praxiskapitel: 1.27");
     assert.equal(await detailVisible(), true, "the linked outpatient reference renders its existing clinical prose");
 
     await send("Network.setBlockedURLs", { urls: ["*outpatient-data.js*"] });
