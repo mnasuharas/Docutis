@@ -37,7 +37,7 @@ test("Batch 3 low-res image inventory is complete, <= 250 KB, upgraded or marked
   const invPath = path.join(root, "docs/image-resolution-inventory.md");
   assert.ok(fs.existsSync(invPath), "docs/image-resolution-inventory.md exists");
   const lines = fs.readFileSync(invPath, "utf8").split("\n").filter(l => /^\|\s*\d+\s*\|\s*3\s*\|/.test(l));
-  assert.equal(lines.length, 113, "Batch 3 has 113 images");
+  assert.equal(lines.length, 107, "Batch 3 has 107 images");
 
   let upgraded = 0;
   let noHigher = 0;
@@ -62,5 +62,5 @@ test("Batch 3 low-res image inventory is complete, <= 250 KB, upgraded or marked
     }
   }
   assert.equal(upgraded, 96, "96 Batch 3 images upgraded");
-  assert.equal(noHigher, 17, "17 Batch 3 images have no higher-res source");
+  assert.equal(noHigher, 11, "11 Batch 3 images have no higher-res source");
 });

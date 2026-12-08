@@ -5,12 +5,12 @@
   const cases = new Map((window.DOCUTIS_PINK_CASES || []).map(item => [item.id, item]));
   const docutisCases = new Map(((window.DOCUTIS_CASES && window.DOCUTIS_CASES.cases) || []).map(item => [item.id, item]));
   const specs = [
-    ["contrast-pink-scalp", ["pink-06", "pink-07"], [[.22,.14,.56,.56],[.25,.28,.56,.56]], t(
-      "Both source lesions are pink and on the scalp. Compare the fine dots and short irregular lines recorded in one with the red field, white rail lines and collarette described in the other. Hair obscures parts of the melanoma image; do not score hidden vessels as absent.",
-      "Kaynaklardaki iki lezyon da pembe ve skalpte. Birinde kaydedilen ince noktaları ve kısa düzensiz çizgileri, diğerinde tanımlanan kırmızı zemin, beyaz ray çizgileri ve kolaretle karşılaştırın. Kıllar melanom görüntüsünün bir kısmını örtüyor; seçilemeyen damarları yok saymayın.")],
-    ["contrast-pink-papule", ["pink-02", "pink-08"], [[.22,.22,.50,.54],[.22,.30,.65,.56]], t(
-      "Compare vessel shapes and their background rather than relying on pink color alone. The melanoma source reports irregular vessels and residual blue pigment; the nevus source describes branching vessels on a pink-white and yellow background. Contact pressure and different sites limit the comparison.",
-      "Yalnızca pembe renge güvenmek yerine damar biçimlerini ve zemini karşılaştırın. Melanom kaynağı düzensiz damarlar ve kalan mavi pigmenti, nevüs kaynağı ise pembe-beyaz ve sarı zeminde dallanan damarları tanımlıyor. Temas basısı ve farklı anatomik bölgeler karşılaştırmayı sınırlar.")],
+    ["contrast-pink-scalp", ["pink-06", "pink-11"], [[.22,.14,.56,.56],[.25,.28,.56,.56]], t(
+      "Compare the fine dots and short irregular lines on a pink scalp nodule with the central crust, pale scale and fine peripheral vessels of a non-pigmented Bowen plaque. Hair and crust obscure parts of both images; do not score hidden vessels as absent.",
+      "Pembe skalp nodülündeki ince noktalar ve kısa düzensiz çizgileri, pigmentsiz Bowen plağındaki santral krut, soluk skuam ve ince periferik damarlarla karşılaştırın. Kıllar ve krut her iki görüntünün bir kısmını örtüyor; seçilemeyen damarları yok saymayın.")],
+    ["contrast-pink-papule", ["pink-04", "pink-12"], [[.22,.22,.50,.54],[.22,.30,.65,.56]], t(
+      "Compare vessel shapes and their background rather than relying on pink color alone. The thick hypomelanotic melanoma shows polymorphous serpentine and hairpin vessels on milky-red areas with focal dark blotches; the invasive SCC shows a pale structureless zone, red center and indistinct curved vessels. Both require tissue diagnosis.",
+      "Yalnızca pembe renge güvenmek yerine damar biçimlerini ve zemini karşılaştırın. Kalın hipomelanotik melanomda sütlü-kırmızı zeminde polimorf serpentin ve firkete damarlar ile fokal koyu lekeler; invaziv SCC'de soluk yapısız alan, kırmızı merkez ve belirsiz kıvrımlı damarlar görülür. Her ikisi de doku tanısı gerektirir.")],
     ["contrast-pink-plaque", ["pink-03", "pink-10"], [[.18,.14,.64,.66],[.12,.18,.72,.64]], t(
       "Compare the recorded vessel shapes, peripheral pigment and surface. The melanoma report describes dots, irregular linear vessels and peripheral brown pigment; the benign plaque shows scale and shiny white structures. Surface scale or a white structure alone does not settle the comparison.",
       "Kayıtlı damar biçimlerini, periferik pigmenti ve yüzeyi karşılaştırın. Melanom raporunda noktalar, düzensiz çizgisel damarlar ve periferik kahverengi pigment; benign plakta skuam ve parlak beyaz yapılar tanımlanıyor. Skuam veya beyaz bir yapı tek başına ayrımı belirlemez.")],

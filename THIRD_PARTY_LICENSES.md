@@ -545,18 +545,12 @@ Total third-party raster media files catalogued: **552**.
 | `assets/media/nails/yellow-nail.webp` | Nail Changes (nail-data.js) | Shamsuzzaman et al. (Cureus) | CC BY 4.0 | [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12869345/) |
 | `assets/media/pink/pink-01-clinical.jpg` | Pink Cases (pink-media.js) | Jurakić Tončić et al., 2024 | CC BY 4.0 | [Source](https://www.mdpi.com/life/life-14-01200/article_deploy/html/images/life-14-01200-g003.png) |
 | `assets/media/pink/pink-01-dermoscopy.jpg` | Pink Cases (pink-media.js) | Jurakić Tončić et al., 2024 | CC BY 4.0 | [Source](https://www.mdpi.com/life/life-14-01200/article_deploy/html/images/life-14-01200-g003.png) |
-| `assets/media/pink/pink-02-clinical.jpg` | Pink Cases (pink-media.js) | " | CC BY-NC 4.0 | [Source](https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en) |
-| `assets/media/pink/pink-02-dermoscopy.jpg` | Pink Cases (pink-media.js) | " | CC BY-NC 4.0 | [Source](https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en) |
 | `assets/media/pink/pink-03-clinical.jpg` | Pink Cases (pink-media.js) | Pizzichetta et al., 2025 | CC BY 4.0 | [Source](https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g001.png) |
 | `assets/media/pink/pink-03-dermoscopy.jpg` | Pink Cases (pink-media.js) | Pizzichetta et al., 2025 | CC BY 4.0 | [Source](https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g001.png) |
 | `assets/media/pink/pink-04-clinical.jpg` | Pink Cases (pink-media.js) | Pizzichetta et al., 2025 | CC BY 4.0 | [Source](https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g002.png) |
 | `assets/media/pink/pink-04-dermoscopy.jpg` | Pink Cases (pink-media.js) | Pizzichetta et al., 2025 | CC BY 4.0 | [Source](https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g002.png) |
 | `assets/media/pink/pink-05-clinical.jpg` | Pink Cases (pink-media.js) | " | CC BY | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7075/5808376/43b15baeb39c/dp0801a14g001.jpg) |
 | `assets/media/pink/pink-05-dermoscopy.jpg` | Pink Cases (pink-media.js) | " | CC BY | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7075/5808376/43b15baeb39c/dp0801a14g001.jpg) |
-| `assets/media/pink/pink-07-clinical.jpg` | Pink Cases (pink-media.js) | " | CC BY-NC-SA 3.0 | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/49fb/5707864/15ee48d688ae/IDOJ-8-523-g001.jpg) |
-| `assets/media/pink/pink-07-dermoscopy.jpg` | Pink Cases (pink-media.js) | " | CC BY-NC-SA 3.0 | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/49fb/5707864/6c36423be183/IDOJ-8-523-g002.jpg) |
-| `assets/media/pink/pink-08-clinical.jpg` | Pink Cases (pink-media.js) | " | CC BY-NC-SA 4.0 | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6c77/9549545/2da1d75ae5d1/IDOJ-13-434-g001.jpg) |
-| `assets/media/pink/pink-08-dermoscopy.jpg` | Pink Cases (pink-media.js) | " | CC BY-NC-SA 4.0 | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6c77/9549545/61f2262892ab/IDOJ-13-434-g002.jpg) |
 | `assets/media/pink/pink-09-clinical.jpg` | Pink Cases (pink-media.js) | " | CC BY 4.0 | [Source](https://www.mdpi.com/cancers/cancers-18-00153/article_deploy/html/images/cancers-18-00153-g007.png) |
 | `assets/media/pink/pink-09-dermoscopy.jpg` | Pink Cases (pink-media.js) | " | CC BY 4.0 | [Source](https://www.mdpi.com/cancers/cancers-18-00153/article_deploy/html/images/cancers-18-00153-g007.png) |
 | `assets/media/quiz/acne-comedonal-forehead.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
