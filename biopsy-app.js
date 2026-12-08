@@ -116,7 +116,7 @@
     const sup = add(parent, "sup", "", "biopsy-sup");
     nums.forEach((num, idx) => {
       if (idx > 0) add(sup, "span", ",");
-      const a = add(sup, "a", `[${num}]`, null, {
+      const a = add(sup, "a", String(num), null, {
         href: `#biopsy-src-${modId}-${num}`,
         "aria-label": say("Source", "Kaynak") + " " + num
       });

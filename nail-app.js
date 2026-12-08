@@ -103,9 +103,13 @@
 
   function appendCitations(parent, ids) {
     if (!Array.isArray(ids) || !ids.length) return;
-    ids.forEach(id => {
-      const sup = el(parent, "sup", "", "nail-sup");
-      const a = el(sup, "a", `[${id}]`, "", { href: `#nail-src-${id}` });
+    const sup = el(parent, "sup", "", "nail-sup");
+    ids.forEach((id, idx) => {
+      if (idx > 0) el(sup, "span", ",", "nail-sup-sep");
+      const a = el(sup, "a", String(id), "", {
+        href: `#nail-src-${id}`,
+        "aria-label": `${t(UI.sourcesTitle)} ${id}`
+      });
       a.addEventListener("click", ev => {
         ev.preventDefault();
         const details = document.getElementById("nailSourcesDetails");
@@ -229,7 +233,6 @@
     el(topBar, "span", groupLabel(record.group), "nail-badge");
 
     const titleH = el(wrap, "h3", t(record.title), "nail-detail-title", { tabindex: "-1" });
-    appendCitations(titleH, record.sourceIds);
     el(wrap, "p", t(record.subtitle), "nail-detail-sub");
 
     // Image or verified placeholder

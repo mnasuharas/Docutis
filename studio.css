@@ -481,9 +481,9 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   color: var(--color-text-secondary);
 }
 .biopsy-step-credit a { display: inline-flex; align-items: center; min-height: 28px; }
-.biopsy-sup { margin-left: 3px; font-size: .75em; line-height: 0; }
-.biopsy-sup a { color: var(--color-accent-strong, #a80d16); text-decoration: none; font-weight: 700; padding: 2px; }
-.biopsy-sup a:hover { text-decoration: underline; }
+.biopsy-sup { margin-left: 2px; font-size: .7em; line-height: 0; vertical-align: super; color: var(--color-text-secondary); }
+.biopsy-sup a { color: inherit; text-decoration: none; font-weight: 500; padding: 8px 2px; margin: -8px -1px; display: inline-block; }
+.biopsy-sup a:hover, .biopsy-sup a:focus-visible { color: var(--color-accent-strong, #a80d16); text-decoration: underline; }
 .biopsy-table-caption {
   text-align: left;
   font-size: 1rem;
@@ -604,6 +604,7 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .nail-detail { padding: 22px 24px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-subtle); }
 .nail-detail-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .nail-detail-title { margin: 0 0 6px; font-family: var(--brand-heading-font); font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 800; color: var(--brand-ink); }
+.nail-detail-title[tabindex="-1"]:focus, .nail-module[tabindex="-1"]:focus { outline: none; }
 .nail-detail-sub { margin: 0 0 16px; font-size: .98rem; color: var(--color-text-secondary); }
 .nail-detail-figure { margin: 0 0 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: #fff; }
 .nail-detail-img { display: block; width: 100%; max-height: 380px; object-fit: contain; background: #f4f1ed; }
@@ -623,9 +624,11 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .nail-biopsy-callout { padding: 14px 16px; border-left: 4px solid #b45309; border-radius: var(--radius-sm); background: #fffbeb; }
 .nail-patient-callout { padding: 14px 16px; border-left: 4px solid var(--brand-red); border-radius: var(--radius-sm); background: var(--brand-paper); }
 
-.nail-sup { margin-left: 3px; font-size: .74em; line-height: 0; }
-.nail-sup a { color: var(--brand-red-strong); text-decoration: none; font-weight: 700; padding: 1px 2px; }
-.nail-sup a:hover { text-decoration: underline; }
+.nail-sup { margin-left: 2px; font-size: .7em; line-height: 0; vertical-align: super; color: var(--color-text-secondary); }
+.nail-sup-sep { color: var(--color-text-secondary); font-weight: 400; }
+.nail-sup a { color: inherit; text-decoration: none; font-weight: 500; padding: 8px 2px; margin: -8px -1px; display: inline-block; }
+.nail-sup a:hover, .nail-sup a:focus-visible { color: var(--brand-red-strong); text-decoration: underline; }
+.nail-sup a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-radius: 3px; }
 .nail-sources { margin-top: 22px; padding: 14px 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
 .nail-sources summary { cursor: pointer; font-weight: 700; color: var(--brand-ink); min-height: 36px; display: flex; align-items: center; }
 .nail-sources-list { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: .86rem; line-height: 1.5; color: var(--color-text-secondary); }
