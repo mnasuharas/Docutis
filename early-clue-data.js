@@ -23,7 +23,7 @@
     "doi": "10.25259/IJDVL_183_20",
     "authors": "Huang et al.",
     "title": "A case of micro-melanoma and its dermoscopic features",
-    "role": "image",
+    "role": "context",
     "url": "https://doi.org/10.25259/IJDVL_183_20",
     "checkedAt": "2026-11-27"
   },
@@ -47,9 +47,9 @@
     "doi": "10.5826/dpc.0404a10",
     "authors": "Sato and Tanaka",
     "title": "A case of a superficial spreading melanoma in situ diagnosed via digital dermoscopic monitoring with high dynamic range conversion",
-    "role": "context",
+    "role": "image",
     "url": "https://doi.org/10.5826/dpc.0404a10",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-12-08"
   },
   {
     "doi": "10.5826/dpc.0801a14",
@@ -366,32 +366,32 @@
     "clinicalReview": null
   },
   {
-    "id": "early-huang",
-    "author": "Huang et al.",
-    "doi": "10.25259/IJDVL_183_20",
-    "panel": "Figure 1b",
-    "diagnosis": "Melanoma in situ, source diameter 2.3 mm",
+    "id": "early-sato",
+    "author": "Sato and Tanaka",
+    "doi": "10.5826/dpc.0404a10",
+    "panel": "Figure 3B",
+    "diagnosis": "Melanoma in situ, source diameter 7 mm after monitoring",
     "finding": {
-      "en": "Dark structureless pigment with peripheral projections",
-      "tr": "Periferik uzantılarla birlikte koyu yapısız pigment"
+      "en": "Atypical thickened pigment network, color asymmetry and bluish-white structures",
+      "tr": "Fokal kalınlaşmış atipik pigment ağı, renk asimetrisi ve mavimsi-beyaz yapılar"
     },
     "mimic": "case-g31-01",
-    "src": "assets/media/early-clues/huang.jpg",
+    "src": "assets/media/early-clues/sato.jpg",
     "dimensions": {
-      "width": 1011,
-      "height": 674
+      "width": 666,
+      "height": 478
     },
     "originalDimensions": [
-      1011,
-      674
+      666,
+      478
     ],
     "crop": null,
-    "sha256": "9bb22aea8b4556909824716451e1ffb4065b0184d350b4b1ce361884e4c3c103",
-    "sourceFile": "huang",
-    "license": "CC BY-NC-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "sourceImageUrl": "https://ijdvl.com/content/126/2021/87/1/img/IJDVL-87-071-g002.png",
-    "metadataCheckedAt": "2026-11-27",
+    "sha256": "f59416ccdea281252e7f363977d1c77becf68ad324d7226b32513e0f57e63720",
+    "sourceFile": "sato",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceImageUrl": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d873/4230260/513993445889/dp0404a10g003b.jpg",
+    "metadataCheckedAt": "2026-12-08",
     "reviewStatus": "clinician review required",
     "clinicalReview": null
   },

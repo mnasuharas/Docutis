@@ -26,7 +26,8 @@ test("twelve unique matched cases retain histology evidence, review limits and p
       assert.ok(fs.existsSync(path.join(root, image.src))); assert.ok(image.width && image.height && image.credit && image.license && image.licenseUrl);
     }
   }
-  assert.match(cases.find(item => item.id === "pink-01").evidence.en, /metastasis.*advanced/s);
+  assert.match(cases.find(item => item.id === "pink-01").evidence.en, /amelanotic melanoma/i);
+  assert.match(cases.find(item => item.id === "pink-04").evidence.en, /4\.9 mm.*advanced/s);
   assert.match(cases.find(item => item.id === "pink-05").evidence.en, /0.42 mm/);
   assert.match(cases.find(item => item.id === "pink-05").limit.en, /context only/);
 });

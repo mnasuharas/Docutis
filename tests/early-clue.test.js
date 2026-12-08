@@ -25,7 +25,7 @@ test("ten new comparison assets have traceable source panels, licenses and match
     assert.equal(record.reviewStatus, "clinician review required");
     assert.equal(record.clinicalReview, null);
   }
-  assert.equal(records.find(item => item.id === "early-huang").license, "CC BY-NC-SA 4.0");
+  assert.equal(records.find(item => item.id === "early-sato").license, "CC BY 4.0");
 });
 
 test("ten distinct publications and ten additional pairs load without changing the source case collection", () => {

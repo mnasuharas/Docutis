@@ -3,41 +3,51 @@ window.DOCUTIS_PINK_MEDIA = [
     "caseId": "pink-01",
     "type": "clinical",
     "src": "assets/media/pink/pink-01-clinical.jpg",
-    "width": 664,
-    "height": 515,
-    "credit": "Steglich et al., 2012, Figure 1",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "sourceUrl": "https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en",
+    "width": 1460,
+    "height": 1405,
+    "credit": "Jurakić Tončić et al., 2024, Figure 3a",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/life/life-14-01200/article_deploy/html/images/life-14-01200-g003.png",
     "sourceDimensions": [
-      664,
-      515
+      2938,
+      1457
     ],
-    "crop": null,
-    "sourceSha256": "519fd2e60b41428414b7d5422f7b1c8af39e9600086cb08d9cd0477a779390cc",
-    "sha256": "7c25558598f5124c2b1237664d8946fbcdeee8213424bec117c5c0d2374894c5",
-    "modification": "Pixel crop and JPEG encoding; source arrows/boxes retained. No enhancement.",
-    "accessDate": "2026-11-27"
+    "crop": [
+      25,
+      25,
+      1485,
+      1430
+    ],
+    "sourceSha256": "0a3c5e52503f349c8e1fc8ed4a542674f83ea70f9aca4d5e868ae4356ae40982",
+    "sha256": "a879c4a9eabadf051752fcc7e46271389e91fbfeb92ee11e715eefd7ff4dc406",
+    "modification": "Pixel crop and EXIF-stripped JPEG encoding; source panel labels/arrows retained. No enhancement.",
+    "accessDate": "2026-12-08"
   },
   {
     "caseId": "pink-01",
     "type": "dermoscopy",
     "src": "assets/media/pink/pink-01-dermoscopy.jpg",
-    "width": 664,
-    "height": 515,
-    "credit": "Steglich et al., 2012, Figure 2",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "sourceUrl": "https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en",
+    "width": 1395,
+    "height": 995,
+    "credit": "Jurakić Tončić et al., 2024, Figure 3b",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/life/life-14-01200/article_deploy/html/images/life-14-01200-g003.png",
     "sourceDimensions": [
-      664,
-      515
+      2938,
+      1457
     ],
-    "crop": null,
-    "sourceSha256": "c08f56ee6cf4a8d177e88090970e686a401a2baa908015e2a3db991c486d9cc8",
-    "sha256": "727b07665defb79f3d05ab93c0a72a0faaf6d14edf547ea914ea81e5e19eefd0",
-    "modification": "Pixel crop and JPEG encoding; source arrows/boxes retained. No enhancement.",
-    "accessDate": "2026-11-27"
+    "crop": [
+      1515,
+      435,
+      2910,
+      1430
+    ],
+    "sourceSha256": "0a3c5e52503f349c8e1fc8ed4a542674f83ea70f9aca4d5e868ae4356ae40982",
+    "sha256": "1fb6d211142b168dd74597dd07609fcf00957a8fe5cfc057f353f92a59fe22ae",
+    "modification": "Pixel crop and EXIF-stripped JPEG encoding; source panel labels/arrows retained. No enhancement.",
+    "accessDate": "2026-12-08"
   },
   {
     "caseId": "pink-02",
@@ -93,91 +103,101 @@ window.DOCUTIS_PINK_MEDIA = [
     "caseId": "pink-03",
     "type": "clinical",
     "src": "assets/media/pink/pink-03-clinical.jpg",
-    "width": 415,
-    "height": 635,
-    "credit": "Steglich et al., 2012, Figure 5A",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "sourceUrl": "https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en",
+    "width": 598,
+    "height": 1098,
+    "credit": "Pizzichetta et al., 2025, Figure 1a",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g001.png",
     "sourceDimensions": [
-      1070,
-      635
+      3848,
+      1133
     ],
     "crop": [
-      0,
-      0,
-      415,
-      635
+      18,
+      18,
+      616,
+      1116
     ],
-    "sourceSha256": "b16a48b158c02616ec04debb6af5687d08e979898b0374f0533d05c8f0d255db",
-    "sha256": "0f8c4bea4080f169bc87ed24bd22fdce693ff1e806a633fb7cbab5149ee7f781",
-    "modification": "Pixel crop and JPEG encoding; source arrows/boxes retained. No enhancement.",
-    "accessDate": "2026-11-27"
+    "sourceSha256": "f3bd1cf8e8c7402ae6aece39009ab90d60254c9ca88c4f20faa621044abacf1d",
+    "sha256": "4069aa104011a748fb5e200ffc4ac1bcffa5a2bbbe26ebf40fe94d1496bd1e14",
+    "modification": "Pixel crop and EXIF-stripped JPEG encoding; source panel labels/arrows retained. No enhancement.",
+    "accessDate": "2026-12-08"
   },
   {
     "caseId": "pink-03",
     "type": "dermoscopy",
     "src": "assets/media/pink/pink-03-dermoscopy.jpg",
-    "width": 652,
-    "height": 635,
-    "credit": "Steglich et al., 2012, Figure 5B",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "sourceUrl": "https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en",
+    "width": 1200,
+    "height": 1098,
+    "credit": "Pizzichetta et al., 2025, Figure 1b",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g001.png",
     "sourceDimensions": [
-      1070,
-      635
+      3848,
+      1133
     ],
     "crop": [
-      418,
-      0,
-      1070,
-      635
+      660,
+      18,
+      1860,
+      1116
     ],
-    "sourceSha256": "b16a48b158c02616ec04debb6af5687d08e979898b0374f0533d05c8f0d255db",
-    "sha256": "b36ef2cfd41cb571e87ec5444036f0366264675ceaad3f4cc03ae7d3c1773473",
-    "modification": "Pixel crop and JPEG encoding; source arrows/boxes retained. No enhancement.",
-    "accessDate": "2026-11-27"
+    "sourceSha256": "f3bd1cf8e8c7402ae6aece39009ab90d60254c9ca88c4f20faa621044abacf1d",
+    "sha256": "9bf5b950ce8c92eb18149af88182b6d0803086b06b40d0e8fdc5dbadff4197f5",
+    "modification": "Pixel crop and EXIF-stripped JPEG encoding; source panel labels/arrows retained. No enhancement.",
+    "accessDate": "2026-12-08"
   },
   {
     "caseId": "pink-04",
     "type": "clinical",
     "src": "assets/media/pink/pink-04-clinical.jpg",
-    "width": 664,
-    "height": 515,
-    "credit": "Steglich et al., 2012, Figure 6",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "sourceUrl": "https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en",
+    "width": 598,
+    "height": 1092,
+    "credit": "Pizzichetta et al., 2025, Figure 2a",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g002.png",
     "sourceDimensions": [
-      664,
-      515
+      3848,
+      1128
     ],
-    "crop": null,
-    "sourceSha256": "1442d8f7cd1a6dcbc17c455409c9da0e697420d1f9f5f6b0e1ef57ad0c0e1a7c",
-    "sha256": "ca0ddd932be7da35f26443238b1b200a48dedf1ce9f7cd275a8cbca05049ba5e",
-    "modification": "Pixel crop and JPEG encoding; source arrows/boxes retained. No enhancement.",
-    "accessDate": "2026-11-27"
+    "crop": [
+      18,
+      18,
+      616,
+      1110
+    ],
+    "sourceSha256": "b9391d04db2ec944e9fd922b9574d28cf3fafbf7c9b95524b7b1454fadbecc1b",
+    "sha256": "e3b50708c10be54e0e31afd3c50ceb615ff82e848ac5c38bea43d36ada70e648",
+    "modification": "Pixel crop and EXIF-stripped JPEG encoding; source panel labels/arrows retained. No enhancement.",
+    "accessDate": "2026-12-08"
   },
   {
     "caseId": "pink-04",
     "type": "dermoscopy",
     "src": "assets/media/pink/pink-04-dermoscopy.jpg",
-    "width": 664,
-    "height": 515,
-    "credit": "Steglich et al., 2012, Figure 7 (non-contact)",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "sourceUrl": "https://www.scielo.br/j/abd/a/n4SyMqS6FjNXNmTSNj4tH5G/?format=pdf&lang=en&ilang=en",
+    "width": 1498,
+    "height": 1092,
+    "credit": "Pizzichetta et al., 2025, Figure 2b",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://www.mdpi.com/cancers/cancers-17-02688/article_deploy/html/images/cancers-17-02688-g002.png",
     "sourceDimensions": [
-      664,
-      515
+      3848,
+      1128
     ],
-    "crop": null,
-    "sourceSha256": "0ffb37411ae28a520971023862bfdc11e4d3764e75a460bbcd3e948fe9d0f5a4",
-    "sha256": "6e8663218182d4ccf3dbc1ad06328ffdae86bf761f888d84aaca2773abb4a95d",
-    "modification": "Pixel crop and JPEG encoding; source arrows/boxes retained. No enhancement.",
-    "accessDate": "2026-11-27"
+    "crop": [
+      660,
+      18,
+      2158,
+      1110
+    ],
+    "sourceSha256": "b9391d04db2ec944e9fd922b9574d28cf3fafbf7c9b95524b7b1454fadbecc1b",
+    "sha256": "88c3a6a3167d0c1162b5d800e30f2ba2449a273650d7e4e44dfbd408211b3bee",
+    "modification": "Pixel crop and EXIF-stripped JPEG encoding; source panel labels/arrows retained. No enhancement.",
+    "accessDate": "2026-12-08"
   },
   {
     "caseId": "pink-05",
@@ -300,7 +320,7 @@ window.DOCUTIS_PINK_MEDIA = [
     "src": "assets/media/pink/pink-08-dermoscopy.jpg",
     "width": 539,
     "height": 390,
-    "credit": "Behera et al., 2022, Figure 2a\u2013b",
+    "credit": "Behera et al., 2022, Figure 2a–b",
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "sourceUrl": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/6c77/9549545/61f2262892ab/IDOJ-13-434-g002.jpg",
