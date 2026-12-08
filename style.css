@@ -369,6 +369,8 @@ kbd {
   top: 50%;
   right: 10px;
   transform: translateY(-50%);
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;

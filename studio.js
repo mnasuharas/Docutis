@@ -42,15 +42,17 @@
     if (parent) parent.appendChild(el); return el;
   }
   function translate() {
+    const activeLang = document.documentElement.lang === "de" ? "de" : document.documentElement.lang === "tr" ? "tr" : "en";
     previewMarkup.forEach((markup, preview) => {
       if (!preview.isConnected) return;
-      if (document.documentElement.lang === "de" && preview.dataset.de) {
-        if (preview.dataset.previewLocale === "de") return;
+      const localized = activeLang === "de" ? preview.dataset.de : activeLang === "tr" ? preview.dataset.previewTr : preview.dataset.previewEn;
+      if (localized) {
+        if (preview.dataset.previewLocale === activeLang) return;
         preview.replaceChildren();
-        if (preview.dataset.deTitle) node("h2", preview.dataset.deTitle, preview);
-        node("p", preview.dataset.de, preview);
-        preview.dataset.previewLocale = "de";
-      } else if (preview.dataset.previewLocale === "de") {
+        if (activeLang === "de" && preview.dataset.deTitle) node("h2", preview.dataset.deTitle, preview);
+        node("p", localized, preview);
+        preview.dataset.previewLocale = activeLang;
+      } else if (preview.dataset.previewLocale) {
         preview.innerHTML = markup;
         delete preview.dataset.previewLocale;
       }
