@@ -19,7 +19,7 @@
     dismissWhenReady();
   });
   const tr = () => document.documentElement.lang === "tr";
-  const say = (en, turkish) => tr() ? turkish : document.documentElement.lang === "de" ? window.DOCUTIS_LOCALE.translate(en) || en : en;
+  const say = (en, turkish, de) => tr() ? turkish : document.documentElement.lang === "de" ? (de || window.DOCUTIS_LOCALE.translate(en) || en) : en;
   const catalog = [
     { id: "trainingModule", group: "learn", alsoIn: ["patterns"], art: "mixed", title: ["One Lesion at a Time", "Her Seferinde Bir Lezyon"], description: ["Build an impression, open the available views, then compare with the source.", "İlk izlenimini seç, mevcut görüntüleri aç ve kaynakla karşılaştır."], tag: ["Mixed case practice", "Karma vaka çalışması"] },
     { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Start with twelve paired cases in five short lessons, or browse the full collection.", "Beş kısa derste 12 eşleşmiş vakayla başla veya tüm koleksiyona göz at."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
@@ -120,9 +120,9 @@
     const item = catalog.find(item => item.id === current), group = current === "nailChangesModule" ? "reference" : (item ? item.group : "home");
     back.href = group === "reference" ? "#searchPanel" : group === "home" ? "#mainContent" : "#" + group;
     back.textContent = group === "reference"
-      ? (document.documentElement.lang === "de" ? "← Nachschlagewerk" : say("← Reference", "← Tanı Rehberi"))
+      ? say("← Reference", "← Tanı Rehberi", "← Nachschlagewerk")
       : group === "home" ? say("← Home", "← Ana Sayfa") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
-    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? (document.documentElement.lang === "de" ? "Nagelveränderungen" : say("Nail Changes", "Tırnak Değişiklikleri")) : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
+    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
       // Every screen except the landing page needs one level-1 heading; the toolbar label is hidden on small screens and the hubs have no toolbar.
@@ -206,16 +206,14 @@
     if (!screen || !window.DOCUTIS_LOAD_NAILS) return;
     const holder = screen.querySelector("#nailChangesApp");
     if (holder && !holder.firstChild) {
-      const msg = document.documentElement.lang === "de" ? "Nagelveränderungen werden geladen…" : say("Loading Nail Changes…", "Tırnak Değişiklikleri yükleniyor…");
-      const status = node("p", msg, holder, "insitu-status");
+      const status = node("p", say("Loading Nail Changes…", "Tırnak Değişiklikleri yükleniyor…", "Nagelveränderungen werden geladen…"), holder, "insitu-status");
       status.setAttribute("role", "status");
     }
     window.DOCUTIS_LOAD_NAILS().catch(() => {
       if (holder && !holder.querySelector("button")) {
         holder.replaceChildren();
-        const err = document.documentElement.lang === "de" ? "Nagelveränderungen konnten nicht geladen werden." : say("Nail Changes could not load.", "Tırnak Değişiklikleri yüklenemedi.");
-        node("p", err, holder, "insitu-status").setAttribute("role", "status");
-        const retry = node("button", document.documentElement.lang === "de" ? "Erneut versuchen" : say("Retry", "Tekrar dene"), holder, "filter-button");
+        node("p", say("Nail Changes could not load.", "Tırnak Değişiklikleri yüklenemedi.", "Nagelveränderungen konnten nicht geladen werden."), holder, "insitu-status").setAttribute("role", "status");
+        const retry = node("button", say("Retry", "Tekrar dene", "Erneut versuchen"), holder, "filter-button");
         retry.type = "button";
         retry.addEventListener("click", () => { holder.replaceChildren(); prepareNailScreen(screen); });
       }
