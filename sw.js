@@ -7,7 +7,7 @@
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
 "use strict";
 
-const VERSION = "docutis-sw-edge-audit-20261208";
+const VERSION = "docutis-sw-brand-b1-20261208";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -47,8 +47,12 @@ async function precache() {
   await cache.put("index.html", page);
   const eager = new Set(assetsFromHtml(html.replace(/<template[\s\S]*?<\/template>/g, "")));
   const lazy = new Set(assetsFromHtml(html));
-  // The review note must be available offline even when data saver skips optional modules.
+  // The review note and core brand icons must be available offline even when data saver skips optional modules.
   eager.add("how-to-think-data.js?v=screening-six-20261204");
+  eager.add("assets/brand/icon-32.png");
+  eager.add("assets/brand/icon-180.png");
+  lazy.add("assets/brand/docutis-logo.png");
+  lazy.add("manifest.webmanifest");
   eager.forEach(url => lazy.delete(url));
   // Avoid even fetching the optional shell to discover its dependencies on slow links.
   const constrained = constrainedConnection();
