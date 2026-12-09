@@ -80,6 +80,26 @@
         id: 14,
         citation: "Nast A, Altenburg A, Augustin M, et al. German S3-Guideline on the treatment of Psoriasis vulgaris, adapted from EuroGuiDerm — Part 2: Treatment monitoring and specific clinical or comorbid situations. J Dtsch Dermatol Ges. 2021;19(7):1092-1115.",
         url: "https://pubmed.ncbi.nlm.nih.gov/34288424/"
+      },
+      {
+        id: 15,
+        citation: "Brunetti T, Misciali C, Rapparini L, et al. Scalp Biopsies for Alopecia. Dermatopathology (Basel). 2026;13(3):44 (PMC13605222).",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
+      },
+      {
+        id: 16,
+        citation: "Kołcz K, Żychowska M, Sawińska E, Reich A. Clinical and dermoscopic presentation of lichen planopilaris and frontal fibrosing alopecia. J Clin Med. 2024;13(16):4898 (PMC11355708).",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355708/"
+      },
+      {
+        id: 17,
+        citation: "Addari C, Veraldi S, Nazzaro G, et al. Tinea capitis: clinical and dermoscopic aspects. J Clin Med. 2025;14(2):622 (PMC11766191).",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11766191/"
+      },
+      {
+        id: 18,
+        citation: "Kaizhi Y, et al. Dermoscopic features of scalp psoriasis and seborrheic dermatitis. Front Med (Lausanne). 2022;9:965423 (PMC9669613).",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/"
       }
     ],
     labPanel: {
@@ -337,8 +357,24 @@
           de: "Die kleinen gelben Punkte in der Dermatoskopie sind natürliche Talg- und Keratinpfröpfe in derzeit ruhenden, aber noch erhaltenen Haarfollikeln; sie bedeuten allein noch keinen dauerhaften Follikelverlust.",
           en: "These tiny yellow dots are natural oil and keratin plugs sitting inside hair follicles that are currently resting rather than scarred; on their own they do not mean permanent follicle loss."
         },
-        sourceIds: [1, 2, 4],
-        image: null
+        sourceIds: [1, 2, 4, 15],
+        image: {
+          src: "assets/media/hair/yellow-dots.webp",
+          alt: {
+            tr: "Alopecia areata kenar trikoskopisinde sarı noktalar ve kısa kırık saçlar",
+            de: "Trichoskopie am Rand einer Alopecia areata mit gelben Punkten und kurzen Haaren",
+            en: "Trichoscopy at the margin of alopecia areata showing yellow dots and short hairs"
+          },
+          caption: {
+            tr: "Alopecia areata kenarında sarı noktalar ve kısa kırık saçların trikoskopik görünümü (panel b kırpıldı).",
+            de: "Gelbe Punkte und kurze Haare in der Trichoskopie bei Alopecia areata (Ausschnitt Panel b).",
+            en: "Yellow dots and short hairs on trichoscopy in alopecia areata (cropped from panel b)."
+          },
+          author: "Brunetti et al. (2026), Dermatopathology, PMC13605222, Fig. 2b (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
+        }
       },
       {
         id: "black-dots",
@@ -388,8 +424,24 @@
           de: "Schwarze Punkte zeigen Haare, die genau an der Hautoberfläche abgebrochen sind. Sie weisen auf einen aktiven Prozess hin (z. B. Entzündung, Pilzinfektion oder Zug) und werden immer im Gesamtbild bewertet.",
           en: "Black dots show hairs that have broken right at the scalp surface; they point to an active process—such as inflammation, fungal infection, or traction—and are always interpreted alongside companion clues."
         },
-        sourceIds: [1, 4, 5],
-        image: null
+        sourceIds: [1, 4, 5, 17],
+        image: {
+          src: "assets/media/hair/black-dots.webp",
+          alt: {
+            tr: "Tinea capitis trikoskopisinde folikül ağızlarında siyah noktalar ve kırık saçlar",
+            de: "Trichoskopie bei Tinea capitis mit schwarzen Punkten in den Follikelostien",
+            en: "Trichoscopy in tinea capitis showing black dots within follicular openings"
+          },
+          caption: {
+            tr: "Tinea capitis olgusunda deri hizasından kırılmış siyah noktalar ve skuam (panel b kırpıldı).",
+            de: "Schwarze Punkte und Schuppung in der Trichoskopie bei Tinea capitis (Ausschnitt Panel b).",
+            en: "Black dots and scaling on trichoscopy in tinea capitis (cropped from panel b)."
+          },
+          author: "Addari et al. (2025), J Clin Med, PMC11766191, Fig. 4b (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11766191/"
+        }
       },
       {
         id: "exclamation-mark-hairs",
@@ -557,8 +609,24 @@
           de: "Wenn Haare schrittweise feiner und dünner werden (Miniaturisierung), spricht dies typischerweise für eine genetisch-hormonelle Ausdünnung; da die Follikel noch vorhanden sind, lohnt sich eine frühzeitige Beratung.",
           en: "Gradual thinning of individual hair shafts (miniaturisation) typically reflects pattern hair thinning; because the follicles are still alive, early evaluation helps guide evidence-based options."
         },
-        sourceIds: [1, 3, 8],
-        image: null
+        sourceIds: [1, 3, 8, 15],
+        image: {
+          src: "assets/media/hair/vellus-anisotrichosis.webp",
+          alt: {
+            tr: "Androgenetik alopesi trikoskopisinde saç çapı farklılığı ve ince vellus saçlar",
+            de: "Trichoskopie bei androgenetischer Alopezie mit Anisotrichose und Vellushaaren",
+            en: "Trichoscopy in androgenetic alopecia showing hair-shaft diameter diversity and vellus hairs"
+          },
+          caption: {
+            tr: "Androgenetik alopeside >%20 saç çapı farklılığı (anizotrikozis) ve tek saçlı üniteler (panel b kırpıldı).",
+            de: "Haardurchmesser-Variabilität >20 % (Anisotrichose) und Einzelhaar-Einheiten (Ausschnitt Panel b).",
+            en: "Hair-shaft diameter variability >20% (anisotrichosis) and single-hair units (cropped from panel b)."
+          },
+          author: "Brunetti et al. (2026), Dermatopathology, PMC13605222, Fig. 1b (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
+        }
       },
       {
         id: "peripilar-sign",
@@ -659,8 +727,24 @@
           de: "Fest am Haarschaft haftende Schuppenmanschetten unterscheiden sich von normaler Kopfschuppung; bei Verdacht auf eine aktive Follikelentzündung helfen rasche Abklärung und ggf. eine Biopsie.",
           en: "Tightly adherent collars of scale around the hair base differ from ordinary dandruff; if active follicular inflammation is suspected, prompt evaluation and possible biopsy help protect remaining follicles."
         },
-        sourceIds: [1, 4, 10],
-        image: null
+        sourceIds: [1, 4, 10, 16],
+        image: {
+          src: "assets/media/hair/perifollicular-scale-casts.webp",
+          alt: {
+            tr: "Liken planopilaris trikoskopisinde saç diplerini saran beyaz perifoliküler skuam kılıfları",
+            de: "Trichoskopie bei Lichen planopilaris mit weißen perifollikulären Schuppenmanschetten",
+            en: "Trichoscopy in lichen planopilaris showing white perifollicular scale casts sheathing hair shafts"
+          },
+          caption: {
+            tr: "Liken planopilariste saç gövdelerini tabanda saran beyaz perifoliküler skuam ve tübüler kılıflar (panel C kırpıldı).",
+            de: "Weiße perifollikuläre Schuppenmanschetten um die Haarbasis bei Lichen planopilaris (Ausschnitt Panel C).",
+            en: "White perifollicular scale collars and tubular casts in lichen planopilaris (cropped from panel C)."
+          },
+          author: "Kołcz et al. (2024), J Clin Med, PMC11355708, Fig. 1C (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355708/"
+        }
       },
       {
         id: "loss-follicular-openings",
@@ -710,8 +794,24 @@
           de: "Das Fehlen der Follikelöffnungen spricht für eine Vernarbung in diesem Bereich. Um noch erhaltene Haarfollikel zu schützen, sind eine Abklärung am aktiven Rand und meist eine Biopsie wichtig.",
           en: "Absence of follicular openings indicates scarring in that zone; evaluating the active border—often with a biopsy—is important to identify the cause and protect remaining hair follicles."
         },
-        sourceIds: [1, 4, 10],
-        image: null
+        sourceIds: [1, 4, 10, 15],
+        image: {
+          src: "assets/media/hair/loss-follicular-openings.webp",
+          alt: {
+            tr: "Skatrisyel alopesi trikoskopisinde folikül ağızlarının kaybolduğu süt beyazı alan",
+            de: "Trichoskopie bei vernarbender Alopezie mit Verlust der Follikelostien und weißem Areal",
+            en: "Trichoscopy in scarring alopecia showing milky-white structureless area with loss of follicular openings"
+          },
+          caption: {
+            tr: "Liken planopilariste folikül ağızlarının silindiği fildişi-beyaz skar alanı ve kenarda perifoliküler inflamasyon (panel b kırpıldı).",
+            de: "Ostienverlust und weißes Narbenareal mit randständiger Entzündung bei LPP (Ausschnitt Panel b).",
+            en: "Loss of follicular openings and white fibrotic patch with peripheral inflammation in LPP (cropped from panel b)."
+          },
+          author: "Brunetti et al. (2026), Dermatopathology, PMC13605222, Fig. 4b (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
+        }
       },
       {
         id: "perifollicular-erythema",
@@ -911,8 +1011,24 @@
           de: "Die feinen Gefäßmuster in der Trichoskopie helfen zu unterscheiden, ob eine Rötung eher zu seborrhoischer Dermatitis, Psoriasis oder einer Bindegewebserkrankung wie Lupus passt; bei Unsicherheit schafft eine Biopsie Klarheit.",
           en: "Microscopic blood-vessel patterns on trichoscopy help distinguish inflammatory conditions such as seborrheic dermatitis, psoriasis, and lupus; when uncertain, a biopsy provides clarity."
         },
-        sourceIds: [1, 4, 7],
-        image: null
+        sourceIds: [1, 4, 7, 15],
+        image: {
+          src: "assets/media/hair/red-dots-arborizing-loops.webp",
+          alt: {
+            tr: "Saçlı deri DLE trikoskopisinde eritemli zemin, damarsal değişiklikler ve büyük foliküler tıkaçlar",
+            de: "Trichoskopie bei Kopfhaut-DLE mit Erythem, Gefäßveränderungen und follikulären Pfröpfen",
+            en: "Trichoscopy in scalp DLE showing erythematous background, vascular changes, and follicular plugs"
+          },
+          caption: {
+            tr: "Saçlı deri DLE'de eritemli zemin, foliküler keratotik tıkaçlar ve folikül kaybı (panel b kırpıldı).",
+            de: "Erythematöser Hintergrund, follikuläre Keratinpfröpfe und Ostienverlust bei Kopfhaut-DLE (Ausschnitt Panel b).",
+            en: "Erythematous background, follicular keratotic plugs, and ostial loss in scalp DLE (cropped from panel b)."
+          },
+          author: "Brunetti et al. (2026), Dermatopathology, PMC13605222, Fig. 5b (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
+        }
       },
       {
         id: "androgenetic-alopecia",
@@ -1129,8 +1245,24 @@
           de: "Durch einen Auslöser vor einigen Monaten sind vorübergehend mehr Haare gleichzeitig in die Ruhephase gewechselt. Die Follikel sind intakt; nach Wegfall der Ursache beruhigt sich der Haarausfall meist innerhalb weniger Monate.",
           en: "A trigger a few months ago shifted more follicles than usual into the resting phase at the same time. Your follicles remain healthy; once the trigger resolves, shedding typically eases over several months as new hairs grow."
         },
-        sourceIds: [1, 4, 8],
-        image: null
+        sourceIds: [1, 4, 8, 15],
+        image: {
+          src: "assets/media/hair/telogen-effluvium.webp",
+          alt: {
+            tr: "Akut telojen effluvium trikoskopisinde korunmuş saç çapları ve dik yeniden uzayan saçlar",
+            de: "Trichoskopie bei akutem Telogeneffluvium mit gleichmäßigem Haardurchmesser und Nachwuchshaaren",
+            en: "Trichoscopy in acute telogen effluvium showing preserved hair-shaft diameters and upright regrowing hairs"
+          },
+          caption: {
+            tr: "Akut telojen effluviumda belirgin anizotrikozis olmadan korunmuş folikül ağızları ve yeniden uzayan saçlar (panel b kırpıldı).",
+            de: "Erhaltene Ostien ohne ausgeprägte Anisotrichose bei akutem Telogeneffluvium (Ausschnitt Panel b).",
+            en: "Preserved follicular openings without significant anisotrichosis in acute telogen effluvium (cropped from panel b)."
+          },
+          author: "Brunetti et al. (2026), Dermatopathology, PMC13605222, Fig. 3b (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
+        }
       },
       {
         id: "tinea-capitis",
@@ -1269,8 +1401,24 @@
           de: "Lichen planopilaris ist eine chronische, potenziell vernarbende Entzündung rund um die Haarfollikel. Das wichtigste Behandlungsziel ist es, die Entzündung früh zu bremsen und die verbliebenen Haare zu schützen.",
           en: "Lichen planopilaris is a chronic inflammatory condition that can scar hair follicles. The main goal of early treatment is to calm the inflammation and protect your remaining hair."
         },
-        sourceIds: [1, 4, 10],
-        image: null
+        sourceIds: [1, 4, 10, 16],
+        image: {
+          src: "assets/media/hair/lichen-planopilaris.webp",
+          alt: {
+            tr: "Verteks saçlı deride liken planopilarise bağlı düzensiz skatrisyel alopesi plağı",
+            de: "Klinisches Bild eines vernarbenden Alopezieherdes am Scheitel bei Lichen planopilaris",
+            en: "Clinical vertex view of patchy scarring alopecia in lichen planopilaris"
+          },
+          caption: {
+            tr: "Verteks bölgesinde liken planopilaris klinik görünümü (panel A kırpıldı).",
+            de: "Klinische Präsentation eines Lichen planopilaris am Scheitel (Ausschnitt Panel A).",
+            en: "Clinical presentation of vertex lichen planopilaris (cropped from panel A)."
+          },
+          author: "Kołcz et al. (2024), J Clin Med, PMC11355708, Fig. 1A (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355708/"
+        }
       },
       {
         id: "frontal-fibrosing-alopecia",
@@ -1549,8 +1697,24 @@
           de: "Kopfhautpsoriasis ist nicht ansteckend und schädigt die Haarfollikel meist nicht dauerhaft. Da Abkratzen der Schuppen neue Herde auslösen kann, helfen schonendes Ablösen und gezielte äußerliche Präparate.",
           en: "Scalp psoriasis is not contagious and usually does not permanently damage hair follicles. Because picking scales can trigger flares, gentle scale softening and targeted topical treatments are preferred."
         },
-        sourceIds: [1, 4, 14],
-        image: null
+        sourceIds: [1, 4, 14, 18],
+        image: {
+          src: "assets/media/hair/scalp-psoriasis.webp",
+          alt: {
+            tr: "Saçlı deri psoriazisi dermoskopisinde beyaz-gümüşi skuamlar ve kırmızı noktasal/halkalı damarlar",
+            de: "Dermatoskopie der Kopfhautpsoriasis mit silbrig-weißen Schuppen und roten Gefäßschlingen",
+            en: "Dermoscopy of scalp psoriasis showing silvery-white scales and red dotted/looped vessels"
+          },
+          caption: {
+            tr: "Saçlı deri psoriazisinde gümüşi skuam ve kırmızı noktasal/halkalı damarların dermoskopik görünümleri (paneller A–D kırpıldı).",
+            de: "Dermatoskopische Beispiele der Kopfhautpsoriasis mit silbrigen Schuppen und Gefäßschlingen (Ausschnitt A–D).",
+            en: "Dermoscopic views of scalp psoriasis with silvery scale and red looped vessels (cropped from panels A–D)."
+          },
+          author: "Kaizhi et al. (2022), Front Med, PMC9669613, Fig. 1A–D (cropped)",
+          license: "CC BY 4.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/"
+        }
       },
       {
         id: "trichotillomania",
