@@ -66,7 +66,7 @@
       el.setAttribute("alt", say(el.getAttribute("data-en-alt"), el.getAttribute("data-tr-alt")));
     });
     document.querySelectorAll("[data-en-aria-label][data-tr-aria-label]").forEach(el => {
-      el.setAttribute("aria-label", say(el.getAttribute("data-en-aria-label"), el.getAttribute("data-tr-aria-label")));
+      el.setAttribute("aria-label", say(el.getAttribute("data-en-aria-label"), el.getAttribute("data-tr-aria-label"), el.getAttribute("data-de-aria-label")));
     });
     const statLabels = [[" condition records", " tanı kaydı"], [" clinical categories", " klinik kategori"], [" oncology follow-up protocols", " onkolojik takip protokolü"]];
     document.querySelectorAll("#libraryStats .stat-item > span").forEach((el, i) => { if (statLabels[i]) el.textContent = say(...statLabels[i]); });
@@ -130,7 +130,12 @@
       title.hidden = current === "home";
     }
     if (current === "nachsorgeModule") document.title = say("Follow-Up | Docutis", "Tümör Takibi | Docutis");
-    else if (/^(?:Follow-Up|Tümör Takibi) \| Docutis$/.test(document.title)) document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
+    else if (document.documentElement.lang === "de" && ["nailChangesModule", "scalpHairModule", "hairnailCasesModule"].includes(current)) {
+      const moduleTitle = current === "hairnailCasesModule"
+        ? say("Scalp, Hair & Nail Case Practice", "Saç ve Tırnak Vaka Pratiği", "Haar- und Nagelfalltraining")
+        : label.textContent;
+      document.title = moduleTitle + " | Docutis";
+    } else document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
   }
   // Each case screen loads only the script groups it draws from; case-loader.js adds the groups those build on.
   const caseGroups = {

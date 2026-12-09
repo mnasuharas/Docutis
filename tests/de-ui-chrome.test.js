@@ -270,6 +270,33 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     await new Promise(resolve => setTimeout(resolve, 400));
     await scan("Praxis");
 
+    await go(`http://127.0.0.1:${port}/index.html#nachsorgeModule`);
+    for (let i = 0; i < 30 && await evaluate("document.title") !== "Nachsorge | Docutis"; i++) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    assert.equal(await evaluate("document.title"), "Nachsorge | Docutis");
+    await evaluate(`location.hash = "#nailChangesModule"; true`);
+    const nailReady = () => evaluate(`Boolean(document.querySelector("#nailChangesApp .nail-search-input"))`);
+    for (let i = 0; i < 30 && !(await nailReady()); i++) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    assert.ok(await nailReady());
+    assert.equal(await evaluate("document.title"), "Nagelveränderungen | Docutis");
+    const nailSearch = query => evaluate(`(() => {
+      const field = document.querySelector("#nailChangesApp .nail-search-input");
+      field.value = ${JSON.stringify(query)};
+      field.dispatchEvent(new Event("input"));
+      return Array.from(document.querySelectorAll("#nailChangesApp .nail-card-title"), item => item.textContent);
+    })()`);
+    assert.ok((await nailSearch("Haematom")).includes("Subunguales Hämatom"));
+    assert.ok((await nailSearch("Tupfelnagel")).includes("Tüpfelnägel (Pitting)"));
+    assert.match(await evaluate(`document.querySelector("#nailChangesApp .nail-anatomy-fig:nth-child(2) svg").getAttribute("aria-label")`), /Sagittalschnitt.*Nagelbett/);
+    await evaluate(`location.hash = "#mainContent"; true`);
+    for (let i = 0; i < 30 && await evaluate("document.title") === "Nagelveränderungen | Docutis"; i++) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    assert.equal(await evaluate("document.title"), "Docutis | Dermatologisches Nachschlagewerk");
+
     // A module may fail independently of the locale script; its German guide must keep a real heading.
     await send("Network.enable");
     await send("Network.setBypassServiceWorker", { bypass: true });

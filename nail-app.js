@@ -29,6 +29,7 @@
     },
     dorsalTitle: { tr: "Dorsal Görünüm", de: "Dorsale Ansicht", en: "Dorsal View" },
     sagittalTitle: { tr: "Sagittal Kesit", de: "Sagittalschnitt", en: "Sagittal Section" },
+    sagittalAriaDe: "Sagittalschnitt der Nageleinheit: proximaler Nagelfalz, Kutikula, Nagelplatte, Matrix, Nagelbett und Hyponychium",
     lblMatrix: { tr: "Matriks", de: "Matrix", en: "Matrix" },
     lblBed: { tr: "Tırnak yatağı", de: "Nagelbett", en: "Nail bed" },
     lblLunula: { tr: "Lunula", de: "Lunula", en: "Lunula" },
@@ -179,7 +180,7 @@
       viewBox: "0 0 360 210",
       width: "100%",
       role: "img",
-      "aria-label": t(UI.sagittalTitle)
+      "aria-label": lang() === "de" ? UI.sagittalAriaDe : t(UI.sagittalTitle)
     }, sagWrap);
     // Finger soft tissue
     svgEl("path", { d: "M 24 166 L 270 166 Q 332 166 332 126 Q 332 96 276 94 L 122 94 L 122 76 L 24 76 Z", fill: "#f7e7dc", stroke: "#8a6d5d", "stroke-width": 2 }, svg2);
@@ -323,6 +324,11 @@
     });
   }
 
+  // German readers may enter an umlaut, an ASCII spelling, or omit the diacritic on a phone.
+  function foldGermanSearch(text) {
+    return text.normalize("NFC").replace(/[äöüß]/g, letter => ({ ä: "ae", ö: "oe", ü: "ue", ß: "ss" })[letter]);
+  }
+
   function matchesQuery(record, q) {
     if (!q) return true;
     const hay = [
@@ -331,7 +337,11 @@
       t(record.definition),
       ...(record.differentials[lang()] || [])
     ].join(" ").toLowerCase();
-    return hay.includes(q);
+    if (hay.includes(q)) return true;
+    if (lang() !== "de") return false;
+    const foldedHay = foldGermanSearch(hay), foldedQuery = foldGermanSearch(q);
+    const relaxed = text => text.replace(/([aou])e/g, "$1");
+    return foldedHay.includes(foldedQuery) || relaxed(foldedHay).includes(relaxed(foldedQuery));
   }
 
   function render() {
