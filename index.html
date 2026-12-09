@@ -173,6 +173,13 @@
         </span>
         <span class="nail-entry-arrow" aria-hidden="true">→</span>
       </a>
+      <a class="nail-entry-card hair-entry-card js-only" href="#hairnailCasesModule" data-no-translate>
+        <span class="nail-entry-copy">
+          <strong data-en="Scalp, Hair &amp; Nail Case Practice" data-tr="Saç ve Tırnak Vaka Pratiği" data-de="Haar- und Nagelfalltraining">Scalp, Hair &amp; Nail Case Practice</strong>
+          <span data-en="10 illustrated trichoscopy &amp; onychoscopy teaching cases" data-tr="10 görselli trikoskopi ve onikoskopi eğitim vakası" data-de="10 bebilderte Trichoskopie- &amp; Onychoskopie-Übungsfälle">10 illustrated trichoscopy &amp; onychoscopy teaching cases</span>
+        </span>
+        <span class="nail-entry-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
     <p id="resultStatus" class="result-status js-only" role="status" aria-live="polite"></p>
   </section>
@@ -342,6 +349,10 @@
 
   <section id="scalpHairModule" class="nail-module hair-module" tabindex="-1" aria-label="Scalp &amp; Hair" data-en-aria-label="Scalp &amp; Hair" data-tr-aria-label="Saçlı Deri ve Saç Hastalıkları" data-de-aria-label="Kopfhaut &amp; Haare" data-no-translate>
     <div id="scalpHairApp" class="js-only"></div>
+  </section>
+
+  <section id="hairnailCasesModule" class="nail-module hair-module" tabindex="-1" aria-label="Scalp, Hair &amp; Nail Case Practice" data-en-aria-label="Scalp, Hair &amp; Nail Case Practice" data-tr-aria-label="Saç ve Tırnak Vaka Pratiği" data-de-aria-label="Haar- und Nagelfalltraining" data-no-translate>
+    <div id="hairnailCasesApp" class="js-only"></div>
   </section>
 
   <section id="followUpModule" tabindex="-1" class="follow-up-module" aria-labelledby="followUpTitle" hidden aria-hidden="true" data-legacy-engine>
@@ -626,11 +637,15 @@
 <script src="hair-data.js?v=hair-img-20261209"></script>
 <script src="hair-app.js?v=hair-b2-20261208"></script>
 </template>
+<template id="hairnailCaseScripts">
+<script src="hairnail-case-data.js?v=hairnail-cases-20261209"></script>
+<script src="hairnail-case-app.js?v=hairnail-cases-20261209"></script>
+</template>
 <template id="referenceScripts">
 <script src="outpatient-data.js?v=outpatient-b3-20261205"></script>
 <script src="outpatient-locale.js?v=outpatient-b3-20261205"></script>
 </template>
-<script src="case-loader.js?v=hair-b1-20261208"></script>
+<script src="case-loader.js?v=hairnail-cases-20261209"></script>
   <script>(function () { try { if (localStorage.getItem("docutis-language") === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
 <script src="praxis-pilot-data.js?v=legal-inn-20261208"></script>
 <script src="praxis-catalog-data.js?v=outpatient-b3-20261205"></script>
@@ -642,7 +657,7 @@
 <script src="nachsorge-app.js?v=de-followup-search-20261205"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
 <script src="study-strip.js?v=no-gamification-20261204c"></script>
-<script src="studio.js?v=hair-b1-20261208"></script>
+<script src="studio.js?v=hairnail-cases-20261209"></script>
 <script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { var register = function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }; window.setTimeout(function () { if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 8000 }); else register(); }, 3000); });</script>
 
 

@@ -31,6 +31,8 @@
     "Colour, shape/surface findings, anatomy diagram, onychodermoscopy & red flags": "Farb-, Form-/Oberflächenbefunde, Anatomieschema, Onychodermatoskopie & Warnzeichen",
     "Scalp & Hair — Trichoscopy & Alopecia Guide": "Kopfhaut & Haare — Trichoskopie- & Alopezie-Leitfaden",
     "Follicle basics, pull test, trichoscopy findings & scarring red flags": "Follikel-Grundlagen, Zupftest, Trichoskopie-Befunde & Vernarbungs-Warnzeichen",
+    "Scalp, Hair & Nail Case Practice": "Haar- und Nagelfalltraining",
+    "10 illustrated trichoscopy & onychoscopy teaching cases": "10 bebilderte Trichoskopie- & Onychoskopie-Übungsfälle",
     "The backup file was created. Check your downloads or the share sheet.": "Die Sicherungsdatei wurde erstellt. Prüfe deine Downloads oder das Teilen-Menü.",
     "Copying was not allowed here. The text is in the box below: select it and copy it by hand.": "Kopieren war hier nicht möglich. Der Text steht im Feld unten: Markiere und kopiere ihn manuell.",
     "The backup text was copied.": "Der Sicherungstext wurde kopiert.",

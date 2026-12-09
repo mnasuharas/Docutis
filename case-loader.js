@@ -6,6 +6,7 @@
   const biopsyTemplate = document.getElementById("biopsyScripts");
   const nailTemplate = document.getElementById("nailScripts");
   const hairTemplate = document.getElementById("hairScripts");
+  const hairnailCaseTemplate = document.getElementById("hairnailCaseScripts");
   const referenceTemplate = document.getElementById("referenceScripts");
   const localeTemplate = document.getElementById("localeScripts");
   const scriptNodes = template => template ? Array.from(template.content.querySelectorAll("script[src]")) : [];
@@ -33,6 +34,7 @@
   const biopsyPaths = sources(biopsyTemplate);
   const nailPaths = sources(nailTemplate);
   const hairPaths = sources(hairTemplate);
+  const hairnailCasePaths = sources(hairnailCaseTemplate);
   const referencePaths = sources(referenceTemplate);
   const localeGlobals = [
     "DOCUTIS_CODING_LOCALE",
@@ -51,6 +53,7 @@
   let biopsyPending;
   let nailPending;
   let hairPending;
+  let hairnailCasePending;
   let referencePending;
   let redispatching = false;
   let localeReady = false;
@@ -192,6 +195,16 @@
       throw error;
     });
     return hairPending;
+  };
+  window.DOCUTIS_LOAD_HAIRNAIL_CASES = function () {
+    if (!hairnailCasePending) hairnailCasePending = (async () => {
+      preload(hairnailCasePaths);
+      for (const path of hairnailCasePaths) await loadScript(path);
+    })().catch(error => {
+      hairnailCasePending = null;
+      throw error;
+    });
+    return hairnailCasePending;
   };
   window.DOCUTIS_LOAD_REFERENCE = function () {
     if (!referencePaths.length) return Promise.resolve();
