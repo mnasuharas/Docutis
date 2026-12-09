@@ -48,6 +48,7 @@ test("all other site image datasets (case-data, contrast-lab, nail, hair, biopsy
     ["case-data.js", "DOCUTIS_CASES"],
     ["nail-data.js", "DOCUTIS_NAIL_DATA"],
     ["hair-data.js", "DOCUTIS_HAIR_DATA"],
+    ["hairnail-case-data.js", "DOCUTIS_HAIRNAIL_CASES"],
     ["biopsy-data.js", "DOCUTIS_BIOPSY_DATA"]
   ]) {
     const ctx = { window: {} };
