@@ -80,7 +80,7 @@ test("DOCUTIS_HAIR_DATA has valid trilingual schema, basics, red flags, sources,
   const diagnosisIds = new Set(data.records.filter(r => r.group === "diagnosis").map(r => r.id));
   assert.ok(findingIds.size >= 12, "at least 12 trichoscopy finding records required");
   assert.ok(diagnosisIds.size >= 10, "at least 10 diagnosis records required");
-  assert.ok(data.records.filter(r => r.image !== null).length >= 6, "at least 6 verified licensed images expected");
+  assert.ok(data.records.filter(r => r.image !== null).length >= 15, "at least 15 verified licensed images expected");
 
   const ids = new Set();
   const allowedLic = /^(CC BY|CC-BY|CC0|Public domain|PD)/i;
