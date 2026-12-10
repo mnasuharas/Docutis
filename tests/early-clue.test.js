@@ -51,3 +51,21 @@ test("ten distinct publications and ten additional pairs load without changing t
     assert.equal(item.clinicalReview, null);
   }
 });
+
+test("German reveal and source limitations cover the current early-clue comparison texts", () => {
+  const context = { window: { DOCUTIS_LOCALE: { refresh() {} } } };
+  for (const name of ["subtle-clue-data.js", "early-clue-data.js", "german-locale.js"]) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, name), "utf8"), context, { filename: name });
+  }
+  const dict = context.window.DOCUTIS_GERMAN_LOCALE;
+  for (const lesson of context.window.DOCUTIS_SUBTLE_CLUES.filter(item => item.id.startsWith("source-"))) {
+    for (const key of ["comparison", "limit"]) {
+      assert.ok(dict[lesson[key].en] && dict[lesson[key].en] !== lesson[key].en, lesson.id + "." + key);
+    }
+  }
+  const sato = context.window.DOCUTIS_SUBTLE_CLUES.find(item => item.id === "source-early-sato");
+  assert.match(dict[sato.comparison.en], /Verlaufskontrolle 7 mm/);
+  assert.match(dict[sato.comparison.en], /weder eine Diagnose noch eine Einschätzung des Stadiums/);
+  assert.match(dict[sato.limit.en], /^Sato and Tanaka, Figure 3B\./);
+  assert.match(dict[sato.limit.en], /nicht belegt.*unterschiedlichen Personen/);
+});
