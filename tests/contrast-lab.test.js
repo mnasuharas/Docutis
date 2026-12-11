@@ -187,3 +187,19 @@ test("pink track stays blind, reveals on one tap, and shows sources and limitati
   for (let i = 0; i < 4; i++) h.click("Tanıları açmadan geç");
   h.click("Bu seriyi yeniden başlat"); assert.ok(h.app.textContent.includes("1 / 5"));
 });
+
+test("pink nodule takeaway matches its source pair and keeps the histopathology caveat in all three languages", () => {
+  const context = { window: {} }; load(context);
+  const pair = context.window.DOCUTIS_PINK_CONTRASTS.find(item => item.id === "contrast-pink-nodule");
+  assert.deepEqual(Array.from(pair.sides, side => side.source), [
+    "https://doi.org/10.3390/life14091200", "https://doi.org/10.3390/cancers18010153"
+  ]);
+  assert.equal(pair.reviewStatus, "clinician review required");
+  assert.equal(pair.clinicalReview, null);
+  const german = "german-locale.js";
+  context.window.DOCUTIS_LOCALE = { refresh() {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, german), "utf8"), context, { filename: german });
+  assert.match(pair.lesson.en, /amelanotic melanoma \(Figure 3\).*does not report Breslow thickness.*do not replace histopathology/);
+  assert.match(pair.lesson.tr, /Amelanotik melanom.*Şekil 3.*Breslow kalınlığı belirtilmiyor.*histopatolojinin yerini tutmaz/);
+  assert.match(context.window.DOCUTIS_GERMAN_LOCALE[pair.lesson.en], /amelanotisches Melanom.*Abb\. 3.*keine Breslow-Dicke.*keine Histopathologie/);
+});
