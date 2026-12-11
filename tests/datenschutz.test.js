@@ -13,8 +13,12 @@ test("datenschutz.html exists, is linked from index.html, includes docutis2026@g
 
   const datenschutz = fs.readFileSync(htmlPath, "utf8");
   const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const localeJs = fs.readFileSync(path.join(root, "locale.js"), "utf8");
+  const germanLocaleJs = fs.readFileSync(path.join(root, "german-locale.js"), "utf8");
 
-  assert.match(index, /<footer[\s\S]*?<a href="datenschutz\.html">Datenschutz<\/a>[\s\S]*?<\/footer>/);
+  assert.match(index, /<footer[\s\S]*?<a href="datenschutz\.html">Privacy<\/a>[\s\S]*?<\/footer>/);
+  assert.match(localeJs, /"Privacy":\s*"Gizlilik"/);
+  assert.match(germanLocaleJs, /"Privacy":\s*"Datenschutz"/);
   assert.match(datenschutz, /<html lang="de">/);
   assert.match(datenschutz, /mailto:docutis2026@gmail\.com/);
   assert.match(datenschutz, /<!-- Name und Anschrift werden später ergänzt -->/);

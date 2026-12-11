@@ -176,6 +176,7 @@
     "Roadmap": "Yol haritası", "Changelog": "Değişiklik günlüğü",
     "Releases": "Sürümler", "Contributing": "Katkıda bulun",
     "About / Status": "Hakkında / Durum",
+    "Privacy": "Gizlilik",
     "Medical Disclaimer:": "Tıbbi uyarı:",
     "Stadium aus Befund ermitteln": "Patoloji bulgusundan evreyi belirle",
     "Angabe im Befund": "Bulgudaki bilgi",
@@ -1552,7 +1553,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-subtle-sato-20261210";
+      script.src = "german-locale.js?v=datenschutz-i18n-20261211";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
