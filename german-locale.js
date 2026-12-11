@@ -2360,6 +2360,7 @@
   "Roadmap": "Entwicklungsplan",
   "Releases": "Veröffentlichungen",
   "About / Status": "Über Docutis / Status",
+  "Privacy": "Datenschutz",
   "Medical Disclaimer:": "Medizinischer Hinweis:",
   "A band alone does not distinguish these nail lesions.": "Ein Band allein unterscheidet diese Nagelläsionen nicht.",
   "A band that meets the fold is a reason to biopsy. The source used matrix tissue.": "Ein Band, das auf den Nagelfalz trifft, ist ein Grund zur Biopsie. Die Quelle verwendete Matrixgewebe.",
