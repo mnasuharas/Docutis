@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141517'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ED%3C/text%3E%3C/svg%3E">
+  <title>Datenschutzerklärung | Docutis</title>
+  <meta name="description" content="Datenschutzerklärung gemäß Art. 13 DSGVO für das statische Open-Source-Lehrprojekt Docutis auf GitHub Pages.">
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-ink: #141517;
+      --brand-red: #c8101a;
+      --brand-red-strong: #a80d16;
+      --brand-red-soft: #fbecee;
+      --brand-paper: #faf7f4;
+      --brand-surface: #ffffff;
+      --text-secondary: #4a4644;
+      --border: #e4ddd7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, Helvetica, sans-serif;
+      background: var(--brand-paper);
+      color: var(--brand-ink);
+      line-height: 1.6;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 16px;
+      top: 16px;
+      z-index: 100;
+      padding: 10px 14px;
+      background: var(--brand-surface);
+      color: var(--brand-ink);
+      border: 2px solid var(--brand-red);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 247, 244, 0.94);
+    }
+    .nav {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--brand-ink);
+      font-weight: 800;
+      font-size: 1.15rem;
+      min-height: 44px;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--brand-red), var(--brand-red-strong));
+      display: inline-block;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--brand-surface);
+      color: var(--brand-ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      border-color: var(--brand-red);
+      background: var(--brand-red-soft);
+    }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+    .card {
+      background: var(--brand-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(20px, 4vw, 36px);
+      box-shadow: 0 1px 2px rgba(20, 21, 23, 0.04), 0 10px 28px rgba(20, 21, 23, 0.05);
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-red-strong);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--text-secondary);
+    }
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    p, ul {
+      margin: 0 0 12px;
+      max-width: 72ch;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: var(--brand-red-strong);
+      text-underline-offset: 2px;
+    }
+    a:focus-visible {
+      outline: 3px solid var(--brand-red);
+      outline-offset: 2px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f5f1ec;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .stand {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Zum Hauptinhalt springen</a>
+  <header>
+    <nav class="nav" aria-label="Seitennavigation">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Docutis</span>
+      </a>
+      <a class="back-link" href="./">← Zurück zu Docutis</a>
+    </nav>
+  </header>
+
+  <main id="mainContent" tabindex="-1">
+    <article class="card">
+      <p class="eyebrow">Informationen nach Art. 13 DSGVO</p>
+      <h1>Datenschutzerklärung</h1>
+      <p class="lead">Mit dieser Datenschutzerklärung informieren wir Sie über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten bei der Nutzung des statischen Open-Source-Lehrprojekts Docutis.</p>
+
+      <h2>1. Verantwortlicher und Kontakt</h2>
+      <!-- Name und Anschrift werden später ergänzt -->
+      <p>Verantwortlich für die Datenverarbeitung im Zusammenhang mit dieser Website ist der Projektbetreiber von Docutis. Bei Fragen zum Datenschutz erreichen Sie uns per E-Mail unter:</p>
+      <p><a href="mailto:docutis2026@gmail.com">docutis2026@gmail.com</a></p>
+
+      <h2>2. Hosting über GitHub Pages</h2>
+      <p>Diese Website wird als statisches Angebot über <strong>GitHub Pages</strong> bereitgestellt (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA; im Europäischen Wirtschaftsraum vertreten durch GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande).</p>
+      <p>Beim Aufruf der Website erfasst der Webserver von GitHub automatisch technische Verbindungsdaten in sogenannten Server-Logdateien (insbesondere IP-Adresse, Datum und Uhrzeit des Abrufs, angeforderte URL/Datei, Referrer-URL sowie Browsertyp und Betriebssystem). Diese Verarbeitung ist technisch erforderlich, um die Website auszuliefern und die Systemsicherheit zu gewährleisten.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung des Lehrangebots). GitHub, Inc. ist nach dem EU-US Data Privacy Framework (DPF) zertifiziert. Weitere Informationen zur Datenverarbeitung durch GitHub finden Sie in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.</p>
+
+      <h2>3. Lokale Speicherung im Browser (localStorage und Service Worker)</h2>
+      <p>Docutis ist eine reine Client-Anwendung ohne eigenes Backend und ohne Nutzerkonten. Bestimmte Einstellungen und Lernstände werden ausschließlich lokal in Ihrem Browser gespeichert und verlassen Ihr Endgerät nicht:</p>
+      <ul>
+        <li><strong><code>localStorage</code>:</strong> Speichert Ihre gewählte Oberflächensprache (Schlüssel <code>docutis-language</code>) sowie – sofern Sie die Übungs-, Quiz- oder Wiederholungsfunktionen nutzen – Ihren lokalen Lernfortschritt, Wiederholungslisten und optionale eigene Sicherungsexporte. Diese Daten werden weder an uns noch an Dritte übertragen. Sie können sie jederzeit über die Browsereinstellungen oder die Zurücksetzen-Funktionen in den Übungsmodulen löschen.</li>
+        <li><strong>Service Worker Offline-Cache:</strong> Zur Offline-Nutzung und schnelleren Ladezeit speichert ein optionaler Service Worker (<code>sw.js</code>) statische Dateien derselben Herkunft (HTML, CSS, JavaScript und lokale Bilder) im Cache Storage Ihres Browsers (<code>docutis-sw-*</code>). Anfragen an fremde Server (Cross-Origin) werden vom Service Worker nicht verarbeitet; personenbezogene Lerndaten gelangen nicht in den Service Worker.</li>
+        <li><strong><code>sessionStorage</code>:</strong> Wird von Docutis nicht verwendet.</li>
+      </ul>
+
+      <h2>4. Cookies, Webanalyse und Drittanbieter</h2>
+      <p>Docutis setzt keine Cookies (<code>document.cookie</code> wird nicht verwendet) und nutzt keine Webanalyse-, Reichweitenmessungs- oder Werbe-Tracker.</p>
+      <p>Alle Skripte, Stylesheets und lokal eingebundenen Abbildungen werden direkt über dieselbe GitHub-Pages-Herkunft ausgeliefert; es werden keine externen Content Delivery Networks (CDNs) oder externen Webfont-Dienste (wie Google Fonts) automatisch nachgeladen.</p>
+      <p>Auf der Website befinden sich weiterführende Links zu externen Seiten (z. B. zu GitHub, zu medizinischen Leitlinien oder zu wissenschaftlichen Publikationen über DOI-/PubMed-Links). Erst wenn Sie einen solchen Link aktiv anklicken, wird eine Verbindung zum jeweiligen externen Anbieter aufgebaut; ab diesem Zeitpunkt gelten dessen Datenschutzhinweise.</p>
+
+      <h2>5. Kontaktaufnahme per E-Mail</h2>
+      <p>Wenn Sie uns per E-Mail an <a href="mailto:docutis2026@gmail.com">docutis2026@gmail.com</a> kontaktieren, werden Ihre übermittelten Angaben (E-Mail-Adresse, Nachrichteninhalt und ggf. weitere von Ihnen genannte Informationen) ausschließlich zur Bearbeitung Ihres Anliegens gespeichert und verarbeitet.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen) bzw. Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage auf eine vertragliche oder vorvertragliche Zusammenarbeit abzielt. Wir löschen Ihre E-Mail-Daten, sobald sie für die Bearbeitung Ihres Anliegens nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+      <h2>6. Ihre Rechte nach der DSGVO</h2>
+      <p>Sie haben gegenüber uns hinsichtlich der Sie betreffenden personenbezogenen Daten folgende Rechte:</p>
+      <ul>
+        <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+        <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+        <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+        <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO), soweit die Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO beruht</li>
+      </ul>
+      <p>Zur Ausübung Ihrer Rechte genügt eine formlose Mitteilung per E-Mail an <a href="mailto:docutis2026@gmail.com">docutis2026@gmail.com</a>.</p>
+
+      <h2>7. Beschwerderecht bei einer Aufsichtsbehörde</h2>
+      <p>Unbeschadet eines anderweitigen verwaltungsrechtlichen oder gerichtlichen Rechtsbehelfs steht Ihnen gemäß Art. 77 DSGVO das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde zu, insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes. Eine zuständige Aufsichtsbehörde in Deutschland ist beispielsweise:</p>
+      <p>Der Hessische Beauftragte für Datenschutz und Informationsfreiheit<br>
+      Postfach 3163<br>
+      65021 Wiesbaden<br>
+      <a href="https://datenschutz.hessen.de/" target="_blank" rel="noopener noreferrer">https://datenschutz.hessen.de/</a></p>
+
+      <p class="stand"><strong>8. Stand:</strong> Dezember 2026</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>Docutis · Open-source dermatology reference toolkit · <a href="./">Zurück zur Startseite</a></p>
+  </footer>
+</body>
+</html>
