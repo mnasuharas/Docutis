@@ -249,6 +249,12 @@
     });
   }
 
+  // German search accepts the printed spelling and both common phone-keyboard variants.
+  function foldGermanSearch(text, expandUmlauts) {
+    const letters = expandUmlauts ? { ä: "ae", ö: "oe", ü: "ue", ß: "ss" } : { ä: "a", ö: "o", ü: "u", ß: "ss" };
+    return text.normalize("NFC").replace(/[äöüß]/g, letter => letters[letter]);
+  }
+
   function matchesQuery(record, q) {
     if (!q) return true;
     const hay = [
@@ -260,7 +266,10 @@
       t(record.trichoscopy),
       ...(record.differentials?.[lang()] || [])
     ].join(" ").toLowerCase();
-    return hay.includes(q);
+    if (hay.includes(q)) return true;
+    if (lang() !== "de") return false;
+    return foldGermanSearch(hay, true).includes(foldGermanSearch(q, true)) ||
+      foldGermanSearch(hay, false).includes(foldGermanSearch(q, false));
   }
 
   function render() {
