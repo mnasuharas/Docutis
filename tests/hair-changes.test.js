@@ -142,3 +142,42 @@ test("hair-app.js headings have no inline citation superscripts and superscripts
   assert.doesNotMatch(hairApp, /`\[\$\{id\}\]`/, "hair citations must not use square brackets");
   assert.match(hairApp, /#biopsyExcisionModule/, "hair module must link to biopsyExcisionModule");
 });
+
+test("the scalp guide accepts German phone spellings without changing English or Turkish matching", () => {
+  function element() {
+    return {
+      children: [], events: {}, value: "", className: "",
+      appendChild(child) { this.children.push(child); },
+      replaceChildren() { this.children = []; },
+      setAttribute(key, value) { this[key] = value; },
+      addEventListener(type, cb) { this.events[type] = cb; },
+      focus() {}
+    };
+  }
+  const host = element();
+  const byClass = (node, name) => node.children.flatMap(child =>
+    [...(child.className === name ? [child] : []), ...byClass(child, name)]);
+  host.querySelector = selector => byClass(host, selector.slice(1))[0] || null;
+  const document = {
+    documentElement: { lang: "de" },
+    getElementById: id => id === "scalpHairApp" ? host : null,
+    createElement: element,
+    createTextNode: () => element()
+  };
+  const window = { DOCUTIS_HAIR_DATA: loadHairData(), addEventListener() {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "hair-app.js"), "utf8"), { document, window });
+  function find(lang, query) {
+    document.documentElement.lang = lang;
+    const input = host.querySelector(".nail-search-input");
+    input.value = query;
+    input.events.input();
+    return byClass(host, "nail-card-title").map(card => card.textContent);
+  }
+  const results = find("de", "Büschelhaare");
+  assert.ok(results.length > 0);
+  for (const q of ["Bueschelhaare", "Buschelhaare", "Bu\u0308schelhaare"]) assert.deepEqual(find("de", q), results);
+  assert.deepEqual(find("de", "nonexistentword"), []);
+  assert.ok(find("en", "tufted").length > 0);
+  assert.ok(find("tr", "demet").length > 0);
+  for (const lang of ["en", "tr"]) assert.deepEqual(find(lang, "Bueschelhaare"), []);
+});
