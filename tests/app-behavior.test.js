@@ -726,3 +726,29 @@ test("Turkish search triggers lazy locale loading on focus/input and finds condi
   await new Promise(resolve => setImmediate(resolve));
   assert.ok(elements.cards.querySelectorAll(".card").some(card => /Basal Cell Carcinoma/.test(textOf(card))));
 });
+
+test("German reference search finds existing translated aliases, respecting category filters", () => {
+  const { document, elements, context } = createHarness(undefined, undefined, undefined, { lang: "de" });
+  assert.equal(searchFor(elements, "BZK").length, 0, "alias is unavailable before the dictionary loads");
+  const file = path.join(__dirname, "..", "german-reference-locale.js");
+  vm.runInNewContext(fs.readFileSync(file, "utf8"), context, { filename: file });
+  for (const [query, expected] of [
+    ["BZK", "Basal Cell Carcinoma"],
+    ["Kopfschuppen", "Seborrheic Dermatitis"],
+    ["Atopisches Ekzem", "Atopic Dermatitis"],
+    ["Sebazares Karzinom", "Sebaceous Carcinoma"],
+    ["Kutanes PEK", "Cutaneous Squamous Cell Carcinoma"]
+  ]) {
+    const cards = searchFor(elements, query);
+    assert.equal(cards.length, 1, query);
+    assert.equal(cards[0].querySelectorAll(".card-title")[0].textContent, expected);
+  }
+  elements.categoryFilters.querySelectorAll("button").find(b => b.dataset.category === "melanocytic").dispatch("click");
+  assert.equal(searchFor(elements, "BZK").length, 0, "alias must not bypass the active category");
+  elements.categoryFilters.querySelectorAll("button").find(b => b.dataset.category === "all").dispatch("click");
+  for (const lang of ["en", "tr"]) {
+    document.documentElement.lang = lang;
+    assert.equal(searchFor(elements, "BZK").length, 0);
+    assert.equal(searchFor(elements, "BCC").length, 1);
+  }
+});
