@@ -138,9 +138,12 @@
     if (!germanSearchIndex || reference !== indexedGermanReference || locale !== indexedGermanLocale) {
       germanSearchIndex = searchIndex.map(({ disease, fields }) => ({
         disease,
-        fields: fields.concat([disease.name, categoryTitle(disease.category), subcategoryTitle(disease.subcategory)]
-          .map(label => reference[label] || locale?.[label])
-          .filter(Boolean).map(normalizeSearch))
+        fields: fields.concat([
+          ...[disease.name, categoryTitle(disease.category), subcategoryTitle(disease.subcategory)]
+            .map(label => reference[label] || locale?.[label]),
+          // Match the aliases already displayed in the German condition detail.
+          reference[`Alternative name: ${disease.alternative}`]?.replace(/^Alternativbezeichnung:\s*/, "")
+        ].filter(Boolean).map(normalizeSearch))
       }));
       indexedGermanReference = reference;
       indexedGermanLocale = locale;
