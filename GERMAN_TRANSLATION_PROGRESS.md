@@ -4,6 +4,11 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Rendered search checkpoint (2026-12-14)
+
+- Diagnosis reference: an active query now refreshes when entering or leaving German and when the requested German dictionary finishes loading. The selected category, input, and open diagnosis remain in place. Diagnosis content and review records are unchanged.
+- Next: audit the Pattern Library’s interactive states and source disclosures in German.
+
 ## Coverage
 
 - How-to-think notes translated: 121/121

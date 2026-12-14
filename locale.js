@@ -1578,6 +1578,7 @@
     if (control) control.value = language;
     const code = document.querySelector(".language-code");
     if (code) code.textContent = language.toUpperCase();
+    window.DOCUTIS_REFRESH_REFERENCE_SEARCH_LOCALE?.();
   }
 
   function start() {
