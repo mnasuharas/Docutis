@@ -752,3 +752,33 @@ test("German reference search finds existing translated aliases, respecting cate
     assert.equal(searchFor(elements, "BCC").length, 1);
   }
 });
+
+test("an active reference query refreshes across German and a late dictionary without closing an article", () => {
+  const { document, elements, context, window } = createHarness();
+  const refresh = window.DOCUTIS_REFRESH_REFERENCE_SEARCH_LOCALE;
+  const results = () => elements.cards.querySelectorAll(".card");
+  assert.equal(searchFor(elements, "BZK").length, 0);
+  document.documentElement.lang = "de";
+  refresh();
+  assert.equal(results().length, 0);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "german-reference-locale.js"), "utf8"), context);
+  refresh();
+  assert.equal(results().length, 1);
+  results()[0].dispatch("click");
+  const heading = elements.details.children[0];
+  const url = window.location.href;
+  document.documentElement.lang = "tr";
+  refresh();
+  assert.equal(results().length, 0);
+  assert.equal(elements.details.hidden, false);
+  assert.equal(elements.details.children[0], heading);
+  assert.equal(window.location.href, url);
+  assert.equal(elements.searchInput.value, "BZK");
+  document.documentElement.lang = "de";
+  refresh();
+  assert.equal(results().length, 1);
+  assert.equal(elements.details.children[0], heading);
+  const card = results()[0];
+  refresh();
+  assert.equal(results()[0], card, "unrelated locale refresh is not a rerender");
+});

@@ -204,6 +204,7 @@
     const card = document.createElement("button");
     card.type = "button";
     card.className = "card";
+    card.dataset.conditionId = disease.id;
     // No aria-label: the visible card text is the accessible name (WCAG 2.5.3 label in name).
     appendTextElement(card, "span", disease.name, "card-title");
     appendTextElement(card, "span", subcategoryTitle(disease.subcategory), "subcategory-label");
@@ -216,8 +217,14 @@
     return card;
   }
 
+  let renderedMatches;
   function renderCards(options = {}) {
     const matches = filteredDiseases();
+    if (options.preserveDetails && matches.length === renderedMatches?.length &&
+        matches.every((disease, index) => disease === renderedMatches[index])) return;
+    renderedMatches = matches;
+    const focusedCard = options.preserveDetails && document.activeElement?.dataset?.conditionId;
+    const openedCard = options.preserveDetails && lastOpenedCard?.dataset.conditionId;
     const sections = [];
     data.categories.forEach(category => {
       const categoryDiseases = matches.filter(disease => disease.category === category.id);
@@ -238,7 +245,14 @@
     noResultElement.style.display = matches.length ? "none" : "block";
     resultStatusElement.textContent = `${matches.length} condition${matches.length === 1 ? "" : "s"} shown.`;
     if (searchClear) searchClear.hidden = !searchInput.value;
-    hideDetails({ clearUrl: !options.preserveUrl && !detailsElement.hidden });
+    if (options.preserveDetails) {
+      const currentCards = (focusedCard || openedCard) ? Array.from(cardsElement.querySelectorAll(".card")) : [];
+      const findCard = id => currentCards.find(card => card.dataset.conditionId === id);
+      if (openedCard) lastOpenedCard = findCard(openedCard);
+      if (focusedCard) focusWithoutScrolling(findCard(focusedCard) || searchInput);
+    } else {
+      hideDetails({ clearUrl: !options.preserveUrl && !detailsElement.hidden });
+    }
   }
 
   function addDetailSection(parent, title, content, id, modifier = "") {
@@ -1130,6 +1144,20 @@
   renderFilters();
   renderCards({ preserveUrl: true });
   syncConditionFromUrl({ initial: true });
+  let searchLanguage = document.documentElement?.lang;
+  let searchGermanReference = window.DOCUTIS_GERMAN_REFERENCE;
+  let searchGermanLocale = window.DOCUTIS_GERMAN_LOCALE;
+  window.DOCUTIS_REFRESH_REFERENCE_SEARCH_LOCALE = function () {
+    const language = document.documentElement?.lang;
+    const reference = window.DOCUTIS_GERMAN_REFERENCE;
+    const locale = window.DOCUTIS_GERMAN_LOCALE;
+    const changed = (searchLanguage !== language && (language === "de" || searchLanguage === "de")) ||
+      (language === "de" && (reference !== searchGermanReference || locale !== searchGermanLocale));
+    searchLanguage = language;
+    searchGermanReference = reference;
+    searchGermanLocale = locale;
+    if (changed && normalizeSearch(searchInput.value)) renderCards({ preserveDetails: true });
+  };
   window.DOCUTIS_SEARCH = Object.freeze({ normalize: normalizeSearch });
   window.DOCUTIS_REFRESH_LEARNING_PATH = function () {
     if (!displayedCondition || detailsElement.hidden) return;
