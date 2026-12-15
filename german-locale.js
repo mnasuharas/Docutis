@@ -8837,6 +8837,14 @@
       const weight = known(match[3]);
       if (name && certainty && weight) return name + ": " + certainty + ". " + weight + ".";
     }
+    if ((match = /^(?:(.+)\. )?([^.\n]+)\. ([^.\n]+)\.$/.exec(value)) && certaintyLabels.has(match[2]) && weightLabels.has(match[3])) {
+      const title = match[1] ? known(match[1]) : "";
+      if (!match[1] || title) return (title ? title + ". " : "") + known(match[2]) + ". " + known(match[3]) + ".";
+    }
+    if ((match = /^Educational role: (.+)\.$/.exec(value))) {
+      const role = known(match[1]);
+      if (role) return "Didaktische Rolle: " + role + ".";
+    }
     if ((match = /^Canonical name: (.+)\.$/.exec(value))) { const body = known(match[1]); if (body) return "Kanonischer Name: " + body + "."; }
     if ((match = /^Pattern teaching: (.+)$/.exec(value))) { const body = known(match[1]); if (body) return "Musterlehre: " + body; }
     if ((match = /^German term: (.+)\.$/.exec(value))) return "Deutscher Begriff: " + match[1];

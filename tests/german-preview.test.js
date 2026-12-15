@@ -605,3 +605,16 @@ test("German follow-up preserves the AJCC table numbers and translates the missi
   assert.equal(f.locale.translate("AJCC 8 · Tables 2, 5 and 6"), "AJCC 8 · Tabellen 2, 5 und 6");
   assert.match(f.locale.translate("The guideline has no year-by-year follow-up timetable, so no interval is shown."), /kein Intervall angezeigt/);
 });
+
+test("expanded case-pattern teaching localizes case-specific ratings and related cases without changing source labels", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const t = f.locale.translate;
+  assert.equal(t("Clearly visible. Supportive."), "Deutlich sichtbar. Unterstützend.");
+  assert.equal(t("Lesion with several dark colors. Clearly visible. Major clue."), "Läsion mit mehreren dunklen Farben. Deutlich sichtbar. Wichtiger Hinweis.");
+  assert.equal(t("Certainty was not rated on this case. Weight was not rated on this case."),
+    "Sicherheit wurde für diesen Fall nicht bewertet. Gewichtung wurde für diesen Fall nicht bewertet.");
+  assert.equal(t("Educational role: Diagnostic structure."), "Didaktische Rolle: Diagnostische Struktur.");
+  assert.equal(t("Educational role: Image mark, not a skin finding."), "Didaktische Rolle: Bildmarkierung, kein Hautbefund.");
+  assert.equal(t("Made-up publication. Clearly visible. Major clue."), "");
+});
