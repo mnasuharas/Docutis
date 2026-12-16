@@ -7803,6 +7803,20 @@
   "Reviewed": "Durchgesehen",
   "Your observation": "Deine Beobachtung",
   "Distribution": "Verteilung",
+  "Middle centre": "Bildmitte",
+  "Resized and recompressed for web delivery (max width 1600 px); no clinical cropping or annotation added.": "Für die Webanzeige skaliert (maximale Breite: 1600 px) und erneut komprimiert; kein klinischer Bildausschnitt und keine Markierung hinzugefügt.",
+  "Recompressed for web delivery and file metadata removed. No crop and no annotation.": "Für die Webanzeige erneut komprimiert und Dateimetadaten entfernt. Kein Beschnitt und keine Markierung.",
+  "Cropped to remove the ruler and handwritten specimen identifiers, then recompressed. The nodule and adjacent dark macule were kept. No annotation was added.": "Beschnitten, um das Lineal und die handschriftlichen Probenkennzeichnungen zu entfernen, und anschließend erneut komprimiert. Der Knoten und die benachbarte dunkle Makula blieben erhalten. Es wurde keine Markierung hinzugefügt.",
+  "Resized and recompressed for web delivery (max width 1600 px) and file metadata removed. No crop and no annotation.": "Für die Webanzeige skaliert (maximale Breite: 1600 px) und erneut komprimiert; Dateimetadaten entfernt. Kein Beschnitt und keine Markierung.",
+  "Resized and recompressed for web delivery (max width 1400 px) and file metadata removed. No crop and no annotation.": "Für die Webanzeige skaliert (maximale Breite: 1400 px) und erneut komprimiert; Dateimetadaten entfernt. Kein Beschnitt und keine Markierung.",
+  "Cropped to remove the handwritten date and site label, then recompressed. The red papule was kept. No annotation was added. The source text places the lesion on the lower back.": "Das handschriftliche Datum und die Ortsangabe wurden durch Beschnitt entfernt. Das Bild wurde anschließend erneut komprimiert. Die rote Papel blieb erhalten. Es wurde keine Markierung hinzugefügt. Laut Quelltext liegt die Läsion am unteren Rücken.",
+  "Recompressed for web delivery and file metadata removed. No crop and no annotation. The source scan is already low resolution.": "Für die Webanzeige erneut komprimiert und Dateimetadaten entfernt. Kein Beschnitt und keine Markierung. Bereits der Originalscan hat eine niedrige Auflösung.",
+  "Recompressed for web delivery and file metadata removed. No crop and no annotation. The longest edge was limited to 1600 pixels.": "Für die Webanzeige erneut komprimiert und Dateimetadaten entfernt. Kein Beschnitt und keine Markierung. Die längste Bildkante wurde auf 1600 Pixel begrenzt.",
+  "The Commons file had already been cropped by a later editor. This copy was recompressed for web delivery, the longest edge was limited to 1600 pixels, and file metadata was removed. No further crop and no annotation.": "Die Commons-Datei war bereits nachträglich beschnitten worden. Diese Kopie wurde für die Webanzeige erneut komprimiert, die längste Bildkante auf 1600 Pixel begrenzt und die Dateimetadaten entfernt. Kein weiterer Beschnitt und keine Markierung.",
+  "Embedded metadata segments were removed. Pixel dimensions were not changed. No crop and no annotation.": "Eingebettete Metadatensegmente wurden entfernt. Die Pixelmaße blieben unverändert. Kein Beschnitt und keine Markierung.",
+  "Recompressed with Pillow, JPEG quality 88, metadata omitted.": "Mit Pillow erneut komprimiert, JPEG-Qualität 88, ohne Metadaten.",
+  "Cropped with Pillow from the publisher figure, JPEG quality 88, metadata omitted.": "Mit Pillow aus der Verlagsabbildung ausgeschnitten, JPEG-Qualität 88, ohne Metadaten.",
+  "Resized with Pillow so the long edge is 1600 px, JPEG quality 88, metadata omitted.": "Mit Pillow auf 1600 px an der längeren Bildkante skaliert, JPEG-Qualität 88, ohne Metadaten.",
   "Top left": "Oben links",
   "Top center": "Oben Mitte",
   "Top right": "Oben rechts",
@@ -8787,6 +8801,11 @@
       const title = known(match[1]);
       const diagnosis = known(match[2]);
       if (title && diagnosis) return title + ". Dokumentierte Diagnose: " + diagnosis + ".";
+    }
+    if ((match = /^Modification: (.+?)(?: · (?:Adapted — licensed under|Bearbeitet — lizenziert unter|Düzenlendi —) (CC BY-SA [0-9.]+?)(?: ile lisanslıdır)?\.)?$/.exec(value))) {
+      // The technical record may contain original IDs, file names and SHA-256 values.
+      const body = known(match[1]) || match[1];
+      return "Bildbearbeitung: " + body + (match[2] ? " · Bearbeitet — lizenziert unter " + match[2] + "." : "");
     }
     if ((match = /^Image caption on record: (.+)$/.exec(value))) { const body = known(match[1]); if (body) return "Bildunterschrift im Datensatz: " + body; }
     const described = text => {

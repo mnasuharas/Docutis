@@ -618,3 +618,22 @@ test("expanded case-pattern teaching localizes case-specific ratings and related
   assert.equal(t("Educational role: Image mark, not a skin finding."), "Didaktische Rolle: Bildmarkierung, kein Hautbefund.");
   assert.equal(t("Made-up publication. Clearly visible. Major clue."), "");
 });
+
+test("German phone case region and image-edit disclosures preserve technical provenance", () => {
+  const f = fixture("de");
+  vm.runInContext(read("german-locale.js"), f.context);
+  vm.runInContext(read("case-data.js"), f.context);
+  const t = f.locale.translate;
+  assert.equal(t("Middle centre"), "Bildmitte");
+  const notes = f.context.window.DOCUTIS_CASES.cases.flatMap(item => item.images)
+    .filter(image => image.modificationStatus !== "unmodified" && image.modificationsNotes)
+    .map(image => image.modificationsNotes);
+  for (const note of new Set(notes)) {
+    const rendered = t("Modification: " + note);
+    assert.ok(rendered.startsWith("Bildbearbeitung: "), note);
+    if (/sha.?256/i.test(note)) assert.equal(rendered, "Bildbearbeitung: " + note);
+    else assert.notEqual(rendered, "Bildbearbeitung: " + note);
+  }
+  assert.equal(t("Modification: Recompressed with Pillow, JPEG quality 88, metadata omitted. · Adapted — licensed under CC BY-SA 4.0."),
+    "Bildbearbeitung: Mit Pillow erneut komprimiert, JPEG-Qualität 88, ohne Metadaten. · Bearbeitet — lizenziert unter CC BY-SA 4.0.");
+});

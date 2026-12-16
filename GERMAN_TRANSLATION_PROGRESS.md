@@ -4,6 +4,11 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Rendered phone case checkpoint (2026-12-16)
+
+- Localized the center image-marking cell and prose image-edit notices in the German case view. Technical edit logs retain their original file names, hashes, and coordinates under a German label. Source links, license terms and case data are unchanged.
+- Next: verify further mobile case variants, including paired views and the detailed technical source logs, against current main.
+
 ## Rendered case-pattern checkpoint (2026-12-15)
 
 - Expanded case-pattern teaching now renders German pattern visibility, case-specific weight, didactic role and related-case descriptions. International terms, source URLs and diagnosis-reveal rules are unchanged.
