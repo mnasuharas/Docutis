@@ -637,3 +637,18 @@ test("German phone case region and image-edit disclosures preserve technical pro
   assert.equal(t("Modification: Recompressed with Pillow, JPEG quality 88, metadata omitted. · Adapted — licensed under CC BY-SA 4.0."),
     "Bildbearbeitung: Mit Pillow erneut komprimiert, JPEG-Qualität 88, ohne Metadaten. · Bearbeitet — lizenziert unter CC BY-SA 4.0.");
 });
+
+test("German post-reveal paired case localizes both provenance statuses and preserves Turkish", () => {
+  const cases = [
+    ["Pair provenance: Same lesion confirmed by the source.", "Nachweis des Bildpaars: Identität der Läsion durch die Quelle bestätigt.", "Çift kaynak bilgisi: Aynı lezyon olduğu kaynakta doğrulanmış."],
+    ["Pair provenance: Source-documented paired view.", "Nachweis des Bildpaars: Durch die Quelle dokumentiertes Bildpaar.", "Çift kaynak bilgisi: Kaynakta belgelenen eşleştirilmiş görünüm."]
+  ];
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  const tr = fixture("tr");
+  for (const [source, german, turkish] of cases) {
+    assert.equal(de.locale.translate(source), german);
+    assert.equal(tr.locale.translate(source), turkish);
+  }
+  assert.equal(de.locale.translate("Pair provenance: unknown record."), "");
+});

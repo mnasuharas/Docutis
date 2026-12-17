@@ -8791,6 +8791,9 @@
       return "Dein erster Eindruck war " + label(match[1]) + ". Diese Wahl wird nicht bewertet und nicht als richtig oder falsch markiert.";
     }
     const known = body => Object.hasOwn(dictionary, body) ? dictionary[body] : "";
+    if ((match = /^Pair provenance: (Same lesion confirmed by the source|Source-documented paired view)\.$/.exec(value))) {
+      return "Nachweis des Bildpaars: " + known(match[1]) + ".";
+    }
     if ((match = /^Clinical clue: (.+)$/.exec(value))) { const body = known(match[1]); if (body) return "Klinischer Hinweis: " + body; }
     if ((match = /^Dermoscopic clue: (.+)$/.exec(value))) { const body = known(match[1]); if (body) return "Dermatoskopischer Hinweis: " + body; }
     if ((match = /^Added information: (.+)$/.exec(value))) { const body = known(match[1]); if (body) return "Zusätzliche Information: " + body; }
