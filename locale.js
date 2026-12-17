@@ -1553,7 +1553,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-mobile-case-source-20261216";
+      script.src = "german-locale.js?v=de-case-pair-provenance-20261217";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
