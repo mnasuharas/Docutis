@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Paired case source notes checkpoint (2026-12-17)
+
+- Localized the recorded pairing basis for the leg, grouped chest papules and right-forehead examples. References and the limits of the source records are unchanged. Other pairing explanations still need review.
+
 ## Paired case provenance checkpoint (2026-12-17)
 
 - The post-reveal paired comparison localizes its provenance line for both existing documented-pair categories. This does not change case records or source and license information.

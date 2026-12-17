@@ -652,3 +652,20 @@ test("German post-reveal paired case localizes both provenance statuses and pres
   }
   assert.equal(de.locale.translate("Pair provenance: unknown record."), "");
 });
+
+test("German post-reveal paired comparison translates selected recorded basis without changing case data", () => {
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  vm.runInContext(read("case-data.js"), de.context);
+  const records = de.context.window.DOCUTIS_CASES.pairProvenance;
+  const expectations = [
+    ["case-b20261130-01", /Abbildungen 1 und 2.*derselben einzelnen Läsion/],
+    ["case-g21-08", /10\.5826\/dpc\.0401a16.*ohne dass die Identität der Läsion ausdrücklich bestätigt wird/],
+    ["case-g24-01", /11\.02\.2020.*Dermanonymous.*Keine der beiden Seiten berichtet über eine histopathologische Untersuchung/]
+  ];
+  for (const [id, expected] of expectations) {
+    const record = records.find(row => row.caseId === id);
+    assert.ok(record, id);
+    assert.match(de.locale.translate(record.basis), expected, id);
+  }
+});
