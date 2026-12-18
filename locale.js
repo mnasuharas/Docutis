@@ -1486,10 +1486,15 @@
       .replace(/\s*\((?:e\.g\.\s*)?(?:Tolak|Efudix|Actikerall|Aldara|Zyclara|Klisyri|Solaraze\s*\/\s*Solacutan|Ameluz|Metvix|Erivedge|Odomzo|Libtayo)\)/g, "");
   }
 
-  function displayValue(value, previous) {
+  function displayValue(value, previous, context) {
     const english = previous && value === previous.rendered ? previous.english : value;
     const trimmed = english.trim();
-    const localized = language === "de" ? german(trimmed)
+    const caseBack = context?.classList?.contains("case-site") && trimmed === "Back"
+      ? "Rücken"
+      : context?.classList?.contains("case-meta") && trimmed.split(" · ")[2] === "Back"
+        ? (german(trimmed) || trimmed).split(" · ").map((part, index) => index === 2 ? "Rücken" : part).join(" · ")
+        : "";
+    const localized = language === "de" ? caseBack || german(trimmed)
       : language === "tr" ? (translated(trimmed) || translated(trimmed.replace(/\s+/g, " ")))
       : sanitizeEnglishInn(trimmed);
     return { english, rendered: localized && localized !== trimmed ? english.replace(trimmed, function () { return localized; }) : english };
@@ -1524,7 +1529,7 @@
 
   function translate(node) {
     if (node.nodeType === 3) {
-      const next = displayValue(node.nodeValue, originalText.get(node));
+      const next = displayValue(node.nodeValue, originalText.get(node), node.parentElement);
       const headingCase = window.DOCUTIS_HEADING_CASE;
       if (language !== "de" && headingCase && isRecordHeading(node.parentElement)) {
         const text = next.rendered.trim();
@@ -1579,6 +1584,7 @@
     const code = document.querySelector(".language-code");
     if (code) code.textContent = language.toUpperCase();
     window.DOCUTIS_REFRESH_REFERENCE_SEARCH_LOCALE?.();
+    window.DOCUTIS_CASE_APP?.refreshAnatomyFilterLocale?.();
   }
 
   function start() {

@@ -378,6 +378,7 @@
     const site = item.patientContext && item.patientContext.anatomicalSite || "";
     const translate = window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate;
     const turkish = site && typeof translate === "function" ? translate(site) : "";
+    if (document.documentElement.lang === "de" && site === "Back") return foldSearch("Back Rücken Ruecken");
     return foldSearch(`${site} ${turkish || ""}`);
   }
 
@@ -2516,7 +2517,15 @@
     return true;
   }
 
-  window.DOCUTIS_CASE_APP = Object.freeze({ renderList, renderDetail, openCase, openPathway, pathwayFor, foldSearch });
+  let anatomyFilterLanguage = document.documentElement.lang;
+  function refreshAnatomyFilterLocale() {
+    const next = document.documentElement.lang;
+    const changed = (next === "de") !== (anatomyFilterLanguage === "de");
+    anatomyFilterLanguage = next;
+    if (changed && filters.anatomicalSite && caseListResults?.results.isConnected) renderListResults();
+  }
+
+  window.DOCUTIS_CASE_APP = Object.freeze({ renderList, renderDetail, openCase, openPathway, pathwayFor, foldSearch, refreshAnatomyFilterLocale });
   if (typeof window.DOCUTIS_REFRESH_LEARNING_PATH === "function") window.DOCUTIS_REFRESH_LEARNING_PATH();
   if (activeId) {
     const item = registry.cases.find(caseItem => caseItem.id === activeId);

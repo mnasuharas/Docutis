@@ -669,3 +669,21 @@ test("German post-reveal paired comparison translates selected recorded basis wi
     assert.match(de.locale.translate(record.basis), expected, id);
   }
 });
+
+test("German Back is anatomical only in case location displays", () => {
+  const f = fixture("en");
+  vm.runInContext(read("german-locale.js"), f.context);
+  const makeNode = (nodeValue, cssClass) => ({
+    nodeType: 3, nodeValue, parentElement: { classList: { contains(name) { return name === cssClass; } } }
+  });
+  const site = makeNode("Back", "case-site");
+  const metadata = makeNode("case · advanced · Back", "case-meta");
+  const navigation = makeNode("Back", "back-button");
+  f.nodes.push(site, metadata, navigation);
+  f.control.value = "de"; f.handlers.change();
+  assert.equal(site.nodeValue, "Rücken");
+  assert.match(metadata.nodeValue, / · Rücken$/);
+  assert.equal(navigation.nodeValue, "Zurück");
+  f.control.value = "en"; f.handlers.change();
+  assert.deepEqual([site.nodeValue, metadata.nodeValue, navigation.nodeValue], ["Back", "case · advanced · Back", "Back"]);
+});
