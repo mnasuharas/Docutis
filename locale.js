@@ -1489,14 +1489,17 @@
   function displayValue(value, previous, context) {
     const english = previous && value === previous.rendered ? previous.english : value;
     const trimmed = english.trim();
-    const caseBack = context?.classList?.contains("case-site") && trimmed === "Back"
-      ? "Rücken"
-      : context?.classList?.contains("case-meta") && trimmed.split(" · ")[2] === "Back"
-        ? (german(trimmed) || trimmed).split(" · ").map((part, index) => index === 2 ? "Rücken" : part).join(" · ")
-        : "";
-    const localized = language === "de" ? caseBack || german(trimmed)
+    const classes = context?.classList;
+    let localized = language === "de" ? german(trimmed)
+
       : language === "tr" ? (translated(trimmed) || translated(trimmed.replace(/\s+/g, " ")))
       : sanitizeEnglishInn(trimmed);
+    if (language === "de" && classes) {
+      if (trimmed === "Back" && classes.contains("case-site")) localized = "Rücken";
+      if (classes.contains("case-meta") && trimmed.split(" · ")[2] === "Back") {
+        localized = (localized || trimmed).replace(/( · [^·]+ · )(?:Back|Zurück)(?= · |$)/, "$1Rücken");
+      }
+    }
     return { english, rendered: localized && localized !== trimmed ? english.replace(trimmed, function () { return localized; }) : english };
   }
 
@@ -1584,15 +1587,16 @@
     const code = document.querySelector(".language-code");
     if (code) code.textContent = language.toUpperCase();
     window.DOCUTIS_REFRESH_REFERENCE_SEARCH_LOCALE?.();
-    window.DOCUTIS_CASE_APP?.refreshAnatomyFilterLocale?.();
   }
 
   function start() {
     const control = document.getElementById("docutisLanguage");
     if (control) control.addEventListener("change", function () {
+      const wasGerman = language === "de";
       language = ["tr", "de"].includes(control.value) ? control.value : "en";
       try { localStorage.setItem("docutis-language", language); } catch (error) { /* Continue without persistence. */ }
       applyLanguage();
+      if (wasGerman !== (language === "de")) window.DOCUTIS_CASE_APP?.refreshAnatomyFilterLocale?.();
     });
     applyLanguage();
     new MutationObserver(function (records) {
