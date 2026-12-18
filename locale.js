@@ -1486,12 +1486,20 @@
       .replace(/\s*\((?:e\.g\.\s*)?(?:Tolak|Efudix|Actikerall|Aldara|Zyclara|Klisyri|Solaraze\s*\/\s*Solacutan|Ameluz|Metvix|Erivedge|Odomzo|Libtayo)\)/g, "");
   }
 
-  function displayValue(value, previous) {
+  function displayValue(value, previous, context) {
     const english = previous && value === previous.rendered ? previous.english : value;
     const trimmed = english.trim();
-    const localized = language === "de" ? german(trimmed)
+    const classes = context?.classList;
+    let localized = language === "de" ? german(trimmed)
+
       : language === "tr" ? (translated(trimmed) || translated(trimmed.replace(/\s+/g, " ")))
       : sanitizeEnglishInn(trimmed);
+    if (language === "de" && classes) {
+      if (trimmed === "Back" && classes.contains("case-site")) localized = "Rücken";
+      if (classes.contains("case-meta") && trimmed.split(" · ")[2] === "Back") {
+        localized = (localized || trimmed).replace(/( · [^·]+ · )(?:Back|Zurück)(?= · |$)/, "$1Rücken");
+      }
+    }
     return { english, rendered: localized && localized !== trimmed ? english.replace(trimmed, function () { return localized; }) : english };
   }
 
@@ -1524,7 +1532,7 @@
 
   function translate(node) {
     if (node.nodeType === 3) {
-      const next = displayValue(node.nodeValue, originalText.get(node));
+      const next = displayValue(node.nodeValue, originalText.get(node), node.parentElement);
       const headingCase = window.DOCUTIS_HEADING_CASE;
       if (language !== "de" && headingCase && isRecordHeading(node.parentElement)) {
         const text = next.rendered.trim();
@@ -1584,9 +1592,11 @@
   function start() {
     const control = document.getElementById("docutisLanguage");
     if (control) control.addEventListener("change", function () {
+      const wasGerman = language === "de";
       language = ["tr", "de"].includes(control.value) ? control.value : "en";
       try { localStorage.setItem("docutis-language", language); } catch (error) { /* Continue without persistence. */ }
       applyLanguage();
+      if (wasGerman !== (language === "de")) window.DOCUTIS_CASE_APP?.refreshAnatomyFilterLocale?.();
     });
     applyLanguage();
     new MutationObserver(function (records) {

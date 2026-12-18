@@ -360,9 +360,7 @@
     return map && Array.isArray(map.levels) ? map.levels.find(item => item.level === level) || null : null;
   }
 
-  // Case-, diacritic- and language-insensitive text for the location filter.
-  // Turkish lowercasing maps I -> ı and İ -> i; folding ı -> i then lets "SIRTI",
-  // "sırtı" and "sirti" meet. Accents are removed so ş/ğ/ü/ö/ç match s/g/u/o/c.
+  // Fold accents and Turkish dotless i for anatomical searches.
   function foldSearch(value) {
     return String(value == null ? "" : value)
       .normalize("NFC")
@@ -378,6 +376,7 @@
     const site = item.patientContext && item.patientContext.anatomicalSite || "";
     const translate = window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate;
     const turkish = site && typeof translate === "function" ? translate(site) : "";
+    if (document.documentElement?.lang === "de" && site === "Back") return foldSearch("Back Rücken Ruecken");
     return foldSearch(`${site} ${turkish || ""}`);
   }
 
@@ -2516,7 +2515,11 @@
     return true;
   }
 
-  window.DOCUTIS_CASE_APP = Object.freeze({ renderList, renderDetail, openCase, openPathway, pathwayFor, foldSearch });
+  function refreshAnatomyFilterLocale() {
+    if (filters.anatomicalSite && caseListResults?.results.isConnected) renderListResults();
+  }
+
+  window.DOCUTIS_CASE_APP = Object.freeze({ renderList, renderDetail, openCase, openPathway, pathwayFor, foldSearch, refreshAnatomyFilterLocale });
   if (typeof window.DOCUTIS_REFRESH_LEARNING_PATH === "function") window.DOCUTIS_REFRESH_LEARNING_PATH();
   if (activeId) {
     const item = registry.cases.find(caseItem => caseItem.id === activeId);
