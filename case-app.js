@@ -378,7 +378,7 @@
     const site = item.patientContext && item.patientContext.anatomicalSite || "";
     const translate = window.DOCUTIS_LOCALE && window.DOCUTIS_LOCALE.translate;
     const turkish = site && typeof translate === "function" ? translate(site) : "";
-    if (document.documentElement.lang === "de" && site === "Back") return foldSearch("Back Rücken Ruecken");
+    if (document.documentElement?.lang === "de" && site === "Back") return foldSearch("Back Rücken Ruecken");
     return foldSearch(`${site} ${turkish || ""}`);
   }
 
@@ -2517,9 +2517,9 @@
     return true;
   }
 
-  let anatomyFilterLanguage = document.documentElement.lang;
+  let anatomyFilterLanguage = document.documentElement?.lang;
   function refreshAnatomyFilterLocale() {
-    const next = document.documentElement.lang;
+    const next = document.documentElement?.lang;
     const changed = (next === "de") !== (anatomyFilterLanguage === "de");
     anatomyFilterLanguage = next;
     if (changed && filters.anatomicalSite && caseListResults?.results.isConnected) renderListResults();
