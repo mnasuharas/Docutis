@@ -687,3 +687,18 @@ test("German Back is anatomical only in case location displays", () => {
   f.control.value = "en"; f.handlers.change();
   assert.deepEqual([site.nodeValue, metadata.nodeValue, navigation.nodeValue], ["Back", "case · advanced · Back", "Back"]);
 });
+
+test("German post-reveal pairing basis keeps De Giorgi figure panels with their source cases", () => {
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  vm.runInContext(read("case-data.js"), de.context);
+  const records = de.context.window.DOCUTIS_CASES.pairProvenance;
+  for (const [id, clinical, dermoscopy, number] of [["case-g25-01", "A", "B", 1], ["case-g25-02", "C", "D", 2]]) {
+    const record = records.find(row => row.caseId === id);
+    assert.equal(record.provenance, "same_lesion_confirmed");
+    const rendered = de.locale.translate(record.basis);
+    assert.ok(rendered.includes("Teilbild " + clinical + " (klinische Aufnahme) und Teilbild " + dermoscopy + " (Dermatoskopie) Fall " + number + " zu"));
+    assert.ok(rendered.includes("einen histopathologischen Befund"));
+    assert.ok(rendered.includes((number === 1 ? "Teilbilder C und D" : "Teilbilder A und B")) && rendered.endsWith("für dieses Bildpaar nicht verwendet."));
+  }
+});
