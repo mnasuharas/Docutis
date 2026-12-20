@@ -702,3 +702,19 @@ test("German post-reveal pairing basis keeps De Giorgi figure panels with their 
     assert.ok(rendered.includes((number === 1 ? "Teilbilder C und D" : "Teilbilder A und B")) && rendered.endsWith("für dieses Bildpaar nicht verwendet."));
   }
 });
+
+test("German post-reveal Rubegni captions preserve ordered correspondence without claiming explicit pairing", () => {
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  vm.runInContext(read("case-data.js"), de.context);
+  const records = de.context.window.DOCUTIS_CASES.pairProvenance;
+  for (const [id, diagnosis, dermoscopy, clinical] of [["case-g25-05", "Lentigo maligna", "f", "e"], ["case-g25-06", "Lentigo solaris", "d", "c"]]) {
+    const record = records.find(row => row.caseId === id);
+    assert.equal(record.provenance, "source_documented_pair");
+    const rendered = de.locale.translate(record.basis);
+    assert.ok(rendered.includes("Rubegni et al. (Diagnostics, 2024)"));
+    assert.ok(rendered.includes("a, c, e, g und i die dermatoskopischen Teilbilder b, d, f, h und j"));
+    assert.ok(rendered.includes(diagnosis + " anhand von Teilbild " + dermoscopy));
+    assert.ok(rendered.endsWith("Die Zuordnung ergibt sich aus der Reihenfolge der Buchstaben. Die Legende nennt den Buchstaben " + clinical + " für die klinische Aufnahme dieser Läsion nicht nochmals."));
+  }
+});
