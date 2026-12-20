@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Paired case source notes checkpoint (2026-12-20)
+
+- Localized both recorded Rubegni et al. (Diagnostics, 2024, Figure 1) pairing explanations. The German wording preserves the panel order as the basis for matching and makes clear that the caption does not repeat the individual clinical panel letter. Source records, diagnostic evidence text and review status remain unchanged.
+
 ## Paired case source notes checkpoint (2026-12-19)
 
 - Localized the reported pairing basis for both cases shown in De Giorgi et al., Cancers 2026, Figure 2. German preserves which panels belong to each case and excludes the other pair. Source records, diagnostic evidence text and review status remain unchanged. Other sources still need review.

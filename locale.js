@@ -1561,7 +1561,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-case-pairs-20261219";
+      script.src = "german-locale.js?v=de-case-pairs-20261220";
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }
