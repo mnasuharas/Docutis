@@ -718,3 +718,19 @@ test("German post-reveal Rubegni captions preserve ordered correspondence withou
     assert.ok(rendered.endsWith("Die Zuordnung ergibt sich aus der Reihenfolge der Buchstaben. Die Legende nennt den Buchstaben " + clinical + " für die klinische Aufnahme dieser Läsion nicht nochmals."));
   }
 });
+
+test("German post-reveal Porto and Erol Mart pairing basis retains each source's scope", () => {
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  vm.runInContext(read("case-data.js"), de.context);
+  const records = de.context.window.DOCUTIS_CASES.pairProvenance;
+  const basis = id => {
+    const record = records.find(row => row.caseId === id);
+    assert.equal(record.provenance, "same_lesion_confirmed");
+    return de.locale.translate(record.basis);
+  };
+  assert.match(basis("case-g25-03"), /Abbildung 5 bei Porto.*Teilbild A als klinische Aufnahme.*Teilbild B als dermatoskopische Aufnahme dieser Läsion.*einen histopathologischen Befund/);
+  const heel = basis("case-g25-04");
+  assert.match(heel, /Abbildung 2 bei Erol Mart.*linken Ferse.*Teilbild a zeigt die klinische Aufnahme und Teilbild b die polarisierte Dermatoskopie.*Teilbilder c bis e zeigen dieselbe Läsion.*wurden nicht verwendet/);
+  assert.doesNotMatch(heel, /Histopathologie|histopathologisch/);
+});
