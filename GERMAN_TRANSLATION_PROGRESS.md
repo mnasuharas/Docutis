@@ -6,7 +6,7 @@ Status: partial translation preview; educational drafts requiring clinician revi
 
 ## Paired case source notes checkpoint (2026-12-22)
 
-- Localized all seven pairing explanations in the g26 acral/nail case group. Retained the figure and panel assignments, letter-order limits, and omitted images or later time points as recorded. At this checkpoint, 21 of 89 records eligible to display a pairing basis in the full post-reveal view have a German dictionary entry; 68 remain. The other 32 registry records do not reach that paragraph.
+- Localized all seven pairing explanations in the g26 acral/nail case group. Retained the figure and panel assignments, letter-order limits, and omitted images or later time points as recorded. At this checkpoint, 15 of 25 records eligible to display a pairing basis in the full post-reveal view have a German dictionary entry; 10 remain. The other 96 registry records do not reach that paragraph.
 
 ## Paired case source notes checkpoint (2026-12-21)
 

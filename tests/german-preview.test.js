@@ -754,6 +754,7 @@ test("German post-reveal g26 pairing explanations preserve case-specific source 
     const record = registry.pairProvenance.find(row => row.caseId === id);
     const item = registry.cases.find(row => row.id === id);
     assert.ok(item.pairedModality.comparison);
+    assert.ok(item.synthesis || item.managementBrief || item.whyNot);
     assert.equal(record.provenance, i < 2 ? "source_documented_pair" : "same_lesion_confirmed");
     assert.match(de.locale.translate(record.basis), expected, id);
   }
