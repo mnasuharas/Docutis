@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Paired case source notes checkpoint (2026-12-22)
+
+- Localized all seven pairing explanations in the g26 acral/nail case group. Retained the figure and panel assignments, letter-order limits, and omitted images or later time points as recorded. At this checkpoint, 21 of 89 records eligible to display a pairing basis in the full post-reveal view have a German dictionary entry; 68 remain. The other 32 registry records do not reach that paragraph.
+
 ## Paired case source notes checkpoint (2026-12-21)
 
 - Localized the recorded pairing basis for Porto et al. Figure 5 and Erol Mart et al. Figure 2. The German wording retains the panel-to-modality mapping, the reported histopathology result for the former and the exclusion of panels c to e for the latter. Diagnostic evidence paragraphs, source records and review status remain unchanged.
