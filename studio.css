@@ -357,7 +357,11 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .studio-course-copy { padding: 16px; }
   .studio-toolbar > span { display: none; }
 }
-/* All primary links must be reachable in every language: one compact row on desktop, their own row below that. */
+/* All primary links must be reachable in every language: one compact row on desktop, their own row below that.
+   Links wrap instead of being cut off, because their width depends on the reader's system font. */
+@media (min-width: 701px) {
+  .primary-links { flex-wrap: wrap; }
+}
 @media (min-width: 1240px) {
   .nav { gap: 12px; }
   .primary-links a { padding-inline: 6px; }
@@ -365,23 +369,12 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 @media (min-width: 701px) and (max-width: 1239px) {
   html { scroll-padding-top: 140px; }
   .nav { flex-wrap: wrap; row-gap: 0; padding-block: 4px; }
-  .primary-links { order: 1; flex: 1 0 100%; margin-left: 0; padding-block: 2px; border-top: 1px solid var(--color-border); }
+  .primary-links { order: 1; flex: 1 0 100%; max-width: 100%; margin-left: 0; padding-block: 2px; border-top: 1px solid var(--color-border); }
   .language-switch { margin-left: auto; }
 }
 @media (min-width: 701px) and (max-width: 960px) {
+  html { scroll-padding-top: 180px; }
   .primary-links a { padding-inline: 6px; font-size: .8125rem; }
-}
-@media (min-width: 701px) and (max-width: 860px) {
-  .nav { padding-inline: 14px; }
-  .primary-links { gap: 0; }
-  .primary-links a { padding-inline: 5px; font-size: .775rem; }
-}
-@media (min-width: 701px) and (max-width: 767px) {
-  .primary-links {
-    padding-right: 28px;
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
-  }
 }
 @media (max-width: 900px) {
   .nav { gap: 10px; }

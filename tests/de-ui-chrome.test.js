@@ -265,7 +265,7 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
       assert.equal(new Set(navCheck.tops).size, 1, `primary nav items must stay on one row in ${lang}`);
     }
 
-    for (const width of [768, 1024, 1239, 1240]) {
+    for (const width of [701, 768, 1024, 1239, 1240]) {
       await send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 1, mobile: false });
       for (const lang of ["en", "tr", "de"]) {
         const hidden = await evaluate(`(async () => {
