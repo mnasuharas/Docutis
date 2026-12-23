@@ -265,6 +265,20 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
       assert.equal(new Set(navCheck.tops).size, 1, `primary nav items must stay on one row in ${lang}`);
     }
 
+    for (const width of [701, 768, 1024, 1239, 1240]) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 1, mobile: false });
+      for (const lang of ["en", "tr", "de"]) {
+        const hidden = await evaluate(`(async () => {
+          const s = document.getElementById("docutisLanguage"); s.value = ${JSON.stringify(lang)}; s.dispatchEvent(new Event("change"));
+          await new Promise(resolve => setTimeout(resolve, 150));
+          const nav = document.querySelector(".primary-links");
+          return nav.scrollWidth - nav.clientWidth;
+        })()`);
+        assert.ok(hidden <= 0, `primary links cut off by ${hidden}px at ${width}px in ${lang}`);
+      }
+    }
+    await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+
     await go(`http://127.0.0.1:${port}/praxis.html`);
     await evaluate(`localStorage.setItem("docutis-language", "de"); const select = document.getElementById("praxisLanguage"); select.value = "de"; select.dispatchEvent(new Event("change")); true`);
     await new Promise(resolve => setTimeout(resolve, 400));

@@ -1,14 +1,16 @@
 # Releases
 
-Docutis has no supported release line beyond the historical tag below. These notes explain how a future preview tag would be cut. They do not create a tag, a GitHub Release, or a version number.
+Docutis has no supported release line beyond the historical tags below. These notes explain how a future preview tag would be cut. They do not create a tag, a GitHub Release, or a version number.
 
 A software release is not clinical validation. Publishing code does not mean the medical content has been clinician reviewed.
 
-## Existing tag
+## Existing tags
 
 `v0.1.0-preview.1` (2026-09-23) is a historical pre-release on the then-current `main`. Its GitHub Release notes match that commit, including a review count that is no longer true of current `main`. Do not treat those notes as the review state of this branch.
 
-Current public review state, from `review-status.json` on this branch: 28 units, 5 `clinician reviewed`, 23 `review required`, 1 consented public reviewer, 5 decisions, latest valid human review date 2026-09-23. The five reviewed units are the actinic keratosis disease record, the basal cell carcinoma disease record, BCC German follow-up, the BCC dermoscopy quiz item, and the BCC clues schematic.
+`v0.2.0-preview.1` (2026-09-30, commit `c28f1de`) is the latest pre-release. It had 50 condition records, five pilot cases and 28 review units (5 `clinician reviewed`, 23 `review required`). Those counts describe that tag only.
+
+Current public review state, from `review-status.json` on this branch: 153 units, 4 `clinician reviewed`, 148 `review required`, 1 `review invalidated`, 1 consented public reviewer, 5 decisions, latest valid human review date 2026-09-23. The four reviewed units are the actinic keratosis disease record, the basal cell carcinoma disease record, BCC German follow-up, and the BCC clues schematic. The BCC dermoscopy quiz item was reviewed earlier, but that review is invalidated because its content changed.
 
 ## Version meaning
 
@@ -36,9 +38,9 @@ All of the following are required. None of them is satisfied merely because this
 
 Use [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Leave boxes unchecked until that specific tag is being cut.
 
-## Preview candidate dry run
+## Historical preview candidate dry run (September 2026)
 
-This is not a release. No version number is chosen.
+This section records the state before `v0.2.0-preview.1`. Its counts and pending items are not current; see the current public review state above. This is not a release. No version number is chosen.
 
 **Would be included** if a preview tag were cut from current `main` after the OSS documentation in this change:
 

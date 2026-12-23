@@ -357,6 +357,25 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .studio-course-copy { padding: 16px; }
   .studio-toolbar > span { display: none; }
 }
+/* All primary links must be reachable in every language: one compact row on desktop, their own row below that.
+   Links wrap instead of being cut off, because their width depends on the reader's system font. */
+@media (min-width: 701px) {
+  .primary-links { flex-wrap: wrap; }
+}
+@media (min-width: 1240px) {
+  .nav { gap: 12px; }
+  .primary-links a { padding-inline: 6px; }
+}
+@media (min-width: 701px) and (max-width: 1239px) {
+  html { scroll-padding-top: 140px; }
+  .nav { flex-wrap: wrap; row-gap: 0; padding-block: 4px; }
+  .primary-links { order: 1; flex: 1 0 100%; max-width: 100%; margin-left: 0; padding-block: 2px; border-top: 1px solid var(--color-border); }
+  .language-switch { margin-left: auto; }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  html { scroll-padding-top: 180px; }
+  .primary-links a { padding-inline: 6px; font-size: .8125rem; }
+}
 @media (max-width: 900px) {
   .nav { gap: 10px; }
   .primary-links { margin-left: 0; }

@@ -71,6 +71,13 @@ function createHarness(transformData, transformMedia, initialHref = "https://exa
     document.elements[id] = new Element(tagName, document);
   }
   document.elements.details.hidden = true;
+  for (const [title, summary] of extras.guides || []) {
+    const guides = document.elements.guideEntries ||= new Element("div", document);
+    const card = guides.appendChild(new Element("a", document));
+    card.className = "nail-entry-card";
+    card.appendChild(new Element("strong", document)).setAttribute("data-tr", title);
+    card.appendChild(new Element("span", document)).setAttribute("data-tr", summary);
+  }
   const entries = [{ href: initialHref, state: null }];
   let historyIndex = 0;
   const window = {
@@ -154,6 +161,20 @@ test("German reference search finds titles added by the late dictionary without 
   document.documentElement.lang = "en";
   assert.equal(searchFor(elements, "Hautbasaliom").length, 0);
   assert.equal(searchFor(elements, "BCC").length, 1);
+});
+
+test("search hides unrelated guides, keeps matching ones and restores all without results", () => {
+  const { elements } = createHarness(undefined, undefined, undefined, { guides: [["Sedef ve Tırnak — Psoriasis", "Renk bulguları"], ["Saçlı Deri", "Folikül temelleri"]] });
+  const hidden = () => elements.guideEntries.children.map(card => card.hidden);
+  assert.deepEqual(hidden(), [false, false]);
+  assert.ok(searchFor(elements, "melanoma").length);
+  assert.deepEqual(hidden(), [true, true]);
+  assert.ok(searchFor(elements, "psoriasis").length);
+  assert.deepEqual(hidden(), [false, true]);
+  assert.equal(searchFor(elements, "zzzzzz").length, 0);
+  assert.deepEqual(hidden(), [false, false]);
+  searchFor(elements, "");
+  assert.deepEqual(hidden(), [false, false]);
 });
 
 test("initial rendering creates all cards and ten category sections", () => {

@@ -4,6 +4,12 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Reference search, header navigation and review counts
+
+- Hide unrelated guide cards while a reference search has results, so matching conditions are no longer pushed down the page. Guides that match the query stay visible, and all guides return when nothing matches or the search is cleared.
+- Keep every header link visible in English, Turkish and German from tablet to desktop widths. Below 1240 px the links use their own row.
+- Correct outdated review-unit counts in `RELEASES.md` and `CLINICAL_REVIEW.md`. No review decision or clinical content changed.
+
 ### Five cases in English, Turkish and German
 
 - Add five previously unused HIBA clinical–dermoscopy pairs: melanoma, BCC, SCC, seborrheic keratosis and melanocytic nevus. Matching public lesion identifiers and histopathology metadata support each source diagnosis; reports and slides are not included. All five retain clinician-review-required status.

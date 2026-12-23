@@ -11,6 +11,7 @@
   const resultStatusElement = document.getElementById("resultStatus");
   const searchClear = document.getElementById("searchClear");
   const searchInput = document.getElementById("searchInput");
+  const guideCards = Array.from(document.getElementById("guideEntries")?.querySelectorAll(".nail-entry-card") || []);
   const reviewDashboardCounts = document.getElementById("reviewDashboardCounts");
   const reviewUi = window.DOCUTIS_REVIEW_UI || null;
   const praxis = window.DOCUTIS_PRAXIS;
@@ -218,6 +219,19 @@
   }
 
   let renderedMatches;
+  // While searching, a guide stays above the results only if it matches the query.
+  // With no matching condition, every guide stays available as a next step.
+  function updateGuideEntries(conditionCount) {
+    const terms = normalizeSearch(searchInput.value).split(" ").filter(Boolean);
+    guideCards.forEach(card => {
+      const text = normalizeSearch(Array.from(card.querySelectorAll("strong"))
+        .concat(Array.from(card.querySelectorAll("span")))
+        .flatMap(element => ["data-en", "data-tr", "data-de"].map(name => element.getAttribute(name) || ""))
+        .join(" "));
+      card.hidden = Boolean(terms.length && conditionCount) && !terms.every(term => text.includes(term));
+    });
+  }
+
   function renderCards(options = {}) {
     const matches = filteredDiseases();
     if (options.preserveDetails && matches.length === renderedMatches?.length &&
@@ -242,6 +256,7 @@
     });
     // Build off-DOM, then publish the result in one mutation for the locale observer.
     cardsElement.replaceChildren(...sections);
+    updateGuideEntries(matches.length);
     noResultElement.style.display = matches.length ? "none" : "block";
     resultStatusElement.textContent = `${matches.length} condition${matches.length === 1 ? "" : "s"} shown.`;
     if (searchClear) searchClear.hidden = !searchInput.value;

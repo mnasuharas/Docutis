@@ -163,4 +163,8 @@ test("CLINICAL_REVIEW.md current-state summary matches public review-status.json
   assert.match(procedure, new RegExp(`${required}\\s+\`review required\``));
   assert.match(procedure, /disease catalogue contains 65 records/i);
   assert.match(procedure, /not the Goal 9 public review-unit count|Do not equate/i);
+  assert.match(procedure, new RegExp(`"${total} public review units`));
+  const current = fs.readFileSync(path.join(root, "RELEASES.md"), "utf8").match(/^Current public review state.*$/m)[0];
+  const invalidated = status.assets.filter(item => item.status === "review invalidated").length;
+  assert.ok(current.includes(`${total} units, ${reviewed} \`clinician reviewed\`, ${required} \`review required\`, ${invalidated} \`review invalidated\``));
 });
