@@ -1460,6 +1460,27 @@
   }
   let germanPending = false;
   let germanReferencePending = false;
+  let germanCasesPending;
+  // About two thirds of the German text belongs to the case exercises. It loads with those screens, or once the browser is idle.
+  // Resolves either way: without it the exercises still open, with English text where a translation is missing.
+  function loadGermanCases() {
+    if (language !== "de" || window.DOCUTIS_GERMAN_CASE_LOCALE) return Promise.resolve();
+    if (!germanCasesPending) germanCasesPending = new Promise(function (resolve) {
+      const script = document.createElement("script");
+      script.src = "german-case-locale.js?v=split-20261223";
+      script.onload = resolve;
+      script.onerror = function () { germanCasesPending = null; script.remove(); resolve(); };
+      document.head.appendChild(script);
+    });
+    return germanCasesPending;
+  }
+  window.DOCUTIS_LOAD_GERMAN_CASES = loadGermanCases;
+  function warmGermanCases() {
+    if (window.DOCUTIS_CASE_SCREENS_STARTED) { loadGermanCases(); return; }
+    const connection = typeof navigator === "object" && navigator ? navigator.connection : null;
+    if (connection && (connection.saveData || /(^|-)(2g|3g)$/.test(String(connection.effectiveType || "")))) return;
+    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(loadGermanCases, { timeout: 8000 });
+  }
   function loadGermanReference() {
     if (language !== "de" || document.body.dataset?.studioView !== "reference" ||
       window.DOCUTIS_GERMAN_REFERENCE || germanReferencePending) return;
@@ -1561,7 +1582,8 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=de-case-pairs-20261222";
+      script.src = "german-locale.js?v=split-20261223";
+      script.onload = warmGermanCases;
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
     }

@@ -50,7 +50,7 @@ test("ten contrast cases have unique licensed lesion pairs and matching local pr
 
 test("all ten case explanations and post-reveal reasoning notes are available in Turkish and German", () => {
   const context = { window: { DOCUTIS_LOCALE: { refresh() {} } } };
-  for (const name of ["case-prose-locale.js", "how-to-think-data.js", "german-locale.js"]) {
+  for (const name of ["case-prose-locale.js", "how-to-think-data.js", "german-locale.js", "german-case-locale.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(root, name), "utf8"), context);
   }
   const tr = context.window.DOCUTIS_CASE_PROSE_LOCALE;

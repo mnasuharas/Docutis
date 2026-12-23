@@ -47,6 +47,7 @@ test("all reference records (including lazy-loaded outpatient records) have Germ
   page.load("outpatient-locale.js");
   page.go("reference");
   page.load("german-locale.js");
+  page.load("german-case-locale.js");
   page.load("german-reference-locale.js");
   const dictionary = page.w.DOCUTIS_GERMAN_REFERENCE;
   const fields = ["description", "clinical", "dermoscopy", "differential", "treatment", "followup"];
@@ -83,6 +84,7 @@ test("German reference translations load once on the reference screen and never 
   page.go("reference");
   assert.equal(page.scripts.filter(script => /^german-reference-locale\.js\?v=/.test(script.src)).length, 1);
   page.load("german-locale.js");
+  page.load("german-case-locale.js");
   page.load("german-reference-locale.js");
   assert.match(node.nodeValue, /Neoplasie/i);
   page.go("home");
@@ -98,6 +100,7 @@ test("all eight structured reference profiles have German translations for every
   const page = fixture("de");
   page.go("reference");
   page.load("german-locale.js");
+  page.load("german-case-locale.js");
   page.load("german-reference-locale.js");
   const dictionary = { ...page.w.DOCUTIS_GERMAN_LOCALE, ...page.w.DOCUTIS_GERMAN_REFERENCE };
   const excluded = new Set(["references", "clinicalReview", "url", "doi", "attribution", "sourceId", "coding"]);

@@ -140,9 +140,12 @@
     const key = list.join("|");
     if (!requests.has(key)) {
       const turkishReader = turkish();
+      window.DOCUTIS_CASE_SCREENS_STARTED = true;
+      const germanCases = window.DOCUTIS_LOAD_GERMAN_CASES?.();
       preload(list);
       requests.set(key, (async () => {
         if (turkishReader) await loadLocale();
+        await germanCases;
         for (const path of list) await once(path);
       })().catch(error => {
         requests.delete(key);

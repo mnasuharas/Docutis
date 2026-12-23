@@ -196,10 +196,10 @@ test("pink nodule takeaway matches its source pair and keeps the histopathology 
   ]);
   assert.equal(pair.reviewStatus, "clinician review required");
   assert.equal(pair.clinicalReview, null);
-  const german = "german-locale.js";
+  const german = "german-case-locale.js";
   context.window.DOCUTIS_LOCALE = { refresh() {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, german), "utf8"), context, { filename: german });
   assert.match(pair.lesson.en, /amelanotic melanoma \(Figure 3\).*does not report Breslow thickness.*do not replace histopathology/);
   assert.match(pair.lesson.tr, /Amelanotik melanom.*Şekil 3.*Breslow kalınlığı belirtilmiyor.*histopatolojinin yerini tutmaz/);
-  assert.match(context.window.DOCUTIS_GERMAN_LOCALE[pair.lesson.en], /amelanotisches Melanom.*Abb\. 3.*keine Breslow-Dicke.*keine Histopathologie/);
+  assert.match(context.window.DOCUTIS_GERMAN_CASE_LOCALE[pair.lesson.en], /amelanotisches Melanom.*Abb\. 3.*keine Breslow-Dicke.*keine Histopathologie/);
 });

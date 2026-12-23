@@ -1030,7 +1030,7 @@ function loadGermanUI(page) {
   page.win.DOCUTIS_LOCALE = { refresh() {}, translate(value) {
     return page.win.DOCUTIS_GERMAN_LOCALE?.[value] || page.win.DOCUTIS_GERMAN_FORMAT?.(value.trim()) || "";
   } };
-  vm.runInContext(read("german-locale.js"), page.context);
+  vm.runInContext((read("german-locale.js") + read("german-case-locale.js")), page.context);
 }
 
 test("German quiz refreshes after a late dictionary load and keeps all three steps translated", async () => {

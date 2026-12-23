@@ -87,7 +87,7 @@ const SAME_LABELS = new Set(["Melanoma in situ", "Mycosis fungoides", "Psoriasis
 const sameInGerman = source => SAME_IN_GERMAN.has(source) || /^ICD-10-GM /.test(source) || SAME_LABELS.has(source.split(" — ").slice(1).join(" — "));
 
 function scan() {
-  const window = load(["german-locale.js", "german-reference-locale.js", "coding-locale.js", "profile-locale.js", "remainder-locale.js"]);
+  const window = load(["german-locale.js", "german-case-locale.js", "german-reference-locale.js", "coding-locale.js", "profile-locale.js", "remainder-locale.js"]);
   const german = { ...window.DOCUTIS_GERMAN_LOCALE, ...window.DOCUTIS_GERMAN_REFERENCE };
   const germanKeys = new Set(Object.keys(german).map(normal));
   const report = { "DE-in-TR": [], "EN-in-TR": [], "EN-in-DE": [], "TR-in-DE": [], "missing-DE-key": [] };

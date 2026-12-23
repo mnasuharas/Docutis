@@ -4,6 +4,24 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+## [0.3.0-preview.1] — 2026-12-23
+
+Entries under this heading are repository changes after `v0.2.0-preview.1` (2026-09-30). The heading names a pre-release. It is not clinical validation. Sections further down record individual batches, and their counts describe that batch, not today's totals.
+
+### Overview
+
+- German is the third site language, next to English and Turkish. Translations are educational drafts.
+- The collection grew to 121 cases, 89 true clinical-dermoscopic pairs and 45 patterns, with mixed-case training, contrast exercises and 25 published case studies.
+- Add In Situ Hunter, the Nail Changes and Scalp & Hair guides with ten practice cases, the Biopsy & Excision atlas, and the Praxis practice catalogue with patient handouts.
+- Add 35 outpatient records to the 65 core condition records, so the reference search covers 100 conditions.
+- Replace trade names with active-ingredient names, replace or remove images with non-commercial licenses, and add a German privacy page.
+- Public review state: 153 units, of which 4 are clinician reviewed, 148 review required and 1 invalidated by a content change. The outpatient records are outside that register and are marked clinician review required.
+
+### Lighter German start and a shorter README
+
+- Split the German text. Strings used only in case exercises moved from `german-locale.js` to `german-case-locale.js`, which loads with those screens or once the browser is idle. The German start-up dictionary drops from about 470 KB to 142 KB gzipped. No translation changed.
+- Rewrite the README around the current site and move its milestone notes to `docs/PROJECT_HISTORY.md`.
+
 ### Reference search, header navigation and review counts
 
 - Hide unrelated guide cards while a reference search has results, so matching conditions are no longer pushed down the page. Guides that match the query stay visible, and all guides return when nothing matches or the search is cleared.

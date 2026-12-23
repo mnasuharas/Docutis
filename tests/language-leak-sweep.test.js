@@ -31,13 +31,13 @@ test("every Turkish coding, profile and referral string also has a German entry 
 });
 
 test("the German review-scope line names every section in German once the reference dictionary is loaded", () => {
-  const window = scanner.load(["german-locale.js", "german-reference-locale.js"]);
+  const window = scanner.load(["german-locale.js", "german-case-locale.js", "german-reference-locale.js"]);
   const line = window.DOCUTIS_GERMAN_FORMAT("Scope: overview, clinical-presentation, diagnostics, differential-diagnosis, follow-up, referral, patient-safety, coding. Content integrity ID: sha256-v1:abc.");
   assert.equal(line, "Prüfumfang: Überblick, Klinisches Bild, Diagnostik, Differenzialdiagnose, Nachsorge, Überweisung, Patientensicherheit, Kodierung. Prüf-ID der Inhaltsversion: sha256-v1:abc.");
 });
 
 test("German coding rows keep codes, doses and numbers exactly as the English source", () => {
-  const window = scanner.load(["german-locale.js", "german-reference-locale.js", "coding-locale.js", "profile-locale.js", "remainder-locale.js"]);
+  const window = scanner.load(["german-locale.js", "german-case-locale.js", "german-reference-locale.js", "coding-locale.js", "profile-locale.js", "remainder-locale.js"]);
   const german = { ...window.DOCUTIS_GERMAN_LOCALE, ...window.DOCUTIS_GERMAN_REFERENCE };
   const numbers = text => (String(text).match(/\b[A-Z]\d{2}(?:\.\d+)?(?:-|\._)?|\b\d+(?:[.,]\d+)?(?:\/\d)?/g) || []).map(item => item.replace(",", "."));
   for (const name of scanner.TR_DICTIONARIES) {

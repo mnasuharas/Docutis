@@ -7,7 +7,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const context = {window: {DOCUTIS_LOCALE: {refresh() {}}}};
 vm.createContext(context);
-for (const file of ["german-locale.js", "source-study-data.js", "insitu-data.js", "insitu-notes.js", "insitu-images.js", "praxis-catalog-data.js", "praxis-pilot-data.js", "praxis-chapters-de.js"]) {
+for (const file of ["german-locale.js", "german-case-locale.js", "source-study-data.js", "insitu-data.js", "insitu-notes.js", "insitu-images.js", "praxis-catalog-data.js", "praxis-pilot-data.js", "praxis-chapters-de.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context);
 }
 const dictionary = context.window.DOCUTIS_GERMAN_LOCALE;

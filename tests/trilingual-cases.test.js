@@ -13,7 +13,7 @@ test("five new source-linked pairs have complete Turkish and German teaching pro
   const added = data.cases.filter(item => item.id.startsWith("case-t20261203-"));
   assert.equal(added.length, 5);
   const context = { window: { DOCUTIS_LOCALE: { refresh() {} } } };
-  for (const file of ["case-prose-locale.js", "how-to-think-data.js", "german-locale.js"]) {
+  for (const file of ["case-prose-locale.js", "how-to-think-data.js", "german-locale.js", "german-case-locale.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", file), "utf8"), context);
   }
   const tr = context.window.DOCUTIS_CASE_PROSE_LOCALE;

@@ -139,7 +139,7 @@ test("every module has at least 1 valid source, tables have citations, and discl
 });
 
 test("Biopsy & Excision renders in EN, TR, and DE without missing German translations", () => {
-  const germanSource = read("german-locale.js");
+  const germanSource = (read("german-locale.js") + read("german-case-locale.js"));
   for (const lang of ["en", "tr", "de"]) {
     const { ctx, app } = makeDom(lang);
     if (lang === "de") {
@@ -227,7 +227,7 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
 test("German atlas uses dedicated table strings and gallery image labels", () => {
   const { ctx, app } = makeDom("de");
   ctx.window.DOCUTIS_LOCALE = { translate: s => ctx.window.DOCUTIS_GERMAN_LOCALE[s] || s, refresh: () => {} };
-  vm.runInContext(read("german-locale.js"), ctx);
+  vm.runInContext((read("german-locale.js") + read("german-case-locale.js")), ctx);
   vm.runInContext(read("biopsy-data.js"), ctx);
   vm.runInContext(read("biopsy-app.js"), ctx);
   const data = ctx.window.DOCUTIS_BIOPSY_DATA;

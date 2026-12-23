@@ -83,3 +83,30 @@ test("the service worker is registered once the page is idle, not during the fir
   const delay = Number((script.match(/\}, (\d+)\); \}\);<\/script>$/) || [])[1]);
   assert.ok(delay >= 3000, "registration waits at least three seconds after load");
 });
+
+test("German start-up text stays small and the case strings load with the case screens", () => {
+  assert.ok(gzip("german-locale.js") <= 160 * KB, `german-locale.js is ${(gzip("german-locale.js") / KB).toFixed(1)} KB gzipped, over 160 KB; put case-only strings in german-case-locale.js`);
+  assert.ok(!page.includes("german-case-locale.js"), "the case strings must not be named by the page, or every language downloads them");
+  const vm = require("node:vm");
+  const load = files => {
+    const window = { DOCUTIS_LOCALE: { refresh() {} } }, context = vm.createContext({ window });
+    files.forEach(file => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context));
+    return window;
+  };
+  const core = Object.keys(load(["german-locale.js"]).DOCUTIS_GERMAN_LOCALE);
+  const inOrder = load(["german-locale.js", "german-case-locale.js"]);
+  const reversed = load(["german-case-locale.js", "german-locale.js"]);
+  const cases = Object.keys(inOrder.DOCUTIS_GERMAN_CASE_LOCALE);
+  assert.deepEqual(cases.filter(key => core.includes(key)), [], "each string has one home");
+  assert.equal(Object.keys(inOrder.DOCUTIS_GERMAN_LOCALE).length, core.length + cases.length);
+  assert.deepEqual({ ...reversed.DOCUTIS_GERMAN_LOCALE }, { ...inOrder.DOCUTIS_GERMAN_LOCALE }, "download order does not matter");
+  for (const started of [false, true]) {
+    let refreshed = 0;
+    const window = { DOCUTIS_CASE_SCREENS_STARTED: started, DOCUTIS_GERMAN_LOCALE: {}, DOCUTIS_LOCALE: { refresh() { refreshed += 1; } } };
+    vm.runInNewContext(fs.readFileSync(path.join(root, "german-case-locale.js"), "utf8"), { window });
+    assert.equal(refreshed, started ? 1 : 0, "an idle download leaves the current screen and its title alone");
+  }
+  // A case-only string that the first screens also use would show in English until the case file arrives.
+  const shared = eagerScripts.filter(file => !/locale\.js$/.test(file)).map(file => fs.readFileSync(path.join(root, file), "utf8")).join("\n") + eagerPage;
+  assert.deepEqual(cases.filter(key => shared.includes(JSON.stringify(key))), []);
+});
