@@ -28,7 +28,7 @@ test("locale dictionaries, HTML, and user-facing docs must not expose streak, XP
     assert.doesNotMatch(clinical, docForbidden, `guard must allow clinical/non-reward text: ${clinical}`);
   }
   const files = fs.readdirSync(root).filter(name => /(?:^locale(?:-core)?|-locale)\.js$|\.html$|\.md$/.test(name) && name !== "CHANGELOG.md");
-  for (const required of ["german-locale.js", "training-locale.js", "index.html", "praxis.html", "INSITU_HUNTER.md", "README.md"]) {
+  for (const required of ["german-locale.js", "german-case-locale.js", "training-locale.js", "index.html", "praxis.html", "INSITU_HUNTER.md", "README.md"]) {
     assert.ok(files.includes(required), `${required} must be scanned`);
   }
   for (const name of files) {

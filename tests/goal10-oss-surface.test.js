@@ -87,7 +87,7 @@ test("Goal 10 wires feedback actions into review UI and condition details", () =
 });
 
 test("Goal 10 docs agree on public preview status and keep remaining review units pending", () => {
-  assert.match(readme, /Goal 10/);
+  assert.match(fs.readFileSync(path.join(root, "docs", "PROJECT_HISTORY.md"), "utf8"), /Goal 10/);
   assert.match(contributing, /Suggest a correction/);
   assert.match(roadmap, /Goal 10/);
   assert.match(changelog, /Goal 10/);

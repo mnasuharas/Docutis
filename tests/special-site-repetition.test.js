@@ -267,6 +267,7 @@ test("documentation counts match the released curriculum", () => {
   const status = buildPublicStatus();
   const read = name => fs.readFileSync(path.join(root, name), "utf8");
   const readme = read("README.md");
+  const history = read("docs/PROJECT_HISTORY.md");
   const roadmap = read("ROADMAP.md");
   const review = read("CLINICAL_REVIEW.md");
   const required = status.assets.filter(item => item.status === "review required").length;
@@ -275,13 +276,13 @@ test("documentation counts match the released curriculum", () => {
     assert.match(text, new RegExp(`${metrics.paired.length} true clinical-dermoscopic pairs`));
     assert.match(text, new RegExp(`${status.assets.length} review units`));
     assert.match(text, new RegExp(`${required} (?:are )?review required`));
-    assert.match(text, /Goal 18 to 27/);
     assert.match(text, /publication is not clinical approval/i);
   }
   assert.match(readme, new RegExp(`${metrics.patternRichPairs.length} pattern-rich`));
   assert.match(readme, new RegExp(`${loadPatternData().patterns.length} reusable pattern objects`));
-  assert.match(readme, new RegExp(`${rows27().length} Goal 27 candidates`));
-  assert.match(readme, /6 Goal 27 cases/);
+  for (const text of [history, roadmap]) assert.match(text, /Goal 18 to 27/);
+  assert.match(history, new RegExp(`${rows27().length} Goal 27 candidates`));
+  assert.match(history, /6 Goal 27 cases/);
   assert.match(review, new RegExp(`${status.assets.length} independent review units`));
   assert.match(review, /6 Goal 27 cases/);
   assert.match(read("CHANGELOG.md"), /### Goal 27/);

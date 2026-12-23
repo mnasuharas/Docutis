@@ -138,6 +138,7 @@ function loadDictionary() {
   const context = { window: { DOCUTIS_LOCALE: { refresh() {} } } };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "german-locale.js"), "utf8"), context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "german-case-locale.js"), "utf8"), context);
   return context.window.DOCUTIS_GERMAN_LOCALE;
 }
 if (require.main === module) {

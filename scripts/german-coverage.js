@@ -8,7 +8,7 @@ const {coverage, coverageFor, differentialEntries, managementEntries, confirmati
 const root = path.join(__dirname, "..");
 const context = {window: {DOCUTIS_LOCALE: {refresh() {}}}};
 vm.createContext(context);
-for (const name of ["how-to-think-data.js", "german-locale.js", "pattern-data.js"]) vm.runInContext(fs.readFileSync(path.join(root, name), "utf8"), context);
+for (const name of ["how-to-think-data.js", "german-locale.js", "german-case-locale.js", "pattern-data.js"]) vm.runInContext(fs.readFileSync(path.join(root, name), "utf8"), context);
 const notes = context.window.DOCUTIS_HOW_TO_THINK;
 const dictionary = context.window.DOCUTIS_GERMAN_LOCALE;
 const ids = Object.keys(notes).sort();
@@ -125,7 +125,7 @@ ${starter.map(row => `| ${row.id} | ${row.translated} | ${row.total} |`).join("\
 
 1. Read AGENTS.md and check local commits before fetching. Do not overwrite local-only work.
 2. Run node scripts/german-coverage.js and node scripts/german-case-coverage.js.
-3. Translate existing English prose faithfully into german-locale.js, keyed by its exact source. Preserve uncertainty, timing and source-evidence limitations.
+3. Translate existing English prose faithfully into german-locale.js, or german-case-locale.js for text shown only in case exercises, keyed by its exact source. Preserve uncertainty, timing and source-evidence limitations.
 4. Extend the next case IDs below, or complete the remaining fields outside the starter explanation scope. Add regression coverage for each completed group.
 5. Run node --test tests/*.test.js, node scripts/review-governance.js, syntax and whitespace checks.
 6. Run node scripts/german-coverage.js --write; bump changed assets and sw.js. Save a local commit and refresh the recovery patch. Push and publish after validation, as authorized.

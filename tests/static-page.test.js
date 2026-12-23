@@ -131,7 +131,7 @@ test("CI validates pull requests, main pushes and manual runs with read-only per
 
 test("documentation reports CI, 65 records and the unfinished broader-coverage target", () => {
   assert.match(readme, /65 condition records/i);
-  assert.match(readme, /v0\.2\.0-preview\.1[\s\S]*50 condition records/i);
+  assert.match(fs.readFileSync(path.join(root, "RELEASES.md"), "utf8"), /v0\.2\.0-preview\.1[\s\S]*50 condition records/i);
   assert.match(readme, /GitHub Actions/i);
   assert.match(readme, /broader dermatology coverage[^.]*not yet complete/i);
   assert.match(contributing, /icdoApplicability` to `not applicable`/i);

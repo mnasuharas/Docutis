@@ -54,7 +54,7 @@ test("ten distinct publications and ten additional pairs load without changing t
 
 test("German reveal and source limitations cover the current early-clue comparison texts", () => {
   const context = { window: { DOCUTIS_LOCALE: { refresh() {} } } };
-  for (const name of ["subtle-clue-data.js", "early-clue-data.js", "german-locale.js"]) {
+  for (const name of ["subtle-clue-data.js", "early-clue-data.js", "german-locale.js", "german-case-locale.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(root, name), "utf8"), context, { filename: name });
   }
   const dict = context.window.DOCUTIS_GERMAN_LOCALE;
