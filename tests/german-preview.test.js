@@ -734,3 +734,28 @@ test("German post-reveal Porto and Erol Mart pairing basis retains each source's
   assert.match(heel, /Abbildung 2 bei Erol Mart.*linken Ferse.*Teilbild a zeigt die klinische Aufnahme und Teilbild b die polarisierte Dermatoskopie.*Teilbilder c bis e zeigen dieselbe Läsion.*wurden nicht verwendet/);
   assert.doesNotMatch(heel, /Histopathologie|histopathologisch/);
 });
+
+test("German post-reveal g26 pairing explanations preserve case-specific source limits", () => {
+  const de = fixture("de");
+  vm.runInContext(read("german-locale.js"), de.context);
+  vm.runInContext(read("case-data.js"), de.context);
+  const registry = de.context.window.DOCUTIS_CASES;
+  const expectations = [
+    /Tognetti.*Teilbild b.*Teilbild d.*Reihenfolge.*Buchstaben a.*nicht nochmals/,
+    /Tognetti.*Teilbild d.*Reihenfolge.*Buchstaben c.*nicht nochmals/,
+    /Han.*A und B.*12 mm.*C und D.*andere Läsion.*nicht verwendet/,
+    /Martinez-Ortega.*Teilbild A als klinische.*Teilbild B als dermatoskopische.*eine einzelne Läsion/,
+    /Morato.*Teilbild A den klinischen.*Teilbild B den dermatoskopischen.*Erstvorstellung.*Fall 2.*C und D.*fünf Jahre später.*nicht verwendet/,
+    /Morato.*Teilbild A.*Teilbild B.*derselben Läsion.*Fall 3/,
+    /Dika.*Großzehennagel.*Teilbild a klinisch.*Teilbild b onychoskopisch/
+  ];
+  for (const [i, expected] of expectations.entries()) {
+    const id = "case-g26-0" + (i + 1);
+    const record = registry.pairProvenance.find(row => row.caseId === id);
+    const item = registry.cases.find(row => row.id === id);
+    assert.ok(item.pairedModality.comparison);
+    assert.ok(item.synthesis || item.managementBrief || item.whyNot);
+    assert.equal(record.provenance, i < 2 ? "source_documented_pair" : "same_lesion_confirmed");
+    assert.match(de.locale.translate(record.basis), expected, id);
+  }
+});
