@@ -83,10 +83,11 @@ test("each group loads with the groups it builds on and nothing else", async () 
   const byGroup = group => entries.filter(entry => entry.group === group).map(entry => entry.src);
   assert.ok(entries.every(entry => entry.group), "every case script names its group");
   const expected = {
-    training: ["core", "training"],
+    training: ["core", "patterndata", "training"],
     cases: ["core", "cases"],
     sources: ["sources"],
-    pattern: ["core", "pattern"],
+    patterndata: ["patterndata"],
+    pattern: ["core", "patterndata", "pattern"],
     cluedata: ["core", "cluedata"],
     clues: ["core", "cluedata", "clues"],
     contrastdata: ["core", "cluedata", "contrastdata"],

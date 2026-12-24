@@ -1108,7 +1108,21 @@
     });
   }
 
+  let patternLibraryLoading = false;
+
+  function ensurePatternLibrary() {
+    if (patternLibrary() || patternLibraryLoading || typeof window.DOCUTIS_LOAD_CASES !== "function") return;
+    patternLibraryLoading = true;
+    window.DOCUTIS_LOAD_CASES("patterndata").then(() => {
+      patternLibraryLoading = false;
+      render();
+    }, () => {
+      patternLibraryLoading = false;
+    });
+  }
+
   function renderGroupedPatterns(parent, caseItem, mode) {
+    if (!patternLibrary()) ensurePatternLibrary();
     const rows = visiblePatternRows(caseItem);
     if (!rows.length) return;
     const intro = element("section", undefined, mode === "study" ? "case-pattern-study" : "case-kind-section");
@@ -1662,6 +1676,7 @@
     lastPatternButton = null;
     lastPatternPanel = null;
     if (!patternLibrary()) {
+      ensurePatternLibrary();
       const section = element("section", undefined, "case-pattern-study");
       section.appendChild(element("p", "Pattern library did not load. No pattern teaching was invented for this view.", "case-empty"));
       parent.appendChild(section);

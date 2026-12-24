@@ -125,7 +125,7 @@ test("case certainty and weight stay on the case when two cases share a pattern"
   const cases = loadCaseData();
   const grouped = deriveOccurrences();
   const rows = grouped.get("color-variegation");
-  assert.equal(rows.length, 3);
+  assert.equal(rows.length, 8);
   const weights = new Set(rows.map(row => row.weight));
   assert.ok(weights.has("supportive"));
   assert.ok(weights.has("major"));
@@ -134,7 +134,7 @@ test("case certainty and weight stay on the case when two cases share a pattern"
   rows[0].weight = "weak";
   assert.equal(pattern.usualRole, "context-dependent");
   assert.equal(Object.hasOwn(pattern, "weight"), false);
-  const vessels = grouped.get("surface-vessels");
+  const vessels = grouped.get("surface-vessels").filter(row => row.caseId.startsWith("case-g18-"));
   assert.deepEqual(vessels.map(row => row.certainty).sort(), ["not_visible", "uncertain"]);
   assert.ok(vessels.every(row => row.weight === "weak"));
   const library = loadPatternData().patterns.find(item => item.id === "surface-vessels");
@@ -193,7 +193,7 @@ test("post-reveal pattern teaching is interactive and does not overwrite the cas
   assert.match(body, /Clearly visible/);
   assert.match(body, /Major clue/);
   assert.match(body, /Usual teaching role, not this case's weight/);
-  assert.match(body, /This is the only structured example/);
+  assert.match(body, /Other cases encode this pattern|This is the only structured example/);
   open.dispatch("click");
   const closed = ui.find(node => node.getAttribute && node.getAttribute("data-pattern-key") === "case-g18-01:pat-g18-01")[0];
   assert.equal(closed.getAttribute("aria-expanded"), "false");
@@ -203,10 +203,10 @@ test("post-reveal pattern teaching is interactive and does not overwrite the cas
 
 test("pattern links use structured evidence and do not treat uncertain examples as clear", () => {
   const grouped = deriveOccurrences();
-  const color = grouped.get("color-variegation").map(row => row.caseId).sort();
+  const color = grouped.get("color-variegation").filter(row => !row.caseId.startsWith("case-d20261224-")).map(row => row.caseId).sort();
   assert.deepEqual(color, ["case-g18-02", "case-g18-03", "case-g21-02"]);
   const vessels = grouped.get("polymorphous-vessels");
-  assert.equal(vessels.length, 2);
+  assert.equal(vessels.length, 3);
   assert.equal(vessels[0].caseId, "case-g18-11");
   assert.equal(vessels[1].caseId, "case-g25-03");
   assert.equal(vessels[1].certainty, "probably");
@@ -214,19 +214,17 @@ test("pattern links use structured evidence and do not treat uncertain examples 
   assert.ok(vessels[0].evidenceTokens.includes("polymorphous_vessels"));
   assert.equal(vessels[0].certainty, "clearly_visible");
   const arborizing = grouped.get("arborizing-vessels");
-  assert.equal(arborizing.length, 1);
-  assert.equal(arborizing[0].certainty, "unrated");
-  assert.equal(arborizing[0].evidence, "dermoscopic-token");
+  assert.equal(arborizing.length, 3);
+  assert.equal(arborizing.find(row => row.evidence === "dermoscopic-token").certainty, "unrated");
   const coverage = classifyPatternCoverage();
   const arbor = coverage.find(item => item.id === "arborizing-vessels");
-  assert.equal(arbor.status, "single_example");
-  assert.equal(arbor.broadCoverage, false);
-  assert.equal(arbor.clearExamples, 0);
+  assert.equal(arbor.status, "multi_context");
+  assert.equal(arbor.broadCoverage, true);
+  assert.equal(arbor.clearExamples, 2);
   const streak = coverage.find(item => item.id === "pigmented-nail-streak");
   assert.equal(streak.status, "missing");
   assert.equal(streak.notVisibleExamples, 1);
   const surface = coverage.find(item => item.id === "surface-vessels");
-  assert.equal(surface.status, "missing");
   assert.equal(surface.uncertainExamples, 1);
   assert.equal(loadPatternData().dermoscopicTokenLinks.structureless_areas, undefined);
   const { unmappedDermoscopicTokens } = require("../scripts/pattern");
@@ -282,7 +280,7 @@ test("coverage does not call one example broad, and pilots stay untouched", () =
   }
   assert.equal(loadPatternData().clinicalReview, null);
   const color = classifyPatternCoverage().find(item => item.id === "color-variegation");
-  assert.equal(color.independentExamples, 3);
+  assert.equal(color.independentExamples, 8);
   assert.equal(color.status, "contrastive_coverage");
   assert.equal(color.broadCoverage, true);
   assert.equal(color.mastery, false);

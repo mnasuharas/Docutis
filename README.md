@@ -12,7 +12,7 @@ Docutis helps physicians, medical trainees and other healthcare professionals pr
 
 ## What is on the site
 
-- **Cases:** 193 cases, including 112 true clinical-dermoscopic pairs (22 pattern-rich) and 29 histopathology-confirmed true paired melanoma cases. The diagnosis stays hidden until you reveal it. A separate set of 25 published case studies links to the original papers.
+- **Cases:** 193 cases, including 112 true clinical-dermoscopic pairs (23 pattern-rich) and 29 histopathology-confirmed true paired melanoma cases. The diagnosis stays hidden until you reveal it. A separate set of 25 published case studies links to the original papers.
 - **Mixed-case training:** unknown lesions one at a time, with staged dermoscopy and a qualitative debrief. No score and no pass mark.
 - **Patterns:** 45 reusable pattern objects with comparisons, mimics and short exercises.
 - **In Situ Hunter:** image practice for early melanoma and its look-alikes, with daily review, a timed exam and offline preparation.

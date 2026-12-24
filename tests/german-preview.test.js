@@ -318,10 +318,10 @@ test("German covers every stored differential and management field without chang
   const differentials = coverageFor(cases, dictionary, differentialEntries);
   const management = coverageFor(cases, dictionary, managementEntries);
   assert.equal(differentials.filter(row => row.complete).length, 193);
-  assert.equal(differentials.reduce((sum, row) => sum + row.translated, 0), 1449);
+  assert.equal(differentials.reduce((sum, row) => sum + row.translated, 0), 1529);
   assert.equal(management.filter(row => row.total > 0 && row.complete).length, 191);
   assert.equal(management.filter(row => row.total === 0).length, 2);
-  assert.equal(management.reduce((sum, row) => sum + row.translated, 0), 872);
+  assert.equal(management.reduce((sum, row) => sum + row.translated, 0), 912);
   let fields = 0;
   for (const item of cases) {
     for (const entry of [...differentialEntries(item), ...managementEntries(item)]) {
@@ -345,7 +345,7 @@ test("German covers every stored differential and management field without chang
       if (row && row.mimic) assert.match(de.locale.translate(`Why not: ${row.mimic}`), /^Warum nicht: /);
     }
   }
-  assert.equal(fields, 2321);
+  assert.equal(fields, 2441);
   const measured = "The source reports that biopsy result, including Breslow thickness 1.4 mm.";
   assert.match(de.locale.translate(measured), /1,4 mm/);
   const brief = cases.find(item => item.managementBrief && item.managementBrief.includes("not a probability")).managementBrief;
@@ -425,8 +425,8 @@ test("German covers case pattern labels, specificity notes, and pattern-library 
   const cases = loadCaseData().cases;
   const dictionary = de.context.window.DOCUTIS_GERMAN_LOCALE;
   const rows = coverageFor(cases, dictionary, casePatternEntries);
-  assert.equal(rows.reduce((sum, row) => sum + row.translated, 0), 248);
-  assert.equal(rows.reduce((sum, row) => sum + row.total, 0), 248);
+  assert.equal(rows.reduce((sum, row) => sum + row.translated, 0), 304);
+  assert.equal(rows.reduce((sum, row) => sum + row.total, 0), 304);
   assert.equal(rows.filter(row => row.total > 0 && row.complete).length, rows.filter(row => row.total > 0).length);
   const pattern = cases.flatMap(item => item.patterns || []).find(item => item.label && item.certainty && item.weight);
   const labels = { clearly_visible: "Clearly visible", probably: "Probably present", uncertain: "Uncertain", not_visible: "Not visible in this image" };

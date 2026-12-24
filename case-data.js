@@ -2316,6 +2316,42 @@
     "Both show visible branching red vessels.",
     "Both show a black area with pink and brown zones on the leg."
   ];
+  /* Goal 28/20 training patterns for the 24 December 2026 cases where stored observations document canonical Goal 20 diagnostic structures on an unambiguous image. */
+  const dec24TrainingPatterns = (function () {
+    const p = (id, label, modality, specificityNote, certainty, weight, canonicalId) => ({ id, label, modality, specificityNote, certainty, weight, canonicalId });
+    return {
+      "case-d20261224-03": [p("pat-d20261224-03-vessels", "Faint winding surface vessels", "dermoscopy", "Fine winding vessels are visible within the soft-edged violet patches; vessels alone do not separate diagnoses.", "probably", "supportive", "surface-vessels")],
+      "case-d20261224-07": [p("pat-d20261224-07-arbor", "Long branching red vessels", "dermoscopy", "Long branching red vessels cross the pink-white field; branching vessels occur across different lesions.", "clearly_visible", "major", "arborizing-vessels"), p("pat-d20261224-07-fine", "Fine surface vessels", "dermoscopy", "Fine red vessels lie between the larger branching vessels in the dermoscopic field.", "clearly_visible", "supportive", "telangiectasia")],
+      "case-d20261224-09": [p("pat-d20261224-09-papule", "Solitary dark nodule", "clinical", "A sharply outlined round black nodule stands on trunk skin; a single clinical look is not a diagnosis.", "clearly_visible", "supportive", null), p("pat-d20261224-09-color", "Black, blue-gray and red tones", "clinical", "Several dark and red tones sit together in one lesion; color mix alone does not name a lesion.", "clearly_visible", "major", "color-variegation")],
+      "case-d20261224-13": [p("pat-d20261224-13-color", "Dark brown and black tones", "clinical", "Dark brown, blue-gray and black areas sit together in one irregular plaque.", "clearly_visible", "major", "color-variegation"), p("pat-d20261224-13-patch", "Irregularly bordered dark plaque", "clinical", "An irregularly bordered brown-to-black plaque lies in hair-bearing skin.", "clearly_visible", "supportive", null)],
+      "case-d20261224-15": [p("pat-d20261224-15-notch", "Notched lesion border", "clinical", "The clinical outline shows clear notches and an asymmetric shape.", "clearly_visible", "major", "notched-border"), p("pat-d20261224-15-color", "Dark brown and black tones", "clinical", "Several dark and red tones sit together in one lesion; color mix alone does not name a lesion.", "clearly_visible", "major", "color-variegation")],
+      "case-d20261224-16": [p("pat-d20261224-16-net", "Uneven black reticulated net", "dermoscopy", "Many thin, broken black lines form an irregular net across the field; this look needs context.", "clearly_visible", "conflicting", "atypical-pigment-network")],
+      "case-d20261224-19": [p("pat-d20261224-19-erosion", "Small red-black eroded areas", "clinical", "Red-black eroded areas with crust sit on a shiny dark plaque.", "clearly_visible", "major", null), p("pat-d20261224-19-color", "Blue-gray and black tones", "clinical", "Blue-gray and black tones appear together on brown skin.", "clearly_visible", "supportive", "color-variegation")],
+      "case-d20261224-21": [p("pat-d20261224-21-notch", "Notched lesion border", "clinical", "The clinical outline shows clear notches and an asymmetric shape.", "clearly_visible", "major", "notched-border"), p("pat-d20261224-21-color", "Dark brown and black tones", "clinical", "Several dark and red tones sit together in one lesion; color mix alone does not name a lesion.", "clearly_visible", "major", "color-variegation"), p("pat-d20261224-21-thick", "Asymmetric thicker raised part", "clinical", "One side rises as a thicker black part within a strongly asymmetric lesion.", "clearly_visible", "major", "asymmetric-thickness")],
+      "case-d20261224-24": [p("pat-d20261224-24-rough", "Raised cracked rough surface", "clinical", "A raised light brown lesion has a dry, finely cracked surface and a sharp border.", "clearly_visible", "supportive", "stuck-on-rough-surface")],
+      "case-d20261224-25": [p("pat-d20261224-25-arbor", "Branching red vessels beside crust", "dermoscopy", "Branching red vessels lie beside a crusted center and a pink-white area.", "clearly_visible", "major", "arborizing-vessels"), p("pat-d20261224-25-vessels", "Fine red vessels on shiny pink skin", "clinical", "Fine red vessels lie near a small crust on a shiny pink clinical area.", "clearly_visible", "supportive", null)],
+      "case-d20261224-26": [p("pat-d20261224-26-telang", "Fine red vessels from a central point", "dermoscopy", "Fine red vessels spread outward from a central point on pale pink skin.", "clearly_visible", "major", "telangiectasia")],
+      "case-d20261224-27": [p("pat-d20261224-27-focus", "Raised black focus in a brown patch", "clinical", "A black raised area sits off-center within a flatter light brown patch.", "clearly_visible", "major", "flat-area-with-raised-focus")],
+      "case-d20261224-28": [p("pat-d20261224-28-pale", "Paler center inside a dark ring", "clinical", "A pink-brown center is surrounded by a small dark ring and a narrow brown halo.", "clearly_visible", "supportive", "pale-center")],
+      "case-m20261224-01": [p("pat-m20261224-01-vessels", "Branching background vessels", "dermoscopy", "Many branching red vessels cross the patch and the surrounding sun-damaged skin.", "clearly_visible", "conflicting", "telangiectasia")],
+      "case-m20261224-02": [p("pat-m20261224-02-vessels", "Fine vessels on pink background skin", "dermoscopy", "Fine red vessels cross the pink skin around the brown areas.", "clearly_visible", "weak", "telangiectasia")],
+      "case-m20261224-04": [p("pat-m20261224-04-net", "Angular net-like dark lines", "dermoscopy", "Dark gray-brown pigment runs between pale openings and joins into angular net-like lines.", "clearly_visible", "major", "atypical-pigment-network")],
+      "case-m20261224-06": [p("pat-m20261224-06-vessels", "Irregular vessels of different shapes", "dermoscopy", "Irregular red vessels of different shapes sit beside shiny white and blue-black areas.", "clearly_visible", "major", "polymorphous-vessels")],
+      "case-m20261224-07": [p("pat-m20261224-07-net", "Thick dark branching lines at one edge", "dermoscopy", "Thick dark branching lines meet in an almost black area at the lower edge of a light patch.", "probably", "major", "atypical-pigment-network")],
+      "case-m20261224-11": [p("pat-m20261224-11-net", "Uneven dark pigment net", "dermoscopy", "A dark net with small pale openings appears in the lower part while the upper part is more evenly brown.", "clearly_visible", "major", "atypical-pigment-network")],
+      "case-m20261224-24": [p("pat-m20261224-24-vessels", "Fine red vessels on surrounding skin", "dermoscopy", "Fine red vessels lie on the skin around the blurred pink-brown lesion.", "clearly_visible", "weak", "telangiectasia")]
+    };
+  }());
+  function dec24PatternList(id) {
+    return (dec24TrainingPatterns[id] || []).map(({ canonicalId, ...rest }) => rest);
+  }
+  function dec24DiagnosticRefs(id, images) {
+    return (dec24TrainingPatterns[id] || []).filter(entry => entry.canonicalId).map(entry => {
+      const image = images.find(img => img.type === entry.modality) || images[0];
+      return { canonicalId: entry.canonicalId, casePatternId: entry.id, imageId: image.id };
+    });
+  }
+
   const diversity = (function () {
     const diagnosis = {
       ks: ["Kaposi sarcoma", "kaposi-sarcoma", "Malignant vascular"],
@@ -2392,12 +2428,15 @@
         images, diagnosticGroundTruth: truth, observations,
         interpretations: [{ id: `int-${base}`, kind: "interpretation", relatedObservationIds: observations.map(entry => entry.id), text: lesson }],
         dermoscopicFeatures: [],
-        differentials: [{ diagnosis: diagnosis[partner[1]][0], supportingFeatures: [diversityShared[Math.floor(index / 2)]], contradictingFeatures: [row[11]], teachingDistinction: lesson }],
+        differentials: dec24TrainingPatterns[id]
+          ? [{ diagnosis: label, supportingFeatures: [row[11]], contradictingFeatures: [diversityShared[Math.floor(index / 2)]], teachingDistinction: lesson }, { diagnosis: diagnosis[partner[1]][0], supportingFeatures: [diversityShared[Math.floor(index / 2)]], contradictingFeatures: [row[11]], teachingDistinction: lesson }]
+          : [{ diagnosis: diagnosis[partner[1]][0], supportingFeatures: [diversityShared[Math.floor(index / 2)]], contradictingFeatures: [row[11]], teachingDistinction: lesson }],
         teachingPoints: [{ id: `tp-${base}-a`, title: "Describe before interpreting", text: lesson }, { id: `tp-${base}-b`, title: "Keep evidence levels separate", text: notes }],
-        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: [], annotations: [], localization: null,
+        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: dec24PatternList(id), annotations: [], localization: null,
         reviewStatus: "clinician review required", clinicalReview: null,
         clinicalAction: "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
       };
+      if (dec24TrainingPatterns[id]) item.closestMimic = { name: diagnosis[partner[1]][0], whyClosest: diversityShared[Math.floor(index / 2)] };
       if (phototype) item.patientContext.presentationNotes = `The source records Fitzpatrick skin type ${phototype}.`;
       if (isPair) {
         const addedInformation = kind === "h" ? "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence." : "Dermoscopy adds color and surface detail to the clinical overview; the diagnosis itself rests on the source label.";
@@ -2410,7 +2449,7 @@
       }
       const criteria = isPair && kind === "h" ? ["histopath_confirmed_pair", "benign_malignant_contrast"] : ["benign_malignant_contrast"];
       valueGates[id] = {
-        criteria, diagnosticStructures: [], comparisonIds: [comparisonId],
+        criteria, diagnosticStructures: dec24DiagnosticRefs(id, images), comparisonIds: [comparisonId],
         justification: `${criteria.length === 2 ? "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. " : ""}Existing opposite-pole comparison: ${comparisonId}.`
       };
       cases.push(freezeCase(item));
@@ -2536,12 +2575,15 @@
         images, diagnosticGroundTruth: truth, observations,
         interpretations: [{ id: `int-${base}`, kind: "interpretation", relatedObservationIds: observations.map(entry => entry.id), text: lesson }],
         dermoscopicFeatures: [],
-        differentials: [{ diagnosis: partner[1], supportingFeatures: [mimicShared[Math.floor(index / 2)]], contradictingFeatures: [contrast], teachingDistinction: lesson }],
+        differentials: dec24TrainingPatterns[id]
+          ? [{ diagnosis: label, supportingFeatures: [contrast], contradictingFeatures: [mimicShared[Math.floor(index / 2)]], teachingDistinction: lesson }, { diagnosis: partner[1], supportingFeatures: [mimicShared[Math.floor(index / 2)]], contradictingFeatures: [contrast], teachingDistinction: lesson }]
+          : [{ diagnosis: partner[1], supportingFeatures: [mimicShared[Math.floor(index / 2)]], contradictingFeatures: [contrast], teachingDistinction: lesson }],
         teachingPoints: [{ id: `tp-${base}-a`, title: "Describe before interpreting", text: lesson }, { id: `tp-${base}-b`, title: "Keep evidence levels separate", text: notes }],
-        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: [], annotations: [], localization: null,
+        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: dec24PatternList(id), annotations: [], localization: null,
         reviewStatus: "clinician review required", clinicalReview: null,
         clinicalAction: "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
       };
+      if (dec24TrainingPatterns[id]) item.closestMimic = { name: partner[1], whyClosest: mimicShared[Math.floor(index / 2)] };
       if (isPair) {
         item.pairedModality = {
           clinicalObservation: first, dermoscopicObservation: second, addedValue: addedInformation, reasoningImpact: lesson, limits,
@@ -2663,7 +2705,7 @@
       const observations = [first, second].map((text, order) => ({ id: `obs-${base}-${order + 1}`, kind: "observation", modality: "dermoscopy", text }));
       const criterion = index < 16 ? "in_situ_invasive_contrast" : "benign_malignant_contrast";
       valueGates[id] = {
-        criteria: [criterion], diagnosticStructures: [], comparisonIds: [comparisonId],
+        criteria: [criterion], diagnosticStructures: dec24DiagnosticRefs(id, [{ id: imageId, type: "dermoscopy" }]), comparisonIds: [comparisonId],
         justification: index < 16 ? `Existing in situ versus invasive melanoma comparison: ${comparisonId}.` : `Existing opposite-pole comparison: ${comparisonId}.`
       };
       cases.push(freezeCase({
@@ -2689,13 +2731,16 @@
         observations,
         interpretations: [{ id: `int-${base}`, kind: "interpretation", relatedObservationIds: observations.map(entry => entry.id), text: lesson }],
         dermoscopicFeatures: [],
-        differentials: [{ diagnosis: diagnosis[partner[0]][0], supportingFeatures: [earlyShared[at]], contradictingFeatures: [contrast], teachingDistinction: lesson }],
+        differentials: dec24TrainingPatterns[id]
+          ? [{ diagnosis: label, supportingFeatures: [contrast], contradictingFeatures: [earlyShared[at]], teachingDistinction: lesson }, { diagnosis: diagnosis[partner[0]][0], supportingFeatures: [earlyShared[at]], contradictingFeatures: [contrast], teachingDistinction: lesson }]
+          : [{ diagnosis: diagnosis[partner[0]][0], supportingFeatures: [earlyShared[at]], contradictingFeatures: [contrast], teachingDistinction: lesson }],
         teachingPoints: [
           { id: `tp-${base}-a`, title: "Describe before interpreting", text: lesson },
           { id: `tp-${base}-b`, title: meaningTitle, text: meaningText },
           { id: `tp-${base}-c`, title: "Keep evidence levels separate", text: notes }
         ],
-        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: [], annotations: [], localization: null,
+        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: dec24PatternList(id), annotations: [], localization: null,
+        ...(dec24TrainingPatterns[id] ? { closestMimic: { name: diagnosis[partner[0]][0], whyClosest: earlyShared[at] } } : {}),
         reviewStatus: "clinician review required", clinicalReview: null,
         clinicalAction: "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
       }));

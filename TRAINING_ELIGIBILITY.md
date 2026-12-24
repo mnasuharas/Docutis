@@ -7,21 +7,21 @@ Eligibility uses stored case metadata: local image and diagnosis-neutral public 
 ## Summary
 
 - Total cases in development dataset: 193
-- Core-training eligible: 43
-- Context-only: 150
+- Core-training eligible: 63
+- Context-only: 130
 - Excluded: 0
-- Core benign: 18
-- Core malignant: 23
+- Core benign: 23
+- Core malignant: 38
 - Core with another recorded pole (premalignant or uncertain classification): 2
-- Core histopathology-confirmed: 18
-- Core paired clinical and dermoscopy: 21
-- Core melanoma (including melanoma in situ and lentigo maligna): 20
-- Core benign melanoma mimics: 15
+- Core histopathology-confirmed: 35
+- Core paired clinical and dermoscopy: 27
+- Core melanoma (including melanoma in situ and lentigo maligna): 31
+- Core benign melanoma mimics: 18
 - Core face: 4
 - Core acral: 9
 - Core nail: 3
-- Distinct diagnostic structures in core cases: 21
-- Structures seen in both benign and malignant core cases: 5
+- Distinct diagnostic structures in core cases: 24
+- Structures seen in both benign and malignant core cases: 7
 
 Counts describe coverage. They are not prevalence and they are not a score.
 
@@ -70,6 +70,26 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-g30-01: pole premalignant; family keratinocytic; site face; paired; confirmation histopathology; difficulty intermediate
 - case-g30-02: pole benign; family keratinocytic; site not-special; paired; confirmation histopathology; difficulty intermediate
 - case-g31-01: pole benign; family keratinocytic; site scalp; paired; confirmation histopathology; difficulty intermediate
+- case-d20261224-03: pole malignant; family other; site unknown; single modality; confirmation histopathology; difficulty advanced
+- case-d20261224-07: pole malignant; family other; site unknown; single modality; confirmation histopathology; difficulty advanced
+- case-d20261224-09: pole malignant; family melanocytic; site not-special; paired; confirmation histopathology; difficulty foundation
+- case-d20261224-13: pole malignant; family melanocytic; site not-special; paired; confirmation histopathology; difficulty intermediate
+- case-d20261224-15: pole malignant; family melanocytic; site not-special; paired; confirmation histopathology; difficulty foundation
+- case-d20261224-16: pole benign; family other; site unknown; single modality; confirmation source_dataset_diagnosis; difficulty advanced
+- case-d20261224-19: pole malignant; family keratinocytic; site not-special; single modality; confirmation histopathology; difficulty intermediate
+- case-d20261224-21: pole malignant; family melanocytic; site not-special; single modality; confirmation histopathology; difficulty foundation
+- case-d20261224-24: pole benign; family keratinocytic; site not-special; single modality; confirmation expert_diagnosis; difficulty intermediate
+- case-d20261224-25: pole malignant; family keratinocytic; site not-special; paired; confirmation histopathology; difficulty intermediate
+- case-d20261224-26: pole benign; family vascular-adnexal; site unknown; single modality; confirmation source_dataset_diagnosis; difficulty foundation
+- case-d20261224-27: pole malignant; family melanocytic; site not-special; paired; confirmation histopathology; difficulty intermediate
+- case-d20261224-28: pole benign; family other; site not-special; paired; confirmation histopathology; difficulty advanced
+- case-m20261224-01: pole malignant; family melanocytic; site not-special; single modality; confirmation histopathology; difficulty intermediate
+- case-m20261224-02: pole malignant; family melanocytic; site not-special; single modality; confirmation histopathology; difficulty intermediate
+- case-m20261224-04: pole malignant; family melanocytic; site not-special; single modality; confirmation histopathology; difficulty intermediate
+- case-m20261224-06: pole malignant; family melanocytic; site not-special; single modality; confirmation histopathology; difficulty foundation
+- case-m20261224-07: pole malignant; family melanocytic; site not-special; single modality; confirmation histopathology; difficulty foundation
+- case-m20261224-11: pole malignant; family melanocytic; site not-special; single modality; confirmation histopathology; difficulty foundation
+- case-m20261224-24: pole benign; family keratinocytic; site not-special; single modality; confirmation histopathology; difficulty intermediate
 
 ## Context-only cases
 
@@ -153,32 +173,19 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-s20261204-06: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-02: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-03: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-04: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-05: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-06: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-07: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-08: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-09: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-10: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-11: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-12: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-13: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-14: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-15: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-16: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-17: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-18: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-19: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-20: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-21: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-22: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-23: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-24: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-25: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-26: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-27: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-d20261224-28: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-i20261224-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-i20261224-02: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-i20261224-03: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
@@ -199,17 +206,11 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-i20261224-18: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-i20261224-19: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-i20261224-20: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-m20261224-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-m20261224-02: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-03: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-m20261224-04: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-05: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-m20261224-06: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-m20261224-07: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-08: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-09: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-10: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-m20261224-11: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-12: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-13: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-14: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
@@ -222,7 +223,6 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-m20261224-21: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-22: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-m20261224-23: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
-- case-m20261224-24: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 
 ## Excluded cases
 
@@ -230,33 +230,33 @@ Counts describe coverage. They are not prevalence and they are not a score.
 
 ## Coverage of core cases
 
-- Lesion families (composition mapping from stored case category): melanocytic 28, keratinocytic 9, other 3, vascular-adnexal 3
-- Sites: unknown 16, not-special 8, ear 1, face 4, scalp 2, acral 9, nail 3
-- Body regions (composition metadata from anatomical site text): unknown 16, trunk 4, ear 1, extremity 4, face 4, scalp 2, acral 9, nail 3
-- Pigmentation classes (derived from stored labels): pigmented 30, non-pigmented 4, usually-non-pigmented-or-mixed 4, unspecified 3, vascular-or-blood 2
+- Lesion families (composition mapping from stored case category): melanocytic 39, keratinocytic 13, other 7, vascular-adnexal 4
+- Sites: unknown 20, not-special 24, ear 1, face 4, scalp 2, acral 9, nail 3
+- Body regions (composition metadata from anatomical site text): unknown 20, trunk 10, ear 1, extremity 8, face 4, scalp 2, acral 9, nail 3, other-named 6
+- Pigmentation classes (derived from stored labels): pigmented 42, non-pigmented 4, usually-non-pigmented-or-mixed 7, unspecified 8, vascular-or-blood 2
 - Core cases with disposition teaching: case-g18-01, case-g18-02, case-g18-03, case-g18-04, case-g18-05, case-g18-06, case-g18-07, case-g18-08, case-g18-09, case-g18-10, case-g18-11, case-g18-13, case-g18-14, case-g18-15, case-g18-16, case-g21-02, case-g21-03, case-g21-04, case-g21-05, case-g21-06, case-g21-07, case-g21-08, case-g25-01, case-g25-02, case-g25-03, case-g25-04, case-g25-05, case-g25-06, case-g26-01, case-g26-02, case-g26-03, case-g26-04, case-g26-05, case-g26-06, case-g27-01, case-g27-02, case-g27-03, case-g27-04, case-g27-05, case-g29-01, case-g30-01, case-g30-02, case-g31-01
-- Confirmation methods: source_dataset_diagnosis 13, expert_diagnosis 4, clinical_diagnosis 8, histopathology 18
-- Histopathology: case-g25-01, case-g25-02, case-g25-03, case-g25-04, case-g25-05, case-g25-06, case-g26-01, case-g26-02, case-g26-03, case-g26-05, case-g26-06, case-g27-01, case-g27-03, case-g27-04, case-g27-05, case-g30-01, case-g30-02, case-g31-01
-- Paired: case-g21-08, case-g25-01, case-g25-02, case-g25-03, case-g25-04, case-g25-05, case-g25-06, case-g26-01, case-g26-02, case-g26-03, case-g26-04, case-g26-05, case-g26-06, case-g27-01, case-g27-02, case-g27-03, case-g27-04, case-g27-05, case-g30-01, case-g30-02, case-g31-01
-- Melanoma: case-g18-01, case-g18-02, case-g18-03, case-g18-04, case-g18-05, case-g18-06, case-g18-07, case-g18-08, case-g18-09, case-g18-10, case-g18-11, case-g21-07, case-g25-01, case-g25-03, case-g25-04, case-g25-05, case-g26-01, case-g26-03, case-g27-03, case-g27-04
-- Benign melanoma mimics: case-g21-02, case-g21-03, case-g21-04, case-g21-05, case-g21-06, case-g25-02, case-g26-02, case-g26-04, case-g26-05, case-g26-06, case-g27-01, case-g27-02, case-g27-05, case-g29-01, case-g31-01
+- Confirmation methods: source_dataset_diagnosis 15, expert_diagnosis 5, clinical_diagnosis 8, histopathology 35
+- Histopathology: case-g25-01, case-g25-02, case-g25-03, case-g25-04, case-g25-05, case-g25-06, case-g26-01, case-g26-02, case-g26-03, case-g26-05, case-g26-06, case-g27-01, case-g27-03, case-g27-04, case-g27-05, case-g30-01, case-g30-02, case-g31-01, case-d20261224-03, case-d20261224-07, case-d20261224-09, case-d20261224-13, case-d20261224-15, case-d20261224-19, case-d20261224-21, case-d20261224-25, case-d20261224-27, case-d20261224-28, case-m20261224-01, case-m20261224-02, case-m20261224-04, case-m20261224-06, case-m20261224-07, case-m20261224-11, case-m20261224-24
+- Paired: case-g21-08, case-g25-01, case-g25-02, case-g25-03, case-g25-04, case-g25-05, case-g25-06, case-g26-01, case-g26-02, case-g26-03, case-g26-04, case-g26-05, case-g26-06, case-g27-01, case-g27-02, case-g27-03, case-g27-04, case-g27-05, case-g30-01, case-g30-02, case-g31-01, case-d20261224-09, case-d20261224-13, case-d20261224-15, case-d20261224-25, case-d20261224-27, case-d20261224-28
+- Melanoma: case-g18-01, case-g18-02, case-g18-03, case-g18-04, case-g18-05, case-g18-06, case-g18-07, case-g18-08, case-g18-09, case-g18-10, case-g18-11, case-g21-07, case-g25-01, case-g25-03, case-g25-04, case-g25-05, case-g26-01, case-g26-03, case-g27-03, case-g27-04, case-d20261224-09, case-d20261224-13, case-d20261224-15, case-d20261224-21, case-d20261224-27, case-m20261224-01, case-m20261224-02, case-m20261224-04, case-m20261224-06, case-m20261224-07, case-m20261224-11
+- Benign melanoma mimics: case-g21-02, case-g21-03, case-g21-04, case-g21-05, case-g21-06, case-g25-02, case-g26-02, case-g26-04, case-g26-05, case-g26-06, case-g27-01, case-g27-02, case-g27-05, case-g29-01, case-g31-01, case-d20261224-16, case-d20261224-28, case-m20261224-24
 - Face: case-g21-07, case-g25-05, case-g25-06, case-g30-01
 - Acral: case-g25-04, case-g26-01, case-g26-02, case-g26-03, case-g26-04, case-g27-01, case-g27-02, case-g27-03, case-g27-04
 - Nail: case-g26-05, case-g26-06, case-g27-05
-- Diagnostic structures: asymmetric-thickness, atypical-pigment-network, cerebriform-surface, color-variegation, crateriform-center, facial-pseudonetwork, fibrillar-pattern, flat-area-with-raised-focus, hemorrhagic-structureless-area, irregular-acral-pigmentation, longitudinal-nail-plate-lines, nodule-beside-pigmented-macule, notched-border, pale-center, parallel-furrow-pattern, parallel-ridge-pattern, perifollicular-gray-dots, peripheral-dark-focus, polymorphous-vessels, stuck-on-rough-surface, yellow-white-lobules
-- Structures in benign and malignant core cases: atypical-pigment-network, color-variegation, facial-pseudonetwork, fibrillar-pattern, parallel-furrow-pattern
+- Diagnostic structures: arborizing-vessels, asymmetric-thickness, atypical-pigment-network, cerebriform-surface, color-variegation, crateriform-center, facial-pseudonetwork, fibrillar-pattern, flat-area-with-raised-focus, hemorrhagic-structureless-area, irregular-acral-pigmentation, longitudinal-nail-plate-lines, nodule-beside-pigmented-macule, notched-border, pale-center, parallel-furrow-pattern, parallel-ridge-pattern, perifollicular-gray-dots, peripheral-dark-focus, polymorphous-vessels, stuck-on-rough-surface, surface-vessels, telangiectasia, yellow-white-lobules
+- Structures in benign and malignant core cases: atypical-pigment-network, color-variegation, facial-pseudonetwork, fibrillar-pattern, pale-center, parallel-furrow-pattern, telangiectasia
 
 ## Blueprints
 
 ### Mixed screening
 
-- Core cases available: 43 (36 distinct source groups)
+- Core cases available: 63 (56 distinct source groups)
 - Context cases that may fill one labelled slot: none
 - Session lengths offered: short (5), standard (8), extended (12)
 
 ### Melanoma and mimics
 
-- Core cases available: 39 (34 distinct source groups)
+- Core cases available: 53 (48 distinct source groups)
 - Context cases that may fill one labelled slot: none
 - Session lengths offered: short (5), standard (8), extended (12)
 
