@@ -4,6 +4,14 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Twenty-four early melanoma cases
+
+- Add 24 dermoscopy cases as 12 comparisons, bringing the library to 193 cases: 12 melanomas in situ, 8 invasive melanomas and 4 benign look-alikes. Eight comparisons set a melanoma in situ beside an invasive melanoma; four set one beside an atypical nevus, a lentigo or a lichen planus-like keratosis.
+- Each case explains what in situ, Breslow thickness or a benign tissue result means, and states that dermoscopy cannot reliably show depth. English, Turkish and German text is included. Eighteen cases join the Learn Melanoma pathway.
+- Images come from the PROVe-AI study set (CC0 1.0), where every lesion was biopsied. See [the source audit](SOURCE_AUDIT_20261224_EARLY_MELANOMA.md).
+- Add the `in_situ_invasive_contrast` editorial criterion, checked by the validator. The case-screen download budget rises from 244 to 252 KB gzipped; the home page does not change.
+- All 24 are clinician review required. No earlier case, fingerprint or review decision changed.
+
 ### Twenty inflammatory and infectious cases
 
 - Add 20 cases as 10 infection–inflammation comparisons, bringing the library to 169 cases and 112 true clinical-dermoscopic pairs. These are the first infectious cases: tinea corporis and capitis, pityriasis versicolor, scabies, larva migrans, leishmaniasis, herpes simplex, herpes zoster, secondary syphilis and erythema migrans. Each is compared with an inflammatory look-alike such as psoriasis, eczema, alopecia areata or discoid lupus.

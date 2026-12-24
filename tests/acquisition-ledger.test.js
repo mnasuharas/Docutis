@@ -20,7 +20,7 @@ test("the acquisition ledger is valid and separate from clinical cases", () => {
   const ledger = loadLedger();
   const data = loadCaseData();
   const report = validateLedger(ledger, data);
-  assert.equal(report.counts.accepted, 137);
+  assert.equal(report.counts.accepted, 161);
   assert.equal(ledger.candidates.filter(row => row.goal == null && row.status === "accepted").length, 19);
   assert.ok(report.counts.rejected_license >= 1);
   assert.ok(report.counts.rejected_not_true_pair >= 1);
@@ -67,7 +67,7 @@ test("accepted cases keep explicit licenses, distinct paired assets, and review 
       assert.ok(clinical.length + dermoscopy.length >= 1);
     }
     assert.equal((clinical[0] || dermoscopy[0]).license, row.license);
-    assert.match((clinical[0] || dermoscopy[0]).licenseUrl, row.license === "CC BY-SA 4.0" ? /by-sa\/4\.0/ : /\/by\/4\.0\/$/);
+    assert.match((clinical[0] || dermoscopy[0]).licenseUrl, row.license === "CC BY-SA 4.0" ? /by-sa\/4\.0/ : row.license === "CC0 1.0" ? /\/publicdomain\/zero\/1\.0\/$/ : /\/by\/4\.0\/$/);
     assert.equal((clinical[0] || dermoscopy[0]).sourceVerificationStatus, "verified");
 
     for (const pattern of caseItem.patterns) {

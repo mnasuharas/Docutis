@@ -11451,6 +11451,1134 @@
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-m20261224-01",
+      "assetType": "case",
+      "title": "An olive-brown patch among branching vessels",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8a9c79b7c842cb92933f8e7e5a6bfb1dfaa05bcbfe7439670ab3790da34d8a6f",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_8710108/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_8710108 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8710108, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_8710108/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-02",
+      "assetType": "case",
+      "title": "A brown patch with a black jagged spot at its edge",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8c535f82037689962fd38f09fdfb1cf00ae00cfeec0d3894343e3c21f0d1b515",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_8907232/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_8907232 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8907232, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_8907232/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-03",
+      "assetType": "case",
+      "title": "A quiet reddish-brown patch between short hairs",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:e425167bd113137dbb13edc08b21949aa2bd709e4f87062807cf27acfb9e096f",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_3056854/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_3056854 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_3056854, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_3056854/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-04",
+      "assetType": "case",
+      "title": "Broken dark arcs around a paler center",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8a9644a404934dec25a6d44c97eee3fe6ce9458d40607790d633a9c7df7b504b",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_2448897/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_2448897 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_2448897, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_2448897/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-05",
+      "assetType": "case",
+      "title": "A broad dark brown lesion with lighter corners",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:0065d1663562e4f486fdf5da4d4344af6526da91000a420e2617c520706a8e3c",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_6620748/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_6620748 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6620748, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_6620748/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-06",
+      "assetType": "case",
+      "title": "A large raised nodule in red and blue-black",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:fb58783efbe0f1e2b41be2400b126517948b058bf2d86ed8c71415a84c11a6c0",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_9517555/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_9517555 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_9517555, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_9517555/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-07",
+      "assetType": "case",
+      "title": "A light patch with an almost black lower edge",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:337a4b3b5790e36eb64ef7181589f7482069f5af94a5c35adbb9600bf8f8dbdc",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_6119202/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_6119202 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6119202, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_6119202/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-08",
+      "assetType": "case",
+      "title": "An oval lesion with one dark and one pale side",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:c8acde9aae60b731b39a64fbc3d7891fafded2e0376f6d9e1fd96d2d11ebd214",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_6792899/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_6792899 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6792899, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_6792899/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-09",
+      "assetType": "case",
+      "title": "A large pink lesion with brown ends",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:b4c4d876212fc1f16925198d00357ae7599055266114d712991799fd83aac937",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_9786863/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_9786863 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_9786863, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_9786863/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-10",
+      "assetType": "case",
+      "title": "A pink angular lesion covered with red dots",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:c7b67b1ef692942f9e8b42dcb5470c950f7ab4c89915a0391558c3329e72e95f",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_8256480/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_8256480 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8256480, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_8256480/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-11",
+      "assetType": "case",
+      "title": "A bent dark lesion with a notched outline",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:125eed818737d9199cea2697bfec83fd6a3cfddbd2f9d853cea821127aea4bd1",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_4615762/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_4615762 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_4615762, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_4615762/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-12",
+      "assetType": "case",
+      "title": "A jagged brown lesion with a blue-gray center",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:d900f21ce2d1d58d07704011dd60996b2c4183e5dc5e42f49f253d5e2dfd54e0",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_6959281/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_6959281 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6959281, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_6959281/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-13",
+      "assetType": "case",
+      "title": "Joined brown lobes on spotted leg skin",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:06f39b8d656f4829a999f4ba52c58040b1a0f11ee14e79c425fd378a3967f5a6",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_7254359/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_7254359 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_7254359, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_7254359/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-14",
+      "assetType": "case",
+      "title": "Three reddish-brown lobes meeting at one point",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:9f41728ffd8005ab2e472814f945fb84431c4bf9a17acfb93e8626f7ad4e8176",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_3323866/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_3323866 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_3323866, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_3323866/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-15",
+      "assetType": "case",
+      "title": "A tiny black spot on even skin",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:f984b0859ccda4f8d184da8db2ef28f234915064bf8a82d2d110bdcf15684623",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_5296963/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_5296963 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_5296963, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_5296963/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-16",
+      "assetType": "case",
+      "title": "A small round brown lesion with darker patches",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:5604e061107de2862390cf5dae39e373882ac35d1216769ed3469dba630cda72",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_8308321/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_8308321 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8308321, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_8308321/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-17",
+      "assetType": "case",
+      "title": "A large oval lesion that looks orderly at first",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:5c84c855f0f88f63c53db4c250f0b415f86fa6d58a3ec2ebf712698ffadf536f",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_5744196/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_5744196 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_5744196, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_5744196/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-18",
+      "assetType": "case",
+      "title": "A narrow dark lesion with an angular outline",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:710496c46d1aeabf638fe7ce3bdeffbd0ce466f6de6cec61a65ea3c6e6bff722",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_9354524/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_9354524 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_9354524, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_9354524/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-19",
+      "assetType": "case",
+      "title": "A cobbled brown lesion with a pink rim",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:3f9f25a1cdb0674f3ade28a48161e9ef2c4e059d98a487504aceb427439bb3bc",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_7755096/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_7755096 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_7755096, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_7755096/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-20",
+      "assetType": "case",
+      "title": "A broad reddish-brown lesion in several shades",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:394b748dd2d37ccb4cea3e61707405a7045f21a4a379412ee24baa82d0b28d39",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_5133582/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_5133582 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_5133582, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_5133582/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-21",
+      "assetType": "case",
+      "title": "A light brown patch around islands of pink skin",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:6b955a9127451c7d624d5f7119e36c5b8b6cfce80ed1048197993ac3bd23bee0",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_7092052/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_7092052 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_7092052, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_7092052/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-22",
+      "assetType": "case",
+      "title": "A yellow-brown patch between short dark hairs",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:6ce82ad31b1a1ecd0a4636ea2dbed3b8de7bee098cd6256984d68dd9a6d33435",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_2398564/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_2398564 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_2398564, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_2398564/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-23",
+      "assetType": "case",
+      "title": "A small blurred pink-brown spot on the arm",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:a9fd9f6a1df41104e889e9909df527428a0f9b9e9e7685441bc1701d70a0136b",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_3162213/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_3162213 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_3162213, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_3162213/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-m20261224-24",
+      "assetType": "case",
+      "title": "A round pink-brown lesion with a darker side",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:bdc88a3cc583906fac3ca7ca16dc012ca6009708192a8455f62f7d333121fe47",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://api.isic-archive.com/images/ISIC_6825567/"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "PROVe-AI, ISIC ISIC_6825567 (dermoscopy)",
+          "organization": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6825567, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://api.isic-archive.com/images/ISIC_6825567/",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 }
