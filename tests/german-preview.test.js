@@ -318,7 +318,7 @@ test("German covers every stored differential and management field without chang
   const differentials = coverageFor(cases, dictionary, differentialEntries);
   const management = coverageFor(cases, dictionary, managementEntries);
   assert.equal(differentials.filter(row => row.complete).length, 193);
-  assert.equal(differentials.reduce((sum, row) => sum + row.translated, 0), 1529);
+  assert.equal(differentials.reduce((sum, row) => sum + row.translated, 0), 1533);
   assert.equal(management.filter(row => row.total > 0 && row.complete).length, 191);
   assert.equal(management.filter(row => row.total === 0).length, 2);
   assert.equal(management.reduce((sum, row) => sum + row.translated, 0), 912);
@@ -345,7 +345,7 @@ test("German covers every stored differential and management field without chang
       if (row && row.mimic) assert.match(de.locale.translate(`Why not: ${row.mimic}`), /^Warum nicht: /);
     }
   }
-  assert.equal(fields, 2441);
+  assert.equal(fields, 2445);
   const measured = "The source reports that biopsy result, including Breslow thickness 1.4 mm.";
   assert.match(de.locale.translate(measured), /1,4 mm/);
   const brief = cases.find(item => item.managementBrief && item.managementBrief.includes("not a probability")).managementBrief;
