@@ -33175,7 +33175,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A pink-white area with long branching vessels (`case-d20261224-07`)
 
-- **Exact fingerprint:** `sha256-v1:525f35c68ae411a46282d09efd53da57529bd661670681548cfd481765f7556e`
+- **Exact fingerprint:** `sha256-v1:d3002bf9be0b4734d5017d867ecd04d31f79b6c6e8884c5bbe73fedd64583963`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -33281,6 +33281,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
       ],
       "contradictingFeatures": [
         "Long branching vessels cross a pink-white area."
+      ],
+      "teachingDistinction": "Branching vessels are not specific for basal cell carcinoma; a firm, slowly enlarging lesion with this view needs tissue diagnosis."
+    },
+    {
+      "diagnosis": "Basal cell carcinoma",
+      "supportingFeatures": [
+        "Long branching vessels cross a pink-white area."
+      ],
+      "contradictingFeatures": [
+        "Branching vessels are not specific for basal cell carcinoma; a firm, slowly enlarging lesion with this view needs tissue diagnosis."
       ],
       "teachingDistinction": "Branching vessels are not specific for basal cell carcinoma; a firm, slowly enlarging lesion with this view needs tissue diagnosis."
     }

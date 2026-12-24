@@ -2429,7 +2429,11 @@
         interpretations: [{ id: `int-${base}`, kind: "interpretation", relatedObservationIds: observations.map(entry => entry.id), text: lesson }],
         dermoscopicFeatures: [],
         differentials: dec24TrainingPatterns[id]
-          ? [{ diagnosis: label, supportingFeatures: [row[11]], contradictingFeatures: [diversityShared[Math.floor(index / 2)]], teachingDistinction: lesson }, { diagnosis: diagnosis[partner[1]][0], supportingFeatures: [diversityShared[Math.floor(index / 2)]], contradictingFeatures: [row[11]], teachingDistinction: lesson }]
+          ? [
+            { diagnosis: label, supportingFeatures: [row[11]], contradictingFeatures: [diversityShared[Math.floor(index / 2)]], teachingDistinction: lesson },
+            { diagnosis: diagnosis[partner[1]][0], supportingFeatures: [diversityShared[Math.floor(index / 2)]], contradictingFeatures: [row[11]], teachingDistinction: lesson },
+            ...(id === "case-d20261224-07" ? [{ diagnosis: "Basal cell carcinoma", supportingFeatures: [row[11]], contradictingFeatures: [lesson], teachingDistinction: lesson }] : [])
+          ]
           : [{ diagnosis: diagnosis[partner[1]][0], supportingFeatures: [diversityShared[Math.floor(index / 2)]], contradictingFeatures: [row[11]], teachingDistinction: lesson }],
         teachingPoints: [{ id: `tp-${base}-a`, title: "Describe before interpreting", text: lesson }, { id: `tp-${base}-b`, title: "Keep evidence levels separate", text: notes }],
         compareWith: [comparisonId], recordedScreeningDecision: null, patterns: dec24PatternList(id), annotations: [], localization: null,

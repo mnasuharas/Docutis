@@ -9242,7 +9242,7 @@ window.DOCUTIS_REVIEW_STATUS = Object.freeze({
       "assetType": "case",
       "title": "A pink-white area with long branching vessels",
       "schemaVersion": 1,
-      "currentFingerprint": "sha256-v1:525f35c68ae411a46282d09efd53da57529bd661670681548cfd481765f7556e",
+      "currentFingerprint": "sha256-v1:d3002bf9be0b4734d5017d867ecd04d31f79b6c6e8884c5bbe73fedd64583963",
       "sections": [
         "images",
         "observations",
