@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Paired case source notes checkpoint (2026-12-24)
+
+- Localized the ten remaining explanations in the full post-reveal paired comparison. All 25 entries reaching that paragraph in the current 169-case registry now have German mappings; the other 144 do not reach this paragraph. This is coverage of that paragraph only, not the entire case module. Figure and modality mapping, source limits and original medical/review records remain unchanged.
+
 ## Paired case source notes checkpoint (2026-12-22)
 
 - Localized all seven pairing explanations in the g26 acral/nail case group. Retained the figure and panel assignments, letter-order limits, and omitted images or later time points as recorded. At this checkpoint, 15 of 25 records eligible to display a pairing basis in the full post-reveal view have a German dictionary entry; 10 remain. The other 96 registry records do not reach that paragraph.
