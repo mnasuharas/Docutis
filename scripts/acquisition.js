@@ -94,7 +94,9 @@ function validateGoal25Row(row, cases) {
     const image = caseItem.images.find(entry => entry.src === item.asset);
     if (!image || image.type !== item.imageType) throw new Error(`${row.id}: extraction asset ${item.asset} is not that case image`);
     if (sha256File(item.asset) !== item.assetSha256) throw new Error(`${row.id}: ${item.asset} does not match its recorded sha256`);
-    const datasetFrame = expectedSource === "dataset_metadata";
+    // An archive frame may also carry a source label without tissue confirmation. The label rule above still blocks any upgrade.
+    const archiveFrame = !expectedSource && /^https:\/\/api\.isic-archive\.com\/images\/ISIC_[0-9]{7}\/$/.test(image.sourceUrl) && Boolean(item.transformation);
+    const datasetFrame = expectedSource === "dataset_metadata" || archiveFrame;
     const fullFrame = datasetFrame && item.transformation === "full-frame-reencode";
     if (image.modificationStatus !== (fullFrame ? "other-described" : "cropped")) {
       throw new Error(`${row.id}: the recorded image transformation does not match the stored status`);

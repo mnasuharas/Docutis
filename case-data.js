@@ -2266,6 +2266,176 @@
     return Object.freeze(frozen);
   }
 
+  /* Diversity batch of 24 December 2026, kept as compact rows and expanded on load to the same record shape as every other case.
+     Row: source, diagnosis key, level, evidence kind, site, Fitzpatrick type, lesion ID, title, two observations, teaching line,
+     comparison line, then one entry per image (ISIC ID, width, height, source SHA-256, output SHA-256, source box).
+     Odd rows are malignant and are compared with the benign row that follows. */
+  const diversityRows = [
+    ["d","ks","m","h","","","","A red-violet oval nodule with shifting colors","Dermoscopy shows a sharply outlined oval nodule with red, violet and bluish zones on pale skin.","Whitish streaks cross the center, and fine scale follows part of the edge.","A vascular-looking nodule with several colors is not automatically benign; when the cause is unclear, it needs tissue diagnosis.","Red, violet and bluish zones lie side by side, with whitish streaks and fine scale.",["ISIC_1518577",669,562,"79ec83f97e3dc480feeae670898d8c8e84c0660eaa674f4ae820691db754ef65","0b3627e8087acd3f8eec8268076926023bf19aa3df2938f11189c136aac29985",0,0,669,562]],
+    ["d","pg","i","c","","","","An evenly red nodule crossed by pale lines","Dermoscopy shows a smooth, sharply outlined oval nodule of even dark red color on tan skin.","Thin pale lines divide the red area, and a narrow pale rim borders part of it.","An even red area with pale dividing lines fits the benign source label, but amelanotic melanoma can look alike; images alone do not exclude it.","One even dark red area is divided by thin pale lines.",["ISIC_5613786",1420,1065,"3f0dd011f0f2b5d668cc773bd1b0f08e33e51e5436c928a0dc2b978825da4b3f","1e1cf70788a234ae3b18648b413c9280a0bd1b121e7aa69d44eac44b79482ec1",0,0,4032,3024]],
+    ["d","ks","a","h","","","","Three violet patches within one pale field","Dermoscopy shows three separate violet to blue-gray patches on pale yellowish skin.","The patches have soft edges and faint winding vessels; no dark, sharply bounded chambers are visible.","Grouped violet patches without clear chambers call for a wider skin examination and tissue diagnosis.","Soft-edged violet patches lie separately and show no sharply bounded chambers.",["ISIC_4325939",774,801,"3ecbf5584c4c7df0521067cf8889672342690f3008ca93cddfcede3b993487a4","84282d2627632b5c61fe9005a5cce3981a6416c1bdaa59ec0361f19fa93d1b01",0,0,774,801]],
+    ["d","ly","i","c","","","","A cluster of sharply bounded red chambers","Dermoscopy shows a small cluster of closely packed red to dark red chambers separated by pale lines.","Each chamber has a crisp border; a fainter pink area lies beside the cluster.","Crisp chambers with pale dividing lines fit the source label; blood inside them can imitate other vascular lesions.","Closely packed red chambers have crisp borders and pale dividing lines.",["ISIC_1801904",1251,1008,"ce183d2a0345b873fb1f72bed72daf2889a222244e15cfeaef5064ca43cbeb40","d383624e364d8b9cc2fb03b3584fc23efa0dbb7f6bfce5c603c78c0f52842bfc",0,0,1251,1008]],
+    ["d","mpd","a","h","","","","A pink plaque with erosions and scale","Dermoscopy shows a broad pink plaque with a fairly sharp outer border against pale skin.","White lines run through the pink area; red eroded points, brownish crust and scale lie on one side.","An eroded, scaly pink plaque can be mistaken for eczema; a persistent one-sided plaque on the nipple or areola needs tissue diagnosis.","The broad pink plaque has white lines, eroded red points and crust.",["ISIC_2356294",1420,1020,"52576c4f63ea5edaaa83d436611397043e9887ef2bb3f1ae6af494fbca46efad","a2f1333cfd7036fcd91a835c4562d82997a94eff400dbe4a7700c5661d805eda",0,0,1425,1024]],
+    ["d","lplk","a","c","","","","A faint pink-brown patch on sun-damaged skin","Dermoscopy shows an ill-defined pink-brown patch on unevenly pigmented skin.","Fine brown-gray dots are scattered over the patch; no erosion or crust is visible.","Fine brown-gray dots can reflect a regressing benign keratosis, but a regressing melanoma can look similar; uncertain lesions need tissue diagnosis.","The ill-defined pink-brown patch has fine brown-gray dots and no erosion.",["ISIC_7366173",1420,799,"bc57d5386f447c8c34571e26b47b2e0a7a55ca890f4aa856672fedfa55f42a3f","3f8e1053129247e8988f256ced67458caf59bd2b3433e11d4b5eb8ea62aa3c4d",0,0,1920,1080]],
+    ["d","dfsp","a","h","","","","A pink-white area with long branching vessels","Dermoscopy shows a pink to whitish area without a brown network.","Long branching red vessels cross the field, with finer vessels between them.","Branching vessels are not specific for basal cell carcinoma; a firm, slowly enlarging lesion with this view needs tissue diagnosis.","Long branching vessels cross a pink-white area.",["ISIC_1711766",1420,1014,"36aac98afd9d8cf22e9f100d742fa5572ca6a7554e9533f755ffa0e7a4742929","11fd4fc9fec0978ed1920d61cb799e194e0a3d3057745ee0f3d34506d18972e6",0,0,1517,1083]],
+    ["h","df","m","h","Lower extremity","II","IL_2139148","A pink-brown papule with a scaly center","A reddish-brown, slightly raised lesion with central scale sits on the leg; its edge fades into the skin.","Dermoscopy shows a pink-brown area with a paler center, fine white scale and a soft outer edge; no long branching vessels are visible.","A paler center and a soft brownish edge fit the source label; growth, an unusual size or deep extension still calls for tissue diagnosis.","The small lesion has a paler scaly center and a soft brownish edge.",["ISIC_8969985",954,989,"d978dc8d7ec27243230d0f0288d878874dacf67abaf2dbff5b409fa35a70435f","0250b9b4e934392e489afe98a9476d5c5325d9794dca2f46dc252595a2ddb747",0,0,954,989],["ISIC_2700225",1420,690,"c8011b7c68abec6be9b45ab410105973d07dcb8377fe8a1f5ed91edd35acc50a","5702bd3af0b5873c37e2c6916b0d272115d963cde94f7d732b7bab8ac54ff406",0,0,2443,1187]],
+    ["h","mel","i","h","Anterior trunk","II","IL_8214313","A round black nodule on the trunk","A black, sharply outlined round nodule stands on hairy trunk skin; smaller red and brown spots lie nearby.","Dermoscopy shows a black to blue-gray nodule with red areas, whitish streaks, a dark crusted edge and fresh blood at the upper side.","A blue-black nodule with several colors and bleeding needs prompt tissue diagnosis; dark color alone cannot separate it from a vascular lesion.","The nodule mixes black, blue-gray and red areas, with crust and bleeding.",["ISIC_9097641",1280,960,"9cb41aad29e65c05b2604e1610a6e24e7fe3a6909d5fd1127a55dad41c71c3d4","1133cbdd024677939c1097efb4b8f0c94d32b28276d58a8d79fb9cd7923a6e02",0,0,1280,960],["ISIC_4319626",1043,1280,"fc3d6818552d9e35bd61adb9c21b76c9d66439a531d0929b1145f289cab25449","7fc9d05b9849d722ded263103cb865d20b1b7cbf669754536b3cb472864aff9d",0,0,1043,1280]],
+    ["d","ak","a","c","","","","A blue-violet lesion with dark round areas","Dermoscopy shows a blue-violet lesion with several sharply bounded, round black areas.","The surrounding skin has small pink-red patches, and no brown network is visible.","Sharply bounded dark areas can be blood-filled chambers, yet blue-black color can imitate melanoma; if the chambers are not clear, tissue diagnosis is needed.","Several round black areas have sharp borders within a blue-violet field.",["ISIC_7749454",1420,1371,"769b14934e2c4ad6be3c67c490ec52eca5091836495094105cb5255b4c034b49","52918f2113fbfc0863aba461fb4e33f707586ee8066c57e5f1650b1fbe04157b",0,0,2848,2750]],
+    ["h","mel","m","h","Posterior trunk","II","IL_5005356","A moist bleeding pink nodule","A pink, moist, partly ulcerated nodule with yellowish coating and a dark red bleeding area is surrounded by broad redness.","The close view shows bright red bleeding tissue beside a pink-violet area with whitish and yellowish coating; no brown network is visible.","Missing brown pigment does not make a nodule harmless; a bleeding or ulcerated nodule needs prompt tissue diagnosis.","The pink nodule is ulcerated, coated and bleeding, without brown pigment.",["ISIC_3234368",1065,1420,"70670113a9b0ad38ddbf95cc646e092374ae1a292b4b63a9bf91a19da70225c3","1069853329378af2dd0f4077976cc50d2b3e4819e76363a06bf89cdd796e6e71",0,0,1680,2241],["ISIC_2212637",1065,1420,"769a22906e9aa098aecad0daa4e19c25bf9d3906b3a7700c36dbe5a1e6cb54e7","16ee012b6a8ac375be100ace5614c7c68ea47d613e9c282d6ecc8bd18185c8a5",0,0,3024,4032]],
+    ["h","ch","i","n","Anterior trunk","II","IL_6898262","A small dark red papule","A small, round, dark red papule with a smooth surface sits on the trunk; a smaller red dot lies below it.","Dermoscopy shows an evenly dark red, lobulated and sharply bounded area without ulceration.","An even red color, lobules and an intact surface fit the benign source label; bleeding, ulceration or growth changes the assessment.","The small papule is evenly red, lobulated and intact.",["ISIC_3388616",768,1024,"0c1e2dc3cbe58a7caf060e27beb1ac0819735ef83cd76794165a2a9f314a0bcd","cf0f716d370f14eb612fd9a726d86ed3c3f7e6dc6a569904960f41364c8d2085",0,0,768,1024],["ISIC_5916445",768,1024,"e18bf1a371889d22c39201e4f9d65b89741a79f0f0944e1e572129ce454e95eb","e2f4cb461a836f2d2be44797ae692115b882b1aa642456130435716d660be14d",0,0,768,1024]],
+    ["h","mel","m","h","Head and neck","II","IL_6841868","A multicolored plaque in hair-bearing skin","A dark brown to black, irregularly bordered plaque lies in hair-bearing skin, with small brown spots beside it.","Dermoscopy shows brown, blue-gray and black areas with an irregular edge, dark dots and separate pigment spots nearby.","Several colors, an irregular edge and separate pigment spots count together; hair can hide lesions, so part it and examine the whole area.","Brown, blue-gray and black areas have an irregular edge and separate spots nearby.",["ISIC_9098311",1420,1312,"b342f5c66e2780152f5e895efe609cb80496050510758035edabaa70865da0bb","02315c4a3860f0e61df32a75340e87b04650327671f57a1a07f3b9c4dac0d1bf",0,0,2358,2178],["ISIC_8786983",1420,1065,"3add350f11131990183552b253b818e066608461288d7242ba4484a865596cf7","ac7bf22ea205e94ab749c96f80068881ede140a5ef43db8d0003ed86bf1b7e10",0,0,4032,3024]],
+    ["h","sk","i","h","Head and neck","III","IL_4559146","A bumpy brown lesion between gray hairs","A small, raised brown lesion with a bumpy surface lies between gray hairs.","Dermoscopy shows several adjoining even brown areas with a sharp edge and small pale scales; no blue-gray area is visible.","Even brown areas, a bumpy surface and a sharp edge fit the source label; a blue-gray area or mixed colors would call for tissue diagnosis.","Adjoining brown areas are even in color, bumpy and sharply bordered.",["ISIC_5959220",1341,1420,"4615f33ed5d20a4fe70852e900cbe0a8392e8a1e29ff5758b60bdb054053a01d","f4afa8813eb31b5f7f4a632d1bbb923e87078380c9681e59e5a7b436522f546d",0,0,1400,1482],["ISIC_3750476",1065,1420,"0b2d593be8f00f95f39aeb849a0ab7098311ed09bf2bb9a1deafee8cca391bf2","1ae2e6c37a8de566d71f1f025e1d4ccfd92eca2af139d5bb1dec1dcf7fb7c0b4",0,0,3024,4032]],
+    ["h","mel","i","h","Anterior trunk","II","IL_9000367","A notched dark lesion on the trunk","A dark brown to black lesion with notched borders lies on the trunk; its shape is asymmetric.","Dermoscopy shows uneven dark brown pigment with a jagged edge, a lighter area at the top and a pointed extension to one side.","Asymmetry, uneven pigment and a jagged edge count together; a small size does not make such a lesion harmless.","Pigment is uneven, with a jagged edge and a pointed extension.",["ISIC_4661821",1008,786,"86c7df792960050308d6d16cfb2c5a7390622d3a45a4fd6886f759e86f3f5593","9f221f42a1dc1fa060722c924deb73fd3320457a3ebfc0c2b32e85797dc64b08",0,0,1008,786],["ISIC_4719387",1065,1420,"3cd2ab140adb70d7f7ffc1e884c3757b491cea414347193856d6110958e2eae1","790410593c0a55f1e4425184f94ddd2e4535976ed1063a2b9ac5c9d07c7b6fc4",0,0,3024,4032]],
+    ["d","isl","a","c","","","","Thin black lines across reddish-brown skin","Dermoscopy shows many thin, broken black lines forming an irregular net on reddish-brown skin.","The net looks similar across the field; no blue-white area, nodule or ulcer is visible.","A very dark but thin and evenly repeated net can belong to a benign lentigo; if the pattern differs within the lesion, melanoma must be excluded.","Thin black lines repeat in a similar way across the field.",["ISIC_7109790",768,403,"97a4192c3673d58f21e05f45b60d43fd710e05bca0cad02b1c37ccbc75da6cd7","177d5e733c6b0c7143402b7756dada0651218d71021a9713a9fcd0b1cfd1147d",0,0,768,403]],
+    ["h","bcc","a","h","Head and neck","II","IL_8672238","A shiny gray-violet nodule between hairs","A gray-violet, dome-shaped nodule with a smooth shiny surface and thin scales lies in hair-bearing skin.","Dermoscopy shows a blue-black to violet nodule with darker round areas and a few whitish streaks; no brown network is visible.","A blue-black nodule without a network can be one of several pigmented malignant tumors; only tissue diagnosis tells them apart.","The raised shiny nodule is blue-black to violet and lacks a brown edge.",["ISIC_7796132",559,573,"e6ff6e56b11ccfb19330b9c3b9d529a3354599538524c2ccc196a95d9f993ffe","d09000973dea28150110cae6c3bfec1e9cde702e3da18fee14bd3cc06cbf71b5",0,0,559,573],["ISIC_6240035",1065,1420,"f24d804e37df8c1f8989a1598b1f512e69fbec96f6596381f7589c73052d82b2","ba73b4306e5a9c39528d0111a96e2c1748c3faca0d478c93b7af5893d999aa44",0,0,3024,4032]],
+    ["h","nev","a","h","Lower extremity","II","IL_1866559","A small dark spot with a brown edge","A small, dark, almost round spot lies on the leg, with a few pale brown spots around it.","Dermoscopy shows a central blue-gray area with dark dots and a brown edge around most of it.","Histopathology supports the benign label here, but blue-gray color with dark dots can also occur in melanoma; the image alone would not settle the question.","The small spot has a blue-gray center, dark dots and a brown edge.",["ISIC_5770532",1404,1420,"721a6095c749c92ec3c3f07730c0ac20171cf6f8adcc0be8d1b4f6a6c7f2fe20","403af2dc776788167be24d8559a7494eaba3b69269c4fdef4c236f06815dfc99",0,0,1874,1895],["ISIC_6479781",1065,1420,"28c239b55a109007f31f1e49fdbc8ef1285bf4aceb459c8fe9e7ac05b2f50601","97d4a373171ca339492c603cd56c69a958de2a5277ba7774a0f50e85476fc274",0,0,2590,3453]],
+    ["p","bcc","m","h","Head and neck","V","","A dark eroded plaque on brown skin","A blue-gray to black raised plaque with yellowish crust and red-black eroded areas lies on brown skin.","Its surface is shiny and uneven, and its border stands out from the surrounding skin.","On darker skin, basal cell carcinoma is often pigmented; shine, erosion and crust are important clues when redness is less visible.","The shiny uneven plaque is crusted and eroded.",["ISIC_5903817",1146,1146,"e8a23d54f61e32e08f1ced0321cbd3a237b2b1c1dc13dfadd5345335d91fbba4","3345ba20a4c8885e3496c47d78dc44d4a535c14aea2cb02fbaef238be64f1cf9",0,0,1146,1146]],
+    ["p","sk","i","h","Anterior trunk","V","","An even gray-brown papule on brown skin","A dome-shaped, evenly gray-brown papule with a slightly shiny surface lies on brown skin.","Its border is round and sharp; no crust, erosion or bleeding is visible.","An even color and an intact surface fit the source label, but a clinical photograph cannot exclude a pigmented tumor; dermoscopy or tissue adds evidence.","The papule is evenly colored, round and intact.",["ISIC_2752010",621,621,"a288dfdd513f5859ba4898a72c00cbba35d967421f097ddb1afea0169a5cd3a4","74f9823bb511cb6a482c0fdb8fbd4db981314a008073ba1744289f8df3ec8116",0,0,621,621]],
+    ["p","mel","i","h","Posterior trunk","IV","","A notched black and blue-gray lesion","A large, strongly asymmetric lesion shows black, blue-gray and brown areas.","Its border is deeply notched, and a thicker black part rises at one side.","Several colors, deep notches and a raised part together call for prompt tissue diagnosis, whatever the skin type.","Several colors, deep notches and a raised part occur together.",["ISIC_1417631",1054,1054,"e1a6f1afdc1ffcab46e3474b6f3b40c7ce88be1030e906cd7fd804bd7373e533","16825e3c8704e7ead6431a6297c594eb25cf9cfbf45f0e9c111bc5bdb2b6a7df",0,0,1054,1054]],
+    ["p","sk","m","h","Upper extremity","VI","","A flat gray-brown patch on dark brown skin","A flat-looking gray-brown patch with a clear border lies on dark brown skin.","Parallel skin folds run across the patch, and its color is largely even.","The even color and preserved skin folds fit the source label; contrast can be lower on dark skin, so use good light and palpation.","The patch is even in color, and skin folds continue across it.",["ISIC_1684376",750,750,"d8e6b8c755d3a3eb112050f1fb10dbafebd273debce267edd683222b30267f6f","34e3dbf973d424e7300230380faaa2e9da8e8b2407832eb173faf294175919e0",0,0,750,750]],
+    ["p","scc","m","h","Lower extremity","IV","","A thick dark crust on a violet base","A raised lesion with thick yellow-black crust lies on skin with coarse lines.","Violet-red discoloration extends from its base, and two smaller spots lie nearby.","Thick crust can hide the tumor beneath it; a crusted lesion on a discolored or firm base needs tissue diagnosis.","Thick yellow-black crust sits on a violet-red base.",["ISIC_4848137",847,848,"cf98c89acdec2414d623e6d4eb30729c6ccf6630af9506ed8ebead282b5cd40a","321ea58cffdbdfa01cd6030ec060673a0c1d999e3ac6f7d2af25e8b6c20cf3ac",0,0,847,848]],
+    ["p","sk","m","e","Upper extremity","IV","","A light brown raised lesion with a cracked surface","A raised, light brown lesion with a finely cracked surface lies on hairy skin.","Its border is sharp; no thick crust or bleeding is visible.","A dry, cracked surface with a sharp border fits the source label, which rests on expert consensus; a painful, growing or firm lesion needs tissue diagnosis.","The dry, finely cracked surface has a sharp border and no thick crust.",["ISIC_9553562",1111,1111,"238a7dbfc3fb0ef6077d04c47273d6ad07b94d014e8d4f2c196132ce261650a2","02b11c61904135de14a619aae14725ae1264f41c73a3891ccddaf4e212da29da",0,0,1111,1111]],
+    ["h","bcc","m","h","Head and neck","III","IL_2668525","A small crust beside branching vessels","A small yellow-brown crust sits on a shiny pink area, with fine red vessels nearby.","Dermoscopy shows a yellow-brown crusted center, a pink-white area beside it and branching red vessels nearby.","A crust that does not heal, together with branching vessels, needs tissue diagnosis; branching vessels alone also occur in harmless skin changes.","Branching vessels accompany a crusted center and a pink-white area.",["ISIC_4489603",1240,1173,"26c72878495d13bad003a65899dae9c493f03c71439785f66aa918a2472d323c","11215f2c98a36269687569f9d9979b400341e872ce5bdf0c00279cf602f6be62",0,0,1240,1173],["ISIC_9444427",1065,1420,"c1953dcd0a33848e0edf4ae6547f0a314dc1951502f50484fe3621c4a05a1b9b","1867051b3ef24e1268e6dd708cffebfd4b8933d428a2bb10675520c09641f436",0,0,3024,4032]],
+    ["d","sp","i","c","","","","Fine red vessels around a central point","Dermoscopy shows fine red vessels spreading from a central point on pale pink skin.","No crust, ulcer or brown pigment is visible; a smaller vessel group lies nearby.","Vessels spreading from one point fit the benign source label; a crust, shiny nodule or ulcer beside vessels changes the assessment.","Vessels spread from one point, without crust, ulcer or nodule.",["ISIC_2687778",728,770,"3866206027e931ea8b2e5c3140061d91cd50f94bcac7dd27da342218ec93f3cd","83bc6183320508e48c488c978c2b8769818e67872019b5c061c3f9f18194f23b",0,0,728,770]],
+    ["h","mel","m","h","Lower extremity","II","IL_6936924","A black area off-center in a brown patch","A black raised area lies off-center in a light brown patch on hairy leg skin; a small pink zone borders it.","Dermoscopy shows a blue-black, notched area off-center within a light brown patch and a bright pink area beside it.","A dark raised area that sits off-center in a flat patch is a warning sign; the lesion needs tissue diagnosis.","The dark notched area sits off-center, with a pink zone beside it.",["ISIC_3311204",1420,1120,"79f65aabb1ec673326c8436d80964faf25f9bb1df2e5146e42212d38d6448784","a6618aaec99d7f0c99a3efd14db829772dd1b016b0c36082eb24bf2fb9c3b9b0",0,0,1685,1329],["ISIC_7465137",1420,1065,"ff89ee53d0c6088f841e69ac2ccad938c9129e76b7669e30c32a9178d9d246fd","03ec631ac357f9ac304af5e7a7d0dcb378460f1d8abbfc2d110b3559efcf9e8c",0,0,4032,3024]],
+    ["h","df","a","h","Lower extremity","III","IL_7079473","A dark ring around a pink center","A small dark ring surrounds a pink-brown center on the leg; a narrow brown halo lies outside it.","Dermoscopy shows a black, crusted-looking partial ring around a pink-violet center with a small white spot, and a soft brown halo.","The centered arrangement fits the tissue-confirmed benign label, but such dark pigment can imitate melanoma; unusual forms need tissue diagnosis.","The dark partial ring and brown halo are arranged around one center.",["ISIC_7901155",1420,1290,"a7e311e7f3f6342e6b892e29aefc49add86f0ba5173df11b791a7d919ab59e3a","768083cd54d8d9778f00547432f5a0fb318de807eff7ffe4fbe52ba398e485b2",0,0,1876,1704],["ISIC_8470466",1065,1420,"bf405ba4126580fdec19792a3a4eed8696ccdb47181312a26583f179ddb97821","7649fabd81783e49a62aea327b51fe475b394facfe1ab1f9eec396555eebeec9",0,0,3024,4032]]
+  ];
+  const diversityShared = [
+    "Both are sharply outlined, red vascular-looking nodules.",
+    "Both show grouped red to violet areas without a brown network.",
+    "Both are pink lesions without a dark pigment network.",
+    "Both show a pink area with whitish parts.",
+    "Both contain black and blue tones.",
+    "Both are red raised lesions without a brown network.",
+    "Both are raised brown lesions in hair-bearing skin.",
+    "Both show very dark pigment.",
+    "Both look blue-gray to blue-black on dermoscopy.",
+    "Both are dark raised lesions on brown skin.",
+    "Both are dark lesions with a visible border.",
+    "Both are raised lesions with a rough surface.",
+    "Both show visible branching red vessels.",
+    "Both show a black area with pink and brown zones on the leg."
+  ];
+  const diversity = (function () {
+    const diagnosis = {
+      ks: ["Kaposi sarcoma", "kaposi-sarcoma", "Malignant vascular"],
+      mpd: ["Mammary Paget disease", "mammary-paget-disease", "Malignant epithelial"],
+      dfsp: ["Dermatofibrosarcoma protuberans", "dermatofibrosarcoma-protuberans", "Malignant fibrohistiocytic"],
+      mel: ["Cutaneous melanoma", "cutaneous-melanoma", "Melanocytic malignancies"],
+      bcc: ["Basal cell carcinoma", "basal-cell-carcinoma", "Keratinocyte carcinomas"],
+      scc: ["Squamous cell carcinoma", "cutaneous-squamous-cell-carcinoma", "Keratinocyte carcinomas"],
+      pg: ["Pyogenic granuloma", "pyogenic-granuloma", "Benign vascular"],
+      ly: ["Lymphangioma", "lymphangioma", "Benign vascular"],
+      ak: ["Angiokeratoma", "angiokeratoma", "Benign vascular"],
+      sp: ["Spider telangiectasia", "spider-telangiectasia", "Benign vascular"],
+      ch: ["Cherry angioma", "cherry-angioma", "Benign vascular"],
+      isl: ["Ink spot lentigo", "ink-spot-lentigo", "Benign pigmented"],
+      lplk: ["Lichen planus-like keratosis", "lichen-planus-like-keratosis", "Benign keratinocytic"],
+      sk: ["Seborrheic keratosis", "seborrheic-keratosis", "Benign keratinocytic"],
+      df: ["Dermatofibroma", "dermatofibroma", "Benign fibrohistiocytic"],
+      nev: ["Melanocytic nevus", "melanocytic-nevus", "Benign melanocytic"]
+    };
+    const source = {
+      h: ["HIBA Skin Lesions", "Hospital Italiano de Buenos Aires", "https://doi.org/10.34970/587329", "251", "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."],
+      d: ["DERM12345", "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B", "https://doi.org/10.34970/705541", "399", "Published anonymized dermoscopy dataset with ethics review and waived consent per its data descriptor (doi:10.1038/s41597-024-04104-3); full frame inspected for identifying features."],
+      p: ["PAD-UFES-20", "Pacheco AGC and coauthors, Federal University of Espírito Santo", "https://doi.org/10.17632/zr7vgbcyr2.1", "406", "Published dataset collected with ethics approval and patient consent per its data descriptor (doi:10.1016/j.dib.2020.106221); full frame inspected for identifying features."]
+    };
+    const level = { i: "introductory", m: "intermediate", a: "advanced" };
+    const method = { h: "histopathology", c: "source_dataset_diagnosis", n: "source_dataset_diagnosis", e: "expert_diagnosis" };
+    const tissue = "The source tissue label and Docutis clinician review are separate; this case is an educational draft.";
+    const untested = "The source label is not tissue confirmed, and Docutis clinician review is separate; this case is an educational draft.";
+    const limits = "The images cannot show change over time, microscopic subtype, invasion depth or a patient-specific treatment decision.";
+    const number = index => String(index + 1).padStart(2, "0");
+    const confirmation = (from, kind) => {
+      if (kind === "e") return "The public ISIC record documents expert consensus, not histopathology, as the confirmation method.";
+      if (kind === "n") return "Matching public ISIC records identify the same lesion, but no histopathology is recorded; the diagnosis is the label given by the source hospital.";
+      if (kind === "c") return "The public ISIC record gives no confirmation method. The dataset paper describes benign labels set by expert consensus, follow-up or histopathology; no tissue confirmation is claimed here.";
+      if (from === "h") return "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.";
+      if (from === "d") return "The public ISIC record documents histopathology as the confirmation method, and the dataset paper states that all malignant lesions were biopsy proven; the report and slides are not provided.";
+      return "The public ISIC record documents histopathology as the confirmation method for this lesion; the report and slides are not provided.";
+    };
+    const cases = [], pairs = [], comparisons = [];
+    diversityRows.forEach((row, index) => {
+      const [from, key, depth, kind, site, phototype, lesion, title, first, second, lesson, , ...files] = row;
+      const nn = number(index), base = `d20261224-${nn}`, id = `case-${base}`;
+      const [label, diseaseId, category] = diagnosis[key];
+      const [dataset, creator, doi, collection, consentBasis] = source[from];
+      const partner = diversityRows[index % 2 ? index - 1 : index + 1];
+      const comparisonId = `cmp-d20261224-${number(Math.floor(index / 2))}`;
+      const isPair = files.length === 2;
+      const types = isPair ? ["clinical", "dermoscopy"] : [from === "p" ? "clinical" : "dermoscopy"];
+      const texts = [first, second];
+      const imageIds = types.map(type => `img-${base}-${type}`);
+      const images = files.map(([isic, width, height, sourceHash, outputHash, left, top, right, bottom], at) => {
+        const cropped = key === "dfsp";
+        return {
+          id: imageIds[at], type: types[at], src: `assets/media/cases/batch-20261224-diversity/${nn}-${types[at]}.jpg`,
+          dimensions: { width, height }, alt: texts[at], caption: texts[at],
+          source: `${dataset}, ISIC ${isic} (${types[at]})`, sourceUrl: `https://api.isic-archive.com/images/${isic}/`, creator,
+          license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          attribution: `${creator}, ${dataset}, ${isic}, ISIC Archive, ${doi}. CC BY 4.0. Docutis ${cropped ? "cropped and " : ""}re-encoded for web use.`,
+          attributionRequired: true, modificationStatus: cropped ? "cropped" : "other-described",
+          modificationsNotes: `Source ${isic}.jpg as served by ISIC, SHA-256 ${sourceHash}; oriented box left ${left}, top ${top}, right ${right}, bottom ${bottom}; ${cropped ? "cropped to remove a partial device date stamp" : "full frame"}, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output ${width} by ${height} px; output SHA-256 ${outputHash}.`,
+          accessDate: "2026-12-24", metadataCheckedAt: "2026-12-24", sourceVerificationStatus: "verified", patientIdentifiable: false, consentBasis,
+          verificationMethod: "AI-assisted check of public source records, license and full images; not clinician review",
+          verificationEvidence: `ISIC ${isic}, collection ${collection}${lesion ? `, lesion ${lesion}` : ""}; CC-BY rights and diagnosis fields read from the archive record.`
+        };
+      });
+      const observations = texts.map((text, at) => ({ id: `obs-${base}-${at + 1}`, kind: "observation", modality: types[at] || types[0], text }));
+      const notes = confirmation(from, kind);
+      const truth = { confirmedDiagnosis: label, confirmationMethod: method[kind], confirmationNotes: notes, confidenceNote: kind === "h" ? tissue : untested };
+      if (kind === "h") truth.histopathologySource = "dataset_metadata";
+      const item = {
+        id, slug: base, title, diagnosisLabel: label, diseaseId, category, educationalLevel: level[depth],
+        caseType: isPair ? "clinical_dermoscopic" : types[0] === "clinical" ? "clinical" : "dermoscopic",
+        patientContext: { anatomicalSite: site || "Not specified; dermoscopic close-up" },
+        images, diagnosticGroundTruth: truth, observations,
+        interpretations: [{ id: `int-${base}`, kind: "interpretation", relatedObservationIds: observations.map(entry => entry.id), text: lesson }],
+        dermoscopicFeatures: [],
+        differentials: [{ diagnosis: diagnosis[partner[1]][0], supportingFeatures: [diversityShared[Math.floor(index / 2)]], contradictingFeatures: [row[11]], teachingDistinction: lesson }],
+        teachingPoints: [{ id: `tp-${base}-a`, title: "Describe before interpreting", text: lesson }, { id: `tp-${base}-b`, title: "Keep evidence levels separate", text: notes }],
+        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: [], annotations: [], localization: null,
+        reviewStatus: "clinician review required", clinicalReview: null,
+        clinicalAction: "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+      };
+      if (phototype) item.patientContext.presentationNotes = `The source records Fitzpatrick skin type ${phototype}.`;
+      if (isPair) {
+        const addedInformation = kind === "h" ? "Dermoscopy adds color and surface detail to the clinical overview; histopathology is a separate source of evidence." : "Dermoscopy adds color and surface detail to the clinical overview; the diagnosis itself rests on the source label.";
+        item.pairedModality = {
+          clinicalObservation: first, dermoscopicObservation: second, addedValue: addedInformation, reasoningImpact: lesson, limits,
+          informationGain: "dermoscopy_adds_support", informationGainNote: lesson,
+          comparison: { clinicalClue: first, dermoscopicClue: second, addedInformation, diagnosticConflict: limits, teachingRule: lesson }
+        };
+        item.modalityIntegration = `${first} ${second}`;
+      }
+      const criteria = isPair && kind === "h" ? ["histopath_confirmed_pair", "benign_malignant_contrast"] : ["benign_malignant_contrast"];
+      valueGates[id] = {
+        criteria, diagnosticStructures: [], comparisonIds: [comparisonId],
+        justification: `${criteria.length === 2 ? "Existing same_lesion_confirmed registry and dataset_metadata histopathology confirmation; no slide or report is newly inferred. " : ""}Existing opposite-pole comparison: ${comparisonId}.`
+      };
+      cases.push(freezeCase(item));
+      pairs.push(Object.freeze({
+        caseId: id, provenance: isPair ? "same_lesion_confirmed" : "not_paired",
+        basis: isPair ? `Public ISIC collection 251 clinical and dermoscopic records share lesion ID ${lesion} and separately document their image types.`
+          : types[0] === "clinical" ? "Only a clinical photograph is stored. No dermoscopic image of this lesion is in the registry, so the case is not a pair."
+            : "Only a dermoscopic image is stored. No clinical photograph of this lesion is in the registry, so the case is not a pair.",
+        clinicalImageIds: imageIds.filter((_, at) => types[at] === "clinical"), dermoscopicImageIds: imageIds.filter((_, at) => types[at] === "dermoscopy"),
+        informationGain: isPair ? "dermoscopy_adds_support" : null, informationGainNote: isPair ? lesson : null
+      }));
+      if (index % 2) return;
+      comparisons.push(Object.freeze({
+        id: comparisonId, caseIdA: id, caseIdB: `case-d20261224-${number(index + 1)}`,
+        sharedFeatures: [diversityShared[index / 2]], favouringA: [row[11]], favouringB: [partner[11]], discriminator: null,
+        commonTrap: "Treating an overlapping color or one visible structure as a diagnosis before examining the full lesion and its source evidence.",
+        limits: kind === "h" && partner[3] === "h"
+          ? "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
+          : "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded for only one of the two cases."
+      }));
+    });
+    const linkage = (key, pole) => Object.freeze({ id: diagnosis[key][1], name: diagnosis[key][0], pole, monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record." });
+    return { cases, pairs, comparisons, diagnoses: [linkage("mpd", "malignant"), ...["pg", "ly", "ak", "sp", "isl"].map(key => linkage(key, "benign"))] };
+  }());
+
   window.DOCUTIS_CASES = Object.freeze({
     schemaVersion: 1,
     title: "Clinical Cases",
@@ -2391,7 +2561,8 @@
       Object.freeze({ id: "lichen-planus-like-keratosis", name: "Lichen planus-like keratosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
       Object.freeze({ id: "melanoacanthoma", name: "Melanoacanthoma", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage in the seborrheic keratosis family. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
       Object.freeze({ id: "malignant-melanocytic-matricoma", name: "Malignant melanocytic matricoma", pole: "malignant", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of a rare malignant adnexal tumour. Not a condition monograph, not a treatment record, and not a melanoma record. Linked cases stay clinician review required." }),
-      Object.freeze({ id: "subungual-melanosis", name: "Subungual melanosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of benign nail pigmentation reported as melanosis. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." })
+      Object.freeze({ id: "subungual-melanosis", name: "Subungual melanosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of benign nail pigmentation reported as melanosis. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
+      ...diversity.diagnoses
     ]),
     screening: Object.freeze({
       schemaVersion: 1,
@@ -3754,7 +3925,8 @@ Object.freeze({
   ],
   "informationGain": "dermoscopy_adds_support",
   "informationGainNote": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
-})
+}),
+      ...diversity.pairs
     ]),
     comparisons: Object.freeze([
       Object.freeze({
@@ -4468,7 +4640,8 @@ Object.freeze({
   "discriminator": null,
   "commonTrap": "Treating an overlapping color or one visible structure as a diagnosis before examining the full lesion and its source evidence.",
   "limits": "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
-})
+}),
+      ...diversity.comparisons
     ]),
     proposedProgression: Object.freeze({
       status: "proposal",
@@ -25448,7 +25621,8 @@ freezeCase({
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
-})
+}),
+      ...diversity.cases
     ])
   });
 }());

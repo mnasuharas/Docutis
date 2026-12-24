@@ -5,18 +5,18 @@ Docutis is an early-stage educational dermatology reference. This roadmap separa
 <!-- BEGIN GENERATED CASE COUNTS -->
 ### Current case registry — generated
 
-121 cases, 212 stored case image records, 89 true clinical-dermoscopic pairs and 45 canonical patterns.
+149 cases, 252 stored case image records, 101 true clinical-dermoscopic pairs and 45 canonical patterns.
 
-The separate, multi-asset clinical-governance register contains 153 review units; 148 are review required. Its reference-asset decisions do not approve case or pattern teaching.
+The separate, multi-asset clinical-governance register contains 181 review units; 176 are review required. Its reference-asset decisions do not approve case or pattern teaching.
 
 | Registry measure | Current count |
 | --- | --- |
-| Cases | 121 |
-| Stored case image records | 212 |
-| Auditable clinical–dermoscopy same-lesion pairs | 89 |
+| Cases | 149 |
+| Stored case image records | 252 |
+| Auditable clinical–dermoscopy same-lesion pairs | 101 |
 | Canonical patterns derived from cases | 45 |
 
-Case review status: 121 review_required (clinician review required).
+Case review status: 149 review_required (clinician review required).
 
 Pattern review status: 45 review_required (clinician review required).
 

@@ -175,6 +175,20 @@ test("the full Turkish drafts load before the case scripts for a Turkish reader 
   assert.equal(scriptsOf(requested).length, 3);
 });
 
+test("a full dictionary is merged even when the start-up file already defined a short one under its name", async () => {
+  const merged = {};
+  const { requested, window } = boot({ caseScripts: ["case-data.js"], localeScripts: ["a-locale.js", "case-prose-locale.js"] }, { language: "tr", window: { DOCUTIS_CASE_PROSE_LOCALE: { short: "kısa" }, DOCUTIS_LOCALE: { extend: map => Object.assign(merged, map) } } });
+  window.DOCUTIS_LOAD_CASES();
+  await settle();
+  scriptsOf(requested)[0].onload();
+  await settle();
+  assert.deepEqual(merged, { short: "kısa" });
+  window.DOCUTIS_CASE_PROSE_LOCALE = { short: "kısa", full: "tam" };
+  scriptsOf(requested)[1].onload();
+  await settle();
+  assert.deepEqual(merged, { short: "kısa", full: "tam" });
+});
+
 test("an English reader opens case screens without downloading the Turkish drafts", async () => {
   const { requested, window } = boot({ caseScripts: [{ src: "case-data.js", group: "core" }], localeScripts: ["a-locale.js"] }, { window: { DOCUTIS_LOCALE: { extend() {} } } });
   await finish(requested, window.DOCUTIS_LOAD_CASES(["core"]));

@@ -1396,8 +1396,8 @@
     if (crossLink) return crossLink;
     if (Object.hasOwn(dictionary, value)) return dictionary[value];
     if (text !== value && Object.hasOwn(dictionary, text)) return dictionary[text];
-    const caseTextAge = /^Age: (\d+) years, per the (?:source )?case text$/.exec(text);
-    if (caseTextAge) return `Alter: ${caseTextAge[1]} Jahre, laut Falltext`;
+    const caseTextAge = /^Age: (\d+) years( at these photographs)?, per the (?:source )?case text$/.exec(text);
+    if (caseTextAge) return `Alter: ${caseTextAge[1]} Jahre${caseTextAge[2] ? " bei diesen Aufnahmen" : ""}, laut Falltext`;
     const caseTextSex = /^Sex: (Female|Male), per the (?:source )?case text$/.exec(text);
     if (caseTextSex) return `Geschlecht: ${caseTextSex[1] === "Female" ? "weiblich" : "männlich"}, laut Falltext`;
     let match = text.match(/^(\d+) cases? shown\. Diagnosis stays hidden until you reveal it inside a case\.$/);
@@ -1467,7 +1467,7 @@
     if (language !== "de" || window.DOCUTIS_GERMAN_CASE_LOCALE) return Promise.resolve();
     if (!germanCasesPending) germanCasesPending = new Promise(function (resolve) {
       const script = document.createElement("script");
-      script.src = "german-case-locale.js?v=split-20261223";
+      script.src = "german-case-locale.js?v=diversity-28-20261224";
       script.onload = resolve;
       script.onerror = function () { germanCasesPending = null; script.remove(); resolve(); };
       document.head.appendChild(script);
@@ -1582,7 +1582,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=split-20261223";
+      script.src = "german-locale.js?v=diversity-28-20261224";
       script.onload = warmGermanCases;
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);

@@ -111,7 +111,9 @@
           const locale = window.DOCUTIS_LOCALE;
           if (!locale || typeof locale.extend !== "function") return;
           localeGlobals.forEach(name => {
-            if (window[name] && !extended.has(name)) { extended.add(name); locale.extend(window[name]); }
+            // locale-core.js defines short versions under the same names, so compare the dictionary itself, not its name.
+            const dictionary = window[name];
+            if (dictionary && !extended.has(dictionary)) { extended.add(dictionary); locale.extend(dictionary); }
           });
         };
         for (const path of localePaths) { await loadScript(path); extendReady(); }

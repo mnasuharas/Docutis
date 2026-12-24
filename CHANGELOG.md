@@ -4,6 +4,15 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Twenty-eight cases for wider diagnostic and skin-type coverage
+
+- Add 28 cases as 14 malignant–benign comparisons, bringing the library to 149 cases and 101 true clinical-dermoscopic pairs. First cases of Kaposi sarcoma, mammary Paget disease, dermatofibrosarcoma protuberans, pyogenic granuloma, lymphangioma, angiokeratoma, ink spot lentigo and spider telangiectasia. Six cases record Fitzpatrick skin types IV to VI.
+- Images come from HIBA, DERM12345 and PAD-UFES-20 (all CC BY 4.0). Eight cases have no tissue confirmation, and their text says so. English, Turkish and German text and reasoning notes are included. See [the source audit](SOURCE_AUDIT_20261224_DIVERSITY.md).
+- All 28 are clinician review required. No earlier case, fingerprint or review decision changed.
+- Fix Turkish case and training text that stayed in English: the loader treated the short start-up dictionary as the full one and skipped the full file.
+- Translate one remaining English age line in German case text.
+- Show the shared comparison caution in Turkish and German, where it was still in English.
+
 ## [0.3.0-preview.1] — 2026-12-23
 
 Entries under this heading are repository changes after `v0.2.0-preview.1` (2026-09-30). The heading names a pre-release. It is not clinical validation. Sections further down record individual batches, and their counts describe that batch, not today's totals.
