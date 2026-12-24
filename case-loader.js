@@ -17,8 +17,9 @@
   const needs = {
     cases: ["core"],
     sources: [],
-    pattern: ["core"],
-    training: ["core"],
+    patterndata: [],
+    pattern: ["core", "patterndata"],
+    training: ["core", "patterndata"],
     cluedata: ["core"],
     clues: ["cluedata"],
     contrastdata: ["cluedata"],

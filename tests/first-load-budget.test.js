@@ -53,7 +53,7 @@ test("case data, exercises, source studies and the Turkish drafts stay out of th
 });
 
 test("every screen downloads at most 252 KB gzipped, with the groups it builds on", () => {
-  const needs = { cases: ["core"], sources: [], pattern: ["core"], training: ["core"], cluedata: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["contrastdata"] };
+  const needs = { cases: ["core"], sources: [], patterndata: [], pattern: ["core", "patterndata"], training: ["core", "patterndata"], cluedata: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["contrastdata"] };
   const studio = fs.readFileSync(path.join(root, "studio.js"), "utf8");
   const screens = [...studio.match(/const caseGroups = \{([\s\S]*?)\};/)[1].matchAll(/(\w+Module): \[([^\]]*)\]/g)].map(match => [match[1], match[2].match(/\w+/g)]);
   assert.equal(screens.length, 9);

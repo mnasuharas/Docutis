@@ -351,7 +351,7 @@ test("the rendered flow keeps the answer hidden until reveal, then teaches verif
           if (caseItem.pairedModality) assert.match(revealed, /Before dermoscopy[\s\S]*Dermoscopy added[\s\S]*Reasoning impact/);
         }
         if (caseItem.diagnosticGroundTruth.confirmationMethod === "histopathology") {
-          assert.match(revealed, /Histopathology is stated|Histopathology is the recorded/);
+          assert.match(revealed, /Histopathology is stated|Histopathology is the recorded|The public dataset metadata records histopathology/);
           assert.doesNotMatch(revealed, /No histopathology is recorded/);
         } else {
           assert.match(revealed, /No histopathology is recorded for this case/);

@@ -32610,7 +32610,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: Three violet patches within one pale field (`case-d20261224-03`)
 
-- **Exact fingerprint:** `sha256-v1:a027b76dd0b9be3464f94345c2435939e53a27bc2b52d87622a03bb59c620788`
+- **Exact fingerprint:** `sha256-v1:8e9b7e9f860a2c87ee81d359f14ed6b4562bb08de9d7d8529072a7551cb36bee`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -32700,6 +32700,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Kaposi sarcoma",
+      "supportingFeatures": [
+        "Soft-edged violet patches lie separately and show no sharply bounded chambers."
+      ],
+      "contradictingFeatures": [
+        "Both show grouped red to violet areas without a brown network."
+      ],
+      "teachingDistinction": "Grouped violet patches without clear chambers call for a wider skin examination and tissue diagnosis."
+    },
+    {
       "diagnosis": "Lymphangioma",
       "supportingFeatures": [
         "Both show grouped red to violet areas without a brown network."
@@ -32726,12 +32736,25 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-02"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-03-vessels",
+      "label": "Faint winding surface vessels",
+      "modality": "dermoscopy",
+      "specificityNote": "Fine winding vessels are visible within the soft-edged violet patches; vessels alone do not separate diagnoses.",
+      "certainty": "probably",
+      "weight": "supportive"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
-  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Lymphangioma",
+    "whyClosest": "Both show grouped red to violet areas without a brown network."
+  }
 }
 ```
 
@@ -33152,7 +33175,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A pink-white area with long branching vessels (`case-d20261224-07`)
 
-- **Exact fingerprint:** `sha256-v1:d892ef041f3d44fd70f934085f2da78e540636c954570e0c2e7ef7531846260e`
+- **Exact fingerprint:** `sha256-v1:525f35c68ae411a46282d09efd53da57529bd661670681548cfd481765f7556e`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -33242,6 +33265,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Dermatofibrosarcoma protuberans",
+      "supportingFeatures": [
+        "Long branching vessels cross a pink-white area."
+      ],
+      "contradictingFeatures": [
+        "Both show a pink area with whitish parts."
+      ],
+      "teachingDistinction": "Branching vessels are not specific for basal cell carcinoma; a firm, slowly enlarging lesion with this view needs tissue diagnosis."
+    },
+    {
       "diagnosis": "Dermatofibroma",
       "supportingFeatures": [
         "Both show a pink area with whitish parts."
@@ -33268,12 +33301,33 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-04"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-07-arbor",
+      "label": "Long branching red vessels",
+      "modality": "dermoscopy",
+      "specificityNote": "Long branching red vessels cross the pink-white field; branching vessels occur across different lesions.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    },
+    {
+      "id": "pat-d20261224-07-fine",
+      "label": "Fine surface vessels",
+      "modality": "dermoscopy",
+      "specificityNote": "Fine red vessels lie between the larger branching vessels in the dermoscopic field.",
+      "certainty": "clearly_visible",
+      "weight": "supportive"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
-  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Dermatofibroma",
+    "whyClosest": "Both show a pink area with whitish parts."
+  }
 }
 ```
 
@@ -33470,7 +33524,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A round black nodule on the trunk (`case-d20261224-09`)
 
-- **Exact fingerprint:** `sha256-v1:359f4b9f68d649ba9e6389ced764f374b171db406e6a5b050d7c14c719c0b16f`
+- **Exact fingerprint:** `sha256-v1:afefdaf985b0da8fb498a191824974e47c5e4de69829b25605a23015e36ddec6`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -33589,6 +33643,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Cutaneous melanoma",
+      "supportingFeatures": [
+        "The nodule mixes black, blue-gray and red areas, with crust and bleeding."
+      ],
+      "contradictingFeatures": [
+        "Both contain black and blue tones."
+      ],
+      "teachingDistinction": "A blue-black nodule with several colors and bleeding needs prompt tissue diagnosis; dark color alone cannot separate it from a vascular lesion."
+    },
+    {
       "diagnosis": "Angiokeratoma",
       "supportingFeatures": [
         "Both contain black and blue tones."
@@ -33615,12 +33679,33 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-05"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-09-papule",
+      "label": "Solitary dark nodule",
+      "modality": "clinical",
+      "specificityNote": "A sharply outlined round black nodule stands on trunk skin; a single clinical look is not a diagnosis.",
+      "certainty": "clearly_visible",
+      "weight": "supportive"
+    },
+    {
+      "id": "pat-d20261224-09-color",
+      "label": "Black, blue-gray and red tones",
+      "modality": "clinical",
+      "specificityNote": "Several dark and red tones sit together in one lesion; color mix alone does not name a lesion.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Angiokeratoma",
+    "whyClosest": "Both contain black and blue tones."
+  },
   "pairedModality": {
     "clinicalObservation": "A black, sharply outlined round nodule stands on hairy trunk skin; smaller red and brown spots lie nearby.",
     "dermoscopicObservation": "Dermoscopy shows a black to blue-gray nodule with red areas, whitish streaks, a dark crusted edge and fresh blood at the upper side.",
@@ -34150,7 +34235,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A multicolored plaque in hair-bearing skin (`case-d20261224-13`)
 
-- **Exact fingerprint:** `sha256-v1:43d0783bbd0e60f2fb16fb48f0cd3ce4649604ea9995c9d95bfadfa7bf175f52`
+- **Exact fingerprint:** `sha256-v1:2769a13060427bc1e3f5e90016ba08154d053a8a7dfa3e50b2f7e06e4163410f`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -34269,6 +34354,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Cutaneous melanoma",
+      "supportingFeatures": [
+        "Brown, blue-gray and black areas have an irregular edge and separate spots nearby."
+      ],
+      "contradictingFeatures": [
+        "Both are raised brown lesions in hair-bearing skin."
+      ],
+      "teachingDistinction": "Several colors, an irregular edge and separate pigment spots count together; hair can hide lesions, so part it and examine the whole area."
+    },
+    {
       "diagnosis": "Seborrheic keratosis",
       "supportingFeatures": [
         "Both are raised brown lesions in hair-bearing skin."
@@ -34295,12 +34390,33 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-07"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-13-color",
+      "label": "Dark brown and black tones",
+      "modality": "clinical",
+      "specificityNote": "Dark brown, blue-gray and black areas sit together in one irregular plaque.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    },
+    {
+      "id": "pat-d20261224-13-patch",
+      "label": "Irregularly bordered dark plaque",
+      "modality": "clinical",
+      "specificityNote": "An irregularly bordered brown-to-black plaque lies in hair-bearing skin.",
+      "certainty": "clearly_visible",
+      "weight": "supportive"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Seborrheic keratosis",
+    "whyClosest": "Both are raised brown lesions in hair-bearing skin."
+  },
   "pairedModality": {
     "clinicalObservation": "A dark brown to black, irregularly bordered plaque lies in hair-bearing skin, with small brown spots beside it.",
     "dermoscopicObservation": "Dermoscopy shows brown, blue-gray and black areas with an irregular edge, dark dots and separate pigment spots nearby.",
@@ -34514,7 +34630,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A notched dark lesion on the trunk (`case-d20261224-15`)
 
-- **Exact fingerprint:** `sha256-v1:cf189bb6304382e423b64406b88ed8a54c5db3b508ee93442c22c9ea5e73919a`
+- **Exact fingerprint:** `sha256-v1:65a101b00aef319419e474bae67c5281b6ee5b397167fc86d83f49cb367427c7`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -34633,6 +34749,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Cutaneous melanoma",
+      "supportingFeatures": [
+        "Pigment is uneven, with a jagged edge and a pointed extension."
+      ],
+      "contradictingFeatures": [
+        "Both show very dark pigment."
+      ],
+      "teachingDistinction": "Asymmetry, uneven pigment and a jagged edge count together; a small size does not make such a lesion harmless."
+    },
+    {
       "diagnosis": "Ink spot lentigo",
       "supportingFeatures": [
         "Both show very dark pigment."
@@ -34659,12 +34785,33 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-08"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-15-notch",
+      "label": "Notched lesion border",
+      "modality": "clinical",
+      "specificityNote": "The clinical outline shows clear notches and an asymmetric shape.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    },
+    {
+      "id": "pat-d20261224-15-color",
+      "label": "Dark brown and black tones",
+      "modality": "clinical",
+      "specificityNote": "Several dark and red tones sit together in one lesion; color mix alone does not name a lesion.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Ink spot lentigo",
+    "whyClosest": "Both show very dark pigment."
+  },
   "pairedModality": {
     "clinicalObservation": "A dark brown to black lesion with notched borders lies on the trunk; its shape is asymmetric.",
     "dermoscopicObservation": "Dermoscopy shows uneven dark brown pigment with a jagged edge, a lighter area at the top and a pointed extension to one side.",
@@ -34696,7 +34843,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: Thin black lines across reddish-brown skin (`case-d20261224-16`)
 
-- **Exact fingerprint:** `sha256-v1:163801686c916343f9e76cfed692f4d6dfb52134679edfe1624a1122f51b4022`
+- **Exact fingerprint:** `sha256-v1:376b0cb6b2932f100b81ab33579896c71b9d437263718a2316681fabb2f7c443`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -34785,6 +34932,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Ink spot lentigo",
+      "supportingFeatures": [
+        "Thin black lines repeat in a similar way across the field."
+      ],
+      "contradictingFeatures": [
+        "Both show very dark pigment."
+      ],
+      "teachingDistinction": "A very dark but thin and evenly repeated net can belong to a benign lentigo; if the pattern differs within the lesion, melanoma must be excluded."
+    },
+    {
       "diagnosis": "Cutaneous melanoma",
       "supportingFeatures": [
         "Both show very dark pigment."
@@ -34811,12 +34968,25 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-08"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-16-net",
+      "label": "Uneven black reticulated net",
+      "modality": "dermoscopy",
+      "specificityNote": "Many thin, broken black lines form an irregular net across the field; this look needs context.",
+      "certainty": "clearly_visible",
+      "weight": "conflicting"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
-  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Cutaneous melanoma",
+    "whyClosest": "Both show very dark pigment."
+  }
 }
 ```
 
@@ -35195,7 +35365,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A dark eroded plaque on brown skin (`case-d20261224-19`)
 
-- **Exact fingerprint:** `sha256-v1:95398d3e6d170cbe587452ad1c55e1fb3deb45824edd3437327f92e9ecc7ec4e`
+- **Exact fingerprint:** `sha256-v1:d5dba7ca8395915b467d838ca284d415ec59bf740c8d9346707937332dfa9c54`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -35286,6 +35456,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Basal cell carcinoma",
+      "supportingFeatures": [
+        "The shiny uneven plaque is crusted and eroded."
+      ],
+      "contradictingFeatures": [
+        "Both are dark raised lesions on brown skin."
+      ],
+      "teachingDistinction": "On darker skin, basal cell carcinoma is often pigmented; shine, erosion and crust are important clues when redness is less visible."
+    },
+    {
       "diagnosis": "Seborrheic keratosis",
       "supportingFeatures": [
         "Both are dark raised lesions on brown skin."
@@ -35312,12 +35492,33 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-10"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-19-erosion",
+      "label": "Small red-black eroded areas",
+      "modality": "clinical",
+      "specificityNote": "Red-black eroded areas with crust sit on a shiny dark plaque.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    },
+    {
+      "id": "pat-d20261224-19-color",
+      "label": "Blue-gray and black tones",
+      "modality": "clinical",
+      "specificityNote": "Blue-gray and black tones appear together on brown skin.",
+      "certainty": "clearly_visible",
+      "weight": "supportive"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
-  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Seborrheic keratosis",
+    "whyClosest": "Both are dark raised lesions on brown skin."
+  }
 }
 ```
 
@@ -35469,7 +35670,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A notched black and blue-gray lesion (`case-d20261224-21`)
 
-- **Exact fingerprint:** `sha256-v1:6c70801252c0a761bbe7658b124a138c110cf0abc841e65a1cb137d8314cbb5f`
+- **Exact fingerprint:** `sha256-v1:f77648cc48df5f7cb7a46b9cb6b08fdcada3441e2b9bba88e5b6b70d6da5bd72`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -35560,6 +35761,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Cutaneous melanoma",
+      "supportingFeatures": [
+        "Several colors, deep notches and a raised part occur together."
+      ],
+      "contradictingFeatures": [
+        "Both are dark lesions with a visible border."
+      ],
+      "teachingDistinction": "Several colors, deep notches and a raised part together call for prompt tissue diagnosis, whatever the skin type."
+    },
+    {
       "diagnosis": "Seborrheic keratosis",
       "supportingFeatures": [
         "Both are dark lesions with a visible border."
@@ -35586,12 +35797,41 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-11"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-21-notch",
+      "label": "Notched lesion border",
+      "modality": "clinical",
+      "specificityNote": "The clinical outline shows clear notches and an asymmetric shape.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    },
+    {
+      "id": "pat-d20261224-21-color",
+      "label": "Dark brown and black tones",
+      "modality": "clinical",
+      "specificityNote": "Several dark and red tones sit together in one lesion; color mix alone does not name a lesion.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    },
+    {
+      "id": "pat-d20261224-21-thick",
+      "label": "Asymmetric thicker raised part",
+      "modality": "clinical",
+      "specificityNote": "One side rises as a thicker black part within a strongly asymmetric lesion.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
-  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Seborrheic keratosis",
+    "whyClosest": "Both are dark lesions with a visible border."
+  }
 }
 ```
 
@@ -35880,7 +36120,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A light brown raised lesion with a cracked surface (`case-d20261224-24`)
 
-- **Exact fingerprint:** `sha256-v1:7b964411d58261f8ceeb442854758712bfcb3bed2dcb5bf162d082ddb6021eeb`
+- **Exact fingerprint:** `sha256-v1:f06c8e4b72f535af4d685bf2a9e00301c7903c880e1dbe3de052d098333ce9ec`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -35970,6 +36210,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Seborrheic keratosis",
+      "supportingFeatures": [
+        "The dry, finely cracked surface has a sharp border and no thick crust."
+      ],
+      "contradictingFeatures": [
+        "Both are raised lesions with a rough surface."
+      ],
+      "teachingDistinction": "A dry, cracked surface with a sharp border fits the source label, which rests on expert consensus; a painful, growing or firm lesion needs tissue diagnosis."
+    },
+    {
       "diagnosis": "Squamous cell carcinoma",
       "supportingFeatures": [
         "Both are raised lesions with a rough surface."
@@ -35996,12 +36246,25 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-12"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-24-rough",
+      "label": "Raised cracked rough surface",
+      "modality": "clinical",
+      "specificityNote": "A raised light brown lesion has a dry, finely cracked surface and a sharp border.",
+      "certainty": "clearly_visible",
+      "weight": "supportive"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
-  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Squamous cell carcinoma",
+    "whyClosest": "Both are raised lesions with a rough surface."
+  }
 }
 ```
 
@@ -36016,7 +36279,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A small crust beside branching vessels (`case-d20261224-25`)
 
-- **Exact fingerprint:** `sha256-v1:50c9f4fb3cfaaf92f40673cb86d1d5259f1d566a999bc19432e98f72185554d6`
+- **Exact fingerprint:** `sha256-v1:9d9c638282628f5711fd5146265787bbe1b9ac5f5501880364234dfe67534b43`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -36135,6 +36398,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Basal cell carcinoma",
+      "supportingFeatures": [
+        "Branching vessels accompany a crusted center and a pink-white area."
+      ],
+      "contradictingFeatures": [
+        "Both show visible branching red vessels."
+      ],
+      "teachingDistinction": "A crust that does not heal, together with branching vessels, needs tissue diagnosis; branching vessels alone also occur in harmless skin changes."
+    },
+    {
       "diagnosis": "Spider telangiectasia",
       "supportingFeatures": [
         "Both show visible branching red vessels."
@@ -36161,12 +36434,33 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-13"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-25-arbor",
+      "label": "Branching red vessels beside crust",
+      "modality": "dermoscopy",
+      "specificityNote": "Branching red vessels lie beside a crusted center and a pink-white area.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    },
+    {
+      "id": "pat-d20261224-25-vessels",
+      "label": "Fine red vessels on shiny pink skin",
+      "modality": "clinical",
+      "specificityNote": "Fine red vessels lie near a small crust on a shiny pink clinical area.",
+      "certainty": "clearly_visible",
+      "weight": "supportive"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Spider telangiectasia",
+    "whyClosest": "Both show visible branching red vessels."
+  },
   "pairedModality": {
     "clinicalObservation": "A small yellow-brown crust sits on a shiny pink area, with fine red vessels nearby.",
     "dermoscopicObservation": "Dermoscopy shows a yellow-brown crusted center, a pink-white area beside it and branching red vessels nearby.",
@@ -36198,7 +36492,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: Fine red vessels around a central point (`case-d20261224-26`)
 
-- **Exact fingerprint:** `sha256-v1:ad4f79e992fd189e5cfe019ac09d70def3878deea6dd5231e0c06d7d9955584b`
+- **Exact fingerprint:** `sha256-v1:b6328eb7518685de4ee1f8982ac1f26161b7a9ec35aa8b4be73c1110ce164c5b`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -36287,6 +36581,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Spider telangiectasia",
+      "supportingFeatures": [
+        "Vessels spread from one point, without crust, ulcer or nodule."
+      ],
+      "contradictingFeatures": [
+        "Both show visible branching red vessels."
+      ],
+      "teachingDistinction": "Vessels spreading from one point fit the benign source label; a crust, shiny nodule or ulcer beside vessels changes the assessment."
+    },
+    {
       "diagnosis": "Basal cell carcinoma",
       "supportingFeatures": [
         "Both show visible branching red vessels."
@@ -36313,12 +36617,25 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-13"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-26-telang",
+      "label": "Fine red vessels from a central point",
+      "modality": "dermoscopy",
+      "specificityNote": "Fine red vessels spread outward from a central point on pale pink skin.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
-  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Basal cell carcinoma",
+    "whyClosest": "Both show visible branching red vessels."
+  }
 }
 ```
 
@@ -36333,7 +36650,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A black area off-center in a brown patch (`case-d20261224-27`)
 
-- **Exact fingerprint:** `sha256-v1:8e0af855f526fe5195b95109ea5ac3f5b882c2f257e56fcec9f9f158f6a05b36`
+- **Exact fingerprint:** `sha256-v1:26e0b888c1de01ab5b03141da6cfa01c100a9e986a82ff8184dbfd79aecc73fe`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -36452,6 +36769,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Cutaneous melanoma",
+      "supportingFeatures": [
+        "The dark notched area sits off-center, with a pink zone beside it."
+      ],
+      "contradictingFeatures": [
+        "Both show a black area with pink and brown zones on the leg."
+      ],
+      "teachingDistinction": "A dark raised area that sits off-center in a flat patch is a warning sign; the lesion needs tissue diagnosis."
+    },
+    {
       "diagnosis": "Dermatofibroma",
       "supportingFeatures": [
         "Both show a black area with pink and brown zones on the leg."
@@ -36478,12 +36805,25 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-14"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-27-focus",
+      "label": "Raised black focus in a brown patch",
+      "modality": "clinical",
+      "specificityNote": "A black raised area sits off-center within a flatter light brown patch.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Dermatofibroma",
+    "whyClosest": "Both show a black area with pink and brown zones on the leg."
+  },
   "pairedModality": {
     "clinicalObservation": "A black raised area lies off-center in a light brown patch on hairy leg skin; a small pink zone borders it.",
     "dermoscopicObservation": "Dermoscopy shows a blue-black, notched area off-center within a light brown patch and a bright pink area beside it.",
@@ -36515,7 +36855,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A dark ring around a pink center (`case-d20261224-28`)
 
-- **Exact fingerprint:** `sha256-v1:5b165dd2686b70b379fde02f73df67cb87c4dda931fa8e309a1e690c623344df`
+- **Exact fingerprint:** `sha256-v1:57f478f752fb5ed6eaacf2d6629457824fabaf97fd48f82a70fca3693cf7a0f5`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -36634,6 +36974,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Dermatofibroma",
+      "supportingFeatures": [
+        "The dark partial ring and brown halo are arranged around one center."
+      ],
+      "contradictingFeatures": [
+        "Both show a black area with pink and brown zones on the leg."
+      ],
+      "teachingDistinction": "The centered arrangement fits the tissue-confirmed benign label, but such dark pigment can imitate melanoma; unusual forms need tissue diagnosis."
+    },
+    {
       "diagnosis": "Cutaneous melanoma",
       "supportingFeatures": [
         "Both show a black area with pink and brown zones on the leg."
@@ -36660,12 +37010,25 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-d20261224-14"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-d20261224-28-pale",
+      "label": "Paler center inside a dark ring",
+      "modality": "clinical",
+      "specificityNote": "A pink-brown center is surrounded by a small dark ring and a narrow brown halo.",
+      "certainty": "clearly_visible",
+      "weight": "supportive"
+    }
+  ],
   "annotations": [],
   "localization": null,
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "closestMimic": {
+    "name": "Cutaneous melanoma",
+    "whyClosest": "Both show a black area with pink and brown zones on the leg."
+  },
   "pairedModality": {
     "clinicalObservation": "A small dark ring surrounds a pink-brown center on the leg; a narrow brown halo lies outside it.",
     "dermoscopicObservation": "Dermoscopy shows a black, crusted-looking partial ring around a pink-violet center with a small white spot, and a soft brown halo.",
@@ -39889,7 +40252,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: An olive-brown patch among branching vessels (`case-m20261224-01`)
 
-- **Exact fingerprint:** `sha256-v1:8a9c79b7c842cb92933f8e7e5a6bfb1dfaa05bcbfe7439670ab3790da34d8a6f`
+- **Exact fingerprint:** `sha256-v1:f2b120ef79712becd3567250d914edbb62b3cea1f3e770b9d3bcfad328e2dd72`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -39980,6 +40343,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "The patch is olive-brown throughout and has no almost black area."
+      ],
+      "contradictingFeatures": [
+        "Both are brown patches on the head with small pale openings."
+      ],
+      "teachingDistinction": "On sun-damaged head skin, uneven pigment and gray-brown dots weigh more than the wide vessels, which also run through the surrounding skin."
+    },
+    {
       "diagnosis": "Invasive melanoma",
       "supportingFeatures": [
         "Both are brown patches on the head with small pale openings."
@@ -40011,9 +40384,22 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-m20261224-01"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-m20261224-01-vessels",
+      "label": "Branching background vessels",
+      "modality": "dermoscopy",
+      "specificityNote": "Many branching red vessels cross the patch and the surrounding sun-damaged skin.",
+      "certainty": "clearly_visible",
+      "weight": "conflicting"
+    }
+  ],
   "annotations": [],
   "localization": null,
+  "closestMimic": {
+    "name": "Invasive melanoma",
+    "whyClosest": "Both are brown patches on the head with small pale openings."
+  },
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
@@ -40031,7 +40417,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A brown patch with a black jagged spot at its edge (`case-m20261224-02`)
 
-- **Exact fingerprint:** `sha256-v1:8c535f82037689962fd38f09fdfb1cf00ae00cfeec0d3894343e3c21f0d1b515`
+- **Exact fingerprint:** `sha256-v1:dfac25f44f4e9ffcdc28eac007d8b81275d53db795426d114780640d2d24884f`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -40122,6 +40508,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "A small, almost black, jagged area stands apart at the edge."
+      ],
+      "contradictingFeatures": [
+        "Both are brown patches on the head with small pale openings."
+      ],
+      "teachingDistinction": "Describe the almost black, jagged area first; when tissue is taken, the most suspicious part must not be missed."
+    },
+    {
       "diagnosis": "Melanoma in situ",
       "supportingFeatures": [
         "Both are brown patches on the head with small pale openings."
@@ -40153,9 +40549,22 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-m20261224-01"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-m20261224-02-vessels",
+      "label": "Fine vessels on pink background skin",
+      "modality": "dermoscopy",
+      "specificityNote": "Fine red vessels cross the pink skin around the brown areas.",
+      "certainty": "clearly_visible",
+      "weight": "weak"
+    }
+  ],
   "annotations": [],
   "localization": null,
+  "closestMimic": {
+    "name": "Melanoma in situ",
+    "whyClosest": "Both are brown patches on the head with small pale openings."
+  },
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
@@ -40315,7 +40724,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: Broken dark arcs around a paler center (`case-m20261224-04`)
 
-- **Exact fingerprint:** `sha256-v1:8a9644a404934dec25a6d44c97eee3fe6ce9458d40607790d633a9c7df7b504b`
+- **Exact fingerprint:** `sha256-v1:febf738fda4596240974aa5e06c7c04bebedff1fee85a5960a1efe1cd78d7fc1`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -40406,6 +40815,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Dark gray-brown lines join around the hair openings."
+      ],
+      "contradictingFeatures": [
+        "Both lie on pink head skin with short hairs and pale openings."
+      ],
+      "teachingDistinction": "Gray-brown pigment that joins up between hair openings is a warning pattern on the head, even when the melanoma is thin."
+    },
+    {
       "diagnosis": "Melanoma in situ",
       "supportingFeatures": [
         "Both lie on pink head skin with short hairs and pale openings."
@@ -40437,9 +40856,22 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-m20261224-02"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-m20261224-04-net",
+      "label": "Angular net-like dark lines",
+      "modality": "dermoscopy",
+      "specificityNote": "Dark gray-brown pigment runs between pale openings and joins into angular net-like lines.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
+  "closestMimic": {
+    "name": "Melanoma in situ",
+    "whyClosest": "Both lie on pink head skin with short hairs and pale openings."
+  },
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
@@ -40599,7 +41031,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A large raised nodule in red and blue-black (`case-m20261224-06`)
 
-- **Exact fingerprint:** `sha256-v1:fb58783efbe0f1e2b41be2400b126517948b058bf2d86ed8c71415a84c11a6c0`
+- **Exact fingerprint:** `sha256-v1:bf24a3ee90e65ab05f6c008df195e92fe3146bd5615a97bd5ed4f5aaf18c4c55`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -40690,6 +41122,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "The lesion is clearly raised, with irregular vessels and blue-black color."
+      ],
+      "contradictingFeatures": [
+        "Both are large dark lesions on the trunk."
+      ],
+      "teachingDistinction": "A raised nodule with blue-black color, irregular vessels and white areas needs urgent tissue diagnosis; such features are linked with invasive melanoma."
+    },
+    {
       "diagnosis": "Melanoma in situ",
       "supportingFeatures": [
         "Both are large dark lesions on the trunk."
@@ -40721,9 +41163,22 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-m20261224-03"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-m20261224-06-vessels",
+      "label": "Irregular vessels of different shapes",
+      "modality": "dermoscopy",
+      "specificityNote": "Irregular red vessels of different shapes sit beside shiny white and blue-black areas.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
+  "closestMimic": {
+    "name": "Melanoma in situ",
+    "whyClosest": "Both are large dark lesions on the trunk."
+  },
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
@@ -40741,7 +41196,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A light patch with an almost black lower edge (`case-m20261224-07`)
 
-- **Exact fingerprint:** `sha256-v1:337a4b3b5790e36eb64ef7181589f7482069f5af94a5c35adbb9600bf8f8dbdc`
+- **Exact fingerprint:** `sha256-v1:5b6fc95fee607f152cfbbcdadf003a5e60b4ac48ac9956dcfd7eba33a7951e1d`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -40832,6 +41287,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "The dark area is almost black and has thick branching lines."
+      ],
+      "contradictingFeatures": [
+        "Both are light brown lesions with one dark area off-center."
+      ],
+      "teachingDistinction": "A very dark area off-center in a light patch is an important clue to early melanoma, even in a small lesion."
+    },
+    {
       "diagnosis": "Invasive melanoma",
       "supportingFeatures": [
         "Both are light brown lesions with one dark area off-center."
@@ -40863,9 +41328,22 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-m20261224-04"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-m20261224-07-net",
+      "label": "Thick dark branching lines at one edge",
+      "modality": "dermoscopy",
+      "specificityNote": "Thick dark branching lines meet in an almost black area at the lower edge of a light patch.",
+      "certainty": "probably",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
+  "closestMimic": {
+    "name": "Invasive melanoma",
+    "whyClosest": "Both are light brown lesions with one dark area off-center."
+  },
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
@@ -41309,7 +41787,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A bent dark lesion with a notched outline (`case-m20261224-11`)
 
-- **Exact fingerprint:** `sha256-v1:125eed818737d9199cea2697bfec83fd6a3cfddbd2f9d853cea821127aea4bd1`
+- **Exact fingerprint:** `sha256-v1:47622ccde5f76776cd7aa69786aee7bf35bed892e77d336151615051e6de0eee`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -41400,6 +41878,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "The lesion stays brown throughout, with a dark net in its lower part."
+      ],
+      "contradictingFeatures": [
+        "Both are dark, asymmetric lesions with an uneven outline on the trunk."
+      ],
+      "teachingDistinction": "Shape, edge and net differ from one end to the other; this asymmetry counts more than dark color alone."
+    },
+    {
       "diagnosis": "Invasive melanoma",
       "supportingFeatures": [
         "Both are dark, asymmetric lesions with an uneven outline on the trunk."
@@ -41431,9 +41919,22 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-m20261224-06"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-m20261224-11-net",
+      "label": "Uneven dark pigment net",
+      "modality": "dermoscopy",
+      "specificityNote": "A dark net with small pale openings appears in the lower part while the upper part is more evenly brown.",
+      "certainty": "clearly_visible",
+      "weight": "major"
+    }
+  ],
   "annotations": [],
   "localization": null,
+  "closestMimic": {
+    "name": "Invasive melanoma",
+    "whyClosest": "Both are dark, asymmetric lesions with an uneven outline on the trunk."
+  },
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
@@ -43155,7 +43656,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A round pink-brown lesion with a darker side (`case-m20261224-24`)
 
-- **Exact fingerprint:** `sha256-v1:bdc88a3cc583906fac3ca7ca16dc012ca6009708192a8455f62f7d333121fe47`
+- **Exact fingerprint:** `sha256-v1:a93676e21aafeb4fb07ec1f402619ddb531521229bf00c43898193e90984165e`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -43246,6 +43747,16 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
+      "diagnosis": "Lichen planus-like keratosis",
+      "supportingFeatures": [
+        "A gray-brown, finely dotted area lies at one side."
+      ],
+      "contradictingFeatures": [
+        "Both are small blurred pink-brown lesions on the arm."
+      ],
+      "teachingDistinction": "An inflamed benign keratosis can look like this, but the image alone does not separate it from a pale melanoma."
+    },
+    {
       "diagnosis": "Melanoma in situ",
       "supportingFeatures": [
         "Both are small blurred pink-brown lesions on the arm."
@@ -43277,9 +43788,22 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     "cmp-m20261224-12"
   ],
   "recordedScreeningDecision": null,
-  "patterns": [],
+  "patterns": [
+    {
+      "id": "pat-m20261224-24-vessels",
+      "label": "Fine red vessels on surrounding skin",
+      "modality": "dermoscopy",
+      "specificityNote": "Fine red vessels lie on the skin around the blurred pink-brown lesion.",
+      "certainty": "clearly_visible",
+      "weight": "weak"
+    }
+  ],
   "annotations": [],
   "localization": null,
+  "closestMimic": {
+    "name": "Melanoma in situ",
+    "whyClosest": "Both are small blurred pink-brown lesions on the arm."
+  },
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
