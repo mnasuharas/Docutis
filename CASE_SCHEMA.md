@@ -5,18 +5,18 @@ Structured educational cases live in `case-data.js` as `window.DOCUTIS_CASES` (s
 <!-- BEGIN GENERATED CASE COUNTS -->
 ### Current case registry — generated
 
-169 cases, 283 stored case image records, 112 true clinical-dermoscopic pairs and 45 canonical patterns.
+193 cases, 307 stored case image records, 112 true clinical-dermoscopic pairs and 45 canonical patterns.
 
-The separate, multi-asset clinical-governance register contains 201 review units; 196 are review required. Its reference-asset decisions do not approve case or pattern teaching.
+The separate, multi-asset clinical-governance register contains 225 review units; 220 are review required. Its reference-asset decisions do not approve case or pattern teaching.
 
 | Registry measure | Current count |
 | --- | --- |
-| Cases | 169 |
-| Stored case image records | 283 |
+| Cases | 193 |
+| Stored case image records | 307 |
 | Auditable clinical–dermoscopy same-lesion pairs | 112 |
 | Canonical patterns derived from cases | 45 |
 
-Case review status: 169 review_required (clinician review required).
+Case review status: 193 review_required (clinician review required).
 
 Pattern review status: 45 review_required (clinician review required).
 
@@ -174,7 +174,7 @@ Use `dataset_metadata` only when the source explicitly records histopathology as
 
 ## Required editorial value gate
 
-Every case has a `valueGate` object: a non-empty `criteria` array and a short, case-specific `justification`. Allowed criteria are `histopath_confirmed_pair`, `teachable_diagnostic_structure`, `benign_malignant_contrast`, `inflammatory_infectious_contrast` (a stored comparison links one infectious and one inflammatory case), and `special_site_gap` (explicit acral, nail or face site). `needs_review` is an exclusive unresolved state, not a passed gate. Never infer a facial site from “head and neck”.
+Every case has a `valueGate` object: a non-empty `criteria` array and a short, case-specific `justification`. Allowed criteria are `histopath_confirmed_pair`, `teachable_diagnostic_structure`, `benign_malignant_contrast`, `inflammatory_infectious_contrast` (a stored comparison links one infectious and one inflammatory case), `in_situ_invasive_contrast` (a stored comparison links one melanoma in situ and one invasive melanoma, both with histopathology as the confirmation method), and `special_site_gap` (explicit acral, nail or face site). `needs_review` is an exclusive unresolved state, not a passed gate. Never infer a facial site from “head and neck”.
 
 Pattern-rich records (non-empty `patterns` or `dermoscopicFeatures`) need `diagnosticStructures` referencing existing positive case-pattern IDs or tokens, canonical diagnostic structures, and the stored modality-compatible image IDs. Clinical morphology references stay clinical. The teachable dermoscopic structure criterion requires a dermoscopic image; clinical photographs, captions, context, annotation artifacts and uncertain/not-visible patterns cannot establish it. Ambiguous multi-image assignments stay unassigned. No ROIs or locations are created.
 

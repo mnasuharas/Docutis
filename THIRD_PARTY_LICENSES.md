@@ -120,6 +120,30 @@ Total third-party raster media files catalogued: **552**.
 | `assets/media/cases/batch-20261224-inflammatory/19-clinical.jpg` | Cases (case-data.js) | Di Guardo A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.10.070) |
 | `assets/media/cases/batch-20261224-inflammatory/19-dermoscopy.jpg` | Cases (case-data.js) | Di Guardo A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.10.070) |
 | `assets/media/cases/batch-20261224-inflammatory/20-clinical.jpg` | Cases (case-data.js) | Stoyanova Z and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/reports9010004) |
+| `assets/media/cases/batch-20261224-early/01-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_8710108/) |
+| `assets/media/cases/batch-20261224-early/02-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_8907232/) |
+| `assets/media/cases/batch-20261224-early/03-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_3056854/) |
+| `assets/media/cases/batch-20261224-early/04-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_2448897/) |
+| `assets/media/cases/batch-20261224-early/05-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_6620748/) |
+| `assets/media/cases/batch-20261224-early/06-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_9517555/) |
+| `assets/media/cases/batch-20261224-early/07-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_6119202/) |
+| `assets/media/cases/batch-20261224-early/08-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_6792899/) |
+| `assets/media/cases/batch-20261224-early/09-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_9786863/) |
+| `assets/media/cases/batch-20261224-early/10-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_8256480/) |
+| `assets/media/cases/batch-20261224-early/11-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_4615762/) |
+| `assets/media/cases/batch-20261224-early/12-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_6959281/) |
+| `assets/media/cases/batch-20261224-early/13-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_7254359/) |
+| `assets/media/cases/batch-20261224-early/14-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_3323866/) |
+| `assets/media/cases/batch-20261224-early/15-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_5296963/) |
+| `assets/media/cases/batch-20261224-early/16-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_8308321/) |
+| `assets/media/cases/batch-20261224-early/17-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_5744196/) |
+| `assets/media/cases/batch-20261224-early/18-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_9354524/) |
+| `assets/media/cases/batch-20261224-early/19-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_7755096/) |
+| `assets/media/cases/batch-20261224-early/20-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_5133582/) |
+| `assets/media/cases/batch-20261224-early/21-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_7092052/) |
+| `assets/media/cases/batch-20261224-early/22-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_2398564/) |
+| `assets/media/cases/batch-20261224-early/23-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_3162213/) |
+| `assets/media/cases/batch-20261224-early/24-dermoscopy.jpg` | Cases (case-data.js) | Memorial Sloan Kettering Cancer Center | CC0 1.0 | [Source](https://api.isic-archive.com/images/ISIC_6825567/) |
 | `assets/media/cases/batch-20261203-contrast/01-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_0973304/) |
 | `assets/media/cases/batch-20261203-contrast/01-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_9323828/) |
 | `assets/media/cases/batch-20261203-contrast/02-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_0962020/) |

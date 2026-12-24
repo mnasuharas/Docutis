@@ -2575,6 +2575,145 @@
     return { cases, pairs, comparisons, diagnoses: [["secondary-syphilis","infectious"],["cutaneous-larva-migrans","infectious"],["erythema-migrans","infectious"],["cutaneous-leishmaniasis","infectious"],["pityriasis-rosea-like-eruption","inflammatory"],["hyperkeratotic-hand-eczema","inflammatory"],["erythema-annulare-centrifugum","inflammatory"],["palmoplantar-psoriasis","inflammatory"]].map(([diseaseId, mimicGroup]) => linkage(diseaseId, mimicGroup)) };
   }());
 
+  /* Early melanoma batch of 24 December 2026, kept as compact rows and expanded on load to the same record shape as every other case.
+     Row: diagnosis key, level, site, Breslow thickness in mm, ulceration, Fitzpatrick type, age, sex, largest diameter in mm, lesion ID,
+     title, two observations, teaching line, comparison line, then the image (ISIC ID, output size, source size, source SHA-256, output SHA-256).
+     Rows 1 to 16 set a melanoma in situ beside an invasive melanoma; rows 17 to 24 set a melanoma in situ beside a benign look-alike. */
+  const earlyRows = [
+    ["mis", "m", "Head and neck", "", 0, "III", 85, "male", "13.2", "IL_4362949", "An olive-brown patch among branching vessels", "Dermoscopy shows a broad olive-brown patch with an uneven outline on skin crossed by many branching red vessels.", "Pigment is darker at the upper and lower left, fine gray-brown dots are scattered over it, and small pale openings interrupt the color.", "On sun-damaged head skin, uneven pigment and gray-brown dots weigh more than the wide vessels, which also run through the surrounding skin.", "The patch is olive-brown throughout and has no almost black area.", ["ISIC_8710108", 1420, 1065, 3264, 2448, "4f1c9b151a6653ab9794e4752561ea89cb19c0a62baf6116f57d8e8671a54286", "a82aaaf604b0e473465c3ca194eba054ea1ccc0e8f64c7cdbd0897644debbb5e"]],
+    ["inv", "m", "Head and neck", "0.8", 0, "III", 65, "male", "9.5", "IL_8524699", "A brown patch with a black jagged spot at its edge", "Several brown areas of different darkness lie on pink skin with fine vessels; pigment outlines small pale openings.", "A small, almost black, jagged area sits at one edge, apart from the brown center.", "Describe the almost black, jagged area first; when tissue is taken, the most suspicious part must not be missed.", "A small, almost black, jagged area stands apart at the edge.", ["ISIC_8907232", 1420, 1065, 3264, 2448, "a57d72f59b30fe9ed9dfef3687c7eb8789de643ffba3f76126e20fee02425133", "8ba8ce84c380424c7942257f12b1fbfd9624a5c5660b561e419efeca1c15ad18"]],
+    ["mis", "a", "Head and neck", "", 0, "II", 75, "male", "7.2", "IL_5039053", "A quiet reddish-brown patch between short hairs", "A light reddish-brown patch with a soft outline lies on pink skin with short dark hairs.", "Many small pale openings interrupt an almost even brown color; no dark area stands out.", "An almost even light brown patch can still be melanoma in situ; on the head, a quiet image does not exclude it.", "The color is light and almost even, without dark lines.", ["ISIC_3056854", 1420, 1065, 3264, 2448, "8a36e3cfd9df4a6ed6852948689944ef35aa8519162445170bf52903fd00cc30", "02297d7c9ec0c843c8009219179ccc5fe22d22d1da425974d878df5cbc267f8c"]],
+    ["inv", "m", "Head and neck", "0.2", 0, "II", 65, "male", "15.8", "IL_5018519", "Broken dark arcs around a paler center", "Dark gray-brown pigment forms broken arcs around a paler, pink center.", "The dark pigment runs between small pale openings and joins into angular, net-like lines.", "Gray-brown pigment that joins up between hair openings is a warning pattern on the head, even when the melanoma is thin.", "Dark gray-brown lines join around the hair openings.", ["ISIC_2448897", 1420, 1065, 3264, 2448, "3a77f5522a63f7829e7e5df16283090a1155096dd26ad2105cdff5508f26777e", "7ffcb3bf7d43b105f3481022d7841d7d359d75c9d1a25ef8514ec105c804466a"]],
+    ["mis", "i", "Anterior trunk", "", 0, "I", 35, "female", "10.8", "IL_1700773", "A broad dark brown lesion with lighter corners", "One large dark brown area fills most of the lesion, which has a fairly sharp, notched edge.", "Lighter brown zones extend at the lower and right sides.", "Width and dark color do not measure depth: this broad, dark lesion was recorded as in situ, yet its uneven edge still calls for tissue diagnosis.", "The lesion looks flat and brown, with lighter parts at its edge.", ["ISIC_6620748", 1420, 1065, 3264, 2448, "c427e52c84a3acd9f17a9d681d37dd46127c8bd7d7c48432662dda7757d9b93b", "22692ac5e608dd84701a1fa1f8cf8f66ee2d60e47b091d95aaef7a7234290c92"]],
+    ["inv", "i", "Posterior trunk", "7.3", 1, "III", 80, "male", "19.1", "IL_2195048", "A large raised nodule in red and blue-black", "A large, raised pink-red nodule with a blue-black part fills the view.", "Irregular red vessels of different shapes, shiny white areas and a yellowish zone lie side by side.", "A raised nodule with blue-black color, irregular vessels and white areas needs urgent tissue diagnosis; such features are linked with invasive melanoma.", "The lesion is clearly raised, with irregular vessels and blue-black color.", ["ISIC_9517555", 1420, 1065, 3264, 2448, "138727137b3d0adb67cfa6fd1d685bee25221d37b6d231d07028280ab279d36f", "983e12ccc8aebb77a8ef9898edd2fce63fa5156d47434781fbbf695f42fecc93"]],
+    ["mis", "i", "Posterior trunk", "", 0, "II", 60, "male", "6.3", "IL_3505443", "A light patch with an almost black lower edge", "A light brown patch carries a small, almost black area at its lower edge.", "Thick dark branching lines meet in the black area, and a smaller dark spot lies at the upper edge.", "A very dark area off-center in a light patch is an important clue to early melanoma, even in a small lesion.", "The dark area is almost black and has thick branching lines.", ["ISIC_6119202", 1420, 1065, 3264, 2448, "c0a5690fb3d512ffa5cea54aad62b62c6c42961f753e88cf59018510625e51c0", "3499465de8a8a1fca19d9da6ac8fd424a3c01ff0bf02f304d5e3a87ac910c39a"]],
+    ["inv", "m", "Anterior trunk", "0.4", 0, "II", 60, "male", "8.7", "IL_1433969", "An oval lesion with one dark and one pale side", "An oval light brown lesion has a dark brown, blurred area near its upper left edge.", "The lower right part is yellowish-white with fine pink spots, and small brown dots lie between the two zones.", "Two very different zones in one lesion need an explanation; a pale zone may be regression, but the image does not prove it.", "A blurred dark area lies opposite a yellowish-white area.", ["ISIC_6792899", 1420, 1065, 3264, 2448, "355ee36eab9fb013535b3d8083eb75a5d8250b1ee42069fb742e9828188c2396", "6caaf2c9382ae98231fe21c4f649c69a08f9e015b7b41b0639d1ec353a5fa455"]],
+    ["mis", "m", "Posterior trunk", "", 0, "II", 65, "male", "14.5", "IL_0646973", "A large pink lesion with brown ends", "A large pink and brown lesion has an uneven, lobed outline.", "Two darker brown areas lie at opposite ends; pink zones with fine white lines lie between them.", "Pink can dominate a melanoma in situ; look for the remaining brown parts and how unevenly they are placed.", "Clear brown areas remain at both ends.", ["ISIC_9786863", 1420, 1065, 3264, 2448, "976ffff00ba78ad7387df1e68ce7b54b38ec3198f1cf2822157273e6494f4008", "4ef99aa77093b8ae8663db3e3d9e7e94bc848830fe80c6c14642006acb34217e"]],
+    ["inv", "a", "Posterior trunk", "0.3", 0, "I", 70, "male", "10.4", "IL_8030216", "A pink angular lesion covered with red dots", "A mostly pink lesion with a faint brown tint has an angular outline and a pointed upper end.", "Many small red dots cover the whole surface; no dark pigment is visible.", "Red dots also occur in inflamed and benign lesions; a single unexplained pink lesion must not be dismissed because it lacks pigment.", "Red dots cover the surface, and brown is only a faint tint.", ["ISIC_8256480", 1420, 1065, 3264, 2448, "20e55940f593b2165e3ebbafbc114b98281b68095939e981a7a3d81506032a9d", "31ac8a22de6b95486ed65f1a38221b5a26d233d9cf626736410b9a3d2fe12887"]],
+    ["mis", "i", "Anterior trunk", "", 0, "II", 75, "female", "9.7", "IL_3661719", "A bent dark lesion with a notched outline", "An elongated dark brown lesion bends in the middle and has a notched outline.", "A dark net with small pale openings is visible in the lower part; the upper part is more evenly brown.", "Shape, edge and net differ from one end to the other; this asymmetry counts more than dark color alone.", "The lesion stays brown throughout, with a dark net in its lower part.", ["ISIC_4615762", 1420, 1065, 3264, 2448, "7c006d353bad5654899565eadd54403fee2142a44fa7e40ee7493938b6900201", "14f173c7f27d658ef7b0f05696705080f6c23fc6b5a970ac87d34afacac4cc75"]],
+    ["inv", "m", "Anterior trunk", "0.5", 0, "II", 80, "male", "10.1", "IL_2070313", "A jagged brown lesion with a blue-gray center", "A large brown lesion with a jagged outline has a blue-gray to violet center.", "Dark dots and clumps lie at the left and lower edges; light brown zones of different width surround the center.", "A blue-gray center in a jagged brown lesion is a strong warning; blue-white areas are linked with invasive melanoma but do not measure depth.", "A blue-gray to violet center lies inside the brown lesion.", ["ISIC_6959281", 1420, 1065, 3264, 2448, "577fa4ea95a1d802b1b6f72630e933f2d6c1a509563d43af16392de20475845d", "2956de27a52bdadab7dee7cf8a44ac953f5fec7a0cd613fc1fea836b0075ec18"]],
+    ["mis", "m", "Lower extremity", "", 0, "I", 80, "female", "8.7", "IL_1234788", "Joined brown lobes on spotted leg skin", "Several brown lobes join into one curved lesion on skin with many purple-gray spots.", "One lobe contains a darker gray-brown area; the lobes differ in size and shade.", "Compare the lesion with its surroundings: the purple-gray spots repeat across the skin, while the lobed brown lesion occurs once.", "The brown lobes form a long curve with one gray-brown area.", ["ISIC_7254359", 1420, 1065, 3264, 2448, "7db77d4d0a5c2885685b015dc1c6229f7bf8ef206c816e605decb95491a02aa3", "425b159ccf8fff744d191eb42f51215657c76175a576ae2e3f609de6cc8a46bf"]],
+    ["inv", "m", "Lower extremity", "0.3", 0, "II", 65, "male", "6.8", "IL_6009276", "Three reddish-brown lobes meeting at one point", "Three reddish-brown lobes meet at one point, with a paler pink-brown area on the left.", "The upper and right lobes are darker, and small white scales lie over the center.", "Lobes of different color in one small lesion are a reason to look again, even when no pigment net is visible.", "The lobes are reddish and meet at a scaly center.", ["ISIC_3323866", 1420, 1065, 3264, 2448, "1076b1dae5b43ef13b1174a3901cdee2e71baff939690367f2cf3880aaf78f84", "5876e5405fb90b29b4a28d2674d19de7e254126e09fd44733bbe8fb46b7ca7e9"]],
+    ["mis", "a", "Upper extremity", "", 0, "I", 70, "female", "2.5", "IL_9737820", "A tiny black spot on even skin", "A very small, almost black lesion lies alone on evenly light skin.", "The center is almost solid black-brown; dark dots and a narrow brown rim form a slightly uneven edge.", "A very small diameter does not exclude melanoma; a new, changing or clearly different dark spot deserves attention at any size.", "The spot is almost black, with a nearly solid center.", ["ISIC_5296963", 1420, 1065, 3264, 2448, "df1103c06a3be84916fd7825bf49bf41905163e78b8ce5a86f0abd7636ebb460", "924cd3c3bdc9d7e6e099b97e5eb96e13da42c7fd9dcdcb533b4083ee1e4d789c"]],
+    ["inv", "a", "Lower extremity", "0.2", 0, "II", 65, "female", "3.4", "IL_8956171", "A small round brown lesion with darker patches", "A small, almost round brown lesion lies on pink skin with many faint brown spots.", "Darker brown patches are spread unevenly through the lesion, and one small projection breaks the round outline.", "A small, almost round lesion can already be invasive; many very small melanomas lack the classic warning features.", "The spot is mid-brown, with uneven darker patches.", ["ISIC_8308321", 1420, 1065, 3264, 2448, "d68d0d6b3558fce8cfaca573fb68a81b33bc1d67dc3ac1838a44d59b018d6bf2", "80f21dd64d8115af2448e8d0b9acc3a641fef7d9c4a4d5f88e561c8a79d82aa2"]],
+    ["mis", "m", "Posterior trunk", "", 0, "III", 65, "male", "13.1", "IL_4157905", "A large oval lesion that looks orderly at first", "A large oval lesion is dark brown in the center and fades to reddish-brown at the edge.", "Fine pale lines cross the center, and a yellowish-brown corner breaks the smooth outline at the lower left.", "An oval shape with a dark center can look orderly; the differently colored corner and the width argue against a quick all-clear.", "The lesion is wide and oval, with a differently colored corner.", ["ISIC_5744196", 1420, 1065, 3264, 2448, "95340f7755a1e3c8e17a62f1e70bf5a1687af637ab8b6779f01fe1af17663332", "ef5e46b721b8b1ac3a7f8f6320416c6e903f0bc2271e06012691b4fcd623850e"]],
+    ["nev", "m", "Posterior trunk", "", 0, "II", 75, "male", "7.3", "IL_5262136", "A narrow dark lesion with an angular outline", "A narrow dark brown lesion with an angular outline lies on pink skin.", "Several dark areas merge off-center, and lighter brown zones remain at both ends.", "This lesion looks alarming, yet tissue showed an atypical nevus; the image alone could not have settled the question.", "The lesion is narrow, with merged dark areas and lighter ends.", ["ISIC_9354524", 1420, 1065, 3264, 2448, "b314069dc0a2343e311daf3c151b30649c3400ae240603893a17a9adaa05a8f0", "507b874fc5c7cccf8af0b45c566870a1d89b2d60b5b9c9fdd9d67f36c507bd74"]],
+    ["mis", "a", "Posterior trunk", "", 0, "II", 45, "male", "7.8", "IL_1144974", "A cobbled brown lesion with a pink rim", "A brown lesion with a soft outline has a pink rim at its lower left and right sides.", "Thick brown bands between pale rounded areas give a cobbled look; one part is darker gray-brown.", "A cobbled look can suggest a benign nevus; the pink rim and the uneven dark part argue against settling too early.", "A pink rim borders thick brown bands.", ["ISIC_7755096", 1420, 1065, 3264, 2448, "6e218cdd72973e8760bc29e5235febdfbe44a3ba83d3484b5aeda49f31f235dc", "fe755ae66f3c44afe717cee5f1b4e09534b1e75d2bbcb3d5e91c361dafbf1cdd"]],
+    ["nev", "m", "Anterior trunk", "", 0, "III", 65, "male", "9.8", "IL_2566173", "A broad reddish-brown lesion in several shades", "A broad, light reddish-brown lesion shows many small darker points and patches.", "An even brown area lies at its lower left, and a separate small black-brown lesion lies nearby.", "Several shades can also belong to an atypical nevus; the separate dark lesion nearby must be judged on its own.", "Small dark points are spread over a flat reddish-brown area.", ["ISIC_5133582", 1420, 1065, 3264, 2448, "1a65acdb40d493daa615f58b7702bee7d135989208e02716033df86ffb4d8327", "1125beca625208eaeea99bd1e00f90187603a400ef5400fd37700761c801a338"]],
+    ["mis", "a", "Head and neck", "", 0, "II", 80, "male", "11.2", "IL_2442391", "A light brown patch around islands of pink skin", "A large light brown patch has a curved, fairly clear outline around islands of pink skin.", "Small round openings repeat across an almost even brown color, with a few slightly darker spots in the lower part.", "This patch resembles a harmless lentigo; on the head, an even light brown color does not exclude melanoma in situ.", "The outline is curved, with a few slightly darker spots in the lower part.", ["ISIC_7092052", 1420, 1065, 3264, 2448, "89cf859130bfc018fcc6703f9c713cd0c7b39085af3b46b01985292d14f60208", "59baae4b7e6f47c00f2b99b683e002315a8cc716fa7be1b4cdcb1e526bd9eaf4"]],
+    ["len", "a", "Head and neck", "", 0, "III", 65, "male", "13.2", "IL_6348434", "A yellow-brown patch between short dark hairs", "A broad yellow-brown patch with an uneven outline lies between short dark hairs.", "Pale round hair openings repeat across the patch; no dark gray lines join them.", "Tissue supports the benign label, but the picture is close to the comparison case; flat patches on the head are hard to judge by eye.", "The pale openings repeat evenly, and the color is yellow-brown.", ["ISIC_2398564", 1420, 1065, 3264, 2448, "a374f3c14a0dfe17fe9a1c0634cb00b71171bc24f7c6d8d0ce61496fd7d48e83", "195c15c552d9ca004196cc2ad5986b1e21a8405a0a1e71cb6d45d328afafbd28"]],
+    ["mis", "a", "Upper extremity", "", 0, "III", 35, "female", "4.8", "IL_3106504", "A small blurred pink-brown spot on the arm", "A small, blurred pink-brown spot lies inside a ring of contact fluid; an ink mark points to it.", "A few small brown dots lie at the upper end, and the pink zone fades without a clear edge; no net is visible.", "A small pale pink spot with little brown can be melanoma in situ, also in a younger adult; persistence or change calls for a closer look.", "A few brown dots lie at one end of a fading pink zone.", ["ISIC_3162213", 1420, 1065, 3264, 2448, "2c1cf55dcacec40c6f9f8bbc0737377636c8e42d1ebf1f22e2cdbdb47f904367", "3f78e053ac4dc77f97e3ebd85955949ea344e10efe9cae46fb9bbb62c2ba85db"]],
+    ["lplk", "m", "Upper extremity", "", 0, "I", 40, "female", "5.9", "IL_7803497", "A round pink-brown lesion with a darker side", "A round pink-brown lesion with a blurred edge lies on skin with fine red vessels.", "A darker gray-brown, finely dotted area lies at its right side; a separate small tan spot is nearby.", "An inflamed benign keratosis can look like this, but the image alone does not separate it from a pale melanoma.", "A gray-brown, finely dotted area lies at one side.", ["ISIC_6825567", 1420, 1065, 3264, 2448, "e139e867ef70cfab868dda71a67ad7a4baa139d42d7b63a98968b2fd95ef06cf", "b10b9951f9deb7b57c82816170a7e1b1dc5e656692c68120e48db8ee78b43780"]]
+  ];
+  const earlyShared = [
+    "Both are brown patches on the head with small pale openings.",
+    "Both lie on pink head skin with short hairs and pale openings.",
+    "Both are large dark lesions on the trunk.",
+    "Both are light brown lesions with one dark area off-center.",
+    "Both are mainly pink lesions on the back of the trunk.",
+    "Both are dark, asymmetric lesions with an uneven outline on the trunk.",
+    "Both are lobed brown lesions on the leg.",
+    "Both are very small, compact brown to black lesions.",
+    "Both are dark brown lesions with lighter zones at the edge.",
+    "Both are brown lesions with pink or reddish parts on the trunk.",
+    "Both are broad light brown patches with repeated pale openings on the head.",
+    "Both are small blurred pink-brown lesions on the arm."
+  ];
+  const earlyTraps = [
+    "Blaming the vessels or sun damage and overlooking the uneven pigment.",
+    "Expecting every melanoma on the head to show dark gray lines.",
+    "Estimating depth from width or dark color.",
+    "Reading a darker area as proof of invasion.",
+    "Calling a pink lesion inflammation because little brown is visible.",
+    "Judging by dark color alone and skipping the comparison of both halves.",
+    "Losing the lesion among other spots on the leg.",
+    "Using a 6 mm limit to dismiss a small dark spot.",
+    "Assuming that the more alarming image must be the melanoma.",
+    "Counting colors without asking how they are arranged.",
+    "Calling a flat brown patch on the head a lentigo without tissue when doubt remains.",
+    "Treating a pale color as reassurance."
+  ];
+  const early = (function () {
+    const level = { i: "introductory", m: "intermediate", a: "advanced" };
+    const diagnosis = {
+      mis: ["Melanoma in situ", "cutaneous-melanoma", "Melanocytic malignancies", "records melanoma in situ"],
+      inv: ["Invasive melanoma", "cutaneous-melanoma", "Melanocytic malignancies"],
+      nev: ["Atypical melanocytic nevus", "melanocytic-nevus", "Benign melanocytic", "records an atypical nevus"],
+      len: ["Lentigo, type not specified", "lentigo-unspecified", "Benign pigmented", "records a lentigo without a subtype"],
+      lplk: ["Lichen planus-like keratosis", "lichen-planus-like-keratosis", "Benign keratinocytic", "records a lichen planus-like keratosis"]
+    };
+    const creator = "Memorial Sloan Kettering Cancer Center";
+    const number = index => String(index + 1).padStart(2, "0");
+    const meaning = (key, thickness) => {
+      if (key === "mis") return ["What in situ means", "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."];
+      if (key === "inv") return ["What the thickness means", `Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is ${thickness} mm; it is measured in tissue, not in the image.`];
+      return ["What the benign result means", "A benign tissue result does not make the biopsy a mistake; it shows how much early melanoma and its look-alikes overlap."];
+    };
+    const cases = [], pairs = [], comparisons = [];
+    earlyRows.forEach((row, index) => {
+      const [key, depth, site, thickness, ulcerated, phototype, age, sex, diameter, lesion, title, first, second, lesson, contrast, file] = row;
+      const [isic, width, height, sourceWidth, sourceHeight, sourceHash, outputHash] = file;
+      const nn = number(index), base = `m20261224-${nn}`, id = `case-${base}`, imageId = `img-${base}-dermoscopy`;
+      const [label, diseaseId, category, recorded] = diagnosis[key];
+      const partner = earlyRows[index % 2 ? index - 1 : index + 1];
+      const at = Math.floor(index / 2), comparisonId = `cmp-m20261224-${number(at)}`;
+      const result = key === "inv" ? `records invasive melanoma, Breslow thickness ${thickness} mm, ${ulcerated ? "ulcerated" : "not ulcerated"}` : recorded;
+      const notes = `The public ISIC record names histopathology as the confirmation and ${result}; the report and slides are not provided.`;
+      const [meaningTitle, meaningText] = meaning(key, thickness);
+      const observations = [first, second].map((text, order) => ({ id: `obs-${base}-${order + 1}`, kind: "observation", modality: "dermoscopy", text }));
+      const criterion = index < 16 ? "in_situ_invasive_contrast" : "benign_malignant_contrast";
+      valueGates[id] = {
+        criteria: [criterion], diagnosticStructures: [], comparisonIds: [comparisonId],
+        justification: index < 16 ? `Existing in situ versus invasive melanoma comparison: ${comparisonId}.` : `Existing opposite-pole comparison: ${comparisonId}.`
+      };
+      cases.push(freezeCase({
+        id, slug: base, title, diagnosisLabel: label, diseaseId, category, educationalLevel: level[depth], caseType: "dermoscopic",
+        patientContext: { anatomicalSite: site, presentationNotes: `The source records an age of about ${age} years, ${sex} sex, Fitzpatrick skin type ${phototype} and a largest diameter of ${diameter} mm.` },
+        images: [{
+          id: imageId, type: "dermoscopy", src: `assets/media/cases/batch-20261224-early/${nn}-dermoscopy.jpg`,
+          dimensions: { width, height }, alt: first, caption: first,
+          source: `PROVe-AI, ISIC ${isic} (dermoscopy)`, sourceUrl: `https://api.isic-archive.com/images/${isic}/`, creator,
+          license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          attribution: `${creator}, PROVe-AI, ${isic}, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.`,
+          attributionRequired: false, modificationStatus: "other-described",
+          modificationsNotes: `Source ${isic}.jpg as served by ISIC, SHA-256 ${sourceHash}; oriented box left 0, top 0, right ${sourceWidth}, bottom ${sourceHeight}; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output ${width} by ${height} px; output SHA-256 ${outputHash}.`,
+          accessDate: "2026-12-24", metadataCheckedAt: "2026-12-24", sourceVerificationStatus: "verified", patientIdentifiable: false,
+          consentBasis: "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+          verificationMethod: "AI-assisted check of public source records, license and full images; not clinician review",
+          verificationEvidence: `ISIC ${isic}, collection 218, lesion ${lesion}; CC-0 rights, diagnosis and measurement fields read from the archive record.`
+        }],
+        diagnosticGroundTruth: {
+          confirmedDiagnosis: label, confirmationMethod: "histopathology", confirmationNotes: notes, histopathologySource: "dataset_metadata",
+          confidenceNote: "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+        },
+        observations,
+        interpretations: [{ id: `int-${base}`, kind: "interpretation", relatedObservationIds: observations.map(entry => entry.id), text: lesson }],
+        dermoscopicFeatures: [],
+        differentials: [{ diagnosis: diagnosis[partner[0]][0], supportingFeatures: [earlyShared[at]], contradictingFeatures: [contrast], teachingDistinction: lesson }],
+        teachingPoints: [
+          { id: `tp-${base}-a`, title: "Describe before interpreting", text: lesson },
+          { id: `tp-${base}-b`, title: meaningTitle, text: meaningText },
+          { id: `tp-${base}-c`, title: "Keep evidence levels separate", text: notes }
+        ],
+        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: [], annotations: [], localization: null,
+        reviewStatus: "clinician review required", clinicalReview: null,
+        clinicalAction: "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+      }));
+      pairs.push(Object.freeze({
+        caseId: id, provenance: "not_paired", basis: "Only a dermoscopic image is stored. No clinical photograph of this lesion is in the registry, so the case is not a pair.",
+        clinicalImageIds: [], dermoscopicImageIds: [imageId], informationGain: null, informationGainNote: null
+      }));
+      if (index % 2) return;
+      comparisons.push(Object.freeze({
+        id: comparisonId, caseIdA: id, caseIdB: `case-m20261224-${number(index + 1)}`,
+        sharedFeatures: [earlyShared[at]], favouringA: [contrast], favouringB: [partner[14]], discriminator: null, commonTrap: earlyTraps[at],
+        limits: "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
+      }));
+    });
+    const lentigo = Object.freeze({ id: diagnosis.len[1], name: diagnosis.len[0], pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record." });
+    return { cases, pairs, comparisons, diagnoses: [lentigo] };
+  }());
+
   window.DOCUTIS_CASES = Object.freeze({
     schemaVersion: 1,
     title: "Clinical Cases",
@@ -2682,7 +2821,25 @@
         Object.freeze({ caseId: "case-g27-03", order: 46, level: 3, spectrum: "melanoma", teachingType: "teaching", skillIds: Object.freeze(["furrow-versus-ridge", "acral-pigment"]) }),
         Object.freeze({ caseId: "case-g27-04", order: 47, level: 5, spectrum: "melanoma", teachingType: "expert-challenge", skillIds: Object.freeze(["furrow-versus-ridge", "evidence-weighting"]) }),
         Object.freeze({ caseId: "case-g27-05", order: 48, level: 3, spectrum: "mimic", teachingType: "teaching", skillIds: Object.freeze(["nail-band", "nail-band-age-context"]) }),
-        Object.freeze({ caseId: "case-g27-06", order: 49, level: 3, spectrum: "mimic", teachingType: "teaching", skillIds: Object.freeze(["subungual-color", "blood-color"]) })
+        Object.freeze({ caseId: "case-g27-06", order: 49, level: 3, spectrum: "mimic", teachingType: "teaching", skillIds: Object.freeze(["subungual-color", "blood-color"]) }),
+        Object.freeze({ caseId: "case-m20261224-01", order: 50, level: 3, spectrum: "melanoma", teachingType: "teaching", skillIds: Object.freeze(["follicular-pigment", "asymmetry"]) }),
+        Object.freeze({ caseId: "case-m20261224-02", order: 51, level: 3, spectrum: "melanoma", teachingType: "teaching", skillIds: Object.freeze(["follicular-pigment", "color-variegation"]) }),
+        Object.freeze({ caseId: "case-m20261224-03", order: 52, level: 4, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["follicular-pigment", "change-not-in-one-photo"]) }),
+        Object.freeze({ caseId: "case-m20261224-04", order: 53, level: 4, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["follicular-pigment", "pigment-network"]) }),
+        Object.freeze({ caseId: "case-m20261224-05", order: 54, level: 2, spectrum: "melanoma", teachingType: "teaching", skillIds: Object.freeze(["asymmetry", "border-irregularity"]) }),
+        Object.freeze({ caseId: "case-m20261224-06", order: 55, level: 2, spectrum: "melanoma", teachingType: "teaching", skillIds: Object.freeze(["pink-nodule", "color-variegation"]) }),
+        Object.freeze({ caseId: "case-m20261224-07", order: 56, level: 3, spectrum: "melanoma", teachingType: "teaching", skillIds: Object.freeze(["pigment-network", "asymmetry"]) }),
+        Object.freeze({ caseId: "case-m20261224-08", order: 57, level: 3, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["pale-area", "asymmetry"]) }),
+        Object.freeze({ caseId: "case-m20261224-15", order: 58, level: 4, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["pigment-network", "border-irregularity"]) }),
+        Object.freeze({ caseId: "case-m20261224-16", order: 59, level: 4, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["pigment-network", "many-brown-macules"]) }),
+        Object.freeze({ caseId: "case-m20261224-17", order: 60, level: 3, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["color-variegation", "border-irregularity"]) }),
+        Object.freeze({ caseId: "case-m20261224-18", order: 61, level: 3, spectrum: "mimic", teachingType: "reasoning", skillIds: Object.freeze(["color-variegation", "asymmetry"]) }),
+        Object.freeze({ caseId: "case-m20261224-19", order: 62, level: 4, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["variegated-plaque", "pigment-architecture"]) }),
+        Object.freeze({ caseId: "case-m20261224-20", order: 63, level: 3, spectrum: "mimic", teachingType: "teaching", skillIds: Object.freeze(["nevus-range", "color-variegation"]) }),
+        Object.freeze({ caseId: "case-m20261224-21", order: 64, level: 4, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["follicular-pigment", "border-irregularity"]) }),
+        Object.freeze({ caseId: "case-m20261224-22", order: 65, level: 4, spectrum: "mimic", teachingType: "reasoning", skillIds: Object.freeze(["follicular-pigment", "many-brown-macules"]) }),
+        Object.freeze({ caseId: "case-m20261224-23", order: 66, level: 4, spectrum: "melanoma", teachingType: "reasoning", skillIds: Object.freeze(["color-variegation", "change-not-in-one-photo"]) }),
+        Object.freeze({ caseId: "case-m20261224-24", order: 67, level: 4, spectrum: "mimic", teachingType: "reasoning", skillIds: Object.freeze(["color-variegation", "asymmetry", "change-not-in-one-photo"]) })
       ])
     }),
 
@@ -2702,7 +2859,8 @@
       Object.freeze({ id: "malignant-melanocytic-matricoma", name: "Malignant melanocytic matricoma", pole: "malignant", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of a rare malignant adnexal tumour. Not a condition monograph, not a treatment record, and not a melanoma record. Linked cases stay clinician review required." }),
       Object.freeze({ id: "subungual-melanosis", name: "Subungual melanosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of benign nail pigmentation reported as melanosis. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
       ...diversity.diagnoses,
-      ...mimics.diagnoses
+      ...mimics.diagnoses,
+      ...early.diagnoses
     ]),
     screening: Object.freeze({
       schemaVersion: 1,
@@ -4067,7 +4225,8 @@ Object.freeze({
   "informationGainNote": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
 }),
       ...diversity.pairs,
-      ...mimics.pairs
+      ...mimics.pairs,
+      ...early.pairs
     ]),
     comparisons: Object.freeze([
       Object.freeze({
@@ -4783,7 +4942,8 @@ Object.freeze({
   "limits": "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
 }),
       ...diversity.comparisons,
-      ...mimics.comparisons
+      ...mimics.comparisons,
+      ...early.comparisons
     ]),
     proposedProgression: Object.freeze({
       status: "proposal",
@@ -25765,7 +25925,8 @@ freezeCase({
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
 }),
       ...diversity.cases,
-      ...mimics.cases
+      ...mimics.cases,
+      ...early.cases
     ])
   });
 }());

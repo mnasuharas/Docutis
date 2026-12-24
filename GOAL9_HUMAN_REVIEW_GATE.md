@@ -39887,6 +39887,3414 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 - Required corrections / rejected claims:
 - Public reviewer notes:
 
+## case: An olive-brown patch among branching vessels (`case-m20261224-01`)
+
+- **Exact fingerprint:** `sha256-v1:8a9c79b7c842cb92933f8e7e5a6bfb1dfaa05bcbfe7439670ab3790da34d8a6f`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_8710108/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-01",
+  "slug": "m20261224-01",
+  "title": "An olive-brown patch among branching vessels",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Head and neck",
+    "presentationNotes": "The source records an age of about 85 years, male sex, Fitzpatrick skin type III and a largest diameter of 13.2 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-01-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/01-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "Dermoscopy shows a broad olive-brown patch with an uneven outline on skin crossed by many branching red vessels.",
+      "caption": "Dermoscopy shows a broad olive-brown patch with an uneven outline on skin crossed by many branching red vessels.",
+      "source": "PROVe-AI, ISIC ISIC_8710108 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_8710108/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8710108, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_8710108.jpg as served by ISIC, SHA-256 4f1c9b151a6653ab9794e4752561ea89cb19c0a62baf6116f57d8e8671a54286; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 a82aaaf604b0e473465c3ca194eba054ea1ccc0e8f64c7cdbd0897644debbb5e.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_8710108, collection 218, lesion IL_4362949; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-01-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Dermoscopy shows a broad olive-brown patch with an uneven outline on skin crossed by many branching red vessels."
+    },
+    {
+      "id": "obs-m20261224-01-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Pigment is darker at the upper and lower left, fine gray-brown dots are scattered over it, and small pale openings interrupt the color."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-01",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-01-1",
+        "obs-m20261224-01-2"
+      ],
+      "text": "On sun-damaged head skin, uneven pigment and gray-brown dots weigh more than the wide vessels, which also run through the surrounding skin."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both are brown patches on the head with small pale openings."
+      ],
+      "contradictingFeatures": [
+        "The patch is olive-brown throughout and has no almost black area."
+      ],
+      "teachingDistinction": "On sun-damaged head skin, uneven pigment and gray-brown dots weigh more than the wide vessels, which also run through the surrounding skin."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-01-a",
+      "title": "Describe before interpreting",
+      "text": "On sun-damaged head skin, uneven pigment and gray-brown dots weigh more than the wide vessels, which also run through the surrounding skin."
+    },
+    {
+      "id": "tp-m20261224-01-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-01-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A brown patch with a black jagged spot at its edge (`case-m20261224-02`)
+
+- **Exact fingerprint:** `sha256-v1:8c535f82037689962fd38f09fdfb1cf00ae00cfeec0d3894343e3c21f0d1b515`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_8907232/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-02",
+  "slug": "m20261224-02",
+  "title": "A brown patch with a black jagged spot at its edge",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Head and neck",
+    "presentationNotes": "The source records an age of about 65 years, male sex, Fitzpatrick skin type III and a largest diameter of 9.5 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-02-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/02-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "Several brown areas of different darkness lie on pink skin with fine vessels; pigment outlines small pale openings.",
+      "caption": "Several brown areas of different darkness lie on pink skin with fine vessels; pigment outlines small pale openings.",
+      "source": "PROVe-AI, ISIC ISIC_8907232 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_8907232/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8907232, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_8907232.jpg as served by ISIC, SHA-256 a57d72f59b30fe9ed9dfef3687c7eb8789de643ffba3f76126e20fee02425133; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 8ba8ce84c380424c7942257f12b1fbfd9624a5c5660b561e419efeca1c15ad18.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_8907232, collection 218, lesion IL_8524699; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.8 mm, not ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-02-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Several brown areas of different darkness lie on pink skin with fine vessels; pigment outlines small pale openings."
+    },
+    {
+      "id": "obs-m20261224-02-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A small, almost black, jagged area sits at one edge, apart from the brown center."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-02",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-02-1",
+        "obs-m20261224-02-2"
+      ],
+      "text": "Describe the almost black, jagged area first; when tissue is taken, the most suspicious part must not be missed."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are brown patches on the head with small pale openings."
+      ],
+      "contradictingFeatures": [
+        "A small, almost black, jagged area stands apart at the edge."
+      ],
+      "teachingDistinction": "Describe the almost black, jagged area first; when tissue is taken, the most suspicious part must not be missed."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-02-a",
+      "title": "Describe before interpreting",
+      "text": "Describe the almost black, jagged area first; when tissue is taken, the most suspicious part must not be missed."
+    },
+    {
+      "id": "tp-m20261224-02-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 0.8 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-02-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.8 mm, not ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A quiet reddish-brown patch between short hairs (`case-m20261224-03`)
+
+- **Exact fingerprint:** `sha256-v1:e425167bd113137dbb13edc08b21949aa2bd709e4f87062807cf27acfb9e096f`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_3056854/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-03",
+  "slug": "m20261224-03",
+  "title": "A quiet reddish-brown patch between short hairs",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Head and neck",
+    "presentationNotes": "The source records an age of about 75 years, male sex, Fitzpatrick skin type II and a largest diameter of 7.2 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-03-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/03-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A light reddish-brown patch with a soft outline lies on pink skin with short dark hairs.",
+      "caption": "A light reddish-brown patch with a soft outline lies on pink skin with short dark hairs.",
+      "source": "PROVe-AI, ISIC ISIC_3056854 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_3056854/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_3056854, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_3056854.jpg as served by ISIC, SHA-256 8a36e3cfd9df4a6ed6852948689944ef35aa8519162445170bf52903fd00cc30; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 02297d7c9ec0c843c8009219179ccc5fe22d22d1da425974d878df5cbc267f8c.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_3056854, collection 218, lesion IL_5039053; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-03-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A light reddish-brown patch with a soft outline lies on pink skin with short dark hairs."
+    },
+    {
+      "id": "obs-m20261224-03-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Many small pale openings interrupt an almost even brown color; no dark area stands out."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-03",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-03-1",
+        "obs-m20261224-03-2"
+      ],
+      "text": "An almost even light brown patch can still be melanoma in situ; on the head, a quiet image does not exclude it."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both lie on pink head skin with short hairs and pale openings."
+      ],
+      "contradictingFeatures": [
+        "The color is light and almost even, without dark lines."
+      ],
+      "teachingDistinction": "An almost even light brown patch can still be melanoma in situ; on the head, a quiet image does not exclude it."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-03-a",
+      "title": "Describe before interpreting",
+      "text": "An almost even light brown patch can still be melanoma in situ; on the head, a quiet image does not exclude it."
+    },
+    {
+      "id": "tp-m20261224-03-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-03-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Broken dark arcs around a paler center (`case-m20261224-04`)
+
+- **Exact fingerprint:** `sha256-v1:8a9644a404934dec25a6d44c97eee3fe6ce9458d40607790d633a9c7df7b504b`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_2448897/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-04",
+  "slug": "m20261224-04",
+  "title": "Broken dark arcs around a paler center",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Head and neck",
+    "presentationNotes": "The source records an age of about 65 years, male sex, Fitzpatrick skin type II and a largest diameter of 15.8 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-04-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/04-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "Dark gray-brown pigment forms broken arcs around a paler, pink center.",
+      "caption": "Dark gray-brown pigment forms broken arcs around a paler, pink center.",
+      "source": "PROVe-AI, ISIC ISIC_2448897 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_2448897/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_2448897, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_2448897.jpg as served by ISIC, SHA-256 3a77f5522a63f7829e7e5df16283090a1155096dd26ad2105cdff5508f26777e; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 7ffcb3bf7d43b105f3481022d7841d7d359d75c9d1a25ef8514ec105c804466a.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_2448897, collection 218, lesion IL_5018519; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.2 mm, not ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-04-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Dark gray-brown pigment forms broken arcs around a paler, pink center."
+    },
+    {
+      "id": "obs-m20261224-04-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The dark pigment runs between small pale openings and joins into angular, net-like lines."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-04",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-04-1",
+        "obs-m20261224-04-2"
+      ],
+      "text": "Gray-brown pigment that joins up between hair openings is a warning pattern on the head, even when the melanoma is thin."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both lie on pink head skin with short hairs and pale openings."
+      ],
+      "contradictingFeatures": [
+        "Dark gray-brown lines join around the hair openings."
+      ],
+      "teachingDistinction": "Gray-brown pigment that joins up between hair openings is a warning pattern on the head, even when the melanoma is thin."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-04-a",
+      "title": "Describe before interpreting",
+      "text": "Gray-brown pigment that joins up between hair openings is a warning pattern on the head, even when the melanoma is thin."
+    },
+    {
+      "id": "tp-m20261224-04-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 0.2 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-04-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.2 mm, not ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A broad dark brown lesion with lighter corners (`case-m20261224-05`)
+
+- **Exact fingerprint:** `sha256-v1:0065d1663562e4f486fdf5da4d4344af6526da91000a420e2617c520706a8e3c`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_6620748/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-05",
+  "slug": "m20261224-05",
+  "title": "A broad dark brown lesion with lighter corners",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "introductory",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk",
+    "presentationNotes": "The source records an age of about 35 years, female sex, Fitzpatrick skin type I and a largest diameter of 10.8 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-05-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/05-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "One large dark brown area fills most of the lesion, which has a fairly sharp, notched edge.",
+      "caption": "One large dark brown area fills most of the lesion, which has a fairly sharp, notched edge.",
+      "source": "PROVe-AI, ISIC ISIC_6620748 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_6620748/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6620748, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_6620748.jpg as served by ISIC, SHA-256 c427e52c84a3acd9f17a9d681d37dd46127c8bd7d7c48432662dda7757d9b93b; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 22692ac5e608dd84701a1fa1f8cf8f66ee2d60e47b091d95aaef7a7234290c92.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_6620748, collection 218, lesion IL_1700773; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-05-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "One large dark brown area fills most of the lesion, which has a fairly sharp, notched edge."
+    },
+    {
+      "id": "obs-m20261224-05-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Lighter brown zones extend at the lower and right sides."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-05",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-05-1",
+        "obs-m20261224-05-2"
+      ],
+      "text": "Width and dark color do not measure depth: this broad, dark lesion was recorded as in situ, yet its uneven edge still calls for tissue diagnosis."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both are large dark lesions on the trunk."
+      ],
+      "contradictingFeatures": [
+        "The lesion looks flat and brown, with lighter parts at its edge."
+      ],
+      "teachingDistinction": "Width and dark color do not measure depth: this broad, dark lesion was recorded as in situ, yet its uneven edge still calls for tissue diagnosis."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-05-a",
+      "title": "Describe before interpreting",
+      "text": "Width and dark color do not measure depth: this broad, dark lesion was recorded as in situ, yet its uneven edge still calls for tissue diagnosis."
+    },
+    {
+      "id": "tp-m20261224-05-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-05-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-03"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A large raised nodule in red and blue-black (`case-m20261224-06`)
+
+- **Exact fingerprint:** `sha256-v1:fb58783efbe0f1e2b41be2400b126517948b058bf2d86ed8c71415a84c11a6c0`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_9517555/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-06",
+  "slug": "m20261224-06",
+  "title": "A large raised nodule in red and blue-black",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "introductory",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk",
+    "presentationNotes": "The source records an age of about 80 years, male sex, Fitzpatrick skin type III and a largest diameter of 19.1 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-06-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/06-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A large, raised pink-red nodule with a blue-black part fills the view.",
+      "caption": "A large, raised pink-red nodule with a blue-black part fills the view.",
+      "source": "PROVe-AI, ISIC ISIC_9517555 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_9517555/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_9517555, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_9517555.jpg as served by ISIC, SHA-256 138727137b3d0adb67cfa6fd1d685bee25221d37b6d231d07028280ab279d36f; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 983e12ccc8aebb77a8ef9898edd2fce63fa5156d47434781fbbf695f42fecc93.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_9517555, collection 218, lesion IL_2195048; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 7.3 mm, ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-06-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A large, raised pink-red nodule with a blue-black part fills the view."
+    },
+    {
+      "id": "obs-m20261224-06-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Irregular red vessels of different shapes, shiny white areas and a yellowish zone lie side by side."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-06",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-06-1",
+        "obs-m20261224-06-2"
+      ],
+      "text": "A raised nodule with blue-black color, irregular vessels and white areas needs urgent tissue diagnosis; such features are linked with invasive melanoma."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are large dark lesions on the trunk."
+      ],
+      "contradictingFeatures": [
+        "The lesion is clearly raised, with irregular vessels and blue-black color."
+      ],
+      "teachingDistinction": "A raised nodule with blue-black color, irregular vessels and white areas needs urgent tissue diagnosis; such features are linked with invasive melanoma."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-06-a",
+      "title": "Describe before interpreting",
+      "text": "A raised nodule with blue-black color, irregular vessels and white areas needs urgent tissue diagnosis; such features are linked with invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-06-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 7.3 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-06-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 7.3 mm, ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-03"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A light patch with an almost black lower edge (`case-m20261224-07`)
+
+- **Exact fingerprint:** `sha256-v1:337a4b3b5790e36eb64ef7181589f7482069f5af94a5c35adbb9600bf8f8dbdc`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_6119202/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-07",
+  "slug": "m20261224-07",
+  "title": "A light patch with an almost black lower edge",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "introductory",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk",
+    "presentationNotes": "The source records an age of about 60 years, male sex, Fitzpatrick skin type II and a largest diameter of 6.3 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-07-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/07-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A light brown patch carries a small, almost black area at its lower edge.",
+      "caption": "A light brown patch carries a small, almost black area at its lower edge.",
+      "source": "PROVe-AI, ISIC ISIC_6119202 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_6119202/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6119202, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_6119202.jpg as served by ISIC, SHA-256 c0a5690fb3d512ffa5cea54aad62b62c6c42961f753e88cf59018510625e51c0; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 3499465de8a8a1fca19d9da6ac8fd424a3c01ff0bf02f304d5e3a87ac910c39a.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_6119202, collection 218, lesion IL_3505443; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-07-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A light brown patch carries a small, almost black area at its lower edge."
+    },
+    {
+      "id": "obs-m20261224-07-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Thick dark branching lines meet in the black area, and a smaller dark spot lies at the upper edge."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-07",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-07-1",
+        "obs-m20261224-07-2"
+      ],
+      "text": "A very dark area off-center in a light patch is an important clue to early melanoma, even in a small lesion."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both are light brown lesions with one dark area off-center."
+      ],
+      "contradictingFeatures": [
+        "The dark area is almost black and has thick branching lines."
+      ],
+      "teachingDistinction": "A very dark area off-center in a light patch is an important clue to early melanoma, even in a small lesion."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-07-a",
+      "title": "Describe before interpreting",
+      "text": "A very dark area off-center in a light patch is an important clue to early melanoma, even in a small lesion."
+    },
+    {
+      "id": "tp-m20261224-07-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-07-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-04"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: An oval lesion with one dark and one pale side (`case-m20261224-08`)
+
+- **Exact fingerprint:** `sha256-v1:c8acde9aae60b731b39a64fbc3d7891fafded2e0376f6d9e1fd96d2d11ebd214`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_6792899/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-08",
+  "slug": "m20261224-08",
+  "title": "An oval lesion with one dark and one pale side",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk",
+    "presentationNotes": "The source records an age of about 60 years, male sex, Fitzpatrick skin type II and a largest diameter of 8.7 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-08-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/08-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "An oval light brown lesion has a dark brown, blurred area near its upper left edge.",
+      "caption": "An oval light brown lesion has a dark brown, blurred area near its upper left edge.",
+      "source": "PROVe-AI, ISIC ISIC_6792899 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_6792899/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6792899, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_6792899.jpg as served by ISIC, SHA-256 355ee36eab9fb013535b3d8083eb75a5d8250b1ee42069fb742e9828188c2396; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 6caaf2c9382ae98231fe21c4f649c69a08f9e015b7b41b0639d1ec353a5fa455.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_6792899, collection 218, lesion IL_1433969; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.4 mm, not ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-08-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "An oval light brown lesion has a dark brown, blurred area near its upper left edge."
+    },
+    {
+      "id": "obs-m20261224-08-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The lower right part is yellowish-white with fine pink spots, and small brown dots lie between the two zones."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-08",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-08-1",
+        "obs-m20261224-08-2"
+      ],
+      "text": "Two very different zones in one lesion need an explanation; a pale zone may be regression, but the image does not prove it."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are light brown lesions with one dark area off-center."
+      ],
+      "contradictingFeatures": [
+        "A blurred dark area lies opposite a yellowish-white area."
+      ],
+      "teachingDistinction": "Two very different zones in one lesion need an explanation; a pale zone may be regression, but the image does not prove it."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-08-a",
+      "title": "Describe before interpreting",
+      "text": "Two very different zones in one lesion need an explanation; a pale zone may be regression, but the image does not prove it."
+    },
+    {
+      "id": "tp-m20261224-08-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 0.4 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-08-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.4 mm, not ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-04"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A large pink lesion with brown ends (`case-m20261224-09`)
+
+- **Exact fingerprint:** `sha256-v1:b4c4d876212fc1f16925198d00357ae7599055266114d712991799fd83aac937`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_9786863/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-09",
+  "slug": "m20261224-09",
+  "title": "A large pink lesion with brown ends",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk",
+    "presentationNotes": "The source records an age of about 65 years, male sex, Fitzpatrick skin type II and a largest diameter of 14.5 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-09-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/09-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A large pink and brown lesion has an uneven, lobed outline.",
+      "caption": "A large pink and brown lesion has an uneven, lobed outline.",
+      "source": "PROVe-AI, ISIC ISIC_9786863 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_9786863/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_9786863, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_9786863.jpg as served by ISIC, SHA-256 976ffff00ba78ad7387df1e68ce7b54b38ec3198f1cf2822157273e6494f4008; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 4ef99aa77093b8ae8663db3e3d9e7e94bc848830fe80c6c14642006acb34217e.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_9786863, collection 218, lesion IL_0646973; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-09-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A large pink and brown lesion has an uneven, lobed outline."
+    },
+    {
+      "id": "obs-m20261224-09-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Two darker brown areas lie at opposite ends; pink zones with fine white lines lie between them."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-09",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-09-1",
+        "obs-m20261224-09-2"
+      ],
+      "text": "Pink can dominate a melanoma in situ; look for the remaining brown parts and how unevenly they are placed."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both are mainly pink lesions on the back of the trunk."
+      ],
+      "contradictingFeatures": [
+        "Clear brown areas remain at both ends."
+      ],
+      "teachingDistinction": "Pink can dominate a melanoma in situ; look for the remaining brown parts and how unevenly they are placed."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-09-a",
+      "title": "Describe before interpreting",
+      "text": "Pink can dominate a melanoma in situ; look for the remaining brown parts and how unevenly they are placed."
+    },
+    {
+      "id": "tp-m20261224-09-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-09-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-05"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A pink angular lesion covered with red dots (`case-m20261224-10`)
+
+- **Exact fingerprint:** `sha256-v1:c7b67b1ef692942f9e8b42dcb5470c950f7ab4c89915a0391558c3329e72e95f`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_8256480/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-10",
+  "slug": "m20261224-10",
+  "title": "A pink angular lesion covered with red dots",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk",
+    "presentationNotes": "The source records an age of about 70 years, male sex, Fitzpatrick skin type I and a largest diameter of 10.4 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-10-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/10-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A mostly pink lesion with a faint brown tint has an angular outline and a pointed upper end.",
+      "caption": "A mostly pink lesion with a faint brown tint has an angular outline and a pointed upper end.",
+      "source": "PROVe-AI, ISIC ISIC_8256480 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_8256480/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8256480, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_8256480.jpg as served by ISIC, SHA-256 20e55940f593b2165e3ebbafbc114b98281b68095939e981a7a3d81506032a9d; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 31ac8a22de6b95486ed65f1a38221b5a26d233d9cf626736410b9a3d2fe12887.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_8256480, collection 218, lesion IL_8030216; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.3 mm, not ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-10-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A mostly pink lesion with a faint brown tint has an angular outline and a pointed upper end."
+    },
+    {
+      "id": "obs-m20261224-10-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Many small red dots cover the whole surface; no dark pigment is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-10",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-10-1",
+        "obs-m20261224-10-2"
+      ],
+      "text": "Red dots also occur in inflamed and benign lesions; a single unexplained pink lesion must not be dismissed because it lacks pigment."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are mainly pink lesions on the back of the trunk."
+      ],
+      "contradictingFeatures": [
+        "Red dots cover the surface, and brown is only a faint tint."
+      ],
+      "teachingDistinction": "Red dots also occur in inflamed and benign lesions; a single unexplained pink lesion must not be dismissed because it lacks pigment."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-10-a",
+      "title": "Describe before interpreting",
+      "text": "Red dots also occur in inflamed and benign lesions; a single unexplained pink lesion must not be dismissed because it lacks pigment."
+    },
+    {
+      "id": "tp-m20261224-10-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 0.3 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-10-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.3 mm, not ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-05"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A bent dark lesion with a notched outline (`case-m20261224-11`)
+
+- **Exact fingerprint:** `sha256-v1:125eed818737d9199cea2697bfec83fd6a3cfddbd2f9d853cea821127aea4bd1`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_4615762/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-11",
+  "slug": "m20261224-11",
+  "title": "A bent dark lesion with a notched outline",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "introductory",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk",
+    "presentationNotes": "The source records an age of about 75 years, female sex, Fitzpatrick skin type II and a largest diameter of 9.7 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-11-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/11-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "An elongated dark brown lesion bends in the middle and has a notched outline.",
+      "caption": "An elongated dark brown lesion bends in the middle and has a notched outline.",
+      "source": "PROVe-AI, ISIC ISIC_4615762 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_4615762/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_4615762, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_4615762.jpg as served by ISIC, SHA-256 7c006d353bad5654899565eadd54403fee2142a44fa7e40ee7493938b6900201; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 14f173c7f27d658ef7b0f05696705080f6c23fc6b5a970ac87d34afacac4cc75.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_4615762, collection 218, lesion IL_3661719; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-11-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "An elongated dark brown lesion bends in the middle and has a notched outline."
+    },
+    {
+      "id": "obs-m20261224-11-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A dark net with small pale openings is visible in the lower part; the upper part is more evenly brown."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-11",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-11-1",
+        "obs-m20261224-11-2"
+      ],
+      "text": "Shape, edge and net differ from one end to the other; this asymmetry counts more than dark color alone."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both are dark, asymmetric lesions with an uneven outline on the trunk."
+      ],
+      "contradictingFeatures": [
+        "The lesion stays brown throughout, with a dark net in its lower part."
+      ],
+      "teachingDistinction": "Shape, edge and net differ from one end to the other; this asymmetry counts more than dark color alone."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-11-a",
+      "title": "Describe before interpreting",
+      "text": "Shape, edge and net differ from one end to the other; this asymmetry counts more than dark color alone."
+    },
+    {
+      "id": "tp-m20261224-11-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-11-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-06"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A jagged brown lesion with a blue-gray center (`case-m20261224-12`)
+
+- **Exact fingerprint:** `sha256-v1:d900f21ce2d1d58d07704011dd60996b2c4183e5dc5e42f49f253d5e2dfd54e0`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_6959281/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-12",
+  "slug": "m20261224-12",
+  "title": "A jagged brown lesion with a blue-gray center",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk",
+    "presentationNotes": "The source records an age of about 80 years, male sex, Fitzpatrick skin type II and a largest diameter of 10.1 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-12-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/12-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A large brown lesion with a jagged outline has a blue-gray to violet center.",
+      "caption": "A large brown lesion with a jagged outline has a blue-gray to violet center.",
+      "source": "PROVe-AI, ISIC ISIC_6959281 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_6959281/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6959281, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_6959281.jpg as served by ISIC, SHA-256 577fa4ea95a1d802b1b6f72630e933f2d6c1a509563d43af16392de20475845d; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 2956de27a52bdadab7dee7cf8a44ac953f5fec7a0cd613fc1fea836b0075ec18.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_6959281, collection 218, lesion IL_2070313; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.5 mm, not ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-12-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A large brown lesion with a jagged outline has a blue-gray to violet center."
+    },
+    {
+      "id": "obs-m20261224-12-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Dark dots and clumps lie at the left and lower edges; light brown zones of different width surround the center."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-12",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-12-1",
+        "obs-m20261224-12-2"
+      ],
+      "text": "A blue-gray center in a jagged brown lesion is a strong warning; blue-white areas are linked with invasive melanoma but do not measure depth."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are dark, asymmetric lesions with an uneven outline on the trunk."
+      ],
+      "contradictingFeatures": [
+        "A blue-gray to violet center lies inside the brown lesion."
+      ],
+      "teachingDistinction": "A blue-gray center in a jagged brown lesion is a strong warning; blue-white areas are linked with invasive melanoma but do not measure depth."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-12-a",
+      "title": "Describe before interpreting",
+      "text": "A blue-gray center in a jagged brown lesion is a strong warning; blue-white areas are linked with invasive melanoma but do not measure depth."
+    },
+    {
+      "id": "tp-m20261224-12-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 0.5 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-12-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.5 mm, not ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-06"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Joined brown lobes on spotted leg skin (`case-m20261224-13`)
+
+- **Exact fingerprint:** `sha256-v1:06f39b8d656f4829a999f4ba52c58040b1a0f11ee14e79c425fd378a3967f5a6`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_7254359/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-13",
+  "slug": "m20261224-13",
+  "title": "Joined brown lobes on spotted leg skin",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower extremity",
+    "presentationNotes": "The source records an age of about 80 years, female sex, Fitzpatrick skin type I and a largest diameter of 8.7 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-13-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/13-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "Several brown lobes join into one curved lesion on skin with many purple-gray spots.",
+      "caption": "Several brown lobes join into one curved lesion on skin with many purple-gray spots.",
+      "source": "PROVe-AI, ISIC ISIC_7254359 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_7254359/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_7254359, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_7254359.jpg as served by ISIC, SHA-256 7db77d4d0a5c2885685b015dc1c6229f7bf8ef206c816e605decb95491a02aa3; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 425b159ccf8fff744d191eb42f51215657c76175a576ae2e3f609de6cc8a46bf.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_7254359, collection 218, lesion IL_1234788; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-13-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Several brown lobes join into one curved lesion on skin with many purple-gray spots."
+    },
+    {
+      "id": "obs-m20261224-13-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "One lobe contains a darker gray-brown area; the lobes differ in size and shade."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-13",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-13-1",
+        "obs-m20261224-13-2"
+      ],
+      "text": "Compare the lesion with its surroundings: the purple-gray spots repeat across the skin, while the lobed brown lesion occurs once."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both are lobed brown lesions on the leg."
+      ],
+      "contradictingFeatures": [
+        "The brown lobes form a long curve with one gray-brown area."
+      ],
+      "teachingDistinction": "Compare the lesion with its surroundings: the purple-gray spots repeat across the skin, while the lobed brown lesion occurs once."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-13-a",
+      "title": "Describe before interpreting",
+      "text": "Compare the lesion with its surroundings: the purple-gray spots repeat across the skin, while the lobed brown lesion occurs once."
+    },
+    {
+      "id": "tp-m20261224-13-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-13-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-07"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Three reddish-brown lobes meeting at one point (`case-m20261224-14`)
+
+- **Exact fingerprint:** `sha256-v1:9f41728ffd8005ab2e472814f945fb84431c4bf9a17acfb93e8626f7ad4e8176`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_3323866/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-14",
+  "slug": "m20261224-14",
+  "title": "Three reddish-brown lobes meeting at one point",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower extremity",
+    "presentationNotes": "The source records an age of about 65 years, male sex, Fitzpatrick skin type II and a largest diameter of 6.8 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-14-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/14-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "Three reddish-brown lobes meet at one point, with a paler pink-brown area on the left.",
+      "caption": "Three reddish-brown lobes meet at one point, with a paler pink-brown area on the left.",
+      "source": "PROVe-AI, ISIC ISIC_3323866 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_3323866/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_3323866, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_3323866.jpg as served by ISIC, SHA-256 1076b1dae5b43ef13b1174a3901cdee2e71baff939690367f2cf3880aaf78f84; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 5876e5405fb90b29b4a28d2674d19de7e254126e09fd44733bbe8fb46b7ca7e9.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_3323866, collection 218, lesion IL_6009276; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.3 mm, not ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-14-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Three reddish-brown lobes meet at one point, with a paler pink-brown area on the left."
+    },
+    {
+      "id": "obs-m20261224-14-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The upper and right lobes are darker, and small white scales lie over the center."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-14",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-14-1",
+        "obs-m20261224-14-2"
+      ],
+      "text": "Lobes of different color in one small lesion are a reason to look again, even when no pigment net is visible."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are lobed brown lesions on the leg."
+      ],
+      "contradictingFeatures": [
+        "The lobes are reddish and meet at a scaly center."
+      ],
+      "teachingDistinction": "Lobes of different color in one small lesion are a reason to look again, even when no pigment net is visible."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-14-a",
+      "title": "Describe before interpreting",
+      "text": "Lobes of different color in one small lesion are a reason to look again, even when no pigment net is visible."
+    },
+    {
+      "id": "tp-m20261224-14-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 0.3 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-14-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.3 mm, not ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-07"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A tiny black spot on even skin (`case-m20261224-15`)
+
+- **Exact fingerprint:** `sha256-v1:f984b0859ccda4f8d184da8db2ef28f234915064bf8a82d2d110bdcf15684623`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_5296963/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-15",
+  "slug": "m20261224-15",
+  "title": "A tiny black spot on even skin",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Upper extremity",
+    "presentationNotes": "The source records an age of about 70 years, female sex, Fitzpatrick skin type I and a largest diameter of 2.5 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-15-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/15-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A very small, almost black lesion lies alone on evenly light skin.",
+      "caption": "A very small, almost black lesion lies alone on evenly light skin.",
+      "source": "PROVe-AI, ISIC ISIC_5296963 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_5296963/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_5296963, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_5296963.jpg as served by ISIC, SHA-256 df1103c06a3be84916fd7825bf49bf41905163e78b8ce5a86f0abd7636ebb460; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 924cd3c3bdc9d7e6e099b97e5eb96e13da42c7fd9dcdcb533b4083ee1e4d789c.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_5296963, collection 218, lesion IL_9737820; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-15-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A very small, almost black lesion lies alone on evenly light skin."
+    },
+    {
+      "id": "obs-m20261224-15-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The center is almost solid black-brown; dark dots and a narrow brown rim form a slightly uneven edge."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-15",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-15-1",
+        "obs-m20261224-15-2"
+      ],
+      "text": "A very small diameter does not exclude melanoma; a new, changing or clearly different dark spot deserves attention at any size."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Invasive melanoma",
+      "supportingFeatures": [
+        "Both are very small, compact brown to black lesions."
+      ],
+      "contradictingFeatures": [
+        "The spot is almost black, with a nearly solid center."
+      ],
+      "teachingDistinction": "A very small diameter does not exclude melanoma; a new, changing or clearly different dark spot deserves attention at any size."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-15-a",
+      "title": "Describe before interpreting",
+      "text": "A very small diameter does not exclude melanoma; a new, changing or clearly different dark spot deserves attention at any size."
+    },
+    {
+      "id": "tp-m20261224-15-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-15-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-08"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A small round brown lesion with darker patches (`case-m20261224-16`)
+
+- **Exact fingerprint:** `sha256-v1:5604e061107de2862390cf5dae39e373882ac35d1216769ed3469dba630cda72`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_8308321/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-16",
+  "slug": "m20261224-16",
+  "title": "A small round brown lesion with darker patches",
+  "diagnosisLabel": "Invasive melanoma",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower extremity",
+    "presentationNotes": "The source records an age of about 65 years, female sex, Fitzpatrick skin type II and a largest diameter of 3.4 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-16-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/16-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A small, almost round brown lesion lies on pink skin with many faint brown spots.",
+      "caption": "A small, almost round brown lesion lies on pink skin with many faint brown spots.",
+      "source": "PROVe-AI, ISIC ISIC_8308321 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_8308321/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_8308321, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_8308321.jpg as served by ISIC, SHA-256 d68d0d6b3558fce8cfaca573fb68a81b33bc1d67dc3ac1838a44d59b018d6bf2; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 80f21dd64d8115af2448e8d0b9acc3a641fef7d9c4a4d5f88e561c8a79d82aa2.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_8308321, collection 218, lesion IL_8956171; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Invasive melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.2 mm, not ulcerated; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-16-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A small, almost round brown lesion lies on pink skin with many faint brown spots."
+    },
+    {
+      "id": "obs-m20261224-16-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Darker brown patches are spread unevenly through the lesion, and one small projection breaks the round outline."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-16",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-16-1",
+        "obs-m20261224-16-2"
+      ],
+      "text": "A small, almost round lesion can already be invasive; many very small melanomas lack the classic warning features."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are very small, compact brown to black lesions."
+      ],
+      "contradictingFeatures": [
+        "The spot is mid-brown, with uneven darker patches."
+      ],
+      "teachingDistinction": "A small, almost round lesion can already be invasive; many very small melanomas lack the classic warning features."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-16-a",
+      "title": "Describe before interpreting",
+      "text": "A small, almost round lesion can already be invasive; many very small melanomas lack the classic warning features."
+    },
+    {
+      "id": "tp-m20261224-16-b",
+      "title": "What the thickness means",
+      "text": "Invasive means that melanoma cells have entered the dermis. The recorded Breslow thickness is 0.2 mm; it is measured in tissue, not in the image."
+    },
+    {
+      "id": "tp-m20261224-16-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records invasive melanoma, Breslow thickness 0.2 mm, not ulcerated; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-08"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A large oval lesion that looks orderly at first (`case-m20261224-17`)
+
+- **Exact fingerprint:** `sha256-v1:5c84c855f0f88f63c53db4c250f0b415f86fa6d58a3ec2ebf712698ffadf536f`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_5744196/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-17",
+  "slug": "m20261224-17",
+  "title": "A large oval lesion that looks orderly at first",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk",
+    "presentationNotes": "The source records an age of about 65 years, male sex, Fitzpatrick skin type III and a largest diameter of 13.1 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-17-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/17-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A large oval lesion is dark brown in the center and fades to reddish-brown at the edge.",
+      "caption": "A large oval lesion is dark brown in the center and fades to reddish-brown at the edge.",
+      "source": "PROVe-AI, ISIC ISIC_5744196 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_5744196/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_5744196, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_5744196.jpg as served by ISIC, SHA-256 95340f7755a1e3c8e17a62f1e70bf5a1687af637ab8b6779f01fe1af17663332; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 ef5e46b721b8b1ac3a7f8f6320416c6e903f0bc2271e06012691b4fcd623850e.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_5744196, collection 218, lesion IL_4157905; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-17-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A large oval lesion is dark brown in the center and fades to reddish-brown at the edge."
+    },
+    {
+      "id": "obs-m20261224-17-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Fine pale lines cross the center, and a yellowish-brown corner breaks the smooth outline at the lower left."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-17",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-17-1",
+        "obs-m20261224-17-2"
+      ],
+      "text": "An oval shape with a dark center can look orderly; the differently colored corner and the width argue against a quick all-clear."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Atypical melanocytic nevus",
+      "supportingFeatures": [
+        "Both are dark brown lesions with lighter zones at the edge."
+      ],
+      "contradictingFeatures": [
+        "The lesion is wide and oval, with a differently colored corner."
+      ],
+      "teachingDistinction": "An oval shape with a dark center can look orderly; the differently colored corner and the width argue against a quick all-clear."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-17-a",
+      "title": "Describe before interpreting",
+      "text": "An oval shape with a dark center can look orderly; the differently colored corner and the width argue against a quick all-clear."
+    },
+    {
+      "id": "tp-m20261224-17-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-17-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-09"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A narrow dark lesion with an angular outline (`case-m20261224-18`)
+
+- **Exact fingerprint:** `sha256-v1:710496c46d1aeabf638fe7ce3bdeffbd0ce466f6de6cec61a65ea3c6e6bff722`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_9354524/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-18",
+  "slug": "m20261224-18",
+  "title": "A narrow dark lesion with an angular outline",
+  "diagnosisLabel": "Atypical melanocytic nevus",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign melanocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk",
+    "presentationNotes": "The source records an age of about 75 years, male sex, Fitzpatrick skin type II and a largest diameter of 7.3 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-18-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/18-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A narrow dark brown lesion with an angular outline lies on pink skin.",
+      "caption": "A narrow dark brown lesion with an angular outline lies on pink skin.",
+      "source": "PROVe-AI, ISIC ISIC_9354524 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_9354524/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_9354524, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_9354524.jpg as served by ISIC, SHA-256 b314069dc0a2343e311daf3c151b30649c3400ae240603893a17a9adaa05a8f0; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 507b874fc5c7cccf8af0b45c566870a1d89b2d60b5b9c9fdd9d67f36c507bd74.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_9354524, collection 218, lesion IL_5262136; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Atypical melanocytic nevus",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records an atypical nevus; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-18-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A narrow dark brown lesion with an angular outline lies on pink skin."
+    },
+    {
+      "id": "obs-m20261224-18-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Several dark areas merge off-center, and lighter brown zones remain at both ends."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-18",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-18-1",
+        "obs-m20261224-18-2"
+      ],
+      "text": "This lesion looks alarming, yet tissue showed an atypical nevus; the image alone could not have settled the question."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are dark brown lesions with lighter zones at the edge."
+      ],
+      "contradictingFeatures": [
+        "The lesion is narrow, with merged dark areas and lighter ends."
+      ],
+      "teachingDistinction": "This lesion looks alarming, yet tissue showed an atypical nevus; the image alone could not have settled the question."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-18-a",
+      "title": "Describe before interpreting",
+      "text": "This lesion looks alarming, yet tissue showed an atypical nevus; the image alone could not have settled the question."
+    },
+    {
+      "id": "tp-m20261224-18-b",
+      "title": "What the benign result means",
+      "text": "A benign tissue result does not make the biopsy a mistake; it shows how much early melanoma and its look-alikes overlap."
+    },
+    {
+      "id": "tp-m20261224-18-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records an atypical nevus; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-09"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A cobbled brown lesion with a pink rim (`case-m20261224-19`)
+
+- **Exact fingerprint:** `sha256-v1:3f9f25a1cdb0674f3ade28a48161e9ef2c4e059d98a487504aceb427439bb3bc`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_7755096/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-19",
+  "slug": "m20261224-19",
+  "title": "A cobbled brown lesion with a pink rim",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Posterior trunk",
+    "presentationNotes": "The source records an age of about 45 years, male sex, Fitzpatrick skin type II and a largest diameter of 7.8 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-19-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/19-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A brown lesion with a soft outline has a pink rim at its lower left and right sides.",
+      "caption": "A brown lesion with a soft outline has a pink rim at its lower left and right sides.",
+      "source": "PROVe-AI, ISIC ISIC_7755096 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_7755096/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_7755096, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_7755096.jpg as served by ISIC, SHA-256 6e218cdd72973e8760bc29e5235febdfbe44a3ba83d3484b5aeda49f31f235dc; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 fe755ae66f3c44afe717cee5f1b4e09534b1e75d2bbcb3d5e91c361dafbf1cdd.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_7755096, collection 218, lesion IL_1144974; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-19-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A brown lesion with a soft outline has a pink rim at its lower left and right sides."
+    },
+    {
+      "id": "obs-m20261224-19-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Thick brown bands between pale rounded areas give a cobbled look; one part is darker gray-brown."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-19",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-19-1",
+        "obs-m20261224-19-2"
+      ],
+      "text": "A cobbled look can suggest a benign nevus; the pink rim and the uneven dark part argue against settling too early."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Atypical melanocytic nevus",
+      "supportingFeatures": [
+        "Both are brown lesions with pink or reddish parts on the trunk."
+      ],
+      "contradictingFeatures": [
+        "A pink rim borders thick brown bands."
+      ],
+      "teachingDistinction": "A cobbled look can suggest a benign nevus; the pink rim and the uneven dark part argue against settling too early."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-19-a",
+      "title": "Describe before interpreting",
+      "text": "A cobbled look can suggest a benign nevus; the pink rim and the uneven dark part argue against settling too early."
+    },
+    {
+      "id": "tp-m20261224-19-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-19-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-10"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A broad reddish-brown lesion in several shades (`case-m20261224-20`)
+
+- **Exact fingerprint:** `sha256-v1:394b748dd2d37ccb4cea3e61707405a7045f21a4a379412ee24baa82d0b28d39`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_5133582/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-20",
+  "slug": "m20261224-20",
+  "title": "A broad reddish-brown lesion in several shades",
+  "diagnosisLabel": "Atypical melanocytic nevus",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign melanocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Anterior trunk",
+    "presentationNotes": "The source records an age of about 65 years, male sex, Fitzpatrick skin type III and a largest diameter of 9.8 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-20-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/20-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A broad, light reddish-brown lesion shows many small darker points and patches.",
+      "caption": "A broad, light reddish-brown lesion shows many small darker points and patches.",
+      "source": "PROVe-AI, ISIC ISIC_5133582 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_5133582/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_5133582, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_5133582.jpg as served by ISIC, SHA-256 1a65acdb40d493daa615f58b7702bee7d135989208e02716033df86ffb4d8327; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 1125beca625208eaeea99bd1e00f90187603a400ef5400fd37700761c801a338.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_5133582, collection 218, lesion IL_2566173; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Atypical melanocytic nevus",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records an atypical nevus; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-20-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A broad, light reddish-brown lesion shows many small darker points and patches."
+    },
+    {
+      "id": "obs-m20261224-20-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "An even brown area lies at its lower left, and a separate small black-brown lesion lies nearby."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-20",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-20-1",
+        "obs-m20261224-20-2"
+      ],
+      "text": "Several shades can also belong to an atypical nevus; the separate dark lesion nearby must be judged on its own."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are brown lesions with pink or reddish parts on the trunk."
+      ],
+      "contradictingFeatures": [
+        "Small dark points are spread over a flat reddish-brown area."
+      ],
+      "teachingDistinction": "Several shades can also belong to an atypical nevus; the separate dark lesion nearby must be judged on its own."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-20-a",
+      "title": "Describe before interpreting",
+      "text": "Several shades can also belong to an atypical nevus; the separate dark lesion nearby must be judged on its own."
+    },
+    {
+      "id": "tp-m20261224-20-b",
+      "title": "What the benign result means",
+      "text": "A benign tissue result does not make the biopsy a mistake; it shows how much early melanoma and its look-alikes overlap."
+    },
+    {
+      "id": "tp-m20261224-20-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records an atypical nevus; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-10"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A light brown patch around islands of pink skin (`case-m20261224-21`)
+
+- **Exact fingerprint:** `sha256-v1:6b955a9127451c7d624d5f7119e36c5b8b6cfce80ed1048197993ac3bd23bee0`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_7092052/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-21",
+  "slug": "m20261224-21",
+  "title": "A light brown patch around islands of pink skin",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Head and neck",
+    "presentationNotes": "The source records an age of about 80 years, male sex, Fitzpatrick skin type II and a largest diameter of 11.2 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-21-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/21-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A large light brown patch has a curved, fairly clear outline around islands of pink skin.",
+      "caption": "A large light brown patch has a curved, fairly clear outline around islands of pink skin.",
+      "source": "PROVe-AI, ISIC ISIC_7092052 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_7092052/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_7092052, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_7092052.jpg as served by ISIC, SHA-256 89cf859130bfc018fcc6703f9c713cd0c7b39085af3b46b01985292d14f60208; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 59baae4b7e6f47c00f2b99b683e002315a8cc716fa7be1b4cdcb1e526bd9eaf4.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_7092052, collection 218, lesion IL_2442391; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-21-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A large light brown patch has a curved, fairly clear outline around islands of pink skin."
+    },
+    {
+      "id": "obs-m20261224-21-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Small round openings repeat across an almost even brown color, with a few slightly darker spots in the lower part."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-21",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-21-1",
+        "obs-m20261224-21-2"
+      ],
+      "text": "This patch resembles a harmless lentigo; on the head, an even light brown color does not exclude melanoma in situ."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Lentigo, type not specified",
+      "supportingFeatures": [
+        "Both are broad light brown patches with repeated pale openings on the head."
+      ],
+      "contradictingFeatures": [
+        "The outline is curved, with a few slightly darker spots in the lower part."
+      ],
+      "teachingDistinction": "This patch resembles a harmless lentigo; on the head, an even light brown color does not exclude melanoma in situ."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-21-a",
+      "title": "Describe before interpreting",
+      "text": "This patch resembles a harmless lentigo; on the head, an even light brown color does not exclude melanoma in situ."
+    },
+    {
+      "id": "tp-m20261224-21-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-21-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-11"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A yellow-brown patch between short dark hairs (`case-m20261224-22`)
+
+- **Exact fingerprint:** `sha256-v1:6ce82ad31b1a1ecd0a4636ea2dbed3b8de7bee098cd6256984d68dd9a6d33435`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_2398564/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-22",
+  "slug": "m20261224-22",
+  "title": "A yellow-brown patch between short dark hairs",
+  "diagnosisLabel": "Lentigo, type not specified",
+  "diseaseId": "lentigo-unspecified",
+  "category": "Benign pigmented",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Head and neck",
+    "presentationNotes": "The source records an age of about 65 years, male sex, Fitzpatrick skin type III and a largest diameter of 13.2 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-22-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/22-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A broad yellow-brown patch with an uneven outline lies between short dark hairs.",
+      "caption": "A broad yellow-brown patch with an uneven outline lies between short dark hairs.",
+      "source": "PROVe-AI, ISIC ISIC_2398564 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_2398564/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_2398564, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_2398564.jpg as served by ISIC, SHA-256 a374f3c14a0dfe17fe9a1c0634cb00b71171bc24f7c6d8d0ce61496fd7d48e83; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 195c15c552d9ca004196cc2ad5986b1e21a8405a0a1e71cb6d45d328afafbd28.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_2398564, collection 218, lesion IL_6348434; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Lentigo, type not specified",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records a lentigo without a subtype; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-22-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A broad yellow-brown patch with an uneven outline lies between short dark hairs."
+    },
+    {
+      "id": "obs-m20261224-22-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Pale round hair openings repeat across the patch; no dark gray lines join them."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-22",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-22-1",
+        "obs-m20261224-22-2"
+      ],
+      "text": "Tissue supports the benign label, but the picture is close to the comparison case; flat patches on the head are hard to judge by eye."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are broad light brown patches with repeated pale openings on the head."
+      ],
+      "contradictingFeatures": [
+        "The pale openings repeat evenly, and the color is yellow-brown."
+      ],
+      "teachingDistinction": "Tissue supports the benign label, but the picture is close to the comparison case; flat patches on the head are hard to judge by eye."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-22-a",
+      "title": "Describe before interpreting",
+      "text": "Tissue supports the benign label, but the picture is close to the comparison case; flat patches on the head are hard to judge by eye."
+    },
+    {
+      "id": "tp-m20261224-22-b",
+      "title": "What the benign result means",
+      "text": "A benign tissue result does not make the biopsy a mistake; it shows how much early melanoma and its look-alikes overlap."
+    },
+    {
+      "id": "tp-m20261224-22-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records a lentigo without a subtype; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-11"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A small blurred pink-brown spot on the arm (`case-m20261224-23`)
+
+- **Exact fingerprint:** `sha256-v1:a9fd9f6a1df41104e889e9909df527428a0f9b9e9e7685441bc1701d70a0136b`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_3162213/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-23",
+  "slug": "m20261224-23",
+  "title": "A small blurred pink-brown spot on the arm",
+  "diagnosisLabel": "Melanoma in situ",
+  "diseaseId": "cutaneous-melanoma",
+  "category": "Melanocytic malignancies",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Upper extremity",
+    "presentationNotes": "The source records an age of about 35 years, female sex, Fitzpatrick skin type III and a largest diameter of 4.8 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-23-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/23-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A small, blurred pink-brown spot lies inside a ring of contact fluid; an ink mark points to it.",
+      "caption": "A small, blurred pink-brown spot lies inside a ring of contact fluid; an ink mark points to it.",
+      "source": "PROVe-AI, ISIC ISIC_3162213 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_3162213/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_3162213, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_3162213.jpg as served by ISIC, SHA-256 2c1cf55dcacec40c6f9f8bbc0737377636c8e42d1ebf1f22e2cdbdb47f904367; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 3f78e053ac4dc77f97e3ebd85955949ea344e10efe9cae46fb9bbb62c2ba85db.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_3162213, collection 218, lesion IL_3106504; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-23-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A small, blurred pink-brown spot lies inside a ring of contact fluid; an ink mark points to it."
+    },
+    {
+      "id": "obs-m20261224-23-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A few small brown dots lie at the upper end, and the pink zone fades without a clear edge; no net is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-23",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-23-1",
+        "obs-m20261224-23-2"
+      ],
+      "text": "A small pale pink spot with little brown can be melanoma in situ, also in a younger adult; persistence or change calls for a closer look."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Lichen planus-like keratosis",
+      "supportingFeatures": [
+        "Both are small blurred pink-brown lesions on the arm."
+      ],
+      "contradictingFeatures": [
+        "A few brown dots lie at one end of a fading pink zone."
+      ],
+      "teachingDistinction": "A small pale pink spot with little brown can be melanoma in situ, also in a younger adult; persistence or change calls for a closer look."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-23-a",
+      "title": "Describe before interpreting",
+      "text": "A small pale pink spot with little brown can be melanoma in situ, also in a younger adult; persistence or change calls for a closer look."
+    },
+    {
+      "id": "tp-m20261224-23-b",
+      "title": "What in situ means",
+      "text": "In situ means that the melanoma cells are confined to the epidermis; dermoscopy alone cannot reliably separate this from a thin invasive melanoma."
+    },
+    {
+      "id": "tp-m20261224-23-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-12"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A round pink-brown lesion with a darker side (`case-m20261224-24`)
+
+- **Exact fingerprint:** `sha256-v1:bdc88a3cc583906fac3ca7ca16dc012ca6009708192a8455f62f7d333121fe47`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://api.isic-archive.com/images/ISIC_6825567/
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-m20261224-24",
+  "slug": "m20261224-24",
+  "title": "A round pink-brown lesion with a darker side",
+  "diagnosisLabel": "Lichen planus-like keratosis",
+  "diseaseId": "lichen-planus-like-keratosis",
+  "category": "Benign keratinocytic",
+  "educationalLevel": "intermediate",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Upper extremity",
+    "presentationNotes": "The source records an age of about 40 years, female sex, Fitzpatrick skin type I and a largest diameter of 5.9 mm."
+  },
+  "images": [
+    {
+      "id": "img-m20261224-24-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261224-early/24-dermoscopy.jpg",
+      "dimensions": {
+        "width": 1420,
+        "height": 1065
+      },
+      "alt": "A round pink-brown lesion with a blurred edge lies on skin with fine red vessels.",
+      "caption": "A round pink-brown lesion with a blurred edge lies on skin with fine red vessels.",
+      "source": "PROVe-AI, ISIC ISIC_6825567 (dermoscopy)",
+      "sourceUrl": "https://api.isic-archive.com/images/ISIC_6825567/",
+      "creator": "Memorial Sloan Kettering Cancer Center",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6825567, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+      "attributionRequired": false,
+      "modificationStatus": "other-described",
+      "modificationsNotes": "Source ISIC_6825567.jpg as served by ISIC, SHA-256 e139e867ef70cfab868dda71a67ad7a4baa139d42d7b63a98968b2fd95ef06cf; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 b10b9951f9deb7b57c82816170a7e1b1dc5e656692c68120e48db8ee78b43780.",
+      "accessDate": "2026-12-24",
+      "metadataCheckedAt": "2026-12-24",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features.",
+      "verificationMethod": "AI-assisted check of public source records, license and full images; not clinician review",
+      "verificationEvidence": "ISIC ISIC_6825567, collection 218, lesion IL_7803497; CC-0 rights, diagnosis and measurement fields read from the archive record."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Lichen planus-like keratosis",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records a lichen planus-like keratosis; the report and slides are not provided.",
+    "histopathologySource": "dataset_metadata",
+    "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-m20261224-24-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A round pink-brown lesion with a blurred edge lies on skin with fine red vessels."
+    },
+    {
+      "id": "obs-m20261224-24-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A darker gray-brown, finely dotted area lies at its right side; a separate small tan spot is nearby."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-m20261224-24",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-m20261224-24-1",
+        "obs-m20261224-24-2"
+      ],
+      "text": "An inflamed benign keratosis can look like this, but the image alone does not separate it from a pale melanoma."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Melanoma in situ",
+      "supportingFeatures": [
+        "Both are small blurred pink-brown lesions on the arm."
+      ],
+      "contradictingFeatures": [
+        "A gray-brown, finely dotted area lies at one side."
+      ],
+      "teachingDistinction": "An inflamed benign keratosis can look like this, but the image alone does not separate it from a pale melanoma."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-m20261224-24-a",
+      "title": "Describe before interpreting",
+      "text": "An inflamed benign keratosis can look like this, but the image alone does not separate it from a pale melanoma."
+    },
+    {
+      "id": "tp-m20261224-24-b",
+      "title": "What the benign result means",
+      "text": "A benign tissue result does not make the biopsy a mistake; it shows how much early melanoma and its look-alikes overlap."
+    },
+    {
+      "id": "tp-m20261224-24-c",
+      "title": "Keep evidence levels separate",
+      "text": "The public ISIC record names histopathology as the confirmation and records a lichen planus-like keratosis; the report and slides are not provided."
+    }
+  ],
+  "compareWith": [
+    "cmp-m20261224-12"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
 ## Maintainer final-fingerprint confirmation
 
 After approved corrections are applied, regenerate this packet and return the final fingerprint list to the reviewer. A decision over a pre-correction fingerprint cannot be reused for modified content unless the reviewer explicitly approved that exact replacement wording and confirms the resulting final fingerprint.

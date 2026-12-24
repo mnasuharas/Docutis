@@ -12,7 +12,7 @@ Docutis helps physicians, medical trainees and other healthcare professionals pr
 
 ## What is on the site
 
-- **Cases:** 169 cases, including 112 true clinical-dermoscopic pairs (22 pattern-rich) and 29 histopathology-confirmed true paired melanoma cases. The diagnosis stays hidden until you reveal it. A separate set of 25 published case studies links to the original papers.
+- **Cases:** 193 cases, including 112 true clinical-dermoscopic pairs (22 pattern-rich) and 29 histopathology-confirmed true paired melanoma cases. The diagnosis stays hidden until you reveal it. A separate set of 25 published case studies links to the original papers.
 - **Mixed-case training:** unknown lesions one at a time, with staged dermoscopy and a qualitative debrief. No score and no pass mark.
 - **Patterns:** 45 reusable pattern objects with comparisons, mimics and short exercises.
 - **In Situ Hunter:** image practice for early melanoma and its look-alikes, with daily review, a timed exam and offline preparation.
@@ -24,17 +24,17 @@ Coverage is selective. The site is an early public prototype; broader dermatolog
 
 ## Clinical review status
 
-Clinical review governance keeps automated checks separate from a physician's personal review of a specific content version. The public register, [`review-status.json`](review-status.json), lists 201 review units:
+Clinical review governance keeps automated checks separate from a physician's personal review of a specific content version. The public register, [`review-status.json`](review-status.json), lists 225 review units:
 
 | Status | Units |
 | --- | ---: |
 | Clinician reviewed | 4 |
-| Review required | 196 |
+| Review required | 220 |
 | Review invalidated by a later content change | 1 |
 
 - The four reviewed units are the actinic keratosis and basal cell carcinoma records, the BCC follow-up protocol and the BCC schematic.
 - The register covers eight of the 65 core condition records. The other 57 core records and all 35 outpatient records are outside it and are marked `clinician review required` in the data.
-- The 196 review required units include every case. Clinical review is deferred for the case collection, and publication is not clinical approval.
+- The 220 review required units include every case. Clinical review is deferred for the case collection, and publication is not clinical approval.
 - Turkish and German clinical text is an educational draft translation, not a clinician attestation.
 
 A histopathology statement in a source article verifies the source diagnosis. It is not a Docutis clinician review. See [CLINICAL_REVIEW.md](CLINICAL_REVIEW.md) for the procedure and [REVIEW_SCHEMA.md](REVIEW_SCHEMA.md) for the data model.

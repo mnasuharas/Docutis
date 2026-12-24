@@ -10349,6 +10349,1182 @@ row({
   "dateChecked": "2026-12-24",
   "integrated": true,
   "caseId": "case-i20261224-20"
+}),
+
+row({
+  "id": "cand-m20261224-01",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_8710108/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Head and neck",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "On sun-damaged head skin, uneven pigment and gray-brown dots weigh more than the wide vessels, which also run through the surrounding skin.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/01-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_8710108",
+      "sourceFile": "ISIC_8710108.jpg",
+      "sourceSha256": "4f1c9b151a6653ab9794e4752561ea89cb19c0a62baf6116f57d8e8671a54286",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "a82aaaf604b0e473465c3ca194eba054ea1ccc0e8f64c7cdbd0897644debbb5e",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-01"
+}),
+
+row({
+  "id": "cand-m20261224-02",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_8907232/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Head and neck",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Describe the almost black, jagged area first; when tissue is taken, the most suspicious part must not be missed.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/02-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_8907232",
+      "sourceFile": "ISIC_8907232.jpg",
+      "sourceSha256": "a57d72f59b30fe9ed9dfef3687c7eb8789de643ffba3f76126e20fee02425133",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "8ba8ce84c380424c7942257f12b1fbfd9624a5c5660b561e419efeca1c15ad18",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-02"
+}),
+
+row({
+  "id": "cand-m20261224-03",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_3056854/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Head and neck",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "An almost even light brown patch can still be melanoma in situ; on the head, a quiet image does not exclude it.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/03-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_3056854",
+      "sourceFile": "ISIC_3056854.jpg",
+      "sourceSha256": "8a36e3cfd9df4a6ed6852948689944ef35aa8519162445170bf52903fd00cc30",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "02297d7c9ec0c843c8009219179ccc5fe22d22d1da425974d878df5cbc267f8c",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-03"
+}),
+
+row({
+  "id": "cand-m20261224-04",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_2448897/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Head and neck",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Gray-brown pigment that joins up between hair openings is a warning pattern on the head, even when the melanoma is thin.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/04-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_2448897",
+      "sourceFile": "ISIC_2448897.jpg",
+      "sourceSha256": "3a77f5522a63f7829e7e5df16283090a1155096dd26ad2105cdff5508f26777e",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "7ffcb3bf7d43b105f3481022d7841d7d359d75c9d1a25ef8514ec105c804466a",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-04"
+}),
+
+row({
+  "id": "cand-m20261224-05",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_6620748/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Anterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Width and dark color do not measure depth: this broad, dark lesion was recorded as in situ, yet its uneven edge still calls for tissue diagnosis.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/05-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_6620748",
+      "sourceFile": "ISIC_6620748.jpg",
+      "sourceSha256": "c427e52c84a3acd9f17a9d681d37dd46127c8bd7d7c48432662dda7757d9b93b",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "22692ac5e608dd84701a1fa1f8cf8f66ee2d60e47b091d95aaef7a7234290c92",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-05"
+}),
+
+row({
+  "id": "cand-m20261224-06",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_9517555/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Posterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "A raised nodule with blue-black color, irregular vessels and white areas needs urgent tissue diagnosis; such features are linked with invasive melanoma.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/06-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_9517555",
+      "sourceFile": "ISIC_9517555.jpg",
+      "sourceSha256": "138727137b3d0adb67cfa6fd1d685bee25221d37b6d231d07028280ab279d36f",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "983e12ccc8aebb77a8ef9898edd2fce63fa5156d47434781fbbf695f42fecc93",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-06"
+}),
+
+row({
+  "id": "cand-m20261224-07",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_6119202/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Posterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "A very dark area off-center in a light patch is an important clue to early melanoma, even in a small lesion.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/07-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_6119202",
+      "sourceFile": "ISIC_6119202.jpg",
+      "sourceSha256": "c0a5690fb3d512ffa5cea54aad62b62c6c42961f753e88cf59018510625e51c0",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "3499465de8a8a1fca19d9da6ac8fd424a3c01ff0bf02f304d5e3a87ac910c39a",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-07"
+}),
+
+row({
+  "id": "cand-m20261224-08",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_6792899/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Anterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Two very different zones in one lesion need an explanation; a pale zone may be regression, but the image does not prove it.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/08-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_6792899",
+      "sourceFile": "ISIC_6792899.jpg",
+      "sourceSha256": "355ee36eab9fb013535b3d8083eb75a5d8250b1ee42069fb742e9828188c2396",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "6caaf2c9382ae98231fe21c4f649c69a08f9e015b7b41b0639d1ec353a5fa455",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-08"
+}),
+
+row({
+  "id": "cand-m20261224-09",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_9786863/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Posterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Pink can dominate a melanoma in situ; look for the remaining brown parts and how unevenly they are placed.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/09-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_9786863",
+      "sourceFile": "ISIC_9786863.jpg",
+      "sourceSha256": "976ffff00ba78ad7387df1e68ce7b54b38ec3198f1cf2822157273e6494f4008",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "4ef99aa77093b8ae8663db3e3d9e7e94bc848830fe80c6c14642006acb34217e",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-09"
+}),
+
+row({
+  "id": "cand-m20261224-10",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_8256480/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Posterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Red dots also occur in inflamed and benign lesions; a single unexplained pink lesion must not be dismissed because it lacks pigment.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/10-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_8256480",
+      "sourceFile": "ISIC_8256480.jpg",
+      "sourceSha256": "20e55940f593b2165e3ebbafbc114b98281b68095939e981a7a3d81506032a9d",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "31ac8a22de6b95486ed65f1a38221b5a26d233d9cf626736410b9a3d2fe12887",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-10"
+}),
+
+row({
+  "id": "cand-m20261224-11",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_4615762/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Anterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Shape, edge and net differ from one end to the other; this asymmetry counts more than dark color alone.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/11-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_4615762",
+      "sourceFile": "ISIC_4615762.jpg",
+      "sourceSha256": "7c006d353bad5654899565eadd54403fee2142a44fa7e40ee7493938b6900201",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "14f173c7f27d658ef7b0f05696705080f6c23fc6b5a970ac87d34afacac4cc75",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-11"
+}),
+
+row({
+  "id": "cand-m20261224-12",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_6959281/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Anterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "A blue-gray center in a jagged brown lesion is a strong warning; blue-white areas are linked with invasive melanoma but do not measure depth.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/12-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_6959281",
+      "sourceFile": "ISIC_6959281.jpg",
+      "sourceSha256": "577fa4ea95a1d802b1b6f72630e933f2d6c1a509563d43af16392de20475845d",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "2956de27a52bdadab7dee7cf8a44ac953f5fec7a0cd613fc1fea836b0075ec18",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-12"
+}),
+
+row({
+  "id": "cand-m20261224-13",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_7254359/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Lower extremity",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Compare the lesion with its surroundings: the purple-gray spots repeat across the skin, while the lobed brown lesion occurs once.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/13-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_7254359",
+      "sourceFile": "ISIC_7254359.jpg",
+      "sourceSha256": "7db77d4d0a5c2885685b015dc1c6229f7bf8ef206c816e605decb95491a02aa3",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "425b159ccf8fff744d191eb42f51215657c76175a576ae2e3f609de6cc8a46bf",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-13"
+}),
+
+row({
+  "id": "cand-m20261224-14",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_3323866/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Lower extremity",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Lobes of different color in one small lesion are a reason to look again, even when no pigment net is visible.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/14-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_3323866",
+      "sourceFile": "ISIC_3323866.jpg",
+      "sourceSha256": "1076b1dae5b43ef13b1174a3901cdee2e71baff939690367f2cf3880aaf78f84",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "5876e5405fb90b29b4a28d2674d19de7e254126e09fd44733bbe8fb46b7ca7e9",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-14"
+}),
+
+row({
+  "id": "cand-m20261224-15",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_5296963/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Upper extremity",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "A very small diameter does not exclude melanoma; a new, changing or clearly different dark spot deserves attention at any size.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/15-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_5296963",
+      "sourceFile": "ISIC_5296963.jpg",
+      "sourceSha256": "df1103c06a3be84916fd7825bf49bf41905163e78b8ce5a86f0abd7636ebb460",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "924cd3c3bdc9d7e6e099b97e5eb96e13da42c7fd9dcdcb533b4083ee1e4d789c",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-15"
+}),
+
+row({
+  "id": "cand-m20261224-16",
+  "goal": 41,
+  "diagnosisLabel": "Invasive melanoma",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_8308321/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Lower extremity",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "A small, almost round lesion can already be invasive; many very small melanomas lack the classic warning features.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/16-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_8308321",
+      "sourceFile": "ISIC_8308321.jpg",
+      "sourceSha256": "d68d0d6b3558fce8cfaca573fb68a81b33bc1d67dc3ac1838a44d59b018d6bf2",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "80f21dd64d8115af2448e8d0b9acc3a641fef7d9c4a4d5f88e561c8a79d82aa2",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-16"
+}),
+
+row({
+  "id": "cand-m20261224-17",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_5744196/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Posterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "An oval shape with a dark center can look orderly; the differently colored corner and the width argue against a quick all-clear.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/17-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_5744196",
+      "sourceFile": "ISIC_5744196.jpg",
+      "sourceSha256": "95340f7755a1e3c8e17a62f1e70bf5a1687af637ab8b6779f01fe1af17663332",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "ef5e46b721b8b1ac3a7f8f6320416c6e903f0bc2271e06012691b4fcd623850e",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-17"
+}),
+
+row({
+  "id": "cand-m20261224-18",
+  "goal": 41,
+  "diagnosisLabel": "Atypical melanocytic nevus",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_9354524/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Posterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "This lesion looks alarming, yet tissue showed an atypical nevus; the image alone could not have settled the question.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/18-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_9354524",
+      "sourceFile": "ISIC_9354524.jpg",
+      "sourceSha256": "b314069dc0a2343e311daf3c151b30649c3400ae240603893a17a9adaa05a8f0",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "507b874fc5c7cccf8af0b45c566870a1d89b2d60b5b9c9fdd9d67f36c507bd74",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-18"
+}),
+
+row({
+  "id": "cand-m20261224-19",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_7755096/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Posterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "A cobbled look can suggest a benign nevus; the pink rim and the uneven dark part argue against settling too early.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/19-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_7755096",
+      "sourceFile": "ISIC_7755096.jpg",
+      "sourceSha256": "6e218cdd72973e8760bc29e5235febdfbe44a3ba83d3484b5aeda49f31f235dc",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "fe755ae66f3c44afe717cee5f1b4e09534b1e75d2bbcb3d5e91c361dafbf1cdd",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-19"
+}),
+
+row({
+  "id": "cand-m20261224-20",
+  "goal": 41,
+  "diagnosisLabel": "Atypical melanocytic nevus",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_5133582/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Anterior trunk",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Several shades can also belong to an atypical nevus; the separate dark lesion nearby must be judged on its own.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/20-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_5133582",
+      "sourceFile": "ISIC_5133582.jpg",
+      "sourceSha256": "1a65acdb40d493daa615f58b7702bee7d135989208e02716033df86ffb4d8327",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "1125beca625208eaeea99bd1e00f90187603a400ef5400fd37700761c801a338",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-20"
+}),
+
+row({
+  "id": "cand-m20261224-21",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_7092052/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Head and neck",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "This patch resembles a harmless lentigo; on the head, an even light brown color does not exclude melanoma in situ.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/21-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_7092052",
+      "sourceFile": "ISIC_7092052.jpg",
+      "sourceSha256": "89cf859130bfc018fcc6703f9c713cd0c7b39085af3b46b01985292d14f60208",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "59baae4b7e6f47c00f2b99b683e002315a8cc716fa7be1b4cdcb1e526bd9eaf4",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-21"
+}),
+
+row({
+  "id": "cand-m20261224-22",
+  "goal": 41,
+  "diagnosisLabel": "Lentigo, type not specified",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_2398564/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Head and neck",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "Tissue supports the benign label, but the picture is close to the comparison case; flat patches on the head are hard to judge by eye.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/22-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_2398564",
+      "sourceFile": "ISIC_2398564.jpg",
+      "sourceSha256": "a374f3c14a0dfe17fe9a1c0634cb00b71171bc24f7c6d8d0ce61496fd7d48e83",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "195c15c552d9ca004196cc2ad5986b1e21a8405a0a1e71cb6d45d328afafbd28",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-22"
+}),
+
+row({
+  "id": "cand-m20261224-23",
+  "goal": 41,
+  "diagnosisLabel": "Melanoma in situ",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_3162213/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Upper extremity",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "A small pale pink spot with little brown can be melanoma in situ, also in a younger adult; persistence or change calls for a closer look.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/23-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_3162213",
+      "sourceFile": "ISIC_3162213.jpg",
+      "sourceSha256": "2c1cf55dcacec40c6f9f8bbc0737377636c8e42d1ebf1f22e2cdbdb47f904367",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "3f78e053ac4dc77f97e3ebd85955949ea344e10efe9cae46fb9bbb62c2ba85db",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-23"
+}),
+
+row({
+  "id": "cand-m20261224-24",
+  "goal": 41,
+  "diagnosisLabel": "Lichen planus-like keratosis",
+  "sourceLabel": "PROVe-AI, ISIC Archive collection 218",
+  "sourceUrl": "https://api.isic-archive.com/images/ISIC_6825567/",
+  "partnerUrl": null,
+  "author": "Memorial Sloan Kettering Cancer Center",
+  "license": "CC0 1.0",
+  "modality": "dermoscopy_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Upper extremity",
+  "verificationStrength": "public_dataset_histopathology",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_dataset_metadata",
+  "dermoscopicTeachingValue": "An inflamed benign keratosis can look like this, but the image alone does not separate it from a pale melanoma.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-early/24-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "ISIC Archive collection 218",
+      "panel": "ISIC_6825567",
+      "sourceFile": "ISIC_6825567.jpg",
+      "sourceSha256": "e139e867ef70cfab868dda71a67ad7a4baa139d42d7b63a98968b2fd95ef06cf",
+      "box": [
+        0,
+        0,
+        3264,
+        2448
+      ],
+      "method": "Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px",
+      "assetSha256": "b10b9951f9deb7b57c82816170a7e1b1dc5e656692c68120e48db8ee78b43780",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1065
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The ISIC record and DOI 10.34970/576276 give CC0 1.0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a biopsy and all lesions were biopsied. The image record documents histopathology. Full frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-m20261224-24"
 })
     ])
   });
