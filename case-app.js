@@ -75,6 +75,7 @@
     expert_diagnosis: "Expert diagnosis",
     source_dataset_diagnosis: "Source dataset diagnosis",
     clinical_diagnosis: "Clinical diagnosis",
+    laboratory_test: "Laboratory test",
     other: "Other"
   });
 
@@ -1779,7 +1780,7 @@
       if (current) { current.addEventListener("load", loaded, { once: true }); return; }
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=diversity-28-20261224";
+      script.src = "how-to-think-data.js?v=inflammatory-20-20261224";
       script.onload = loaded;
       script.onerror = () => script.remove();
       document.head.appendChild(script);

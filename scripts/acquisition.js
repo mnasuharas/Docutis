@@ -20,7 +20,7 @@ const statuses = new Set([
   "rejected_teaching_value"
 ]);
 const adaptableLicenses = new Set(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"]);
-const verificationMethods = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "unknown"]);
+const verificationMethods = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "laboratory_test", "unknown"]);
 const histopathologyValues = new Map([
   ["present_figure_caption", "figure_caption"],
   ["present_case_text", "case_text"],
@@ -97,11 +97,14 @@ function validateGoal25Row(row, cases) {
     // An archive frame may also carry a source label without tissue confirmation. The label rule above still blocks any upgrade.
     const archiveFrame = !expectedSource && /^https:\/\/api\.isic-archive\.com\/images\/ISIC_[0-9]{7}\/$/.test(image.sourceUrl) && Boolean(item.transformation);
     const datasetFrame = expectedSource === "dataset_metadata" || archiveFrame;
-    const fullFrame = datasetFrame && item.transformation === "full-frame-reencode";
+    const articleFrame = !datasetFrame && item.transformation !== undefined;
+    if (articleFrame && !["full-frame-reencode", "crop-and-reencode"].includes(item.transformation)) throw new Error(`${row.id}: unsupported article transformation`);
+    const describedFrame = datasetFrame || articleFrame;
+    const fullFrame = describedFrame && item.transformation === "full-frame-reencode";
     if (image.modificationStatus !== (fullFrame ? "other-described" : "cropped")) {
       throw new Error(`${row.id}: the recorded image transformation does not match the stored status`);
     }
-    const boundedResize = datasetFrame && Array.isArray(item.outputDimensions)
+    const boundedResize = describedFrame && Array.isArray(item.outputDimensions)
       && item.outputDimensions.length === 2 && item.outputDimensions.every(Number.isInteger)
       && item.outputDimensions[0] === image.dimensions.width && item.outputDimensions[1] === image.dimensions.height
       && image.dimensions.width <= box[2] - box[0] && image.dimensions.height <= box[3] - box[1]

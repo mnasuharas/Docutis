@@ -6,9 +6,9 @@ Eligibility uses stored case metadata: local image and diagnosis-neutral public 
 
 ## Summary
 
-- Total cases in development dataset: 149
+- Total cases in development dataset: 169
 - Core-training eligible: 43
-- Context-only: 106
+- Context-only: 126
 - Excluded: 0
 - Core benign: 18
 - Core malignant: 23
@@ -179,6 +179,26 @@ Counts describe coverage. They are not prevalence and they are not a score.
 - case-d20261224-26: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-27: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 - case-d20261224-28: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-01: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-02: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-03: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-04: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-05: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-06: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-07: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-08: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-09: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-10: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-11: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-12: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-13: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-14: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-15: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-16: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-17: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-18: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-19: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
+- case-i20261224-20: Legacy pilot case without a stored closest mimic or pattern links. The reveal cannot carry mimic and contrast teaching, so it is not a core anchor. Fewer than two stored differentials, so there is no usable comparison to reason through.
 
 ## Excluded cases
 

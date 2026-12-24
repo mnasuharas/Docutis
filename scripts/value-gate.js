@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { loadCaseData, loadDiseaseData } = require("./case");
 const { loadPatternData, lesionPole, specialSite } = require("./pattern");
-const criteria = new Set(["histopath_confirmed_pair", "teachable_diagnostic_structure", "benign_malignant_contrast", "special_site_gap", "needs_review"]);
+const criteria = new Set(["histopath_confirmed_pair", "teachable_diagnostic_structure", "benign_malignant_contrast", "inflammatory_infectious_contrast", "special_site_gap", "needs_review"]);
 const paired = row => row && ["same_lesion_confirmed", "source_documented_pair"].includes(row.provenance);
 function pole(item, cases, diseases) {
   return cases.teachingDiagnoses.find(x => x.id === item.diseaseId)?.pole || lesionPole(diseases.diseases.find(x => x.id === item.diseaseId));
@@ -15,6 +15,23 @@ function contrastIds(item, cases, diseases) {
     if (!other) return false;
     const poles = [pole(item, cases, diseases), pole(other, cases, diseases)];
     return poles.includes("malignant") && poles.some(x => ["benign", "benign-or-inflammatory"].includes(x));
+  }).map(x => x.id);
+}
+// "infectious" or "inflammatory" for a non-tumour diagnosis, otherwise null.
+function mimicGroup(item, cases, diseases) {
+  if (pole(item, cases, diseases) !== "benign-or-inflammatory") return null;
+  const teaching = cases.teachingDiagnoses.find(x => x.id === item.diseaseId);
+  if (teaching) return teaching.mimicGroup;
+  return diseases.diseases.find(x => x.id === item.diseaseId).category === "infectious-infestation" ? "infectious" : "inflammatory";
+}
+function mimicContrastIds(item, cases, diseases) {
+  const own = mimicGroup(item, cases, diseases);
+  if (!own) return [];
+  return cases.comparisons.filter(row => {
+    const otherId = row.caseIdA === item.id ? row.caseIdB : row.caseIdB === item.id ? row.caseIdA : null;
+    const other = cases.cases.find(x => x.id === otherId);
+    const group = other && mimicGroup(other, cases, diseases);
+    return Boolean(group) && group !== own;
   }).map(x => x.id);
 }
 function structures(item, library) {
@@ -50,13 +67,15 @@ function initialGate(item, cases, library, diseases) {
   }
   const comparisons = contrastIds(item, cases, diseases);
   if (comparisons.length) { accepted.push("benign_malignant_contrast"); reasons.push(`Existing opposite-pole comparison: ${comparisons.join(", ")}.`); }
+  const mimics = mimicContrastIds(item, cases, diseases);
+  if (mimics.length) { accepted.push("inflammatory_infectious_contrast"); reasons.push(`Existing infection versus inflammation comparison: ${mimics.join(", ")}.`); }
   const site = specialSite(item.patientContext.anatomicalSite);
   if (["acral", "nail", "face"].includes(site)) {
     accepted.push("special_site_gap"); reasons.push(`Explicit ${site} site in patientContext. ${item.images.some(x => x.type === "dermoscopy") ? "Dermoscopy is stored separately." : "Clinical morphology only; no dermoscopic inference."}`);
   }
   const rich = (item.patterns || []).length > 0 || item.dermoscopicFeatures.length > 0;
   if (!accepted.length || (rich && !refs.length)) return { criteria: ["needs_review"], justification: rich ? "Existing pattern labels lack an unambiguous positive diagnostic-structure reference to a stored image; captions and generic morphology are insufficient to establish this gate." : "No documented histopathology-confirmed same-lesion pair, linked benign/malignant comparison, explicit acral/nail/facial gap, or structured diagnostic observation establishes a gate from existing records." };
-  return { criteria: accepted, justification: reasons.join(" "), diagnosticStructures: refs, comparisonIds: comparisons };
+  return { criteria: accepted, justification: reasons.join(" "), diagnosticStructures: refs, comparisonIds: [...comparisons, ...mimics] };
 }
 function validateValueGates(cases = loadCaseData(), library = loadPatternData(), diseases = loadDiseaseData()) {
   for (const item of cases.cases) {
@@ -78,6 +97,9 @@ function validateValueGates(cases = loadCaseData(), library = loadPatternData(),
     if (gate.criteria.includes("teachable_diagnostic_structure") && !refs.some(ref => item.images.find(x => x.id === ref.imageId)?.type === "dermoscopy")) fail("teachable dermoscopic structure requires a dermoscopic image");
     if (gate.criteria.includes("benign_malignant_contrast")) {
       if (!Array.isArray(gate.comparisonIds) || !gate.comparisonIds.length || gate.comparisonIds.some(id => !contrastIds(item, cases, diseases).includes(id))) fail("comparison must link existing opposite-pole cases");
+    }
+    if (gate.criteria.includes("inflammatory_infectious_contrast")) {
+      if (!Array.isArray(gate.comparisonIds) || !gate.comparisonIds.length || gate.comparisonIds.some(id => !mimicContrastIds(item, cases, diseases).includes(id))) fail("comparison must link an existing infectious and an existing inflammatory case");
     }
   }
   return true;

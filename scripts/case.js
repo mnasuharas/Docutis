@@ -11,7 +11,7 @@ const allowedCaseTypes = new Set(["clinical", "dermoscopic", "clinical_dermoscop
 const allowedImageTypes = new Set(["clinical", "dermoscopy", "histopathology", "other"]);
 const allowedLicenses = new Set(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain", "Project-owned"]);
 const allowedModification = new Set(["unmodified", "cropped", "annotated", "other-described"]);
-const allowedConfirm = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "other"]);
+const allowedConfirm = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "laboratory_test", "other"]);
 const allowedVerification = new Set(["verified", "rejected"]);
 const histopathologySources = new Set(["figure_caption", "case_text", "article_methods", "dataset_metadata"]);
 const reviewStatuses = new Set(["clinician review required", "clinician reviewed"]);
@@ -399,7 +399,10 @@ function validateTeachingDiagnoses(caseData) {
   for (const item of caseData.teachingDiagnoses) {
     if (!item?.id?.trim() || ids.has(item.id)) throw new Error(`invalid teaching diagnosis: ${item?.id}`);
     ids.add(item.id);
-    if (item.pole !== "benign" && item.pole !== "malignant") throw new Error(`${item.id}: teaching diagnosis pole must be benign or malignant`);
+    if (!["benign", "malignant", "benign-or-inflammatory"].includes(item.pole)) throw new Error(`${item.id}: teaching diagnosis pole must be benign, malignant or benign-or-inflammatory`);
+    if ((item.pole === "benign-or-inflammatory") !== ["infectious", "inflammatory"].includes(item.mimicGroup)) {
+      throw new Error(`${item.id}: an inflammatory or infectious teaching diagnosis must name its mimicGroup, and no other pole may`);
+    }
     if (item.monograph !== false) throw new Error(`${item.id}: teaching diagnosis must not pretend to be a condition monograph`);
     if (item.reviewStatus !== "clinician review required" || item.clinicalReview !== null) {
       throw new Error(`${item.id}: teaching diagnosis must stay review required`);

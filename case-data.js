@@ -2436,6 +2436,145 @@
     return { cases, pairs, comparisons, diagnoses: [linkage("mpd", "malignant"), ...["pg", "ly", "ak", "sp", "isl"].map(key => linkage(key, "benign"))] };
   }());
 
+  /* Inflammatory and infectious batch of 24 December 2026, kept as compact rows and expanded on load to the same record shape as every other case.
+     Row: article key, diagnosis, disease ID, category, level, evidence method, histopathology source, site, title, two observations,
+     teaching line, comparison line, confirmation note, then one entry per image (figure, panel, source file, full frame, width, height,
+     source SHA-256, output SHA-256, source box). Odd rows are infections and are compared with the inflammatory row that follows. */
+  const mimicArticles = {
+    tb: ["Tanabe H and coauthors","Journal of Fungi 2023","PMC10672611","10.3390/jof9111122","The article states written informed consent to publish."],
+    ps: ["Halip IA and coauthors","Medicina 2025","PMC12654514","10.3390/medicina61111978","The article states written informed consent to publish."],
+    tk: ["Paudyal A and coauthors","Clinical Case Reports 2026","PMC13239149","10.1002/ccr3.72827","The article states written informed consent to publish case details."],
+    av: ["AlRasheed HA and coauthors","Journal of Clinical Medicine 2025","PMC12524994","10.3390/jcm14196894","The article states written informed consent and ethics committee approval."],
+    sy: ["Cantisani C and coauthors","International Journal of Environmental Research and Public Health 2023","PMC9859468","10.3390/ijerph20021339","The article states written informed consent to publish."],
+    pr: ["Leerunyakul K and coauthors","Frontiers in Medicine 2021","PMC8452904","10.3389/fmed.2021.752443","The article states written informed consent to publish images."],
+    cl: ["Jain S, Vinay K","American Journal of Tropical Medicine and Hygiene 2026","PMC13651279","10.4269/ajtmh.26-0266","The article states written informed consent before submission."],
+    pp: ["Rathi R and coauthors","Annals of Medicine 2026","PMC13757893","10.1080/07853890.2026.2749195","The article states written informed consent from all participants."],
+    hs: ["Jani Y and coauthors","JAAD Case Reports 2026","PMC12860253","10.1016/j.jdcr.2025.09.026","The article states written informed consent to publish images."],
+    kp: ["Herzum A and coauthors","Contact Dermatitis 2022","PMC9303346","10.1111/cod.14058","The article states written informed consent to publish images."],
+    zo: ["Gao Y","Frontiers in Medicine 2026","PMC13470252","10.3389/fmed.2026.1907721","The article states written informed consent to publish images."],
+    bp: ["Chaitidis N and coauthors","Dermatopathology 2026","PMC13797600","10.3390/dermatopathology13040052","The article states written informed consent to publish images."],
+    em: ["Trevisan G and coauthors","Pathogens 2022","PMC9607313","10.3390/pathogens11101122","The article states written informed consent to use images in publications."],
+    ea: ["Malick H and coauthors","JAAD Case Reports 2026","PMC13316669","10.1016/j.jdcr.2026.05.052","The article states written informed consent to publish images."],
+    pv: ["Romero-Navarrete M and coauthors","Journal of Fungi 2026","PMC13028551","10.3390/jof12030202","The article states informed consent to publish the Figure 3 images."],
+    sc: ["Guo Q and coauthors","Frontiers in Medicine 2026","PMC13506457","10.3389/fmed.2026.1919356","The article states written guardian consent to publish images."],
+    le: ["Di Guardo A and coauthors","JAAD Case Reports 2026","PMC12962091","10.1016/j.jdcr.2025.10.070","The article states written consent to publish photographs."],
+    dl: ["Stoyanova Z and coauthors","Reports 2025","PMC12821393","10.3390/reports9010004","The article states written informed consent to publish."]
+  };
+  const mimicRows = [
+    ["tb","Tinea corporis","tinea-corporis","Fungal infection","m","histopathology","case_text","Nape","A scaly dusky-red plaque at the hairline of the neck","One sharply bordered, dusky-red oval plaque lies on the nape, with a scale bar beside it.","Grayish scale covers most of the surface, and a thin red rim runs along the edge.","A single scaly plaque with an active rim needs a scraping before steroids; an earlier antifungal cream can make microscopy falsely negative.","A single plaque with a thin red rim, on a site exposed to a pet.","Histopathology. Direct microscopy was negative after antifungal cream. The article reports fungal threads in the skin biopsy, a positive culture and DNA identification of the fungus.",["Figure 1","","jof-09-01122-g001.png",false,1346,903,"ce4fe5834ad822bc8ea436d96bd19bdf9f19de481b72a66c86b3d6513f879acb","16679721af5907ab0dc941b3af073733972b85b825206a677f4fbd9904eb83fa",30,22,1376,925]],
+    ["ps","Plaque psoriasis","plaque-psoriasis","Psoriasis group","i","clinical_diagnosis","","Limb; exact site not specified","A thick pink-red plaque with silvery scale","A large, sharply bordered pink-red plaque lies on a limb, with a smaller similar plaque above it.","White scale forms a fine net over an evenly pink-red background; no blue-gray or brown structure is visible.","Even redness and white scale across the whole plaque fit a chronic scaly disease; look for more plaques at elbows, knees, scalp and nails.","Thick white scale spread evenly over the whole plaque, with a second plaque nearby.","The article presents this as its own clinical and dermoscopic example; no histopathology result is given for this person.",["Figure 1","a","medicina-61-01978-g001.png",false,740,1295,"06740f8d730395751476a6d19c404609c941af84155b81d90fbf39971a960379","a58976742dbed277c0f412eb314c8bf9efdfbe5a14c12c84082db342017e80b3",20,15,760,1310],["Figure 1","b","medicina-61-01978-g001.png",false,835,970,"06740f8d730395751476a6d19c404609c941af84155b81d90fbf39971a960379","89d52bdb371892de64df376b0fa6877f8bf5a80e8c84ab300435ec22375c8412",770,270,1605,1240]],
+    ["tk","Tinea capitis (kerion)","tinea-capitis","Fungal infection","m","laboratory_test","","Scalp","A swollen, crusted bald area on the scalp","A pink, scaly, hairless area lies on the scalp, with yellow crusts and linear furrows across it.","White scale, black dots and many hairs broken at different lengths are visible; printed arrows mark some of them.","A boggy, scaly bald area with broken hairs needs a fungal test before it is cut open; incision and antibiotics did not help here.","Scale, crusts and swollen skin inside the bald area.","The article reports fungal elements on potassium hydroxide microscopy of scalp scrapings; the fungal culture was negative and histopathology was not done. The furrows followed an earlier incision.",["Figure 1","","CCR3-14-e72827-g003.jpg",true,661,605,"547c81999fb4dba048bcd12ccde7fd15e91887385b5dbd452841fcfd5b3c9fe0","bbd8fb8e9e1dc03821d11a167c2672946a9c38730ec3b9f4911a846a8b51f7bd",0,0,661,605],["Figure 2","A","CCR3-14-e72827-g001.jpg",false,625,785,"66966c4c66e9ed753bcbe29e4246dcba738d1ec6bd1c10a0758eb280b2c2197f","b01a48baa28d8ae666bdfbbd269ea6117458208feb4ecaf9a9a80f3ebed48eac",30,20,655,805]],
+    ["av","Alopecia areata","alopecia-areata","Hair loss","i","clinical_diagnosis","","Scalp","Several smooth bald patches in dark hair","Several rounded pale patches with little hair lie on the top of the scalp; the skin looks smooth from this distance.","Black dots and short broken hairs lie on pale skin without thick scale, beside an area of long dark hair.","Smooth bald patches without scale or crust point away from infection; black dots alone do not separate the two causes.","Smooth pale skin inside the bald patches, without crust or thick scale.","The study included people diagnosed clinically by an experienced dermatologist; no histopathology or fungal test is reported for this person.",["Figure 4","A","jcm-14-06894-g004.png",false,1420,908,"8bf76bbd0535b406a573dd1ec5ed28423cd4c7872f4fe41c4caa7ffba21a4bd2","c8fa0d233bb93e2cdaf9133fbdf50587a80f460a8d6f4227bf9d2c1d4c91d061",35,30,1685,1085],["Figure 4","B","jcm-14-06894-g004.png",false,1420,945,"8bf76bbd0535b406a573dd1ec5ed28423cd4c7872f4fe41c4caa7ffba21a4bd2","4638ed07f334d8e8d6baf0f657eb41ad0824bfaa46dbf33006c315d111d1db2c",1700,30,3285,1085]],
+    ["sy","Secondary syphilis","secondary-syphilis","Bacterial infection","a","laboratory_test","","Upper thigh","One dark-crusted red lesion on the thigh","A single dark-centered lesion with a pink-red halo lies on the hairy upper thigh.","A thick brown-black crust sits in the center, surrounded by dusky-red skin with thin white scale.","One unexplained crusted lesion can still belong to a systemic infection; ask about sexual history and arrange blood tests.","A single lesion with a thick central crust.","The article reports compatible histopathology and confirmation by blood tests (positive TPPA, IgM Western blot and RPR).",["Figure 1","","ijerph-20-01339-g001.png",false,1420,880,"ad8502884064861cf82044d9ea7361ad36e681b120f7b1f08b6fda492351e991","982229423dfde0079826711f8cad0082c0c32f279acbd49f785947ca76c36257",30,30,2710,1690],["Figure 2","","ijerph-20-01339-g002.png",false,1420,997,"4e8700cad7d4be628b4c08d103af0b3954bffefdeaa5683d136812dc0e197c2d","23d1d2d4f5e1a367d59b612c3d2fa09d580324f006a6c498703bd06f692e01a4",22,22,2675,1885]],
+    ["pr","Pityriasis rosea-like eruption","pityriasis-rosea-like-eruption","Reactive eruption","a","histopathology","case_text","Back (trunk)","Several oval red patches on the trunk","Several separate oval, dusky-red patches lie on otherwise pale skin; thick crust is absent.","A red-orange center fades outward into fine branching vessels, with a few thin white scales.","Many oval patches after a vaccine or a new drug fit a reactive rash, but a blood test for syphilis is still sensible.","Several oval patches without a thick crust.","Histopathology. The article reports a compatible biopsy and a negative blood test for syphilis; the rash began 14 days after a vaccination. Timing alone does not prove the cause.",["Figure 1","A","fmed-08-752443-g0001.jpg",false,528,369,"5461c03d407d98ba379c0b95449e0a3f05b070a562807499f9e803c8e8796cec","c310947795a7353383cc9a98d975d4dc9272b7f1b93ffbccd6b58e3c037dde5e",5,54,533,423],["Figure 3","A","fmed-08-752443-g0003.jpg",false,672,376,"0926fdf1330757e2232e07cb20aadebcee543da749563f094f249c83e0f5cb88","c2a8a83eac19997ac05d0db2ea26838eca3421bdebc7574a1c532cd7e3712b90",5,64,677,440]],
+    ["cl","Cutaneous larva migrans","cutaneous-larva-migrans","Parasitic infection","i","clinical_diagnosis","","Palm","A thin red winding line on the palm","A thin, slightly winding red line runs along the base of the thumb and ends in a small dark-red spot.","A reddish-brown track leads to a red crusted end; a printed arrow and box mark parts of it.","A line that lengthens day by day suggests something moving in the skin; ask about bare contact with soil or sand.","One winding track on one palm that grows at its end.","The article reports a clinical and dermoscopic diagnosis and complete healing within five days of one ivermectin dose; no laboratory test or histopathology is reported.",["Figure 1","A","ajtmh.26-0266f1.webp",false,546,640,"c9e7db08a9270190c22d1c8f4b64fafe5f320ebf35087716881218c976513d86","d4a3a82713c7f6262a548219c687452f3b0b87c493a6ab8b39003592bc4549ef",0,60,546,700],["Figure 1","B","ajtmh.26-0266f1.webp",false,514,650,"c9e7db08a9270190c22d1c8f4b64fafe5f320ebf35087716881218c976513d86","dba8b833bfd9720b67f5c30bf1219a766c88752b930969c4788227aada77627e",552,55,1066,705]],
+    ["pp","Hyperkeratotic hand eczema","hyperkeratotic-hand-eczema","Eczema and dermatitis","m","histopathology","figure_caption","Both palms","Dry thickened skin on both palms","Dry, thickened, scaly skin with dark areas affects both palms and the thumbs.","A pink-violet crack runs through thick skin and is edged by yellowish scale; printed arrows mark two details.","Dry cracks on both palms suggest a chronic inflammatory cause, but a fungal test and an exposure history belong to the work-up.","Dryness, thick scale and straight cracks on both palms.","Histopathology. The study figure shows a compatible biopsy for hyperkeratotic hand eczema; potassium hydroxide tests were done first to exclude fungal infection.",["Figure 3","A","IANN_A_2749195_F0003_C.webp",false,1420,956,"930bd6d039bd5f9401ac2d6bdbe49d4798eacfb30d702db4f13186a0da806388","5ac545b7ce7edc27079eebc1bd0db4bbbc9b2396e60572be349e670b81958b22",0,80,1500,1090],["Figure 3","B","IANN_A_2749195_F0003_C.webp",false,765,730,"930bd6d039bd5f9401ac2d6bdbe49d4798eacfb30d702db4f13186a0da806388","98f6493bb416d0573ac5e275d0c850f0b8e53edb5f4bae3a8bb48bdda5e49853",0,1195,765,1925]],
+    ["hs","Herpes simplex","herpes-simplex","Viral infection","m","laboratory_test","","Palm","A row of small blisters along a palm crease","A narrow row of small red-violet blisters lies near the base of the palm.","The blisters stand close together on a red base, while the surrounding palm looks calm.","Grouped painful blisters at one spot suggest a reactivated virus; a swab for PCR separates herpes viruses with a similar look.","Small grouped blisters limited to one narrow line.","The article reports viral DNA found by PCR from the blisters, which also excluded varicella zoster virus. The line is a surgical scar ten years old. No histopathology is reported.",["Figure 1","","1-s2.0-S2352512625005089-gr1_lrg.jpg",true,1420,1070,"cf55ffdab81852501c440220d9b9119e72f58197b1744e24888394927daed2bd","535a751a323150dae8e0f09a471f82769574fe3f5fc0766ac893c5f7206db32e",0,0,1528,1151]],
+    ["kp","Photoallergic contact dermatitis","contact-dermatitis","Eczema and dermatitis","m","laboratory_test","","Buttocks","Sharply outlined red areas on both buttocks","Large orange-red areas with sharp, angular borders lie on both buttocks, shown in two joined photographs.","Many tiny closely set blisters give the red surface a grainy look.","Sharp angular borders suggest contact from outside; ask what touched the skin, whether sun followed, and what relatives apply.","Large angular areas that match contact with a surface.","The article reports a strong positive photopatch test to ketoprofen; the rash stopped once a relative no longer used the product. Earlier histopathology was not specific.",["Figure 1","","COD-86-438-g001.jpg",true,709,625,"8a9178b04ba8c41d4936ad9a440bc1b2e8e4cab8474d4ec0f06c77520497dcad","a8afd42703f5acbfe291c82cfe6991d2dcbeb8323807113b540d05ff3de5fcfe",0,0,709,625]],
+    ["zo","Herpes zoster","herpes-zoster","Viral infection","m","laboratory_test","","Thigh","Clusters of red-violet spots on one thigh","Many red-violet spots and small blisters lie in clusters on the back of one thigh.","The clusters form a broad band down the leg; the visible part of the other thigh looks clear.","Burning pain on one side followed by clustered blisters points to a nerve pattern; distant extra lesions call for prompt assessment.","Small clustered spots in a band on one side.","The article reports varicella zoster virus DNA by PCR in blister fluid and blood. Leg pain came several days before the rash. No histopathology is reported.",["Figure 1","C","fmed-13-1907721-g0001.webp",false,523,755,"dbf4c667aff307fb211d7a81d625b389452d60e0ec5306aec0a17f83f273a628","e5a41b2fced217065a32dde878e66b495f363b828cbae25e1eb66280cbee3768",1240,40,1763,795]],
+    ["bp","Bullous pemphigoid","bullous-pemphigoid","Autoimmune blistering","m","histopathology","case_text","Arm","Round raw red areas on an older arm","Several round to oval, bright-red raw areas lie separately on the upper arm and near the armpit.","They have clear borders and lie on aged skin; no intact blister is clearly visible in this frame.","Raw round areas can be the remains of large blisters; in older people a biopsy with immunofluorescence is needed.","Larger, separate round erosions without a band pattern.","Histopathology. The article reports a blister below the epidermis on biopsy, linear IgG and C3 on direct immunofluorescence, and raised BP180 antibodies.",["Figure 1","arm panel","dermatopathology-13-00052-g001.png",false,695,580,"608e5d8de1ee7a6d9485b6ff8b1b08e8708d6484dcdb580f8154a822ebbfdf35","825845b20e5354b19d920323c41deb844ac585c0cc7982a1dac1c99b4c8eb429",640,60,1335,640]],
+    ["em","Erythema migrans","erythema-migrans","Bacterial infection","i","clinical_diagnosis","","Lower leg","A smooth round red patch on the lower leg","One large, round to oval, even pink-red patch lies on the back of the lower leg.","The surface looks smooth without scale, and a tiny darker point lies near the center.","A smooth red patch that enlarges over days needs a question about tick bites; early blood tests can still be negative.","A smooth, filled red patch without scale.","The article makes this diagnosis clinically and shows the patch larger after eight days; no histopathology or other test result is given for this person.",["Figure 1","a","pathogens-11-01122-g001.png",false,1008,1420,"cda31ebd6c5c6732973735da4b43d945cc97b5b2fc96c1f7c62ff7b620d3ed26","4c07a007fa7ada387c7ff9690478ba8f6b141fcbfc31e420a7fe35ffa7bbe89e",30,140,1215,1810]],
+    ["ea","Erythema annulare centrifugum","erythema-annulare-centrifugum","Reactive eruption","a","histopathology","case_text","Upper arm","A thin pink ring on the upper arm","A thin pink ring surrounds an area of nearly normal-looking skin on the inner upper arm.","Fine white scale follows part of the ring; small ink marks show a biopsy site at the edge.","Scale along the inside of a slowly growing ring suggests a reactive ring rash; a fungal stain or scraping should exclude tinea.","A thin ring with fine scale and a pale center.","Histopathology. The article reports a compatible biopsy without fungal threads on PAS staining. The rash had been present for four years.",["Figure 1","A","1-s2.0-S2352512626003279-gr1_lrg.jpg",false,1310,1062,"0a0548bef0e98fad3ea347900b5be380e777660c107ba518f03f875ef21f9735","57ed6ea0e992cb39cfa2a5aabf972b77afa0aff56e472d917690508ac53240c0",250,150,1560,1212]],
+    ["pv","Pityriasis versicolor","pityriasis-versicolor","Fungal infection","i","laboratory_test","","Back (trunk)","Many small pale spots across the back","Many small, pale-tan oval spots lie across both sides of the back, and some merge at the flanks.","The spots are lighter than the surrounding skin but not chalk-white; thick scale is not visible at this distance.","Many small pale spots on the trunk need a scraping or tape test; fine scale may show only after gentle scratching.","Many small off-white spots on the trunk that partly merge.","The study included people with fungal elements on microscopy and growth in culture; the result for this single person is not listed separately. No histopathology is reported.",["Figure 3","A","jof-12-00202-g003.png",false,685,830,"fd05bfc6b3d635cf5be1eb3e70a4b8751a117af0d178c4061452a486bc2132d5","66919bcb7be7c2931e1a288269e2efc60e9db5ae03638e88481699287265c0a0",5,90,690,920]],
+    ["av","Vitiligo","vitiligo","Pigment loss","i","clinical_diagnosis","","Inner arm at the wrist","One white patch on the forearm","One clearly white patch with an uneven border lies on the inner forearm near the wrist.","The patch is evenly milky white with a faint pink tone, and the brown background color stops at its edge.","A milk-white patch without scale suggests loss of pigment; a Wood lamp helps to separate it from a merely lighter spot.","One milk-white patch with complete loss of color.","The study included people diagnosed clinically by an experienced dermatologist; no histopathology or fungal test is reported for this person.",["Figure 1","A","jcm-14-06894-g001.png",false,1420,405,"772183f23adb4110f247e50db9ec466c19e9b470972956c8b9bcec8426b6f208","e0ea503e0e5feeb6be124205c58e90339aae54a5f7e891c6626ac82d7eff50e1",100,440,1925,960],["Figure 1","B","jcm-14-06894-g001.png",false,1420,988,"772183f23adb4110f247e50db9ec466c19e9b470972956c8b9bcec8426b6f208","c885fb2ff46a1d332d7eb2fad8cf0ded5403a4626fb0079a9017ff059da3f9f6",1930,30,3690,1255]],
+    ["sc","Scabies","scabies","Parasitic infection","m","clinical_diagnosis","","Soles","Red papules on the soles of an infant","Many small red papules and crusts are scattered over both soles of an infant.","A faint whitish winding line ends at a tiny dark triangle; printed arrows mark both.","Itchy papules on an infant's palms and soles that resist steroid cream call for a search for burrows and itchy contacts.","Small scattered papules on both soles and a short burrow-like line.","The article reports a mite seen directly on dermoscopy; no skin scraping or histopathology was done. The rash had been treated as eczema before.",["Figure 1","A","fmed-13-1919356-g001.webp",false,1420,700,"54e6a9c55b74e6f065d2656f9071f1284105ec8d9c742d09ba402ca5abcbce9d","ab5146969305d428c378dfd63c5a2ef22a3c4768096cc79596767ed6e99d9e40",0,110,1430,815],["Figure 2","A","fmed-13-1919356-g002.webp",false,737,470,"a81985d4ba3a15023efb5fd1127437fbd6f89589c4512a24dea5ecb99962c1fb","23d5ce4900899a6c4078c89edfb0ba7cf58db3a900b9f332ab8d876913230829",0,70,737,540]],
+    ["pp","Palmoplantar psoriasis","palmoplantar-psoriasis","Psoriasis group","m","histopathology","figure_caption","Feet","Dark scaly areas on both feet","Dark, dry, thickened areas with scale lie on the tops of both feet and near the ankles.","Thick yellow-white scale surrounds pink skin with fine red dots and a red crack; a printed circle marks one area.","Thick scale on both feet can be inflammatory or fungal; a scraping comes first, then look at elbows, scalp and nails.","Broad thick plaques with coarse yellow-white scale.","Histopathology. The study figure shows a compatible biopsy; potassium hydroxide tests were done first to exclude fungal infection. The exact dermoscopy spot is not stated.",["Figure 2","A","IANN_A_2749195_F0002_C.webp",false,490,760,"8f6ec9138cb5f6330feec18234dba4f6941a93141c1a97c3766436e4281e7e2e","4fbd16d7f7ae14f7096fd3fcef497593a0bfbbb197da8332da3220ed560dcc15",0,70,490,830],["Figure 2","B","IANN_A_2749195_F0002_C.webp",false,775,722,"8f6ec9138cb5f6330feec18234dba4f6941a93141c1a97c3766436e4281e7e2e","f34daf4a8c71ab227ac7c3c833ec23a11ae601c062d75a0615473d47f5901655",715,78,1490,800]],
+    ["le","Cutaneous leishmaniasis","cutaneous-leishmaniasis","Parasitic infection","a","histopathology","case_text","Nose","A shiny red plaque on the bridge of the nose","A shiny, slightly raised red plaque lies on the bridge of the nose without a thick crust.","An orange area without structure lies beside pale areas and fine branching vessels; printed arrows mark two small bright spots.","An orange area on dermoscopy suggests a granulomatous process, not one diagnosis; ask about travel and take tissue for microscopy.","A smooth, shiny plaque with an orange area and no thick crust.","Histopathology. The article reports a skin biopsy with structures inside macrophages consistent with Leishmania; no culture or PCR result is given.",["Figure 1","A","1-s2.0-S2352512625006253-gr1_lrg.jpg",false,480,438,"1d1d21ac02392d9ae049928e5493eea2ac841e91637b5f838c27622a0558cca8","be9061bc2b5eab914875b01f24721274c71edb0bc7b6b8089d727d248e5206d5",100,362,580,800],["Figure 1","B","1-s2.0-S2352512625006253-gr1_lrg.jpg",false,750,770,"1d1d21ac02392d9ae049928e5493eea2ac841e91637b5f838c27622a0558cca8","1f32f0dd11d7f928b57dc156dd8f36f7d194b2603687c0657d813fddd98288ed",690,20,1440,790]],
+    ["dl","Discoid lupus erythematosus","discoid-lupus-erythematosus","Cutaneous lupus","a","histopathology","case_text","Face (temple)","A thick crusted ring-shaped plaque at the temple","A large round plaque with a raised orange-red border lies at the temple beside the hairline.","The center holds dark and yellowish crusts; the skin just outside the border is only mildly red.","A crusted facial plaque that looks infected but does not heal needs a repeat biopsy; a first biopsy can mislead.","A raised ring around a thick dark crust.","Histopathology. The article reports a first biopsy read as fungal dermatitis, then a second work-up with tissue findings confirming discoid lupus erythematosus.",["Figure 1","","reports-09-00004-g001.png",false,1354,1420,"56c95732025dbfc4c9a5e8f1a08a2dffeeb22bbfea4cc3f62918264b8c5b0a09","d4544f08fc2107d7ecc705c45bec8548c66be609448b9884e437ce0c0b09a788",20,20,2795,2930]]
+  ];
+  const mimicShared = [
+    "Both are red, scaly, sharply bordered plaques.",
+    "Both show bald areas with black dots and broken hairs.",
+    "Both show red lesions with thin scale on the body.",
+    "Both affect the palm and show red, crusted or cracked lines.",
+    "Both show many small blisters on a red base.",
+    "Both belong to rashes that form blisters and red spots.",
+    "Both are rounded pink-red lesions that can slowly enlarge.",
+    "Both appear lighter than the surrounding skin.",
+    "Both affect the feet with red, scaly or crusted skin.",
+    "Both are persistent red plaques on the face."
+  ];
+  const mimics = (function () {
+    const level = { i: "introductory", m: "intermediate", a: "advanced" };
+    const caution = "Source evidence and Docutis clinician review are separate; this case is an educational draft.";
+    const limits = "The images cannot show itch, pain, change over time, exposure history or test results.";
+    const addedInformation = "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.";
+    const number = index => String(index + 1).padStart(2, "0");
+    const cases = [], pairs = [], comparisons = [];
+    mimicRows.forEach((row, index) => {
+      const [key, label, diseaseId, category, depth, method, tissueSource, site, title, first, second, lesson, contrast, notes, ...files] = row;
+      const nn = number(index), base = `i20261224-${nn}`, id = `case-${base}`;
+      const [creator, journal, pmc, doi, consentBasis] = mimicArticles[key];
+      const partner = mimicRows[index % 2 ? index - 1 : index + 1];
+      const comparisonId = `cmp-i20261224-${number(Math.floor(index / 2))}`;
+      const isPair = files.length === 2;
+      const types = isPair ? ["clinical", "dermoscopy"] : ["clinical"];
+      const texts = [first, second];
+      const imageIds = types.map(type => `img-${base}-${type}`);
+      const images = files.map(([figure, panel, file, full, width, height, sourceHash, outputHash, left, top, right, bottom], at) => {
+        const place = `${figure}${panel ? ` ${panel}` : ""}`;
+        return {
+          id: imageIds[at], type: types[at], src: `assets/media/cases/batch-20261224-inflammatory/${nn}-${types[at]}.jpg`,
+          dimensions: { width, height }, alt: texts[at], caption: texts[at],
+          source: `${creator}, ${journal}, ${place} (${pmc})`, sourceUrl: `https://doi.org/${doi}`, creator,
+          license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          attribution: `${creator}, ${journal}, ${place}, https://doi.org/${doi}. CC BY 4.0. Docutis ${full ? "" : "cropped and "}re-encoded for web use.`,
+          attributionRequired: true, modificationStatus: full ? "other-described" : "cropped",
+          modificationsNotes: `Source ${file}, SHA-256 ${sourceHash}; box left ${left}, top ${top}, right ${right}, bottom ${bottom}; ${full ? "full frame" : "cropped to one panel"}, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output ${width} by ${height} px; output SHA-256 ${outputHash}. Marks printed by the authors were kept.`,
+          accessDate: "2026-12-24", metadataCheckedAt: "2026-12-24", sourceVerificationStatus: "verified", patientIdentifiable: false,
+          consentBasis: `${consentBasis} Stored frame inspected; the person is not recognizable from it.`,
+          verificationMethod: "AI-assisted check of the article text, license and image; not clinician review",
+          verificationEvidence: `${pmc}, ${place}: license, consent statement, caption and case text read in the open-access full text.`
+        };
+      });
+      const observations = texts.map((text, at) => ({ id: `obs-${base}-${at + 1}`, kind: "observation", modality: types[at] || types[0], text }));
+      const truth = { confirmedDiagnosis: label, confirmationMethod: method, confirmationNotes: notes, confidenceNote: caution };
+      if (tissueSource) truth.histopathologySource = tissueSource;
+      const item = {
+        id, slug: base, title, diagnosisLabel: label, diseaseId, category, educationalLevel: level[depth],
+        caseType: isPair ? "clinical_dermoscopic" : "clinical", patientContext: { anatomicalSite: site },
+        images, diagnosticGroundTruth: truth, observations,
+        interpretations: [{ id: `int-${base}`, kind: "interpretation", relatedObservationIds: observations.map(entry => entry.id), text: lesson }],
+        dermoscopicFeatures: [],
+        differentials: [{ diagnosis: partner[1], supportingFeatures: [mimicShared[Math.floor(index / 2)]], contradictingFeatures: [contrast], teachingDistinction: lesson }],
+        teachingPoints: [{ id: `tp-${base}-a`, title: "Describe before interpreting", text: lesson }, { id: `tp-${base}-b`, title: "Keep evidence levels separate", text: notes }],
+        compareWith: [comparisonId], recordedScreeningDecision: null, patterns: [], annotations: [], localization: null,
+        reviewStatus: "clinician review required", clinicalReview: null,
+        clinicalAction: "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+      };
+      if (isPair) {
+        item.pairedModality = {
+          clinicalObservation: first, dermoscopicObservation: second, addedValue: addedInformation, reasoningImpact: lesson, limits,
+          informationGain: "dermoscopy_adds_support", informationGainNote: lesson,
+          comparison: { clinicalClue: first, dermoscopicClue: second, addedInformation, diagnosticConflict: limits, teachingRule: lesson }
+        };
+        item.modalityIntegration = `${first} ${second}`;
+      }
+      const criteria = isPair && tissueSource ? ["histopath_confirmed_pair", "inflammatory_infectious_contrast"] : ["inflammatory_infectious_contrast"];
+      valueGates[id] = {
+        criteria, diagnosticStructures: [], comparisonIds: [comparisonId],
+        justification: `${criteria.length === 2 ? `Existing source_documented_pair registry and ${tissueSource} histopathology confirmation; no slide or report is newly inferred. ` : ""}Existing infection versus inflammation comparison: ${comparisonId}.`
+      };
+      cases.push(freezeCase(item));
+      pairs.push(Object.freeze({
+        caseId: id, provenance: isPair ? "source_documented_pair" : "not_paired",
+        basis: isPair ? `${pmc} presents both images as the same case or the same figure series; the article does not state that both frames show the identical spot.`
+          : "Only a clinical photograph is stored. No dermoscopic image of this lesion is in the registry, so the case is not a pair.",
+        clinicalImageIds: [imageIds[0]], dermoscopicImageIds: imageIds.slice(1),
+        informationGain: isPair ? "dermoscopy_adds_support" : null, informationGainNote: isPair ? lesson : null
+      }));
+      if (index % 2) return;
+      comparisons.push(Object.freeze({
+        id: comparisonId, caseIdA: id, caseIdB: `case-i20261224-${number(index + 1)}`,
+        sharedFeatures: [mimicShared[index / 2]], favouringA: [contrast], favouringB: [partner[12]], discriminator: null,
+        commonTrap: "Choosing between infection and inflammation from appearance alone, without the history or a simple test.",
+        limits: "Different people; these frame-specific differences are teaching observations, not validated diagnostic rules. A test, not the picture, separates infection from inflammation."
+      }));
+    });
+    const linkage = (diseaseId, mimicGroup) => Object.freeze({ id: diseaseId, name: mimicRows.find(row => row[2] === diseaseId)[1], pole: "benign-or-inflammatory", mimicGroup, monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage. Not a condition monograph and not a treatment record." });
+    return { cases, pairs, comparisons, diagnoses: [["secondary-syphilis","infectious"],["cutaneous-larva-migrans","infectious"],["erythema-migrans","infectious"],["cutaneous-leishmaniasis","infectious"],["pityriasis-rosea-like-eruption","inflammatory"],["hyperkeratotic-hand-eczema","inflammatory"],["erythema-annulare-centrifugum","inflammatory"],["palmoplantar-psoriasis","inflammatory"]].map(([diseaseId, mimicGroup]) => linkage(diseaseId, mimicGroup)) };
+  }());
+
   window.DOCUTIS_CASES = Object.freeze({
     schemaVersion: 1,
     title: "Clinical Cases",
@@ -2562,7 +2701,8 @@
       Object.freeze({ id: "melanoacanthoma", name: "Melanoacanthoma", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage in the seborrheic keratosis family. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
       Object.freeze({ id: "malignant-melanocytic-matricoma", name: "Malignant melanocytic matricoma", pole: "malignant", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of a rare malignant adnexal tumour. Not a condition monograph, not a treatment record, and not a melanoma record. Linked cases stay clinician review required." }),
       Object.freeze({ id: "subungual-melanosis", name: "Subungual melanosis", pole: "benign", monograph: false, reviewStatus: "clinician review required", clinicalReview: null, limitation: "Teaching diagnosis for case linkage of benign nail pigmentation reported as melanosis. Not a condition monograph and not a treatment record. Linked cases stay clinician review required." }),
-      ...diversity.diagnoses
+      ...diversity.diagnoses,
+      ...mimics.diagnoses
     ]),
     screening: Object.freeze({
       schemaVersion: 1,
@@ -3926,7 +4066,8 @@ Object.freeze({
   "informationGain": "dermoscopy_adds_support",
   "informationGainNote": "Compare this exophytic vascular-rich red nodule with the flat pink scar-like patch; a fleshy red nodule can mimic vascular or amelanotic tumors and needs tissue diagnosis."
 }),
-      ...diversity.pairs
+      ...diversity.pairs,
+      ...mimics.pairs
     ]),
     comparisons: Object.freeze([
       Object.freeze({
@@ -4641,7 +4782,8 @@ Object.freeze({
   "commonTrap": "Treating an overlapping color or one visible structure as a diagnosis before examining the full lesion and its source evidence.",
   "limits": "Different people and different lesions; these frame-specific differences are teaching observations, not validated diagnostic rules. Tissue confirmation is recorded in dataset metadata, but slides are not shown."
 }),
-      ...diversity.comparisons
+      ...diversity.comparisons,
+      ...mimics.comparisons
     ]),
     proposedProgression: Object.freeze({
       status: "proposal",
@@ -25622,7 +25764,8 @@ freezeCase({
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
 }),
-      ...diversity.cases
+      ...diversity.cases,
+      ...mimics.cases
     ])
   });
 }());
