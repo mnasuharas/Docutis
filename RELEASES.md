@@ -10,9 +10,9 @@ A software release is not clinical validation. Publishing code does not mean the
 
 `v0.2.0-preview.1` (2026-09-30, commit `c28f1de`) had 50 condition records, five pilot cases and 28 review units (5 `clinician reviewed`, 23 `review required`). Those counts describe that tag only.
 
-`v0.3.0-preview.1` (2026-12-23) is the preview that follows it. Its contents are listed in [CHANGELOG.md](CHANGELOG.md), and its review state is the one below. The [GitHub Releases page](https://github.com/mnasuharas/Docutis/releases) shows whether a tag has been published.
+`v0.3.0-preview.1` (2026-12-23) is the preview that follows it. Its contents are listed in [CHANGELOG.md](CHANGELOG.md), and its review state is recorded there (153 units). The [GitHub Releases page](https://github.com/mnasuharas/Docutis/releases) shows whether a tag has been published.
 
-Current public review state, from `review-status.json` on this branch: 153 units, 4 `clinician reviewed`, 148 `review required`, 1 `review invalidated`, 1 consented public reviewer, 5 decisions, latest valid human review date 2026-09-23. The four reviewed units are the actinic keratosis disease record, the basal cell carcinoma disease record, BCC German follow-up, and the BCC clues schematic. The BCC dermoscopy quiz item was reviewed earlier, but that review is invalidated because its content changed.
+Current public review state, from `review-status.json` on this branch: 181 units, 4 `clinician reviewed`, 176 `review required`, 1 `review invalidated`, 1 consented public reviewer, 5 decisions, latest valid human review date 2026-09-23. The four reviewed units are the actinic keratosis disease record, the basal cell carcinoma disease record, BCC German follow-up, and the BCC clues schematic. The BCC dermoscopy quiz item was reviewed earlier, but that review is invalidated because its content changed.
 
 ## Version meaning
 

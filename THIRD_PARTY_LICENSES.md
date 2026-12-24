@@ -49,6 +49,46 @@ Total third-party raster media files catalogued: **552**.
 | `assets/media/cases/batch-20261202/14-histopathology.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
 | `assets/media/cases/batch-20261202/22-clinical.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
 | `assets/media/cases/batch-20261202/22-dermoscopy.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
+| `assets/media/cases/batch-20261224-diversity/01-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_1518577/) |
+| `assets/media/cases/batch-20261224-diversity/02-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_5613786/) |
+| `assets/media/cases/batch-20261224-diversity/03-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_4325939/) |
+| `assets/media/cases/batch-20261224-diversity/04-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_1801904/) |
+| `assets/media/cases/batch-20261224-diversity/05-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_2356294/) |
+| `assets/media/cases/batch-20261224-diversity/06-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7366173/) |
+| `assets/media/cases/batch-20261224-diversity/07-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_1711766/) |
+| `assets/media/cases/batch-20261224-diversity/08-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_8969985/) |
+| `assets/media/cases/batch-20261224-diversity/08-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_2700225/) |
+| `assets/media/cases/batch-20261224-diversity/09-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_9097641/) |
+| `assets/media/cases/batch-20261224-diversity/09-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_4319626/) |
+| `assets/media/cases/batch-20261224-diversity/10-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7749454/) |
+| `assets/media/cases/batch-20261224-diversity/11-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_3234368/) |
+| `assets/media/cases/batch-20261224-diversity/11-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_2212637/) |
+| `assets/media/cases/batch-20261224-diversity/12-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_3388616/) |
+| `assets/media/cases/batch-20261224-diversity/12-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_5916445/) |
+| `assets/media/cases/batch-20261224-diversity/13-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_9098311/) |
+| `assets/media/cases/batch-20261224-diversity/13-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_8786983/) |
+| `assets/media/cases/batch-20261224-diversity/14-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_5959220/) |
+| `assets/media/cases/batch-20261224-diversity/14-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_3750476/) |
+| `assets/media/cases/batch-20261224-diversity/15-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_4661821/) |
+| `assets/media/cases/batch-20261224-diversity/15-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_4719387/) |
+| `assets/media/cases/batch-20261224-diversity/16-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7109790/) |
+| `assets/media/cases/batch-20261224-diversity/17-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7796132/) |
+| `assets/media/cases/batch-20261224-diversity/17-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_6240035/) |
+| `assets/media/cases/batch-20261224-diversity/18-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_5770532/) |
+| `assets/media/cases/batch-20261224-diversity/18-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_6479781/) |
+| `assets/media/cases/batch-20261224-diversity/19-clinical.jpg` | Cases (case-data.js) | Pacheco AGC and coauthors, Federal University of Espírito Santo | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_5903817/) |
+| `assets/media/cases/batch-20261224-diversity/20-clinical.jpg` | Cases (case-data.js) | Pacheco AGC and coauthors, Federal University of Espírito Santo | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_2752010/) |
+| `assets/media/cases/batch-20261224-diversity/21-clinical.jpg` | Cases (case-data.js) | Pacheco AGC and coauthors, Federal University of Espírito Santo | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_1417631/) |
+| `assets/media/cases/batch-20261224-diversity/22-clinical.jpg` | Cases (case-data.js) | Pacheco AGC and coauthors, Federal University of Espírito Santo | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_1684376/) |
+| `assets/media/cases/batch-20261224-diversity/23-clinical.jpg` | Cases (case-data.js) | Pacheco AGC and coauthors, Federal University of Espírito Santo | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_4848137/) |
+| `assets/media/cases/batch-20261224-diversity/24-clinical.jpg` | Cases (case-data.js) | Pacheco AGC and coauthors, Federal University of Espírito Santo | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_9553562/) |
+| `assets/media/cases/batch-20261224-diversity/25-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_4489603/) |
+| `assets/media/cases/batch-20261224-diversity/25-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_9444427/) |
+| `assets/media/cases/batch-20261224-diversity/26-dermoscopy.jpg` | Cases (case-data.js) | Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_2687778/) |
+| `assets/media/cases/batch-20261224-diversity/27-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_3311204/) |
+| `assets/media/cases/batch-20261224-diversity/27-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7465137/) |
+| `assets/media/cases/batch-20261224-diversity/28-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7901155/) |
+| `assets/media/cases/batch-20261224-diversity/28-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_8470466/) |
 | `assets/media/cases/batch-20261203-contrast/01-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_0973304/) |
 | `assets/media/cases/batch-20261203-contrast/01-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_9323828/) |
 | `assets/media/cases/batch-20261203-contrast/02-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_0962020/) |

@@ -4,7 +4,7 @@ Generated from current registries by `node scripts/coverage-gaps.js --write`. Ch
 
 ## Scope and counting rules
 
-121 cases; 212 stored case images; 89 auditable same-lesion clinical–dermoscopy pairs; 52 between-case comparisons. Counts describe this curated library, not disease prevalence, competence or diagnostic performance. All cases remain clinician review required.
+149 cases; 252 stored case images; 101 auditable same-lesion clinical–dermoscopy pairs; 66 between-case comparisons. Counts describe this curated library, not disease prevalence, competence or diagnostic performance. All cases remain clinician review required.
 
 Diagnosis counts use diseaseId (not substring matching of source diagnoses). Benign teaching diagnoses retain their recorded pole; other poles come from the existing pattern-library classification. Premalignant, uncertain-classification and unknown are not silently counted as benign. LPLK is separately included in the inflammatory-mimic inventory; infectious mimics use the recorded infectious-infestation category.
 
@@ -14,37 +14,45 @@ Special-site groups use the existing explicit-site classifier and are mutually e
 
 | Recorded diagnosis group | diseaseId | Cases | Pole | Same-lesion pairs | Recorded histopathology |
 | --- | --- | --- | --- | --- | --- |
-| Cutaneous Melanoma | cutaneous-melanoma | 24 | malignant | 13 | 11 |
-| Basal Cell Carcinoma | basal-cell-carcinoma | 17 | malignant | 12 | 12 |
-| Melanocytic nevus | melanocytic-nevus | 17 | benign | 16 | 14 |
+| Cutaneous Melanoma | cutaneous-melanoma | 30 | malignant | 18 | 17 |
+| Basal Cell Carcinoma | basal-cell-carcinoma | 20 | malignant | 14 | 15 |
+| Melanocytic nevus | melanocytic-nevus | 18 | benign | 17 | 15 |
 | Acral Melanoma | acral-melanoma | 12 | malignant | 10 | 10 |
-| Cutaneous Squamous Cell Carcinoma | cutaneous-squamous-cell-carcinoma | 9 | malignant | 8 | 8 |
-| Seborrheic keratosis | seborrheic-keratosis | 8 | benign | 5 | 6 |
+| Seborrheic keratosis | seborrheic-keratosis | 12 | benign | 6 | 9 |
+| Cutaneous Squamous Cell Carcinoma | cutaneous-squamous-cell-carcinoma | 10 | malignant | 8 | 9 |
+| Dermatofibroma | dermatofibroma | 7 | benign | 6 | 6 |
 | Actinic Keratosis | actinic-keratosis | 5 | premalignant | 4 | 4 |
-| Dermatofibroma | dermatofibroma | 5 | benign | 4 | 4 |
 | Lentigo Maligna | lentigo-maligna | 3 | malignant | 3 | 3 |
 | Blue nevus | blue-nevus | 2 | benign | 1 | 1 |
+| Cherry angioma | cherry-angioma | 2 | benign | 1 | 0 |
+| Kaposi Sarcoma | kaposi-sarcoma | 2 | malignant | 0 | 2 |
+| Lichen planus-like keratosis | lichen-planus-like-keratosis | 2 | benign | 1 | 1 |
 | Solar lentigo | solar-lentigo | 2 | benign | 1 | 1 |
 | Squamous Cell Carcinoma in Situ | squamous-cell-carcinoma-in-situ | 2 | malignant | 2 | 2 |
 | Subungual haemorrhage | subungual-haemorrhage | 2 | benign | 1 | 0 |
 | Subungual melanosis | subungual-melanosis | 2 | benign | 2 | 2 |
 | Trichoblastoma | trichoblastoma | 2 | benign | 2 | 2 |
-| Cherry angioma | cherry-angioma | 1 | benign | 0 | 0 |
+| Angiokeratoma | angiokeratoma | 1 | benign | 0 | 0 |
+| Dermatofibrosarcoma Protuberans | dermatofibrosarcoma-protuberans | 1 | malignant | 0 | 1 |
+| Ink spot lentigo | ink-spot-lentigo | 1 | benign | 0 | 0 |
 | Keratoacanthoma | keratoacanthoma | 1 | uncertain-classification | 0 | 0 |
 | Lentigo Maligna Melanoma | lentigo-maligna-melanoma | 1 | malignant | 0 | 0 |
-| Lichen planus-like keratosis | lichen-planus-like-keratosis | 1 | benign | 1 | 1 |
+| Lymphangioma | lymphangioma | 1 | benign | 0 | 0 |
 | Malignant melanocytic matricoma | malignant-melanocytic-matricoma | 1 | malignant | 0 | 1 |
+| Mammary Paget disease | mammary-paget-disease | 1 | malignant | 0 | 1 |
 | Melanoacanthoma | melanoacanthoma | 1 | benign | 1 | 1 |
 | Nodular Melanoma | nodular-melanoma | 1 | malignant | 1 | 1 |
+| Pyogenic granuloma | pyogenic-granuloma | 1 | benign | 0 | 0 |
 | Sebaceous hyperplasia | sebaceous-hyperplasia | 1 | benign | 1 | 0 |
+| Spider telangiectasia | spider-telangiectasia | 1 | benign | 0 | 0 |
 | Subcorneal haemorrhage | subcorneal-haemorrhage | 1 | benign | 1 | 0 |
 
 ## Benign, malignant and other poles
 
 | Recorded pole | Cases |
 | --- | --- |
-| malignant | 70 |
-| benign | 45 |
+| malignant | 84 |
+| benign | 59 |
 | benign-or-inflammatory | 0 |
 | premalignant | 5 |
 | uncertain-classification | 1 |
@@ -54,7 +62,7 @@ Special-site groups use the existing explicit-site classifier and are mutually e
 
 | Group | Cases | Case IDs |
 | --- | --- | --- |
-| inflammatory | 1 | case-g30-02 |
+| inflammatory | 2 | case-g30-02, case-d20261224-06 |
 | infectious | 0 | None |
 
 ## Special sites
@@ -66,16 +74,16 @@ Special-site groups use the existing explicit-site classifier and are mutually e
 | face | 14 | 13 | 12 | 12 |
 | ear | 1 | 0 | 0 | 0 |
 | scalp | 3 | 3 | 3 | 3 |
-| unknown | 19 | 4 | 1 | 1 |
-| not-special | 58 | 52 | 50 | 48 |
+| unknown | 29 | 14 | 1 | 5 |
+| not-special | 76 | 64 | 62 | 64 |
 
 ## Verification type
 
 | Recorded method | Cases | Same-lesion pairs |
 | --- | --- | --- |
-| histopathology | 84 | 81 |
-| source_dataset_diagnosis | 14 | 0 |
-| expert_diagnosis | 8 | 1 |
+| histopathology | 104 | 92 |
+| source_dataset_diagnosis | 21 | 1 |
+| expert_diagnosis | 9 | 1 |
 | clinical_diagnosis | 15 | 7 |
 | other | 0 | 0 |
 
@@ -85,7 +93,7 @@ Histopathology source detail (when explicitly recorded):
 | --- | --- |
 | article_methods | 15 |
 | case_text | 23 |
-| dataset_metadata | 38 |
+| dataset_metadata | 58 |
 | figure_caption | 7 |
 | not separately specified | 1 |
 
@@ -102,7 +110,7 @@ Histopathology source detail (when explicitly recorded):
 | case-b20261203-04 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
 | case-b20261203-05 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
 
-Separately, 24 of 52 between-case comparisons have no recorded single discriminator. This is a documentation limit, not a finding of equivalence or evidence of benignity.
+Separately, 38 of 66 between-case comparisons have no recorded single discriminator. This is a documentation limit, not a finding of equivalence or evidence of benignity.
 
 | Comparison | Case A | Case B | Single discriminator recorded? |
 | --- | --- | --- | --- |
@@ -158,21 +166,35 @@ Separately, 24 of 52 between-case comparisons have no recorded single discrimina
 | cmp-s20261204-01 | case-s20261204-01 | case-s20261204-02 | No |
 | cmp-s20261204-02 | case-s20261204-03 | case-s20261204-04 | No |
 | cmp-s20261204-03 | case-s20261204-05 | case-s20261204-06 | No |
+| cmp-d20261224-01 | case-d20261224-01 | case-d20261224-02 | No |
+| cmp-d20261224-02 | case-d20261224-03 | case-d20261224-04 | No |
+| cmp-d20261224-03 | case-d20261224-05 | case-d20261224-06 | No |
+| cmp-d20261224-04 | case-d20261224-07 | case-d20261224-08 | No |
+| cmp-d20261224-05 | case-d20261224-09 | case-d20261224-10 | No |
+| cmp-d20261224-06 | case-d20261224-11 | case-d20261224-12 | No |
+| cmp-d20261224-07 | case-d20261224-13 | case-d20261224-14 | No |
+| cmp-d20261224-08 | case-d20261224-15 | case-d20261224-16 | No |
+| cmp-d20261224-09 | case-d20261224-17 | case-d20261224-18 | No |
+| cmp-d20261224-10 | case-d20261224-19 | case-d20261224-20 | No |
+| cmp-d20261224-11 | case-d20261224-21 | case-d20261224-22 | No |
+| cmp-d20261224-12 | case-d20261224-23 | case-d20261224-24 | No |
+| cmp-d20261224-13 | case-d20261224-25 | case-d20261224-26 | No |
+| cmp-d20261224-14 | case-d20261224-27 | case-d20261224-28 | No |
 
 ## Biggest gaps to consider next
 
-- Inflammatory/infectious mimics: 1 inflammatory-mimic cases and 0 infectious cases; expand source-verified mimics before adding more near-duplicate melanoma images.
-- Balance: 41 melanoma-spectrum cases versus 45 explicitly benign teaching cases and 0 benign-or-inflammatory condition cases. This is case-library balance, not a clinical frequency estimate.
+- Inflammatory/infectious mimics: 2 inflammatory-mimic cases and 0 infectious cases; expand source-verified mimics before adding more near-duplicate melanoma images.
+- Balance: 47 melanoma-spectrum cases versus 59 explicitly benign teaching cases and 0 benign-or-inflammatory condition cases. This is case-library balance, not a clinical frequency estimate.
 - Special-site depth: acral 15, nail 11, face 14; assess independent benign/malignant contrasts at these sites and preserve uncertain or missing site metadata. A source simply saying head/neck cannot fill a facial gap.
-- Underrepresented recorded diagnoses (at most two cases): Cherry angioma (1); Keratoacanthoma (1); Lentigo Maligna Melanoma (1); Lichen planus-like keratosis (1); Malignant melanocytic matricoma (1); Melanoacanthoma (1); Nodular Melanoma (1); Sebaceous hyperplasia (1); Subcorneal haemorrhage (1); Blue nevus (2); Solar lentigo (2); Squamous Cell Carcinoma in Situ (2); Subungual haemorrhage (2); Subungual melanosis (2); Trichoblastoma (2). Additional independent cases may be more useful than repeating a source cohort.
+- Underrepresented recorded diagnoses (at most two cases): Angiokeratoma (1); Dermatofibrosarcoma Protuberans (1); Ink spot lentigo (1); Keratoacanthoma (1); Lentigo Maligna Melanoma (1); Lymphangioma (1); Malignant melanocytic matricoma (1); Mammary Paget disease (1); Melanoacanthoma (1); Nodular Melanoma (1); Pyogenic granuloma (1); Sebaceous hyperplasia (1); Spider telangiectasia (1); Subcorneal haemorrhage (1); Blue nevus (2); Cherry angioma (2); Kaposi Sarcoma (2); Lichen planus-like keratosis (2); Solar lentigo (2); Squamous Cell Carcinoma in Situ (2); Subungual haemorrhage (2); Subungual melanosis (2); Trichoblastoma (2). Additional independent cases may be more useful than repeating a source cohort.
 - Equivocal examples: only 6 same-lesion pairs explicitly record that dermoscopy remains equivocal. Seek auditable paired examples whose limitations are documented, without inventing distinguishing findings.
-- Verification depth: 15 clinical-only labels and 14 dataset-diagnosis labels remain separate from 84 recorded histopathology methods. Strengthen provenance only when the source explicitly supports it.
+- Verification depth: 15 clinical-only labels and 21 dataset-diagnosis labels remain separate from 104 recorded histopathology methods. Strengthen provenance only when the source explicitly supports it.
 
 These are editorial priorities for owner review, not acquisition authorization or an arbitrary priority score. Every proposed addition must meet the value gate, compatible licensing and same-lesion provenance rules and remain review required. No new cases were added.
 
 ## Condition records without a case
 
-Reference-guide coverage is not case coverage. The following 52 condition records currently have no case; not every monograph necessarily warrants a dermoscopy case.
+Reference-guide coverage is not case coverage. The following 50 condition records currently have no case; not every monograph necessarily warrants a dermoscopy case.
 
 | Condition | diseaseId |
 | --- | --- |
@@ -191,7 +213,6 @@ Reference-guide coverage is not case coverage. The following 52 condition record
 | Cutaneous Candidiasis | cutaneous-candidiasis |
 | Cutaneous Warts | cutaneous-warts |
 | Dermatitis Herpetiformis | dermatitis-herpetiformis |
-| Dermatofibrosarcoma Protuberans | dermatofibrosarcoma-protuberans |
 | Dermatomyositis | dermatomyositis |
 | Desmoplastic Melanoma | desmoplastic-melanoma |
 | Discoid Lupus Erythematosus | discoid-lupus-erythematosus |
@@ -202,7 +223,6 @@ Reference-guide coverage is not case coverage. The following 52 condition record
 | Herpes Simplex | herpes-simplex |
 | Herpes Zoster | herpes-zoster |
 | Impetigo | impetigo |
-| Kaposi Sarcoma | kaposi-sarcoma |
 | Lichen Planus | lichen-planus |
 | Merkel Cell Carcinoma | merkel-cell-carcinoma |
 | Microcystic Adnexal Carcinoma | microcystic-adnexal-carcinoma |

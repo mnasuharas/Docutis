@@ -20,7 +20,7 @@ test("the acquisition ledger is valid and separate from clinical cases", () => {
   const ledger = loadLedger();
   const data = loadCaseData();
   const report = validateLedger(ledger, data);
-  assert.equal(report.counts.accepted, 89);
+  assert.equal(report.counts.accepted, 117);
   assert.equal(ledger.candidates.filter(row => row.goal == null && row.status === "accepted").length, 19);
   assert.ok(report.counts.rejected_license >= 1);
   assert.ok(report.counts.rejected_not_true_pair >= 1);
@@ -66,9 +66,9 @@ test("accepted cases keep explicit licenses, distinct paired assets, and review 
     } else {
       assert.ok(clinical.length + dermoscopy.length >= 1);
     }
-    assert.equal(clinical[0].license, row.license);
-    assert.match(clinical[0].licenseUrl, row.license === "CC BY-SA 4.0" ? /by-sa\/4\.0/ : /\/by\/4\.0\/$/);
-    assert.equal(clinical[0].sourceVerificationStatus, "verified");
+    assert.equal((clinical[0] || dermoscopy[0]).license, row.license);
+    assert.match((clinical[0] || dermoscopy[0]).licenseUrl, row.license === "CC BY-SA 4.0" ? /by-sa\/4\.0/ : /\/by\/4\.0\/$/);
+    assert.equal((clinical[0] || dermoscopy[0]).sourceVerificationStatus, "verified");
 
     for (const pattern of caseItem.patterns) {
       const unlinked = (patterns.unlinkedObservations || []).some(item => item.casePatternId === pattern.id);
@@ -119,6 +119,6 @@ test("the ledger does not change reviewed fingerprints or pilot case fingerprint
   }
   const metrics = buildPairedMetrics(data);
   assert.equal(metrics.pairedMelanomaWithHistopathology.some(id => id.startsWith("case-g24-")), false);
-  assert.equal(metrics.pairedMelanomaWithHistopathology.length, 24);
+  assert.equal(metrics.pairedMelanomaWithHistopathology.length, 29);
   assert.ok(metrics.paired.includes("case-g21-08"));
 });
