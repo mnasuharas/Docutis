@@ -341,3 +341,71 @@ Total referenced images with long edge < 800 px: **339** (split into 3 equal bat
 | 333 | 3 | `assets/media/pink/pink-05-dermoscopy.jpg` | 480x480 (57.8 KB) | pink-media.js, pink-media.json | CC BY — https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7075/5808376/43b15baeb39c/dp0801a14g001.jpg | no higher-res source |
 | 338 | 3 | `assets/media/pink/pink-09-dermoscopy.jpg` | 755x700 (65.2 KB) | pink-media.js, pink-media.json | CC BY 4.0 — https://www.mdpi.com/cancers/cancers-18-00153/article_deploy/html/images/cancers-18-00153-g007.png | no higher-res source |
 | 339 | 3 | `assets/media/quiz/psoriasis-extensor-plaques.jpg` | 609x705 (64 KB) | media-data.js | CC BY 4.0 — https://commons.wikimedia.org/wiki/File:2702_Psoriasis.jpg | no higher-res source |
+
+
+## 24 December 2026 Recheck & Post-5-Dec Low-Resolution Audit (Batch 4)
+
+Rechecked all 153 referenced images with long edge < 800 px as of `f21cc8b` (97 remaining from Batches 1–3 + 56 added after 5 Dec 2026):
+- **ISIC images under 800 px (12 total):** all 12 verified against `https://api.isic-archive.com/api/v2/images/<ID>/` (`ISIC_7338852` 581×568, `ISIC_5007626` 701×526, `ISIC_3289563` 784×588, `ISIC_1518577` 669×562, `ISIC_7109790` 768×403, `ISIC_7796132` 559×573, `ISIC_2752010` 621×621, `ISIC_1684376` 750×750, `ISIC_2687778` 728×770, `ISIC_0112420` 768×576, `ISIC_2248597` 640×480, `ISIC_4784469` 768×576) — every stored file already matches native archive dimensions (`no higher-res source`).
+- **Batch 1 & 3 Wikimedia Commons images (17 total):** all 17 verified against Wikimedia Commons `imageinfo` API (`biopsy-*`, `case-05/10/18/21/24/28/29/31/32/52`, `scc-ak-paraspinal`, `psoriasis-extensor-plaques`) — all 17 already match native Wikimedia Commons dimensions (`no higher-res source`).
+- **Images ≤ 400 px (31 total):** 27 cropped journal panels in existing `case-data.js` records (`case-33`..`case-81`), 3 PMC9669613 crops (`scalp-psoriasis.webp`, `hn-hair-05-*`), and 1 PMC5808376 crop (`pink-05-clinical.jpg`, full composite 97 KB) — `no higher-res source`.
+- **Wikimedia Commons nail images (`assets/media/nails/*.webp`):** **12 upgraded** from full-resolution Wikimedia Commons originals (WebP, metadata stripped, ≤ 250 KB, no upscaling; same licences and attributions). **141** referenced images remain < 800 px (`no higher-res source`).
+
+| # | Batch | Path | Original Size | Used In | Recorded Source / Licence | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 340 | 4 | `assets/media/nails/beaus-lines.webp` | 671x660 (26.4 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Beau%27s_lines.JPG | upgraded (671x660 -> 1600x1573 WebP, 77.6 KB) |
+| 341 | 4 | `assets/media/nails/digital-myxoid-cyst.webp` | 493x660 (28.8 KB) | nail-data.js | CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:DigitalMucousCyst_Toe.jpg | upgraded (493x660 -> 1196x1600 WebP, 117.7 KB) |
+| 342 | 4 | `assets/media/nails/green-nail-syndrome.webp` | 573x660 (20.4 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Chloronychia1.jpg | upgraded (573x660 -> 1125x1295 WebP, 61.9 KB) |
+| 343 | 4 | `assets/media/nails/longitudinal-melanonychia.webp` | 465x660 (14.6 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Longitudinal_melanonychia.png | upgraded (465x660 -> 744x1056 WebP, 30.1 KB) |
+| 344 | 4 | `assets/media/nails/nail-pitting.webp` | 603x660 (18.1 KB) | nail-data.js | CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Gruebchenbildung.jpg | upgraded (603x660 -> 882x966 WebP, 38.1 KB) |
+| 345 | 4 | `assets/media/nails/nail-psoriasis.webp` | 760x570 (84.5 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:NailPsoriasis.JPG | upgraded (760x570 -> 1280x960 WebP, 232.0 KB) |
+| 346 | 4 | `assets/media/nails/onychomadesis.webp` | 497x660 (33.5 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Onychomadesis.jpg | upgraded (497x660 -> 1204x1600 WebP, 121.6 KB) |
+| 347 | 4 | `assets/media/nails/onychomycosis.webp` | 495x660 (20.8 KB) | nail-data.js | Public domain — https://commons.wikimedia.org/wiki/File:Toefungus.jpg | upgraded (495x660 -> 1200x1600 WebP, 76.0 KB) |
+| 348 | 4 | `assets/media/nails/paronychia.webp` | 495x660 (31.7 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Acute_paronychia.jpg | upgraded (495x660 -> 800x1066 WebP, 99.0 KB) |
+| 349 | 4 | `assets/media/nails/splinter-hemorrhage.webp` | 495x660 (21.2 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Splinter_hemorrhage_under_the_microscope.jpg | upgraded (495x660 -> 1200x1600 WebP, 101.0 KB) |
+| 350 | 4 | `assets/media/nails/subungual-exostosis.webp` | 598x660 (15.6 KB) | nail-data.js | CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Subungual_exostosis_01.JPG | upgraded (598x660 -> 1103x1218 WebP, 45.8 KB) |
+| 351 | 4 | `assets/media/nails/subungual-hematoma.webp` | 681x660 (38.9 KB) | nail-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Hematomasubungual.png | upgraded (681x660 -> 970x940 WebP, 78.8 KB) |
+| 352 | 4 | `assets/media/cases/batch-20261224-diversity/01-dermoscopy.jpg` | 669x562 (23.2 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1518577/ | no higher-res source |
+| 353 | 4 | `assets/media/cases/batch-20261224-diversity/16-dermoscopy.jpg` | 768x403 (58.0 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7109790/ | no higher-res source |
+| 354 | 4 | `assets/media/cases/batch-20261224-diversity/17-clinical.jpg` | 559x573 (69.5 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_7796132/ | no higher-res source |
+| 355 | 4 | `assets/media/cases/batch-20261224-diversity/20-clinical.jpg` | 621x621 (51.4 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2752010/ | no higher-res source |
+| 356 | 4 | `assets/media/cases/batch-20261224-diversity/22-clinical.jpg` | 750x750 (46.3 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_1684376/ | no higher-res source |
+| 357 | 4 | `assets/media/cases/batch-20261224-diversity/26-dermoscopy.jpg` | 728x770 (27.8 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — https://api.isic-archive.com/images/ISIC_2687778/ | no higher-res source |
+| 358 | 4 | `assets/media/cases/batch-20261224-inflammatory/03-clinical.jpg` | 661x605 (147.8 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13239149 | no higher-res source |
+| 359 | 4 | `assets/media/cases/batch-20261224-inflammatory/03-dermoscopy.jpg` | 625x785 (106.6 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13239149 | no higher-res source |
+| 360 | 4 | `assets/media/cases/batch-20261224-inflammatory/06-clinical.jpg` | 528x369 (42.5 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC8452904 | no higher-res source |
+| 361 | 4 | `assets/media/cases/batch-20261224-inflammatory/06-dermoscopy.jpg` | 672x376 (44.4 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC8452904 | no higher-res source |
+| 362 | 4 | `assets/media/cases/batch-20261224-inflammatory/07-clinical.jpg` | 546x640 (72.9 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13651279 | no higher-res source |
+| 363 | 4 | `assets/media/cases/batch-20261224-inflammatory/07-dermoscopy.jpg` | 514x650 (36.8 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13651279 | no higher-res source |
+| 364 | 4 | `assets/media/cases/batch-20261224-inflammatory/08-dermoscopy.jpg` | 765x730 (43.9 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13757893 | no higher-res source |
+| 365 | 4 | `assets/media/cases/batch-20261224-inflammatory/10-clinical.jpg` | 709x625 (81.4 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC9303346 | no higher-res source |
+| 366 | 4 | `assets/media/cases/batch-20261224-inflammatory/11-clinical.jpg` | 523x755 (69.9 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13470252 | no higher-res source |
+| 367 | 4 | `assets/media/cases/batch-20261224-inflammatory/12-clinical.jpg` | 695x580 (39.2 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13797600 | no higher-res source |
+| 368 | 4 | `assets/media/cases/batch-20261224-inflammatory/17-dermoscopy.jpg` | 737x470 (17.2 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13506457 | no higher-res source |
+| 369 | 4 | `assets/media/cases/batch-20261224-inflammatory/18-clinical.jpg` | 490x760 (57.2 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13757893 | no higher-res source |
+| 370 | 4 | `assets/media/cases/batch-20261224-inflammatory/18-dermoscopy.jpg` | 775x722 (75.3 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC13757893 | no higher-res source |
+| 371 | 4 | `assets/media/cases/batch-20261224-inflammatory/19-clinical.jpg` | 480x438 (16.7 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC12962091 | no higher-res source |
+| 372 | 4 | `assets/media/cases/batch-20261224-inflammatory/19-dermoscopy.jpg` | 750x770 (70.2 KB) | case-data.js, acquisition-ledger.js | CC BY 4.0 — PMC12962091 | no higher-res source |
+| 373 | 4 | `assets/media/early-clues/sato.jpg` | 666x478 (40.4 KB) | early-clue-data.js | CC BY 4.0 — PMC panel | no higher-res source |
+| 374 | 4 | `assets/media/hair/exclamation-mark-hairs.webp` | 646x699 (32.1 KB) | hair-data.js | CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Trichoscopy_AA.png | no higher-res source |
+| 375 | 4 | `assets/media/hair/lichen-planopilaris.webp` | 783x751 (37.8 KB) | hair-data.js | CC BY 4.0 — PMC panel | no higher-res source |
+| 376 | 4 | `assets/media/hair/red-dots-arborizing-loops.webp` | 732x548 (54.3 KB) | hair-data.js | CC BY 4.0 — PMC panel | no higher-res source |
+| 377 | 4 | `assets/media/hair/scalp-psoriasis.webp` | 342x258 (27.8 KB) | hair-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/ | no higher-res source |
+| 378 | 4 | `assets/media/hair/telogen-effluvium.webp` | 623x467 (34.5 KB) | hair-data.js | CC BY 4.0 — PMC panel | no higher-res source |
+| 379 | 4 | `assets/media/hair/yellow-dots.webp` | 468x352 (12.4 KB) | hair-data.js | CC BY 4.0 — PMC panel | no higher-res source |
+| 380 | 4 | `assets/media/hairnail-cases/hn-hair-02-clinical.webp` | 780x745 (37.8 KB) | hairnail-case-data.js | CC BY 4.0 — PMC panel | no higher-res source |
+| 381 | 4 | `assets/media/hairnail-cases/hn-hair-05-psoriasis.webp` | 339x126 (11.8 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/ | no higher-res source |
+| 382 | 4 | `assets/media/hairnail-cases/hn-hair-05-sebderm.webp` | 339x126 (15.1 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/ | no higher-res source |
+| 383 | 4 | `assets/media/hairnail-cases/hn-nail-01-clinical.webp` | 507x725 (14.7 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC13024796/ | no higher-res source |
+| 384 | 4 | `assets/media/hairnail-cases/hn-nail-01-onychoscopy.webp` | 606x725 (13.8 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC13024796/ | no higher-res source |
+| 385 | 4 | `assets/media/hairnail-cases/hn-nail-02-clinical.webp` | 564x704 (31.8 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC11408611/ | no higher-res source |
+| 386 | 4 | `assets/media/hairnail-cases/hn-nail-02-onychoscopy.webp` | 564x690 (20.0 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC11408611/ | no higher-res source |
+| 387 | 4 | `assets/media/hairnail-cases/hn-nail-03-onychoscopy-1.webp` | 456x627 (8.6 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC12392112/ | no higher-res source |
+| 388 | 4 | `assets/media/hairnail-cases/hn-nail-03-onychoscopy-2.webp` | 462x627 (9.8 KB) | hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC12392112/ | no higher-res source |
+| 389 | 4 | `assets/media/hairnail-cases/hn-nail-04-clinical.webp` | 744x653 (21.6 KB) | hairnail-case-data.js | CC BY 4.0 — PMC panel | no higher-res source |
+| 390 | 4 | `assets/media/nails/glomus-tumor.webp` | 536x533 (38.7 KB) | nail-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC13306353/ | no higher-res source |
+| 391 | 4 | `assets/media/nails/longitudinal-ridging.webp` | 489x660 (29.2 KB) | nail-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC13590247/ | no higher-res source |
+| 392 | 4 | `assets/media/nails/nail-unit-scc-bowen.webp` | 633x357 (73.7 KB) | nail-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC11952882/ | no higher-res source |
+| 393 | 4 | `assets/media/nails/onychoschizia.webp` | 429x660 (28.6 KB) | nail-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC12805246/ | no higher-res source |
+| 394 | 4 | `assets/media/nails/subungual-melanoma.webp` | 600x660 (12.0 KB) | nail-data.js, hairnail-case-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC13690673/ | no higher-res source |
+| 395 | 4 | `assets/media/nails/yellow-nail.webp` | 750x644 (26.1 KB) | nail-data.js | CC BY 4.0 — https://pmc.ncbi.nlm.nih.gov/articles/PMC12869345/ | no higher-res source |
