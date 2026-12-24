@@ -761,3 +761,23 @@ test("German post-reveal g26 pairing explanations preserve case-specific source 
     assert.match(de.locale.translate(record.basis), expected, id);
   }
 });
+
+test("German lazy case dictionary covers all full post-reveal pairing basis entries in either load order", () => {
+  for (const files of [["german-locale.js", "german-case-locale.js"], ["german-case-locale.js", "german-locale.js"]]) {
+    const de = fixture("de");
+    for (const file of files) vm.runInContext(read(file), de.context);
+    vm.runInContext(read("case-data.js"), de.context);
+    const registry = de.context.window.DOCUTIS_CASES;
+    const eligible = registry.pairProvenance.filter(record => {
+      const item = registry.cases.find(row => row.id === record.caseId);
+      return record.basis && record.provenance && record.provenance !== "not_paired" && item?.pairedModality?.comparison &&
+        (item.synthesis || item.managementBrief || item.whyNot) &&
+        ["clinical", "dermoscopy"].every(type => item.images.some(image => image.type === type));
+    });
+    assert.ok(eligible.length >= 25);
+    for (const record of eligible) {
+      const rendered = de.locale.translate(record.basis);
+      assert.ok(rendered && rendered !== record.basis, record.caseId);
+    }
+  }
+});
