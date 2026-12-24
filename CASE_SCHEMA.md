@@ -5,18 +5,18 @@ Structured educational cases live in `case-data.js` as `window.DOCUTIS_CASES` (s
 <!-- BEGIN GENERATED CASE COUNTS -->
 ### Current case registry — generated
 
-149 cases, 252 stored case image records, 101 true clinical-dermoscopic pairs and 45 canonical patterns.
+169 cases, 283 stored case image records, 112 true clinical-dermoscopic pairs and 45 canonical patterns.
 
-The separate, multi-asset clinical-governance register contains 181 review units; 176 are review required. Its reference-asset decisions do not approve case or pattern teaching.
+The separate, multi-asset clinical-governance register contains 201 review units; 196 are review required. Its reference-asset decisions do not approve case or pattern teaching.
 
 | Registry measure | Current count |
 | --- | --- |
-| Cases | 149 |
-| Stored case image records | 252 |
-| Auditable clinical–dermoscopy same-lesion pairs | 101 |
+| Cases | 169 |
+| Stored case image records | 283 |
+| Auditable clinical–dermoscopy same-lesion pairs | 112 |
 | Canonical patterns derived from cases | 45 |
 
-Case review status: 149 review_required (clinician review required).
+Case review status: 169 review_required (clinician review required).
 
 Pattern review status: 45 review_required (clinician review required).
 
@@ -59,9 +59,9 @@ Generated from `case-data.js` and `pattern-data.js` by `node scripts/project-doc
 
 ### Confirmation methods
 
-`histopathology` \| `expert_diagnosis` \| `source_dataset_diagnosis` \| `clinical_diagnosis` \| `other`
+`histopathology` \| `expert_diagnosis` \| `source_dataset_diagnosis` \| `clinical_diagnosis` \| `laboratory_test` \| `other`
 
-Use `histopathology` only when the source explicitly states histopathologic confirmation. Do not upgrade captions.
+Use `histopathology` only when the source explicitly states histopathologic confirmation. Do not upgrade captions. Use `laboratory_test` when the source reports microscopy, culture, PCR, serology or patch testing as the deciding evidence; the notes must name the test.
 
 ### Controlled dermoscopic vocabulary (optional tokens)
 
@@ -128,7 +128,7 @@ Schema version stays 1. Case payloads are not given a new clinical field for Goa
 
 ## Goal 21 contrastive layer
 
-Schema version stays 1. Eight new cases use the same case object. Benign labels that are not in the locked 50-condition catalog are `teachingDiagnoses`: `pole: "benign"`, `monograph: false`, `clinician review required`, `clinicalReview: null`. They are not disease records.
+Schema version stays 1. Eight new cases use the same case object. Benign labels that are not in the locked 50-condition catalog are `teachingDiagnoses`: `pole: "benign"`, `monograph: false`, `clinician review required`, `clinicalReview: null`. They are not disease records. Since 24 December 2026 an inflammatory or infectious teaching diagnosis uses `pole: "benign-or-inflammatory"` and must name `mimicGroup` (`infectious` or `inflammatory`).
 
 `comparisons` stores explicit pairs (`caseIdA`, `caseIdB`, shared features, features favouring each side, `discriminator` or null, trap, limits). A case lists pair ids in `compareWith`. The learner UI shows that offer only after the current diagnosis is revealed. `recordedScreeningDecision` may be null. A benign label must not be stored as `routine-benign-impression`. `screening.categories` is vocabulary for a future session and is not a simulation. `proposedProgression.hardCodedPath` stays false.
 
@@ -174,7 +174,7 @@ Use `dataset_metadata` only when the source explicitly records histopathology as
 
 ## Required editorial value gate
 
-Every case has a `valueGate` object: a non-empty `criteria` array and a short, case-specific `justification`. Allowed criteria are `histopath_confirmed_pair`, `teachable_diagnostic_structure`, `benign_malignant_contrast`, and `special_site_gap` (explicit acral, nail or face site). `needs_review` is an exclusive unresolved state, not a passed gate. Never infer a facial site from “head and neck”.
+Every case has a `valueGate` object: a non-empty `criteria` array and a short, case-specific `justification`. Allowed criteria are `histopath_confirmed_pair`, `teachable_diagnostic_structure`, `benign_malignant_contrast`, `inflammatory_infectious_contrast` (a stored comparison links one infectious and one inflammatory case), and `special_site_gap` (explicit acral, nail or face site). `needs_review` is an exclusive unresolved state, not a passed gate. Never infer a facial site from “head and neck”.
 
 Pattern-rich records (non-empty `patterns` or `dermoscopicFeatures`) need `diagnosticStructures` referencing existing positive case-pattern IDs or tokens, canonical diagnostic structures, and the stored modality-compatible image IDs. Clinical morphology references stay clinical. The teachable dermoscopic structure criterion requires a dermoscopic image; clinical photographs, captions, context, annotation artifacts and uncertain/not-visible patterns cannot establish it. Ambiguous multi-image assignments stay unassigned. No ROIs or locations are created.
 

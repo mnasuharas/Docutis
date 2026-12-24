@@ -8,7 +8,7 @@
   "use strict";
 
   const POSITIVE = new Set(["clearly_visible", "probably"]);
-  const ALLOWED_METHODS = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "other"]);
+  const ALLOWED_METHODS = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "laboratory_test", "other"]);
   const ALLOWED_LICENSES = new Set(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain", "Project-owned"]);
   const REVIEW_STATUSES = new Set(["clinician review required", "clinician reviewed"]);
   // Pilot image paths name a diagnosis, so the byte-identical neutral copies are shown instead (see case-app.js).
@@ -33,6 +33,7 @@
     expert_diagnosis: "Expert diagnosis",
     source_dataset_diagnosis: "Source dataset label",
     clinical_diagnosis: "Clinical diagnosis or caption label",
+    laboratory_test: "Laboratory test",
     other: "Other recorded method"
   });
   const HISTOPATHOLOGY_SOURCE_LABELS = Object.freeze({

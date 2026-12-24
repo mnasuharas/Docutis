@@ -20,7 +20,7 @@ test("the acquisition ledger is valid and separate from clinical cases", () => {
   const ledger = loadLedger();
   const data = loadCaseData();
   const report = validateLedger(ledger, data);
-  assert.equal(report.counts.accepted, 117);
+  assert.equal(report.counts.accepted, 137);
   assert.equal(ledger.candidates.filter(row => row.goal == null && row.status === "accepted").length, 19);
   assert.ok(report.counts.rejected_license >= 1);
   assert.ok(report.counts.rejected_not_true_pair >= 1);

@@ -4,6 +4,13 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Twenty inflammatory and infectious cases
+
+- Add 20 cases as 10 infection–inflammation comparisons, bringing the library to 169 cases and 112 true clinical-dermoscopic pairs. These are the first infectious cases: tinea corporis and capitis, pityriasis versicolor, scabies, larva migrans, leishmaniasis, herpes simplex, herpes zoster, secondary syphilis and erythema migrans. Each is compared with an inflammatory look-alike such as psoriasis, eczema, alopecia areata or discoid lupus.
+- Images come from 18 open-access articles (all CC BY 4.0) with a stated consent. Each case says whether the diagnosis rests on tissue, a laboratory test or clinical examination. English, Turkish and German text is included. See [the source audit](SOURCE_AUDIT_20261224_INFLAMMATORY.md).
+- Add the `laboratory_test` confirmation method and the `inflammatory_infectious_contrast` editorial criterion, both checked by the validators.
+- All 20 are clinician review required. No earlier case, fingerprint or review decision changed.
+
 ### Twenty-eight cases for wider diagnostic and skin-type coverage
 
 - Add 28 cases as 14 malignant–benign comparisons, bringing the library to 149 cases and 101 true clinical-dermoscopic pairs. First cases of Kaposi sarcoma, mammary Paget disease, dermatofibrosarcoma protuberans, pyogenic granuloma, lymphangioma, angiokeratoma, ink spot lentigo and spider telangiectasia. Six cases record Fitzpatrick skin types IV to VI.

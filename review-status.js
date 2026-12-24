@@ -10402,6 +10402,1056 @@ window.DOCUTIS_REVIEW_STATUS = Object.freeze({
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-i20261224-01",
+      "assetType": "case",
+      "title": "A scaly dusky-red plaque at the hairline of the neck",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:7c5b0719db3bef8d5013c91fd0cd82dc5c9431baa733b23dd48607c0de49ec16",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/jof9111122"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tanabe H and coauthors, Journal of Fungi 2023, Figure 1 (PMC10672611)",
+          "organization": "Tanabe H and coauthors, Journal of Fungi 2023, Figure 1, https://doi.org/10.3390/jof9111122. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/jof9111122",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-02",
+      "assetType": "case",
+      "title": "A thick pink-red plaque with silvery scale",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:7675b34fdce0100c4a4ba8ed130867b5b3db146dfe6a52fbdda543ae0638adb0",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/medicina61111978"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Halip IA and coauthors, Medicina 2025, Figure 1 a (PMC12654514)",
+          "organization": "Halip IA and coauthors, Medicina 2025, Figure 1 a, https://doi.org/10.3390/medicina61111978. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/medicina61111978",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Halip IA and coauthors, Medicina 2025, Figure 1 b (PMC12654514)",
+          "organization": "Halip IA and coauthors, Medicina 2025, Figure 1 b, https://doi.org/10.3390/medicina61111978. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/medicina61111978",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-03",
+      "assetType": "case",
+      "title": "A swollen, crusted bald area on the scalp",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:6ea5617e5626bb6cbdc1eb22c6901d602d449c1b6d2a486813db0c4207f46a87",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1002/ccr3.72827"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Paudyal A and coauthors, Clinical Case Reports 2026, Figure 1 (PMC13239149)",
+          "organization": "Paudyal A and coauthors, Clinical Case Reports 2026, Figure 1, https://doi.org/10.1002/ccr3.72827. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1002/ccr3.72827",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Paudyal A and coauthors, Clinical Case Reports 2026, Figure 2 A (PMC13239149)",
+          "organization": "Paudyal A and coauthors, Clinical Case Reports 2026, Figure 2 A, https://doi.org/10.1002/ccr3.72827. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1002/ccr3.72827",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-04",
+      "assetType": "case",
+      "title": "Several smooth bald patches in dark hair",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2467b020671067da2bc21068288dd5a5bf8643a5a17d9d7a40aa5fa89e938e08",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/jcm14196894"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 4 A (PMC12524994)",
+          "organization": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 4 A, https://doi.org/10.3390/jcm14196894. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/jcm14196894",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 4 B (PMC12524994)",
+          "organization": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 4 B, https://doi.org/10.3390/jcm14196894. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/jcm14196894",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-05",
+      "assetType": "case",
+      "title": "One dark-crusted red lesion on the thigh",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8eac27698abec71e69379aeb92288a387cd21eee12758871ae7980aed541788f",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/ijerph20021339"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Cantisani C and coauthors, International Journal of Environmental Research and Public Health 2023, Figure 1 (PMC9859468)",
+          "organization": "Cantisani C and coauthors, International Journal of Environmental Research and Public Health 2023, Figure 1, https://doi.org/10.3390/ijerph20021339. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/ijerph20021339",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Cantisani C and coauthors, International Journal of Environmental Research and Public Health 2023, Figure 2 (PMC9859468)",
+          "organization": "Cantisani C and coauthors, International Journal of Environmental Research and Public Health 2023, Figure 2, https://doi.org/10.3390/ijerph20021339. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/ijerph20021339",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-06",
+      "assetType": "case",
+      "title": "Several oval red patches on the trunk",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:e46691a727408ec69920a5d15c07c602e1ed2eaf39ac76e917161cda884167f2",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3389/fmed.2021.752443"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Leerunyakul K and coauthors, Frontiers in Medicine 2021, Figure 1 A (PMC8452904)",
+          "organization": "Leerunyakul K and coauthors, Frontiers in Medicine 2021, Figure 1 A, https://doi.org/10.3389/fmed.2021.752443. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3389/fmed.2021.752443",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Leerunyakul K and coauthors, Frontiers in Medicine 2021, Figure 3 A (PMC8452904)",
+          "organization": "Leerunyakul K and coauthors, Frontiers in Medicine 2021, Figure 3 A, https://doi.org/10.3389/fmed.2021.752443. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3389/fmed.2021.752443",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-07",
+      "assetType": "case",
+      "title": "A thin red winding line on the palm",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:d2fc73975dfab72cd7e50ea10737f78d3af32630814852235041eae0dfc47a25",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.4269/ajtmh.26-0266"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Jain S, Vinay K, American Journal of Tropical Medicine and Hygiene 2026, Figure 1 A (PMC13651279)",
+          "organization": "Jain S, Vinay K, American Journal of Tropical Medicine and Hygiene 2026, Figure 1 A, https://doi.org/10.4269/ajtmh.26-0266. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.4269/ajtmh.26-0266",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Jain S, Vinay K, American Journal of Tropical Medicine and Hygiene 2026, Figure 1 B (PMC13651279)",
+          "organization": "Jain S, Vinay K, American Journal of Tropical Medicine and Hygiene 2026, Figure 1 B, https://doi.org/10.4269/ajtmh.26-0266. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.4269/ajtmh.26-0266",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-08",
+      "assetType": "case",
+      "title": "Dry thickened skin on both palms",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:1fbeaf99685baa850c9deb950e021146897c906e16f6141ce9ae03d33888d231",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1080/07853890.2026.2749195"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Rathi R and coauthors, Annals of Medicine 2026, Figure 3 A (PMC13757893)",
+          "organization": "Rathi R and coauthors, Annals of Medicine 2026, Figure 3 A, https://doi.org/10.1080/07853890.2026.2749195. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1080/07853890.2026.2749195",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Rathi R and coauthors, Annals of Medicine 2026, Figure 3 B (PMC13757893)",
+          "organization": "Rathi R and coauthors, Annals of Medicine 2026, Figure 3 B, https://doi.org/10.1080/07853890.2026.2749195. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1080/07853890.2026.2749195",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-09",
+      "assetType": "case",
+      "title": "A row of small blisters along a palm crease",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2b3464eb531353525454d1cfc0c556615b7e43d0b7b872b117fe9b12abc8a8b4",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2025.09.026"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Jani Y and coauthors, JAAD Case Reports 2026, Figure 1 (PMC12860253)",
+          "organization": "Jani Y and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2025.09.026. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.09.026",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-10",
+      "assetType": "case",
+      "title": "Sharply outlined red areas on both buttocks",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:a38260a14ffb9023c77d1e6ea753a2dfc82e6cec68afad8ac5e76c3071b97e30",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1111/cod.14058"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Herzum A and coauthors, Contact Dermatitis 2022, Figure 1 (PMC9303346)",
+          "organization": "Herzum A and coauthors, Contact Dermatitis 2022, Figure 1, https://doi.org/10.1111/cod.14058. CC BY 4.0. Docutis re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1111/cod.14058",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-11",
+      "assetType": "case",
+      "title": "Clusters of red-violet spots on one thigh",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:c339e22ecead313f05127b83bca1349f9ba0e675c3d40e08c975270880c9fbc1",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3389/fmed.2026.1907721"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Gao Y, Frontiers in Medicine 2026, Figure 1 C (PMC13470252)",
+          "organization": "Gao Y, Frontiers in Medicine 2026, Figure 1 C, https://doi.org/10.3389/fmed.2026.1907721. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3389/fmed.2026.1907721",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-12",
+      "assetType": "case",
+      "title": "Round raw red areas on an older arm",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:04a6c237f58bed9d8097f6b464c601a5769e79d0995e31fce0eb39645e8d31d7",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/dermatopathology13040052"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Chaitidis N and coauthors, Dermatopathology 2026, Figure 1 arm panel (PMC13797600)",
+          "organization": "Chaitidis N and coauthors, Dermatopathology 2026, Figure 1 arm panel, https://doi.org/10.3390/dermatopathology13040052. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/dermatopathology13040052",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-13",
+      "assetType": "case",
+      "title": "A smooth round red patch on the lower leg",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:e8a5898e42ce6e561fade5a5b160402c037657c45551a5f9f833e26c03140f95",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/pathogens11101122"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Trevisan G and coauthors, Pathogens 2022, Figure 1 a (PMC9607313)",
+          "organization": "Trevisan G and coauthors, Pathogens 2022, Figure 1 a, https://doi.org/10.3390/pathogens11101122. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/pathogens11101122",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-14",
+      "assetType": "case",
+      "title": "A thin pink ring on the upper arm",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:68d7a4401c73570dfd1ae8bbfb290c4a92fad4223834ad55c8705d6062914b77",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2026.05.052"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Malick H and coauthors, JAAD Case Reports 2026, Figure 1 A (PMC13316669)",
+          "organization": "Malick H and coauthors, JAAD Case Reports 2026, Figure 1 A, https://doi.org/10.1016/j.jdcr.2026.05.052. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2026.05.052",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-15",
+      "assetType": "case",
+      "title": "Many small pale spots across the back",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:719a755b4adbf17aaaaa10dd9e0c700b6e5df22130abbccdc24c799577987299",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/jof12030202"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Romero-Navarrete M and coauthors, Journal of Fungi 2026, Figure 3 A (PMC13028551)",
+          "organization": "Romero-Navarrete M and coauthors, Journal of Fungi 2026, Figure 3 A, https://doi.org/10.3390/jof12030202. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/jof12030202",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-16",
+      "assetType": "case",
+      "title": "One white patch on the forearm",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8db2daced6fabf5b34d6b1a37b4e57c50c80ae2918e7e70138a2c74187766683",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/jcm14196894"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 1 A (PMC12524994)",
+          "organization": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 1 A, https://doi.org/10.3390/jcm14196894. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/jcm14196894",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 1 B (PMC12524994)",
+          "organization": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025, Figure 1 B, https://doi.org/10.3390/jcm14196894. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/jcm14196894",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-17",
+      "assetType": "case",
+      "title": "Red papules on the soles of an infant",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:0f84e771402fdb78ef73a0dbb018c55869986f523d08d379c3408360fbfa6bd1",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3389/fmed.2026.1919356"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Guo Q and coauthors, Frontiers in Medicine 2026, Figure 1 A (PMC13506457)",
+          "organization": "Guo Q and coauthors, Frontiers in Medicine 2026, Figure 1 A, https://doi.org/10.3389/fmed.2026.1919356. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3389/fmed.2026.1919356",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Guo Q and coauthors, Frontiers in Medicine 2026, Figure 2 A (PMC13506457)",
+          "organization": "Guo Q and coauthors, Frontiers in Medicine 2026, Figure 2 A, https://doi.org/10.3389/fmed.2026.1919356. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3389/fmed.2026.1919356",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-18",
+      "assetType": "case",
+      "title": "Dark scaly areas on both feet",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:4b08eda330bee394b736136748f30479fb92778eb8404fb86e2ab870f3811d48",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1080/07853890.2026.2749195"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Rathi R and coauthors, Annals of Medicine 2026, Figure 2 A (PMC13757893)",
+          "organization": "Rathi R and coauthors, Annals of Medicine 2026, Figure 2 A, https://doi.org/10.1080/07853890.2026.2749195. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1080/07853890.2026.2749195",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Rathi R and coauthors, Annals of Medicine 2026, Figure 2 B (PMC13757893)",
+          "organization": "Rathi R and coauthors, Annals of Medicine 2026, Figure 2 B, https://doi.org/10.1080/07853890.2026.2749195. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1080/07853890.2026.2749195",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-19",
+      "assetType": "case",
+      "title": "A shiny red plaque on the bridge of the nose",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:179fb0eb15fd78849f6a25a064418e48f6a3edc553b143254b006496cf934417",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2025.10.070"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Di Guardo A and coauthors, JAAD Case Reports 2026, Figure 1 A (PMC12962091)",
+          "organization": "Di Guardo A and coauthors, JAAD Case Reports 2026, Figure 1 A, https://doi.org/10.1016/j.jdcr.2025.10.070. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.10.070",
+          "metadataCheckedAt": "2026-12-24"
+        },
+        {
+          "title": "Di Guardo A and coauthors, JAAD Case Reports 2026, Figure 1 B (PMC12962091)",
+          "organization": "Di Guardo A and coauthors, JAAD Case Reports 2026, Figure 1 B, https://doi.org/10.1016/j.jdcr.2025.10.070. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.10.070",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-i20261224-20",
+      "assetType": "case",
+      "title": "A thick crusted ring-shaped plaque at the temple",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8e141dc44b05f79b3c5efd8957e762c876a4e9dfe3f69f0a3d6fae78b0735944",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/reports9010004"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Stoyanova Z and coauthors, Reports 2025, Figure 1 (PMC12821393)",
+          "organization": "Stoyanova Z and coauthors, Reports 2025, Figure 1, https://doi.org/10.3390/reports9010004. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/reports9010004",
+          "metadataCheckedAt": "2026-12-24"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 });

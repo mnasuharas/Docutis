@@ -12,12 +12,12 @@ function build(cases = loadCaseData(), diseases = loadDiseaseData()) {
   const poles = item => teaching.get(item.diseaseId)?.pole || lesionPole(diagnosis.get(item.diseaseId));
   const paired = new Set(cases.pairProvenance.filter(x => ["same_lesion_confirmed", "source_documented_pair"].includes(x.provenance)).map(x => x.caseId));
   const histo = item => item.diagnosticGroundTruth.confirmationMethod === "histopathology";
-  const methods = ["histopathology", "source_dataset_diagnosis", "expert_diagnosis", "clinical_diagnosis", "other"];
+  const methods = ["histopathology", "source_dataset_diagnosis", "expert_diagnosis", "clinical_diagnosis", "laboratory_test", "other"];
   const siteGroups = ["acral", "nail", "face", "ear", "scalp", "unknown", "not-special"];
   const site = item => specialSite(item.patientContext.anatomicalSite);
   const mimics = {
-    inflammatory: cases.cases.filter(x => diagnosis.get(x.diseaseId)?.category === "inflammatory-eczematous" || x.diseaseId === "lichen-planus-like-keratosis"),
-    infectious: cases.cases.filter(x => diagnosis.get(x.diseaseId)?.category === "infectious-infestation")
+    inflammatory: cases.cases.filter(x => diagnosis.get(x.diseaseId)?.category === "inflammatory-eczematous" || teaching.get(x.diseaseId)?.mimicGroup === "inflammatory" || x.diseaseId === "lichen-planus-like-keratosis"),
+    infectious: cases.cases.filter(x => diagnosis.get(x.diseaseId)?.category === "infectious-infestation" || teaching.get(x.diseaseId)?.mimicGroup === "infectious")
   };
   const byDiagnosis = count(cases.cases, x => x.diseaseId);
   const byPole = count(cases.cases, poles);

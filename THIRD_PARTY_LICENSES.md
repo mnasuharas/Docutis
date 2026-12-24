@@ -89,6 +89,37 @@ Total third-party raster media files catalogued: **552**.
 | `assets/media/cases/batch-20261224-diversity/27-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7465137/) |
 | `assets/media/cases/batch-20261224-diversity/28-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_7901155/) |
 | `assets/media/cases/batch-20261224-diversity/28-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_8470466/) |
+| `assets/media/cases/batch-20261224-inflammatory/01-clinical.jpg` | Cases (case-data.js) | Tanabe H and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jof9111122) |
+| `assets/media/cases/batch-20261224-inflammatory/02-clinical.jpg` | Cases (case-data.js) | Halip IA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/medicina61111978) |
+| `assets/media/cases/batch-20261224-inflammatory/02-dermoscopy.jpg` | Cases (case-data.js) | Halip IA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/medicina61111978) |
+| `assets/media/cases/batch-20261224-inflammatory/03-clinical.jpg` | Cases (case-data.js) | Paudyal A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1002/ccr3.72827) |
+| `assets/media/cases/batch-20261224-inflammatory/03-dermoscopy.jpg` | Cases (case-data.js) | Paudyal A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1002/ccr3.72827) |
+| `assets/media/cases/batch-20261224-inflammatory/04-clinical.jpg` | Cases (case-data.js) | AlRasheed HA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jcm14196894) |
+| `assets/media/cases/batch-20261224-inflammatory/04-dermoscopy.jpg` | Cases (case-data.js) | AlRasheed HA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jcm14196894) |
+| `assets/media/cases/batch-20261224-inflammatory/05-clinical.jpg` | Cases (case-data.js) | Cantisani C and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/ijerph20021339) |
+| `assets/media/cases/batch-20261224-inflammatory/05-dermoscopy.jpg` | Cases (case-data.js) | Cantisani C and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/ijerph20021339) |
+| `assets/media/cases/batch-20261224-inflammatory/06-clinical.jpg` | Cases (case-data.js) | Leerunyakul K and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3389/fmed.2021.752443) |
+| `assets/media/cases/batch-20261224-inflammatory/06-dermoscopy.jpg` | Cases (case-data.js) | Leerunyakul K and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3389/fmed.2021.752443) |
+| `assets/media/cases/batch-20261224-inflammatory/07-clinical.jpg` | Cases (case-data.js) | Jain S, Vinay K | CC BY 4.0 | [Source](https://doi.org/10.4269/ajtmh.26-0266) |
+| `assets/media/cases/batch-20261224-inflammatory/07-dermoscopy.jpg` | Cases (case-data.js) | Jain S, Vinay K | CC BY 4.0 | [Source](https://doi.org/10.4269/ajtmh.26-0266) |
+| `assets/media/cases/batch-20261224-inflammatory/08-clinical.jpg` | Cases (case-data.js) | Rathi R and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1080/07853890.2026.2749195) |
+| `assets/media/cases/batch-20261224-inflammatory/08-dermoscopy.jpg` | Cases (case-data.js) | Rathi R and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1080/07853890.2026.2749195) |
+| `assets/media/cases/batch-20261224-inflammatory/09-clinical.jpg` | Cases (case-data.js) | Jani Y and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.09.026) |
+| `assets/media/cases/batch-20261224-inflammatory/10-clinical.jpg` | Cases (case-data.js) | Herzum A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1111/cod.14058) |
+| `assets/media/cases/batch-20261224-inflammatory/11-clinical.jpg` | Cases (case-data.js) | Gao Y | CC BY 4.0 | [Source](https://doi.org/10.3389/fmed.2026.1907721) |
+| `assets/media/cases/batch-20261224-inflammatory/12-clinical.jpg` | Cases (case-data.js) | Chaitidis N and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/dermatopathology13040052) |
+| `assets/media/cases/batch-20261224-inflammatory/13-clinical.jpg` | Cases (case-data.js) | Trevisan G and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/pathogens11101122) |
+| `assets/media/cases/batch-20261224-inflammatory/14-clinical.jpg` | Cases (case-data.js) | Malick H and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2026.05.052) |
+| `assets/media/cases/batch-20261224-inflammatory/15-clinical.jpg` | Cases (case-data.js) | Romero-Navarrete M and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jof12030202) |
+| `assets/media/cases/batch-20261224-inflammatory/16-clinical.jpg` | Cases (case-data.js) | AlRasheed HA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jcm14196894) |
+| `assets/media/cases/batch-20261224-inflammatory/16-dermoscopy.jpg` | Cases (case-data.js) | AlRasheed HA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jcm14196894) |
+| `assets/media/cases/batch-20261224-inflammatory/17-clinical.jpg` | Cases (case-data.js) | Guo Q and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3389/fmed.2026.1919356) |
+| `assets/media/cases/batch-20261224-inflammatory/17-dermoscopy.jpg` | Cases (case-data.js) | Guo Q and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3389/fmed.2026.1919356) |
+| `assets/media/cases/batch-20261224-inflammatory/18-clinical.jpg` | Cases (case-data.js) | Rathi R and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1080/07853890.2026.2749195) |
+| `assets/media/cases/batch-20261224-inflammatory/18-dermoscopy.jpg` | Cases (case-data.js) | Rathi R and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1080/07853890.2026.2749195) |
+| `assets/media/cases/batch-20261224-inflammatory/19-clinical.jpg` | Cases (case-data.js) | Di Guardo A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.10.070) |
+| `assets/media/cases/batch-20261224-inflammatory/19-dermoscopy.jpg` | Cases (case-data.js) | Di Guardo A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.10.070) |
+| `assets/media/cases/batch-20261224-inflammatory/20-clinical.jpg` | Cases (case-data.js) | Stoyanova Z and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/reports9010004) |
 | `assets/media/cases/batch-20261203-contrast/01-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_0973304/) |
 | `assets/media/cases/batch-20261203-contrast/01-dermoscopy.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_9323828/) |
 | `assets/media/cases/batch-20261203-contrast/02-clinical.jpg` | Cases (case-data.js) | Hospital Italiano de Buenos Aires | CC BY 4.0 | [Source](https://api.isic-archive.com/images/ISIC_0962020/) |

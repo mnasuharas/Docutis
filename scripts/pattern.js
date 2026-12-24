@@ -66,7 +66,7 @@ function lesionPole(disease) {
   if (disease.subcategory === "keratinocytic-tumor-uncertain") return "uncertain-classification";
   if (disease.category === "premalignant") return "premalignant";
   if (["keratinocytic", "melanocytic", "other"].includes(disease.category)) return "malignant";
-  if (["inflammatory-eczematous", "acneiform-sebaceous", "pigmentary", "infectious-infestation"].includes(disease.category)) return "benign-or-inflammatory";
+  if (["inflammatory-eczematous", "acneiform-sebaceous", "pigmentary", "infectious-infestation", "autoimmune-connective-immunobullous", "hair-nail-disorders"].includes(disease.category)) return "benign-or-inflammatory";
   return "unknown";
 }
 

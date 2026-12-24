@@ -9138,6 +9138,1217 @@ row({
   "dateChecked": "2026-12-24",
   "integrated": true,
   "caseId": "case-d20261224-28"
+}),
+
+row({
+  "id": "cand-i20261224-01",
+  "goal": 40,
+  "diagnosisLabel": "Tinea corporis",
+  "sourceLabel": "Tanabe H and coauthors, Journal of Fungi 2023 (PMC10672611)",
+  "sourceUrl": "https://doi.org/10.3390/jof9111122",
+  "partnerUrl": null,
+  "author": "Tanabe H and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Nape",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_case_text",
+  "dermoscopicTeachingValue": "A single scaly plaque with an active rim needs a scraping before steroids; an earlier antifungal cream can make microscopy falsely negative.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/01-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "whole figure",
+      "sourceFile": "jof-09-01122-g001.png",
+      "sourceSha256": "ce4fe5834ad822bc8ea436d96bd19bdf9f19de481b72a66c86b3d6513f879acb",
+      "box": [
+        30,
+        22,
+        1376,
+        925
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1346 by 903 px",
+      "assetSha256": "16679721af5907ab0dc941b3af073733972b85b825206a677f4fbd9904eb83fa",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1346,
+        903
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. Direct microscopy was negative after antifungal cream. The article reports fungal threads in the skin biopsy, a positive culture and DNA identification of the fungus. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-01"
+}),
+
+row({
+  "id": "cand-i20261224-02",
+  "goal": 40,
+  "diagnosisLabel": "Plaque psoriasis",
+  "sourceLabel": "Halip IA and coauthors, Medicina 2025 (PMC12654514)",
+  "sourceUrl": "https://doi.org/10.3390/medicina61111978",
+  "partnerUrl": "https://doi.org/10.3390/medicina61111978",
+  "author": "Halip IA and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Limb; exact site not specified",
+  "verificationStrength": "article_clinical_statement",
+  "verificationMethod": "clinical_diagnosis",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "Even redness and white scale across the whole plaque fit a chronic scaly disease; look for more plaques at elbows, knees, scalp and nails.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/02-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "a",
+      "sourceFile": "medicina-61-01978-g001.png",
+      "sourceSha256": "06740f8d730395751476a6d19c404609c941af84155b81d90fbf39971a960379",
+      "box": [
+        20,
+        15,
+        760,
+        1310
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 740 by 1295 px",
+      "assetSha256": "a58976742dbed277c0f412eb314c8bf9efdfbe5a14c12c84082db342017e80b3",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        740,
+        1295
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/02-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 1",
+      "panel": "b",
+      "sourceFile": "medicina-61-01978-g001.png",
+      "sourceSha256": "06740f8d730395751476a6d19c404609c941af84155b81d90fbf39971a960379",
+      "box": [
+        770,
+        270,
+        1605,
+        1240
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 835 by 970 px",
+      "assetSha256": "89d52bdb371892de64df376b0fa6877f8bf5a80e8c84ab300435ec22375c8412",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        835,
+        970
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish. The article is CC BY 4.0 and credits no third party on this figure. The article presents this as its own clinical and dermoscopic example; no histopathology result is given for this person. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-02"
+}),
+
+row({
+  "id": "cand-i20261224-03",
+  "goal": 40,
+  "diagnosisLabel": "Tinea capitis (kerion)",
+  "sourceLabel": "Paudyal A and coauthors, Clinical Case Reports 2026 (PMC13239149)",
+  "sourceUrl": "https://doi.org/10.1002/ccr3.72827",
+  "partnerUrl": "https://doi.org/10.1002/ccr3.72827",
+  "author": "Paudyal A and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Scalp",
+  "verificationStrength": "article_laboratory_statement",
+  "verificationMethod": "laboratory_test",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "A boggy, scaly bald area with broken hairs needs a fungal test before it is cut open; incision and antibiotics did not help here.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/03-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "whole figure",
+      "sourceFile": "CCR3-14-e72827-g003.jpg",
+      "sourceSha256": "547c81999fb4dba048bcd12ccde7fd15e91887385b5dbd452841fcfd5b3c9fe0",
+      "box": [
+        0,
+        0,
+        661,
+        605
+      ],
+      "method": "Full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 661 by 605 px",
+      "assetSha256": "bbd8fb8e9e1dc03821d11a167c2672946a9c38730ec3b9f4911a846a8b51f7bd",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        661,
+        605
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/03-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 2",
+      "panel": "A",
+      "sourceFile": "CCR3-14-e72827-g001.jpg",
+      "sourceSha256": "66966c4c66e9ed753bcbe29e4246dcba738d1ec6bd1c10a0758eb280b2c2197f",
+      "box": [
+        30,
+        20,
+        655,
+        805
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 625 by 785 px",
+      "assetSha256": "b01a48baa28d8ae666bdfbbd269ea6117458208feb4ecaf9a9a80f3ebed48eac",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        625,
+        785
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish case details. The article is CC BY 4.0 and credits no third party on this figure. The article reports fungal elements on potassium hydroxide microscopy of scalp scrapings; the fungal culture was negative and histopathology was not done. The furrows followed an earlier incision. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-03"
+}),
+
+row({
+  "id": "cand-i20261224-04",
+  "goal": 40,
+  "diagnosisLabel": "Alopecia areata",
+  "sourceLabel": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025 (PMC12524994)",
+  "sourceUrl": "https://doi.org/10.3390/jcm14196894",
+  "partnerUrl": "https://doi.org/10.3390/jcm14196894",
+  "author": "AlRasheed HA and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Scalp",
+  "verificationStrength": "article_clinical_statement",
+  "verificationMethod": "clinical_diagnosis",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "Smooth bald patches without scale or crust point away from infection; black dots alone do not separate the two causes.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/04-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 4",
+      "panel": "A",
+      "sourceFile": "jcm-14-06894-g004.png",
+      "sourceSha256": "8bf76bbd0535b406a573dd1ec5ed28423cd4c7872f4fe41c4caa7ffba21a4bd2",
+      "box": [
+        35,
+        30,
+        1685,
+        1085
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 908 px",
+      "assetSha256": "c8fa0d233bb93e2cdaf9133fbdf50587a80f460a8d6f4227bf9d2c1d4c91d061",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        908
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/04-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 4",
+      "panel": "B",
+      "sourceFile": "jcm-14-06894-g004.png",
+      "sourceSha256": "8bf76bbd0535b406a573dd1ec5ed28423cd4c7872f4fe41c4caa7ffba21a4bd2",
+      "box": [
+        1700,
+        30,
+        3285,
+        1085
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 945 px",
+      "assetSha256": "4638ed07f334d8e8d6baf0f657eb41ad0824bfaa46dbf33006c315d111d1db2c",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        945
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent and ethics committee approval. The article is CC BY 4.0 and credits no third party on this figure. The study included people diagnosed clinically by an experienced dermatologist; no histopathology or fungal test is reported for this person. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-04"
+}),
+
+row({
+  "id": "cand-i20261224-05",
+  "goal": 40,
+  "diagnosisLabel": "Secondary syphilis",
+  "sourceLabel": "Cantisani C and coauthors, International Journal of Environmental Research and Public Health 2023 (PMC9859468)",
+  "sourceUrl": "https://doi.org/10.3390/ijerph20021339",
+  "partnerUrl": "https://doi.org/10.3390/ijerph20021339",
+  "author": "Cantisani C and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Upper thigh",
+  "verificationStrength": "article_laboratory_statement",
+  "verificationMethod": "laboratory_test",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "One unexplained crusted lesion can still belong to a systemic infection; ask about sexual history and arrange blood tests.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/05-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "whole figure",
+      "sourceFile": "ijerph-20-01339-g001.png",
+      "sourceSha256": "ad8502884064861cf82044d9ea7361ad36e681b120f7b1f08b6fda492351e991",
+      "box": [
+        30,
+        30,
+        2710,
+        1690
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 880 px",
+      "assetSha256": "982229423dfde0079826711f8cad0082c0c32f279acbd49f785947ca76c36257",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        880
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/05-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 2",
+      "panel": "whole figure",
+      "sourceFile": "ijerph-20-01339-g002.png",
+      "sourceSha256": "4e8700cad7d4be628b4c08d103af0b3954bffefdeaa5683d136812dc0e197c2d",
+      "box": [
+        22,
+        22,
+        2675,
+        1885
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 997 px",
+      "assetSha256": "23d1d2d4f5e1a367d59b612c3d2fa09d580324f006a6c498703bd06f692e01a4",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        997
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish. The article is CC BY 4.0 and credits no third party on this figure. The article reports compatible histopathology and confirmation by blood tests (positive TPPA, IgM Western blot and RPR). Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-05"
+}),
+
+row({
+  "id": "cand-i20261224-06",
+  "goal": 40,
+  "diagnosisLabel": "Pityriasis rosea-like eruption",
+  "sourceLabel": "Leerunyakul K and coauthors, Frontiers in Medicine 2021 (PMC8452904)",
+  "sourceUrl": "https://doi.org/10.3389/fmed.2021.752443",
+  "partnerUrl": "https://doi.org/10.3389/fmed.2021.752443",
+  "author": "Leerunyakul K and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Back (trunk)",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_case_text",
+  "dermoscopicTeachingValue": "Many oval patches after a vaccine or a new drug fit a reactive rash, but a blood test for syphilis is still sensible.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/06-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "A",
+      "sourceFile": "fmed-08-752443-g0001.jpg",
+      "sourceSha256": "5461c03d407d98ba379c0b95449e0a3f05b070a562807499f9e803c8e8796cec",
+      "box": [
+        5,
+        54,
+        533,
+        423
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 528 by 369 px",
+      "assetSha256": "c310947795a7353383cc9a98d975d4dc9272b7f1b93ffbccd6b58e3c037dde5e",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        528,
+        369
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/06-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 3",
+      "panel": "A",
+      "sourceFile": "fmed-08-752443-g0003.jpg",
+      "sourceSha256": "0926fdf1330757e2232e07cb20aadebcee543da749563f094f249c83e0f5cb88",
+      "box": [
+        5,
+        64,
+        677,
+        440
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 672 by 376 px",
+      "assetSha256": "c2a8a83eac19997ac05d0db2ea26838eca3421bdebc7574a1c532cd7e3712b90",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        672,
+        376
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a compatible biopsy and a negative blood test for syphilis; the rash began 14 days after a vaccination. Timing alone does not prove the cause. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-06"
+}),
+
+row({
+  "id": "cand-i20261224-07",
+  "goal": 40,
+  "diagnosisLabel": "Cutaneous larva migrans",
+  "sourceLabel": "Jain S, Vinay K, American Journal of Tropical Medicine and Hygiene 2026 (PMC13651279)",
+  "sourceUrl": "https://doi.org/10.4269/ajtmh.26-0266",
+  "partnerUrl": "https://doi.org/10.4269/ajtmh.26-0266",
+  "author": "Jain S, Vinay K",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Palm",
+  "verificationStrength": "article_clinical_statement",
+  "verificationMethod": "clinical_diagnosis",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "A line that lengthens day by day suggests something moving in the skin; ask about bare contact with soil or sand.",
+  "specialSiteValue": "acral",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/07-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "A",
+      "sourceFile": "ajtmh.26-0266f1.webp",
+      "sourceSha256": "c9e7db08a9270190c22d1c8f4b64fafe5f320ebf35087716881218c976513d86",
+      "box": [
+        0,
+        60,
+        546,
+        700
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 546 by 640 px",
+      "assetSha256": "d4a3a82713c7f6262a548219c687452f3b0b87c493a6ab8b39003592bc4549ef",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        546,
+        640
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/07-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 1",
+      "panel": "B",
+      "sourceFile": "ajtmh.26-0266f1.webp",
+      "sourceSha256": "c9e7db08a9270190c22d1c8f4b64fafe5f320ebf35087716881218c976513d86",
+      "box": [
+        552,
+        55,
+        1066,
+        705
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 514 by 650 px",
+      "assetSha256": "dba8b833bfd9720b67f5c30bf1219a766c88752b930969c4788227aada77627e",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        514,
+        650
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent before submission. The article is CC BY 4.0 and credits no third party on this figure. The article reports a clinical and dermoscopic diagnosis and complete healing within five days of one ivermectin dose; no laboratory test or histopathology is reported. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-07"
+}),
+
+row({
+  "id": "cand-i20261224-08",
+  "goal": 40,
+  "diagnosisLabel": "Hyperkeratotic hand eczema",
+  "sourceLabel": "Rathi R and coauthors, Annals of Medicine 2026 (PMC13757893)",
+  "sourceUrl": "https://doi.org/10.1080/07853890.2026.2749195",
+  "partnerUrl": "https://doi.org/10.1080/07853890.2026.2749195",
+  "author": "Rathi R and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Both palms",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_figure_caption",
+  "dermoscopicTeachingValue": "Dry cracks on both palms suggest a chronic inflammatory cause, but a fungal test and an exposure history belong to the work-up.",
+  "specialSiteValue": "acral",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/08-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 3",
+      "panel": "A",
+      "sourceFile": "IANN_A_2749195_F0003_C.webp",
+      "sourceSha256": "930bd6d039bd5f9401ac2d6bdbe49d4798eacfb30d702db4f13186a0da806388",
+      "box": [
+        0,
+        80,
+        1500,
+        1090
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 956 px",
+      "assetSha256": "5ac545b7ce7edc27079eebc1bd0db4bbbc9b2396e60572be349e670b81958b22",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        956
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/08-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 3",
+      "panel": "B",
+      "sourceFile": "IANN_A_2749195_F0003_C.webp",
+      "sourceSha256": "930bd6d039bd5f9401ac2d6bdbe49d4798eacfb30d702db4f13186a0da806388",
+      "box": [
+        0,
+        1195,
+        765,
+        1925
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 765 by 730 px",
+      "assetSha256": "98f6493bb416d0573ac5e275d0c850f0b8e53edb5f4bae3a8bb48bdda5e49853",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        765,
+        730
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent from all participants. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The study figure shows a compatible biopsy for hyperkeratotic hand eczema; potassium hydroxide tests were done first to exclude fungal infection. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-08"
+}),
+
+row({
+  "id": "cand-i20261224-09",
+  "goal": 40,
+  "diagnosisLabel": "Herpes simplex",
+  "sourceLabel": "Jani Y and coauthors, JAAD Case Reports 2026 (PMC12860253)",
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.09.026",
+  "partnerUrl": null,
+  "author": "Jani Y and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Palm",
+  "verificationStrength": "article_laboratory_statement",
+  "verificationMethod": "laboratory_test",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "Grouped painful blisters at one spot suggest a reactivated virus; a swab for PCR separates herpes viruses with a similar look.",
+  "specialSiteValue": "acral",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/09-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "whole figure",
+      "sourceFile": "1-s2.0-S2352512625005089-gr1_lrg.jpg",
+      "sourceSha256": "cf55ffdab81852501c440220d9b9119e72f58197b1744e24888394927daed2bd",
+      "box": [
+        0,
+        0,
+        1528,
+        1151
+      ],
+      "method": "Full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1070 px",
+      "assetSha256": "535a751a323150dae8e0f09a471f82769574fe3f5fc0766ac893c5f7206db32e",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        1420,
+        1070
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. The article reports viral DNA found by PCR from the blisters, which also excluded varicella zoster virus. The line is a surgical scar ten years old. No histopathology is reported. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-09"
+}),
+
+row({
+  "id": "cand-i20261224-10",
+  "goal": 40,
+  "diagnosisLabel": "Photoallergic contact dermatitis",
+  "sourceLabel": "Herzum A and coauthors, Contact Dermatitis 2022 (PMC9303346)",
+  "sourceUrl": "https://doi.org/10.1111/cod.14058",
+  "partnerUrl": null,
+  "author": "Herzum A and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Buttocks",
+  "verificationStrength": "article_laboratory_statement",
+  "verificationMethod": "laboratory_test",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "Sharp angular borders suggest contact from outside; ask what touched the skin, whether sun followed, and what relatives apply.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/10-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "whole figure",
+      "sourceFile": "COD-86-438-g001.jpg",
+      "sourceSha256": "8a9178b04ba8c41d4936ad9a440bc1b2e8e4cab8474d4ec0f06c77520497dcad",
+      "box": [
+        0,
+        0,
+        709,
+        625
+      ],
+      "method": "Full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 709 by 625 px",
+      "assetSha256": "a8afd42703f5acbfe291c82cfe6991d2dcbeb8323807113b540d05ff3de5fcfe",
+      "transformation": "full-frame-reencode",
+      "outputDimensions": [
+        709,
+        625
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. The article reports a strong positive photopatch test to ketoprofen; the rash stopped once a relative no longer used the product. Earlier histopathology was not specific. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-10"
+}),
+
+row({
+  "id": "cand-i20261224-11",
+  "goal": 40,
+  "diagnosisLabel": "Herpes zoster",
+  "sourceLabel": "Gao Y, Frontiers in Medicine 2026 (PMC13470252)",
+  "sourceUrl": "https://doi.org/10.3389/fmed.2026.1907721",
+  "partnerUrl": null,
+  "author": "Gao Y",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Thigh",
+  "verificationStrength": "article_laboratory_statement",
+  "verificationMethod": "laboratory_test",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "Burning pain on one side followed by clustered blisters points to a nerve pattern; distant extra lesions call for prompt assessment.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/11-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "C",
+      "sourceFile": "fmed-13-1907721-g0001.webp",
+      "sourceSha256": "dbf4c667aff307fb211d7a81d625b389452d60e0ec5306aec0a17f83f273a628",
+      "box": [
+        1240,
+        40,
+        1763,
+        795
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 523 by 755 px",
+      "assetSha256": "e5a41b2fced217065a32dde878e66b495f363b828cbae25e1eb66280cbee3768",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        523,
+        755
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. The article reports varicella zoster virus DNA by PCR in blister fluid and blood. Leg pain came several days before the rash. No histopathology is reported. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-11"
+}),
+
+row({
+  "id": "cand-i20261224-12",
+  "goal": 40,
+  "diagnosisLabel": "Bullous pemphigoid",
+  "sourceLabel": "Chaitidis N and coauthors, Dermatopathology 2026 (PMC13797600)",
+  "sourceUrl": "https://doi.org/10.3390/dermatopathology13040052",
+  "partnerUrl": null,
+  "author": "Chaitidis N and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Arm",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_case_text",
+  "dermoscopicTeachingValue": "Raw round areas can be the remains of large blisters; in older people a biopsy with immunofluorescence is needed.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/12-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "arm panel",
+      "sourceFile": "dermatopathology-13-00052-g001.png",
+      "sourceSha256": "608e5d8de1ee7a6d9485b6ff8b1b08e8708d6484dcdb580f8154a822ebbfdf35",
+      "box": [
+        640,
+        60,
+        1335,
+        640
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 695 by 580 px",
+      "assetSha256": "825845b20e5354b19d920323c41deb844ac585c0cc7982a1dac1c99b4c8eb429",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        695,
+        580
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a blister below the epidermis on biopsy, linear IgG and C3 on direct immunofluorescence, and raised BP180 antibodies. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-12"
+}),
+
+row({
+  "id": "cand-i20261224-13",
+  "goal": 40,
+  "diagnosisLabel": "Erythema migrans",
+  "sourceLabel": "Trevisan G and coauthors, Pathogens 2022 (PMC9607313)",
+  "sourceUrl": "https://doi.org/10.3390/pathogens11101122",
+  "partnerUrl": null,
+  "author": "Trevisan G and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Lower leg",
+  "verificationStrength": "article_clinical_statement",
+  "verificationMethod": "clinical_diagnosis",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "A smooth red patch that enlarges over days needs a question about tick bites; early blood tests can still be negative.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/13-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "a",
+      "sourceFile": "pathogens-11-01122-g001.png",
+      "sourceSha256": "cda31ebd6c5c6732973735da4b43d945cc97b5b2fc96c1f7c62ff7b620d3ed26",
+      "box": [
+        30,
+        140,
+        1215,
+        1810
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1008 by 1420 px",
+      "assetSha256": "4c07a007fa7ada387c7ff9690478ba8f6b141fcbfc31e420a7fe35ffa7bbe89e",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1008,
+        1420
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to use images in publications. The article is CC BY 4.0 and credits no third party on this figure. The article makes this diagnosis clinically and shows the patch larger after eight days; no histopathology or other test result is given for this person. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-13"
+}),
+
+row({
+  "id": "cand-i20261224-14",
+  "goal": 40,
+  "diagnosisLabel": "Erythema annulare centrifugum",
+  "sourceLabel": "Malick H and coauthors, JAAD Case Reports 2026 (PMC13316669)",
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.05.052",
+  "partnerUrl": null,
+  "author": "Malick H and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Upper arm",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_case_text",
+  "dermoscopicTeachingValue": "Scale along the inside of a slowly growing ring suggests a reactive ring rash; a fungal stain or scraping should exclude tinea.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/14-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "A",
+      "sourceFile": "1-s2.0-S2352512626003279-gr1_lrg.jpg",
+      "sourceSha256": "0a0548bef0e98fad3ea347900b5be380e777660c107ba518f03f875ef21f9735",
+      "box": [
+        250,
+        150,
+        1560,
+        1212
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1310 by 1062 px",
+      "assetSha256": "57ed6ea0e992cb39cfa2a5aabf972b77afa0aff56e472d917690508ac53240c0",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1310,
+        1062
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a compatible biopsy without fungal threads on PAS staining. The rash had been present for four years. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-14"
+}),
+
+row({
+  "id": "cand-i20261224-15",
+  "goal": 40,
+  "diagnosisLabel": "Pityriasis versicolor",
+  "sourceLabel": "Romero-Navarrete M and coauthors, Journal of Fungi 2026 (PMC13028551)",
+  "sourceUrl": "https://doi.org/10.3390/jof12030202",
+  "partnerUrl": null,
+  "author": "Romero-Navarrete M and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Back (trunk)",
+  "verificationStrength": "article_laboratory_statement",
+  "verificationMethod": "laboratory_test",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "Many small pale spots on the trunk need a scraping or tape test; fine scale may show only after gentle scratching.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/15-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 3",
+      "panel": "A",
+      "sourceFile": "jof-12-00202-g003.png",
+      "sourceSha256": "fd05bfc6b3d635cf5be1eb3e70a4b8751a117af0d178c4061452a486bc2132d5",
+      "box": [
+        5,
+        90,
+        690,
+        920
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 685 by 830 px",
+      "assetSha256": "66919bcb7be7c2931e1a288269e2efc60e9db5ae03638e88481699287265c0a0",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        685,
+        830
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states informed consent to publish the Figure 3 images. The article is CC BY 4.0 and credits no third party on this figure. The study included people with fungal elements on microscopy and growth in culture; the result for this single person is not listed separately. No histopathology is reported. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-15"
+}),
+
+row({
+  "id": "cand-i20261224-16",
+  "goal": 40,
+  "diagnosisLabel": "Vitiligo",
+  "sourceLabel": "AlRasheed HA and coauthors, Journal of Clinical Medicine 2025 (PMC12524994)",
+  "sourceUrl": "https://doi.org/10.3390/jcm14196894",
+  "partnerUrl": "https://doi.org/10.3390/jcm14196894",
+  "author": "AlRasheed HA and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Inner arm at the wrist",
+  "verificationStrength": "article_clinical_statement",
+  "verificationMethod": "clinical_diagnosis",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "A milk-white patch without scale suggests loss of pigment; a Wood lamp helps to separate it from a merely lighter spot.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/16-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "A",
+      "sourceFile": "jcm-14-06894-g001.png",
+      "sourceSha256": "772183f23adb4110f247e50db9ec466c19e9b470972956c8b9bcec8426b6f208",
+      "box": [
+        100,
+        440,
+        1925,
+        960
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 405 px",
+      "assetSha256": "e0ea503e0e5feeb6be124205c58e90339aae54a5f7e891c6626ac82d7eff50e1",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        405
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/16-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 1",
+      "panel": "B",
+      "sourceFile": "jcm-14-06894-g001.png",
+      "sourceSha256": "772183f23adb4110f247e50db9ec466c19e9b470972956c8b9bcec8426b6f208",
+      "box": [
+        1930,
+        30,
+        3690,
+        1255
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 988 px",
+      "assetSha256": "c885fb2ff46a1d332d7eb2fad8cf0ded5403a4626fb0079a9017ff059da3f9f6",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        988
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent and ethics committee approval. The article is CC BY 4.0 and credits no third party on this figure. The study included people diagnosed clinically by an experienced dermatologist; no histopathology or fungal test is reported for this person. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-16"
+}),
+
+row({
+  "id": "cand-i20261224-17",
+  "goal": 40,
+  "diagnosisLabel": "Scabies",
+  "sourceLabel": "Guo Q and coauthors, Frontiers in Medicine 2026 (PMC13506457)",
+  "sourceUrl": "https://doi.org/10.3389/fmed.2026.1919356",
+  "partnerUrl": "https://doi.org/10.3389/fmed.2026.1919356",
+  "author": "Guo Q and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Soles",
+  "verificationStrength": "article_clinical_statement",
+  "verificationMethod": "clinical_diagnosis",
+  "histopathology": "absent",
+  "dermoscopicTeachingValue": "Itchy papules on an infant's palms and soles that resist steroid cream call for a search for burrows and itchy contacts.",
+  "specialSiteValue": "acral",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/17-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "A",
+      "sourceFile": "fmed-13-1919356-g001.webp",
+      "sourceSha256": "54e6a9c55b74e6f065d2656f9071f1284105ec8d9c742d09ba402ca5abcbce9d",
+      "box": [
+        0,
+        110,
+        1430,
+        815
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 700 px",
+      "assetSha256": "ab5146969305d428c378dfd63c5a2ef22a3c4768096cc79596767ed6e99d9e40",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1420,
+        700
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/17-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 2",
+      "panel": "A",
+      "sourceFile": "fmed-13-1919356-g002.webp",
+      "sourceSha256": "a81985d4ba3a15023efb5fd1127437fbd6f89589c4512a24dea5ecb99962c1fb",
+      "box": [
+        0,
+        70,
+        737,
+        540
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 737 by 470 px",
+      "assetSha256": "23d5ce4900899a6c4078c89edfb0ba7cf58db3a900b9f332ab8d876913230829",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        737,
+        470
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written guardian consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. The article reports a mite seen directly on dermoscopy; no skin scraping or histopathology was done. The rash had been treated as eczema before. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-17"
+}),
+
+row({
+  "id": "cand-i20261224-18",
+  "goal": 40,
+  "diagnosisLabel": "Palmoplantar psoriasis",
+  "sourceLabel": "Rathi R and coauthors, Annals of Medicine 2026 (PMC13757893)",
+  "sourceUrl": "https://doi.org/10.1080/07853890.2026.2749195",
+  "partnerUrl": "https://doi.org/10.1080/07853890.2026.2749195",
+  "author": "Rathi R and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Feet",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_figure_caption",
+  "dermoscopicTeachingValue": "Thick scale on both feet can be inflammatory or fungal; a scraping comes first, then look at elbows, scalp and nails.",
+  "specialSiteValue": "none",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/18-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 2",
+      "panel": "A",
+      "sourceFile": "IANN_A_2749195_F0002_C.webp",
+      "sourceSha256": "8f6ec9138cb5f6330feec18234dba4f6941a93141c1a97c3766436e4281e7e2e",
+      "box": [
+        0,
+        70,
+        490,
+        830
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 490 by 760 px",
+      "assetSha256": "4fbd16d7f7ae14f7096fd3fcef497593a0bfbbb197da8332da3220ed560dcc15",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        490,
+        760
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/18-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 2",
+      "panel": "B",
+      "sourceFile": "IANN_A_2749195_F0002_C.webp",
+      "sourceSha256": "8f6ec9138cb5f6330feec18234dba4f6941a93141c1a97c3766436e4281e7e2e",
+      "box": [
+        715,
+        78,
+        1490,
+        800
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 775 by 722 px",
+      "assetSha256": "f34daf4a8c71ab227ac7c3c833ec23a11ae601c062d75a0615473d47f5901655",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        775,
+        722
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent from all participants. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The study figure shows a compatible biopsy; potassium hydroxide tests were done first to exclude fungal infection. The exact dermoscopy spot is not stated. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-18"
+}),
+
+row({
+  "id": "cand-i20261224-19",
+  "goal": 40,
+  "diagnosisLabel": "Cutaneous leishmaniasis",
+  "sourceLabel": "Di Guardo A and coauthors, JAAD Case Reports 2026 (PMC12962091)",
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.10.070",
+  "partnerUrl": "https://doi.org/10.1016/j.jdcr.2025.10.070",
+  "author": "Di Guardo A and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_and_dermoscopy",
+  "pairedStatus": "source_documented_pair",
+  "site": "Nose",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_case_text",
+  "dermoscopicTeachingValue": "An orange area on dermoscopy suggests a granulomatous process, not one diagnosis; ask about travel and take tissue for microscopy.",
+  "specialSiteValue": "face",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/19-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "A",
+      "sourceFile": "1-s2.0-S2352512625006253-gr1_lrg.jpg",
+      "sourceSha256": "1d1d21ac02392d9ae049928e5493eea2ac841e91637b5f838c27622a0558cca8",
+      "box": [
+        100,
+        362,
+        580,
+        800
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 480 by 438 px",
+      "assetSha256": "be9061bc2b5eab914875b01f24721274c71edb0bc7b6b8089d727d248e5206d5",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        480,
+        438
+      ]
+    },
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/19-dermoscopy.jpg",
+      "imageType": "dermoscopy",
+      "figure": "Figure 1",
+      "panel": "B",
+      "sourceFile": "1-s2.0-S2352512625006253-gr1_lrg.jpg",
+      "sourceSha256": "1d1d21ac02392d9ae049928e5493eea2ac841e91637b5f838c27622a0558cca8",
+      "box": [
+        690,
+        20,
+        1440,
+        790
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 750 by 770 px",
+      "assetSha256": "1f32f0dd11d7f928b57dc156dd8f36f7d194b2603687c0657d813fddd98288ed",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        750,
+        770
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written consent to publish photographs. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a skin biopsy with structures inside macrophages consistent with Leishmania; no culture or PCR result is given. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-19"
+}),
+
+row({
+  "id": "cand-i20261224-20",
+  "goal": 40,
+  "diagnosisLabel": "Discoid lupus erythematosus",
+  "sourceLabel": "Stoyanova Z and coauthors, Reports 2025 (PMC12821393)",
+  "sourceUrl": "https://doi.org/10.3390/reports9010004",
+  "partnerUrl": null,
+  "author": "Stoyanova Z and coauthors",
+  "license": "CC BY 4.0",
+  "modality": "clinical_only",
+  "pairedStatus": "not_a_pair",
+  "site": "Face (temple)",
+  "verificationStrength": "article_histopathology_statement",
+  "verificationMethod": "histopathology",
+  "histopathology": "present_case_text",
+  "dermoscopicTeachingValue": "A crusted facial plaque that looks infected but does not heal needs a repeat biopsy; a first biopsy can mislead.",
+  "specialSiteValue": "face",
+  "thirdPartyExclusion": false,
+  "localizationReadiness": "localization_not_ready",
+  "extraction": [
+    {
+      "asset": "assets/media/cases/batch-20261224-inflammatory/20-clinical.jpg",
+      "imageType": "clinical",
+      "figure": "Figure 1",
+      "panel": "whole figure",
+      "sourceFile": "reports-09-00004-g001.png",
+      "sourceSha256": "56c95732025dbfc4c9a5e8f1a08a2dffeeb22bbfea4cc3f62918264b8c5b0a09",
+      "box": [
+        20,
+        20,
+        2795,
+        2930
+      ],
+      "method": "Cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1354 by 1420 px",
+      "assetSha256": "d4544f08fc2107d7ecc705c45bec8548c66be609448b9884e437ce0c0b09a788",
+      "transformation": "crop-and-reencode",
+      "outputDimensions": [
+        1354,
+        1420
+      ]
+    }
+  ],
+  "status": "accepted",
+  "reason": "The article states written informed consent to publish. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a first biopsy read as fungal dermatitis, then a second work-up with tissue findings confirming discoid lupus erythematosus. Stored frame inspected; educational draft, clinician review required.",
+  "dateChecked": "2026-12-24",
+  "integrated": true,
+  "caseId": "case-i20261224-20"
 })
     ])
   });
