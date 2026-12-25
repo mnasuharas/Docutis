@@ -46584,6 +46584,2316 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 - Required corrections / rejected claims:
 - Public reviewer notes:
 
+## case: A blue-black raised spot with a gray center (`case-p20261225-01`)
+
+- **Exact fingerprint:** `sha256-v1:2eb3b0079156341d89f54c8f2114660b9789326f85067c827da20b5a74654429`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.3390/dermatopathology13010004
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-01",
+  "slug": "p20261225-01",
+  "title": "A blue-black raised spot with a gray center",
+  "diagnosisLabel": "Reticulated acanthoma with sebaceous differentiation",
+  "diseaseId": "reticulated-acanthoma-with-sebaceous-differentiation",
+  "category": "Benign epithelial",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left upper back",
+    "presentationNotes": "The source records Fitzpatrick skin type IV."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-01-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/01-clinical.webp",
+      "dimensions": {
+        "width": 734,
+        "height": 692
+      },
+      "alt": "A blue-black raised lesion with a gray center lies on light brown skin; fine white lines run along its edge.",
+      "caption": "A blue-black raised lesion with a gray center lies on light brown skin; fine white lines run along its edge.",
+      "source": "Chamninawakul P and coauthors, Dermatopathology 2026, Figure 1 (PMC12821508)",
+      "sourceUrl": "https://doi.org/10.3390/dermatopathology13010004",
+      "creator": "Chamninawakul P and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Chamninawakul P and coauthors, Dermatopathology 2026, Figure 1, https://doi.org/10.3390/dermatopathology13010004. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 734 by 692 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states that informed consent was obtained from all subjects involved in the paper. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12821508, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Reticulated acanthoma with sebaceous differentiation",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports a net-like epithelial growth with clusters of mature sebaceous cells and melanin on punch biopsy, without atypia. The lesion had been noticed for about five years. The article describes dermoscopy in words, but no dermoscopic image is used here.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-01-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A blue-black raised lesion with a gray center lies on light brown skin; fine white lines run along its edge."
+    },
+    {
+      "id": "obs-p20261225-01-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A short dark tail leaves the upper edge, and a line of small red-brown dots continues beyond it."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-01",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-01-1",
+        "obs-p20261225-01-2"
+      ],
+      "text": "Very dark color and uneven shape cannot be judged safely by eye; here the authors suspected melanoma, and only tissue showed a benign growth."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Pigmented basal cell carcinoma",
+      "supportingFeatures": [
+        "Both are small, dark, raised lesions on phototype IV skin."
+      ],
+      "contradictingFeatures": [
+        "A uniformly blue-black, uneven lesion with a gray center and a short tail on the back."
+      ],
+      "teachingDistinction": "Very dark color and uneven shape cannot be judged safely by eye; here the authors suspected melanoma, and only tissue showed a benign growth."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-01-a",
+      "title": "Describe before interpreting",
+      "text": "Very dark color and uneven shape cannot be judged safely by eye; here the authors suspected melanoma, and only tissue showed a benign growth."
+    },
+    {
+      "id": "tp-p20261225-01-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports a net-like epithelial growth with clusters of mature sebaceous cells and melanin on punch biopsy, without atypia. The lesion had been noticed for about five years. The article describes dermoscopy in words, but no dermoscopic image is used here."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A small, growing dark brown bump on the temple (`case-p20261225-02`)
+
+- **Exact fingerprint:** `sha256-v1:70f2f4dfe9c340542c855e937003566369514eeb9ae7238548c66cfb869e1e88`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2026.07.061
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-02",
+  "slug": "p20261225-02",
+  "title": "A small, growing dark brown bump on the temple",
+  "diagnosisLabel": "Pigmented basal cell carcinoma",
+  "diseaseId": "basal-cell-carcinoma",
+  "category": "Keratinocyte carcinomas",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Right temple",
+    "presentationNotes": "The source records Fitzpatrick skin type IV."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-02-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/02-clinical.webp",
+      "dimensions": {
+        "width": 540,
+        "height": 540
+      },
+      "alt": "A small, dark brown, sharply bordered papule sits alone on brown skin just above a fringe of gray hair.",
+      "caption": "A small, dark brown, sharply bordered papule sits alone on brown skin just above a fringe of gray hair.",
+      "source": "Simão B and coauthors, JAAD Case Reports 2026, Figure 1 (PMC13571254)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.07.061",
+      "creator": "Simão B and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Simão B and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2026.07.061. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 540 by 540 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13571254, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    },
+    {
+      "id": "img-p20261225-02-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/02-dermoscopy.webp",
+      "dimensions": {
+        "width": 920,
+        "height": 860
+      },
+      "alt": "Brown and blue-gray areas, many dark plugged openings, a white streak and a few curved red vessels are visible.",
+      "caption": "Brown and blue-gray areas, many dark plugged openings, a white streak and a few curved red vessels are visible.",
+      "source": "Simão B and coauthors, JAAD Case Reports 2026, Figure 2 B (PMC13571254)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.07.061",
+      "creator": "Simão B and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Simão B and coauthors, JAAD Case Reports 2026, Figure 2 B, https://doi.org/10.1016/j.jdcr.2026.07.061. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 920 by 860 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13571254, Figure 2 B: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Pigmented basal cell carcinoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports basaloid tumor nests with peripheral palisading, stromal clefts and prominent melanin; no seborrheic keratosis was found. The dermoscopic image is the polarized panel, cropped to leave out the printed arrow and letter.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-02-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small, dark brown, sharply bordered papule sits alone on brown skin just above a fringe of gray hair."
+    },
+    {
+      "id": "obs-p20261225-02-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Brown and blue-gray areas, many dark plugged openings, a white streak and a few curved red vessels are visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-02",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-02-1",
+        "obs-p20261225-02-2"
+      ],
+      "text": "Plugged openings do not prove a harmless keratosis; blue-gray areas with curved vessels in a growing papule call for a tissue sample."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Reticulated acanthoma with sebaceous differentiation",
+      "supportingFeatures": [
+        "Both are small, dark, raised lesions on phototype IV skin."
+      ],
+      "contradictingFeatures": [
+        "Blue-gray areas and curved red vessels in a papule that grew over one year."
+      ],
+      "teachingDistinction": "Plugged openings do not prove a harmless keratosis; blue-gray areas with curved vessels in a growing papule call for a tissue sample."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-02-a",
+      "title": "Describe before interpreting",
+      "text": "Plugged openings do not prove a harmless keratosis; blue-gray areas with curved vessels in a growing papule call for a tissue sample."
+    },
+    {
+      "id": "tp-p20261225-02-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports basaloid tumor nests with peripheral palisading, stromal clefts and prominent melanin; no seborrheic keratosis was found. The dermoscopic image is the polarized panel, cropped to leave out the printed arrow and letter."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "pairedModality": {
+    "clinicalObservation": "A small, dark brown, sharply bordered papule sits alone on brown skin just above a fringe of gray hair.",
+    "dermoscopicObservation": "Brown and blue-gray areas, many dark plugged openings, a white streak and a few curved red vessels are visible.",
+    "addedValue": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+    "reasoningImpact": "Plugged openings do not prove a harmless keratosis; blue-gray areas with curved vessels in a growing papule call for a tissue sample.",
+    "limits": "The images cannot show itch, pain, change over time, exposure history or test results.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "Plugged openings do not prove a harmless keratosis; blue-gray areas with curved vessels in a growing papule call for a tissue sample.",
+    "comparison": {
+      "clinicalClue": "A small, dark brown, sharply bordered papule sits alone on brown skin just above a fringe of gray hair.",
+      "dermoscopicClue": "Brown and blue-gray areas, many dark plugged openings, a white streak and a few curved red vessels are visible.",
+      "addedInformation": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+      "diagnosticConflict": "The images cannot show itch, pain, change over time, exposure history or test results.",
+      "teachingRule": "Plugged openings do not prove a harmless keratosis; blue-gray areas with curved vessels in a growing papule call for a tissue sample."
+    }
+  },
+  "modalityIntegration": "A small, dark brown, sharply bordered papule sits alone on brown skin just above a fringe of gray hair. Brown and blue-gray areas, many dark plugged openings, a white streak and a few curved red vessels are visible."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A brown, irregular patch on the palm (`case-p20261225-03`)
+
+- **Exact fingerprint:** `sha256-v1:2987d65d2d7417775e5230be841f3fdebc22ebb3ddc89032f3c3cba2f9920502`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1002/ccr3.8241
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-03",
+  "slug": "p20261225-03",
+  "title": "A brown, irregular patch on the palm",
+  "diagnosisLabel": "Congenital melanocytic nevus",
+  "diseaseId": "melanocytic-nevus",
+  "category": "Benign melanocytic",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Palm, little-finger side"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-03-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/03-clinical.webp",
+      "dimensions": {
+        "width": 420,
+        "height": 410
+      },
+      "alt": "A large, brown, irregularly outlined patch covers the edge of the palm, with a paler brown rim and many darker dots.",
+      "caption": "A large, brown, irregularly outlined patch covers the edge of the palm, with a paler brown rim and many darker dots.",
+      "source": "Bao C and coauthors, Clinical Case Reports 2024, Figure 1 (PMC10837041)",
+      "sourceUrl": "https://doi.org/10.1002/ccr3.8241",
+      "creator": "Bao C and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Bao C and coauthors, Clinical Case Reports 2024, Figure 1, https://doi.org/10.1002/ccr3.8241. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 420 by 410 px. Marks printed by the authors were kept. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish case details. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC10837041, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Congenital melanocytic nevus",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports nests and sheets of melanocytic cells in the dermis, consistent with congenital nevus, without atypical nevus cells in the firm nodule. The patient was an adult; the article does not state her skin phototype. The red circle belongs to the original figure.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-03-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A large, brown, irregularly outlined patch covers the edge of the palm, with a paler brown rim and many darker dots."
+    },
+    {
+      "id": "obs-p20261225-03-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A printed red dotted circle marks a slightly darker, rounded area at the left side; the skin lines stay visible across the patch."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-03",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-03-1",
+        "obs-p20261225-03-2"
+      ],
+      "text": "Presence since birth is reassuring but not enough; a new firm nodule inside an old pigmented patch needs tissue assessment."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Acral lentiginous melanoma in situ",
+      "supportingFeatures": [
+        "Both are dark, irregularly outlined patches on palm or sole skin."
+      ],
+      "contradictingFeatures": [
+        "One brown patch present since birth, with a paler rim, regular dark dots and preserved skin lines."
+      ],
+      "teachingDistinction": "Presence since birth is reassuring but not enough; a new firm nodule inside an old pigmented patch needs tissue assessment."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-03-a",
+      "title": "Describe before interpreting",
+      "text": "Presence since birth is reassuring but not enough; a new firm nodule inside an old pigmented patch needs tissue assessment."
+    },
+    {
+      "id": "tp-p20261225-03-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports nests and sheets of melanocytic cells in the dermis, consistent with congenital nevus, without atypical nevus cells in the firm nodule. The patient was an adult; the article does not state her skin phototype. The red circle belongs to the original figure."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Three black-brown patches on the sole (`case-p20261225-04`)
+
+- **Exact fingerprint:** `sha256-v1:2ab7ff08a1e90d878539ed9ef613ea7197bbc5413469811c326a1e4ac1663dbf`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.7759/cureus.8424
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-04",
+  "slug": "p20261225-04",
+  "title": "Three black-brown patches on the sole",
+  "diagnosisLabel": "Acral lentiginous melanoma in situ",
+  "diseaseId": "acral-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Right sole",
+    "presentationNotes": "The source records Fitzpatrick skin type V."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-04-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/04-clinical.webp",
+      "dimensions": {
+        "width": 490,
+        "height": 405
+      },
+      "alt": "Three separate black-brown patches of different size lie close together on the sole; their borders are sharp but uneven.",
+      "caption": "Three separate black-brown patches of different size lie close together on the sole; their borders are sharp but uneven.",
+      "source": "Brazen BC and coauthors, Cureus 2020, Figure 1 (PMC7336622)",
+      "sourceUrl": "https://doi.org/10.7759/cureus.8424",
+      "creator": "Brazen BC and coauthors",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Brazen BC and coauthors, Cureus 2020, Figure 1, https://doi.org/10.7759/cureus.8424. CC BY 3.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 490 by 405 px. Marks printed by the authors were kept. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states that consent was obtained by all participants in the study. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC7336622, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Acral lentiginous melanoma in situ",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports malignant melanocytes growing in lentiginous, nested and pagetoid patterns in shave biopsies, with SOX10 staining, consistent with melanoma in situ of acral lentiginous type. The red arrow belongs to the original figure and could not be cropped away.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-04-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Three separate black-brown patches of different size lie close together on the sole; their borders are sharp but uneven."
+    },
+    {
+      "id": "obs-p20261225-04-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The color changes from black to lighter brown inside the upper patch; a printed red arrow points to the group."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-04",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-04-1",
+        "obs-p20261225-04-2"
+      ],
+      "text": "Check the soles in every skin tone; a dark patch that grows and is joined by new ones needs urgent assessment and biopsy."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Congenital melanocytic nevus",
+      "supportingFeatures": [
+        "Both are dark, irregularly outlined patches on palm or sole skin."
+      ],
+      "contradictingFeatures": [
+        "Several uneven black-brown patches that appeared in adult life and had grown over three years."
+      ],
+      "teachingDistinction": "Check the soles in every skin tone; a dark patch that grows and is joined by new ones needs urgent assessment and biopsy."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-04-a",
+      "title": "Describe before interpreting",
+      "text": "Check the soles in every skin tone; a dark patch that grows and is joined by new ones needs urgent assessment and biopsy."
+    },
+    {
+      "id": "tp-p20261225-04-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports malignant melanocytes growing in lentiginous, nested and pagetoid patterns in shave biopsies, with SOX10 staining, consistent with melanoma in situ of acral lentiginous type. The red arrow belongs to the original figure and could not be cropped away."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Greasy scale and brown spots on the cheek, close up (`case-p20261225-05`)
+
+- **Exact fingerprint:** `sha256-v1:d923ff52fa1fe56650b839f0d0d1c393b97d27dbe526b792c1a7d0582e174703`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1093/skinhd/vzaf054
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-05",
+  "slug": "p20261225-05",
+  "title": "Greasy scale and brown spots on the cheek, close up",
+  "diagnosisLabel": "Pigmented demodicosis",
+  "diseaseId": "pigmented-demodicosis",
+  "category": "Parasitic infection",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Left cheek",
+    "presentationNotes": "The source records Fitzpatrick skin type IV."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-05-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/05-dermoscopy.webp",
+      "dimensions": {
+        "width": 490,
+        "height": 435
+      },
+      "alt": "The background is pink-orange, with several blurred brown spots and small yellow-white flakes scattered across the field.",
+      "caption": "The background is pink-orange, with several blurred brown spots and small yellow-white flakes scattered across the field.",
+      "source": "Jen S and coauthors, Skin Health and Disease 2025, Figure 2 (PMC12480740)",
+      "sourceUrl": "https://doi.org/10.1093/skinhd/vzaf054",
+      "creator": "Jen S and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Jen S and coauthors, Skin Health and Disease 2025, Figure 2, https://doi.org/10.1093/skinhd/vzaf054. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 490 by 435 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written patient consent for publication. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12480740, Figure 2: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Pigmented demodicosis",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports Demodex organisms in hair follicles on a punch biopsy of the left cheek; fungal microscopy and culture were negative. This crop leaves out the area marked by the authors, where they describe cone-shaped follicular filaments.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-05-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "The background is pink-orange, with several blurred brown spots and small yellow-white flakes scattered across the field."
+    },
+    {
+      "id": "obs-p20261225-05-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Fine, shiny white scale lies over the surface; the brown spots are uneven in size and have soft edges."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-05",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-05-1",
+        "obs-p20261225-05-2"
+      ],
+      "text": "Itchy, brown, scaly cheeks are not always eczema or simple pigmentation; think of mites in the follicles and look for a targeted test."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Darier disease",
+      "supportingFeatures": [
+        "Both show brown color and scale around hair follicles in darker skin."
+      ],
+      "contradictingFeatures": [
+        "Loose yellow-white flakes and soft brown spots on the cheek, present for months rather than since childhood."
+      ],
+      "teachingDistinction": "Itchy, brown, scaly cheeks are not always eczema or simple pigmentation; think of mites in the follicles and look for a targeted test."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-05-a",
+      "title": "Describe before interpreting",
+      "text": "Itchy, brown, scaly cheeks are not always eczema or simple pigmentation; think of mites in the follicles and look for a targeted test."
+    },
+    {
+      "id": "tp-p20261225-05-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports Demodex organisms in hair follicles on a punch biopsy of the left cheek; fungal microscopy and culture were negative. This crop leaves out the area marked by the authors, where they describe cone-shaped follicular filaments."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-03"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Many plugged openings on the scalp, close up (`case-p20261225-06`)
+
+- **Exact fingerprint:** `sha256-v1:ed9f701711ee877a9cfabf205ae6332d07b9ad1ff37fdcbd4e2037f90b9868e5`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1002/ski2.282
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-06",
+  "slug": "p20261225-06",
+  "title": "Many plugged openings on the scalp, close up",
+  "diagnosisLabel": "Darier disease",
+  "diseaseId": "darier-disease",
+  "category": "Inherited keratinization disorder",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Scalp",
+    "presentationNotes": "The source records Fitzpatrick skin type VI."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-06-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/06-dermoscopy.webp",
+      "dimensions": {
+        "width": 490,
+        "height": 480
+      },
+      "alt": "Many round to angular openings are packed together, each filled with a gray-white, thick, scaly plug.",
+      "caption": "Many round to angular openings are packed together, each filled with a gray-white, thick, scaly plug.",
+      "source": "Khan S and coauthors, Skin Health and Disease 2023, Figure 3 A (PMC10690643)",
+      "sourceUrl": "https://doi.org/10.1002/ski2.282",
+      "creator": "Khan S and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Khan S and coauthors, Skin Health and Disease 2023, Figure 3 A, https://doi.org/10.1002/ski2.282. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 490 by 480 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC10690643, Figure 3 A: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Darier disease",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article describes a biopsy-proven case, confirmed by histology; the mother and a sister had similar lesions without a diagnosis. It also reports that the white halo and vessels often described in this disease were not visible here.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-06-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Many round to angular openings are packed together, each filled with a gray-white, thick, scaly plug."
+    },
+    {
+      "id": "obs-p20261225-06-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Orange-brown raised borders separate the openings; no distinct vessels are visible in this field."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-06",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-06-1",
+        "obs-p20261225-06-2"
+      ],
+      "text": "Angular openings with thick plugs, lesions since childhood and similar lesions in relatives point to an inherited disorder; confirm with a biopsy."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Pigmented demodicosis",
+      "supportingFeatures": [
+        "Both show brown color and scale around hair follicles in darker skin."
+      ],
+      "contradictingFeatures": [
+        "Closely packed angular openings with thick gray-white plugs, present since childhood."
+      ],
+      "teachingDistinction": "Angular openings with thick plugs, lesions since childhood and similar lesions in relatives point to an inherited disorder; confirm with a biopsy."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-06-a",
+      "title": "Describe before interpreting",
+      "text": "Angular openings with thick plugs, lesions since childhood and similar lesions in relatives point to an inherited disorder; confirm with a biopsy."
+    },
+    {
+      "id": "tp-p20261225-06-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article describes a biopsy-proven case, confirmed by histology; the mother and a sister had similar lesions without a diagnosis. It also reports that the white halo and vessels often described in this disease were not visible here."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-03"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A tiny white, rough bump on the side of the tongue (`case-p20261225-07`)
+
+- **Exact fingerprint:** `sha256-v1:e5bd5478645ee4e4befe2688d4ff74f9e5b80ab65c6a8659d492ae3c4cb208c1`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1155/crid/6293919
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-07",
+  "slug": "p20261225-07",
+  "title": "A tiny white, rough bump on the side of the tongue",
+  "diagnosisLabel": "Oral squamous papilloma",
+  "diseaseId": "oral-squamous-papilloma",
+  "category": "Benign epithelial",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left side of the tongue"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-07-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/07-clinical.webp",
+      "dimensions": {
+        "width": 355,
+        "height": 374
+      },
+      "alt": "One small, raised, creamy white bump with a frayed, ridged surface stands on the side of the pink tongue.",
+      "caption": "One small, raised, creamy white bump with a frayed, ridged surface stands on the side of the pink tongue.",
+      "source": "Costa JA and coauthors, Case Reports in Dentistry 2025, Figure 1 (PMC12206567)",
+      "sourceUrl": "https://doi.org/10.1155/crid/6293919",
+      "creator": "Costa JA and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Costa JA and coauthors, Case Reports in Dentistry 2025, Figure 1, https://doi.org/10.1155/crid/6293919. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 355 by 374 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states signed written consent to publish photographs and data. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12206567, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Oral squamous papilloma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports thread-like connective tissue papillae covered by thickened, keratinized epithelium, without signs of malignancy. It links this lesion type to human papillomavirus, but reports no virus test for this patient.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-07-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "One small, raised, creamy white bump with a frayed, ridged surface stands on the side of the pink tongue."
+    },
+    {
+      "id": "obs-p20261225-07-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The surrounding tongue is moist and evenly pink; no ulcer and no white network is visible around the bump."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-07",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-07-1",
+        "obs-p20261225-07-2"
+      ],
+      "text": "A single small bump with finger-like projections is often benign, but a lasting change in the mouth should still be examined under the microscope."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Erosive oral lichen planus",
+      "supportingFeatures": [
+        "Both show a white change on the left side of the tongue."
+      ],
+      "contradictingFeatures": [
+        "One small, raised, warty bump with normal tongue around it."
+      ],
+      "teachingDistinction": "A single small bump with finger-like projections is often benign, but a lasting change in the mouth should still be examined under the microscope."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-07-a",
+      "title": "Describe before interpreting",
+      "text": "A single small bump with finger-like projections is often benign, but a lasting change in the mouth should still be examined under the microscope."
+    },
+    {
+      "id": "tp-p20261225-07-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports thread-like connective tissue papillae covered by thickened, keratinized epithelium, without signs of malignancy. It links this lesion type to human papillomavirus, but reports no virus test for this patient."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-04"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A red, sore tongue edge with white lines (`case-p20261225-08`)
+
+- **Exact fingerprint:** `sha256-v1:eb9fe57210154eb9d736272918b714971289a16af8c0281bd54ab80c53025f25`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2026.03.012
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-08",
+  "slug": "p20261225-08",
+  "title": "A red, sore tongue edge with white lines",
+  "diagnosisLabel": "Erosive oral lichen planus",
+  "diseaseId": "lichen-planus",
+  "category": "Interface dermatitis",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left side of the tongue",
+    "presentationNotes": "The source records Fitzpatrick skin type V."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-08-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/08-clinical.webp",
+      "dimensions": {
+        "width": 425,
+        "height": 360
+      },
+      "alt": "The side of the tongue is bright red, with hazy white patches along its upper edge and toward the back.",
+      "caption": "The side of the tongue is bright red, with hazy white patches along its upper edge and toward the back.",
+      "source": "Nwogu O and coauthors, JAAD Case Reports 2026, Figure 1 (PMC13091930)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.03.012",
+      "creator": "Nwogu O and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Nwogu O and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2026.03.012. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 425 by 360 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13091930, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Erosive oral lichen planus",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "This is a clinical diagnosis for the tongue: the article says no mucosal biopsy was taken. Histopathology of an arm plaque showed lichenoid interface dermatitis, and the authors judged the whole picture as oral and cutaneous lichen planus.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-08-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The side of the tongue is bright red, with hazy white patches along its upper edge and toward the back."
+    },
+    {
+      "id": "obs-p20261225-08-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Pale lines cross the red surface near its middle; the small, sharp white spots there are light reflections."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-08",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-08-1",
+        "obs-p20261225-08-2"
+      ],
+      "text": "White lines beside sore red areas suggest an inflammatory cause; look at the skin and genital area too, and follow up long-lasting mouth sores."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Oral squamous papilloma",
+      "supportingFeatures": [
+        "Both show a white change on the left side of the tongue."
+      ],
+      "contradictingFeatures": [
+        "White patches and lines spread over a broad red area, not one raised bump."
+      ],
+      "teachingDistinction": "White lines beside sore red areas suggest an inflammatory cause; look at the skin and genital area too, and follow up long-lasting mouth sores."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-08-a",
+      "title": "Describe before interpreting",
+      "text": "White lines beside sore red areas suggest an inflammatory cause; look at the skin and genital area too, and follow up long-lasting mouth sores."
+    },
+    {
+      "id": "tp-p20261225-08-b",
+      "title": "Keep evidence levels separate",
+      "text": "This is a clinical diagnosis for the tongue: the article says no mucosal biopsy was taken. Histopathology of an arm plaque showed lichenoid interface dermatitis, and the authors judged the whole picture as oral and cutaneous lichen planus."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-04"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A crusted scalp plaque with hair loss in a child (`case-p20261225-09`)
+
+- **Exact fingerprint:** `sha256-v1:7cd521f6bc484d1ba29eebadc23595264a699a51975968894ea8c0ec47735dd0`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1097/MD.0000000000028936
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-09",
+  "slug": "p20261225-09",
+  "title": "A crusted scalp plaque with hair loss in a child",
+  "diagnosisLabel": "Tinea capitis (kerion)",
+  "diseaseId": "tinea-capitis",
+  "category": "Fungal infection",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Scalp, occipital area"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-09-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/09-clinical.webp",
+      "dimensions": {
+        "width": 500,
+        "height": 520
+      },
+      "alt": "A round pink, hairless area sits in the middle of a larger scalp area with thin hair and gray-white scale.",
+      "caption": "A round pink, hairless area sits in the middle of a larger scalp area with thin hair and gray-white scale.",
+      "source": "Wei S and coauthors, Medicine 2022, Figure 1 (PMC9276258)",
+      "sourceUrl": "https://doi.org/10.1097/MD.0000000000028936",
+      "creator": "Wei S and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Wei S and coauthors, Medicine 2022, Figure 1, https://doi.org/10.1097/MD.0000000000028936. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 500 by 520 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent from the patient's parents to publish images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC9276258, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Tinea capitis (kerion)",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "Laboratory tests: the article reports spores outside the hair on potassium hydroxide microscopy and growth of Microsporum gypseum in fungal culture. The six-year-old child had a guinea pig at home. The article is inconsistent about the sex of the child. No histopathology is given.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-09-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A round pink, hairless area sits in the middle of a larger scalp area with thin hair and gray-white scale."
+    },
+    {
+      "id": "obs-p20261225-09-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Yellow crusts stick to the skin and hair around the pink area, mostly on its lower and right sides."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-09",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-09-1",
+        "obs-p20261225-09-2"
+      ],
+      "text": "In a child with a swollen, crusted scalp plaque, ask about pets and test for fungus early; antibiotics alone did not help here."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Membranous aplasia cutis congenita",
+      "supportingFeatures": [
+        "Both show a hairless area on the scalp of a child."
+      ],
+      "contradictingFeatures": [
+        "Yellow crusts, scale and swelling that developed within one month."
+      ],
+      "teachingDistinction": "In a child with a swollen, crusted scalp plaque, ask about pets and test for fungus early; antibiotics alone did not help here."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-09-a",
+      "title": "Describe before interpreting",
+      "text": "In a child with a swollen, crusted scalp plaque, ask about pets and test for fungus early; antibiotics alone did not help here."
+    },
+    {
+      "id": "tp-p20261225-09-b",
+      "title": "Keep evidence levels separate",
+      "text": "Laboratory tests: the article reports spores outside the hair on potassium hydroxide microscopy and growth of Microsporum gypseum in fungal culture. The six-year-old child had a guinea pig at home. The article is inconsistent about the sex of the child. No histopathology is given."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-05"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A blue-gray hairless spot on a baby’s scalp (`case-p20261225-10`)
+
+- **Exact fingerprint:** `sha256-v1:2d42297b26032efff674a267e9047e5ad411766548c0361020bf199171b3d1bc`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2025.09.022
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-10",
+  "slug": "p20261225-10",
+  "title": "A blue-gray hairless spot on a baby’s scalp",
+  "diagnosisLabel": "Membranous aplasia cutis congenita",
+  "diseaseId": "membranous-aplasia-cutis-congenita",
+  "category": "Congenital skin defect",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Top of the scalp, midline",
+    "presentationNotes": "The source records Fitzpatrick skin type V."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-10-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/10-clinical.webp",
+      "dimensions": {
+        "width": 380,
+        "height": 370
+      },
+      "alt": "A small, shiny, gray-white hairless spot lies between dark curls; an adult finger holds the hair aside.",
+      "caption": "A small, shiny, gray-white hairless spot lies between dark curls; an adult finger holds the hair aside.",
+      "source": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 1 (PMC12648715)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.09.022",
+      "creator": "Bitar RA and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 1, https://doi.org/10.1016/j.jdcr.2025.09.022. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 380 by 370 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent from the patient or legal guardian to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12648715, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    },
+    {
+      "id": "img-p20261225-10-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/10-dermoscopy.webp",
+      "dimensions": {
+        "width": 460,
+        "height": 470
+      },
+      "alt": "A smooth blue-gray area without structure fills the center; hairs stand around its edge, and scale marks appear at the right.",
+      "caption": "A smooth blue-gray area without structure fills the center; hairs stand around its edge, and scale marks appear at the right.",
+      "source": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 2 (PMC12648715)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.09.022",
+      "creator": "Bitar RA and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 2, https://doi.org/10.1016/j.jdcr.2025.09.022. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 460 by 470 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent from the patient or legal guardian to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12648715, Figure 2: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Membranous aplasia cutis congenita",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "This is a clinical diagnosis in a two-month-old girl; the article gives no histopathology or laboratory result and calls this disease a clinical diagnosis. A head ultrasound was within normal limits, and no magnetic resonance imaging was done.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-10-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A small, shiny, gray-white hairless spot lies between dark curls; an adult finger holds the hair aside."
+    },
+    {
+      "id": "obs-p20261225-10-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A smooth blue-gray area without structure fills the center; hairs stand around its edge, and scale marks appear at the right."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-10",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-10-1",
+        "obs-p20261225-10-2"
+      ],
+      "text": "A hairless midline scalp spot present at birth should not be scraped or cut without thought; first consider whether imaging of deeper structures is needed."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Tinea capitis (kerion)",
+      "supportingFeatures": [
+        "Both show a hairless area on the scalp of a child."
+      ],
+      "contradictingFeatures": [
+        "A thin, smooth, blue-gray spot present since birth, without crust or swelling."
+      ],
+      "teachingDistinction": "A hairless midline scalp spot present at birth should not be scraped or cut without thought; first consider whether imaging of deeper structures is needed."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-10-a",
+      "title": "Describe before interpreting",
+      "text": "A hairless midline scalp spot present at birth should not be scraped or cut without thought; first consider whether imaging of deeper structures is needed."
+    },
+    {
+      "id": "tp-p20261225-10-b",
+      "title": "Keep evidence levels separate",
+      "text": "This is a clinical diagnosis in a two-month-old girl; the article gives no histopathology or laboratory result and calls this disease a clinical diagnosis. A head ultrasound was within normal limits, and no magnetic resonance imaging was done."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-05"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "pairedModality": {
+    "clinicalObservation": "A small, shiny, gray-white hairless spot lies between dark curls; an adult finger holds the hair aside.",
+    "dermoscopicObservation": "A smooth blue-gray area without structure fills the center; hairs stand around its edge, and scale marks appear at the right.",
+    "addedValue": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+    "reasoningImpact": "A hairless midline scalp spot present at birth should not be scraped or cut without thought; first consider whether imaging of deeper structures is needed.",
+    "limits": "The images cannot show itch, pain, change over time, exposure history or test results.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "A hairless midline scalp spot present at birth should not be scraped or cut without thought; first consider whether imaging of deeper structures is needed.",
+    "comparison": {
+      "clinicalClue": "A small, shiny, gray-white hairless spot lies between dark curls; an adult finger holds the hair aside.",
+      "dermoscopicClue": "A smooth blue-gray area without structure fills the center; hairs stand around its edge, and scale marks appear at the right.",
+      "addedInformation": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+      "diagnosticConflict": "The images cannot show itch, pain, change over time, exposure history or test results.",
+      "teachingRule": "A hairless midline scalp spot present at birth should not be scraped or cut without thought; first consider whether imaging of deeper structures is needed."
+    }
+  },
+  "modalityIntegration": "A small, shiny, gray-white hairless spot lies between dark curls; an adult finger holds the hair aside. A smooth blue-gray area without structure fills the center; hairs stand around its edge, and scale marks appear at the right."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A swollen, open finger lesion in a child (`case-p20261225-11`)
+
+- **Exact fingerprint:** `sha256-v1:8aadabe2aaf62da0140f8352ae68e929566f8f3c46f8707119290efc4ddc8395`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1097/MD.0000000000051853
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-11",
+  "slug": "p20261225-11",
+  "title": "A swollen, open finger lesion in a child",
+  "diagnosisLabel": "Cutaneous leishmaniasis",
+  "diseaseId": "cutaneous-leishmaniasis",
+  "category": "Parasitic infection",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Right ring finger and dorsum of the hand"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-11-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/11-clinical.webp",
+      "dimensions": {
+        "width": 460,
+        "height": 660
+      },
+      "alt": "One finger is swollen and red-purple, with scale, small crusts and an open crack across the last joint.",
+      "caption": "One finger is swollen and red-purple, with scale, small crusts and an open crack across the last joint.",
+      "source": "Al-Dabbagh J and coauthors, Medicine 2026, Figure 2 A (PMC13844128)",
+      "sourceUrl": "https://doi.org/10.1097/MD.0000000000051853",
+      "creator": "Al-Dabbagh J and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Al-Dabbagh J and coauthors, Medicine 2026, Figure 2 A, https://doi.org/10.1097/MD.0000000000051853. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 460 by 660 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent from the parents of this patient to publish images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13844128, Figure 2 A: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Cutaneous leishmaniasis",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "Laboratory test: the article reports that a smear test confirmed cutaneous leishmaniasis in this ten-year-old girl. The parasite species is not given for her, and no histopathology is reported.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-11-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "One finger is swollen and red-purple, with scale, small crusts and an open crack across the last joint."
+    },
+    {
+      "id": "obs-p20261225-11-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A separate small pink-purple nodule with a dark center lies on the back of the same hand."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-11",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-11-1",
+        "obs-p20261225-11-2"
+      ],
+      "text": "A sore finger that does not heal for months, with a second nodule on the hand, needs a smear for parasites and a travel or residence history."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Cutaneous Rosai-Dorfman disease",
+      "supportingFeatures": [
+        "Both show red-purple swelling that lasted for months or years."
+      ],
+      "contradictingFeatures": [
+        "Two open or crusted lesions on exposed skin of one hand, present for four months."
+      ],
+      "teachingDistinction": "A sore finger that does not heal for months, with a second nodule on the hand, needs a smear for parasites and a travel or residence history."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-11-a",
+      "title": "Describe before interpreting",
+      "text": "A sore finger that does not heal for months, with a second nodule on the hand, needs a smear for parasites and a travel or residence history."
+    },
+    {
+      "id": "tp-p20261225-11-b",
+      "title": "Keep evidence levels separate",
+      "text": "Laboratory test: the article reports that a smear test confirmed cutaneous leishmaniasis in this ten-year-old girl. The parasite species is not given for her, and no histopathology is reported."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-06"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A slow-growing purple lump with several lobes (`case-p20261225-12`)
+
+- **Exact fingerprint:** `sha256-v1:d5646b43ffd37688873e2bee7ed83457fc8a9dfc0e399b826d882febb3382b3d`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1093/omcr/omag102
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-12",
+  "slug": "p20261225-12",
+  "title": "A slow-growing purple lump with several lobes",
+  "diagnosisLabel": "Cutaneous Rosai-Dorfman disease",
+  "diseaseId": "cutaneous-rosai-dorfman-disease",
+  "category": "Histiocytosis",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Posterior thigh",
+    "presentationNotes": "The source records Fitzpatrick skin type IV."
+  },
+  "images": [
+    {
+      "id": "img-p20261225-12-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/12-clinical.webp",
+      "dimensions": {
+        "width": 420,
+        "height": 420
+      },
+      "alt": "A single brown-purple lump with several smooth, rounded lobes rises from the skin; its outline is irregular.",
+      "caption": "A single brown-purple lump with several smooth, rounded lobes rises from the skin; its outline is irregular.",
+      "source": "El Maati M and coauthors, Oxford Medical Case Reports 2026, Figure 1 (PMC13283435)",
+      "sourceUrl": "https://doi.org/10.1093/omcr/omag102",
+      "creator": "El Maati M and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "El Maati M and coauthors, Oxford Medical Case Reports 2026, Figure 1, https://doi.org/10.1093/omcr/omag102. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 420 by 420 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13283435, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Cutaneous Rosai-Dorfman disease",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports a dense dermal infiltrate with large histiocytes containing intact cells; they stained for S100 and CD163 but not CD1a. Stains for fungi and bacteria were negative, and imaging showed no abnormality outside the skin.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-12-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A single brown-purple lump with several smooth, rounded lobes rises from the skin; its outline is irregular."
+    },
+    {
+      "id": "obs-p20261225-12-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Two small areas of white scale sit on its surface; no open ulcer or bleeding is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-12",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-12-1",
+        "obs-p20261225-12-2"
+      ],
+      "text": "A single purple lump has many causes, including infection, tumor and rare histiocyte disease; take tissue and ask for special stains."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Cutaneous leishmaniasis",
+      "supportingFeatures": [
+        "Both show red-purple swelling that lasted for months or years."
+      ],
+      "contradictingFeatures": [
+        "One closed, smooth, lobed lump that grew over two years."
+      ],
+      "teachingDistinction": "A single purple lump has many causes, including infection, tumor and rare histiocyte disease; take tissue and ask for special stains."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-12-a",
+      "title": "Describe before interpreting",
+      "text": "A single purple lump has many causes, including infection, tumor and rare histiocyte disease; take tissue and ask for special stains."
+    },
+    {
+      "id": "tp-p20261225-12-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports a dense dermal infiltrate with large histiocytes containing intact cells; they stained for S100 and CD163 but not CD1a. Stains for fungi and bacteria were negative, and imaging showed no abnormality outside the skin."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-06"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A tiny blue-gray spot on a child’s lower lip (`case-p20261225-13`)
+
+- **Exact fingerprint:** `sha256-v1:975adc24e6d177493ce40a1a6f4fccefa0445df93914293d7d73df127ff3cc35`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2025.12.035
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-13",
+  "slug": "p20261225-13",
+  "title": "A tiny blue-gray spot on a child’s lower lip",
+  "diagnosisLabel": "Pigmented Spitz nevus",
+  "diseaseId": "spitz-nevus",
+  "category": "Benign melanocytic",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Lower lip, vermilion"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-13-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/13-clinical.webp",
+      "dimensions": {
+        "width": 352,
+        "height": 350
+      },
+      "alt": "A tiny, well-defined blue-gray spot lies near the corner of the lower lip; the rest of the lip is evenly pink.",
+      "caption": "A tiny, well-defined blue-gray spot lies near the corner of the lower lip; the rest of the lip is evenly pink.",
+      "source": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 1 (PMC12890817)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.12.035",
+      "creator": "Teixeira J and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2025.12.035. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 352 by 350 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent from the patient or legal guardian to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12890817, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    },
+    {
+      "id": "img-p20261225-13-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/13-dermoscopy.webp",
+      "dimensions": {
+        "width": 460,
+        "height": 460
+      },
+      "alt": "Blue-gray color surrounds a dark brown-black center, with short lines and dots spreading outward on all sides.",
+      "caption": "Blue-gray color surrounds a dark brown-black center, with short lines and dots spreading outward on all sides.",
+      "source": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 2 (PMC12890817)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.12.035",
+      "creator": "Teixeira J and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 2, https://doi.org/10.1016/j.jdcr.2025.12.035. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 460 by 460 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent from the patient or legal guardian to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12890817, Figure 2: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Pigmented Spitz nevus",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports a symmetrical, well-circumscribed junctional growth of epithelioid and spindle melanocytes in nests, without significant atypia, on excisional biopsy. The patient was a seven-year-old boy; the clinical image is cropped to the lower lip.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-13-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A tiny, well-defined blue-gray spot lies near the corner of the lower lip; the rest of the lip is evenly pink."
+    },
+    {
+      "id": "obs-p20261225-13-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Blue-gray color surrounds a dark brown-black center, with short lines and dots spreading outward on all sides."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-13",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-13-1",
+        "obs-p20261225-13-2"
+      ],
+      "text": "A balanced, star-like pattern in a young child favors a benign nevus, but color on the lip still deserves careful examination."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Oral mucosal melanoma",
+      "supportingFeatures": [
+        "Both show blue-gray to black color on the lip or inside the mouth."
+      ],
+      "contradictingFeatures": [
+        "A single three-millimeter spot with a balanced pattern on a child’s lip."
+      ],
+      "teachingDistinction": "A balanced, star-like pattern in a young child favors a benign nevus, but color on the lip still deserves careful examination."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-13-a",
+      "title": "Describe before interpreting",
+      "text": "A balanced, star-like pattern in a young child favors a benign nevus, but color on the lip still deserves careful examination."
+    },
+    {
+      "id": "tp-p20261225-13-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports a symmetrical, well-circumscribed junctional growth of epithelioid and spindle melanocytes in nests, without significant atypia, on excisional biopsy. The patient was a seven-year-old boy; the clinical image is cropped to the lower lip."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-07"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "pairedModality": {
+    "clinicalObservation": "A tiny, well-defined blue-gray spot lies near the corner of the lower lip; the rest of the lip is evenly pink.",
+    "dermoscopicObservation": "Blue-gray color surrounds a dark brown-black center, with short lines and dots spreading outward on all sides.",
+    "addedValue": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+    "reasoningImpact": "A balanced, star-like pattern in a young child favors a benign nevus, but color on the lip still deserves careful examination.",
+    "limits": "The images cannot show itch, pain, change over time, exposure history or test results.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "A balanced, star-like pattern in a young child favors a benign nevus, but color on the lip still deserves careful examination.",
+    "comparison": {
+      "clinicalClue": "A tiny, well-defined blue-gray spot lies near the corner of the lower lip; the rest of the lip is evenly pink.",
+      "dermoscopicClue": "Blue-gray color surrounds a dark brown-black center, with short lines and dots spreading outward on all sides.",
+      "addedInformation": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+      "diagnosticConflict": "The images cannot show itch, pain, change over time, exposure history or test results.",
+      "teachingRule": "A balanced, star-like pattern in a young child favors a benign nevus, but color on the lip still deserves careful examination."
+    }
+  },
+  "modalityIntegration": "A tiny, well-defined blue-gray spot lies near the corner of the lower lip; the rest of the lip is evenly pink. Blue-gray color surrounds a dark brown-black center, with short lines and dots spreading outward on all sides."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A black change around the upper front teeth (`case-p20261225-14`)
+
+- **Exact fingerprint:** `sha256-v1:0ac13afe9841ac6b28fee00b451a8eaa7fd8b63919af0c1bde5b3a161b07423f`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1155/crid/4381566
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-14",
+  "slug": "p20261225-14",
+  "title": "A black change around the upper front teeth",
+  "diagnosisLabel": "Oral mucosal melanoma",
+  "diseaseId": "oral-mucosal-melanoma",
+  "category": "Melanoma",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Upper front gum and palate"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-14-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/14-clinical.webp",
+      "dimensions": {
+        "width": 600,
+        "height": 445
+      },
+      "alt": "Black color covers the gum and inner lip around the upper front teeth, with a patchy, irregular outline.",
+      "caption": "Black color covers the gum and inner lip around the upper front teeth, with a patchy, irregular outline.",
+      "source": "Ramachandran M and coauthors, Case Reports in Dentistry 2026, Figure 1 (PMC13633550)",
+      "sourceUrl": "https://doi.org/10.1155/crid/4381566",
+      "creator": "Ramachandran M and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Ramachandran M and coauthors, Case Reports in Dentistry 2026, Figure 1, https://doi.org/10.1155/crid/4381566. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 600 by 445 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13633550, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Oral mucosal melanoma",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports sheets of heavily pigmented atypical cells in the gum on incisional biopsy, positive for SOX10, HMB-45 and Melan-A. Metastatic melanoma had already been found in a liver biopsy before the mouth was examined.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-14-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Black color covers the gum and inner lip around the upper front teeth, with a patchy, irregular outline."
+    },
+    {
+      "id": "obs-p20261225-14-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Behind these teeth, a raised blue-black mass bulges onto the front of the palate; the palate behind it is pink."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-14",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-14-1",
+        "obs-p20261225-14-2"
+      ],
+      "text": "New black color in the mouth with a mass or loose teeth needs urgent assessment and a biopsy, even without pain at first."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Pigmented Spitz nevus",
+      "supportingFeatures": [
+        "Both show blue-gray to black color on the lip or inside the mouth."
+      ],
+      "contradictingFeatures": [
+        "A wide, uneven black area with a raised mass and loose teeth in an adult."
+      ],
+      "teachingDistinction": "New black color in the mouth with a mass or loose teeth needs urgent assessment and a biopsy, even without pain at first."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-14-a",
+      "title": "Describe before interpreting",
+      "text": "New black color in the mouth with a mass or loose teeth needs urgent assessment and a biopsy, even without pain at first."
+    },
+    {
+      "id": "tp-p20261225-14-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports sheets of heavily pigmented atypical cells in the gum on incisional biopsy, positive for SOX10, HMB-45 and Melan-A. Metastatic melanoma had already been found in a liver biopsy before the mouth was examined."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-07"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A pink edge with loose white scale, close up (`case-p20261225-15`)
+
+- **Exact fingerprint:** `sha256-v1:c7fb7f760e9b4b5b3091bc5f8b936234b0494a067a2f032c2a5ccc4f8547b072`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.7759/cureus.114320
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-15",
+  "slug": "p20261225-15",
+  "title": "A pink edge with loose white scale, close up",
+  "diagnosisLabel": "Tinea corporis",
+  "diseaseId": "tinea-corporis",
+  "category": "Fungal infection",
+  "educationalLevel": "introductory",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Body skin; exact site not stated"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-15-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/15-dermoscopy.webp",
+      "dimensions": {
+        "width": 355,
+        "height": 448
+      },
+      "alt": "A pink band runs diagonally across the field and separates pale skin above from scaly skin below.",
+      "caption": "A pink band runs diagonally across the field and separates pale skin above from scaly skin below.",
+      "source": "Yamunaraj SD and coauthors, Cureus 2026, Figure 1 A (PMC13560901)",
+      "sourceUrl": "https://doi.org/10.7759/cureus.114320",
+      "creator": "Yamunaraj SD and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Yamunaraj SD and coauthors, Cureus 2026, Figure 1 A, https://doi.org/10.7759/cureus.114320. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 355 by 448 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent from all participants before enrollment. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13560901, Figure 1 A: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Tinea corporis",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "Laboratory test: the study included only adults whose skin scraping was positive on potassium hydroxide microscopy. No age, sex, body site or fungal species is given for this image. The authors’ arrows and letter lie outside this crop. No histopathology is given.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-15-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "A pink band runs diagonally across the field and separates pale skin above from scaly skin below."
+    },
+    {
+      "id": "obs-p20261225-15-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Loose white scale forms broken rings and curls just inside the pink edge; a few dark hairs cross the skin."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-15",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-15-1",
+        "obs-p20261225-15-2"
+      ],
+      "text": "When scale gathers at a moving edge instead of covering the whole patch, take a scraping from that edge and test for fungus."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Plaque psoriasis",
+      "supportingFeatures": [
+        "Both show red skin with white scale on dermoscopy."
+      ],
+      "contradictingFeatures": [
+        "Scale gathered along a pink edge, with paler skin outside it."
+      ],
+      "teachingDistinction": "When scale gathers at a moving edge instead of covering the whole patch, take a scraping from that edge and test for fungus."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-15-a",
+      "title": "Describe before interpreting",
+      "text": "When scale gathers at a moving edge instead of covering the whole patch, take a scraping from that edge and test for fungus."
+    },
+    {
+      "id": "tp-p20261225-15-b",
+      "title": "Keep evidence levels separate",
+      "text": "Laboratory test: the study included only adults whose skin scraping was positive on potassium hydroxide microscopy. No age, sex, body site or fungal species is given for this image. The authors’ arrows and letter lie outside this crop. No histopathology is given."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-08"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: An evenly red field with many small dots, close up (`case-p20261225-16`)
+
+- **Exact fingerprint:** `sha256-v1:e32a02773be980f38cf5373043789884e2847671e844c9f76931d512571d5572`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1002/ccr3.9209
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-p20261225-16",
+  "slug": "p20261225-16",
+  "title": "An evenly red field with many small dots, close up",
+  "diagnosisLabel": "Plaque psoriasis",
+  "diseaseId": "plaque-psoriasis",
+  "category": "Psoriasis group",
+  "educationalLevel": "advanced",
+  "caseType": "dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Right side of the chest"
+  },
+  "images": [
+    {
+      "id": "img-p20261225-16-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-pediatric-mucosal/16-dermoscopy.webp",
+      "dimensions": {
+        "width": 380,
+        "height": 360
+      },
+      "alt": "Many tiny red dots of similar size are spread evenly over a bright red-orange background.",
+      "caption": "Many tiny red dots of similar size are spread evenly over a bright red-orange background.",
+      "source": "Tartaglia J and coauthors, Clinical Case Reports 2024, Figure 2 (PMC11635392)",
+      "sourceUrl": "https://doi.org/10.1002/ccr3.9209",
+      "creator": "Tartaglia J and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Tartaglia J and coauthors, Clinical Case Reports 2024, Figure 2, https://doi.org/10.1002/ccr3.9209. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 380 by 360 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent from the parents to publish case details. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC11635392, Figure 2: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Plaque psoriasis",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "This is a clinical and dermoscopic diagnosis; no histopathology or laboratory result is given. The plaque lay on a birthmark made of capillaries, and pinpoint bleeding after scraping was seen. The article gives the age as eleven months, but its text places this plaque later.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-p20261225-16-1",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Many tiny red dots of similar size are spread evenly over a bright red-orange background."
+    },
+    {
+      "id": "obs-p20261225-16-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "Thin white scale lies in small flakes and lines over the field; a few yellowish flakes sit at the lower left."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-p20261225-16",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-p20261225-16-1",
+        "obs-p20261225-16-2"
+      ],
+      "text": "Evenly spread dots with white scale support psoriasis; look at the elbows, scalp, ears and diaper area of an infant as well."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Tinea corporis",
+      "supportingFeatures": [
+        "Both show red skin with white scale on dermoscopy."
+      ],
+      "contradictingFeatures": [
+        "Even red dots across the whole field, with no scaly edge."
+      ],
+      "teachingDistinction": "Evenly spread dots with white scale support psoriasis; look at the elbows, scalp, ears and diaper area of an infant as well."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-p20261225-16-a",
+      "title": "Describe before interpreting",
+      "text": "Evenly spread dots with white scale support psoriasis; look at the elbows, scalp, ears and diaper area of an infant as well."
+    },
+    {
+      "id": "tp-p20261225-16-b",
+      "title": "Keep evidence levels separate",
+      "text": "This is a clinical and dermoscopic diagnosis; no histopathology or laboratory result is given. The plaque lay on a birthmark made of capillaries, and pinpoint bleeding after scraping was seen. The article gives the age as eleven months, but its text places this plaque later."
+    }
+  ],
+  "compareWith": [
+    "cmp-p20261225-08"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
 ## Maintainer final-fingerprint confirmation
 
 After approved corrections are applied, regenerate this packet and return the final fingerprint list to the reviewer. A decision over a pre-correction fingerprint cannot be reused for modified content unless the reviewer explicitly approved that exact replacement wording and confirms the resulting final fingerprint.

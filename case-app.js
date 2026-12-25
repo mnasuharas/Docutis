@@ -67,7 +67,7 @@
     if (!image || typeof image.src !== "string") return null;
     if (PUBLIC_CASE_IMAGE_SRC[image.src]) return PUBLIC_CASE_IMAGE_SRC[image.src];
     if (/^assets\/media\/cases\/case-\d{2}-(?:clinical|dermoscopy|histopathology)\.jpg$/.test(image.src)) return image.src;
-    if (/^assets\/media\/cases\/batch-\d{8}(?:-[a-z]+)?\/\d{2}-(?:clinical|dermoscopy|histopathology)\.(?:jpg|webp)$/.test(image.src)) return image.src;
+    if (/^assets\/media\/cases\/batch-\d{8}(?:-[a-z]+)*\/\d{2}-(?:clinical|dermoscopy|histopathology)\.(?:jpg|webp)$/.test(image.src)) return image.src;
     return null;
   }
   const EVIDENCE_LABELS = Object.freeze({
@@ -1795,7 +1795,7 @@
       if (current) { current.addEventListener("load", loaded, { once: true }); return; }
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=emergency-20261225";
+      script.src = "how-to-think-data.js?v=pediatric-20261225";
       script.onload = loaded;
       script.onerror = () => script.remove();
       document.head.appendChild(script);

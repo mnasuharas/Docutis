@@ -13529,6 +13529,788 @@
         "safety-notice",
         "provenance"
       ]
+    },
+    {
+      "id": "case-p20261225-01",
+      "assetType": "case",
+      "title": "A blue-black raised spot with a gray center",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2eb3b0079156341d89f54c8f2114660b9789326f85067c827da20b5a74654429",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.3390/dermatopathology13010004"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Chamninawakul P and coauthors, Dermatopathology 2026, Figure 1 (PMC12821508)",
+          "organization": "Chamninawakul P and coauthors, Dermatopathology 2026, Figure 1, https://doi.org/10.3390/dermatopathology13010004. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.3390/dermatopathology13010004",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-02",
+      "assetType": "case",
+      "title": "A small, growing dark brown bump on the temple",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:70f2f4dfe9c340542c855e937003566369514eeb9ae7238548c66cfb869e1e88",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2026.07.061"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Simão B and coauthors, JAAD Case Reports 2026, Figure 1 (PMC13571254)",
+          "organization": "Simão B and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2026.07.061. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2026.07.061",
+          "metadataCheckedAt": "2026-12-25"
+        },
+        {
+          "title": "Simão B and coauthors, JAAD Case Reports 2026, Figure 2 B (PMC13571254)",
+          "organization": "Simão B and coauthors, JAAD Case Reports 2026, Figure 2 B, https://doi.org/10.1016/j.jdcr.2026.07.061. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2026.07.061",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-03",
+      "assetType": "case",
+      "title": "A brown, irregular patch on the palm",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2987d65d2d7417775e5230be841f3fdebc22ebb3ddc89032f3c3cba2f9920502",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1002/ccr3.8241"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Bao C and coauthors, Clinical Case Reports 2024, Figure 1 (PMC10837041)",
+          "organization": "Bao C and coauthors, Clinical Case Reports 2024, Figure 1, https://doi.org/10.1002/ccr3.8241. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1002/ccr3.8241",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-04",
+      "assetType": "case",
+      "title": "Three black-brown patches on the sole",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2ab7ff08a1e90d878539ed9ef613ea7197bbc5413469811c326a1e4ac1663dbf",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.7759/cureus.8424"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Brazen BC and coauthors, Cureus 2020, Figure 1 (PMC7336622)",
+          "organization": "Brazen BC and coauthors, Cureus 2020, Figure 1, https://doi.org/10.7759/cureus.8424. CC BY 3.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.8424",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-05",
+      "assetType": "case",
+      "title": "Greasy scale and brown spots on the cheek, close up",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:d923ff52fa1fe56650b839f0d0d1c393b97d27dbe526b792c1a7d0582e174703",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1093/skinhd/vzaf054"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Jen S and coauthors, Skin Health and Disease 2025, Figure 2 (PMC12480740)",
+          "organization": "Jen S and coauthors, Skin Health and Disease 2025, Figure 2, https://doi.org/10.1093/skinhd/vzaf054. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1093/skinhd/vzaf054",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-06",
+      "assetType": "case",
+      "title": "Many plugged openings on the scalp, close up",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:ed9f701711ee877a9cfabf205ae6332d07b9ad1ff37fdcbd4e2037f90b9868e5",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1002/ski2.282"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Khan S and coauthors, Skin Health and Disease 2023, Figure 3 A (PMC10690643)",
+          "organization": "Khan S and coauthors, Skin Health and Disease 2023, Figure 3 A, https://doi.org/10.1002/ski2.282. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1002/ski2.282",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-07",
+      "assetType": "case",
+      "title": "A tiny white, rough bump on the side of the tongue",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:e5bd5478645ee4e4befe2688d4ff74f9e5b80ab65c6a8659d492ae3c4cb208c1",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1155/crid/6293919"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Costa JA and coauthors, Case Reports in Dentistry 2025, Figure 1 (PMC12206567)",
+          "organization": "Costa JA and coauthors, Case Reports in Dentistry 2025, Figure 1, https://doi.org/10.1155/crid/6293919. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1155/crid/6293919",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-08",
+      "assetType": "case",
+      "title": "A red, sore tongue edge with white lines",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:eb9fe57210154eb9d736272918b714971289a16af8c0281bd54ab80c53025f25",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2026.03.012"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Nwogu O and coauthors, JAAD Case Reports 2026, Figure 1 (PMC13091930)",
+          "organization": "Nwogu O and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2026.03.012. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2026.03.012",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-09",
+      "assetType": "case",
+      "title": "A crusted scalp plaque with hair loss in a child",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:7cd521f6bc484d1ba29eebadc23595264a699a51975968894ea8c0ec47735dd0",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1097/MD.0000000000028936"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Wei S and coauthors, Medicine 2022, Figure 1 (PMC9276258)",
+          "organization": "Wei S and coauthors, Medicine 2022, Figure 1, https://doi.org/10.1097/MD.0000000000028936. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1097/MD.0000000000028936",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-10",
+      "assetType": "case",
+      "title": "A blue-gray hairless spot on a baby’s scalp",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:2d42297b26032efff674a267e9047e5ad411766548c0361020bf199171b3d1bc",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2025.09.022"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 1 (PMC12648715)",
+          "organization": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 1, https://doi.org/10.1016/j.jdcr.2025.09.022. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.09.022",
+          "metadataCheckedAt": "2026-12-25"
+        },
+        {
+          "title": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 2 (PMC12648715)",
+          "organization": "Bitar RA and coauthors, JAAD Case Reports 2025, Figure 2, https://doi.org/10.1016/j.jdcr.2025.09.022. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.09.022",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-11",
+      "assetType": "case",
+      "title": "A swollen, open finger lesion in a child",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:8aadabe2aaf62da0140f8352ae68e929566f8f3c46f8707119290efc4ddc8395",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1097/MD.0000000000051853"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Al-Dabbagh J and coauthors, Medicine 2026, Figure 2 A (PMC13844128)",
+          "organization": "Al-Dabbagh J and coauthors, Medicine 2026, Figure 2 A, https://doi.org/10.1097/MD.0000000000051853. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1097/MD.0000000000051853",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-12",
+      "assetType": "case",
+      "title": "A slow-growing purple lump with several lobes",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:d5646b43ffd37688873e2bee7ed83457fc8a9dfc0e399b826d882febb3382b3d",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1093/omcr/omag102"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "El Maati M and coauthors, Oxford Medical Case Reports 2026, Figure 1 (PMC13283435)",
+          "organization": "El Maati M and coauthors, Oxford Medical Case Reports 2026, Figure 1, https://doi.org/10.1093/omcr/omag102. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1093/omcr/omag102",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-13",
+      "assetType": "case",
+      "title": "A tiny blue-gray spot on a child’s lower lip",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:975adc24e6d177493ce40a1a6f4fccefa0445df93914293d7d73df127ff3cc35",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1016/j.jdcr.2025.12.035"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 1 (PMC12890817)",
+          "organization": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2025.12.035. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.12.035",
+          "metadataCheckedAt": "2026-12-25"
+        },
+        {
+          "title": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 2 (PMC12890817)",
+          "organization": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 2, https://doi.org/10.1016/j.jdcr.2025.12.035. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1016/j.jdcr.2025.12.035",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-14",
+      "assetType": "case",
+      "title": "A black change around the upper front teeth",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:0ac13afe9841ac6b28fee00b451a8eaa7fd8b63919af0c1bde5b3a161b07423f",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1155/crid/4381566"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Ramachandran M and coauthors, Case Reports in Dentistry 2026, Figure 1 (PMC13633550)",
+          "organization": "Ramachandran M and coauthors, Case Reports in Dentistry 2026, Figure 1, https://doi.org/10.1155/crid/4381566. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "clinical",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1155/crid/4381566",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-15",
+      "assetType": "case",
+      "title": "A pink edge with loose white scale, close up",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:c7fb7f760e9b4b5b3091bc5f8b936234b0494a067a2f032c2a5ccc4f8547b072",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.7759/cureus.114320"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Yamunaraj SD and coauthors, Cureus 2026, Figure 1 A (PMC13560901)",
+          "organization": "Yamunaraj SD and coauthors, Cureus 2026, Figure 1 A, https://doi.org/10.7759/cureus.114320. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.7759/cureus.114320",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
+    },
+    {
+      "id": "case-p20261225-16",
+      "assetType": "case",
+      "title": "An evenly red field with many small dots, close up",
+      "schemaVersion": 1,
+      "currentFingerprint": "sha256-v1:e32a02773be980f38cf5373043789884e2847671e844c9f76931d512571d5572",
+      "sections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ],
+      "evidenceSources": [
+        "https://doi.org/10.1002/ccr3.9209"
+      ],
+      "evidenceMetadata": [
+        {
+          "title": "Tartaglia J and coauthors, Clinical Case Reports 2024, Figure 2 (PMC11635392)",
+          "organization": "Tartaglia J and coauthors, Clinical Case Reports 2024, Figure 2, https://doi.org/10.1002/ccr3.9209. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+          "type": "dermoscopy",
+          "year": null,
+          "version": null,
+          "doi": null,
+          "url": "https://doi.org/10.1002/ccr3.9209",
+          "metadataCheckedAt": "2026-12-25"
+        }
+      ],
+      "status": "review required",
+      "activeDecisionId": null,
+      "history": [],
+      "awaitingSections": [
+        "images",
+        "observations",
+        "interpretations",
+        "dermoscopic-features",
+        "differentials",
+        "diagnostic-ground-truth",
+        "teaching-points",
+        "safety-notice",
+        "provenance"
+      ]
     }
   ]
 }

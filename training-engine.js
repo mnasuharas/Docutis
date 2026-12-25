@@ -9,7 +9,7 @@
 
   const POSITIVE = new Set(["clearly_visible", "probably"]);
   const ALLOWED_METHODS = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "laboratory_test", "other"]);
-  const ALLOWED_LICENSES = new Set(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain", "Project-owned"]);
+  const ALLOWED_LICENSES = new Set(["CC BY 4.0", "CC BY 3.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain", "Project-owned"]);
   const REVIEW_STATUSES = new Set(["clinician review required", "clinician reviewed"]);
   // Pilot image paths name a diagnosis, so the byte-identical neutral copies are shown instead (see case-app.js).
   const PUBLIC_IMAGE_SRC = Object.freeze({
@@ -221,7 +221,7 @@
     if (!image || typeof image.src !== "string") return null;
     if (PUBLIC_IMAGE_SRC[image.src]) return PUBLIC_IMAGE_SRC[image.src];
     if (/^assets\/media\/cases\/case-\d{2}-(?:clinical|dermoscopy|histopathology)\.jpg$/.test(image.src)) return image.src;
-    if (/^assets\/media\/cases\/batch-\d{8}(?:-[a-z]+)?\/\d{2}-(?:clinical|dermoscopy|histopathology)\.(?:jpg|webp)$/.test(image.src)) return image.src;
+    if (/^assets\/media\/cases\/batch-\d{8}(?:-[a-z]+)*\/\d{2}-(?:clinical|dermoscopy|histopathology)\.(?:jpg|webp)$/.test(image.src)) return image.src;
     return null;
   }
 

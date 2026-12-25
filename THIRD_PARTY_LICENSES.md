@@ -385,6 +385,25 @@ Total third-party raster media files catalogued: **552**.
 | `assets/media/cases/batch-20261225-emergency/18-clinical.webp` | Cases (case-batches.js) | Ibrahim H and coauthors | CC BY 4.0 | [Source](https://doi.org/10.7759/cureus.91354) |
 | `assets/media/cases/batch-20261225-emergency/19-clinical.webp` | Cases (case-batches.js) | Davis MJ and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1002/ccr3.7718) |
 | `assets/media/cases/batch-20261225-emergency/20-clinical.webp` | Cases (case-batches.js) | Kharazm P and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.ijscr.2025.111263) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/01-clinical.webp` | Cases (case-batches.js) | Chamninawakul P and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/dermatopathology13010004) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/02-clinical.webp` | Cases (case-batches.js) | Simão B and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2026.07.061) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/02-dermoscopy.webp` | Cases (case-batches.js) | Simão B and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2026.07.061) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/03-clinical.webp` | Cases (case-batches.js) | Bao C and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1002/ccr3.8241) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/04-clinical.webp` | Cases (case-batches.js) | Brazen BC and coauthors | CC BY 3.0 | [Source](https://doi.org/10.7759/cureus.8424) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/05-dermoscopy.webp` | Cases (case-batches.js) | Jen S and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1093/skinhd/vzaf054) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/06-dermoscopy.webp` | Cases (case-batches.js) | Khan S and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1002/ski2.282) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/07-clinical.webp` | Cases (case-batches.js) | Costa JA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1155/crid/6293919) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/08-clinical.webp` | Cases (case-batches.js) | Nwogu O and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2026.03.012) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/09-clinical.webp` | Cases (case-batches.js) | Wei S and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1097/MD.0000000000028936) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/10-clinical.webp` | Cases (case-batches.js) | Bitar RA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.09.022) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/10-dermoscopy.webp` | Cases (case-batches.js) | Bitar RA and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.09.022) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/11-clinical.webp` | Cases (case-batches.js) | Al-Dabbagh J and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1097/MD.0000000000051853) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/12-clinical.webp` | Cases (case-batches.js) | El Maati M and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1093/omcr/omag102) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/13-clinical.webp` | Cases (case-batches.js) | Teixeira J and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.12.035) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/13-dermoscopy.webp` | Cases (case-batches.js) | Teixeira J and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.12.035) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/14-clinical.webp` | Cases (case-batches.js) | Ramachandran M and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1155/crid/4381566) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/15-dermoscopy.webp` | Cases (case-batches.js) | Yamunaraj SD and coauthors | CC BY 4.0 | [Source](https://doi.org/10.7759/cureus.114320) |
+| `assets/media/cases/batch-20261225-pediatric-mucosal/16-dermoscopy.webp` | Cases (case-batches.js) | Tartaglia J and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1002/ccr3.9209) |
 | `assets/media/contrast-lab/contrast-new-01.jpg` | Contrast Lab (contrast-lab-media.js) | Colmant et al. | CC BY (original article notice) | [Source](https://doi.org/10.5826/dpc.0801a14) |
 | `assets/media/contrast-lab/contrast-new-02.jpg` | Contrast Lab (contrast-lab-media.js) | Colmant et al. | CC BY (original article notice) | [Source](https://doi.org/10.5826/dpc.0801a14) |
 | `assets/media/early-clues/sato.jpg` | Early Clues (early-clue-data.js) | Sato and Tanaka, 2014 | CC BY 4.0 | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d873/4230260/513993445889/dp0404a10g003b.jpg) |

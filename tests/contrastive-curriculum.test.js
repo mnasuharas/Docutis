@@ -7,7 +7,7 @@ const { loadCaseData, validateCaseData, caseFingerprint } = require("../scripts/
 const { loadPatternData, deriveOccurrences, classifyPatternCoverage, buildAudit } = require("../scripts/pattern");
 
 const root = path.join(__dirname, "..");
-const allowedLicenses = new Set(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"]);
+const allowedLicenses = new Set(["CC BY 4.0", "CC BY 3.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"]);
 const PILOTS = [
   "case-acral-melanoma-plantar",
   "case-bcc-nodular-dermoscopy",
@@ -21,7 +21,7 @@ test("Goal 21 cases resolve, stay review required, and do not auto-approve", () 
   assert.doesNotThrow(() => validateCaseData(data));
   const added = data.cases.filter(item => item.id.startsWith("case-g21-"));
   assert.equal(added.length, 8);
-  assert.equal(data.cases.length, 213);
+  assert.equal(data.cases.length, 229);
   const patterns = loadPatternData();
   const canonical = new Set(patterns.patterns.map(item => item.id));
   const links = new Map(patterns.links.map(item => [item.casePatternId, item.canonicalId]));
@@ -85,7 +85,7 @@ test("one pattern does not infer malignancy, and benign cases are not automatica
   assert.equal(scale.broadCoverage, false);
   assert.equal(scale.countsTowardDermoscopyCoverage, false);
   const audit = buildAudit();
-  assert.equal(audit.cases.filter(item => item.pole === "benign").length, 63);
+  assert.equal(audit.cases.filter(item => item.pole === "benign").length, 69);
   assert.ok(audit.comparisons.length >= 9);
   assert.equal(audit.spectrum.find(item => item.id === "dermatofibroma").count, 9);
   assert.equal(audit.spectrum.find(item => item.id === "lichenoid-keratosis").count, 3);

@@ -22,10 +22,10 @@ test("general practice selects only context-only cases and keeps Goal 20 counts 
   const context = build();
   const rows = [...context.eligibility.values()];
   assert.equal(rows.filter(row => row.status === "core_training").length, 63);
-  assert.equal(rows.filter(row => row.status === "context_only").length, 150);
+  assert.equal(rows.filter(row => row.status === "context_only").length, 166);
   assert.equal(rows.filter(row => row.status === "excluded").length, 0);
   const all = practice.selectCases(engine, context, "all");
-  assert.equal(all.length, 150);
+  assert.equal(all.length, 166);
   assert.ok(all.every(item => context.eligibility.get(item.id).status === "context_only"));
   assert.ok(all.some(item => item.id.startsWith("case-i20261224-")));
 });

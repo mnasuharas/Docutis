@@ -43,7 +43,7 @@ test("teaching types, quality gate, skills, and pilot payloads stay compatible",
   assert.deepEqual(gate.gaps, []);
   assert.equal(data.curriculum.qualityGate.kind, "qualitative");
   assert.equal(data.curriculum.skills.length, 35);
-  assert.equal(data.cases.length, 213);
+  assert.equal(data.cases.length, 229);
   assert.equal(data.curriculum.entries.length, 67);
   const types = data.curriculum.entries.map(entry => entry.teachingType);
   assert.ok(types.every(type => ["teaching", "reasoning", "expert-challenge"].includes(type)));
@@ -81,7 +81,7 @@ test("teaching types, quality gate, skills, and pilot payloads stay compatible",
     assert.equal(item.clinicalReview, null);
     for (const image of item.images) {
       assert.ok(fs.existsSync(path.join(root, image.src)), image.src);
-      assert.ok(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain", "Project-owned"].includes(image.license));
+      assert.ok(["CC BY 4.0", "CC BY 3.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain", "Project-owned"].includes(image.license));
     }
   }
   const numeric = /\b(?:sensitivity|specificity)\b|\blikelihood ratio\b|\d+(?:\.\d+)?\s*%/i;

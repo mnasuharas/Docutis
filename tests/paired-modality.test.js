@@ -41,7 +41,7 @@ test("licenses, review, and localization stay honest", () => {
     }
     if (Object.prototype.hasOwnProperty.call(item, "localization")) assert.equal(item.localization, null, item.id);
     for (const image of item.images) {
-      assert.ok(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"].includes(image.license), image.id);
+      assert.ok(["CC BY 4.0", "CC BY 3.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"].includes(image.license), image.id);
       for (const key of ["roi", "bbox", "polygon", "crop"]) {
         if (Object.prototype.hasOwnProperty.call(image, key)) assert.equal(image[key], null, image.id);
       }
@@ -97,7 +97,7 @@ test("Goal 22 single-image behavior and pilot fingerprints stay", () => {
     assert.equal(caseFingerprint(item), status.assets.find(asset => asset.assetType === "case" && asset.id === id).currentFingerprint);
     assert.equal(item.pairedModality, undefined);
   }
-  assert.equal(data.cases.length, 213);
+  assert.equal(data.cases.length, 229);
 });
 
 class CaseElement {

@@ -13,7 +13,8 @@ const data = loadCaseData();
 const copy = value => JSON.parse(JSON.stringify(value));
 // Prefix, cases, comparisons, stored images, [histopathology, laboratory test, clinical diagnosis].
 const batches = [
-  ["e20261225", 20, 10, 21, [11, 5, 4]]
+  ["e20261225", 20, 10, 21, [11, 5, 4]],
+  ["p20261225", 16, 8, 19, [10, 3, 3]]
 ];
 const casesOf = prefix => data.cases.filter(item => item.id.startsWith(`case-${prefix}-`));
 
@@ -49,6 +50,11 @@ test("each 25 December batch matches its licensed articles, consent statements a
       }
     }
   }
+});
+
+test("the pediatric and mucosal batch records a Fitzpatrick type only where its article states one", () => {
+  const typed = casesOf("p20261225").filter(item => /^The source records Fitzpatrick skin type (?:IV|V|VI)\.$/.test(item.patientContext.presentationNotes || ""));
+  assert.deepEqual(Array.from(typed, item => item.id.slice(-2)), ["01", "02", "04", "05", "06", "08", "10", "12"]);
 });
 
 test("a ledger row whose output size differs from the case note is rejected", () => {

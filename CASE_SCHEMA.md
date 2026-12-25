@@ -5,18 +5,18 @@ Structured educational cases live in `case-data.js` as `window.DOCUTIS_CASES` (s
 <!-- BEGIN GENERATED CASE COUNTS -->
 ### Current case registry — generated
 
-213 cases, 328 stored case image records, 113 true clinical-dermoscopic pairs and 45 canonical patterns.
+229 cases, 347 stored case image records, 116 true clinical-dermoscopic pairs and 45 canonical patterns.
 
-The separate, multi-asset clinical-governance register contains 245 review units; 240 are review required. Its reference-asset decisions do not approve case or pattern teaching.
+The separate, multi-asset clinical-governance register contains 261 review units; 256 are review required. Its reference-asset decisions do not approve case or pattern teaching.
 
 | Registry measure | Current count |
 | --- | --- |
-| Cases | 213 |
-| Stored case image records | 328 |
-| Auditable clinical–dermoscopy same-lesion pairs | 113 |
+| Cases | 229 |
+| Stored case image records | 347 |
+| Auditable clinical–dermoscopy same-lesion pairs | 116 |
 | Canonical patterns derived from cases | 45 |
 
-Case review status: 213 review_required (clinician review required).
+Case review status: 229 review_required (clinician review required).
 
 Pattern review status: 45 review_required (clinician review required).
 
