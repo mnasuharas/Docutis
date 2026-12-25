@@ -122,28 +122,93 @@
     }
   };
 
+  const TERMS = {
+    tr: {
+      "Keratinocyte cancers": "Keratinositik kanserler",
+      "Malignant melanocytic": "Malign melanositik",
+      "Malignant epithelial": "Malign epitelyal",
+      "Malignant keratinocytic": "Malign keratinositik",
+      "Melanocytic malignancy": "Melanositik malignite",
+      "Keratinocytic malignancy": "Keratinositik malignite",
+      "Other diagnoses": "Diğer tanılar",
+      "Onychomycosis": "Onikomikoz"
+    },
+    de: {
+      "Melanocytic malignancies": "Melanozytäre Malignome",
+      "Melanocytic malignancy": "Melanozytäres Malignom",
+      "Malignant melanocytic": "Maligne melanozytäre Läsionen",
+      "Keratinocyte carcinomas": "Keratinozytäre Karzinome",
+      "Keratinocyte carcinomas and precursors": "Keratinozytäre Karzinome und Vorstufen",
+      "Keratinocytic malignancies": "Keratinozytäre Malignome",
+      "Keratinocytic malignancy": "Keratinozytäres Malignom",
+      "Keratinocyte cancers": "Keratinozytäre Karzinome",
+      "Malignant keratinocytic": "Maligne keratinozytäre Läsionen",
+      "Malignant epithelial": "Maligne epitheliale Läsionen",
+      "Benign melanocytic": "Benigne melanozytäre Läsionen",
+      "Benign keratinocytic": "Benigne keratinozytäre Läsionen",
+      "Benign vascular": "Benigne vaskuläre Läsionen",
+      "Benign fibrohistiocytic": "Benigne fibrohistiozytäre Läsionen",
+      "Benign pigmented": "Benigne pigmentierte Läsionen",
+      "Benign sebaceous": "Benigne Talgdrüsenläsionen",
+      "Benign tumour mimics": "Benigne Tumornachahmer",
+      "Tumour mimics": "Tumornachahmer",
+      "Nail": "Nagel",
+      "Other diagnoses": "Andere Diagnosen",
+      "Female": "Weiblich",
+      "Male": "Männlich",
+      "older adult": "Ältere erwachsene Person",
+      "Not reported": "Nicht angegeben",
+      "Not reported for this figure": "Für diese Abbildung nicht angegeben"
+    }
+  };
+
   function langOf(doc) {
-    const value = (doc || document).documentElement.lang;
+    const value = (doc || (typeof document !== "undefined" ? document : null))?.documentElement?.lang;
     return value === "tr" || value === "de" ? value : "en";
   }
 
   function text(key, doc) { return COPY[langOf(doc)][key]; }
 
-  function localize(value) {
-    const source = String(value || "");
-    if (!source || langOf() === "en") return source;
-    const translated = window.DOCUTIS_LOCALE && typeof window.DOCUTIS_LOCALE.translate === "function"
-      ? window.DOCUTIS_LOCALE.translate(source) : "";
-    if (translated && translated !== source) return translated;
-    const maps = langOf() === "de"
-      ? [window.DOCUTIS_GERMAN_CASE_LOCALE, window.DOCUTIS_GERMAN_LOCALE]
-      : [window.DOCUTIS_CASE_PROSE_LOCALE, window.DOCUTIS_TRAINING_LOCALE, window.DOCUTIS_CLINICAL_LOCALE];
-    for (const map of maps) if (map && map[source]) return map[source];
-    return source;
+  function sentenceCase(value) {
+    return value.length > 1 ? value[0] + value.slice(1).toLowerCase() : value;
   }
 
-  function localizePair(label) {
-    return String(label || "").split(" vs. ").map(localize).join(" vs. ");
+  function localizeAge(source, lang) {
+    let match = source.match(/^(\d+[–-]\d+)\s+years$/i);
+    if (match) return lang === "de" ? match[1] + " Jahre" : match[1] + " yaş";
+    match = source.match(/^(\d+)\s+years,\s+per the case text$/i);
+    if (match) return lang === "de" ? match[1] + " Jahre (laut Falltext)" : match[1] + " yaş (vaka metnine göre)";
+    match = source.match(/^(\d+)\s+years,\s+per the figure caption$/i);
+    if (match) return lang === "de" ? match[1] + " Jahre (laut Abbildungslegende)" : match[1] + " yaş (şekil açıklamasına göre)";
+    return "";
+  }
+
+  function localize(value, doc) {
+    const source = String(value || "");
+    const lang = langOf(doc);
+    if (!source || lang === "en") return source;
+    const win = typeof window !== "undefined" ? window : {};
+    const candidates = [source];
+    const lowered = sentenceCase(source);
+    if (lowered !== source) candidates.push(lowered);
+    if (win.DOCUTIS_LOCALE && typeof win.DOCUTIS_LOCALE.translate === "function") {
+      for (const candidate of candidates) {
+        const translated = win.DOCUTIS_LOCALE.translate(candidate);
+        if (translated && translated !== candidate) return translated;
+      }
+    }
+    const maps = lang === "de"
+      ? [TERMS.de, win.DOCUTIS_GERMAN_CASE_LOCALE, win.DOCUTIS_GERMAN_LOCALE]
+      : [TERMS.tr, win.DOCUTIS_CASE_PROSE_LOCALE, win.DOCUTIS_TRAINING_LOCALE, win.DOCUTIS_CLINICAL_LOCALE, win.DOCUTIS_DIFFERENTIAL_LOCALE, win.DOCUTIS_PROFILE_LOCALE, win.DOCUTIS_REMAINDER_LOCALE];
+    for (const candidate of candidates) {
+      for (const map of maps) if (map && map[candidate]) return map[candidate];
+    }
+    return localizeAge(source, lang) || source;
+  }
+
+  function localizePair(label, doc) {
+    const separator = langOf(doc) === "tr" ? " / " : " vs. ";
+    return String(label || "").split(" vs. ").map(part => localize(part, doc)).join(separator);
   }
 
   function hashSeed(value) {
@@ -226,7 +291,7 @@
       return node;
     }
     function button(label, onClick, className) {
-      const node = el("button", label, className || "gp-button");
+      const node = el("button", label, className || "gp-btn");
       node.type = "button";
       node.addEventListener("click", onClick);
       return node;
@@ -243,29 +308,29 @@
     }
 
     function renderSpots(parent) {
-      const card = el("section", "", "gp-spots");
+      const card = el("section", "", "gp-stack gp-card");
       card.appendChild(el("h3", text("spots")));
-      card.appendChild(el("p", text("privacy"), "gp-privacy"));
+      card.appendChild(el("p", text("privacy"), "gp-muted"));
       const view = tracker ? tracker.summary() : { pairs: [], groups: [], attempts: 0 };
-      if (!view.attempts) card.appendChild(el("p", text("empty"), "gp-hint"));
+      if (!view.attempts) card.appendChild(el("p", text("empty"), "gp-muted"));
       if (view.pairs.length) {
-        card.appendChild(el("h4", text("pairs"), "gp-label"));
-        const list = el("ul", "", "gp-list");
+        card.appendChild(el("h4", text("pairs")));
+        const list = el("ul");
         view.pairs.forEach(item => list.appendChild(el("li", localizePair(item.label))));
         card.appendChild(list);
       }
       if (view.groups.length) {
-        card.appendChild(el("h4", text("groups"), "gp-label"));
-        const list = el("ul", "", "gp-list");
+        card.appendChild(el("h4", text("groups")));
+        const list = el("ul");
         view.groups.slice(0, 6).forEach(item => list.appendChild(el("li", localize(item.name) + " · " + (item.attempts - item.misses) + "/" + item.attempts)));
         card.appendChild(list);
       }
-      const actions = el("div", "", "gp-actions");
+      const actions = el("div", "", "gp-row");
       actions.appendChild(button(text("weak"), () => {
         const ids = pool().map(item => item.id);
         const ranked = tracker ? tracker.queue(ids, null, Date.now(), Math.min(8, ids.length)).map(item => item.id) : ids.slice(0, 8);
         start(ranked);
-      }, "gp-button gp-primary"));
+      }, "gp-btn gp-on"));
       actions.appendChild(button(text("reset"), () => {
         if (!window.confirm(text("confirm"))) return;
         tracker && tracker.reset();
@@ -276,15 +341,15 @@
     }
 
     function renderSetup() {
-      const wrap = el("div", "", "gp-setup");
+      const wrap = el("div", "", "gp-stack");
       wrap.appendChild(el("p", text("eyebrow"), "eyebrow"));
       wrap.appendChild(el("h2", text("title")));
-      wrap.appendChild(el("p", text("disclaimer"), "gp-disclaimer"));
+      wrap.appendChild(el("p", text("disclaimer"), "gp-muted"));
       renderSpots(wrap);
-      const field = el("fieldset", "", "gp-themes");
+      const field = el("fieldset", "", "gp-row");
       field.appendChild(el("legend", text("theme")));
       [["all", "all"], ["inflammatory", "inflammatory"], ["infectious", "infectious"], ["mimics", "mimics"]].forEach(([id, key]) => {
-        const label = el("label", "", "gp-theme");
+        const label = el("label", "", "gp-btn" + (state.theme === id ? " gp-on" : ""));
         const input = document.createElement("input");
         input.type = "radio";
         input.name = "gp-theme";
@@ -296,8 +361,10 @@
         field.appendChild(label);
       });
       wrap.appendChild(field);
-      wrap.appendChild(el("p", pool().length + " " + text("count"), "gp-hint"));
-      wrap.appendChild(button(text("start"), () => start(pool().map(item => item.id)), "gp-button gp-primary"));
+      wrap.appendChild(el("p", pool().length + " " + text("count"), "gp-muted"));
+      const actions = el("div", "", "gp-row");
+      actions.appendChild(button(text("start"), () => start(pool().map(item => item.id)), "gp-btn gp-on"));
+      wrap.appendChild(actions);
       host.replaceChildren(wrap);
     }
 
@@ -306,9 +373,9 @@
     function renderCase() {
       const caseItem = currentCase();
       if (!caseItem) { state.phase = "setup"; renderSetup(); return; }
-      const wrap = el("article", "", "gp-case");
-      wrap.appendChild(el("p", text("question"), "gp-question"));
-      const figures = el("div", "", "gp-images");
+      const wrap = el("article", "", "gp-stack");
+      wrap.appendChild(el("p", text("question")));
+      const figures = el("div", "", "gp-row");
       (caseItem.images || []).forEach(image => {
         const src = publicSrc(engine, image);
         if (!src) return;
@@ -324,17 +391,20 @@
       wrap.appendChild(figures);
       const patient = caseItem.patientContext || {};
       const bits = [patient.anatomicalSite, patient.ageBand, patient.sex].filter(Boolean);
-      if (bits.length) wrap.appendChild(el("p", text("context") + ": " + bits.map(localize).join(" · "), "gp-hint"));
-      wrap.appendChild(button(text("leave"), () => { state.phase = "setup"; render(); }));
-      const list = el("div", "", "gp-options");
+      if (bits.length) wrap.appendChild(el("p", text("context") + ": " + bits.map(bit => localize(bit)).join(" · "), "gp-muted"));
+      const nav = el("div", "", "gp-row");
+      nav.appendChild(button(text("leave"), () => { state.phase = "setup"; render(); }));
+      wrap.appendChild(nav);
+      const list = el("div", "", "gp-row");
       displayOptions(caseItem).forEach(label => {
-        const option = button(localize(label), () => { if (!state.revealed) { state.chosen = label; render(); } }, "gp-option" + (state.chosen === label ? " is-selected" : ""));
+        const option = button(localize(label), () => { if (!state.revealed) { state.chosen = label; render(); } }, "gp-btn" + (state.chosen === label ? " gp-on" : ""));
         option.disabled = state.revealed;
         option.setAttribute("aria-pressed", state.chosen === label ? "true" : "false");
         list.appendChild(option);
       });
       wrap.appendChild(list);
       if (!state.revealed) {
+        const actions = el("div", "", "gp-row");
         const reveal = button(text("reveal"), () => {
           if (!state.chosen) return;
           state.revealed = true;
@@ -347,15 +417,16 @@
             correct: state.chosen === caseItem.diagnosisLabel
           });
           render();
-        }, "gp-button gp-primary");
+        }, "gp-btn gp-on");
         reveal.disabled = !state.chosen;
-        wrap.appendChild(reveal);
+        actions.appendChild(reveal);
+        wrap.appendChild(actions);
       } else {
-        const reveal = el("section", "", "gp-reveal");
-        reveal.appendChild(el("p", state.chosen === caseItem.diagnosisLabel ? text("match") : text("differ"), "gp-result"));
+        const reveal = el("section", "", "gp-stack gp-card");
+        reveal.appendChild(el("p", state.chosen === caseItem.diagnosisLabel ? text("match") : text("differ")));
         reveal.appendChild(el("p", text("diagnosis") + ": " + localize(caseItem.diagnosisLabel)));
         if (caseItem.clinicalAction) reveal.appendChild(el("p", text("action") + ": " + localize(caseItem.clinicalAction)));
-        const points = el("ul", "", "gp-list");
+        const points = el("ul");
         (caseItem.teachingPoints || []).forEach(point => points.appendChild(el("li", (point.title ? localize(point.title) + ": " : "") + localize(point.text))));
         if (points.childElementCount) {
           reveal.appendChild(el("h3", text("teaching")));
@@ -388,23 +459,31 @@
         }
         reveal.appendChild(links);
         wrap.appendChild(reveal);
+        const actions = el("div", "", "gp-row");
         const next = state.index + 1 < state.queue.length
-          ? button(text("next"), () => { state.index += 1; state.chosen = ""; state.revealed = false; render(); }, "gp-button gp-primary")
-          : button(text("again"), () => { state.phase = "setup"; render(); }, "gp-button gp-primary");
-        wrap.appendChild(next);
+          ? button(text("next"), () => { state.index += 1; state.chosen = ""; state.revealed = false; render(); }, "gp-btn gp-on")
+          : button(text("again"), () => { state.phase = "setup"; render(); }, "gp-btn gp-on");
+        actions.appendChild(next);
+        wrap.appendChild(actions);
       }
       host.replaceChildren(wrap);
     }
 
     function render() {
+      const section = document.getElementById("generalPracticeModule");
+      if (section) section.setAttribute("aria-label", text("title"));
       if (state.phase === "setup") renderSetup();
       else renderCase();
     }
 
     window.addEventListener("docutis:locale-ready", render);
-    document.getElementById("docutisLanguage")?.addEventListener("change", render);
+    document.getElementById("docutisLanguage")?.addEventListener("change", () => {
+      render();
+      if (langOf() === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().then(render, () => {});
+      if (langOf() === "de" && window.DOCUTIS_LOAD_GERMAN_CASES) window.DOCUTIS_LOAD_GERMAN_CASES().then(render, () => {});
+    });
     render();
   }
 
-  return { THEMES, COPY, matchesTheme, selectCases, optionsFor, displayOptions, partnerOf, contextIds, mount };
+  return { THEMES, COPY, TERMS, localize, localizePair, matchesTheme, selectCases, optionsFor, displayOptions, partnerOf, contextIds, mount };
 });

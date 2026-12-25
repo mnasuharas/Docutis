@@ -467,27 +467,23 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .language-switch { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-path, .studio-course, .studio-secondary-card { transition: none; transform: none; }
+  .studio-path, .studio-course, .studio-secondary-card, .gp-btn { transition: none; transform: none; }
 }
 
 #generalPracticeModule { scroll-margin-top: 84px; }
 #generalPracticeModule:focus { outline: none; }
-#generalPracticeModule:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
-.gp-setup, .gp-case, .gp-spots { display: grid; gap: 12px; }
-.gp-label { margin: 4px 0 0; font-size: .95rem; }
-.gp-disclaimer, .gp-privacy, .gp-hint { margin: 0; color: var(--color-text-secondary); line-height: 1.5; }
-.gp-spots { padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
-.gp-spots h3, .gp-case h2, .gp-setup h2 { margin: 0; }
-.gp-themes, .gp-options, .gp-actions, .gp-images { display: flex; flex-wrap: wrap; gap: 10px; }
-.gp-theme, .gp-option, .gp-button { min-height: 44px; }
-.gp-theme { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); }
-.gp-button, .gp-option { padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--brand-ink); font: inherit; font-weight: 600; cursor: pointer; }
-.gp-primary, .gp-option.is-selected { border-color: var(--brand-red); background: var(--brand-red-soft); color: var(--brand-red-strong); }
-.gp-button:focus-visible, .gp-option:focus-visible, .gp-theme:focus-within { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-.gp-images img { max-width: min(100%, 420px); height: auto; border-radius: 12px; }
-.gp-list { margin: 0; padding-left: 18px; }
-.gp-links a { min-height: 44px; display: inline-flex; align-items: center; }
-@media (prefers-reduced-motion: reduce) { .gp-button, .gp-option { transition: none; } }
+#generalPracticeModule:focus-visible, .gp-btn:focus-visible, .gp-btn:focus-within { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.gp-stack { display: grid; gap: 12px; }
+.gp-stack :is(h2, h3, h4, figure, ul), .gp-muted { margin: 0; }
+.gp-muted { color: var(--color-text-secondary); line-height: 1.5; }
+.gp-card, .gp-btn { border: 1px solid var(--color-border); background: var(--color-surface); }
+.gp-card { padding: 16px; border-radius: var(--radius-md); }
+.gp-row { display: flex; flex-wrap: wrap; gap: 10px; border: 0; padding: 0; margin: 0; }
+.gp-btn, .gp-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.gp-btn { gap: 8px; padding: 10px 14px; border-radius: 10px; color: var(--brand-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.gp-on { border-color: var(--brand-red); background: var(--brand-red-soft); color: var(--brand-red-strong); }
+.gp-row img { max-width: min(100%, 420px); height: auto; border-radius: 12px; }
+.gp-stack ul { padding-left: 18px; }
 
 /* Direct access to the everyday study tools, without loading the training engine. */
 .studio-daily { margin-block: 24px; padding: 20px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); box-shadow: var(--shadow-subtle); }

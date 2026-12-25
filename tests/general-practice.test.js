@@ -66,3 +66,20 @@ test("practice options always include the stored diagnosis and UI strings exist 
   assert.match(html, /general-practice-app\.js/);
   assert.doesNotMatch(html.replace(/<template[\s\S]*?<\/template>/g, ""), /general-practice-app\.js|weak-spot\.js/);
 });
+
+test("weak-spot pairs, categories and patient context localize cleanly in EN, TR and DE", () => {
+  const enDoc = { documentElement: { lang: "en" } };
+  const trDoc = { documentElement: { lang: "tr" } };
+  const deDoc = { documentElement: { lang: "de" } };
+  assert.equal(practice.localize("Keratinocyte carcinomas", deDoc), "Keratinozytäre Karzinome");
+  assert.equal(practice.localize("Other diagnoses", trDoc), "Diğer tanılar");
+  assert.equal(practice.localize("Other diagnoses", deDoc), "Andere Diagnosen");
+  assert.equal(practice.localize("40–49 years", deDoc), "40–49 Jahre");
+  assert.equal(practice.localize("40–49 years", trDoc), "40–49 yaş");
+  assert.equal(practice.localize("51 years, per the case text", deDoc), "51 Jahre (laut Falltext)");
+  assert.equal(practice.localize("51 years, per the case text", trDoc), "51 yaş (vaka metnine göre)");
+  assert.equal(practice.localize("Female", deDoc), "Weiblich");
+  assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", enDoc), "Melanoma in situ vs. Other diagnoses");
+  assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", trDoc), "Melanoma in situ / Diğer tanılar");
+  assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", deDoc), "Melanoma in situ vs. Andere Diagnosen");
+});
