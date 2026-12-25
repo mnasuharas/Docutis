@@ -7,6 +7,8 @@
   const nailTemplate = document.getElementById("nailScripts");
   const hairTemplate = document.getElementById("hairScripts");
   const hairnailCaseTemplate = document.getElementById("hairnailCaseScripts");
+  const topicalTpl = document.getElementById("topicalGuideScripts");
+  const treeTpl = document.getElementById("decisionTreeScripts");
   const referenceTemplate = document.getElementById("referenceScripts");
   const localeTemplate = document.getElementById("localeScripts");
   const scriptNodes = template => template ? Array.from(template.content.querySelectorAll("script[src]")) : [];
@@ -36,6 +38,8 @@
   const nailPaths = sources(nailTemplate);
   const hairPaths = sources(hairTemplate);
   const hairnailCasePaths = sources(hairnailCaseTemplate);
+  const topicalGuidePaths = sources(topicalTpl);
+  const decisionTreePaths = sources(treeTpl);
   const referencePaths = sources(referenceTemplate);
   const localeGlobals = [
     "DOCUTIS_CODING_LOCALE",
@@ -55,6 +59,8 @@
   let nailPending;
   let hairPending;
   let hairnailCasePending;
+  let topicalGuidePending;
+  let decisionTreePending;
   let referencePending;
   let redispatching = false;
   let localeReady = false;
@@ -211,6 +217,26 @@
       throw error;
     });
     return hairnailCasePending;
+  };
+  window.DOCUTIS_LOAD_TOPICAL_GUIDE = function () {
+    if (!topicalGuidePending) topicalGuidePending = (async () => {
+      preload(topicalGuidePaths);
+      for (const path of topicalGuidePaths) await loadScript(path);
+    })().catch(error => {
+      topicalGuidePending = null;
+      throw error;
+    });
+    return topicalGuidePending;
+  };
+  window.DOCUTIS_LOAD_DECISION_TREES = function () {
+    if (!decisionTreePending) decisionTreePending = (async () => {
+      preload(decisionTreePaths);
+      for (const path of decisionTreePaths) await loadScript(path);
+    })().catch(error => {
+      decisionTreePending = null;
+      throw error;
+    });
+    return decisionTreePending;
   };
   window.DOCUTIS_LOAD_REFERENCE = function () {
     if (!referencePaths.length) return Promise.resolve();
