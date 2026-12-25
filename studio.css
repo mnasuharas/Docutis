@@ -386,9 +386,9 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .studio-art a:focus-visible { outline-color: #fff; }
 
 .studio-hub:focus { outline: none; }
-.studio-hub:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-md); }
+.studio-hub > h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-md); }
 @supports not selector(:focus-visible) {
-  .studio-hub:focus { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+  .studio-hub > h2:focus { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 }
 
 @media (max-width: 1000px) {
@@ -859,19 +859,24 @@ body { background: var(--bento-canvas); }
 .studio-course-section { margin: 0 0 22px; }
 .studio-course-section-title { margin: 0 4px 10px; font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; color: var(--brand-ink); }
 .studio-course { position: relative; overflow: hidden; }
-.studio-course::before { content: ""; display: block; height: 92px; background-color: var(--stage); background-image: radial-gradient(circle at 30% 40%, rgba(200, 16, 26, .55) 0 10px, transparent 11px), radial-gradient(circle at 62% 62%, rgba(232, 234, 237, .35) 0 6px, transparent 7px), radial-gradient(circle at 80% 30%, rgba(232, 234, 237, .2) 0 14px, transparent 15px); }
-.studio-course.art-compare::before { background-image: linear-gradient(90deg, transparent calc(50% - 1px), rgba(232, 234, 237, .35) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), radial-gradient(circle at 25% 50%, rgba(200, 16, 26, .5) 0 18px, transparent 19px), radial-gradient(circle at 75% 50%, rgba(232, 234, 237, .3) 0 18px, transparent 19px); }
-.studio-course.art-vessels::before { background-color: #3a1d22; background-image: repeating-linear-gradient(120deg, transparent 0 14px, rgba(251, 236, 238, .22) 14px 16px), radial-gradient(circle at 70% 50%, rgba(200, 16, 26, .6) 0 22px, transparent 23px); }
-.studio-course.art-clues::before { background-image: radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(232, 234, 237, .5) 23px 25px, transparent 26px), radial-gradient(circle at 50% 50%, rgba(200, 16, 26, .55) 0 6px, transparent 7px); }
-.studio-course.art-pattern::before { background-image: repeating-linear-gradient(45deg, transparent 0 12px, rgba(232, 234, 237, .18) 12px 14px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(232, 234, 237, .18) 12px 14px); }
-.studio-course.art-library::before, .studio-course.art-mixed::before, .studio-course.art-quiz::before { background-color: var(--brand-red-soft); background-image: radial-gradient(circle at 25% 50%, rgba(200, 16, 26, .35) 0 14px, transparent 15px), radial-gradient(circle at 50% 50%, rgba(20, 21, 23, .18) 0 14px, transparent 15px), radial-gradient(circle at 75% 50%, rgba(20, 21, 23, .1) 0 14px, transparent 15px); }
-.studio-course-action { display: inline-flex; align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: var(--bento-canvas); color: var(--brand-ink); }
+.studio-course-tag { display: flex; align-items: center; gap: 9px; line-height: 1.3; }
+.studio-course-tag svg {
+  flex: none; width: 30px; height: 30px; padding: 5px; box-sizing: border-box;
+  border-radius: 9px; background: var(--brand-red-soft); color: var(--color-accent-strong);
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.studio-course-action { align-self: flex-start; line-height: 1.4; }
+@media (max-width: 640px) {
+  .studio-course-grid { gap: 12px; }
+  .studio-course { border-radius: 18px; }
+  .studio-course-copy { padding: 14px 16px; }
+  .studio-course-copy > p:not(.studio-course-tag) { line-height: 1.45; margin-bottom: 9px; }
+}
 .studio-course-section.is-featured .studio-course-grid { grid-template-columns: minmax(0, 1fr); }
-.studio-course-section.is-featured .studio-course { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); background: var(--brand-ink); color: #fff; border-radius: 28px; }
-.studio-course-section.is-featured .studio-course::before { order: 2; height: auto; min-height: 220px; }
+.studio-course-section.is-featured .studio-course { background: var(--brand-ink); color: #fff; border-radius: 28px; }
 .studio-course-section.is-featured .studio-course-copy { padding: 28px; }
 .studio-course-section.is-featured .studio-course h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; color: #fff; }
-.studio-course-section.is-featured .studio-course-tag { color: #fff; background: var(--brand-red); align-self: flex-start; padding: 5px 10px; border-radius: 999px; }
+.studio-course-section.is-featured .studio-course-tag { color: #fff; }
 .studio-course-section.is-featured .studio-course-copy > p:not(.studio-course-tag) { color: var(--stage-muted); font-size: 1rem; }
 .studio-course-section.is-featured .studio-course-action { background: #fff; color: var(--brand-ink); padding: 11px 18px; }
 .studio-course-section.is-featured .studio-course:hover { background: #24272c; }
@@ -984,8 +989,7 @@ body[data-studio-view] .nachsorge-module, .nachsorge-module { background: transp
   .nachsorge-module .follow-up-result { padding: 16px; border-radius: 24px; }
 }
 @media (max-width: 700px) {
-  .studio-course-section.is-featured .studio-course { grid-template-columns: minmax(0, 1fr); border-radius: 24px; }
-  .studio-course-section.is-featured .studio-course::before { order: 0; min-height: 110px; }
+  .studio-course-section.is-featured .studio-course { border-radius: 24px; }
   .studio-course-section.is-featured .studio-course-copy { padding: 20px; }
 }
 #caseApp > .case-button-secondary { background: var(--color-surface); box-shadow: var(--bento-shadow); }

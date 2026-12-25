@@ -81,6 +81,32 @@
     { title: ["Comparisons", "Karşılaştırmalar", "Vergleiche"], ids: ["contrastLabModule", "mimicModule", "pinkCaseModule"] },
     { title: ["Case practice", "Vaka pratiği", "Fallpraxis"], ids: ["trainingModule", "caseModule", "quizModule"] }
   ];
+  // Decorative line icons. The adjacent text supplies each link's accessible name.
+  const coursePaths = {
+    trainingModule: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M12 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+    generalPracticeModule: "M3 7h18v13H3zM8 7V4h8v3M9 13.5h6M12 10.5v6",
+    caseModule: "M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5",
+    inflammatoryCaseModule: "M2 12h5l3-8 4 16 3-8h5",
+    quizModule: "M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6",
+    patternContextModule: "M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0",
+    guidedPatternModule: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+    mimicModule: "M15 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M22 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0",
+    contrastLabModule: "M3 5h7v14H3zM14 5h7v14h-7zM17.5 9v6",
+    pinkCaseModule: "M12 21v-8L6 7V3M6 7H2M12 13l6-6V3M18 7h4M12 17l5-4h4",
+    subtleClueModule: "M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z",
+    patternModule: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+  };
+  function courseIcon(id) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", coursePaths[id]);
+    svg.appendChild(path);
+    return svg;
+  }
   function renderHubs() {
     ["learn", "patterns"].forEach(group => {
       const hub = document.getElementById(group); hub.replaceChildren();
@@ -92,7 +118,9 @@
         const card = node("a", "", grid, "studio-course"); card.href = "#" + (item.target || item.id);
         card.className += " art-" + item.art;
         const copy = node("div", "", card, "studio-course-copy");
-        node("p", say(...item.tag), copy, "studio-course-tag"); node("h3", say(...item.title), copy); node("p", say(...item.description), copy);
+        const tag = node("p", say(...item.tag), copy, "studio-course-tag");
+        tag.prepend(courseIcon(item.id));
+        node("h3", say(...item.title), copy); node("p", say(...item.description), copy);
         node("span", say("Open practice →", "Eğitimi aç →"), copy, "studio-course-action");
         return card;
       };
@@ -267,7 +295,12 @@
     }
     if (focus) {
       const target = document.getElementById(targetId) || screens[name]?.find(Boolean);
-      if (target) { target.tabIndex = -1; try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); } target.scrollIntoView({ block: "start", behavior: "auto" }); }
+      if (target) {
+        const destination = target.matches(".studio-hub") ? target.querySelector("h2") || target : target;
+        destination.tabIndex = -1;
+        try { destination.focus({ preventScroll: true }); } catch (error) { destination.focus(); }
+        target.scrollIntoView({ block: "start", behavior: "auto" });
+      }
     }
   }
   function navigate(hash, focus = true) {
