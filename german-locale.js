@@ -3700,6 +3700,8 @@
     if ((match = /^Tap the image to place mark (\d+)\. The location menu is available for keyboard entry\.$/.exec(value))) return "Tippe auf das Bild, um Markierung " + match[1] + " zu setzen. Für die Tastatureingabe steht das Positionsmenü zur Verfügung.";
     if ((match = /^Dermoscopy of pink lesion (\d+)$/.exec(value))) return "Dermatoskopie der rosa Läsion " + match[1];
     if ((match = /^(?:Start|Open) case: (.+)$/.exec(value))) return "Fall öffnen: " + local(match[1]);
+    if ((match = /^Compare with: (.+)$/.exec(value))) return "Vergleichen mit: " + local(match[1]);
+    if ((match = /^Features favouring (.+)$/.exec(value))) return "Unterstützende Merkmale: " + local(match[1]);
     if ((match = /^Comparison with (.+)$/.exec(value))) return "Vergleich mit " + local(match[1]);
     if ((match = /^Zoom (.+)$/.exec(value))) return "Vergrößern: " + local(match[1]);
     if ((match = /^Start guided cases(.*)$/.exec(value))) return "Geführte Fallserie starten" + match[1];

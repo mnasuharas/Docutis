@@ -46,6 +46,7 @@
       context: "Patient context",
       loading: "Loading practice cases…",
       failed: "Practice cases could not load.",
+      retry: "Retry",
       match: "This matches the stored diagnosis.",
       differ: "This differs from the stored diagnosis. Use the teaching below, then revisit the case.",
       count: "cases in this theme"
@@ -81,6 +82,7 @@
       context: "Hasta bağlamı",
       loading: "Pratik vakaları yükleniyor…",
       failed: "Pratik vakaları yüklenemedi.",
+      retry: "Tekrar dene",
       match: "Bu, kayıtlı tanıyla uyuyor.",
       differ: "Bu, kayıtlı tanıdan farklı. Aşağıdaki öğretimi kullan ve vakayı yeniden incele.",
       count: "vaka bu temada"
@@ -116,6 +118,7 @@
       context: "Patientenkontext",
       loading: "Übungsfälle werden geladen…",
       failed: "Übungsfälle konnten nicht geladen werden.",
+      retry: "Erneut versuchen",
       match: "Das entspricht der gespeicherten Diagnose.",
       differ: "Das weicht von der gespeicherten Diagnose ab. Nutze die Lehre unten und sieh dir den Fall erneut an.",
       count: "Fälle in diesem Thema"
@@ -328,13 +331,15 @@
     if (!host || host.dataset.ready) return;
     const engine = window.DOCUTIS_TRAINING_ENGINE;
     const tracker = window.DOCUTIS_WEAK_SPOT;
-    if (!engine || !window.DOCUTIS_CASES || !window.DOCUTIS_DATA || !window.DOCUTIS_TRAINING_DATA) {
+    const index = window.DOCUTIS_CASE_INDEX;
+    if (!engine || !index || !window.DOCUTIS_LOAD_CASE_RECORD) {
       host.textContent = text("failed");
       return;
     }
     host.dataset.ready = "1";
-    const context = engine.createContext(window.DOCUTIS_CASES, window.DOCUTIS_DATA, window.DOCUTIS_PATTERNS || null, window.DOCUTIS_TRAINING_DATA);
-    const state = { theme: "all", queue: [], index: 0, chosen: "", revealed: false, phase: "setup" };
+    // case-index.js stores the Goal 20 status of every case, so the set-up needs no full record.
+    const context = { cases: index.cases, eligibility: new Map(index.cases.map(item => [item.id, { caseId: item.id, status: item.training }])) };
+    const state = { theme: "all", queue: [], index: 0, chosen: "", revealed: false, phase: "setup", failed: false };
 
     function el(tag, content, className) {
       const node = document.createElement(tag);
@@ -420,11 +425,26 @@
       host.replaceChildren(wrap);
     }
 
-    function currentCase() { return context.byId.get(state.queue[state.index]); }
+    function renderLoading(id) {
+      const wrap = el("div", "", "gp-stack");
+      const status = el("p", text(state.failed ? "failed" : "loading"));
+      status.setAttribute("role", "status");
+      wrap.appendChild(status);
+      const nav = el("div", "", "gp-row");
+      nav.appendChild(button(text("leave"), () => { state.failed = false; state.phase = "setup"; render(); }));
+      if (state.failed) nav.appendChild(button(text("retry"), () => { state.failed = false; render(); }, "gp-btn gp-on"));
+      wrap.appendChild(nav);
+      host.replaceChildren(wrap);
+      if (state.failed) return;
+      const waiting = () => state.phase === "case" && state.queue[state.index] === id;
+      window.DOCUTIS_LOAD_CASE_RECORD(id).then(() => { if (waiting()) render(); }, () => { if (waiting()) { state.failed = true; render(); } });
+    }
 
     function renderCase() {
-      const caseItem = currentCase();
-      if (!caseItem) { state.phase = "setup"; renderSetup(); return; }
+      const id = state.queue[state.index];
+      if (!id) { state.phase = "setup"; renderSetup(); return; }
+      const caseItem = window.DOCUTIS_CASE_RECORD(id);
+      if (!caseItem) { renderLoading(id); return; }
       const wrap = el("article", "", "gp-stack");
       wrap.appendChild(el("p", text("question")));
       const figures = el("div", "", "gp-row");
@@ -495,7 +515,7 @@
           else window.DOCUTIS_LOAD_CASES && window.DOCUTIS_LOAD_CASES(["cases"]).then(open);
         });
         links.appendChild(full);
-        const partner = partnerOf(window.DOCUTIS_CASES, caseItem);
+        const partner = partnerOf(index, caseItem);
         if (partner) {
           links.appendChild(document.createTextNode(" · "));
           const other = el("a", text("comparison"));

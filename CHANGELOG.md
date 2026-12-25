@@ -4,6 +4,13 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Image consent cleanup and a lighter case screen
+
+- Withdraw six cases added on 25 December and their seven images because the source articles do not clearly state consent for publishing the images: `case-e20261225-11`, `case-e20261225-12`, `case-e20261225-13`, `case-p20261225-01`, `case-p20261225-04` and `case-p20261225-15`. The library now has 223 cases (63 core, 160 context-only, 0 excluded) and 115 true clinical-dermoscopic pairs.
+- Link the four cases that lost their comparison partner to other cases already in the library. The new comparison wording is draft teaching text in English, Turkish and German and needs clinician review. The records, fingerprints and review state of the 223 remaining cases are unchanged.
+- Split case data for the browser: the case list and the practice screen load a small generated index (`case-index.js`), and the full record of a case loads from `case-chunks/` when it is opened. `scripts/case-chunks.js` generates both, and the tests fail if they are out of date. The download limits are unchanged, and the service worker still stores everything for offline use.
+- Translate two comparison headings that kept English words in Turkish or German.
+
 ### Bento inner pages (draft, not live)
 
 - Case collection: each case card shows a thumbnail of its clinical photograph (or dermoscopy when no clinical photograph exists), in a 4-column grid on wide screens and 2 columns on phones. The five-lesson starter sits in a dark tile; filters sit in one rounded bar. A line under the grid says that card images come from the cited publications and each case shows its own attribution and license.

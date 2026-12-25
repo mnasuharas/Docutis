@@ -68,7 +68,7 @@ test("the infection versus inflammation gate rejects a comparison inside one gro
   const broken = copy(data);
   const row = broken.comparisons.find(entry => entry.id === "cmp-i20261224-01");
   row.caseIdB = "case-i20261224-03";
-  assert.throws(() => validateValueGates(broken), /inflammatory_infectious_contrast/);
+  assert.throws(() => validateValueGates(broken), /comparison must link an existing infectious and an existing inflammatory case/);
   const unnamed = copy(data);
   delete unnamed.teachingDiagnoses.find(entry => entry.id === "secondary-syphilis").mimicGroup;
   assert.throws(() => validateCaseData(unnamed), /mimicGroup/);

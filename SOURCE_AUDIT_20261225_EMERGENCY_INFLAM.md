@@ -1,6 +1,6 @@
-# Twenty emergency and inflammatory cases, 25 December 2026
+# Seventeen emergency and inflammatory cases, 25 December 2026
 
-Educational drafts requiring clinician review. All 193 earlier case payloads, fingerprints and human review decisions are unchanged. The records form 10 comparisons. Nine set an infection beside a noninfectious look-alike; one sets two severe drug reactions side by side.
+Educational drafts requiring clinician review. All 193 earlier case payloads, fingerprints and human review decisions are unchanged. The batch was published with 20 cases. Three were withdrawn the same day because the consent statement of their article does not mention publishing images; their numbers (11 to 13) are not reused. The 17 remaining records form 9 comparisons. Eight set an infection beside a noninfectious look-alike; one sets two severe drug reactions side by side.
 
 ## Why these cases
 
@@ -8,7 +8,7 @@ A red leg, a blistering rash or a widespread drug rash can be harmless or an eme
 
 ## Sources and rights
 
-Every article is open access: 20 CC BY 4.0. None has a noncommercial or no-derivatives licence. An article was accepted only when it states that consent was obtained; the common sentence "consent was obtained or waived" was not enough on its own. Images credited to a third party, recognizable faces and post-treatment panels were not used.
+Every article is open access: 17 CC BY 4.0. None has a noncommercial or no-derivatives licence. An article was accepted only when it states that consent was obtained; the common sentence "consent was obtained or waived" was not enough on its own. Images credited to a third party, recognizable faces and post-treatment panels were not used.
 
 | Article | DOI | Licence | Consent statement |
 | --- | --- | --- | --- |
@@ -22,9 +22,6 @@ Every article is open access: 20 CC BY 4.0. None has a noncommercial or no-deriv
 | Verdelli A and coauthors, Frontiers in Immunology 2026 | [10.3389/fimmu.2026.1907863](https://doi.org/10.3389/fimmu.2026.1907863) | CC BY 4.0 | The article states written informed consent to publish potentially identifiable images and data. |
 | Streight KL and coauthors, Journal of Medical Case Reports 2019 | [10.1186/s13256-019-2171-z](https://doi.org/10.1186/s13256-019-2171-z) | CC BY 4.0 | The article states written informed consent to publish the case and its images. |
 | Eckembrecher F and coauthors, JAAD Case Reports 2025 | [10.1016/j.jdcr.2025.03.002](https://doi.org/10.1016/j.jdcr.2025.03.002) | CC BY 4.0 | The article states written consent to publish photographs and medical information in print and online. |
-| Constantino-Silva RN and coauthors, Journal of Fungi 2020 | [10.3390/jof6040238](https://doi.org/10.3390/jof6040238) | CC BY 4.0 | The article states that the patient signed a consent form; the wording does not mention images. |
-| Piqué-Duran E and coauthors, Dermatopathology 2025 | [10.3390/dermatopathology12020016](https://doi.org/10.3390/dermatopathology12020016) | CC BY 4.0 | The article states informed consent from the patient; the wording does not mention images. |
-| Nowowiejska J and coauthors, Journal of Fungi 2022 | [10.3390/jof8030312](https://doi.org/10.3390/jof8030312) | CC BY 4.0 | The article states informed consent from the patient; the wording does not mention images. |
 | Cheong XK and coauthors, BMC Gastroenterology 2020 | [10.1186/s12876-020-01452-3](https://doi.org/10.1186/s12876-020-01452-3) | CC BY 4.0 | The article states written informed consent to publish the case and its images. |
 | Kozu Y and coauthors, Journal of Medical Case Reports 2026 | [10.1186/s13256-026-05978-0](https://doi.org/10.1186/s13256-026-05978-0) | CC BY 4.0 | The article states written informed consent to publish the case and its images. |
 | Musick AN and coauthors, Journal of Medical Case Reports 2024 | [10.1186/s13256-024-04389-3](https://doi.org/10.1186/s13256-024-04389-3) | CC BY 4.0 | The article states written informed consent to publish the case and its images. |
@@ -47,10 +44,7 @@ Every article is open access: 20 CC BY 4.0. None has a noncommercial or no-deriv
 | case-e20261225-08 | Pemphigus vulgaris | Figure 3 A of [PMC13543155](https://doi.org/10.3389/fimmu.2026.1907863) | histopathology | 07 |
 | case-e20261225-09 | Secondary syphilis | Figure 1 of [PMC6659237](https://doi.org/10.1186/s13256-019-2171-z) | laboratory test | 10 |
 | case-e20261225-10 | Erythema multiforme | Figure 1 of [PMC12083888](https://doi.org/10.1016/j.jdcr.2025.03.002) | histopathology | 09 |
-| case-e20261225-11 | Tinea corporis | Figure 1 of [PMC7712173](https://doi.org/10.3390/jof6040238) | laboratory test | 12 |
-| case-e20261225-12 | Perforating granuloma annulare | Figure 1 C, Figure 1 E of [PMC12192448](https://doi.org/10.3390/dermatopathology12020016) | histopathology | 11 |
-| case-e20261225-13 | Tinea incognito | Figure 2 a of [PMC8951265](https://doi.org/10.3390/jof8030312) | laboratory test | 14 |
-| case-e20261225-14 | Lichenoid drug eruption | Figure 1 of [PMC7501723](https://doi.org/10.1186/s12876-020-01452-3) | histopathology | 13 |
+| case-e20261225-14 | Lichenoid drug eruption | Figure 1 of [PMC7501723](https://doi.org/10.1186/s12876-020-01452-3) | histopathology | 01 (one-way link) |
 | case-e20261225-15 | Herpes zoster | Figure 1 a of [PMC13162472](https://doi.org/10.1186/s13256-026-05978-0) | clinical | 16 |
 | case-e20261225-16 | Lichen planus | Figure 2 of [PMC10981816](https://doi.org/10.1186/s13256-024-04389-3) | histopathology | 15 |
 | case-e20261225-17 | Toxic epidermal necrolysis | Figure 1 A of [PMC12626797](https://doi.org/10.3389/fimmu.2025.1707956) | clinical | 18 |
@@ -58,22 +52,24 @@ Every article is open access: 20 CC BY 4.0. None has a noncommercial or no-deriv
 | case-e20261225-19 | Necrotizing fasciitis | Figure 1 of [PMC10541569](https://doi.org/10.1002/ccr3.7718) | histopathology | 20 |
 | case-e20261225-20 | Venous leg ulcer | Figure 1 of [PMC12001099](https://doi.org/10.1016/j.ijscr.2025.111263) | clinical | 19 |
 
-Confirmation: 11 histopathology, 5 laboratory test, 4 clinical. "Laboratory test" means the article names microscopy, culture, PCR or serology as the deciding evidence.
+Confirmation: 10 histopathology, 3 laboratory test, 4 clinical. "Laboratory test" means the article names microscopy, culture, PCR or serology as the deciding evidence.
 
 ## Known limits
 
 - Cases 07, 15, 17 and 20 rest on clinical examination. Case 07 had no virus test, and case 17 had no biopsy result.
-- The consent statements for cases 11, 12 and 13 do not mention publication or images. The article for case 18 carries the "obtained or waived" sentence and also a separate statement that written consent was obtained.
+- Case 14 lost its partner to the withdrawal and is now compared with case 01. Its record is unchanged, so it still names tinea incognito as the look-alike diagnosis.
+- The article for case 18 carries the "obtained or waived" sentence and also a separate statement that written consent was obtained.
 - Case 01 was biopsied about one month after the photograph.
 - Case 04 is described more briefly in its article than the first patient there.
 - Case 05 is an unusual erysipelas caused by *Escherichia coli* in a person taking immunosuppressive medicine. Case 19 is an exceptional fungal necrotizing fasciitis in which bacteria also grew.
 - Case 07 is described in the article as a non-blanching maculopapular rash; the crusts named in the observation are what the frame shows.
 - Case 17 is labelled as an arm in the figure, although the frame may show a lower leg. The text says "limb".
-- Only case 12 has dermoscopy, and the article does not say which elbow it shows.
+- No case has dermoscopy.
 - No article states a Fitzpatrick type, so none is recorded.
 
 ## Rejected candidates
 
+- PMC7712173, PMC12192448, PMC8951265: withdrawn after publication; the consent wording does not mention images
 - PMC11500725, PMC10874238, PMC12488269, PMC11923577, PMC11670898, PMC12479053, PMC13823445, PMC13310179, PMC10462796, PMC9924706, PMC10982683: only the "obtained or waived" consent boilerplate
 - PMC12261969: consent for study participation only
 - PMC10932383: no patient consent (not applicable)
@@ -97,4 +93,4 @@ Confirmation: 11 histopathology, 5 laboratory test, 4 clinical. "Laboratory test
 
 ## Image checks
 
-All 21 stored frames were inspected by AI for identifying features and for agreement with the written observations. This is not clinician review. Frames were cropped to one panel, never enlarged or generated, saved as WebP without metadata, and have a short edge of at least 350 px. Source file names, crop boxes and SHA-256 values are in `acquisition-ledger.js`.
+All 17 stored frames were inspected by AI for identifying features and for agreement with the written observations. This is not clinician review. Frames were cropped to one panel, never enlarged or generated, saved as WebP without metadata, and have a short edge of at least 350 px. Source file names, crop boxes and SHA-256 values are in `acquisition-ledger.js`.
