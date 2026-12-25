@@ -1,10 +1,11 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const test = require("node:test");
 const {
   attestationText, buildAssets, buildPublicStatus, deriveAssetStatus, quizFingerprint,
-  sourceMetadataWarnings, validateDecision, validateReviewer
+  renderBrowserScript, renderCaseBrowserScript, sourceMetadataWarnings, validateDecision, validateReviewer
 } = require("../scripts/review-governance");
 const { fingerprint, loadData } = require("../scripts/clinical-review");
 
@@ -148,6 +149,17 @@ test("committed machine-readable outputs exactly match the validated public mani
   assert.equal(JSON.stringify(json), JSON.stringify(expected));
   const browserSource = fs.readFileSync(path.join(root, "review-status.js"), "utf8");
   assert.match(browserSource, /DOCUTIS_REVIEW_STATUS/);
+  assert.equal(browserSource, renderBrowserScript(expected));
+  const caseSource = fs.readFileSync(path.join(root, "review-status-cases.js"), "utf8");
+  assert.equal(caseSource, renderCaseBrowserScript(expected));
+  const context = { window: {} };
+  vm.runInNewContext(browserSource, context);
+  const status = context.window.DOCUTIS_REVIEW_STATUS;
+  assert.equal(status.caseReview.total, expected.assets.filter(item => item.assetType === "case").length);
+  assert.ok(status.assets.every(item => item.assetType !== "case"), "case records stay out of the first load");
+  vm.runInNewContext(caseSource, context);
+  assert.equal(JSON.stringify([...status.assets].sort((a, b) => (a.assetType + a.id).localeCompare(b.assetType + b.id))),
+    JSON.stringify([...expected.assets].sort((a, b) => (a.assetType + a.id).localeCompare(b.assetType + b.id))), "both files together hold the full public record");
   assert.doesNotMatch(JSON.stringify(json), /email|phone|licen[cs]e|signature|address/i);
 });
 

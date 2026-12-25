@@ -85,8 +85,9 @@ test("each group loads with the groups it builds on and nothing else", async () 
   const expected = {
     trainkit: ["core", "trainkit"],
     training: ["core", "patterndata", "trainkit", "training"],
-    practice: ["core", "trainkit", "practice"],
-    cases: ["core", "cases"],
+    batches: ["core", "batches"],
+    practice: ["core", "trainkit", "batches", "practice"],
+    cases: ["core", "batches", "cases"],
     sources: ["sources"],
     patterndata: ["patterndata"],
     pattern: ["core", "patterndata", "pattern"],
@@ -112,7 +113,7 @@ test("each group loads with the groups it builds on and nothing else", async () 
   await finish(requested, window.DOCUTIS_LOAD_CASES(["training"]));
   const before = scriptsOf(requested).length;
   await finish(requested, window.DOCUTIS_LOAD_CASES("cases"));
-  assert.deepEqual(scriptsOf(requested).slice(before).map(script => script.src), byGroup("cases"));
+  assert.deepEqual(scriptsOf(requested).slice(before).map(script => script.src), [...byGroup("batches"), ...byGroup("cases")]);
 });
 
 test("a group that builds on another waits for it, even when both are requested at once", async () => {
