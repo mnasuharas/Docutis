@@ -5,6 +5,8 @@ class Element {
   constructor(tag, id = "") { this.tagName = tag.toUpperCase(); this.id = id; this.children = []; this.attrs = {}; this.listeners = {}; this.dataset = {}; this.hidden = false; this.className = ""; this._text = ""; }
   set textContent(v) { this._text = String(v); this.children = []; }
   get textContent() { return this._text + this.children.map(x => x.textContent).join(" "); }
+  prepend(c) { this.children.unshift(c); c.parent = this; }
+  querySelector(tag) { return this.children.find(child => child.tagName === tag.toUpperCase()) || null; }
   appendChild(c) { this.children.push(c); c.parent = this; return c; }
   replaceChildren() { this.children = []; this._text = ""; }
   setAttribute(k,v) { this.attrs[k] = v; }
@@ -27,7 +29,7 @@ function harness(url = "https://example.org/Docutis/", loading = false) {
   for (const id of ["studioHome","learn","patterns","searchPanel","mainContent","trainingModule","generalPracticeModule","caseModule","contrastLabModule","pinkCaseModule","subtleClueModule","patternModule","patternExercise","quizModule","followUpModule","nachsorgeModule","inSituModule","evidenceStatus","about","studioToolbar","studioBack","studioScreenLabel","docutisLanguage","cards"]) { const el = new Element(id === "studioBack" ? "a" : "section",id); elements[id] = el; (id === "patternExercise" ? elements.patternModule : id === "cards" ? library : body).appendChild(el); }
   ["home","learn","patterns","reference"].forEach(name => { const el = new Element("a"); el.href = name === "home" ? "#mainContent" : name === "reference" ? "#searchPanel" : "#"+name; el.setAttribute("data-studio-nav",name); nav.push(el); body.appendChild(el); });
   const win = { location: { href:url, hash:new URL(url).hash }, history: { state:{ keep:true }, pushState(state,title,value) { win.location.href=value;win.location.hash=new URL(value).hash; } }, addEventListener(type,cb) { (windowEvents[type] ||= []).push(cb); } };
-  const doc = { body, readyState: loading ? "loading" : "complete", documentElement: {lang:"en"}, getElementById:id=>elements[id] || null, createElement:tag=>new Element(tag), querySelector:selector=>selector === ".reference-library" ? library : null, querySelectorAll:selector=>selector === ".primary-links a" ? nav : selector === "#libraryStats .stat-item > span" ? statSpans : [], addEventListener(type,cb) { (events[type] ||= []).push(cb); } };
+  const doc = { body, readyState: loading ? "loading" : "complete", documentElement: {lang:"en"}, getElementById:id=>elements[id] || null, createElement:tag=>new Element(tag), createElementNS:(ns,tag)=>Object.assign(new Element(tag), {namespaceURI: ns}), querySelector:selector=>selector === ".reference-library" ? library : null, querySelectorAll:selector=>selector === ".primary-links a" ? nav : selector === "#libraryStats .stat-item > span" ? statSpans : [], addEventListener(type,cb) { (events[type] ||= []).push(cb); } };
   const context = { window:win, document:doc, URL }; vm.runInNewContext(fs.readFileSync(path.join(root,"studio.js"),"utf8"),context);
   function click(hash, options = {}) { const el = new Element("a");el.href=hash; if(options.learning)el.className="learning-path-link";if(options.skip)el.className="skip-link";const e={target:el,button:0,preventDefault(){this.prevented=true;},...options}; (events.click||[]).forEach(cb=>cb(e));return e; }
   function history(value) {win.location.href=value;win.location.hash=new URL(value).hash;(windowEvents.popstate||[]).forEach(cb=>cb());}
@@ -151,4 +153,30 @@ test("supplemental studies load only on opening, retry after failure and stay lo
   papers.open = false; papers.dispatch("toggle");
   papers.open = true; papers.dispatch("toggle");
   assert.equal(requests.length, 2, "loaded papers retain their own state");
+});
+
+test("course hubs focus their headings and render a distinct decorative icon per module", () => {
+  const h = harness(), paths = new Map();
+  function visit(el) {
+    if (el.matches(".studio-course")) {
+      const svg = el.children[0].children[0].querySelector("svg");
+      assert.equal(svg.namespaceURI, "http://www.w3.org/2000/svg");
+      assert.equal(svg.getAttribute("aria-hidden"), "true");
+      const d = svg.querySelector("path").getAttribute("d");
+      assert.match(d, /^M/);
+      if (paths.has(el.href)) assert.equal(paths.get(el.href), d);
+      paths.set(el.href, d);
+    }
+    el.children.forEach(visit);
+  }
+  for (const id of ["learn", "patterns"]) {
+    const hub = h.elements[id];
+    hub.className = "studio-hub";
+    h.click("#" + id);
+    assert.ok(hub.querySelector("h2").focused);
+    assert.ok(!hub.focused);
+    visit(hub);
+  }
+  assert.equal(paths.size, 12);
+  assert.equal(new Set(paths.values()).size, paths.size);
 });
