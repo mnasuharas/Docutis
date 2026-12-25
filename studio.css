@@ -470,7 +470,11 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .studio-path, .studio-course, .studio-secondary-card { transition: none; transform: none; }
 }
 
+#generalPracticeModule { scroll-margin-top: 84px; }
+#generalPracticeModule:focus { outline: none; }
+#generalPracticeModule:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .gp-setup, .gp-case, .gp-spots { display: grid; gap: 12px; }
+.gp-label { margin: 4px 0 0; font-size: .95rem; }
 .gp-disclaimer, .gp-privacy, .gp-hint { margin: 0; color: var(--color-text-secondary); line-height: 1.5; }
 .gp-spots { padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
 .gp-spots h3, .gp-case h2, .gp-setup h2 { margin: 0; }

@@ -52,6 +52,10 @@ test("practice options always include the stored diagnosis and UI strings exist 
   const options = practice.optionsFor(sample);
   assert.ok(options.includes(sample.diagnosisLabel));
   assert.ok(options.length >= 2);
+  const infectious = practice.selectCases(engine, context, "infectious");
+  const firstIsCorrect = infectious.filter(item => practice.displayOptions(item)[0] === item.diagnosisLabel).length;
+  assert.ok(firstIsCorrect < infectious.length, "shuffled options must not always put the stored diagnosis first");
+  assert.deepEqual(practice.displayOptions(sample), practice.displayOptions(sample));
   for (const lang of ["en", "tr", "de"]) {
     for (const key of ["title", "disclaimer", "privacy", "weak", "reset", "question"]) {
       assert.ok(practice.COPY[lang][key], lang + " " + key);

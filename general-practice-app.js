@@ -31,6 +31,7 @@
       reveal: "Reveal stored teaching",
       next: "Next case",
       again: "Back to practice setup",
+      leave: "Back to practice setup",
       diagnosis: "Stored diagnosis",
       action: "Stored next clinical step",
       teaching: "Teaching points",
@@ -65,6 +66,7 @@
       reveal: "Kayıtlı öğretimi aç",
       next: "Sonraki vaka",
       again: "Pratik kurulumuna dön",
+      leave: "Pratik kurulumuna dön",
       diagnosis: "Kayıtlı tanı",
       action: "Kayıtlı sonraki klinik adım",
       teaching: "Öğretim noktaları",
@@ -99,6 +101,7 @@
       reveal: "Gespeicherte Lehre öffnen",
       next: "Nächster Fall",
       again: "Zurück zur Übungsauswahl",
+      leave: "Zurück zur Übungsauswahl",
       diagnosis: "Gespeicherte Diagnose",
       action: "Gespeicherter nächster klinischer Schritt",
       teaching: "Lehrpunkte",
@@ -126,6 +129,40 @@
 
   function text(key, doc) { return COPY[langOf(doc)][key]; }
 
+  function localize(value) {
+    const source = String(value || "");
+    if (!source || langOf() === "en") return source;
+    const translated = window.DOCUTIS_LOCALE && typeof window.DOCUTIS_LOCALE.translate === "function"
+      ? window.DOCUTIS_LOCALE.translate(source) : "";
+    if (translated && translated !== source) return translated;
+    const maps = langOf() === "de"
+      ? [window.DOCUTIS_GERMAN_CASE_LOCALE, window.DOCUTIS_GERMAN_LOCALE]
+      : [window.DOCUTIS_CASE_PROSE_LOCALE, window.DOCUTIS_TRAINING_LOCALE, window.DOCUTIS_CLINICAL_LOCALE];
+    for (const map of maps) if (map && map[source]) return map[source];
+    return source;
+  }
+
+  function localizePair(label) {
+    return String(label || "").split(" vs. ").map(localize).join(" vs. ");
+  }
+
+  function hashSeed(value) {
+    let hash = 2166136261;
+    for (const char of String(value || "")) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+    return hash >>> 0;
+  }
+
+  function shuffle(list, seed) {
+    const out = list.slice();
+    let state = seed || 1;
+    for (let index = out.length - 1; index > 0; index -= 1) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const swap = state % (index + 1);
+      [out[index], out[swap]] = [out[swap], out[index]];
+    }
+    return out;
+  }
+
   function categoryOf(caseItem) { return String(caseItem && caseItem.category || "").toLowerCase(); }
 
   function matchesTheme(caseItem, theme) {
@@ -147,6 +184,10 @@
     const labels = [caseItem.diagnosisLabel, ...(caseItem.differentials || []).map(item => item.diagnosis), caseItem.closestMimic && caseItem.closestMimic.name]
       .map(value => String(value || "").trim()).filter(Boolean);
     return [...new Set(labels)];
+  }
+
+  function displayOptions(caseItem) {
+    return shuffle(optionsFor(caseItem), hashSeed(caseItem.id));
   }
 
   function partnerOf(caseData, caseItem) {
@@ -208,15 +249,15 @@
       const view = tracker ? tracker.summary() : { pairs: [], groups: [], attempts: 0 };
       if (!view.attempts) card.appendChild(el("p", text("empty"), "gp-hint"));
       if (view.pairs.length) {
-        card.appendChild(el("p", text("pairs"), "gp-label"));
+        card.appendChild(el("h4", text("pairs"), "gp-label"));
         const list = el("ul", "", "gp-list");
-        view.pairs.forEach(item => list.appendChild(el("li", item.label)));
+        view.pairs.forEach(item => list.appendChild(el("li", localizePair(item.label))));
         card.appendChild(list);
       }
       if (view.groups.length) {
-        card.appendChild(el("p", text("groups"), "gp-label"));
+        card.appendChild(el("h4", text("groups"), "gp-label"));
         const list = el("ul", "", "gp-list");
-        view.groups.slice(0, 6).forEach(item => list.appendChild(el("li", item.name + " · " + (item.attempts - item.misses) + "/" + item.attempts)));
+        view.groups.slice(0, 6).forEach(item => list.appendChild(el("li", localize(item.name) + " · " + (item.attempts - item.misses) + "/" + item.attempts)));
         card.appendChild(list);
       }
       const actions = el("div", "", "gp-actions");
@@ -283,10 +324,11 @@
       wrap.appendChild(figures);
       const patient = caseItem.patientContext || {};
       const bits = [patient.anatomicalSite, patient.ageBand, patient.sex].filter(Boolean);
-      if (bits.length) wrap.appendChild(el("p", text("context") + ": " + bits.join(" · "), "gp-hint"));
+      if (bits.length) wrap.appendChild(el("p", text("context") + ": " + bits.map(localize).join(" · "), "gp-hint"));
+      wrap.appendChild(button(text("leave"), () => { state.phase = "setup"; render(); }));
       const list = el("div", "", "gp-options");
-      optionsFor(caseItem).forEach(label => {
-        const option = button(label, () => { if (!state.revealed) { state.chosen = label; render(); } }, "gp-option" + (state.chosen === label ? " is-selected" : ""));
+      displayOptions(caseItem).forEach(label => {
+        const option = button(localize(label), () => { if (!state.revealed) { state.chosen = label; render(); } }, "gp-option" + (state.chosen === label ? " is-selected" : ""));
         option.disabled = state.revealed;
         option.setAttribute("aria-pressed", state.chosen === label ? "true" : "false");
         list.appendChild(option);
@@ -311,10 +353,10 @@
       } else {
         const reveal = el("section", "", "gp-reveal");
         reveal.appendChild(el("p", state.chosen === caseItem.diagnosisLabel ? text("match") : text("differ"), "gp-result"));
-        reveal.appendChild(el("p", text("diagnosis") + ": " + caseItem.diagnosisLabel));
-        if (caseItem.clinicalAction) reveal.appendChild(el("p", text("action") + ": " + caseItem.clinicalAction));
+        reveal.appendChild(el("p", text("diagnosis") + ": " + localize(caseItem.diagnosisLabel)));
+        if (caseItem.clinicalAction) reveal.appendChild(el("p", text("action") + ": " + localize(caseItem.clinicalAction)));
         const points = el("ul", "", "gp-list");
-        (caseItem.teachingPoints || []).forEach(point => points.appendChild(el("li", (point.title ? point.title + ": " : "") + point.text)));
+        (caseItem.teachingPoints || []).forEach(point => points.appendChild(el("li", (point.title ? localize(point.title) + ": " : "") + localize(point.text))));
         if (points.childElementCount) {
           reveal.appendChild(el("h3", text("teaching")));
           reveal.appendChild(points);
@@ -364,5 +406,5 @@
     render();
   }
 
-  return { THEMES, COPY, matchesTheme, selectCases, optionsFor, partnerOf, contextIds, mount };
+  return { THEMES, COPY, matchesTheme, selectCases, optionsFor, displayOptions, partnerOf, contextIds, mount };
 });
