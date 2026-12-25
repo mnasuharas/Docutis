@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Reference subcategory checkpoint (2026-12-25)
+
+- Localized the single missing subcategory label (Extramammary Paget disease) shown in the card and opened reference detail. All subcategories assigned to the current 100 reference records now have German mappings; the DermNet citation title is kept verbatim, as before. No diagnosis or source records changed.
+
 ## Paired case source notes checkpoint (2026-12-24)
 
 - Localized the ten remaining explanations in the full post-reveal paired comparison. All 25 entries reaching that paragraph in the current 169-case registry now have German mappings; the other 144 do not reach this paragraph. This is coverage of that paragraph only, not the entire case module. Figure and modality mapping, source limits and original medical/review records remain unchanged.
