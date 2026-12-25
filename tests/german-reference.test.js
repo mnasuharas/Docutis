@@ -122,3 +122,35 @@ test("all eight structured reference profiles have German translations for every
     assert.deepEqual(missing, [], record.id);
   }
 });
+
+test("all active reference subcategories have German mappings, including the Paget subtype label without changing its citation title", () => {
+  const page = fixture("de");
+  page.load("outpatient-data.js");
+  page.load("outpatient-locale.js");
+  page.go("reference");
+  page.load("german-locale.js");
+  page.load("german-reference-locale.js");
+  const registry = page.w.DOCUTIS_DATA;
+  const dictionary = { ...page.w.DOCUTIS_GERMAN_LOCALE, ...page.w.DOCUTIS_GERMAN_REFERENCE };
+  for (const id of new Set(registry.diseases.map(record => record.subcategory))) {
+    const title = registry.subcategories.find(row => row.id === id).title;
+    assert.ok(Object.hasOwn(dictionary, title), id);
+  }
+  const title = registry.subcategories.find(row => row.id === "paget-disease").title;
+  assert.equal(title, "Extramammary Paget disease");
+  const node = { nodeType: 3, nodeValue: title };
+  page.body.childNodes.push(node);
+  page.language("de");
+  assert.equal(node.nodeValue, "Extramammärer Morbus Paget");
+  const source = registry.diseases.find(row => row.id === "extramammary-paget-disease").references.find(row => row.title === title);
+  assert.ok(source);
+  assert.equal(page.w.DOCUTIS_LOCALE.translate(source.title + " (opens in a new tab)"), title + " (öffnet sich in einem neuen Tab)");
+  page.language("en");
+  assert.equal(node.nodeValue, title);
+  page.language("tr");
+  const tr = node.nodeValue;
+  page.language("de");
+  assert.equal(node.nodeValue, "Extramammärer Morbus Paget");
+  page.language("tr");
+  assert.equal(node.nodeValue, tr);
+});
