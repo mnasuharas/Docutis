@@ -19,7 +19,7 @@ const statuses = new Set([
   "rejected_redundant",
   "rejected_teaching_value"
 ]);
-const adaptableLicenses = new Set(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"]);
+const adaptableLicenses = new Set(["CC BY 4.0", "CC BY 3.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"]);
 const verificationMethods = new Set(["histopathology", "expert_diagnosis", "source_dataset_diagnosis", "clinical_diagnosis", "laboratory_test", "unknown"]);
 const histopathologyValues = new Map([
   ["present_figure_caption", "figure_caption"],
@@ -31,7 +31,7 @@ const histopathologyValues = new Map([
 ]);
 const specialSiteValues = new Set(["face", "acral", "nail", "none"]);
 const localizationValues = new Set(["localization_ready", "localization_uncertain", "localization_not_ready"]);
-const allowedAcceptedLicenses = new Set(["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"]);
+const allowedAcceptedLicenses = new Set(["CC BY 4.0", "CC BY 3.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"]);
 const pairValues = new Set(["source_documented_pair", "same_lesion_confirmed", "not_a_pair", "unknown"]);
 
 function loadLedger() {
@@ -162,7 +162,7 @@ function validateLedger(ledger = loadLedger(), caseData = loadCaseData()) {
     if (row.status === "accepted") {
       if (row.integrated !== true || !cases.has(row.caseId)) throw new Error(`${row.id}: an accepted candidate must point at a real case`);
       if (!allowedAcceptedLicenses.has(row.license)) throw new Error(`${row.id}: accepted license must name an allowed version`);
-      if (!/4\.0|1\.0|publicdomain|public-domain/i.test(`${row.license}`)) {
+      if (!/4\.0|3\.0|1\.0|publicdomain|public-domain/i.test(`${row.license}`)) {
         throw new Error(`${row.id}: accepted license must be an explicit version`);
       }
       const caseItem = cases.get(row.caseId);
@@ -171,7 +171,7 @@ function validateLedger(ledger = loadLedger(), caseData = loadCaseData()) {
       if (row.partnerUrl && !urls.has(row.partnerUrl)) throw new Error(`${row.id}: accepted partner URL is not on the case`);
       for (const image of caseItem.images) {
         if (image.license !== row.license) throw new Error(`${row.id}: case image license does not match the ledger`);
-        if (!/^https:\/\/creativecommons.org\/licenses\/(?:by|by-sa)\/4\.0\/$/.test(image.licenseUrl) && image.license !== "CC0 1.0" && image.license !== "Public domain") {
+        if (!/^https:\/\/creativecommons.org\/licenses\/(?:by\/3\.0|by\/4\.0|by-sa\/4\.0)\/$/.test(image.licenseUrl) && image.license !== "CC0 1.0" && image.license !== "Public domain") {
           throw new Error(`${row.id}: license URL must name the explicit deed`);
         }
       }

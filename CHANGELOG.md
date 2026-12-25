@@ -4,6 +4,12 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Sixteen pediatric, mucosal and Fitzpatrick IV–VI cases
+
+- Add 16 cases as 8 comparisons, bringing the library to 229 cases and 116 true clinical-dermoscopic pairs: 5 pediatric cases, 4 mucosal cases (one of them a child) and 8 cases with a Fitzpatrick type of IV, V or VI stated in the source. They include acral melanoma in situ, oral mucosal melanoma, aplasia cutis, a pigmented Spitz nevus of the lip and Darier disease.
+- Images come from 16 open-access articles with a stated consent (15 CC BY 4.0, 1 CC BY 3.0). English, Turkish and German text is included. See [the source audit](SOURCE_AUDIT_20261225_PEDIATRIC_MUCOSAL_SKIN_TYPES.md).
+- All 16 are clinician review required. No earlier case, fingerprint or review decision changed.
+
 ### Twenty emergency and inflammatory cases
 
 - Add 20 cases as 10 comparisons, bringing the library to 213 cases and 113 true clinical-dermoscopic pairs. They cover red legs, leg ulcers, blistering rashes, palm and sole rashes, ring-shaped rashes and severe drug reactions, including necrotizing fasciitis, toxic epidermal necrolysis, DRESS, eczema herpeticum and bullous erysipelas.

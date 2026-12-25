@@ -1469,7 +1469,7 @@
     if (language !== "de" || window.DOCUTIS_GERMAN_CASE_LOCALE) return Promise.resolve();
     if (!germanCasesPending) germanCasesPending = new Promise(function (resolve) {
       const script = document.createElement("script");
-      script.src = "german-case-locale.js?v=emergency-20261225";
+      script.src = "german-case-locale.js?v=pediatric-20261225";
       script.onload = resolve;
       script.onerror = function () { germanCasesPending = null; script.remove(); resolve(); };
       document.head.appendChild(script);

@@ -12526,6 +12526,853 @@ row({
  "dateChecked": "2026-12-25",
  "integrated": true,
  "caseId": "case-e20261225-20"
+}),
+
+row({
+ "id": "cand-p20261225-01",
+ "goal": 41,
+ "diagnosisLabel": "Reticulated acanthoma with sebaceous differentiation",
+ "sourceLabel": "Chamninawakul P and coauthors, Dermatopathology 2026 (PMC12821508)",
+ "sourceUrl": "https://doi.org/10.3390/dermatopathology13010004",
+ "partnerUrl": "https://doi.org/10.3390/dermatopathology13010004",
+ "author": "Chamninawakul P and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left upper back",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Very dark color and uneven shape cannot be judged safely by eye; here the authors suspected melanoma, and only tissue showed a benign growth.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/01-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "dermatopathology-13-00004-g001.jpg",
+   "sourceSha256": "dd3dd8c20a06fcaa512f748d6c52f1eeedd856a633a8e2d9f6fcf1df6c0390bb",
+   "box": [
+    8,
+    8,
+    742,
+    700
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 734 by 692 px",
+   "assetSha256": "73b5c32f1faf6891e02883cc20d65830d9c8ebcce51bd8590c681611ff288906",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    734,
+    692
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states that informed consent was obtained from all subjects involved in the paper. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a net-like epithelial growth with clusters of mature sebaceous cells and melanin on punch biopsy, without atypia. The lesion had been noticed for about five years. The article describes dermoscopy in words, but no dermoscopic image is used here. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-01"
+}),
+
+row({
+ "id": "cand-p20261225-02",
+ "goal": 41,
+ "diagnosisLabel": "Pigmented basal cell carcinoma",
+ "sourceLabel": "Simão B and coauthors, JAAD Case Reports 2026 (PMC13571254)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.07.061",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2026.07.061",
+ "author": "Simão B and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical_and_dermoscopy",
+ "pairedStatus": "source_documented_pair",
+ "site": "Right temple",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Plugged openings do not prove a harmless keratosis; blue-gray areas with curved vessels in a growing papule call for a tissue sample.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/02-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "gr1.webp",
+   "sourceSha256": "91763d0bdfe7d0d0f01ffada93c48b58a9d02202fd85ccf6cf7ed191af214bd0",
+   "box": [
+    330,
+    180,
+    870,
+    720
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 540 by 540 px",
+   "assetSha256": "ef2fae9d7d8dbf8331dd117cbe4ff0d0a177c1698399c3e5ddaadd1953d7326a",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    540,
+    540
+   ]
+  },
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/02-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 2",
+   "panel": "B",
+   "sourceFile": "gr2.webp",
+   "sourceSha256": "d374d0c1af6d2077d138f8db66f30789fe1fbe41dd4ca4cb111cf8f631a4d7a2",
+   "box": [
+    230,
+    1290,
+    1150,
+    2150
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 920 by 860 px",
+   "assetSha256": "38e397de8a99c5873b930ad0b3c4ba9ffbd2c2b1eaadf4e8a8bb8b2f7c667fb3",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    920,
+    860
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written consent to publish photographs and medical information. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports basaloid tumor nests with peripheral palisading, stromal clefts and prominent melanin; no seborrheic keratosis was found. The dermoscopic image is the polarized panel, cropped to leave out the printed arrow and letter. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-02"
+}),
+
+row({
+ "id": "cand-p20261225-03",
+ "goal": 41,
+ "diagnosisLabel": "Congenital melanocytic nevus",
+ "sourceLabel": "Bao C and coauthors, Clinical Case Reports 2024 (PMC10837041)",
+ "sourceUrl": "https://doi.org/10.1002/ccr3.8241",
+ "partnerUrl": "https://doi.org/10.1002/ccr3.8241",
+ "author": "Bao C and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Palm, little-finger side",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Presence since birth is reassuring but not enough; a new firm nodule inside an old pigmented patch needs tissue assessment.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/03-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "CCR3-12-e8241-g003.jpg",
+   "sourceSha256": "ed2526ddcf1aeda2b40f9c4af926a9b9343bdaf489e8207c2515fc1315a5262b",
+   "box": [
+    60,
+    130,
+    480,
+    540
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 420 by 410 px",
+   "assetSha256": "bb9f6e653d7e89106b37cf54294d5685e87bc326153fd22ca4602784dc3053d2",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    420,
+    410
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish case details. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports nests and sheets of melanocytic cells in the dermis, consistent with congenital nevus, without atypical nevus cells in the firm nodule. The patient was an adult; the article does not state her skin phototype. The red circle belongs to the original figure. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-03"
+}),
+
+row({
+ "id": "cand-p20261225-04",
+ "goal": 41,
+ "diagnosisLabel": "Acral lentiginous melanoma in situ",
+ "sourceLabel": "Brazen BC and coauthors, Cureus 2020 (PMC7336622)",
+ "sourceUrl": "https://doi.org/10.7759/cureus.8424",
+ "partnerUrl": "https://doi.org/10.7759/cureus.8424",
+ "author": "Brazen BC and coauthors",
+ "license": "CC BY 3.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Right sole",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Check the soles in every skin tone; a dark patch that grows and is joined by new ones needs urgent assessment and biopsy.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/04-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "cureus-0012-00000008424-i01.jpg",
+   "sourceSha256": "13e823efce95af0fb0409208d6086d7013dd6bc26852dede211ba47a34cdbc75",
+   "box": [
+    110,
+    85,
+    600,
+    490
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 490 by 405 px",
+   "assetSha256": "8533b6a056172ebe3ee4b509d5cc43a2db52f8ce3090d4f17dace15c0e7abf81",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    490,
+    405
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states that consent was obtained by all participants in the study. The article is CC BY 3.0 and credits no third party on this figure. Histopathology. The article reports malignant melanocytes growing in lentiginous, nested and pagetoid patterns in shave biopsies, with SOX10 staining, consistent with melanoma in situ of acral lentiginous type. The red arrow belongs to the original figure and could not be cropped away. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-04"
+}),
+
+row({
+ "id": "cand-p20261225-05",
+ "goal": 41,
+ "diagnosisLabel": "Pigmented demodicosis",
+ "sourceLabel": "Jen S and coauthors, Skin Health and Disease 2025 (PMC12480740)",
+ "sourceUrl": "https://doi.org/10.1093/skinhd/vzaf054",
+ "partnerUrl": "https://doi.org/10.1093/skinhd/vzaf054",
+ "author": "Jen S and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "dermoscopy",
+ "pairedStatus": "not_a_pair",
+ "site": "Left cheek",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Itchy, brown, scaly cheeks are not always eczema or simple pigmentation; think of mites in the follicles and look for a targeted test.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/05-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 2",
+   "panel": "whole figure",
+   "sourceFile": "vzaf054f2.jpg",
+   "sourceSha256": "3bd21da8c84b339ccf7f0a758a4af7d02f12b417900d05570b7e4e43a899c16b",
+   "box": [
+    90,
+    100,
+    580,
+    535
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 490 by 435 px",
+   "assetSha256": "86cbf669766b45b0169e426a7897c941c32cd3dbc4c606f04c785a3b6502287e",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    490,
+    435
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written patient consent for publication. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports Demodex organisms in hair follicles on a punch biopsy of the left cheek; fungal microscopy and culture were negative. This crop leaves out the area marked by the authors, where they describe cone-shaped follicular filaments. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-05"
+}),
+
+row({
+ "id": "cand-p20261225-06",
+ "goal": 41,
+ "diagnosisLabel": "Darier disease",
+ "sourceLabel": "Khan S and coauthors, Skin Health and Disease 2023 (PMC10690643)",
+ "sourceUrl": "https://doi.org/10.1002/ski2.282",
+ "partnerUrl": "https://doi.org/10.1002/ski2.282",
+ "author": "Khan S and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "dermoscopy",
+ "pairedStatus": "not_a_pair",
+ "site": "Scalp",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Angular openings with thick plugs, lesions since childhood and similar lesions in relatives point to an inherited disorder; confirm with a biopsy.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/06-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 3",
+   "panel": "A",
+   "sourceFile": "SKI2-3-e282-g003.jpg",
+   "sourceSha256": "5d1de2a46af57a45b5342f2efca57bb22078bec171a8f6ead70fb7f36de456aa",
+   "box": [
+    110,
+    90,
+    600,
+    570
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 490 by 480 px",
+   "assetSha256": "32c136d86979721e7d2e24bbd5c6728eb0125c99843c0579d3c157de2870e95c",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    490,
+    480
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written consent to publish photographs and medical information. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article describes a biopsy-proven case, confirmed by histology; the mother and a sister had similar lesions without a diagnosis. It also reports that the white halo and vessels often described in this disease were not visible here. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-06"
+}),
+
+row({
+ "id": "cand-p20261225-07",
+ "goal": 41,
+ "diagnosisLabel": "Oral squamous papilloma",
+ "sourceLabel": "Costa JA and coauthors, Case Reports in Dentistry 2025 (PMC12206567)",
+ "sourceUrl": "https://doi.org/10.1155/crid/6293919",
+ "partnerUrl": "https://doi.org/10.1155/crid/6293919",
+ "author": "Costa JA and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left side of the tongue",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "A single small bump with finger-like projections is often benign, but a lasting change in the mouth should still be examined under the microscope.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/07-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "CRID2025-6293919.001.jpg",
+   "sourceSha256": "fed3ca2cbdac32f0bf87cc10e59a1e714b9c1bb661d58fde97bcd61d395ab17e",
+   "box": [
+    0,
+    2,
+    355,
+    376
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 355 by 374 px",
+   "assetSha256": "c4e4886899cc2957959f2eca35bef9eeb66134d3288964786455062ca2e2ed6f",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    355,
+    374
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states signed written consent to publish photographs and data. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports thread-like connective tissue papillae covered by thickened, keratinized epithelium, without signs of malignancy. It links this lesion type to human papillomavirus, but reports no virus test for this patient. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-07"
+}),
+
+row({
+ "id": "cand-p20261225-08",
+ "goal": 41,
+ "diagnosisLabel": "Erosive oral lichen planus",
+ "sourceLabel": "Nwogu O and coauthors, JAAD Case Reports 2026 (PMC13091930)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.03.012",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2026.03.012",
+ "author": "Nwogu O and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left side of the tongue",
+ "verificationStrength": "article_clinical_statement",
+ "verificationMethod": "clinical_diagnosis",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "White lines beside sore red areas suggest an inflammatory cause; look at the skin and genital area too, and follow up long-lasting mouth sores.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/08-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "gr1.jpg",
+   "sourceSha256": "848e344524d80852e9e2785e865b53ef7e2c9c2a1099d93319cb82f65c0fb2fe",
+   "box": [
+    5,
+    170,
+    430,
+    530
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 425 by 360 px",
+   "assetSha256": "9ccb99b21294ef0a4051caca205061387d4c320d10c76c8dbcb254ec11e2779a",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    425,
+    360
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written consent to publish photographs and medical information. The article is CC BY 4.0 and credits no third party on this figure. This is a clinical diagnosis for the tongue: the article says no mucosal biopsy was taken. Histopathology of an arm plaque showed lichenoid interface dermatitis, and the authors judged the whole picture as oral and cutaneous lichen planus. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-08"
+}),
+
+row({
+ "id": "cand-p20261225-09",
+ "goal": 41,
+ "diagnosisLabel": "Tinea capitis (kerion)",
+ "sourceLabel": "Wei S and coauthors, Medicine 2022 (PMC9276258)",
+ "sourceUrl": "https://doi.org/10.1097/MD.0000000000028936",
+ "partnerUrl": "https://doi.org/10.1097/MD.0000000000028936",
+ "author": "Wei S and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Scalp, occipital area",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "In a child with a swollen, crusted scalp plaque, ask about pets and test for fungus early; antibiotics alone did not help here.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/09-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "medi-101-e28936-g001.jpg",
+   "sourceSha256": "77c0864294bda0bdb66c7df6138687c64e6167e6cb7aac5683472e6ac5a9f980",
+   "box": [
+    180,
+    100,
+    680,
+    620
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 500 by 520 px",
+   "assetSha256": "bf8169600a291ab366705142af8d581e9a7a928e0b579b196963376a3a187054",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    500,
+    520
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent from the patient's parents to publish images. The article is CC BY 4.0 and credits no third party on this figure. Laboratory tests: the article reports spores outside the hair on potassium hydroxide microscopy and growth of Microsporum gypseum in fungal culture. The six-year-old child had a guinea pig at home. The article is inconsistent about the sex of the child. No histopathology is given. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-09"
+}),
+
+row({
+ "id": "cand-p20261225-10",
+ "goal": 41,
+ "diagnosisLabel": "Membranous aplasia cutis congenita",
+ "sourceLabel": "Bitar RA and coauthors, JAAD Case Reports 2025 (PMC12648715)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.09.022",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2025.09.022",
+ "author": "Bitar RA and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical_and_dermoscopy",
+ "pairedStatus": "source_documented_pair",
+ "site": "Top of the scalp, midline",
+ "verificationStrength": "article_clinical_statement",
+ "verificationMethod": "clinical_diagnosis",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "A hairless midline scalp spot present at birth should not be scraped or cut without thought; first consider whether imaging of deeper structures is needed.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/10-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "gr1.jpg",
+   "sourceSha256": "b940c79e39b1cc7fb2ba950286663ff1cb8b56cd1f6de483d1b6f6281fdfbe6a",
+   "box": [
+    180,
+    250,
+    560,
+    620
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 380 by 370 px",
+   "assetSha256": "850f056bba1412a42a0138981be9b37606ec4660b55190f4b0bab405eb48ca44",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    380,
+    370
+   ]
+  },
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/10-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 2",
+   "panel": "whole figure",
+   "sourceFile": "gr2.jpg",
+   "sourceSha256": "352ada3c770928bf2137fcea6d141e57339c50c46d0da1acb494aac381b5c09a",
+   "box": [
+    60,
+    150,
+    520,
+    620
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 460 by 470 px",
+   "assetSha256": "a8a6a29ae76ab72af46c84522a00d5498601449ccaa38e9b81c797522dd3ce54",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    460,
+    470
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written consent from the patient or legal guardian to publish photographs and medical information. The article is CC BY 4.0 and credits no third party on this figure. This is a clinical diagnosis in a two-month-old girl; the article gives no histopathology or laboratory result and calls this disease a clinical diagnosis. A head ultrasound was within normal limits, and no magnetic resonance imaging was done. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-10"
+}),
+
+row({
+ "id": "cand-p20261225-11",
+ "goal": 41,
+ "diagnosisLabel": "Cutaneous leishmaniasis",
+ "sourceLabel": "Al-Dabbagh J and coauthors, Medicine 2026 (PMC13844128)",
+ "sourceUrl": "https://doi.org/10.1097/MD.0000000000051853",
+ "partnerUrl": "https://doi.org/10.1097/MD.0000000000051853",
+ "author": "Al-Dabbagh J and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Right ring finger and dorsum of the hand",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "A sore finger that does not heal for months, with a second nodule on the hand, needs a smear for parasites and a travel or residence history.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/11-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 2",
+   "panel": "A",
+   "sourceFile": "medi-105-e51853-g002.webp",
+   "sourceSha256": "bf4af9f394c27c0a079fb56cff8dd87f91bc0013b6d33398d9bcf70496cc867e",
+   "box": [
+    60,
+    130,
+    520,
+    790
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 460 by 660 px",
+   "assetSha256": "716eb21dd727597ddcf104b4c2b7d71faa01fe538213806834006d9bb1cee2da",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    460,
+    660
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent from the parents of this patient to publish images. The article is CC BY 4.0 and credits no third party on this figure. Laboratory test: the article reports that a smear test confirmed cutaneous leishmaniasis in this ten-year-old girl. The parasite species is not given for her, and no histopathology is reported. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-11"
+}),
+
+row({
+ "id": "cand-p20261225-12",
+ "goal": 41,
+ "diagnosisLabel": "Cutaneous Rosai-Dorfman disease",
+ "sourceLabel": "El Maati M and coauthors, Oxford Medical Case Reports 2026 (PMC13283435)",
+ "sourceUrl": "https://doi.org/10.1093/omcr/omag102",
+ "partnerUrl": "https://doi.org/10.1093/omcr/omag102",
+ "author": "El Maati M and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Posterior thigh",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "A single purple lump has many causes, including infection, tumor and rare histiocyte disease; take tissue and ask for special stains.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/12-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "omag102f1.jpg",
+   "sourceSha256": "8d9f633f7d1fadc606aa443e08d6355f77796bca0465c6ac68c9369b891ada5d",
+   "box": [
+    150,
+    830,
+    570,
+    1250
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 420 by 420 px",
+   "assetSha256": "a903b81c6577d45230db4a484ab1ea39fb0de1ef6e878f6562bf75fa8a42cd22",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    420,
+    420
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a dense dermal infiltrate with large histiocytes containing intact cells; they stained for S100 and CD163 but not CD1a. Stains for fungi and bacteria were negative, and imaging showed no abnormality outside the skin. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-12"
+}),
+
+row({
+ "id": "cand-p20261225-13",
+ "goal": 41,
+ "diagnosisLabel": "Pigmented Spitz nevus",
+ "sourceLabel": "Teixeira J and coauthors, JAAD Case Reports 2026 (PMC12890817)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.12.035",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2025.12.035",
+ "author": "Teixeira J and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical_and_dermoscopy",
+ "pairedStatus": "source_documented_pair",
+ "site": "Lower lip, vermilion",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "A balanced, star-like pattern in a young child favors a benign nevus, but color on the lip still deserves careful examination.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/13-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "gr1.jpg",
+   "sourceSha256": "53a4f1530d34caa2f2dccc95034fcb89173fc82f71e72bd628b60fbcedd10a9d",
+   "box": [
+    225,
+    326,
+    577,
+    676
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 352 by 350 px",
+   "assetSha256": "1e4caa0a9d612dfae55c10d04b5e97e58bb009313c0b2c2d89758ec564426811",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    352,
+    350
+   ]
+  },
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/13-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 2",
+   "panel": "whole figure",
+   "sourceFile": "gr2.jpg",
+   "sourceSha256": "72a46d865dd5ce93a67674f94b1d9ac47a2fe6afa97539b58b036042c7994460",
+   "box": [
+    100,
+    60,
+    560,
+    520
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 460 by 460 px",
+   "assetSha256": "a9e79de0bb55195a50e9f6e2db12ef11f583b042223c9e522c2bd2a350e989df",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    460,
+    460
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written consent from the patient or legal guardian to publish photographs and medical information. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a symmetrical, well-circumscribed junctional growth of epithelioid and spindle melanocytes in nests, without significant atypia, on excisional biopsy. The patient was a seven-year-old boy; the clinical image is cropped to the lower lip. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-13"
+}),
+
+row({
+ "id": "cand-p20261225-14",
+ "goal": 41,
+ "diagnosisLabel": "Oral mucosal melanoma",
+ "sourceLabel": "Ramachandran M and coauthors, Case Reports in Dentistry 2026 (PMC13633550)",
+ "sourceUrl": "https://doi.org/10.1155/crid/4381566",
+ "partnerUrl": "https://doi.org/10.1155/crid/4381566",
+ "author": "Ramachandran M and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Upper front gum and palate",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "New black color in the mouth with a mass or loose teeth needs urgent assessment and a biopsy, even without pain at first.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/14-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "CRID-2026-4381566-g007.webp",
+   "sourceSha256": "732e45dfa92f3fe4e067d54a6db6360143035acaf1f6b3464540bbd0572e492d",
+   "box": [
+    0,
+    0,
+    600,
+    445
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 600 by 445 px",
+   "assetSha256": "49fada8ec3a09451186ceb94734239aedc2ac1b5ce3e55b3b5beebf3362dfbb5",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    600,
+    445
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports sheets of heavily pigmented atypical cells in the gum on incisional biopsy, positive for SOX10, HMB-45 and Melan-A. Metastatic melanoma had already been found in a liver biopsy before the mouth was examined. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-14"
+}),
+
+row({
+ "id": "cand-p20261225-15",
+ "goal": 41,
+ "diagnosisLabel": "Tinea corporis",
+ "sourceLabel": "Yamunaraj SD and coauthors, Cureus 2026 (PMC13560901)",
+ "sourceUrl": "https://doi.org/10.7759/cureus.114320",
+ "partnerUrl": "https://doi.org/10.7759/cureus.114320",
+ "author": "Yamunaraj SD and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "dermoscopy",
+ "pairedStatus": "not_a_pair",
+ "site": "Body skin; exact site not stated",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "When scale gathers at a moving edge instead of covering the whole patch, take a scraping from that edge and test for fungus.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/15-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 1",
+   "panel": "A",
+   "sourceFile": "cureus-0018-00000114320-i01.webp",
+   "sourceSha256": "b42d1537d22cd3d5d5c464e3a29ccac84f20a789a5d4ca43995d1c06653c3b09",
+   "box": [
+    75,
+    80,
+    430,
+    528
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 355 by 448 px",
+   "assetSha256": "9ed3ade01db32136eab6d4307d1c394d9f3fe364b8b910acfcd8c4202832df4d",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    355,
+    448
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent from all participants before enrollment. The article is CC BY 4.0 and credits no third party on this figure. Laboratory test: the study included only adults whose skin scraping was positive on potassium hydroxide microscopy. No age, sex, body site or fungal species is given for this image. The authors’ arrows and letter lie outside this crop. No histopathology is given. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-15"
+}),
+
+row({
+ "id": "cand-p20261225-16",
+ "goal": 41,
+ "diagnosisLabel": "Plaque psoriasis",
+ "sourceLabel": "Tartaglia J and coauthors, Clinical Case Reports 2024 (PMC11635392)",
+ "sourceUrl": "https://doi.org/10.1002/ccr3.9209",
+ "partnerUrl": "https://doi.org/10.1002/ccr3.9209",
+ "author": "Tartaglia J and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "dermoscopy",
+ "pairedStatus": "not_a_pair",
+ "site": "Right side of the chest",
+ "verificationStrength": "article_clinical_statement",
+ "verificationMethod": "clinical_diagnosis",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "Evenly spread dots with white scale support psoriasis; look at the elbows, scalp, ears and diaper area of an infant as well.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-pediatric-mucosal/16-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 2",
+   "panel": "whole figure",
+   "sourceFile": "CCR3-12-e9209-g001.jpg",
+   "sourceSha256": "45a01451bbb4f33641dddb99d07408c67163e522beff29fcf118b7e68599e13a",
+   "box": [
+    140,
+    5,
+    520,
+    365
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 380 by 360 px",
+   "assetSha256": "854310c4b84102348701d7804eb8acb158dd3936eeca0674bbad7849c12889f3",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    380,
+    360
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent from the parents to publish case details. The article is CC BY 4.0 and credits no third party on this figure. This is a clinical and dermoscopic diagnosis; no histopathology or laboratory result is given. The plaque lay on a birthmark made of capillaries, and pinpoint bleeding after scraping was seen. The article gives the age as eleven months, but its text places this plaque later. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-p20261225-16"
 })
     ])
   });
