@@ -36,7 +36,9 @@
     "The requested entry was not found.": "Der angeforderte Eintrag wurde nicht gefunden.",
     "← All Practice Chapters": "← Alle Praxiskapitel",
     "Related Docutis Reference Pages": "Zugehörige Docutis-Nachschlageeinträge",
-    "← All Patient Notes": "← Alle Patientenhinweise"
+    "← All Patient Notes": "← Alle Patientenhinweise",
+    "Topical Therapy & Corticosteroid Guide": "Leitfaden topische Therapie und Glukokortikosteroide",
+    "Interactive Clinical Decision Trees": "Interaktive klinische Entscheidungsbäume"
   };
   // Same labels as the main site's top navigation, so the two pages read as one site.
   const navLabels = {
@@ -113,6 +115,13 @@
     const chapterTab = link(tabs, say("Chapters", "Hastalıklar") + " · " + Object.keys(chapters).length, "praxis.html");
     const handoutTab = link(tabs, say("Patient Information", "Hasta Bilgilendirme") + " · " + Object.keys(handouts).length, "praxis.html?view=handouts");
     (handoutList ? handoutTab : chapterTab).setAttribute("aria-current", "page");
+
+    if (!handoutList) {
+      const tools = add(root, "nav", "", "praxis-tool-links");
+      tools.setAttribute("aria-label", language.value === "de" ? "Praxiswerkzeuge" : language.value === "tr" ? "Poliklinik araçları" : "Practice tools");
+      link(tools, say("Topical Therapy & Corticosteroid Guide", "Topikal Tedavi ve Kortikosteroid Rehberi"), "index.html#topicalGuideModule");
+      link(tools, say("Interactive Clinical Decision Trees", "Etkileşimli Klinik Karar Ağaçları"), "index.html#decisionTreesModule");
+    }
 
     const label = add(root, "label", "", "praxis-search");
     add(label, "span", say("Search in German or Turkish", "Tanı veya konu ara"), "praxis-search-label");
