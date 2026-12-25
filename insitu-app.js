@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "nail-refs-20261208";
+  const STAMP = "general-practice-20261225";
   const BASE_SCRIPTS = ["insitu-data.js", "insitu-clue-media.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -432,6 +432,14 @@
     }
     view.saved = persist();
     view.answered = { choice, ok, decision, confidence: view.confidence };
+    window.DOCUTIS_WEAK_SPOT?.record({
+      caseId: image.id,
+      source: "insitu",
+      diagnosis: image.diagnosis && image.diagnosis.en || (image.cls === "in_situ" ? "Melanoma in situ" : "Other diagnoses"),
+      category: image.cls === "in_situ" ? "Melanoma in situ" : "Other diagnoses",
+      chosen: choice === "in_situ" ? "Melanoma in situ" : "Other diagnoses",
+      correct: ok
+    });
     render("feedback");
   }
 

@@ -22,6 +22,7 @@
   const say = (en, turkish, de) => tr() ? turkish : document.documentElement.lang === "de" ? (de || window.DOCUTIS_LOCALE.translate(en) || en) : en;
   const catalog = [
     { id: "trainingModule", group: "learn", alsoIn: ["patterns"], art: "mixed", title: ["One Lesion at a Time", "Her Seferinde Bir Lezyon"], description: ["Build an impression, open the available views, then compare with the source.", "İlk izlenimini seç, mevcut görüntüleri aç ve kaynakla karşılaştır."], tag: ["Mixed case practice", "Karma vaka çalışması"] },
+    { id: "generalPracticeModule", group: "learn", art: "library", title: ["General Dermatology Practice", "Genel Dermatoloji Pratiği"], description: ["Practise context-only clinical cases by theme, then review stored teaching.", "Bağlam vakalarını temaya göre çalış, ardından kayıtlı öğretimi incele."], tag: ["Context case practice", "Bağlam vakası çalışması"] },
     { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Start with twelve paired cases in five short lessons, or browse the full collection.", "Beş kısa derste 12 eşleşmiş vakayla başla veya tüm koleksiyona göz at."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
     { id: "patternContextModule", group: "patterns", art: "pattern", title: ["Pattern and Context", "Patern ve Bağlam"], description: ["Mark a dermoscopic finding and see how its significance changes with age, site and evolution.", "Dermoskopik bulguyu işaretle, anlamının yaşa, yerleşime ve değişim öyküsüne göre nasıl değiştiğini incele."], tag: ["Context in dermoscopy", "Dermoskopide bağlam"] },
     { id: "guidedPatternModule", group: "patterns", art: "pattern", title: ["Key Patterns in Real Images", "Gerçek Görüntülerde Önemli Paternler"], description: ["Compare two dermoscopy images and locate the structure before revealing the diagnosis.", "İki dermoskopi görüntüsünü karşılaştır, yapıyı bul ve ardından kaynak tanısını aç."], tag: ["Guided pattern lessons", "Rehberli patern dersleri"] },
@@ -126,7 +127,7 @@
     label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "scalpHairModule" ? say("Scalp & Hair", "Saçlı Deri ve Saç Hastalıkları", "Kopfhaut & Haare") : current === "hairnailCasesModule" ? say("Hair & Nail Cases", "Saç ve Tırnak Vakaları", "Haar- & Nagelfälle") : current === "topicalGuideModule" ? say("Topical Therapy", "Topikal Tedavi") : current === "decisionTreesModule" ? say("Decision Trees", "Karar Ağaçları") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
-      // Every screen except the landing page needs one level-1 heading; the toolbar label is hidden on small screens and the hubs have no toolbar.
+      // Every screen except the landing page needs one level-1 heading.
       title.textContent = current === "learn" ? say("Case Studio", "Vaka Eğitimleri") : current === "patterns" ? say("Pattern Studio", "Patern Eğitimleri") : label.textContent;
       title.hidden = current === "home";
     }
@@ -138,10 +139,10 @@
       document.title = moduleTitle + " | Docutis";
     } else document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
   }
-  // Each case screen loads only the script groups it draws from; case-loader.js adds the groups those build on.
   const caseGroups = {
     caseModule: ["cases"],
     trainingModule: ["training"],
+    generalPracticeModule: ["practice"],
     patternModule: ["pattern"],
     subtleClueModule: ["clues"],
     contrastLabModule: ["contrast"],
@@ -171,7 +172,6 @@
     load();
   }
 
-  // The In Situ Hunter script is fetched when idle or the first time its screen opens; its own observer takes over once it runs.
   function prepareInSituScreen(screen) {
     if (!screen || !window.DOCUTIS_LOAD_INSITU) return;
     const holder = screen.querySelector("#inSituApp");
@@ -253,8 +253,7 @@
   }
   function initialize() {
     translate(); show(route(window.location.hash));
-    // Capture reveals the destination before existing learning-path handlers open
-    // a case, protocol or quiz and move focus into it.
+    // Capture reveals the destination before other handlers move focus into it.
     document.addEventListener("click", event => {
       if (event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest?.("a[href]"); if (!link || link.target === "_blank" || link.hasAttribute("download")) return;

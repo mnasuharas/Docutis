@@ -1686,6 +1686,6 @@
   "Benign sebaceous": "İyi huylu sebase lezyonlar",
   "Melanocytic malignancies": "Melanositik maligniteler"
 });
-  Object.assign(entries, {"Foundation":"Temel Eğitim", "benign":"İyi huylu", "proposal":"Öneri"});
+  Object.assign(entries, {"Foundation":"Temel Eğitim", "benign":"İyi huylu", "proposal":"Öneri", "Open general dermatology practice":"Genel dermatoloji pratiğini aç"});
   window.DOCUTIS_TRAINING_LOCALE = Object.freeze(entries);
 })();

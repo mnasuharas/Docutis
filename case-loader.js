@@ -4,15 +4,16 @@
   if (!caseTemplate) return;
   const scriptNodes = template => template ? Array.from(template.content.querySelectorAll("script[src]")) : [];
   const sources = template => scriptNodes(template).map(script => script.getAttribute("src"));
-  // Every script in the case template names the group it belongs to. A screen asks for its own group, and the groups it
-  // builds on come with it. Asking for nothing loads every group, which is how the whole bundle behaved before.
+  // A screen loads its own group plus the groups that group needs. No argument loads every group.
   const entries = scriptNodes(caseTemplate).map(script => ({ src: script.getAttribute("src"), group: script.getAttribute("data-group") || "core" }));
   const needs = {
     cases: ["core"],
     sources: [],
     patterndata: [],
     pattern: ["core", "patterndata"],
-    training: ["core", "patterndata"],
+    trainkit: ["core"],
+    training: ["trainkit", "patterndata"],
+    practice: ["trainkit"],
     cluedata: ["core"],
     clues: ["cluedata"],
     contrastdata: ["cluedata"],
@@ -54,8 +55,7 @@
     });
   }
 
-  // Scripts still run one after another, in page order, because later files read what earlier ones define. The browser is told
-  // about the whole list first, so the downloads overlap instead of queueing behind each other's round trips.
+  // Scripts run in page order because later files read earlier ones; preloading lets the downloads overlap.
   function preload(paths) {
     paths.forEach(path => {
       if (preloaded.has(path)) return;
@@ -78,17 +78,12 @@
     return running.get(path);
   }
 
-  // locale-core.js ships the strings the home screen needs. The full Turkish
-  // drafts load once, either when a case module opens in Turkish, when the
-  // browser is idle in Turkish, or when the reader switches to Turkish.
-  // Existing entries always win, so the result is identical to loading both
-  // files up front.
+  // The full Turkish text loads once, on demand or when idle. Existing entries always win.
   function loadLocale() {
     if (!localePending) {
       localePending = (async () => {
         preload(localePaths);
-        // Register each dictionary as soon as it arrives, so reference text in Turkish does not wait for the two large
-        // case dictionaries that follow it in the list.
+        // Register each dictionary on arrival, so reference text does not wait for the large case ones.
         const extended = new Set();
         const extendReady = () => {
           const locale = window.DOCUTIS_LOCALE;
@@ -141,9 +136,7 @@
   };
   window.DOCUTIS_LOAD_LOCALE = loadLocale;
 
-  // The In Situ Hunter shell is only needed once its screen opens, so it stays
-  // off the critical path: studio.js asks for it on navigation and the browser
-  // fetches it when idle, which also keeps it available offline.
+  // In Situ Hunter loads on navigation or when idle, which also keeps it available offline.
   function makeLoader(pathsOrId, skipEmpty) {
     const paths = Array.isArray(pathsOrId) ? pathsOrId : sources(document.getElementById(pathsOrId));
     let pending;

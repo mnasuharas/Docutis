@@ -27,9 +27,9 @@
   <link rel="stylesheet" href="pink-case.css?v=brand-b2-20261208">
   <link rel="stylesheet" href="source-study.css?v=20261202-1">
   <link rel="stylesheet" href="contrast-lab.css?v=brand-b2-20261208">
-  <link rel="stylesheet" href="studio.css?v=topical-trees-20261225">
+  <link rel="stylesheet" href="studio.css?v=general-practice-20261225d">
   <link rel="stylesheet" href="mimic.css?v=blind-transfer-1">
-  <link rel="stylesheet" href="insitu.css?v=nail-refs-20261208">
+  <link rel="stylesheet" href="insitu.css?v=general-practice-20261225">
   <link rel="stylesheet" href="praxis-pilot.css?v=brand-b2-20261208">
 
 </head>
@@ -258,6 +258,10 @@
     <details class="studio-context"><summary data-no-translate data-en="Education &amp; Source Notes" data-tr="Eğitim ve Kaynak Notları">Education &amp; Source Notes</summary><p class="case-disclaimer">Unknown lesions from the case library, one at a time: look, commit to a working impression, open dermoscopy where it is stored, then reveal the source diagnosis and its verification. Training only. It is not a diagnostic device, an exam, or a certificate, and it gives no score. Sessions are curated for teaching coverage and do not reflect how often lesions occur.</p></details>
     <div class="module-preview" data-for="trainingApp" data-preview-en="Inspect an unknown lesion, record a working impression, open any available dermoscopy view, then compare with the source diagnosis and verification. The interactive exercise loads here when available." data-preview-tr="Lezyonu incele, ilk izlenimini kaydet, varsa dermoskopi görüntüsünü aç ve ardından kaynak tanısı ile doğrulama bilgisini karşılaştır. Etkileşimli çalışma hazır olduğunda burada açılır." data-de="Betrachte eine unbekannte Läsion, halte deinen Ersteindruck fest, öffne verfügbare Dermatoskopiebilder und vergleiche ihn mit der Quelldiagnose. Die Übung erscheint hier, sobald sie geladen ist."><p>Inspect an unknown lesion, record a working impression, open any available dermoscopy view, then compare with the source diagnosis and verification.</p><p>Lezyonu incele, ilk izlenimini kaydet, varsa dermoskopi görüntüsünü aç ve ardından kaynak tanısı ile doğrulama bilgisini karşılaştır.</p><p class="module-preview-note">The interactive exercise loads here when available. / Etkileşimli çalışma hazır olduğunda burada açılır.</p></div>
     <div id="trainingApp" class="training-app js-only" tabindex="-1"></div>
+  </section>
+
+  <section id="generalPracticeModule" tabindex="-1">
+    <div id="generalPracticeApp" class="js-only" tabindex="-1"></div>
   </section>
 
   <section id="subtleClueModule" tabindex="-1" class="subtle-clue-module" aria-labelledby="subtleClueTitle">
@@ -619,9 +623,11 @@
 <script src="source-study-data.js?v=20261202-6" data-group="sources"></script>
 <script src="source-study-app.js?v=german-source-studies-20261203" data-group="sources"></script>
 <script src="pattern-exercise.js?v=en-headings-2" data-group="pattern"></script>
-<script src="training-data.js?v=nail-bcc-20261203" data-group="training"></script>
-<script src="training-engine.js?v=inflammatory-20-20261224" data-group="training"></script>
-<script src="training-app.js?v=audit-b2-20261207" data-group="training"></script>
+<script src="training-data.js?v=nail-bcc-20261203" data-group="trainkit"></script>
+<script src="training-engine.js?v=inflammatory-20-20261224" data-group="trainkit"></script>
+<script src="weak-spot.js?v=general-practice-20261225" data-group="trainkit"></script>
+<script src="training-app.js?v=general-practice-20261225" data-group="training"></script>
+<script src="general-practice-app.js?v=general-practice-20261225d" data-group="practice"></script>
 <script src="subtle-clue-data.js?v=tr-headings-1" data-group="cluedata"></script>
 <script src="early-clue-data.js?v=nc-replace-20261208" data-group="cluedata"></script>
 <script src="subtle-clue-app.js?v=de-lessons-20261203b" data-group="clues"></script>
@@ -641,7 +647,8 @@
 <script src="transfer-practice.js?v=german-exercises-20261203" data-group="lessons"></script>
 </template>
 <template id="insituScripts">
-<script src="insitu-app.js?v=nail-refs-20261208"></script>
+<script src="weak-spot.js?v=general-practice-20261225"></script>
+<script src="insitu-app.js?v=general-practice-20261225"></script>
 </template>
 <template id="biopsyScripts">
 <script src="biopsy-data.js?v=de-biopsy-atlas-20261207"></script>
@@ -671,7 +678,7 @@
 <script src="outpatient-data.js?v=outpatient-b3-20261205"></script>
 <script src="outpatient-locale.js?v=outpatient-b3-20261205"></script>
 </template>
-<script src="case-loader.js?v=topical-trees-20261225"></script>
+<script src="case-loader.js?v=general-practice-20261225"></script>
   <script>(function () { try { if (localStorage.getItem("docutis-language") === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
 <script src="praxis-pilot-data.js?v=legal-inn-20261208"></script>
 <script src="praxis-catalog-data.js?v=outpatient-b3-20261205"></script>
@@ -683,7 +690,7 @@
 <script src="nachsorge-app.js?v=de-followup-search-20261205"></script>
 <script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
 <script src="study-strip.js?v=no-gamification-20261204c"></script>
-<script src="studio.js?v=topical-trees-20261225"></script>
+<script src="studio.js?v=general-practice-20261225"></script>
 <script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { var register = function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }; window.setTimeout(function () { if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 8000 }); else register(); }, 3000); });</script>
 
 
