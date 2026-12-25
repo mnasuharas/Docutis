@@ -4,6 +4,13 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Twenty emergency and inflammatory cases
+
+- Add 20 cases as 10 comparisons, bringing the library to 213 cases and 113 true clinical-dermoscopic pairs. They cover red legs, leg ulcers, blistering rashes, palm and sole rashes, ring-shaped rashes and severe drug reactions, including necrotizing fasciitis, toxic epidermal necrolysis, DRESS, eczema herpeticum and bullous erysipelas.
+- Images come from 20 open-access articles (all CC BY 4.0) with a stated consent. Each case says whether the diagnosis rests on tissue, a laboratory test or clinical examination. English, Turkish and German text is included. See [the source audit](SOURCE_AUDIT_20261225_EMERGENCY_INFLAM.md).
+- Keep the new cases in `case-batches.js` and the review records of all cases in `review-status-cases.js`. Both load only when a case screen needs them, so the home page download falls from about 300 KB to 277 KB. `review-status.json`, its review decisions and every earlier fingerprint are unchanged.
+- All 20 are clinician review required.
+
 ## [0.4.0-preview.1] — 2026-12-25
 
 Entries under this heading are repository changes after `v0.3.0-preview.1` (2026-12-23). The heading names a pre-release. It is not clinical validation. Sections further down record individual batches, and their counts describe that batch, not today's totals.

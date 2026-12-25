@@ -4,7 +4,7 @@ Generated from current registries by `node scripts/coverage-gaps.js --write`. Ch
 
 ## Scope and counting rules
 
-193 cases; 307 stored case images; 112 auditable same-lesion clinical–dermoscopy pairs; 88 between-case comparisons. Counts describe this curated library, not disease prevalence, competence or diagnostic performance. All cases remain clinician review required.
+213 cases; 328 stored case images; 113 auditable same-lesion clinical–dermoscopy pairs; 98 between-case comparisons. Counts describe this curated library, not disease prevalence, competence or diagnostic performance. All cases remain clinician review required.
 
 Diagnosis counts use diseaseId (not substring matching of source diagnoses). Benign teaching diagnoses retain their recorded pole; other poles come from the existing pattern-library classification. Premalignant, uncertain-classification and unknown are not silently counted as benign. LPLK is separately included in the inflammatory-mimic inventory; infectious mimics use the recorded infectious-infestation category.
 
@@ -24,9 +24,14 @@ Special-site groups use the existing explicit-site classifier and are mutually e
 | Actinic Keratosis | actinic-keratosis | 5 | premalignant | 4 | 4 |
 | Lentigo Maligna | lentigo-maligna | 3 | malignant | 3 | 3 |
 | Lichen planus-like keratosis | lichen-planus-like-keratosis | 3 | benign | 1 | 2 |
+| Tinea Corporis | tinea-corporis | 3 | benign-or-inflammatory | 0 | 1 |
 | Blue nevus | blue-nevus | 2 | benign | 1 | 1 |
+| Bullous Pemphigoid | bullous-pemphigoid | 2 | benign-or-inflammatory | 0 | 2 |
 | Cherry angioma | cherry-angioma | 2 | benign | 1 | 0 |
+| Cutaneous leishmaniasis | cutaneous-leishmaniasis | 2 | benign-or-inflammatory | 1 | 1 |
+| Herpes Zoster | herpes-zoster | 2 | benign-or-inflammatory | 0 | 0 |
 | Kaposi Sarcoma | kaposi-sarcoma | 2 | malignant | 0 | 2 |
+| Secondary syphilis | secondary-syphilis | 2 | benign-or-inflammatory | 1 | 0 |
 | Solar lentigo | solar-lentigo | 2 | benign | 1 | 1 |
 | Squamous Cell Carcinoma in Situ | squamous-cell-carcinoma-in-situ | 2 | malignant | 2 | 2 |
 | Subungual haemorrhage | subungual-haemorrhage | 2 | benign | 1 | 0 |
@@ -34,38 +39,47 @@ Special-site groups use the existing explicit-site classifier and are mutually e
 | Trichoblastoma | trichoblastoma | 2 | benign | 2 | 2 |
 | Alopecia Areata | alopecia-areata | 1 | benign-or-inflammatory | 1 | 0 |
 | Angiokeratoma | angiokeratoma | 1 | benign | 0 | 0 |
-| Bullous Pemphigoid | bullous-pemphigoid | 1 | benign-or-inflammatory | 0 | 1 |
 | Contact Dermatitis | contact-dermatitis | 1 | benign-or-inflammatory | 0 | 0 |
 | Cutaneous larva migrans | cutaneous-larva-migrans | 1 | benign-or-inflammatory | 1 | 0 |
-| Cutaneous leishmaniasis | cutaneous-leishmaniasis | 1 | benign-or-inflammatory | 1 | 1 |
 | Dermatofibrosarcoma Protuberans | dermatofibrosarcoma-protuberans | 1 | malignant | 0 | 1 |
 | Discoid Lupus Erythematosus | discoid-lupus-erythematosus | 1 | benign-or-inflammatory | 0 | 1 |
+| Drug reaction with eosinophilia and systemic symptoms (DRESS) | drug-reaction-with-eosinophilia-and-systemic-symptoms | 1 | benign-or-inflammatory | 0 | 1 |
+| Eczema herpeticum | eczema-herpeticum | 1 | benign-or-inflammatory | 0 | 0 |
+| Erysipelas | erysipelas | 1 | benign-or-inflammatory | 0 | 0 |
 | Erythema annulare centrifugum | erythema-annulare-centrifugum | 1 | benign-or-inflammatory | 0 | 1 |
 | Erythema migrans | erythema-migrans | 1 | benign-or-inflammatory | 0 | 0 |
+| Erythema multiforme | erythema-multiforme | 1 | benign-or-inflammatory | 0 | 1 |
+| Perforating granuloma annulare | granuloma-annulare | 1 | benign-or-inflammatory | 1 | 1 |
 | Herpes Simplex | herpes-simplex | 1 | benign-or-inflammatory | 0 | 0 |
-| Herpes Zoster | herpes-zoster | 1 | benign-or-inflammatory | 0 | 0 |
 | Hyperkeratotic hand eczema | hyperkeratotic-hand-eczema | 1 | benign-or-inflammatory | 1 | 1 |
 | Ink spot lentigo | ink-spot-lentigo | 1 | benign | 0 | 0 |
 | Keratoacanthoma | keratoacanthoma | 1 | uncertain-classification | 0 | 0 |
 | Lentigo Maligna Melanoma | lentigo-maligna-melanoma | 1 | malignant | 0 | 0 |
 | Lentigo, type not specified | lentigo-unspecified | 1 | benign | 0 | 1 |
+| Leukocytoclastic vasculitis | leukocytoclastic-vasculitis | 1 | benign-or-inflammatory | 0 | 1 |
+| Lichen Planus | lichen-planus | 1 | benign-or-inflammatory | 0 | 1 |
+| Lichenoid drug eruption | lichenoid-drug-eruption | 1 | benign-or-inflammatory | 0 | 1 |
 | Lymphangioma | lymphangioma | 1 | benign | 0 | 0 |
 | Malignant melanocytic matricoma | malignant-melanocytic-matricoma | 1 | malignant | 0 | 1 |
 | Mammary Paget disease | mammary-paget-disease | 1 | malignant | 0 | 1 |
 | Melanoacanthoma | melanoacanthoma | 1 | benign | 1 | 1 |
+| Necrotizing fasciitis | necrotizing-fasciitis | 1 | benign-or-inflammatory | 0 | 1 |
 | Nodular Melanoma | nodular-melanoma | 1 | malignant | 1 | 1 |
+| Mycobacterial cellulitis | nontuberculous-mycobacterial-infection | 1 | benign-or-inflammatory | 0 | 1 |
 | Palmoplantar psoriasis | palmoplantar-psoriasis | 1 | benign-or-inflammatory | 1 | 1 |
+| Pemphigus Vulgaris | pemphigus-vulgaris | 1 | benign-or-inflammatory | 0 | 1 |
 | Pityriasis rosea-like eruption | pityriasis-rosea-like-eruption | 1 | benign-or-inflammatory | 1 | 1 |
 | Pityriasis Versicolor | pityriasis-versicolor | 1 | benign-or-inflammatory | 0 | 0 |
 | Plaque Psoriasis | plaque-psoriasis | 1 | benign-or-inflammatory | 1 | 0 |
+| Pyoderma gangrenosum | pyoderma-gangrenosum | 1 | benign-or-inflammatory | 0 | 1 |
 | Pyogenic granuloma | pyogenic-granuloma | 1 | benign | 0 | 0 |
 | Scabies | scabies | 1 | benign-or-inflammatory | 1 | 0 |
 | Sebaceous hyperplasia | sebaceous-hyperplasia | 1 | benign | 1 | 0 |
-| Secondary syphilis | secondary-syphilis | 1 | benign-or-inflammatory | 1 | 0 |
 | Spider telangiectasia | spider-telangiectasia | 1 | benign | 0 | 0 |
 | Subcorneal haemorrhage | subcorneal-haemorrhage | 1 | benign | 1 | 0 |
 | Tinea Capitis | tinea-capitis | 1 | benign-or-inflammatory | 1 | 0 |
-| Tinea Corporis | tinea-corporis | 1 | benign-or-inflammatory | 0 | 1 |
+| Toxic epidermal necrolysis | toxic-epidermal-necrolysis | 1 | benign-or-inflammatory | 0 | 0 |
+| Venous leg ulcer | venous-leg-ulcer | 1 | benign-or-inflammatory | 0 | 0 |
 | Vitiligo | vitiligo | 1 | benign-or-inflammatory | 1 | 0 |
 
 ## Benign, malignant and other poles
@@ -74,7 +88,7 @@ Special-site groups use the existing explicit-site classifier and are mutually e
 | --- | --- |
 | malignant | 104 |
 | benign | 63 |
-| benign-or-inflammatory | 20 |
+| benign-or-inflammatory | 40 |
 | premalignant | 5 |
 | uncertain-classification | 1 |
 | unknown | 0 |
@@ -83,30 +97,30 @@ Special-site groups use the existing explicit-site classifier and are mutually e
 
 | Group | Cases | Case IDs |
 | --- | --- | --- |
-| inflammatory | 9 | case-g30-02, case-d20261224-06, case-i20261224-02, case-i20261224-06, case-i20261224-08, case-i20261224-10, case-i20261224-14, case-i20261224-18, case-m20261224-24 |
-| infectious | 10 | case-i20261224-01, case-i20261224-03, case-i20261224-05, case-i20261224-07, case-i20261224-09, case-i20261224-11, case-i20261224-13, case-i20261224-15, case-i20261224-17, case-i20261224-19 |
+| inflammatory | 17 | case-g30-02, case-d20261224-06, case-i20261224-02, case-i20261224-06, case-i20261224-08, case-i20261224-10, case-i20261224-14, case-i20261224-18, case-m20261224-24, case-e20261225-02, case-e20261225-04, case-e20261225-10, case-e20261225-12, case-e20261225-14, case-e20261225-17, case-e20261225-18, case-e20261225-20 |
+| infectious | 19 | case-i20261224-01, case-i20261224-03, case-i20261224-05, case-i20261224-07, case-i20261224-09, case-i20261224-11, case-i20261224-13, case-i20261224-15, case-i20261224-17, case-i20261224-19, case-e20261225-01, case-e20261225-03, case-e20261225-05, case-e20261225-07, case-e20261225-09, case-e20261225-11, case-e20261225-13, case-e20261225-15, case-e20261225-19 |
 
 ## Special sites
 
 | Explicit site group | Cases | With dermoscopy | Same-lesion pairs | Recorded histopathology |
 | --- | --- | --- | --- | --- |
-| acral | 19 | 17 | 17 | 14 |
+| acral | 21 | 17 | 17 | 15 |
 | nail | 11 | 9 | 9 | 7 |
 | face | 16 | 14 | 13 | 14 |
 | ear | 1 | 0 | 0 | 0 |
 | scalp | 5 | 5 | 5 | 3 |
 | unknown | 30 | 15 | 2 | 5 |
-| not-special | 111 | 92 | 66 | 93 |
+| not-special | 129 | 93 | 67 | 103 |
 
 ## Verification type
 
 | Recorded method | Cases | Same-lesion pairs |
 | --- | --- | --- |
-| histopathology | 136 | 96 |
+| histopathology | 147 | 97 |
 | source_dataset_diagnosis | 21 | 1 |
 | expert_diagnosis | 9 | 1 |
-| clinical_diagnosis | 21 | 12 |
-| laboratory_test | 6 | 2 |
+| clinical_diagnosis | 25 | 12 |
+| laboratory_test | 11 | 2 |
 | other | 0 | 0 |
 
 Histopathology source detail (when explicitly recorded):
@@ -114,7 +128,7 @@ Histopathology source detail (when explicitly recorded):
 | Source field | Cases |
 | --- | --- |
 | article_methods | 15 |
-| case_text | 29 |
+| case_text | 40 |
 | dataset_metadata | 82 |
 | figure_caption | 9 |
 | not separately specified | 1 |
@@ -132,7 +146,7 @@ Histopathology source detail (when explicitly recorded):
 | case-b20261203-04 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
 | case-b20261203-05 | same_lesion_confirmed | A single vessel shape or pigment structure does not settle this comparison. Not a validated metric. |
 
-Separately, 60 of 88 between-case comparisons have no recorded single discriminator. This is a documentation limit, not a finding of equivalence or evidence of benignity.
+Separately, 70 of 98 between-case comparisons have no recorded single discriminator. This is a documentation limit, not a finding of equivalence or evidence of benignity.
 
 | Comparison | Case A | Case B | Single discriminator recorded? |
 | --- | --- | --- | --- |
@@ -224,21 +238,31 @@ Separately, 60 of 88 between-case comparisons have no recorded single discrimina
 | cmp-m20261224-10 | case-m20261224-19 | case-m20261224-20 | No |
 | cmp-m20261224-11 | case-m20261224-21 | case-m20261224-22 | No |
 | cmp-m20261224-12 | case-m20261224-23 | case-m20261224-24 | No |
+| cmp-e20261225-01 | case-e20261225-01 | case-e20261225-02 | No |
+| cmp-e20261225-02 | case-e20261225-03 | case-e20261225-04 | No |
+| cmp-e20261225-03 | case-e20261225-05 | case-e20261225-06 | No |
+| cmp-e20261225-04 | case-e20261225-07 | case-e20261225-08 | No |
+| cmp-e20261225-05 | case-e20261225-09 | case-e20261225-10 | No |
+| cmp-e20261225-06 | case-e20261225-11 | case-e20261225-12 | No |
+| cmp-e20261225-07 | case-e20261225-13 | case-e20261225-14 | No |
+| cmp-e20261225-08 | case-e20261225-15 | case-e20261225-16 | No |
+| cmp-e20261225-09 | case-e20261225-17 | case-e20261225-18 | No |
+| cmp-e20261225-10 | case-e20261225-19 | case-e20261225-20 | No |
 
 ## Biggest gaps to consider next
 
-- Inflammatory/infectious mimics: 9 inflammatory-mimic cases and 10 infectious cases; expand source-verified mimics before adding more near-duplicate melanoma images.
-- Balance: 67 melanoma-spectrum cases versus 63 explicitly benign teaching cases and 20 benign-or-inflammatory condition cases. This is case-library balance, not a clinical frequency estimate.
-- Special-site depth: acral 19, nail 11, face 16; assess independent benign/malignant contrasts at these sites and preserve uncertain or missing site metadata. A source simply saying head/neck cannot fill a facial gap.
-- Underrepresented recorded diagnoses (at most two cases): Alopecia Areata (1); Angiokeratoma (1); Bullous Pemphigoid (1); Contact Dermatitis (1); Cutaneous larva migrans (1); Cutaneous leishmaniasis (1); Dermatofibrosarcoma Protuberans (1); Discoid Lupus Erythematosus (1); Erythema annulare centrifugum (1); Erythema migrans (1); Herpes Simplex (1); Herpes Zoster (1); Hyperkeratotic hand eczema (1); Ink spot lentigo (1); Keratoacanthoma (1); Lentigo Maligna Melanoma (1); Lentigo, type not specified (1); Lymphangioma (1); Malignant melanocytic matricoma (1); Mammary Paget disease (1); Melanoacanthoma (1); Nodular Melanoma (1); Palmoplantar psoriasis (1); Pityriasis rosea-like eruption (1); Pityriasis Versicolor (1); Plaque Psoriasis (1); Pyogenic granuloma (1); Scabies (1); Sebaceous hyperplasia (1); Secondary syphilis (1); Spider telangiectasia (1); Subcorneal haemorrhage (1); Tinea Capitis (1); Tinea Corporis (1); Vitiligo (1); Blue nevus (2); Cherry angioma (2); Kaposi Sarcoma (2); Solar lentigo (2); Squamous Cell Carcinoma in Situ (2); Subungual haemorrhage (2); Subungual melanosis (2); Trichoblastoma (2). Additional independent cases may be more useful than repeating a source cohort.
+- Inflammatory/infectious mimics: 17 inflammatory-mimic cases and 19 infectious cases; expand source-verified mimics before adding more near-duplicate melanoma images.
+- Balance: 67 melanoma-spectrum cases versus 63 explicitly benign teaching cases and 40 benign-or-inflammatory condition cases. This is case-library balance, not a clinical frequency estimate.
+- Special-site depth: acral 21, nail 11, face 16; assess independent benign/malignant contrasts at these sites and preserve uncertain or missing site metadata. A source simply saying head/neck cannot fill a facial gap.
+- Underrepresented recorded diagnoses (at most two cases): Alopecia Areata (1); Angiokeratoma (1); Contact Dermatitis (1); Cutaneous larva migrans (1); Dermatofibrosarcoma Protuberans (1); Discoid Lupus Erythematosus (1); Drug reaction with eosinophilia and systemic symptoms (DRESS) (1); Eczema herpeticum (1); Erysipelas (1); Erythema annulare centrifugum (1); Erythema migrans (1); Erythema multiforme (1); Perforating granuloma annulare (1); Herpes Simplex (1); Hyperkeratotic hand eczema (1); Ink spot lentigo (1); Keratoacanthoma (1); Lentigo Maligna Melanoma (1); Lentigo, type not specified (1); Leukocytoclastic vasculitis (1); Lichen Planus (1); Lichenoid drug eruption (1); Lymphangioma (1); Malignant melanocytic matricoma (1); Mammary Paget disease (1); Melanoacanthoma (1); Necrotizing fasciitis (1); Nodular Melanoma (1); Mycobacterial cellulitis (1); Palmoplantar psoriasis (1); Pemphigus Vulgaris (1); Pityriasis rosea-like eruption (1); Pityriasis Versicolor (1); Plaque Psoriasis (1); Pyoderma gangrenosum (1); Pyogenic granuloma (1); Scabies (1); Sebaceous hyperplasia (1); Spider telangiectasia (1); Subcorneal haemorrhage (1); Tinea Capitis (1); Toxic epidermal necrolysis (1); Venous leg ulcer (1); Vitiligo (1); Blue nevus (2); Bullous Pemphigoid (2); Cherry angioma (2); Cutaneous leishmaniasis (2); Herpes Zoster (2); Kaposi Sarcoma (2); Secondary syphilis (2); Solar lentigo (2); Squamous Cell Carcinoma in Situ (2); Subungual haemorrhage (2); Subungual melanosis (2); Trichoblastoma (2). Additional independent cases may be more useful than repeating a source cohort.
 - Equivocal examples: only 6 same-lesion pairs explicitly record that dermoscopy remains equivocal. Seek auditable paired examples whose limitations are documented, without inventing distinguishing findings.
-- Verification depth: 21 clinical-only labels and 21 dataset-diagnosis labels remain separate from 136 recorded histopathology methods. Strengthen provenance only when the source explicitly supports it.
+- Verification depth: 25 clinical-only labels and 21 dataset-diagnosis labels remain separate from 147 recorded histopathology methods. Strengthen provenance only when the source explicitly supports it.
 
 These are editorial priorities for owner review, not acquisition authorization or an arbitrary priority score. Every proposed addition must meet the value gate, compatible licensing and same-lesion provenance rules and remain review required. No new cases were added.
 
 ## Condition records without a case
 
-Reference-guide coverage is not case coverage. The following 38 condition records currently have no case; not every monograph necessarily warrants a dermoscopy case.
+Reference-guide coverage is not case coverage. The following 35 condition records currently have no case; not every monograph necessarily warrants a dermoscopy case.
 
 | Condition | diseaseId |
 | --- | --- |
@@ -257,11 +281,9 @@ Reference-guide coverage is not case coverage. The following 38 condition record
 | Dermatomyositis | dermatomyositis |
 | Desmoplastic Melanoma | desmoplastic-melanoma |
 | Eccrine Porocarcinoma | eccrine-porocarcinoma |
-| Erysipelas | erysipelas |
 | Erythrasma | erythrasma |
 | Extramammary Paget Disease | extramammary-paget-disease |
 | Impetigo | impetigo |
-| Lichen Planus | lichen-planus |
 | Merkel Cell Carcinoma | merkel-cell-carcinoma |
 | Microcystic Adnexal Carcinoma | microcystic-adnexal-carcinoma |
 | Molluscum Contagiosum | molluscum-contagiosum |
@@ -270,7 +292,6 @@ Reference-guide coverage is not case coverage. The following 38 condition record
 | Nail Lichen Planus | nail-lichen-planus |
 | Nail Psoriasis | nail-psoriasis |
 | Onychomycosis | onychomycosis |
-| Pemphigus Vulgaris | pemphigus-vulgaris |
 | Pleomorphic Dermal Sarcoma | pleomorphic-dermal-sarcoma |
 | Porokeratosis | porokeratosis |
 | Primary Cutaneous Anaplastic Large-Cell Lymphoma | primary-cutaneous-anaplastic-large-cell-lymphoma |

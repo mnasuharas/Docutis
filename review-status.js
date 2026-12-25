@@ -2319,7 +2319,7 @@ window.DOCUTIS_REVIEW_STATUS = Object.freeze({
     }
   ],
   "caseReview": {
-    "total": 193,
+    "total": 213,
     "exceptions": {}
   }
 });

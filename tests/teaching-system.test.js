@@ -43,7 +43,7 @@ test("teaching types, quality gate, skills, and pilot payloads stay compatible",
   assert.deepEqual(gate.gaps, []);
   assert.equal(data.curriculum.qualityGate.kind, "qualitative");
   assert.equal(data.curriculum.skills.length, 35);
-  assert.equal(data.cases.length, 193);
+  assert.equal(data.cases.length, 213);
   assert.equal(data.curriculum.entries.length, 67);
   const types = data.curriculum.entries.map(entry => entry.teachingType);
   assert.ok(types.every(type => ["teaching", "reasoning", "expert-challenge"].includes(type)));
@@ -148,7 +148,7 @@ test("pre-reveal teaching text does not name the diagnosis, and weights appear o
     return option;
   }
   const context = { window: {}, document, Option };
-  for (const file of ["data.js", "case-data.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"]) {
+  for (const file of ["data.js", "case-data.js", "case-batches.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
   }
   function walk(node, visit) {

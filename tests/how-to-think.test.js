@@ -6,6 +6,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "case-data.js"), "utf8"), context);
+vm.runInNewContext(fs.readFileSync(path.join(root, "case-batches.js"), "utf8"), context);
 vm.runInNewContext(fs.readFileSync(path.join(root, "how-to-think-data.js"), "utf8"), context);
 const cases = new Set(context.window.DOCUTIS_CASES.cases.map(item => item.id));
 const notes = context.window.DOCUTIS_HOW_TO_THINK;

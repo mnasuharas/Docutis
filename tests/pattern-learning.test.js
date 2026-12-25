@@ -58,7 +58,7 @@ function boot() {
     return option;
   }
   const context = { window: {}, document, Option };
-  for (const file of ["data.js", "case-data.js", "pattern-data.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"]) {
+  for (const file of ["data.js", "case-data.js", "case-batches.js", "pattern-data.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
   }
   function walk(node, visit) {

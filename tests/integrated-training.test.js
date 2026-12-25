@@ -91,7 +91,7 @@ function createApp(seedValues, store = {}) {
     }
   };
   const context = { window, document: doc, Uint32Array, Date, Math, JSON };
-  for (const file of ["data.js", "case-data.js", "pattern-data.js", "training-data.js", "training-engine.js", "training-app.js"]) {
+  for (const file of ["data.js", "case-data.js", "case-batches.js", "pattern-data.js", "training-data.js", "training-engine.js", "training-app.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
   }
   const walk = (node, visit) => { visit(node); node.children.forEach(child => walk(child, visit)); };
@@ -291,7 +291,7 @@ test("pre-reveal views hide diagnosis, pole, closest mimic, weights and comparis
       assert.ok(!blob.includes(`"${key}"`), `${row.caseId}: ${key}`);
     }
     for (const image of [...view.firstImages, ...view.dermoscopyImages]) {
-      assert.match(image.src, /^assets\/media\/cases\/(?:case-\d{2}|batch-\d{8}(?:-[a-z]+)?\/\d{2})-(?:clinical|dermoscopy|histopathology)\.jpg$/);
+      assert.match(image.src, /^assets\/media\/cases\/(?:case-\d{2}|batch-\d{8}(?:-[a-z]+)?\/\d{2})-(?:clinical|dermoscopy|histopathology)\.(?:jpg|webp)$/);
       assert.ok(fs.existsSync(path.join(root, image.src)));
     }
     if (caseItem.images.some(image => image.type === "clinical")) assert.ok(view.firstImages.every(image => image.type === "clinical"), row.caseId);
