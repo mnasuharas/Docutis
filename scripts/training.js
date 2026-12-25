@@ -11,15 +11,15 @@ const IMPRESSION_IDS = ["benign-leaning", "suspicious", "uncertain"];
 const FILTERS = new Set(["all", "melanoma-or-mimic", "special-site"]);
 const VALIDATION_SEEDS = 60;
 
-function loadBrowserData(fileName, globalName) {
+function loadBrowserData(fileNames, globalName) {
   const context = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, fileName), "utf8"), context, { filename: fileName });
+  for (const fileName of [].concat(fileNames)) vm.runInNewContext(fs.readFileSync(path.join(root, fileName), "utf8"), context, { filename: fileName });
   return context.window[globalName];
 }
 
 function loadAll() {
   return {
-    caseData: loadBrowserData("case-data.js", "DOCUTIS_CASES"),
+    caseData: loadBrowserData(["case-data.js", "case-batches.js"], "DOCUTIS_CASES"),
     diseaseData: loadBrowserData("data.js", "DOCUTIS_DATA"),
     patternData: loadBrowserData("pattern-data.js", "DOCUTIS_PATTERNS"),
     trainingData: loadBrowserData("training-data.js", "DOCUTIS_TRAINING_DATA")

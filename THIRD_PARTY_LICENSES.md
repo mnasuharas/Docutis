@@ -364,6 +364,27 @@ Total third-party raster media files catalogued: **552**.
 | `assets/media/cases/context-04.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
 | `assets/media/cases/context-05.jpg` | UNREGISTERED | " | UNREGISTERED | [Source](") |
 | `assets/media/cases/scc-ak-paraspinal-clinical.jpg` | Cases (case-data.js) | Dermanonymous | CC BY-SA 4.0 | [Source](https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma_well_differentiated_Left_upper_paraspinal_back_with_adjacent_actinic_keratosis.jpg) |
+| `assets/media/cases/batch-20261225-emergency/01-clinical.webp` | Cases (case-batches.js) | Sayabovorn N and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1186/s12879-020-05703-2) |
+| `assets/media/cases/batch-20261225-emergency/02-clinical.webp` | Cases (case-batches.js) | Buck M and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1186/s12876-020-01371-3) |
+| `assets/media/cases/batch-20261225-emergency/03-clinical.webp` | Cases (case-batches.js) | Waggett S and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2024.08.006) |
+| `assets/media/cases/batch-20261225-emergency/04-clinical.webp` | Cases (case-batches.js) | Tolete C and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.12.018) |
+| `assets/media/cases/batch-20261225-emergency/05-clinical.webp` | Cases (case-batches.js) | Zhang X and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3389/fimmu.2025.1691694) |
+| `assets/media/cases/batch-20261225-emergency/06-clinical.webp` | Cases (case-batches.js) | Perry A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2026.04.048) |
+| `assets/media/cases/batch-20261225-emergency/07-clinical.webp` | Cases (case-batches.js) | Almoalem M and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1186/s12245-022-00425-5) |
+| `assets/media/cases/batch-20261225-emergency/08-clinical.webp` | Cases (case-batches.js) | Verdelli A and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3389/fimmu.2026.1907863) |
+| `assets/media/cases/batch-20261225-emergency/09-clinical.webp` | Cases (case-batches.js) | Streight KL and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1186/s13256-019-2171-z) |
+| `assets/media/cases/batch-20261225-emergency/10-clinical.webp` | Cases (case-batches.js) | Eckembrecher F and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.jdcr.2025.03.002) |
+| `assets/media/cases/batch-20261225-emergency/11-clinical.webp` | Cases (case-batches.js) | Constantino-Silva RN and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jof6040238) |
+| `assets/media/cases/batch-20261225-emergency/12-clinical.webp` | Cases (case-batches.js) | Piqué-Duran E and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/dermatopathology12020016) |
+| `assets/media/cases/batch-20261225-emergency/12-dermoscopy.webp` | Cases (case-batches.js) | Piqué-Duran E and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/dermatopathology12020016) |
+| `assets/media/cases/batch-20261225-emergency/13-clinical.webp` | Cases (case-batches.js) | Nowowiejska J and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3390/jof8030312) |
+| `assets/media/cases/batch-20261225-emergency/14-clinical.webp` | Cases (case-batches.js) | Cheong XK and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1186/s12876-020-01452-3) |
+| `assets/media/cases/batch-20261225-emergency/15-clinical.webp` | Cases (case-batches.js) | Kozu Y and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1186/s13256-026-05978-0) |
+| `assets/media/cases/batch-20261225-emergency/16-clinical.webp` | Cases (case-batches.js) | Musick AN and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1186/s13256-024-04389-3) |
+| `assets/media/cases/batch-20261225-emergency/17-clinical.webp` | Cases (case-batches.js) | Jin S and coauthors | CC BY 4.0 | [Source](https://doi.org/10.3389/fimmu.2025.1707956) |
+| `assets/media/cases/batch-20261225-emergency/18-clinical.webp` | Cases (case-batches.js) | Ibrahim H and coauthors | CC BY 4.0 | [Source](https://doi.org/10.7759/cureus.91354) |
+| `assets/media/cases/batch-20261225-emergency/19-clinical.webp` | Cases (case-batches.js) | Davis MJ and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1002/ccr3.7718) |
+| `assets/media/cases/batch-20261225-emergency/20-clinical.webp` | Cases (case-batches.js) | Kharazm P and coauthors | CC BY 4.0 | [Source](https://doi.org/10.1016/j.ijscr.2025.111263) |
 | `assets/media/contrast-lab/contrast-new-01.jpg` | Contrast Lab (contrast-lab-media.js) | Colmant et al. | CC BY (original article notice) | [Source](https://doi.org/10.5826/dpc.0801a14) |
 | `assets/media/contrast-lab/contrast-new-02.jpg` | Contrast Lab (contrast-lab-media.js) | Colmant et al. | CC BY (original article notice) | [Source](https://doi.org/10.5826/dpc.0801a14) |
 | `assets/media/early-clues/sato.jpg` | Early Clues (early-clue-data.js) | Sato and Tanaka, 2014 | CC BY 4.0 | [Source](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d873/4230260/513993445889/dp0404a10g003b.jpg) |

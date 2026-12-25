@@ -220,8 +220,8 @@ function renderDocument(caseData) {
   <ul>${outsideHtml}</ul>
   ${body}
 </main>
-<script src="case-prose-locale.js?v=early-melanoma-24-20261224"></script>
-<script src="locale.js?v=no-gamification-20261204c"></script>
+<script src="case-prose-locale.js?v=emergency-20261225"></script>
+<script src="locale.js?v=emergency-20261225"></script>
 </body>
 </html>
 `.replace(/[ \t]+$/gm, ""); // empty optional fields leave indent-only lines; keep git diff --check clean

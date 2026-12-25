@@ -30,13 +30,13 @@ function validIsoDate(value) {
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
 }
 
-function loadBrowserData(fileName, globalName) {
+function loadBrowserData(fileNames, globalName) {
   const context = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, fileName), "utf8"), context);
+  for (const fileName of [].concat(fileNames)) vm.runInNewContext(fs.readFileSync(path.join(root, fileName), "utf8"), context);
   return context.window[globalName];
 }
 
-function loadCaseData() { return loadBrowserData("case-data.js", "DOCUTIS_CASES"); }
+function loadCaseData() { return loadBrowserData(["case-data.js", "case-batches.js"], "DOCUTIS_CASES"); }
 function loadDiseaseData() { return loadBrowserData("data.js", "DOCUTIS_DATA"); }
 
 function stripImageDates(image) {

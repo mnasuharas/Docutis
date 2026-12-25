@@ -21,7 +21,10 @@
   }
 
   function asset(assetType, id) {
-    return registry.assets.find(item => item.assetType === assetType && item.id === id) || null;
+    const full = registry.assets.find(item => item.assetType === assetType && item.id === id);
+    if (full || assetType !== "case" || !registry.caseReview) return full || null;
+    // Before the case records load, only the status is known.
+    return { id, assetType, status: registry.caseReview.exceptions[id] || "review required", summary: true };
   }
 
   function reviewer(id) {
@@ -79,6 +82,14 @@
   function appendReviewPanel(parent, assetType, id, title = "Human clinical review") {
     const item = asset(assetType, id);
     if (!item) return null;
+    if (item.summary) {
+      if (!window.DOCUTIS_LOAD_CASE_REVIEWS) return null;
+      const slot = append(parent, "div");
+      window.DOCUTIS_LOAD_CASE_REVIEWS().then(() => {
+        if (slot.isConnected && !asset(assetType, id).summary) appendReviewPanel(slot, assetType, id, title);
+      }, () => {});
+      return slot;
+    }
     const panel = append(parent, "details", undefined, `public-review-panel public-review-disclosure review-state-${item.status.replaceAll(" ", "-")}`);
     append(panel, "summary", "Review details", "public-review-summary");
     const content = append(panel, "div", undefined, "public-review-content");

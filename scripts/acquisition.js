@@ -115,7 +115,10 @@ function validateGoal25Row(row, cases) {
       throw new Error(`${row.id}: dataset extraction needs the matching public image ID and transformation`);
     }
     const notes = image.modificationsNotes || "";
-    if (!notes.includes(`left ${box[0]}, top ${box[1]}, right ${box[2]}, bottom ${box[3]}`) || !notes.includes(item.assetSha256) || !notes.includes(item.sourceSha256)) {
+    // Batch files keep crop boxes and hashes only here, so the case note must name this ledger and the same output size.
+    const heldInLedger = notes.endsWith("Source file, crop box and SHA-256 values are in acquisition-ledger.js.")
+      && articleFrame && Array.isArray(item.outputDimensions) && notes.includes(`output ${item.outputDimensions.join(" by ")} px.`) && /^[a-f0-9]{64}$/.test(item.sourceSha256);
+    if (!heldInLedger && (!notes.includes(`left ${box[0]}, top ${box[1]}, right ${box[2]}, bottom ${box[3]}`) || !notes.includes(item.assetSha256) || !notes.includes(item.sourceSha256))) {
       throw new Error(`${row.id}: ${item.asset} notes do not reproduce the transformation`);
     }
     if (image.license !== row.license) throw new Error(`${row.id}: case image license does not match the ledger`);

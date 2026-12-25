@@ -43829,6 +43829,2761 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 - Required corrections / rejected claims:
 - Public reviewer notes:
 
+## case: One red, swollen lower leg (`case-e20261225-01`)
+
+- **Exact fingerprint:** `sha256-v1:2c8ffa2307513d45a607733df2cd3861430a6abc27d82f42a37f35817bc8b069`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1186/s12879-020-05703-2
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-01",
+  "slug": "e20261225-01",
+  "title": "One red, swollen lower leg",
+  "diagnosisLabel": "Mycobacterial cellulitis",
+  "diseaseId": "nontuberculous-mycobacterial-infection",
+  "category": "Bacterial infection",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left lower leg"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-01-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/01-clinical.webp",
+      "dimensions": {
+        "width": 365,
+        "height": 740
+      },
+      "alt": "One lower leg is red and swollen from below the knee to the ankle, with darker red patches around the ankle.",
+      "caption": "One lower leg is red and swollen from below the knee to the ankle, with darker red patches around the ankle.",
+      "source": "Sayabovorn N and coauthors, BMC Infectious Diseases 2021, Figure 1 (PMC7792301)",
+      "sourceUrl": "https://doi.org/10.1186/s12879-020-05703-2",
+      "creator": "Sayabovorn N and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sayabovorn N and coauthors, BMC Infectious Diseases 2021, Figure 1, https://doi.org/10.1186/s12879-020-05703-2. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 365 by 740 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent from the family of the patient to publish the case and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC7792301, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Mycobacterial cellulitis",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports suppurative granulomas with many acid-fast bacilli in a biopsy from the left leg; the tissue culture grew Mycobacterium haemophilum. The patient was taking ruxolitinib and also had Cryptococcus in the blood. The photograph dates from admission; the biopsy was taken about one month later.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-01-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "One lower leg is red and swollen from below the knee to the ankle, with darker red patches around the ankle."
+    },
+    {
+      "id": "obs-e20261225-01-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The redness fades without a sharp edge, and the toes keep an almost normal color; no blister or open wound is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-01",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-01-1",
+        "obs-e20261225-01-2"
+      ],
+      "text": "Redness of one leg that worsens despite usual antibiotics needs a skin sample, above all when the immune system is weakened."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Leukocytoclastic vasculitis",
+      "supportingFeatures": [
+        "Both show red, tender lower legs that were treated as a bacterial infection."
+      ],
+      "contradictingFeatures": [
+        "A swollen red leg with a blurred edge, reported on one side only."
+      ],
+      "teachingDistinction": "Redness of one leg that worsens despite usual antibiotics needs a skin sample, above all when the immune system is weakened."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-01-a",
+      "title": "Describe before interpreting",
+      "text": "Redness of one leg that worsens despite usual antibiotics needs a skin sample, above all when the immune system is weakened."
+    },
+    {
+      "id": "tp-e20261225-01-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports suppurative granulomas with many acid-fast bacilli in a biopsy from the left leg; the tissue culture grew Mycobacterium haemophilum. The patient was taking ruxolitinib and also had Cryptococcus in the blood. The photograph dates from admission; the biopsy was taken about one month later."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Tender redness on both lower legs (`case-e20261225-02`)
+
+- **Exact fingerprint:** `sha256-v1:c5633c43d92d50340719a7c657eb89847ee71150547530c4f2b5cc39401b58c5`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1186/s12876-020-01371-3
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-02",
+  "slug": "e20261225-02",
+  "title": "Tender redness on both lower legs",
+  "diagnosisLabel": "Leukocytoclastic vasculitis",
+  "diseaseId": "leukocytoclastic-vasculitis",
+  "category": "Vascular and vasculitic",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Both lower legs"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-02-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/02-clinical.webp",
+      "dimensions": {
+        "width": 400,
+        "height": 535
+      },
+      "alt": "Both lower legs show broad, fairly even redness from below the knees down to the ankles.",
+      "caption": "Both lower legs show broad, fairly even redness from below the knees down to the ankles.",
+      "source": "Buck M and coauthors, BMC Gastroenterology 2020, Figure 3 (PMC7389435)",
+      "sourceUrl": "https://doi.org/10.1186/s12876-020-01371-3",
+      "creator": "Buck M and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Buck M and coauthors, BMC Gastroenterology 2020, Figure 3, https://doi.org/10.1186/s12876-020-01371-3. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 400 by 535 px. Marks printed by the authors were kept. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish the case and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC7389435, Figure 3: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Leukocytoclastic vasculitis",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports leukocytoclastic vasculitis in a skin biopsy; bacterial cultures of skin and blood stayed negative. The patient had Crohn's disease and was first treated for presumed cellulitis. Faint pen lines remain on one shin.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-02-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Both lower legs show broad, fairly even redness from below the knees down to the ankles."
+    },
+    {
+      "id": "obs-e20261225-02-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The redness looks similar on both sides; a few small dark spots lie on the shins, and no blister is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-02",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-02-1",
+        "obs-e20261225-02-2"
+      ],
+      "text": "Similar tender redness on both legs is unusual for cellulitis; when antibiotics do not help, a biopsy can show inflamed vessels."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Mycobacterial cellulitis",
+      "supportingFeatures": [
+        "Both show red, tender lower legs that were treated as a bacterial infection."
+      ],
+      "contradictingFeatures": [
+        "Similar redness on both legs at the same time."
+      ],
+      "teachingDistinction": "Similar tender redness on both legs is unusual for cellulitis; when antibiotics do not help, a biopsy can show inflamed vessels."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-02-a",
+      "title": "Describe before interpreting",
+      "text": "Similar tender redness on both legs is unusual for cellulitis; when antibiotics do not help, a biopsy can show inflamed vessels."
+    },
+    {
+      "id": "tp-e20261225-02-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports leukocytoclastic vasculitis in a skin biopsy; bacterial cultures of skin and blood stayed negative. The patient had Crohn's disease and was first treated for presumed cellulitis. Faint pen lines remain on one shin."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-01"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A spreading leg ulcer with a chain of smaller sores (`case-e20261225-03`)
+
+- **Exact fingerprint:** `sha256-v1:0e4b90fbef548dcf10bbfe60b893cdf95e793b7f2efae3f93ee7758d11c8364f`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2024.08.006
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-03",
+  "slug": "e20261225-03",
+  "title": "A spreading leg ulcer with a chain of smaller sores",
+  "diagnosisLabel": "Cutaneous leishmaniasis",
+  "diseaseId": "cutaneous-leishmaniasis",
+  "category": "Parasitic infection",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left leg"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-03-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/03-clinical.webp",
+      "dimensions": {
+        "width": 352,
+        "height": 478
+      },
+      "alt": "A large, irregular red ulcer with yellow areas lies on the leg; its border is raised and red to violet.",
+      "caption": "A large, irregular red ulcer with yellow areas lies on the leg; its border is raised and red to violet.",
+      "source": "Waggett S and coauthors, JAAD Case Reports 2024, Figure 1 F (PMC11564052)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.08.006",
+      "creator": "Waggett S and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Waggett S and coauthors, JAAD Case Reports 2024, Figure 1 F, https://doi.org/10.1016/j.jdcr.2024.08.006. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 352 by 478 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states that the patient provided informed consent to publish the case. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC11564052, Figure 1 F: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Cutaneous leishmaniasis",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "The article reports a polymerase chain reaction test positive for Leishmania panamensis after travel to Costa Rica. Repeat histopathology showed only rare organisms inside cells; Giemsa and CD1a stains were negative. The ulcer was first treated as pyoderma gangrenosum.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-03-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A large, irregular red ulcer with yellow areas lies on the leg; its border is raised and red to violet."
+    },
+    {
+      "id": "obs-e20261225-03-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Above it, several smaller crusted sores and violet bumps follow a line along the leg."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-03",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-03-1",
+        "obs-e20261225-03-2"
+      ],
+      "text": "A leg ulcer with new bumps in a line needs infection tests and a travel history before immunosuppressive treatment is started."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Pyoderma gangrenosum",
+      "supportingFeatures": [
+        "Both show large leg ulcers with a red to violet border."
+      ],
+      "contradictingFeatures": [
+        "Smaller sores lined up along the leg above the ulcer."
+      ],
+      "teachingDistinction": "A leg ulcer with new bumps in a line needs infection tests and a travel history before immunosuppressive treatment is started."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-03-a",
+      "title": "Describe before interpreting",
+      "text": "A leg ulcer with new bumps in a line needs infection tests and a travel history before immunosuppressive treatment is started."
+    },
+    {
+      "id": "tp-e20261225-03-b",
+      "title": "Keep evidence levels separate",
+      "text": "The article reports a polymerase chain reaction test positive for Leishmania panamensis after travel to Costa Rica. Repeat histopathology showed only rare organisms inside cells; Giemsa and CD1a stains were negative. The ulcer was first treated as pyoderma gangrenosum."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A broad, crusted wound above the ankle (`case-e20261225-04`)
+
+- **Exact fingerprint:** `sha256-v1:e42c95d4fb9be1fe5d7d37f24af8539ed5a2cf0c318e90a425c1e1d98c0f5a57`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2025.12.018
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-04",
+  "slug": "e20261225-04",
+  "title": "A broad, crusted wound above the ankle",
+  "diagnosisLabel": "Pyoderma gangrenosum",
+  "diseaseId": "pyoderma-gangrenosum",
+  "category": "Inflammatory ulcer",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Right lower leg, front"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-04-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/04-clinical.webp",
+      "dimensions": {
+        "width": 360,
+        "height": 740
+      },
+      "alt": "A broad, irregular raw area covers the shin above the ankle, with pink-red tissue and yellow-gray crusts and discharge.",
+      "caption": "A broad, irregular raw area covers the shin above the ankle, with pink-red tissue and yellow-gray crusts and discharge.",
+      "source": "Tolete C and coauthors, JAAD Case Reports 2026, Figure 2 A (PMC12963896)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.12.018",
+      "creator": "Tolete C and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Tolete C and coauthors, JAAD Case Reports 2026, Figure 2 A, https://doi.org/10.1016/j.jdcr.2025.12.018. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 360 by 740 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish case details including photographs. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12963896, Figure 2 A: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Pyoderma gangrenosum",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article states that the punch biopsy of this second patient was consistent with pyoderma gangrenosum and describes a similar work-up to its first patient, in whom stains and cultures showed no infection.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-04-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A broad, irregular raw area covers the shin above the ankle, with pink-red tissue and yellow-gray crusts and discharge."
+    },
+    {
+      "id": "obs-e20261225-04-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The skin around the wound is dark violet to brown and shiny; no chain of separate bumps is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-04",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-04-1",
+        "obs-e20261225-04-2"
+      ],
+      "text": "A painful, spreading ulcer with a violet border needs biopsy and cultures; the diagnosis holds only after infection has been looked for."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Cutaneous leishmaniasis",
+      "supportingFeatures": [
+        "Both show large leg ulcers with a red to violet border."
+      ],
+      "contradictingFeatures": [
+        "One broad ulcer area without a line of separate bumps."
+      ],
+      "teachingDistinction": "A painful, spreading ulcer with a violet border needs biopsy and cultures; the diagnosis holds only after infection has been looked for."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-04-a",
+      "title": "Describe before interpreting",
+      "text": "A painful, spreading ulcer with a violet border needs biopsy and cultures; the diagnosis holds only after infection has been looked for."
+    },
+    {
+      "id": "tp-e20261225-04-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article states that the punch biopsy of this second patient was consistent with pyoderma gangrenosum and describes a similar work-up to its first patient, in whom stains and cultures showed no infection."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-02"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A swollen leg with purple-red patches (`case-e20261225-05`)
+
+- **Exact fingerprint:** `sha256-v1:d4e7f8aceb05978e3f52905d77b99c21802ff419c36755ae551d95bc53a7543a`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.3389/fimmu.2025.1691694
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-05",
+  "slug": "e20261225-05",
+  "title": "A swollen leg with purple-red patches",
+  "diagnosisLabel": "Bullous erysipelas",
+  "diseaseId": "erysipelas",
+  "category": "Bacterial infection",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left lower leg and foot"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-05-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/05-clinical.webp",
+      "dimensions": {
+        "width": 584,
+        "height": 1600
+      },
+      "alt": "The lower leg and foot are swollen, with diffuse redness and large purple to dark red patches.",
+      "caption": "The lower leg and foot are swollen, with diffuse redness and large purple to dark red patches.",
+      "source": "Zhang X and coauthors, Frontiers in Immunology 2025, Figure 1 (PMC12626943)",
+      "sourceUrl": "https://doi.org/10.3389/fimmu.2025.1691694",
+      "creator": "Zhang X and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Zhang X and coauthors, Frontiers in Immunology 2025, Figure 1, https://doi.org/10.3389/fimmu.2025.1691694. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 584 by 1600 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish potentially identifiable images and data. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12626943, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Bullous erysipelas",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "The article reports Escherichia coli in blister fluid culture and in sequencing. The patient took long-term immunosuppressive medicine for rheumatoid arthritis and developed septic shock. No histopathology is described.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-05-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The lower leg and foot are swollen, with diffuse redness and large purple to dark red patches."
+    },
+    {
+      "id": "obs-e20261225-05-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "On the top of the foot, the surface is dark and blistered; the discoloration runs up the leg without a clear edge."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-05",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-05-1",
+        "obs-e20261225-05-2"
+      ],
+      "text": "Fast-spreading redness with blood-filled blisters and fever is an emergency; blood and blister fluid need testing without delay."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Localized bullous pemphigoid",
+      "supportingFeatures": [
+        "Both show blisters and open areas on a red, swollen lower leg."
+      ],
+      "contradictingFeatures": [
+        "Purple bleeding into swollen skin, developing within a day."
+      ],
+      "teachingDistinction": "Fast-spreading redness with blood-filled blisters and fever is an emergency; blood and blister fluid need testing without delay."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-05-a",
+      "title": "Describe before interpreting",
+      "text": "Fast-spreading redness with blood-filled blisters and fever is an emergency; blood and blister fluid need testing without delay."
+    },
+    {
+      "id": "tp-e20261225-05-b",
+      "title": "Keep evidence levels separate",
+      "text": "The article reports Escherichia coli in blister fluid culture and in sequencing. The patient took long-term immunosuppressive medicine for rheumatoid arthritis and developed septic shock. No histopathology is described."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-03"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Yellow blisters and crusts on a pink lower leg (`case-e20261225-06`)
+
+- **Exact fingerprint:** `sha256-v1:aa1758c4db550b772d2dbbf8541e50b556bdc368cee922547446c4ff65e42f19`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2026.04.048
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-06",
+  "slug": "e20261225-06",
+  "title": "Yellow blisters and crusts on a pink lower leg",
+  "diagnosisLabel": "Localized bullous pemphigoid",
+  "diseaseId": "bullous-pemphigoid",
+  "category": "Autoimmune blistering",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left lower leg"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-06-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/06-clinical.webp",
+      "dimensions": {
+        "width": 530,
+        "height": 1080
+      },
+      "alt": "The front of the lower leg is pink and scaly, with yellow-brown crusts and shallow raw spots.",
+      "caption": "The front of the lower leg is pink and scaly, with yellow-brown crusts and shallow raw spots.",
+      "source": "Perry A and coauthors, JAAD Case Reports 2026, Figure 1 (PMC13241892)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.04.048",
+      "creator": "Perry A and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Perry A and coauthors, JAAD Case Reports 2026, Figure 1, https://doi.org/10.1016/j.jdcr.2026.04.048. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 530 by 1080 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent to publish photographs and medical information in print and online. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13241892, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Localized bullous pemphigoid",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports a split below the epidermis with many eosinophils; BP180 and BP230 antibodies were raised. Direct immunofluorescence could not be assessed. The patient also had chronic venous insufficiency.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-06-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The front of the lower leg is pink and scaly, with yellow-brown crusts and shallow raw spots."
+    },
+    {
+      "id": "obs-e20261225-06-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Several yellowish, fluid-filled or collapsed blisters sit close together just above the ankle."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-06",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-06-1",
+        "obs-e20261225-06-2"
+      ],
+      "text": "New blisters around a leg ulcer that does not heal under compression should prompt a biopsy and antibody tests."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Bullous erysipelas",
+      "supportingFeatures": [
+        "Both show blisters and open areas on a red, swollen lower leg."
+      ],
+      "contradictingFeatures": [
+        "Yellowish blisters on pink, scaly skin, returning over time."
+      ],
+      "teachingDistinction": "New blisters around a leg ulcer that does not heal under compression should prompt a biopsy and antibody tests."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-06-a",
+      "title": "Describe before interpreting",
+      "text": "New blisters around a leg ulcer that does not heal under compression should prompt a biopsy and antibody tests."
+    },
+    {
+      "id": "tp-e20261225-06-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports a split below the epidermis with many eosinophils; BP180 and BP230 antibodies were raised. Direct immunofluorescence could not be assessed. The patient also had chronic venous insufficiency."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-03"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Many small dark spots of similar size on the back (`case-e20261225-07`)
+
+- **Exact fingerprint:** `sha256-v1:67c655755dd18b9fcec752f086e0ffb85d2821d1906f6809a042a0b21e922494`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1186/s12245-022-00425-5
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-07",
+  "slug": "e20261225-07",
+  "title": "Many small dark spots of similar size on the back",
+  "diagnosisLabel": "Eczema herpeticum",
+  "diseaseId": "eczema-herpeticum",
+  "category": "Viral infection",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Back (trunk)"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-07-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/07-clinical.webp",
+      "dimensions": {
+        "width": 380,
+        "height": 385
+      },
+      "alt": "Many small, dark red to brown spots are scattered over the back, close together and mostly similar in size.",
+      "caption": "Many small, dark red to brown spots are scattered over the back, close together and mostly similar in size.",
+      "source": "Almoalem M and coauthors, International Journal of Emergency Medicine 2022, Figure 2 (PMC9123798)",
+      "sourceUrl": "https://doi.org/10.1186/s12245-022-00425-5",
+      "creator": "Almoalem M and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Almoalem M and coauthors, International Journal of Emergency Medicine 2022, Figure 2, https://doi.org/10.1186/s12245-022-00425-5. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 380 by 385 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states informed consent from the child's next of kin to publish the paper and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC9123798, Figure 2: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Eczema herpeticum",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "The dermatology team made this diagnosis on clinical grounds in a 2-year-old with fever and no known skin disease. No Tzanck smear, polymerase chain reaction or viral culture was done; the bacterial swab was negative. No histopathology is given.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-07-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Many small, dark red to brown spots are scattered over the back, close together and mostly similar in size."
+    },
+    {
+      "id": "obs-e20261225-07-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Many spots look like tiny crusts; the skin between them has a normal color, and no large raw area is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-07",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-07-1",
+        "obs-e20261225-07-2"
+      ],
+      "text": "A feverish child with many painful blisters or crusts needs urgent assessment; a swab for herpes virus can confirm the cause."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Pemphigus vulgaris",
+      "supportingFeatures": [
+        "Both show scattered dark crusts on the back."
+      ],
+      "contradictingFeatures": [
+        "Dense, small spots of similar size, appearing within days."
+      ],
+      "teachingDistinction": "A feverish child with many painful blisters or crusts needs urgent assessment; a swab for herpes virus can confirm the cause."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-07-a",
+      "title": "Describe before interpreting",
+      "text": "A feverish child with many painful blisters or crusts needs urgent assessment; a swab for herpes virus can confirm the cause."
+    },
+    {
+      "id": "tp-e20261225-07-b",
+      "title": "Keep evidence levels separate",
+      "text": "The dermatology team made this diagnosis on clinical grounds in a 2-year-old with fever and no known skin disease. No Tzanck smear, polymerase chain reaction or viral culture was done; the bacterial swab was negative. No histopathology is given."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-04"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Raw spots and dark crusts on the upper back (`case-e20261225-08`)
+
+- **Exact fingerprint:** `sha256-v1:c31dd9859e4d4f99253c0bb8966991ade0a8c435bf92c841b0a73a8372f19289`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.3389/fimmu.2026.1907863
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-08",
+  "slug": "e20261225-08",
+  "title": "Raw spots and dark crusts on the upper back",
+  "diagnosisLabel": "Pemphigus vulgaris",
+  "diseaseId": "pemphigus-vulgaris",
+  "category": "Autoimmune blistering",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Upper back"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-08-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/08-clinical.webp",
+      "dimensions": {
+        "width": 760,
+        "height": 480
+      },
+      "alt": "Dark red to brown crusts of different sizes are scattered over the upper back, with wide areas of normal skin between them.",
+      "caption": "Dark red to brown crusts of different sizes are scattered over the upper back, with wide areas of normal skin between them.",
+      "source": "Verdelli A and coauthors, Frontiers in Immunology 2026, Figure 3 A (PMC13543155)",
+      "sourceUrl": "https://doi.org/10.3389/fimmu.2026.1907863",
+      "creator": "Verdelli A and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Verdelli A and coauthors, Frontiers in Immunology 2026, Figure 3 A, https://doi.org/10.3389/fimmu.2026.1907863. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 760 by 480 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish potentially identifiable images and data. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13543155, Figure 3 A: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Pemphigus vulgaris",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports a split just above the basal cell layer with loss of cell contact; direct immunofluorescence showed deposits between epidermal cells, and desmoglein antibodies were raised. The mouth and nose were also affected.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-08-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Dark red to brown crusts of different sizes are scattered over the upper back, with wide areas of normal skin between them."
+    },
+    {
+      "id": "obs-e20261225-08-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Near the midline, one larger, red raw area without a crust is visible; no intact blister can be seen."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-08",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-08-1",
+        "obs-e20261225-08-2"
+      ],
+      "text": "Raw spots on the skin together with painful mouth sores call for a biopsy, direct immunofluorescence and antibody tests."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Eczema herpeticum",
+      "supportingFeatures": [
+        "Both show scattered dark crusts on the back."
+      ],
+      "contradictingFeatures": [
+        "Fewer, larger sores of unequal size with a raw red base."
+      ],
+      "teachingDistinction": "Raw spots on the skin together with painful mouth sores call for a biopsy, direct immunofluorescence and antibody tests."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-08-a",
+      "title": "Describe before interpreting",
+      "text": "Raw spots on the skin together with painful mouth sores call for a biopsy, direct immunofluorescence and antibody tests."
+    },
+    {
+      "id": "tp-e20261225-08-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports a split just above the basal cell layer with loss of cell contact; direct immunofluorescence showed deposits between epidermal cells, and desmoglein antibodies were raised. The mouth and nose were also affected."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-04"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Brown spots on the sole (`case-e20261225-09`)
+
+- **Exact fingerprint:** `sha256-v1:3002008bc8c986651723d136dc591d8a1f61c2a4ce7b6764c7e4b53a0fc82525`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1186/s13256-019-2171-z
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-09",
+  "slug": "e20261225-09",
+  "title": "Brown spots on the sole",
+  "diagnosisLabel": "Secondary syphilis",
+  "diseaseId": "secondary-syphilis",
+  "category": "Bacterial infection",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Sole"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-09-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/09-clinical.webp",
+      "dimensions": {
+        "width": 555,
+        "height": 355
+      },
+      "alt": "Many round to oval, evenly brown spots lie on the arch and inner side of the sole.",
+      "caption": "Many round to oval, evenly brown spots lie on the arch and inner side of the sole.",
+      "source": "Streight KL and coauthors, Journal of Medical Case Reports 2019, Figure 1 (PMC6659237)",
+      "sourceUrl": "https://doi.org/10.1186/s13256-019-2171-z",
+      "creator": "Streight KL and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Streight KL and coauthors, Journal of Medical Case Reports 2019, Figure 1, https://doi.org/10.1186/s13256-019-2171-z. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 555 by 355 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish the case and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC6659237, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Secondary syphilis",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "The article reports a reactive rapid plasma reagin test at 1:512 and a positive treponemal test. The person did not notice the rash, and the lesions did not itch or hurt. No histopathology is described.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-09-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Many round to oval, evenly brown spots lie on the arch and inner side of the sole."
+    },
+    {
+      "id": "obs-e20261225-09-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The spots differ in size but have clear edges; no rings, blisters or open sores are visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-09",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-09-1",
+        "obs-e20261225-09-2"
+      ],
+      "text": "A rash that reaches the palms or soles, even without itch or pain, should prompt a blood test for syphilis."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Erythema multiforme",
+      "supportingFeatures": [
+        "Both show small round spots on palms or soles."
+      ],
+      "contradictingFeatures": [
+        "Flat, evenly brown spots without rings or blisters."
+      ],
+      "teachingDistinction": "A rash that reaches the palms or soles, even without itch or pain, should prompt a blood test for syphilis."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-09-a",
+      "title": "Describe before interpreting",
+      "text": "A rash that reaches the palms or soles, even without itch or pain, should prompt a blood test for syphilis."
+    },
+    {
+      "id": "tp-e20261225-09-b",
+      "title": "Keep evidence levels separate",
+      "text": "The article reports a reactive rapid plasma reagin test at 1:512 and a positive treponemal test. The person did not notice the rash, and the lesions did not itch or hurt. No histopathology is described."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-05"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Dusky spots on both palms (`case-e20261225-10`)
+
+- **Exact fingerprint:** `sha256-v1:a052400c7204452bbbfe0c6b7e47ea07daddf5bc4826978553fcf4a4fdc47150`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.jdcr.2025.03.002
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-10",
+  "slug": "e20261225-10",
+  "title": "Dusky spots on both palms",
+  "diagnosisLabel": "Erythema multiforme",
+  "diseaseId": "erythema-multiforme",
+  "category": "Reactive eruption",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Palms"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-10-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/10-clinical.webp",
+      "dimensions": {
+        "width": 582,
+        "height": 430
+      },
+      "alt": "Small, round, pink to dusky spots are scattered over both palms, on the fleshy parts as well as in the center.",
+      "caption": "Small, round, pink to dusky spots are scattered over both palms, on the fleshy parts as well as in the center.",
+      "source": "Eckembrecher F and coauthors, JAAD Case Reports 2025, Figure 1 (PMC12083888)",
+      "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.03.002",
+      "creator": "Eckembrecher F and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Eckembrecher F and coauthors, JAAD Case Reports 2025, Figure 1, https://doi.org/10.1016/j.jdcr.2025.03.002. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 582 by 430 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written consent to publish photographs and medical information in print and online. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12083888, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Erythema multiforme",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports vacuolar interface dermatitis with damaged keratinocytes in biopsies from palm and forearm, consistent with this diagnosis. The person had repeated episodes over three years.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-10-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Small, round, pink to dusky spots are scattered over both palms, on the fleshy parts as well as in the center."
+    },
+    {
+      "id": "obs-e20261225-10-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Some spots have a darker center and a paler or pink rim; one lies on a finger."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-10",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-10-1",
+        "obs-e20261225-10-2"
+      ],
+      "text": "Look for target-like spots on palms, soles and forearms, and check the mouth, eyes and genitals for sores."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Secondary syphilis",
+      "supportingFeatures": [
+        "Both show small round spots on palms or soles."
+      ],
+      "contradictingFeatures": [
+        "Spots with a darker center and a paler rim, like a target."
+      ],
+      "teachingDistinction": "Look for target-like spots on palms, soles and forearms, and check the mouth, eyes and genitals for sores."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-10-a",
+      "title": "Describe before interpreting",
+      "text": "Look for target-like spots on palms, soles and forearms, and check the mouth, eyes and genitals for sores."
+    },
+    {
+      "id": "tp-e20261225-10-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports vacuolar interface dermatitis with damaged keratinocytes in biopsies from palm and forearm, consistent with this diagnosis. The person had repeated episodes over three years."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-05"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A large curved red line on the abdomen (`case-e20261225-11`)
+
+- **Exact fingerprint:** `sha256-v1:bed2df320e38f1d528f3744e872a5883f85f7d8cf60e85fc324a0a7d09f97224`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.3390/jof6040238
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-11",
+  "slug": "e20261225-11",
+  "title": "A large curved red line on the abdomen",
+  "diagnosisLabel": "Tinea corporis",
+  "diseaseId": "tinea-corporis",
+  "category": "Fungal infection",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Abdomen"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-11-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/11-clinical.webp",
+      "dimensions": {
+        "width": 695,
+        "height": 685
+      },
+      "alt": "A thin, curved red border crosses the abdomen and encloses a large area of paler skin.",
+      "caption": "A thin, curved red border crosses the abdomen and encloses a large area of paler skin.",
+      "source": "Constantino-Silva RN and coauthors, Journal of Fungi 2020, Figure 1 (PMC7712173)",
+      "sourceUrl": "https://doi.org/10.3390/jof6040238",
+      "creator": "Constantino-Silva RN and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Constantino-Silva RN and coauthors, Journal of Fungi 2020, Figure 1, https://doi.org/10.3390/jof6040238. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 695 by 685 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states that the patient signed a consent form; the wording does not mention images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC7712173, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Tinea corporis",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "The article reports Trichophyton rubrum from a skin scraping. The infection had lasted 20 years on the hands, nails and ankle and had recently spread to the groin and abdomen. No histopathology is described.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-11-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A thin, curved red border crosses the abdomen and encloses a large area of paler skin."
+    },
+    {
+      "id": "obs-e20261225-11-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Inside the area, many smaller pink patches and curved lines are scattered, mostly in the lower part."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-11",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-11-1",
+        "obs-e20261225-11-2"
+      ],
+      "text": "A spreading ring-shaped rash needs a scraping from the active edge for microscopy and culture; also check feet, hands and nails."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Perforating granuloma annulare",
+      "supportingFeatures": [
+        "Both show curved or ring-shaped red borders with paler skin inside."
+      ],
+      "contradictingFeatures": [
+        "A very thin red edge around a wide area, with patches inside."
+      ],
+      "teachingDistinction": "A spreading ring-shaped rash needs a scraping from the active edge for microscopy and culture; also check feet, hands and nails."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-11-a",
+      "title": "Describe before interpreting",
+      "text": "A spreading ring-shaped rash needs a scraping from the active edge for microscopy and culture; also check feet, hands and nails."
+    },
+    {
+      "id": "tp-e20261225-11-b",
+      "title": "Keep evidence levels separate",
+      "text": "The article reports Trichophyton rubrum from a skin scraping. The infection had lasted 20 years on the hands, nails and ankle and had recently spread to the groin and abdomen. No histopathology is described."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-06"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A curved pink plaque near the elbow (`case-e20261225-12`)
+
+- **Exact fingerprint:** `sha256-v1:910669b2e59e328240222f45a45678db1913f852fd8538064a5a64bc7060edf6`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.3390/dermatopathology12020016
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-12",
+  "slug": "e20261225-12",
+  "title": "A curved pink plaque near the elbow",
+  "diagnosisLabel": "Perforating granuloma annulare",
+  "diseaseId": "granuloma-annulare",
+  "category": "Granulomatous",
+  "educationalLevel": "advanced",
+  "caseType": "clinical_dermoscopic",
+  "patientContext": {
+    "anatomicalSite": "Elbow"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-12-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/12-clinical.webp",
+      "dimensions": {
+        "width": 540,
+        "height": 435
+      },
+      "alt": "A curved, raised pink-red band almost closes a ring around paler skin; the band is wide and firm-looking.",
+      "caption": "A curved, raised pink-red band almost closes a ring around paler skin; the band is wide and firm-looking.",
+      "source": "Piqué-Duran E and coauthors, Dermatopathology 2025, Figure 1 C (PMC12192448)",
+      "sourceUrl": "https://doi.org/10.3390/dermatopathology12020016",
+      "creator": "Piqué-Duran E and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Piqué-Duran E and coauthors, Dermatopathology 2025, Figure 1 C, https://doi.org/10.3390/dermatopathology12020016. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 540 by 435 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states informed consent from the patient; the wording does not mention images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12192448, Figure 1 C: license, consent statement, caption and case text read in the open-access full text."
+    },
+    {
+      "id": "img-e20261225-12-dermoscopy",
+      "type": "dermoscopy",
+      "src": "assets/media/cases/batch-20261225-emergency/12-dermoscopy.webp",
+      "dimensions": {
+        "width": 445,
+        "height": 365
+      },
+      "alt": "On a pink background, groups of orange-brown plugs, yellowish and white scale and a few fine vessels are visible.",
+      "caption": "On a pink background, groups of orange-brown plugs, yellowish and white scale and a few fine vessels are visible.",
+      "source": "Piqué-Duran E and coauthors, Dermatopathology 2025, Figure 1 E (PMC12192448)",
+      "sourceUrl": "https://doi.org/10.3390/dermatopathology12020016",
+      "creator": "Piqué-Duran E and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Piqué-Duran E and coauthors, Dermatopathology 2025, Figure 1 E, https://doi.org/10.3390/dermatopathology12020016. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 445 by 365 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states informed consent from the patient; the wording does not mention images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12192448, Figure 1 E: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Perforating granuloma annulare",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports palisading granulomas with mucin in two biopsies, close to blocked follicles and cysts; stains showed no fungi or mycobacteria. The clinical image shows a relapse on the right elbow; the article does not say from which elbow the dermoscopic image was taken.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-12-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A curved, raised pink-red band almost closes a ring around paler skin; the band is wide and firm-looking."
+    },
+    {
+      "id": "obs-e20261225-12-2",
+      "kind": "observation",
+      "modality": "dermoscopy",
+      "text": "On a pink background, groups of orange-brown plugs, yellowish and white scale and a few fine vessels are visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-12",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-12-1",
+        "obs-e20261225-12-2"
+      ],
+      "text": "A ring without fine scale at its edge is not always a fungal infection; if the scraping is negative, consider a biopsy."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Tinea corporis",
+      "supportingFeatures": [
+        "Both show curved or ring-shaped red borders with paler skin inside."
+      ],
+      "contradictingFeatures": [
+        "A wide, raised, smooth-looking band with small plugs."
+      ],
+      "teachingDistinction": "A ring without fine scale at its edge is not always a fungal infection; if the scraping is negative, consider a biopsy."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-12-a",
+      "title": "Describe before interpreting",
+      "text": "A ring without fine scale at its edge is not always a fungal infection; if the scraping is negative, consider a biopsy."
+    },
+    {
+      "id": "tp-e20261225-12-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports palisading granulomas with mucin in two biopsies, close to blocked follicles and cysts; stains showed no fungi or mycobacteria. The clinical image shows a relapse on the right elbow; the article does not say from which elbow the dermoscopic image was taken."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-06"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "pairedModality": {
+    "clinicalObservation": "A curved, raised pink-red band almost closes a ring around paler skin; the band is wide and firm-looking.",
+    "dermoscopicObservation": "On a pink background, groups of orange-brown plugs, yellowish and white scale and a few fine vessels are visible.",
+    "addedValue": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+    "reasoningImpact": "A ring without fine scale at its edge is not always a fungal infection; if the scraping is negative, consider a biopsy.",
+    "limits": "The images cannot show itch, pain, change over time, exposure history or test results.",
+    "informationGain": "dermoscopy_adds_support",
+    "informationGainNote": "A ring without fine scale at its edge is not always a fungal infection; if the scraping is negative, consider a biopsy.",
+    "comparison": {
+      "clinicalClue": "A curved, raised pink-red band almost closes a ring around paler skin; the band is wide and firm-looking.",
+      "dermoscopicClue": "On a pink background, groups of orange-brown plugs, yellowish and white scale and a few fine vessels are visible.",
+      "addedInformation": "Dermoscopy adds color, scale and vessel detail to the clinical overview; it does not replace a laboratory test or biopsy.",
+      "diagnosticConflict": "The images cannot show itch, pain, change over time, exposure history or test results.",
+      "teachingRule": "A ring without fine scale at its edge is not always a fungal infection; if the scraping is negative, consider a biopsy."
+    }
+  },
+  "modalityIntegration": "A curved, raised pink-red band almost closes a ring around paler skin; the band is wide and firm-looking. On a pink background, groups of orange-brown plugs, yellowish and white scale and a few fine vessels are visible."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Widespread redness of the thigh with a curved lower edge (`case-e20261225-13`)
+
+- **Exact fingerprint:** `sha256-v1:8a4739c97d2efd4535ebad70910a8ae3f9c01d15cd6112c8427a10555b8a514a`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.3390/jof8030312
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-13",
+  "slug": "e20261225-13",
+  "title": "Widespread redness of the thigh with a curved lower edge",
+  "diagnosisLabel": "Tinea incognito",
+  "diseaseId": "tinea-corporis",
+  "category": "Fungal infection",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left thigh and knee"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-13-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/13-clinical.webp",
+      "dimensions": {
+        "width": 350,
+        "height": 555
+      },
+      "alt": "The back of the thigh and knee is covered by broad red to brownish patches that run into each other.",
+      "caption": "The back of the thigh and knee is covered by broad red to brownish patches that run into each other.",
+      "source": "Nowowiejska J and coauthors, Journal of Fungi 2022, Figure 2 a (PMC8951265)",
+      "sourceUrl": "https://doi.org/10.3390/jof8030312",
+      "creator": "Nowowiejska J and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Nowowiejska J and coauthors, Journal of Fungi 2022, Figure 2 a, https://doi.org/10.3390/jof8030312. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 350 by 555 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states informed consent from the patient; the wording does not mention images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC8951265, Figure 2 a: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Tinea incognito",
+    "confirmationMethod": "laboratory_test",
+    "confirmationNotes": "The article reports fungal hyphae on direct microscopy and Trichophyton mentagrophytes in culture. The rash had been treated as eczema with a corticosteroid ointment for one month. No histopathology is described.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-13-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The back of the thigh and knee is covered by broad red to brownish patches that run into each other."
+    },
+    {
+      "id": "obs-e20261225-13-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Below the knee, the redness ends in a clear, curved, slightly scaly edge; small separate spots lie outside it."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-13",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-13-1",
+        "obs-e20261225-13-2"
+      ],
+      "text": "If presumed eczema spreads under a corticosteroid cream, stop and think of fungus; a simple scraping can settle the question."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Lichenoid drug eruption",
+      "supportingFeatures": [
+        "Both show broad, merging, itchy red patches on a leg."
+      ],
+      "contradictingFeatures": [
+        "A clear, curved, scaly edge, with spread under a corticosteroid ointment."
+      ],
+      "teachingDistinction": "If presumed eczema spreads under a corticosteroid cream, stop and think of fungus; a simple scraping can settle the question."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-13-a",
+      "title": "Describe before interpreting",
+      "text": "If presumed eczema spreads under a corticosteroid cream, stop and think of fungus; a simple scraping can settle the question."
+    },
+    {
+      "id": "tp-e20261225-13-b",
+      "title": "Keep evidence levels separate",
+      "text": "The article reports fungal hyphae on direct microscopy and Trichophyton mentagrophytes in culture. The rash had been treated as eczema with a corticosteroid ointment for one month. No histopathology is described."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-07"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Merging red patches along one leg (`case-e20261225-14`)
+
+- **Exact fingerprint:** `sha256-v1:6328530a0cda418e6dbe122d7679cb06ca6b0bf6a44b76d7bbc6aa7843546319`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1186/s12876-020-01452-3
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-14",
+  "slug": "e20261225-14",
+  "title": "Merging red patches along one leg",
+  "diagnosisLabel": "Lichenoid drug eruption",
+  "diseaseId": "lichenoid-drug-eruption",
+  "category": "Drug eruption",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Right leg"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-14-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/14-clinical.webp",
+      "dimensions": {
+        "width": 350,
+        "height": 740
+      },
+      "alt": "Broad, red to violet patches run together from the lower thigh to the ankle and foot.",
+      "caption": "Broad, red to violet patches run together from the lower thigh to the ankle and foot.",
+      "source": "Cheong XK and coauthors, BMC Gastroenterology 2020, Figure 1 (PMC7501723)",
+      "sourceUrl": "https://doi.org/10.1186/s12876-020-01452-3",
+      "creator": "Cheong XK and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Cheong XK and coauthors, BMC Gastroenterology 2020, Figure 1, https://doi.org/10.1186/s12876-020-01452-3. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 350 by 740 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish the case and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC7501723, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Lichenoid drug eruption",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports inflammation at the junction of epidermis and dermis with occasional eosinophils and no vasculitis. The rash began four weeks after entecavir was started and improved after it was stopped, together with corticosteroid treatment. No patch or prick test was done.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-14-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Broad, red to violet patches run together from the lower thigh to the ankle and foot."
+    },
+    {
+      "id": "obs-e20261225-14-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "At the edges, the redness breaks up into many small separate dots; no single continuous rim is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-14",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-14-1",
+        "obs-e20261225-14-2"
+      ],
+      "text": "Ask about every medicine started in the weeks or months before an itchy, widespread rash, including tablets for liver disease."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Tinea incognito",
+      "supportingFeatures": [
+        "Both show broad, merging, itchy red patches on a leg."
+      ],
+      "contradictingFeatures": [
+        "An edge that breaks up into small dots, after a new medicine."
+      ],
+      "teachingDistinction": "Ask about every medicine started in the weeks or months before an itchy, widespread rash, including tablets for liver disease."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-14-a",
+      "title": "Describe before interpreting",
+      "text": "Ask about every medicine started in the weeks or months before an itchy, widespread rash, including tablets for liver disease."
+    },
+    {
+      "id": "tp-e20261225-14-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports inflammation at the junction of epidermis and dermis with occasional eosinophils and no vasculitis. The rash began four weeks after entecavir was started and improved after it was stopped, together with corticosteroid treatment. No patch or prick test was done."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-07"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Groups of red patches along one arm (`case-e20261225-15`)
+
+- **Exact fingerprint:** `sha256-v1:d60c35cdd27a558b7d65f2b1ee5dee661a634b7322098a4a82ec3c89e2a29a3f`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1186/s13256-026-05978-0
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-15",
+  "slug": "e20261225-15",
+  "title": "Groups of red patches along one arm",
+  "diagnosisLabel": "Herpes zoster",
+  "diseaseId": "herpes-zoster",
+  "category": "Viral infection",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left arm"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-15-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/15-clinical.webp",
+      "dimensions": {
+        "width": 480,
+        "height": 470
+      },
+      "alt": "Several groups of red patches follow a band along the inner side of one arm.",
+      "caption": "Several groups of red patches follow a band along the inner side of one arm.",
+      "source": "Kozu Y and coauthors, Journal of Medical Case Reports 2026, Figure 1 a (PMC13162472)",
+      "sourceUrl": "https://doi.org/10.1186/s13256-026-05978-0",
+      "creator": "Kozu Y and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Kozu Y and coauthors, Journal of Medical Case Reports 2026, Figure 1 a, https://doi.org/10.1186/s13256-026-05978-0. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 480 by 470 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish the case and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC13162472, Figure 1 a: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Herpes zoster",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "The article gives a clinical diagnosis based on pain and vesicles from the neck to the left arm; no virus test or histopathology is reported. Weakness of the arm followed two weeks after the rash began.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-15-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Several groups of red patches follow a band along the inner side of one arm."
+    },
+    {
+      "id": "obs-e20261225-15-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Small raised spots sit close together on the red patches; the skin between the groups looks normal."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-15",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-15-1",
+        "obs-e20261225-15-2"
+      ],
+      "text": "Pain on one side can come before the rash; check muscle strength, because weakness of the same arm can follow."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Lichen planus",
+      "supportingFeatures": [
+        "Both show grouped red bumps in a band on one limb."
+      ],
+      "contradictingFeatures": [
+        "Soft red groups in a band, with pain that came first."
+      ],
+      "teachingDistinction": "Pain on one side can come before the rash; check muscle strength, because weakness of the same arm can follow."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-15-a",
+      "title": "Describe before interpreting",
+      "text": "Pain on one side can come before the rash; check muscle strength, because weakness of the same arm can follow."
+    },
+    {
+      "id": "tp-e20261225-15-b",
+      "title": "Keep evidence levels separate",
+      "text": "The article gives a clinical diagnosis based on pain and vesicles from the neck to the left arm; no virus test or histopathology is reported. Weakness of the arm followed two weeks after the rash began."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-08"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A band of violet, flat-topped bumps on the thigh (`case-e20261225-16`)
+
+- **Exact fingerprint:** `sha256-v1:ed250c9e5a4b19489ecf7cad6303ba80960822d01a83066311acb86ced268919`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1186/s13256-024-04389-3
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-16",
+  "slug": "e20261225-16",
+  "title": "A band of violet, flat-topped bumps on the thigh",
+  "diagnosisLabel": "Lichen planus",
+  "diseaseId": "lichen-planus",
+  "category": "Interface dermatitis",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Right thigh"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-16-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/16-clinical.webp",
+      "dimensions": {
+        "width": 896,
+        "height": 430
+      },
+      "alt": "Many red-violet bumps run across the thigh in a band; some merge into larger plaques at one end.",
+      "caption": "Many red-violet bumps run across the thigh in a band; some merge into larger plaques at one end.",
+      "source": "Musick AN and coauthors, Journal of Medical Case Reports 2024, Figure 2 (PMC10981816)",
+      "sourceUrl": "https://doi.org/10.1186/s13256-024-04389-3",
+      "creator": "Musick AN and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Musick AN and coauthors, Journal of Medical Case Reports 2024, Figure 2, https://doi.org/10.1186/s13256-024-04389-3. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 896 by 430 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish the case and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC10981816, Figure 2: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Lichen planus",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports saw-tooth epidermal thickening with wedge-shaped hypergranulosis in the skin biopsy. The rash appeared on a thigh that had received radiotherapy for skin cancer.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-16-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Many red-violet bumps run across the thigh in a band; some merge into larger plaques at one end."
+    },
+    {
+      "id": "obs-e20261225-16-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The bumps look firm, shiny and flat on top, with angular outlines; no fluid-filled blister or crust is visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-16",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-16-1",
+        "obs-e20261225-16-2"
+      ],
+      "text": "Itchy violet flat bumps in a band can imitate shingles; also check wrists, mouth, genitals and nails, and biopsy if unsure."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Herpes zoster",
+      "supportingFeatures": [
+        "Both show grouped red bumps in a band on one limb."
+      ],
+      "contradictingFeatures": [
+        "Firm, violet, flat-topped bumps with angular edges, mainly itchy."
+      ],
+      "teachingDistinction": "Itchy violet flat bumps in a band can imitate shingles; also check wrists, mouth, genitals and nails, and biopsy if unsure."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-16-a",
+      "title": "Describe before interpreting",
+      "text": "Itchy violet flat bumps in a band can imitate shingles; also check wrists, mouth, genitals and nails, and biopsy if unsure."
+    },
+    {
+      "id": "tp-e20261225-16-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports saw-tooth epidermal thickening with wedge-shaped hypergranulosis in the skin biopsy. The rash appeared on a thigh that had received radiotherapy for skin cancer."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-08"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Dark red spots merging on a limb (`case-e20261225-17`)
+
+- **Exact fingerprint:** `sha256-v1:71533720c440fb8f679967d6426331a83840721cfafbe30a53418c7e2e322edb`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.3389/fimmu.2025.1707956
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-17",
+  "slug": "e20261225-17",
+  "title": "Dark red spots merging on a limb",
+  "diagnosisLabel": "Toxic epidermal necrolysis",
+  "diseaseId": "toxic-epidermal-necrolysis",
+  "category": "Drug eruption",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Arm"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-17-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/17-clinical.webp",
+      "dimensions": {
+        "width": 351,
+        "height": 360
+      },
+      "alt": "Many irregular dark red to violet spots cover the limb and merge into larger patches.",
+      "caption": "Many irregular dark red to violet spots cover the limb and merge into larger patches.",
+      "source": "Jin S and coauthors, Frontiers in Immunology 2025, Figure 1 A (PMC12626797)",
+      "sourceUrl": "https://doi.org/10.3389/fimmu.2025.1707956",
+      "creator": "Jin S and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Jin S and coauthors, Frontiers in Immunology 2025, Figure 1 A, https://doi.org/10.3389/fimmu.2025.1707956. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 351 by 360 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish potentially identifiable images and data. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12626797, Figure 1 A: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Toxic epidermal necrolysis",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "The article describes a clinical diagnosis with skin detachment on hips and buttocks, mucosal involvement and a positive Nikolsky sign; no histopathology is given. It rates tislelizumab as a very probable trigger. The caption calls this limb the arm.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-17-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Many irregular dark red to violet spots cover the limb and merge into larger patches."
+    },
+    {
+      "id": "obs-e20261225-17-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Pale normal skin remains between the spots; in the merged patches, the surface looks wrinkled and slightly loose."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-17",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-17-1",
+        "obs-e20261225-17-2"
+      ],
+      "text": "Painful dusky spots, blisters, sore mucosa or skin that slides off mean an emergency; list all recent medicines at once."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+      "supportingFeatures": [
+        "Both show widespread dark red skin after a new medicine."
+      ],
+      "contradictingFeatures": [
+        "Separate dusky spots with pale skin between them and a loosening surface."
+      ],
+      "teachingDistinction": "Painful dusky spots, blisters, sore mucosa or skin that slides off mean an emergency; list all recent medicines at once."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-17-a",
+      "title": "Describe before interpreting",
+      "text": "Painful dusky spots, blisters, sore mucosa or skin that slides off mean an emergency; list all recent medicines at once."
+    },
+    {
+      "id": "tp-e20261225-17-b",
+      "title": "Keep evidence levels separate",
+      "text": "The article describes a clinical diagnosis with skin detachment on hips and buttocks, mucosal involvement and a positive Nikolsky sign; no histopathology is given. It rates tislelizumab as a very probable trigger. The caption calls this limb the arm."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-09"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Deep red color over both lower legs (`case-e20261225-18`)
+
+- **Exact fingerprint:** `sha256-v1:dbcf9bd8dbeb4ee1371f67f3ec23561838779edeed3439d95b7ec5220d1435db`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.7759/cureus.91354
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-18",
+  "slug": "e20261225-18",
+  "title": "Deep red color over both lower legs",
+  "diagnosisLabel": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+  "diseaseId": "drug-reaction-with-eosinophilia-and-systemic-symptoms",
+  "category": "Drug eruption",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Both lower legs"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-18-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/18-clinical.webp",
+      "dimensions": {
+        "width": 376,
+        "height": 500
+      },
+      "alt": "Both lower legs are deep red to violet almost all the way around, from below the knees to the ankles.",
+      "caption": "Both lower legs are deep red to violet almost all the way around, from below the knees to the ankles.",
+      "source": "Ibrahim H and coauthors, Cureus 2025, Figure 2 B (PMC12483764)",
+      "sourceUrl": "https://doi.org/10.7759/cureus.91354",
+      "creator": "Ibrahim H and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Ibrahim H and coauthors, Cureus 2025, Figure 2 B, https://doi.org/10.7759/cureus.91354. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 376 by 500 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish the case and its images. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12483764, Figure 2 B: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports interface dermatitis with dead keratinocytes and eosinophils in a biopsy from the arm. Fever, raised liver values and a late rise of eosinophils also supported the diagnosis; allopurinol had been started ten days earlier.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-18-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Both lower legs are deep red to violet almost all the way around, from below the knees to the ankles."
+    },
+    {
+      "id": "obs-e20261225-18-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The color is patchy, with fine scale; no blisters, crusts or raw areas are visible."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-18",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-18-1",
+        "obs-e20261225-18-2"
+      ],
+      "text": "A widespread rash with fever after a new medicine needs blood counts and liver tests, repeated over several days."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Toxic epidermal necrolysis",
+      "supportingFeatures": [
+        "Both show widespread dark red skin after a new medicine."
+      ],
+      "contradictingFeatures": [
+        "Almost continuous redness with fine scale and no loosening skin."
+      ],
+      "teachingDistinction": "A widespread rash with fever after a new medicine needs blood counts and liver tests, repeated over several days."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-18-a",
+      "title": "Describe before interpreting",
+      "text": "A widespread rash with fever after a new medicine needs blood counts and liver tests, repeated over several days."
+    },
+    {
+      "id": "tp-e20261225-18-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports interface dermatitis with dead keratinocytes and eosinophils in a biopsy from the arm. Fever, raised liver values and a late rise of eosinophils also supported the diagnosis; allopurinol had been started ten days earlier."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-09"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: Black crusts in a ring above the ankle (`case-e20261225-19`)
+
+- **Exact fingerprint:** `sha256-v1:f40bb89466229a5f129b811796643c16fa31b1e764465fcb31607420ad0525fb`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1002/ccr3.7718
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-19",
+  "slug": "e20261225-19",
+  "title": "Black crusts in a ring above the ankle",
+  "diagnosisLabel": "Necrotizing fasciitis",
+  "diseaseId": "necrotizing-fasciitis",
+  "category": "Fungal infection",
+  "educationalLevel": "advanced",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Right inner ankle"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-19-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/19-clinical.webp",
+      "dimensions": {
+        "width": 490,
+        "height": 480
+      },
+      "alt": "Thick, shiny black-red crusts form a partial ring above the ankle, with more crusts beside it.",
+      "caption": "Thick, shiny black-red crusts form a partial ring above the ankle, with more crusts beside it.",
+      "source": "Davis MJ and coauthors, Clinical Case Reports 2023, Figure 1 (PMC10541569)",
+      "sourceUrl": "https://doi.org/10.1002/ccr3.7718",
+      "creator": "Davis MJ and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Davis MJ and coauthors, Clinical Case Reports 2023, Figure 1, https://doi.org/10.1002/ccr3.7718. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 490 by 480 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states written informed consent to publish the report. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC10541569, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Necrotizing fasciitis",
+    "confirmationMethod": "histopathology",
+    "confirmationNotes": "Histopathology. The article reports fungal hyphae in subcutaneous tissue, fascia and a blood vessel after urgent surgery. Tissue cultures grew Trichophyton rubrum, Staphylococcus aureus and Enterococcus faecalis. The patient had low platelets and a weakened immune system; this cause is very rare.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft.",
+    "histopathologySource": "case_text"
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-19-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "Thick, shiny black-red crusts form a partial ring above the ankle, with more crusts beside it."
+    },
+    {
+      "id": "obs-e20261225-19-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "The skin around the crusts is dusky red to violet; dried fluid and tiny red spots run downward."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-19",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-19-1",
+        "obs-e20261225-19-2"
+      ],
+      "text": "Fast swelling, strong pain and dusky or black skin need surgical assessment at once; do not wait for test results."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Venous leg ulcer",
+      "supportingFeatures": [
+        "Both show a wound with dark skin around it on the lower leg."
+      ],
+      "contradictingFeatures": [
+        "Black crusts on dusky skin that changed within days."
+      ],
+      "teachingDistinction": "Fast swelling, strong pain and dusky or black skin need surgical assessment at once; do not wait for test results."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-19-a",
+      "title": "Describe before interpreting",
+      "text": "Fast swelling, strong pain and dusky or black skin need surgical assessment at once; do not wait for test results."
+    },
+    {
+      "id": "tp-e20261225-19-b",
+      "title": "Keep evidence levels separate",
+      "text": "Histopathology. The article reports fungal hyphae in subcutaneous tissue, fascia and a blood vessel after urgent surgery. Tissue cultures grew Trichophyton rubrum, Staphylococcus aureus and Enterococcus faecalis. The patient had low platelets and a weakened immune system; this cause is very rare."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-10"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
+## case: A round open wound in a dark area of the leg (`case-e20261225-20`)
+
+- **Exact fingerprint:** `sha256-v1:106ed647d38fe5c8356529132f279c1e24ad6d59996cf5218812cf3395bf8404`
+- **Schema version:** 1
+- **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
+- **Mapped evidence sources:**
+  - https://doi.org/10.1016/j.ijscr.2025.111263
+- **Automated warnings:**
+  - Confirm image provenance/license, observations vs interpretations separation, differentials, diagnostic confirmation method honesty, and that AI interpretation is not treated as clinician review.
+  - Automated source attachment and schema validation are not evidence of clinical approval.
+- **AI-generated proposal:** No clinical wording change has been applied. Review the current text below and either approve it unchanged, approve exact replacement wording, request changes, reject an unsupported claim, or defer.
+
+<details>
+<summary>Current exact content</summary>
+
+```json
+{
+  "id": "case-e20261225-20",
+  "slug": "e20261225-20",
+  "title": "A round open wound in a dark area of the leg",
+  "diagnosisLabel": "Venous leg ulcer",
+  "diseaseId": "venous-leg-ulcer",
+  "category": "Ulcer",
+  "educationalLevel": "introductory",
+  "caseType": "clinical",
+  "patientContext": {
+    "anatomicalSite": "Left lower leg"
+  },
+  "images": [
+    {
+      "id": "img-e20261225-20-clinical",
+      "type": "clinical",
+      "src": "assets/media/cases/batch-20261225-emergency/20-clinical.webp",
+      "dimensions": {
+        "width": 380,
+        "height": 480
+      },
+      "alt": "A round, clearly bordered open wound lies on the lower leg, with a red, grainy center and a yellowish rim.",
+      "caption": "A round, clearly bordered open wound lies on the lower leg, with a red, grainy center and a yellowish rim.",
+      "source": "Kharazm P and coauthors, International Journal of Surgery Case Reports 2025, Figure 1 (PMC12001099)",
+      "sourceUrl": "https://doi.org/10.1016/j.ijscr.2025.111263",
+      "creator": "Kharazm P and coauthors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Kharazm P and coauthors, International Journal of Surgery Case Reports 2025, Figure 1, https://doi.org/10.1016/j.ijscr.2025.111263. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+      "attributionRequired": true,
+      "modificationStatus": "cropped",
+      "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 380 by 480 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+      "accessDate": "2026-12-25",
+      "metadataCheckedAt": "2026-12-25",
+      "sourceVerificationStatus": "verified",
+      "patientIdentifiable": false,
+      "consentBasis": "The article states consent to publish the article and the images of the patient. Stored frame inspected; the person is not recognizable from it.",
+      "verificationMethod": "AI-assisted check of the article text, license and image; not clinician review",
+      "verificationEvidence": "PMC12001099, Figure 1: license, consent statement, caption and case text read in the open-access full text."
+    }
+  ],
+  "diagnosticGroundTruth": {
+    "confirmedDiagnosis": "Venous leg ulcer",
+    "confirmationMethod": "clinical_diagnosis",
+    "confirmationNotes": "This is a clinical diagnosis. Duplex ultrasound showed marked backflow in the great saphenous vein, and the ulcer healed after treatment of the vein. No histopathology or culture result is given.",
+    "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+    {
+      "id": "obs-e20261225-20-1",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A round, clearly bordered open wound lies on the lower leg, with a red, grainy center and a yellowish rim."
+    },
+    {
+      "id": "obs-e20261225-20-2",
+      "kind": "observation",
+      "modality": "clinical",
+      "text": "A wide dark brown to violet area surrounds the wound; small brown crusts lie below it."
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "int-e20261225-20",
+      "kind": "interpretation",
+      "relatedObservationIds": [
+        "obs-e20261225-20-1",
+        "obs-e20261225-20-2"
+      ],
+      "text": "A long-lasting leg ulcer in dark, hardened skin should lead to duplex ultrasound of the veins, even without visible varicose veins."
+    }
+  ],
+  "dermoscopicFeatures": [],
+  "differentials": [
+    {
+      "diagnosis": "Necrotizing fasciitis",
+      "supportingFeatures": [
+        "Both show a wound with dark skin around it on the lower leg."
+      ],
+      "contradictingFeatures": [
+        "A grainy red wound in brown skin that has been present for two years."
+      ],
+      "teachingDistinction": "A long-lasting leg ulcer in dark, hardened skin should lead to duplex ultrasound of the veins, even without visible varicose veins."
+    }
+  ],
+  "teachingPoints": [
+    {
+      "id": "tp-e20261225-20-a",
+      "title": "Describe before interpreting",
+      "text": "A long-lasting leg ulcer in dark, hardened skin should lead to duplex ultrasound of the veins, even without visible varicose veins."
+    },
+    {
+      "id": "tp-e20261225-20-b",
+      "title": "Keep evidence levels separate",
+      "text": "This is a clinical diagnosis. Duplex ultrasound showed marked backflow in the great saphenous vein, and the ulcer healed after treatment of the vein. No histopathology or culture result is given."
+    }
+  ],
+  "compareWith": [
+    "cmp-e20261225-10"
+  ],
+  "recordedScreeningDecision": null,
+  "patterns": [],
+  "annotations": [],
+  "localization": null,
+  "reviewStatus": "clinician review required",
+  "clinicalReview": null,
+  "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol."
+}
+```
+
+</details>
+
+- Verdict:
+- Reviewed sections:
+- Evidence sources actually checked:
+- Approved exact replacement wording (if any):
+- Required corrections / rejected claims:
+- Public reviewer notes:
+
 ## Maintainer final-fingerprint confirmation
 
 After approved corrections are applied, regenerate this packet and return the final fingerprint list to the reviewer. A decision over a pre-correction fingerprint cannot be reused for modified content unless the reviewer explicitly approved that exact replacement wording and confirms the resulting final fingerprint.

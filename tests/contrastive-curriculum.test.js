@@ -21,7 +21,7 @@ test("Goal 21 cases resolve, stay review required, and do not auto-approve", () 
   assert.doesNotThrow(() => validateCaseData(data));
   const added = data.cases.filter(item => item.id.startsWith("case-g21-"));
   assert.equal(added.length, 8);
-  assert.equal(data.cases.length, 193);
+  assert.equal(data.cases.length, 213);
   const patterns = loadPatternData();
   const canonical = new Set(patterns.patterns.map(item => item.id));
   const links = new Map(patterns.links.map(item => [item.casePatternId, item.canonicalId]));
@@ -148,7 +148,7 @@ test("compare-with text stays hidden until the current diagnosis is revealed", (
     return option;
   }
   const context = { window: {}, document, Option };
-  for (const file of ["data.js", "case-data.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"]) {
+  for (const file of ["data.js", "case-data.js", "case-batches.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"]) {
     vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
   }
   function walk(node, visit) {

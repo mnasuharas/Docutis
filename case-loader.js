@@ -7,13 +7,14 @@
   // A screen loads its own group plus the groups that group needs. No argument loads every group.
   const entries = scriptNodes(caseTemplate).map(script => ({ src: script.getAttribute("src"), group: script.getAttribute("data-group") || "core" }));
   const needs = {
-    cases: ["core"],
+    batches: ["core"],
+    cases: ["batches"],
     sources: [],
     patterndata: [],
     pattern: ["core", "patterndata"],
     trainkit: ["core"],
     training: ["trainkit", "patterndata"],
-    practice: ["trainkit"],
+    practice: ["trainkit", "batches"],
     cluedata: ["core"],
     clues: ["cluedata"],
     contrastdata: ["cluedata"],
@@ -156,6 +157,7 @@
   window.DOCUTIS_LOAD_HAIRNAIL_CASES = makeLoader("hairnailCaseScripts");
   window.DOCUTIS_LOAD_TOPICAL_GUIDE = makeLoader("topicalGuideScripts");
   window.DOCUTIS_LOAD_DECISION_TREES = makeLoader("decisionTreeScripts");
+  window.DOCUTIS_LOAD_CASE_REVIEWS = makeLoader("caseReviewScripts", true);
   window.DOCUTIS_LOAD_REFERENCE = makeLoader("referenceScripts", true);
 
   function turkish() {

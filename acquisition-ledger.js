@@ -11525,6 +11525,1007 @@ row({
   "dateChecked": "2026-12-24",
   "integrated": true,
   "caseId": "case-m20261224-24"
+}),
+
+row({
+ "id": "cand-e20261225-01",
+ "goal": 41,
+ "diagnosisLabel": "Mycobacterial cellulitis",
+ "sourceLabel": "Sayabovorn N and coauthors, BMC Infectious Diseases 2021 (PMC7792301)",
+ "sourceUrl": "https://doi.org/10.1186/s12879-020-05703-2",
+ "partnerUrl": "https://doi.org/10.1186/s12879-020-05703-2",
+ "author": "Sayabovorn N and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left lower leg",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Redness of one leg that worsens despite usual antibiotics needs a skin sample, above all when the immune system is weakened.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/01-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "12879_2020_5703_Fig1_HTML.jpg",
+   "sourceSha256": "4147b076d99b180e32baab43a34d0e5e8555604ae062ba0239c290b6c8bf5780",
+   "box": [
+    140,
+    95,
+    505,
+    835
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 365 by 740 px",
+   "assetSha256": "4a7dda1b5585dc0d3c81c1c23f8926e44c79446e34af57d134e0eef940a9c75f",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    365,
+    740
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent from the family of the patient to publish the case and its images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports suppurative granulomas with many acid-fast bacilli in a biopsy from the left leg; the tissue culture grew Mycobacterium haemophilum. The patient was taking ruxolitinib and also had Cryptococcus in the blood. The photograph dates from admission; the biopsy was taken about one month later. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-01"
+}),
+
+row({
+ "id": "cand-e20261225-02",
+ "goal": 41,
+ "diagnosisLabel": "Leukocytoclastic vasculitis",
+ "sourceLabel": "Buck M and coauthors, BMC Gastroenterology 2020 (PMC7389435)",
+ "sourceUrl": "https://doi.org/10.1186/s12876-020-01371-3",
+ "partnerUrl": "https://doi.org/10.1186/s12876-020-01371-3",
+ "author": "Buck M and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Both lower legs",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Similar tender redness on both legs is unusual for cellulitis; when antibiotics do not help, a biopsy can show inflamed vessels.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/02-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 3",
+   "panel": "whole figure",
+   "sourceFile": "12876_2020_1371_Fig3_HTML.jpg",
+   "sourceSha256": "a302a68fc127fbc26857a6ff34d42bc50e33197e47e04a09d6bc00a96f21a56d",
+   "box": [
+    120,
+    425,
+    520,
+    960
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 400 by 535 px",
+   "assetSha256": "e7b83354aa6f058b2a937934c3776612e7498ce411cb372c027ebcf9f4168211",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    400,
+    535
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish the case and its images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports leukocytoclastic vasculitis in a skin biopsy; bacterial cultures of skin and blood stayed negative. The patient had Crohn's disease and was first treated for presumed cellulitis. Faint pen lines remain on one shin. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-02"
+}),
+
+row({
+ "id": "cand-e20261225-03",
+ "goal": 41,
+ "diagnosisLabel": "Cutaneous leishmaniasis",
+ "sourceLabel": "Waggett S and coauthors, JAAD Case Reports 2024 (PMC11564052)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.08.006",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2024.08.006",
+ "author": "Waggett S and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left leg",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "A leg ulcer with new bumps in a line needs infection tests and a travel history before immunosuppressive treatment is started.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/03-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "F",
+   "sourceFile": "gr1.jpg",
+   "sourceSha256": "afd00fba6283d1e6e64937d45e0d456b6cdbf22ed39c786a0fd5b7aeab1c074a",
+   "box": [
+    397,
+    888,
+    749,
+    1366
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 352 by 478 px",
+   "assetSha256": "120a443778058151c827b81607378e52bd97c2bdb55c4fade5aa202f6b9526d8",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    352,
+    478
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states that the patient provided informed consent to publish the case. The article is CC BY 4.0 and credits no third party on this figure. The article reports a polymerase chain reaction test positive for Leishmania panamensis after travel to Costa Rica. Repeat histopathology showed only rare organisms inside cells; Giemsa and CD1a stains were negative. The ulcer was first treated as pyoderma gangrenosum. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-03"
+}),
+
+row({
+ "id": "cand-e20261225-04",
+ "goal": 41,
+ "diagnosisLabel": "Pyoderma gangrenosum",
+ "sourceLabel": "Tolete C and coauthors, JAAD Case Reports 2026 (PMC12963896)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.12.018",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2025.12.018",
+ "author": "Tolete C and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Right lower leg, front",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "A painful, spreading ulcer with a violet border needs biopsy and cultures; the diagnosis holds only after infection has been looked for.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/04-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 2",
+   "panel": "A",
+   "sourceFile": "gr2.jpg",
+   "sourceSha256": "3fc1ff1e906bfef8cf046a65eed111cf9e8027c7d5f31809e6d9c8c9d2c41523",
+   "box": [
+    2,
+    60,
+    362,
+    800
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 360 by 740 px",
+   "assetSha256": "0c78cff767469f4b9f36f054687eaf92a1293a8975bddb6408645771c9687d55",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    360,
+    740
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish case details including photographs. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article states that the punch biopsy of this second patient was consistent with pyoderma gangrenosum and describes a similar work-up to its first patient, in whom stains and cultures showed no infection. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-04"
+}),
+
+row({
+ "id": "cand-e20261225-05",
+ "goal": 41,
+ "diagnosisLabel": "Bullous erysipelas",
+ "sourceLabel": "Zhang X and coauthors, Frontiers in Immunology 2025 (PMC12626943)",
+ "sourceUrl": "https://doi.org/10.3389/fimmu.2025.1691694",
+ "partnerUrl": "https://doi.org/10.3389/fimmu.2025.1691694",
+ "author": "Zhang X and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left lower leg and foot",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "Fast-spreading redness with blood-filled blisters and fever is an emergency; blood and blister fluid need testing without delay.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/05-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "fimmu-16-1691694-g001.jpg",
+   "sourceSha256": "c7d86d3d1bd22fa43554b97423484a0d36dcc1c966529f121903e43805b09a85",
+   "box": [
+    60,
+    480,
+    680,
+    2180
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 584 by 1600 px",
+   "assetSha256": "013c65b72de6d9c5fef14d286006023289f10477b0b9355ad5885dab86e71b77",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    584,
+    1600
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish potentially identifiable images and data. The article is CC BY 4.0 and credits no third party on this figure. The article reports Escherichia coli in blister fluid culture and in sequencing. The patient took long-term immunosuppressive medicine for rheumatoid arthritis and developed septic shock. No histopathology is described. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-05"
+}),
+
+row({
+ "id": "cand-e20261225-06",
+ "goal": 41,
+ "diagnosisLabel": "Localized bullous pemphigoid",
+ "sourceLabel": "Perry A and coauthors, JAAD Case Reports 2026 (PMC13241892)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.04.048",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2026.04.048",
+ "author": "Perry A and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left lower leg",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "New blisters around a leg ulcer that does not heal under compression should prompt a biopsy and antibody tests.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/06-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "gr1.jpg",
+   "sourceSha256": "5df73208f5d316264aa461ea4a54fbb305e6d541f065eace1b57171d95e34000",
+   "box": [
+    40,
+    40,
+    570,
+    1120
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 530 by 1080 px",
+   "assetSha256": "7d92d751ed588d525bee73205ad71d5fe75f937d9e22d92aedea3065bcc14918",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    530,
+    1080
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written consent to publish photographs and medical information in print and online. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a split below the epidermis with many eosinophils; BP180 and BP230 antibodies were raised. Direct immunofluorescence could not be assessed. The patient also had chronic venous insufficiency. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-06"
+}),
+
+row({
+ "id": "cand-e20261225-07",
+ "goal": 41,
+ "diagnosisLabel": "Eczema herpeticum",
+ "sourceLabel": "Almoalem M and coauthors, International Journal of Emergency Medicine 2022 (PMC9123798)",
+ "sourceUrl": "https://doi.org/10.1186/s12245-022-00425-5",
+ "partnerUrl": "https://doi.org/10.1186/s12245-022-00425-5",
+ "author": "Almoalem M and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Back (trunk)",
+ "verificationStrength": "article_clinical_statement",
+ "verificationMethod": "clinical_diagnosis",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "A feverish child with many painful blisters or crusts needs urgent assessment; a swab for herpes virus can confirm the cause.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/07-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 2",
+   "panel": "whole figure",
+   "sourceFile": "12245_2022_425_Fig2_HTML.jpg",
+   "sourceSha256": "11a6d209066ce1e8233196a20b876dfa1834c31bca5d3e809779903415c74dce",
+   "box": [
+    90,
+    215,
+    470,
+    600
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 380 by 385 px",
+   "assetSha256": "6c8195022631dffc2ce735497be8942d35de416c23cdc31e7cb2cee64b1c3fcf",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    380,
+    385
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states informed consent from the child's next of kin to publish the paper and its images. The article is CC BY 4.0 and credits no third party on this figure. The dermatology team made this diagnosis on clinical grounds in a 2-year-old with fever and no known skin disease. No Tzanck smear, polymerase chain reaction or viral culture was done; the bacterial swab was negative. No histopathology is given. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-07"
+}),
+
+row({
+ "id": "cand-e20261225-08",
+ "goal": 41,
+ "diagnosisLabel": "Pemphigus vulgaris",
+ "sourceLabel": "Verdelli A and coauthors, Frontiers in Immunology 2026 (PMC13543155)",
+ "sourceUrl": "https://doi.org/10.3389/fimmu.2026.1907863",
+ "partnerUrl": "https://doi.org/10.3389/fimmu.2026.1907863",
+ "author": "Verdelli A and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Upper back",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Raw spots on the skin together with painful mouth sores call for a biopsy, direct immunofluorescence and antibody tests.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/08-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 3",
+   "panel": "A",
+   "sourceFile": "fimmu-17-1907863-g003.webp",
+   "sourceSha256": "bf760210d8125d9052be67bacb26d3f655ea1066d6a7c25e5408dfa54c46d39e",
+   "box": [
+    30,
+    80,
+    790,
+    560
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 760 by 480 px",
+   "assetSha256": "9e2c77b54b65c4d0e64a67932509e4a14b80054aba23ec9279df67c878f88d25",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    760,
+    480
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish potentially identifiable images and data. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports a split just above the basal cell layer with loss of cell contact; direct immunofluorescence showed deposits between epidermal cells, and desmoglein antibodies were raised. The mouth and nose were also affected. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-08"
+}),
+
+row({
+ "id": "cand-e20261225-09",
+ "goal": 41,
+ "diagnosisLabel": "Secondary syphilis",
+ "sourceLabel": "Streight KL and coauthors, Journal of Medical Case Reports 2019 (PMC6659237)",
+ "sourceUrl": "https://doi.org/10.1186/s13256-019-2171-z",
+ "partnerUrl": "https://doi.org/10.1186/s13256-019-2171-z",
+ "author": "Streight KL and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Sole",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "A rash that reaches the palms or soles, even without itch or pain, should prompt a blood test for syphilis.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/09-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "13256_2019_2171_Fig1_HTML.jpg",
+   "sourceSha256": "54ecc134df8531434582f489db2cddcd6b4a0c8733e1814855093f3113c8ab78",
+   "box": [
+    5,
+    40,
+    560,
+    395
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 555 by 355 px",
+   "assetSha256": "e5d44a4c0d188cea9c32a2e1887c895a7f1895490d9c9b5631c64025de009dfe",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    555,
+    355
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish the case and its images. The article is CC BY 4.0 and credits no third party on this figure. The article reports a reactive rapid plasma reagin test at 1:512 and a positive treponemal test. The person did not notice the rash, and the lesions did not itch or hurt. No histopathology is described. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-09"
+}),
+
+row({
+ "id": "cand-e20261225-10",
+ "goal": 41,
+ "diagnosisLabel": "Erythema multiforme",
+ "sourceLabel": "Eckembrecher F and coauthors, JAAD Case Reports 2025 (PMC12083888)",
+ "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.03.002",
+ "partnerUrl": "https://doi.org/10.1016/j.jdcr.2025.03.002",
+ "author": "Eckembrecher F and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Palms",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Look for target-like spots on palms, soles and forearms, and check the mouth, eyes and genitals for sores.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/10-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "gr1.jpg",
+   "sourceSha256": "284e35befb6842d95adb2ad9a82d012db9e8c60f6b9afb8767814d85dccc9ceb",
+   "box": [
+    10,
+    10,
+    592,
+    440
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 582 by 430 px",
+   "assetSha256": "6ff16d20b8e712c355c7a8838cdf07ba1fc3aac8d78a5fff92315a2c7b5720c0",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    582,
+    430
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written consent to publish photographs and medical information in print and online. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports vacuolar interface dermatitis with damaged keratinocytes in biopsies from palm and forearm, consistent with this diagnosis. The person had repeated episodes over three years. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-10"
+}),
+
+row({
+ "id": "cand-e20261225-11",
+ "goal": 41,
+ "diagnosisLabel": "Tinea corporis",
+ "sourceLabel": "Constantino-Silva RN and coauthors, Journal of Fungi 2020 (PMC7712173)",
+ "sourceUrl": "https://doi.org/10.3390/jof6040238",
+ "partnerUrl": "https://doi.org/10.3390/jof6040238",
+ "author": "Constantino-Silva RN and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Abdomen",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "A spreading ring-shaped rash needs a scraping from the active edge for microscopy and culture; also check feet, hands and nails.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/11-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "jof-06-00238-g001.jpg",
+   "sourceSha256": "399a0521e3bcf66415e8e47f7dba68c5c8616d3ad2ca66463c125793ad715119",
+   "box": [
+    40,
+    30,
+    735,
+    715
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 695 by 685 px",
+   "assetSha256": "4f99a7cadabfa1c08456c202038644488fa871ed732907ce009926f3e8238ea2",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    695,
+    685
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states that the patient signed a consent form; the wording does not mention images. The article is CC BY 4.0 and credits no third party on this figure. The article reports Trichophyton rubrum from a skin scraping. The infection had lasted 20 years on the hands, nails and ankle and had recently spread to the groin and abdomen. No histopathology is described. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-11"
+}),
+
+row({
+ "id": "cand-e20261225-12",
+ "goal": 41,
+ "diagnosisLabel": "Perforating granuloma annulare",
+ "sourceLabel": "Piqué-Duran E and coauthors, Dermatopathology 2025 (PMC12192448)",
+ "sourceUrl": "https://doi.org/10.3390/dermatopathology12020016",
+ "partnerUrl": "https://doi.org/10.3390/dermatopathology12020016",
+ "author": "Piqué-Duran E and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical_and_dermoscopy",
+ "pairedStatus": "source_documented_pair",
+ "site": "Elbow",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "A ring without fine scale at its edge is not always a fungal infection; if the scraping is negative, consider a biopsy.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/12-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "C",
+   "sourceFile": "dermatopathology-12-00016-g001b.jpg",
+   "sourceSha256": "c1bbd8280c7f0c29b2d8f16ea7e21a1ee451715bb010eae3d292637b50ec2e0c",
+   "box": [
+    60,
+    20,
+    600,
+    455
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 540 by 435 px",
+   "assetSha256": "967904a56e1ccb6dc34ffe2bc54ffc2b19140cde4cd4f860471212e1bb212f52",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    540,
+    435
+   ]
+  },
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/12-dermoscopy.webp",
+   "imageType": "dermoscopy",
+   "figure": "Figure 1",
+   "panel": "E",
+   "sourceFile": "dermatopathology-12-00016-g001c.jpg",
+   "sourceSha256": "7a48523dd9343dd513a4fe0a59eb2ed14b44cb32691d78b4eaa0a98f6d239427",
+   "box": [
+    185,
+    45,
+    630,
+    410
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 445 by 365 px",
+   "assetSha256": "493a2696a729a99695c7a5197733619cef7d1fc9c59d754bec748755aeb6beca",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    445,
+    365
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states informed consent from the patient; the wording does not mention images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports palisading granulomas with mucin in two biopsies, close to blocked follicles and cysts; stains showed no fungi or mycobacteria. The clinical image shows a relapse on the right elbow; the article does not say from which elbow the dermoscopic image was taken. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-12"
+}),
+
+row({
+ "id": "cand-e20261225-13",
+ "goal": 41,
+ "diagnosisLabel": "Tinea incognito",
+ "sourceLabel": "Nowowiejska J and coauthors, Journal of Fungi 2022 (PMC8951265)",
+ "sourceUrl": "https://doi.org/10.3390/jof8030312",
+ "partnerUrl": "https://doi.org/10.3390/jof8030312",
+ "author": "Nowowiejska J and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left thigh and knee",
+ "verificationStrength": "article_laboratory_statement",
+ "verificationMethod": "laboratory_test",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "If presumed eczema spreads under a corticosteroid cream, stop and think of fungus; a simple scraping can settle the question.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/13-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 2",
+   "panel": "a",
+   "sourceFile": "jof-08-00312-g002.jpg",
+   "sourceSha256": "3332e8b7d25e2612890b5d098502fc4743c01fd38a17a3b720feeb5b37300a2d",
+   "box": [
+    35,
+    15,
+    385,
+    570
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 350 by 555 px",
+   "assetSha256": "4a1457db2fda6a2656adcf391be6f4093693141704497f4f96dfec987d4fa4eb",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    350,
+    555
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states informed consent from the patient; the wording does not mention images. The article is CC BY 4.0 and credits no third party on this figure. The article reports fungal hyphae on direct microscopy and Trichophyton mentagrophytes in culture. The rash had been treated as eczema with a corticosteroid ointment for one month. No histopathology is described. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-13"
+}),
+
+row({
+ "id": "cand-e20261225-14",
+ "goal": 41,
+ "diagnosisLabel": "Lichenoid drug eruption",
+ "sourceLabel": "Cheong XK and coauthors, BMC Gastroenterology 2020 (PMC7501723)",
+ "sourceUrl": "https://doi.org/10.1186/s12876-020-01452-3",
+ "partnerUrl": "https://doi.org/10.1186/s12876-020-01452-3",
+ "author": "Cheong XK and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Right leg",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Ask about every medicine started in the weeks or months before an itchy, widespread rash, including tablets for liver disease.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/14-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "12876_2020_1452_Fig1_HTML.jpg",
+   "sourceSha256": "f4e695604c1d7f16346aafc1b1463690533473f6deb24dbb09431ca507499f9c",
+   "box": [
+    130,
+    60,
+    480,
+    800
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 350 by 740 px",
+   "assetSha256": "aa40ba864a89c63c35938a0a220ab0a3880095513cc61fa41858757425867c06",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    350,
+    740
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish the case and its images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports inflammation at the junction of epidermis and dermis with occasional eosinophils and no vasculitis. The rash began four weeks after entecavir was started and improved after it was stopped, together with corticosteroid treatment. No patch or prick test was done. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-14"
+}),
+
+row({
+ "id": "cand-e20261225-15",
+ "goal": 41,
+ "diagnosisLabel": "Herpes zoster",
+ "sourceLabel": "Kozu Y and coauthors, Journal of Medical Case Reports 2026 (PMC13162472)",
+ "sourceUrl": "https://doi.org/10.1186/s13256-026-05978-0",
+ "partnerUrl": "https://doi.org/10.1186/s13256-026-05978-0",
+ "author": "Kozu Y and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left arm",
+ "verificationStrength": "article_clinical_statement",
+ "verificationMethod": "clinical_diagnosis",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "Pain on one side can come before the rash; check muscle strength, because weakness of the same arm can follow.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/15-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "a",
+   "sourceFile": "13256_2026_5978_Fig1_HTML.jpg",
+   "sourceSha256": "9e7b0a789a1721d96ba071fdda75f8e75d80739a4c837809e173f1f0f185dc23",
+   "box": [
+    35,
+    150,
+    515,
+    620
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 480 by 470 px",
+   "assetSha256": "08f3af1681cd3737de805b6fecdc95573d1f603b506b8120cf1b60a63794b64b",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    480,
+    470
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish the case and its images. The article is CC BY 4.0 and credits no third party on this figure. The article gives a clinical diagnosis based on pain and vesicles from the neck to the left arm; no virus test or histopathology is reported. Weakness of the arm followed two weeks after the rash began. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-15"
+}),
+
+row({
+ "id": "cand-e20261225-16",
+ "goal": 41,
+ "diagnosisLabel": "Lichen planus",
+ "sourceLabel": "Musick AN and coauthors, Journal of Medical Case Reports 2024 (PMC10981816)",
+ "sourceUrl": "https://doi.org/10.1186/s13256-024-04389-3",
+ "partnerUrl": "https://doi.org/10.1186/s13256-024-04389-3",
+ "author": "Musick AN and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Right thigh",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Itchy violet flat bumps in a band can imitate shingles; also check wrists, mouth, genitals and nails, and biopsy if unsure.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/16-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 2",
+   "panel": "whole figure",
+   "sourceFile": "13256_2024_4389_Fig2_HTML.jpg",
+   "sourceSha256": "0fdda2074b1608415d5c4ce94d0e0d3d4c2dba39544232c025d4ce0f6434fed6",
+   "box": [
+    0,
+    90,
+    896,
+    520
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 896 by 430 px",
+   "assetSha256": "824f00e2838a5d8442cdca9c6498aa22d95a7baf35a6f02b556760104e21e028",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    896,
+    430
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish the case and its images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports saw-tooth epidermal thickening with wedge-shaped hypergranulosis in the skin biopsy. The rash appeared on a thigh that had received radiotherapy for skin cancer. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-16"
+}),
+
+row({
+ "id": "cand-e20261225-17",
+ "goal": 41,
+ "diagnosisLabel": "Toxic epidermal necrolysis",
+ "sourceLabel": "Jin S and coauthors, Frontiers in Immunology 2025 (PMC12626797)",
+ "sourceUrl": "https://doi.org/10.3389/fimmu.2025.1707956",
+ "partnerUrl": "https://doi.org/10.3389/fimmu.2025.1707956",
+ "author": "Jin S and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Arm",
+ "verificationStrength": "article_clinical_statement",
+ "verificationMethod": "clinical_diagnosis",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "Painful dusky spots, blisters, sore mucosa or skin that slides off mean an emergency; list all recent medicines at once.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/17-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "A",
+   "sourceFile": "fimmu-16-1707956-g001.jpg",
+   "sourceSha256": "2770f0a1866b0107776bf009e86960d709768a991ecd9360e4217a67c1eb40e2",
+   "box": [
+    6,
+    26,
+    357,
+    386
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 351 by 360 px",
+   "assetSha256": "6bd929e6da723ae97ac9ee43c1c779f0fd654a148e9a046ac8e4ae6938edd062",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    351,
+    360
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish potentially identifiable images and data. The article is CC BY 4.0 and credits no third party on this figure. The article describes a clinical diagnosis with skin detachment on hips and buttocks, mucosal involvement and a positive Nikolsky sign; no histopathology is given. It rates tislelizumab as a very probable trigger. The caption calls this limb the arm. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-17"
+}),
+
+row({
+ "id": "cand-e20261225-18",
+ "goal": 41,
+ "diagnosisLabel": "Drug reaction with eosinophilia and systemic symptoms (DRESS)",
+ "sourceLabel": "Ibrahim H and coauthors, Cureus 2025 (PMC12483764)",
+ "sourceUrl": "https://doi.org/10.7759/cureus.91354",
+ "partnerUrl": "https://doi.org/10.7759/cureus.91354",
+ "author": "Ibrahim H and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Both lower legs",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "A widespread rash with fever after a new medicine needs blood counts and liver tests, repeated over several days.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/18-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 2",
+   "panel": "B",
+   "sourceFile": "cureus-0017-00000091354-i02.jpg",
+   "sourceSha256": "1041cdadd123242a864ade043fe88e11b8d460655bb1ace74e47208502afc842",
+   "box": [
+    362,
+    60,
+    738,
+    560
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 376 by 500 px",
+   "assetSha256": "ac39228c5909f89cbf6c0c3c2fcce750073a47c1b32d7e4b48ae7cf86d0cfdac",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    376,
+    500
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish the case and its images. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports interface dermatitis with dead keratinocytes and eosinophils in a biopsy from the arm. Fever, raised liver values and a late rise of eosinophils also supported the diagnosis; allopurinol had been started ten days earlier. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-18"
+}),
+
+row({
+ "id": "cand-e20261225-19",
+ "goal": 41,
+ "diagnosisLabel": "Necrotizing fasciitis",
+ "sourceLabel": "Davis MJ and coauthors, Clinical Case Reports 2023 (PMC10541569)",
+ "sourceUrl": "https://doi.org/10.1002/ccr3.7718",
+ "partnerUrl": "https://doi.org/10.1002/ccr3.7718",
+ "author": "Davis MJ and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Right inner ankle",
+ "verificationStrength": "article_histopathology_statement",
+ "verificationMethod": "histopathology",
+ "histopathology": "present_case_text",
+ "dermoscopicTeachingValue": "Fast swelling, strong pain and dusky or black skin need surgical assessment at once; do not wait for test results.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/19-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "CCR3-11-e7718-g003.jpg",
+   "sourceSha256": "c35400d7ce5de085a8ca5b788c603fa20b32a7bb308e969ef750101625e78d73",
+   "box": [
+    150,
+    160,
+    640,
+    640
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 490 by 480 px",
+   "assetSha256": "af330f24587451b0c0f13018487e7d4da6fd244d2af80b88c058bbeb66c63b05",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    490,
+    480
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states written informed consent to publish the report. The article is CC BY 4.0 and credits no third party on this figure. Histopathology. The article reports fungal hyphae in subcutaneous tissue, fascia and a blood vessel after urgent surgery. Tissue cultures grew Trichophyton rubrum, Staphylococcus aureus and Enterococcus faecalis. The patient had low platelets and a weakened immune system; this cause is very rare. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-19"
+}),
+
+row({
+ "id": "cand-e20261225-20",
+ "goal": 41,
+ "diagnosisLabel": "Venous leg ulcer",
+ "sourceLabel": "Kharazm P and coauthors, International Journal of Surgery Case Reports 2025 (PMC12001099)",
+ "sourceUrl": "https://doi.org/10.1016/j.ijscr.2025.111263",
+ "partnerUrl": "https://doi.org/10.1016/j.ijscr.2025.111263",
+ "author": "Kharazm P and coauthors",
+ "license": "CC BY 4.0",
+ "modality": "clinical",
+ "pairedStatus": "not_a_pair",
+ "site": "Left lower leg",
+ "verificationStrength": "article_clinical_statement",
+ "verificationMethod": "clinical_diagnosis",
+ "histopathology": "absent",
+ "dermoscopicTeachingValue": "A long-lasting leg ulcer in dark, hardened skin should lead to duplex ultrasound of the veins, even without visible varicose veins.",
+ "specialSiteValue": "none",
+ "thirdPartyExclusion": false,
+ "localizationReadiness": "localization_not_ready",
+ "extraction": [
+  {
+   "asset": "assets/media/cases/batch-20261225-emergency/20-clinical.webp",
+   "imageType": "clinical",
+   "figure": "Figure 1",
+   "panel": "whole figure",
+   "sourceFile": "gr1.jpg",
+   "sourceSha256": "5cd65954ffa396a74c5737ea4a8652488f0f168451087143a67386d87e87d503",
+   "box": [
+    320,
+    280,
+    700,
+    760
+   ],
+   "method": "Cropped to one panel, no upscaling, WebP, metadata stripped, output 380 by 480 px",
+   "assetSha256": "95505f8fb1fb3d30413443b9bded85fe6a39cbbd1cdfaec165d6900289401030",
+   "transformation": "crop-and-reencode",
+   "outputDimensions": [
+    380,
+    480
+   ]
+  }
+ ],
+ "status": "accepted",
+ "reason": "The article states consent to publish the article and the images of the patient. The article is CC BY 4.0 and credits no third party on this figure. This is a clinical diagnosis. Duplex ultrasound showed marked backflow in the great saphenous vein, and the ulcer healed after treatment of the vein. No histopathology or culture result is given. Stored frame inspected; educational draft, clinician review required.",
+ "dateChecked": "2026-12-25",
+ "integrated": true,
+ "caseId": "case-e20261225-20"
 })
     ])
   });

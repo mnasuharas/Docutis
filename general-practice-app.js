@@ -9,7 +9,7 @@
   "use strict";
 
   const THEMES = Object.freeze({
-    inflammatory: ["psoriasis", "eczema", "dermatitis", "reactive", "autoimmune", "lupus", "hair loss", "pigment loss"],
+    inflammatory: ["psoriasis", "eczema", "dermatitis", "reactive", "autoimmune", "lupus", "hair loss", "pigment loss", "drug eruption", "vasculitic", "granulomatous", "histiocytosis", "inflammatory"],
     infectious: ["fungal", "parasitic", "bacterial", "viral", "infection"],
     mimics: ["tumour mimic", "tumor mimic"]
   });

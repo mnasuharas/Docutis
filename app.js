@@ -1082,14 +1082,16 @@
     const followUps = window.DOCUTIS_FOLLOW_UP_DATA?.protocols || [];
     const mediaItems = mediaData.items || [];
     const publicAssets = reviewUi?.registry.assets || [];
-    const statusCount = (type, status) => publicAssets.filter(item => item.assetType === type && item.status === status).length;
+    const caseReview = reviewUi?.registry.caseReview || { total: 0, exceptions: {} };
+    const caseExceptions = Object.entries(caseReview.exceptions).map(([id, status]) => ({ id, status, assetType: "case" }));
+    const statusCount = (type, status) => (type === "case" ? caseExceptions : publicAssets).filter(item => item.assetType === type && item.status === status).length;
     const legacyReviewed = data.diseases.filter(item => !item.clinicalProfile && item.reviewStatus === "clinician reviewed").length;
     const reviewedRecords = statusCount("disease", "clinician reviewed") + legacyReviewed;
     const partialRecords = statusCount("disease", "partially reviewed");
     const changeRequestedRecords = statusCount("disease", "changes requested");
     const invalidatedRecords = statusCount("disease", "review invalidated");
     const quizLabels = { "bcc-dermoscopy": "BCC dermoscopy quiz" };
-    const invalidatedLearning = publicAssets.filter(item => item.assetType !== "disease" && item.status === "review invalidated");
+    const invalidatedLearning = [...publicAssets.filter(item => item.assetType !== "case"), ...caseExceptions].filter(item => item.assetType !== "disease" && item.status === "review invalidated");
     const invalidatedLearningNames = invalidatedLearning.map(item => item.assetType === "quiz" ? (quizLabels[item.id] || `${humanize(item.id)} quiz`) : `${item.assetType} ${item.id}`).join(", ");
     const legacyRequired = data.diseases.filter(item => !item.clinicalProfile && item.reviewStatus !== "clinician reviewed").length;
     const requiredRecords = legacyRequired + statusCount("disease", "review required");
@@ -1105,7 +1107,7 @@
       [`${statusCount("quiz", "clinician reviewed")}/${publicAssets.filter(item => item.assetType === "quiz").length || 0}`, "Reviewed quiz items"],
       [`${statusCount("visual", "clinician reviewed")}/${mediaItems.length}`, "Reviewed visual items"],
       [`${statusCount("follow_up", "clinician reviewed")}/${followUps.length}`, "Reviewed follow-up protocols"],
-      [`${statusCount("case", "clinician reviewed")}/${publicAssets.filter(item => item.assetType === "case").length || (window.DOCUTIS_CASES?.cases || []).length}`, "Reviewed case units"],
+      [`${statusCount("case", "clinician reviewed")}/${caseReview.total || (window.DOCUTIS_CASES?.cases || []).length}`, "Reviewed case units"],
       [reviewUi?.registry.latestValidHumanReviewDate || "None", "Most recent valid human review"]
     ];
     stats.forEach(([value, label]) => {
