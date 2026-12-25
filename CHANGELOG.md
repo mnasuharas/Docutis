@@ -4,6 +4,13 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Bento design (draft, not live)
+
+- Restyle the site with the same colours (brand ink, red, paper and the dark image stage) in a softer, app-like layout: a floating pill header, rounded tiles, a dark welcome tile and a red first study tile on the home page.
+- Mixed-case training shows the image beside the reasoning steps on wide screens, with the reveal button in a dark action bar that stays in reach on phones.
+- Phones get a bottom tab bar for Home, Cases, Patterns and Reference. The header links stay visible above the content.
+- No clinical content changed. All styles live at the end of `studio.css`; `index.html` gains the tab bar and `studio.js` marks its active tab.
+
 ### Sixteen pediatric, mucosal and Fitzpatrick IV–VI cases
 
 - Add 16 cases as 8 comparisons, bringing the library to 229 cases and 116 true clinical-dermoscopic pairs: 5 pediatric cases, 4 mucosal cases (one of them a child) and 8 cases with a Fitzpatrick type of IV, V or VI stated in the source. They include acral melanoma in situ, oral mucosal melanoma, aplasia cutis, a pigmented Spitz nevus of the lip and Darier disease.

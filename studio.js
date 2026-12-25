@@ -226,6 +226,11 @@
         a.removeAttribute("aria-current");
       }
     });
+    document.querySelectorAll(".bottom-tabs a").forEach(a => {
+      const section = referenceModules.includes(name) ? "reference" : (catalog.find(item => item.id === name)?.group || name);
+      if (a.getAttribute("data-studio-nav") === section) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
     toolbar();
     if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0], name);
     if (name === "inSituModule") prepareInSituScreen(screens[name]?.[0]);
