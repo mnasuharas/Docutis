@@ -4,6 +4,14 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Bento inner pages (draft, not live)
+
+- Case collection: each case card shows a thumbnail of its clinical photograph (or dermoscopy when no clinical photograph exists), in a 4-column grid on wide screens and 2 columns on phones. The five-lesson starter sits in a dark tile; filters sit in one rounded bar. A line under the grid says that card images come from the cited publications and each case shows its own attribution and license.
+- Patterns hub: one featured tile (Key Patterns in Real Images), then grouped rows for Foundations, Comparisons and Case practice. Cards carry an abstract colour band instead of a plain top border.
+- Condition record: header, jump links and sections become rounded tiles; the image section moves to the top of the record and the follow-up section gets the soft red tile.
+- Follow-up: search and selects in one rounded control tile, the schedule in a rounded result tile with the first period highlighted.
+- No clinical text, schedule or review status changed. Styles live at the end of `studio.css`; `case-app.js` adds the thumbnail and credit line, `studio.js` groups the patterns hub.
+
 ### Bento design (draft, not live)
 
 - Restyle the site with the same colours (brand ink, red, paper and the dark image stage) in a softer, app-like layout: a floating pill header, rounded tiles, a dark welcome tile and a red first study tile on the home page.

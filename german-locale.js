@@ -542,6 +542,7 @@
   "Review required": "Prüfung erforderlich",
   "Review required. Not clinician reviewed.": "Prüfung erforderlich. Noch nicht ärztlich geprüft.",
   "Start case": "Fall starten",
+  "Card images come from the cited publications. Each case shows its own attribution and license.": "Die Kartenbilder stammen aus den zitierten Publikationen. Jeder Fall zeigt seine eigene Quellenangabe und Lizenz.",
   "Open case": "Fall öffnen",
   "Next case": "Nächster Fall",
   "Previous case": "Vorheriger Fall",

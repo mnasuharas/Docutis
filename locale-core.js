@@ -15,6 +15,7 @@
     "Evidence weighting": "Kanıt ağırlığı",
     "Review required. Not clinician reviewed.": "İnceleme gerekli. Hekim incelemesinden geçmemiştir.",
     "Start case": "Vakayı başlat",
+    "Card images come from the cited publications. Each case shows its own attribution and license.": "Kart görselleri kaynak yayınlardan alınmıştır. Her vaka kendi atfını ve lisansını gösterir.",
     "Guided skin cancer cases": "Yönlendirmeli deri kanseri vakaları",
     "Work through a short series of unknown lesions, including mimics. Record your reasoning, then compare it with the source diagnosis and its evidence.": "Benzer lezyonlar dahil kısa bir bilinmeyen lezyon dizisini çalışın. Akıl yürütmenizi kaydedin, sonra bunu kaynak tanı ve kanıtıyla karşılaştırın.",
     "Follow-up protocol review status": "Takip protokolü inceleme durumu",

@@ -1584,7 +1584,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=emergency-20261225";
+      script.src = "german-locale.js?v=bento-inner-20261225";
       script.onload = warmGermanCases;
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);
