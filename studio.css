@@ -764,11 +764,10 @@ body { background: var(--bento-canvas); }
 @supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
   .site-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-.site-header .nav { background: var(--color-surface); border-radius: 999px; box-shadow: var(--bento-shadow); min-height: 60px; padding-block: 6px; }
+.site-header .nav { background: var(--color-surface); border-radius: 30px; box-shadow: var(--bento-shadow); min-height: 60px; padding-block: 6px; }
 .site-header .brand-mark { width: 44px; height: 44px; }
 .primary-links a { border-radius: 999px; }
-@media (min-width: 1240px) { .site-header .primary-links { flex-wrap: nowrap; } .site-header .primary-links a { padding-inline: 10px; } }
-@media (min-width: 701px) and (max-width: 1239px) { .site-header .nav { border-radius: 24px; } .site-header .primary-links { border-top-color: transparent; } }
+@media (min-width: 701px) and (max-width: 1239px) { .site-header .primary-links { border-top-color: transparent; } }
 .primary-links a:hover { background: var(--bento-canvas); color: var(--brand-ink); }
 .primary-links a[aria-current="page"] { background: var(--brand-ink); color: #fff; box-shadow: none; }
 .language-pill, .nav-oss a { border-radius: 999px; }
@@ -841,7 +840,6 @@ body { background: var(--bento-canvas); }
   .bottom-tabs a[aria-current="page"] { color: var(--brand-red-strong); background: var(--brand-red-soft); }
   .bottom-tabs a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
   .bottom-tabs svg { width: 22px; height: 22px; }
-  .site-header .nav { border-radius: 24px; }
   .training-case > .training-actions { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
   .studio-path { min-height: 0; flex-direction: row; align-items: center; }
   .studio-path .studio-arrow { align-self: center; }
