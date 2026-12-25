@@ -37,7 +37,7 @@ test("melanoma curriculum keeps prior melanoma cases and does not use a melanoma
   }
   const academyCases = data.cases.filter(item => item.academy);
   assert.equal(academyCases.length, 46);
-  assert.equal(data.cases.length, 229);
+  assert.equal(data.cases.length, 223);
   for (const item of academyCases) {
     assert.equal(item.reviewStatus, "clinician review required");
     assert.equal(item.clinicalReview, null);
@@ -129,7 +129,7 @@ test("Learn Melanoma pathway orders the next case and keeps teacher filters clos
   }
   const teacher = find(node => node.tagName === "DETAILS")[0];
   assert.equal(teacher.open, false);
-  assert.match(text(document.root), /229 cases shown/);
+  assert.match(text(document.root), /223 cases shown/);
   const pathway = find(node => node.tagName === "BUTTON" && node.getAttribute("aria-label") === "Learn Melanoma pathway")[0];
   pathway.dispatch("click");
   assert.match(text(document.root), /67 cases shown/);

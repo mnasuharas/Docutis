@@ -1,7 +1,8 @@
 (function () {
   "use strict";
 
-  const registry = window.DOCUTIS_CASES;
+  // case-index.js lists every case with the fields the library needs; fullCase() swaps an entry for its complete record.
+  const registry = window.DOCUTIS_CASE_INDEX || window.DOCUTIS_CASES;
   const data = window.DOCUTIS_DATA;
   const root = document.getElementById("caseApp");
   const reviewUi = window.DOCUTIS_REVIEW_UI || null;
@@ -304,7 +305,7 @@
     });
     if (!row) return;
     const otherId = row.caseIdA === caseItem.id ? row.caseIdB : row.caseIdA;
-    const other = registry.cases.find(item => item.id === otherId);
+    const other = fullCase(registry.cases.find(item => item.id === otherId));
     if (!other) return;
     const comparison = element("section", undefined, "case-starter-comparison");
     comparison.appendChild(bilingual("h5", ["Compare the cases you have completed", "Tamamladığın vakaları karşılaştır"]));
@@ -1795,7 +1796,7 @@
       if (current) { current.addEventListener("load", loaded, { once: true }); return; }
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=pediatric-20261225";
+      script.src = "how-to-think-data.js?v=consent-split-20261225";
       script.onload = loaded;
       script.onerror = () => script.remove();
       document.head.appendChild(script);
@@ -2294,7 +2295,44 @@
     else if (focusTarget !== "none") heading.focus();
   }
 
-  function renderDetail(caseItem, focusTarget) {
+  // Counts every change of view, so a record that arrives late cannot replace what the reader opened since.
+  let viewRequest = 0;
+
+  function fullCase(item) {
+    return item && item.chunk ? window.DOCUTIS_CASE_RECORD(item.id) : item;
+  }
+
+  function waitForCase(caseItem, focusTarget) {
+    const request = viewRequest;
+    root.replaceChildren();
+    const back = element("button", "Back to case list", "case-button case-button-secondary");
+    back.type = "button";
+    back.addEventListener("click", returnToCaseList);
+    root.appendChild(back);
+    const status = bilingual("p", ["Loading case exercises…", "Vaka eğitimleri yükleniyor…"], "case-meta");
+    status.setAttribute("role", "status");
+    status.tabIndex = -1;
+    root.appendChild(status);
+    // The button that opened the case is gone, so keyboard focus waits on the status until the case heading exists.
+    if (focusTarget !== "none") status.focus();
+    window.DOCUTIS_LOAD_CASE_RECORD(caseItem.id).then(() => {
+      if (request === viewRequest) renderDetail(caseItem, focusTarget);
+    }, () => {
+      if (request !== viewRequest) return;
+      const failure = bilingual("p", ["The case exercises could not load.", "Vaka eğitimleri yüklenemedi."], "case-empty");
+      failure.setAttribute("role", "alert");
+      const retry = bilingual("button", ["Retry", "Tekrar dene"], "case-button");
+      retry.type = "button";
+      retry.addEventListener("click", () => renderDetail(caseItem, "step"));
+      status.replaceWith(failure, retry);
+      if (focusTarget !== "none") retry.focus();
+    });
+  }
+
+  function renderDetail(entry, focusTarget) {
+    viewRequest += 1;
+    const caseItem = fullCase(entry);
+    if (entry && entry.id && !caseItem) { waitForCase(entry, focusTarget); return; }
     try {
       if (!caseItem || !caseItem.id) {
         showLoadError("This case is missing from the published registry. No substitute case was added.");
@@ -2389,6 +2427,7 @@
 
   function renderList() {
     const teacherOpen = Boolean(teacherFilters?.open);
+    viewRequest += 1;
     root.replaceChildren();
     root.appendChild(element("p", registry.disclaimer || "Educational cases only. Not clinical decision support.", "case-inline-disclaimer"));
     renderStarterEntry(root);

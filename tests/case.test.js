@@ -172,7 +172,7 @@ const caseUiFiles = ["data.js", "case-data.js", "case-batches.js", "review-statu
 test("case learning flow hides diagnosis until reveal and keeps five cases review required", () => {
   const harness = caseHarness(caseUiFiles);
   const cases = harness.window.DOCUTIS_CASES.cases;
-  assert.equal(cases.length, 229);
+  assert.equal(cases.length, 223);
   assert.ok(cases.every(item => item.reviewStatus === "clinician review required" && item.clinicalReview === null));
   const listText = caseText(harness.root);
   for (const item of cases) assert.equal(listText.includes(item.diagnosisLabel), false);
@@ -180,7 +180,7 @@ test("case learning flow hides diagnosis until reveal and keeps five cases revie
   for (const name of diseaseNames) assert.equal(listText.includes(name), false, `case list leaked disease name: ${name}`);
   assert.doesNotMatch(listText, /Linked condition/);
   assert.match(listText, /Review required/);
-  assert.match(listText, /229 cases shown/);
+  assert.match(listText, /223 cases shown/);
 
   const start = caseFind(harness.root, node => node.tagName === "BUTTON" && node.getAttribute("aria-label") === "Start case: Large plantar pigmented macule")[0];
   start.dispatch("click");
@@ -300,7 +300,7 @@ test("case UI keeps zoom, reveal and noscript guards without a scored quiz", () 
     assert.equal(current.activeDecisionId, published.activeDecisionId);
   }
   const caseAssets = built.assets.filter(item => item.assetType === "case");
-  assert.equal(caseAssets.length, 229);
+  assert.equal(caseAssets.length, 223);
   assert.ok(caseAssets.every(item => item.status === "review required"));
   assert.ok(caseAssets.every(item => {
     const published = statusFile.assets.find(asset => asset.assetType === "case" && asset.id === item.id);
@@ -449,7 +449,7 @@ test("site filter keeps focus and typed characters across list refresh", () => {
   assert.equal(harness.document.activeElement, select);
   assert.equal(select.getAttribute("data-filter-key"), "caseType");
   assert.equal(select.value, "dermoscopic");
-  assert.match(caseText(harness.root), /42 cases shown/);
+  assert.match(caseText(harness.root), /41 cases shown/);
   assert.doesNotMatch(caseText(harness.root), /Linked condition|Actinic Keratosis|Basal Cell Carcinoma|Squamous Cell Carcinoma|Acral Melanoma/);
 });
 
@@ -465,7 +465,7 @@ test("case filters stay in place and returning from a paired case restores focus
   modality.dispatch("change");
   assert.equal(document.activeElement, modality);
   assert.equal(filter("modality"), modality);
-  assert.match(caseText(root), /116 cases shown/);
+  assert.match(caseText(root), /115 cases shown/);
   const site = filter("anatomicalSite");
   site.value = "back of ";
   site.dispatch("input");
@@ -484,7 +484,7 @@ test("case filters stay in place and returning from a paired case restores focus
 
   const reset = find(node => node.textContent === "Reset case filters");
   reset.dispatch("click");
-  assert.match(caseText(root), /229 cases shown/);
+  assert.match(caseText(root), /223 cases shown/);
   assert.equal(document.activeElement.textContent, "Reset case filters");
 });
 
@@ -633,7 +633,7 @@ function controlLeakSurface(node) {
 test("diagnosis-bearing source links stay off interactive controls until reveal", () => {
   const harness = caseHarness(caseUiFiles);
   const cases = harness.window.DOCUTIS_CASES.cases;
-  assert.equal(cases.length, 229);
+  assert.equal(cases.length, 223);
   const filenameFragments = [
     "Photography_of_a_large_acral_lentiginous_melanoma",
     "Dermatoskopie_eines_nodulären_Basalzellkarzinoms",
@@ -755,7 +755,7 @@ test("pre-reveal case images use diagnosis-neutral public paths", () => {
     tab.dispatch("click");
   }
 
-  assert.equal(cases.length, 229);
+  assert.equal(cases.length, 223);
   const histoBatchCases = new Set(["case-b20261130-04", "case-b20261130-05"]);
   const pairedImageCases = new Set(["case-b20261130-01", "case-g21-08", "case-g24-01", "case-g24-02", "case-g25-01", "case-g25-02", "case-g25-03", "case-g25-04", "case-g25-05", "case-g25-06", "case-g26-01", "case-g26-02", "case-g26-03", "case-g26-04", "case-g26-05", "case-g26-06", "case-g26-07", "case-g27-01", "case-g27-02", "case-g27-03", "case-g27-04", "case-g27-05", "case-g27-06", "case-g30-01", "case-g30-02", "case-g31-01", "case-g32-01", "case-g33-01", "case-b20261202-01", "case-b20261202-02", "case-b20261202-03", "case-b20261202-04", "case-b20261202-05", "case-b20261202-06", "case-b20261202-07", "case-b20261202-08", "case-b20261202-09", "case-b20261202-10", "case-b20261202-11", "case-b20261202-12", "case-b20261202-13", "case-b20261202-14", "case-b20261202-15", "case-b20261202-16", "case-b20261202-17", "case-b20261202-18", "case-b20261203-01", "case-b20261203-02", "case-b20261203-03", "case-b20261203-04", "case-b20261203-05", "case-b20261203-06", "case-b20261203-07", "case-b20261203-08", "case-b20261203-09", "case-b20261203-10", "case-b20261203-11", "case-b20261203-12", "case-b20261203-13", "case-b20261203-14", "case-b20261203-15", "case-b20261203-16", "case-b20261203-17", "case-b20261203-18", "case-b20261203-19", "case-b20261203-20", "case-b20261203-21", "case-b20261203-22", "case-t20261203-01", "case-t20261203-02", "case-t20261203-03", "case-t20261203-04", "case-t20261203-05"]);
   for (const item of cases) {
@@ -1022,7 +1022,7 @@ test("location search handles Turkish İ/ı casing and diacritics for other site
   expectSame("kulak", "ear", 1);
   expectSame("KULAK", "EAR", 1);
   assert.equal(siteResults("zzz-no-match").count, 0);
-  assert.equal(siteResults("").count, 229);
+  assert.equal(siteResults("").count, 223);
 });
 
 test("Turkish case filters label the all option Tümü and leave no English filter option", () => {
@@ -1334,4 +1334,73 @@ test("the optional mobile image viewer magnifies without touching the finding, m
   const deViewport = caseFind(harness.document.body.children[0], node => node.getAttribute?.("role") === "region")[0];
   assert.equal(deViewport.getAttribute("data-en-aria-label"), "Use the arrow keys to pan around the image.");
   assert.equal(deViewport.getAttribute("aria-label"), "Verschiebe den Bildausschnitt mit den Pfeiltasten.");
+});
+
+test("the case list reads the same from the case index as from the full registry", () => {
+  const full = caseHarness(caseUiFiles);
+  const light = caseHarness(caseUiFiles.map(file => file === "case-data.js" ? "case-index.js" : file).filter(file => file !== "case-batches.js"));
+  const list = harness => caseText(harness.root);
+  assert.equal(light.window.DOCUTIS_CASES, undefined);
+  assert.equal(list(light), list(full));
+  const filters = harness => caseFind(harness.root, node => node.tagName === "SELECT" && node.getAttribute("data-filter-key"));
+  filters(full).forEach((select, at) => {
+    const key = select.getAttribute("data-filter-key");
+    for (const option of select.children.slice(0, 12)) {
+      for (const harness of [full, light]) {
+        const field = filters(harness)[at];
+        field.value = option.value;
+        field.dispatch("change");
+      }
+      assert.equal(list(light), list(full), `${key}: ${option.value}`);
+    }
+    for (const harness of [full, light]) caseFind(harness.root, node => node.textContent === "Reset case filters")[0].dispatch("click");
+  });
+});
+
+test("a case opened from the index waits for its record, then shows it; a late record cannot replace a newer view", async () => {
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  const { root, window, document } = caseHarness(["data.js", "case-index.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"]);
+  const records = {};
+  const waiting = [];
+  window.DOCUTIS_CASE_RECORD = id => records[id] || null;
+  window.DOCUTIS_LOAD_CASE_RECORD = id => new Promise((resolve, reject) => waiting.push({ reject, deliver() { records[id] = loadCaseData().cases.find(item => item.id === id); resolve(records[id]); } }));
+  const button = text => caseFind(root, node => node.tagName === "BUTTON" && node.textContent === text)[0];
+  assert.equal(window.DOCUTIS_CASE_APP.openCase("case-p20261225-02"), true);
+  assert.match(caseText(root), /Loading case exercises/);
+  assert.doesNotMatch(caseText(root), /basal cell carcinoma/i);
+  button("Back to case list").dispatch("click");
+  waiting[0].deliver();
+  await settle();
+  assert.match(caseText(root), /223 cases shown/, "the reader had already gone back");
+
+  window.DOCUTIS_CASE_APP.openCase("case-p20261225-02");
+  assert.match(caseText(root), /Step 1 of 5/, "a loaded record opens at once");
+  window.DOCUTIS_CASE_APP.openPathway("cutaneous-melanoma", "step");
+  assert.equal(document.activeElement.getAttribute("role"), "status");
+  waiting[1].deliver();
+  await settle();
+  assert.match(caseText(root), /Step 1 of 5/);
+  assert.equal(document.activeElement.id, "caseStepHeading");
+});
+
+test("comparison headings that carry a case title are translated in Turkish and German", () => {
+  const rules = fs.readFileSync(path.join(__dirname, "..", "locale.js"), "utf8");
+  const german = fs.readFileSync(path.join(__dirname, "..", "german-locale.js"), "utf8");
+  for (const heading of ["Compare with: ", "Features favouring "]) {
+    assert.ok(rules.includes(`[/^${heading}(.+)$/`), `Turkish rule for ${heading}`);
+    assert.ok(german.includes(`/^${heading}(.+)$/.exec(value)`), `German rule for ${heading}`);
+  }
+});
+
+test("the case index carries the picture each list card shows", () => {
+  const vm = require("node:vm");
+  const context = vm.createContext({ window: {} });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "case-index.js"), "utf8"), context);
+  const pictures = item => item.images.map(({ type, src, dimensions }) => [type, src, dimensions?.width, dimensions?.height]);
+  const plain = value => JSON.parse(JSON.stringify(value));
+  const index = new Map(context.window.DOCUTIS_CASE_INDEX.cases.map(item => [item.id, item]));
+  for (const item of require("../scripts/case").loadCaseData().cases) {
+    assert.deepEqual(plain(pictures(index.get(item.id))), plain(pictures(item)), item.id);
+    assert.ok(item.images.some(image => image.src), item.id);
+  }
 });

@@ -744,7 +744,7 @@
     appendTextElement(related, "span", "Compare with ");
     const link = appendTextElement(related, "a", comparison.name);
     link.href = "?condition=" + encodeURIComponent(comparison.id);
-    const cases = (window.DOCUTIS_CASES?.cases || []).filter(item => item.diseaseId === disease.id);
+    const cases = ((window.DOCUTIS_CASE_INDEX || window.DOCUTIS_CASES)?.cases || []).filter(item => item.diseaseId === disease.id);
     if (cases.length) {
       const list = document.createElement("ol");
       list.className = "learning-path-list";
@@ -877,7 +877,7 @@
       learningStep(list, { label: "Follow-up protocol", unavailable: "No German follow-up protocol is published for this record." });
     }
 
-    const cases = guided ? [] : (window.DOCUTIS_CASES?.cases || []).filter(item => item.diseaseId === disease.id);
+    const cases = guided ? [] : ((window.DOCUTIS_CASE_INDEX || window.DOCUTIS_CASES)?.cases || []).filter(item => item.diseaseId === disease.id);
     if (cases.length) {
       cases.forEach(caseItem => learningStep(list, {
         kind: "case",
@@ -1107,7 +1107,7 @@
       [`${statusCount("quiz", "clinician reviewed")}/${publicAssets.filter(item => item.assetType === "quiz").length || 0}`, "Reviewed quiz items"],
       [`${statusCount("visual", "clinician reviewed")}/${mediaItems.length}`, "Reviewed visual items"],
       [`${statusCount("follow_up", "clinician reviewed")}/${followUps.length}`, "Reviewed follow-up protocols"],
-      [`${statusCount("case", "clinician reviewed")}/${caseReview.total || (window.DOCUTIS_CASES?.cases || []).length}`, "Reviewed case units"],
+      [`${statusCount("case", "clinician reviewed")}/${caseReview.total || ((window.DOCUTIS_CASE_INDEX || window.DOCUTIS_CASES)?.cases || []).length}`, "Reviewed case units"],
       [reviewUi?.registry.latestValidHumanReviewDate || "None", "Most recent valid human review"]
     ];
     stats.forEach(([value, label]) => {

@@ -13,8 +13,8 @@ const data = loadCaseData();
 const copy = value => JSON.parse(JSON.stringify(value));
 // Prefix, cases, comparisons, stored images, [histopathology, laboratory test, clinical diagnosis].
 const batches = [
-  ["e20261225", 20, 10, 21, [11, 5, 4]],
-  ["p20261225", 16, 8, 19, [10, 3, 3]]
+  ["e20261225", 17, 9, 17, [10, 3, 4]],
+  ["p20261225", 13, 8, 16, [8, 2, 3]]
 ];
 const casesOf = prefix => data.cases.filter(item => item.id.startsWith(`case-${prefix}-`));
 
@@ -54,13 +54,33 @@ test("each 25 December batch matches its licensed articles, consent statements a
 
 test("the pediatric and mucosal batch records a Fitzpatrick type only where its article states one", () => {
   const typed = casesOf("p20261225").filter(item => /^The source records Fitzpatrick skin type (?:IV|V|VI)\.$/.test(item.patientContext.presentationNotes || ""));
-  assert.deepEqual(Array.from(typed, item => item.id.slice(-2)), ["01", "02", "04", "05", "06", "08", "10", "12"]);
+  assert.deepEqual(Array.from(typed, item => item.id.slice(-2)), ["02", "05", "06", "08", "10", "12"]);
 });
 
 test("a ledger row whose output size differs from the case note is rejected", () => {
   const ledger = copy(loadLedger());
   ledger.candidates.find(row => row.id === "cand-e20261225-01").extraction[0].outputDimensions[0] += 1;
   assert.throws(() => validateLedger(ledger, data), /notes do not reproduce/);
+});
+
+test("cases withdrawn over their consent wording leave no trace, and their partners are linked to retained cases", () => {
+  const withdrawn = ["e20261225-11", "e20261225-12", "e20261225-13", "p20261225-01", "p20261225-04", "p20261225-15"];
+  const status = fs.readFileSync(path.join(root, "review-status.json"), "utf8");
+  const ledger = JSON.stringify(loadLedger());
+  const licenses = fs.readFileSync(path.join(root, "THIRD_PARTY_LICENSES.md"), "utf8");
+  for (const id of withdrawn) {
+    const [batch, number] = id.split("-");
+    const folder = batch[0] === "e" ? "batch-20261225-emergency" : "batch-20261225-pediatric-mucosal";
+    for (const text of [JSON.stringify(data), status, ledger]) assert.equal(text.includes(`case-${id}`), false, id);
+    assert.equal(licenses.includes(`${folder}/${number}-`), false, id);
+    assert.equal(fs.readdirSync(path.join(root, "assets/media/cases", folder)).some(name => name.startsWith(`${number}-`)), false, id);
+  }
+  assert.doesNotMatch(JSON.stringify(casesOf("e20261225").concat(casesOf("p20261225"))), /does not mention images/);
+  const partners = { "case-e20261225-14": "case-e20261225-01", "case-p20261225-02": "case-d20261224-14", "case-p20261225-03": "case-g27-04", "case-p20261225-16": "case-i20261224-01" };
+  for (const [id, partner] of Object.entries(partners)) {
+    const row = data.comparisons.find(entry => entry.id === data.cases.find(item => item.id === id).compareWith[0]);
+    assert.deepEqual([row.caseIdA, row.caseIdB], [id, partner]);
+  }
 });
 
 test("each comparison names its contrast honestly", () => {

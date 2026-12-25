@@ -7,14 +7,13 @@
   // A screen loads its own group plus the groups that group needs. No argument loads every group.
   const entries = scriptNodes(caseTemplate).map(script => ({ src: script.getAttribute("src"), group: script.getAttribute("data-group") || "core" }));
   const needs = {
-    batches: ["core"],
-    cases: ["batches"],
+    cases: ["index"],
     sources: [],
     patterndata: [],
     pattern: ["core", "patterndata"],
-    trainkit: ["core"],
-    training: ["trainkit", "patterndata"],
-    practice: ["trainkit", "batches"],
+    trainkit: [],
+    training: ["core", "trainkit", "patterndata"],
+    practice: ["index", "trainkit"],
     cluedata: ["core"],
     clues: ["cluedata"],
     contrastdata: ["cluedata"],
@@ -136,6 +135,19 @@
     return requests.get(key);
   };
   window.DOCUTIS_LOAD_LOCALE = loadLocale;
+
+  // The case list and the practice set-up run on case-index.js. A full record arrives with its chunk when the case opens.
+  const chunkPaths = new Map(sources(document.getElementById("caseChunkScripts")).map(path => [path.replace(/^.*\/|\.js.*$/g, ""), path]));
+  window.DOCUTIS_CASE_RECORD = function (id) {
+    return (window.DOCUTIS_CASE_DETAILS || {})[id] || (window.DOCUTIS_CASES?.cases || []).find(item => item.id === id) || null;
+  };
+  window.DOCUTIS_LOAD_CASE_RECORD = async function (id) {
+    const path = chunkPaths.get((window.DOCUTIS_CASE_INDEX?.cases || []).find(item => item.id === id)?.chunk);
+    if (!window.DOCUTIS_CASE_RECORD(id) && path) await once(path);
+    const record = window.DOCUTIS_CASE_RECORD(id);
+    if (!record) throw new Error("No case record for " + id);
+    return record;
+  };
 
   // In Situ Hunter loads on navigation or when idle, which also keeps it available offline.
   function makeLoader(pathsOrId, skipEmpty) {

@@ -377,6 +377,7 @@
     [/^Supports: (.+)$/, function (value) { return "Destekleyen: " + piece(value); }],
     [/^Against: (.+)$/, function (value) { return "Karşıt: " + piece(value); }],
     [/^Evidence type on record: (.+)\.$/, function (value) { return "Kayıttaki kanıt türü: " + piece(value) + "."; }],
+    [/^Features favouring (.+)$/, function (value) { return "Destekleyen bulgular: " + piece(value); }],
     [/^Compare with: (.+)$/, function (value) { return "Karşılaştır: " + piece(value); }],
     [/^Next curriculum case: (.+)$/, function (value) { return "Sıradaki vaka: " + piece(value); }],
     [/^Open case: (.+)$/, function (value) { return "Vakayı aç: " + piece(value); }],
@@ -1469,7 +1470,7 @@
     if (language !== "de" || window.DOCUTIS_GERMAN_CASE_LOCALE) return Promise.resolve();
     if (!germanCasesPending) germanCasesPending = new Promise(function (resolve) {
       const script = document.createElement("script");
-      script.src = "german-case-locale.js?v=pediatric-20261225";
+      script.src = "german-case-locale.js?v=consent-split-20261225";
       script.onload = resolve;
       script.onerror = function () { germanCasesPending = null; script.remove(); resolve(); };
       document.head.appendChild(script);
@@ -1584,7 +1585,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=bento-inner-20261225";
+      script.src = "german-locale.js?v=consent-split-20261225";
       script.onload = warmGermanCases;
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);

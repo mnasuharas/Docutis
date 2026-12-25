@@ -22,10 +22,10 @@ test("general practice selects only context-only cases and keeps Goal 20 counts 
   const context = build();
   const rows = [...context.eligibility.values()];
   assert.equal(rows.filter(row => row.status === "core_training").length, 63);
-  assert.equal(rows.filter(row => row.status === "context_only").length, 166);
+  assert.equal(rows.filter(row => row.status === "context_only").length, 160);
   assert.equal(rows.filter(row => row.status === "excluded").length, 0);
   const all = practice.selectCases(engine, context, "all");
-  assert.equal(all.length, 166);
+  assert.equal(all.length, 160);
   assert.ok(all.every(item => context.eligibility.get(item.id).status === "context_only"));
   assert.ok(all.some(item => item.id.startsWith("case-i20261224-")));
 });
@@ -37,7 +37,7 @@ test("theme filters keep inflammatory, infectious and tumour-mimic context cases
   const mimics = practice.selectCases(engine, context, "mimics");
   assert.ok(inflammatory.some(item => item.id === "case-i20261224-02"));
   assert.ok(infectious.some(item => item.id === "case-i20261224-01"));
-  assert.equal([...inflammatory, ...infectious].filter(item => item.id.startsWith("case-e20261225-")).length, 19, "every new case except the venous ulcer has a theme");
+  assert.equal([...inflammatory, ...infectious].filter(item => item.id.startsWith("case-e20261225-")).length, 16, "every new case except the venous ulcer has a theme");
   assert.ok(mimics.length >= 2);
   assert.ok(inflammatory.every(item => practice.matchesTheme(item, "inflammatory")));
   assert.ok(infectious.every(item => practice.matchesTheme(item, "infectious")));
@@ -85,4 +85,14 @@ test("weak-spot pairs, categories and patient context localize cleanly in EN, TR
   assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", enDoc), "Melanoma in situ vs. Other diagnoses");
   assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", trDoc), "Melanoma in situ / Diğer tanılar");
   assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", deDoc), "Melanoma in situ vs. Andere Diagnosen");
+});
+
+test("the practice screen reaches the same selection from the case index, without the full records", () => {
+  const context = build();
+  const index = load("case-index.js", "DOCUTIS_CASE_INDEX");
+  const light = { cases: index.cases, eligibility: new Map(index.cases.map(item => [item.id, { caseId: item.id, status: item.training }])) };
+  for (const theme of ["all", "inflammatory", "infectious", "mimics"]) {
+    assert.deepEqual(Array.from(practice.selectCases(engine, light, theme), item => item.id), Array.from(practice.selectCases(engine, context, theme), item => item.id), theme);
+  }
+  for (const item of context.cases) assert.equal(practice.partnerOf(index, item), practice.partnerOf(context.caseData, item), item.id);
 });

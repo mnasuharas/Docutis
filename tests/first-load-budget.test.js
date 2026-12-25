@@ -40,7 +40,7 @@ test("no single script on the home page is larger than 70 KB gzipped", () => {
 
 test("case data, exercises, source studies and the Turkish drafts stay out of the first load", () => {
   const lazy = [
-    "case-data.js", "case-batches.js", "review-status-cases.js", "pattern-data.js", "case-app.js", "source-study-data.js", "source-study-app.js", "pattern-exercise.js",
+    "case-data.js", "case-index.js", "review-status-cases.js", "pattern-data.js", "case-app.js", "source-study-data.js", "source-study-app.js", "pattern-exercise.js",
     "training-data.js", "training-engine.js", "training-app.js", "weak-spot.js", "general-practice-app.js", "subtle-clue-data.js", "early-clue-data.js", "subtle-clue-app.js", "balanced-clue-app.js",
     "contrast-lab-media.js", "contrast-lab-data.js", "contrast-pink-data.js", "contrast-lab-app.js", "pink-media.js", "pink-case-data.js", "pink-case-app.js",
     "pattern-context-data.js", "pattern-context-app.js", "mimic-data.js", "mimic-app.js", "pattern-lessons.js", "transfer-practice.js",
@@ -49,11 +49,13 @@ test("case data, exercises, source studies and the Turkish drafts stay out of th
   ];
   for (const file of lazy) assert.ok(!eagerScripts.includes(file), `${file} must load on demand`);
   assert.deepEqual(caseEntries.map(entry => entry.file).filter(file => !lazy.includes(file)), [], "every case script is on the lazy list above");
+  assert.ok(!page.includes("case-batches.js"), "case-batches.js is a source file; pages read its records from case-index.js and case-chunks/");
+  assert.ok(!eagerScripts.some(file => file.startsWith("case-chunks/")));
   assert.ok(eagerScripts.includes("case-loader.js") && eagerScripts.indexOf("case-loader.js") < eagerScripts.indexOf("studio.js"));
 });
 
 test("every screen downloads at most 252 KB gzipped, with the groups it builds on", () => {
-  const needs = { batches: ["core"], cases: ["batches"], sources: [], patterndata: [], pattern: ["core", "patterndata"], trainkit: ["core"], training: ["trainkit", "patterndata"], practice: ["trainkit", "batches"], cluedata: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["contrastdata"] };
+  const needs = { cases: ["index"], sources: [], patterndata: [], pattern: ["core", "patterndata"], trainkit: [], training: ["core", "trainkit", "patterndata"], practice: ["index", "trainkit"], cluedata: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["contrastdata"] };
   const studio = fs.readFileSync(path.join(root, "studio.js"), "utf8");
   const screens = [...studio.match(/const caseGroups = \{([\s\S]*?)\};/)[1].matchAll(/(\w+Module): \[([^\]]*)\]/g)].map(match => [match[1], match[2].match(/\w+/g)]);
   assert.equal(screens.length, 10);
@@ -62,12 +64,32 @@ test("every screen downloads at most 252 KB gzipped, with the groups it builds o
     const add = name => { (needs[name] || []).forEach(add); wanted.add(name); };
     groups.forEach(add);
     const bytes = sum(caseEntries.filter(entry => wanted.has(entry.group)).map(entry => entry.file));
-    // The 28 diversity cases, stored as compact rows, bring the case screen from about 215 KB to 230 KB,
-    // and the 20 inflammatory and infectious cases, with their article sources, bring it to about 242 KB.
-    // The 24 early melanoma cases, with source and output hashes per image, bring it to about 250 KB.
-    // Keep a small, explicit allowance for the larger registry; the home-page budget is unchanged.
+    // The screens that still need every full record at once (training and the exercises) stay under the old cap.
     assert.ok(bytes <= 252 * KB, `${screen} downloads ${(bytes / KB).toFixed(1)} KB gzipped, over 252 KB`);
+    // The case library and general practice start from case-index.js; full records arrive per track when a case opens.
+    if (["caseModule", "generalPracticeModule"].includes(screen)) assert.ok(bytes <= 120 * KB, `${screen} downloads ${(bytes / KB).toFixed(1)} KB gzipped, over 120 KB`);
   }
+});
+
+test("each case chunk stays small, is named by the page once and carries the unchanged records", () => {
+  const { buildFiles, staleFiles } = require("../scripts/case-chunks");
+  const { loadCaseData } = require("../scripts/case");
+  assert.deepEqual(staleFiles(), [], "run node scripts/case-chunks.js --write");
+  const stored = [...buildFiles().keys()].filter(file => file.startsWith("case-chunks/"));
+  const named = [...page.match(/<template id="caseChunkScripts">([\s\S]+?)<\/template>/)[1].matchAll(/<script src="([^"]+)"><\/script>/g)].map(match => match[1]);
+  assert.ok(named.every(file => /\?v=[\w-]+$/.test(file)), "every chunk carries a stamp, so the service worker caches it for offline use");
+  assert.deepEqual(named.map(bare).sort(), stored.sort());
+  for (const file of stored) assert.ok(gzip(file) <= 40 * KB, `${file} is ${(gzip(file) / KB).toFixed(1)} KB gzipped, over 40 KB; split the track`);
+  const vm = require("node:vm");
+  const context = vm.createContext({ window: {} });
+  ["case-index.js", ...stored].forEach(file => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context));
+  const source = loadCaseData();
+  const plain = value => JSON.parse(JSON.stringify(value));
+  const { DOCUTIS_CASE_INDEX: index, DOCUTIS_CASE_DETAILS: details } = context.window;
+  assert.equal(Object.keys(details).length, source.cases.length);
+  assert.deepEqual(Array.from(index.cases, item => item.id), Array.from(source.cases, item => item.id));
+  for (const item of source.cases) assert.deepEqual(plain(details[item.id]), plain(item), item.id);
+  for (const key of ["comparisons", "pairProvenance", "teachingDiagnoses", "curriculum"]) assert.deepEqual(plain(index[key]), plain(source[key]), key);
 });
 
 test("the home page touch targets are at least 44px tall", () => {
