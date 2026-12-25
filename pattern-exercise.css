@@ -103,7 +103,9 @@
   overflow: hidden;
   width: min(100%, 560px);
   margin-inline: auto;
+  border: 1px solid #2c323a;
   border-radius: var(--radius-sm);
+  background: #101215;
 }
 
 .exercise-frame img {

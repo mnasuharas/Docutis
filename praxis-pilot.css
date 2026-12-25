@@ -88,7 +88,6 @@
   body { background: #ffffff; color: #141517; }
 }
 
-/* Praxis page shell: the shared site header (studio.css) plus the same card, type and spacing system as the main site. */
 .praxis-catalog {
   max-width: var(--content-width);
   margin-inline: auto;
@@ -114,7 +113,7 @@
   margin: 10px 0 14px;
   font-family: var(--brand-heading-font);
   font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.08;
   letter-spacing: -.035em;
   color: var(--brand-ink);
@@ -268,7 +267,6 @@
 
 .praxis-catalog-list li > span { padding: 0 1.1rem 1rem; margin-top: -.5rem; }
 
-/* Chapter and handout pages: a readable column under the shared header. */
 .praxis-detail {
   max-width: 62rem;
   margin-inline: auto;
@@ -366,7 +364,6 @@
   }
 }
 
-/* Treatment blocks: options, example prescriptions, escalation and a collapsed source list. */
 .praxis-treatment {
   margin-block: 1.25rem .5rem;
   padding-block-start: 1rem;
@@ -407,7 +404,6 @@
 .praxis-treatment-sources li { margin-block: .3rem; overflow-wrap: anywhere; }
 .praxis-treatment-sources li:target { background: var(--color-accent-soft); border-radius: 4px; }
 
-/* Long compound German chapter names must wrap on a 390px screen. */
 .praxis-catalog h1,
 .praxis-catalog h2,
 .praxis-catalog h3 { overflow-wrap: anywhere; }

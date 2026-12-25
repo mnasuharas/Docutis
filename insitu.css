@@ -1,9 +1,9 @@
-/* In Situ Hunter. Presentation only; content lives in insitu-data.js. */
+
 #inSituModule { margin-block: 0 36px; }
 #inSituApp { display: block; }
 .insitu-status { padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
 .insitu-header { margin-bottom: 18px; }
-.insitu-header h2 { margin: 6px 0 4px; font-family: var(--brand-heading-font); font-weight: 800; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: -.035em; line-height: 1.1; color: var(--brand-ink); }
+.insitu-header h2 { margin: 6px 0 4px; font-family: var(--brand-heading-font); font-weight: 400; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: -.025em; line-height: 1.1; color: var(--brand-ink); }
 .insitu-header h2:focus { outline: none; }
 .insitu-lead { margin: .35rem 0 1rem; max-width: 72ch; color: var(--color-text-secondary); }
 .insitu-banner { display: grid; gap: 8px; margin-top: 12px; }
@@ -13,7 +13,7 @@
 .insitu-draft strong { color: var(--color-text); }
 
 .insitu-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 18px 0; }
-.insitu-tab { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.insitu-tab { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
 .insitu-tab[aria-selected="true"] { background: var(--color-accent-strong); border-color: var(--color-accent-strong); color: #fff; }
 .insitu-tab-number, .insitu-number { flex: 0 0 auto; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent-strong); font-size: .82rem; font-weight: 800; }
 .insitu-tab[aria-selected="true"] .insitu-tab-number { background: rgba(255,255,255,.2); color: #fff; }
@@ -54,8 +54,8 @@
 .insitu-quiz-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 10px; font-size: .88rem; color: var(--color-text-secondary); }
 .insitu-chip { padding: 2px 10px; border-radius: 999px; background: var(--color-warning-soft); border: 1px solid var(--color-warning); color: #5c3b00; font-weight: 700; }
 .insitu-stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(14px, 3vw, 28px); align-items: start; }
-.insitu-figure { margin: 0; }
-.insitu-figure img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #111; }
+.insitu-figure { margin: 0; padding: 12px; border: 1px solid #2c323a; border-radius: var(--radius-md); background: #101215; }
+.insitu-figure img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border: 0; border-radius: 0; background: #16191e; }
 .insitu-question h3 { margin: 0 0 8px; font-size: 1.25rem; }
 .insitu-question h3:focus { outline: none; }
 .insitu-question h4 { margin: 14px 0 4px; font-size: 1rem; }
@@ -77,7 +77,6 @@
 .insitu-missed img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: 2px solid var(--color-border-strong); background: #111; }
 .insitu-missed p { margin: 2px 0; }
 
-/* v2: practice settings, confidence, per-image notes, compare, zoom, tables */
 .insitu-figure { position: relative; }
 .insitu-zoom-open { margin-top: 8px; min-height: 44px; font-size: .9rem; }
 .insitu-settings { margin: 0 0 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-muted); }
@@ -114,7 +113,7 @@
 .insitu-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
 .insitu-compare-cell { margin: 0; min-width: 0; }
 .insitu-compare-badge { margin: 0 0 6px; font-size: .82rem; font-weight: 700; color: var(--color-text); }
-.insitu-compare-cell img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: #111; }
+.insitu-compare-cell img { display: block; width: 100%; height: auto; border: 1px solid #2c323a; border-radius: var(--radius-sm); background: #16191e; }
 .insitu-compare-zoom { margin-top: 6px; min-height: 44px; font-size: .88rem; }
 .insitu-compare-cell figcaption { display: grid; gap: 2px; margin-top: 6px; font-size: .85rem; overflow-wrap: anywhere; }
 .insitu-compare-diagnosis { font-weight: 600; }
@@ -141,13 +140,12 @@
 .insitu-zoom-hint, .insitu-zoom-status, .insitu-zoom-note { margin: 0; font-size: .85rem; color: #c3ccd2; }
 .insitu-zoom .insitu-muted { color: #c3ccd2; }
 .insitu-zoom-original { align-self: flex-start; min-height: 44px; }
-@media (prefers-reduced-motion: reduce) { .insitu-zoom-stage, .insitu-zoom-image { will-change: auto; } }
+@media (prefers-reduced-motion: reduce) { .insitu-zoom-stage, .insitu-zoom-image { will-change: auto; } .insitu-tab { transition: none; } }
 
-/* Clue card visual gallery */
 .insitu-clue-media { margin-top: 12px; }
 .insitu-clue-note { margin: 4px 0 8px; padding: 8px 10px; border-left: 3px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); font-size: .86rem; color: var(--color-text-secondary); }
 .insitu-clue-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 4px; }
-.insitu-clue-figure { margin: 0; min-width: 0; display: grid; gap: 5px; align-content: start; }
+.insitu-clue-figure { margin: 0; min-width: 0; display: grid; gap: 5px; align-content: start; padding: 8px; border: 1px solid #2c323a; border-radius: var(--radius-sm); background: #101215; }
 .insitu-clue-figure-wide { grid-column: 1 / -1; }
 .insitu-clue-thumb-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: #14191e; cursor: zoom-in; overflow: hidden; }
 .insitu-clue-thumb-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
@@ -159,7 +157,7 @@
 .insitu-clue-badge-lm { background: rgba(139, 38, 53, 0.92); }
 .insitu-compare-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 4px; }
 .insitu-clue-zoom-pill { position: absolute; right: 6px; bottom: 6px; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: rgba(13, 17, 20, 0.78); color: #fff; font-size: .78rem; pointer-events: none; }
-.insitu-clue-caption { font-size: .82rem; line-height: 1.35; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.insitu-clue-caption { font-size: .82rem; line-height: 1.35; color: #c5c9d1; overflow-wrap: anywhere; }
 .insitu-clue-credits { margin-top: 4px; }
 @media (max-width: 800px) {
   .insitu-compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -186,7 +184,6 @@
   .insitu-step { padding-left: 14px; padding-top: 52px; }
 }
 
-/* Staged observation and independent assessment. */
 .insitu-observations { display:grid; gap:.65rem; padding:1rem; border:1px solid #b4c4d0; border-radius:.75rem; max-height:24rem; overflow:auto; }
 .insitu-observation { display:flex; gap:.65rem; align-items:flex-start; cursor:pointer; font-size:1rem; }
 .insitu-observation input { flex:none; width:1.15rem; height:1.15rem; margin-top:.2rem; }
@@ -199,15 +196,13 @@
 .insitu-comparison-notes dd { margin:.35rem 0; }
 .insitu-button:disabled { opacity:.5; cursor:not-allowed; }
 
-/* Image coordinates refer to the photo itself, never its surrounding controls. */
-.insitu-pin-frame { position:relative; max-width:720px; margin:1rem auto; line-height:0; }
-.insitu-pin-photo { display:block; width:100%; height:auto; cursor:crosshair; }
+.insitu-pin-frame { position:relative; max-width:720px; margin:1rem auto; line-height:0; background:#101215; border:1px solid #2c323a; }
+.insitu-pin-photo { display:block; width:100%; height:auto; cursor:crosshair; background:#16191e; }
 .insitu-pin-marker { position:absolute; transform:translate(-50%,-50%); pointer-events:none; font:bold 36px/1 sans-serif; color:#fff; text-shadow:0 0 2px #000, 1px 1px 3px #000; }
 .insitu-pin-marker[hidden] { display:none; }
 .insitu-pin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; max-width:36rem; }
 .insitu-pin-grid .insitu-button { min-height:44px; margin:0; padding:.5rem; overflow-wrap:anywhere; }
 
-/* Study views: queues, weak spots, trend */
 .insitu-queue-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-accent); }
 .insitu-queue-title { margin: 0; font-weight: 700; }
 .insitu-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -227,7 +222,6 @@
   .insitu-trend li .insitu-bar { grid-column: 1 / -1; grid-row: 2; }
 }
 
-/* Exam mode, backup */
 .insitu-exam-bar { position: sticky; top: 0; z-index: 2; }
 .insitu-exam-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .insitu-exam-nav-title { margin: 18px 0 8px; font-size: 1rem; }
@@ -241,7 +235,6 @@
 .insitu-field input[type="file"] { min-height: 44px; max-width: 100%; }
 .insitu-error { border-left-color: var(--color-danger, #9b2c2c); background: #fdf1f1; color: #5c1a1a; }
 
-/* Bedside algorithm flowchart & printable pocket card */
 .insitu-flow-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
 .insitu-flow-bar .insitu-lead { margin: 0; flex: 1 1 320px; }
 .insitu-flow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -325,7 +318,7 @@
   .insitu-flow-step h5 { margin: 0 0 2pt; }
   .insitu-flow-step p, .insitu-outcome li { font-size: 7.5pt; }
   .insitu-callout { margin-top: 6pt; padding: 5pt 8pt; font-size: 7.8pt; }
-  /* Print the atlas pocket card and its existing educational disclaimer, not the interactive tab. */
+
   body[data-studio-view="biopsyExcisionModule"] main { width: auto; max-width: none; margin: 0; padding: 0; }
   body[data-studio-view="biopsyExcisionModule"] #biopsyExcisionModule { margin: 0; padding: 0; }
   body[data-studio-view="biopsyExcisionModule"] .studio-toolbar,

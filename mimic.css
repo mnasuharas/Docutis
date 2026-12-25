@@ -18,17 +18,18 @@
   overflow-wrap: anywhere;
 }
 .mimic-panel h5 { margin: 0 0 .5rem; font-size: 1rem; }
-.mimic-photo { margin: 0 0 .85rem; }
+.mimic-photo { margin: 0 0 .85rem; padding: 12px; border: 1px solid #2c323a; border-radius: .6rem; background: #101215; }
 .mimic-photo img {
   display: block;
   width: 100%;
   height: auto;
   max-height: 400px;
   object-fit: contain;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-muted);
+  border-radius: 0;
+  background: #16191e;
 }
-.mimic-photo figcaption, .mimic-note { font-size: .85rem; color: var(--color-text-secondary); }
+.mimic-photo figcaption { margin-top: .6rem; padding: 8px 10px; font-size: .85rem; color: #e8eaed; background: #16191e; }
+.mimic-note { font-size: .85rem; color: var(--color-text-secondary); }
 .mimic-result { font-weight: 700; }
 .mimic-review, .mimic-glossary { margin-block: 1rem; }
 .mimic-glossary input { display: block; margin-top: .75rem; min-height: 44px; max-width: 100%; font: inherit; }

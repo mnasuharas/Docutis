@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/fonts/instrument-serif-latin.woff2?v=atlas-20261225") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --brand-ink: #141517;
@@ -6,7 +14,13 @@
   --brand-red-soft: #fbecee;
   --brand-paper: #faf7f4;
   --brand-surface: #ffffff;
-  --brand-heading-font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --brand-heading-font: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
+  --stage: #101215;
+  --stage-well: #16191e;
+  --stage-line: #2c323a;
+  --stage-text: #e8eaed;
+  --stage-muted: #c5c9d1;
+  --stage-link: #ffb3b8;
   --color-canvas: var(--brand-paper);
   --color-surface: var(--brand-surface);
   --color-surface-muted: #f5f1ec;
@@ -115,10 +129,13 @@ html.no-js .js-only {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.96);
+  background: #fff;
   border-bottom: 1px solid var(--color-border);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+}
+@supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+  .site-header { background: rgba(255, 255, 255, 0.78); }
 }
 
 .nav {
@@ -150,10 +167,15 @@ html.no-js .js-only {
 
 .logo {
   font-family: var(--brand-heading-font);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   color: var(--brand-ink);
+}
+
+h1, h2 {
+  font-family: var(--brand-heading-font);
+  font-weight: 400;
 }
 
 .primary-links {
@@ -189,8 +211,9 @@ main {
   max-width: 820px;
   margin: var(--space-2) 0 var(--space-4);
   font-size: clamp(2.2rem, 5vw, 3.75rem);
+  font-weight: 400;
   line-height: 1.04;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
 }
 
 .hero > p:not(.eyebrow) {
@@ -288,8 +311,9 @@ main {
 .section-heading h2 {
   margin: 0;
   font-size: 28px;
+  font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .section-heading > p {
@@ -1194,7 +1218,7 @@ a:focus-visible {
   height: auto;
   aspect-ratio: var(--media-ratio, 4 / 3);
   object-fit: contain;
-  background: #eef2f2;
+  background: var(--stage-well);
 }
 
 .media-caption {
@@ -1537,7 +1561,7 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  background: #f6faf8;
+  background: var(--stage-well);
 }
 
 .quiz-image-open {
@@ -1951,9 +1975,6 @@ footer {
   }
 }
 
-
-
-/* Goal 10 — public OSS surface, about/status, feedback CTAs */
 .nav-oss {
   display: flex;
   align-items: center;
@@ -2155,8 +2176,14 @@ footer {
   .quiz-progress-track span {
     transition: none;
   }
-}
 
+  .case-step-tab,
+  .studio-path,
+  .studio-course,
+  .studio-secondary-card {
+    transition: none;
+  }
+}
 
 .case-module {
   margin-top: var(--space-10);
@@ -2260,7 +2287,8 @@ footer {
   width: min(100%, 720px);
   height: auto;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--stage-line);
+  background: var(--stage-well);
 }
 
 .case-disclosure {
@@ -2316,6 +2344,7 @@ footer {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
 }
 
 .case-step-tab[aria-current="step"] {
@@ -2409,12 +2438,16 @@ footer {
   overflow: auto;
   max-height: min(70vh, 640px);
   max-height: min(70dvh, 640px);
-  border: 1px solid var(--color-border);
+  padding: 14px;
+  border: 1px solid var(--stage-line);
   border-radius: var(--radius-md);
-  background: var(--color-surface-muted);
+  background: var(--stage);
 }
 
-.case-zoom-viewport:focus-visible,
+.case-zoom-viewport:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
 .case-step-tab:focus-visible,
 .case-button:focus-visible,
 .case-disclosure summary:focus-visible {
@@ -2440,7 +2473,6 @@ footer {
   color: var(--color-text);
   background: var(--color-surface);
 }
-
 
 .case-compare {
   margin-top: var(--space-4);
@@ -2673,7 +2705,6 @@ footer {
   }
 }
 
-/* Goal 28 mixed-case screening training */
 .training-module {
   margin-top: var(--space-10);
   padding: var(--space-8);
@@ -2842,9 +2873,10 @@ footer {
 
 .training-figure-frame {
   overflow: auto;
-  border: 1px solid var(--color-border);
+  padding: 12px;
+  border: 1px solid var(--stage-line);
   border-radius: var(--radius-md);
-  background: var(--color-surface-muted);
+  background: var(--stage);
 }
 
 .training-figure img {
@@ -2863,11 +2895,17 @@ footer {
 }
 
 .training-figure figcaption {
-  margin-top: var(--space-1);
+  margin-top: 0;
+  padding: 10px 12px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--color-text-secondary);
+  color: var(--stage-text);
+  background: var(--stage-well);
+  border: 1px solid var(--stage-line);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
+.training-figure-frame { border-radius: var(--radius-md) var(--radius-md) 0 0; }
 
 .training-facts {
   margin: var(--space-2) 0;
@@ -2978,7 +3016,6 @@ footer {
     flex-basis: 100%;
   }
 }
-
 
 .guided-case-response {
   display: grid;
@@ -3132,13 +3169,12 @@ html:not([lang="tr"]) .nachsorge-subtitle { display: none; }
   .nachsorge-module .follow-up-controls label:last-child { grid-column: auto; }
 }
 
-/* Turkish mode never shows German glosses beside the translation. */
 html[lang="tr"] [data-de-gloss] { display: none; }
 
 .case-how-to-think { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid var(--border, #cbd5df); border-radius: .65rem; }
 .case-how-to-think summary { cursor: pointer; font-weight: 650; }
 .case-how-to-think p:last-child { line-height: 1.65; }
-/* Starter route: readable lesson choices and paired views, including narrow phones. */
+
 .case-starter { padding: clamp(1rem, 3vw, 2rem); margin-block: 1.25rem; border: 1px solid #b5cddb; border-radius: 1rem; background: #edf5f9; color: #17364b; }
 .case-starter > h3 { margin-top: 0; }
 .case-starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
@@ -3159,7 +3195,6 @@ html[lang="tr"] [data-de-gloss] { display: none; }
 .case-starter-comparison h5 { font-size: 1.125rem; }
 .case-starter-comparison h6 { font-size: 1rem; }
 
-/* The short phone flow does not change the desktop or advanced guided steps. */
 .case-quick { display: grid; gap: .75rem; min-width: 0; }
 .case-quick > h4 { margin: 0; }
 .case-quick > button { justify-self: start; }
@@ -3175,7 +3210,9 @@ html[lang="tr"] [data-de-gloss] { display: none; }
 .case-image-callout { position: absolute; width: 2rem; height: 2rem; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px var(--brand-red), 0 0 0 5px #fff; }
 .case-callout-toggle { margin-top: .5rem; min-height: 44px; }
 .case-callout-description { margin: .35rem 0; }
-.case-quick-frame img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.case-quick-figure { padding: 10px; border: 1px solid var(--stage-line); border-radius: var(--radius-md); background: var(--stage); }
+.case-quick-frame { border: 0; background: var(--stage-well); }
+.case-quick-frame img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: var(--stage-well); }
 .case-quick-region-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
 .case-quick [hidden] { display: none; }
 .case-quick-cell { border: 1px dashed white; background: rgb(0 0 0 / 24%); color: white; text-shadow: 0 1px 3px black; }
@@ -3196,9 +3233,40 @@ html[lang="tr"] [data-de-gloss] { display: none; }
 .case-quick-viewer { box-sizing: border-box; position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: #fff; background: #10191e; overflow: hidden; overscroll-behavior: contain; padding: max(.75rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)); }
 .case-quick-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem; }
 .case-quick-viewer-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
-.case-quick-viewer-tools button { min-width: 44px; min-height: 44px; touch-action: manipulation; }
+.case-quick-viewer-tools button { min-width: 44px; min-height: 44px; touch-action: manipulation; color: #f2f5f7; background: #1f272d; border-color: #8b969e; }
 .case-quick-viewer-tools button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .case-quick-viewer-stage { display: grid; place-items: center; overflow: hidden; touch-action: none; user-select: none; }
 .case-quick-viewer-stage img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
 .case-quick-viewer-status { padding: .25rem .4rem; font-variant-numeric: tabular-nums; }
 .case-quick-viewer-hint { margin: 0; font-size: .9rem; }
+
+.media-item { background: var(--stage); border-color: var(--stage-line); }
+.media-caption { background: var(--stage-well); color: var(--stage-text); }
+.media-caption span, .media-caption strong { color: var(--stage-text); }
+.quiz-media { background: var(--stage); border-color: var(--stage-line); }
+.case-figure figcaption {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--stage-well);
+  color: var(--stage-text);
+  border: 1px solid var(--stage-line);
+  border-radius: var(--radius-md);
+}
+.case-quick-figure figcaption { margin-top: 8px; padding: 8px 10px; color: var(--stage-text); background: var(--stage-well); }
+.section-heading { position: relative; }
+.section-heading::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(200, 16, 26, .28);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 7px rgba(200, 16, 26, .05);
+  pointer-events: none;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
