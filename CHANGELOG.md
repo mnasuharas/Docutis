@@ -4,7 +4,11 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
-### Bento inner pages (draft, not live)
+### Bento phone polish
+
+- Mixed-case training: the dark action bar uses rounded corners instead of a full pill, so a two-line hint no longer turns it into a blob on phones; long answer labels now wrap beside their radio button instead of dropping below it.
+
+### Bento inner pages
 
 - Case collection: each case card shows a thumbnail of its clinical photograph (or dermoscopy when no clinical photograph exists), in a 4-column grid on wide screens and 2 columns on phones. The five-lesson starter sits in a dark tile; filters sit in one rounded bar. A line under the grid says that card images come from the cited publications and each case shows its own attribution and license.
 - Patterns hub: one featured tile (Key Patterns in Real Images), then grouped rows for Foundations, Comparisons and Case practice. Cards carry an abstract colour band instead of a plain top border.
