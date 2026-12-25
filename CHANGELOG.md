@@ -11,7 +11,11 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 - Split case data for the browser: the case list and the practice screen load a small generated index (`case-index.js`), and the full record of a case loads from `case-chunks/` when it is opened. `scripts/case-chunks.js` generates both, and the tests fail if they are out of date. The download limits are unchanged, and the service worker still stores everything for offline use.
 - Translate two comparison headings that kept English words in Turkish or German.
 
-### Bento inner pages (draft, not live)
+### Bento phone polish
+
+- Mixed-case training: the dark action bar uses rounded corners instead of a full pill, so a two-line hint no longer turns it into a blob on phones; long answer labels now wrap beside their radio button instead of dropping below it.
+
+### Bento inner pages
 
 - Case collection: each case card shows a thumbnail of its clinical photograph (or dermoscopy when no clinical photograph exists), in a 4-column grid on wide screens and 2 columns on phones. The five-lesson starter sits in a dark tile; filters sit in one rounded bar. A line under the grid says that card images come from the cited publications and each case shows its own attribution and license.
 - Patterns hub: one featured tile (Key Patterns in Real Images), then grouped rows for Foundations, Comparisons and Case practice. Cards carry an abstract colour band instead of a plain top border.
