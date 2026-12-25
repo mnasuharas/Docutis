@@ -995,3 +995,8 @@ body[data-studio-view] .nachsorge-module, .nachsorge-module { background: transp
 #nachsorgeStaging .melanoma-staging label:not([hidden]) { font-size: 13px; }
 #nachsorgeStaging .melanoma-staging input, #nachsorgeStaging .melanoma-staging select { border: 0; border-radius: 999px; background: var(--color-surface); font-size: .9rem; padding-inline: 14px; }
 #nachsorgeStaging .melanoma-staging .filter-button { background: var(--brand-ink); border-color: var(--brand-ink); color: #fff; }
+@media (max-width: 700px) {
+  #caseApp .case-starter-grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  #caseApp .case-starter-card { flex: 0 0 78%; scroll-snap-align: start; }
+}
+@media (max-width: 700px) { #caseApp .case-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
