@@ -986,3 +986,12 @@ body[data-studio-view] .nachsorge-module, .nachsorge-module { background: transp
   .studio-course-section.is-featured .studio-course::before { order: 0; min-height: 110px; }
   .studio-course-section.is-featured .studio-course-copy { padding: 20px; }
 }
+#caseApp > .case-button-secondary { background: var(--color-surface); box-shadow: var(--bento-shadow); }
+#caseApp > .case-button-secondary[aria-pressed="true"] { background: var(--brand-ink); color: #fff; }
+#details .structured-list { padding-left: 0; list-style: none; }
+#details .learning-path { border: 0; border-radius: var(--bento-radius); background: var(--color-surface); box-shadow: var(--bento-shadow); }
+@media (min-width: 701px) { #details .detail-jump-nav { flex-wrap: wrap; overflow-x: visible; border-radius: 24px; } }
+#nachsorgeStaging .melanoma-staging { margin: 0; border: 0; border-radius: var(--bento-radius-sm); background: var(--bento-canvas); }
+#nachsorgeStaging .melanoma-staging label:not([hidden]) { font-size: 13px; }
+#nachsorgeStaging .melanoma-staging input, #nachsorgeStaging .melanoma-staging select { border: 0; border-radius: 999px; background: var(--color-surface); font-size: .9rem; padding-inline: 14px; }
+#nachsorgeStaging .melanoma-staging .filter-button { background: var(--brand-ink); border-color: var(--brand-ink); color: #fff; }
