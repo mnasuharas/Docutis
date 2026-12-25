@@ -60,7 +60,7 @@
     if (document.getElementById("clinicToolStyles")) return;
     const style = document.createElement("style");
     style.id = "clinicToolStyles";
-    style.textContent = ".clinic-tool-form{display:grid;gap:10px}.clinic-tool-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clinic-tool-area{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:1px solid var(--color-border);border-radius:8px;background:#fff}.clinic-tool-area input{width:20px;height:20px;min-height:20px}.clinic-tool-field{display:grid;gap:4px}@media(max-width:760px){.clinic-tool-areas{grid-template-columns:minmax(0,1fr)}}";
+    style.textContent = ".clinic-tool-form{display:grid;gap:10px}.clinic-tool-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clinic-tool-area{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:1px solid var(--color-border);border-radius:8px;background:#fff}.clinic-tool-area input{width:20px;height:20px;min-height:20px}.clinic-tool-field{display:grid;gap:4px}.clinic-tool-field select,.clinic-tool-field input{min-height:44px}@media(max-width:760px){.clinic-tool-areas{grid-template-columns:minmax(0,1fr)}}";
     document.head.appendChild(style);
   }
   function t(obj) {

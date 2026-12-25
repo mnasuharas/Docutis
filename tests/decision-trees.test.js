@@ -107,3 +107,74 @@ test("decision-tree copy is complete in EN/TR/DE and free of brand names", () =>
   assert.match(app, /Reset/);
   assert.match(app, /treeSourcesDetails/);
 });
+
+test("decision-tree shortened breadcrumb trail renders cleanly in EN, TR and DE without language mixing", () => {
+  function makeNode(tag) {
+    return {
+      tagName: tag.toUpperCase(), className: "", textContent: "",
+      children: [], attrs: {}, listeners: {},
+      setAttribute(k, v) { this.attrs[k] = v; },
+      appendChild(child) { this.children.push(child); return child; },
+      replaceChildren() { this.children = []; },
+      addEventListener(ev, fn) { this.listeners[ev] = fn; },
+      focus() {},
+      querySelector(sel) {
+        const classes = sel.split(",").map(s => s.trim().replace(/^\./, ""));
+        const stack = [...this.children];
+        while (stack.length) {
+          const cur = stack.shift();
+          if (classes.some(c => cur.className.split(/\s+/).includes(c))) return cur;
+          stack.push(...cur.children);
+        }
+        return null;
+      }
+    };
+  }
+  function findAll(node, cls, out = []) {
+    if (node.className.split(/\s+/).includes(cls)) out.push(node);
+    for (const child of node.children) findAll(child, cls, out);
+    return out;
+  }
+  const appRoot = makeNode("div");
+  const head = makeNode("head");
+  const langSelect = makeNode("select");
+  const doc = {
+    documentElement: { lang: "en" },
+    head,
+    getElementById(id) {
+      if (id === "decisionTreesApp") return appRoot;
+      if (id === "docutisLanguage") return langSelect;
+      return null;
+    },
+    createElement(tag) { return makeNode(tag); }
+  };
+  const win = { document: doc, addEventListener() {} };
+  const ctx = { window: win, globalThis: win, document: doc };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "decision-trees-data.js"), "utf8"), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(root, "decision-trees-app.js"), "utf8"), ctx);
+
+  // Open first tree and select first choice
+  const cards = findAll(appRoot, "nail-card");
+  assert.equal(cards.length, 4);
+  cards[0].listeners.click();
+  const choices = findAll(appRoot, "clinic-tool-choice");
+  assert.ok(choices.length >= 2);
+  choices[0].listeners.click();
+
+  const checks = {
+    en: { start: "Start", forbid: /\b(Başlangıç|Bisherige|Skala|Evet|Hayır|Ja|Nein)\b/ },
+    tr: { start: "Başlangıç", forbid: /\b(Start|Choices|Yes|No|Ja|Nein)\b/ },
+    de: { start: "Start", forbid: /\b(Başlangıç|Choices|Yes|No|Evet|Hayır)\b/ }
+  };
+  for (const [lang, rule] of Object.entries(checks)) {
+    doc.documentElement.lang = lang;
+    langSelect.listeners.change();
+    const crumbs = findAll(appRoot, "clinic-tool-crumb").map(n => n.textContent);
+    assert.equal(crumbs.length, 2, lang);
+    assert.equal(crumbs[0], rule.start, lang);
+    assert.match(crumbs[1], / — /, lang);
+    const [prefix] = crumbs[1].split(" — ");
+    assert.ok(prefix.length <= 43, `${lang} breadcrumb prefix too long: ${prefix}`);
+    assert.doesNotMatch(crumbs[1], rule.forbid, `${lang} mixed language in ${crumbs[1]}`);
+  }
+});

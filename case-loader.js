@@ -2,15 +2,6 @@
   "use strict";
   const caseTemplate = document.getElementById("caseScripts");
   if (!caseTemplate) return;
-  const insituTemplate = document.getElementById("insituScripts");
-  const biopsyTemplate = document.getElementById("biopsyScripts");
-  const nailTemplate = document.getElementById("nailScripts");
-  const hairTemplate = document.getElementById("hairScripts");
-  const hairnailCaseTemplate = document.getElementById("hairnailCaseScripts");
-  const topicalTpl = document.getElementById("topicalGuideScripts");
-  const treeTpl = document.getElementById("decisionTreeScripts");
-  const referenceTemplate = document.getElementById("referenceScripts");
-  const localeTemplate = document.getElementById("localeScripts");
   const scriptNodes = template => template ? Array.from(template.content.querySelectorAll("script[src]")) : [];
   const sources = template => scriptNodes(template).map(script => script.getAttribute("src"));
   // Every script in the case template names the group it belongs to. A screen asks for its own group, and the groups it
@@ -32,15 +23,8 @@
     mimic: ["core", "pink"],
     lessons: ["contrastdata"]
   };
-  const localePaths = sources(localeTemplate);
-  const insituPaths = sources(insituTemplate);
-  const biopsyPaths = sources(biopsyTemplate);
-  const nailPaths = sources(nailTemplate);
-  const hairPaths = sources(hairTemplate);
-  const hairnailCasePaths = sources(hairnailCaseTemplate);
-  const topicalGuidePaths = sources(topicalTpl);
-  const decisionTreePaths = sources(treeTpl);
-  const referencePaths = sources(referenceTemplate);
+  const localePaths = sources(document.getElementById("localeScripts"));
+  const insituPaths = sources(document.getElementById("insituScripts"));
   const localeGlobals = [
     "DOCUTIS_CODING_LOCALE",
     "DOCUTIS_REMAINDER_LOCALE",
@@ -54,14 +38,6 @@
   const preloaded = new Set();
   const requests = new Map();
   let localePending;
-  let insituPending;
-  let biopsyPending;
-  let nailPending;
-  let hairPending;
-  let hairnailCasePending;
-  let topicalGuidePending;
-  let decisionTreePending;
-  let referencePending;
   let redispatching = false;
   let localeReady = false;
 
@@ -168,87 +144,26 @@
   // The In Situ Hunter shell is only needed once its screen opens, so it stays
   // off the critical path: studio.js asks for it on navigation and the browser
   // fetches it when idle, which also keeps it available offline.
-  window.DOCUTIS_LOAD_INSITU = function () {
-    if (!insituPending) insituPending = (async () => {
-      preload(insituPaths);
-      for (const path of insituPaths) await loadScript(path);
-    })().catch(error => {
-      insituPending = null;
-      throw error;
-    });
-    return insituPending;
-  };
-  window.DOCUTIS_LOAD_BIOPSY = function () {
-    if (!biopsyPending) biopsyPending = (async () => {
-      preload(biopsyPaths);
-      for (const path of biopsyPaths) await loadScript(path);
-    })().catch(error => {
-      biopsyPending = null;
-      throw error;
-    });
-    return biopsyPending;
-  };
-  window.DOCUTIS_LOAD_NAILS = function () {
-    if (!nailPending) nailPending = (async () => {
-      preload(nailPaths);
-      for (const path of nailPaths) await loadScript(path);
-    })().catch(error => {
-      nailPending = null;
-      throw error;
-    });
-    return nailPending;
-  };
-  window.DOCUTIS_LOAD_HAIR = function () {
-    if (!hairPending) hairPending = (async () => {
-      preload(hairPaths);
-      for (const path of hairPaths) await loadScript(path);
-    })().catch(error => {
-      hairPending = null;
-      throw error;
-    });
-    return hairPending;
-  };
-  window.DOCUTIS_LOAD_HAIRNAIL_CASES = function () {
-    if (!hairnailCasePending) hairnailCasePending = (async () => {
-      preload(hairnailCasePaths);
-      for (const path of hairnailCasePaths) await loadScript(path);
-    })().catch(error => {
-      hairnailCasePending = null;
-      throw error;
-    });
-    return hairnailCasePending;
-  };
-  window.DOCUTIS_LOAD_TOPICAL_GUIDE = function () {
-    if (!topicalGuidePending) topicalGuidePending = (async () => {
-      preload(topicalGuidePaths);
-      for (const path of topicalGuidePaths) await loadScript(path);
-    })().catch(error => {
-      topicalGuidePending = null;
-      throw error;
-    });
-    return topicalGuidePending;
-  };
-  window.DOCUTIS_LOAD_DECISION_TREES = function () {
-    if (!decisionTreePending) decisionTreePending = (async () => {
-      preload(decisionTreePaths);
-      for (const path of decisionTreePaths) await loadScript(path);
-    })().catch(error => {
-      decisionTreePending = null;
-      throw error;
-    });
-    return decisionTreePending;
-  };
-  window.DOCUTIS_LOAD_REFERENCE = function () {
-    if (!referencePaths.length) return Promise.resolve();
-    if (!referencePending) referencePending = (async () => {
-      preload(referencePaths);
-      for (const path of referencePaths) await loadScript(path);
-    })().catch(error => {
-      referencePending = null;
-      throw error;
-    });
-    return referencePending;
-  };
+  function makeLoader(pathsOrId, skipEmpty) {
+    const paths = Array.isArray(pathsOrId) ? pathsOrId : sources(document.getElementById(pathsOrId));
+    let pending;
+    return function () {
+      if (skipEmpty && !paths.length) return Promise.resolve();
+      if (!pending) pending = (async () => {
+        preload(paths);
+        for (const path of paths) await loadScript(path);
+      })().catch(error => { pending = null; throw error; });
+      return pending;
+    };
+  }
+  window.DOCUTIS_LOAD_INSITU = makeLoader(insituPaths);
+  window.DOCUTIS_LOAD_BIOPSY = makeLoader("biopsyScripts");
+  window.DOCUTIS_LOAD_NAILS = makeLoader("nailScripts");
+  window.DOCUTIS_LOAD_HAIR = makeLoader("hairScripts");
+  window.DOCUTIS_LOAD_HAIRNAIL_CASES = makeLoader("hairnailCaseScripts");
+  window.DOCUTIS_LOAD_TOPICAL_GUIDE = makeLoader("topicalGuideScripts");
+  window.DOCUTIS_LOAD_DECISION_TREES = makeLoader("decisionTreeScripts");
+  window.DOCUTIS_LOAD_REFERENCE = makeLoader("referenceScripts", true);
 
   function turkish() {
     try { return localStorage.getItem("docutis-language") === "tr"; } catch (error) { return false; }

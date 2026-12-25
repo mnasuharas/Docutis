@@ -722,8 +722,8 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .hair-lab-box { margin: 18px 0; padding: 18px 20px; border: 1px solid var(--color-border); border-left: 4px solid var(--brand-ink); border-radius: var(--radius-lg); background: var(--color-surface); }
 .hair-lab-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: .9rem; line-height: 1.5; color: var(--brand-ink); }
 
-.clinic-tool-choice, .clinic-tool-area, .praxis-tool-links a, .clinic-tool-field select, .clinic-tool-field input { min-height: 44px; }
-.clinic-tool-choices, .praxis-tool-links { display: grid; gap: 8px; }
+.praxis-tool-links { display: grid; gap: 8px; }
+.praxis-tool-links a { min-height: 44px; }
 
 @media (max-width: 760px) {
   .guide-entry-grid { grid-template-columns: minmax(0, 1fr); }

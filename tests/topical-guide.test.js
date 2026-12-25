@@ -113,3 +113,44 @@ test("FTU calculator math matches published adult and child charts", () => {
   assert.throws(() => api.calculate({ ageBand: "adult", areas: [{ id: "armHand" }], applicationsPerDay: 1, days: 1 }));
   assert.throws(() => api.calculate({ ageBand: "adult", areas: [{ id: "faceNeck" }], applicationsPerDay: 0, days: 1 }));
 });
+
+test("FTU body-area labels render cleanly in EN, TR and DE without language mixing", () => {
+  function makeNode(tag) {
+    return {
+      tagName: tag.toUpperCase(), className: "", textContent: "", value: "", checked: false,
+      children: [], attrs: {}, listeners: {},
+      setAttribute(k, v) { this.attrs[k] = v; },
+      appendChild(child) { this.children.push(child); return child; },
+      replaceChildren() { this.children = []; },
+      addEventListener(ev, fn) { this.listeners[ev] = fn; }
+    };
+  }
+  function collectText(node, out = []) {
+    if (node.textContent) out.push(node.textContent);
+    for (const child of node.children) collectText(child, out);
+    return out;
+  }
+  const expected = {
+    en: { must: ["Left arm · 3 FTU", "Right arm · 3 FTU", "Face and neck · 2.5 FTU"], forbid: /\b(Sol|Sağ|Links:|Rechts:|kol|Arm)\b/ },
+    tr: { must: ["Sol kol · 3 FTU", "Sağ kol · 3 FTU", "Yüz ve boyun · 2,5 FTU"], forbid: /\b(Left|Right|Links:|Rechts:|arm|Arm)\b/ },
+    de: { must: ["Links: Arm · 3 FTU", "Rechts: Arm · 3 FTU", "Gesicht und Hals · 2,5 FTU"], forbid: /\b(Left|Right|Sol|Sağ|kol|hand)\b/ }
+  };
+  for (const [lang, check] of Object.entries(expected)) {
+    const appRoot = makeNode("div");
+    const head = makeNode("head");
+    const doc = {
+      documentElement: { lang },
+      head,
+      getElementById(id) { return id === "topicalGuideApp" ? appRoot : null; },
+      createElement(tag) { return makeNode(tag); }
+    };
+    const win = { document: doc, addEventListener() {} };
+    const ctx = { window: win, globalThis: win, document: doc };
+    vm.runInNewContext(fs.readFileSync(path.join(root, "topical-guide-data.js"), "utf8"), ctx);
+    vm.runInNewContext(fs.readFileSync(path.join(root, "topical-guide-app.js"), "utf8"), ctx);
+    const texts = collectText(appRoot);
+    const areaLabels = texts.filter(text => text.endsWith(" FTU"));
+    for (const label of check.must) assert.ok(areaLabels.includes(label), `${lang} missing ${label}`);
+    for (const label of areaLabels) assert.doesNotMatch(label, check.forbid, `${lang} mixed language in ${label}`);
+  }
+});

@@ -203,10 +203,14 @@
       retry.addEventListener("click", () => { holder.replaceChildren(); prepareLazyScreen(screen, holderSel, loader, loadingText, failText); });
     });
   }
-  function prepareBiopsyScreen(screen) { prepareLazyScreen(screen, "#biopsyExcisionApp", window.DOCUTIS_LOAD_BIOPSY, say("Loading Biopsy & Excision…", "Biyopsi ve Eksizyon yükleniyor…"), say("Biopsy & Excision could not load.", "Biyopsi ve Eksizyon yüklenemedi.")); }
-  function prepareNailScreen(screen) { prepareLazyScreen(screen, "#nailChangesApp", window.DOCUTIS_LOAD_NAILS, say("Loading Nail Changes…", "Tırnak Değişiklikleri yükleniyor…", "Nagelveränderungen werden geladen…"), say("Nail Changes could not load.", "Tırnak Değişiklikleri yüklenemedi.", "Nagelveränderungen konnten nicht geladen werden.")); }
-  function prepareHairnailCasesScreen(screen) { prepareLazyScreen(screen, "#hairnailCasesApp", window.DOCUTIS_LOAD_HAIRNAIL_CASES, say("Loading Hair & Nail Cases…", "Saç ve Tırnak Vakaları yükleniyor…", "Haar- und Nagelfälle werden geladen…"), say("Could not load Hair & Nail Cases.", "Saç ve Tırnak Vakaları yüklenemedi.", "Haar- und Nagelfälle konnten nicht geladen werden.")); }
-  function prepareHairScreen(screen) { prepareLazyScreen(screen, "#scalpHairApp", window.DOCUTIS_LOAD_HAIR, say("Loading Scalp & Hair…", "Saçlı Deri ve Saç Hastalıkları yükleniyor…", "Kopfhaut & Haare werden geladen…"), say("Scalp & Hair could not load.", "Saçlı Deri ve Saç Hastalıkları yüklenemedi.", "Kopfhaut & Haare konnten nicht geladen werden.")); }
+  const lazyScreens = {
+    biopsyExcisionModule: ["#biopsyExcisionApp", "DOCUTIS_LOAD_BIOPSY", ["Loading Biopsy & Excision…", "Biyopsi ve Eksizyon yükleniyor…"], ["Biopsy & Excision could not load.", "Biyopsi ve Eksizyon yüklenemedi."]],
+    nailChangesModule: ["#nailChangesApp", "DOCUTIS_LOAD_NAILS", ["Loading Nail Changes…", "Tırnak Değişiklikleri yükleniyor…", "Nagelveränderungen werden geladen…"], ["Nail Changes could not load.", "Tırnak Değişiklikleri yüklenemedi.", "Nagelveränderungen konnten nicht geladen werden."]],
+    scalpHairModule: ["#scalpHairApp", "DOCUTIS_LOAD_HAIR", ["Loading Scalp & Hair…", "Saçlı Deri ve Saç Hastalıkları yükleniyor…", "Kopfhaut & Haare werden geladen…"], ["Scalp & Hair could not load.", "Saçlı Deri ve Saç Hastalıkları yüklenemedi.", "Kopfhaut & Haare konnten nicht geladen werden."]],
+    hairnailCasesModule: ["#hairnailCasesApp", "DOCUTIS_LOAD_HAIRNAIL_CASES", ["Loading Hair & Nail Cases…", "Saç ve Tırnak Vakaları yükleniyor…", "Haar- und Nagelfälle werden geladen…"], ["Could not load Hair & Nail Cases.", "Saç ve Tırnak Vakaları yüklenemedi.", "Haar- und Nagelfälle konnten nicht geladen werden."]],
+    topicalGuideModule: ["#topicalGuideApp", "DOCUTIS_LOAD_TOPICAL_GUIDE", ["Loading…", "Yükleniyor…"], ["Load failed.", "Yüklenemedi."]],
+    decisionTreesModule: ["#decisionTreesApp", "DOCUTIS_LOAD_DECISION_TREES", ["Loading…", "Yükleniyor…"], ["Load failed.", "Yüklenemedi."]]
+  };
 
   function show(name, focus = false, targetId) {
     current = name;
@@ -225,11 +229,10 @@
     toolbar();
     if (caseViews.has(name)) prepareCaseScreen(screens[name]?.[0], name);
     if (name === "inSituModule") prepareInSituScreen(screens[name]?.[0]);
-    if (name === "biopsyExcisionModule") prepareBiopsyScreen(screens[name]?.[0]);
-    if (name === "nailChangesModule") prepareNailScreen(screens[name]?.[0]);
-    if (name === "scalpHairModule") prepareHairScreen(screens[name]?.[0]);
-    if (name === "hairnailCasesModule") prepareHairnailCasesScreen(screens[name]?.[0]);
-    if (name === "topicalGuideModule" || name === "decisionTreesModule") prepareLazyScreen(screens[name]?.[0], name === "topicalGuideModule" ? "#topicalGuideApp" : "#decisionTreesApp", name === "topicalGuideModule" ? window.DOCUTIS_LOAD_TOPICAL_GUIDE : window.DOCUTIS_LOAD_DECISION_TREES, say("Loading…", "Yükleniyor…"), say("Load failed.", "Yüklenemedi."));
+    if (lazyScreens[name]) {
+      const [sel, fn, loadMsg, failMsg] = lazyScreens[name];
+      prepareLazyScreen(screens[name]?.[0], sel, window[fn], say(...loadMsg), say(...failMsg));
+    }
     if (name === "reference") {
       window.DOCUTIS_LOAD_REFERENCE?.().catch(() => {});
       if (document.documentElement?.lang === "tr") window.DOCUTIS_LOAD_LOCALE?.().catch(() => {});
