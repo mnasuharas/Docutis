@@ -153,6 +153,15 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
     async function go(url) {
       await send("Page.navigate", { url });
       await new Promise(resolve => setTimeout(resolve, 450));
+      await loaded();
+    }
+    // The fixed pauses let late scripts render. On a busy runner parsing can take longer, and an unparsed page has no body to scan.
+    async function loaded() {
+      for (const end = Date.now() + 15000; Date.now() < end; await new Promise(resolve => setTimeout(resolve, 50))) {
+        const message = await send("Runtime.evaluate", { expression: `document.readyState !== "loading" && Boolean(document.body)`, returnByValue: true });
+        if (message.result?.result?.value === true) return;
+      }
+      throw new Error("page did not finish loading");
     }
     async function evaluate(expression) {
       const message = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
@@ -163,6 +172,7 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
       await evaluate(`localStorage.setItem("docutis-language", ${JSON.stringify(language)}); true`);
       await evaluate("location.reload()");
       await new Promise(resolve => setTimeout(resolve, 650));
+      await loaded();
     }
     const collect = `(language) => {
       const hidden = el => {
