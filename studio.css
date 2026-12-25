@@ -766,7 +766,9 @@ body { background: var(--bento-canvas); }
 }
 .site-header .nav { background: var(--color-surface); border-radius: 999px; box-shadow: var(--bento-shadow); min-height: 60px; padding-block: 6px; }
 .site-header .brand-mark { width: 44px; height: 44px; }
-.primary-links a { border-radius: 999px; padding-inline: 14px; }
+.primary-links a { border-radius: 999px; }
+@media (min-width: 1240px) { .site-header .primary-links { flex-wrap: nowrap; } .site-header .primary-links a { padding-inline: 10px; } }
+@media (min-width: 701px) and (max-width: 1239px) { .site-header .nav { border-radius: 24px; } .site-header .primary-links { border-top-color: transparent; } }
 .primary-links a:hover { background: var(--bento-canvas); color: var(--brand-ink); }
 .primary-links a[aria-current="page"] { background: var(--brand-ink); color: #fff; box-shadow: none; }
 .language-pill, .nav-oss a { border-radius: 999px; }
@@ -807,6 +809,7 @@ body { background: var(--bento-canvas); }
 /* Mixed-case screen: tiles, pill choices, image beside the reasoning */
 .training-choice { border: 0; border-radius: var(--bento-radius-sm); background: var(--bento-canvas); }
 .training-choice legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; }
+.training-choice-options { clear: both; width: 100%; }
 .training-option { flex: 1 1 150px; padding: 8px 14px; border-radius: 14px; background: var(--color-surface); }
 .training-option:has(input:checked) { background: var(--brand-red); color: #fff; }
 .training-option:has(input:checked) .training-option-summary { color: #ffe4e6; }
