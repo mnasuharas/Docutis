@@ -79,6 +79,8 @@ test("weak-spot pairs, categories and patient context localize cleanly in EN, TR
   assert.equal(practice.localize("51 years, per the case text", deDoc), "51 Jahre (laut Falltext)");
   assert.equal(practice.localize("51 years, per the case text", trDoc), "51 yaş (vaka metnine göre)");
   assert.equal(practice.localize("Female", deDoc), "Weiblich");
+  assert.equal(practice.localizePair("Cutaneous Warts vs. Seborrheic Dermatitis", deDoc), "Kutane Warzen vs. Seborrhoische Dermatitis");
+  assert.equal(practice.localize("Melanoma in situ, acral type", trDoc), "Melanoma in situ, akral tip");
   assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", enDoc), "Melanoma in situ vs. Other diagnoses");
   assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", trDoc), "Melanoma in situ / Diğer tanılar");
   assert.equal(practice.localizePair("Melanoma in situ vs. Other diagnoses", deDoc), "Melanoma in situ vs. Andere Diagnosen");

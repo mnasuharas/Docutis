@@ -485,7 +485,6 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .gp-row img { max-width: min(100%, 420px); height: auto; border-radius: 12px; }
 .gp-stack ul { padding-left: 18px; }
 
-/* Direct access to the everyday study tools, without loading the training engine. */
 .studio-daily { margin-block: 24px; padding: 20px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); box-shadow: var(--shadow-subtle); }
 .studio-daily h2 { margin: 0 0 12px; font-family: var(--brand-heading-font); font-weight: 400; font-size: 1.35rem; color: var(--brand-ink); }
 .studio-daily .studio-strip { margin: 0 0 12px; }

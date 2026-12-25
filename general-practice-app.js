@@ -131,7 +131,28 @@
       "Melanocytic malignancy": "Melanositik malignite",
       "Keratinocytic malignancy": "Keratinositik malignite",
       "Other diagnoses": "Diğer tanılar",
-      "Onychomycosis": "Onikomikoz"
+      "Onychomycosis": "Onikomikoz",
+      "Melanoma in situ, lentigo maligna type": "Melanoma in situ, lentigo maligna tipi",
+      "Melanoma in situ, superficial spreading type": "Melanoma in situ, yüzeyel yayılan tip",
+      "Melanoma in situ, associated with a nevus": "Melanoma in situ, nevüsle ilişkili",
+      "Melanoma in situ, acral type": "Melanoma in situ, akral tip",
+      "Solar or actinic keratosis": "Solar veya aktinik keratoz",
+      "Actinic keratosis, lichenoid": "Likenoid aktinik keratoz",
+      "Nevus, atypical (dysplastic, Clark)": "Nevüs, atipik (displastik, Clark)",
+      "Lentigo, not otherwise specified": "Lentigo, başka türlü adlandırılmamış",
+      "Lichen planus-like keratosis": "Likenoid keratoz (liken planus benzeri keratoz)",
+      "Nevus": "Nevüs",
+      "Nevus, combined": "Nevüs, kombine",
+      "Seborrheic keratosis": "Seboreik keratoz",
+      "Seborrheic keratosis, clonal type": "Seboreik keratoz, klonal tip",
+      "Nevus, lentiginous": "Nevüs, lentijinöz",
+      "Nevus, compound": "Nevüs, kompound",
+      "Nevus, junctional": "Nevüs, junctional",
+      "Nevus, deep penetrating": "Nevüs, derin penetran",
+      "Blue nevus": "Mavi nevüs",
+      "Spitz nevus": "Spitz nevüsü",
+      "Nevus, acral": "Nevüs, akral",
+      "Subcorneal and intracorneal hemorrhage": "Subkorneal ve intrakorneal kanama"
     },
     de: {
       "Melanocytic malignancies": "Melanozytäre Malignome",
@@ -158,7 +179,38 @@
       "Male": "Männlich",
       "older adult": "Ältere erwachsene Person",
       "Not reported": "Nicht angegeben",
-      "Not reported for this figure": "Für diese Abbildung nicht angegeben"
+      "Not reported for this figure": "Für diese Abbildung nicht angegeben",
+      "Actinic Cheilitis": "Aktinische Cheilitis",
+      "Porokeratosis": "Porokeratose",
+      "Squamous Cell Carcinoma in Situ": "Plattenepithelkarzinom in situ",
+      "Desmoplastic Melanoma": "Desmoplastisches Melanom",
+      "Sebaceous Carcinoma": "Talgdrüsenkarzinom",
+      "Pleomorphic Dermal Sarcoma": "Pleomorphes dermales Sarkom",
+      "Cutaneous Angiosarcoma": "Kutanes Angiosarkom",
+      "Extramammary Paget Disease": "Extramammärer Morbus Paget",
+      "Microcystic Adnexal Carcinoma": "Mikrozystisches Adnexkarzinom",
+      "Eccrine Porocarcinoma": "Ekkrines Porokarzinom",
+      "Mycosis Fungoides": "Mycosis fungoides",
+      "Sézary Syndrome": "Sézary-Syndrom",
+      "Primary Cutaneous Anaplastic Large-Cell Lymphoma": "Primär kutanes anaplastisches großzelliges Lymphom",
+      "Contact Dermatitis": "Kontaktdermatitis",
+      "Seborrheic Dermatitis": "Seborrhoische Dermatitis",
+      "Rosacea": "Rosazea",
+      "Chronic Urticaria": "Chronische Urtikaria",
+      "Bacterial Folliculitis": "Bakterielle Follikulitis",
+      "Tinea Cruris": "Tinea cruris",
+      "Tinea Pedis": "Tinea pedis",
+      "Tinea Capitis": "Tinea capitis",
+      "Cutaneous Candidiasis": "Kutane Candidiasis",
+      "Cutaneous Warts": "Kutane Warzen",
+      "Pemphigus Vulgaris": "Pemphigus vulgaris",
+      "Lichen Planus": "Lichen planus",
+      "Androgenetic Alopecia": "Androgenetische Alopezie",
+      "Mucous Membrane Pemphigoid": "Schleimhautpemphigoid",
+      "Dermatitis Herpetiformis": "Dermatitis herpetiformis",
+      "Nail Psoriasis": "Nagelpsoriasis",
+      "Chronic Paronychia": "Chronische Paronychie",
+      "Nail Lichen Planus": "Nagel-Lichen-planus"
     }
   };
 
@@ -472,8 +524,13 @@
     function render() {
       const section = document.getElementById("generalPracticeModule");
       if (section) section.setAttribute("aria-label", text("title"));
+      const active = document.activeElement;
+      const inside = active && active !== host && host.contains(active);
+      const key = inside ? active.value || active.textContent : "";
       if (state.phase === "setup") renderSetup();
       else renderCase();
+      // Each render replaces the controls, so keyboard focus returns to the same control, or to the panel when it is gone.
+      if (inside) ([...host.querySelectorAll("button, input")].find(node => !node.disabled && (node.value || node.textContent) === key) || host).focus({ preventScroll: true });
     }
 
     window.addEventListener("docutis:locale-ready", render);

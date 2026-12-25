@@ -127,7 +127,7 @@
     label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "scalpHairModule" ? say("Scalp & Hair", "Saçlı Deri ve Saç Hastalıkları", "Kopfhaut & Haare") : current === "hairnailCasesModule" ? say("Hair & Nail Cases", "Saç ve Tırnak Vakaları", "Haar- & Nagelfälle") : current === "topicalGuideModule" ? say("Topical Therapy", "Topikal Tedavi") : current === "decisionTreesModule" ? say("Decision Trees", "Karar Ağaçları") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
-      // Every screen except the landing page needs one level-1 heading; the toolbar label is hidden on small screens and the hubs have no toolbar.
+      // Every screen except the landing page needs one level-1 heading.
       title.textContent = current === "learn" ? say("Case Studio", "Vaka Eğitimleri") : current === "patterns" ? say("Pattern Studio", "Patern Eğitimleri") : label.textContent;
       title.hidden = current === "home";
     }
@@ -139,7 +139,6 @@
       document.title = moduleTitle + " | Docutis";
     } else document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
   }
-  // Each case screen loads only the script groups it draws from; case-loader.js adds the groups those build on.
   const caseGroups = {
     caseModule: ["cases"],
     trainingModule: ["training"],
@@ -173,7 +172,6 @@
     load();
   }
 
-  // The In Situ Hunter script is fetched when idle or the first time its screen opens; its own observer takes over once it runs.
   function prepareInSituScreen(screen) {
     if (!screen || !window.DOCUTIS_LOAD_INSITU) return;
     const holder = screen.querySelector("#inSituApp");
@@ -255,8 +253,7 @@
   }
   function initialize() {
     translate(); show(route(window.location.hash));
-    // Capture reveals the destination before existing learning-path handlers open
-    // a case, protocol or quiz and move focus into it.
+    // Capture reveals the destination before other handlers move focus into it.
     document.addEventListener("click", event => {
       if (event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest?.("a[href]"); if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
