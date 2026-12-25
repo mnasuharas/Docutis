@@ -3,6 +3,10 @@
 Docutis source code and original project documentation are licensed under the [MIT License](LICENSE).
 **The MIT License does NOT relicense third-party clinical or dermoscopic images.** Each third-party image remains under its own original license recorded below (such as CC BY, CC BY-SA, CC0, Public domain, or CC BY-NC / CC BY-NC-SA).
 
+## Fonts
+
+Instrument Serif Regular is bundled as a Latin subset covering English, Turkish and German (`assets/fonts/instrument-serif-latin.woff2`). The font is licensed under the SIL Open Font License 1.1. The copyright notice and licence text are in [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt). Source: [Instrument Serif](https://github.com/Instrument/instrument-serif) as published in [google/fonts](https://github.com/google/fonts/tree/main/ofl/instrumentserif). The subset keeps the Instrument Serif family name; no Reserved Font Name is declared.
+
 Where a **CC BY-SA** image has been cropped or adapted for educational display, the adapted derivative is shared under the **same CC BY-SA license**.
 
 Total third-party raster media files catalogued: **552**.

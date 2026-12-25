@@ -7,7 +7,7 @@
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
 "use strict";
 
-const VERSION = "docutis-sw-de-ref-subtype-20261225";
+const VERSION = "docutis-sw-atlas-refresh-20261225";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -52,6 +52,7 @@ async function precache() {
   eager.add("assets/brand/icon-32.png");
   eager.add("assets/brand/icon-180.png");
   eager.add("assets/brand/docutis-logo-header.webp");
+  eager.add("assets/fonts/instrument-serif-latin.woff2?v=atlas-20261225");
   lazy.add("assets/brand/docutis-logo-hero.webp");
   lazy.add("assets/brand/icon-512.png");
   lazy.add("manifest.webmanifest");

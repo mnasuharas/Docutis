@@ -7,9 +7,9 @@
 .subtle-button:focus-visible, .subtle-option:focus-within { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .subtle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
 .subtle-panel { min-width: 0; border: 1px solid var(--color-border); border-radius: .8rem; padding: 1rem; }
-.subtle-panel figure { margin: .6rem 0; }
-.subtle-image-frame { position: relative; width: fit-content; max-width: 100%; }
-.subtle-panel img { display: block; max-width: 100%; width: auto; height: auto; max-height: 24rem; object-fit: contain; border-radius: .4rem; }
+.subtle-panel figure { margin: .6rem 0; padding: 12px; border: 1px solid #2c323a; border-radius: .6rem; background: #101215; }
+.subtle-image-frame { position: relative; width: fit-content; max-width: 100%; background: #16191e; }
+.subtle-panel img { display: block; max-width: 100%; width: auto; height: auto; max-height: 24rem; object-fit: contain; border-radius: 0; }
 .subtle-markable { cursor: crosshair; }
 .subtle-image-mark { position: absolute; transform: translate(-50%, -50%); width: 1.6rem; height: 1.6rem; border: 2px solid white; border-radius: 50%; background: #174e78; color: white; text-align: center; line-height: 1.3rem; font-weight: 700; box-shadow: 0 0 0 2px #174e78; pointer-events: none; }
 .subtle-image-mark[hidden] { display: none; }
