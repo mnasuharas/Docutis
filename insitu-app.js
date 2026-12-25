@@ -432,6 +432,14 @@
     }
     view.saved = persist();
     view.answered = { choice, ok, decision, confidence: view.confidence };
+    window.DOCUTIS_WEAK_SPOT?.record({
+      caseId: image.id,
+      source: "insitu",
+      diagnosis: image.diagnosis && image.diagnosis.en || (image.cls === "in_situ" ? "Melanoma in situ" : "Other diagnoses"),
+      category: image.cls === "in_situ" ? "Melanoma in situ" : "Other diagnoses",
+      chosen: choice === "in_situ" ? "Melanoma in situ" : "Other diagnoses",
+      correct: ok
+    });
     render("feedback");
   }
 

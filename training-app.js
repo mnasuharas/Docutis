@@ -173,6 +173,26 @@
     render();
   }
 
+  function noteAttempt(caseItem, rec) {
+    const tracker = window.DOCUTIS_WEAK_SPOT;
+    if (!tracker || !caseItem) return;
+    const chosen = rec && rec.workingDiagnosis ? String(rec.workingDiagnosis) : "";
+    const linked = (window.DOCUTIS_DATA && window.DOCUTIS_DATA.diseases || []).find(item => item.id === caseItem.diseaseId);
+    const names = [caseItem.diagnosisLabel, linked && linked.name].filter(Boolean);
+    if (!chosen) {
+      tracker.touch({ caseId: caseItem.id, source: "training", diagnosis: caseItem.diagnosisLabel, category: caseItem.category });
+      return;
+    }
+    tracker.record({
+      caseId: caseItem.id,
+      source: "training",
+      diagnosis: caseItem.diagnosisLabel,
+      category: caseItem.category,
+      chosen,
+      correct: names.some(name => name.toLowerCase() === chosen.toLowerCase())
+    });
+  }
+
   function startSession() {
     const preferPatternIds = state.useRevisitBias ? readRevisitStore().patternIds : [];
     state.composition = engine.composeSession(context, {
@@ -272,6 +292,9 @@
     wrapper.appendChild(revisitBox);
     const start = button("Start session", startSession, "training-button training-primary");
     wrapper.appendChild(start);
+    wrapper.appendChild(button("Open general dermatology practice", () => {
+      if (window.location) window.location.hash = "#generalPracticeModule";
+    }, "training-button"));
     root.appendChild(wrapper);
   }
 
@@ -424,7 +447,7 @@
 
     if (!rec.revealed) {
       const revealBar = element("div", undefined, "training-actions");
-      revealBar.appendChild(button("Reveal source diagnosis", () => { rec.revealed = true; rerender("reveal-heading"); }, "training-button training-primary"));
+      revealBar.appendChild(button("Reveal source diagnosis", () => { rec.revealed = true; noteAttempt(caseItem, rec); rerender("reveal-heading"); }, "training-button training-primary"));
       if (!rec.pre) revealBar.appendChild(element("p", "You can reveal without recording an impression, but committing first is the point of the exercise.", "training-hint"));
       article.appendChild(revealBar);
     } else {

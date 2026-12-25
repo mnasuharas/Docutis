@@ -41,7 +41,7 @@ test("no single script on the home page is larger than 70 KB gzipped", () => {
 test("case data, exercises, source studies and the Turkish drafts stay out of the first load", () => {
   const lazy = [
     "case-data.js", "pattern-data.js", "case-app.js", "source-study-data.js", "source-study-app.js", "pattern-exercise.js",
-    "training-data.js", "training-engine.js", "training-app.js", "subtle-clue-data.js", "early-clue-data.js", "subtle-clue-app.js", "balanced-clue-app.js",
+    "training-data.js", "training-engine.js", "training-app.js", "weak-spot.js", "general-practice-app.js", "subtle-clue-data.js", "early-clue-data.js", "subtle-clue-app.js", "balanced-clue-app.js",
     "contrast-lab-media.js", "contrast-lab-data.js", "contrast-pink-data.js", "contrast-lab-app.js", "pink-media.js", "pink-case-data.js", "pink-case-app.js",
     "pattern-context-data.js", "pattern-context-app.js", "mimic-data.js", "mimic-app.js", "pattern-lessons.js", "transfer-practice.js",
     "clinical-locale.js", "differential-locale.js", "profile-locale.js", "remainder-locale.js", "coding-locale.js",
@@ -53,10 +53,10 @@ test("case data, exercises, source studies and the Turkish drafts stay out of th
 });
 
 test("every screen downloads at most 252 KB gzipped, with the groups it builds on", () => {
-  const needs = { cases: ["core"], sources: [], patterndata: [], pattern: ["core", "patterndata"], training: ["core", "patterndata"], cluedata: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["contrastdata"] };
+  const needs = { cases: ["core"], sources: [], patterndata: [], pattern: ["core", "patterndata"], trainkit: ["core"], training: ["trainkit", "patterndata"], practice: ["trainkit"], cluedata: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["contrastdata"] };
   const studio = fs.readFileSync(path.join(root, "studio.js"), "utf8");
   const screens = [...studio.match(/const caseGroups = \{([\s\S]*?)\};/)[1].matchAll(/(\w+Module): \[([^\]]*)\]/g)].map(match => [match[1], match[2].match(/\w+/g)]);
-  assert.equal(screens.length, 9);
+  assert.equal(screens.length, 10);
   for (const [screen, groups] of screens) {
     const wanted = new Set();
     const add = name => { (needs[name] || []).forEach(add); wanted.add(name); };

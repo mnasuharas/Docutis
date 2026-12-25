@@ -22,6 +22,7 @@
   const say = (en, turkish, de) => tr() ? turkish : document.documentElement.lang === "de" ? (de || window.DOCUTIS_LOCALE.translate(en) || en) : en;
   const catalog = [
     { id: "trainingModule", group: "learn", alsoIn: ["patterns"], art: "mixed", title: ["One Lesion at a Time", "Her Seferinde Bir Lezyon"], description: ["Build an impression, open the available views, then compare with the source.", "İlk izlenimini seç, mevcut görüntüleri aç ve kaynakla karşılaştır."], tag: ["Mixed case practice", "Karma vaka çalışması"] },
+    { id: "generalPracticeModule", group: "learn", art: "library", title: ["General Dermatology Practice", "Genel Dermatoloji Pratiği"], description: ["Practise context-only clinical cases by theme, then review stored teaching.", "Bağlam vakalarını temaya göre çalış, ardından kayıtlı öğretimi incele."], tag: ["Context case practice", "Bağlam vakası çalışması"] },
     { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Start with twelve paired cases in five short lessons, or browse the full collection.", "Beş kısa derste 12 eşleşmiş vakayla başla veya tüm koleksiyona göz at."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
     { id: "patternContextModule", group: "patterns", art: "pattern", title: ["Pattern and Context", "Patern ve Bağlam"], description: ["Mark a dermoscopic finding and see how its significance changes with age, site and evolution.", "Dermoskopik bulguyu işaretle, anlamının yaşa, yerleşime ve değişim öyküsüne göre nasıl değiştiğini incele."], tag: ["Context in dermoscopy", "Dermoskopide bağlam"] },
     { id: "guidedPatternModule", group: "patterns", art: "pattern", title: ["Key Patterns in Real Images", "Gerçek Görüntülerde Önemli Paternler"], description: ["Compare two dermoscopy images and locate the structure before revealing the diagnosis.", "İki dermoskopi görüntüsünü karşılaştır, yapıyı bul ve ardından kaynak tanısını aç."], tag: ["Guided pattern lessons", "Rehberli patern dersleri"] },
@@ -142,6 +143,7 @@
   const caseGroups = {
     caseModule: ["cases"],
     trainingModule: ["training"],
+    generalPracticeModule: ["practice"],
     patternModule: ["pattern"],
     subtleClueModule: ["clues"],
     contrastLabModule: ["contrast"],

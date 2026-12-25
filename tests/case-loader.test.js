@@ -83,7 +83,9 @@ test("each group loads with the groups it builds on and nothing else", async () 
   const byGroup = group => entries.filter(entry => entry.group === group).map(entry => entry.src);
   assert.ok(entries.every(entry => entry.group), "every case script names its group");
   const expected = {
-    training: ["core", "patterndata", "training"],
+    trainkit: ["core", "trainkit"],
+    training: ["core", "patterndata", "trainkit", "training"],
+    practice: ["core", "trainkit", "practice"],
     cases: ["core", "cases"],
     sources: ["sources"],
     patterndata: ["patterndata"],
@@ -123,7 +125,7 @@ test("a group that builds on another waits for it, even when both are requested 
   assert.equal(new Set(order).size, order.length, "no file is requested twice");
   assert.deepEqual([...order].sort(), entries.map(entry => entry.src).sort());
   const groupOf = src => entries.find(entry => entry.src === src).group;
-  const needs = { cases: ["core"], training: ["core"], pattern: ["core"], clues: ["core"], contrast: ["core", "clues", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["core", "contrast", "clues"] };
+  const needs = { cases: ["core"], trainkit: ["core"], training: ["core", "trainkit"], practice: ["core", "trainkit"], pattern: ["core"], clues: ["core"], contrast: ["core", "clues", "pink-assets"], "pink-assets": ["core"], pink: ["pink-assets"], context: ["core"], mimic: ["core", "pink"], lessons: ["core", "contrast", "clues"] };
   order.forEach((src, index) => {
     for (const need of needs[groupOf(src)] || []) {
       const lastNeeded = Math.max(...order.map((other, position) => groupOf(other) === need ? position : -1));
@@ -136,12 +138,12 @@ test("the template keeps each group after the groups it builds on", () => {
   const entries = templateEntries("caseScripts");
   const first = group => entries.findIndex(entry => entry.group === group);
   const last = group => entries.map(entry => entry.group).lastIndexOf(group);
-  for (const [group, needs] of Object.entries({ cases: ["core"], training: ["core"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], mimic: ["pink"], lessons: ["contrastdata"] })) {
+  for (const [group, needs] of Object.entries({ cases: ["core"], trainkit: ["core"], training: ["trainkit"], practice: ["trainkit"], clues: ["cluedata"], contrastdata: ["cluedata"], contrast: ["contrastdata", "pink-assets"], mimic: ["pink"], lessons: ["contrastdata"] })) {
     for (const need of needs) assert.ok(last(need) < first(group), group + " after " + need);
   }
   const studio = read("studio.js");
   const mapped = [...studio.match(/const caseGroups = \{([\s\S]*?)\};/)[1].matchAll(/(\w+Module): \[([^\]]*)\]/g)];
-  assert.equal(mapped.length, 9);
+  assert.equal(mapped.length, 10);
   const groups = new Set(entries.map(entry => entry.group));
   for (const item of mapped) for (const group of item[2].match(/"(\w+)"/g)) assert.ok(groups.has(group.slice(1, -1)), item[1] + " " + group);
   assert.match(studio, /const caseViews = new Set\(Object\.keys\(caseGroups\)\)/);

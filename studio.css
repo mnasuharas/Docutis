@@ -470,6 +470,22 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .studio-path, .studio-course, .studio-secondary-card { transition: none; transform: none; }
 }
 
+.gp-setup, .gp-case, .gp-spots { display: grid; gap: 12px; }
+.gp-disclaimer, .gp-privacy, .gp-hint { margin: 0; color: var(--color-text-secondary); line-height: 1.5; }
+.gp-spots { padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.gp-spots h3, .gp-case h2, .gp-setup h2 { margin: 0; }
+.gp-themes, .gp-options, .gp-actions, .gp-images { display: flex; flex-wrap: wrap; gap: 10px; }
+.gp-theme, .gp-option, .gp-button { min-height: 44px; }
+.gp-theme { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); }
+.gp-button, .gp-option { padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--brand-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.gp-primary, .gp-option.is-selected { border-color: var(--brand-red); background: var(--brand-red-soft); color: var(--brand-red-strong); }
+.gp-button:focus-visible, .gp-option:focus-visible, .gp-theme:focus-within { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.gp-images img { max-width: min(100%, 420px); height: auto; border-radius: 12px; }
+.gp-list { margin: 0; padding-left: 18px; }
+.gp-links a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .gp-button, .gp-option { transition: none; } }
+
+/* Direct access to the everyday study tools, without loading the training engine. */
 .studio-daily { margin-block: 24px; padding: 20px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); box-shadow: var(--shadow-subtle); }
 .studio-daily h2 { margin: 0 0 12px; font-family: var(--brand-heading-font); font-weight: 400; font-size: 1.35rem; color: var(--brand-ink); }
 .studio-daily .studio-strip { margin: 0 0 12px; }
