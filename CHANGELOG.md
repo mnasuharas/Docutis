@@ -4,6 +4,26 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+## [0.4.0-preview.1] — 2026-12-25
+
+Entries under this heading are repository changes after `v0.3.0-preview.1` (2026-12-23). The heading names a pre-release. It is not clinical validation. Sections further down record individual batches, and their counts describe that batch, not today's totals.
+
+### Overview
+
+- The case library grew by 72 cases to 193 cases, including 112 true clinical-dermoscopic pairs and 29 histopathology-confirmed true paired melanoma cases.
+- New diagnostic collections cover wider diagnostic and Fitzpatrick IV–VI skin-type diversity (28 cases), the first infectious–inflammatory comparisons (20 cases), and early melanoma in situ versus invasive melanoma and benign mimics (24 cases).
+- Twenty qualifying cases from the 24 December additions joined mixed-case core training (63 core, 130 context-only), and `pattern-data.js` moved to an on-demand lazy group to keep case-screen downloads under budget.
+- Twelve Wikimedia Commons nail photographs were upgraded from full-resolution originals under the same licenses and attributions, and all 25 German full-view pairing explanations are now translated.
+- Public review state: 225 units, of which 4 are clinician reviewed, 220 review required and 1 invalidated by a content change. All 193 cases remain clinician review required.
+
+### Mixed-case training, differentials, German pairing text and nail image upgrades
+
+- Add 20 qualifying 24 December cases (13 diversity, 7 early melanoma) to mixed-case core training with closest mimics, second differentials, documented Goal 20 diagnostic-structure patterns and English, Turkish and German translations (63 core, 130 context-only, 0 excluded).
+- Add basal cell carcinoma as an evidenced second alternative differential for `case-d20261224-07` (dermatofibrosarcoma protuberans) based on its stored case text; no other 24 December core case had a second distinct alternative named in stored text.
+- Move `pattern-data.js` to its own lazy `patterndata` group so the case screen drops from 250.87 KB to about 233.8 KB gzipped (within the 252 KB budget).
+- Audit 153 referenced images under 800 px and upgrade 12 Wikimedia Commons nail photographs (`assets/media/nails/*.webp`) from full-resolution originals (same licenses and attributions, metadata stripped, no upscaling); record audit results in `docs/image-resolution-inventory.md`.
+- Complete the remaining ten German full-view post-reveal pairing explanations (25/25 on the current registry).
+
 ### Twenty-four early melanoma cases
 
 - Add 24 dermoscopy cases as 12 comparisons, bringing the library to 193 cases: 12 melanomas in situ, 8 invasive melanomas and 4 benign look-alikes. Eight comparisons set a melanoma in situ beside an invasive melanoma; four set one beside an atypical nevus, a lentigo or a lichen planus-like keratosis.
