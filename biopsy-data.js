@@ -155,6 +155,46 @@
       authors: "MDPI Dermatopathology Contributors",
       year: 2026,
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605635/"
+    },
+    {
+      id: "pmc-forchhammer-3d",
+      short: "Forchhammer et al. (2023, PMC10108614)",
+      title: "Diagnosis of Basal Cell Carcinoma with Ex-vivo Confocal Laser Scanning Microscopy in a Real-life Setting (Acta Derm Venereol, PMC10108614)",
+      authors: "Forchhammer S, Grunewald S, Möhrle M et al.",
+      year: 2023,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10108614/"
+    },
+    {
+      id: "pmc-meaike-recon",
+      short: "Meaike et al. (2016, PMC4961510)",
+      title: "Facial Skin Cancer Reconstruction (Semin Plast Surg, PMC4961510)",
+      authors: "Meaike JD, Dickey RM, Killion E et al.",
+      year: 2016,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961510/"
+    },
+    {
+      id: "pmc-shimizu-graft",
+      short: "Shimizu & Kishi (2012, PMC3335647)",
+      title: "Skin Graft (Plast Surg Int, PMC3335647)",
+      authors: "Shimizu R, Kishi K",
+      year: 2012,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3335647/"
+    },
+    {
+      id: "pmc-austin-nasal",
+      short: "Austin & Shockley (2016, PMC5077171)",
+      title: "Reconstruction of Nasal Defects: Contemporary Approaches (Curr Opin Otolaryngol Head Neck Surg, PMC5077171)",
+      authors: "Austin GK, Shockley WW",
+      year: 2016,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5077171/"
+    },
+    {
+      id: "pmc-nanayakkara-foramina",
+      short: "Nanayakkara et al. (2016, PMC5220386)",
+      title: "Morphometric Analysis of the Infraorbital Foramen: The Clinical Relevance (Anat Res Int, PMC5220386)",
+      authors: "Nanayakkara D, Peiris R, Mannapperuma N et al.",
+      year: 2016,
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5220386/"
     }
   ];
 
@@ -1760,6 +1800,1478 @@
         ]
       },
       sourceIds: ["awmf-melanoma", "eado-melanoma", "pmc-alguire", "pmc-biopsy-opt"]
+    },
+    {
+      id: "skin-cancer-surgery",
+      number: 8,
+      title: {
+        en: "Skin Cancer Surgery (BCC, cSCC, Melanoma)",
+        tr: "Deri Kanseri Cerrahisi (BCC, cSCC, Melanom)",
+        de: "Hauttumorchirurgie (BCC, cSCC, Melanom)"
+      },
+      summary: {
+        en: "Guideline-grounded dermatosurgery for basal cell carcinoma, cutaneous squamous cell carcinoma, and melanoma: risk stratification, excision safety margins, 2D vs. 3D margin control, R1 management, non-surgical alternatives, and structured follow-up.",
+        tr: "Bazal hücreli karsinom, kutanöz skuamöz hücreli karsinom ve melanom için kılavuz temelli dermatoşirürji: risk sınıflaması, eksizyon güvenlik sınırları, 2D ve 3D sınır kontrolü, R1 yönetimi, cerrahi dışı seçenekler ve yapılandırılmış izlem.",
+        de: "Leitlinienbasierte Dermatochirurgie für Basalzellkarzinom, kutanes Plattenepithelkarzinom und Melanom: Risikostratifizierung, Sicherheitsabstände, 2D- vs. 3D-Randkontrolle, R1-Management, nicht-chirurgische Alternativen und strukturierte Nachsorge."
+      },
+      steps: [
+        {
+          photoId: "mohs-ear",
+          caption: {
+            en: "High-risk H-zone tumours (such as auricular, nasal, or periocular BCC) call for 3D microscopically controlled surgery (MKC) to achieve R0 clearance while conserving vital anatomy.",
+            tr: "Yüksek riskli H-zonu tümörlerinde (kulak, burun veya periorbital BCC gibi) hayati anatomiyi koruyarak R0 temizliğe ulaşmak için 3D mikroskobik kontrollü cerrahi (MKC) tercih edilir.",
+            de: "High-Risk-Tumoren der H-Zone (z. B. Ohr, Nase, Periorbitalregion) erfordern eine 3D-mikroskopisch kontrollierte Chirurgie (MKC), um gewebeschonend eine R0-Resektion zu sichern."
+          },
+          alt: {
+            en: "Post-Mohs surgical defect of the ear showing exposed cartilage contour",
+            tr: "Kıkırdak konturunu gösteren kulak Mohs cerrahi defekti",
+            de: "Operationsdefekt am Ohr nach mikroskopisch kontrollierter Exzision mit Knorpelkontur"
+          },
+          citationIds: ["awmf-bcc", "eado-bcc"]
+        },
+        {
+          photoId: "bread-loafing",
+          caption: {
+            en: "Standard 2D bread-loafing examines representative transverse slices and suits low-risk excisions with full safety margins, whereas 3D MKC evaluates the complete outer margin and base.",
+            tr: "Standart 2D bread-loafing temsili enine kesitleri inceler ve tam güvenlik sınırlı düşük riskli eksizyonlar için uygundur; 3D MKC ise tüm dış çevreyi ve tabanı kesintisiz değerlendirir.",
+            de: "Die konventionelle 2D-Brotlaibtechnik prüft repräsentative Querschnitte für Low-Risk-Exzisionen mit Sicherheitsabstand, während die 3D-MKC den gesamten Außenrand und die Basis lückenlos beurteilt."
+          },
+          alt: {
+            en: "Gross pathology photograph illustrating bread-loafing cross-sections",
+            tr: "Bread-loafing kesitlerini gösteren makroskopik patoloji fotoğrafı",
+            de: "Makroskopische Darstellung serieller Querschnitte (Brotlaibtechnik)"
+          },
+          citationIds: ["awmf-bcc", "pmc-forchhammer-3d"]
+        },
+        {
+          photoId: "marking-melanoma",
+          caption: {
+            en: "For suspected melanoma, perform a complete ~2 mm diagnostic excision into subcutis first; definitive re-excision margins (5, 10, or 20 mm) are chosen only after Breslow thickness is reported.",
+            tr: "Melanom şüphesinde önce subkutise uzanan ~2 mm tanısal tam eksizyon yapın; kesin re-eksizyon sınırları (5, 10 veya 20 mm) yalnızca Breslow kalınlığı raporlandıktan sonra belirlenir.",
+            de: "Bei Melanomverdacht zunächst eine komplette diagnostische Exzision mit ~2 mm Abstand bis in die Subkutis durchführen; der definitive Nachresektionsabstand (5, 10 oder 20 mm) richtet sich erst nach der Breslow-Dicke."
+          },
+          alt: {
+            en: "Preoperative surgical marking around a melanoma in situ lesion",
+            tr: "Melanoma in situ lezyonu çevresinde preoperatif cerrahi işaretleme",
+            de: "Präoperative chirurgische Anzeichnung um ein Melanoma in situ"
+          },
+          citationIds: ["awmf-melanoma", "eado-melanoma"]
+        }
+      ],
+      tables: [
+        {
+          title: {
+            en: "BCC Risk Stratification (Low-Risk vs. High-Risk Recurrence Features)",
+            tr: "BCC Risk Sınıflaması (Düşük ve Yüksek Nüks Riski Özellikleri)",
+            de: "BCC-Risikostratifizierung (Low-Risk vs. High-Risk für Rezidive)"
+          },
+          citationIds: ["awmf-bcc", "eado-bcc"],
+          headers: {
+            en: ["Criterion", "Low-Risk BCC", "High-Risk BCC"],
+            tr: ["Ölçüt", "Düşük Riskli BCC", "Yüksek Riskli BCC"],
+            de: ["Kriterium", "Low-Risk-BCC", "High-Risk-BCC"]
+          },
+          rows: [
+            {
+              cells: {
+                en: [
+                  "H-zone (central face, eyelids, eyebrows, nose, lips, chin, mandible, ear/periauricular, temple, genitalia, hands, feet)",
+                  "Diameter <6 mm (note: European consensus treats critical central-face/periorificial sites as high-risk regardless of size)",
+                  "Diameter >=6 mm, or critical facial/periorificial/auricular subunit involvement"
+                ],
+                tr: [
+                  "H-zonu (orta yüz, göz kapağı, kaş, burun, dudak, çene, mandibula, kulak/periauriküler, şakak, genital, el, ayak)",
+                  "Çap <6 mm (not: Avrupa konsensüsü kritik orta yüz ve periorifisyal bölgeleri boyuttan bağımsız yüksek riskli sayar)",
+                  "Çap >=6 mm veya kritik yüz/periorifisyal/auriküler alt ünite tutulumu"
+                ],
+                de: [
+                  "H-Zone (zentrales Gesicht, Lider, Brauen, Nase, Lippen, Kinn, Mandibula, Ohr/periaurikulär, Schläfe, Genital, Hände, Füße)",
+                  "Durchmesser <6 mm (Hinweis: Der europäische Konsens stuft kritische zentrale Gesichts-/Periorifiziallokalisationen unabhängig von der Größe als High-Risk ein)",
+                  "Durchmesser >=6 mm oder kritische faziale/periorifizielle/aurikuläre Lokalisation"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "M-zone (cheeks, forehead, scalp, neck, pretibial)",
+                  "Diameter <10 mm",
+                  "Diameter >=10 mm"
+                ],
+                tr: [
+                  "M-zonu (yanak, alın, saçlı deri, boyun, pretibial)",
+                  "Çap <10 mm",
+                  "Çap >=10 mm"
+                ],
+                de: [
+                  "M-Zone (Wangen, Stirn, Kapillitium, Hals, prätibial)",
+                  "Durchmesser <10 mm",
+                  "Durchmesser >=10 mm"
+                ]
+              },
+              citationIds: ["awmf-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "L-zone (trunk and extremities excluding pretibial, hands, feet)",
+                  "Diameter <20 mm",
+                  "Diameter >=20 mm"
+                ],
+                tr: [
+                  "L-zonu (pretibial, el ve ayak hariç gövde ve ekstremiteler)",
+                  "Çap <20 mm",
+                  "Çap >=20 mm"
+                ],
+                de: [
+                  "L-Zone (Rumpf und Extremitäten ohne prätibial, Hände, Füße)",
+                  "Durchmesser <20 mm",
+                  "Durchmesser >=20 mm"
+                ]
+              },
+              citationIds: ["awmf-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "Clinical border & tumour history",
+                  "Sharply demarcated, primary tumour",
+                  "Poorly defined clinical borders, recurrent tumour, or arising in prior radiotherapy field"
+                ],
+                tr: [
+                  "Klinik sınır ve tümör öyküsü",
+                  "Keskin sınırlı, primer tümör",
+                  "Belirsiz klinik sınırlar, nüks tümör veya eski radyoterapi alanında gelişim"
+                ],
+                de: [
+                  "Klinische Begrenzung & Tumorstatus",
+                  "Scharf begrenzt, Primärtumor",
+                  "Unscharf begrenzt, Rezidiv oder Tumor in vorbestrahltem Areal"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "Histological subtype",
+                  "Nodular or superficial",
+                  "Infiltrative, morpheaform/sclerosing, micronodular, or metatypical/basosquamous"
+                ],
+                tr: [
+                  "Histolojik alt tip",
+                  "Nodüler veya yüzeyel",
+                  "İnfiltratif, morfeiform/sklerozan, mikronodüler veya metatipik/bazoskuamöz"
+                ],
+                de: [
+                  "Histologischer Subtyp",
+                  "Nodulär oder superfiziell",
+                  "Infiltrativ, sklerodermiform/morpheaform, mikronodulär oder metatypisch/basosquamös"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "Deep / neural invasion & patient context",
+                  "Confined to dermis/superficial subcutis; no perineural spread",
+                  "Perineural invasion or invasion beyond subcutis/cartilage/bone; immunosuppression increases additional primary skin-cancer risk and requires heightened vigilance"
+                ],
+                tr: [
+                  "Derin / nöral invazyon ve hasta bağlamı",
+                  "Dermis/yüzeyel subkutisle sınırlı; perinöral yayılım yok",
+                  "Perinöral invazyon veya subkutis/kıkırdak/kemik ötesi invazyon; immünsüpresyon yeni primer deri kanseri riskini artırır ve yakın izlem gerektirir"
+                ],
+                de: [
+                  "Tiefe / neurale Invasion & Patientenkontext",
+                  "Auf Dermis/oberflächliche Subkutis begrenzt; keine Perineuralscheideninvasion",
+                  "Perineurale Invasion oder Ausbreitung über Subkutis/Knorpel/Knochen hinaus; Immunsuppression erhöht das Risiko weiterer Hauttumoren und erfordert engmaschige Wachsamkeit"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc"]
+            }
+          ]
+        },
+        {
+          title: {
+            en: "Guideline Excision Safety Margins & Deep Resection Plane",
+            tr: "Kılavuz Eksizyon Güvenlik Sınırları ve Derin Rezeksiyon Planı",
+            de: "Leitlinien-Sicherheitsabstände und tiefe Resektionsebene"
+          },
+          citationIds: ["awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "awmf-melanoma", "eado-melanoma"],
+          headers: {
+            en: ["Tumour & Risk Group", "Peripheral Clinical Margin", "Deep Plane & Margin Control"],
+            tr: ["Tümör ve Risk Grubu", "Periferik Klinik Sınır", "Derin Plan ve Sınır Kontrolü"],
+            de: ["Tumor & Risikogruppe", "Peripherer Sicherheitsabstand", "Tiefe Ebene & Randkontrolle"]
+          },
+          rows: [
+            {
+              cells: {
+                en: [
+                  "BCC — low-risk",
+                  "3–5 mm (European consensus also cites 3–4 mm)",
+                  "Into subcutaneous fat (preserve intact fascia/perichondrium/periosteum); conventional 2D histology acceptable"
+                ],
+                tr: [
+                  "BCC — düşük risk",
+                  "3–5 mm (Avrupa konsensüsü 3–4 mm de belirtir)",
+                  "Subkutan yağ dokusuna dek (sağlam fasya/perikondriyum/periost korunur); konvansiyonel 2D histoloji uygundur"
+                ],
+                de: [
+                  "BCC — Low-Risk",
+                  "3–5 mm (europäischer Konsens nennt auch 3–4 mm)",
+                  "Bis in die Subkutis (intakte Faszie/Perichondrium/Periost schonen); konventionelle 2D-Histologie möglich"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "BCC — high-risk, recurrent, or critical site",
+                  "3D MKC first-line (narrow initial margin, staged to R0); if MKC unavailable, >5 mm (up to 5–15 mm in European consensus)",
+                  "Into subcutis down to intact fascia, perichondrium, or periosteum; resect deeper structures only if infiltrated; confirm R0 before flap closure"
+                ],
+                tr: [
+                  "BCC — yüksek risk, nüks veya kritik bölge",
+                  "Birinci seçenek 3D MKC (dar ilk sınır, R0 olana dek kademeli); MKC yoksa >5 mm (Avrupa konsensüsünde 5–15 mm)",
+                  "Sağlam fasya, perikondriyum veya periosta kadar subkutise; daha derin yapılar yalnızca tutulum varsa alınır; flep öncesi R0 şarttır"
+                ],
+                de: [
+                  "BCC — High-Risk, Rezidiv oder kritische Region",
+                  "3D-MKC erste Wahl (gewebeschonend stufenweise bis R0); falls MKC nicht verfügbar >5 mm (europäischer Konsens 5–15 mm)",
+                  "Bis auf intakte Faszie, Perichondrium oder Periost; tiefere Resektion nur bei Infiltration; Lappenplastik erst nach R0"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "cSCC — low-risk (<=20 mm, <=6 mm thick, G1–G2, no perineural/deep spread)",
+                  "5 mm",
+                  "Into subcutaneous fat (or down to galea on scalp); complete histologic margin assessment"
+                ],
+                tr: [
+                  "cSCC — düşük risk (<=20 mm, <=6 mm kalınlık, G1–G2, perinöral/derin yayılım yok)",
+                  "5 mm",
+                  "Subkutan yağ dokusuna dek (saçlı deride galeaya kadar); tam histolojik sınır değerlendirmesi"
+                ],
+                de: [
+                  "cSCC — Low-Risk (<=20 mm, <=6 mm Dicke, G1–G2, keine PNI/tiefe Invasion)",
+                  "5 mm",
+                  "Bis in die Subkutis (am Kapillitium bis zur Galea); vollständige histologische Randbeurteilung"
+                ]
+              },
+              citationIds: ["awmf-cscc", "eado-cscc"]
+            },
+            {
+              cells: {
+                en: [
+                  "cSCC — high-risk (>=20 mm, >6 mm or >4 mm desmoplastic, G3–G4, perineural, ear/lip/temple, recurrent, immunosuppressed)",
+                  "6–10 mm OR 3D MKC",
+                  "Down to fascia, perichondrium, or periosteum as indicated; 3D MKC strongly favoured in head/neck; assess regional lymph nodes"
+                ],
+                tr: [
+                  "cSCC — yüksek risk (>=20 mm, >6 mm veya >4 mm desmoplastik, G3–G4, perinöral, kulak/dudak/şakak, nüks, immünsüpresyon)",
+                  "6–10 mm VEYA 3D MKC",
+                  "Endikasyona göre fasya, perikondriyum veya periosta dek; baş-boyunda 3D MKC öncelikli; bölgesel lenf nodlarını değerlendirin"
+                ],
+                de: [
+                  "cSCC — High-Risk (>=20 mm, >6 mm oder >4 mm desmoplastisch, G3–G4, PNI, Ohr/Lippe/Schläfe, Rezidiv, Immunsuppression)",
+                  "6–10 mm ODER 3D-MKC",
+                  "Je nach Befund bis Faszie, Perichondrium oder Periost; im Kopf-Hals-Bereich 3D-MKC bevorzugt; regionäre Lymphknoten beurteilen"
+                ]
+              },
+              citationIds: ["awmf-cscc", "eado-cscc"]
+            },
+            {
+              cells: {
+                en: [
+                  "Melanoma — diagnostic excision",
+                  "~2 mm (complete excisional biopsy)",
+                  "Into subcutaneous fat; longitudinal axis on extremities; never superficial shave or curettage"
+                ],
+                tr: [
+                  "Melanom — tanısal eksizyon",
+                  "~2 mm (tam eksizyonel biyopsi)",
+                  "Subkutan yağ dokusuna dek; ekstremitelerde longitudinal eksende; asla yüzeyel shave veya küretaj yapmayın"
+                ],
+                de: [
+                  "Melanom — diagnostische Exzision",
+                  "~2 mm (komplette Exzisionsbiopsie)",
+                  "Bis in die Subkutis; an Extremitäten längs zur Achse; niemals oberflächlicher Shave oder Kürettage"
+                ]
+              },
+              citationIds: ["awmf-melanoma", "eado-melanoma"]
+            },
+            {
+              cells: {
+                en: [
+                  "Melanoma — definitive re-excision by Breslow thickness",
+                  "In situ: 5 mm; Breslow <=2.0 mm: 10 mm (1 cm); Breslow >2.0 mm: 20 mm (2 cm)",
+                  "Down to muscle fascia (routine resection of uninvolved fascia is not required); coordinate sentinel node biopsy if indicated"
+                ],
+                tr: [
+                  "Melanom — Breslow kalınlığına göre kesin re-eksizyon",
+                  "İn situ: 5 mm; Breslow <=2,0 mm: 10 mm (1 cm); Breslow >2,0 mm: 20 mm (2 cm)",
+                  "Kas fasyasına kadar (tutulumsuz fasyanın rutin rezeksiyonu gerekmez); endikasyon varsa sentinel lenf nodu biyopsisiyle eş zamanlı planlayın"
+                ],
+                de: [
+                  "Melanom — definitive Nachresektion nach Breslow-Dicke",
+                  "In situ: 5 mm; Breslow <=2,0 mm: 10 mm (1 cm); Breslow >2,0 mm: 20 mm (2 cm)",
+                  "Bis auf die Muskelfaszie (routinemäßige Mitnahme einer intakten Faszie nicht erforderlich); bei Indikation mit Sentinel-Biopsie koordinieren"
+                ]
+              },
+              citationIds: ["awmf-melanoma", "eado-melanoma"]
+            }
+          ]
+        },
+        {
+          title: {
+            en: "Margin Control: Standard 2D Bread-Loafing vs. 3D Microscopically Controlled Surgery (MKC)",
+            tr: "Sınır Kontrolü: Standart 2D Bread-Loafing ve 3D Mikroskobik Kontrollü Cerrahi (MKC)",
+            de: "Schnittrandkontrolle: Konventionelle 2D-Brotlaibtechnik vs. 3D-MKC"
+          },
+          citationIds: ["awmf-bcc", "eado-bcc", "awmf-cscc", "pmc-forchhammer-3d"],
+          headers: {
+            en: ["Method", "How Margins Are Sectioned", "Best Clinical Use & Key Caveat"],
+            tr: ["Yöntem", "Sınırların Kesitlenme Biçimi", "En Uygun Kullanım ve Temel Uyarı"],
+            de: ["Verfahren", "Art der Aufarbeitung", "Beste Indikation & wichtiger Hinweis"]
+          },
+          rows: [
+            {
+              cells: {
+                en: [
+                  "Standard 2D bread-loafing",
+                  "Serial vertical cross-sections across the ellipse; samples representative slices rather than the entire perimeter",
+                  "Appropriate for low-risk BCC/cSCC excised with full safety margins and primary melanoma staging; can miss narrow subclinical extensions"
+                ],
+                tr: [
+                  "Standart 2D bread-loafing",
+                  "Elips boyunca seri dikey kesitler alınır; tüm dış çevre yerine temsili dilimler incelenir",
+                  "Tam güvenlik sınırı alınmış düşük riskli BCC/cSCC ve primer melanom evrelemesi için uygundur; ince subklinik uzantıları atlayabilir"
+                ],
+                de: [
+                  "Konventionelle 2D-Brotlaibtechnik",
+                  "Serielle vertikale Querschnitte; prüft repräsentative Stichproben statt des gesamten Außenrands",
+                  "Geeignet für Low-Risk-BCC/-cSCC mit ausreichendem Sicherheitsabstand und primäres Melanomstaging; schmale Ausläufer können übersehen werden"
+                ]
+              },
+              citationIds: ["awmf-bcc", "pmc-forchhammer-3d"]
+            },
+            {
+              cells: {
+                en: [
+                  "3D paraffin MKC (Tübingen torte / Muffin / Munich method)",
+                  "Complete circumferential lateral strip plus separate base (Tübingen torte / Muffin) or serial horizontal sections from base upward (Munich) in paraffin",
+                  "Standard German 3D MKC for high-risk/recurrent BCC, high-risk cSCC, and facial lentigo maligna; high cellular detail with delayed closure after R0 confirmation"
+                ],
+                tr: [
+                  "3D parafin MKC (Tübingen torte / Muffin / Münih yöntemi)",
+                  "Parafin blokta kesintisiz çepeçevre lateral şerit + ayrı taban kesiti (Tübingen torte / Muffin) veya tabandan yukarı seri yatay kesitler (Münih)",
+                  "Yüksek riskli/nüks BCC, yüksek riskli cSCC ve yüz lentigo malignasında standart 3D MKC; yüksek hücresel netlik sağlar, kapatma R0 doğrulaması sonrasına bırakılır"
+                ],
+                de: [
+                  "3D-Paraffin-MKC (Tübinger Torte / Muffin / Münchner Methode)",
+                  "Lückenloser Außenrandstreifen plus getrennte Basis (Tübinger Torte / Muffin) oder serielle Horizontalschnitte von der Basis aufwärts (Münchner Methode) im Paraffin",
+                  "Standard der deutschen 3D-MKC bei High-Risk-/Rezidiv-BCC, High-Risk-cSCC und fazialer Lentigo maligna; optimale Zytologie, Defektverschluss nach R0-Bestätigung"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc", "pmc-forchhammer-3d"]
+            },
+            {
+              cells: {
+                en: [
+                  "Mohs micrographic surgery (frozen 3D MKC)",
+                  "Bevelled excision flattened into a single horizontal frozen plane so peripheral and deep margins are viewed together",
+                  "Same-day staged clearance and reconstruction for high-risk/H-zone BCC and cSCC; requires dedicated Mohs cryostat workflow and training"
+                ],
+                tr: [
+                  "Mohs mikrografik cerrahisi (donmuş kesit 3D MKC)",
+                  "Eğik kenarlı eksizyon tek bir yatay donmuş kesit düzlemine yassılaştırılarak yan ve derin sınırlar birlikte incelenir",
+                  "Yüksek riskli/H-zonu BCC ve cSCC'de aynı gün kademeli temizlik ve onarım sağlar; özel kriyostat altyapısı ve Mohs eğitimi gerektirir"
+                ],
+                de: [
+                  "Mohs-mikrographische Chirurgie (Gefrierschnitt-3D-MKC)",
+                  "Schräg exzidiertes Präparat wird plan in eine horizontale Gefrierschnittebene eingebettet, um Rand und Basis gemeinsam zu prüfen",
+                  "Eintägige stufenweise R0-Resektion und Rekonstruktion bei High-Risk-/H-Zonen-BCC und -cSCC; erfordert Kryostat-Workflow und Mohs-Expertise"
+                ]
+              },
+              citationIds: ["awmf-bcc", "eado-bcc", "awmf-cscc"]
+            }
+          ]
+        },
+        {
+          title: {
+            en: "Structured Post-Surgical Follow-Up Intervals by Risk Group",
+            tr: "Risk Grubuna Göre Yapılandırılmış Ameliyat Sonrası İzlem Aralıkları",
+            de: "Strukturierte Nachsorgeintervalle nach Risikogruppe"
+          },
+          citationIds: ["awmf-bcc", "awmf-cscc", "awmf-melanoma"],
+          headers: {
+            en: ["Risk Group (after R0)", "Clinical Skin Exam Interval", "Additional Surveillance / Notes"],
+            tr: ["Risk Grubu (R0 sonrası)", "Klinik Deri Muayene Aralığı", "Ek İzlem / Notlar"],
+            de: ["Risikogruppe (nach R0)", "Klinisches Untersuchungsintervall", "Zusatzdiagnostik / Hinweise"]
+          },
+          rows: [
+            {
+              cells: {
+                en: [
+                  "BCC — isolated, low recurrence risk",
+                  "Once at 6 months, then every 12 months",
+                  "Counselling on UV protection and self-examination; no routine imaging"
+                ],
+                tr: [
+                  "BCC — tekil, düşük nüks riskli",
+                  "6. ayda bir kez, ardından 12 ayda bir",
+                  "UV korunması ve kendi kendine muayene eğitimi; rutin görüntüleme yok"
+                ],
+                de: [
+                  "BCC — isoliert, geringes Rezidivrisiko",
+                  "Einmalig nach 6 Monaten, danach alle 12 Monate",
+                  "Aufklärung zu UV-Schutz und Selbstuntersuchung; keine Routinebildgebung"
+                ]
+              },
+              citationIds: ["awmf-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "BCC — high recurrence risk, multiple, locally advanced, or syndromic",
+                  "Every 3 months until >2 years free of new BCC or recurrence, then every 12 months",
+                  "Do not space out to annual while new lesions or recurrences continue; closer intervals individually if needed"
+                ],
+                tr: [
+                  "BCC — yüksek nüks riskli, çoklu, lokal ileri veya sendromik",
+                  "Yeni BCC veya nüks olmadan >2 yıl geçene dek 3 ayda bir, ardından 12 ayda bir",
+                  "Yeni lezyon veya nüks sürdükçe yıllık izleme geçmeyin; gerekirse bireysel olarak daha sık izleyin"
+                ],
+                de: [
+                  "BCC — hohes Rezidivrisiko, multiple, lokal fortgeschritten oder syndromal",
+                  "Alle 3 Monate bis >2 Jahre ohne neues BCC/Rezidiv, danach alle 12 Monate",
+                  "Bei fortlaufend neuen Tumoren nicht auf jährliche Kontrolle strecken; bei Bedarf individuell enger"
+                ]
+              },
+              citationIds: ["awmf-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "cSCC — low-risk (<=6 mm, or <=4 mm with desmoplasia, G1–G2)",
+                  "Years 1–2: every 6 months; Years 3–5: every 12 months",
+                  "Lymph-node ultrasound only if palpation is unclear; routine cross-sectional imaging not scheduled"
+                ],
+                tr: [
+                  "cSCC — düşük risk (<=6 mm veya desmoplazide <=4 mm, G1–G2)",
+                  "1–2. yıl: 6 ayda bir; 3–5. yıl: 12 ayda bir",
+                  "Lenf nodu ultrasonu yalnızca palpasyon şüpheliyse; rutin kesitsel görüntüleme yok"
+                ],
+                de: [
+                  "cSCC — Low-Risk (<=6 mm bzw. <=4 mm bei Desmoplasie, G1–G2)",
+                  "Jahr 1–2: alle 6 Monate; Jahr 3–5: alle 12 Monate",
+                  "Lymphknotensonografie nur bei unklarem Tastbefund; keine routinemäßige Schnittbildgebung"
+                ]
+              },
+              citationIds: ["awmf-cscc"]
+            },
+            {
+              cells: {
+                en: [
+                  "cSCC — high-risk (>6 mm, >4 mm desmoplastic, G3–G4, perineural, immunosuppressed)",
+                  "Years 1–2: every 3 months; Years 3–5: every 6 months (3–6 m if immunosuppressed); Years 6–10: every 12 months (3–6 m if immunosuppressed)",
+                  "Risk-adapted regional lymph-node ultrasound (1–4x/yr in years 1–2; 0–2x/yr in years 3–5); consider cross-sectional imaging in perineural invasion"
+                ],
+                tr: [
+                  "cSCC — yüksek risk (>6 mm, >4 mm desmoplastik, G3–G4, perinöral, immünsüprese)",
+                  "1–2. yıl: 3 ayda bir; 3–5. yıl: 6 ayda bir (immünsüpresede 3–6 ay); 6–10. yıl: 12 ayda bir (immünsüpresede 3–6 ay)",
+                  "Riske uyarlı bölgesel lenf nodu ultrasonu (1–2. yılda yılda 1–4 kez; 3–5. yılda 0–2 kez); perinöral invazyonda kesitsel görüntüleme düşünülebilir"
+                ],
+                de: [
+                  "cSCC — High-Risk (>6 mm, >4 mm desmoplastisch, G3–G4, PNI, Immunsuppression)",
+                  "Jahr 1–2: alle 3 Monate; Jahr 3–5: alle 6 Monate (bei Immunsuppression 3–6 Mon.); Jahr 6–10: alle 12 Monate (bei Immunsuppression 3–6 Mon.)",
+                  "Risikoadaptierte Lymphknotensonografie (Jahr 1–2: 1–4x/Jahr; Jahr 3–5: 0–2x/Jahr); Schnittbildgebung bei Perineuralscheideninvasion erwägen"
+                ]
+              },
+              citationIds: ["awmf-cscc"]
+            },
+            {
+              cells: {
+                en: [
+                  "Melanoma — Stage 0 & invasive Stages IA–IV (R0)",
+                  "In situ: at least annual clinical exam. Stage IA: q6m (yr 1–3), q12m (yr 4–10). IB–IIB: q3m (yr 1–3), q6m (yr 4–5), q6–12m (yr 6–10). IIC–IV R0: q3m (yr 1–5), q6m (yr 6–10)",
+                  "10-year structured follow-up for invasive melanoma plus lifelong self-exam; lymph-node ultrasound, S100B, and imaging follow stage-specific protocol"
+                ],
+                tr: [
+                  "Melanom — Evre 0 ve invaziv Evre IA–IV (R0)",
+                  "İn situ: en az yılda bir klinik muayene. Evre IA: 6 ayda bir (1–3. yıl), yılda bir (4–10. yıl). IB–IIB: 3 ayda bir (1–3. yıl), 6 ayda bir (4–5. yıl), 6–12 ayda bir (6–10. yıl). IIC–IV R0: 3 ayda bir (1–5. yıl), 6 ayda bir (6–10. yıl)",
+                  "İnvaziv melanomda 10 yıllık yapılandırılmış izlem ve ömür boyu kendi kendine muayene; lenf nodu ultrasonu, S100B ve görüntüleme evreye özgü protokole göre"
+                ],
+                de: [
+                  "Melanom — Stadium 0 & invasive Stadien IA–IV (R0)",
+                  "In situ: mind. jährlich klinisch. Stadium IA: alle 6 Mon. (Jahr 1–3), alle 12 Mon. (Jahr 4–10). IB–IIB: alle 3 Mon. (Jahr 1–3), alle 6 Mon. (Jahr 4–5), alle 6–12 Mon. (Jahr 6–10). IIC–IV R0: alle 3 Mon. (Jahr 1–5), alle 6 Mon. (Jahr 6–10)",
+                  "10-jährige strukturierte Nachsorge beim invasiven Melanom plus lebenslange Selbstuntersuchung; Sonografie, S100B und Bildgebung stadienabhängig"
+                ]
+              },
+              citationIds: ["awmf-melanoma", "eado-melanoma"]
+            }
+          ]
+        }
+      ],
+      cards: [
+        {
+          title: {
+            en: "Positive / Incomplete Margin (R1) Management",
+            tr: "Pozitif / Eksik Cerrahi Sınır (R1) Yönetimi",
+            de: "Vorgehen bei positivem / inkomplettem Schnittrand (R1)"
+          },
+          body: {
+            en: "Histologically incomplete (R1) BCC or cSCC should generally be re-excised until R0 — strongly preferring 3D MKC for high-risk subtypes, deep R1, critical facial sites, or recurrent disease. For selected frail or low-risk superficial/nodular BCC patients who decline re-excision, radiotherapy, topical/PDT (superficial low-risk only), or close surveillance may be discussed individually, noting they are not equivalent to R0 resection. Inoperable, locally advanced, or R1/R2 cSCC/BCC unsuitable for re-excision belongs in an interdisciplinary tumour board (radiotherapy, hedgehog pathway inhibitors such as vismodegib/sonidegib, or anti-PD-1 immunotherapy such as cemiplimab per authorised indication).",
+            tr: "Histolojik olarak eksik çıkarılmış (R1) BCC veya cSCC genel olarak R0 sağlanana dek yeniden eksize edilmelidir; yüksek riskli alt tipler, derin R1, kritik yüz yerleşimi veya nüks tümörlerde 3D MKC güçlü biçimde tercih edilir. Re-eksizyonu reddeden veya uygun olmayan seçilmiş düşük riskli BCC hastalarında radyoterapi, topikal/PDT (yalnızca yüzeyel düşük risk) ya da yakın izlem bireysel olarak tartışılabilir; ancak bunların R0 rezeksiyona eşdeğer olmadığı belirtilmelidir. Re-eksizyona uygun olmayan, inoperabl veya lokal ileri R1/R2 BCC/cSCC olguları multidisipliner tümör kurulunda değerlendirilmelidir (radyoterapi, onaylı endikasyonuna göre vismodegib/sonidegib gibi Hedgehog yolağı inhibitörleri veya cemiplimab gibi anti-PD-1 immünoterapi).",
+            de: "Histologisch inkomplett resezierte (R1) BCC oder cSCC sollten grundsätzlich bis zur R0-Situation nachreseziert werden — bei High-Risk-Subtypen, tiefer R1-Situation, kritischer Lokalisation oder Rezidiv bevorzugt mittels 3D-MKC. Bei ausgewählten Low-Risk-BCC-Patienten, die eine Nachresektion ablehnen oder dafür ungeeignet sind, können Radiotherapie, topische/PDT-Verfahren (nur superfizielles Low-Risk-BCC) oder engmaschige Kontrolle individuell abgewogen werden, sind der R0-Resektion jedoch nicht gleichwertig. Inoperable, lokal fortgeschrittene oder nicht R0-resektable R1/R2-Tumoren gehören ins interdisziplinäre Tumorboard (Radiotherapie, zugelassene Hedgehog-Inhibitoren wie Vismodegib/Sonidegib oder Anti-PD-1-Immuntherapie wie Cemiplimab)."
+          },
+          citationIds: ["awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc"]
+        },
+        {
+          title: {
+            en: "Non-Surgical Topical Options for Low-Risk Superficial BCC (INN Only)",
+            tr: "Düşük Riskli Yüzeyel BCC İçin Cerrahi Dışı Topikal Seçenekler (Yalnızca Etken Madde)",
+            de: "Nicht-chirurgische topische Optionen bei Low-Risk-superfiziellem BCC (nur Wirkstoffe)"
+          },
+          body: {
+            en: "Reserved for histologically confirmed low-risk superficial BCC when surgery is contraindicated or unsuitable: imiquimod 5% cream (applied 5 nights/week for 6 weeks with ~8 hours on-skin time, response evaluated ~12 weeks post-treatment; not evaluated within 1 cm of eyelids, nose, lips, or hairline) and 5-fluorouracil 5% cream (applied twice daily until ulceration, typically 3–6+ weeks per product labelling; contraindicated in pregnancy/lactation and with brivudine/sorivudine; counsel on subclinical persistence beneath healed skin and ensure clinical follow-up).",
+            tr: "Cerrahi kontrendike veya uygun olmadığında histolojik olarak doğrulanmış düşük riskli yüzeyel BCC'ye saklanır: imiquimod %5 krem (6 hafta boyunca haftada 5 gece, ~8 saat ciltte kalacak şekilde; yanıt tedavi bitiminden ~12 hafta sonra değerlendirilir; göz kapağı, burun, dudak veya saç çizgisine 1 cm mesafede değerlendirilmemiştir) ve 5-fluorourasil %5 krem (ürün bilgisine göre ülserasyon gelişene dek günde iki kez, tipik olarak 3–6+ hafta; gebelik/laktasyonda ve brivudin/sorivudin ile kontrendikedir; iyileşen deri altında kalıntı riski nedeniyle klinik izlem şarttır).",
+            de: "Nur bei histologisch gesichertem Low-Risk-superfiziellem BCC, wenn eine Operation kontraindiziert oder ungeeignet ist: Imiquimod 5 % Creme (5 Nächte/Woche über 6 Wochen, ~8 Stunden Einwirkzeit, Erfolgskontrolle ~12 Wochen nach Therapieende; innerhalb von 1 cm zu Lid, Nase, Lippe oder Haaransatz nicht untersucht) und 5-Fluorouracil 5 % Creme (2× täglich bis zur Ulzeration gemäß Fachinformation, typisch 3–6+ Wochen; kontraindiziert in Schwangerschaft/Stillzeit sowie mit Brivudin/Sorivudin; engmaschige Kontrolle wegen möglicher subklinischer Persistenz)."
+          },
+          citationIds: ["awmf-bcc", "eado-bcc"]
+        },
+        {
+          title: {
+            en: "PDT, Cryosurgery & Curettage/Electrodesiccation — Narrow Role & Hard Contraindications",
+            tr: "PDT, Kriyocerrahi ve Küretaj/Elektrodesikasyon — Dar Rol ve Kesin Kontrendikasyonlar",
+            de: "PDT, Kryochirurgie & Kürettage/Elektrodesikkation — enger Einsatzbereich & Kontraindikationen"
+          },
+          body: {
+            en: "Red-light photodynamic therapy (PDT) with 5-aminolevulinic acid or methyl aminolevulinate (two red-light sessions ~1 week apart, assessed at ~3 months; never substitute daylight PDT, which is for actinic keratosis only) is an option for superficial and selected thin low-risk nodular BCC when surgery is unsuitable. Cryosurgery (liquid nitrogen) and curettage with electrodesiccation lack histologic margin control and are restricted to small, well-defined, low-risk trunk/extremity BCC when surgery and topical/PDT options are unsuitable. NEVER use any non-surgical or destructive modality for high-risk, infiltrative, morpheaform/sclerosing, micronodular, basosquamous, or recurrent BCC, deep facial H-zone tumours, or any pigmented/melanocytic lesion.",
+            tr: "5-aminolevülinik asit veya metil aminolevülinat ile kırmızı ışık fotodinamik terapi (PDT; ~1 hafta arayla iki kırmızı ışık seansı, ~3. ayda değerlendirme; yalnızca aktinik keratoz için olan gün ışığı PDT'si BCC'de kullanılmaz) cerrahiye uygun olmayan yüzeyel ve seçilmiş ince düşük riskli nodüler BCC'de bir seçenektir. Kriyocerrahi (sıvı azot) ve küretaj + elektrodesikasyon histolojik sınır kontrolü sağlamaz; yalnızca cerrahi ve topikal/PDT'nin uygun olmadığı küçük, keskin sınırlı düşük riskli gövde/ekstremite BCC'leri ile sınırlıdır. Yüksek riskli, infiltratif, morfeiform/sklerozan, mikronodüler, bazoskuamöz veya nüks BCC'de, derin yüz H-zonu tümörlerinde ve hiçbir pigmente/melanositik lezyonda cerrahi dışı veya destrüktif yöntem ASLA kullanılmaz.",
+            de: "Rotlicht-photodynamische Therapie (PDT) mit 5-Aminolävulinsäure oder Methylaminolävulinat (zwei Rotlichtsitzungen im Abstand von ~1 Woche, Kontrolle nach ~3 Monaten; Tageslicht-PDT ist nur für aktinische Keratosen zugelassen, nicht für BCC) ist eine Option für superfizielle und ausgewählte dünne Low-Risk-noduläre BCC bei Operationsungeeignetheit. Kryochirurgie (flüssiger Stickstoff) und Kürettage/Elektrodesikkation bieten keine histologische Randkontrolle und bleiben kleinen, scharf begrenzten Low-Risk-BCC an Rumpf/Extremitäten vorbehalten. NIEMALS nicht-chirurgische oder destruktive Verfahren bei High-Risk-, infiltrativen, sklerodermiformen, mikronodulären, basosquamösen oder rezidivierenden BCC, tiefen H-Zonen-Tumoren oder pigmentierten/melanozytären Läsionen einsetzen."
+          },
+          citationIds: ["awmf-bcc", "eado-bcc"]
+        },
+        {
+          title: {
+            en: "Deep Resection Plane & Cartilage/Periosteum Awareness",
+            tr: "Derin Rezeksiyon Planı ve Kıkırdak/Periost Farkındalığı",
+            de: "Tiefe Resektionsebene & Umgang mit Knorpel/Periost"
+          },
+          body: {
+            en: "Standard skin-cancer excisions remove the tumour vertically down into subcutaneous fat without inward bevelling. On the scalp, forehead, nose, and ear, stop immediately superficial to uninvolved galea, periosteum, or perichondrium unless deep invasion is suspected — preserving intact perichondrium and periosteum protects both structural support and future skin-graft vascularity. In invasive melanoma re-excision, excise down to the muscular fascia without routinely removing an uninvolved fascial sheet.",
+            tr: "Standart deri kanseri eksizyonları tümörü içe doğru eğim vermeden dikey olarak subkutan yağ dokusuna dek çıkarır. Saçlı deri, alın, burun ve kulakta derin invazyon şüphesi yoksa sağlam galea, periost veya perikondriyumun hemen yüzeyinde durun; perikondriyum ve periostun korunması hem yapısal desteği hem de olası deri greftinin damarlanmasını korur. İnvaziv melanom re-eksizyonunda kas fasyasına dek inilir, tutulumsuz fasyanın rutin alınması gerekmez.",
+            de: "Standardexzisionen von Hauttumoren erfolgen senkrecht ohne nach innen abzuschrägen bis in die Subkutis. An Kapillitium, Stirn, Nase und Ohr bei fehlendem Tiefenverdacht unmittelbar oberhalb intakter Galea, Periost oder Perichondrium bleiben — deren Erhalt sichert Struktur und späteres Transplantatbett. Bei der Melanom-Nachresektion bis auf die Muskelfaszie exzidieren, ohne eine unbefallene Faszie routinemäßig zu entfernen."
+          },
+          citationIds: ["awmf-bcc", "awmf-cscc", "awmf-melanoma", "pmc-shimizu-graft"]
+        }
+      ],
+      pitfalls: {
+        title: {
+          en: "Common Dermato-Oncologic Pitfalls",
+          tr: "Sık Yapılan Dermato-Onkolojik Hatalar",
+          de: "Häufige dermato-onkologische Fehler"
+        },
+        items: [
+          {
+            en: "Using topical imiquimod, 5-fluorouracil, PDT, cryosurgery, or curettage on infiltrative, morpheaform, recurrent, or facial H-zone BCC — or on any pigmented lesion without excluding melanoma.",
+            tr: "İnfiltratif, morfeiform, nüks veya yüz H-zonu BCC'de ya da melanom dışlanmamış herhangi bir pigmente lezyonda topikal imiquimod, 5-fluorourasil, PDT, kriyocerrahi veya küretaj uygulamak.",
+            de: "Einsatz von Imiquimod, 5-Fluorouracil, PDT, Kryochirurgie oder Kürettage bei infiltrativem, sklerodermiformem, rezidivierendem oder H-Zonen-BCC sowie bei pigmentierten Läsionen ohne Melanomausschluss."
+          },
+          {
+            en: "Closing an unverified high-risk facial BCC or cSCC immediately with a local flap, burying residual tumour beneath shifted tissue planes.",
+            tr: "Sınırları doğrulanmamış yüksek riskli bir yüz BCC veya cSCC'sini hemen lokal fleple kapatarak kalıntı tümörü kaydırılmış doku planlarının altına gömmek.",
+            de: "Sofortige Lappenplastik bei ungesichertem High-Risk-Gesichts-BCC oder -cSCC mit Verlagerung und Verschleierung von Resttumor."
+          },
+          {
+            en: "Taking an empiric 1–2 cm margin on a clinically suspected melanoma before histopathologic confirmation and Breslow staging, disrupting lymphatic mapping for sentinel node biopsy.",
+            tr: "Histopatolojik doğrulama ve Breslow evrelemesi yapılmadan melanom şüphesinde doğrudan 1–2 cm geniş sınır almak; sentinel lenf nodu biyopsisi için lenfatik haritalamayı bozar.",
+            de: "Empirische 1–2-cm-Exzision bei Melanomverdacht vor histologischer Sicherung und Breslow-Bestimmung, was die Sentinel-Lymphknotendiagnostik stört."
+          }
+        ]
+      },
+      refer: {
+        title: {
+          en: "When to Refer to Specialist Dermatosurgery / MKC / Tumour Board",
+          tr: "Uzman Dermatoşirürji / MKC / Tümör Kuruluna Ne Zaman Sevk Edilmeli",
+          de: "Wann an Dermatochirurgie / MKC / Tumorboard überweisen"
+        },
+        items: [
+          {
+            en: "All high-risk or recurrent BCC/cSCC requiring 3D MKC (Tübingen torte, Munich method, or Mohs), R1/R2 deep or H-zone residuals, perineural or cartilage/bone invasion, and any invasive melanoma requiring wide re-excision or sentinel lymph-node staging.",
+            tr: "3D MKC (Tübingen torte, Münih yöntemi veya Mohs) gerektiren tüm yüksek riskli veya nüks BCC/cSCC olguları, derin veya H-zonu R1/R2 kalıntıları, perinöral ya da kıkırdak/kemik invazyonu ve geniş re-eksizyon/sentinel lenf nodu evrelemesi gerektiren tüm invaziv melanomlar.",
+            de: "Alle High-Risk- oder Rezidiv-BCC/-cSCC mit Indikation zur 3D-MKC (Tübinger Torte, Münchner Methode oder Mohs), tiefe oder H-Zonen-R1/R2-Befunde, Perineural- oder Knorpel-/Knocheninvasion sowie jedes invasive Melanom mit Bedarf an Nachresektion oder Sentinel-Staging."
+          }
+        ]
+      },
+      sourceIds: ["awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "awmf-melanoma", "eado-melanoma", "pmc-forchhammer-3d", "pmc-shimizu-graft"]
+    },
+    {
+      id: "reconstruction-cases",
+      number: 9,
+      title: {
+        en: "Reconstruction & Surgical Cases",
+        tr: "Rekonstrüksiyon ve Cerrahi Vakalar",
+        de: "Rekonstruktion & Chirurgische Fälle"
+      },
+      summary: {
+        en: "Resident-ready reconstructive principles: nerve danger zones, free-margin traps, regional undermining planes, dog-ear correction, the closure ladder from secondary intention to flaps and grafts, plus four clinical surgical self-check cases.",
+        tr: "Asistanlar için pratik rekonstrüktif ilkeler: sinir tehlike bölgeleri, serbest kenar tuzakları, bölgesel undermining planları, köpek kulağı düzeltmesi, sekonder iyileşmeden flep ve greftlere kapatma basamakları ve dört klinik cerrahi öz-değerlendirme vakası.",
+        de: "Praxisnahe Rekonstruktionsprinzipien für Assistenzärzte: Nerven-Gefahrenzonen, Risiken an freien Rändern, regionale Unterminierungsebenen, Dog-Ear-Korrektur, Rekonstruktionsleiter von Sekundärheilung bis Lappen und Transplantat sowie vier chirurgische Fallübungen."
+      },
+      steps: [
+        {
+          photoId: "marking-defect",
+          caption: {
+            en: "Respect free margins (eyelid, nasal ala, lip, helical rim): orient tension vectors parallel to the lower lid margin so closure never pulls downward into ectropion.",
+            tr: "Serbest kenarlara (göz kapağı, burun kanadı, dudak, heliks kenarı) saygı gösterin: gerilim vektörünü alt göz kapağı kenarına paralel yönlendirin ki kapatma aşağı çekip ektropiyon yapmasın.",
+            de: "Freie Ränder (Lid, Nasenflügel, Lippe, Helix) respektieren: Spannungsvektoren parallel zur Lidkante ausrichten, um ein Ektropium zu vermeiden."
+          },
+          alt: {
+            en: "Purple surgical skin markings around a fusiform excision defect below the right eye",
+            tr: "Sağ göz altında fuziform eksizyon defekti çevresinde mor cerrahi işaretleme çizgileri",
+            de: "Präoperative Anzeichnung einer spindelförmigen Exzision unterhalb des rechten Auges"
+          },
+          citationIds: ["pmc-meaike-recon"]
+        },
+        {
+          photoId: "scalp-defect",
+          caption: {
+            en: "On the inelastic scalp, elevate flaps strictly in the avascular subgaleal plane so hair follicles and superficial neurovascular bundles above the galea remain intact.",
+            tr: "Esnekliği az olan saçlı deride flepleri yalnızca avasküler subgaleal planda kaldırın; böylece galea üzerindeki kıl folikülleri ve yüzeyel damar-sinir paketleri korunur.",
+            de: "Am unelastischen Kapillitium Lappen streng in der avaskulären subgalealen Schicht heben, damit Haarfollikel und oberflächliche Gefäß-Nerven-Bündel über der Galea intakt bleiben."
+          },
+          alt: {
+            en: "Large forehead and scalp surgical defect with flap markings",
+            tr: "Flep işaretlemeleriyle geniş alın ve saçlı deri cerrahi defekti",
+            de: "Großer Stirn-Kapillitium-Defekt mit eingezeichneter Lappenplastik"
+          },
+          citationIds: ["pmc-meaike-recon"]
+        },
+        {
+          photoId: "scalp-healed",
+          caption: {
+            en: "Confirm R0 margins before executing complex facial or scalp local flaps, and align incisions along aesthetic subunit borders to preserve brow and hairline symmetry.",
+            tr: "Karmaşık yüz veya saçlı deri lokal fleplerinden önce R0 sınırlarını doğrulayın; kaş ve saç çizgisi simetrisini korumak için kesileri estetik alt ünite sınırlarına yerleştirin.",
+            de: "Vor komplexen Gesichts- oder Kopfhautlappen stets R0-Ränder sichern und Narben entlang ästhetischer Untereinheiten platzieren, um Brauen- und Haaransatzsymmetrie zu wahren."
+          },
+          alt: {
+            en: "Healed postoperative outcome following forehead and scalp reconstruction",
+            tr: "Alın ve saçlı deri rekonstrüksiyonu sonrası iyileşmiş sonuç",
+            de: "Abgeheiltes Ergebnis nach Stirn- und Kopfhautrekonstruktion"
+          },
+          citationIds: ["awmf-bcc", "pmc-meaike-recon"]
+        }
+      ],
+      tables: [
+        {
+          title: {
+            en: "Anatomical Nerve Danger Zones in Cutaneous Surgery",
+            tr: "Deri Cerrahisinde Anatomik Sinir Tehlike Bölgeleri",
+            de: "Anatomische Nerven-Gefahrenzonen in der Dermatochirurgie"
+          },
+          citationIds: ["pmc-myckatyn-nerve", "pmc-nanayakkara-foramina", "pmc-meaike-recon"],
+          headers: {
+            en: ["Nerve (Type)", "Anatomical Danger Zone", "Clinical Deficit & Protection Rule"],
+            tr: ["Sinir (Tip)", "Anatomik Tehlike Bölgesi", "Klinik Kayıp ve Korunma Kuralı"],
+            de: ["Nerv (Typ)", "Anatomische Gefahrenzone", "Ausfall & Schutzregel"]
+          },
+          rows: [
+            {
+              cells: {
+                en: [
+                  "Temporal (frontal) branch of CN VII (motor)",
+                  "Superficial over zygomatic arch inside triangle from 0.5 cm below tragus to 1.5–2.0 cm above lateral brow / outer canthus",
+                  "Frontalis palsy and unilateral brow ptosis; stay strictly dermal/superficial-subdermal and avoid deep blind cautery"
+                ],
+                tr: [
+                  "CN VII temporal (frontal) dalı (motor)",
+                  "Zigomatik ark üzerinde yüzeyel (tragusun 0,5 cm altından lateral kaşın ve dış kantusun 1,5–2,0 cm üstüne/dışına uzanan üçgen)",
+                  "Frontalis felci ve tek taraflı kaş düşüklüğü; kesinlikle dermis/yüzeyel subdermal planda kalın ve derin kör koterden kaçının"
+                ],
+                de: [
+                  "R. temporalis (frontalis) des N. VII (motorisch)",
+                  "Oberflächlich über dem Jochbogen (Dreieck 0,5 cm unter Tragus bis 1,5–2,0 cm über lateraler Braue / lateralem Kanthus)",
+                  "Frontalisparese mit Brauenptose; streng dermal/oberflächlich subdermal bleiben, keine blinde tiefe Koagulation"
+                ]
+              },
+              citationIds: ["pmc-myckatyn-nerve"]
+            },
+            {
+              cells: {
+                en: [
+                  "Marginal mandibular branch of CN VII (motor)",
+                  "Courses up to 1–2 cm below the inferior mandibular border posterior to the facial vessels, then crosses superficial to them",
+                  "Lower lip depressor palsy and asymmetric smile; stay superficial to platysma/SMAS along the jawline"
+                ],
+                tr: [
+                  "CN VII marjinal mandibular dalı (motor)",
+                  "Fasiyal damarların posteriorunda mandibula alt kenarının 1–2 cm altına kadar inip ardından damarların yüzeyinden geçer",
+                  "Alt dudak depresör felci ve asimetrik gülümseme; çene hattında platisma/SMAS yüzeyinde kalın"
+                ],
+                de: [
+                  "R. marginalis mandibulae des N. VII (motorisch)",
+                  "Verläuft dorsal der Fazialisgefäße bis 1–2 cm unterhalb des Unterkieferrands und kreuzt dann oberflächlich",
+                  "Unterlippen-Depressorparese (asymmetrisches Lächeln); entlang der Kieferkante oberflächlich von Platysma/SMAS bleiben"
+                ]
+              },
+              citationIds: ["pmc-myckatyn-nerve", "pmc-meaike-recon"]
+            },
+            {
+              cells: {
+                en: [
+                  "Spinal accessory nerve CN XI (motor)",
+                  "Superficial beneath skin/subcutis in the posterior cervical triangle along the posterior border of the sternocleidomastoid (Erb's point region)",
+                  "Trapezius palsy, shoulder drop, and scapular winging; keep neck biopsies superficial or refer deep posterior-triangle tumours"
+                ],
+                tr: [
+                  "Spinal aksesuar sinir CN XI (motor)",
+                  "Arka servikal üçgende sternokleidomastoid kasın arka kenarı boyunca (Erb noktası bölgesi) deri/subkutisin hemen altında yüzeyel",
+                  "Trapezius felci, omuz düşüklüğü ve kanat skapula; boyun biyopsilerini yüzeyel tutun veya derin arka üçgen tümörlerini sevk edin"
+                ],
+                de: [
+                  "N. accessorius N. XI (motorisch)",
+                  "Oberflächlich direkt unter Haut/Subkutis im hinteren Halsdreieck am Hinterrand des M. sternocleidomastoideus (Erb-Punkt)",
+                  "Trapeziusparese, Schulterabsenkung und Scapula alata; Biopsien oberflächlich halten, tiefe Tumoren überweisen"
+                ]
+              },
+              citationIds: ["pmc-myckatyn-nerve"]
+            },
+            {
+              cells: {
+                en: [
+                  "Supraorbital & supratrochlear nerves CN V1 (sensory)",
+                  "Emerge from supraorbital notch/foramen (~2–3 cm lateral to midline along superior orbital rim) and medial orbital rim",
+                  "Forehead and anterior scalp numbness/paraesthesia; stay superficial to frontalis/periosteum over the medial brow"
+                ],
+                tr: [
+                  "Supraorbital ve supratroklear sinirler CN V1 (duyusal)",
+                  "Üst orbital kenar boyunca orta hattın ~2–3 cm lateralindeki supraorbital çentik/foramen ve medial orbital kenardan çıkar",
+                  "Alın ve ön saçlı deride uyuşma/parestezi; medial kaş üzerinde frontalis/periost yüzeyinde kalın"
+                ],
+                de: [
+                  "N. supraorbitalis & N. supratrochlearis N. V1 (sensibel)",
+                  "Austritt an Incisura/Foramen supraorbitale (~2–3 cm lateral der Mittellinie am oberen Orbitarand) und medialem Orbitarand",
+                  "Taubheit/Parästhesien an Stirn und vorderer Kopfhaut; über der medialen Braue oberflächlich von Frontalis/Periost bleiben"
+                ]
+              },
+              citationIds: ["pmc-nanayakkara-foramina", "pmc-meaike-recon"]
+            },
+            {
+              cells: {
+                en: [
+                  "Infraorbital nerve CN V2 (sensory)",
+                  "Exits infraorbital foramen ~8–10 mm below the inferior orbital rim along the mid-pupillary vertical line",
+                  "Numbness of medial cheek, lateral nose, and upper lip; stay above periosteum and avoid deep cautery at the foramen"
+                ],
+                tr: [
+                  "İnfraorbital sinir CN V2 (duyusal)",
+                  "Mid-pupiller dikey hat üzerinde alt orbital kenarın ~8–10 mm altındaki infraorbital foramenden çıkar",
+                  "Medial yanak, burun yan duvarı ve üst dudakta uyuşma; periost üzerinde kalın ve foramen düzeyinde derin koterden kaçının"
+                ],
+                de: [
+                  "N. infraorbitalis N. V2 (sensibel)",
+                  "Austritt aus dem Foramen infraorbitale ~8–10 mm unterhalb des unteren Orbitarands in der Medioklavikular-/Pupillarlinie",
+                  "Hypästhesie an Wange, seitlicher Nase und Oberlippe; supraperiostal bleiben und tiefe Koagulation am Foramen meiden"
+                ]
+              },
+              citationIds: ["pmc-nanayakkara-foramina"]
+            },
+            {
+              cells: {
+                en: [
+                  "Mental nerve CN V3 (sensory)",
+                  "Exits mental foramen on the anterior mandible along the mid-pupillary / premolar vertical axis",
+                  "Ipsilateral chin and lower lip numbness (drooling/biting risk); stay superficial to mentalis muscle and periosteum"
+                ],
+                tr: [
+                  "Mental sinir CN V3 (duyusal)",
+                  "Ön mandibulada mid-pupiller / premolar dikey aks üzerindeki mental foramenden çıkar",
+                  "Aynı taraf çene ve alt dudakta uyuşma (ısırma/salya riski); mentalis kası ve periost yüzeyinde kalın"
+                ],
+                de: [
+                  "N. mentalis N. V3 (sensibel)",
+                  "Austritt aus dem Foramen mentale an der vorderen Mandibula in der Pupillar-/Prämolarenlinie",
+                  "Ipsilaterale Taubheit von Kinn und Unterlippe; oberflächlich von M. mentalis und Periost bleiben"
+                ]
+              },
+              citationIds: ["pmc-nanayakkara-foramina"]
+            }
+          ]
+        },
+        {
+          title: {
+            en: "Safe Undermining Planes by Anatomical Region",
+            tr: "Anatomik Bölgeye Göre Güvenli Undermining Planları",
+            de: "Sichere Unterminierungsebenen nach Körperregion"
+          },
+          citationIds: ["pmc-meaike-recon", "pmc-myckatyn-nerve", "pmc-alguire"],
+          headers: {
+            en: ["Region", "Preferred Undermining Plane", "Structure to Protect / Practical Pearl"],
+            tr: ["Bölge", "Önerilen Undermining Planı", "Korunacak Yapı / Pratik İpucu"],
+            de: ["Region", "Bevorzugte Unterminierungsebene", "Zu schützende Struktur / Praxis-Tipp"]
+          },
+          rows: [
+            {
+              cells: {
+                en: [
+                  "Cheek, perioral & central forehead",
+                  "Superficial to mid-subcutaneous fat (above SMAS)",
+                  "Preserves subdermal plexus while staying superficial to facial motor branches"
+                ],
+                tr: [
+                  "Yanak, perioral ve santral alın",
+                  "Yüzeyel–orta subkutan yağ dokusu (SMAS üzeri)",
+                  "Subdermal pleksusu korurken fasiyal motor dalların yüzeyinde kalır"
+                ],
+                de: [
+                  "Wange, Perioralregion & zentrale Stirn",
+                  "Oberflächliche bis mittlere Subkutis (oberhalb des SMAS)",
+                  "Schont den subdermalen Plexus und bleibt oberhalb der motorischen Fazialisäste"
+                ]
+              },
+              citationIds: ["pmc-meaike-recon", "pmc-myckatyn-nerve"]
+            },
+            {
+              cells: {
+                en: [
+                  "Temple & jawline / mandibular border",
+                  "Strictly high superficial subcutaneous / subdermal plane",
+                  "Protects superficial temporal and marginal mandibular CN VII branches; blunt spreading only"
+                ],
+                tr: [
+                  "Şakak ve çene hattı / mandibula kenarı",
+                  "Kesinlikle yüksek yüzeyel subkutan / subdermal plan",
+                  "Yüzeyel temporal ve marjinal mandibular CN VII dallarını korur; yalnızca küt diseksiyon yapın"
+                ],
+                de: [
+                  "Schläfe & Kieferkante / Mandibularand",
+                  "Streng hoch-oberflächliche Subkutis / Subdermalis",
+                  "Schützt R. temporalis und R. marginalis mandibulae (N. VII); nur stumpf präparieren"
+                ]
+              },
+              citationIds: ["pmc-myckatyn-nerve", "pmc-meaike-recon"]
+            },
+            {
+              cells: {
+                en: [
+                  "Scalp",
+                  "Avascular subgaleal plane (between galea and pericranium)",
+                  "Major vessels and hair follicles sit superficial to the galea; subgaleal release maximises mobility and limits bleeding"
+                ],
+                tr: [
+                  "Saçlı deri",
+                  "Avasküler subgaleal plan (galea ile perikranyum arası)",
+                  "Büyük damarlar ve kıl folikülleri galea yüzeyindedir; subgaleal serbestleştirme hareketliliği artırır ve kanamayı azaltır"
+                ],
+                de: [
+                  "Kapillitium (behaarte Kopfhaut)",
+                  "Avaskuläre subgaleale Schicht (zwischen Galea und Perikranium)",
+                  "Hauptgefäße und Haarfollikel liegen oberhalb der Galea; subgaleales Lösen schont sie und reduziert Blutungen"
+                ]
+              },
+              citationIds: ["pmc-meaike-recon"]
+            },
+            {
+              cells: {
+                en: [
+                  "Neck (especially posterior triangle)",
+                  "Very superficial subcutaneous fat (above platysma / investing fascia)",
+                  "Prevents CN XI (spinal accessory) and external jugular vein injury"
+                ],
+                tr: [
+                  "Boyun (özellikle arka üçgen)",
+                  "Çok yüzeyel subkutan yağ dokusu (platisma / derin fasya üzeri)",
+                  "CN XI (spinal aksesuar sinir) ve eksternal jugüler ven yaralanmasını önler"
+                ],
+                de: [
+                  "Hals (insbesondere hinteres Halsdreieck)",
+                  "Sehr oberflächliche Subkutis (oberhalb von Platysma / Halsfaszie)",
+                  "Verhindert Verletzungen von N. accessorius (N. XI) und V. jugularis externa"
+                ]
+              },
+              citationIds: ["pmc-myckatyn-nerve"]
+            },
+            {
+              cells: {
+                en: [
+                  "Nose & ear",
+                  "Nose: submuscular/supraperichondrial plane; Ear: minimal undermining above perichondrium",
+                  "Rich nasal muscular plexus maintains flap viability; avoid stripping perichondrium off cartilage"
+                ],
+                tr: [
+                  "Burun ve kulak",
+                  "Burun: submusküler/supraperikondriyal plan; Kulak: perikondriyum üzerinde minimal undermining",
+                  "Zengin nazal musküler pleksus flep canlılığını korur; kıkırdaktan perikondriyumu sıyırmayın"
+                ],
+                de: [
+                  "Nase & Ohr",
+                  "Nase: submuskulär/supraperichondral; Ohr: minimale Unterminierung über dem Perichondrium",
+                  "Erhält die Gefäßversorgung der Nase; Perichondrium nicht vom Knorpel ablösen"
+                ]
+              },
+              citationIds: ["pmc-austin-nasal", "pmc-meaike-recon"]
+            },
+            {
+              cells: {
+                en: [
+                  "Trunk & extremities",
+                  "Mid-to-deep subcutaneous fat above muscular fascia",
+                  "Use buried dermal sutures for tension; minimize undermining on thin elderly pretibial skin to avoid edge necrosis"
+                ],
+                tr: [
+                  "Gövde ve ekstremiteler",
+                  "Kas fasyası üzerinde orta–derin subkutan yağ dokusu",
+                  "Gerilimi almak için gömülü dermal sütür kullanın; ince yaşlı pretibial deride kenar nekrozunu önlemek için undermining'i sınırlı tutun"
+                ],
+                de: [
+                  "Rumpf & Extremitäten",
+                  "Mittlere bis tiefe Subkutis oberhalb der Muskelfaszie",
+                  "Versenkte Dermisnähte gegen Spannung; an atropher prätibialer Haut nur minimal unterminieren (Randnekroserisiko)"
+                ]
+              },
+              citationIds: ["pmc-alguire"]
+            }
+          ]
+        },
+        {
+          title: {
+            en: "Core Reconstructive Closure Ladder (Indications, Vascularity & Referral)",
+            tr: "Temel Rekonstrüktif Kapatma Basamakları (Endikasyonlar, Damarlanma ve Sevk)",
+            de: "Rekonstruktionsleiter (Indikationen, Durchblutung & Überweisung)"
+          },
+          citationIds: ["pmc-meaike-recon", "pmc-shimizu-graft", "pmc-austin-nasal", "awmf-bcc"],
+          headers: {
+            en: ["Closure Step", "Ideal Indications", "Vascularity & Key Caution / Referral"],
+            tr: ["Kapatma Basamağı", "İdeal Endikasyonlar", "Damarlanma, Temel Uyarı ve Sevk"],
+            de: ["Rekonstruktionsstufe", "Ideale Indikationen", "Durchblutung, Fallstrick & Überweisung"]
+          },
+          rows: [
+            {
+              cells: {
+                en: [
+                  "1. Secondary intention healing",
+                  "Concave sites (medial canthus, conchal bowl, alar crease, temple), superficial wounds, frail patients, or high-risk beds requiring easy recurrence monitoring",
+                  "Relies on granulation and epithelial migration (takes weeks); avoid on convex surfaces (nasal tip, helical rim) or near free margins where contracture pulls eyelid/ala"
+                ],
+                tr: [
+                  "1. Sekonder iyileşme",
+                  "İçbükey alanlar (medial kantus, konkal çukur, alar oluk, şakak), yüzeyel yaralar, düşkün hastalar veya kolay nüks izlemi gereken yüksek riskli yataklar",
+                  "Granülasyon ve epitel göçüne dayanır (haftalar sürer); dışbükey alanlarda (burun ucu, heliks) veya kontraktürün göz kapağını/burun kanadını çekeceği serbest kenarlarda kaçının"
+                ],
+                de: [
+                  "1. Sekundärheilung",
+                  "Konkave Regionen (medialer Kanthus, Concha, Nasenflügelfurche, Schläfe), oberflächliche Defekte, multimorbide Patienten oder zur sicheren Rezidivkontrolle",
+                  "Erfolgt über Granulation und Epithelialisierung (mehrere Wochen); an konvexen Arealen (Nasenspitze, Helix) und freien Rändern Kontrakturgefahr"
+                ]
+              },
+              citationIds: ["pmc-meaike-recon", "pmc-austin-nasal"]
+            },
+            {
+              cells: {
+                en: [
+                  "2. Primary linear closure",
+                  "First choice whenever tension-free approximation along RSTL is achievable without pulling a free margin",
+                  "Best colour/texture match and simplest healing; add buried dermal sutures on high-tension trunk/limb wounds and check for dog-ears"
+                ],
+                tr: [
+                  "2. Primer doğrusal kapatma",
+                  "Serbest kenarı çekmeden RSTL boyunca gerilimsiz yaklaşımın mümkün olduğu her durumda ilk seçenek",
+                  "En iyi renk/doku uyumu ve en sade iyileşme; yüksek gerilimli gövde/ekstremite yaralarına gömülü dermal sütür ekleyin ve köpek kulağını kontrol edin"
+                ],
+                de: [
+                  "2. Primärer Linearverschluss",
+                  "Erste Wahl, wann immer eine spannungsfreie Adaptation entlang der RSTL ohne Verzug freier Ränder möglich ist",
+                  "Beste Farb-/Texturanpassung; bei hoher Spannung versenkte Dermisnähte setzen und auf Dog-Ears achten"
+                ]
+              },
+              citationIds: ["pmc-meaike-recon", "pmc-alguire"]
+            },
+            {
+              cells: {
+                en: [
+                  "3. Basic local flaps (advancement O-T / A-T, rotation O-Z, transposition rhomboid / bilobed)",
+                  "Medium defects where primary closure creates excess tension or free-margin distortion (e.g. O-T along brow/hairline, rotation on scalp/cheek, bilobed on distal nose <1.5 cm above alar rim)",
+                  "Keeps its own vascular pedicle (random subdermal plexus); NEVER execute over an unverified high-risk facial tumour before R0 confirmation; refer flaps beyond supervised experience"
+                ],
+                tr: [
+                  "3. Temel lokal flepler (ilerletme O-T / A-T, rotasyon O-Z, transpozisyon romboid / bilobed)",
+                  "Primer kapatmanın aşırı gerilim veya serbest kenar çekilmesi yaratacağı orta defektler (ör. kaş/saç çizgisinde O-T, saçlı deri/yanakta rotasyon, alar kenar üstü <1,5 cm distal burunda bilobed)",
+                  "Kendi damar pedikülünü (subdermal pleksus) korur; R0 doğrulanmadan yüksek riskli yüz tümöründe ASLA çevirmeyin; gözetimli deneyimi aşan flepleri sevk edin"
+                ],
+                de: [
+                  "3. Lokale Nahlappenplastiken (Verschiebelappen O-T/A-T, Rotationslappen O-Z, Transpositionslappen Rhomboid/Bilobed)",
+                  "Mittelgroße Defekte, bei denen ein Primärverschluss zu hohe Spannung oder Randverzug verursacht (z. B. O-T an Braue/Haaransatz, Rotation an Kapillitium/Wange, Bilobed an distaler Nase <1,5 cm)",
+                  "Behält eigene Gefäßversorgung (subdermaler Plexus); NIEMALS ohne gesichertes R0 bei High-Risk-Gesichtstumoren; anspruchsvolle Lappen überweisen"
+                ]
+              },
+              citationIds: ["pmc-meaike-recon", "pmc-austin-nasal", "awmf-bcc"]
+            },
+            {
+              cells: {
+                en: [
+                  "4a. Full-thickness skin graft (FTSG)",
+                  "Smaller well-vascularised facial/nasal/eyelid/hand defects where flap mobility is limited; donor sites include pre-/postauricular, supraclavicular, nasolabial, or upper lid",
+                  "Avascular transfer (imbibition -> inosculation -> neovascularisation); needs complete defattening, a well-vascularised bed (NOT bare bone/cartilage/tendon), and tie-over bolster/quilting; refer to specialist"
+                ],
+                tr: [
+                  "4a. Tam kat deri grefti (FTSG)",
+                  "Flep hareketliliğinin kısıtlı olduğu küçük, iyi damarlanan yüz/burun/göz kapağı/el defektleri; verici alanlar pre-/postauriküler, supraklaviküler, nazolabial veya üst kapaktır",
+                  "Avasküler transferdir (imbibisyon -> inoskülasyon -> neovaskülarizasyon); tam yağ temizliği, iyi damarlanan yatak (çıplak kemik/kıkırdak/tendon OLMAZ) ve baskılı bolster/kapitone dikiş gerekir; uzmana sevk edin"
+                ],
+                de: [
+                  "4a. Vollhauttransplantat (FTSG)",
+                  "Kleinere, gut durchblutete Defekte an Gesicht, Nase, Lid oder Hand; typische Spenderareale: prä-/retroaurikulär, supraklavikulär, nasolabial oder Oberlid",
+                  "Avaskulärer Transfer (Imbibition -> Inoskulation -> Neovaskularisation); sorgfältig entfetten, gut durchblutetes Bett nötig (kein freier Knochen/Knorpel/Sehne), Überknüpfverband; Facharztüberweisung"
+                ]
+              },
+              citationIds: ["pmc-shimizu-graft", "pmc-meaike-recon"]
+            },
+            {
+              cells: {
+                en: [
+                  "4b. Split-thickness skin graft (STSG)",
+                  "Large defects (e.g. large scalp or lower-leg cSCC defects) or beds with modest vascularity where recurrence surveillance is prioritized",
+                  "Higher survival on suboptimal beds than FTSG and covers larger areas (meshed or unmeshed), but undergoes more secondary contracture and poorer colour/texture match; fails on bare bone/cartilage/tendon; refer to specialist"
+                ],
+                tr: [
+                  "4b. Kısmi kalınlıkta deri grefti (STSG)",
+                  "Geniş defektler (ör. büyük saçlı deri veya alt bacak cSCC defektleri) ya da nüks izleminin öncelikli olduğu orta damarlanmalı yataklar",
+                  "Daha zayıf yataklarda FTSG'ye göre daha iyi tutar ve geniş alan kapatır (meshli veya düz), ancak daha fazla sekonder kontraktür ve daha zayıf renk/doku uyumu verir; çıplak kemik/kıkırdak/tendonda tutmaz; uzmana sevk edin"
+                ],
+                de: [
+                  "4b. Spalthauttransplantat (STSG)",
+                  "Große Defekte (z. B. ausgedehnte Kapillitium- oder Unterschenkel-cSCC) oder mäßig durchblutete Wundbetten mit Bedarf an guter Rezidivkontrolle",
+                  "Bessere Einheilung als FTSG auf weniger optimalem Bett, aber stärkere Sekundärkontraktur und geringere Farb-/Texturqualität; heilt nicht auf blankem Knochen/Knorpel/Sehne; Facharztüberweisung"
+                ]
+              },
+              citationIds: ["pmc-shimizu-graft", "pmc-meaike-recon"]
+            }
+          ]
+        }
+      ],
+      cards: [
+        {
+          title: {
+            en: "Free-Margin Distortion Traps (Eyelid, Nasal Ala, Lip, Helical Rim)",
+            tr: "Serbest Kenar Çekilme Tuzakları (Göz Kapağı, Burun Kanadı, Dudak, Heliks)",
+            de: "Verzugsrisiken an freien Rändern (Lid, Nasenflügel, Lippe, Helix)"
+          },
+          body: {
+            en: "Free anatomical borders yield easily to perpendicular closure tension. On the lower eyelid, vertical tension pulls the tarsus downward, causing ectropion, scleral show, and corneal exposure — direct tension horizontally. On the nasal ala, direct closure pulls the alar rim upward (notching or external valve collapse). On the lip, mark the vermilion border before anaesthesia and align the white roll first so no visible step-off remains. On the helical rim, excess tension or flat grafting creates cupping or notching; refer marginal defects to specialist dermatosurgery or oculoplastic/plastic surgery.",
+            tr: "Serbest anatomik kenarlar kendilerine dik kapatma gerilimine kolayca yenik düşer. Alt göz kapağında dikey gerilim tarsusu aşağı çekerek ektropiyon, skleral görünürlük ve kornea kuruluğuna yol açar — gerilimi yatay yönlendirin. Burun kanadında doğrudan kapatma alar kenarı yukarı çeker (çentiklenme veya nazal valv kollapsı). Dudakta vermilion sınırını anestezi öncesi işaretleyin ve basamaklanma kalmaması için önce beyaz hattı hizalayın. Heliks kenarında aşırı gerilim veya düz greft çanaklaşma/çentiklenme yapar; serbest kenar defektlerini uzman dermatoşirürji veya oküloplastik/plastik cerrahiye sevk edin.",
+            de: "Freie anatomische Ränder geben senkrechter Verschlussspannung leicht nach. Am Unterlid zieht vertikale Spannung das Lid nach unten (Ektropium, Skleralshow, Hornhauttrockenheit) — Spannung stets horizontal ausrichten. Am Nasenflügel führt Direktzug zu Retraktion oder Nasenklappenkollaps. An der Lippe das Lippenrot vor der Anästhesie markieren und zuerst stufenfrei adaptieren. An der Helix verursachen Zug oder flache Transplantate Einkerbungen; randnahe Defekte an Fachärzte überweisen."
+          },
+          citationIds: ["pmc-meaike-recon", "pmc-austin-nasal"]
+        },
+        {
+          title: {
+            en: "Dog-Ear (Standing Cone) Correction: Burow Triangle & M-Plasty",
+            tr: "Köpek Kulağı (Standing Cone) Düzeltmesi: Burow Üçgeni ve M-Plasti",
+            de: "Dog-Ear-Korrektur: Burow-Dreieck und M-Plastik"
+          },
+          body: {
+            en: "Standing cones ('dog-ears') arise when apical angles exceed 30°, the ellipse length-to-width ratio is under 3:1, or wound edges have unequal lengths. To correct with a Burow triangle: elevate the puckered cone with a skin hook, extend the incision along the scar line (or curve gently into a skin crease), drape the excess flap across the incision, and excise the overlapping triangle. Use an M-plasty when lengthening a standard apex would cross a free margin, eyebrow, hairline, or aesthetic subunit border — splitting one 30° apex into two smaller 30° limbs shortens the scar by roughly 25%–30%.",
+            tr: "Köpek kulağı (standing cone) deformitesi tepe açısı 30°'yi aştığında, elips uzunluk:genişlik oranı 3:1'in altında kaldığında veya yara kenarları eşit uzunlukta olmadığında oluşur. Burow üçgeni ile düzeltme: kabaran koniyi deri çengeliyle kaldırın, kesiyi skar hattı boyunca (veya doğal kıvrıma doğru hafif kavisle) uzatın, fazla deriyi kesi üzerine yatırıp taşan üçgeni eksize edin. Standart ucun uzatılması serbest kenarı, kaşı, saç çizgisini veya estetik alt ünite sınırını aşacaksa M-plasti kullanın — tek bir 30° ucu iki küçük 30° kola bölmek skar uzunluğunu yaklaşık %25–30 kısaltır.",
+            de: "Dog-Ears (Hautbürzel) entstehen bei Spitzenwinkeln >30°, einem Längen-Breiten-Verhältnis <3:1 oder ungleich langen Wundrändern. Korrektur mit Burow-Dreieck: Hautüberschuss mit Häkchen anheben, Schnitt entlang der Narbenlinie (oder leicht in eine Hautfalte) verlängern, Überschuss darüberlegen und überlappendes Dreieck exzidieren. Die M-Plastik teilt eine 30°-Spitze in zwei kleinere 30°-Schenkel und verkürzt die Narbe um ca. 25–30 %, wenn eine reguläre Verlängerung einen freien Rand, Braue oder Haaransatz kreuzen würde."
+          },
+          citationIds: ["pmc-kang-dogear", "pmc-zou-ellipse"]
+        },
+        {
+          title: {
+            en: "Flap Vascularity, R0-Before-Flap Rule & Skin Graft Take",
+            tr: "Flep Damarlanması, Flep Öncesi R0 Kuralı ve Deri Grefti Tutunması",
+            de: "Lappendurchblutung, R0-vor-Lappen-Regel & Transplantateinheilung"
+          },
+          body: {
+            en: "Local flaps bring their own random-pattern subdermal blood supply and therefore survive over modestly vascularised beds, but excessive pedicle tension, kinking, smoking, or haematoma causes tip necrosis. Never rotate or transpose a flap over a high-risk facial BCC or cSCC before histologically confirming R0 margins. Free skin grafts (FTSG/STSG) have no pedicle and survive only via plasmatic imbibition (first 24–48 h), inosculation, and neovascularisation — they will NOT take on avascular bare cortical bone, bare cartilage, or bare tendon without intact periosteum, perichondrium, or paratenon.",
+            tr: "Lokal flepler kendi rastgele subdermal kan dolaşımlarını beraberinde getirir ve orta damarlanmalı yataklarda yaşayabilir; ancak aşırı pedikül gerilimi, bükülme, sigara veya hematom uç nekrozuna yol açar. Histolojik R0 sınırları doğrulanmadan yüksek riskli bir yüz BCC veya cSCC'si üzerine asla flep döndürmeyin ya da aktarmayın. Serbest deri greftlerinin (FTSG/STSG) pedikülü yoktur ve yalnızca plazmatik imbibisyon (ilk 24–48 saat), inoskülasyon ve neovaskülarizasyonla tutunur — sağlam periost, perikondriyum veya paratenonu olmayan çıplak kortikal kemik, çıplak kıkırdak veya çıplak tendon üzerinde TUTMAZ.",
+            de: "Lokale Nahlappen bringen ihre eigene subdermale Durchblutung mit, doch übermäßige Spannung, Abknicken, Rauchen oder ein Hämatom führen zur Spitzennekrose. Bei High-Risk-Gesichtstumoren niemals vor histologisch gesicherter R0-Resektion einen Lappen schwenken. Freie Hauttransplantate (FTSG/STSG) besitzen keinen Gefäßstiel und heilen über plasmatische Imbibition (erste 24–48 h), Inoskulation und Neovaskularisation ein — sie heilen NICHT auf blankem kortikalem Knochen, blankem Knorpel oder blanker Sehne ohne Periost, Perichondrium oder Paratenon."
+          },
+          citationIds: ["awmf-bcc", "pmc-shimizu-graft", "pmc-meaike-recon"]
+        }
+      ],
+      miniCases: [
+        {
+          id: "mc-bcc-cheek",
+          title: {
+            en: "Case 1: Well-defined nodular BCC on the lateral cheek",
+            tr: "Vaka 1: Lateral yanakta keskin sınırlı nodüler BCC",
+            de: "Fall 1: Scharf begrenztes noduläres BCC an der lateralen Wange"
+          },
+          vignette: {
+            en: "A 68-year-old man presents with an 8 mm, sharply demarcated, primary pearly papule on the lateral cheek (M-zone), biopsy-confirmed as nodular BCC with no infiltrative or perineural features. Surrounding cheek skin has good laxity and sits >2 cm away from the lower eyelid.",
+            tr: "68 yaşında erkek hastada lateral yanakta (M-zonu) 8 mm çapında, keskin sınırlı, primer inci görünümlü papül mevcut; biyopsi infiltratif veya perinöral özellik taşımayan nodüler BCC olarak doğrulanmış. Çevre yanak derisi gevşek ve alt göz kapağına >2 cm mesafede.",
+            de: "Ein 68-jähriger Mann stellt sich mit einer 8 mm großen, scharf begrenzten, primären perlmuttartigen Papel an der lateralen Wange (M-Zone) vor; die Biopsie bestätigt ein noduläres BCC ohne infiltrative oder perineurale Anteile. Die Wangenhaut ist gut verschieblich und >2 cm vom Unterlid entfernt."
+          },
+          marginQuestion: {
+            en: "1. Choose the guideline-concordant margin and surgical method:",
+            tr: "1. Kılavuza uygun güvenlik sınırını ve cerrahi yöntemi seçin:",
+            de: "1. Leitliniengerechten Sicherheitsabstand und Methode wählen:"
+          },
+          marginOptions: [
+            {
+              id: "std-3-5",
+              label: {
+                en: "Standard excision with 3–5 mm clinical margin into subcutis (2D histology)",
+                tr: "Subkutise uzanan 3–5 mm klinik sınırla standart eksizyon (2D histoloji)",
+                de: "Standardexzision mit 3–5 mm Sicherheitsabstand bis in die Subkutis (2D-Histologie)"
+              }
+            },
+            {
+              id: "topical-imiq",
+              label: {
+                en: "Topical imiquimod 5% cream as first-line monotherapy",
+                tr: "Birinci basamak monoterapi olarak topikal imiquimod %5 krem",
+                de: "Topische Imiquimod-5-%-Creme als Erstlinien-Monotherapie"
+              }
+            },
+            {
+              id: "wide-10",
+              label: {
+                en: "Wide excision with 10 mm margin down to parotid fascia",
+                tr: "Parotis fasyasına dek 10 mm geniş sınırla eksizyon",
+                de: "Weite Exzision mit 10 mm Sicherheitsabstand bis auf die Parotisfaszie"
+              }
+            }
+          ],
+          correctMarginId: "std-3-5",
+          closureQuestion: {
+            en: "2. Choose the most appropriate closure:",
+            tr: "2. En uygun kapatma yöntemini seçin:",
+            de: "2. Geeignetsten Wundverschluss wählen:"
+          },
+          closureOptions: [
+            {
+              id: "primary-rstl",
+              label: {
+                en: "Primary linear closure parallel to RSTL (buried 5-0 dermal + 5-0/6-0 monofilament, remove 3–5 days)",
+                tr: "RSTL'ye paralel primer doğrusal kapatma (gömülü 5-0 dermal + 5-0/6-0 monofilaman, 3–5 günde alım)",
+                de: "Primärer Linearverschluss entlang der RSTL (versenkte 5-0 Dermisnaht + 5-0/6-0 Monofilament, Fadenzug nach 3–5 Tagen)"
+              }
+            },
+            {
+              id: "bilobed",
+              label: {
+                en: "Immediate bilobed transposition flap",
+                tr: "Hemen bilobed transpozisyon flebi",
+                de: "Sofortiger Bilobed-Transpositionslappen"
+              }
+            },
+            {
+              id: "stsg",
+              label: {
+                en: "Meshed split-thickness skin graft from the thigh",
+                tr: "Uyluktan meshli kısmi kalınlıkta deri grefti",
+                de: "Gemeshtes Spalthauttransplantat vom Oberschenkel"
+              }
+            }
+          ],
+          correctClosureId: "primary-rstl",
+          rationale: {
+            en: "This is a low-risk BCC (M-zone <10 mm, sharply demarcated, primary, nodular). Guidelines recommend complete excision with a 3–5 mm safety margin (3–4 mm in European consensus) and conventional 2D histology. With generous cheek laxity away from the lower eyelid, a tension-free primary linear closure along RSTL gives the best cosmetic outcome without unnecessary flap morbidity. Imiquimod is reserved for low-risk superficial (not nodular) BCC when surgery is unsuitable.",
+            tr: "Bu düşük riskli bir BCC'dir (M-zonu <10 mm, keskin sınırlı, primer, nodüler). Kılavuzlar 3–5 mm güvenlik sınırı (Avrupa konsensüsünde 3–4 mm) ve konvansiyonel 2D histoloji ile tam eksizyon önerir. Alt göz kapağından uzak ve gevşek yanak derisinde RSTL boyunca gerilimsiz primer doğrusal kapatma gereksiz flep morbiditesi olmadan en iyi kozmetik sonucu verir. İmiquimod cerrahiye uygun olmayan düşük riskli yüzeyel (nodüler olmayan) BCC için saklanır.",
+            de: "Es handelt sich um ein Low-Risk-BCC (M-Zone <10 mm, scharf begrenzt, primär, nodulär). Leitlinien empfehlen eine komplette Exzision mit 3–5 mm Sicherheitsabstand (3–4 mm im europäischen Konsens) und konventioneller 2D-Histologie. Bei guter Wangenverschieblichkeit fern vom Unterlid erzielt der spannungsfreie Linearverschluss entlang der RSTL das beste Ergebnis. Imiquimod bleibt superfiziellen Low-Risk-BCC bei Operationsungeeignetheit vorbehalten."
+          },
+          citationIds: ["awmf-bcc", "eado-bcc", "pmc-meaike-recon", "pmc-alguire"]
+        },
+        {
+          id: "mc-bcc-nose",
+          title: {
+            en: "Case 2: Morpheaform BCC on the nasal tip",
+            tr: "Vaka 2: Burun ucunda morfeiform BCC",
+            de: "Fall 2: Sklerodermiformes BCC an der Nasenspitze"
+          },
+          vignette: {
+            en: "A 72-year-old woman has a 9 mm, pale, scar-like, poorly demarcated plaque on the nasal tip (H-zone). A 3 mm punch biopsy reveals morpheaform (sclerosing) BCC.",
+            tr: "72 yaşında kadın hastanın burun ucunda (H-zonu) 9 mm çapında, soluk, skar benzeri, belirsiz sınırlı plak mevcut. 3 mm punch biyopsi morfeiform (sklerozan) BCC gösteriyor.",
+            de: "Eine 72-jährige Frau zeigt eine 9 mm große, blasse, narbenartige, unscharf begrenzte Plaque an der Nasenspitze (H-Zone). Eine 3-mm-Stanzbiopsie ergibt ein sklerodermiformes (morpheaformes) BCC."
+          },
+          marginQuestion: {
+            en: "1. Choose the guideline-concordant margin and surgical method:",
+            tr: "1. Kılavuza uygun güvenlik sınırını ve cerrahi yöntemi seçin:",
+            de: "1. Leitliniengerechten Sicherheitsabstand und Methode wählen:"
+          },
+          marginOptions: [
+            {
+              id: "mkc-3d",
+              label: {
+                en: "Refer for 3D microscopically controlled surgery (MKC: Tübingen torte / Munich method / Mohs) until R0",
+                tr: "R0 sağlanana dek 3D mikroskobik kontrollü cerrahiye (MKC: Tübingen torte / Münih yöntemi / Mohs) sevk",
+                de: "Überweisung zur 3D-mikroskopisch kontrollierten Chirurgie (MKC: Tübinger Torte / Münchner Methode / Mohs) bis R0"
+              }
+            },
+            {
+              id: "std-3-flap",
+              label: {
+                en: "Standard 3 mm excision with immediate outpatient nasal flap closure",
+                tr: "Standart 3 mm eksizyon ve aynı seansta poliklinik burun flebiyle kapatma",
+                de: "Standardexzision mit 3 mm Abstand und sofortiger ambulanter Nasenlappenplastik"
+              }
+            },
+            {
+              id: "pdt-ce",
+              label: {
+                en: "Red-light PDT or curettage & electrodesiccation to avoid a nasal scar",
+                tr: "Burun skarından kaçınmak için kırmızı ışık PDT veya küretaj + elektrodesikasyon",
+                de: "Rotlicht-PDT oder Kürettage/Elektrodesikkation zur Narbenvermeidung"
+              }
+            }
+          ],
+          correctMarginId: "mkc-3d",
+          closureQuestion: {
+            en: "2. Choose the appropriate reconstruction strategy:",
+            tr: "2. Uygun rekonstrüksiyon stratejisini seçin:",
+            de: "2. Passende Rekonstruktionsstrategie wählen:"
+          },
+          closureOptions: [
+            {
+              id: "delayed-r0",
+              label: {
+                en: "Confirm R0 first, then specialist reconstruction (e.g. bilobed flap, FTSG, or staged nasal flap preserving the alar rim)",
+                tr: "Önce R0 doğrulaması, ardından uzman rekonstrüksiyonu (ör. alar kenarı koruyan bilobed flep, FTSG veya kademeli nazal flep)",
+                de: "Zuerst R0 sichern, danach Facharztrekonstruktion (z. B. Bilobed-Lappen, FTSG oder gestielter Nasenlappen unter Schonung des Nasenflügels)"
+              }
+            },
+            {
+              id: "vertical-primary",
+              label: {
+                en: "Tight vertical primary linear closure across the nasal tip",
+                tr: "Burun ucu boyunca gergin dikey primer doğrusal kapatma",
+                de: "Straffer vertikaler Primärverschluss über die Nasenspitze"
+              }
+            },
+            {
+              id: "secondary-tip",
+              label: {
+                en: "Routine secondary intention healing on the convex nasal tip",
+                tr: "Dışbükey burun ucunda rutin sekonder iyileşmeye bırakma",
+                de: "Routinemäßige Sekundärheilung an der konvexen Nasenspitze"
+              }
+            }
+          ],
+          correctClosureId: "delayed-r0",
+          rationale: {
+            en: "Multiple high-risk factors converge here: H-zone >=6 mm, poorly defined borders, and morpheaform (sclerosing) histology. Guidelines strongly recommend 3D MKC (paraffin 3D histology or Mohs) to verify complete R0 clearance while conserving nasal cartilage and subunit contour. Never perform a local flap before R0 is confirmed, and never use PDT, topicals, or curettage on morpheaform BCC. Convex nasal-tip defects rarely tolerate tight primary closure or secondary intention without alar distortion.",
+            tr: "Burada birden fazla yüksek risk faktörü bir aradadır: H-zonu >=6 mm, belirsiz sınırlar ve morfeiform (sklerozan) histoloji. Kılavuzlar burun kıkırdağını ve alt ünite konturunu koruyarak tam R0 temizliği doğrulamak için 3D MKC (3D parafin histoloji veya Mohs) önerir. R0 doğrulanmadan asla lokal flep yapılmaz ve morfeiform BCC'de PDT, topikal tedavi ya da küretaj kesinlikle kullanılmaz. Dışbükey burun ucu defektlerinde gergin primer kapatma veya sekonder iyileşme alar çekilmeye yol açar.",
+            de: "Mehrere High-Risk-Faktoren treffen zusammen: H-Zone >=6 mm, unscharfe Begrenzung und sklerodermiforme Histologie. Leitlinien empfehlen klar eine 3D-MKC (3D-Paraffin-Histologie oder Mohs), um gewebeschonend R0 zu erreichen. Niemals vor R0-Nachweis einen Lappen schwenken und niemals PDT, Topika oder Kürettage bei sklerodermiformem BCC anwenden. Konvexe Nasenspitzendefekte verziehen bei straffem Primärverschluss oder Sekundärheilung."
+          },
+          citationIds: ["awmf-bcc", "eado-bcc", "pmc-austin-nasal", "pmc-meaike-recon"]
+        },
+        {
+          id: "mc-cscc-scalp",
+          title: {
+            en: "Case 3: High-risk cSCC on the vertex scalp",
+            tr: "Vaka 3: Verteks saçlı deride yüksek riskli cSCC",
+            de: "Fall 3: High-Risk-cSCC am Kapillitium (Vertex)"
+          },
+          vignette: {
+            en: "A 79-year-old man with chronic sun damage presents with a 2.4 cm, rapidly growing, indurated, ulcerated nodule on the vertex scalp. Deep incisional biopsy confirms poorly differentiated (G3) invasive cSCC. Regional lymph nodes are non-palpable on initial exam.",
+            tr: "Kronik güneş hasarlı 79 yaşında erkek hastada verteks saçlı deride 2,4 cm çapında, hızlı büyüyen, indüre ve ülsere nodül mevcut. Derin insizyonel biyopsi kötü diferansiye (G3) invaziv cSCC doğruluyor. İlk muayenede bölgesel lenf nodu palpe edilmiyor.",
+            de: "Ein 79-jähriger Mann mit chronischem Lichtschaden stellt sich mit einem 2,4 cm großen, rasch wachsenden, indurierten, ulzerierten Knoten am Vertex des Kapillitiums vor. Die tiefe Inzisionsbiopsie zeigt ein schlecht differenziertes (G3) invasives cSCC. Regionäre Lymphknoten sind palpatorisch unauffällig."
+          },
+          marginQuestion: {
+            en: "1. Choose the guideline-concordant margin and oncologic plan:",
+            tr: "1. Kılavuza uygun güvenlik sınırını ve onkolojik planı seçin:",
+            de: "1. Leitliniengerechten Sicherheitsabstand und onkologisches Vorgehen wählen:"
+          },
+          marginOptions: [
+            {
+              id: "cscc-high",
+              label: {
+                en: "6–10 mm clinical margin or 3D MKC down to galea/periosteum (preserving uninvolved pericranium), plus regional lymph-node ultrasound",
+                tr: "Galea/periosta dek (tutulumsuz perikranyumu koruyarak) 6–10 mm klinik sınır veya 3D MKC ve bölgesel lenf nodu ultrasonu",
+                de: "6–10 mm Sicherheitsabstand oder 3D-MKC bis Galea/Periost (intaktes Perikranium schonen) plus regionäre Lymphknotensonografie"
+              }
+            },
+            {
+              id: "cscc-3mm",
+              label: {
+                en: "Standard 3 mm margin into superficial dermis with 2D histology",
+                tr: "Yüzeyel dermise 3 mm standart sınır ve 2D histoloji",
+                de: "Standardexzision mit 3 mm Abstand in die oberflächliche Dermis (2D-Histologie)"
+              }
+            },
+            {
+              id: "cscc-cryo",
+              label: {
+                en: "Double freeze-thaw cryosurgery in the outpatient clinic",
+                tr: "Poliklinikte çift dondurma-çözme kriyocerrahi",
+                de: "Zweizeitige Kryochirurgie in der Ambulanz"
+              }
+            }
+          ],
+          correctMarginId: "cscc-high",
+          closureQuestion: {
+            en: "2. Choose the appropriate scalp reconstruction approach after R0:",
+            tr: "2. R0 sonrası uygun saçlı deri rekonstrüksiyonunu seçin:",
+            de: "2. Passende Kapillitium-Rekonstruktion nach R0 wählen:"
+          },
+          closureOptions: [
+            {
+              id: "scalp-specialist",
+              label: {
+                en: "Refer for specialist scalp reconstruction: subgaleal rotation flap (e.g. O-Z / broad rotation) or STSG/FTSG over intact pericranium (allowing surveillance)",
+                tr: "Uzman saçlı deri rekonstrüksiyonuna sevk: subgaleal rotasyon flebi (ör. O-Z / geniş rotasyon) veya sağlam perikranyum üzerine STSG/FTSG (izleme olanak tanır)",
+                de: "Überweisung zur fachärztlichen Kapillitium-Rekonstruktion: subgalealer Rotationslappen (z. B. O-Z) oder STSG/FTSG auf intaktem Perikranium (gute Rezidivkontrolle)"
+              }
+            },
+            {
+              id: "scalp-tight-linear",
+              label: {
+                en: "Force direct primary linear closure of the ~4 cm defect under high tension",
+                tr: "~4 cm defekti yüksek gerilim altında zorlayarak primer doğrusal kapatma",
+                de: "Erzwungener Primärverschluss des ~4 cm großen Defekts unter hoher Spannung"
+              }
+            },
+            {
+              id: "scalp-bare-bone-ftsg",
+              label: {
+                en: "Strip the periosteum down to bare cortical bone and apply an FTSG directly",
+                tr: "Periostu çıplak kortikal kemiğe kadar sıyırıp doğrudan FTSG koyma",
+                de: "Periost bis auf den blanken kortikalen Knochen entfernen und direkt ein FTSG auflegen"
+              }
+            }
+          ],
+          correctClosureId: "scalp-specialist",
+          rationale: {
+            en: "Diameter >=20 mm and poor differentiation (G3) classify this as high-risk cSCC. Guidelines recommend a 6–10 mm safety margin or 3D MKC down to galea/periosteum, alongside regional lymph-node ultrasound staging and high-risk follow-up (every 3 months in years 1–2). Resulting ~3.5–4.5 cm inelastic vertex defects cannot be closed tightly without ischaemic necrosis; subgaleal rotation flaps or STSG over intact pericranium (never bare cortical bone!) are standard specialist reconstructions.",
+            tr: "Çapın >=20 mm olması ve kötü diferansiasyon (G3) bunu yüksek riskli cSCC sınıfına sokar. Kılavuzlar galea/periosta kadar 6–10 mm güvenlik sınırı veya 3D MKC, bölgesel lenf nodu ultrasonu ve yüksek riskli izlem (1–2. yılda 3 ayda bir) önerir. Oluşacak ~3,5–4,5 cm'lik esnemeyen verteks defekti iskemik nekroz riski olmadan zorla primer kapatılamaz; subgaleal rotasyon flepleri veya sağlam perikranyum üzerine STSG (asla çıplak kemik üzerine değil!) standart uzman rekonstrüksiyonlarıdır.",
+            de: "Durchmesser >=20 mm und schlechte Differenzierung (G3) definieren ein High-Risk-cSCC. Leitlinien empfehlen 6–10 mm Sicherheitsabstand oder 3D-MKC bis Galea/Periost sowie eine regionäre Lymphknotensonografie und High-Risk-Nachsorge (alle 3 Monate in Jahr 1–2). Der ~3,5–4,5 cm große Defekt am unelastischen Vertex darf nicht unter Ischämiespannung direkt verschlossen werden; subgaleale Rotationslappen oder STSG auf intaktem Perikranium (niemals auf blankem Knochen) sind Standard."
+          },
+          citationIds: ["awmf-cscc", "eado-cscc", "pmc-meaike-recon", "pmc-shimizu-graft"]
+        },
+        {
+          id: "mc-mel-calf",
+          title: {
+            en: "Case 4: Suspected cutaneous melanoma on the posterior calf",
+            tr: "Vaka 4: Arka baldırda kutanöz melanom şüphesi",
+            de: "Fall 4: Verdacht auf kutanes Melanom an der Wade"
+          },
+          vignette: {
+            en: "A 54-year-old woman notices an enlarging, 1.1 cm, asymmetric dark-brown and black plaque with atypical pigment network and blue-white structures on the posterior calf. No biopsy has been performed yet.",
+            tr: "54 yaşında kadın hasta arka baldırda büyüyen, 1,1 cm çapında, asimetrik koyu kahverengi-siyah, dermoskopide atipik pigment ağı ve mavi-beyaz yapılar içeren plak fark ediyor. Henüz biyopsi yapılmamış.",
+            de: "Eine 54-jährige Frau bemerkt an der Wade eine wachsende, 1,1 cm große, asymmetrische dunkelbraun-schwarze Plaque mit atypischem Pigmentnetz und blau-weißen Strukturen. Eine Biopsie erfolgte noch nicht."
+          },
+          marginQuestion: {
+            en: "1. Choose the correct initial surgical step:",
+            tr: "1. Doğru ilk cerrahi adımı seçin:",
+            de: "1. Richtigen ersten chirurgischen Schritt wählen:"
+          },
+          marginOptions: [
+            {
+              id: "mel-2mm-long",
+              label: {
+                en: "Complete diagnostic excisional biopsy with ~2 mm lateral margin into subcutis, oriented longitudinally along the limb axis",
+                tr: "Ekstremite aksına paralel (longitudinal) yönde, subkutise uzanan ~2 mm lateral sınırla tam tanısal eksizyonel biyopsi",
+                de: "Komplette diagnostische Exzisionsbiopsie mit ~2 mm Abstand bis in die Subkutis, längs zur Extremitätenachse orientiert"
+              }
+            },
+            {
+              id: "mel-punch-4",
+              label: {
+                en: "Single 4 mm punch biopsy from the darkest focus",
+                tr: "En koyu odaktan tek bir 4 mm punch biyopsi",
+                de: "Einzelne 4-mm-Stanzbiopsie aus dem dunkelsten Areal"
+              }
+            },
+            {
+              id: "mel-wide-20",
+              label: {
+                en: "Immediate 20 mm wide excision before histology to save a second procedure",
+                tr: "İkinci işlemi önlemek için histoloji öncesi hemen 20 mm geniş eksizyon",
+                de: "Sofortige weite Exzision mit 20 mm Abstand vor Histologie zur Vermeidung eines Zweiteingriffs"
+              }
+            }
+          ],
+          correctMarginId: "mel-2mm-long",
+          closureQuestion: {
+            en: "2. Choose the appropriate closure and post-histology plan:",
+            tr: "2. Uygun kapatma ve histoloji sonrası planı seçin:",
+            de: "2. Passenden Verschluss und weiteres Vorgehen nach Histologie wählen:"
+          },
+          closureOptions: [
+            {
+              id: "mel-linear-defer",
+              label: {
+                en: "Tension-free longitudinal primary closure (buried dermal + 3-0/4-0 monofilament, remove 10–14 days); plan definitive re-excision (5 / 10 / 20 mm) and SLNB only after Breslow thickness is reported",
+                tr: "Gerilimsiz longitudinal primer kapatma (gömülü dermal + 3-0/4-0 monofilaman, 10–14 günde alım); kesin re-eksizyon (5 / 10 / 20 mm) ve SLNB'yi yalnızca Breslow kalınlığı raporlandıktan sonra planlayın",
+                de: "Spannungsfreier longitudinaler Primärverschluss (versenkte Dermisnaht + 3-0/4-0 Monofilament, Fadenzug nach 10–14 Tagen); Nachresektion (5 / 10 / 20 mm) und SLNB erst nach Breslow-Befund planen"
+              }
+            },
+            {
+              id: "mel-transverse-flap",
+              label: {
+                en: "Transverse excision closed with a rotational calf flap",
+                tr: "Transvers eksizyon ve baldır rotasyon flebiyle kapatma",
+                de: "Quere Exzision mit Verschluss über einen Rotationslappen an der Wade"
+              }
+            },
+            {
+              id: "mel-shave-secondary",
+              label: {
+                en: "Deep saucerization left to heal by secondary intention",
+                tr: "Derin saucerization yapıp sekonder iyileşmeye bırakma",
+                de: "Tiefe Saucerisation mit anschließender Sekundärheilung"
+              }
+            }
+          ],
+          correctClosureId: "mel-linear-defer",
+          rationale: {
+            en: "For a readily excisable suspected melanoma, guidelines require complete excisional biopsy with ~2 mm lateral margin into subcutis so full Breslow thickness and ulceration can be staged accurately. On extremities, orient the ellipse longitudinally to preserve lymphatic pathways and simplify later re-excision. Never take a premature 20 mm margin or rotate a flap before histology (which distorts sentinel lymph-node drainage), and never use partial punch or shave when complete excision is straightforward.",
+            tr: "Kolayca eksize edilebilen melanom şüphesinde kılavuzlar, Breslow kalınlığı ve ülserasyonun doğru evrelenmesi için subkutise uzanan ~2 mm lateral sınırla tam eksizyonel biyopsi gerektirir. Ekstremitelerde lenfatik yolları korumak ve olası re-eksizyonu kolaylaştırmak için elipsi longitudinal yönlendirin. Histoloji öncesi 20 mm geniş sınır almayın veya flep çevirmeyin (sentinel lenf nodu drenajını bozar) ve tam eksizyon kolayken kısmi punch ya da shave yapmayın.",
+            de: "Bei gut exzidierbarem Melanomverdacht fordern Leitlinien eine komplette Exzisionsbiopsie mit ~2 mm Abstand bis in die Subkutis zur exakten Breslow- und Ulzerationsbestimmung. An Extremitäten erfolgt die Schnittführung längs zur Achse, um Lymphabflusswege und Nachresektion nicht zu kompromittieren. Keine vorzeitige 20-mm-Exzision oder Lappenplastik vor Histologie (stört die Sentinel-Diagnostik) und keine Teilstanze oder Shave-Biopsie."
+          },
+          citationIds: ["awmf-melanoma", "eado-melanoma", "pmc-alguire"]
+        }
+      ],
+      pitfalls: {
+        title: {
+          en: "Common Reconstructive Pitfalls",
+          tr: "Sık Yapılan Rekonstrüktif Hatalar",
+          de: "Häufige Rekonstruktionsfehler"
+        },
+        items: [
+          {
+            en: "Placing vertical closure tension near the lower eyelid or nasal ala, producing ectropion or alar rim notching.",
+            tr: "Alt göz kapağı veya burun kanadı yakınında dikey kapatma gerilimi oluşturarak ektropiyon veya alar çentiklenmeye yol açmak.",
+            de: "Vertikale Verschlussspannung nahe Unterlid oder Nasenflügel mit resultierendem Ektropium oder Flügelretraktion."
+          },
+          {
+            en: "Undermining too deeply over the zygomatic arch, jawline, or posterior cervical triangle, risking permanent motor nerve palsy (CN VII / CN XI).",
+            tr: "Zigomatik ark, çene hattı veya arka servikal üçgende fazla derin undermining yaparak kalıcı motor sinir felci (CN VII / CN XI) riski doğurmak.",
+            de: "Zu tiefes Unterminieren über Jochbogen, Kieferkante oder hinterem Halsdreieck mit Risiko permanenter motorischer Lähmungen (N. VII / N. XI)."
+          },
+          {
+            en: "Applying a free skin graft onto bare bone, cartilage, or tendon stripped of periosteum, perichondrium, or paratenon.",
+            tr: "Periostu, perikondriyumu veya paratenonu soyulmuş çıplak kemik, kıkırdak veya tendon üzerine serbest deri grefti yerleştirmek.",
+            de: "Aufbringen eines freien Hauttransplantats auf blanken Knochen, Knorpel oder Sehne ohne intaktes Periost, Perichondrium oder Paratenon."
+          }
+        ]
+      },
+      refer: {
+        title: {
+          en: "When to Refer for Specialist Reconstruction",
+          tr: "Uzman Rekonstrüksiyonu İçin Ne Zaman Sevk Edilmeli",
+          de: "Wann zur fachärztlichen Rekonstruktion überweisen"
+        },
+        items: [
+          {
+            en: "Any defect threatening eyelid, nasal ala, lip vermilion, or helical rim contour; defects exposing bare cartilage, bone, or tendon; scalp defects exceeding tension-free primary closure; and all local flaps or skin grafts beyond supervised outpatient training.",
+            tr: "Göz kapağı, burun kanadı, dudak vermilionu veya heliks konturunu tehdit eden tüm defektler; çıplak kıkırdak, kemik veya tendonun açığa çıktığı yaralar; gerilimsiz primer kapatmayı aşan saçlı deri defektleri ve gözetimli poliklinik eğitimini aşan tüm lokal flep/greft olguları.",
+            de: "Jeder Defekt mit Gefährdung von Lid, Nasenflügel, Lippenrot oder Helix; Defekte mit freiliegendem Knorpel, Knochen oder Sehne; nicht spannungsfrei verschließbare Kapillitiumdefekte sowie alle Lappenplastiken und Transplantate jenseits der supervidierten Ausbildung."
+          }
+        ]
+      },
+      sourceIds: ["awmf-bcc", "eado-bcc", "awmf-cscc", "eado-cscc", "awmf-melanoma", "eado-melanoma", "pmc-myckatyn-nerve", "pmc-nanayakkara-foramina", "pmc-meaike-recon", "pmc-shimizu-graft", "pmc-austin-nasal", "pmc-kang-dogear", "pmc-zou-ellipse", "pmc-alguire"]
     }
   ];
 

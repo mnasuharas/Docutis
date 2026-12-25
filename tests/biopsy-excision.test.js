@@ -102,7 +102,7 @@ test("every module has at least 1 valid source, tables have citations, and discl
   const data = ctx.window.DOCUTIS_BIOPSY_DATA;
   assert.equal(data.disclaimer.en, "Educational use only. Does not replace supervised surgical training or local guidelines.");
   assert.equal(data.disclaimer.tr, "Eğitim amaçlıdır. Gözetimli cerrahi eğitimin ve yerel kılavuzların yerini tutmaz.");
-  assert.equal(data.modules.length, 7);
+  assert.equal(data.modules.length, 9);
 
   const sourceMap = new Map(data.sources.map(s => [s.id, s]));
   for (const s of data.sources) {
@@ -110,20 +110,35 @@ test("every module has at least 1 valid source, tables have citations, and discl
   }
   for (const mod of data.modules) {
     assert.ok(mod.sourceIds.length >= 1, `${mod.id} needs at least one source`);
+    const modSources = new Set(mod.sourceIds);
     for (const id of mod.sourceIds) assert.ok(sourceMap.has(id), `unknown source ${id} in ${mod.id}`);
     assert.ok(mod.pitfalls && mod.pitfalls.items.length >= 1, `${mod.id} needs pitfalls`);
     assert.ok(mod.refer && mod.refer.items.length >= 1, `${mod.id} needs when-to-refer`);
     for (const c of mod.cards || []) {
+      for (const cid of c.citationIds || []) assert.ok(modSources.has(cid), `card citation ${cid} not in ${mod.id}.sourceIds`);
       for (const l of ["en", "tr"]) assert.doesNotMatch(c.body[l], /\([A-Z][a-z]+(?:\s+et\s+al\.|&\s+[A-Z][a-z]+)?,\s*\d{4}/, `inline citation in ${mod.id}`);
+      if (c.body.de) assert.doesNotMatch(c.body.de, /\([A-Z][a-z]+(?:\s+et\s+al\.|&\s+[A-Z][a-z]+)?,\s*\d{4}/, `inline DE citation in ${mod.id}`);
     }
-    if (mod.table) {
-      assert.ok(mod.table.citationIds && mod.table.citationIds.length >= 1, `table in ${mod.id} missing citationIds`);
-      for (const row of mod.table.rows) {
+    const tables = [...(mod.table ? [mod.table] : []), ...(mod.tables || [])];
+    for (const tbl of tables) {
+      assert.ok(tbl.citationIds && tbl.citationIds.length >= 1, `table in ${mod.id} missing citationIds`);
+      for (const cid of tbl.citationIds) assert.ok(modSources.has(cid), `table citation ${cid} not in ${mod.id}.sourceIds`);
+      for (const row of tbl.rows) {
         assert.ok(row.citationIds && row.citationIds.length >= 1, `table row in ${mod.id} missing citationIds`);
-        for (const cid of row.citationIds) assert.ok(sourceMap.has(cid), `unknown table citation ${cid}`);
-        for (const l of ["en", "tr"]) {
+        for (const cid of row.citationIds) assert.ok(sourceMap.has(cid) && modSources.has(cid), `unknown table citation ${cid} in ${mod.id}`);
+        for (const l of ["en", "tr", "de"]) {
+          if (!row.cells[l]) continue;
           for (const cell of row.cells[l]) assert.doesNotMatch(cell, /Alguire|AWMF|EADO|Grover|Dika/, `inline source in table cell of ${mod.id}`);
         }
+      }
+    }
+    for (const mc of mod.miniCases || []) {
+      assert.ok(mc.citationIds && mc.citationIds.length >= 1, `miniCase ${mc.id} missing citationIds`);
+      for (const cid of mc.citationIds) assert.ok(modSources.has(cid), `miniCase citation ${cid} not in ${mod.id}.sourceIds`);
+      assert.ok(mc.marginOptions.some(o => o.id === mc.correctMarginId), `invalid correctMarginId on ${mc.id}`);
+      assert.ok(mc.closureOptions.some(o => o.id === mc.correctClosureId), `invalid correctClosureId on ${mc.id}`);
+      for (const l of ["en", "tr", "de"]) {
+        assert.doesNotMatch(mc.rationale[l], /\([A-Z][a-z]+(?:\s+et\s+al\.|&\s+[A-Z][a-z]+)?,\s*\d{4}/, `inline citation in miniCase ${mc.id}`);
       }
     }
   }
@@ -157,7 +172,7 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
       assert.match(text, /Nur zu Ausbildungszwecken/);
     }
     const tabs = app.querySelectorAll('[role="tab"]');
-    assert.equal(tabs.length, 7);
+    assert.equal(tabs.length, 9);
     assert.equal(app.querySelectorAll("svg").length, 0, "Module 1 is photo-led without schematic SVG");
     const sourcesBox = app.children.find(c => c.tagName === "SECTION")?.children.find(c => c.tagName === "DETAILS");
     assert.ok(sourcesBox && sourcesBox.getAttribute("open") === null, "Sources details should be collapsed by default");
@@ -204,15 +219,24 @@ test("Biopsy & Excision renders in EN, TR, and DE without missing German transla
     for (const r of mod.refer.items) {
       assert.ok(hasDe(r), `Missing DE refer: ${r.en}`);
     }
-    if (mod.table) {
-      assert.ok(hasDe(mod.table.title), `Missing DE table title: ${mod.table.title.en}`);
-      for (const h of mod.table.headers.en) assert.ok(mod.table.headers.de || dict[h], `Missing DE table header: ${h}`);
-      for (const r of mod.table.rows) {
+    const tables = [...(mod.table ? [mod.table] : []), ...(mod.tables || [])];
+    for (const tbl of tables) {
+      assert.ok(hasDe(tbl.title), `Missing DE table title: ${tbl.title.en}`);
+      for (const h of tbl.headers.en) assert.ok(tbl.headers.de || dict[h], `Missing DE table header: ${h}`);
+      for (const r of tbl.rows) {
         if (r.cells.de) {
           assert.equal(r.cells.de.length, r.cells.en.length, `DE table row length mismatch in ${mod.id}`);
         } else {
           for (const cell of r.cells.en) assert.ok(dict[cell], `Missing DE table cell: ${cell}`);
         }
+      }
+    }
+    for (const mc of mod.miniCases || []) {
+      for (const pair of [mc.title, mc.vignette, mc.marginQuestion, mc.closureQuestion, mc.rationale]) {
+        assert.ok(pair.en && pair.tr && pair.de, `Missing EN/TR/DE on miniCase ${mc.id}`);
+      }
+      for (const opt of [...mc.marginOptions, ...mc.closureOptions]) {
+        assert.ok(opt.label.en && opt.label.tr && opt.label.de, `Missing EN/TR/DE on option ${opt.id} in ${mc.id}`);
       }
     }
   }
@@ -232,10 +256,12 @@ test("German atlas uses dedicated table strings and gallery image labels", () =>
   vm.runInContext(read("biopsy-app.js"), ctx);
   const data = ctx.window.DOCUTIS_BIOPSY_DATA;
   data.modules.forEach((mod, ix) => {
-    if (!mod.table?.headers.de) return;
+    const tables = [...(mod.table ? [mod.table] : []), ...(mod.tables || [])].filter(t => t.headers.de);
+    if (!tables.length) return;
     app.querySelectorAll('[role="tab"]')[ix].eventListeners.get("click")[0]();
     const actual = app.querySelectorAll("th, td").map(cell => cell.textContent);
-    assert.deepEqual(actual, Array.from(mod.table.headers.de).concat(mod.table.rows.flatMap(row => Array.from(row.cells.de))));
+    const expected = tables.flatMap(t => Array.from(t.headers.de).concat(t.rows.flatMap(row => Array.from(row.cells.de))));
+    assert.deepEqual(actual, expected);
   });
 
   const gallery = ctx.document.getElementById("biopsyAtlasGallery");
@@ -248,4 +274,64 @@ test("German atlas uses dedicated table strings and gallery image labels", () =>
     assert.match(cards[i].textContent, new RegExp(license));
     assert.ok(cards[i].textContent.includes(creator));
   });
+});
+
+test("Module 8 (Skin Cancer Surgery) and Module 9 (Reconstruction & Mini-Cases) work interactively in EN, TR, and DE", () => {
+  const germanSource = (read("german-locale.js") + read("german-case-locale.js"));
+  for (const lang of ["en", "tr", "de"]) {
+    const { ctx, app, doc } = makeDom(lang);
+    if (lang === "de") {
+      ctx.window.DOCUTIS_LOCALE = { translate: s => ctx.window.DOCUTIS_GERMAN_LOCALE[s] || s, refresh: () => {} };
+      vm.runInContext(germanSource, ctx);
+    }
+    vm.runInContext(read("biopsy-data.js"), ctx);
+    vm.runInContext(read("biopsy-app.js"), ctx);
+
+    // Module 8: Skin Cancer Surgery
+    app.querySelectorAll('[role="tab"]')[7].eventListeners.get("click")[0]();
+    const m8Text = app.textContent;
+    assert.match(m8Text, /3–5 mm/);
+    assert.match(m8Text, /6–10 mm/);
+    assert.match(m8Text, /20 mm/);
+    assert.match(m8Text, /MKC/);
+    assert.match(m8Text, /R1/);
+    assert.match(m8Text, /imiquimod|Imiquimod|İmiquimod/i);
+    assert.match(m8Text, /5-fluorouracil|5-fluorourasil|5-Fluorouracil/i);
+
+    // Module 9: Reconstruction & Mini-Cases
+    app.querySelectorAll('[role="tab"]')[8].eventListeners.get("click")[0]();
+    const m9Text = app.textContent;
+    assert.match(m9Text, /CN VII|N\. VII/);
+    assert.match(m9Text, /CN XI|N\. XI/);
+    assert.match(m9Text, /Burow/);
+    assert.match(m9Text, /FTSG/);
+    assert.match(m9Text, /STSG/);
+
+    // Clicking Check before selecting prompts the user cleanly
+    doc.getElementById("biopsy-mc-mc-bcc-cheek-check").eventListeners.get("click")[0]();
+    const noticeText = doc.getElementById("biopsy-mc-mc-bcc-cheek").textContent;
+    if (lang === "en") assert.match(noticeText, /Select both/);
+    if (lang === "tr") assert.match(noticeText, /hem sınır\/yöntem hem de kapatma/);
+    if (lang === "de") assert.match(noticeText, /sowohl Abstand\/Verfahren als auch Wundverschluss/);
+
+    // Select correct options on Case 1 and verify concordant self-check + rationale + reset
+    doc.getElementById("biopsy-mc-mc-bcc-cheek-margin-std-3-5").eventListeners.get("click")[0]();
+    doc.getElementById("biopsy-mc-mc-bcc-cheek-closure-primary-rstl").eventListeners.get("click")[0]();
+    doc.getElementById("biopsy-mc-mc-bcc-cheek-check").eventListeners.get("click")[0]();
+    const okText = doc.getElementById("biopsy-mc-mc-bcc-cheek").textContent;
+    assert.match(okText, /✓/);
+    assert.ok(doc.getElementById("biopsy-mc-mc-bcc-cheek-reset"));
+
+    // Select incorrect options on Case 2 (morpheaform nasal tip) and verify corrective review appears
+    doc.getElementById("biopsy-mc-mc-bcc-nose-margin-pdt-ce").eventListeners.get("click")[0]();
+    doc.getElementById("biopsy-mc-mc-bcc-nose-closure-vertical-primary").eventListeners.get("click")[0]();
+    doc.getElementById("biopsy-mc-mc-bcc-nose-check").eventListeners.get("click")[0]();
+    const missText = doc.getElementById("biopsy-mc-mc-bcc-nose").textContent;
+    assert.match(missText, /!/);
+    assert.match(missText, /MKC/);
+
+    // Reset Case 1 clears the feedback
+    doc.getElementById("biopsy-mc-mc-bcc-cheek-reset").eventListeners.get("click")[0]();
+    assert.equal(doc.getElementById("biopsy-mc-mc-bcc-cheek-reset"), null);
+  }
 });

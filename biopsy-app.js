@@ -5,7 +5,13 @@
   if (!root) return;
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const state = { activeIndex: 0 };
+  const state = {
+    activeIndex: 0,
+    miniCaseMargin: {},
+    miniCaseClosure: {},
+    miniCaseRevealed: {},
+    miniCaseNotice: {}
+  };
 
   function lang() {
     const value = document.documentElement.lang;
@@ -286,24 +292,153 @@
       });
     }
 
-    if (mod.table) {
-      const wrap = add(panel, "div", "", "nachsorge-table-wrap");
+    function renderTable(tbl, tIdx) {
+      const captionId = `biopsy-tbl-${mod.id}-${tIdx}`;
+      const wrap = add(panel, "div", "", "nachsorge-table-wrap", {
+        tabindex: "0",
+        role: "region",
+        "aria-labelledby": captionId
+      });
       const table = add(wrap, "table", "", "insitu-table");
-      const caption = add(table, "caption", pick(mod.table.title), "biopsy-table-caption");
-      if (mod.table.citationIds) appendSupRefs(caption, mod.table.citationIds, mod.id, sourceIndexMap, getDetails);
+      const caption = add(table, "caption", pick(tbl.title), "biopsy-table-caption", { id: captionId });
+      if (tbl.citationIds) appendSupRefs(caption, tbl.citationIds, mod.id, sourceIndexMap, getDetails);
       const thead = add(table, "thead");
       const headRow = add(thead, "tr");
-      const headers = pickCells(mod.table.headers);
+      const headers = pickCells(tbl.headers);
       headers.forEach(h => add(headRow, "th", h, null, { scope: "col" }));
 
       const tbody = add(table, "tbody");
-      mod.table.rows.forEach(row => {
+      tbl.rows.forEach(row => {
         const tr = add(tbody, "tr");
         const cells = pickCells(row.cells);
         cells.forEach((cell, cIdx) => {
           if (cIdx === 0) add(tr, "th", cell, null, { scope: "row" });
           else add(tr, "td", cell);
         });
+      });
+    }
+
+    const tableList = [];
+    if (mod.table) tableList.push(mod.table);
+    if (mod.tables && mod.tables.length) tableList.push(...mod.tables);
+    tableList.forEach((tbl, tIdx) => renderTable(tbl, tIdx));
+
+    if (mod.miniCases && mod.miniCases.length) {
+      const mcSection = add(panel, "section", "", "biopsy-minicases-section", { id: `biopsy-minicases-${mod.id}` });
+      add(mcSection, "h4", say(
+        "Clinical Surgical Mini-Cases (Self-Check)",
+        "Klinik Cerrahi Mini Vakalar (Öz-Değerlendirme)",
+        "Klinische chirurgische Fallübungen (Selbsttest)"
+      ), "insitu-subtitle");
+      add(mcSection, "p", say(
+        "Choose the guideline margin/method and closure approach for each scenario, then reveal the qualitative surgical review. No score or pass mark is recorded.",
+        "Her senaryo için kılavuza uygun sınır/yöntem ve kapatma yaklaşımını seçin, ardından nitel cerrahi değerlendirmeyi açın. Puan veya geçme notu tutulmaz.",
+        "Wählen Sie für jedes Szenario Sicherheitsabstand/Verfahren und Wundverschluss und blenden Sie dann die qualitative Auswertung ein. Es werden keine Punkte vergeben."
+      ), "insitu-lead");
+
+      const mcGrid = add(mcSection, "div", "", "insitu-grid");
+      mod.miniCases.forEach(mc => {
+        const card = add(mcGrid, "article", "", "insitu-card", { id: `biopsy-mc-${mc.id}` });
+        add(card, "h5", pick(mc.title), "insitu-card-title");
+        add(card, "p", pick(mc.vignette));
+
+        const chosenMargin = state.miniCaseMargin[mc.id] || "";
+        const chosenClosure = state.miniCaseClosure[mc.id] || "";
+        const revealed = Boolean(state.miniCaseRevealed[mc.id]);
+
+        const renderChoiceGroup = (kind, question, options, selectedId) => {
+          const fs = add(card, "fieldset", "", "insitu-fieldset");
+          add(fs, "legend", pick(question));
+          const list = add(fs, "div", "", "insitu-answers");
+          options.forEach(opt => {
+            const isSelected = selectedId === opt.id;
+            const btnId = `biopsy-mc-${mc.id}-${kind}-${opt.id}`;
+            const btn = add(list, "button", pick(opt.label), `insitu-button insitu-answer${isSelected ? " insitu-active" : ""}`, {
+              type: "button",
+              id: btnId,
+              "aria-pressed": String(isSelected)
+            });
+            btn.addEventListener("click", () => {
+              if (kind === "margin") state.miniCaseMargin[mc.id] = opt.id;
+              else state.miniCaseClosure[mc.id] = opt.id;
+              state.miniCaseNotice[mc.id] = false;
+              render();
+              document.getElementById(btnId)?.focus();
+            });
+          });
+        };
+
+        renderChoiceGroup("margin", mc.marginQuestion, mc.marginOptions, chosenMargin);
+        renderChoiceGroup("closure", mc.closureQuestion, mc.closureOptions, chosenClosure);
+
+        const actions = add(card, "div", "", "insitu-row");
+        const checkBtnId = `biopsy-mc-${mc.id}-check`;
+        const checkBtn = add(actions, "button", say(
+          "Check surgical plan",
+          "Cerrahi planı kontrol et",
+          "OP-Plan prüfen"
+        ), "insitu-button insitu-primary", { type: "button", id: checkBtnId });
+        checkBtn.addEventListener("click", () => {
+          if (!state.miniCaseMargin[mc.id] || !state.miniCaseClosure[mc.id]) {
+            state.miniCaseNotice[mc.id] = true;
+          } else {
+            state.miniCaseNotice[mc.id] = false;
+            state.miniCaseRevealed[mc.id] = true;
+          }
+          render();
+          document.getElementById(checkBtnId)?.focus();
+        });
+
+        if (chosenMargin || chosenClosure || revealed) {
+          const resetBtnId = `biopsy-mc-${mc.id}-reset`;
+          const resetBtn = add(actions, "button", say(
+            "Reset case",
+            "Vakayı sıfırla",
+            "Fall zurücksetzen"
+          ), "insitu-button", { type: "button", id: resetBtnId });
+          resetBtn.addEventListener("click", () => {
+            delete state.miniCaseMargin[mc.id];
+            delete state.miniCaseClosure[mc.id];
+            delete state.miniCaseRevealed[mc.id];
+            delete state.miniCaseNotice[mc.id];
+            render();
+            document.getElementById(checkBtnId)?.focus();
+          });
+        }
+
+        const live = add(card, "div", "", "", { role: "status", "aria-live": "polite" });
+        if (state.miniCaseNotice[mc.id]) {
+          add(live, "p", say(
+            "Select both a margin/method option and a closure option before checking.",
+            "Kontrol etmeden önce hem sınır/yöntem hem de kapatma seçeneğini işaretleyin.",
+            "Bitte wählen Sie vor der Prüfung sowohl Abstand/Verfahren als auch Wundverschluss aus."
+          ), "insitu-callout biopsy-refer-box");
+        } else if (revealed) {
+          const marginOk = chosenMargin === mc.correctMarginId;
+          const closureOk = chosenClosure === mc.correctClosureId;
+          const bothOk = marginOk && closureOk;
+          const box = add(live, "div", "", `insitu-callout ${bothOk ? "insitu-outcome-follow-up" : "insitu-outcome-biopsy"}`);
+          const findLabel = (opts, id) => {
+            const hit = opts.find(o => o.id === id);
+            return hit ? pick(hit.label) : "";
+          };
+          const mLine = add(box, "p", "", marginOk ? "insitu-result-ok" : "insitu-result-miss");
+          add(mLine, "strong", marginOk
+            ? say("✓ Margin & method: concordant with guidelines.", "✓ Sınır ve yöntem: kılavuzla uyumlu.", "✓ Abstand & Verfahren: leitliniengerecht.")
+            : say("! Margin & method: review guideline option — ", "! Sınır ve yöntem: kılavuz seçeneğini gözden geçirin — ", "! Abstand & Verfahren: Leitlinienoption prüfen — ")
+          );
+          if (!marginOk) add(mLine, "span", findLabel(mc.marginOptions, mc.correctMarginId));
+
+          const cLine = add(box, "p", "", closureOk ? "insitu-result-ok" : "insitu-result-miss");
+          add(cLine, "strong", closureOk
+            ? say("✓ Closure / next step: appropriate.", "✓ Kapatma / sonraki adım: uygun.", "✓ Wundverschluss / nächster Schritt: passend.")
+            : say("! Closure / next step: review preferred approach — ", "! Kapatma / sonraki adım: önerilen yaklaşımı gözden geçirin — ", "! Wundverschluss / nächster Schritt: bevorzugte Option prüfen — ")
+          );
+          if (!closureOk) add(cLine, "span", findLabel(mc.closureOptions, mc.correctClosureId));
+
+          const rat = add(box, "p", pick(mc.rationale));
+          if (mc.citationIds) appendSupRefs(rat, mc.citationIds, mod.id, sourceIndexMap, getDetails);
+        }
       });
     }
 
