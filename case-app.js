@@ -2419,6 +2419,19 @@
       const grid = element("div", undefined, "case-grid");
       list.forEach(item => {
         const card = element("article", undefined, "case-card");
+        const thumbImage = asList(item.images).find(image => image && image.type === "clinical" && publicCaseImageSrc(image))
+          || asList(item.images).find(image => image && image.type === "dermoscopy" && publicCaseImageSrc(image));
+        if (thumbImage) {
+          const thumb = element("div", undefined, "case-card-thumb");
+          const img = document.createElement("img");
+          img.src = publicCaseImageSrc(thumbImage);
+          img.alt = "";
+          if (thumbImage.dimensions) { img.width = thumbImage.dimensions.width; img.height = thumbImage.dimensions.height; }
+          img.loading = "lazy";
+          img.decoding = "async";
+          thumb.appendChild(img);
+          card.appendChild(thumb);
+        }
         card.appendChild(element("p", reviewLabel(item), "case-review-badge"));
         if (!isReviewed(item)) card.appendChild(element("p", "Review required. Not clinician reviewed.", "case-review-note"));
         card.appendChild(element("h3", item.title || "Untitled case"));
@@ -2445,6 +2458,7 @@
         grid.appendChild(card);
       });
       results.appendChild(grid);
+      results.appendChild(element("p", "Card images come from the cited publications. Each case shows its own attribution and license.", "case-thumb-credit"));
     } catch (error) {
       showLoadError("The case list could not be shown. No substitute clinical content was added.");
     }

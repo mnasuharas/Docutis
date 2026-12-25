@@ -845,3 +845,144 @@ body { background: var(--bento-canvas); }
   .studio-path .studio-arrow { align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .bottom-tabs a { transition: none; } }
+
+/* ===== Bento inner pages (2026-12-25) =====
+   Case collection, pattern hub, condition record and follow-up screens use the
+   same tiles as the Bento home: white rounded tiles on the warm canvas, dark
+   feature tiles, pill controls. Content and order of medical text are unchanged. */
+:is(.studio-hub > h2, #caseTitle, #details h2, #nachsorgeTitle, #searchTitle, #conditionsTitle) { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+.studio-hub > h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); }
+
+/* Pattern hub: a featured tile, then grouped rows */
+.studio-course-section { margin: 0 0 22px; }
+.studio-course-section-title { margin: 0 4px 10px; font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; color: var(--brand-ink); }
+.studio-course { position: relative; overflow: hidden; }
+.studio-course::before { content: ""; display: block; height: 92px; background-color: var(--stage); background-image: radial-gradient(circle at 30% 40%, rgba(200, 16, 26, .55) 0 10px, transparent 11px), radial-gradient(circle at 62% 62%, rgba(232, 234, 237, .35) 0 6px, transparent 7px), radial-gradient(circle at 80% 30%, rgba(232, 234, 237, .2) 0 14px, transparent 15px); }
+.studio-course.art-compare::before { background-image: linear-gradient(90deg, transparent calc(50% - 1px), rgba(232, 234, 237, .35) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), radial-gradient(circle at 25% 50%, rgba(200, 16, 26, .5) 0 18px, transparent 19px), radial-gradient(circle at 75% 50%, rgba(232, 234, 237, .3) 0 18px, transparent 19px); }
+.studio-course.art-vessels::before { background-color: #3a1d22; background-image: repeating-linear-gradient(120deg, transparent 0 14px, rgba(251, 236, 238, .22) 14px 16px), radial-gradient(circle at 70% 50%, rgba(200, 16, 26, .6) 0 22px, transparent 23px); }
+.studio-course.art-clues::before { background-image: radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(232, 234, 237, .5) 23px 25px, transparent 26px), radial-gradient(circle at 50% 50%, rgba(200, 16, 26, .55) 0 6px, transparent 7px); }
+.studio-course.art-pattern::before { background-image: repeating-linear-gradient(45deg, transparent 0 12px, rgba(232, 234, 237, .18) 12px 14px), repeating-linear-gradient(-45deg, transparent 0 12px, rgba(232, 234, 237, .18) 12px 14px); }
+.studio-course.art-library::before, .studio-course.art-mixed::before, .studio-course.art-quiz::before { background-color: var(--brand-red-soft); background-image: radial-gradient(circle at 25% 50%, rgba(200, 16, 26, .35) 0 14px, transparent 15px), radial-gradient(circle at 50% 50%, rgba(20, 21, 23, .18) 0 14px, transparent 15px), radial-gradient(circle at 75% 50%, rgba(20, 21, 23, .1) 0 14px, transparent 15px); }
+.studio-course-action { display: inline-flex; align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: var(--bento-canvas); color: var(--brand-ink); }
+.studio-course-section.is-featured .studio-course-grid { grid-template-columns: minmax(0, 1fr); }
+.studio-course-section.is-featured .studio-course { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); background: var(--brand-ink); color: #fff; border-radius: 28px; }
+.studio-course-section.is-featured .studio-course::before { order: 2; height: auto; min-height: 220px; }
+.studio-course-section.is-featured .studio-course-copy { padding: 28px; }
+.studio-course-section.is-featured .studio-course h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; color: #fff; }
+.studio-course-section.is-featured .studio-course-tag { color: #fff; background: var(--brand-red); align-self: flex-start; padding: 5px 10px; border-radius: 999px; }
+.studio-course-section.is-featured .studio-course-copy > p:not(.studio-course-tag) { color: var(--stage-muted); font-size: 1rem; }
+.studio-course-section.is-featured .studio-course-action { background: #fff; color: var(--brand-ink); padding: 11px 18px; }
+.studio-course-section.is-featured .studio-course:hover { background: #24272c; }
+
+/* Case collection */
+body[data-studio-view] #caseModule, #caseModule { background: transparent; border: 0; box-shadow: none; padding-inline: 0; }
+#caseModule > .section-heading h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+#caseModule .studio-context { background: var(--color-surface); border: 0; border-radius: var(--bento-radius-sm); }
+#caseApp .case-starter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 24px; margin: 0 0 16px; padding: 24px; border: 0; border-radius: 28px; background: var(--brand-ink); color: #fff; }
+#caseApp .case-starter > h3 { margin: 0; color: #fff; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+#caseApp .case-starter > p { margin: 0; color: var(--stage-muted); }
+#caseApp .case-starter > .case-button { justify-self: start; border-radius: 999px; background: var(--brand-red); border-color: var(--brand-red); }
+#caseApp .case-starter-grid { margin-top: 6px; gap: 10px; }
+#caseApp .case-starter-card { border: 0; border-radius: var(--bento-radius-sm); background: var(--color-surface); color: var(--brand-ink); }
+#caseApp .case-starter-card .case-meta { color: var(--brand-red-strong); font-weight: 700; font-size: .8rem; margin: 0; }
+@media (min-width: 1000px) {
+  #caseApp .case-starter { grid-template-columns: minmax(240px, .8fr) minmax(0, 2fr); align-items: start; }
+  #caseApp .case-starter > * { grid-column: 1; }
+  #caseApp .case-starter > .case-starter-grid { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+}
+#caseApp .case-teaching { border: 0; border-radius: var(--bento-radius); background: var(--color-surface); box-shadow: var(--bento-shadow); padding: 20px 22px; }
+#caseApp .case-teaching h3 { margin-top: 0; font-weight: 800; }
+#caseApp .case-pager { display: flex; flex-wrap: wrap; gap: 8px; }
+#caseApp .case-button, #caseApp .case-button-secondary { border-radius: 999px; }
+#caseApp .case-button-secondary { background: var(--bento-canvas); border-color: transparent; color: var(--brand-ink); }
+#caseApp .case-button-secondary[aria-pressed="true"] { background: var(--brand-ink); color: #fff; }
+#caseApp .case-filters { margin: 8px 0 12px; padding: 12px; border-radius: var(--bento-radius); background: var(--color-surface); box-shadow: var(--bento-shadow); gap: 10px; }
+#caseApp .case-filter { color: var(--color-text-secondary); font-size: 12px; }
+#caseApp .case-filter select, #caseApp .case-filter input { border: 0; border-radius: 999px; background: var(--bento-canvas); padding: 8px 14px; }
+#caseApp .case-teacher-filters { margin: 0 0 12px; padding: 10px 16px; border: 0; border-radius: var(--bento-radius-sm); background: var(--color-surface); }
+#caseApp .case-teacher-filters .case-filters { box-shadow: none; padding: 0; }
+#caseApp .case-result-status { font-weight: 700; color: var(--brand-ink); }
+#caseApp .case-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+#caseApp .case-card { display: flex; flex-direction: column; gap: 4px; padding: 8px 8px 12px; border: 0; border-radius: var(--bento-radius); background: var(--color-surface); box-shadow: var(--bento-shadow); }
+#caseApp .case-card > :not(.case-card-thumb) { margin-inline: 8px; }
+#caseApp .case-card-thumb { margin: 0 0 6px; overflow: hidden; border-radius: var(--bento-radius-sm); background: var(--stage-well); }
+#caseApp .case-card-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+#caseApp .case-card h3 { margin-block: 4px 2px; font-size: 1rem; line-height: 1.3; font-weight: 750; }
+#caseApp .case-card p { margin-block: 0; font-size: .82rem; color: var(--color-text-secondary); }
+#caseApp .case-card .case-review-badge { align-self: flex-start; margin-bottom: 0; border: 0; color: #92400e; background: #fef6e4; font-size: 11px; }
+#caseApp .case-card .case-review-note { font-size: .75rem; }
+#caseApp .case-card .case-button { margin-top: auto; align-self: stretch; margin-block-start: 10px; }
+#caseApp .case-thumb-credit { margin: 14px 0 0; text-align: center; font-size: .8rem; color: var(--color-text-secondary); }
+@media (max-width: 700px) {
+  #caseApp .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #caseApp .case-card { padding: 6px 6px 10px; border-radius: 20px; }
+  #caseApp .case-card > :not(.case-card-thumb) { margin-inline: 4px; }
+  #caseApp .case-card-thumb img { aspect-ratio: 1 / 1; }
+  #caseApp .case-card h3 { font-size: .9rem; }
+  #caseApp .case-card .case-button { min-height: 40px; padding: 6px 10px; font-size: .85rem; }
+  #caseApp .case-starter { padding: 18px; border-radius: 24px; }
+}
+
+/* Reference library cards and condition record */
+body[data-studio-view] .card, .card { border: 0; border-radius: var(--bento-radius); box-shadow: var(--bento-shadow); }
+.filter-button { border-radius: 999px; }
+.filter-button[aria-pressed="true"] { background: var(--brand-ink); border-color: var(--brand-ink); color: #fff; }
+body[data-studio-view] #details, #details { padding: 0; background: transparent; border: 0; box-shadow: none; }
+#details .detail-header { padding: 26px 28px; border: 0; border-radius: 28px; background: var(--color-surface); box-shadow: var(--bento-shadow); }
+#details h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
+#details .detail-meta { flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+#details .detail-meta-item { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--bento-canvas); color: var(--brand-ink); font-size: 12px; font-weight: 700; }
+#details .detail-meta-item.review-status { background: #fef6e4; color: #92400e; }
+#details .close-button { border-radius: 999px; }
+#details .review-explanation { margin: 12px 4px; }
+#details .review-workflow span { border-radius: 999px; }
+#details .detail-jump-nav { margin: 14px 0; padding: 6px; border: 0; border-radius: 999px; background: var(--color-surface); box-shadow: var(--bento-shadow); }
+#details .detail-jump-nav a { padding: 8px 14px; color: var(--color-text-secondary); }
+#details .detail-jump-nav a:hover, #details .detail-jump-nav a:focus-visible { background: var(--brand-ink); color: #fff; }
+#details .detail-content { gap: 14px; }
+#details .detail-section { border: 0; border-radius: var(--bento-radius); background: var(--color-surface); box-shadow: var(--bento-shadow); padding: 22px; }
+#details .detail-section h3 { font-size: 1.1rem; font-weight: 800; }
+#details .detail-section--treatment, #details .detail-section--follow-up { border-top: 0; }
+#details .detail-section--follow-up { background: var(--brand-red-soft); }
+#details .media-section { order: -1; background: var(--brand-ink); color: var(--stage-text); }
+#details .media-section h3 { color: #fff; }
+#details .media-section > p { color: var(--stage-muted); }
+#details .media-section a { color: var(--stage-link); }
+#details .media-item { border: 0; border-radius: var(--bento-radius-sm); }
+#details .clinical-tag { border: 0; background: var(--bento-canvas); color: var(--brand-ink); }
+#details .structured-list li { padding: 10px 12px; border-radius: 14px; background: var(--bento-canvas); }
+#details .learning-path, #details .source-disclosure, #details .evidence-disclosure { border-radius: var(--bento-radius-sm); }
+@media (max-width: 700px) {
+  #details .detail-header { padding: 18px; border-radius: 24px; }
+  #details .detail-jump-nav { top: 8px; margin-inline: 0; padding-inline: 6px; border-radius: 22px; }
+  #details .detail-section { padding: 16px; border-radius: 20px; }
+}
+
+/* Follow-up */
+body[data-studio-view] .nachsorge-module, .nachsorge-module { background: transparent; border: 0; box-shadow: none; padding-inline: 0; }
+.nachsorge-module .follow-up-controls { gap: 10px; padding: 16px; border-radius: var(--bento-radius); background: var(--color-surface); box-shadow: var(--bento-shadow); }
+.nachsorge-module .follow-up-controls input, .nachsorge-module .follow-up-controls select { border: 0; border-radius: 999px; background: var(--bento-canvas); padding: 11px 16px; font-weight: 600; }
+.nachsorge-module .follow-up-result { margin-top: 14px; padding: 22px; border: 0; border-radius: 28px; background: var(--color-surface); box-shadow: var(--bento-shadow); }
+.nachsorge-module .follow-up-result > h3:first-of-type { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; }
+.nachsorge-module .module-badge { border: 0; border-radius: 999px; background: #fef6e4; color: #92400e; }
+.nachsorge-module .nachsorge-disclaimer { border: 0; border-radius: var(--bento-radius-sm); background: var(--brand-red-soft); }
+.nachsorge-module .nachsorge-table-wrap { border-radius: var(--bento-radius-sm); }
+.nachsorge-module .nachsorge-table { border-collapse: separate; border-spacing: 6px; }
+.nachsorge-module .nachsorge-table th, .nachsorge-module .nachsorge-table td { border: 0; border-radius: 14px; background: var(--bento-canvas); padding: 12px; }
+.nachsorge-module .nachsorge-table tr:first-child th { background: var(--brand-ink); color: #fff; }
+.nachsorge-module .nachsorge-table tr:first-child th:nth-child(2) { background: var(--brand-red); }
+.nachsorge-module .nachsorge-table th:first-child, .nachsorge-module .nachsorge-table td:first-child { background: var(--color-surface); }
+.nachsorge-module .nachsorge-table tr:first-child th:first-child { background: var(--brand-ink); }
+.nachsorge-module .nachsorge-no-timetable, .nachsorge-module .follow-up-context { border: 0; border-radius: var(--bento-radius-sm); background: var(--bento-canvas); }
+#nachsorgeStaging:not(:empty) { margin-top: 14px; padding: 16px; border-radius: var(--bento-radius); background: var(--color-surface); box-shadow: var(--bento-shadow); }
+@media (max-width: 600px) {
+  .nachsorge-module .nachsorge-table { border-spacing: 0; }
+  .nachsorge-module .nachsorge-table tr { border: 0; border-radius: var(--bento-radius-sm); background: var(--bento-canvas); }
+  .nachsorge-module .nachsorge-table th, .nachsorge-module .nachsorge-table td, .nachsorge-module .nachsorge-table th:first-child, .nachsorge-module .nachsorge-table td:first-child { background: transparent; }
+  .nachsorge-module .follow-up-result { padding: 16px; border-radius: 24px; }
+}
+@media (max-width: 700px) {
+  .studio-course-section.is-featured .studio-course { grid-template-columns: minmax(0, 1fr); border-radius: 24px; }
+  .studio-course-section.is-featured .studio-course::before { order: 0; min-height: 110px; }
+  .studio-course-section.is-featured .studio-course-copy { padding: 20px; }
+}

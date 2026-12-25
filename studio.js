@@ -75,20 +75,43 @@
     const stats = document.getElementById("libraryStats"); if (stats) stats.setAttribute("aria-label", say("Current reference coverage", "Güncel kapsam"));
     renderHubs(); toolbar();
   }
+  const patternSections = [
+    { featured: true, title: ["Start here", "Buradan başla", "Hier beginnen"], ids: ["guidedPatternModule"] },
+    { title: ["Foundations", "Temeller", "Grundlagen"], ids: ["patternModule", "patternContextModule", "subtleClueModule"] },
+    { title: ["Comparisons", "Karşılaştırmalar", "Vergleiche"], ids: ["contrastLabModule", "mimicModule", "pinkCaseModule"] },
+    { title: ["Case practice", "Vaka pratiği", "Fallpraxis"], ids: ["trainingModule", "caseModule", "quizModule"] }
+  ];
   function renderHubs() {
     ["learn", "patterns"].forEach(group => {
       const hub = document.getElementById(group); hub.replaceChildren();
       node("p", "DOCUTIS / " + (group === "learn" ? say("PRACTICE", "PRATİK") : say("DERMOSCOPY", "DERMOSKOPİ")), hub, "eyebrow");
       const title = node("h2", group === "learn" ? say("Clinical Cases", "Klinik Vakalar") : say("Dermoscopy Patterns", "Dermoskopi Paternleri"), hub); title.tabIndex = -1;
       node("p", group === "learn" ? say("Choose an exercise to practise clinical reasoning.", "Klinik akıl yürütmeyi çalışmak için bir egzersiz seç.") : say("Identify structures in real images and compare lesions that look alike.", "Gerçek görüntülerde yapıları tanı ve birbirine benzeyen lezyonları karşılaştır."), hub, "studio-hub-intro");
-      const grid = node("div", "", hub, "studio-course-grid");
-      catalog.filter(item => item.group === group).concat(catalog.filter(item => item.alsoIn?.includes(group))).forEach(item => {
+      const items = catalog.filter(item => item.group === group).concat(catalog.filter(item => item.alsoIn?.includes(group)));
+      const addCard = (grid, item) => {
         const card = node("a", "", grid, "studio-course"); card.href = "#" + (item.target || item.id);
         card.className += " art-" + item.art;
         const copy = node("div", "", card, "studio-course-copy");
         node("p", say(...item.tag), copy, "studio-course-tag"); node("h3", say(...item.title), copy); node("p", say(...item.description), copy);
         node("span", say("Open practice →", "Eğitimi aç →"), copy, "studio-course-action");
-      });
+        return card;
+      };
+      if (group !== "patterns") {
+        const grid = node("div", "", hub, "studio-course-grid");
+        items.forEach(item => addCard(grid, item));
+      } else {
+        const used = new Set();
+        patternSections.forEach(section => {
+          const members = section.ids.map(id => items.find(item => item.id === id)).filter(Boolean);
+          if (!members.length) return;
+          const block = node("section", "", hub, "studio-course-section" + (section.featured ? " is-featured" : ""));
+          node("h3", say(...section.title), block, "studio-course-section-title");
+          const grid = node("div", "", block, "studio-course-grid");
+          members.forEach(item => { used.add(item.id); addCard(grid, item); });
+        });
+        const rest = items.filter(item => !used.has(item.id));
+        if (rest.length) { const grid = node("div", "", hub, "studio-course-grid"); rest.forEach(item => addCard(grid, item)); }
+      }
       const utility = node("div", "", hub, "studio-utility-links");
       [["evidenceStatus", "Review Status & Sources", "İnceleme Durumu ve Kaynaklar"]].forEach(([id, en, turkish]) => { const a = node("a", say(en, turkish) + " →", utility); a.href = "#" + id; });
     });
