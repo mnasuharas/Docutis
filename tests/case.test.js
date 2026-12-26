@@ -1404,3 +1404,42 @@ test("the case index carries the picture each list card shows", () => {
     assert.ok(item.images.some(image => image.src), item.id);
   }
 });
+
+test("the pattern section fills in when the late pattern library arrives and leaves the rest of the case alone", async () => {
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  const files = ["data.js", "case-data.js", "review-status.js", "oss-feedback.js", "review-ui.js", "case-app.js"];
+  const library = caseHarness(["pattern-data.js"]).window.DOCUTIS_PATTERNS;
+  const open = () => {
+    const { root, window } = caseHarness(files);
+    const requests = [];
+    window.DOCUTIS_LOAD_CASES = group => new Promise((resolve, reject) => requests.push({ group, resolve, reject }));
+    const next = () => caseFind(root, node => node.tagName === "BUTTON" && /^Next step|^Next:/.test(node.textContent))[0].dispatch("click");
+    window.DOCUTIS_CASE_APP.openCase("case-g18-01");
+    next();
+    return { root, window, requests, next };
+  };
+  const loaded = open();
+  assert.match(caseText(loaded.root), /Step 2 of 5/);
+  assert.equal(loaded.requests[0].group, "patterndata");
+  assert.match(caseText(loaded.root), /Loading case exercises/);
+  const note = caseFind(loaded.root, node => node.tagName === "SELECT")[0];
+  loaded.window.DOCUTIS_PATTERNS = library;
+  loaded.requests[0].resolve();
+  await settle();
+  assert.doesNotMatch(caseText(loaded.root), /Loading case exercises/);
+  assert.match(caseText(loaded.root), /A named look is not a diagnosis/);
+  assert.equal(caseFind(loaded.root, node => node.tagName === "SELECT")[0], note, "the learner's own fields are not redrawn");
+
+  const moved = open();
+  moved.next();
+  moved.window.DOCUTIS_PATTERNS = library;
+  moved.requests[0].resolve();
+  await settle();
+  assert.match(caseText(moved.root), /Step 3 of 5/);
+  assert.doesNotMatch(caseText(moved.root), /A named look is not a diagnosis/, "a late library cannot write into a newer step");
+
+  const failed = open();
+  failed.requests[0].reject(new Error("offline"));
+  await settle();
+  assert.doesNotMatch(caseText(failed.root), /Loading case exercises/);
+});

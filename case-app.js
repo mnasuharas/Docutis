@@ -1109,21 +1109,24 @@
     });
   }
 
-  let patternLibraryLoading = false;
-
-  function ensurePatternLibrary() {
-    if (patternLibrary() || patternLibraryLoading || typeof window.DOCUTIS_LOAD_CASES !== "function") return;
-    patternLibraryLoading = true;
-    window.DOCUTIS_LOAD_CASES("patterndata").then(() => {
-      patternLibraryLoading = false;
-      render();
-    }, () => {
-      patternLibraryLoading = false;
-    });
+  // The pattern library loads after the case screen. Only this block is filled in when it arrives, so notes, selections and focus elsewhere stay.
+  function withPatternLibrary(parent, fill) {
+    if (patternLibrary() || typeof window.DOCUTIS_LOAD_CASES !== "function") { fill(parent); return; }
+    const slot = element("div");
+    const status = bilingual("p", ["Loading case exercises…", "Vaka eğitimleri yükleniyor…"], "case-kind-note");
+    status.setAttribute("role", "status");
+    slot.appendChild(status);
+    parent.appendChild(slot);
+    const request = viewRequest;
+    const settle = () => {
+      if (request !== viewRequest) return;
+      slot.replaceChildren();
+      fill(slot);
+    };
+    window.DOCUTIS_LOAD_CASES("patterndata").then(settle, settle);
   }
 
   function renderGroupedPatterns(parent, caseItem, mode) {
-    if (!patternLibrary()) ensurePatternLibrary();
     const rows = visiblePatternRows(caseItem);
     if (!rows.length) return;
     const intro = element("section", undefined, mode === "study" ? "case-pattern-study" : "case-kind-section");
@@ -1219,7 +1222,7 @@
     parent.appendChild(describe);
     parent.appendChild(element("p", "This note stays in the page session. It is not saved and not scored.", "case-kind-note"));
     if (guided?.pathway.starter && !diagnosisRevealed) return;
-    renderGroupedPatterns(parent, caseItem, "observe");
+    withPatternLibrary(parent, target => renderGroupedPatterns(target, caseItem, "observe"));
     const observations = visibleObservations(caseItem);
     const features = dermoscopyContentVisible(caseItem) ? asList(caseItem.dermoscopicFeatures) : [];
     const interpretations = visibleInterpretations(caseItem);
@@ -1677,7 +1680,6 @@
     lastPatternButton = null;
     lastPatternPanel = null;
     if (!patternLibrary()) {
-      ensurePatternLibrary();
       const section = element("section", undefined, "case-pattern-study");
       section.appendChild(element("p", "Pattern library did not load. No pattern teaching was invented for this view.", "case-empty"));
       parent.appendChild(section);
@@ -1828,7 +1830,7 @@
       renderDifferential(parent, caseItem, { debrief: true });
     }
     renderObserve(parent, caseItem);
-    renderPatternStudy(parent, caseItem);
+    withPatternLibrary(parent, target => renderPatternStudy(target, caseItem));
     renderTeachingPoints(parent, caseItem);
     renderThought(parent, caseItem);
     renderAcademyReview(parent, caseItem);
