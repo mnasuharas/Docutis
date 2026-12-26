@@ -154,3 +154,37 @@ test("all active reference subcategories have German mappings, including the Pag
   page.language("tr");
   assert.equal(node.nodeValue, tr);
 });
+
+test("German reference source disclosure localizes every current source type while preserving bibliographic titles", () => {
+  const page = fixture("de");
+  page.load("outpatient-data.js");
+  page.load("outpatient-locale.js");
+  page.go("reference");
+  page.load("german-locale.js");
+  page.load("german-reference-locale.js");
+  const registry = page.w.DOCUTIS_DATA;
+  const types = [...new Set(registry.diseases.flatMap(record => record.references.map(reference => reference.type)))];
+  for (const type of types) {
+    const label = "Source type: " + type;
+    const rendered = page.w.DOCUTIS_LOCALE.translate(label);
+    assert.ok(rendered.startsWith("Quellentyp: "), type);
+    assert.notEqual(rendered, "Quellentyp: " + type, type);
+  }
+  for (const reference of registry.diseases.flatMap(record => record.references)) {
+    assert.equal(page.w.DOCUTIS_LOCALE.translate(reference.title + " (opens in a new tab)"),
+      reference.title + " (öffnet sich in einem neuen Tab)", reference.url);
+  }
+  const label = "Source type: official classification";
+  const node = { nodeType: 3, nodeValue: label };
+  page.body.childNodes.push(node);
+  page.language("de");
+  assert.equal(node.nodeValue, "Quellentyp: offizielle Klassifikation");
+  page.language("en");
+  assert.equal(node.nodeValue, label);
+  page.language("tr");
+  const tr = node.nodeValue;
+  page.language("de");
+  assert.equal(node.nodeValue, "Quellentyp: offizielle Klassifikation");
+  page.language("tr");
+  assert.equal(node.nodeValue, tr);
+});
