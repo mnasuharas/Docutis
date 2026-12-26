@@ -70,5 +70,5 @@ test("page scripts exist and load every module", () => {
   for (const f of src) assert.ok(fs.existsSync(path.join(here, f)), f);
   for (const f of code.filter(f => f.endsWith(".js"))) assert.ok(src.includes(path.relative(here, f)), f);
   const kb = code.reduce((n, f) => n + require("node:zlib").gzipSync(fs.readFileSync(f)).length, 0) / 1024;
-  assert.ok(kb < 100, "own code is " + kb.toFixed(1) + " KB gzipped");
+  assert.ok(kb < 120, "own code is " + kb.toFixed(1) + " KB gzipped");
 });

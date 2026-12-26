@@ -11,7 +11,7 @@
   const KIND = { image: "m", hint: "h", impression: "p", attempt: "a", reveal: "r" }, KIND_OF = Object.fromEntries(Object.entries(KIND).map(([k, v]) => [v, k]));
   const V2_KIND = { image: "reference", hint: "hint", impression: "impression", attempt: "attempt", reveal: "answer" };
   const OUT = { correct: "c", incorrect: "i", insufficient: "n", not_assessed: "u" }, OUT_OF = Object.fromEntries(Object.entries(OUT).map(([k, v]) => [v, k]));
-  const FLAG = { blind: 1, hard: 2, retry: 4, site: 8, dermoscopy: 16, helpReversed: 32, advanced: 64 };
+  const FLAG = { blind: 1, hard: 2, retry: 4, site: 8, dermoscopy: 16, helpReversed: 32, advanced: 64, context: 128, limited: 256 };
   const b36 = n => n.toString(36), num = s => parseInt(s, 36);
   const utcDay = at => new Date(at).toISOString().slice(0, 10);
   const idOf = (style, e, token) => style === "e" ? [e.source, e.caseId, e.kind, token].join(":") : ["v2", e.source, e.caseId, V2_KIND[e.kind], token].join(":");
@@ -33,7 +33,7 @@
     const row = [head, shared ? "" : dict.ref(e.caseId), shared ? b36(e.at - prev.at) : b36(e.at), offset ? String(offset) : "", shared ? "" : token || "!"]; // reveals from learning-history.js have an empty token
     if (e.kind === "impression") row.push(answer(e.first, dict));
     if (e.kind === "attempt") {
-      const flags = (e.blind ? FLAG.blind : 0) + (e.hard ? FLAG.hard : 0) + (e.retry ? FLAG.retry : 0) + (e.help.includes("site") ? FLAG.site : 0) + (e.help.includes("dermoscopy") ? FLAG.dermoscopy : 0) + (e.help[0] === "dermoscopy" && e.help.length > 1 ? FLAG.helpReversed : 0) + (e.level === "advanced" ? FLAG.advanced : 0);
+      const flags = (e.blind ? FLAG.blind : 0) + (e.hard ? FLAG.hard : 0) + (e.retry ? FLAG.retry : 0) + (e.help.includes("site") ? FLAG.site : 0) + (e.help.includes("dermoscopy") ? FLAG.dermoscopy : 0) + (e.help[0] === "dermoscopy" && e.help.length > 1 ? FLAG.helpReversed : 0) + (e.level === "advanced" ? FLAG.advanced : 0) + (e.help.includes("context") ? FLAG.context : 0) + (e.limited ? FLAG.limited : 0);
       row.push(answer(e, dict), answer(e.first, dict), e.confidenceRaw ? dict.ref(e.confidenceRaw.scale + "=" + e.confidenceRaw.value) : "", flags ? b36(flags) : "", e.reasons.map(r => b36(integrity.REASONS.indexOf(r))).join("."), e.seconds ? b36(e.seconds) : "",
         e.chosen ? e.chosen.basis[0] + (e.chosen.basis === "position" ? e.chosen.value : dict.ref(e.chosen.value)) : "", answer(e.detail, dict));
       while (row[row.length - 1] === "") row.pop();
@@ -54,8 +54,9 @@
       Object.assign(e, readAnswer(f[5], dict)); e.first = readAnswer(f[6], dict);
       if (f[7]) { const [scale, value] = dict[num(f[7])].split("="); e.confidenceRaw = { value, scale }; }
       const flags = f[8] ? num(f[8]) : 0, on = k => Boolean(flags & FLAG[k]);
-      e.blind = on("blind"); e.hard = on("hard"); e.retry = on("retry"); e.help = [on("site") && "site", on("dermoscopy") && "dermoscopy"].filter(Boolean); if (on("helpReversed")) e.help.reverse();
+      e.blind = on("blind"); e.hard = on("hard"); e.retry = on("retry"); e.help = [on("site") && "site", on("dermoscopy") && "dermoscopy", on("context") && "context"].filter(Boolean); if (on("helpReversed")) e.help.reverse();
       if (on("advanced")) e.level = "advanced";
+      if (on("limited")) e.limited = true;
       e.reasons = f[9] ? f[9].split(".").map(r => integrity.REASONS[num(r)]) : []; e.seconds = f[10] ? num(f[10]) : null;
       if (f[11]) { const basis = { c: "case", l: "label", p: "position" }[f[11][0]]; e.chosen = { basis, value: basis === "position" ? Number(f[11].slice(1)) : dict[num(f[11].slice(1))] }; }
       if (f[12]) e.detail = readAnswer(f[12], dict);

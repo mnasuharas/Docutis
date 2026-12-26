@@ -9,10 +9,10 @@ const NOW = Date.parse("2026-12-26T10:00:00Z"), ctx = { now: NOW, timeZone: "UTC
 const labelsOf = () => { const m = new Map(); for (const c of registry.cases.values()) m.set(c.group, (m.get(c.group) || new Set()).add(c.label)); return m; };
 
 /* ---- diagnosis levels and matrix ---- */
-test("64 groups, 18 of them with several recorded labels", () => {
-  const m = labelsOf(); assert.equal(m.size, 64); assert.equal([...m.values()].filter(s => s.size > 1).length, 18);
+test("64 groups after two splits and two mergers, 16 of them with several recorded labels", () => {
+  const m = labelsOf(); assert.equal(m.size, 64); assert.equal([...m.values()].filter(s => s.size > 1).length, 16);
 });
-test("every label of the 18 groups has a decision; every specific answer has a visible basis and a case", () => {
+test("every label of the 16 groups has a decision; every specific answer has a visible basis and a case", () => {
   const m = labelsOf(), used = new Set();
   for (const [group, set] of m) for (const label of set) {
     const row = levels.forLabel(label);
@@ -26,13 +26,13 @@ test("every label of the 18 groups has a decision; every specific answer has a v
 });
 test("the five pairs named in the review: what may be asked for", () => {
   const asked = l => Boolean(levels.forLabel(l).entity);
-  assert.deepEqual(["Lentigo maligna (melanoma in situ)", "Lentigo maligna melanoma", "Herpes simplex", "Eczema herpeticum", "Hyperkeratotic hand eczema", "Photoallergic contact dermatitis"].map(asked), Array(6).fill(false));
+  assert.deepEqual(["Lentigo maligna (melanoma in situ)", "Lentigo maligna melanoma"].map(asked), Array(2).fill(false));
   assert.deepEqual(["Plaque psoriasis", "Palmoplantar psoriasis", "Subungual haemorrhage", "Subcorneal haematoma"].map(asked), Array(4).fill(true));
   assert.ok(levels.LABELS.filter(l => /in situ|invasive|superficial spreading|infiltrative/i.test(l[0]) && l[2] === "tissue").every(l => l[1] === null));
 });
 test("the matrix covers all groups and cases, matches its sources and holds no decision", () => {
   assert.equal(matrix.all.length, 64); assert.equal(new Set(matrix.all.flatMap(g => g.labels.flatMap(l => l.ids))).size, 223); assert.equal(reasoning.length, 64);
-  assert.deepEqual(matrix.all.slice(0, 18).map(g => g.multi), Array(18).fill(true)); assert.ok(matrix.all.slice(18).every(g => !g.multi));
+  assert.deepEqual(matrix.all.slice(0, 16).map(g => g.multi), Array(16).fill(true)); assert.ok(matrix.all.slice(16).every(g => !g.multi));
   for (const [name, text] of Object.entries(matrix.files)) assert.equal(fs.readFileSync(path.join(here, "review", name), "utf8"), text, name + ": run node tools/build-matrix.js");
   const rows = matrix.files["clinician-review-matrix.csv"].trim().split("\r\n"); assert.ok(rows[0].endsWith(matrix.DECISION.join(","))); assert.ok(rows.slice(1).every(r => r.endsWith(",,,,")));
   assert.ok(!/approved by|☑|☒/i.test(matrix.files["clinician-review-matrix.en.md"])); assert.match(levels.STATUS, /not_clinician_approved/);
@@ -58,10 +58,10 @@ test("a specific answer is graded only where the record supports it and never mo
 /* ---- catalogue and lazy loading ---- */
 test("the catalogue matches today's production cases", () => assert.equal(fs.readFileSync(build.file, "utf8"), build.text(), "run node tools/build-catalogue.js"));
 test("catalogue and full records give the same cases, options and filters", () => {
-  const lazy = R.open(catalogue, { links }), keys = ["id", "lesion", "chunk", "label", "group", "also", "family", "level", "clinical", "dermoscopy", "patterns", "modules", "options"];
+  const lazy = R.open(catalogue, { links }), keys = ["id", "lesion", "chunk", "label", "group", "also", "family", "level", "clinical", "dermoscopy", "patterns", "modules", "options", "hardOptions", "evidence", "limited", "relation"];
   assert.deepEqual(lazy.lesions, registry.lesions); assert.deepEqual([lazy.groups, lazy.families, lazy.patternIds, lazy.modules], [registry.groups, registry.families, registry.patternIds, registry.modules]);
   for (const [id, c] of registry.cases) { const o = lazy.cases.get(id); for (const k of keys) assert.deepEqual(plain(o[k] ?? null), plain(c[k] ?? null), id + " " + k); assert.equal(o.record, null); assert.equal(c.record.diagnosisLabel, o.label); }
-  assert.ok([...registry.cases.values()].every(c => c.options.includes(c.group) && new Set(c.options).size === 4));
+  assert.ok([...registry.cases.values()].every(c => [[c.options, 4, 4], [c.hardOptions, 5, 6]].every(([o, lo, hi]) => o.includes(c.group) && new Set(o).size === o.length && o.length >= lo && o.length <= hi)));
 });
 test("names of all diagnoses and patterns exist in Turkish and German", () => {
   assert.deepEqual(build.build().missing, []);
@@ -157,7 +157,7 @@ test("v0.1 data is read, kept complete and written in the new version", () => {
   const old = plain(demoState); old.version = 1; delete old.settings.assessment;
   const m = memory({ [NS + ".demo"]: JSON.stringify(old) }), s = S.create(m, { demo: true });
   assert.deepEqual([s.health, s.dropped, s.state.events.length, s.state.settings.assessment], ["ok", 0, old.events.length, "standard"]); assert.ok(s.state.events.every(e => e.level === undefined && e.detail === undefined), "nothing is filled in afterwards");
-  s.save(); assert.equal(JSON.parse(m.data[NS + ".demo"]).version, 2);
+  s.save(); assert.equal(JSON.parse(m.data[NS + ".demo"]).version, model.VERSION);
 });
 test("a damaged row is counted and its case marked as met; the original is kept", () => {
   const b = bench(); for (const id of registry.lesions.slice(0, 4)) b.answer(id, "correct");
@@ -167,7 +167,7 @@ test("a damaged row is counted and its case marked as met; the original is kept"
 });
 test("backup file: versioned, checked, and refused when damaged, cut or newer", () => {
   const b = bench(); for (const id of registry.lesions.slice(0, 6)) b.answer(id, "incorrect", { confidence: "low" });
-  const text = b.engine.exportText(), file = JSON.parse(text); assert.deepEqual([file.format, file.backupVersion, file.counts.attempts, file.state.version], ["docutis-learning-backup", 1, 6, 2]);
+  const text = b.engine.exportText(), file = JSON.parse(text); assert.deepEqual([file.format, file.backupVersion, file.counts.attempts, file.state.version], ["docutis-learning-backup", 1, 6, model.VERSION]);
   const other = bench(), before = plain(other.store.state), err = change => { const f = plain(file); change(f); return other.engine.importText(JSON.stringify(f)).error; };
   assert.deepEqual([err(f => { f.state.log = f.state.log.replace(/a/, "r"); }), err(f => { f.checksum = "0"; }), err(f => { f.backupVersion = 2; }), err(f => { delete f.backupVersion; }), err(f => { delete f.state; }), other.engine.importText(text.slice(0, -40)).error], ["damaged", "damaged", "newer", "schema", "damaged", "json"]);
   assert.deepEqual(plain(other.store.state), before, "nothing changed");

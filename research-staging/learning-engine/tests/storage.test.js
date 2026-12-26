@@ -124,7 +124,7 @@ test("readable records survive next to damaged ones", () => {
   assert.ok(s.state.prior.includes(lost)); assert.ok(m.data[NS + ".corrupt"]);
 });
 test("a newer version is left untouched", () => {
-  const raw = '{"format":"docutis-learning-engine","version":3,"events":[]}', m = memory({ [NS]: raw }), s = S.create(m);
+  const raw = '{"format":"docutis-learning-engine","version":99,"events":[]}', m = memory({ [NS]: raw }), s = S.create(m);
   assert.equal(s.health, "newer"); assert.equal(s.save(), false); assert.equal(m.data[NS], raw);
 });
 test("a full storage keeps the last saved state and withdraws the blind flag", () => {

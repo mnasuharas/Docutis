@@ -1,5 +1,5 @@
-/* Two optional assessment levels. STANDARD asks for the disease group (taxonomy.js). ADVANCED also asks for the specific
-   documented diagnosis, but only where something visible in the images can support it.
+/* Two optional assessment levels. STANDARD asks for the disease group (taxonomy.js) among four answers. ADVANCED offers up to
+   six, nearest look-alikes first, and also asks for the specific documented diagnosis where something visible can support it.
    A label is not asked for when it rests on tissue, history or course, when the source itself is unspecific, or when it overlaps its neighbour.
    DRAFT: proposed mapping, no clinician has approved it. Reasons for each row: review/clinical-review-data.js. */
 (function (root, factory) {
@@ -33,7 +33,7 @@
     ["cutaneous-lichen-planus", "lichen-planus", ["Lichen planus of the skin", "Deri liken planusu", "Lichen planus der Haut"]],
     ["erosive-oral-lichen-planus", "lichen-planus", ["Erosive oral lichen planus", "Eroziv oral liken planus", "Erosiver oraler Lichen planus"]]
   ];
-  // Every recorded label of the 18 groups with several labels: [label, specific diagnosis or null, support]
+  // Every recorded label of the 16 groups with several labels: [label, specific diagnosis or null, support]
   const LABELS = [
     ["Acral lentiginous melanoma", "acral-melanoma", "site"], ["Acral lentiginous melanoma in situ", "acral-melanoma", "site"], ["Acral melanoma", "acral-melanoma", "site"], ["Acral melanoma in situ", "acral-melanoma", "site"],
     ["Nail-unit melanoma", "nail-unit-melanoma", "site"], ["Subungual melanoma in situ", "nail-unit-melanoma", "site"], ["Melanoma of the thumb", "nail-unit-melanoma", "site"], ["Oral mucosal melanoma", "oral-mucosal-melanoma", "site"],
@@ -51,16 +51,14 @@
     ["Well-differentiated cutaneous squamous cell carcinoma with adjacent actinic keratosis", null, "tissue"], ["Invasive cutaneous squamous cell carcinoma", null, "tissue"], ["Cutaneous squamous cell carcinoma, subtype not specified", null, "unspecified"], ["Squamous cell carcinoma", null, "unspecified"],
     ["Actinic keratoses / field cancerization", null, "overlap"], ["Pigmented actinic keratosis", null, "overlap"], ["Actinic keratosis", null, "unspecified"],
     ["Dermatofibroma", null, "unspecified"], ["Atrophic dermatofibroma", null, "overlap"], ["Dermatofibroma with a cutaneous horn", null, "overlap"],
-    ["Seborrheic keratosis", null, "unspecified"], ["Seborrheic keratosis with Meyerson phenomenon", null, "overlap"],
-    ["Solar lentigo", "solar-lentigo-common", "morphology"], ["Ink spot lentigo", "ink-spot-lentigo", "morphology"],
+    ["Seborrheic keratosis", null, "unspecified"], ["Seborrheic keratosis with Meyerson phenomenon", null, "overlap"], ["Melanoacanthoma", null, "tissue"],
+    ["Solar lentigo", "solar-lentigo-common", "morphology"], ["Ink spot lentigo", "ink-spot-lentigo", "morphology"], ["Lentigo, type not specified", null, "unspecified"],
     ["Blue nevus", null, "unspecified"], ["Common blue nevus", null, "tissue"],
     ["Lentigo maligna (melanoma in situ)", null, "tissue"], ["Lentigo maligna melanoma", null, "tissue"],
     ["Subungual haemorrhage", "subungual-haemorrhage", "site"], ["Subcorneal haematoma", "subcorneal-haematoma", "site"],
     ["Squamous cell carcinoma in situ (Bowen disease)", "bowen-skin", "site"], ["Pigmented squamous cell carcinoma in situ of the nail", "nail-unit-scc-in-situ", "site"],
     ["Subungual melanosis", null, "tissue"], ["Chemotherapy-related striate melanonychia", null, "history"],
     ["Plaque psoriasis", "plaque-psoriasis", "site"], ["Palmoplantar psoriasis", "palmoplantar-psoriasis", "site"],
-    ["Hyperkeratotic hand eczema", null, "overlap"], ["Photoallergic contact dermatitis", null, "history"],
-    ["Herpes simplex", null, "overlap"], ["Eczema herpeticum", null, "reference"],
     ["Bullous pemphigoid", null, "history"], ["Localized bullous pemphigoid", null, "history"],
     ["Lichen planus", "cutaneous-lichen-planus", "site"], ["Erosive oral lichen planus", "erosive-oral-lichen-planus", "site"]
   ];

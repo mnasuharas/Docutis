@@ -64,9 +64,26 @@
       });
     }
 
+    /* Topics that still go wrong, their missed cases first (sure but wrong before the rest), then other cases of these topics.
+       About a third are cases of the diagnoses they were confused with, so that the topic alone does not give the answer away. */
+    const weak = days => analytics.weakTopics({ events: S().events, registry, cards: cards(), today: today(), days });
+    const patterns = days => analytics.errorPatterns({ events: S().events, registry, cards: cards(), today: today(), days });
+    function weakQueue(size = S().settings.sessionSize) {
+      const topics = weak().slice(0, 5), map = cards();
+      if (!topics.length) return [];
+      const usable = id => statusOf(id).state !== "suspended", groupsOf = keys => scheduler.shuffle(registry.lesions.filter(id => keys.includes(registry.cases.get(id).group) && usable(id)), rng);
+      const rank = id => { const c = map.get(id); return !c ? 9 : c.step < 2 && c.highConfidenceErrors ? 0 : c.step < 2 && c.errors ? 1 : c.due <= today() ? 2 : c.errors ? 3 : 4; };
+      const own = topics.map(g => g.key), other = [...new Set(topics.flatMap(g => g.picked))].filter(g => !own.includes(g));
+      const main = groupsOf(own).sort((a, b) => rank(a) - rank(b)), contrast = groupsOf(other).sort((a, b) => rank(a) - rank(b)).slice(0, Math.floor(size / 3));
+      return scheduler.shuffle(main.slice(0, size - contrast.length).concat(contrast), rng);
+    }
+    const startWeak = size => begin(weakQueue(size), { mode: "weak", targeted: true });
+    /* The lesions behind one repeated error. */
+    const startPattern = (ids, size = S().settings.sessionSize) => begin(scheduler.shuffle(ids.map(registry.lesionOf).filter(id => statusOf(id).state !== "suspended"), rng).slice(0, size), { mode: "pattern", targeted: true });
+
     function prepare(session) {
       const caseId = session.queue[session.index];
-      session.item = { caseId, token: token(), startedAt: now(), options: registry.options(caseId), first: null, pick: null, detail: null, level: S().settings.assessment, confidence: null, help: [], eventId: null };
+      session.item = { caseId, token: token(), startedAt: now(), options: registry.options(caseId, S().settings.assessment), first: null, pick: null, detail: null, level: S().settings.assessment, confidence: null, help: [], eventId: null };
     }
     function begin(ids, { mode = "quick", targeted = false } = {}) {
       const list = ids.filter(id => registry.cases.has(id));
@@ -82,6 +99,8 @@
       if (!s) return null;
       if (!s.queue.every(id => registry.cases.has(id))) { S().session = null; store.save(); return null; }
       if (!s.item) prepare(s);
+      // Saved by an earlier version: answers that are no longer offered for this case are replaced as long as nothing was submitted.
+      if (!s.item.eventId && !(s.item.options.includes(registry.groupOfCase(s.item.caseId)) && s.item.options.every(o => registry.groups.includes(o) || registry.labelOfGroup(o)))) prepare(s);
       // The page may have closed between saving the answer and saving the session.
       const answered = ["engine", s.item.caseId, "attempt", s.item.token].join(":");
       if (!s.item.eventId && S().events.some(e => e.id === answered)) s.item.eventId = answered;
@@ -142,7 +161,7 @@
       const event = log("attempt", item.caseId, Object.assign({
         outcome: outcomeOf(item.caseId, item.pick), pick: item.pick === "?" ? null : item.pick, first: item.first,
         confidenceRaw: item.confidence ? { value: item.confidence, scale: "engine-3" } : null, blind: check.blind, reasons: check.reasons,
-        help: item.help, retry, seconds: Math.max(1, Math.round((now() - item.startedAt) / 1000))
+        limited: item.pick === "?" && Boolean(registry.cases.get(item.caseId).limited), help: model.HELP.filter(h => item.help.includes(h)), retry, seconds: Math.max(1, Math.round((now() - item.startedAt) / 1000))
       }, item.level === "advanced" ? { level: "advanced" } : {}, detailOf(item)), item.token);
       if (!event) return null;
       item.eventId = event.id;
@@ -219,7 +238,7 @@
       return result.ok ? store.commit(result.state, storeOptions) : result;
     }
     return Object.freeze({
-      store, registry, today, now, cards, statusOf, mark, overview, queue, begin, start, resume, seen, choose, detailChoices, specify, record, help, rate, submit, hard, next, stop, toggle, reveal, setBasis,
+      store, registry, today, now, cards, statusOf, mark, overview, queue, weak, patterns, weakQueue, startWeak, startPattern, begin, start, resume, seen, choose, detailChoices, specify, record, help, rate, submit, hard, next, stop, toggle, reveal, setBasis,
       integrityNow, outcomeOf, clockBehind, dashboard, confidenceReport, mistakes, importText, applyImport, startNewLog,
       card: id => cards().get(registry.lesionOf(id)) || null,
       pace: () => analytics.secondsPerCase(S().events), exportText: () => transfer.exportText(S(), now())

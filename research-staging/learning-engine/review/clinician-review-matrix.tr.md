@@ -1,59 +1,29 @@
-# Hekim inceleme tablosu: 64 yanıt grubu
+# Tanı grupları tablosu (v0.3): 64 yanıt grubu
 
-**Durum: taslak. Hiçbir hekim incelemedi.** Karar satırları bilerek boş bırakıldı. Gerekçeler bir hekim tarafından yazılmadı.
+**Durum: taslak. Hiçbir hekim incelemedi.** Karar satırları bilerek boş. Tek hekimin onayı yeterlidir. Bu tablo başvuru içindir; yanıt bekleyen sorular physician-questions.tr.md dosyasında.
 
-64 grup, 223 vaka, 18 grupta birden fazla kayıtlı etiket. Vaka kayıtları değiştirilmedi; tablo yalnızca yanıt seçeneklerinin nasıl gruplandığını sorar.
+64 grup, 223 vaka, 16 grupta birden fazla kayıtlı etiket. Vaka kayıtları değiştirilmedi; tablo yalnızca yanıt seçeneklerinin nasıl gruplandığını sorar.
 
-**Standart** düzey hastalık grubunu sorar. **İleri** düzey, yalnızca görüntüde dayanağı varsa kayıtlı özgül tanıyı da sorar.
+**Standart** düzey dört seçenekle hastalık grubunu sorar. **İleri** düzey en çok altı seçenek sunar, en çok benzeyenleri öne alır ve görüntüde dayanağı varsa alt tipi de sorar.
 
-## A. Birden fazla etiketli 18 grup
+## A. Birden fazla etiketli 16 grup
 
-### 1. Lentigo maligna
+### 1. Lentigo maligna spektrumu (in situ veya invaziv)
 
-Öncelik 1 · Standart yanıt: **Lentigo maligna** · `lentigo-maligna`
+Öncelik 1 · Standart yanıt: **Lentigo maligna spektrumu (in situ veya invaziv)** · `lentigo-maligna`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Lentigo maligna (melanoma in situ) | 3: case-g25-05, case-b20261202-01, case-b20261202-02 | histopatoloji 3 | sorulmaz: doku bulgusu |
 | Lentigo maligna melanoma | 1: case-g21-07 | uzman etiketi 1 | sorulmaz: doku bulgusu |
 
-**Gerekçe:** İn situ ve invaziv hastalığı ayıran, dokuda görülen dermal invazyondur. Lentigo maligna melanomu etiketli tek vakanın (case-g21-07) kaynak sayfasında histopatoloji raporu yok; açıklama biyopsi için işaretlendiğini söylüyor. Bu ayrımı fotoğraftan sormak desteksiz kesinlik olur.
+**Gerekçe:** Ürün kararıyla bütün spektrum tek grupta. İn situ ve invaziv ayrımı dokuda görülen dermal invazyona dayanır, bu yüzden hiç puanlanmaz. case-g21-07 için doku raporu yok; kaynak, biyopsi için işaretlendiğini yazıyor. Etiketi ve kanıt düzeyi görünür kalır. İkisi de doğru olacağı için yanına melanom seçeneği gelmez.
 
-**Hekime soru:** İkisi tek grupta mı kalsın, yoksa lentigo maligna melanomu Melanom grubuna mı geçsin? case-g21-07 etiketi doku raporu olmadan kalabilir mi?
-
-**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
-
-### 2. Herpes simpleks enfeksiyonu
-
-Öncelik 1 · Standart yanıt: **Herpes simpleks enfeksiyonu** · `herpes-simplex`
-
-| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
-|---|---|---|---|
-| Eczema herpeticum | 1: case-e20261225-07 | klinik 1 | sorulmaz: kanıt zayıf |
-| Herpes simplex | 1: case-i20261224-09 | laboratuvar 1 | sorulmaz: örtüşüyor veya yalnızca özellik |
-
-**Gerekçe:** İkisi de herpes simpleks virüs enfeksiyonudur, ancak egzama herpetikum hasta deride yayılan ve acil olan biçimdir. Kayıtlı egzama herpetikum vakası (case-e20261225-07) virüs testi olmayan klinik bir tanı ve çocuğun bilinen deri hastalığı yok. Diğeri PCR ile gösterilmiş, avuç içine sınırlı bir lezyon. Birer vaka ve eşit olmayan kanıt, özgül bir soruyu taşımaz.
-
-**Hekime soru:** Aciliyeti nedeniyle egzama herpetikum ayrı bir standart yanıt mı olmalı? case-e20261225-07 vakasının kanıtı buna yeter mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 2 / 4. **Hekime soru:** S1
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 3. Egzama veya kontakt dermatit
-
-Öncelik 1 · Standart yanıt: **Egzama veya kontakt dermatit** · `eczema`
-
-| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
-|---|---|---|---|
-| Hyperkeratotic hand eczema | 1: case-i20261224-08 | histopatoloji 1 | sorulmaz: örtüşüyor veya yalnızca özellik |
-| Photoallergic contact dermatitis | 1: case-i20261224-10 | laboratuvar 1 | sorulmaz: öykü veya seyir |
-
-**Gerekçe:** İki kayıt hem nedeni hem yeriyle ayrılıyor. Fotoallerjik kontakt dermatit (case-i20261224-10) maruziyet öyküsüne ve pozitif fotoyama testine dayanıyor; bunu hiçbir fotoğraf göstermez. Hiperkeratotik el egzaması (case-i20261224-08) yer ve skuamla düşünülebilir, ancak el psoriazisi ve tineası benzer görünür. Ortak grup geniştir.
-
-**Hekime soru:** Standart düzeyde "egzama veya kontakt dermatit" tek grup olarak uygun mu, yoksa fotoallerjik vaka görsel sorulardan çıkmalı mı?
-
-**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
-
-### 4. Psoriazis
+### 2. Psoriazis
 
 Öncelik 1 · Standart yanıt: **Psoriazis** · `psoriasis`
 
@@ -64,26 +34,26 @@
 
 **Gerekçe:** Farklı yerleşimli tek hastalık. Yerleşim görüntüde seçilebildiği için plak ve palmoplantar psoriazis ayrı sorulabilir. Sınırlar: yalnızca 3 vaka var ve iki plak vakasında tanı yalnızca klinik. Palmoplantar tutulumda el egzaması ve tinea dışlanmalıdır; kayıt, potasyum hidroksit testlerinin yapıldığını söylüyor.
 
-**Hekime soru:** İleri düzeyde plak ve palmoplantar psoriazis ayrımı sorulabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 3. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 5. Travmatik deri veya tırnak kanaması
+### 3. Travmatik deri veya tırnak kanaması
 
-Öncelik 1 · Standart yanıt: **Travmatik deri veya tırnak kanaması** · `cutaneous-haemorrhage`
+Öncelik 2 · Standart yanıt: **Travmatik deri veya tırnak kanaması** · `cutaneous-haemorrhage`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Subungual haemorrhage | 2: case-g22-01, case-g27-06 | klinik 2 | **Subungual hemoraji** (sorulabilir: yer görülüyor) |
 | Subcorneal haematoma | 1: case-g26-04 | klinik 1 | **Subkorneal hematom** (sorulabilir: yer görülüyor) |
 
-**Gerekçe:** İkisi de keratin içindeki veya altındaki kandır; tabaka ve yer ile ayrılır. Tırnak altı ya da kalın deri içi yerleşim görüntüde seçilir. Üç vaka da klinik tanıdır. Bu gruba eklenen yanlış seçenekler zayıf (vitiligo, alopesi areata), bu da case-g22-01 sorusunu fazla kolaylaştırıyor.
+**Gerekçe:** İkisi de keratin içindeki veya altındaki kandır; tabaka ve yerle ayrılır, yaklaşım aynıdır. Eski zayıf seçenekler (vitiligo, alopesi areata) yerine tırnak veya kalın derinin lezyonları geldi.
 
-**Hekime soru:** Tek kanama grubu kalsın ve yer ileri düzeyde mi sorulsun? Hangi yanlış seçenekler gerçekçi olur?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 3. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 6. Melanom
+### 4. Melanom
 
 Öncelik 1 · Standart yanıt: **Melanom** · `melanoma`
 
@@ -111,11 +81,11 @@
 
 **Gerekçe:** On dokuz etiket tek bir tümörü yer, renk, büyüme biçimi, derinlik ya da kaynağın ifadesiyle anlatıyor. Avuç içi, ayak tabanı, tırnak ünitesi ve ağız mukozası görüntüde seçilir; pigment yokluğu da görülür. Derinlik ve histolojik alt tiplerin çoğu görülmez. 'Akral lentiginöz' histolojik bir alt tiptir, bu yüzden yalnızca 'akral' olarak sorulur. Amelanotik ve akral bir arada bulunabilir.
 
-**Hekime soru:** Dört ileri düzey yanıt (akral, tırnak ünitesi, amelanotik, oral mukozal) uygun mu? İn situ/invaziv, nodüler veya yüzeyel yayılan ayrımının hiç sorulmaması doğru mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 9 / 64. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 7. Melanositik nevüs
+### 5. Melanositik nevüs
 
 Öncelik 1 · Standart yanıt: **Melanositik nevüs** · `melanocytic-nevus`
 
@@ -133,13 +103,13 @@
 | Nail matrix nevus | 1: case-g27-05 | histopatoloji 1 | **Tırnak ünitesi nevüsü** (sorulabilir: yer görülüyor) |
 | Recurrent junctional melanocytic nevus of the nail unit | 1: case-g26-06 | histopatoloji 1 | **Tırnak ünitesi nevüsü** (sorulabilir: yer görülüyor) |
 
-**Gerekçe:** On bir etiket yer, başlangıç, hücresel atipi ve belirtilmemiş nevüsleri karıştırıyor. Yer görülebilir. Doğuştan olması öyküdür, atipi ise doku bulgusudur. Atipik melanositik nevüs etiketli iki vaka dikkat gerektirebilir, çünkü yalnızca nevüs demek kaynağın onları ayırdığını gizler.
+**Gerekçe:** On bir etiket yer, başlangıç, hücresel atipi ve belirtilmemiş nevüsleri karıştırıyor. Yer görülebilir; doğuştan olması öyküdür, atipi doku bulgusudur. Üç atipik nevüste kayıt, görüntünün soruyu çözemediğini söylüyor; bu yüzden orada melanom seçeneği gelmez ve 'görüntüden belirlenemez' kabul edilir.
 
-**Hekime soru:** Atipik nevüsler standart düzeyde nevüs grubunda kalmalı mı? İleri düzey için akral ve tırnak ünitesi nevüsü doğru yanıtlar mı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 6 / 21. **Hekime soru:** S2
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 8. Bazal hücreli karsinom
+### 6. Bazal hücreli karsinom
 
 Öncelik 1 · Standart yanıt: **Bazal hücreli karsinom** · `basal-cell-carcinoma`
 
@@ -157,26 +127,26 @@
 
 **Gerekçe:** Nodüler ve yüzeyel tiplerin tanınabilir örüntüleri vardır, ancak karışık tipler sıktır. İnfiltratif büyüme doku bulgusudur. Pigmentli ve ülsere sözcükleri bir özelliği anlatır ve tiplerle örtüşür. İki kayıt dermatofibromla çakışma tümörüdür ve ikinci lezyonu yalnızca doku gösterir.
 
-**Hekime soru:** Yalnızca 2 ve 1 vakayla nodüler/yüzeyel ayrımı adil mi? İki çakışma vakası puanlama dışında mı kalmalı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 3 / 21. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 9. Skuamöz hücreli karsinom in situ (Bowen hastalığı)
+### 7. Skuamöz hücreli karsinom in situ
 
-Öncelik 1 · Standart yanıt: **Skuamöz hücreli karsinom in situ (Bowen hastalığı)** · `squamous-cell-carcinoma-in-situ`
+Öncelik 2 · Standart yanıt: **Skuamöz hücreli karsinom in situ** · `squamous-cell-carcinoma-in-situ`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Pigmented squamous cell carcinoma in situ of the nail | 1: case-b20261202-16 | histopatoloji 1 | **Tırnak ünitesinde skuamöz hücreli karsinom in situ** (sorulabilir: yer görülüyor) |
 | Squamous cell carcinoma in situ (Bowen disease) | 1: case-g32-01 | histopatoloji 1 | **Deride Bowen hastalığı** (sorulabilir: yer görülüyor) |
 
-**Gerekçe:** Aynı doku tanısının iki ayrı yerleşimi. Deri ve tırnak ünitesi görüntüde seçilir. Tırnak vakası pigmentlidir ve melanonişiyi taklit eder; bu yüzden grubun 'Bowen hastalığı' adı orada yanıltabilir.
+**Gerekçe:** Aynı doku tanısının iki yerleşimi. Tırnak vakasına uymadığı için grup adında artık 'Bowen hastalığı' yok; yer ileri düzeyde sorulur.
 
-**Hekime soru:** Grup adı tırnak vakası için uygun mu, ileri düzeyde yer sorulabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 10. Skuamöz hücreli karsinom
+### 8. Skuamöz hücreli karsinom
 
 Öncelik 2 · Standart yanıt: **Skuamöz hücreli karsinom** · `squamous-cell-carcinoma`
 
@@ -189,13 +159,13 @@
 
 **Gerekçe:** Farklılaşma ve invazyon derinliği doku bulgusudur. On kaydın beşinde alt tip yok, üçünde ise bunun belirtilmediği açıkça yazıyor. case-scc-ak-paraspinal ayrıca bitişik bir aktinik keratoz içeriyor ve uzman etiketine dayanıyor.
 
-**Hekime soru:** Yalnızca grubun sorulması uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 10. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 11. Aktinik keratoz
+### 9. Aktinik keratoz
 
-Öncelik 2 · Standart yanıt: **Aktinik keratoz** · `actinic-keratosis`
+Öncelik 1 · Standart yanıt: **Aktinik keratoz** · `actinic-keratosis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -203,13 +173,13 @@
 | Actinic keratoses / field cancerization | 1: case-ak-field-hand | uzman etiketi 1 | sorulmaz: örtüşüyor veya yalnızca özellik |
 | Pigmented actinic keratosis | 1: case-g30-01 | histopatoloji 1 | sorulmaz: örtüşüyor veya yalnızca özellik |
 
-**Gerekçe:** Pigment ve alan değişikliği görülebilen özelliklerdir, ayrı hastalık değildir ve her birinden tek vaka var. Yüzdeki pigmentli aktinik keratoz klinik olarak lentigo malignayla örtüşür; asıl öğrenme noktası budur.
+**Gerekçe:** Pigment ve alan değişikliği görülebilen özelliklerdir, ayrı hastalık değildir. Yüzdeki pigmentli aktinik keratoz lentigo malignaya benzeyebilir; 1. soru yanıtlanana kadar ikisi birbirinin karşısına konmaz.
 
-**Hekime soru:** 'Alan kanserizasyonu' aktinik keratoz grubunda uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 5. **Hekime soru:** S1
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 12. Dermatofibrom
+### 10. Dermatofibrom
 
 Öncelik 2 · Standart yanıt: **Dermatofibrom** · `dermatofibroma`
 
@@ -221,41 +191,43 @@
 
 **Gerekçe:** Atrofik biçim ve kutanöz boynuz, aynı tümörün görülebilen varyantlarıdır ve birer vaka vardır. Boynuz alttaki lezyonu gizler; bu yüzden case-b20261202-10 vakasında grubun kendisi bile tanınamayabilir.
 
-**Hekime soru:** case-b20261202-10 görüntülerden yanıtlanabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 7. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 13. Seboreik keratoz
+### 11. Seboreik keratoz
 
-Öncelik 3 · Standart yanıt: **Seboreik keratoz** · `seborrheic-keratosis`
+Öncelik 2 · Standart yanıt: **Seboreik keratoz** · `seborrheic-keratosis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Seborrheic keratosis | 11: case-g21-02, case-g21-03, case-b20261203-20, case-b20261203-21, case-t20261203-04, case-x20261203-03, case-s20261204-02, case-d20261224-14, case-d20261224-20, case-d20261224-22, case-d20261224-24 | klinik 2, histopatoloji 8, uzman etiketi 1 | sorulmaz: kaynak daha ince tanı vermiyor |
+| Melanoacanthoma | 1: case-g31-01 | histopatoloji 1 | sorulmaz: doku bulgusu |
 | Seborrheic keratosis with Meyerson phenomenon | 1: case-b20261130-05 | histopatoloji 1 | sorulmaz: örtüşüyor veya yalnızca özellik |
 
-**Gerekçe:** Meyerson fenomeni aynı lezyonun çevresindeki inflamasyon halesidir. Tek vaka var ve yanıt yine tümördür.
+**Gerekçe:** Melanoakantom bu gruba katıldı. Genellikle seboreik keratozun pigmentli bir varyantı olarak anlatılır; ikisi birlikte sunulunca iki savunulabilir yanıt çıkıyordu. Etiketi görünür kalır. Meyerson fenomeni aynı lezyonun çevresindeki inflamasyon halesidir.
 
-**Hekime soru:** Yalnızca grubun sorulması uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 13. **Hekime soru:** S6
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 14. Solar lentigo
+### 12. Benign lentigo
 
-Öncelik 2 · Standart yanıt: **Solar lentigo** · `solar-lentigo`
+Öncelik 2 · Standart yanıt: **Benign lentigo** · `solar-lentigo`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Solar lentigo | 2: case-g21-04, case-g25-06 | klinik 1, histopatoloji 1 | **Solar lentigo** (sorulabilir: biçim görülüyor) |
 | Ink spot lentigo | 1: case-d20261224-16 | kaynak etiketi 1 | **Mürekkep lekesi lentigo** (sorulabilir: biçim görülüyor) |
+| Lentigo, type not specified | 1: case-m20261224-22 | histopatoloji 1 | sorulmaz: kaynak daha ince tanı vermiyor |
 
-**Gerekçe:** Mürekkep lekesi lentigo, tanınabilir koyu retiküler örüntüsü olan bir varyanttır. Toplam üç vaka var. Bu kayıt, görüntü için doğrulama yöntemi vermeyen açık bir veri kümesinden geliyor.
+**Gerekçe:** Benign lentigo. 'Tipi belirtilmemiş lentigo' kaydı bu gruba katıldı; aynı anlama gelen iki seçenek işe yaramıyordu. Mürekkep lekesi lentigo yalnızca ileri düzeyde sorulur.
 
-**Hekime soru:** İleri düzeyde mürekkep lekesi lentigo sorulabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 4. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 15. Mavi nevüs
+### 13. Mavi nevüs
 
 Öncelik 3 · Standart yanıt: **Mavi nevüs** · `blue-nevus`
 
@@ -266,11 +238,11 @@
 
 **Gerekçe:** Olağan mavi nevüs, sık görülen biçimin histolojik adıdır. Diğer kaynak alt tip vermiyor. İki etiket aynı seçimi anlatır.
 
-**Hekime soru:** İkisinin tek yanıt sayılması uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 16. Benign melanonişi
+### 14. Benign melanonişi
 
 Öncelik 2 · Standart yanıt: **Benign melanonişi** · `benign-melanonychia`
 
@@ -281,11 +253,11 @@
 
 **Gerekçe:** İkisi de benign kahverengi tırnak bandıdır. Biri doku bulgusuna, diğeri ilaç öyküsüne göre adlandırılmış. Hiçbiri görüntüden okunamaz. Benign ve malign melanonişi ayrımı sıklıkla biyopsi ister; bu yüzden 'görüntü yetersiz' burada makul bir yanıttır.
 
-**Hekime soru:** Yalnızca görüntüden 'benign melanonişi' yanıtı adil mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 2 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 17. Büllöz pemfigoid
+### 15. Büllöz pemfigoid
 
 Öncelik 2 · Standart yanıt: **Büllöz pemfigoid** · `bullous-pemphigoid`
 
@@ -296,11 +268,11 @@
 
 **Gerekçe:** Lokalize hastalık, tüm vücuttaki yaygınlığa göre tanımlanır. Tek bir bacağın fotoğrafı bunu gösteremez. İki kayıtta da histopatoloji ve antikor vardır.
 
-**Hekime soru:** Yalnızca grubun sorulması uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 18. Liken planus
+### 16. Liken planus
 
 Öncelik 2 · Standart yanıt: **Liken planus** · `lichen-planus`
 
@@ -311,27 +283,13 @@
 
 **Gerekçe:** Deri ve ağız tutulumu farklı görünür ve yer seçilebilir. Ağız vakasında (case-p20261225-08) mukoza biyopsisi yok; tanı dil görünümünü kol biyopsisiyle birleştiriyor. Deri vakası ışınlanmış deride gelişmiş, bu alışılmadıktır.
 
-**Hekime soru:** Ağız vakası ileri düzey yanıt için yeterli kanıt mı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-## B. Tek etiketli 46 grup
+## B. Tek etiketli 48 grup
 
-### 19. Lentigo
-
-Öncelik 1 · Standart yanıt: **Lentigo** · `lentigo`
-
-| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
-|---|---|---|---|
-| Lentigo, type not specified | 1: case-m20261224-22 | histopatoloji 1 | kayıtta daha ince tanı yok |
-
-**Gerekçe:** Kaynak tip vermiyor. Vaka solar lentigodan ayrı duruyor ve yakın akrabalar yanlış seçenek olarak hiç sunulmuyor; solar lentigo seçen kimse yanlış sayılmıyor. Yine de ad pek bilgi vermiyor.
-
-**Hekime soru:** Solar lentigoyla birleşsin mi, ayrı mı kalsın, yoksa çıkarılsın mı?
-
-**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
-
-### 20. Keratoakantom
+### 17. Keratoakantom
 
 Öncelik 1 · Standart yanıt: **Keratoakantom** · `keratoacanthoma`
 
@@ -339,13 +297,13 @@
 |---|---|---|---|
 | Keratoacanthoma | 1: case-g18-16 | kaynak etiketi 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Ayrı bir tümör mü yoksa iyi farklılaşmış skuamöz hücreli karsinom mu olduğu tartışmalıdır. Tek vakada histopatoloji bilgisi yok. Karşısına skuamöz hücreli karsinom seçeneği konmuyor.
+**Gerekçe:** Ayrı bir tümör mü yoksa iyi farklılaşmış skuamöz hücreli karsinom mu olduğu tartışmalıdır. Tek vakada doku bilgisi yok. Karşısına skuamöz hücreli karsinom seçeneği konmaz.
 
-**Hekime soru:** Ayrı mı kalsın, skuamöz hücreli karsinom altına mı alınsın?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S5
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 21. Malign melanositik matrikoma
+### 18. Malign melanositik matrikoma
 
 Öncelik 1 · Standart yanıt: **Malign melanositik matrikoma** · `malignant-melanocytic-matricoma`
 
@@ -353,13 +311,13 @@
 |---|---|---|---|
 | Malignant melanocytic matricoma | 1: case-b20261130-04 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Dokuda tanımlanan çok nadir bir tümör. Fotoğraftan tanınması gerçekçi değil ve yanlış seçeneklerden biri melanom.
+**Gerekçe:** Dokuda tanımlanan çok nadir bir tümör. Karşısına artık melanom, bazal hücreli karsinom ve trikoblastom gelmiyor; 'görüntüden belirlenemez' kabul edilir.
 
-**Hekime soru:** Görsel sorulardan çıkarılıp okuma vakası mı olmalı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S3
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 22. Trikoblastom
+### 19. Trikoblastom
 
 Öncelik 1 · Standart yanıt: **Trikoblastom** · `trichoblastoma`
 
@@ -367,13 +325,13 @@
 |---|---|---|---|
 | Trichoblastoma | 2: case-b20261203-02, case-b20261203-04 | histopatoloji 2 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Bazal hücreli karsinoma benzer ve dokuda ayrılır. Bazal hücreli karsinom yanlış seçenek olarak sunuluyor; yani makul bir görüntü yorumu yanlış sayılıyor.
+**Gerekçe:** Bazal hücreli karsinoma benzer ve dokuda ayrılır. İkisi artık birbirinin karşısına konmuyor.
 
-**Hekime soru:** Trikoblastomu bazal hücreli karsinoma karşı puanlamak adil mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 2 / 2. **Hekime soru:** S3
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 23. Meme Paget hastalığı
+### 20. Meme Paget hastalığı
 
 Öncelik 1 · Standart yanıt: **Meme Paget hastalığı** · `mammary-paget-disease`
 
@@ -383,11 +341,11 @@
 
 **Gerekçe:** Tanıyı yer ve tek taraflı meme başı değişikliği taşır, ancak kayıtta yalnızca dermoskopik yakın çekim var.
 
-**Hekime soru:** Klinik görüntü olmadan yanıtlanabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 24. Dermatofibrosarkoma protuberans
+### 21. Dermatofibrosarkoma protuberans
 
 Öncelik 1 · Standart yanıt: **Dermatofibrosarkoma protuberans** · `dermatofibrosarcoma-protuberans`
 
@@ -395,13 +353,13 @@
 |---|---|---|---|
 | Dermatofibrosarcoma protuberans | 1: case-d20261224-07 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Dokuda tanımlanır. Yalnızca dermoskopik yakın çekim var ve dermatofibrom yanlış seçeneklerden biri.
+**Gerekçe:** Dokuda tanımlanır. Yalnızca dermoskopik yakın çekim var. Karşısına dermatofibrom ve bazal hücreli karsinom konmaz.
 
-**Hekime soru:** Klinik görüntü olmadan yanıtlanabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S3
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 25. Kutanöz Rosai-Dorfman hastalığı
+### 22. Kutanöz Rosai-Dorfman hastalığı
 
 Öncelik 1 · Standart yanıt: **Kutanöz Rosai-Dorfman hastalığı** · `cutaneous-rosai-dorfman-disease`
 
@@ -411,11 +369,25 @@
 
 **Gerekçe:** Doku ve immün boyamayla tanınan nadir bir histiyositoz. Görüntü yalnızca özgül olmayan bir nodül veya plak düşündürebilir.
 
-**Hekime soru:** Görsel sorulardan çıkarılmalı mı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S3
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 26. Pigmentli demodikoz
+### 23. Piyojenik granülom
+
+Öncelik 1 · Standart yanıt: **Piyojenik granülom** · `pyogenic-granuloma`
+
+| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
+|---|---|---|---|
+| Pyogenic granuloma | 1: case-d20261224-02 | kaynak etiketi 1 | kayıtta daha ince tanı yok |
+
+**Gerekçe:** Amelanotik melanom aynı görünebilir ve veri kümesi doğrulama bildirmiyor. Karşısına melanom konmaz; 'görüntüden belirlenemez' kabul edilir.
+
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S4
+
+**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
+
+### 24. Pigmentli demodikoz
 
 Öncelik 1 · Standart yanıt: **Pigmentli demodikoz** · `pigmented-demodicosis`
 
@@ -425,11 +397,11 @@
 
 **Gerekçe:** Çok sayıda akarın gösterilmesiyle, bu kayıtta dokuda, konur. Yalnızca dermoskopik görüntü var.
 
-**Hekime soru:** Yalnız dermoskopiyle yanıtlanabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 27. Mikobakteriyel selülit
+### 25. Mikobakteriyel selülit
 
 Öncelik 1 · Standart yanıt: **Mikobakteriyel selülit** · `mycobacterial-cellulitis`
 
@@ -437,13 +409,13 @@
 |---|---|---|---|
 | Mycobacterial cellulitis | 1: case-e20261225-01 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Neden kültür veya dokuyla bulunur. Görüntü en fazla selülit gösterir.
+**Gerekçe:** Neden kültür veya dokuyla bulunur. Karşısına diğer derin deri enfeksiyonları ve küçük damar vasküliti konmaz; 'görüntüden belirlenemez' kabul edilir.
 
-**Hekime soru:** Yanıt 'atipik enfeksiyon' mu olsun, yoksa vaka sorudan mı çıksın?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S3
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 28. Nekrotizan fasiit
+### 26. Nekrotizan fasiit
 
 Öncelik 1 · Standart yanıt: **Nekrotizan fasiit** · `necrotizing-fasciitis`
 
@@ -451,27 +423,13 @@
 |---|---|---|---|
 | Necrotizing fasciitis | 1: case-e20261225-19 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Seyir, ağrı ve cerrahi bulgularla konan acil bir tanı. Soru, bir fotoğrafın bunu dışlayabileceği izlenimini vermemeli.
+**Gerekçe:** Seyir, ağrı ve cerrahi bulgularla konan acil bir tanı. Yanıttan sonra gelen sabit not, hiçbir fotoğrafın bunu dışlayamayacağını söyler.
 
-**Hekime soru:** Bu vakaya sabit bir güvenlik notu gerekir mi?
-
-**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
-
-### 29. Pitriyazis rozea benzeri döküntü
-
-Öncelik 1 · Standart yanıt: **Pitriyazis rozea benzeri döküntü** · `pityriasis-rosea-like-eruption`
-
-| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
-|---|---|---|---|
-| Pityriasis rosea-like eruption | 1: case-i20261224-06 | histopatoloji 1 | kayıtta daha ince tanı yok |
-
-**Gerekçe:** Etiket, pityriasis roseayı taklit eden ilaç veya aşı reaksiyonunu anlatır. Görüntü nedeni değil örüntüyü gösterir.
-
-**Hekime soru:** Standart yanıt 'pityriasis rosea veya benzeri döküntü' olsun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 30. Likenoid ilaç döküntüsü
+### 27. Likenoid ilaç döküntüsü
 
 Öncelik 1 · Standart yanıt: **Likenoid ilaç döküntüsü** · `lichenoid-drug-eruption`
 
@@ -479,41 +437,41 @@
 |---|---|---|---|
 | Lichenoid drug eruption | 1: case-e20261225-14 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Liken planustan ilaç öyküsü ve dokuyla ayrılır. Görüntüden liken planus demek makuldür.
+**Gerekçe:** Liken planustan ilaç öyküsü ve dokuyla ayrılır. İkisi birbirinin karşısına konmaz; ilaç öyküsü son yanıttan önce açılabilir.
 
-**Hekime soru:** Liken planus da kabul edilmeli mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 31. Eozinofili ve sistemik semptomlarla seyreden ilaç reaksiyonu (DRESS)
+### 28. DRESS (eozinofili ve sistemik belirtili ilaç reaksiyonu)
 
-Öncelik 1 · Standart yanıt: **Eozinofili ve sistemik semptomlarla seyreden ilaç reaksiyonu (DRESS)** · `drug-reaction-with-eosinophilia-and-systemic-symptoms-dress`
+Öncelik 1 · Standart yanıt: **DRESS (eozinofili ve sistemik belirtili ilaç reaksiyonu)** · `drug-reaction-with-eosinophilia-and-systemic-symptoms-dress`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Drug reaction with eosinophilia and systemic symptoms (DRESS) | 1: case-e20261225-18 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Kan sayımı, organ bulguları ve ilaç öyküsüyle tanımlanır. Deri görünümü özgül değildir.
+**Gerekçe:** Kan sayımı, organ bulguları ve ilaç öyküsüyle tanımlanır. Öykü son yanıttan önce açılabilir, 'görüntüden belirlenemez' kabul edilir ve ardından acil durum notu gelir.
 
-**Hekime soru:** Görsel sorulardan çıksın mı, yoksa önce öykü mü gösterilsin?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 32. Toksik epidermal nekroliz
+### 29. Stevens-Johnson sendromu / toksik epidermal nekroliz
 
-Öncelik 1 · Standart yanıt: **Toksik epidermal nekroliz** · `toxic-epidermal-necrolysis`
+Öncelik 1 · Standart yanıt: **Stevens-Johnson sendromu / toksik epidermal nekroliz** · `toxic-epidermal-necrolysis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Toxic epidermal necrolysis | 1: case-e20261225-17 | klinik 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Akraba biçimlerden, vücutta soyulan alanın yaygınlığıyla ayrılır. Fotoğraf, makalenin anlattığı soyulmayı değil, bir uzuvdaki koyu lekeleri gösteriyor. Acil bir durumdur.
+**Gerekçe:** Soyulan alanın yaygınlığı görünmediği için yanıt artık bütün spektrumu adlandırıyor: Stevens-Johnson sendromu / toksik epidermal nekroliz. Fotoğraf bir uzuvdaki koyu lekeleri gösteriyor. Yanıttan sonra acil durum notu gelir.
 
-**Hekime soru:** Daha geniş bir ağır ilaç reaksiyonu grubu olarak mı adlandırılmalı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S7
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 33. Piyoderma gangrenozum
+### 30. Piyoderma gangrenozum
 
 Öncelik 1 · Standart yanıt: **Piyoderma gangrenozum** · `pyoderma-gangrenosum`
 
@@ -523,11 +481,25 @@
 
 **Gerekçe:** Enfeksiyon ve diğer nedenler dışlandıktan sonra konur. Oyuk kenar düşündürebilir.
 
-**Hekime soru:** Görüntüden puanlanması uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 34. Tinea kapitis
+### 31. Egzama herpetikum
+
+Öncelik 1 · Standart yanıt: **Egzama herpetikum** · `eczema-herpeticum`
+
+| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
+|---|---|---|---|
+| Eczema herpeticum | 1: case-e20261225-07 | klinik 1 | kayıtta daha ince tanı yok |
+
+**Gerekçe:** Yaygın ve acil olduğu için ürün kararıyla ayrı yanıt. Herpes simpleks virüsüyle ilişkisi veride korunur. case-e20261225-07 klinik tanıdır; PCR, kültür veya yayma yapılmamış ve yapılmış gibi gösterilmez. Görüntü tek başına yetmediği için 'görüntüden belirlenemez' kabul edilir. Yanına sınırlı herpes simpleks seçeneği gelmez.
+
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
+
+**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
+
+### 32. Tinea kapitis
 
 Öncelik 2 · Standart yanıt: **Tinea kapitis** · `tinea-capitis`
 
@@ -537,11 +509,11 @@
 
 **Gerekçe:** Etiket kerion biçimini söylüyor, grup ise genel olarak tinea kapitisi kabul ediyor.
 
-**Hekime soru:** Yanıt 'tinea kapitis (kerion)' olarak mı yazılmalı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 35. Spitz nevüsü
+### 33. Spitz nevüsü
 
 Öncelik 2 · Standart yanıt: **Spitz nevüsü** · `spitz-nevus`
 
@@ -551,25 +523,11 @@
 
 **Gerekçe:** Kendine özgü örüntüsü ve yönetim soruları olan bir nevüs olduğu için ayrı yanıtı var. Diğer nevüs grupları karşısına seçenek olarak konmuyor.
 
-**Hekime soru:** Spitz nevüsü melanositik nevüsten ayrı kalmalı mı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 36. Melanoakantom
-
-Öncelik 2 · Standart yanıt: **Melanoakantom** · `melanoacanthoma`
-
-| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
-|---|---|---|---|
-| Melanoacanthoma | 1: case-g31-01 | histopatoloji 1 | kayıtta daha ince tanı yok |
-
-**Gerekçe:** Genellikle dokuda tanınır. Görünümü pigmentli seboreik keratoz ve melanomla örtüşür ve ikisi de yanlış seçenek olarak sunuluyor.
-
-**Hekime soru:** Bu görüntülerden yanıtlanabilir mi?
-
-**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
-
-### 37. Liken planus benzeri keratoz
+### 34. Liken planus benzeri keratoz
 
 Öncelik 2 · Standart yanıt: **Liken planus benzeri keratoz** · `lichen-planus-like-keratosis`
 
@@ -579,11 +537,11 @@
 
 **Gerekçe:** Değişken görünümlü, gerileyen benign bir keratoz. Üç vakadan birinde doku doğrulaması belirtilmemiş.
 
-**Hekime soru:** Üç vakada da görüntü kanıtı yeterli mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 3 / 3. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 38. Kaposi sarkomu
+### 35. Kaposi sarkomu
 
 Öncelik 2 · Standart yanıt: **Kaposi sarkomu** · `kaposi-sarcoma`
 
@@ -593,53 +551,25 @@
 
 **Gerekçe:** Tanınabilir vasküler örüntü, ancak klinik fotoğrafı olmayan iki dermoskopik görüntü var.
 
-**Hekime soru:** Burada yalnız dermoskopi yeterli mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 2 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 39. Piyojenik granülom
+### 36. Yüzeyel lenfatik malformasyon (lenfanjiyom)
 
-Öncelik 2 · Standart yanıt: **Piyojenik granülom** · `pyogenic-granuloma`
-
-| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
-|---|---|---|---|
-| Pyogenic granuloma | 1: case-d20261224-02 | kaynak etiketi 1 | kayıtta daha ince tanı yok |
-
-**Gerekçe:** Amelanotik melanom aynı görünebilir, bu yüzden normalde doku gerekir. Veri kümesi bu görüntü için doğrulama yöntemi vermiyor.
-
-**Hekime soru:** Doku doğrulaması olmadan puanlanan vaka olarak uygun mu?
-
-**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
-
-### 40. Lenfanjiyom
-
-Öncelik 2 · Standart yanıt: **Lenfanjiyom** · `lymphangioma`
+Öncelik 2 · Standart yanıt: **Yüzeyel lenfatik malformasyon (lenfanjiyom)** · `lymphangioma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Lymphangioma | 1: case-d20261224-04 | kaynak etiketi 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Berrak veya kırmızımsı lakünler tipiktir. Yalnızca veri kümesi etiketi var ve lenfatik malformasyon terimleri değişti.
+**Gerekçe:** Berrak veya kırmızımsı lakünler tipiktir. Güncel terim yüzeyel lenfatik malformasyondur; eski ad parantez içinde kalır.
 
-**Hekime soru:** Bu ad hâlâ tercih edilen ad mı?
-
-**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
-
-### 41. Oral skuamöz papillom
-
-Öncelik 2 · Standart yanıt: **Oral skuamöz papillom** · `oral-squamous-papilloma`
-
-| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
-|---|---|---|---|
-| Oral squamous papilloma | 1: case-p20261225-07 | histopatoloji 1 | kayıtta daha ince tanı yok |
-
-**Gerekçe:** Klinik olarak düşünülür, dokuda doğrulanır. Bazı yanlış seçenekler ağızda görülmeyen deri tümörleri.
-
-**Hekime soru:** Hangi ağız lezyonları gerçekçi yanlış seçenek olur?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 42. Tinea korporis
+### 37. Tinea korporis
 
 Öncelik 2 · Standart yanıt: **Tinea korporis** · `tinea-corporis`
 
@@ -649,11 +579,11 @@
 
 **Gerekçe:** Pratikte mikolojik test gerekir. Görüntü, aktif kenarıyla düşündürebilir.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 43. Uyuz
+### 38. Uyuz
 
 Öncelik 2 · Standart yanıt: **Uyuz** · `scabies`
 
@@ -663,13 +593,13 @@
 
 **Gerekçe:** Tüneller özellikle dermoskopiyle görülebilir. Kaşıntı ve temas öyküsü görüntüde yoktur.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 44. Kutanöz layşmanyaz (şark çıbanı)
+### 39. Kutanöz leyşmanyaz (şark çıbanı)
 
-Öncelik 2 · Standart yanıt: **Kutanöz layşmanyaz (şark çıbanı)** · `cutaneous-leishmaniasis`
+Öncelik 2 · Standart yanıt: **Kutanöz leyşmanyaz (şark çıbanı)** · `cutaneous-leishmaniasis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -677,11 +607,11 @@
 
 **Gerekçe:** Birçok hastalığı taklit eder ve parazitin gösterilmesini gerektirir. Seyahat veya yaşanan yer belirleyicidir ve görüntüde yoktur.
 
-**Hekime soru:** Yanıttan önce seyahat öyküsü gösterilmeli mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 3 / 3. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 45. Büllöz erizipel
+### 40. Büllöz erizipel
 
 Öncelik 2 · Standart yanıt: **Büllöz erizipel** · `bullous-erysipelas`
 
@@ -691,25 +621,25 @@
 
 **Gerekçe:** Büllöz selülit ve erken nekrotizan enfeksiyonla örtüşür. Ateş ve seyir belirler.
 
-**Hekime soru:** Görüntüden puanlanması uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 46. İkincil sifiliz
+### 41. Sekonder sifiliz
 
-Öncelik 2 · Standart yanıt: **İkincil sifiliz** · `secondary-syphilis`
+Öncelik 2 · Standart yanıt: **Sekonder sifiliz** · `secondary-syphilis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Secondary syphilis | 2: case-i20261224-05, case-e20261225-09 | laboratuvar 2 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Birçok döküntüyü taklit eder. İki vaka da laboratuvar testine dayanıyor. Gösterildiğinde avuç içi ve taban lezyonları yardımcı olur.
+**Gerekçe:** Birçok döküntüyü taklit eder. İki vaka da laboratuvar testine dayandığı için 'görüntüden belirlenemez' kabul edilir. Karşısına pitiriyazis rozea benzeri döküntü konmaz.
 
-**Hekime soru:** Burada 'görüntü yetersiz' kabul edilebilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 2 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 47. Eritema migrans
+### 42. Eritema migrans
 
 Öncelik 2 · Standart yanıt: **Eritema migrans** · `erythema-migrans`
 
@@ -719,11 +649,11 @@
 
 **Gerekçe:** Büyüklük ve günler içindeki genişlemeyle konan klinik tanı. Genişleme tek görüntüde yoktur.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 48. Eritema anülare sentrifugum
+### 43. Eritema anülare sentrifugum
 
 Öncelik 2 · Standart yanıt: **Eritema anülare sentrifugum** · `erythema-annulare-centrifugum`
 
@@ -731,13 +661,27 @@
 |---|---|---|---|
 | Erythema annulare centrifugum | 1: case-i20261224-14 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Bir reaksiyon örüntüsü. İkisi de halka biçimli olabildiği hâlde eritema migrans yanlış seçeneklerden biri.
+**Gerekçe:** Bir reaksiyon örüntüsü. Halkalar aynı görünebildiği için karşısına artık eritema migrans ve tinea korporis gelmiyor.
 
-**Hekime soru:** Öykü olmadan bu ayrım adil mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 49. Eritema multiforme
+### 44. Pitiriyazis rozea benzeri döküntü
+
+Öncelik 2 · Standart yanıt: **Pitiriyazis rozea benzeri döküntü** · `pityriasis-rosea-like-eruption`
+
+| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
+|---|---|---|---|
+| Pityriasis rosea-like eruption | 1: case-i20261224-06 | histopatoloji 1 | kayıtta daha ince tanı yok |
+
+**Gerekçe:** Etiket, pitiriyazis rozeayı taklit eden reaktif bir döküntüyü anlatır. Görüntü nedeni değil örüntüyü gösterir. Aşıdan sonra başladığı bilgisi öykü olarak açılabilir.
+
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
+
+**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
+
+### 45. Eritema multiforme
 
 Öncelik 2 · Standart yanıt: **Eritema multiforme** · `erythema-multiforme`
 
@@ -747,11 +691,11 @@
 
 **Gerekçe:** Hedef lezyonlar görülebilir. Ağır ilaç reaksiyonlarıyla ayrım bütün tabloyu ister.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 50. Pemfigus vulgaris
+### 46. Pemfigus vulgaris
 
 Öncelik 2 · Standart yanıt: **Pemfigus vulgaris** · `pemphigus-vulgaris`
 
@@ -761,25 +705,25 @@
 
 **Gerekçe:** Erozyonlar düşündürebilir; büllöz hastalıklar arasında immünofloresan belirler.
 
-**Hekime soru:** Görüntüden puanlanması uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 51. Lökositoklastik vaskülit
+### 47. Kutanöz küçük damar vasküliti (lökositoklastik)
 
-Öncelik 2 · Standart yanıt: **Lökositoklastik vaskülit** · `leukocytoclastic-vasculitis`
+Öncelik 2 · Standart yanıt: **Kutanöz küçük damar vasküliti (lökositoklastik)** · `leukocytoclastic-vasculitis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Leukocytoclastic vasculitis | 1: case-e20261225-02 | histopatoloji 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Etiket bir doku bulgusudur. Görüntü palpabl purpura gösterir.
+**Gerekçe:** Etiket bir doku bulgusu; bu yüzden yanıt artık 'kutanöz küçük damar vasküliti (lökositoklastik)'. Fotoğraf iki bacakta yaygın kızarıklık gösteriyor ve başta selülit sanılmış. 'Görüntüden belirlenemez' kabul edilir.
 
-**Hekime soru:** Standart yanıt 'kutanöz küçük damar vasküliti' olsun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** S3
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 52. Venöz bacak ülseri
+### 48. Venöz bacak ülseri
 
 Öncelik 2 · Standart yanıt: **Venöz bacak ülseri** · `venous-leg-ulcer`
 
@@ -789,11 +733,11 @@
 
 **Gerekçe:** Yer ve çevre deri düşündürür. Damar testleri doğrular.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 53. Diskoid lupus eritematozus
+### 49. Diskoid lupus eritematozus
 
 Öncelik 2 · Standart yanıt: **Diskoid lupus eritematozus** · `discoid-lupus-erythematosus`
 
@@ -803,11 +747,11 @@
 
 **Gerekçe:** Skuam, foliküler tıkaç ve skar görülebilir. Kayıtta doku var.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 54. Darier hastalığı
+### 50. Darier hastalığı
 
 Öncelik 2 · Standart yanıt: **Darier hastalığı** · `darier-disease`
 
@@ -817,25 +761,67 @@
 
 **Gerekçe:** Aile öyküsü ve dağılım önemlidir, ancak kayıtta tek bir dermoskopik yakın çekim var.
 
-**Hekime soru:** Klinik görüntü olmadan yanıtlanabilir mi?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 55. Membranöz aplazya kutis konjenita
+### 51. Aplazia kutis konjenita
 
-Öncelik 2 · Standart yanıt: **Membranöz aplazya kutis konjenita** · `membranous-aplasia-cutis-congenita`
+Öncelik 2 · Standart yanıt: **Aplazia kutis konjenita** · `membranous-aplasia-cutis-congenita`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
 | Membranous aplasia cutis congenita | 1: case-p20261225-10 | klinik 1 | kayıtta daha ince tanı yok |
 
-**Gerekçe:** Doğuştan vardır. Etiket nadir bir varyantı söylüyor; görünüm daha geniş olan aplasia cutis congenita tanısına uyar.
+**Gerekçe:** Etiket nadir bir varyantı söylüyor. Yanıt artık görünümün desteklediği 'aplazia kutis konjenita'.
 
-**Hekime soru:** Standart yanıt 'aplasia cutis congenita' mı olmalı?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 56. Anjiyokeratom
+### 52. Herpes simpleks, sınırlı
+
+Öncelik 2 · Standart yanıt: **Herpes simpleks, sınırlı** · `herpes-simplex`
+
+| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
+|---|---|---|---|
+| Herpes simplex | 1: case-i20261224-09 | laboratuvar 1 | kayıtta daha ince tanı yok |
+
+**Gerekçe:** Artık yalnızca sınırlı biçim: PCR ile gösterilmiş tek avuç içi lezyonu. Kayıt ikisini yalnızca testin ayırdığını söylediği için herpes zoster seçenek olarak gelmez.
+
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
+
+**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
+
+### 53. El egzaması
+
+Öncelik 2 · Standart yanıt: **El egzaması** · `hand-eczema`
+
+| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
+|---|---|---|---|
+| Hyperkeratotic hand eczema | 1: case-i20261224-08 | histopatoloji 1 | kayıtta daha ince tanı yok |
+
+**Gerekçe:** Kontakt dermatitten ayrıldı: iki avuçta kronik tablo, uyumlu biyopsi ve negatif mantar testi. Avuç içinde aynı görünebildikleri için psoriazis, tinea ve kontakt dermatit seçenek olarak gelmez.
+
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
+
+**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
+
+### 54. Kontakt dermatit
+
+Öncelik 2 · Standart yanıt: **Kontakt dermatit** · `contact-dermatitis`
+
+| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
+|---|---|---|---|
+| Photoallergic contact dermatitis | 1: case-i20261224-10 | laboratuvar 1 | kayıtta daha ince tanı yok |
+
+**Gerekçe:** El egzamasından ayrıldı: kaçınılabilir bir dış nedeni var. Neden fotoyama testiyle gösterilmiş; hiçbir fotoğraf bunu göstermez, bu yüzden 'görüntüden belirlenemez' kabul edilir.
+
+**"Görüntüden belirlenemez" kabul edilen vaka:** 1 / 1. **Hekime soru:** yok
+
+**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
+
+### 55. Anjiyokeratom
 
 Öncelik 3 · Standart yanıt: **Anjiyokeratom** · `angiokeratoma`
 
@@ -845,13 +831,13 @@
 
 **Gerekçe:** Beyazımsı peçeli koyu lakünler oldukça tipiktir. Yalnızca veri kümesi etiketi var.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 57. Kiraz anjiyomu
+### 56. Kiraz anjiyom
 
-Öncelik 3 · Standart yanıt: **Kiraz anjiyomu** · `cherry-angioma`
+Öncelik 3 · Standart yanıt: **Kiraz anjiyom** · `cherry-angioma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -859,13 +845,13 @@
 
 **Gerekçe:** Genellikle gözle tanınır. Sorulacak daha ince bir tanı yok.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 58. Örümcek telenjiektazi
+### 57. Örümcek anjiyom (spider nevüs)
 
-Öncelik 3 · Standart yanıt: **Örümcek telenjiektazi** · `spider-telangiectasia`
+Öncelik 3 · Standart yanıt: **Örümcek anjiyom (spider nevüs)** · `spider-telangiectasia`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -873,11 +859,11 @@
 
 **Gerekçe:** Genellikle merkezî damarıyla tanınır. Yalnızca dermoskopi var.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 59. Sebase hiperplazi
+### 58. Sebase hiperplazi
 
 Öncelik 3 · Standart yanıt: **Sebase hiperplazi** · `sebaceous-hyperplasia`
 
@@ -887,13 +873,27 @@
 
 **Gerekçe:** Taç damarlı sarı lobüller tipiktir. Bazal hücreli karsinom uygun bir yanlış seçenektir.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 60. Pitriyazis versikolor
+### 59. Oral skuamöz papillom
 
-Öncelik 3 · Standart yanıt: **Pitriyazis versikolor** · `pityriasis-versicolor`
+Öncelik 3 · Standart yanıt: **Oral skuamöz papillom** · `oral-squamous-papilloma`
+
+| Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
+|---|---|---|---|
+| Oral squamous papilloma | 1: case-p20261225-07 | histopatoloji 1 | kayıtta daha ince tanı yok |
+
+**Gerekçe:** Klinik olarak düşünülür, dokuda doğrulanır. Ağızda görülmeyen deri tümörleri artık seçenek olarak gelmiyor.
+
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
+
+**Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
+
+### 60. Pitiriyazis versikolor
+
+Öncelik 3 · Standart yanıt: **Pitiriyazis versikolor** · `pityriasis-versicolor`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -901,7 +901,7 @@
 
 **Gerekçe:** Tipik ince skuamlı yamalar; kayıtta laboratuvar testiyle doğrulanmış.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
@@ -915,7 +915,7 @@
 
 **Gerekçe:** Kıvrımlı iz ayırt edicidir.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
@@ -929,7 +929,7 @@
 
 **Gerekçe:** Dermatoma uyan vezikül kümesi görülebilir. İki vakadan biri klinik tanı.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 2. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
@@ -943,7 +943,7 @@
 
 **Gerekçe:** Düzgün yamalar ve ünlem işareti saçlar tipiktir.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
@@ -957,6 +957,6 @@
 
 **Gerekçe:** Genellikle gözle tanınır. Kimyasal veya inflamasyon sonrası pigment kaybı öykü ister.
 
-**Hekime soru:** Uygun mu?
+**"Görüntüden belirlenemez" kabul edilen vaka:** 0 / 1. **Hekime soru:** yok
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:

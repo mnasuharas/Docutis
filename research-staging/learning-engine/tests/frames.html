@@ -15,14 +15,16 @@
     while (f.contentDocument?.documentElement.dataset.ready !== "1" || !f.contentDocument.querySelector("h1")) await wait(50);
     const d = f.contentDocument, app = f.contentWindow.DLE.app; f.contentWindow.HTMLElement.prototype.focus = () => {}; d.documentElement.style.scrollbarWidth = "none";
     if (session) {
-      app.engine.stop(); app.engine.begin([get("case", "case-b20261203-06")], { mode: "single" });
+      app.engine.stop(); app.store.state.settings.assessment = get("level", "standard"); app.engine.begin([get("case", "case-b20261203-06")], { mode: "single" });
       app.store.state.session.item.level = get("level", "standard"); f.contentWindow.location.hash = "review";
       for (let n = 0; n < 200 && !d.querySelector("[data-pick]"); n += 1) await wait(50);
-      if (view === "feedback" || get("step")) { const it = app.store.state.session.item, right = app.registry.groupOfCase(it.caseId); d.querySelector('[data-pick="' + (get("right") ? right : it.options.find(o => o !== right)) + '"]').click(); await wait(60);
+      if (view === "feedback" || get("step")) { const it = app.store.state.session.item, right = app.registry.groupOfCase(it.caseId); d.querySelector('[data-pick="' + (get("open") ? "?" : get("right") ? right : it.options.find(o => o !== right)) + '"]').click(); await wait(60);
+        if (get("history")) { d.querySelector("#dle-context").click(); await wait(60); }
         if (get("detail")) { d.querySelector('[data-detail="' + get("detail") + '"]').click(); await wait(60); } d.querySelector('.dle-conf [data-key="high"]').click(); await wait(60); }
       if (view === "feedback") { d.querySelector("#dle-check").click(); for (let n = 0; n < 200 && !d.querySelector(".dle-explain"); n += 1) await wait(50); await wait(300); }
     }
     if (view === "mistakes" && get("open")) { d.querySelector("[data-flip^=img]").click(); for (let n = 0; n < 200 && !d.querySelector(".dle-mistake img"); n += 1) await wait(50); await wait(400); }
+    if (view === "progress" && get("days")) { d.querySelector('.dle-filters [data-key="' + get("days") + '"]').click(); await wait(100); d.querySelectorAll(".dle-hit")[2].dispatchEvent(new f.contentWindow.Event("click")); }
     f.contentWindow.scrollTo(0, Number(get("scroll", 0)));
   }
   document.title = "Preview frames ready"; document.documentElement.dataset.ready = "1";

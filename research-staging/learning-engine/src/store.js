@@ -24,6 +24,8 @@
     let health = "ok"; // ok | disabled | corrupt | newer | quota | full
     let dropped = 0, knownRev = 0;
 
+    /* The demo and the learner's own answers live under different keys. A record of the other kind is never loaded, added or written. */
+    const demo = Boolean(options.demo), foreign = s => (s.events.length > 0 || s.historyBasis === "demo") && (demo ? s.historyBasis !== "demo" || s.events.some(e => !e.synthetic) : s.historyBasis === "demo" || s.events.some(e => e.synthetic));
     const writable = () => health === "ok" || health === "quota" || health === "full";
     const encode = codec.encoder(), pack = () => JSON.stringify(encode(state));
     function load() {
@@ -39,6 +41,7 @@
         if (result.error === "newer") { state = model.empty(); health = "newer"; return state; }
         return quarantine(raw);
       }
+      if (foreign(result.state)) return quarantine(raw);
       state = result.state; knownRev = state.rev; health = "ok"; size = raw.length; dropped = result.dropped;
       if (dropped) { try { set(KEYS.corrupt, raw); } catch { /* The readable part still loads. */ } }
       return state;
@@ -85,7 +88,7 @@
     /* Adds one event. A blind flag that could not be saved is withdrawn, as in learning-history.js. */
     function append(event) {
       const cleanEvent = model.cleanEvent(event);
-      if (!cleanEvent || state.events.some(e => e.id === cleanEvent.id)) return null;
+      if (!cleanEvent || Boolean(cleanEvent.synthetic) !== demo || state.events.some(e => e.id === cleanEvent.id)) return null;
       state.events.push(cleanEvent);
       if (!save(cleanEvent) && cleanEvent.kind === "attempt" && cleanEvent.blind) { cleanEvent.blind = false; cleanEvent.reasons = ["storage"]; }
       return cleanEvent;
@@ -101,6 +104,7 @@
     }
     const hasBackup = () => { try { return Boolean(storage) && get(KEYS.backup) !== null; } catch { return false; } };
     function commit(next, { withoutBackup = false } = {}) {
+      if (foreign(next)) return { ok: false, error: "synthetic" };
       if (!backup() && !withoutBackup) return { ok: false, error: "backup" };
       const previous = state, previousHealth = health;
       let before = null;

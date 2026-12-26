@@ -1,7 +1,7 @@
 /* Uses the colour tokens of academy.css (read only). Clinical photographs never receive a filter. */
 @font-face { font-family:"Instrument Serif"; src:url("../../assets/fonts/instrument-serif-latin.woff2") format("woff2"); font-weight:400; font-display:swap }
-:root { --dle-ok:#1f6a45; --dle-ok-bg:#e7f4ed; --dle-warn:#8a5300; --dle-warn-bg:#fff5df; --dle-data:#2b6377; --dle-track:#e9e3dd; --dle-edge:#857d78; --dv-well:#ede7e1 }
-html.ac-dark { color-scheme:dark; --dle-ok:#91d6ac; --dle-ok-bg:#183325; --dle-warn:#ffe3aa; --dle-warn-bg:#3b3021; --dle-data:#7fbfd4; --dle-track:#31363e; --dle-edge:#90969e; --dv-well:#292c32 }
+:root { --dle-ok:#1f6a45; --dle-ok-bg:#e7f4ed; --dle-warn:#8a5300; --dle-warn-bg:#fff5df; --dle-data:#2b6377; --dle-track:#e9e3dd; --dle-edge:#857d78; --dv-well:#ede7e1; --dle-first:#2a78d6; --dle-review:#eb6834 }
+html.ac-dark { color-scheme:dark; --dle-ok:#91d6ac; --dle-ok-bg:#183325; --dle-warn:#ffe3aa; --dle-warn-bg:#3b3021; --dle-data:#7fbfd4; --dle-track:#31363e; --dle-edge:#90969e; --dv-well:#292c32; --dle-first:#3987e5; --dle-review:#d95926 }
 .dle-body { margin:0 auto; width:min(1180px,100%); padding:0 clamp(12px,3vw,28px) 40px; box-sizing:border-box; font:16px/1.55 system-ui,sans-serif; background:var(--ac-paper); color:var(--ac-ink); overflow-wrap:anywhere }
 html { background:var(--ac-paper) }
 .dle-body *, .dle-dialog * { box-sizing:border-box; min-width:0 }
@@ -46,7 +46,7 @@ html { background:var(--ac-paper) }
 .dle-tile strong { font-size:1.7rem; line-height:1.15; font-variant-numeric:tabular-nums } .dle-tile span { font-size:.92rem; line-height:1.35 }
 .dle-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
 .dle-option { display:grid; gap:4px; align-content:start; min-height:104px; padding:16px; text-align:left; border:1px solid var(--ac-line); border-radius:16px; background:var(--ac-paper); color:var(--ac-ink); font:inherit; line-height:1.4; cursor:pointer } .dle-option span { font-size:.92rem }
-.dle-body summary { cursor:pointer; min-height:44px; padding:8px 0; font-weight:600 } .dle-custom summary h2 { display:inline } .dle-custom:not([open]) { gap:0 }
+.dle-body summary { cursor:pointer; min-height:44px; padding:8px 0; font-weight:600 } .dle-custom summary h2 { display:inline }
 .dle-custom > * + * { margin-top:14px }
 .dle-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:14px; align-items:start }
 .dle-field { display:grid; gap:5px; font-weight:600; font-size:.94rem } .dle-field small { font-weight:400 }
@@ -72,7 +72,9 @@ html { background:var(--ac-paper) }
 .dle-accs, .dle-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px } .dle-acc { display:grid; gap:4px; align-content:start } .dle-big { font-size:2.6rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums }
 .dle-bars { display:grid; gap:14px; padding:0; list-style:none } .dle-bar { display:grid; grid-template-columns:minmax(76px,.8fr) minmax(60px,2fr) auto; gap:4px 12px; align-items:center } .dle-bar-track { height:12px; border-radius:4px; background:var(--dle-track); overflow:hidden }
 .dle-bar-fill { display:block; height:100%; border-radius:0 4px 4px 0; background:var(--dle-data) } .is-few .dle-bar-fill { background:repeating-linear-gradient(45deg,var(--dle-data) 0 3px,transparent 3px 7px) } .dle-bar-value { min-width:104px; text-align:right; font-variant-numeric:tabular-nums } .dle-bar-note { grid-column:2 / -1 }
-.dle-line svg { display:block; width:100%; height:auto } .dle-line text { fill:var(--ac-muted); font:13px system-ui,sans-serif } .dle-grid { stroke:var(--ac-line) } .dle-path { fill:none; stroke:var(--dle-data); stroke-width:2 } .dle-line circle { fill:var(--dle-data); stroke:var(--ac-panel); stroke-width:2 } .dle-line circle.is-few { fill:var(--ac-panel); stroke:var(--dle-data) }
+.dle-trend { display:grid; gap:10px } .dle-trend svg { display:block; width:100%; height:auto; touch-action:pan-y } .dle-legend svg { width:26px !important } .dle-trend text { fill:var(--ac-muted); font:12px system-ui,sans-serif } .dle-grid { stroke:var(--ac-line) }
+.dle-path { fill:none; stroke-width:2 } .dle-path.is-first { stroke:var(--dle-first) } .dle-path.is-review { stroke:var(--dle-review) } .dle-trend :is(circle,rect).is-first { fill:var(--dle-first); stroke:var(--ac-panel); stroke-width:1.5 } .dle-trend rect.is-review { fill:var(--dle-review); stroke:var(--ac-panel); stroke-width:1.5 } .dle-trend .is-first.is-few { fill:var(--ac-panel); stroke:var(--dle-first); stroke-width:2 } .dle-trend .is-review.is-few { fill:var(--ac-panel); stroke:var(--dle-review); stroke-width:2 }
+.dle-col { stroke:none !important } .dle-hit { fill:transparent; cursor:pointer } .dle-mark { fill:transparent } .dle-mark.is-on { fill:var(--ac-tint) } .dle-legend { display:flex; flex-wrap:wrap; gap:6px 18px; padding:0; list-style:none } .dle-legend li { display:flex; gap:8px; align-items:center } .dle-tip { min-height:3.1em; padding:8px 12px; border-radius:12px; background:var(--ac-paper) }
 .dle-scroll { overflow-x:auto } .dle-body table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums } .dle-body :is(th,td) { padding:10px 8px; text-align:left; border-bottom:1px solid var(--ac-line); vertical-align:top } .dle-body thead th { color:var(--ac-muted); font-size:.88rem } .dle-body tbody th { font-weight:500 } .dle-body td em, .dle-bar-value em { font-style:normal; color:var(--ac-muted); font-size:.88rem } .dle-nowrap { white-space:nowrap } .dle-sub { display:block }
 .dle-matrix { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px } .dle-matrix.is-three { grid-template-columns:repeat(3,minmax(0,1fr)) } .dle-cell { display:grid; gap:4px; align-content:start; justify-items:start; padding:16px; border-radius:16px; background:var(--ac-paper); border:1px solid var(--ac-line) } .dle-cell strong { font-size:1.8rem; line-height:1.1 } .dle-cell.is-incorrect_high { background:var(--dle-warn-bg); border-color:var(--dle-warn); color:var(--dle-warn) } .dle-matrix.is-three strong { font-size:1.3rem }
 .dle-preview { display:grid; gap:12px; padding:18px; border:1px solid var(--dle-edge); border-radius:16px } .dle-error { color:var(--dle-warn); font-weight:600 }
@@ -96,3 +98,14 @@ html { background:var(--ac-paper) }
 .dle-answers.is-detail .dle-answer { min-height:46px; font-size:.95rem }
 .dle-lazy { display:grid; gap:10px; justify-items:start; align-content:center; min-height:120px; padding:14px 0 }
 .dle-storage { display:grid; gap:8px; justify-items:start } .dle-storage progress { width:100%; height:8px; accent-color:var(--ac-red) }
+/* v0.3: one main action, the learner's own topics, notes after the answer */
+.dle-hero .dle-seg { background:#ffffff24; border-color:#ffffff4d } .dle-hero .dle-seg button { color:#fff; min-width:52px } .dle-hero .dle-seg button[aria-pressed=true] { background:#fff; color:#a80d16 }
+.dle-btn.is-main { min-height:54px; padding:12px 26px; border-radius:27px; font-size:1.08rem }
+.dle-own { display:grid; gap:10px } .dle-own h2 { margin-bottom:2px }
+.dle-go { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:4px 14px; align-items:center; width:100%; min-height:64px; padding:14px 18px; text-align:left; border:1px solid var(--ac-line); border-radius:18px; background:var(--ac-panel); color:var(--ac-ink); font:inherit; cursor:pointer } .dle-go:hover { border-color:var(--ac-red) }
+.dle-go-text { display:grid; gap:2px } .dle-go strong { line-height:1.3 } .dle-go-n { font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums }
+.dle-more > * + * { margin-top:18px } .dle-more { display:block } .dle-more summary h2 { display:inline } .dle-more .dle-card { box-shadow:none } .dle-custom { display:grid; gap:14px }
+.dle-note, .dle-urgent { padding:14px 16px; border-radius:16px } .dle-note { display:grid; gap:4px; background:var(--ac-paper); border:1px solid var(--ac-line) } .dle-urgent { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; background:var(--dle-warn-bg); color:var(--dle-warn); font-weight:600 }
+.dle-context { flex-basis:100%; padding:12px 14px; border-radius:14px; background:var(--ac-panel); border:1px solid var(--ac-line) }
+@media (min-width:1001px) { .dle-own { grid-template-columns:repeat(2,minmax(0,1fr)) } .dle-own h2 { grid-column:1 / -1 } }
+@media (max-width:700px) { .dle-head h1 { font-size:1.9rem } .dle-hero { padding:20px; gap:10px; justify-items:stretch; border-radius:22px } .dle-hero .dle-seg { display:grid; grid-template-columns:repeat(4,1fr) } .dle-go { padding:12px 14px } }

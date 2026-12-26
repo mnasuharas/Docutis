@@ -182,7 +182,8 @@
   function apply(current, parsed, options = {}) {
     const incoming = JSON.parse(JSON.stringify(parsed.incoming));
     const lesionOf = options.lesionOf || (id => id);
-    if (parsed.synthetic !== (current.historyBasis === "demo") && (parsed.synthetic || options.mode !== "replace")) return { ok: false, error: "synthetic" };
+    // Demo data and real answers never meet, in either direction and in either mode.
+    if (parsed.synthetic !== (current.historyBasis === "demo")) return { ok: false, error: "synthetic" };
     if (options.mode === "replace") {
       if (parsed.type !== "engine") incoming.settings = JSON.parse(JSON.stringify(current.settings));
       return { ok: true, state: recheck(incoming, lesionOf) };

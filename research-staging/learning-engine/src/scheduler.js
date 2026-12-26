@@ -26,10 +26,11 @@
 
   /* confident: correct, high confidence, same choice as the first impression, no extra help.
      uncertain: every other correct answer, including one without a confidence rating. That only delays growth;
-     the answer is still reported as "confidence unavailable", not as low confidence. */
+     the answer is still reported as "confidence unavailable", not as low confidence.
+     open: "cannot be determined" on a case that its record marks as not solvable from the picture. That is an accepted answer. */
   function grade(event) {
     if (event.outcome === "incorrect") return "incorrect";
-    if (event.outcome === "insufficient") return "insufficient";
+    if (event.outcome === "insufficient") return event.limited ? "open" : "insufficient";
     if (event.outcome !== "correct") return null;
     if (event.hard) return "hard";
     const changed = event.first && event.first.outcome && event.first.outcome !== "correct";
@@ -50,7 +51,7 @@
     if (day !== event.day) next.clockAdjusted = true;
     const sameDay = card.lastDay === day;
     const early = !sameDay && card.due !== null && day < card.due;
-    const success = g === "confident" || g === "uncertain" || g === "hard";
+    const success = g === "confident" || g === "uncertain" || g === "hard" || g === "open";
     next.attempts += 1;
     next.lastAt = event.at; next.lastOutcome = event.outcome; next.lastConfidence = event.confidence || null;
     if (g === "incorrect") {
@@ -75,6 +76,7 @@
     } else {
       const last = config.ladder.length + 1;
       if (g === "hard") { next.step = Math.max(1, card.step - 1); next.interval = config.hard; }
+      else if (g === "open") { next.step = Math.max(1, card.step); next.interval = Math.max(config.ladder[0], card.step > 1 ? config.ladder[card.step - 2] : 0); }
       else if (card.step === 0) { next.step = 1; next.interval = config[g]; }
       else if (g === "uncertain") { next.interval = Math.max(config.uncertain, card.step === 1 ? config.uncertain : config.ladder[card.step - 2]); }
       else { next.step = Math.min(last, card.step + 1); next.interval = config.ladder[next.step - 2]; }
@@ -139,7 +141,7 @@
     const urgency = (a, b) => openHigh(b) - openHigh(a) || b.status.overdueDays - a.status.overdueDays || b.card.errors - a.card.errors;
     if (mode === "mistakes" || mode === "high_confidence") {
       return rows.filter(row => row.card && (mode === "mistakes" ? row.card.errors > 0 : row.card.highConfidenceErrors > 0))
-        .sort((a, b) => (a.card.due < b.card.due ? -1 : a.card.due > b.card.due ? 1 : 0) || urgency(a, b)).slice(0, size).map(row => row.id);
+        .sort((a, b) => openHigh(b) - openHigh(a) || (a.card.due < b.card.due ? -1 : a.card.due > b.card.due ? 1 : 0) || urgency(a, b)).slice(0, size).map(row => row.id);
     }
     const reviewsLeft = limits.reviewsPerDay > 0 ? Math.max(0, limits.reviewsPerDay - (limits.reviewsDoneToday || 0)) : Infinity;
     const newLeft = Number.isInteger(limits.newPerDay) ? Math.max(0, limits.newPerDay - (limits.newDoneToday || 0)) : Infinity;

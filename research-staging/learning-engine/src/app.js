@@ -2,7 +2,7 @@
    Production files are read through <script>. All learner data stays in the prototype namespace. */
 (function () {
   "use strict";
-  const { h, icon } = DLE.dom, { bars, line } = DLE.charts;
+  const { h, icon } = DLE.dom, { bars, trend } = DLE.charts;
   const ROOT = "../../";
   const VIEWS = ["today", "mistakes", "progress", "confidence", "settings"];
   const $ = id => document.getElementById(id);
@@ -18,7 +18,7 @@
   try { storage = params.get("storage") === "off" ? null : window.localStorage; storage && storage.getItem(DLE.store.NAMESPACE); } catch { storage = null; }
   const store = DLE.store.create(storage, { demo, suite });
   let engine, registry, dicts = {}, view = "today", message = "";
-  const ui = { days: 30, mdays: 0, scope: "all", mview: "list", mgroup: "", mhigh: false, mmarked: false, pairOpen: null, custom: {}, parsed: null, parseError: "", more: {}, open: {}, side: "clinical", site: false };
+  const ui = { days: 30, mdays: 0, scope: "all", mview: "sure", mgroup: "", mhigh: false, mmarked: false, pairOpen: null, custom: {}, parsed: null, parseError: "", more: {}, open: {}, side: "clinical", site: false };
 
   /* ---------- language, theme, formatting ---------- */
   const guess = () => { const l = (navigator.language || "en").slice(0, 2); return ["tr", "de"].includes(l) ? l : "en"; };
@@ -160,7 +160,9 @@
 
   /* ---------- today ---------- */
   function begin(options) {
-    const session = options.ids ? engine.begin(options.ids, options) : engine.start(options);
+    started(options.ids ? engine.begin(options.ids, options) : engine.start(options));
+  }
+  function started(session) {
     if (!session) { message = t("none_now"); paintNotices(); say(t("none_now")); message = ""; return; }
     resetImage(); go("review");
   }
@@ -170,31 +172,30 @@
     return h("section", { class: "dle-card dle-basis" }, h("h2", {}, t("basis_title")), h("p", {}, t("basis_text")),
       h("div", { class: "dle-row" }, button(t("basis_none"), set("none_declared")), button(t("basis_import"), () => go("settings")), button(t("basis_unknown"), set("unknown"))));
   }
+  /* One thing to do first, then what the learner's own answers suggest. Everything else is folded away. */
   function todayView() {
-    const o = engine.overview(), pace = engine.pace(), session = engine.resume();
-    const all = o.due.length + o.overdue.length, due = o.reviewLeft === null ? all : Math.min(all, o.reviewLeft);
-    const minutes = n => t("minutes", { n: Math.max(1, Math.round(n * pace.seconds / 60)) });
-    const count = opts => engine.queue(opts).length;
-    const option = (title, text, n, opts) => h("button", { type: "button", class: "dle-option", disabled: !n, onclick: () => begin(opts) }, h("strong", {}, title), h("span", {}, text), h("small", {}, n ? t("cases_n", { n }) + " · " + minutes(n) : t("cases_n", { n: 0 })));
-    const tile = (n, label, extra) => h("div", { class: "dle-tile" }, h("strong", {}, n), h("span", {}, label), extra ? h("small", {}, extra) : null);
-    const fresh = engine.overview().newLeft;
-    return [
-      head(t("today"), date(engine.today(), { weekday: "long", day: "numeric", month: "long" })), basisCard(),
-      h("section", { class: "dle-hero" },
-        session ? [h("p", { class: "dle-hero-n" }, t("resume_at", { a: session.index + 1, b: session.queue.length })), h("div", { class: "dle-row" }, button([t("resume"), icon("arrow")], () => go("review"), "is-light", { id: "dle-resume" }), button(t("discard"), () => { engine.stop(); render(true); }, "is-ghost"))]
-          : due ? [h("p", { class: "dle-hero-n" }, t("due_total", { n: due })), h("p", {}, minutes(due), " · ", t(pace.measured ? "pace_own" : "pace_default")), button([t("start_due"), icon("arrow")], () => begin({ mode: "due" }), "is-light", { id: "dle-start" })]
-            : [h("p", { class: "dle-hero-n" }, t("due_none")), h("p", {}, t("due_none_text")), fresh ? button([t("start_new"), icon("arrow")], () => begin({ mode: "quick", size: 5 }), "is-light", { id: "dle-start" }) : null]),
-      h("section", { class: "dle-tiles", "aria-label": t("today") }, tile(o.overdue.length, t("t_overdue")), tile(o.due.length, t("t_due")), tile(o.fresh.length, t("t_new"), t("t_new_limit", { n: o.newLeft })), tile(o.missed.length, t("t_missed")), tile(o.high.length, t("t_high"), t("t_high_note")), tile(o.bookmarked.length, t("t_marked"), o.later.length ? t("t_later") + ": " + o.later.length : null)),
-      h("section", { class: "dle-card dle-level" }, h("div", {}, h("h2", {}, t("al_title")), h("p", { class: "dle-hint" }, t("al_" + store.state.settings.assessment + "_text"))),
-        segmented(t("al_title"), DLE.levels.LEVELS.map(l => [l, t("al_" + l)]), store.state.settings.assessment, l => { store.state.settings.assessment = l; store.save(); })),
-      card(t("sessions"), h("div", { class: "dle-options" },
-        option(t("quick", { n: 5 }), t("quick_text"), count({ mode: "quick", size: 5 }), { mode: "quick", size: 5 }),
-        option(t("quick", { n: 10 }), t("quick_text"), count({ mode: "quick", size: 10 }), { mode: "quick", size: 10 }),
-        option(t("all_due"), t("all_due_text"), count({ mode: "due" }), { mode: "due" }),
-        option(t("only_mistakes"), t("only_mistakes_text"), count({ mode: "mistakes" }), { mode: "mistakes" }),
-        option(t("only_high"), t("only_high_text"), count({ mode: "high_confidence" }), { mode: "high_confidence" }),
-        o.later.length ? option(t("t_later"), t("latered"), o.later.length, { ids: o.later, mode: "custom" }) : null)),
-      customCard()
+    const o = engine.overview(), pace = engine.pace(), session = engine.resume(), size = store.state.settings.sessionSize;
+    const minutes = n => t("minutes", { n: Math.max(1, Math.round(n * pace.seconds / 60)) }), count = opts => engine.queue(opts).length;
+    const ids = session ? [] : engine.queue({ mode: "quick", size }), old = ids.filter(id => engine.card(id)).length, topics = engine.weak();
+    const all = count({ mode: "quick" }), row = (id, title, text, n, action) => n ? h("button", { type: "button", class: "dle-go", id, onclick: action }, h("span", { class: "dle-go-text" }, h("strong", {}, title), h("small", {}, text)), h("span", { class: "dle-go-n" }, t("cases_n", { n })), icon("arrow")) : null;
+    const save = value => { store.state.settings.sessionSize = value; store.save(); };
+    const hero = session
+      ? [h("p", { class: "dle-hero-n" }, t("resume_title")), h("p", {}, t("resume_at", { a: session.index + 1, b: session.queue.length })), button([t("resume"), icon("arrow")], () => go("review"), "is-light is-main", { id: "dle-resume" }), button(t("discard"), () => { engine.stop(); render(true); }, "is-ghost")]
+      : ids.length ? [h("p", { class: "dle-hero-n" }, t("daily")), h("p", {}, t("daily_mix", { a: old, b: ids.length - old }) + " · " + minutes(ids.length)),
+          segmented(t("daily_size"), DLE.model.SIZES.map(n => [n, String(n)]), size, save),
+          ids.length < size ? h("p", {}, t("daily_less", { n: ids.length })) : all > ids.length && o.due.length + o.overdue.length > ids.length ? h("p", {}, t("daily_more", { n: o.due.length + o.overdue.length - ids.length })) : null,
+          button([t("daily_start"), icon("arrow")], () => begin({ mode: "quick", size }), "is-light is-main", { id: "dle-start" })]
+        : [h("p", { class: "dle-hero-n" }, t("daily_none")), h("p", {}, t("daily_none_text"))];
+    const own = [row("dle-sure", t("sure_title"), t("sure_text"), o.high.length, () => begin({ mode: "high_confidence", size })),
+      row("dle-weak", t("weak_title"), topics.slice(0, 3).map(g => groupName(g.key)).join(", "), topics.length ? engine.weakQueue(size).length : 0, () => started(engine.startWeak(size))),
+      row("dle-mist", t("mist_title"), t("mist_text"), count({ mode: "mistakes" }), () => begin({ mode: "mistakes", size })),
+      row("dle-later", t("t_later"), t("later_text"), o.later.length, () => begin({ ids: o.later, mode: "custom" }))].filter(Boolean);
+    return [head(t("today"), date(engine.today(), { weekday: "long", day: "numeric", month: "long" })), basisCard(),
+      h("section", { class: "dle-hero" }, hero),
+      own.length ? h("section", { class: "dle-own" }, h("h2", {}, t("for_you")), own) : null,
+      h("details", { class: "dle-card dle-more", open: ui.open.more, ontoggle: e => { ui.open.more = e.target.open; } }, h("summary", {}, h("h2", {}, t("more_options"))),
+        h("div", { class: "dle-level" }, h("div", {}, h("h3", {}, t("al_title")), h("p", { class: "dle-hint" }, t("al_" + store.state.settings.assessment + "_text"))),
+          segmented(t("al_title"), DLE.levels.LEVELS.map(l => [l, t("al_" + l)]), store.state.settings.assessment, l => { store.state.settings.assessment = l; store.save(); })), customCard())
     ];
   }
   function customCard() {
@@ -212,11 +213,11 @@
     }
     const pick = (key, items) => field(t("f_" + key), select(items, f[key] || "", v => { f[key] = v; update(); }, key));
     const check = (key, label, fallback) => h("label", { class: "dle-check" }, h("input", { type: "checkbox", checked: f[key] ?? fallback, onchange: e => { f[key] = e.target.checked; update(); } }), label);
-    const box = h("details", { class: "dle-card dle-custom", open: ui.open.custom, ontoggle: e => { ui.open.custom = e.target.open; } }, h("summary", {}, h("h2", {}, t("custom"))), h("p", {}, t("custom_text")),
+    const box = h("div", { class: "dle-custom" }, h("h3", {}, t("custom")), h("p", { class: "dle-hint" }, t("custom_text")),
       h("div", { class: "dle-fields" },
         pick("group", sorted(registry.groups, groupName)), pick("family", sorted(registry.families, familyName)), pick("pattern", sorted(registry.patternIds, patternName)),
         pick("modality", [["", t("f_all")], ["clinical", t("clinical")], ["dermoscopy", t("dermoscopy")]]), pick("level", [["", t("f_all")], ...registry.levels.map(l => [l, t(l)])]), pick("module", [["", t("f_all")], ...registry.modules.map(m => [m, t("m_" + m)])]),
-        field(t("f_size"), select([["5", "5"], ["10", "10"], ["20", "20"], ["0", t("f_all")]], f.size || "10", v => { f.size = v; update(); }, "size"))),
+        field(t("f_size"), select([...DLE.model.SIZES.map(n => [String(n), String(n)]), ["0", t("f_all")]], f.size || "10", v => { f.size = v; update(); }, "size"))),
       check("fresh", t("f_new"), true), check("marked", t("f_only_marked"), false), warn, h("div", { class: "dle-row" }, go2, info));
     update();
     return box;
@@ -247,12 +248,13 @@
     const item = s.item, c = registry.cases.get(item.caseId), both = c.clinical && c.dermoscopy, final = Boolean(item.first);
     const side = ui.side && c[ui.side] ? ui.side : c.clinical ? "clinical" : "dermoscopy";
     const answer = (id, label) => h("button", { type: "button", class: "dle-answer", "aria-pressed": String(item.pick === id), "data-pick": id, onclick: () => { engine.choose(id); render('[data-pick="' + id + '"]'); say(t("final_step")); } }, label);
-    const site = item.help.includes("site"), split = engine.detailChoices(item);
+    const site = item.help.includes("site"), split = engine.detailChoices(item), context = DLE.rules.context(item.caseId, lang), told = item.help.includes("context");
     return [sessionBar(s), withRecord(item.caseId, () => h("div", { class: "dle-split" },
       h("div", {}, photo(item.caseId, side, false),
         final ? h("div", { class: "dle-row" },
           both ? button(t(side === "clinical" ? "show_derm" : "show_clin"), () => { ui.side = side === "clinical" ? "dermoscopy" : "clinical"; if (ui.side === "dermoscopy") engine.help("dermoscopy"); render("#dle-side"); }, "", { id: "dle-side" }) : null,
-          site ? h("p", { class: "dle-site" }, withText(item.caseId, () => prose("span", c.record.patientContext.anatomicalSite))) : button(t("show_site"), () => { engine.help("site"); render("#dle-check"); })) : null),
+          site ? h("p", { class: "dle-site" }, withText(item.caseId, () => prose("span", c.record.patientContext.anatomicalSite))) : button(t("show_site"), () => { engine.help("site"); render("#dle-check"); }),
+          !context ? null : told ? h("p", { class: "dle-context", id: "dle-told" }, h("strong", {}, t("history") + ": "), context) : button(t("show_context"), () => { engine.help("context"); render("#dle-check"); }, "", { id: "dle-context" })) : null),
       h("section", { class: "dle-card dle-form" }, h("p", { class: "dle-eyebrow" }, t(final ? "final_step" : "first_step")), h("h2", {}, t("question")), h("p", { class: "dle-hint" }, t(final ? "final_text" : "first_text")),
         final ? h("p", { class: "dle-hint" }, t("your_first") + ": ", h("strong", {}, item.first.pick ? groupName(item.first.pick) : t("insufficient"))) : null,
         h("div", { class: "dle-answers", role: "group", "aria-label": t("question") }, item.options.map(g => answer(g, groupName(g))), answer("?", t("insufficient"))),
@@ -277,7 +279,7 @@
   function planText(event) {
     const c = engine.card(event.caseId), day = event.day;
     const before = store.state.events.filter(e => e.kind === "attempt" && e.id !== event.id && registry.lesionOf(e.caseId) === registry.lesionOf(event.caseId)).slice(-1)[0];
-    const g = DLE.scheduler.grade(event), same = before && before.day >= day && event.outcome === "correct", early = !same && before && event.outcome === "correct" && !event.hard && c.due !== DLE.calendar.addDays(day, c.interval);
+    const g = DLE.scheduler.grade(event), fine = event.outcome === "correct" || g === "open", same = before && before.day >= day && fine, early = !same && before && fine && !event.hard && c.due !== DLE.calendar.addDays(day, c.interval);
     return [date(c.due), " · ", t(same ? "why_same" : early ? "why_early" : "why_" + g)];
   }
   const marks = caseId => {
@@ -292,9 +294,14 @@
     return [sessionBar(s), h("div", { class: "dle-split" },
       h("div", {}, withRecord(event.caseId, () => photo(event.caseId, side, true)), both ? button(t(side === "clinical" ? "show_derm" : "show_clin"), () => { ui.side = side === "clinical" ? "dermoscopy" : "clinical"; render("#dle-side"); }, "", { id: "dle-side" }) : null),
       h("section", { class: "dle-card" }, h("p", { class: "dle-verdict is-" + event.outcome }, icon(good ? "check" : event.outcome === "incorrect" ? "x" : "info"), t(event.outcome === "insufficient" ? "insufficient_r" : event.outcome)),
+        event.limited ? h("p", { id: "dle-open-ok" }, t("open_ok")) : null,
         h("p", { class: "dle-eyebrow" }, t("recorded")), prose("h2", c.label, { class: "dle-serif" }),
-        h("dl", { class: "dle-facts" }, row(t("your_first"), name(event.first && event.first.pick)), row(t("your_final"), name(event.pick)), event.detail ? row(t("detail_yours"), [event.detail.pick ? detailName(event.detail.pick) : t("detail_unsure"), h("small", { class: "dle-sub" }, t("detail_" + event.detail.outcome))]) : null, row(t("your_conf"), t(event.confidence || "unavailable")), row(t("next_review"), planText(event))),
-        event.level === "advanced" && c.specific && !c.specific.entity ? h("p", { class: "dle-hint", id: "dle-support" }, t("support_" + c.specific.support)) : null,
+        tr(c.label).text !== groupName(c.group) ? h("p", { class: "dle-hint" }, t("group_is", { x: groupName(c.group) })) : null,
+        DLE.rules.URGENT.has(c.group) ? h("p", { class: "dle-urgent", id: "dle-urgent" }, icon("mistakes"), h("span", {}, t("urgent"))) : null,
+        c.decision ? h("div", { class: "dle-note", id: "dle-note" }, h("h3", {}, t("case_note")), h("p", {}, c.decision.note[{ en: 0, tr: 1, de: 2 }[lang]])) : null,
+        h("dl", { class: "dle-facts" }, row(t("your_first"), name(event.first && event.first.pick)), row(t("your_final"), name(event.pick)), event.detail ? row(t("detail_yours"), [event.detail.pick ? detailName(event.detail.pick) : t("detail_unsure"), h("small", { class: "dle-sub" }, t("detail_" + event.detail.outcome))]) : null, row(t("your_conf"), t(event.confidence || "unavailable")), c.evidence ? row(t("evidence"), t("ev_" + c.evidence)) : null, row(t("next_review"), planText(event))),
+        c.limited && !c.decision ? h("p", { class: "dle-hint", id: "dle-limited" }, t("lim_" + c.limited)) : null,
+        event.level === "advanced" && c.specific && !c.specific.entity && !c.decision ? h("p", { class: "dle-hint", id: "dle-support" }, t("support_" + c.specific.support)) : null,
         h("p", { class: "dle-hint" }, event.blind ? t("blind_yes") : t("blind_no") + ": " + event.reasons.map(r => t("r_" + r)).join(", ") + "."),
         good ? h("label", { class: "dle-check" }, h("input", { type: "checkbox", id: "dle-hard", checked: event.hard, onchange: e => { engine.hard(e.target.checked); render("#dle-hard"); } }), t("was_hard")) : null,
         button([t(last ? "finish" : "next"), icon("arrow")], () => { const r = engine.next(); resetImage(); if (r && r.finished) ui.results = r.results; render(true); }, "is-primary is-wide", { id: "dle-next" }),
@@ -317,12 +324,13 @@
     const susp = engine.mark("suspended", m.caseId);
     return h("li", { class: "dle-card dle-mistake" }, h("div", { class: "dle-mistake-head" }, prose("h3", c.label), e.confidence === "high" ? h("span", { class: "dle-tag is-warn" }, t("incorrect_high")) : null, susp ? h("span", { class: "dle-tag" }, t("suspended") + (susp.until ? " " + t("until", { d: date(susp.until) }) : "")) : null),
       shown ? withRecord(m.caseId, () => photo(m.caseId, c.clinical ? "clinical" : "dermoscopy", true)) : null,
-      h("dl", { class: "dle-facts" }, row(t("picked"), e.pick ? groupName(e.pick) : t("picked_unknown")), row(t("your_conf"), t(e.confidence || "unavailable")), row(t("date"), date(e.day)), row(t("mistakes"), t("errors_n", { n: m.count })), row(t("source"), t("s_" + e.source)), row(t("next_review"), date(m.card && m.card.due))),
+      h("dl", { class: "dle-facts" }, row(t("picked"), e.pick ? groupName(e.pick) : t("picked_unknown")), row(t("your_conf"), t(e.confidence || "unavailable")), row(t("date"), date(e.day)), row(t("err_count"), t("errors_n", { n: m.count })), row(t("source"), t("s_" + e.source)), row(t("next_review"), date(m.card && m.card.due))),
       text ? explanation(m.caseId, e.pick) : null,
       h("div", { class: "dle-row" }, button(t("repeat_case"), () => begin({ ids: [m.caseId], mode: "single" }), "is-small is-primary"), button(t(shown ? "close_image" : "open_image"), flip("img"), "is-small", { "aria-expanded": String(Boolean(shown)), "data-flip": "img" + id }), button(t("show_explain"), flip("exp"), "is-small", { "aria-expanded": String(Boolean(text)), "data-flip": "exp" + id }), marks(m.caseId)));
   }
   function mistakesView() {
-    const all = engine.mistakes();
+    const open = m => m.high && m.card && m.card.step < 2 ? 1 : 0, all = engine.mistakes();
+    if (ui.mview === "sure") all.sort((a, b) => open(b) - open(a) || Boolean(b.high) - Boolean(a.high) || b.last.at - a.last.at);
     if (!all.length) return [head(t("mistakes"), t("m_intro")), empty(t("m_empty"), t("m_empty_text"))];
     const groups = [...new Set(all.map(m => registry.groupOfCase(m.caseId)))].map(g => [g, groupName(g)]).sort((a, b) => a[1].localeCompare(b[1], lang));
     const list = all.filter(m => (!ui.mgroup || registry.groupOfCase(m.caseId) === ui.mgroup) && (!ui.mhigh || m.high) && (!ui.mmarked || engine.mark("bookmarks", m.caseId)));
@@ -336,7 +344,7 @@
       body = [...keys].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)).map(([key, rows]) => h("details", { class: "dle-pair", open: ui.pairOpen === key, ontoggle: e => { if (e.target.open) ui.pairOpen = key; else if (ui.pairOpen === key) ui.pairOpen = null; } }, h("summary", {}, h("strong", {}, pairName(key)), h("span", {}, t("cases_n", { n: rows.length }))), cards(rows)));
       if (loose.length) body.push(h("details", { class: "dle-pair" }, h("summary", {}, h("strong", {}, t("no_pair")), h("span", {}, t("cases_n", { n: loose.length }))), h("p", {}, t("no_pair_text")), cards(loose)));
     } else body = [cards(list.slice(0, limit)), list.length > limit ? button(t("show_more", { n: list.length }), () => { ui.more.m = true; render(); }) : null];
-    return [head(t("mistakes"), t("m_intro")), h("div", { class: "dle-filters" }, segmented(t("m_view"), [["list", t("m_list")], ["pairs", t("m_pairs")]], ui.mview, v => { ui.mview = v; }), field(t("f_group"), select([["", t("f_all")], ...groups], ui.mgroup, v => { ui.mgroup = v; render("select"); })), check("mhigh", t("m_only_high")), check("mmarked", t("m_only_marked"))),
+    return [head(t("mistakes"), t("m_intro")), h("div", { class: "dle-filters" }, segmented(t("m_view"), [["sure", t("m_sure")], ["list", t("m_list")], ["pairs", t("m_pairs")]], ui.mview, v => { ui.mview = v; }), field(t("f_group"), select([["", t("f_all")], ...groups], ui.mgroup, v => { ui.mgroup = v; render("select"); })), check("mhigh", t("m_only_high")), check("mmarked", t("m_only_marked"))),
       h("p", { class: "dle-count", role: "status" }, t("m_shown", { n: list.length, t: all.length })), ...body];
   }
 
@@ -351,23 +359,33 @@
     return card(title, note ? h("p", { class: "dle-hint" }, note) : null, rows.length ? [h("div", { class: "dle-scroll" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("f_" + (key === "source" ? "module" : key))), h("th", { scope: "col" }, t("col_first")), h("th", { scope: "col" }, t("col_review")))), h("tbody", {}, show.map(r => h("tr", {}, h("th", { scope: "row" }, name(r.key)), cell(r.first), cell(r.review)))))),
       rows.length > show.length ? button(t("show_more", { n: rows.length }), () => { ui.more[key] = true; render(); }, "is-small") : null] : h("p", {}, t("none_yet")));
   }
+  const spanName = (p, days) => days === 0 ? date(p.from, { month: "long", year: "numeric" }) : p.from === p.to ? date(p.from, { day: "numeric", month: "long" }) : date(p.from, { day: "numeric", month: "short" }) + " – " + date(p.to, { day: "numeric", month: "short" });
+  const spanShort = (p, days) => date(p.from, days === 0 ? { month: "short" } : { day: "numeric", month: "short" });
+  function patternRow(p) {
+    const vars = { r: p.recorded ? groupName(p.recorded) : "", p: p.picked ? groupName(p.picked) : "" };
+    return h("li", { "data-pattern": p.type }, h("strong", {}, t("pt_" + p.type, vars)), button(t("pt_start"), () => started(engine.startPattern(p.lesions)), "is-small", { "aria-label": t("pt_start") + ": " + t("pt_" + p.type, vars) }), h("small", {}, t("pt_count", { n: p.n, c: p.lesions.length, h: p.high })));
+  }
   function progressView() {
     const d = engine.dashboard(ui.days), tile = (n, label, extra) => h("div", { class: "dle-tile" }, h("strong", {}, n), h("span", {}, label), extra ? h("small", {}, extra) : null);
-    const top = [head(t("progress")), h("div", { class: "dle-filters" }, segmented(t("period"), periods(), ui.days, v => { ui.days = v; })),
-      h("section", { class: "dle-tiles is-four" }, tile(d.studied, t("k_studied"), t("k_of", { n: d.total })), tile(d.unseen, t("k_unseen"), t("k_of", { n: d.total })), tile(d.reviewed, t("k_reviewed")), tile(d.timing.due + " / " + d.timing.overdue, t("k_dueover")))];
+    const top = [head(t("progress")), h("div", { class: "dle-filters" }, segmented(t("period"), periods(), ui.days, v => { ui.days = v; }))];
     if (!d.recent.length) return top.concat(empty(t("p_empty"), t("p_empty_text")));
-    const gap = g => g.to === Infinity ? t("days_plus", { a: g.from }) : t("days_ft", { a: g.from, b: g.to });
-    const weeks = d.retentionByWeek.filter(w => w.review.n);
+    const gap = g => g.to === Infinity ? t("days_plus", { a: g.from }) : t("days_ft", { a: g.from, b: g.to }), topics = engine.weak(ui.days || 3650), found = engine.patterns(ui.days || 3650);
+    const pairs = d.pairs.list.slice(0, 5), lesionsOf = p => p.cases;
     return top.concat([
-      card(null, h("div", { class: "dle-accs" }, accuracy(t("acc_first"), t("acc_first_text"), d.first), accuracy(t("acc_review"), t("acc_review_text"), d.review)), d.firstOpen.n ? h("p", { class: "dle-hint" }, t("open_first", { n: d.firstOpen.n, c: d.firstOpen.correct })) : null, d.practice ? h("p", { class: "dle-hint" }, t("practice_n", { n: d.practice })) : null),
-      h("div", { class: "dle-two" }, card(t("ret_title"), h("p", { class: "dle-hint" }, t("ret_text")), bars(d.retentionByGap.map(g => ({ label: gap(g), rate: g })), { t, pct })),
-        card(t("ret_week"), weeks.length ? line(weeks.map(w => ({ label: t("week_of", { d: date(w.week) }), short: date(w.week, { day: "numeric", month: "short" }), rate: w.review })), { t, pct, title: t("ret_week"), head: [t("date"), t("o_correct")] }) : h("p", {}, t("none_yet")))),
-      h("div", { class: "dle-two" }, card(t("missed"), d.missed.length ? h("ol", { class: "dle-list" }, d.missed.slice(0, 6).map(m => h("li", {}, h("strong", {}, groupName(m.key)), h("small", {}, t("missed_row", { n: m.misses, c: m.cases }))))) : h("p", {}, t("none_yet"))),
-        card(t("pairs"), d.pairs.list.length ? h("ol", { class: "dle-list" }, d.pairs.list.slice(0, 6).map(p => h("li", {}, h("strong", {}, pairName(p.key)), Object.entries(p.directions).map(([dir, n]) => { const [r, k] = dir.split(">"); return h("small", {}, t("pair_row", { r: groupName(r), p: groupName(k), n })); })))) : h("p", {}, t("none_yet")), d.pairs.unrecorded ? h("p", { class: "dle-hint" }, t("pairs_un", { n: d.pairs.unrecorded })) : null)),
-      table("family", t("by_family"), d.byFamily, familyName), table("group", t("by_group"), d.byGroup, groupName), table("pattern", t("by_pattern"), d.byPattern, patternName, t("by_pattern_text")), table("source", t("by_source"), d.bySource, s => t("s_" + s)),
-      d.detail.any ? card(t("detail_card"), h("p", { class: "dle-hint" }, t("detail_card_text")), h("p", { class: "dle-big" }, d.detail.rate.enough ? pct(d.detail.rate.value) : "–"), h("p", {}, d.detail.rate.enough ? t("ratio", { c: d.detail.rate.correct, n: d.detail.rate.n }) : t("few") + " (" + d.detail.rate.correct + "/" + d.detail.rate.n + ")"),
-        h("p", { class: "dle-hint" }, t("detail_card_rest", { a: d.detail.rate.insufficient, b: d.detail.notAssessed }))) : null,
-      card(t("recent"), h("ul", { class: "dle-list" }, d.recent.map(r => h("li", {}, h("span", { class: "dle-verdict is-" + r.event.outcome }, icon(r.event.outcome === "correct" ? "check" : r.event.outcome === "incorrect" ? "x" : "info"), t("o_" + r.event.outcome)), registry.cases.has(r.event.caseId) ? prose("span", registry.cases.get(r.event.caseId).label) : h("span", {}, "–"), h("small", {}, date(r.event.day) + " · " + t("s_" + r.event.source))))))
+      card(null, h("div", { class: "dle-accs" }, accuracy(t("acc_first"), t("acc_first_text"), d.first), accuracy(t("acc_review"), t("acc_review_text"), d.review)), d.firstOpen.n ? h("p", { class: "dle-hint" }, t("open_first", { n: d.firstOpen.n, c: d.firstOpen.correct })) : null, d.practice ? h("p", { class: "dle-hint" }, t("practice_n", { n: d.practice })) : null, h("p", { class: "dle-hint" }, t("lesion_note"))),
+      card(t("trend"), h("p", { class: "dle-hint" }, t("trend_text")), trend(d.series.map(p => ({ first: p.first, review: p.review, label: spanName(p, ui.days), short: spanShort(p, ui.days) })), { t, pct })),
+      h("div", { class: "dle-two" },
+        card(t("patterns_title"), found.length ? h("ul", { class: "dle-list", id: "dle-patterns" }, found.slice(0, ui.more.pat ? 12 : 4).map(patternRow)) : h("p", {}, t("patterns_none")), found.length > 4 && !ui.more.pat ? button(t("show_more", { n: Math.min(12, found.length) }), () => { ui.more.pat = true; render(); }, "is-small") : null),
+        card(t("weak_title"), topics.length ? [h("ol", { class: "dle-list", id: "dle-topics" }, topics.slice(0, 5).map(g => h("li", {}, h("strong", {}, groupName(g.key)), h("small", {}, t("weak_row", { w: g.wrong, n: g.n, h: g.high }))))), h("p", { class: "dle-hint" }, t("weak_text")), button([t("weak_start"), icon("arrow")], () => started(engine.startWeak()), "is-primary", { id: "dle-weak-start" })] : h("p", {}, t("weak_none")))),
+      card(t("pairs"), pairs.length ? h("ol", { class: "dle-list", id: "dle-pairs" }, pairs.map(p => h("li", {}, h("strong", {}, pairName(p.key)), button(t("pt_start"), () => started(engine.startPattern(lesionsOf(p))), "is-small", { "aria-label": t("pt_start") + ": " + pairName(p.key) }), Object.entries(p.directions).map(([dir, n]) => { const [r, k] = dir.split(">"); return h("small", {}, t("pair_row", { r: groupName(r), p: groupName(k), n })); })))) : h("p", {}, t("none_yet")), d.pairs.unrecorded ? h("p", { class: "dle-hint" }, t("pairs_un", { n: d.pairs.unrecorded })) : null),
+      h("section", { class: "dle-tiles is-four" }, tile(d.studied, t("k_studied"), t("k_of", { n: d.total })), tile(d.reviewed, t("k_reviewed")), tile(d.unseen, t("k_unseen"), t("k_of", { n: d.total })), tile(d.timing.due + d.timing.overdue, t("k_dueover"))),
+      h("details", { class: "dle-card dle-more", id: "dle-details", open: ui.open.details, ontoggle: e => { ui.open.details = e.target.open; } }, h("summary", {}, h("h2", {}, t("details_title"))),
+        h("div", { class: "dle-two" }, card(t("ret_title"), h("p", { class: "dle-hint" }, t("ret_text")), bars(d.retentionByGap.map(g => ({ label: gap(g), rate: g })), { t, pct })),
+          card(t("missed"), d.missed.length ? h("ol", { class: "dle-list" }, d.missed.slice(0, 6).map(m => h("li", {}, h("strong", {}, groupName(m.key)), h("small", {}, t("missed_row", { n: m.misses, c: m.cases }))))) : h("p", {}, t("none_yet")))),
+        table("family", t("by_family"), d.byFamily, familyName), table("group", t("by_group"), d.byGroup, groupName), table("pattern", t("by_pattern"), d.byPattern, patternName, t("by_pattern_text")), table("source", t("by_source"), d.bySource, s => t("s_" + s)),
+        d.detail.any ? card(t("detail_card"), h("p", { class: "dle-hint" }, t("detail_card_text")), h("p", { class: "dle-big" }, d.detail.rate.enough ? pct(d.detail.rate.value) : "–"), h("p", {}, d.detail.rate.enough ? t("ratio", { c: d.detail.rate.correct, n: d.detail.rate.n }) : t("few") + " (" + d.detail.rate.correct + "/" + d.detail.rate.n + ")"),
+          h("p", { class: "dle-hint" }, t("detail_card_rest", { a: d.detail.rate.insufficient, b: d.detail.notAssessed }))) : null,
+        card(t("recent"), h("ul", { class: "dle-list" }, d.recent.map(r => h("li", {}, h("span", { class: "dle-verdict is-" + r.event.outcome }, icon(r.event.outcome === "correct" ? "check" : r.event.outcome === "incorrect" ? "x" : "info"), t("o_" + r.event.outcome)), registry.cases.has(r.event.caseId) ? prose("span", registry.cases.get(r.event.caseId).label) : h("span", {}, "–"), h("small", {}, date(r.event.day) + " · " + t("s_" + r.event.source)))))))
     ].filter(Boolean));
   }
 
@@ -380,7 +398,7 @@
     const L = r.byLevel, shift = ["stayed_correct", "corrected", "lost", "stayed_incorrect"];
     return top.concat([
       h("section", { class: "dle-card" }, h("div", { class: "dle-matrix" }, cell("correct_high", t("correct_high")), cell("correct_low", t("correct_low")),
-        cell("incorrect_high", t("incorrect_high"), r.counts.incorrect_high ? button(t("c_open"), () => { ui.mhigh = true; ui.mview = "list"; ui.mgroup = ""; ui.mmarked = false; go("mistakes"); }, "is-small") : null), cell("incorrect_low", t("incorrect_low"))),
+        cell("incorrect_high", t("incorrect_high"), r.counts.incorrect_high ? button(t("c_open"), () => { ui.mhigh = true; ui.mview = "sure"; ui.mgroup = ""; ui.mmarked = false; go("mistakes"); }, "is-small") : null), cell("incorrect_low", t("incorrect_low"))),
         h("div", { class: "dle-matrix is-three" }, cell("medium", t("c_medium")), cell("unavailable", t("c_unavailable")), cell("insufficient", t("c_ins")))),
       card(t("c_levels"), h("p", { class: "dle-lead" }, t("c_pattern_" + r.pattern)), bars([["low", L.low], ["medium", L.medium], ["high", L.high], ["unavailable", L.unavailable]].map(([k, rate]) => ({ label: t(k), rate, note: rate.enough ? range(rate) : null })), { t, pct }), h("p", { class: "dle-hint" }, t("c_levels_text") + " " + t("c_descr"))),
       h("div", { class: "dle-two" }, card(t("c_months"), h("ul", { class: "dle-list" }, r.months.map(m => h("li", {}, h("strong", {}, date(m.month + "-01", { month: "long", year: "numeric" })), h("small", {}, t("c_month_row", { w: m.highWrong, n: m.high })))))),
@@ -422,7 +440,7 @@
     return [head(t("settings")), form,
       card(t("basis_now"), h("p", {}, t("basis_state_" + store.state.historyBasis)), demo ? null : h("div", { class: "dle-row" }, button(t("basis_none"), () => { engine.setBasis("none_declared"); render("h2"); }, "is-small"), button(t("basis_unknown"), () => { engine.setBasis("unknown"); render("h2"); }, "is-small"))),
       card(t("set_data"), h("p", {}, t("data_text", { e: store.state.events.length, a: answers })), h("div", { class: "dle-row" }, button(t("export"), exportProgress, "is-primary"), store.hasBackup() ? button(t("restore"), doRestore) : null),
-        h("h3", {}, t("import")), h("p", {}, t("import_text") + " " + t("import_no_names")), field(t("import_file"), file), field(t("import_paste"), paste), button(t("import_check"), () => readImport(paste.value), "", { id: "dle-import-check" }),
+        h("h3", {}, t("import")), demo ? h("p", { id: "dle-demo-import" }, t("demo_no_import")) : [h("p", {}, t("import_text") + " " + t("import_no_names")), field(t("import_file"), file), field(t("import_paste"), paste), button(t("import_check"), () => readImport(paste.value), "", { id: "dle-import-check" })],
         ui.parseError ? h("p", { class: "dle-error", role: "alert" }, t("e_" + ui.parseError)) : null, ui.parsed ? previewBox(ui.parsed) : null,
         storageBox(),
         h("h3", {}, t("reset")), button(t("reset"), () => confirmBox(t("reset_q"), t("reset_text", { a: answers }), t("reset_yes"), () => finish(store.reset(), t("reset_done"))), "", { id: "dle-reset" })),

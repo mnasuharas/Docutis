@@ -2,9 +2,9 @@
    the full record of a case is looked up only when a screen shows that case. */
 (function (root, factory) {
   "use strict";
-  if (typeof module === "object" && module.exports) module.exports = factory(require("../data/taxonomy"), require("../data/diagnosis-levels"), require("./integrity"), require("./scheduler"));
-  else (root.DLE = root.DLE || {}).registry = factory(root.DLE.taxonomy, root.DLE.levels, root.DLE.integrity, root.DLE.scheduler);
-})(typeof window !== "undefined" ? window : globalThis, function (taxonomy, levels, integrity, scheduler) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("../data/taxonomy"), require("../data/diagnosis-levels"), require("../data/answer-rules"), require("./integrity"), require("./scheduler"));
+  else (root.DLE = root.DLE || {}).registry = factory(root.DLE.taxonomy, root.DLE.levels, root.DLE.rules, root.DLE.integrity, root.DLE.scheduler);
+})(typeof window !== "undefined" ? window : globalThis, function (taxonomy, levels, rules, integrity, scheduler) {
   "use strict";
   function hash(text) {
     let h = 2166136261;
@@ -12,6 +12,9 @@
     return h >>> 0;
   }
   const LEVELS = ["introductory", "intermediate", "advanced"];
+  // How the source says the diagnosis was confirmed.
+  const EVIDENCE = ["histopathology", "laboratory_test", "clinical_diagnosis", "expert_diagnosis", "source_dataset_diagnosis"];
+  const SIZE = { standard: 3, advanced: 5 }; // wrong answers offered at each level
   const FLAG = { clinical: 1, dermoscopy: 2, blick: 4, academy: 8, comparison: 16 };
 
   /* Boils the production files down to what lists, filters, schedules and answer options need. Runs at build time
@@ -38,31 +41,28 @@
       const g = taxonomy.groupOf(d.diagnosis);
       if (g && !groupLabel.has(g)) groupLabel.set(g, d.diagnosis);
     }
-    const broad = f => ["infection", "inflammatory", "other"].includes(f) ? "general" : "tumour";
-
-    /* Four answers: the recorded group plus three others. First from the case's own differentials,
-       then from recorded diagnoses of the same family. Close relatives of the right answer are left out. */
-    function options(c) {
-      const blocked = new Set([taxonomy.lineage(c.group), ...c.also.map(taxonomy.lineage)]);
-      const picks = [];
+    /* The recorded group plus others: first the differentials of the case itself, then realistic alternatives for the site
+       (data/answer-rules.js). Left out: relatives of the right answer, and groups that the photograph could not prove wrong.
+       Standard shows three alternatives in varied order, advanced up to five with the nearest first. */
+    function options(c, level) {
+      const rec = c.record, site = rules.SITE_GROUPS.has(c.group) ? rules.siteOf((rec.patientContext || {}).anatomicalSite) : null, size = SIZE[level];
+      const never = new Set([...(rules.BLOCK.get(c.group) || []), ...(rules.CASE_BLOCK.get(c.id) || [])]);
+      const taken = new Set([taxonomy.lineage(c.group), ...c.also.map(taxonomy.lineage)]), picks = [];
       const add = group => {
-        if (!group || picks.length >= 3 || blocked.has(taxonomy.lineage(group))) return;
-        blocked.add(taxonomy.lineage(group)); picks.push(group);
+        if (!group || picks.length >= size || never.has(group) || taken.has(taxonomy.lineage(group))) return;
+        taken.add(taxonomy.lineage(group)); picks.push(group);
       };
-      const rec = c.record;
+      const rng = scheduler.seeded(hash(c.id)), near = rules.CASE_NEAR.get(c.id) || rules.SITE_NEAR[site] || rules.NEAR.get(c.group) || [];
       add(rec.closestMimic && taxonomy.groupOf(rec.closestMimic.name));
       for (const d of rec.differentials || []) add(taxonomy.groupOf(d.diagnosis));
-      const rng = scheduler.seeded(hash(c.id));
-      const pool = test => scheduler.shuffle([...new Set([...cases.values()].filter(test).map(o => o.group))].sort(), rng);
-      if (picks.length < 3) pool(o => o.family === c.family).forEach(add);
-      if (picks.length < 3) pool(o => broad(o.family) === broad(c.family)).forEach(add);
+      (level === "advanced" ? near : scheduler.shuffle(near, rng)).forEach(add);
       return scheduler.shuffle([c.group, ...picks], rng);
     }
     const table = () => { const list = [], at = new Map(); return { list, ref: v => { if (!at.has(v)) { at.set(v, list.length); list.push(v); } return at.get(v); } }; };
     const chunks = table(), labels = table(), groups = table(), families = table(), used = table();
-    const rows = [...cases.values()].map(c => [c.id, chunks.ref(c.chunk), labels.ref(c.label), groups.ref(c.group), families.ref(c.family), LEVELS.indexOf(c.level), c.flags, c.patterns.map(used.ref), options(c).map(groups.ref)]);
+    const rows = [...cases.values()].map(c => [c.id, chunks.ref(c.chunk), labels.ref(c.label), groups.ref(c.group), families.ref(c.family), LEVELS.indexOf(c.level), c.flags, c.patterns.map(used.ref), options(c, "standard").map(groups.ref), options(c, "advanced").map(groups.ref), EVIDENCE.indexOf((c.record.diagnosticGroundTruth || {}).confirmationMethod)]);
     return {
-      schema: 1, chunks: chunks.list, labels: labels.list, families: families.list,
+      schema: 2, chunks: chunks.list, labels: labels.list, families: families.list,
       groups: groups.list.map(g => [g, groupLabel.get(g) || null]),
       patterns: used.list.map(id => { const p = patternById.get(id); return [id, p.displayName, p.displayNameDe || null]; }),
       cases: rows
@@ -74,17 +74,18 @@
     const lesionOf = integrity.lesionIndex(links), cases = new Map();
     const groupLabel = new Map(catalogue.groups);
     const patternById = new Map(catalogue.patterns.map(([id, displayName, displayNameDe]) => [id, { id, displayName, displayNameDe }]));
-    for (const [id, chunk, label, group, family, level, flags, patterns, options] of catalogue.cases) {
+    for (const [id, chunk, label, group, family, level, flags, patterns, options, hard, evidence] of catalogue.cases) {
       const text = catalogue.labels[label];
       cases.set(id, Object.freeze({
         id, lesion: lesionOf(id), chunk: catalogue.chunks[chunk], label: text, group: catalogue.groups[group][0], also: taxonomy.also(text), family: catalogue.families[family], level: LEVELS[level],
         clinical: Boolean(flags & FLAG.clinical), dermoscopy: Boolean(flags & FLAG.dermoscopy), patterns: patterns.map(p => catalogue.patterns[p][0]),
         modules: ["focus", flags & FLAG.blick && "blick", flags & FLAG.academy && "academy", flags & FLAG.comparison && "comparison"].filter(Boolean),
-        options: options.map(g => catalogue.groups[g][0]), specific: levels.forLabel(text), get record() { return peek(id); }
+        options: options.map(g => catalogue.groups[g][0]), hardOptions: hard.map(g => catalogue.groups[g][0]), evidence: EVIDENCE[evidence] || null,
+        limited: rules.limited(id, catalogue.groups[group][0]), decision: rules.DECISIONS[id] || null, relation: taxonomy.RELATIONS[catalogue.groups[group][0]] || null, specific: levels.forLabel(text), get record() { return peek(id); }
       }));
     }
     const lesions = [...new Set([...cases.values()].map(c => c.lesion))];
-    const options = caseId => cases.get(caseId).options.slice();
+    const options = (caseId, level) => cases.get(caseId)[level === "advanced" ? "hardOptions" : "options"].slice();
     /* Documented reason why the chosen group differs from this case. Needs the loaded record. */
     function distinction(caseId, group) {
       const record = cases.get(caseId).record;
@@ -95,18 +96,18 @@
     function filter(f = {}) {
       return lesions.filter(id => {
         const c = cases.get(id);
-        return (!f.group || c.group === f.group) && (!f.family || c.family === f.family) && (!f.pattern || c.patterns.includes(f.pattern)) &&
+        return (!f.group || c.group === f.group) && (!f.groups || f.groups.includes(c.group)) && (!f.family || c.family === f.family) && (!f.pattern || c.patterns.includes(f.pattern)) &&
           (!f.modality || c[f.modality]) && (!f.level || c.level === f.level) && (!f.module || c.modules.includes(f.module));
       });
     }
     /* Filters that name a disease, family or pattern tell the learner something about the answer. */
-    const targeted = f => Boolean(f && (f.group || f.family || f.pattern));
+    const targeted = f => Boolean(f && (f.group || f.groups || f.family || f.pattern));
     return Object.freeze({
-      cases, lesions, lesionOf, patternById, options, distinction, filter, targeted,
+      current: taxonomy.current, cases, lesions, lesionOf, patternById, options, distinction, filter, targeted,
       groups: metadata(c => [c.group]), families: metadata(c => [c.family]), patternIds: metadata(c => c.patterns), levels: LEVELS, modules: metadata(c => c.modules),
       groupOfCase: id => cases.has(id) ? cases.get(id).group : null, labelOfGroup: g => groupLabel.get(g) || null
     });
   }
   const create = ({ index, details, patterns, blickPool, links }) => open(describe({ index, details, patterns, blickPool }), { links, peek: id => details[id] || null });
-  return Object.freeze({ describe, open, create, hash });
+  return Object.freeze({ EVIDENCE, describe, open, create, hash });
 });
