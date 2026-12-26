@@ -508,7 +508,8 @@
     if (score.missedInSitu.some(row => !row.image.license.verified)) add(panel, "p", say("* ISIC lists these images as CC-BY without a version number. Docutis reads this as CC BY 4.0. This still needs a human check.", "* ISIC bu görüntüleri sürüm numarası olmadan CC-BY olarak listeler. Docutis bunu CC BY 4.0 olarak okur. Bunun bir kişi tarafından doğrulanması gerekir."), "insitu-muted");
 
     add(panel, "h3", say("By Diagnosis Group", "Tanı Grubuna Göre"), "insitu-subtitle");
-    const table = add(panel, "table", null, "insitu-table");
+    const tableWrap = add(panel, "div", null, "insitu-table-wrap");
+    const table = add(tableWrap, "table", null, "insitu-table");
     const head = add(add(table, "thead"), "tr");
     [say("Group", "Grup"), say("Correct", "Doğru")].forEach(text => add(head, "th", text, null, { scope: "col" }));
     const body = add(table, "tbody");

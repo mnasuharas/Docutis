@@ -277,12 +277,182 @@
   #biopsyExcisionModule .nachsorge-table-wrap { overflow-x: auto; max-width: 100%; }
 }
 
+/* Phase 2.5.1 — In Situ Hunter Premium UI/UX Redesign (Scoped) */
+#inSituModule { --is-red:var(--ac-red,#c8101a); --is-red-h:#a80d16; --is-act:var(--ac-action,#a80d16); --is-ink:var(--ac-ink,#171719); --is-sec:var(--ac-muted,#626269); --is-bg:var(--ac-paper,#f8f7f5); --is-surf:var(--ac-panel,#fff); --is-sub:#f4f2ef; --is-line:var(--ac-line,#e6e3e0); --is-line-s:#d4cfc9; --is-tint:#fdf0f1; --is-tint-b:#efc8cc; --is-ok:#1f6a45; --is-ok-bg:#eef7f1; --is-ok-b:#b8dac4; --is-inf:#1d577a; --is-inf-bg:#eef5fa; --is-inf-b:#b6d2e4; --is-err:#a80d16; --is-err-bg:#fdf1f2; --is-err-b:#e7b8bc; --is-sh:0 2px 10px rgba(20,21,23,.04); --is-sh-h:0 6px 18px rgba(20,21,23,.07); --is-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; margin-block:0 28px; padding-bottom:max(20px,env(safe-area-inset-bottom)); font-family:var(--is-font); color:var(--is-ink); min-width:0; }
+html.ac-dark #inSituModule { --is-red:#d92630; --is-red-h:#e53c45; --is-act:#ffb3b8; --is-ink:#f4f5f6; --is-sec:#c5c9d1; --is-bg:#101215; --is-surf:#1b1e23; --is-sub:#15181d; --is-line:#323740; --is-line-s:#464d59; --is-tint:#351b20; --is-tint-b:#7a2e39; --is-ok:#8ad6a7; --is-ok-bg:#172b20; --is-ok-b:#2d5c40; --is-inf:#93c8e8; --is-inf-bg:#162632; --is-inf-b:#2c516b; --is-err:#ff9aa2; --is-err-bg:#32181d; --is-err-b:#7a2f39; --is-sh:0 2px 12px rgba(0,0,0,.25); --is-sh-h:0 6px 20px rgba(0,0,0,.35); }
+#inSituModule:focus { outline:none; }
+#inSituModule img { filter: none !important; }
+
+body[data-studio-view="inSituModule"] .studio-toolbar { background:transparent; border:0; box-shadow:none; border-radius:0; padding:0; margin:0 0 10px; min-height:0; }
+body[data-studio-view="inSituModule"] .studio-toolbar a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:6px 14px 6px 10px; border:1px solid var(--ac-line,#e6e3e0); border-radius:999px; background:var(--ac-panel,#fff); color:var(--ac-ink,#171719); font-size:.9rem; font-weight:600; text-decoration:none; transition:border-color .15s,color .15s,background-color .15s; }
+body[data-studio-view="inSituModule"] .studio-toolbar a:hover { border-color:var(--ac-red,#c8101a); color:var(--ac-action,#a80d16); }
+body[data-studio-view="inSituModule"] .studio-toolbar > span { display:none; }
+html.ac-dark body[data-studio-view="inSituModule"] .studio-toolbar a { background:#1b1e23; border-color:#323740; color:#f4f5f6; }
+html.ac-dark body[data-studio-view="inSituModule"] .studio-toolbar a:hover { border-color:#d92630; color:#ffb3b8; }
+
+#inSituModule .insitu-header { display:grid; gap:14px; margin:0 0 16px; }
+#inSituModule .insitu-header-with-preview { align-items:center; }
+#inSituModule .insitu-hero-copy { min-width:0; }
+#inSituModule .insitu-header h2.insitu-title { margin:0 0 6px; font-family:var(--is-font); font-weight:800; font-size:clamp(1.625rem,4.2vw,2.25rem); letter-spacing:-.03em; line-height:1.15; color:var(--is-ink); }
+#inSituModule .insitu-header .insitu-lead { margin:0; max-width:58ch; font-size:clamp(.95rem,1.5vw,1.02rem); line-height:1.5; color:var(--is-sec); }
+#inSituModule .insitu-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
+#inSituModule .insitu-cta-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:10px 20px; border-radius:12px; background:var(--is-red); border:1px solid var(--is-red); color:#fff; font-size:.96rem; font-weight:700; box-shadow:0 2px 8px rgba(200,16,26,.22); transition:background-color .15s,border-color .15s; }
+#inSituModule .insitu-cta-primary:hover { background:var(--is-red-h); border-color:var(--is-red-h); }
+#inSituModule .insitu-cta-arrow { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+#inSituModule .insitu-cta-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 16px; border-radius:12px; background:var(--is-surf); border:1px solid var(--is-line-s); color:var(--is-ink); font-size:.92rem; font-weight:600; transition:border-color .15s,color .15s,background-color .15s; }
+#inSituModule .insitu-cta-secondary:hover { border-color:var(--is-red); color:var(--is-act); background:var(--is-tint); }
+
+#inSituModule .insitu-preview { min-width:0; padding:8px; border:1px solid var(--is-line); border-radius:14px; background:var(--is-surf); box-shadow:var(--is-sh); }
+#inSituModule .insitu-preview-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+#inSituModule .insitu-preview-item { margin:0; min-width:0; }
+#inSituModule .insitu-preview-btn { position:relative; display:block; width:100%; padding:0; border:0; border-radius:9px; overflow:hidden; background:#101215; cursor:zoom-in; text-align:left; }
+#inSituModule .insitu-preview-btn:focus-visible { outline:3px solid var(--is-red); outline-offset:2px; }
+#inSituModule .insitu-preview-img { display:block; width:100%; height:118px; object-fit:cover; background:#101215; }
+#inSituModule .insitu-preview-tag { position:absolute; left:6px; bottom:6px; max-width:calc(100% - 12px); padding:2px 8px; border-radius:999px; font-size:.72rem; font-weight:700; line-height:1.25; color:#fff; background:rgba(16,18,21,.82); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#inSituModule .insitu-preview-tag-mis { background:rgba(168,13,22,.9); }
+#inSituModule .insitu-preview-credit { margin:6px 2px 0; font-size:.74rem; line-height:1.35; color:var(--is-sec); overflow-wrap:anywhere; }
+#inSituModule .insitu-preview-credit a { color:var(--is-act); }
+
+#inSituModule .insitu-tabs { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin:0 0 18px; }
+#inSituModule .insitu-tab { position:relative; display:flex; align-items:center; gap:12px; min-width:0; min-height:60px; padding:11px 14px; border:1px solid var(--is-line); border-radius:14px; background:var(--is-surf); color:var(--is-ink); font-family:var(--is-font); font-weight:600; text-align:left; cursor:pointer; box-shadow:var(--is-sh); transition:background-color .15s,border-color .15s,box-shadow .15s; }
+#inSituModule .insitu-tab:hover { border-color:var(--is-line-s); box-shadow:var(--is-sh-h); }
+#inSituModule .insitu-tab[aria-selected="true"] { background:var(--is-tint); border-color:var(--is-red); color:var(--is-ink); box-shadow:0 0 0 1px var(--is-red),var(--is-sh); }
+#inSituModule .insitu-tab-icon { flex:0 0 auto; display:inline-grid; place-items:center; width:40px; height:40px; border-radius:11px; background:var(--is-sub); color:var(--is-sec); transition:background-color .15s,color .15s; }
+#inSituModule .insitu-tab[aria-selected="true"] .insitu-tab-icon { background:var(--is-red); color:#fff; }
+#inSituModule .insitu-icon { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; }
+#inSituModule .insitu-tab-body { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+#inSituModule .insitu-tab-title { font-size:.96rem; font-weight:700; line-height:1.25; color:var(--is-ink); overflow-wrap:anywhere; }
+#inSituModule .insitu-tab[aria-selected="true"] .insitu-tab-title { color:var(--is-act); }
+#inSituModule .insitu-tab-desc { font-size:.8rem; font-weight:500; line-height:1.3; color:var(--is-sec); overflow-wrap:anywhere; }
+#inSituModule .insitu-tab-number { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:auto; height:auto; padding:2px 7px; border-radius:999px; background:var(--is-sub); color:var(--is-sec); font-size:.72rem; font-weight:700; font-variant-numeric:tabular-nums; }
+#inSituModule .insitu-tab[aria-selected="true"] .insitu-tab-number { background:rgba(200,16,26,.12); color:var(--is-act); }
+
+#inSituModule .insitu-panel { min-width:0; padding:clamp(16px,3vw,28px); border:1px solid var(--is-line); border-radius:18px; background:var(--is-surf); box-shadow:var(--is-sh); }
+#inSituModule .insitu-part-title { margin:0 0 6px; font-family:var(--is-font); font-size:clamp(1.18rem,2.5vw,1.45rem); font-weight:800; letter-spacing:-.02em; line-height:1.25; color:var(--is-ink); }
+#inSituModule .insitu-subtitle { margin:24px 0 8px; font-family:var(--is-font); font-size:clamp(1.08rem,2vw,1.25rem); font-weight:750; letter-spacing:-.015em; color:var(--is-ink); }
+#inSituModule .insitu-panel > .insitu-lead { margin:0 0 16px; font-size:.96rem; line-height:1.55; color:var(--is-sec); }
+
+#inSituModule .insitu-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin:14px 0 20px; }
+#inSituModule .insitu-card { min-width:0; padding:18px; border:1px solid var(--is-line); border-radius:14px; background:var(--is-sub); box-shadow:none; overflow-wrap:anywhere; }
+#inSituModule .insitu-card-title { display:flex; align-items:flex-start; gap:10px; margin:0 0 10px; font-size:1.04rem; font-weight:750; line-height:1.3; color:var(--is-ink); }
+#inSituModule .insitu-number { flex:0 0 auto; display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px; background:var(--is-tint); color:var(--is-act); font-size:.8rem; font-weight:800; }
+#inSituModule .insitu-card h5 { margin:14px 0 4px; font-size:.74rem; font-weight:750; text-transform:uppercase; letter-spacing:.06em; color:var(--is-sec); }
+#inSituModule .insitu-card p { margin:0 0 6px; font-size:.95rem; line-height:1.55; color:var(--is-ink); }
+#inSituModule .insitu-muted,#inSituModule .insitu-sources { font-size:.85rem; line-height:1.45; color:var(--is-sec); }
+#inSituModule .insitu-panel a { color:var(--is-act); text-underline-offset:2px; }
+#inSituModule .insitu-clue-note { margin:4px 0 10px; padding:8px 12px; border-left:3px solid var(--is-line-s); border-radius:6px; background:var(--is-surf); font-size:.85rem; color:var(--is-sec); }
+#inSituModule .insitu-clue-figure { padding:6px; border:1px solid #262b33; border-radius:10px; background:#0e1013; }
+#inSituModule .insitu-clue-thumb-btn { border-color:#2c323a; border-radius:7px; }
+#inSituModule .insitu-clue-caption { padding:2px 2px 0; font-size:.79rem; line-height:1.35; color:#d0d4dc; }
+#inSituModule .insitu-source-list { margin-top:12px; padding-top:8px; border-top:1px solid var(--is-line); }
+#inSituModule .insitu-source-list summary { color:var(--is-ink); font-size:.88rem; }
+
+#inSituModule .insitu-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:9px 16px; border:1px solid var(--is-line-s); border-radius:11px; background:var(--is-surf); color:var(--is-ink); font-family:var(--is-font); font-size:.92rem; font-weight:650; line-height:1.25; cursor:pointer; transition:background-color .15s,border-color .15s,color .15s; }
+#inSituModule .insitu-button:hover:not(:disabled) { border-color:var(--is-red); color:var(--is-act); }
+#inSituModule .insitu-button.insitu-primary { background:var(--is-red); border-color:var(--is-red); color:#fff; }
+#inSituModule .insitu-button.insitu-primary:hover:not(:disabled) { background:var(--is-red-h); border-color:var(--is-red-h); color:#fff; }
+#inSituModule .insitu-button.insitu-active { background:var(--is-tint); border-color:var(--is-red); color:var(--is-act); }
+#inSituModule .insitu-button.insitu-danger { border-color:var(--is-err-b); color:var(--is-err); background:var(--is-surf); }
+#inSituModule .insitu-button.insitu-danger:hover:not(:disabled) { background:var(--is-err-bg); border-color:var(--is-err); }
+#inSituModule :is(.insitu-tab,.insitu-button,.insitu-panel a,.insitu-panel summary,.insitu-panel input,.insitu-panel select,.insitu-flow-jump,.insitu-flow-thumb-link):focus-visible { outline:3px solid var(--is-red); outline-offset:2px; }
+
+#inSituModule .insitu-subnav { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 18px; padding-bottom:14px; border-bottom:1px solid var(--is-line); }
+#inSituModule .insitu-subnav .insitu-button { min-height:44px; padding:8px 14px; border-radius:999px; font-size:.86rem; background:var(--is-sub); border-color:var(--is-line); }
+#inSituModule .insitu-subnav .insitu-button.insitu-active { background:var(--is-tint); border-color:var(--is-red); color:var(--is-act); font-weight:750; }
+#inSituModule .insitu-settings { margin:0 0 16px; border:1px solid var(--is-line); border-radius:14px; background:var(--is-sub); }
+#inSituModule .insitu-settings summary { min-height:46px; padding:8px 14px; font-size:.92rem; color:var(--is-ink); }
+#inSituModule .insitu-field select,#inSituModule .insitu-select { min-height:44px; padding:8px 12px; border:1px solid var(--is-line-s); border-radius:10px; background:var(--is-surf); color:var(--is-ink); font-family:var(--is-font); font-size:.94rem; }
+
+#inSituModule .insitu-quiz-meta { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:0 0 12px; font-size:.86rem; font-weight:600; color:var(--is-sec); }
+#inSituModule .insitu-chip { padding:3px 10px; border-radius:999px; background:var(--is-tint); border:1px solid var(--is-tint-b); color:var(--is-act); font-size:.78rem; font-weight:700; }
+#inSituModule .insitu-stage { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(16px,3vw,28px); align-items:start; }
+#inSituModule .insitu-figure { margin:0; padding:10px; border:1px solid #262b33; border-radius:14px; background:#0e1013; }
+#inSituModule .insitu-figure img { border-radius:8px; }
+#inSituModule .insitu-zoom-open { margin-top:10px; width:100%; background:#1d2229; border-color:#3a414d; color:#f4f5f6; }
+#inSituModule .insitu-zoom-open:hover { background:#272d36; border-color:#6b7482; color:#fff; }
+#inSituModule .insitu-question { min-width:0; }
+#inSituModule .insitu-question h3 { margin:0 0 8px; font-size:1.2rem; font-weight:750; line-height:1.28; color:var(--is-ink); }
+#inSituModule .insitu-progress { display:inline-flex; align-items:center; padding:3px 10px; margin:0 0 10px; border-radius:999px; background:var(--is-tint); color:var(--is-act); font-size:.8rem; font-weight:750; }
+#inSituModule .insitu-observations { display:grid; gap:6px; padding:12px; border:1px solid var(--is-line); border-radius:12px; background:var(--is-sub); max-height:22rem; overflow:auto; }
+#inSituModule .insitu-observations legend { padding:0 6px; font-size:.84rem; font-weight:700; color:var(--is-sec); }
+#inSituModule .insitu-observation { display:flex; gap:10px; align-items:flex-start; min-height:44px; padding:8px 10px; border-radius:10px; background:var(--is-surf); border:1px solid transparent; font-size:.94rem; line-height:1.4; color:var(--is-ink); transition:border-color .12s,background-color .12s; }
+#inSituModule .insitu-observation:has(input:checked) { background:var(--is-tint); border-color:var(--is-tint-b); }
+#inSituModule .insitu-observation input { width:20px; height:20px; margin-top:2px; accent-color:var(--is-red); }
+#inSituModule .insitu-step-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+#inSituModule .insitu-classifications { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:8px 0 12px; }
+#inSituModule .insitu-classification,#inSituModule .insitu-answer { justify-content:flex-start; text-align:left; min-height:52px; padding:12px 16px; border-radius:12px; font-size:.96rem; background:var(--is-surf); border:1.5px solid var(--is-line-s); }
+#inSituModule .insitu-classification[aria-pressed="true"],#inSituModule .insitu-answer[aria-pressed="true"] { outline:none; background:var(--is-tint); border-color:var(--is-red); color:var(--is-act); box-shadow:0 0 0 1px var(--is-red); }
+#inSituModule .insitu-answer-biopsy { border-color:var(--is-line-s); }
+
+#inSituModule .insitu-result-ok { color:var(--is-ok); }
+#inSituModule .insitu-result-miss { color:var(--is-err); }
+#inSituModule .insitu-cost,#inSituModule .insitu-callout { margin:12px 0; padding:12px 14px; border:1px solid var(--is-line); border-left:3px solid var(--is-red); border-radius:10px; background:var(--is-sub); color:var(--is-ink); font-size:.93rem; line-height:1.5; }
+#inSituModule .insitu-error { border-left-color:var(--is-err); background:var(--is-err-bg); color:var(--is-err); }
+#inSituModule .insitu-notes { margin:14px 0; padding:14px 16px; border:1px solid var(--is-line); border-radius:12px; background:var(--is-sub); }
+#inSituModule .insitu-draft-tag { display:inline-block; padding:3px 10px; border:1px solid var(--is-line-s); border-radius:999px; background:var(--is-surf); font-size:.78rem; font-weight:600; color:var(--is-sec); }
+#inSituModule .insitu-badge,#inSituModule .insitu-badge-general { border-color:var(--is-line-s); background:var(--is-sub); color:var(--is-ink); }
+#inSituModule .insitu-badge-general { color:var(--is-sec); }
+#inSituModule .insitu-compare { margin:14px 0; padding:14px; border:1px solid var(--is-line); border-radius:14px; background:var(--is-sub); }
+#inSituModule .insitu-compare-cell { padding:10px; border:1px solid var(--is-line); border-radius:12px; background:var(--is-surf); }
+#inSituModule .insitu-compare-badge { color:var(--is-act); font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
+#inSituModule .insitu-compare-zoom { width:100%; margin-top:8px; }
+
+#inSituModule .insitu-flow-entry { background:var(--is-tint); border-color:var(--is-tint-b); }
+#inSituModule .insitu-flow-split-label,#inSituModule .insitu-flow-branch-title { color:var(--is-act); }
+#inSituModule .insitu-flow-fork path { stroke:var(--is-red); }
+#inSituModule .insitu-flow-branch { background:var(--is-sub); }
+#inSituModule .insitu-flow-step { background:var(--is-surf); border-color:var(--is-line); border-radius:10px; }
+#inSituModule .insitu-outcome-biopsy { background:var(--is-err-bg); border-color:var(--is-err-b); }
+#inSituModule .insitu-outcome-follow-up { background:var(--is-inf-bg); border-color:var(--is-inf-b); }
+#inSituModule .insitu-outcome-routine { background:var(--is-ok-bg); border-color:var(--is-ok-b); }
+#inSituModule .insitu-flow-thumb-link { background:var(--is-sub); border-color:var(--is-line); border-radius:10px; color:var(--is-ink); }
+#inSituModule .insitu-flow-thumb-link:hover { border-color:var(--is-red); }
+
+#inSituModule .insitu-stat { border-radius:14px; background:var(--is-sub); border-color:var(--is-line); }
+#inSituModule .insitu-stat-value { color:var(--is-act); }
+#inSituModule .insitu-table-wrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 16px; border:1px solid var(--is-line); border-radius:12px; background:var(--is-surf); }
+#inSituModule .insitu-table-wrap .insitu-table { margin:0; }
+#inSituModule .insitu-table th,#inSituModule .insitu-table td { border-bottom-color:var(--is-line); color:var(--is-ink); }
+#inSituModule .insitu-table thead th { background:var(--is-sub); color:var(--is-sec); }
+#inSituModule .insitu-queue-bar { background:var(--is-tint); border-color:var(--is-tint-b); border-radius:12px; }
+#inSituModule .insitu-bar { background:var(--is-line); }
+#inSituModule .insitu-bar-fill { background:var(--is-red); }
+#inSituModule .insitu-exam-jump.insitu-answered { background:var(--is-tint); border-color:var(--is-red); color:var(--is-act); }
+#inSituModule .insitu-exam-jump[aria-current="step"] { outline:2.5px solid var(--is-red); outline-offset:2px; }
+
+#inSituModule .insitu-info-foot { margin-top:22px; padding:16px 18px; border:1px solid var(--is-line); border-radius:14px; background:var(--is-sub); color:var(--is-sec); }
+#inSituModule .insitu-info-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+#inSituModule .insitu-info-icon { width:18px; height:18px; flex:none; fill:none; stroke:var(--is-sec); stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+#inSituModule .insitu-info-title { margin:0; font-family:var(--is-font); font-size:.9rem; font-weight:700; color:var(--is-ink); }
+#inSituModule .insitu-disclaimer-foot { margin:0 0 6px; padding:0; border:0; background:transparent; color:var(--is-ink); font-size:.88rem; font-weight:650; line-height:1.45; }
+#inSituModule .insitu-draft-foot { margin:0; font-size:.84rem; line-height:1.5; color:var(--is-sec); }
+#inSituModule .insitu-draft-foot strong { color:var(--is-ink); font-weight:650; }
+
+@media (min-width:640px) {
+  #inSituModule .insitu-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #inSituModule .insitu-classifications { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:900px) {
+  #inSituModule .insitu-header-with-preview { grid-template-columns:minmax(0,1.3fr) minmax(260px,.9fr); gap:24px; }
+  #inSituModule .insitu-preview-img { height:148px; }
+  #inSituModule .insitu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #inSituModule .insitu-stage { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+}
+@media (min-width:1024px) {
+  #inSituModule .insitu-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  #inSituModule .insitu-tab { flex-direction:column; align-items:flex-start; padding:14px 16px; gap:10px; }
+  #inSituModule .insitu-tab-number { position:absolute; top:12px; right:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #inSituModule :is(.insitu-tab,.insitu-tab-icon,.insitu-button,.insitu-cta-primary,.insitu-cta-secondary,.insitu-observation),body[data-studio-view="inSituModule"] .studio-toolbar a { transition:none; }
+}
+
 @page docutis-pocket-card { size: A5 portrait; margin: 7mm; }
 @media print {
   body { background: #ffffff; color: #141517; }
   body[data-studio-view="inSituModule"]:has(.insitu-flow),
   body[data-studio-view="biopsyExcisionModule"] { page: docutis-pocket-card; }
-  body > header, body > nav, body > footer, .skip-link, .studio-crumbs, .studio-nav, .studio-strip, .insitu-tabs, .insitu-print-hide, .insitu-source-list, .site-header, .site-footer { display: none !important; }
+  body > header, body > nav, body > footer, .skip-link, .studio-crumbs, .studio-nav, .studio-strip, .insitu-tabs, .insitu-print-hide, .insitu-source-list, .site-header, .site-footer, .insitu-hero-actions, .insitu-preview { display: none !important; }
   body[data-studio-view="inSituModule"] main > section:not(#inSituModule),
   body[data-studio-view="biopsyExcisionModule"] main > section:not(#biopsyExcisionModule) { display: none !important; }
   body:has(.insitu-flow) main { width: auto; max-width: none; margin: 0; padding: 0; }
@@ -292,6 +462,7 @@
   body:has(.insitu-flow) .insitu-header .eyebrow,
   body:has(.insitu-flow) .insitu-header h2,
   body:has(.insitu-flow) .insitu-header .insitu-lead,
+  body:has(.insitu-flow) .insitu-info-foot,
   body:has(.insitu-flow) .insitu-disclaimer-foot { display: none !important; }
   .insitu-header, .insitu-flow-bar { margin-bottom: 4pt; }
   .insitu-flow-bar .insitu-lead { font-size: 8pt; line-height: 1.2; }
