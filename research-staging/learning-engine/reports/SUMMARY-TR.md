@@ -1,106 +1,95 @@
-# Kişisel öğrenme sistemi v0.1: yönetici özeti
+# Kişisel öğrenme sistemi v0.2: yönetici özeti
 
-26 Aralık 2026. Araştırma prototipi. Siteye bağlı değil, yayında değil.
+26 Aralık 2026. Araştırma prototipi. Siteye bağlı değil, yayında değil. Tanı eşlemelerini hiçbir hekim onaylamadı.
 
 ## Kısaca
 
-Prototip çalışıyor. "Bugün neyi tekrar etmeliyim?" sorusunu yanıtlıyor, yanlışları ve karışan tanıları gösteriyor, güven düzeyi ile doğruluğu karşılaştırıyor. Docutis'teki 223 vakanın tamamını yalnızca okuyarak kullanıyor. İlerleme yalnızca tarayıcıda kalıyor.
+v0.2 çalışıyor. 64 tanı grubu denetlendi, iki değerlendirme düzeyi eklendi, vakalar artık açıldıkça yükleniyor, yedekleme güvenli hâle geldi. Canlı sitenin hiçbir dosyası değişmedi.
 
-## Yapılanlar
+## Tanı grupları
 
-- **Bugün:** gecikmiş ve günü gelen tekrarlar, yeni vakalar, hızlı 5 ve 10, yalnızca yanlışlar, yüksek güvenli yanlışlar, tanıya veya paterne göre özel tekrar.
-- **Tekrar:** önce ilk izlenim, sonra son karar ve isteğe bağlı güven düzeyi, ardından açıklama ve sonraki tarih. Yarım kalan oturum kaldığı yerden sürüyor.
-- **Yanlışlarım:** tarihe veya karışan tanı çiftine göre liste. Görsel yalnızca istenince açılıyor.
-- **İlerlemem:** kör ilk yanıtlar ile tekrarlar ayrı. 10 yanıttan az veride yüzde gösterilmiyor.
-- **Özgüven Analizi:** dört ana grup ve doğruluk karşılaştırması. Güven belirtilmediyse "düşük" sayılmıyor.
-- **Ayarlar:** aralıklar, günlük sınır, dışa ve içe aktarma, silme ve geri alma.
-- Türkçe, Almanca ve İngilizce; açık ve koyu tema; telefon ve masaüstü.
-- Demo öğrencisi tamamen sentetik ve her ekranda böyle yazıyor.
+18 grupta birden fazla kayıtlı etiket var; bağımsız incelemenin sayısı doğru. İnceleme tablosu 64 grubun hepsini, etiketleri, vaka numaralarını, kanıtı, gerekçeyi ve hekime soruyu içeriyor. **Karar alanları boş.**
 
-## Tekrar yöntemi
+- **Standart düzey:** hastalık grubu sorulur.
+- **İleri düzey:** görüntüde dayanağı varsa kayıtlı özgül tanı da sorulur. 8 grupta, 40 vakada, 18 özgül tanı.
+- "Bu görüntülerden anlaşılamaz" her zaman seçilebilir ve yanlış sayılmaz.
+- Özgül yanıt tekrar planını değiştirmez.
 
-Leitner türü, açık kurallı bir basamak sistemi. SM-2 veya FSRS değil.
-
-| Yanıt | Sonraki tekrar |
+| Özellikle istenen çiftler | İleri düzey önerisi |
 | --- | --- |
-| Yanlış, bilgi yetersiz veya zor | 1 gün |
-| Doğru ama emin değil | 3 gün |
-| Doğru ve emin | 7 gün, sonra 14, 30, 60, 90 |
+| Lentigo maligna, lentigo maligna melanomu | Sorulmaz. İnvazyon doku bulgusudur |
+| Herpes simpleks, egzama herpetikum | Sorulmaz. Kanıt eşit değil |
+| Hiperkeratotik el egzaması, fotoallerjik kontakt dermatit | Sorulmaz. İkincisi öykü ve fotoyama testine dayanıyor |
+| Plak ve palmoplantar psoriazis | Sorulur, yer görülüyor |
+| Subungual hemoraji, subkorneal hematom | Sorulur, yer görülüyor |
 
-Aynı gün yapılan doğru yineleme süreyi uzatmıyor. Aralıklı tekrar araştırmalarla destekleniyor, ama bu gün sayıları doğrulanmış değil; değiştirilebilir başlangıç değerleri. Asistanlarla yapılan bir dermatoloji çalışmasında yeni sorularda anlamlı fark bulunmadı ([Mathes 2014](https://doi.org/10.4300/JGME-D-13-00056.1)). Yani bir vakayı hatırlamak, yeni bir hastayı tanımakla aynı şey değil.
+**Dikkat çeken iki bulgu:** lentigo maligna melanomu etiketli tek vakanın (`case-g21-07`) kaynağında doku raporu yok. Egzama herpetikum vakası (`case-e20261225-07`) virüs testi olmayan klinik bir tanı ve acil bir tablo olduğu için ayrı yanıt hak edebilir.
 
-## Yeniden kullanılanlar
+## Hız: önce ve sonra
 
-Vaka verisi ve görseller, açıklamalar, kaynak ve lisans bilgileri, tasarım renkleri, görsel büyütücü, çeviri sözlükleri ve `learning-history.js` dosyasındaki kör yanıt kuralları.
+v0.1, yükleme değiştirilmeden önce ölçüldü. İki sürüm aynı sayfayla, Türkçe arayüzde ve Chromium'da ölçüldü.
 
-## İncelemede çıkan önemli bulgular
+| Ölçüm | v0.1 | v0.2 |
+| --- | --- | --- |
+| Açılışta yüklenen vaka dosyası | 18 | 0 |
+| Açılışta inen veri | 644 KB | 110 KB |
+| İlk soruya kadar inen veri | 644 KB | 143 KB |
+| İlk ziyarette sayfanın hazır olması | 1,8 ve 2,0 sn | 0,8 - 0,9 sn |
+| İlk ziyarette ilk soru, görselle | 1,9 ve 2,2 sn | 1,5 - 1,6 sn |
+| Tekrar ziyarette ilk soru | 79 - 85 ms | 77 - 86 ms |
+| Kod ve verinin belleği, açılışta | 4,5 MB | 0,5 MB |
 
-1. **İki lezyon sitede ikişer kez var.** `case-g26-01` ile `case-b20261202-12`, `case-g26-02` ile `case-b20261202-13` aynı makalenin aynı görselleri. Site bunları ayrı vaka saydığı için ikincisi yanlışlıkla "kör ilk yanıt" olabiliyor. Prototipte bağlandılar, canlı siteye dokunulmadı.
-2. **Focus ve Training seçilen tanıyı geçmişe yazmıyor.** Bu yüzden eski yanıtlardan karışan tanı çifti çıkarılamıyor.
-3. **Mevcut In Situ yedeği Academy ilerlemesini içermiyor.**
+Asıl kazanç inen veride. Çok hızlı bir bağlantıda ölçüldüğü için süre farkı küçük; tekrar ziyarette fark yok. Bellek, tarayıcıda değil Node ile ölçüldü. Çeviri sözlükleri ilk açıklamada iniyor ve en büyük parça olarak kalıyor.
+
+## Veri ve süreklilik
+
+- **Bağdaştırıcı:** Focus ve Training'de seçilen tanı, İlk Bakışta Tanı'da seçilen vaka saklanabiliyor. Henüz siteye bağlı değil. Eski kayıtlardaki eksik seçimler tahmin edilmiyor.
+- **Yedek:** sürüm numaralı ve kontrol değerli dosya. Bozuk, eksik veya daha yeni dosya bütünüyle reddediliyor. Geri yüklemeden önce güvenlik kopyası alınıyor.
+- **Büyüme:** yanıt başına 1 KB yerine yaklaşık 96 bayt. Yaklaşık 15.000 yanıta yer var. Dolmadan uyarıyor, hiçbir şeyi kendiliğinden silmiyor.
+- **Kopya lezyonlar:** eski kayıtta iki kez kör sayılmış lezyon, burada bir kez sayılıyor. Bağlantılar taslak PR #314 ile aynı.
 
 ## Testler
 
 | Test | Sonuç |
 | --- | --- |
-| Prototipin birim testleri | 72 / 72 geçti |
-| Prototipin tarayıcı kontrolleri (Chromium) | 16 / 16 geçti |
-| Kurallara bilerek konan 14 hata | 14'ü de yakalandı |
-| Deponun kendi testleri | 717 test: 713 geçti, 3 başarısız, 1 atlandı |
+| Prototipin birim testleri | 99 / 99 geçti |
+| Tarayıcı kontrolleri, Chromium 159 | 20 / 20 geçti |
+| Koda bilerek konan 29 hata | 29'u da yakalandı |
+| Deponun kendi testleri | 717 test: 713 geçti, 0 başarısız, 4 atlandı |
 
-Depodaki 3 başarısız test, çalışma ortamında yerel Chrome olmadığı için açılamadı. İşe başlamadan önce de sonuç aynıydı. Yani bu üçü burada doğrulanmış değil.
+Atlanan 4 test yerel Chrome istiyor ve burada çalışmadı. 320, 375, 390 ve 430 piksel genişlikler üç dilde denendi.
 
-**Denenmeyenler:** Firefox, Safari, gerçek telefon, ekran okuyucu ve gerçek kullanıcı verisi.
+**Firefox ve Safari denenmedi**, çünkü burada yoklar. Gerçek telefon, ekran okuyucu ve gerçek kullanıcı verisi de denenmedi.
 
 ## Bilinen sınırlar
 
-- 64 yanıt grubu, 9 hastalık kategorisi ve çeviriler taslak; hekim onayı gerekiyor.
-- Görsel dosya adları, sayfanın kaynağını inceleyen birine tanıyı sezdirebilir.
-- Kör yanıt, kullanıcının beyanına veya içe aktarılan geçmişe dayanıyor.
-- Tüm vakalar başta yükleniyor.
-- Kayıt, yanıt başına yaklaşık 1 KB büyüyor. Sıkıştırma önerildi ama yapılmadı.
+- Gruplar, özgül tanılar ve çeviriler taslak; hekim onayı gerekiyor.
+- Birçok özgül tanıda yalnızca bir veya iki vaka var. Alıştırma için yeter, beceri ölçmek için az.
+- DRESS veya mikobakteriyel selülit gibi bazı tanılar yalnızca görüntüden zor tanınır. Tabloda öncelik 1 olarak işaretli.
+- Vakalar değişince küçük vaka dizini yeniden üretilmeli; bir test bunu haber veriyor.
 
-## Siteye eklemek için gerekenler
+## Siteye eklemeden önce
 
-1. Focus ve Training'e seçilen tanıyı kaydetmek.
-2. İki kopya lezyon çiftini bağlamak.
-3. Vaka dizinine tanı etiketini eklemek; böylece tüm vakalar baştan yüklenmez.
-4. Yanıt gruplarını ve metinleri hekim olarak onaylamak.
-5. Firefox, Safari ve gerçek telefonda denemek, sonra menüye, çevrimdışı dosyalara ve gizlilik metnine eklemek.
+1. İnceleme tablosunu hekim olarak doldurmak.
+2. Firefox, Safari ve gerçek telefonda `tests/browser.html` sayfasını açmak.
+3. Focus ve Training'e seçilen tanıyı bir alan olarak eklemek.
+4. Taslak PR #314'ü değerlendirmek.
 
-İlk iki adım, bu sistem hiç eklenmese de yararlı.
+Ayrıca canlı sitedeki öğrenme geçmişinin de boyut sınırı yok. Dolarsa yeni yanıtlar kaydedilmez. Bu, koddan okundu, tarayıcıda denenmedi.
 
 ## Dal ve kayıtlar
 
 - Dal: `research/personal-learning-engine-v01`
-- Başlangıç noktası: `b7ef312`
-- Test edilen son kod: `be3a82d`. Sonraki kayıtlar yalnızca belge ve ekran görüntüsü ekler (`dd8778c` ve dalın son kaydı).
-- Önceki kayıtlar: `bd081ae`, `0990f8d`, `f13289b`, `02ab335`, `af5019e`, `21f4f2b`
+- Test edilen kod: `41a6621`. Sonraki kayıtlar yalnızca belge, tablo ve görüntü ekler.
+- Bütün değişiklikler `research-staging/learning-engine/` içinde. Birleştirme, yayın veya PR yok.
 
-Çalışma sırasında ana dala #313 eklendi. Yeni Türkçe ad "İlk Bakışta Tanı" prototipe de işlendi; dal birleştirilmedi.
+## Dosyalar
 
-## Kendi bilgisayarında açmak
-
-```sh
-git fetch origin
-git worktree add ../docutis-learning origin/research/personal-learning-engine-v01
-cd ../docutis-learning
-python3 -m http.server 8080
-```
-
-- Demo: http://localhost:8080/research-staging/learning-engine/?demo=1
-- Boş başlangıç: http://localhost:8080/research-staging/learning-engine/
-- Tarayıcı kontrolleri: http://localhost:8080/research-staging/learning-engine/tests/browser.html
-
-## Yalıtım
-
-- Değişikliklerin tamamı `research-staging/learning-engine/` içinde.
-- Canlı sitenin hiçbir dosyası değişmedi. Birleştirme, yayın veya PR yapılmadı.
-- Canlı sitenin tarayıcı kayıtlarına erişilmiyor. Prototip yalnızca `docutis-research-learning-v01` ile başlayan kendi alanını kullanıyor.
-- Sunucu, hesap, çerez ve izleme yok. Hasta bilgisi veya kişisel dışa aktarım eklenmedi.
+- İnceleme tablosu: [Türkçe](../review/clinician-review-matrix.tr.md), [İngilizce](../review/clinician-review-matrix.en.md), [CSV](../review/clinician-review-matrix.csv)
+- Raporlar: [Tanı düzeyleri](DIAGNOSIS-LEVELS.md), [Hız](PERFORMANCE.md), [Test](QA-REPORT.md), [Geçiş ve yedek](DATA-MIGRATION-PROPOSAL.md), [Entegrasyon](INTEGRATION-PROPOSAL.md)
 
 ## Ekran görüntüleri
 
-[Bugün](../screenshots/desktop-01-today-tr.webp) · [Geri bildirim](../screenshots/desktop-02-feedback-tr.webp) · [Yanlışlarım](../screenshots/desktop-03-mistakes-tr.webp) · [İlerlemem](../screenshots/desktop-04-progress-tr.webp) · [Özgüven, Almanca ve koyu](../screenshots/desktop-05-confidence-de-dark.webp) · [Ayarlar, İngilizce](../screenshots/desktop-06-settings-en.webp)
+Telefon: [Değerlendirme düzeyi](../screenshots/mobile-01-today-level-tr.webp) · [Özgül tanı sorusu](../screenshots/mobile-02-specific-question-tr.webp) · [Geri bildirim](../screenshots/mobile-03-feedback-tr.webp) · [Yanlışlarım](../screenshots/mobile-04-mistakes-tr.webp) · [İlerlemem](../screenshots/mobile-05-progress-tr.webp)
 
-Telefon: [Bugün](../screenshots/mobile-01-today-tr.webp) · [Soru](../screenshots/mobile-02-question-tr.webp) · [Geri bildirim](../screenshots/mobile-03-feedback-tr.webp) · [Yanlışlarım](../screenshots/mobile-04-mistakes-tr.webp) · [İlerlemem](../screenshots/mobile-05-progress-tr.webp) · [Özgüven](../screenshots/mobile-06-confidence-tr.webp)
+Masaüstü: [Bugün, Almanca ve koyu](../screenshots/desktop-01-today-de-dark.webp) · [Geri bildirim](../screenshots/desktop-02-feedback-advanced-tr.webp) · [Depolama](../screenshots/desktop-03-settings-storage-tr.webp)

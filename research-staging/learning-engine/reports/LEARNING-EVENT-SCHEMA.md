@@ -1,4 +1,4 @@
-# Learning event schema, version 1
+# Learning event schema, version 2
 
 One idea carries the design: **answers are stored, conclusions are calculated.** Due dates, percentages and confusion pairs are never saved, so they cannot drift away from the answers.
 
@@ -6,7 +6,7 @@ One idea carries the design: **answers are stored, conclusions are calculated.**
 
 ```json
 {
-  "format": "docutis-learning-engine", "version": 1, "rev": 12, "epoch": 0,
+  "format": "docutis-learning-engine", "version": 2, "rev": 12, "epoch": 0,
   "historyBasis": "unset | none_declared | imported | unknown | demo",
   "events": [], "prior": ["case-…"],
   "bookmarks": {}, "later": {}, "suspended": { "case-…": { "day": "2026-12-26", "until": "2027-01-25" } },
@@ -48,6 +48,17 @@ Extra fields of `attempt`:
 | `hard`, `help` | Marked as hard; opened `site` or `dermoscopy` |
 | `retry`, `seconds` | Practice round in the same session; answer time |
 
+New in version 2, written only when they were really recorded:
+
+| Field | Values |
+| --- | --- |
+| `level` | `advanced`, otherwise absent |
+| `detail` | Specific diagnosis: `{ outcome, pick }`; outcome is `correct`, `incorrect`, `insufficient` or `not_assessed` |
+| `chosen` | How a module recorded the choice: `{ basis: "case" \| "label" \| "position", value }`. A position names no diagnosis and never becomes a `pick` |
+| `origin` | `learning-v2` (imported) or `adapter` (passed on live) |
+
+Version 1 data is read and written back as version 2. No field is filled in afterwards. v0.1 pages leave version 2 data untouched.
+
 Example, synthetic:
 
 ```json
@@ -78,6 +89,8 @@ These are ordered levels and not probabilities. No Brier score or calibration er
 - An event with a reason against blindness is never blind, even if the file says so.
 - Ids contain source, case, kind and a random token. The same event imported twice is stored once.
 
-## Size
+## Stored form and size
 
-The synthetic learner has 484 answers and 1,936 events in about 0.5 MB, so roughly 1 KB per answer. Browsers often allow about 5 MB per site. See the migration proposal for compaction.
+`src/codec.js` stores each event as a short text row with a shared word list. It is lossless: each row is decoded while it is written, and an event that would not come back identical is kept as plain JSON. The synthetic learner has 484 answers and 1,936 events in 46 KB, about 96 bytes per answer (v0.1: about 1 KB).
+
+The log may use 1.5 million characters. With the safety copy that is at most 3 million of the roughly 5 million that a browser gives the whole site, so the production pages keep their space. That is room for about 15,000 answers.

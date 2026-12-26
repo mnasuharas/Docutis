@@ -13,7 +13,7 @@ Nothing here has been run on real data. The prototype never opens production sto
 
 | From | To | What cannot be recovered |
 | --- | --- | --- |
-| `docutis-learning-v2` events | Events with `origin: "learning-v2"` | Chosen diagnosis for Focus and Training |
+| `docutis-learning-v2` events | Events with `origin: "learning-v2"` | Chosen diagnosis for Focus and Training. Focus kept a list position, which is stored as such |
 | `prior`, and `seen` without a matching answer event | `prior` | When and where |
 | Blickdiagnosen `finalPick` | `pick`, through the group of the chosen case | Nothing, if the case still exists |
 | `docutis-weak-spot-v1`, `docutis-blick-v1`, Atlas reveals | `prior` only | Dates, outcomes, confidence |
@@ -39,13 +39,29 @@ A test compares the import with events written by the real `learning-history.js`
 | Damaged store | Original text kept under `.corrupt`, message shown, no overwrite |
 | Some damaged records | Readable ones are kept, the number of dropped ones is shown |
 | Newer version | Left untouched, page is read-only |
-| Storage full | Last saved state stays, message shown, no blind answers |
+| Storage or own limit full | Last saved state stays, message shown, no blind answers |
 | Storage blocked | Works in memory and says so |
 | Two tabs | Answers are joined; a reset wins over older data |
 | Same event with different content | Reported; the learner chooses which to keep |
 | Dates in the future | Skipped; the case counts as seen before |
 | Demo and real data | Never mixed |
 
-## Compaction
+## Backup file
 
-About 1 KB per answer means that roughly 4,000 to 5,000 answers may fill a typical 5 MB limit. Before that, `image`, `hint` and `impression` events of a revealed case can be merged into its answer, because the answer already holds the first impression and the reasons. This is a proposal and is not implemented.
+`docutis-learning-backup`, version 1: creation time, counts, a check value and the packed learning data. The order on restoring is: check value and counts, then a preview, then the learner's choice to join or replace, then a safety copy, then writing and reading back. A damaged, shortened or newer file is refused as a whole. If the written text differs from what was read back, the previous state returns. v0.1 exports are still accepted. The check value finds accidents and is no protection against deliberate changes.
+
+## Growth
+
+| Level | What happens |
+| --- | --- |
+| Below 80 % | Size and remaining room are shown under Settings |
+| From 80 % | Notice, and an offer to back up and start a new log |
+| Limit | The saved log stays as it is. New answers stay in the open window and are not blind; the page says so and offers the download |
+
+Nothing is deleted automatically. A new log starts only after two confirmations; the old one goes into the file and into the safety copy, and every known case stays marked as met.
+
+**Production has the same problem.** `docutis-learning-v2` has no limit and no compact form. When it no longer fits, `learning-history.js` stops saving for that visit. This was read in the code, not reproduced with a full browser.
+
+## Two copies of one lesion in old records
+
+Production keeps both blind marks that were set before the lesion fix (draft pull request 314). On import, only the first answer to a lesion counts as a blind first answer; the second one loses the flag in the imported copy and gets the reason `repeat_linked`. The production records are not changed. `data/lesion-links.js` holds the same two links in the same form as `lesion-identity.js`, and the page uses `DOCUTIS_LESIONS.LINKS` when that file is present.

@@ -6,8 +6,8 @@ A proposal only. No production file was changed, and no pull request was opened.
 
 | Step | Content | Risk |
 | --- | --- | --- |
-| 1 | Store the chosen diagnosis in Focus and Training events | Low, additive |
-| 2 | Link the two duplicate lesion pairs in `learning-history.js` | Low |
+| 1 | Store the chosen diagnosis in Focus and Training events, prepared in `src/adapter.js` | Low, additive |
+| 2 | Link the two duplicate lesion pairs. Prepared separately as draft pull request 314 | Low |
 | 3 | New page "Lernen" (Today, Mistakes, Progress, Confidence), reading the learning history | Medium |
 | 4 | Convert to one history, version 3 | Higher, see the migration proposal |
 | 5 | Let Focus take its order from the due list | Medium, changes daily behaviour |
@@ -23,7 +23,6 @@ Steps 1 and 2 are useful even without the rest.
 | `focus-app.js`, `studio.js` | Pass the chosen diagnosis |
 | `academy.js`, `index.html` | One menu entry; optional "due today" line on the home page |
 | `sw.js` and version stamps | New page and scripts |
-| `case-index.js` build | Add the diagnosis label |
 | `insitu-study.js` | Extend the existing backup with the Academy keys |
 | `datenschutz.html` | Name the new local store |
 
@@ -34,6 +33,16 @@ New files: the modules from `src/`, renamed to the production style, and the tex
 **Case data (read).** Id, diagnosis label, differential options, image paths with modality, level, documented patterns, texts, sources. The adapter in `src/registry.js` is the only place that knows the production format.
 
 **Events (write).** Any module can take part by writing the event in [LEARNING-EVENT-SCHEMA.md](LEARNING-EVENT-SCHEMA.md). The differential trainer on its own branch stores nothing at present. It would need an `attempt` event with `source: "differential"`, the chosen group, and a `reveal` event after feedback.
+
+**Event adapter.** `adapter.connect(DOCUTIS_HISTORY, onEvent, extra)` wraps the learning history. The history writes exactly what it writes today; the adapter passes a copy on. A fault in the learning engine never reaches the module. Nothing calls it yet.
+
+| Module | What it must pass on | Change in production |
+| --- | --- | --- |
+| Focus | `label` of the chosen option, known in the submit handler as `picked.label` | One field |
+| Training | `label` of the working diagnosis, `rec.workingDiagnosis` | One field |
+| Blickdiagnosen | Nothing more, it already names the chosen case | None |
+
+Event ids equal those of `learning-history.js`. A later import finds the same answer, keeps the record that names the choice, and takes the more careful blind statement of the two. A label outside the known groups, or a vague one, creates no pick.
 
 **In Situ.** Keep its own card boxes for now. Show both due counts next to each other and join them only after a decision about the content.
 
@@ -62,8 +71,8 @@ New files: the modules from `src/`, renamed to the production style, and the tex
 ## Performance
 
 - Current limits in the repository tests for the home page: 300 KB compressed, 30 scripts, 10 style sheets. The new page should stay off the home page and be measured against the same limits.
-- Own code is about 70 KB compressed, texts in three languages included. Load only the active language in production.
-- The prototype loads every case chunk at the start, because the index has no diagnosis label. With the label in the index, only the current case is needed.
+- Own code is about 90 KB compressed, texts in three languages included. Load only the active language in production.
+- No case chunk loads at the start any more, see [PERFORMANCE.md](PERFORMANCE.md). The small catalogue would become one more generated file in the production build.
 - Keep the engine off the home page; a due count needs only `calendar`, `scheduler` and the history.
 - Recalculating the whole schedule of the synthetic learner (484 answers) took about 1 ms in Node.
 
@@ -80,7 +89,7 @@ The prototype has no service worker of its own. In production the page and its s
 
 ## Needs clinical review first
 
-- The 64 answer groups in `data/taxonomy.js`. They decide when a specific diagnosis counts as the same answer, for example acral melanoma in situ and melanoma. They are marked as a draft.
+- The 64 answer groups in `data/taxonomy.js` and the 18 specific diagnoses in `data/diagnosis-levels.js`, through the [review matrix](../review/clinician-review-matrix.en.md). They decide when a specific diagnosis counts as the same answer, for example acral melanoma in situ and melanoma. They are marked as a draft.
 - The nine disease categories.
 - German and Turkish wording, above all the added Turkish labels in `data/label-supplement.js`.
 
