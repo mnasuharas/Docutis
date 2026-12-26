@@ -1,7 +1,7 @@
 /* Bibliographic data and DOIs were read from PubMed records on 2026-12-26. "scope" says what was actually read. */
 (function (root) {
   "use strict";
-  const r = (authors, title, journal, year, cite, doi, pmid) => ({ authors, title, journal, year, cite, doi, pmid, scope: "PubMed abstract" });
+  const r = (authors, title, journal, year, cite, doi, pmid, pmcid = null) => ({ authors, title, journal, year, cite, doi, pmid, pmcid, scope: pmcid ? "Full text" : "PubMed abstract" });
   root.DDX_REFERENCES = {
     garbe2025: r("Garbe C, et al.", "European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024", "Eur J Cancer", 2025, "215:115152", "10.1016/j.ejca.2024.115152", "39700658"),
     stratigos2026: r("Stratigos AJ, et al.", "European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma. Part 1: Diagnostics and prevention - Update 2026", "Eur J Cancer", 2026, "243:116763", "10.1016/j.ejca.2026.116763", "42248744"),
@@ -9,23 +9,39 @@
     menzies2008: r("Menzies SW, et al.", "Dermoscopic evaluation of amelanotic and hypomelanotic melanoma", "Arch Dermatol", 2008, "144(9):1120-7", "10.1001/archderm.144.9.1120", "18794455"),
     carrera2017: r("Carrera C, et al.", "Dermoscopic Clues for Diagnosing Melanomas That Resemble Seborrheic Keratosis", "JAMA Dermatol", 2017, "153(6):544-551", "10.1001/jamadermatol.2017.0129", "28355453"),
     menzies2000: r("Menzies SW, et al.", "Surface microscopy of pigmented basal cell carcinoma", "Arch Dermatol", 2000, "136(8):1012-6", "10.1001/archderm.136.8.1012", "10926737"),
-    reiter2021: r("Reiter O, et al.", "Dermoscopic features of basal cell carcinoma and its subtypes: A systematic review", "J Am Acad Dermatol", 2021, "85(3):653-664", "10.1016/j.jaad.2019.11.008", "31706938"),
+    reiter2021: r("Reiter O, et al.", "Dermoscopic features of basal cell carcinoma and its subtypes: A systematic review", "J Am Acad Dermatol", 2021, "85(3):653-664", "10.1016/j.jaad.2019.11.008", "31706938", "PMC9366765"),
     schiffner2000: r("Schiffner R, et al.", "Improvement of early recognition of lentigo maligna using dermatoscopy", "J Am Acad Dermatol", 2000, "42(1 Pt 1):25-32", "10.1016/s0190-9622(00)90005-7", "10607316"),
     tiodorovic2015: r("Tiodorovic-Zivkovic D, et al.", "Age, gender, and topography influence the clinical and dermoscopic appearance of lentigo maligna", "J Am Acad Dermatol", 2015, "72(5):801-8", "10.1016/j.jaad.2015.01.030", "25774013"),
     lallas2016: r("Lallas A, et al.", "Dermoscopic clues to differentiate facial lentigo maligna from pigmented actinic keratosis", "Br J Dermatol", 2016, "174(5):1079-85", "10.1111/bjd.14355", "26784739"),
-    nascimento2014: r("Nascimento MM, et al.", "Inner gray halo, a novel dermoscopic feature for the diagnosis of pigmented actinic keratosis: clues for the differential diagnosis with lentigo maligna", "J Am Acad Dermatol", 2014, "71(4):708-15", "10.1016/j.jaad.2014.05.025", "24947988"),
     zaballos2008: r("Zaballos P, et al.", "Dermoscopy of dermatofibromas: a prospective morphological study of 412 cases", "Arch Dermatol", 2008, "144(1):75-83", "10.1001/archdermatol.2007.8", "18209171"),
     argenziano2004: r("Argenziano G, et al.", "Vascular structures in skin tumors: a dermoscopy study", "Arch Dermatol", 2004, "140(12):1485-9", "10.1001/archderm.140.12.1485", "15611426"),
-    lin2023: r("Lin EY, et al.", "Detection of sebaceous gland hyperplasia with dermoscopy and reflectance confocal microscopy", "Front Med (Lausanne)", 2023, "10:1194748", "10.3389/fmed.2023.1194748", "37457586"),
+    lin2023: r("Lin EY, et al.", "Detection of sebaceous gland hyperplasia with dermoscopy and reflectance confocal microscopy", "Front Med (Lausanne)", 2023, "10:1194748", "10.3389/fmed.2023.1194748", "37457586", "PMC10349389"),
     rosendahl2012: r("Rosendahl C, et al.", "Dermoscopy of squamous cell carcinoma and keratoacanthoma", "Arch Dermatol", 2012, "148(12):1386-92", "10.1001/archdermatol.2012.2974", "22986634"),
     nirenberg2021: r("Nirenberg A, et al.", "Keratoacanthoma: Update on the Debate", "Am J Dermatopathol", 2021, "43(4):305-307", "10.1097/DAD.0000000000001872", "33395044"),
     zalaudek2012: r("Zalaudek I, et al.", "Dermatoscopy of facial actinic keratosis, intraepidermal carcinoma, and invasive squamous cell carcinoma: a progression model", "J Am Acad Dermatol", 2012, "66(4):589-97", "10.1016/j.jaad.2011.02.011", "21839538"),
     zaballos2007: r("Zaballos P, et al.", "Dermoscopy of solitary angiokeratomas: a morphological study", "Arch Dermatol", 2007, "143(3):318-25", "10.1001/archderm.143.3.318", "17372096"),
     mun2013: r("Mun JH, et al.", "Dermoscopy of subungual haemorrhage: its usefulness in differential diagnosis from nail-unit melanoma", "Br J Dermatol", 2013, "168(6):1224-9", "10.1111/bjd.12209", "23302009"),
-    wu2026: r("Wu X, et al.", "Clinical and Dermoscopic Features of Subungual Hemorrhage: A Retrospective Study of 420 Cases", "Skin Res Technol", 2026, "32(10)", "10.1111/srt.70400", "42928658"),
+    wu2026: r("Wu X, et al.", "Clinical and Dermoscopic Features of Subungual Hemorrhage: A Retrospective Study of 420 Cases", "Skin Res Technol", 2026, "32(10)", "10.1111/srt.70400", "42928658", "PMC13696987"),
     koga2011: r("Koga H, et al.", "Key point in dermoscopic differentiation between early nail apparatus melanoma and benign longitudinal melanonychia", "J Dermatol", 2011, "38(1):45-52", "10.1111/j.1346-8138.2010.01175.x", "21175755"),
     sawada2014: r("Sawada M, et al.", "Proposed classification of longitudinal melanonychia based on clinical and dermoscopic criteria", "Int J Dermatol", 2014, "53(5):581-5", "10.1111/ijd.12001", "24877173"),
     saida2004: r("Saida T, et al.", "Significance of dermoscopic patterns in detecting malignant melanoma on acral volar skin: results of a multicenter study in Japan", "Arch Dermatol", 2004, "140(10):1233-8", "10.1001/archderm.140.10.1233", "15492186"),
-    slawinska2022: r("Sławińska M, et al.", "Significance of Dermoscopy in Association with Clinical Features in Differentiation of Basal Cell Carcinoma and Benign Trichoblastic Tumours", "Cancers (Basel)", 2022, "14(16):3964", "10.3390/cancers14163964", "36010957")
+    slawinska2022: r("Sławińska M, et al.", "Significance of Dermoscopy in Association with Clinical Features in Differentiation of Basal Cell Carcinoma and Benign Trichoblastic Tumours", "Cancers (Basel)", 2022, "14(16):3964", "10.3390/cancers14163964", "36010957", "PMC9406107"),
+    papageorgiou2021: r("Papageorgiou C, et al.", "Accuracy of dermoscopic criteria for the differential diagnosis between irritated seborrheic keratosis and squamous cell carcinoma", "J Am Acad Dermatol", 2021, "85(5):1143-1150", "10.1016/j.jaad.2020.02.019", "32068050"),
+    bugatti2007: r("Bugatti L, Filosa G.", "Dermoscopy of lichen planus-like keratosis: a model of inflammatory regression", "J Eur Acad Dermatol Venereol", 2007, "21(10):1392-7", "10.1111/j.1468-3083.2007.02296.x", "17958847"),
+    watanabe2016: r("Watanabe S, et al.", "Chronology of lichen planus-like keratosis features by dermoscopy: a summary of 17 cases", "Dermatol Pract Concept", 2016, "6(2):29-35", "10.5826/dpc.0602a06", "27222769", "PMC4866624"),
+    elmas2020: r("Elmas OF, Akdeniz N.", "Subcorneal hematoma as an imitator of acral melanoma: Dermoscopic diagnosis", "North Clin Istanb", 2020, "7(1):56-59", "10.14744/nci.2019.65481", "32232204", "PMC7103739"),
+    won2023: r("Won SH, et al.", "Dermoscopic Features of Subcorneal Hematoma on the Palms and Soles: Differences from Acral Melanoma", "Acta Dermatovenerol Croat", 2023, "31(4):192-197", null, "38651845"),
+    pgks2019: r("Elmas OF, et al.", "Pyogenic granuloma and nodular Kaposi's sarcoma: dermoscopic clues for the differential diagnosis", "Turk J Med Sci", 2019, "49(5):1471-1478", "10.3906/sag-1902-60", "31651116", "PMC7018225"),
+    zaballos2018: r("Zaballos P, et al.", "Dermoscopy of lymphangioma circumscriptum: A morphological study of 45 cases", "Australas J Dermatol", 2018, "59(3):e189-e193", "10.1111/ajd.12668", "28752523"),
+    ks2026: r("Doğan PE, et al.", "Stage-Specific Dermoscopic Patterns in Kaposi Sarcoma: A Retrospective Clinicodermoscopic Study", "Dermatol Pract Concept", 2026, "16(4)", "10.5826/dpc.1604a7611", "43063435", "PMC13777397"),
+    ozdemir2026: r("Özdemir İ, et al.", "Dermoscopy of Dermatofibrosarcoma Protuberans: A Systematic Review and Case Series of Three Patients", "Australas J Dermatol", 2026, "67(3):133-139", "10.1111/ajd.70050", "41555603"),
+    bottoni2013: r("Bottoni U, et al.", "Ink spot lentigo: singular clinical features in a case series of patients", "Int J Immunopathol Pharmacol", 2013, "26(4):953-5", "10.1177/039463201302600413", "24355230"),
+    peris2023: r("Peris K, et al.", "European consensus-based interdisciplinary guideline for diagnosis and treatment of basal cell carcinoma-update 2023", "Eur J Cancer", 2023, "192:113254", "10.1016/j.ejca.2023.113254", "37604067"),
+    bccs2k2024: r("Lang BM, et al.", "S2k guideline basal cell carcinoma of the skin (update 2023)", "J Dtsch Dermatol Ges", 2024, "22(12):1697-1714", "10.1111/ddg.15566", "39584658", "PMC11626229"),
+    argenziano2011: r("Argenziano G, et al.", "Blue-black rule: a simple dermoscopic clue to recognize pigmented nodular melanoma", "Br J Dermatol", 2011, "165(6):1251-5", "10.1111/j.1365-2133.2011.10621.x", "21916885"),
+    stojkovic2021: r("Stojkovic-Filipovic J, et al.", "Dermatoscopy of combined blue nevi: a multicentre study of the International Dermoscopy Society", "J Eur Acad Dermatol Venereol", 2021, "35(4):900-905", "10.1111/jdv.17059", "33274487"),
+    idslm2026: r("Forsea AM, et al.", "International Dermoscopy Society consensus recommendations for the management of lentigo maligna", "J Eur Acad Dermatol Venereol", 2026, "40(10):1600-1617", "10.1111/jdv.70406", "41854120", "PMC13613359"),
+    pan2008: r("Pan Y, et al.", "Dermatoscopy aids in the diagnosis of the solitary red scaly patch or plaque-features distinguishing superficial basal cell carcinoma, intraepidermal carcinoma, and psoriasis", "J Am Acad Dermatol", 2008, "59(2):268-74", "10.1016/j.jaad.2008.05.013", "18550207"),
+    lallas2017: r("Lallas A, et al.", "Update on dermoscopy of Spitz/Reed naevi and management guidelines by the International Dermoscopy Society", "Br J Dermatol", 2017, "177(3):645-655", "10.1111/bjd.15339", "28118479")
   };
 }(typeof window === "undefined" ? globalThis : window));

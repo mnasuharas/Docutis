@@ -1,0 +1,2 @@
+# Private review files never belong in the repository.
+*review-private*.json

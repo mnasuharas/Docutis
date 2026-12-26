@@ -11,6 +11,7 @@
   "image": {
    "id": "img-g25-01b",
    "src": "assets/media/cases/case-33-dermoscopy.jpg",
+   "sha256": "1e2091ed0c5d825d8b3dfa675ec932fd77ed9d8c491d7b54e4aa3040ad3704a3",
    "width": 360,
    "height": 268,
    "creator": "Vincenzo De Giorgi and coauthors",
@@ -44,6 +45,7 @@
   "image": {
    "id": "img-g25-02b",
    "src": "assets/media/cases/case-34-dermoscopy.jpg",
+   "sha256": "781637b095f84a09fef8566498537db9493d43d0193c888ee6654af3cc8f0af0",
    "width": 360,
    "height": 268,
    "creator": "Vincenzo De Giorgi and coauthors",
@@ -77,6 +79,7 @@
   "image": {
    "id": "img-m20261224-17-dermoscopy",
    "src": "assets/media/cases/batch-20261224-early/17-dermoscopy.jpg",
+   "sha256": "ef5e46b721b8b1ac3a7f8f6320416c6e903f0bc2271e06012691b4fcd623850e",
    "width": 1420,
    "height": 1065,
    "creator": "Memorial Sloan Kettering Cancer Center",
@@ -111,6 +114,7 @@
   "image": {
    "id": "img-m20261224-18-dermoscopy",
    "src": "assets/media/cases/batch-20261224-early/18-dermoscopy.jpg",
+   "sha256": "507b874fc5c7cccf8af0b45c566870a1d89b2d60b5b9c9fdd9d67f36c507bd74",
    "width": 1420,
    "height": 1065,
    "creator": "Memorial Sloan Kettering Cancer Center",
@@ -145,6 +149,7 @@
   "image": {
    "id": "img-b20261203-10-dermoscopy",
    "src": "assets/media/cases/case-86-dermoscopy.jpg",
+   "sha256": "13e4554fca04d75c6513c0127a5d417bc1e3d5eb381bed2a7ab73cfd6893c62e",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -178,6 +183,7 @@
   "image": {
    "id": "img-b20261203-12-dermoscopy",
    "src": "assets/media/cases/case-88-dermoscopy.jpg",
+   "sha256": "6bbd9e062f3c8424cd1681ffda864c365dfcb718dcdbd002c37384328a9d0705",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -211,6 +217,7 @@
   "image": {
    "id": "img-d20261224-13-dermoscopy",
    "src": "assets/media/cases/batch-20261224-diversity/13-dermoscopy.jpg",
+   "sha256": "ac7bf22ea205e94ab749c96f80068881ede140a5ef43db8d0003ed86bf1b7e10",
    "width": 1420,
    "height": 1065,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -244,6 +251,7 @@
   "image": {
    "id": "img-d20261224-14-dermoscopy",
    "src": "assets/media/cases/batch-20261224-diversity/14-dermoscopy.jpg",
+   "sha256": "1ae2e6c37a8de566d71f1f025e1d4ccfd92eca2af139d5bb1dec1dcf7fb7c0b4",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -277,6 +285,7 @@
   "image": {
    "id": "img-s20261204-01-dermoscopy",
    "src": "assets/media/cases/batch-20261204-screening/01-dermoscopy.jpg",
+   "sha256": "9a60b22302334c87c2009d11979847c1bdc757719557a29961806d9a4f821492",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -310,6 +319,7 @@
   "image": {
    "id": "img-s20261204-02-dermoscopy",
    "src": "assets/media/cases/batch-20261204-screening/02-dermoscopy.jpg",
+   "sha256": "8c6bc63aec193d4363ee53a10099796a73b4a8fc064b7b6dcf11f3a840a6218a",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -343,6 +353,7 @@
   "image": {
    "id": "img-b20261203-07-dermoscopy",
    "src": "assets/media/cases/case-83-dermoscopy.jpg",
+   "sha256": "278dbf2d8af3ebf98ec3ee79768f4593326d907f9e9a08f351f47b4f07253bb4",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -376,6 +387,7 @@
   "image": {
    "id": "img-b20261203-09-dermoscopy",
    "src": "assets/media/cases/case-85-dermoscopy.jpg",
+   "sha256": "9bfc3cab8291196a6b96d0f88a7c19c1b98ae6a9dcd9122817ff7970d52f5213",
    "width": 1420,
    "height": 1291,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -409,6 +421,7 @@
   "image": {
    "id": "img-g25-05b",
    "src": "assets/media/cases/case-37-dermoscopy.jpg",
+   "sha256": "fef0a8958681e289991c09c06590f58c493974aa1264101aa7b54441f5ded070",
    "width": 382,
    "height": 287,
    "creator": "Giovanni Rubegni and coauthors",
@@ -442,6 +455,7 @@
   "image": {
    "id": "img-g25-06b",
    "src": "assets/media/cases/case-38-dermoscopy.jpg",
+   "sha256": "bddac1356b8dbf0db117bbbad53323366b139536d44d2f290c2ecf822a4012f6",
    "width": 382,
    "height": 287,
    "creator": "Giovanni Rubegni and coauthors",
@@ -475,6 +489,7 @@
   "image": {
    "id": "img-g30-01b",
    "src": "assets/media/cases/case-53-dermoscopy.jpg",
+   "sha256": "9cc7192bfe8d48da1db17e3d0cbe2b0398b0decabcc50e3386800e7cfdf6d5c2",
    "width": 673,
    "height": 505,
    "creator": "Giovanni Rubegni and coauthors",
@@ -508,6 +523,7 @@
   "image": {
    "id": "img-m20261224-21-dermoscopy",
    "src": "assets/media/cases/batch-20261224-early/21-dermoscopy.jpg",
+   "sha256": "59baae4b7e6f47c00f2b99b683e002315a8cc716fa7be1b4cdcb1e526bd9eaf4",
    "width": 1420,
    "height": 1065,
    "creator": "Memorial Sloan Kettering Cancer Center",
@@ -542,6 +558,7 @@
   "image": {
    "id": "img-m20261224-22-dermoscopy",
    "src": "assets/media/cases/batch-20261224-early/22-dermoscopy.jpg",
+   "sha256": "195c15c552d9ca004196cc2ad5986b1e21a8405a0a1e71cb6d45d328afafbd28",
    "width": 1420,
    "height": 1065,
    "creator": "Memorial Sloan Kettering Cancer Center",
@@ -576,6 +593,7 @@
   "image": {
    "id": "img-b20261203-22-dermoscopy",
    "src": "assets/media/cases/case-98-dermoscopy.jpg",
+   "sha256": "f1983dd8aae28348a22e5ba7cdf951049ad6305b160373d1eade7f42ebdbb0d8",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -609,6 +627,7 @@
   "image": {
    "id": "img-b20261203-14-dermoscopy",
    "src": "assets/media/cases/case-90-dermoscopy.jpg",
+   "sha256": "356f7a5775d35c41363132f94d9d0a2e72e501335b1c5dcbaa29a0f6eda66c0c",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -642,6 +661,7 @@
   "image": {
    "id": "img-bcc-nodular-dermoscopy",
    "src": "assets/media/cases/bcc-nodular-wikiderm-dermoscopy.jpg",
+   "sha256": "e8687283f52619e9caa5be3220f8d280cd34505385124a67fe39ff25b98233ad",
    "width": 1600,
    "height": 1200,
    "creator": "Dr. Thomas Brinkmeier",
@@ -677,6 +697,7 @@
   "image": {
    "id": "img-g21-08b",
    "src": "assets/media/cases/case-29-dermoscopy.jpg",
+   "sha256": "b198dfca648b148b8cb32a2a88931b20486413c4a58a95cbffd4e1c9d37b7078",
    "width": 600,
    "height": 450,
    "creator": "Toshitsugu Sato and Masaru Tanaka",
@@ -710,6 +731,7 @@
   "image": {
    "id": "img-g25-03b",
    "src": "assets/media/cases/case-35-dermoscopy.jpg",
+   "sha256": "2ca1bc48d2f279b7c51a26dcd5fb31a40ce3f15baa14c82af8e4a053da6e2146",
    "width": 700,
    "height": 1003,
    "creator": "Ana Carolina Porto and coauthors",
@@ -743,6 +765,7 @@
   "image": {
    "id": "img-x20261203-09-dermoscopy",
    "src": "assets/media/cases/batch-20261203-contrast/09-dermoscopy.jpg",
+   "sha256": "d67da9f1d03d4b7da415df2428ea11374573e4106c6ff872acdec314f8038539",
    "width": 1420,
    "height": 1065,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -776,6 +799,7 @@
   "image": {
    "id": "img-b20261203-15-clinical",
    "src": "assets/media/cases/case-91-clinical.jpg",
+   "sha256": "a6d370b0bc41cee30d58f602a85b5d3616657768a616d9e873451cf48a1dee3f",
    "width": 1349,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -809,6 +833,7 @@
   "image": {
    "id": "img-g18-16",
    "src": "assets/media/cases/case-21-clinical.jpg",
+   "sha256": "e959f8de33811864962102213cafc69593333d673f2b677de77603cde154bc8c",
    "width": 632,
    "height": 512,
    "creator": "Armed Forces Institute of Pathology",
@@ -844,6 +869,7 @@
   "image": {
    "id": "img-x20261203-06-dermoscopy",
    "src": "assets/media/cases/batch-20261203-contrast/06-dermoscopy.jpg",
+   "sha256": "11ca504bd83f1329c0279f95eaaa60a15cfaf282745464915b03a606790fc9f1",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -877,6 +903,7 @@
   "image": {
    "id": "img-x20261203-01-dermoscopy",
    "src": "assets/media/cases/batch-20261203-contrast/01-dermoscopy.jpg",
+   "sha256": "d6a9aec5a1b4724f7eee400fb26d9c07b5f22eda0312034caff365b42e0a8869",
    "width": 1420,
    "height": 1065,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -910,6 +937,7 @@
   "image": {
    "id": "img-b20261203-16-dermoscopy",
    "src": "assets/media/cases/case-92-dermoscopy.jpg",
+   "sha256": "1f3e29e30ac5bd3b923470359bb781762758d51567064e94eed8f9e391eaa2f6",
    "width": 1066,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -943,6 +971,7 @@
   "image": {
    "id": "img-b20261203-19-dermoscopy",
    "src": "assets/media/cases/case-95-dermoscopy.jpg",
+   "sha256": "dc354e75ff5be75308809105a10282e2c71e7a14f8b9216d08aaae714c48d1fd",
    "width": 1065,
    "height": 1420,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -976,6 +1005,7 @@
   "image": {
    "id": "img-d20261224-09-dermoscopy",
    "src": "assets/media/cases/batch-20261224-diversity/09-dermoscopy.jpg",
+   "sha256": "7fc9d05b9849d722ded263103cb865d20b1b7cbf669754536b3cb472864aff9d",
    "width": 1043,
    "height": 1280,
    "creator": "Hospital Italiano de Buenos Aires",
@@ -1009,6 +1039,7 @@
   "image": {
    "id": "img-d20261224-10-dermoscopy",
    "src": "assets/media/cases/batch-20261224-diversity/10-dermoscopy.jpg",
+   "sha256": "52918f2113fbfc0863aba461fb4e33f707586ee8066c57e5f1650b1fbe04157b",
    "width": 1420,
    "height": 1371,
    "creator": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B",
@@ -1043,6 +1074,7 @@
   "image": {
    "id": "img-g26-07b",
    "src": "assets/media/cases/case-45-dermoscopy.jpg",
+   "sha256": "92921d5333fe94744054c4328107676cf4c319d66ead5caf98505ed1a66a23cf",
    "width": 833,
    "height": 735,
    "creator": "Emi Dika and coauthors",
@@ -1076,6 +1108,7 @@
   "image": {
    "id": "img-g27-06b",
    "src": "assets/media/cases/case-51-dermoscopy.jpg",
+   "sha256": "d769fd8e8d4b465303ccc1dc1959e79896d60039980b1043aa91f8852670362d",
    "width": 685,
    "height": 856,
    "creator": "Laura Bertanha and coauthors",
@@ -1109,6 +1142,7 @@
   "image": {
    "id": "img-b20261203-01b",
    "src": "assets/media/cases/case-77-dermoscopy.jpg",
+   "sha256": "e56b6b31a85cbc03194f19188b111eb4708fd5dc16e0df617f97f6e777f75acb",
    "width": 272,
    "height": 182,
    "creator": "Sarah Hobelsberger, Jörg Laske, Roland Aschoff and Stefan Beissert",
@@ -1142,6 +1176,7 @@
   "image": {
    "id": "img-g27-05b",
    "src": "assets/media/cases/case-50-dermoscopy.jpg",
+   "sha256": "24d499baa114e204b1e1f911fdb5b15daea09800acaf647d8bed692845b2e3a9",
    "width": 499,
    "height": 529,
    "creator": "Sanghyun Park and Sook Jung Yun",
@@ -1175,6 +1210,7 @@
   "image": {
    "id": "img-g26-03b",
    "src": "assets/media/cases/case-41-dermoscopy.jpg",
+   "sha256": "5f821c919e73195a82d55547398349bf0ada93267aad05eb2530fe009e137f6b",
    "width": 708,
    "height": 512,
    "creator": "Byeol Han and coauthors",
@@ -1208,6 +1244,7 @@
   "image": {
    "id": "img-g26-02b",
    "src": "assets/media/cases/case-40-dermoscopy.jpg",
+   "sha256": "d6dd02fb146cd163dec44e15e2d4953be1526fa721e67143805f08fd8c4eacdb",
    "width": 335,
    "height": 235,
    "creator": "Linda Tognetti and coauthors",
@@ -1241,6 +1278,7 @@
   "image": {
    "id": "img-b20261203-03b",
    "src": "assets/media/cases/case-79-dermoscopy.jpg",
+   "sha256": "1345130c105edda244502b6bd533d71b62830a67ec199d69f8f88a1037b57c26",
    "width": 312,
    "height": 224,
    "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
@@ -1274,6 +1312,7 @@
   "image": {
    "id": "img-b20261203-02b",
    "src": "assets/media/cases/case-78-dermoscopy.jpg",
+   "sha256": "f7aa91a91a5ba74c91cca0b59d99b8e3a292f1bd9643ee5b4f0edd37df8a729c",
    "width": 312,
    "height": 198,
    "creator": "Martyna Sławińska, Anna Płaszczyńska, Joanna Lakomy, Krzysztof Pastuszak, Wojciech Biernat, Monika Sikorska, Roman J. Nowicki and Michał Sobjanek",
@@ -1296,6 +1335,1586 @@
   },
   "observations": [
    "Several branching red vessels cross the pink area; a larger blue-gray oval area and dark surface crust are visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261203-17": {
+  "id": "case-b20261203-17",
+  "sourceLabel": "Cutaneous squamous cell carcinoma, subtype not specified",
+  "modality": "dermoscopy",
+  "site": "Anterior trunk",
+  "image": {
+   "id": "img-b20261203-17-dermoscopy",
+   "src": "assets/media/cases/case-93-dermoscopy.jpg",
+   "sha256": "43b655b475d457585ae9b82b46217ff69c435456d7c183c544b56c895af4c28e",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_9476229, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_9476229 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_9476229/",
+   "modificationsNotes": "Source ISIC_9476229.jpg as served by ISIC, SHA-256 740e3c1ac9233e864164e125316f9631aed2badc97098e16176a3adbbf6be32c; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 43b655b475d457585ae9b82b46217ff69c435456d7c183c544b56c895af4c28e.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC records for both images link to the same lesion and record histopathology as its confirmation method. The tissue report and slides are not shown.",
+   "confidenceNote": "The public dataset label is distinct from Docutis physician review. This is an educational draft."
+  },
+  "observations": [
+   "The close view shows the yellow projection and a curved pink rim; pale linear reflections also cross part of the frame."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261203-18": {
+  "id": "case-b20261203-18",
+  "sourceLabel": "Actinic keratosis",
+  "modality": "dermoscopy",
+  "site": "Head and neck",
+  "image": {
+   "id": "img-b20261203-18-dermoscopy",
+   "src": "assets/media/cases/case-94-dermoscopy.jpg",
+   "sha256": "4c5ecb5371838e4838376b4537adc153316b25f18cf4accb4f2ab2d30507d8cc",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_5290918, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_5290918 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_5290918/",
+   "modificationsNotes": "Source ISIC_5290918.jpg as served by ISIC, SHA-256 db0906808b9e156068a6c9311f054ec180a645ba70aa0203317ccba5347b1940; oriented box left 0, top 0, right 4032, bottom 3024; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 4c5ecb5371838e4838376b4537adc153316b25f18cf4accb4f2ab2d30507d8cc.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC records for both images link to the same lesion and record histopathology as its confirmation method. The tissue report and slides are not shown.",
+   "confidenceNote": "The public dataset label is distinct from Docutis physician review. This is an educational draft."
+  },
+  "observations": [
+   "The close view shows clustered red-brown points and pale flakes in a pink field."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-x20261203-05": {
+  "id": "case-x20261203-05",
+  "sourceLabel": "Cutaneous melanoma",
+  "modality": "dermoscopy",
+  "site": "Posterior trunk",
+  "image": {
+   "id": "img-x20261203-05-dermoscopy",
+   "src": "assets/media/cases/batch-20261203-contrast/05-dermoscopy.jpg",
+   "sha256": "9dfac24845e192fe4909018fe638856b083d6980859efa7731c19429a25f5ea5",
+   "width": 1280,
+   "height": 960,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_3176105, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_3176105 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_3176105/",
+   "modificationsNotes": "Source ISIC_3176105.jpg as served by ISIC, SHA-256 d9751061b277d1f116e2509214056324313d4701e8f8011db665f80ace833ec7; oriented box left 0, top 0, right 1280, bottom 960; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1280 by 960 px; output SHA-256 9dfac24845e192fe4909018fe638856b083d6980859efa7731c19429a25f5ea5.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "The close view shows pink surface, white scale, visible fine red lines and a small darker area along the lower edge."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261203-11": {
+  "id": "case-b20261203-11",
+  "sourceLabel": "Melanoma, subtype not specified",
+  "modality": "dermoscopy",
+  "site": "Upper extremity",
+  "image": {
+   "id": "img-b20261203-11-dermoscopy",
+   "src": "assets/media/cases/case-87-dermoscopy.jpg",
+   "sha256": "4973b18b681e5d93a365d16cddedb9d484f90ede3c3ddb796161c7d310428394",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_3381026, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_3381026 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_3381026/",
+   "modificationsNotes": "Source ISIC_3381026.jpg as served by ISIC, SHA-256 e33691022893d3668b75e1e321e3f981c4fa2f6535eaac4865bd9d40f1f183b5; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 4973b18b681e5d93a365d16cddedb9d484f90ede3c3ddb796161c7d310428394.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC records for both images link to the same lesion and record histopathology as its confirmation method. The tissue report and slides are not shown.",
+   "confidenceNote": "The public dataset label is distinct from Docutis physician review. This is an educational draft."
+  },
+  "observations": [
+   "The enlarged view is predominantly bright red and pink with pale intersecting lines; it does not show the entire lesion."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261203-08": {
+  "id": "case-b20261203-08",
+  "sourceLabel": "Basal cell carcinoma",
+  "modality": "dermoscopy",
+  "site": "Upper extremity",
+  "image": {
+   "id": "img-b20261203-08-dermoscopy",
+   "src": "assets/media/cases/case-84-dermoscopy.jpg",
+   "sha256": "5c2704c2672daaee98cc036dc2b442810453562f12942a55343de28584546fee",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_7952844, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_7952844 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_7952844/",
+   "modificationsNotes": "Source ISIC_7952844.jpg as served by ISIC, SHA-256 bf4ecfaa7f753ada5cab4e2350b62afac9ca9151611caa85b8d062f87970f7c5; oriented box left 0, top 0, right 4032, bottom 3024; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 5c2704c2672daaee98cc036dc2b442810453562f12942a55343de28584546fee.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC records for both images link to the same lesion and record histopathology as its confirmation method. The tissue report and slides are not shown.",
+   "confidenceNote": "The public dataset label is distinct from Docutis physician review. This is an educational draft."
+  },
+  "observations": [
+   "The close view shows a deeper red center, bright pale lines and several crossing hairs."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-x20261203-04": {
+  "id": "case-x20261203-04",
+  "sourceLabel": "Cutaneous melanoma",
+  "modality": "dermoscopy",
+  "site": "Anterior trunk",
+  "image": {
+   "id": "img-x20261203-04-dermoscopy",
+   "src": "assets/media/cases/batch-20261203-contrast/04-dermoscopy.jpg",
+   "sha256": "57fe2fb7526e305147f7cbe80a5ecb80e242faf0d67592915c09ee06cc1e9046",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_2505335, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_2505335 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_2505335/",
+   "modificationsNotes": "Source ISIC_2505335.jpg as served by ISIC, SHA-256 a943bdad4ce6a3a8064ecd550c3c841788f3feb805dd12602b4718a8c6249434; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 57fe2fb7526e305147f7cbe80a5ecb80e242faf0d67592915c09ee06cc1e9046.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows unequal dark brown areas beside lighter brown regions and an off-center small dark focus."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-x20261203-03": {
+  "id": "case-x20261203-03",
+  "sourceLabel": "Seborrheic keratosis",
+  "modality": "dermoscopy",
+  "site": "Anterior trunk",
+  "image": {
+   "id": "img-x20261203-03-dermoscopy",
+   "src": "assets/media/cases/batch-20261203-contrast/03-dermoscopy.jpg",
+   "sha256": "35203a788c6e3d8fad3293f227cfe6dc6f10ac620deddb2dbc2d8e73d1ae17c3",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_6486288, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_6486288 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_6486288/",
+   "modificationsNotes": "Source ISIC_6486288.jpg as served by ISIC, SHA-256 fe3e66403d73e938825569124bfb1a481d8847839a6299a30992130735a69003; oriented box left 0, top 0, right 4032, bottom 3024; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 35203a788c6e3d8fad3293f227cfe6dc6f10ac620deddb2dbc2d8e73d1ae17c3.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "The close image shows a textured brown surface with a darker lower lobe and small pale superficial specks."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-27": {
+  "id": "case-d20261224-27",
+  "sourceLabel": "Cutaneous melanoma",
+  "modality": "dermoscopy",
+  "site": "Lower extremity",
+  "image": {
+   "id": "img-d20261224-27-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/27-dermoscopy.jpg",
+   "sha256": "03ec631ac357f9ac304af5e7a7d0dcb378460f1d8abbfc2d110b3559efcf9e8c",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_7465137, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_7465137 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_7465137/",
+   "modificationsNotes": "Source ISIC_7465137.jpg as served by ISIC, SHA-256 ff89ee53d0c6088f841e69ac2ccad938c9129e76b7669e30c32a9178d9d246fd; oriented box left 0, top 0, right 4032, bottom 3024; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 03ec631ac357f9ac304af5e7a7d0dcb378460f1d8abbfc2d110b3559efcf9e8c.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a blue-black, notched area off-center within a light brown patch and a bright pink area beside it."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-28": {
+  "id": "case-d20261224-28",
+  "sourceLabel": "Dermatofibroma",
+  "modality": "dermoscopy",
+  "site": "Lower extremity",
+  "image": {
+   "id": "img-d20261224-28-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/28-dermoscopy.jpg",
+   "sha256": "7649fabd81783e49a62aea327b51fe475b394facfe1ab1f9eec396555eebeec9",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_8470466, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_8470466 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_8470466/",
+   "modificationsNotes": "Source ISIC_8470466.jpg as served by ISIC, SHA-256 bf405ba4126580fdec19792a3a4eed8696ccdb47181312a26583f179ddb97821; oriented box left 0, top 0, right 3024, bottom 4032; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 7649fabd81783e49a62aea327b51fe475b394facfe1ab1f9eec396555eebeec9.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a black, crusted-looking partial ring around a pink-violet center with a small white spot, and a soft brown halo."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-m20261224-19": {
+  "id": "case-m20261224-19",
+  "sourceLabel": "Melanoma in situ",
+  "modality": "dermoscopy",
+  "site": "Posterior trunk",
+  "image": {
+   "id": "img-m20261224-19-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-early/19-dermoscopy.jpg",
+   "sha256": "fe755ae66f3c44afe717cee5f1b4e09534b1e75d2bbcb3d5e91c361dafbf1cdd",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Memorial Sloan Kettering Cancer Center",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_7755096, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+   "source": "PROVe-AI, ISIC ISIC_7755096 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_7755096/",
+   "modificationsNotes": "Source ISIC_7755096.jpg as served by ISIC, SHA-256 6e218cdd72973e8760bc29e5235febdfbe44a3ba83d3484b5aeda49f31f235dc; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 fe755ae66f3c44afe717cee5f1b4e09534b1e75d2bbcb3d5e91c361dafbf1cdd.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A brown lesion with a soft outline has a pink rim at its lower left and right sides.",
+   "Thick brown bands between pale rounded areas give a cobbled look; one part is darker gray-brown."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-m20261224-20": {
+  "id": "case-m20261224-20",
+  "sourceLabel": "Atypical melanocytic nevus",
+  "modality": "dermoscopy",
+  "site": "Anterior trunk",
+  "image": {
+   "id": "img-m20261224-20-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-early/20-dermoscopy.jpg",
+   "sha256": "1125beca625208eaeea99bd1e00f90187603a400ef5400fd37700761c801a338",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Memorial Sloan Kettering Cancer Center",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_5133582, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+   "source": "PROVe-AI, ISIC ISIC_5133582 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_5133582/",
+   "modificationsNotes": "Source ISIC_5133582.jpg as served by ISIC, SHA-256 1a65acdb40d493daa615f58b7702bee7d135989208e02716033df86ffb4d8327; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 1125beca625208eaeea99bd1e00f90187603a400ef5400fd37700761c801a338.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records an atypical nevus; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A broad, light reddish-brown lesion shows many small darker points and patches.",
+   "An even brown area lies at its lower left, and a separate small black-brown lesion lies nearby."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-m20261224-23": {
+  "id": "case-m20261224-23",
+  "sourceLabel": "Melanoma in situ",
+  "modality": "dermoscopy",
+  "site": "Upper extremity",
+  "image": {
+   "id": "img-m20261224-23-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-early/23-dermoscopy.jpg",
+   "sha256": "3f78e053ac4dc77f97e3ebd85955949ea344e10efe9cae46fb9bbb62c2ba85db",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Memorial Sloan Kettering Cancer Center",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_3162213, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+   "source": "PROVe-AI, ISIC ISIC_3162213 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_3162213/",
+   "modificationsNotes": "Source ISIC_3162213.jpg as served by ISIC, SHA-256 2c1cf55dcacec40c6f9f8bbc0737377636c8e42d1ebf1f22e2cdbdb47f904367; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 3f78e053ac4dc77f97e3ebd85955949ea344e10efe9cae46fb9bbb62c2ba85db.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records melanoma in situ; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A small, blurred pink-brown spot lies inside a ring of contact fluid; an ink mark points to it.",
+   "A few small brown dots lie at the upper end, and the pink zone fades without a clear edge; no net is visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-m20261224-24": {
+  "id": "case-m20261224-24",
+  "sourceLabel": "Lichen planus-like keratosis",
+  "modality": "dermoscopy",
+  "site": "Upper extremity",
+  "image": {
+   "id": "img-m20261224-24-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-early/24-dermoscopy.jpg",
+   "sha256": "b10b9951f9deb7b57c82816170a7e1b1dc5e656692c68120e48db8ee78b43780",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Memorial Sloan Kettering Cancer Center",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Memorial Sloan Kettering Cancer Center, PROVe-AI, ISIC_6825567, ISIC Archive, https://doi.org/10.34970/576276. CC0 1.0. Docutis re-encoded for web use.",
+   "source": "PROVe-AI, ISIC ISIC_6825567 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_6825567/",
+   "modificationsNotes": "Source ISIC_6825567.jpg as served by ISIC, SHA-256 e139e867ef70cfab868dda71a67ad7a4baa139d42d7b63a98968b2fd95ef06cf; oriented box left 0, top 0, right 3264, bottom 2448; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 b10b9951f9deb7b57c82816170a7e1b1dc5e656692c68120e48db8ee78b43780.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified study images released under CC0. The study report (doi:10.1038/s41746-023-00872-1) says participants had consented to a skin biopsy; explicit consent to image publication was not inspected. Full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record names histopathology as the confirmation and records a lichen planus-like keratosis; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A round pink-brown lesion with a blurred edge lies on skin with fine red vessels.",
+   "A darker gray-brown, finely dotted area lies at its right side; a separate small tan spot is nearby."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-p20261225-02": {
+  "id": "case-p20261225-02",
+  "sourceLabel": "Pigmented basal cell carcinoma",
+  "modality": "dermoscopy",
+  "site": "Right temple",
+  "image": {
+   "id": "img-p20261225-02-dermoscopy",
+   "src": "assets/media/cases/batch-20261225-pediatric-mucosal/02-dermoscopy.webp",
+   "sha256": "38e397de8a99c5873b930ad0b3c4ba9ffbd2c2b1eaadf4e8a8bb8b2f7c667fb3",
+   "width": 920,
+   "height": 860,
+   "creator": "Simão B and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Simão B and coauthors, JAAD Case Reports 2026, Figure 2 B, https://doi.org/10.1016/j.jdcr.2026.07.061. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+   "source": "Simão B and coauthors, JAAD Case Reports 2026, Figure 2 B (PMC13571254)",
+   "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.07.061",
+   "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 920 by 860 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states written consent to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "case_text",
+   "confirmationNotes": "Histopathology. The article reports basaloid tumor nests with peripheral palisading, stromal clefts and prominent melanin; no seborrheic keratosis was found. The dermoscopic image is the polarized panel, cropped to leave out the printed arrow and letter.",
+   "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Brown and blue-gray areas, many dark plugged openings, a white streak and a few curved red vessels are visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-17": {
+  "id": "case-d20261224-17",
+  "sourceLabel": "Basal cell carcinoma",
+  "modality": "dermoscopy",
+  "site": "Head and neck",
+  "image": {
+   "id": "img-d20261224-17-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/17-dermoscopy.jpg",
+   "sha256": "ba73b4306e5a9c39528d0111a96e2c1748c3faca0d478c93b7af5893d999aa44",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_6240035, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_6240035 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_6240035/",
+   "modificationsNotes": "Source ISIC_6240035.jpg as served by ISIC, SHA-256 f24d804e37df8c1f8989a1598b1f512e69fbec96f6596381f7589c73052d82b2; oriented box left 0, top 0, right 3024, bottom 4032; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 ba73b4306e5a9c39528d0111a96e2c1748c3faca0d478c93b7af5893d999aa44.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a blue-black to violet nodule with darker round areas and a few whitish streaks; no brown network is visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-18": {
+  "id": "case-d20261224-18",
+  "sourceLabel": "Melanocytic nevus",
+  "modality": "dermoscopy",
+  "site": "Lower extremity",
+  "image": {
+   "id": "img-d20261224-18-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/18-dermoscopy.jpg",
+   "sha256": "97d4a373171ca339492c603cd56c69a958de2a5277ba7774a0f50e85476fc274",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_6479781, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_6479781 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_6479781/",
+   "modificationsNotes": "Source ISIC_6479781.jpg as served by ISIC, SHA-256 28c239b55a109007f31f1e49fdbc8ef1285bf4aceb459c8fe9e7ac05b2f50601; oriented box left 0, top 0, right 2590, bottom 3453; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 97d4a373171ca339492c603cd56c69a958de2a5277ba7774a0f50e85476fc274.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a central blue-gray area with dark dots and a brown edge around most of it."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-t20261203-01": {
+  "id": "case-t20261203-01",
+  "sourceLabel": "Cutaneous melanoma",
+  "modality": "dermoscopy",
+  "site": "Posterior trunk",
+  "image": {
+   "id": "img-t20261203-01-dermoscopy",
+   "src": "assets/media/cases/batch-20261203-trilingual/01-dermoscopy.jpg",
+   "sha256": "6b24ea374d62a927c66acfd2547552f282450ab7b2cae380d770a663b4879246",
+   "width": 1420,
+   "height": 690,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_1452632, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_1452632 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_1452632/",
+   "modificationsNotes": "Source ISIC_1452632.jpg as served by ISIC, SHA-256 55893f385b4fb9ed5d4eec0c0986e0c02ea6703db653161f304e1f8535dd4921; oriented box left 0, top 0, right 4032, bottom 1960; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 690 px; output SHA-256 6b24ea374d62a927c66acfd2547552f282450ab7b2cae380d770a663b4879246.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included.",
+   "confidenceNote": "Source confirmation is separate from Docutis clinician review; this case remains an educational draft."
+  },
+  "observations": [
+   "The close view shows an off-center very dark area and unequal brown extensions around it; hairs cross the field."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-t20261203-05": {
+  "id": "case-t20261203-05",
+  "sourceLabel": "Melanocytic nevus",
+  "modality": "dermoscopy",
+  "site": "Lateral trunk",
+  "image": {
+   "id": "img-t20261203-05-dermoscopy",
+   "src": "assets/media/cases/batch-20261203-trilingual/05-dermoscopy.jpg",
+   "sha256": "46f274dce9967bec0cdea6d6678f72dcbf02d01f8f336c9ad0a71b6f4e30c221",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_0115851, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_0115851 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_0115851/",
+   "modificationsNotes": "Source ISIC_0115851.jpg as served by ISIC, SHA-256 326d283d9d9e78544d75a971e82b9a223a3ec3edd5f118284a64d7c040c97d4b; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 46f274dce9967bec0cdea6d6678f72dcbf02d01f8f336c9ad0a71b6f4e30c221.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Both public image records identify the same lesion and record histopathology as the diagnosis confirmation method. The pathology report and slides are not included.",
+   "confidenceNote": "Source confirmation is separate from Docutis clinician review; this case remains an educational draft."
+  },
+  "observations": [
+   "The close view shows small brown dots around a darker central area, with an uneven outer contour and crossing hairs."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-s20261204-06": {
+  "id": "case-s20261204-06",
+  "sourceLabel": "Squamous cell carcinoma",
+  "modality": "dermoscopy",
+  "site": "Anterior trunk",
+  "image": {
+   "id": "img-s20261204-06-dermoscopy",
+   "src": "assets/media/cases/batch-20261204-screening/06-dermoscopy.jpg",
+   "sha256": "140736298cff09a9286ca8747994086dad28ab89c63b75e2ee2b99fd8964acf6",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_0437776, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_0437776 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_0437776/",
+   "modificationsNotes": "Source ISIC_0437776.jpg as served by ISIC, SHA-256 f015ec52e42210f67c5494c0e55c85e55facf83918bfb64d1d92e1e3f77338ef; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 140736298cff09a9286ca8747994086dad28ab89c63b75e2ee2b99fd8964acf6.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Close polarized view shows a bright pink-red lobulated surface divided by thick pale white intersecting bands enclosing prominent looped, coiled and irregular red vessels with focal bleeding."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-s20261204-05": {
+  "id": "case-s20261204-05",
+  "sourceLabel": "Basal cell carcinoma",
+  "modality": "dermoscopy",
+  "site": "Upper extremity",
+  "image": {
+   "id": "img-s20261204-05-dermoscopy",
+   "src": "assets/media/cases/batch-20261204-screening/05-dermoscopy.jpg",
+   "sha256": "1c5f3128d38e1db7215a33ef921686cef1a6e783bd6d1e9793cede2ff174b284",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_5794546, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_5794546 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_5794546/",
+   "modificationsNotes": "Source ISIC_5794546.jpg as served by ISIC, SHA-256 05540f3716bb51a382738f2c679b33460c2373cc423660b5269d7e3a3379323b; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 1c5f3128d38e1db7215a33ef921686cef1a6e783bd6d1e9793cede2ff174b284.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Polarized dermoscopy with dark peripheral vignetting shows a pale pink-white shiny center, pink peripheral zones with short fine red vessels, focal surface scale and crossing hairs."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261203-20": {
+  "id": "case-b20261203-20",
+  "sourceLabel": "Seborrheic keratosis",
+  "modality": "dermoscopy",
+  "site": "Lower extremity",
+  "image": {
+   "id": "img-b20261203-20-dermoscopy",
+   "src": "assets/media/cases/case-96-dermoscopy.jpg",
+   "sha256": "11db742682cec7fc3a91487f9aeea132d3b02b07fe1cd16135612269bce97e3e",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, ISIC_3249490, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_3249490 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_3249490/",
+   "modificationsNotes": "Source ISIC_3249490.jpg as served by ISIC, SHA-256 fc2749c41fa46c9288dbc5a58570a7d426fa834433f5ceaa230b667748d3e8e2; oriented box left 0, top 0, right 3024, bottom 4032; Full frame, orientation normalized, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 11db742682cec7fc3a91487f9aeea132d3b02b07fe1cd16135612269bce97e3e.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Ricci Lara and colleagues report institutional review board approval for public release of de-identified material and a consent waiver for secondary use. Published lesion-only images were visually checked for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC records for both images link to the same lesion and record histopathology as its confirmation method. The tissue report and slides are not shown.",
+   "confidenceNote": "The public dataset label is distinct from Docutis physician review. This is an educational draft."
+  },
+  "observations": [
+   "The close view shows tan crust and multiple brown surface recesses within a pink rim."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-g26-01": {
+  "id": "case-g26-01",
+  "sourceLabel": "Acral melanoma",
+  "modality": "dermoscopy",
+  "site": "Heel, plantar sole",
+  "image": {
+   "id": "img-g26-01b",
+   "src": "assets/media/cases/case-39-dermoscopy.jpg",
+   "sha256": "8b62dacad21b96b5b2c36538df8e9176ed29a0eb5b081814ad008f385434b698",
+   "width": 335,
+   "height": 233,
+   "creator": "Linda Tognetti and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Tognetti and coauthors, Life 2024, Figure 2 panel b, doi:10.3390/life14060659. CC BY 4.0. Cropped from the composite figure by Docutis.",
+   "source": "Tognetti L, Cartocci A, Moscarella E, Lallas A, Dika E, Fargnoli MC, Longo C, Nazzaro G, et al. Life 2024, via PubMed Central (PMC11205239)",
+   "sourceUrl": "https://doi.org/10.3390/life14060659",
+   "modificationsNotes": "Panel b of Figure 2 was cropped from the PMC figure file life-14-00659-g002.jpg (PMC open-access package PMC11205239.1), source sha256 d88de7a2b4710b95ee18d53a4cd3da553e36ce7d589188352e7a4f6e78aec811, at pixel box left 345, top 5, right 680, bottom 238 with Pillow, then saved as JPEG quality 90 without metadata. Output sha256 8b62dacad21b96b5b2c36538df8e9176ed29a0eb5b081814ad008f385434b698. No color change, no annotation, and no other edit.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states that informed consent was obtained from all subjects. The article is distributed under CC BY 4.0, with no third-party credit on the figure. The field shows skin only."
+  },
+  "verification": {
+   "tier": "study",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "article_methods",
+   "confirmationNotes": "The Figure 2 caption of Tognetti and coauthors (Life 2024, doi:10.3390/life14060659), checked 2026-10-02, names this heel lesion a melanoma. The methods state that every lesion in the dataset was excised for histopathology and that a definitive histopathological diagnosis was mandatory. The subtype, thickness, and stage of this lesion are not given and were not added.",
+   "confidenceNote": "Study-level histopathology statement. Docutis did not see a slide. Not a Docutis clinician review."
+  },
+  "observations": [
+   "Brown pigment of several shades spreads unevenly. A darker brown-violet irregular blotch sits near the centre, and lighter brown areas lie at the edges. No regular rows of lines or broad parallel bands organize the pigment."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-g27-03": {
+  "id": "case-g27-03",
+  "sourceLabel": "Acral melanoma in situ",
+  "modality": "dermoscopy",
+  "site": "Outer heel, plantar sole",
+  "image": {
+   "id": "img-g27-03b",
+   "src": "assets/media/cases/case-48-dermoscopy.jpg",
+   "sha256": "163477d47bc1a2ee5da729a2bc00ebe5bd20a58f3f3407bd05c02292ff440544",
+   "width": 467,
+   "height": 323,
+   "creator": "Sanghyun Park and Sook Jung Yun",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Park and Yun, Dermatopathology 2022, Figure 5 panel B, doi:10.3390/dermatopathology9030035. CC BY 4.0. Cropped from the composite figure by Docutis.",
+   "source": "Park S, Yun SJ. Dermatopathology 2022, via PubMed Central (PMC9397077)",
+   "sourceUrl": "https://doi.org/10.3390/dermatopathology9030035",
+   "modificationsNotes": "Panel B of Figure 5 was cropped from the figure image embedded on page 6 of the article PDF in the PMC open-access package PMC9397077.1 (PDF image object 147, 961 x 704 pixels), source sha256 072fcd94c832e00dd3d710218754b892be37c9baffed4d290f92ce77de9a7aa6, at pixel box left 479, top 11, right 946, bottom 334 with Pillow, then saved as JPEG quality 90 without metadata. Output sha256 163477d47bc1a2ee5da729a2bc00ebe5bd20a58f3f3407bd05c02292ff440544. No color change, no annotation, and no other edit.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states that written informed consent was obtained from the patients to publish the paper. The article is distributed under CC BY 4.0, with no third-party credit on the figure. The circular field shows skin only."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "figure_caption",
+   "confirmationNotes": "The Figure 5 caption of Park and Yun (Dermatopathology 2022, doi:10.3390/dermatopathology9030035), checked 2026-10-02, describes one acral melanoma in situ in a 68-year-old woman with the clinical image (A), dermoscopy (B), a skin biopsy (C), and Melan-A immunostaining of a lentiginous proliferation of atypical melanocytes (D). The histopathology panels were not stored. The caption does not give a biopsy date relative to the photographs.",
+   "confidenceNote": "Lesion-specific histopathology in the figure caption. Docutis did not see a slide. The caption calls the dermoscopic pattern a parallel ridge pattern; Docutis encoded it from the scale lines and band widths and kept it probable."
+  },
+  "observations": [
+   "Thin white scale lines run in parallel across the field. The brown pigment fills the broad bands between those white lines, darker in some zones and lighter in others. A printed millimetre scale is at the lower edge. A thin straight horizontal line crosses the frame."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-g27-01": {
+  "id": "case-g27-01",
+  "sourceLabel": "Acquired agminated melanocytic nevi of the sole",
+  "modality": "dermoscopy",
+  "site": "Right sole, plantar",
+  "image": {
+   "id": "img-g27-01b",
+   "src": "assets/media/cases/case-46-dermoscopy.jpg",
+   "sha256": "0c4fc37824037ad0647b298c4f0c6c25ad7cb6152db62ca738e7e0f78bb55a84",
+   "width": 721,
+   "height": 842,
+   "creator": "Akari Terada and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Terada and coauthors, JAAD Case Reports 2026, Figure 2 panel A, doi:10.1016/j.jdcr.2026.05.048. CC BY 4.0. Cropped from the composite figure by Docutis.",
+   "source": "Terada A, Rokunohe D, Sawamura D, Akasaka E. JAAD Case Reports 2026, via PubMed Central (PMC13319713)",
+   "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.05.048",
+   "modificationsNotes": "Panel A of Figure 2 was cropped from the figure image embedded on page 2 of the article PDF in the PMC open-access package PMC13319713.1 (PDF image object 13, 1494 x 868 pixels, stored losslessly in the PDF), source sha256 aa7dc38a729d963c2629bc31c8dd60e659658eccf470b546a86998f7ca9d1174 computed over the decoded RGB pixel buffer because PDF image extractors re-encode the file differently (article PDF sha256 a0347363234690dd82b442740f92a7c60b35fd9297f38e4a4f9cfb424b8967dc), at pixel box left 2, top 23, right 723, bottom 865 with Pillow, then saved as JPEG quality 90 without metadata. Output sha256 0c4fc37824037ad0647b298c4f0c6c25ad7cb6152db62ca738e7e0f78bb55a84. No color change, no annotation, and no other edit.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states that the authors obtained written consent from the patient for publication of photographs and medical information; the consent forms were retained by the authors. The article is distributed under CC BY 4.0, with no third-party credit on the figures. The frames show sole skin only."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "case_text",
+   "confirmationNotes": "Terada and coauthors (JAAD Case Reports 2026, doi:10.1016/j.jdcr.2026.05.048), checked 2026-10-02, report histopathology of a biopsy of one spot of this cluster at age 46 showing junctional melanocytes without nuclear atypia and sparse PRAME staining, supporting benign nevi, and no melanoma over nine years of follow-up. The biopsy was taken seven years after these photographs and sampled one spot of the cluster, so it does not verify the photographed spots one by one. The source's printed panel letters for the later visits do not match its caption; only the first-visit panels, which agree, were used.",
+   "confidenceNote": "Lesion-cluster histopathology from a biopsy taken after these frames, plus long follow-up. Docutis did not see a slide. A benign result here does not clear another acral macule."
+  },
+  "observations": [
+   "Several separate tan-brown spots. In each spot, thin dark brown lines run along the skin markings, with broader pale tan bands between them. Fine short cross-lines join some lines. No broad dark bands, no blotch, and no dots off the lines are present. Sweat-duct openings are not resolved."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-g26-04": {
+  "id": "case-g26-04",
+  "sourceLabel": "Subcorneal haematoma",
+  "modality": "dermoscopy",
+  "site": "Volar fingertip, acral skin",
+  "image": {
+   "id": "img-g26-04b",
+   "src": "assets/media/cases/case-42-dermoscopy.jpg",
+   "sha256": "954b3275dc826e5e85c24350fc57391992caecaf5d7ee9fb77b9bb841250fb9c",
+   "width": 413,
+   "height": 516,
+   "creator": "Jesus Ivan Martinez-Ortega and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Martinez-Ortega and coauthors, Cureus 2026, Figure 1 panel B, doi:10.7759/cureus.109272. CC BY 4.0. Cropped from the composite figure by Docutis.",
+   "source": "Martinez-Ortega JI, Naidnur S, et al. Cureus 2026, via PubMed Central (PMC13282028)",
+   "sourceUrl": "https://doi.org/10.7759/cureus.109272",
+   "modificationsNotes": "Panel B of Figure 1 was cropped from the PMC figure file cureus-0018-00000109272-i01.jpg (PMC open-access package PMC13282028), source sha256 8911a97db3ca9237d02ef502db910214f75a474d1fb273f3e5e1262546441140, at pixel box left 336, top 0, right 749, bottom 516 with Pillow, then saved as JPEG quality 90 without metadata. Output sha256 954b3275dc826e5e85c24350fc57391992caecaf5d7ee9fb77b9bb841250fb9c. No color change, no annotation, and no other edit.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states that informed consent for open access publication was obtained. The article is distributed under CC BY 4.0, with no third-party credit on the figure. The field shows skin only."
+  },
+  "verification": {
+   "tier": "label",
+   "confirmationMethod": "clinical_diagnosis",
+   "histopathologySource": null,
+   "confirmationNotes": "Martinez-Ortega and coauthors (Cureus 2026, doi:10.7759/cureus.109272), checked 2026-10-02, favoured subcorneal haematoma on clinical and dermoscopic grounds and report complete spontaneous resolution at one-month follow-up. The article states that histopathologic confirmation was not obtained.",
+   "confidenceNote": "Clinical diagnosis supported by follow-up. Not histopathology. Not a Docutis clinician review."
+  },
+  "observations": [
+   "A sharply bordered homogeneous red to maroon area with fine white cracks and white scale at one side. No lines, network, or brown dots are present. A printed millimetre scale lies below."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261202-17": {
+  "id": "case-b20261202-17",
+  "sourceLabel": "Subungual melanosis",
+  "modality": "dermoscopy",
+  "site": "Left little finger, nail unit",
+  "image": {
+   "id": "img-b20261202-17b",
+   "src": "assets/media/cases/case-75-dermoscopy.jpg",
+   "sha256": "0e876951efdcd31062ff028001e43031b61a1930e75fa0fe6b4213fa417f90c1",
+   "width": 1265,
+   "height": 1600,
+   "creator": "Al Muqrrab and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 2, https://doi.org/10.1159/cde/abvag017, CC BY 4.0. Resized by Docutis.",
+   "source": "Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 2",
+   "sourceUrl": "https://doi.org/10.1159/cde/abvag017",
+   "modificationsNotes": "Resized with Pillow so the long edge is 1600 px, JPEG quality 88, metadata omitted.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states consent to publish the images. The frame does not show a face."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "case_text",
+   "confirmationNotes": "Histopathology in the case text calls the matrix subungual melanosis: bland melanocytes and no nesting. The slides are not here.",
+   "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this nail."
+  },
+  "observations": [
+   "One brown band crosses a round field. A printed scale lies beside it."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-01": {
+  "id": "case-d20261224-01",
+  "sourceLabel": "Kaposi sarcoma",
+  "modality": "dermoscopy",
+  "site": "Not specified; dermoscopic close-up",
+  "image": {
+   "id": "img-d20261224-01-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/01-dermoscopy.jpg",
+   "sha256": "0b3627e8087acd3f8eec8268076926023bf19aa3df2938f11189c136aac29985",
+   "width": 669,
+   "height": 562,
+   "creator": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B, DERM12345, ISIC_1518577, ISIC Archive, https://doi.org/10.34970/705541. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "DERM12345, ISIC ISIC_1518577 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_1518577/",
+   "modificationsNotes": "Source ISIC_1518577.jpg as served by ISIC, SHA-256 79ec83f97e3dc480feeae670898d8c8e84c0660eaa674f4ae820691db754ef65; oriented box left 0, top 0, right 669, bottom 562; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 669 by 562 px; output SHA-256 0b3627e8087acd3f8eec8268076926023bf19aa3df2938f11189c136aac29985.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published anonymized dermoscopy dataset with ethics review and waived consent per its data descriptor (doi:10.1038/s41597-024-04104-3); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method, and the dataset paper states that all malignant lesions were biopsy proven; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a sharply outlined oval nodule with red, violet and bluish zones on pale skin.",
+   "Whitish streaks cross the center, and fine scale follows part of the edge."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-02": {
+  "id": "case-d20261224-02",
+  "sourceLabel": "Pyogenic granuloma",
+  "modality": "dermoscopy",
+  "site": "Not specified; dermoscopic close-up",
+  "image": {
+   "id": "img-d20261224-02-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/02-dermoscopy.jpg",
+   "sha256": "1e1cf70788a234ae3b18648b413c9280a0bd1b121e7aa69d44eac44b79482ec1",
+   "width": 1420,
+   "height": 1065,
+   "creator": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B, DERM12345, ISIC_5613786, ISIC Archive, https://doi.org/10.34970/705541. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "DERM12345, ISIC ISIC_5613786 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_5613786/",
+   "modificationsNotes": "Source ISIC_5613786.jpg as served by ISIC, SHA-256 3f0dd011f0f2b5d668cc773bd1b0f08e33e51e5436c928a0dc2b978825da4b3f; oriented box left 0, top 0, right 4032, bottom 3024; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1065 px; output SHA-256 1e1cf70788a234ae3b18648b413c9280a0bd1b121e7aa69d44eac44b79482ec1.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published anonymized dermoscopy dataset with ethics review and waived consent per its data descriptor (doi:10.1038/s41597-024-04104-3); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "label",
+   "confirmationMethod": "source_dataset_diagnosis",
+   "histopathologySource": null,
+   "confirmationNotes": "The public ISIC record gives no confirmation method. The dataset paper describes benign labels set by expert consensus, follow-up or histopathology; no tissue confirmation is claimed here.",
+   "confidenceNote": "The source label is not tissue confirmed, and Docutis clinician review is separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a smooth, sharply outlined oval nodule of even dark red color on tan skin.",
+   "Thin pale lines divide the red area, and a narrow pale rim borders part of it."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-03": {
+  "id": "case-d20261224-03",
+  "sourceLabel": "Kaposi sarcoma",
+  "modality": "dermoscopy",
+  "site": "Not specified; dermoscopic close-up",
+  "image": {
+   "id": "img-d20261224-03-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/03-dermoscopy.jpg",
+   "sha256": "84282d2627632b5c61fe9005a5cce3981a6416c1bdaa59ec0361f19fa93d1b01",
+   "width": 774,
+   "height": 801,
+   "creator": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B, DERM12345, ISIC_4325939, ISIC Archive, https://doi.org/10.34970/705541. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "DERM12345, ISIC ISIC_4325939 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_4325939/",
+   "modificationsNotes": "Source ISIC_4325939.jpg as served by ISIC, SHA-256 3ecbf5584c4c7df0521067cf8889672342690f3008ca93cddfcede3b993487a4; oriented box left 0, top 0, right 774, bottom 801; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 774 by 801 px; output SHA-256 84282d2627632b5c61fe9005a5cce3981a6416c1bdaa59ec0361f19fa93d1b01.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published anonymized dermoscopy dataset with ethics review and waived consent per its data descriptor (doi:10.1038/s41597-024-04104-3); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method, and the dataset paper states that all malignant lesions were biopsy proven; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows three separate violet to blue-gray patches on pale yellowish skin.",
+   "The patches have soft edges and faint winding vessels; no dark, sharply bounded chambers are visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-04": {
+  "id": "case-d20261224-04",
+  "sourceLabel": "Lymphangioma",
+  "modality": "dermoscopy",
+  "site": "Not specified; dermoscopic close-up",
+  "image": {
+   "id": "img-d20261224-04-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/04-dermoscopy.jpg",
+   "sha256": "d383624e364d8b9cc2fb03b3584fc23efa0dbb7f6bfce5c603c78c0f52842bfc",
+   "width": 1251,
+   "height": 1008,
+   "creator": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B, DERM12345, ISIC_1801904, ISIC Archive, https://doi.org/10.34970/705541. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "DERM12345, ISIC ISIC_1801904 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_1801904/",
+   "modificationsNotes": "Source ISIC_1801904.jpg as served by ISIC, SHA-256 ce183d2a0345b873fb1f72bed72daf2889a222244e15cfeaef5064ca43cbeb40; oriented box left 0, top 0, right 1251, bottom 1008; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1251 by 1008 px; output SHA-256 d383624e364d8b9cc2fb03b3584fc23efa0dbb7f6bfce5c603c78c0f52842bfc.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published anonymized dermoscopy dataset with ethics review and waived consent per its data descriptor (doi:10.1038/s41597-024-04104-3); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "label",
+   "confirmationMethod": "source_dataset_diagnosis",
+   "histopathologySource": null,
+   "confirmationNotes": "The public ISIC record gives no confirmation method. The dataset paper describes benign labels set by expert consensus, follow-up or histopathology; no tissue confirmation is claimed here.",
+   "confidenceNote": "The source label is not tissue confirmed, and Docutis clinician review is separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a small cluster of closely packed red to dark red chambers separated by pale lines.",
+   "Each chamber has a crisp border; a fainter pink area lies beside the cluster."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-07": {
+  "id": "case-d20261224-07",
+  "sourceLabel": "Dermatofibrosarcoma protuberans",
+  "modality": "dermoscopy",
+  "site": "Not specified; dermoscopic close-up",
+  "image": {
+   "id": "img-d20261224-07-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/07-dermoscopy.jpg",
+   "sha256": "11fd4fc9fec0978ed1920d61cb799e194e0a3d3057745ee0f3d34506d18972e6",
+   "width": 1420,
+   "height": 1014,
+   "creator": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B, DERM12345, ISIC_1711766, ISIC Archive, https://doi.org/10.34970/705541. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+   "source": "DERM12345, ISIC ISIC_1711766 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_1711766/",
+   "modificationsNotes": "Source ISIC_1711766.jpg as served by ISIC, SHA-256 36aac98afd9d8cf22e9f100d742fa5572ca6a7554e9533f755ffa0e7a4742929; oriented box left 0, top 0, right 1517, bottom 1083; cropped to remove a partial device date stamp, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 1014 px; output SHA-256 11fd4fc9fec0978ed1920d61cb799e194e0a3d3057745ee0f3d34506d18972e6.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published anonymized dermoscopy dataset with ethics review and waived consent per its data descriptor (doi:10.1038/s41597-024-04104-3); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method, and the dataset paper states that all malignant lesions were biopsy proven; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a pink to whitish area without a brown network.",
+   "Long branching red vessels cross the field, with finer vessels between them."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-08": {
+  "id": "case-d20261224-08",
+  "sourceLabel": "Dermatofibroma",
+  "modality": "dermoscopy",
+  "site": "Lower extremity",
+  "image": {
+   "id": "img-d20261224-08-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/08-dermoscopy.jpg",
+   "sha256": "5702bd3af0b5873c37e2c6916b0d272115d963cde94f7d732b7bab8ac54ff406",
+   "width": 1420,
+   "height": 690,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_2700225, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_2700225 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_2700225/",
+   "modificationsNotes": "Source ISIC_2700225.jpg as served by ISIC, SHA-256 c8011b7c68abec6be9b45ab410105973d07dcb8377fe8a1f5ed91edd35acc50a; oriented box left 0, top 0, right 2443, bottom 1187; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1420 by 690 px; output SHA-256 5702bd3af0b5873c37e2c6916b0d272115d963cde94f7d732b7bab8ac54ff406.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows a pink-brown area with a paler center, fine white scale and a soft outer edge; no long branching vessels are visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-15": {
+  "id": "case-d20261224-15",
+  "sourceLabel": "Cutaneous melanoma",
+  "modality": "dermoscopy",
+  "site": "Anterior trunk",
+  "image": {
+   "id": "img-d20261224-15-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/15-dermoscopy.jpg",
+   "sha256": "790410593c0a55f1e4425184f94ddd2e4535976ed1063a2b9ac5c9d07c7b6fc4",
+   "width": 1065,
+   "height": 1420,
+   "creator": "Hospital Italiano de Buenos Aires",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_4719387, ISIC Archive, https://doi.org/10.34970/587329. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "HIBA Skin Lesions, ISIC ISIC_4719387 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_4719387/",
+   "modificationsNotes": "Source ISIC_4719387.jpg as served by ISIC, SHA-256 3cd2ab140adb70d7f7ffc1e884c3757b491cea414347193856d6110958e2eae1; oriented box left 0, top 0, right 3024, bottom 4032; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1065 by 1420 px; output SHA-256 790410593c0a55f1e4425184f94ddd2e4535976ed1063a2b9ac5c9d07c7b6fc4.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published de-identified lesion-focused hospital dataset with ethics approval for public release and consent waiver for secondary research use; full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "Matching public ISIC records identify the same lesion and document histopathology as its confirmation method; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows uneven dark brown pigment with a jagged edge, a lighter area at the top and a pointed extension to one side."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-16": {
+  "id": "case-d20261224-16",
+  "sourceLabel": "Ink spot lentigo",
+  "modality": "dermoscopy",
+  "site": "Not specified; dermoscopic close-up",
+  "image": {
+   "id": "img-d20261224-16-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-diversity/16-dermoscopy.jpg",
+   "sha256": "177d5e733c6b0c7143402b7756dada0651218d71021a9713a9fcd0b1cfd1147d",
+   "width": 768,
+   "height": 403,
+   "creator": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Yilmaz A, Yasar SP, Gencoglan G, Temelkuran B, DERM12345, ISIC_7109790, ISIC Archive, https://doi.org/10.34970/705541. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "DERM12345, ISIC ISIC_7109790 (dermoscopy)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_7109790/",
+   "modificationsNotes": "Source ISIC_7109790.jpg as served by ISIC, SHA-256 97a4192c3673d58f21e05f45b60d43fd710e05bca0cad02b1c37ccbc75da6cd7; oriented box left 0, top 0, right 768, bottom 403; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 768 by 403 px; output SHA-256 177d5e733c6b0c7143402b7756dada0651218d71021a9713a9fcd0b1cfd1147d.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published anonymized dermoscopy dataset with ethics review and waived consent per its data descriptor (doi:10.1038/s41597-024-04104-3); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "label",
+   "confirmationMethod": "source_dataset_diagnosis",
+   "histopathologySource": null,
+   "confirmationNotes": "The public ISIC record gives no confirmation method. The dataset paper describes benign labels set by expert consensus, follow-up or histopathology; no tissue confirmation is claimed here.",
+   "confidenceNote": "The source label is not tissue confirmed, and Docutis clinician review is separate; this case is an educational draft."
+  },
+  "observations": [
+   "Dermoscopy shows many thin, broken black lines forming an irregular net on reddish-brown skin.",
+   "The net looks similar across the field; no blue-white area, nodule or ulcer is visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-19": {
+  "id": "case-d20261224-19",
+  "sourceLabel": "Basal cell carcinoma",
+  "modality": "clinical",
+  "site": "Head and neck",
+  "image": {
+   "id": "img-d20261224-19-clinical",
+   "src": "assets/media/cases/batch-20261224-diversity/19-clinical.jpg",
+   "sha256": "3345ba20a4c8885e3496c47d78dc44d4a535c14aea2cb02fbaef238be64f1cf9",
+   "width": 1146,
+   "height": 1146,
+   "creator": "Pacheco AGC and coauthors, Federal University of Espírito Santo",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Pacheco AGC and coauthors, Federal University of Espírito Santo, PAD-UFES-20, ISIC_5903817, ISIC Archive, https://doi.org/10.17632/zr7vgbcyr2.1. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "PAD-UFES-20, ISIC ISIC_5903817 (clinical)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_5903817/",
+   "modificationsNotes": "Source ISIC_5903817.jpg as served by ISIC, SHA-256 e8a23d54f61e32e08f1ced0321cbd3a237b2b1c1dc13dfadd5345335d91fbba4; oriented box left 0, top 0, right 1146, bottom 1146; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1146 by 1146 px; output SHA-256 3345ba20a4c8885e3496c47d78dc44d4a535c14aea2cb02fbaef238be64f1cf9.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published dataset collected with ethics approval and patient consent per its data descriptor (doi:10.1016/j.dib.2020.106221); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method for this lesion; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A blue-gray to black raised plaque with yellowish crust and red-black eroded areas lies on brown skin.",
+   "Its surface is shiny and uneven, and its border stands out from the surrounding skin."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-20": {
+  "id": "case-d20261224-20",
+  "sourceLabel": "Seborrheic keratosis",
+  "modality": "clinical",
+  "site": "Anterior trunk",
+  "image": {
+   "id": "img-d20261224-20-clinical",
+   "src": "assets/media/cases/batch-20261224-diversity/20-clinical.jpg",
+   "sha256": "74f9823bb511cb6a482c0fdb8fbd4db981314a008073ba1744289f8df3ec8116",
+   "width": 621,
+   "height": 621,
+   "creator": "Pacheco AGC and coauthors, Federal University of Espírito Santo",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Pacheco AGC and coauthors, Federal University of Espírito Santo, PAD-UFES-20, ISIC_2752010, ISIC Archive, https://doi.org/10.17632/zr7vgbcyr2.1. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "PAD-UFES-20, ISIC ISIC_2752010 (clinical)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_2752010/",
+   "modificationsNotes": "Source ISIC_2752010.jpg as served by ISIC, SHA-256 a288dfdd513f5859ba4898a72c00cbba35d967421f097ddb1afea0169a5cd3a4; oriented box left 0, top 0, right 621, bottom 621; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 621 by 621 px; output SHA-256 74f9823bb511cb6a482c0fdb8fbd4db981314a008073ba1744289f8df3ec8116.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published dataset collected with ethics approval and patient consent per its data descriptor (doi:10.1016/j.dib.2020.106221); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method for this lesion; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A dome-shaped, evenly gray-brown papule with a slightly shiny surface lies on brown skin.",
+   "Its border is round and sharp; no crust, erosion or bleeding is visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-21": {
+  "id": "case-d20261224-21",
+  "sourceLabel": "Cutaneous melanoma",
+  "modality": "clinical",
+  "site": "Posterior trunk",
+  "image": {
+   "id": "img-d20261224-21-clinical",
+   "src": "assets/media/cases/batch-20261224-diversity/21-clinical.jpg",
+   "sha256": "16825e3c8704e7ead6431a6297c594eb25cf9cfbf45f0e9c111bc5bdb2b6a7df",
+   "width": 1054,
+   "height": 1054,
+   "creator": "Pacheco AGC and coauthors, Federal University of Espírito Santo",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Pacheco AGC and coauthors, Federal University of Espírito Santo, PAD-UFES-20, ISIC_1417631, ISIC Archive, https://doi.org/10.17632/zr7vgbcyr2.1. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "PAD-UFES-20, ISIC ISIC_1417631 (clinical)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_1417631/",
+   "modificationsNotes": "Source ISIC_1417631.jpg as served by ISIC, SHA-256 e1a6f1afdc1ffcab46e3474b6f3b40c7ce88be1030e906cd7fd804bd7373e533; oriented box left 0, top 0, right 1054, bottom 1054; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1054 by 1054 px; output SHA-256 16825e3c8704e7ead6431a6297c594eb25cf9cfbf45f0e9c111bc5bdb2b6a7df.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published dataset collected with ethics approval and patient consent per its data descriptor (doi:10.1016/j.dib.2020.106221); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method for this lesion; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A large, strongly asymmetric lesion shows black, blue-gray and brown areas.",
+   "Its border is deeply notched, and a thicker black part rises at one side."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-22": {
+  "id": "case-d20261224-22",
+  "sourceLabel": "Seborrheic keratosis",
+  "modality": "clinical",
+  "site": "Upper extremity",
+  "image": {
+   "id": "img-d20261224-22-clinical",
+   "src": "assets/media/cases/batch-20261224-diversity/22-clinical.jpg",
+   "sha256": "34e3dbf973d424e7300230380faaa2e9da8e8b2407832eb173faf294175919e0",
+   "width": 750,
+   "height": 750,
+   "creator": "Pacheco AGC and coauthors, Federal University of Espírito Santo",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Pacheco AGC and coauthors, Federal University of Espírito Santo, PAD-UFES-20, ISIC_1684376, ISIC Archive, https://doi.org/10.17632/zr7vgbcyr2.1. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "PAD-UFES-20, ISIC ISIC_1684376 (clinical)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_1684376/",
+   "modificationsNotes": "Source ISIC_1684376.jpg as served by ISIC, SHA-256 d8e6b8c755d3a3eb112050f1fb10dbafebd273debce267edd683222b30267f6f; oriented box left 0, top 0, right 750, bottom 750; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 750 by 750 px; output SHA-256 34e3dbf973d424e7300230380faaa2e9da8e8b2407832eb173faf294175919e0.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published dataset collected with ethics approval and patient consent per its data descriptor (doi:10.1016/j.dib.2020.106221); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method for this lesion; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A flat-looking gray-brown patch with a clear border lies on dark brown skin.",
+   "Parallel skin folds run across the patch, and its color is largely even."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-23": {
+  "id": "case-d20261224-23",
+  "sourceLabel": "Squamous cell carcinoma",
+  "modality": "clinical",
+  "site": "Lower extremity",
+  "image": {
+   "id": "img-d20261224-23-clinical",
+   "src": "assets/media/cases/batch-20261224-diversity/23-clinical.jpg",
+   "sha256": "321ea58cffdbdfa01cd6030ec060673a0c1d999e3ac6f7d2af25e8b6c20cf3ac",
+   "width": 847,
+   "height": 848,
+   "creator": "Pacheco AGC and coauthors, Federal University of Espírito Santo",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Pacheco AGC and coauthors, Federal University of Espírito Santo, PAD-UFES-20, ISIC_4848137, ISIC Archive, https://doi.org/10.17632/zr7vgbcyr2.1. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "PAD-UFES-20, ISIC ISIC_4848137 (clinical)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_4848137/",
+   "modificationsNotes": "Source ISIC_4848137.jpg as served by ISIC, SHA-256 cf98c89acdec2414d623e6d4eb30729c6ccf6630af9506ed8ebead282b5cd40a; oriented box left 0, top 0, right 847, bottom 848; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 847 by 848 px; output SHA-256 321ea58cffdbdfa01cd6030ec060673a0c1d999e3ac6f7d2af25e8b6c20cf3ac.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published dataset collected with ethics approval and patient consent per its data descriptor (doi:10.1016/j.dib.2020.106221); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "dataset",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "dataset_metadata",
+   "confirmationNotes": "The public ISIC record documents histopathology as the confirmation method for this lesion; the report and slides are not provided.",
+   "confidenceNote": "The source tissue label and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "A raised lesion with thick yellow-black crust lies on skin with coarse lines.",
+   "Violet-red discoloration extends from its base, and two smaller spots lie nearby."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-d20261224-24": {
+  "id": "case-d20261224-24",
+  "sourceLabel": "Seborrheic keratosis",
+  "modality": "clinical",
+  "site": "Upper extremity",
+  "image": {
+   "id": "img-d20261224-24-clinical",
+   "src": "assets/media/cases/batch-20261224-diversity/24-clinical.jpg",
+   "sha256": "02b11c61904135de14a619aae14725ae1264f41c73a3891ccddaf4e212da29da",
+   "width": 1111,
+   "height": 1111,
+   "creator": "Pacheco AGC and coauthors, Federal University of Espírito Santo",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Pacheco AGC and coauthors, Federal University of Espírito Santo, PAD-UFES-20, ISIC_9553562, ISIC Archive, https://doi.org/10.17632/zr7vgbcyr2.1. CC BY 4.0. Docutis re-encoded for web use.",
+   "source": "PAD-UFES-20, ISIC ISIC_9553562 (clinical)",
+   "sourceUrl": "https://api.isic-archive.com/images/ISIC_9553562/",
+   "modificationsNotes": "Source ISIC_9553562.jpg as served by ISIC, SHA-256 238a7dbfc3fb0ef6077d04c47273d6ad07b94d014e8d4f2c196132ce261650a2; oriented box left 0, top 0, right 1111, bottom 1111; full frame, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 1111 by 1111 px; output SHA-256 02b11c61904135de14a619aae14725ae1264f41c73a3891ccddaf4e212da29da.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published dataset collected with ethics approval and patient consent per its data descriptor (doi:10.1016/j.dib.2020.106221); full frame inspected for identifying features."
+  },
+  "verification": {
+   "tier": "label",
+   "confirmationMethod": "expert_diagnosis",
+   "histopathologySource": null,
+   "confirmationNotes": "The public ISIC record documents expert consensus, not histopathology, as the confirmation method.",
+   "confidenceNote": "The source label is not tissue confirmed, and Docutis clinician review is separate; this case is an educational draft."
+  },
+  "observations": [
+   "A raised, light brown lesion with a finely cracked surface lies on hairy skin.",
+   "Its border is sharp; no thick crust or bleeding is visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261202-08": {
+  "id": "case-b20261202-08",
+  "sourceLabel": "Common blue nevus",
+  "modality": "dermoscopy",
+  "site": "Upper back",
+  "image": {
+   "id": "img-b20261202-08b",
+   "src": "assets/media/cases/case-66-dermoscopy.jpg",
+   "sha256": "7ac1718c54e083dd86db9a9d7a5237a98cee0914278258c0ac566dfb6748abd6",
+   "width": 750,
+   "height": 563,
+   "creator": "Shin Iinuma, Takahiro Kobayashi and Yuto Fujiki",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 2, https://doi.org/10.7759/cureus.65428, CC BY 4.0. Recompressed by Docutis.",
+   "source": "Iinuma, Kobayashi and Fujiki, Cureus 2024, Figure 2",
+   "sourceUrl": "https://doi.org/10.7759/cureus.65428",
+   "modificationsNotes": "cureus-0016-00000065428-i02.jpg from PMC11344995; source sha256 ad26f09e9af0f75af9d1d9313b4b67865bee8b2705a63974697aae8e1d798333; Pillow JPEG quality 88, metadata omitted; long edge 750 px, not enlarged; output sha256 7ac1718c54e083dd86db9a9d7a5237a98cee0914278258c0ac566dfb6748abd6.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states that consent was obtained or waived by all participants. The frame is the dermoscopic field of the nodule."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "case_text",
+   "confirmationNotes": "The case narrative reports histopathology of the black nodule as intradermal pigmented dendritic melanocytes in fibrotic stroma, without atypia or mitoses, consistent with a common blue nevus. A separate biopsy of the surrounding patch was reported as acquired dermal melanocytosis. The slides are not in this teaching case.",
+   "confidenceNote": "Educational draft pending physician review. The dermoscopic frame is the nodule, not the surrounding patch."
+  },
+  "observations": [
+   "A blue-black structureless area has a smaller dark spot beside it. Fine hairs cross the round field."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261202-02": {
+  "id": "case-b20261202-02",
+  "sourceLabel": "Lentigo maligna (melanoma in situ)",
+  "modality": "dermoscopy",
+  "site": "Forehead",
+  "image": {
+   "id": "img-b20261202-02b",
+   "src": "assets/media/cases/case-60-dermoscopy.jpg",
+   "sha256": "c5af08aa1b43e764ee8f8b59ad707cd33746114bd5543c66bb0260258c239492",
+   "width": 1150,
+   "height": 1330,
+   "creator": "Sarah Hosseini, Georgios Kravvas and Sandra Jerkovic Gulin",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2 left panel, https://doi.org/10.3390/life16050863, CC BY 4.0. Cropped by Docutis.",
+   "source": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2",
+   "sourceUrl": "https://doi.org/10.3390/life16050863",
+   "modificationsNotes": "life-16-00863-g002.png, publisher Figure 2; source sha256 646b795510b7a643701c5b89cd4dfb9e183973087fd0048eceaf0a9776deb682; Pillow crop left 90, top 170, right 1240, bottom 1500, saved JPEG quality 88, metadata omitted; output sha256 c5af08aa1b43e764ee8f8b59ad707cd33746114bd5543c66bb0260258c239492. Left panel only; camera overlay removed. The right panel is another view of the same lesion and was not used.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states that written informed consent was obtained from the patient to publish this paper. The crop is the dermoscopic field only."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "case_text",
+   "confirmationNotes": "The case narrative reports histopathology of this forehead lesion: confluent atypical melanocytes along the basal layer with pagetoid spread and no dermal invasion. The slide is not in this teaching case.",
+   "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this lesion, not a Docutis attestation."
+  },
+  "observations": [
+   "Uneven brown pigment contains many round pale openings and scattered darker brown dots. A printed scale runs along one side."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-g32-01": {
+  "id": "case-g32-01",
+  "sourceLabel": "Squamous cell carcinoma in situ (Bowen disease)",
+  "modality": "dermoscopy",
+  "site": "Skin, site not reported in the figure caption",
+  "image": {
+   "id": "img-g32-01b",
+   "src": "assets/media/cases/case-56-dermoscopy.jpg",
+   "sha256": "d302948b8eac2a12905569e8e95c9c7eb6d6e8ecc27f9abf88eef08f0a14675e",
+   "width": 1566,
+   "height": 955,
+   "creator": "Scurtu, Dumitrescu and Simionescu",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel b, https://doi.org/10.3390/diagnostics14161799, CC BY 4.0. Cropped by Docutis.",
+   "source": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 (PMC11353497)",
+   "sourceUrl": "https://doi.org/10.3390/diagnostics14161799",
+   "modificationsNotes": "diagnostics-14-01799-g001.png, publisher Figure 1; source sha256 31bf3a570d5984038fb8e72c1f1ff1a7e2950629c77ce33fb8128f195fddaffc; Pillow crop left 1123, top 25, right 2689, bottom 980, saved JPEG quality 88, metadata omitted; output sha256 d302948b8eac2a12905569e8e95c9c7eb6d6e8ecc27f9abf88eef08f0a14675e. Panel letter removed.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "Published open-access figure licensed CC BY 4.0. The crop shows only non-identifiable close-up skin."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "figure_caption",
+   "confirmationNotes": "Scurtu and coauthors, Figure 1 panels a–b, report that histopathology showed ulcerated, non-pigmented Bowen disease for this lesion, with no invasive cSCC reported.",
+   "confidenceNote": "Lesion-specific statement in the figure caption. The slide is not included in this teaching case."
+  },
+  "observations": [
+   "A red-pink field shows adherent red-brown crust and a few fine vessels toward the edge. Hairs and surface reflections are visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-i20261224-02": {
+  "id": "case-i20261224-02",
+  "sourceLabel": "Plaque psoriasis",
+  "modality": "dermoscopy",
+  "site": "Limb; exact site not specified",
+  "image": {
+   "id": "img-i20261224-02-dermoscopy",
+   "src": "assets/media/cases/batch-20261224-inflammatory/02-dermoscopy.jpg",
+   "sha256": "89d52bdb371892de64df376b0fa6877f8bf5a80e8c84ab300435ec22375c8412",
+   "width": 835,
+   "height": 970,
+   "creator": "Halip IA and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Halip IA and coauthors, Medicina 2025, Figure 1 b, https://doi.org/10.3390/medicina61111978. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+   "source": "Halip IA and coauthors, Medicina 2025, Figure 1 b (PMC12654514)",
+   "sourceUrl": "https://doi.org/10.3390/medicina61111978",
+   "modificationsNotes": "Source medicina-61-01978-g001.png, SHA-256 06740f8d730395751476a6d19c404609c941af84155b81d90fbf39971a960379; box left 770, top 270, right 1605, bottom 1240; cropped to one panel, long edge maximum 1420 px, JPEG quality 86, metadata stripped, output 835 by 970 px; output SHA-256 89d52bdb371892de64df376b0fa6877f8bf5a80e8c84ab300435ec22375c8412. Marks printed by the authors were kept.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states written informed consent to publish. Stored frame inspected; the person is not recognizable from it."
+  },
+  "verification": {
+   "tier": "label",
+   "confirmationMethod": "clinical_diagnosis",
+   "histopathologySource": null,
+   "confirmationNotes": "The article presents this as its own clinical and dermoscopic example; no histopathology result is given for this person.",
+   "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "White scale forms a fine net over an evenly pink-red background; no blue-gray or brown structure is visible."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-b20261202-03": {
+  "id": "case-b20261202-03",
+  "sourceLabel": "Melanoma in situ",
+  "modality": "dermoscopy",
+  "site": "Right peri-umbilical abdomen",
+  "image": {
+   "id": "img-b20261202-03b",
+   "src": "assets/media/cases/case-61-dermoscopy.jpg",
+   "sha256": "387c0e71497421d75333200c5997a4170a092dca26190245e27b29d7ed03a01d",
+   "width": 386,
+   "height": 387,
+   "creator": "Laura Maghiar and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Maghiar and coauthors, Diagnostics 2026, Figure 2, https://doi.org/10.3390/diagnostics16152485, CC BY 4.0. Recompressed by Docutis.",
+   "source": "Maghiar and coauthors, Diagnostics 2026, Figure 2",
+   "sourceUrl": "https://doi.org/10.3390/diagnostics16152485",
+   "modificationsNotes": "diagnostics-16-02485-g002.png; source sha256 a257320e927a3808c6146bd1ff08b8838c25535291814058ee8c53cdf8f66fe8; Pillow JPEG quality 88, metadata omitted; long edge 387 px, not enlarged; output sha256 387c0e71497421d75333200c5997a4170a092dca26190245e27b29d7ed03a01d.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states that written informed consent was obtained from the patient to publish this paper. The frame shows abdominal skin without a face."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "case_text",
+   "confirmationNotes": "The case narrative reports histopathology confined to the epidermis, with no dermal invasion, and classifies this lesion as melanoma in situ. The slide is not in this teaching case.",
+   "confidenceNote": "Educational draft pending physician review. The diagnosis is the paper's report for this lesion, not a Docutis attestation."
+  },
+  "observations": [
+   "A round field shows irregular dark brown-black areas and a red-brown lower area, with scattered white specks. A printed scale and a small triangle mark cross the top."
+  ],
+  "docutisReviewStatus": "clinician review required"
+ },
+ "case-p20261225-13": {
+  "id": "case-p20261225-13",
+  "sourceLabel": "Pigmented Spitz nevus",
+  "modality": "dermoscopy",
+  "site": "Lower lip, vermilion",
+  "image": {
+   "id": "img-p20261225-13-dermoscopy",
+   "src": "assets/media/cases/batch-20261225-pediatric-mucosal/13-dermoscopy.webp",
+   "sha256": "a9e79de0bb55195a50e9f6e2db12ef11f583b042223c9e522c2bd2a350e989df",
+   "width": 460,
+   "height": 460,
+   "creator": "Teixeira J and coauthors",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 2, https://doi.org/10.1016/j.jdcr.2025.12.035. CC BY 4.0. Docutis cropped and re-encoded for web use.",
+   "source": "Teixeira J and coauthors, JAAD Case Reports 2026, Figure 2 (PMC12890817)",
+   "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.12.035",
+   "modificationsNotes": "Cropped to one panel without upscaling, long edge maximum 1600 px, WebP, metadata stripped, output 460 by 460 px. Source file, crop box and SHA-256 values are in acquisition-ledger.js.",
+   "sourceVerificationStatus": "verified",
+   "patientIdentifiable": false,
+   "consentBasis": "The article states written consent from the patient or legal guardian to publish photographs and medical information. Stored frame inspected; the person is not recognizable from it."
+  },
+  "verification": {
+   "tier": "lesion",
+   "confirmationMethod": "histopathology",
+   "histopathologySource": "case_text",
+   "confirmationNotes": "Histopathology. The article reports a symmetrical, well-circumscribed junctional growth of epithelioid and spindle melanocytes in nests, without significant atypia, on excisional biopsy. The patient was a seven-year-old boy; the clinical image is cropped to the lower lip.",
+   "confidenceNote": "Source evidence and Docutis clinician review are separate; this case is an educational draft."
+  },
+  "observations": [
+   "Blue-gray color surrounds a dark brown-black center, with short lines and dots spreading outward on all sides."
   ],
   "docutisReviewStatus": "clinician review required"
  }

@@ -2,7 +2,7 @@
 /* Reads the production case registry (READ ONLY) and writes data/cases.js inside this module.
    Every provenance, licence and verification field is copied verbatim. Usage: node scripts/build-cases.js [--check] */
 "use strict";
-const fs = require("fs"), path = require("path");
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const here = path.resolve(__dirname, ".."), root = path.resolve(here, "../..");
 require(path.join(here, "data/comparisons.js"));
 /* scripts/training.js is the repository's own read-only loader for the registry. */
@@ -22,7 +22,7 @@ function record(id, modality) {
   return {
     id, sourceLabel: item.diagnosisLabel, modality, site: item.patientContext.anatomicalSite,
     image: {
-      id: image.id, src: image.src, width: image.dimensions.width, height: image.dimensions.height,
+      id: image.id, src: image.src, sha256: crypto.createHash("sha256").update(fs.readFileSync(path.join(root, image.src))).digest("hex"), width: image.dimensions.width, height: image.dimensions.height,
       creator: image.creator, license: image.license, licenseUrl: image.licenseUrl, attribution: image.attribution || image.creator,
       source: image.source, sourceUrl: image.sourceUrl, modificationsNotes: image.modificationsNotes || null,
       sourceVerificationStatus: image.sourceVerificationStatus, patientIdentifiable: image.patientIdentifiable, consentBasis: image.consentBasis
