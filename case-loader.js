@@ -172,6 +172,27 @@
   window.DOCUTIS_LOAD_CASE_REVIEWS = makeLoader("caseReviewScripts", true);
   window.DOCUTIS_LOAD_REFERENCE = makeLoader("referenceScripts", true);
 
+  window.DOCUTIS_LOAD_VIEWER = makeLoader("viewerScripts", true);
+
+  function makeAcademyLoader(templateId, caseGroups, includeReference) {
+    const paths = sources(document.getElementById(templateId));
+    let pending;
+    return function () {
+      if (!pending) pending = (async () => {
+        const deps = [window.DOCUTIS_LOAD_VIEWER(), window.DOCUTIS_LOAD_CASES(caseGroups)];
+        if (includeReference) deps.push(window.DOCUTIS_LOAD_REFERENCE());
+        await Promise.all(deps);
+        preload(paths);
+        for (const path of paths) await once(path);
+      })().catch(error => { pending = null; throw error; });
+      return pending;
+    };
+  }
+  window.DOCUTIS_LOAD_FOCUS = makeAcademyLoader("focusScripts", ["index", "patterndata", "trainkit"], false);
+  window.DOCUTIS_LOAD_ATLAS = makeAcademyLoader("atlasScripts", ["index", "patterndata"], true);
+  window.DOCUTIS_LOAD_CONTRASTIVE = makeAcademyLoader("contrastiveScripts", ["index", "patterndata"], true);
+  window.DOCUTIS_LOAD_DERM_ATLAS = makeAcademyLoader("dermoscopyAtlasScripts", ["index", "patterndata"], true);
+
   function turkish() {
     try { return localStorage.getItem("docutis-language") === "tr"; } catch (error) { return false; }
   }

@@ -225,3 +225,47 @@ body main .section-heading > h2 {font:800 clamp(1.6rem,3vw,2.5rem)/1.12 system-u
   .ac-dark .nail-anatomy-fig svg {color:#141517}
   .ac-dark .case-quick-viewer {background:#101215;color:white}
 }
+/* Shared clinical image viewer (Focus, Atlas, Pro, Patterns). Never apply CSS filters to photographs. */
+:root { --dv-well:#ede7e1; --dv-ring:#a80d16; }
+html.ac-dark { --dv-well:#292c32; --dv-ring:#ffb3b8; }
+body:has(.dv-dialog[open]) { overflow:hidden }
+.dv-viewer { overflow:hidden; border-radius:19px; background:var(--ac-panel); border:1px solid var(--ac-line); min-width:0 }
+.dv-viewer.is-expanded { display:flex; flex-direction:column; flex:1; min-height:0; border-radius:16px; border-color:#2a2f38; background:#14171c }
+.dv-stage { position:relative; display:grid; place-items:center; overflow:hidden; background:var(--dv-well); isolation:isolate; aspect-ratio:1.29; max-height:62vh; min-height:260px; width:100%; touch-action:pan-y; user-select:none; -webkit-user-select:none }
+.dv-viewer.is-expanded .dv-stage { flex:1; min-height:0; max-height:none; aspect-ratio:auto; background:#0d0f13; touch-action:none }
+.dv-stage.is-active { touch-action:none; cursor:grab }
+.dv-stage.is-active:active { cursor:grabbing }
+.dv-stage.is-dim { background:#08090b }
+.dv-stage:focus-visible { outline:3px solid #fff; outline-offset:-6px; box-shadow:inset 0 0 0 5px var(--dv-ring) }
+.dv-plane,.dv-glass,.dv-roi,.dv-missing { position:absolute; pointer-events:none }
+.dv-plane img { display:block; width:100%; height:100%; object-fit:contain; filter:none !important; max-height:none }
+.dv-plane svg.dv-roi-svg { position:absolute; inset:0; width:100%; height:100%; color:#fff; fill:none; stroke:currentColor; stroke-width:3 }
+.dv-glass { width:min(45%,180px); aspect-ratio:1; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 2px #222; transform:translate(-50%,-50%); background-repeat:no-repeat; background-color:#16191e }
+.dv-roi,.dv-missing { padding:10px 16px; max-width:94%; text-align:center; border-radius:10px; color:#fff; background:#181a1d; font-size:.88rem; line-height:1.4 }
+.dv-roi { bottom:10px }
+.dv-bar { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; min-height:54px; padding:6px 8px; background:var(--ac-panel) }
+.dv-viewer.is-expanded .dv-bar { background:#14171c; color:#f4f5f6 }
+.dv-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:42px; min-height:42px; padding:6px 10px; border-radius:24px; border:1px solid transparent; background:transparent; color:inherit; cursor:pointer; font:600 .88rem/1.2 system-ui,sans-serif }
+.dv-icon-btn { width:42px; padding:0; border-radius:50% }
+.dv-btn:hover { background:var(--ac-tint); color:var(--ac-action) }
+.dv-btn[aria-pressed="true"] { background:var(--ac-tint); color:var(--ac-action); border-color:var(--ac-line) }
+.dv-viewer.is-expanded .dv-btn { color:#f4f5f6 }
+.dv-viewer.is-expanded .dv-btn:hover,.dv-viewer.is-expanded .dv-btn[aria-pressed="true"] { background:#3a1d23; color:#ffb3b8; border-color:#68333c }
+.dv-btn:focus-visible,.dv-tab:focus-visible { outline:3px solid var(--dv-ring); outline-offset:2px }
+.dv-scale { font-variant-numeric:tabular-nums; min-width:58px }
+.dv-sep { width:1px; height:22px; background:var(--ac-line); margin:0 2px }
+.dv-viewer.is-expanded .dv-sep { background:#323741 }
+.dv-icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.dv-dialog[open] { display:flex; flex-direction:column; gap:10px; box-sizing:border-box; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; border:0; border-radius:0; background:#101215; color:#f9f8f7; padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom)); overflow:hidden }
+.dv-dialog::backdrop { background:#090b0de0 }
+.dv-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.dv-dialog-title { font:700 1.05rem/1.3 system-ui,sans-serif; letter-spacing:-.02em }
+.dv-dialog-tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap }
+.dv-tab { min-height:40px; padding:8px 16px; border-radius:24px; border:1px solid #393e45; background:#242830; color:#fff; font:600 .88rem/1.2 system-ui,sans-serif; cursor:pointer }
+.dv-tab[aria-pressed="true"] { background:var(--ac-red); border-color:var(--ac-red) }
+.dv-dialog-body { flex:1; min-height:0; display:grid; grid-template-columns:1fr; gap:12px }
+.dv-dialog-body.is-duo { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.dv-dialog-cell { display:flex; flex-direction:column; min-height:0; min-width:0; gap:6px }
+.dv-dialog-caption { font:600 .85rem/1.2 system-ui,sans-serif; color:#c5c9d1 }
+@media(max-width:720px){ .dv-dialog-body.is-duo { grid-template-columns:1fr; grid-template-rows:repeat(2,minmax(0,1fr)) } }
+@media print { .dv-dialog,.dv-bar { display:none !important } }
