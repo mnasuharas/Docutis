@@ -14,7 +14,7 @@
   const q = new URLSearchParams(location.search), runs = Number(q.get("runs") || 5), lang = q.get("lang") || "tr", bases = (q.get("base") || "../index.html").split(",");
   const wait = ms => new Promise(r => setTimeout(r, ms)), out = [];
   const until = async (test, ms = 60000) => { const end = performance.now() + ms; for (;;) { const v = test(); if (v) return v; if (performance.now() > end) throw new Error("timeout"); await wait(4); } };
-  const clear = () => Object.keys(localStorage).filter(k => k.startsWith("docutis-research-learning-v01.suitemeasure")).forEach(k => localStorage.removeItem(k));
+  const clear = () => Object.keys(localStorage).filter(k => k.startsWith("docutis-research-learning-v01.suite-measure")).forEach(k => localStorage.removeItem(k));
   const sum = w => {
     const rows = [...w.performance.getEntriesByType("navigation"), ...w.performance.getEntriesByType("resource")], cut = r => r.initiatorType === "img" || /\.(jpg|webp|png)$/.test(r.name.split("?")[0]);
     const add = (list, key) => Math.round(list.reduce((n, r) => n + (r[key] || 0), 0) / 1024);
