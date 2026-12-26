@@ -730,6 +730,12 @@
       ["all", `${t("modeAll")} (${index.cases.length})`],
       ["saved", `${t("modeSaved")} (${continuity.getBookmarks().length})`]
     ];
+    if (String(session.mode || "").startsWith("disease:")) {
+      const targetDiseaseId = session.mode.slice("disease:".length);
+      const disObj = (win.DOCUTIS_DATA?.diseases || []).find(d => d.id === targetDiseaseId);
+      const disLabel = locText(disObj?.name || targetDiseaseId);
+      modeOptions.unshift([session.mode, `${disLabel} (${session.queue.length})`]);
+    }
     for (const [val, lbl] of modeOptions) {
       const opt = el("option", "", lbl);
       opt.value = val;

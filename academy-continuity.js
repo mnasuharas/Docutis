@@ -209,6 +209,32 @@
     openFocusCase(target, { clearOrigin: true });
   }
 
+  function openFocusDiseaseQueue(diseaseId, caseIds, options = {}) {
+    const session = readSession();
+    const list = Array.isArray(caseIds) ? caseIds.filter(Boolean) : [];
+    if (!list.length) return;
+    if (options.fromAtlas) {
+      list.forEach(id => markAtlasRevealed(id));
+    }
+    if (options.preserveOriginFrom && !session.originCaseId) {
+      session.originCaseId = options.preserveOriginFrom;
+    }
+    session.mode = "disease:" + diseaseId;
+    session.queue = list;
+    session.currentCaseId = list[0];
+    writeSession(session);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("condition");
+      url.searchParams.delete("focusCase");
+      url.hash = "#focusModule";
+      if (window.history?.pushState) window.history.pushState(window.history.state, "", url.href);
+      else window.location.hash = "#focusModule";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      window.dispatchEvent(new CustomEvent("docutis:focus-open", { detail: { caseId: list[0], diseaseId } }));
+    }
+  }
+
   return Object.freeze({
     SESSION_KEY,
     BOOKMARK_KEY,
@@ -227,6 +253,7 @@
     isAtlasRevealed,
     openAtlas,
     openFocusCase,
+    openFocusDiseaseQueue,
     returnToOrigin
   });
 });

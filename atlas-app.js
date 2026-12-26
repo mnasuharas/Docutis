@@ -1,5 +1,6 @@
 /* Production Docutis Atlas module — reusable, data-driven editorial disease pages.
-   First production-ready flagship disease page: Cutaneous Melanoma (cutaneous-melanoma).
+   Six flagship disease pages: Cutaneous Melanoma, Basal Cell Carcinoma, Melanocytic Naevus,
+   Seborrhoeic Keratosis, Lentigo Maligna, and Actinic Keratosis.
    Uses exclusively existing approved assets, clinical records, and review status metadata.
    Never fabricates missing sections or implies unverified dermoscopic structures in a photograph. */
 (function (root, factory) {
@@ -10,25 +11,56 @@
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null), function (win) {
   "use strict";
 
+  const FLAGSHIP_IDS = Object.freeze([
+    "cutaneous-melanoma",
+    "basal-cell-carcinoma",
+    "common-acquired-melanocytic-nevus",
+    "seborrheic-keratosis",
+    "lentigo-maligna",
+    "actinic-keratosis"
+  ]);
+
+  // Maps outpatient/monograph disease IDs to canonical case-registry diseaseId values.
+  const CASE_LINK_MAP = Object.freeze({
+    "common-acquired-melanocytic-nevus": ["common-acquired-melanocytic-nevus", "melanocytic-nevus"]
+  });
+
+  const PATTERN_KEYWORD_MAP = Object.freeze({
+    "cutaneous-melanoma": ["melanoma"],
+    "basal-cell-carcinoma": ["basal cell carcinoma", "bcc"],
+    "common-acquired-melanocytic-nevus": ["nevus", "naevus", "melanocytic nevus"],
+    "seborrheic-keratosis": ["seborrheic keratosis", "seborrhoeic keratosis"],
+    "lentigo-maligna": ["lentigo maligna", "facial"],
+    "actinic-keratosis": ["actinic keratosis", "pigmented actinic"]
+  });
+
   const WORDS = {
     eyebrow: ["Docutis Academy · Atlas", "Docutis Academy · Atlas", "Docutis Academy · Atlas"],
+    flagshipNav: ["Flagship Disease Atlas", "Amiral Gemisi Hastalık Atlası", "Flaggschiff-Krankheitsatlas"],
     onThisPage: ["On this page", "Bu sayfada", "Auf dieser Seite"],
     overview: ["Disease overview", "Hastalık özeti", "Überblick"],
-    gallery: ["Clinical & dermoscopic gallery", "Klinik ve dermoskopik galeri", "Klinische und dermatoskopische Galerie"],
-    morphology: ["Clinical morphology", "Klinik morfoloji", "Klinische Morphologie"],
-    dermoscopy: ["Dermoscopic findings", "Dermoskopik bulgular", "Dermatoskopische Befunde"],
+    gallery: ["Clinical & dermoscopic galleries", "Klinik ve dermoskopik galeriler", "Klinische und dermatoskopische Galerien"],
+    clinicalGallery: ["Clinical image gallery", "Klinik görsel galerisi", "Klinische Bildergalerie"],
+    dermGallery: ["Dermoscopic image gallery", "Dermoskopik görsel galerisi", "Dermatoskopische Bildergalerie"],
+    schematicGallery: ["Educational schematics", "Eğitici şemalar", "Lehrschemata"],
+    morphology: ["Clinical morphology & presentations", "Klinik morfoloji ve görünümler", "Klinische Morphologie & Erscheinungsbilder"],
+    subtypes: ["Clinical context & special populations", "Klinik bağlam ve özel gruplar", "Klinischer Kontext & besondere Gruppen"],
+    dermoscopy: ["Dermoscopic structures", "Dermoskopik yapılar", "Dermatoskopische Strukturen"],
     histopathology: ["Histopathology & oncology", "Histopatoloji ve onkoloji", "Histopathologie & Onkologie"],
     differential: ["Differential diagnoses", "Ayırıcı tanılar", "Differenzialdiagnosen"],
+    contrastive: ["Side-by-side contrastive learning", "Karşılaştırmalı tanısal öğrenme", "Kontrastives Differenziallernen"],
     diagnostics: ["Diagnostic approach", "Tanısal yaklaşım", "Diagnostisches Vorgehen"],
-    treatment: ["Treatment", "Tedavi", "Therapie"],
+    treatment: ["Treatment & management", "Tedavi ve yönetim", "Therapie & Management"],
     followup: ["Follow-up", "Takip", "Nachsorge"],
-    pitfalls: ["Common diagnostic pitfalls", "Sık tanısal tuzaklar", "Häufige diagnostische Fallstricke"],
+    pitfalls: ["Diagnostic pitfalls & warning signs", "Tanısal tuzaklar ve uyarı bulguları", "Diagnostische Fallstricke & Warnzeichen"],
     relatedCases: ["Related cases", "İlgili vakalar", "Verwandte Fälle"],
     relatedPatterns: ["Related dermoscopic patterns", "İlgili dermoskopik paternler", "Verwandte dermatoskopische Muster"],
     references: ["Guidelines, references & review status", "Kılavuzlar, kaynaklar ve inceleme durumu", "Leitlinien, Quellen und Prüfstatus"],
-    practiceCases: ["Practise cases in Focus", "Focus’ta vaka çalış", "Fälle in Focus üben"],
+    practiceCases: ["Practise disease session in Focus", "Focus’ta hastalık oturumunu başlat", "Krankheitssitzung in Focus starten"],
     openClassicRecord: ["Open classic reference record", "Klasik tanı kaydını aç", "Klassischen Referenzeintrag öffnen"],
     openFollowUp: ["Open staging & follow-up timeline", "Evreleme ve takip çizelgesini aç", "Staging & Nachsorgeplan öffnen"],
+    openContrast: ["Open side-by-side comparison", "Yan yana karşılaştırmayı aç", "Direktvergleich öffnen"],
+    openDermAtlas: ["Explore in Dermoscopy Atlas", "Dermoskopi Atlası’nda incele", "Im Dermatoskopie-Atlas ansehen"],
     returnSession: ["Return to original Focus session", "Orijinal Focus oturumuna dön", "Zur ursprünglichen Focus-Sitzung zurück"],
     fullscreen: ["Inspect fullscreen", "Tam ekranda incele", "Im Vollbild prüfen"],
     prev: ["Previous image", "Önceki görsel", "Vorheriges Bild"],
@@ -53,7 +85,6 @@
       "Krankheitsbezogene dermatoskopische Muster sind Lehrkonzepte; kein einzelnes Muster sichert eine Diagnose oder impliziert das Vorliegen in einem ungeprüften Bild."
     ],
     openCase: ["Open case in Focus", "Vakayı Focus’ta aç", "Fall in Focus öffnen"],
-    openAtlas: ["Open in Atlas", "Atlas’ta aç", "Im Atlas öffnen"],
     close: ["Close", "Kapat", "Schließen"],
     reviewReviewed: ["Original disease record reviewed by a clinician", "Ana hastalık kaydı hekim tarafından incelendi", "Originaler Krankheitseintrag ärztlich geprüft"],
     reviewPending: ["Clinician review pending", "Hekim incelemesi bekliyor", "Ärztliche Prüfung ausstehend"],
@@ -68,6 +99,10 @@
     systemicLabel: ["Systemic therapy referral", "Sistemik tedavi yönlendirmesi", "Systemtherapie-Überweisung"],
     recurrenceLabel: ["Surveillance", "İzlem", "Nachsorgeintensität"],
     redFlagsLabel: ["Clinical warning signs", "Klinik uyarı bulguları", "Klinische Warnzeichen"],
+    typicalSitesLabel: ["Common anatomical sites", "Sık anatomik yerleşimler", "Häufige Lokalisationen"],
+    typicalLesionsLabel: ["Typical clinical lesions", "Tipik klinik lezyonlar", "Typische klinische Läsionen"],
+    firstLineLabel: ["Primary management", "Birincil yaklaşım", "Primäres Vorgehen"],
+    alternativesLabel: ["Alternative options", "Alternatif seçenekler", "Alternativen"],
     doesNotProveLabel: ["Does not prove on its own", "Tek başına kanıtlamaz", "Beweist allein nicht"],
     lookForLabel: ["What to look for", "Nelere dikkat edilmeli", "Worauf zu achten ist"],
     mimicsLabel: ["Important mimics", "Önemli taklitçiler", "Wichtige Imitatoren"],
@@ -83,7 +118,8 @@
     arrow: "M5 12H19M13 6L19 12L13 18",
     left: "M19 12H5M11 6L5 12L11 18",
     full: "M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15",
-    focus: "M12 3V6M12 18V21M3 12H6M18 12H21M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z"
+    focus: "M12 3V6M12 18V21M3 12H6M18 12H21M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z",
+    compare: "M3 5H10V19H3ZM14 5H21V19H14Z"
   };
 
   function langCode() {
@@ -139,9 +175,21 @@
     else {
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "academy-modules.css?v=phase21-20261226";
+      link.href = "academy-modules.css?v=phase22-20261226";
       document.head.appendChild(link);
     }
+  }
+
+  function caseIdsForDisease(diseaseId) {
+    return CASE_LINK_MAP[diseaseId] || [diseaseId];
+  }
+
+  function matchPatternsForDisease(disease, allPatterns) {
+    const keywords = PATTERN_KEYWORD_MAP[disease.id] || [String(disease.name || "").toLowerCase()].filter(k => k.length >= 4);
+    return (allPatterns || []).filter(p => {
+      const hay = JSON.stringify([p.malignantAssociations || [], p.benignAssociations || []]).toLowerCase();
+      return keywords.some(kw => hay.includes(kw));
+    });
   }
 
   /**
@@ -151,30 +199,57 @@
   function buildAtlasModel(disease, deps = {}) {
     if (!disease) return null;
     const cp = disease.clinicalProfile || {};
+    const linkedCaseDiseaseIds = caseIdsForDisease(disease.id);
     const mediaItems = (deps.mediaItems || []).filter(item => item.diseaseId === disease.id);
     const allCases = deps.cases || [];
     const provMap = new Map((deps.pairProvenance || []).map(p => [p.caseId, p.provenance]));
-    const relatedCases = allCases.filter(c => c.diseaseId === disease.id);
-    const verifiedCaseGalleryCandidates = relatedCases
-      .filter(c => provMap.get(c.id) === "same_lesion_confirmed")
+    const relatedCases = allCases.filter(c => linkedCaseDiseaseIds.includes(c.diseaseId));
+
+    // Prefer verified same-lesion pairs first, then source-documented pairs, then single-modality verified cases
+    const rankProv = id => {
+      const p = provMap.get(id);
+      if (p === "same_lesion_confirmed") return 0;
+      if (p === "source_documented_pair") return 1;
+      return 2;
+    };
+    const verifiedCaseGalleryCandidates = [...relatedCases]
+      .sort((a, b) => rankProv(a.id) - rankProv(b.id) || a.id.localeCompare(b.id))
       .slice(0, 6);
 
-    const patterns = (deps.patterns || []).filter(p => {
-      const hay = JSON.stringify([p.malignantAssociations || [], p.benignAssociations || []]).toLowerCase();
-      const nameKey = String(disease.name || "").toLowerCase();
-      if (disease.id === "cutaneous-melanoma") return hay.includes("melanoma");
-      return nameKey.length >= 4 && hay.includes(nameKey);
-    });
+    const patterns = matchPatternsForDisease(disease, deps.patterns || []);
+    const comparisons = (deps.contrastivePairs || []).filter(pair =>
+      pair.leftDiseaseId === disease.id || pair.rightDiseaseId === disease.id
+    );
 
-    const sections = [];
-    sections.push("overview");
+    const hasSubtypesOrContext = Boolean(
+      (Array.isArray(cp.specialPopulations) && cp.specialPopulations.length) ||
+      (Array.isArray(cp.subtypes) && cp.subtypes.length) ||
+      (Array.isArray(cp.presentation?.localization) && cp.presentation.localization.length) ||
+      (Array.isArray(cp.presentation?.commonSites) && cp.presentation.commonSites.length)
+    );
+
+    const hasTreatmentOrMgmt = Boolean(
+      disease.treatment ||
+      (cp.treatment?.steps?.length) ||
+      (cp.management?.firstLine?.length) ||
+      (cp.management?.alternatives?.length)
+    );
+
+    const hasDiagnostics = Boolean(
+      (Array.isArray(cp.diagnostics) && cp.diagnostics.length) ||
+      (Array.isArray(cp.referral) && cp.referral.length)
+    );
+
+    const sections = ["overview"];
     if (mediaItems.length || verifiedCaseGalleryCandidates.length) sections.push("gallery");
     if (disease.clinical || cp.presentation) sections.push("morphology");
+    if (hasSubtypesOrContext) sections.push("subtypes");
     if (disease.dermoscopy || cp.dermoscopy) sections.push("dermoscopy");
     if (cp.histopathology || cp.oncology) sections.push("histopathology");
     if (disease.differential || (Array.isArray(cp.differentials) && cp.differentials.length)) sections.push("differential");
-    if ((Array.isArray(cp.diagnostics) && cp.diagnostics.length) || (Array.isArray(cp.referral) && cp.referral.length)) sections.push("diagnostics");
-    if (disease.treatment || (cp.treatment?.steps?.length)) sections.push("treatment");
+    if (comparisons.length) sections.push("contrastive");
+    if (hasDiagnostics) sections.push("diagnostics");
+    if (hasTreatmentOrMgmt) sections.push("treatment");
     if (disease.followup || cp.followUp) sections.push("followup");
     if (Array.isArray(cp.redFlags) && cp.redFlags.length) sections.push("pitfalls");
     if (relatedCases.length) sections.push("relatedCases");
@@ -188,8 +263,33 @@
       relatedCases,
       verifiedCaseGalleryCandidates,
       patterns,
+      comparisons,
       sections
     };
+  }
+
+  function auditFlagshipCoverage(deps = {}) {
+    const diseases = deps.diseases || [];
+    const expectedAll = [
+      "overview", "gallery", "morphology", "subtypes", "dermoscopy", "histopathology",
+      "differential", "contrastive", "diagnostics", "treatment", "followup",
+      "pitfalls", "relatedCases", "relatedPatterns", "references"
+    ];
+    return FLAGSHIP_IDS.map(id => {
+      const d = diseases.find(item => item.id === id);
+      if (!d) return { id, found: false, sections: [], missing: expectedAll, relatedCases: 0, patterns: 0 };
+      const model = buildAtlasModel(d, deps);
+      return {
+        id,
+        name: d.name,
+        found: true,
+        sections: model.sections,
+        missing: expectedAll.filter(sec => !model.sections.includes(sec)),
+        relatedCases: model.relatedCases.length,
+        patterns: model.patterns.length,
+        comparisons: model.comparisons.length
+      };
+    });
   }
 
   let patternDialog = null;
@@ -229,7 +329,6 @@
     }
     patternDialog.appendChild(el("p", "", t("patternCaution")));
 
-    // Link to a verified case for this disease if available, preserving Focus continuity & marking Atlas-revealed!
     const exampleCase = model.relatedCases.find(c =>
       Array.isArray(c.images) &&
       (pattern.modality === "clinical" ? c.images.some(i => i.type === "clinical") : c.images.some(i => i.type === "dermoscopy"))
@@ -249,6 +348,15 @@
         });
       });
       actions.appendChild(openBtn);
+    }
+    if (win.DOCUTIS_DERM_ATLAS?.openPattern) {
+      const dermBtn = el("button", "acf-btn", t("openDermAtlas"));
+      dermBtn.type = "button";
+      dermBtn.addEventListener("click", () => {
+        patternDialog.close();
+        win.DOCUTIS_DERM_ATLAS.openPattern(pattern.id);
+      });
+      actions.appendChild(dermBtn);
     }
     const session = continuity.readSession();
     if (session.originCaseId) {
@@ -271,6 +379,39 @@
       return src.replace(/\.svg$/, `.${lang}.svg`);
     }
     return src;
+  }
+
+  function renderGalleryGrid(items, diseaseTitle, continuity) {
+    const grid = el("div", "aca-card-grid");
+    items.forEach(item => {
+      const card = el("article", "aca-mini-card");
+      const imgBtn = el("button", "aca-gallery-btn");
+      imgBtn.type = "button";
+      imgBtn.style.borderRadius = "12px";
+      imgBtn.style.overflow = "hidden";
+      const im = el("img");
+      im.src = item.src;
+      im.alt = locText(item.alt || diseaseTitle);
+      im.loading = "lazy";
+      imgBtn.appendChild(im);
+      imgBtn.addEventListener("click", () => {
+        if (item.caseId) continuity.markAtlasRevealed(item.caseId);
+        win.DOCUTIS_VIEWER?.openModal?.([{
+          id: item.id,
+          src: item.src,
+          type: item.type === "dermoscopy" ? "dermoscopy" : "clinical",
+          alt: locText(item.alt || diseaseTitle)
+        }], {
+          disclosed: true,
+          title: `${diseaseTitle} · ${item.type === "dermoscopy" ? t("dermoscopyImg") : item.type === "illustration" ? t("illustration") : t("photo")}`
+        });
+      });
+      const typeLabel = item.type === "dermoscopy" ? t("dermoscopyImg") : item.type === "illustration" ? t("illustration") : t("photo");
+      card.append(imgBtn, el("span", "acf-badge", typeLabel));
+      if (item.caption) card.appendChild(el("small", "", locText(item.caption)));
+      grid.appendChild(card);
+    });
+    return grid;
   }
 
   let renderToken = 0;
@@ -302,10 +443,10 @@
       mediaItems: win.DOCUTIS_MEDIA?.items || [],
       cases: caseIndex.cases || [],
       pairProvenance: caseIndex.pairProvenance || [],
-      patterns: win.DOCUTIS_PATTERNS?.patterns || []
+      patterns: win.DOCUTIS_PATTERNS?.patterns || [],
+      contrastivePairs: win.DOCUTIS_CONTRASTIVE?.PAIRS || []
     });
 
-    // Assemble multi-image gallery from approved media-data items + verified same-lesion-confirmed case records
     const galleryItems = [];
     const seenSrc = new Set();
     for (const m of model.mediaItems) {
@@ -326,9 +467,8 @@
       });
     }
 
-    // Load up to 4 representative verified paired case records for multi-example gallery (without duplicating case-33!)
     if (win.DOCUTIS_LOAD_CASE_RECORD) {
-      for (const candidate of model.verifiedCaseGalleryCandidates.slice(0, 5)) {
+      for (const candidate of model.verifiedCaseGalleryCandidates) {
         try {
           const fullRec = await win.DOCUTIS_LOAD_CASE_RECORD(candidate.id);
           if (token !== renderToken) return;
@@ -353,12 +493,11 @@
             });
           }
         } catch (_) { /* continue with already loaded approved media */ }
-        if (galleryItems.length >= 8) break;
+        if (galleryItems.length >= 10) break;
       }
     }
     if (token !== renderToken) return;
 
-    // Prioritize real clinical and dermoscopic photographs ahead of schematic illustrations
     const typeRank = { clinical: 0, dermoscopy: 1, illustration: 2 };
     galleryItems.sort((a, b) => (typeRank[a.type] ?? 3) - (typeRank[b.type] ?? 3));
 
@@ -368,7 +507,6 @@
     const wrap = el("div", "ac-atlas");
     wrap.dataset.noTranslate = "";
 
-    // Return-to-Focus-session banner if user arrived from Focus
     if (session.originCaseId) {
       const banner = el("div", "acf-return-banner");
       banner.appendChild(el("strong", "", t("returnSession")));
@@ -380,7 +518,22 @@
       wrap.appendChild(banner);
     }
 
-    // Editorial Hero (Title, Lead, Review Status, Actions + Lead Gallery)
+    // Six Flagship Disease Atlas Switcher
+    const flagshipNav = el("nav", "aca-flagship-bar");
+    flagshipNav.setAttribute("aria-label", t("flagshipNav"));
+    for (const fid of FLAGSHIP_IDS) {
+      const fd = diseases.find(d => d.id === fid);
+      if (!fd) continue;
+      const btn = el("button", "aca-flagship-pill", locText(fd.name));
+      btn.type = "button";
+      btn.dataset.flagship = fid;
+      if (fid === disease.id) btn.setAttribute("aria-current", "page");
+      btn.addEventListener("click", () => continuity.openAtlas(fid, "overview"));
+      flagshipNav.appendChild(btn);
+    }
+    wrap.appendChild(flagshipNav);
+
+    // Editorial Hero
     const hero = el("header", "aca-hero");
     const heroCopy = el("div");
     const categoryMeta = (win.DOCUTIS_DATA?.categories || []).find(c => c.id === disease.category);
@@ -403,8 +556,7 @@
       pracBtn.type = "button";
       pracBtn.prepend(glyph("focus"));
       pracBtn.addEventListener("click", () => {
-        const targetCase = model.relatedCases[0];
-        continuity.openFocusCase(targetCase.id, {
+        continuity.openFocusDiseaseQueue(disease.id, model.relatedCases.map(c => c.id), {
           fromAtlas: true,
           preserveOriginFrom: session.originCaseId || ""
         });
@@ -426,7 +578,6 @@
       const fig = el("figure", "aca-gallery");
       const paintGallery = () => {
         const item = galleryItems[galIdx];
-        // Viewing a case photo inside Atlas reveals its diagnosis; record Atlas exposure so blind stats stay clean!
         if (item.caseId) continuity.markAtlasRevealed(item.caseId);
         fig.replaceChildren();
         const imgBtn = el("button", "aca-gallery-btn");
@@ -508,7 +659,6 @@
     // Two-column Atlas body: Sticky TOC + Editorial Sections
     const layout = el("div", "aca-layout");
 
-    // Mobile section select
     const mobileTocWrap = el("div", "aca-mobile-toc");
     const mobileSelect = el("select", "acf-select");
     mobileSelect.style.width = "100%";
@@ -523,7 +673,6 @@
     });
     mobileTocWrap.appendChild(mobileSelect);
 
-    // Desktop sticky TOC
     const toc = el("nav", "aca-toc");
     toc.setAttribute("aria-label", t("onThisPage"));
     toc.appendChild(el("p", "aca-toc-label", t("onThisPage")));
@@ -567,37 +716,25 @@
       }
     });
 
-    // 2. Gallery section (representative multiple examples + explicit verification boundary!)
+    // 2. Separate Clinical & Dermoscopic Image Galleries
     if (model.sections.includes("gallery")) {
       addSection("gallery", t("gallery"), sec => {
         sec.appendChild(el("div", "aca-callout is-caution", t("galleryNote")));
-        const grid = el("div", "aca-card-grid");
-        galleryItems.forEach(item => {
-          const card = el("article", "aca-mini-card");
-          const imgBtn = el("button", "aca-gallery-btn");
-          imgBtn.type = "button";
-          imgBtn.style.borderRadius = "12px";
-          imgBtn.style.overflow = "hidden";
-          const im = el("img");
-          im.src = item.src;
-          im.alt = locText(item.alt || diseaseTitle);
-          im.loading = "lazy";
-          imgBtn.appendChild(im);
-          imgBtn.addEventListener("click", () => {
-            if (item.caseId) continuity.markAtlasRevealed(item.caseId);
-            win.DOCUTIS_VIEWER?.openModal?.([{
-              id: item.id,
-              src: item.src,
-              type: item.type === "dermoscopy" ? "dermoscopy" : "clinical",
-              alt: locText(item.alt || diseaseTitle)
-            }], { disclosed: true, title: `${diseaseTitle} · ${item.type === "dermoscopy" ? t("dermoscopyImg") : t("photo")}` });
-          });
-          const typeLabel = item.type === "dermoscopy" ? t("dermoscopyImg") : item.type === "illustration" ? t("illustration") : t("photo");
-          card.append(imgBtn, el("span", "acf-badge", typeLabel));
-          if (item.caption) card.appendChild(el("small", "", locText(item.caption)));
-          grid.appendChild(card);
-        });
-        sec.appendChild(grid);
+        const clinItems = galleryItems.filter(i => i.type === "clinical");
+        const dermItems = galleryItems.filter(i => i.type === "dermoscopy");
+        const schemItems = galleryItems.filter(i => i.type === "illustration");
+        if (clinItems.length) {
+          sec.appendChild(el("h3", "", `${t("clinicalGallery")} (${clinItems.length})`));
+          sec.appendChild(renderGalleryGrid(clinItems, diseaseTitle, continuity));
+        }
+        if (dermItems.length) {
+          sec.appendChild(el("h3", "", `${t("dermGallery")} (${dermItems.length})`));
+          sec.appendChild(renderGalleryGrid(dermItems, diseaseTitle, continuity));
+        }
+        if (schemItems.length) {
+          sec.appendChild(el("h3", "", `${t("schematicGallery")} (${schemItems.length})`));
+          sec.appendChild(renderGalleryGrid(schemItems, diseaseTitle, continuity));
+        }
       });
     }
 
@@ -607,10 +744,35 @@
         if (disease.clinical) sec.appendChild(el("p", "", locText(disease.clinical)));
         if (cp.presentation?.morphology?.text) sec.appendChild(el("p", "", locText(cp.presentation.morphology.text)));
         if (cp.presentation?.course?.text) sec.appendChild(el("p", "", locText(cp.presentation.course.text)));
+        if (Array.isArray(cp.presentation?.typicalLesions) && cp.presentation.typicalLesions.length) {
+          sec.appendChild(el("h3", "", t("typicalLesionsLabel")));
+          const ul = el("ul");
+          cp.presentation.typicalLesions.forEach(item => ul.appendChild(el("li", "", locText(item))));
+          sec.appendChild(ul);
+        }
       });
     }
 
-    // 4. Dermoscopic findings
+    // 4. Clinical context, anatomical sites & special populations (only if supported)
+    if (model.sections.includes("subtypes")) {
+      addSection("subtypes", t("subtypes"), sec => {
+        const sites = cp.presentation?.commonSites || cp.presentation?.localization || [];
+        if (Array.isArray(sites) && sites.length) {
+          sec.appendChild(el("h3", "", t("typicalSitesLabel")));
+          sec.appendChild(el("p", "", sites.map(locText).join(" · ")));
+        }
+        if (Array.isArray(cp.specialPopulations) && cp.specialPopulations.length) {
+          const ul = el("ul");
+          cp.specialPopulations.forEach(item => {
+            const text = typeof item === "string" ? item : (item.guidance || item.note || item.population || "");
+            if (text) ul.appendChild(el("li", "", locText(text)));
+          });
+          if (ul.childElementCount) sec.appendChild(ul);
+        }
+      });
+    }
+
+    // 5. Dermoscopic structures
     if (model.sections.includes("dermoscopy")) {
       addSection("dermoscopy", t("dermoscopy"), sec => {
         if (disease.dermoscopy) sec.appendChild(el("p", "", locText(disease.dermoscopy)));
@@ -634,7 +796,7 @@
       });
     }
 
-    // 5. Histopathology & oncology
+    // 6. Histopathology & oncology
     if (model.sections.includes("histopathology")) {
       addSection("histopathology", t("histopathology"), sec => {
         if (cp.histopathology) sec.appendChild(el("p", "", locText(cp.histopathology)));
@@ -657,7 +819,7 @@
       });
     }
 
-    // 6. Differential diagnoses
+    // 7. Differential diagnoses
     if (model.sections.includes("differential")) {
       addSection("differential", t("differential"), sec => {
         if (disease.differential) sec.appendChild(el("p", "", locText(disease.differential)));
@@ -684,15 +846,36 @@
       });
     }
 
-    // 7. Diagnostic approach
+    // 8. Side-by-side contrastive diagnostic learning (links directly into DOCUTIS_CONTRASTIVE)
+    if (model.sections.includes("contrastive")) {
+      addSection("contrastive", t("contrastive"), sec => {
+        const list = el("div", "acf-link-list");
+        for (const pair of model.comparisons) {
+          const btn = el("button", "acf-jump-btn");
+          btn.type = "button";
+          const title = pair.title?.[langCode()] || pair.title?.en || pair.id;
+          btn.append(el("span", "", title), glyph("compare"));
+          btn.addEventListener("click", () => {
+            win.DOCUTIS_CONTRASTIVE?.openPair?.(pair.id);
+          });
+          list.appendChild(btn);
+        }
+        sec.appendChild(list);
+      });
+    }
+
+    // 9. Diagnostic approach
     if (model.sections.includes("diagnostics")) {
       addSection("diagnostics", t("diagnostics"), sec => {
         if (Array.isArray(cp.diagnostics) && cp.diagnostics.length) {
           const ul = el("ul");
           cp.diagnostics.forEach(d => {
             const li = el("li");
-            if (d.method) li.append(el("strong", "", locText(d.method) + ": "));
-            li.appendChild(document.createTextNode(locText(d.indication || "")));
+            if (typeof d === "string") li.textContent = locText(d);
+            else {
+              if (d.method) li.append(el("strong", "", locText(d.method) + ": "));
+              li.appendChild(document.createTextNode(locText(d.indication || "")));
+            }
             ul.appendChild(li);
           });
           sec.appendChild(ul);
@@ -711,7 +894,7 @@
       });
     }
 
-    // 8. Treatment
+    // 10. Treatment & management
     if (model.sections.includes("treatment")) {
       addSection("treatment", t("treatment"), sec => {
         if (disease.treatment) sec.appendChild(el("p", "", locText(disease.treatment)));
@@ -724,10 +907,22 @@
           });
           if (ul.childElementCount) sec.appendChild(ul);
         }
+        if (Array.isArray(cp.management?.firstLine) && cp.management.firstLine.length) {
+          sec.appendChild(el("h3", "", t("firstLineLabel")));
+          const ul = el("ul");
+          cp.management.firstLine.forEach(item => ul.appendChild(el("li", "", locText(item))));
+          sec.appendChild(ul);
+        }
+        if (Array.isArray(cp.management?.alternatives) && cp.management.alternatives.length) {
+          sec.appendChild(el("h3", "", t("alternativesLabel")));
+          const ul = el("ul");
+          cp.management.alternatives.forEach(item => ul.appendChild(el("li", "", locText(item))));
+          sec.appendChild(ul);
+        }
       });
     }
 
-    // 9. Follow-up
+    // 11. Follow-up
     if (model.sections.includes("followup")) {
       addSection("followup", t("followup"), sec => {
         if (disease.followup) sec.appendChild(el("p", "", locText(disease.followup)));
@@ -742,7 +937,7 @@
       });
     }
 
-    // 10. Common diagnostic pitfalls
+    // 12. Diagnostic pitfalls & warning signs
     if (model.sections.includes("pitfalls")) {
       addSection("pitfalls", t("pitfalls"), sec => {
         sec.appendChild(el("h3", "", t("redFlagsLabel")));
@@ -752,7 +947,7 @@
       });
     }
 
-    // 11. Related cases (explicitly marks opened cases as Atlas-revealed to protect blind stats!)
+    // 13. Related cases
     if (model.sections.includes("relatedCases")) {
       addSection("relatedCases", `${t("relatedCases")} (${model.relatedCases.length})`, sec => {
         sec.appendChild(el("div", "aca-callout", t("atlasBlindNote")));
@@ -778,7 +973,7 @@
       });
     }
 
-    // 12. Related dermoscopic patterns
+    // 14. Related dermoscopic patterns
     if (model.sections.includes("relatedPatterns")) {
       addSection("relatedPatterns", t("relatedPatterns"), sec => {
         sec.appendChild(el("div", "aca-callout", t("patternCaution")));
@@ -795,7 +990,7 @@
       });
     }
 
-    // 13. Guidelines, references and clinical review status
+    // 15. Guidelines, references and clinical review status
     addSection("references", t("references"), sec => {
       const statusBox = el("div", "aca-callout");
       statusBox.appendChild(el("strong", "", isReviewed ? t("reviewReviewed") : t("reviewPending")));
@@ -856,8 +1051,11 @@
   }
 
   return Object.freeze({
+    FLAGSHIP_IDS,
+    CASE_LINK_MAP,
     mount,
     render,
-    buildAtlasModel
+    buildAtlasModel,
+    auditFlagshipCoverage
   });
 });
