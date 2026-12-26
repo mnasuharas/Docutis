@@ -63,11 +63,12 @@
     const all = classify(events, registry.lesionOf), rows = within(all, days, today);
     const known = r => registry.cases.has(r.event.caseId);
     const graded = rows.filter(r => r.type === "first" || r.type === "review");
+    const answered = rows.filter(r => r.type !== "practice"); // errors count even when the first answer was not blind
     const reviews = rows.filter(r => r.type === "review" && r.gap !== null && r.gap > 0);
     const weeks = new Map();
     for (const r of rows) { const k = calendar.weekKey(r.event.day); if (!weeks.has(k)) weeks.set(k, []); weeks.get(k).push(r); }
     const errors = new Map();
-    for (const r of graded) if (r.event.outcome === "incorrect" && known(r)) {
+    for (const r of answered) if (r.event.outcome === "incorrect" && known(r)) {
       const g = registry.cases.get(r.event.caseId).group;
       if (!errors.has(g)) errors.set(g, { key: g, misses: 0, cases: new Set() });
       errors.get(g).misses += 1; errors.get(g).cases.add(r.lesion);
@@ -89,7 +90,7 @@
       retentionByGap: GAPS.map(([from, to]) => Object.assign({ from, to }, tally(reviews.filter(r => r.gap >= from && r.gap <= to)))),
       retentionByWeek: [...weeks].map(([week, list]) => ({ week, review: tally(list.filter(r => r.type === "review")), first: tally(list.filter(r => r.type === "first")), answers: list.length })).sort((a, b) => a.week < b.week ? -1 : 1),
       missed: [...errors.values()].map(e => ({ key: e.key, misses: e.misses, cases: e.cases.size })).sort((a, b) => b.misses - a.misses || (a.key < b.key ? -1 : 1)),
-      pairs: confusionPairs(graded, registry), recent: rows.slice(-10).reverse()
+      pairs: confusionPairs(answered, registry), recent: rows.slice(-10).reverse()
     };
   }
 

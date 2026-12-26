@@ -9,7 +9,7 @@
   const isQuota = e => Boolean(e) && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
 
   function create(storage, options = {}) {
-    const base = NAMESPACE + (options.demo ? ".demo" : "");
+    const base = NAMESPACE + (options.suite ? ".suite" : "") + (options.demo ? ".demo" : ""); // .suite is used by tests/browser.html only
     const KEYS = Object.freeze({ state: base, backup: base + ".backup", corrupt: base + ".corrupt" });
     const guard = key => { if (!Object.values(KEYS).includes(key)) throw new Error("Storage key outside the prototype namespace: " + key); return key; };
     const get = key => storage.getItem(guard(key));
@@ -50,7 +50,9 @@
       try { other = model.clean(JSON.parse(get(KEYS.state))); } catch { return; }
       if (!other.ok || other.state.rev === knownRev) return;
       if (other.state.epoch !== state.epoch) { // The other tab reset, replaced or restored the data: follow it.
+        const session = state.session;
         state = other.state; knownRev = state.rev;
+        if (session) state.session = session;
         if (fresh && !state.events.some(e => e.id === fresh.id)) state.events.push(fresh);
         return;
       }

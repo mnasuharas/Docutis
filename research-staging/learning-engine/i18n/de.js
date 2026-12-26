@@ -46,7 +46,7 @@
   "basis_state_imported": "Aus deinem Docutis-Verlauf importiert.",
   "basis_state_unknown": "Unbekannt. Keine Antwort zählt als blind.",
   "basis_state_demo": "Synthetischer Demo-Verlauf.",
-  "due_total": "Wiederholungen für heute",
+  "due_total": "Heute {n} Wiederholungen",
   "due_none": "Heute ist nichts fällig",
   "due_none_text": "Du kannst neue Fälle ansehen oder es dabei belassen.",
   "minutes": "etwa {n} Min.",

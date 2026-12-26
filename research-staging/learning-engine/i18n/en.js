@@ -46,7 +46,7 @@
   "basis_state_imported": "Imported from your Docutis history.",
   "basis_state_unknown": "Unknown. No answer counts as blind.",
   "basis_state_demo": "Synthetic demo history.",
-  "due_total": "Reviews for today",
+  "due_total": "{n} reviews today",
   "due_none": "Nothing is due today",
   "due_none_text": "You can study new cases or stop here.",
   "minutes": "about {n} min",

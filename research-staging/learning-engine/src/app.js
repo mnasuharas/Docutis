@@ -6,7 +6,7 @@
   const VIEWS = ["today", "mistakes", "progress", "confidence", "settings"];
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
-  const demo = params.get("demo") === "1";
+  const demo = params.get("demo") === "1", suite = params.get("suite") === "1";
   // Test hooks: a fixed date and seed make screenshots and browser tests repeatable.
   const offset = Number.isFinite(Date.parse(params.get("now"))) ? Date.parse(params.get("now")) - Date.now() : 0;
   const now = () => Date.now() + offset;
@@ -14,8 +14,8 @@
   const rng = seed ? DLE.scheduler.seeded(DLE.registry.hash(seed)) : Math.random;
 
   let storage = null;
-  try { storage = window.localStorage; storage.getItem(DLE.store.NAMESPACE); } catch { storage = null; }
-  const store = DLE.store.create(storage, { demo });
+  try { storage = params.get("storage") === "off" ? null : window.localStorage; storage && storage.getItem(DLE.store.NAMESPACE); } catch { storage = null; }
+  const store = DLE.store.create(storage, { demo, suite });
   let engine, registry, dicts = {}, view = "today", message = "";
   const ui = { days: 30, mdays: 0, scope: "all", mview: "list", mgroup: "", mhigh: false, mmarked: false, pairOpen: null, custom: {}, parsed: null, parseError: "", more: {}, open: {}, side: "clinical", site: false };
 
@@ -149,7 +149,7 @@
       head(t("today"), date(engine.today(), { weekday: "long", day: "numeric", month: "long" })), basisCard(),
       h("section", { class: "dle-hero" },
         session ? [h("p", { class: "dle-hero-n" }, t("resume_at", { a: session.index + 1, b: session.queue.length })), h("div", { class: "dle-row" }, button([t("resume"), icon("arrow")], () => go("review"), "is-light", { id: "dle-resume" }), button(t("discard"), () => { engine.stop(); render(true); }, "is-ghost"))]
-          : due ? [h("p", { class: "dle-hero-n" }, h("b", {}, due), " ", t("due_total")), h("p", {}, minutes(due), " · ", t(pace.measured ? "pace_own" : "pace_default")), button([t("start_due"), icon("arrow")], () => begin({ mode: "due" }), "is-light", { id: "dle-start" })]
+          : due ? [h("p", { class: "dle-hero-n" }, t("due_total", { n: due })), h("p", {}, minutes(due), " · ", t(pace.measured ? "pace_own" : "pace_default")), button([t("start_due"), icon("arrow")], () => begin({ mode: "due" }), "is-light", { id: "dle-start" })]
             : [h("p", { class: "dle-hero-n" }, t("due_none")), h("p", {}, t("due_none_text")), fresh ? button([t("start_new"), icon("arrow")], () => begin({ mode: "quick", size: 5 }), "is-light", { id: "dle-start" }) : null]),
       h("section", { class: "dle-tiles", "aria-label": t("today") }, tile(o.overdue.length, t("t_overdue")), tile(o.due.length, t("t_due")), tile(o.fresh.length, t("t_new"), t("t_new_limit", { n: o.newLeft })), tile(o.missed.length, t("t_missed")), tile(o.high.length, t("t_high")), tile(o.bookmarked.length, t("t_marked"), o.later.length ? t("t_later") + ": " + o.later.length : null)),
       card(t("sessions"), h("div", { class: "dle-options" },
