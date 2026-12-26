@@ -98,7 +98,7 @@
     await open("lang=en"); await click(".dle-basis .dle-btn"); await click('.dle-level [data-key="advanced"]'); ok(state().settings.assessment === "advanced", "level");
     const run = async (id, group, detail) => { await go("today"); app().engine.stop(); app().engine.begin([id]); await go("review"); await until(() => $("[data-pick]") && state().session.item.caseId === id, "answers"); ok(!$("[data-detail]"), "shown before a choice"); await click('[data-pick="' + group + '"]'); const n = $$("[data-detail]").length; if (detail) await click('[data-detail="' + detail + '"]'); await click("#dle-check"); const e = state().events.filter(x => x.kind === "attempt").pop(); return { n, e }; };
     let r = await run("case-g22-01", "cutaneous-haemorrhage", "subcorneal-haematoma"); eq([r.n, r.e.outcome, r.e.detail.outcome], [3, "correct", "incorrect"], "wrong specific answer"); eq(app().engine.card("case-g22-01").lastErrorDay || null, null, "schedule counted it as an error");
-    r = await run("case-g21-07", "lentigo-maligna"); eq([r.n, r.e.detail || null], [0, null], "lentigo maligna must not be split"); ok($("#dle-support"), "no reason shown");
+    r = await run("case-g21-07", "lentigo-maligna"); eq([r.n, r.e.detail || null], [0, null], "lentigo maligna must not be split"); ok($("#dle-note"), "no reason shown");
     r = await run("case-g18-01", "melanoma", "acral-melanoma"); eq([r.n, r.e.detail.outcome], [5, "not_assessed"], "unspecific source");
     await go("progress"); ok($(".dle-main").textContent.includes(app().t("en", "detail_card")), "no card");
   });

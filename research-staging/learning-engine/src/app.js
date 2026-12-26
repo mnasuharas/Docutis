@@ -183,8 +183,8 @@
       ? [h("p", { class: "dle-hero-n" }, t("resume_title")), h("p", {}, t("resume_at", { a: session.index + 1, b: session.queue.length })), button([t("resume"), icon("arrow")], () => go("review"), "is-light is-main", { id: "dle-resume" }), button(t("discard"), () => { engine.stop(); render(true); }, "is-ghost")]
       : ids.length ? [h("p", { class: "dle-hero-n" }, t("daily")), h("p", {}, t("daily_mix", { a: old, b: ids.length - old }) + " · " + minutes(ids.length)),
           segmented(t("daily_size"), DLE.model.SIZES.map(n => [n, String(n)]), size, save),
-          ids.length < size ? h("p", {}, t("daily_less", { n: ids.length })) : all > ids.length && o.due.length + o.overdue.length > ids.length ? h("p", {}, t("daily_more", { n: o.due.length + o.overdue.length - ids.length })) : null,
-          button([t("daily_start"), icon("arrow")], () => begin({ mode: "quick", size }), "is-light is-main", { id: "dle-start" })]
+          button([t("daily_start"), icon("arrow")], () => begin({ mode: "quick", size }), "is-light is-main", { id: "dle-start" }),
+          ids.length < size ? h("p", {}, t("daily_less", { n: ids.length })) : all > ids.length && o.due.length + o.overdue.length > ids.length ? h("p", {}, t("daily_more", { n: o.due.length + o.overdue.length - ids.length })) : null]
         : [h("p", { class: "dle-hero-n" }, t("daily_none")), h("p", {}, t("daily_none_text"))];
     const own = [row("dle-sure", t("sure_title"), t("sure_text"), o.high.length, () => begin({ mode: "high_confidence", size })),
       row("dle-weak", t("weak_title"), topics.slice(0, 3).map(g => groupName(g.key)).join(", "), topics.length ? engine.weakQueue(size).length : 0, () => started(engine.startWeak(size))),
