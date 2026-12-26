@@ -12,6 +12,9 @@
   if (!["de","tr"].includes(lang)) lang = "en";
   const t = (en,tr,de) => ({en,tr,de})[lang];
   document.documentElement.lang = lang;
+  const moduleName = t("Blickdiagnosen","İlk Bakışta Tanı","Blickdiagnosen");
+  document.title = moduleName + " · Docutis Academy";
+  $("main h1").textContent = moduleName;
   document.body.classList.toggle("dark",read("docutis-ac-mode")==="dark");
   $("#language").value = lang.toUpperCase();
   $("#language").onchange = e => {
@@ -103,7 +106,7 @@
     const wrap = el(main,"div",null,"split");
     const intro = el(wrap,"div");
     el(intro,"p","Docutis  /  Academy","tag");
-    el(intro,"h1","Blickdiagnosen");
+    el(intro,"h1",moduleName);
     el(intro,"h2",t("One photo. What comes to mind?","Tek fotoğraf. İlk aklına gelen tanı ne?","Ein Bild. Was vermutest du?"));
     el(intro,"p",t("Choose a first impression, then reveal the site or dermoscopy where available. Compare your answer with the documented diagnosis.",
       "İlk tahminini seç. Sonra lezyonun yerini ve varsa dermoskopisini aç. Yanıtını kayıtlı tanıyla karşılaştır.",
@@ -210,7 +213,7 @@
     run.item.token ||= historyLog.token();
     const item = run.item, c = records[item.id];
     const bar = el(main,"div",null,"row");
-    el(bar,"h1","Blickdiagnosen  ·  "+(run.results.length+1)+" / "+run.ids.length,"push blick-title");
+    el(bar,"h1",moduleName+"  ·  "+(run.results.length+1)+" / "+run.ids.length,"push blick-title");
     btn(bar,menu,home);
     const progress = el(main,"progress");
     progress.ariaLabel=t("Progress","İlerleme","Fortschritt");
@@ -366,7 +369,7 @@
     results.forEach(r=>historyLog.expose(r.id,"blick"));
     clear();
     const score=k=>results.filter(r=>match(r.id,r[k])).length+" / "+results.length;
-    el(main,"p","Blickdiagnosen","tag");
+    el(main,"p",moduleName,"tag");
     el(main,"h1",score("pick"));
     el(main,"p",t("First impression","İlk izlenim","Erster Eindruck")+" · "+score("first")+"   →   "+t("Final","Son karar","Endergebnis")+" · "+score("pick"));
     const panel=el(main,"div",null,"card stack");

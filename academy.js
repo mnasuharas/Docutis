@@ -67,7 +67,7 @@
 
   // Never store a query, a diagnosis, an answer or an image URL as a bookmark.
   const extras = {
-    blick:["Blickdiagnosen","Blickdiagnosen","Blickdiagnosen"],
+    blick:["Blickdiagnosen","İlk Bakışta Tanı","Blickdiagnosen"],
     focusModule:["Docutis Focus","Docutis Focus","Docutis Focus"],
     atlasModule:["Docutis Atlas (6 Flagships)","Docutis Atlas (6 Hastalık)","Docutis Atlas (6 Erkrankungen)"],
     contrastiveModule:["Contrastive Learning","Karşılaştırmalı Öğrenme","Kontrastives Lernen"],

@@ -139,6 +139,33 @@ test("End-to-end integration journeys (Scenarios A, B, C, D, E, F) in real brows
       await Promise.race([loaded, new Promise(r => setTimeout(r, 2500))]);
     };
 
+    // Localized module name across the Turkish home, directory, exercise and Focus return.
+    await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await go(`${base}/index.html`);
+    await evalJs(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem("docutis-language", "tr");`);
+    await go(`${base}/index.html?lang=tr`);
+    await waitFor(`document.querySelector('a.studio-secondary-card[href="blickdiagnosen.html"]')?.textContent.includes("İlk Bakışta Tanı")`, "Turkish home card name");
+    await waitFor(`document.querySelector('button[aria-label="Tüm modüller"]') !== null`, "Turkish directory button");
+    await evalJs(`document.querySelector('button[aria-label="Tüm modüller"]').click()`);
+    assert.equal(await evalJs(`document.querySelector('dialog a[href="blickdiagnosen.html"]')?.textContent`), "İlk Bakışta Tanı");
+    await go(`${base}/blickdiagnosen.html?lang=tr`);
+    await waitFor(`document.querySelector("button.primary") !== null`, "Turkish Blick landing loaded");
+    assert.equal(await evalJs(`document.querySelector("main h1").textContent`), "İlk Bakışta Tanı");
+    assert.equal(await evalJs(`document.title`), "İlk Bakışta Tanı · Docutis Academy");
+    await evalJs(`document.querySelector("button.primary").click()`);
+    await waitFor(`document.querySelector("main progress") !== null`, "Turkish question loaded");
+    assert.match(await evalJs(`document.querySelector("main h1").textContent`), /^İlk Bakışta Tanı\s+·/);
+    await evalJs(`(() => { const state = JSON.parse(localStorage.getItem("docutis-blick-v1")); const id = state.run.item.id; sessionStorage.setItem("docutis-blick-return-v1", JSON.stringify({ view: "results", results: [{ id, pick: "?", first: "?" }] })); })()`);
+    await go(`${base}/blickdiagnosen.html?lang=tr`);
+    await waitFor(`document.querySelector("main .tag")?.textContent === "İlk Bakışta Tanı"`, "Turkish round summary name");
+    await go(`${base}/index.html?from=blick#focusModule`);
+    await waitFor(`document.getElementById("blickReturn")?.textContent === "← İlk Bakışta Tanı’ya dön"`, "Turkish return link");
+    await evalJs(`localStorage.clear(); sessionStorage.clear();`);
+    await go(`${base}/blickdiagnosen.html?lang=de`);
+    await waitFor(`document.querySelector("button.primary") !== null`, "German Blick landing loaded");
+    assert.equal(await evalJs(`document.querySelector("main h1").textContent`), "Blickdiagnosen");
+    await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+
     // Scenario A: Homepage -> Blickdiagnosen -> Quick 5 -> Initial answer -> Additional info -> Final answer -> Feedback -> Focus -> Return to Blick feedback -> Continue round
     await go(`${base}/index.html`);
     await evalJs(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem("docutis-language", "en"); localStorage.setItem("docutis-ac-mode", "dark");`);

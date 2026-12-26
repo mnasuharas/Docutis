@@ -189,7 +189,7 @@
         bar.style.flexWrap = "wrap";
         bar.appendChild(resume);
       }
-      resume.textContent = say("← Back to Blickdiagnosen", "← Blickdiagnosen’e dön", "← Zurück zu Blickdiagnosen");
+      resume.textContent = say("← Back to Blickdiagnosen", "← İlk Bakışta Tanı’ya dön", "← Zurück zu Blickdiagnosen");
     } else document.getElementById("blickReturn")?.remove();
     const item = catalog.find(item => item.id === current), group = (referenceModules.includes(current) || current === "atlasModule") ? "reference" : (current === "contrastiveModule" || current === "dermoscopyAtlasModule") ? "patterns" : (item ? item.group : "home");
     back.href = group === "reference" ? "#searchPanel" : group === "home" ? "#mainContent" : "#" + group;
