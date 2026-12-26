@@ -5,7 +5,7 @@
   "use strict";
   const root = document.getElementById("inSituApp");
   if (!root) return;
-  const STAMP = "general-practice-20261225";
+  const STAMP = "phase251-20261226";
   const BASE_SCRIPTS = ["insitu-data.js", "insitu-clue-media.js"];
   const QUIZ_SCRIPTS = ["insitu-images.js", "insitu-notes.js", "insitu-engine.js", "insitu-study.js"];
   const STUDY_UI_SCRIPTS = ["insitu-study-ui.js"];
@@ -55,6 +55,87 @@
     return node;
   }
   function storage() { try { return window.localStorage; } catch (error) { return null; } }
+
+  function hasSavedProgress() {
+    const store = storage();
+    if (!store) return false;
+    try {
+      const raw = store.getItem("docutis-insitu-v1");
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && ((parsed.log && parsed.log.length > 0) || (parsed.items && Object.keys(parsed.items).length > 0)));
+    } catch (error) { return false; }
+  }
+
+  function svgIcon(name, className) {
+    if (typeof document.createElementNS !== "function") return null;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", className || "insitu-icon");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const paths = {
+      clues: [
+        ["path", { d: "M12 4.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" }],
+        ["path", { d: "M7.5 8.5c0-1.4 1.8-2.5 4.5-2.5s4.5 1.1 4.5 2.5l.8 4.8a1.5 1.5 0 0 1-1.5 1.7H15v6.5M9 15H8.2a1.5 1.5 0 0 1-1.5-1.7l.8-4.8" }],
+        ["path", { d: "M9 15v6.5" }],
+        ["circle", { cx: "13.2", cy: "10.6", r: "1.2" }]
+      ],
+      face: [
+        ["path", { d: "M12 3.5c-4.1 0-6.8 3.1-6.8 7.5 0 4.6 2.8 9 6.8 9s6.8-4.4 6.8-9c0-4.4-2.7-7.5-6.8-7.5Z" }],
+        ["path", { d: "M9.2 10.6h.01M14.8 10.6h.01" }],
+        ["path", { d: "M12 10.8v2.7h1" }],
+        ["path", { d: "M9.8 16.2c.7.6 1.4.8 2.2.8s1.5-.2 2.2-.8" }]
+      ],
+      quiz: [
+        ["rect", { x: "3", y: "5", width: "8", height: "10", rx: "2" }],
+        ["rect", { x: "13", y: "5", width: "8", height: "10", rx: "2" }],
+        ["circle", { cx: "7", cy: "10", r: "1.8" }],
+        ["circle", { cx: "17", cy: "10", r: "1.8" }],
+        ["path", { d: "M8 19h8" }]
+      ],
+      card: [
+        ["rect", { x: "5", y: "4", width: "14", height: "17", rx: "2" }],
+        ["path", { d: "M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" }],
+        ["path", { d: "M8.5 10h7M8.5 13.8h5M8.5 17.2h3.5" }]
+      ],
+      info: [
+        ["circle", { cx: "12", cy: "12", r: "9" }],
+        ["path", { d: "M12 11v5" }],
+        ["path", { d: "M12 8h.01" }]
+      ],
+      arrow: [
+        ["path", { d: "M5 12h14" }],
+        ["path", { d: "m13 6 6 6-6 6" }]
+      ]
+    };
+    (paths[name] || []).forEach(([tag, attrs]) => {
+      const el = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      svg.appendChild(el);
+    });
+    return svg;
+  }
+
+  const PART_META = {
+    clues: {
+      title: { en: "Trunk & Extremities", tr: "Gövde ve Ekstremiteler", de: "Rumpf & Extremitäten" },
+      desc: { en: "8 dermoscopic clues", tr: "8 dermoskopik ipucu", de: "8 dermatoskopische Hinweise" }
+    },
+    face: {
+      title: { en: "Face & Lentigo Maligna", tr: "Yüz ve Lentigo Maligna", de: "Gesicht & Lentigo maligna" },
+      desc: { en: "6 facial clues & inverse approach", tr: "6 yüz ipucu ve ters yaklaşım", de: "6 Gesichtshinweise & Invers-Ansatz" }
+    },
+    quiz: {
+      title: { en: "Mimics & Cases", tr: "Benzer Lezyonlar", de: "Ähnliche Läsionen" },
+      desc: { en: "Case training, compare & exam", tr: "Vaka pratiği, karşılaştırma ve sınav", de: "Falltraining, Vergleich & Prüfung" }
+    },
+    card: {
+      title: { en: "Clinical Decision Card", tr: "Klinik Karar Kartı", de: "Klinische Entscheidungskarte" },
+      desc: { en: "Bedside algorithm & print view", tr: "Muayene algoritması ve çıktı", de: "Sprechstunden-Algorithmus" }
+    }
+  };
 
   function loadScripts(names) {
     return names.reduce((chain, name) => chain.then(() => new Promise((resolve, reject) => {
@@ -547,7 +628,8 @@
         add(label, "span", pick(pair));
       });
       if (view.observationsScroll) fields.scrollTop = view.observationsScroll;
-      next = button(side, say("Continue to Pattern", "Paterne Geç"), () => { if (!view.structures.length) return; if (!view.structures.includes(view.clue)) view.clue = ""; view.step = 2; render("question"); }, "insitu-button insitu-primary");
+      const step1Actions = add(side, "div", null, "insitu-step-actions");
+      next = button(step1Actions, say("Continue to Pattern", "Paterne Geç"), () => { if (!view.structures.length) return; if (!view.structures.includes(view.clue)) view.clue = ""; view.step = 2; render("question"); }, "insitu-button insitu-primary");
       next.disabled = !view.structures.length;
       return prompt;
     }
@@ -561,8 +643,9 @@
       view.structures.forEach(key => { choices[key] = notes.vocabulary.structures[key] || unavailable; });
       choices.cannot_assess = { en: "No single main clue / cannot assess", tr: "Tek belirleyici bulgu yok / değerlendiremiyorum" };
       selectField(say("Which finding matters most?", "Hangi bulgu en belirleyici?"), choices, "clue", syncStep2);
-      button(side, say("Back to Structures", "Yapılara Dön"), () => { view.step = 1; render("question"); }, "insitu-button");
-      next = button(side, say("Continue to Assessment", "Değerlendirmeye Geç"), () => { if (!view.pattern || !view.symmetry || !view.clue) return; view.step = 3; render("question"); }, "insitu-button insitu-primary");
+      const step2Actions = add(side, "div", null, "insitu-step-actions");
+      button(step2Actions, say("Back to Structures", "Yapılara Dön"), () => { view.step = 1; render("question"); }, "insitu-button");
+      next = button(step2Actions, say("Continue to Assessment", "Değerlendirmeye Geç"), () => { if (!view.pattern || !view.symmetry || !view.clue) return; view.step = 3; render("question"); }, "insitu-button insitu-primary");
       syncStep2();
       return prompt;
     }
@@ -608,8 +691,9 @@
       decisionButtons[decision] = b;
     });
     add(side, "p", pick(data.quiz.decisionNote), "insitu-muted insitu-decision-note");
-    button(side, say("Back to Pattern", "Paterne Dön"), () => { view.step = 2; render("question"); }, "insitu-button");
-    reveal = button(side, say("Save and Reveal", "Kaydet ve Tanıyı Göster"), () => answer(view.decision), "insitu-button insitu-primary");
+    const step3Actions = add(side, "div", null, "insitu-step-actions");
+    button(step3Actions, say("Back to Pattern", "Paterne Dön"), () => { view.step = 2; render("question"); }, "insitu-button");
+    reveal = button(step3Actions, say("Save and Reveal", "Kaydet ve Tanıyı Göster"), () => answer(view.decision), "insitu-button insitu-primary");
     reveal.id = "insitu-submit";
     syncStep3();
     return prompt;
@@ -903,7 +987,8 @@
     const visible = rows.filter(row => row.n >= 3);
     add(parent, "h3", pick(data.ui.headings[headingKey]), "insitu-subtitle");
     if (!visible.length) { add(parent, "p", say("Not enough answers yet.", "Henüz yeterli cevap yok."), "insitu-muted"); return; }
-    const table = add(parent, "table", null, "insitu-table");
+    const tableWrap = add(parent, "div", null, "insitu-table-wrap");
+    const table = add(tableWrap, "table", null, "insitu-table");
     const head = add(add(table, "thead"), "tr");
     [say("Group", "Grup"), say("Correct", "Doğru"), say("Rate (95% CI)", "Oran (%95 GA)")].forEach(text => add(head, "th", text, null, { scope: "col" }));
     const body = add(table, "tbody");
@@ -947,7 +1032,8 @@
 
     // Decisions and what the mistakes cost.
     add(panel, "h3", pick(data.ui.headings.decisions), "insitu-subtitle");
-    const table = add(panel, "table", null, "insitu-table");
+    const decisionsWrap = add(panel, "div", null, "insitu-table-wrap");
+    const table = add(decisionsWrap, "table", null, "insitu-table");
     const head = add(add(table, "thead"), "tr");
     add(head, "th", pick(data.quiz.yourDecision), null, { scope: "col" });
     add(head, "th", pick(q.inSituImages), null, { scope: "col" });
@@ -1188,6 +1274,58 @@
     } catch (error) { return null; }
   }
 
+  function renderVisualPreview(parent) {
+    const media = window.DOCUTIS_INSITU_CLUE_MEDIA;
+    if (!media || !media.images) return;
+    const leftRec = media.images["case-33-derm"];
+    const rightRec = media.images["case-34-derm"];
+    if (!leftRec || !rightRec) return;
+
+    const preview = add(parent, "aside", null, "insitu-preview", {
+      "aria-label": say3("Dermoscopic comparison preview", "Dermoskopik karşılaştırma önizlemesi", "Dermatoskopische Vergleichsvorschau")
+    });
+    const grid = add(preview, "div", null, "insitu-preview-pair");
+    [
+      { rec: leftRec, tag: say3("Melanoma in situ", "Melanoma in situ", "Melanoma in situ"), tone: "insitu-preview-tag-mis" },
+      { rec: rightRec, tag: say3("Contrast lesion", "Benzer lezyon", "Vergleichsläsion"), tone: "insitu-preview-tag-benign" }
+    ].forEach(({ rec, tag, tone }) => {
+      const fig = add(grid, "figure", null, "insitu-preview-item");
+      const btn = add(fig, "button", null, "insitu-preview-btn", {
+        type: "button",
+        "aria-label": say3("Enlarge: ", "Büyüt: ", "Vergrößern: ") + pick(rec.diagnosisLabel)
+      });
+      add(btn, "img", null, "insitu-preview-img", {
+        src: rec.file,
+        alt: pick(rec.diagnosisLabel),
+        loading: "lazy",
+        decoding: "async",
+        width: String(rec.width),
+        height: String(rec.height)
+      });
+      add(btn, "span", tag, "insitu-preview-tag " + tone);
+      btn.addEventListener("click", () => openClueZoom(rec, { caption: rec.diagnosisLabel }, btn));
+    });
+    const credit = add(preview, "p", null, "insitu-preview-credit");
+    add(credit, "span", say3("Dermoscopic comparison · ", "Dermoskopik karşılaştırma · ", "Dermatoskopischer Vergleich · "));
+    add(credit, "span", leftRec.attribution.replace(/,\s*Figure\s+\S+/i, "") + " (");
+    link(credit, leftRec.license.name, leftRec.license.url);
+    add(credit, "span", ")");
+  }
+
+  function renderInfoFooter(parent) {
+    const info = add(parent, "aside", null, "insitu-info-foot", { "aria-labelledby": "insitu-info-heading" });
+    const head = add(info, "div", null, "insitu-info-head");
+    const icon = svgIcon("info", "insitu-info-icon");
+    if (icon) head.appendChild(icon);
+    add(head, "h3", say3("Educational and Content Information", "Eğitim ve içerik bilgisi", "Ausbildungs- und Inhaltshinweis"), "insitu-info-title", { id: "insitu-info-heading" });
+    add(info, "p", pick(data.ui.disclaimer), "insitu-disclaimer-foot");
+    if (data.reviewStatus === "clinician review required" || !data.clinicalReview) {
+      const draft = add(info, "p", null, "insitu-draft-foot");
+      add(draft, "strong", pick(data.ui.draft));
+      add(draft, "span", " " + pick(data.ui.draftDetail));
+    }
+  }
+
   function render(focusTarget) {
     root.replaceChildren();
     if (view.failed) {
@@ -1197,21 +1335,52 @@
       return;
     }
     if (!data) { add(root, "p", say("Loading In Situ Hunter…", "In Situ Avcısı yükleniyor…"), "insitu-status", { role: "status" }); return; }
-    const header = add(root, "header", null, "insitu-header");
-    add(header, "p", "DOCUTIS / " + say("IN SITU HUNTER", "IN SITU AVCISI"), "eyebrow");
-    const title = add(header, "h2", pick(data.ui.moduleTitle), null, { tabindex: "-1", id: "insitu-title" });
-    add(header, "p", pick(data.ui.moduleSubtitle), "insitu-lead");
-    const banner = add(header, "div", null, "insitu-banner");
-    add(banner, "p", pick(data.ui.disclaimer), "insitu-disclaimer");
-    const draft = add(banner, "p", null, "insitu-draft");
-    add(draft, "strong", pick(data.ui.draft));
-    add(draft, "span", " " + pick(data.ui.draftDetail));
+
+    const showHeroExtras = view.part !== "quiz";
+    const header = add(root, "header", null, "insitu-header" + (showHeroExtras ? " insitu-header-with-preview" : ""));
+    const heroCopy = add(header, "div", null, "insitu-hero-copy");
+    add(heroCopy, "h2", pick(data.ui.moduleTitle), "insitu-title", { tabindex: "-1", id: "insitu-title" });
+    add(heroCopy, "p", say3(
+      "Learn dermoscopic clues for melanoma in situ, compare look-alike lesions, and practise with cases.",
+      "Melanoma in situ için dermoskopik ipuçlarını öğren, benzer lezyonları karşılaştır ve vakalarla pratik yap.",
+      "Lerne dermatoskopische Hinweise auf ein Melanoma in situ, vergleiche ähnliche Läsionen und übe an Fällen."
+    ), "insitu-lead");
+
+    if (showHeroExtras) {
+      const actions = add(heroCopy, "div", null, "insitu-hero-actions");
+      const returning = hasSavedProgress();
+      const ctaText = returning
+        ? say3("Continue Practising", "Kaldığın yerden devam et", "Training fortsetzen")
+        : say3("Start Learning", "Eğitime başla", "Training starten");
+      const cta = button(actions, "", () => {
+        view.quizView = "practice";
+        selectPart("quiz");
+      }, "insitu-button insitu-primary insitu-cta-primary");
+      add(cta, "span", ctaText);
+      const arrow = svgIcon("arrow", "insitu-cta-arrow");
+      if (arrow) cta.appendChild(arrow);
+
+      button(actions, say3("Timed Exam", "Süreli sınav", "Prüfungsmodus"), () => {
+        view.quizView = "exam";
+        view.part = "quiz";
+        setUrl("exam");
+        render();
+      }, "insitu-button insitu-cta-secondary");
+
+      renderVisualPreview(header);
+    }
 
     const tabs = add(root, "div", null, "insitu-tabs", { role: "tablist", "aria-label": say("In Situ Hunter parts", "In Situ Avcısı bölümleri") });
     const buttons = data.ui.parts.map((part, index) => {
+      const meta = PART_META[part.id];
       const tab = add(tabs, "button", null, "insitu-tab", { type: "button", role: "tab", id: "insitu-tab-" + part.id, "aria-controls": "insitu-panel", "aria-selected": String(view.part === part.id), tabindex: view.part === part.id ? "0" : "-1" });
-      add(tab, "span", String(index + 1), "insitu-tab-number", { "aria-hidden": "true" });
-      add(tab, "span", pick(part.title));
+      const iconWrap = add(tab, "span", null, "insitu-tab-icon", { "aria-hidden": "true" });
+      const iconSvg = svgIcon(part.id, "insitu-icon");
+      if (iconSvg) iconWrap.appendChild(iconSvg);
+      const body = add(tab, "span", null, "insitu-tab-body");
+      add(body, "span", meta ? pick(meta.title) : pick(part.title), "insitu-tab-title");
+      if (meta && meta.desc) add(body, "span", pick(meta.desc), "insitu-tab-desc");
+      add(tab, "span", String(index + 1).padStart(2, "0"), "insitu-tab-number", { "aria-hidden": "true" });
       tab.addEventListener("click", () => selectPart(part.id));
       tab.addEventListener("keydown", event => {
         const move = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" }[event.key];
@@ -1231,7 +1400,7 @@
     else if (view.part === "face") renderFace(panel);
     else if (view.part === "card") renderCard(panel);
     else renderQuiz(panel);
-    add(root, "p", pick(data.ui.disclaimer), "insitu-disclaimer insitu-disclaimer-foot");
+    renderInfoFooter(root);
     if (view.refocus) {
       const target = document.getElementById(view.refocus);
       view.refocus = null;

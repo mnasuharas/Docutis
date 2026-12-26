@@ -140,7 +140,7 @@ test("nothing loads until the screen opens; the quiz data waits until the quiz t
   assert.deepEqual(names(page), SCRIPTS_BASE, "the image list, notes and engine stay out of the first screen");
   const tabs = page.root.byClass("insitu-tab");
   assert.equal(tabs.length, 4);
-  assert.deepEqual(tabs.map(t => t.byTag("span")[1].textContent), ["Trunk and Extremity Clues", "Facial Lentigo Maligna Clues", "Melanoma in Situ and Its Mimics", "Bedside Decision Card"]);
+  assert.deepEqual(tabs.map(t => t.byClass("insitu-tab-title")[0].textContent), ["Trunk & Extremities", "Face & Lentigo Maligna", "Mimics & Cases", "Clinical Decision Card"]);
   assert.equal(tabs[0].getAttribute("aria-selected"), "true");
   assert.match(page.root.textContent, /Educational use only\. Not a substitute for diagnosis\./);
   assert.match(page.root.textContent, /Educational draft pending physician review\./);
@@ -166,7 +166,7 @@ test("the Turkish interface shows the requested titles, disclaimer and facial cl
   assert.match(text, /Yüz – Lentigo Maligna İpuçları/);
   assert.match(text, /Ters Yaklaşım: Benign Taklitçileri Dışla/);
   assert.equal(page.root.byClass("insitu-card").length, 6 + 3);
-  assert.equal(page.root.byTag("button").find(b => b.getAttribute("aria-selected") === "true").byTag("span")[1].textContent, "Yüz – Lentigo Maligna İpuçları");
+  assert.equal(page.root.byTag("button").find(b => b.getAttribute("aria-selected") === "true").byClass("insitu-tab-title")[0].textContent, "Yüz ve Lentigo Maligna");
   page.language.dispatch("change");
   page.doc.documentElement.lang = "en";
   page.language.dispatch("change");
