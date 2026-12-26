@@ -358,6 +358,10 @@
     }
     if (token !== renderToken) return;
 
+    // Prioritize real clinical and dermoscopic photographs ahead of schematic illustrations
+    const typeRank = { clinical: 0, dermoscopy: 1, illustration: 2 };
+    galleryItems.sort((a, b) => (typeRank[a.type] ?? 3) - (typeRank[b.type] ?? 3));
+
     const diseaseTitle = locText(disease.name);
     document.title = `Docutis Academy · Atlas · ${diseaseTitle}`;
 
@@ -379,12 +383,15 @@
     // Editorial Hero (Title, Lead, Review Status, Actions + Lead Gallery)
     const hero = el("header", "aca-hero");
     const heroCopy = el("div");
-    heroCopy.appendChild(el("p", "aca-eyebrow", `${t("eyebrow")} · ${locText(disease.category || "")}`));
+    const categoryMeta = (win.DOCUTIS_DATA?.categories || []).find(c => c.id === disease.category);
+    const categoryLabel = locText(categoryMeta?.title || categoryMeta?.name || disease.category || "");
+    heroCopy.appendChild(el("p", "aca-eyebrow", `${t("eyebrow")}${categoryLabel ? " · " + categoryLabel : ""}`));
     heroCopy.appendChild(el("h2", "aca-title", diseaseTitle));
     heroCopy.appendChild(el("p", "aca-lead", locText(disease.description)));
 
     const badges = el("div", "aca-badges");
-    const isReviewed = disease.reviewStatus === "clinician reviewed";
+    const publicReview = win.DOCUTIS_REVIEW_UI?.asset?.("disease", disease.id);
+    const isReviewed = publicReview ? publicReview.status === "clinician reviewed" : disease.reviewStatus === "clinician reviewed";
     badges.appendChild(el("span", "acf-badge " + (isReviewed ? "is-ok" : "is-warn"), isReviewed ? t("reviewReviewed") : t("reviewPending")));
     if (disease.coding?.icd10) badges.appendChild(el("span", "acf-badge", `ICD-10: ${disease.coding.icd10}`));
     if (disease.coding?.icdO) badges.appendChild(el("span", "acf-badge", `ICD-O: ${disease.coding.icdO}`));

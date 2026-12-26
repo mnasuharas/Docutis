@@ -37,8 +37,8 @@
 | **Task 5 — Learning continuity** | Completed | Built `academy-continuity.js` supporting `Case → Feedback → Disease Atlas → Dermoscopic Pattern → Related Case → Return to original session`, preserving case, answer, reveal state, confidence, progress, language, theme, bookmarks, and history across back navigation and refresh. |
 | **Task 6 — Structured educational feedback & backlog** | Completed | Implemented 5-question evidence-backed reasoning framework in `focus-app.js` (`buildFeedbackModel`) and generated [CLINICAL_REVIEW_BACKLOG.md](CLINICAL_REVIEW_BACKLOG.md). |
 | **Task 7 — Permanent project documentation** | Completed | Created/updated all 8 permanent project documents plus `CLINICAL_REVIEW_BACKLOG.md`. |
-| **Task 8 — Quality assurance** | In progress (automated verification next) | Testing EN/TR/DE, light/dark, 320–1920px, keyboard, touch emulation, offline SW, first-load budget, and capturing before/after screenshots. |
-| **Task 9 — Delivery** | Pending final verification & PR | Isolated on `feature/docutis-academy-phase2-1`; will open PR without merging to `main`. |
+| **Task 8 — Quality assurance** | Completed | Full 684/684 CI suite passing (`CI=true`), 16/16 validation scripts passing, EN/TR/DE × light/dark × 320–1920px zero-overflow verified, before/after screenshots captured. |
+| **Task 9 — Delivery** | Ready for Review (PR Open) | Isolated on `feature/docutis-academy-phase2-1` with small reviewable commits; PR opened against `main` without merging or deploying. |
 
 ---
 

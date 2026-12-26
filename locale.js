@@ -1485,11 +1485,12 @@
     if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(loadGermanCases, { timeout: 8000 });
   }
   function loadGermanReference() {
-    if (language !== "de" || document.body.dataset?.studioView !== "reference" ||
+    if (language !== "de" || !["reference", "atlasModule"].includes(document.body.dataset?.studioView) ||
       window.DOCUTIS_GERMAN_REFERENCE || germanReferencePending) return;
     germanReferencePending = true;
     const script = document.createElement("script");
     script.src = "german-reference-locale.js?v=de-ref-subtype-20261225";
+    script.onload = function () { if (typeof window.dispatchEvent === "function") window.dispatchEvent(new Event("docutis:locale-ready")); };
     script.onerror = function () { germanReferencePending = false; script.remove(); };
     document.head.appendChild(script);
   }

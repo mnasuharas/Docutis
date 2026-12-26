@@ -211,13 +211,15 @@
         pushCandidate(item?.mimic || item?.condition);
       }
     }
-    if (distractors.length < 3 && Array.isArray(indexCases)) {
-      const sameCategory = indexCases.filter(c => c.id !== caseRecord.id && c.category === caseRecord.category);
-      const fallbackPool = sameCategory.length >= 3 ? sameCategory : indexCases;
-      const offset = hashString(caseRecord.id || "case") % Math.max(1, fallbackPool.length);
-      for (let i = 0; i < fallbackPool.length && distractors.length < 3; i += 1) {
-        const candidate = fallbackPool[(offset + i) % fallbackPool.length];
-        pushCandidate(candidate.diagnosisLabel || candidate.title);
+    if (distractors.length < 3) {
+      const diagPool = [
+        ...((win?.DOCUTIS_CASE_INDEX?.teachingDiagnoses || win?.DOCUTIS_CASES?.teachingDiagnoses || []).map(d => d.name)),
+        ...((win?.DOCUTIS_DATA?.diseases || []).filter(d => d.category === caseRecord.category || !caseRecord.category).map(d => d.name)),
+        ...((win?.DOCUTIS_DATA?.diseases || []).map(d => d.name))
+      ].filter(Boolean);
+      const offset = hashString(caseRecord.id || "case") % Math.max(1, diagPool.length);
+      for (let i = 0; i < diagPool.length && distractors.length < 3; i += 1) {
+        pushCandidate(diagPool[(offset + i) % diagPool.length]);
       }
     }
 
