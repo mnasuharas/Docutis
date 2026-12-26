@@ -75,3 +75,22 @@ test("the images the owner put on hold on 2026-12-26 are hidden, and the case th
   const held = context.window.DOCUTIS_HAIRNAIL_CASES.cases.filter(item => !api.playable(item.images)).map(item => item.id);
   assert.equal(held.join(), "hn-hair-05");
 });
+
+test("GitHub Pages leaves out exactly the hidden images, and no page needs one of them", () => {
+  const { api } = load();
+  const { render } = require("../scripts/pages-exclude");
+  assert.equal(fs.readFileSync(path.join(root, "_config.yml"), "utf8"), render([...api.list.hidden]), "run node scripts/pages-exclude.js --write");
+  assert.ok(!fs.existsSync(path.join(root, ".nojekyll")), "without Jekyll the exclude list has no effect");
+  // Markup and styles request an image before any script can replace it.
+  for (const name of fs.readdirSync(root).filter(file => /\.(html|css|webmanifest)$/.test(file))) {
+    const text = fs.readFileSync(path.join(root, name), "utf8");
+    for (const match of text.matchAll(/(?:(?:src|srcset|href|content|data-src)=["']|url\(["']?|"src":\s*")([^"')]+)/g)) assert.ok(!api.isHidden(match[1]), `${name}: ${match[1]}`);
+  }
+});
+
+test("the list is loaded without a cache stamp, so a new entry reaches returning visitors at once", () => {
+  for (const name of ["index.html", "annotation-workbench.html", "clinician-review-workbench.html"]) {
+    assert.match(fs.readFileSync(path.join(root, name), "utf8"), /src="image-quarantine\.js"/, name);
+  }
+  assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"), /^importScripts\("image-quarantine\.js"\);$/m);
+});
