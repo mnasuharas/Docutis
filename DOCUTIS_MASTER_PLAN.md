@@ -33,16 +33,18 @@ Docutis is organized around four non-negotiable pillars:
 
 ---
 
-## 2. Production Technical Architecture (Phase 2.1)
+## 2. Production Technical Architecture (Phase 2.1 & 2.2)
 
 | Layer | Production Files | Responsibility |
 | --- | --- | --- |
-| **Shell & Routing** | `index.html`, `studio.js`, `academy.js`, `praxis.html` | Single-page module shell, lazy-loading orchestration, trilingual switcher (EN/TR/DE), light/dark themes, module bookmarks. |
-| **Data Loaders** | `case-loader.js`, `case-index.js`, `case-chunks/*.js`, `data.js`, `outpatient-data.js`, `media-data.js`, `pattern-data.js`, `followup-data.js`, `how-to-think-data.js` | Single source of truth for all 223 cases, 340 case images, 115 verified pairs, 45 patterns, 65 core + 35 outpatient conditions, and 7 follow-up protocols. Zero duplicate clinical databases. |
-| **Shared Image Viewer** | `image-viewer.js`, `academy.css` | Canonical pan/zoom, touch gestures, circular magnifier, fullscreen modal, light/dark canvas, keyboard controls, and verified-only annotation infrastructure shared across Focus, Atlas, Academy Pro, and future pattern modules. |
-| **Learning Continuity** | `academy-continuity.js`, `weak-spot.js` | Session persistence across navigation/refresh/back button; opaque `caseId` bookmarks; Atlas-to-Focus exposure tracking to keep blind assessment statistics uncontaminated. |
-| **Docutis Focus** | `focus-app.js`, `academy-modules.css` | Image-first case practice across all 223 compatible cases (clinical-only, dermoscopy-only, verified pairs, dermoscopy+histopathology), structured 5-question educational feedback framework, anti-leakage protections. |
-| **Docutis Atlas** | `atlas-app.js`, `academy-modules.css` | Reusable data-driven disease page template; flagship Melanoma (`cutaneous-melanoma`) production page with multi-image verified gallery, sticky TOC, pattern modals, and guideline references. |
+| **Shell & Routing** | `index.html`, `studio.js`, `academy.js`, `praxis.html` | Single-page module shell, lazy-loading orchestration (`DOCUTIS_LOAD_VIEWER`, `DOCUTIS_LOAD_FOCUS`, `DOCUTIS_LOAD_ATLAS`, `DOCUTIS_LOAD_CONTRASTIVE`, `DOCUTIS_LOAD_DERM_ATLAS`), trilingual switcher (EN/TR/DE), light/dark themes, module bookmarks. |
+| **Data Loaders** | `case-loader.js`, `case-index.js`, `case-chunks/*.js`, `data.js`, `outpatient-data.js`, `media-data.js`, `pattern-data.js`, `followup-data.js`, `how-to-think-data.js`, `reasoning-pilot-data.js` | Single source of truth for all 223 cases, 340 case images, 115 verified pairs, 45 patterns, 65 core + 35 outpatient conditions, 7 follow-up protocols, and the 10-case unreviewed reasoning pilot draft. Zero duplicate clinical databases. |
+| **Shared Image Viewer** | `image-viewer.js` (lazy via `#viewerScripts`), `academy.css` | Canonical pan/zoom, touch gestures, circular magnifier, fullscreen modal, light/dark canvas, keyboard controls, and verified-only multi-primitive natural-pixel annotation engine (`point`, `arrow`, `polyline`, `polygon`, `path`). |
+| **Learning Continuity** | `academy-continuity.js`, `weak-spot.js` | Session persistence across navigation/refresh/back button; disease-specific Focus queues; opaque `caseId` bookmarks; Atlas-to-Focus exposure tracking to keep blind assessment statistics uncontaminated. |
+| **Docutis Focus** | `focus-app.js`, `academy-modules.css` | Image-first case practice across all 223 compatible cases, structured 5-question educational feedback framework, clearly-badged 10-case pilot draft disclosure, and anti-leakage protections. |
+| **Docutis Atlas & Contrastive** | `atlas-app.js`, `contrastive-app.js`, `academy-modules.css` | Reusable data-driven disease template serving all 6 flagship diseases (melanoma, BCC, melanocytic naevus, seborrhoeic keratosis, lentigo maligna, actinic keratosis) with separate Clinical/Dermoscopic galleries, honest omission of unsupported sections, and 5 priority contrastive comparisons. |
+| **Interactive Dermoscopy Atlas** | `dermoscopy-atlas-app.js`, `academy-modules.css` | Searchable, filterable library of all 45 canonical patterns strictly separating diagnostic structures, descriptive morphology, observation limits, and frame artifacts, with reusable pattern detail pages and `Disease -> Pattern -> Example -> Case -> Session` continuity. |
+| **Local Clinician Workbenches** | `annotation-workbench.html`, `clinician-review-workbench.html`, `academy-review.html` | Local-only static clinician tools for natural-pixel draft annotation authoring and auditable case/annotation review compatible with `REVIEW_SCHEMA.md` (`docutis-human-clinical-review-v1`), strictly isolated from production registries until human export/application. |
 | **Offline & Budgets** | `sw.js`, `tests/first-load-budget.test.js` | Stamped stale-while-revalidate asset caching, persistent image cache, strict <= 300 KB gzipped home first-load budget. |
 
 ---

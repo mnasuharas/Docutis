@@ -338,6 +338,7 @@ test("End-to-end browser QA: Focus, Melanoma Atlas, shared viewer, continuity, a
     assert.equal(afterAttempts, blindIsolation.beforeAttempts, "Atlas-revealed case must NOT contaminate blind weak-spot statistics");
 
     // Click Return to original session -> verify original case & reveal state & refresh persistence!
+    await waitFor(`Boolean(document.querySelector("#focusApp .acf-return-banner button"))`, "Return banner rendered");
     await evalJs(`document.querySelector("#focusApp .acf-return-banner button").click(); true`);
     await waitFor(`window.DOCUTIS_CONTINUITY.readSession().currentCaseId === "case-g25-01" && Boolean(document.getElementById("focusDiscussion"))`, "Returned to original revealed Focus case");
 

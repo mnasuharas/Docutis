@@ -1122,6 +1122,50 @@
         leftCol.appendChild(card);
       }
 
+      // 6. Clinical Reasoning Quality Pilot (10-case melanoma/melanocytic draft — strictly badged as unreviewed)
+      const pilotEntry = win.DOCUTIS_REASONING_PILOT?.getByCaseId?.(caseId);
+      if (pilotEntry) {
+        const lang = langCode();
+        const tiers = win.DOCUTIS_REASONING_PILOT.provenanceTiers || {};
+        const tierLabel = tier => (tiers[tier] && (tiers[tier][lang] || tiers[tier].en)) || tier;
+        const details = el("details", "acf-framework-card acf-pilot-card");
+        const sum = el("summary", "acf-pilot-summary");
+        const pilotTitle = lang === "tr"
+          ? "Klinik Muhakeme Pilotu (Taslak — Hekim İncelemesi Bekliyor)"
+          : lang === "de"
+            ? "Pilotprojekt Klinisches Denken (Entwurf — Ärztliche Prüfung ausstehend)"
+            : "Clinical Reasoning Pilot (Draft — Awaiting Clinician Review)";
+        sum.append(el("strong", "", pilotTitle), el("span", "acf-badge is-warn", pilotEntry.reviewStatus));
+        details.appendChild(sum);
+        const note = el("p", "acc-side-sub", lang === "tr"
+          ? "Bu 6 soruluk yapılandırılmış taslak eğitim amaçlıdır ve hekim onayı taşımaz. Her ifade kaynak düzeyini açıkça belirtir."
+          : lang === "de"
+            ? "Dieser 6-Fragen-Entwurf dient der Lehre und ist nicht ärztlich freigegeben. Jede Aussage kennzeichnet ihre Quellenstufe."
+            : "This 6-question structured draft is for educational review and has not been clinician-approved. Every statement labels its provenance tier.");
+        details.appendChild(note);
+
+        const appendList = (heading, items) => {
+          if (!Array.isArray(items) || !items.length) return;
+          details.appendChild(el("h4", "", heading));
+          const ul = el("ul");
+          items.forEach(it => {
+            const li = el("li");
+            const badge = el("span", "acf-badge", tierLabel(it.tier));
+            badge.style.marginRight = "6px";
+            li.append(badge, document.createTextNode(it.diagnosis ? `${it.diagnosis}: ${it.rationale}` : it.text));
+            ul.appendChild(li);
+          });
+          details.appendChild(ul);
+        };
+        appendList("1. Why is the recorded diagnosis supported?", pilotEntry.whySupported);
+        appendList("2. Why are the available alternatives less likely?", pilotEntry.whyAlternativesLessLikely);
+        appendList("3. Which findings are most useful?", pilotEntry.mostUsefulFindings);
+        appendList("4. Which findings are non-specific?", pilotEntry.nonSpecificFindings);
+        appendList("5. What cannot be determined from the available images?", pilotEntry.cannotBeDetermined);
+        appendList("6. Which additional examination or information is relevant?", pilotEntry.additionalExamNeeded);
+        leftCol.appendChild(details);
+      }
+
       // Right column of discussion: Related Patterns, Related Cases, Source Verification, Credits
       const rightCol = el("div");
       if (feedbackModel.linkedPatterns.length) {
