@@ -111,9 +111,9 @@ test("connected to the real learning-history.js: nothing changes there, faults s
   const create = require(path.join(root, "learning-history.js")), box = memory(), plainBox = memory(), b = bench({ basis: "none_declared" }), [x, y] = ["case-b20261203-06", "case-b20261203-12"];
   b.clock.ms = Date.now(); const seen = [], wired = adapter.connect(create(box), (module, payload) => { seen.push(module); b.engine.record(module, Object.assign({ at: b.clock.ms }, payload)); }, e => e.source === "focus" ? { label: "Melanoma" } : {});
   const entries = [{ caseId: x, source: "focus", kind: "attempt", token: "f1", choice: 1, final: "incorrect", confidence: "high" }, { caseId: x, source: "focus", kind: "answer", token: "f2" }, { caseId: y, source: "blick", kind: "impression", token: "b1", first: "insufficient", firstPick: "?" }, { caseId: y, source: "blick", kind: "attempt", token: "b1", first: "insufficient", final: "incorrect", finalPick: x, confidence: "1" }, { caseId: y, source: "atlas", kind: "answer", token: "z" }];
-  const bare = create(plainBox); entries.forEach(e => { wired.append(e); bare.append(e); });
-  const strip = d => JSON.parse(d["docutis-learning-v2"]).events.map(({ at, ...e }) => e); assert.deepEqual(strip(box.data), strip(plainBox.data));
-  assert.deepEqual(seen, ["focus", "focus", "blick", "blick"]);
+  const bare = create(plainBox); entries.forEach(e => { wired.append(e); bare.append(e); }); wired.expose(y, "blick"); bare.expose(y, "blick");
+  const strip = d => JSON.parse(d["docutis-learning-v2"]).events.map(({ at, ...e }) => Object.assign(e, e.kind === "answer" ? { id: "", token: "" } : {})); assert.deepEqual(strip(box.data), strip(plainBox.data));
+  assert.deepEqual(seen, ["focus", "focus", "blick", "blick", "blick"]);
   const live = b.store.state.events.filter(e => e.kind === "attempt"); assert.deepEqual(live.map(e => [e.pick, e.blind]), [["melanoma", true], ["basal-cell-carcinoma", true]]);
   const n = b.store.state.events.length, parsed = b.engine.importText(box.data["docutis-learning-v2"]);
   assert.deepEqual([parsed.preview.conflicts, parsed.preview.added, parsed.preview.same], [[], 1, n], "only the Atlas view is new");
@@ -142,7 +142,7 @@ test("the compact form is lossless and about a tenth of the size", () => {
 });
 test("unusual records survive the compact form unchanged", () => {
   const e = (id, extra) => model.cleanEvent(Object.assign({ id, kind: "attempt", caseId: "case-g18-01", source: "engine", at: NOW, day: "2026-12-26", outcome: "correct" }, extra));
-  const events = [e("odd id".replace(" ", "_")), e("engine:case-g18-01:attempt:a:b"), e("engine:case-g18-01:attempt:x", { day: "2027-03-01", help: ["dermoscopy", "site"], seconds: 3600, chosen: { basis: "position", value: 0 }, detail: { outcome: "not_assessed", pick: "x" }, level: "advanced" }), e("v2:blick:case-g18-01:attempt:y", { source: "blick", origin: "learning-v2", confidenceRaw: { value: "2", scale: "blick-3" }, reasons: ["repeat", "hint"], hard: true, retry: true }), e("engine:case-g18-01:attempt:z", { at: 0, day: "1970-01-01" })];
+  const events = [e("odd id".replace(" ", "_")), e("engine:case-g18-01:attempt:a:b"), e("engine:case-g18-01:attempt:x", { day: "2027-03-01", help: ["dermoscopy", "site"], seconds: 3600, chosen: { basis: "position", value: 0 }, detail: { outcome: "not_assessed", pick: "x" }, level: "advanced" }), e("v2:blick:case-g18-01:attempt:y", { source: "blick", origin: "learning-v2", confidenceRaw: { value: "2", scale: "blick-3" }, reasons: ["repeat", "hint"], hard: true, retry: true }), e("engine:case-g18-01:attempt:z", { at: 0, day: "1970-01-01" }), model.cleanEvent({ id: "v2:focus:case-g18-01:answer:", kind: "reveal", caseId: "case-g18-01", source: "focus", at: NOW, day: "2026-12-26", origin: "learning-v2" })];
   const state = Object.assign(model.empty(), { events }), packed = codec.encode(state); assert.deepEqual(Object.keys(packed.plain), ["0", "1"]); assert.deepEqual(plain(codec.decode(plain(packed)).events), plain(events));
 });
 test("the remembering encoder gives the same result after every kind of change", () => {

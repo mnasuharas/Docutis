@@ -31,7 +31,7 @@
     if (!Object.prototype.hasOwnProperty.call(MODULES, module)) return { ok: false, error: "module" };
     if (!isObject(input) || !model.validCase(input.caseId) || !ctx.knownCase(input.caseId)) return { ok: false, error: "case" };
     const kind = input.kind || "attempt", token = clean(input.token), at = Number.isFinite(input.at) ? input.at : ctx.now;
-    if (!token) return { ok: false, error: "token" };
+    if (!token && kind !== "answer") return { ok: false, error: "token" }; // expose() writes one reveal per case and module, without a token
     if (kind !== "attempt" && kind !== "impression" && kind !== "answer") return { ok: false, error: "kind" };
     const base = (k, name) => ({ id: ["v2", module, input.caseId, name, token].join(":"), kind: k, caseId: input.caseId, source: module, at, day: calendar.dayKey(at, ctx), origin: "adapter" });
     const first = model.OUTCOMES.includes(input.first) ? { outcome: input.first, pick: choice(module, input.firstPick, ctx).pick } : null;
@@ -55,13 +55,15 @@
   /* For the integration: wraps append() of learning-history.js. Production behaviour and result stay the same;
      a fault in the learning engine can never break the module. extra(entry) may add the label of the chosen option. */
   function connect(history, onEvent, extra = () => ({})) {
-    return Object.assign({}, history, {
+    const wrapped = Object.assign({}, history, {
+      expose: (caseId, source) => wrapped.append({ kind: "answer", caseId, source }), // same call as inside learning-history.js
       append(entry) {
         const stored = history.append(entry);
         try { if (stored && MODULES[entry.source] && ["attempt", "impression", "answer"].includes(entry.kind)) onEvent(entry.source, Object.assign({}, entry, { token: stored.token, at: stored.at, blind: stored.blind, hint: stored.hint }, extra(entry))); } catch { /* the module goes on */ }
         return stored;
       }
     });
+    return wrapped;
   }
   return Object.freeze({ VERSION, MODULES, choice, convert, connect });
 });

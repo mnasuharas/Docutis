@@ -15,7 +15,7 @@
   const b36 = n => n.toString(36), num = s => parseInt(s, 36);
   const utcDay = at => new Date(at).toISOString().slice(0, 10);
   const idOf = (style, e, token) => style === "e" ? [e.source, e.caseId, e.kind, token].join(":") : ["v2", e.source, e.caseId, V2_KIND[e.kind], token].join(":");
-  const tokenOf = (style, e) => { const head = idOf(style, e, ""); return e.id.startsWith(head) && e.id.length > head.length && !e.id.slice(head.length).includes(":") ? e.id.slice(head.length) : null; };
+  const tokenOf = (style, e) => { const head = idOf(style, e, ""); return e.id.startsWith(head) && !e.id.slice(head.length).includes(":") ? e.id.slice(head.length) : null; };
 
   function dictionary(list = []) {
     const at = new Map(list.map((v, i) => [v, i]));
@@ -30,7 +30,7 @@
     const token = tokenOf(style, e), shared = prev && prev.token === token && prev.caseId === e.caseId;
     const offset = calendar.diffDays(utcDay(e.at), e.day);
     const head = KIND[e.kind] + style + b36(model.SOURCES.indexOf(e.source)) + (e.synthetic ? "s" : "") + (e.origin ? "o" + model.ORIGINS.indexOf(e.origin) : "");
-    const row = [head, shared ? "" : dict.ref(e.caseId), shared ? b36(e.at - prev.at) : b36(e.at), offset ? String(offset) : "", shared ? "" : token];
+    const row = [head, shared ? "" : dict.ref(e.caseId), shared ? b36(e.at - prev.at) : b36(e.at), offset ? String(offset) : "", shared ? "" : token || "!"]; // reveals from learning-history.js have an empty token
     if (e.kind === "impression") row.push(answer(e.first, dict));
     if (e.kind === "attempt") {
       const flags = (e.blind ? FLAG.blind : 0) + (e.hard ? FLAG.hard : 0) + (e.retry ? FLAG.retry : 0) + (e.help.includes("site") ? FLAG.site : 0) + (e.help.includes("dermoscopy") ? FLAG.dermoscopy : 0) + (e.help[0] === "dermoscopy" && e.help.length > 1 ? FLAG.helpReversed : 0) + (e.level === "advanced" ? FLAG.advanced : 0);
@@ -43,7 +43,7 @@
   function fromRow(text, prev, dict) {
     const f = text.split(","), head = f[0], shared = f[4] === undefined || f[4] === "";
     if (shared && !prev) throw new Error("row");
-    const caseId = shared ? prev.caseId : dict[num(f[1])], at = shared ? prev.at + num(f[2]) : num(f[2]), token = shared ? prev.token : f[4];
+    const caseId = shared ? prev.caseId : dict[num(f[1])], at = shared ? prev.at + num(f[2]) : num(f[2]), token = shared ? prev.token : f[4] === "!" ? "" : f[4];
     const e = { kind: KIND_OF[head[0]], caseId, source: model.SOURCES[num(head[2])], at, day: calendar.addDays(utcDay(at), Number(f[3] || 0)) };
     e.id = idOf(head[1], e, token);
     const rest = head.slice(3);
