@@ -128,7 +128,7 @@
         de: "Beide dermatoskopischen Bilder zeigen braune und blaugraue Areale."
       },
       discriminating: {
-        en: "The basal cell carcinoma shows dark plugged openings, a white streak and curved red vessels. In the melanoma, uneven dark areas lie among blue-grey, brown and pink tones.",
+        en: "The basal cell carcinoma shows dark plugged openings, a white line and curved red vessels. In the melanoma, uneven dark areas lie among blue-grey, brown and pink tones.",
         tr: "Bazal hücreli karsinomda koyu renkli tıkalı açıklıklar, beyaz bir çizgi ve kıvrımlı kırmızı damarlar görülüyor. Melanomda mavi-gri, kahverengi ve pembe tonlar arasında düzensiz koyu alanlar var.",
         de: "Beim Basalzellkarzinom fallen dunkle verstopfte Öffnungen, ein weißer Streifen und gebogene rote Gefäße auf. Beim Melanom liegen unregelmäßige dunkle Areale zwischen blaugrauen, braunen und rosafarbenen Anteilen."
       },

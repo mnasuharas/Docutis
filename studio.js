@@ -176,7 +176,11 @@
   function toolbar() {
     const bar = document.getElementById("studioToolbar"), back = document.getElementById("studioBack"), label = document.getElementById("studioScreenLabel");
     bar.hidden = ["home", "learn", "patterns"].includes(current);
-    if (new URLSearchParams(location.search).get("from")==="blick") {
+    const search = (window.location && window.location.search) || "";
+    const fromBlick = typeof URLSearchParams === "function"
+      ? new URLSearchParams(search).get("from") === "blick"
+      : /(?:^\?|&)from=blick(?:&|$)/.test(search);
+    if (fromBlick) {
       let resume = document.getElementById("blickReturn");
       if (!resume) {
         resume = document.createElement("a");

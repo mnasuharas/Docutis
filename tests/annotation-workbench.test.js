@@ -98,6 +98,7 @@ test("Local drafts and geometry across zoom, pan, fullscreen, comparison, orient
     await send("Page.navigate", {url:"http://127.0.0.1:" + server.address().port + "/annotation-workbench.html?lang=tr"});
     await wait("document.getElementById('wbImg')?.naturalWidth === 600");
   };
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   await navigate();
   assert.equal(await run("document.title"), "Docutis · Görsel işaretleme alanı");
   const key = "docutis-draft-annotations-v1";
