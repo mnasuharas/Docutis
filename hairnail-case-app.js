@@ -3,8 +3,10 @@
 (function () {
   "use strict";
   const host = document.getElementById("hairnailCasesApp");
-  const data = window.DOCUTIS_HAIRNAIL_CASES;
-  if (!host || !data || !Array.isArray(data.cases)) return;
+  const source = window.DOCUTIS_HAIRNAIL_CASES;
+  if (!host || !source || !Array.isArray(source.cases)) return;
+  // A case on hold stays in the data but is not offered until its image is decided.
+  const data = { ...source, cases: source.cases.filter(c => !c.onHold) };
 
   const UI = {
     eyebrow: {
@@ -18,9 +20,9 @@
       en: "Scalp, Hair & Nail Case Practice"
     },
     intro: {
-      tr: "Gerçek klinik, trikoskopi ve onikoskopi görüntüleriyle 10 yapılandırılmış eğitim vakası. Önce görselleri inceleyin, 3 soruyu yanıtlayın, ardından ayırıcı tanı ve açıklamayı açın.",
-      de: "10 strukturierte Ausbildungsfälle mit echten klinischen, trichoskopischen und onychoskopischen Bildern. Prüfen Sie zuerst die Bilder, beantworten Sie die 3 Fragen und öffnen Sie anschließend Differenzialdiagnosen und Erläuterung.",
-      en: "10 structured educational cases with real clinical, trichoscopic, and onychoscopic photographs. Inspect the images first, answer the 3 questions, then review the differentials and explanation."
+      tr: "Gerçek klinik, trikoskopi ve onikoskopi görüntüleriyle yapılandırılmış eğitim vakaları. Önce görselleri inceleyin, 3 soruyu yanıtlayın, ardından ayırıcı tanı ve açıklamayı açın.",
+      de: "Strukturierte Ausbildungsfälle mit echten klinischen, trichoskopischen und onychoskopischen Bildern. Prüfen Sie zuerst die Bilder, beantworten Sie die 3 Fragen und öffnen Sie anschließend Differenzialdiagnosen und Erläuterung.",
+      en: "Structured educational cases with real clinical, trichoscopic, and onychoscopic photographs. Inspect the images first, answer the 3 questions, then review the differentials and explanation."
     },
     filterAll: { tr: "Tüm Vakalar", de: "Alle Fälle", en: "All Cases" },
     filterHair: { tr: "Saçlı Deri ve Saç", de: "Kopfhaut & Haare", en: "Scalp & Hair" },
