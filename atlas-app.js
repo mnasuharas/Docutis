@@ -30,7 +30,7 @@
     "basal-cell-carcinoma": ["basal cell carcinoma", "bcc"],
     "common-acquired-melanocytic-nevus": ["nevus", "naevus", "melanocytic nevus"],
     "seborrheic-keratosis": ["seborrheic keratosis", "seborrhoeic keratosis"],
-    "lentigo-maligna": ["lentigo maligna", "facial"],
+    "lentigo-maligna": ["lentigo maligna"],
     "actinic-keratosis": ["actinic keratosis", "pigmented actinic"]
   });
 
@@ -54,7 +54,7 @@
     followup: ["Follow-up", "Takip", "Nachsorge"],
     pitfalls: ["Diagnostic pitfalls & warning signs", "Tanısal tuzaklar ve uyarı bulguları", "Diagnostische Fallstricke & Warnzeichen"],
     relatedCases: ["Related cases", "İlgili vakalar", "Verwandte Fälle"],
-    relatedPatterns: ["Related dermoscopic patterns", "İlgili dermoskopik paternler", "Verwandte dermatoskopische Muster"],
+    relatedPatterns: ["Related patterns", "İlgili paternler", "Verwandte Muster"],
     references: ["Guidelines, references & review status", "Kılavuzlar, kaynaklar ve inceleme durumu", "Leitlinien, Quellen und Prüfstatus"],
     practiceCases: ["Practise disease session in Focus", "Focus’ta hastalık oturumunu başlat", "Krankheitssitzung in Focus starten"],
     openClassicRecord: ["Open classic reference record", "Klasik tanı kaydını aç", "Klassischen Referenzeintrag öffnen"],
@@ -80,10 +80,11 @@
       "Aus dem Atlas geöffnete Fälle werden als angesehen markiert und automatisch aus der verblindeten Auswertung ausgeschlossen."
     ],
     patternCaution: [
-      "Disease-level dermoscopic patterns are educational concepts; no single pattern confirms a diagnosis or implies presence in a specific unverified image.",
-      "Hastalık düzeyindeki dermoskopik paternler eğitim kavramlarıdır; tek bir patern tanı koydurmaz veya doğrulanmamış belirli bir görselde varlığını ima etmez.",
-      "Krankheitsbezogene dermatoskopische Muster sind Lehrkonzepte; kein einzelnes Muster sichert eine Diagnose oder impliziert das Vorliegen in einem ungeprüften Bild."
+      "These links provide context for the disease. They do not establish that a particular finding is visible in every image.",
+      "Bu bağlantılar hastalığa ilişkin genel bilgi verir. Bir bulgunun her görüntüde görüldüğü anlamına gelmez.",
+      "Die Verweise liefern Hintergrundwissen zur Erkrankung. Das jeweilige Merkmal muss nicht auf jedem Bild erkennbar sein."
     ],
+    openDiseaseCase: ["Practise a disease case in Focus (pattern unconfirmed)", "Focus’ta hastalık vakası çalış (patern doğrulanmadı)", "Krankheitsfall in Focus üben (Muster nicht bestätigt)"],
     openCase: ["Open case in Focus", "Vakayı Focus’ta aç", "Fall in Focus öffnen"],
     close: ["Close", "Kapat", "Schließen"],
     reviewReviewed: ["Original disease record reviewed by a clinician", "Ana hastalık kaydı hekim tarafından incelendi", "Originaler Krankheitseintrag ärztlich geprüft"],
@@ -312,10 +313,10 @@
     patternDialog.replaceChildren(head);
 
     if (pattern.definition) patternDialog.appendChild(el("p", "", locText(pattern.definition)));
-    if (Array.isArray(pattern.lookFor) && pattern.lookFor.length) {
+    if (pattern.lookFor?.length) {
       patternDialog.appendChild(el("h3", "", t("lookForLabel")));
       const ul = el("ul");
-      pattern.lookFor.forEach(item => ul.appendChild(el("li", "", locText(item))));
+      [].concat(pattern.lookFor).forEach(item => ul.appendChild(el("li", "", locText(item))));
       patternDialog.appendChild(ul);
     }
     if (Array.isArray(pattern.mimics) && pattern.mimics.length) {
@@ -324,25 +325,23 @@
     }
     if (pattern.doesNotProve) {
       const box = el("div", "aca-callout is-caution");
-      box.append(el("strong", "", t("doesNotProveLabel") + ": "), document.createTextNode(locText(pattern.doesNotProve)));
+      box.append(el("strong", "", t("doesNotProveLabel") + ": "), document.createTextNode([].concat(pattern.doesNotProve).map(locText).join(" ")));
       patternDialog.appendChild(box);
     }
     patternDialog.appendChild(el("p", "", t("patternCaution")));
 
-    const exampleCase = model.relatedCases.find(c =>
-      Array.isArray(c.images) &&
-      (pattern.modality === "clinical" ? c.images.some(i => i.type === "clinical") : c.images.some(i => i.type === "dermoscopy"))
-    ) || model.relatedCases[0];
+    const linkedCase = win.DOCUTIS_DERM_ATLAS?.findCasesForPattern?.(pattern, model.relatedCases)?.[0];
+    const practiceCase = linkedCase || model.relatedCases[0];
 
     const actions = el("div", "aca-hero-actions");
-    if (exampleCase) {
-      const openBtn = el("button", "acf-btn is-primary", t("openCase"));
+    if (practiceCase) {
+      const openBtn = el("button", "acf-btn is-primary", t(linkedCase ? "openCase" : "openDiseaseCase"));
       openBtn.type = "button";
       openBtn.appendChild(glyph("arrow"));
       openBtn.addEventListener("click", () => {
         patternDialog.close();
         const session = continuity.readSession();
-        continuity.openFocusCase(exampleCase.id, {
+        continuity.openFocusCase(practiceCase.id, {
           fromAtlas: true,
           preserveOriginFrom: session.originCaseId || session.currentCaseId
         });
@@ -974,12 +973,12 @@
       });
     }
 
-    // 14. Related dermoscopic patterns
+    // 14. Related patterns
     if (model.sections.includes("relatedPatterns")) {
       addSection("relatedPatterns", t("relatedPatterns"), sec => {
         sec.appendChild(el("div", "aca-callout", t("patternCaution")));
         const list = el("div", "acf-link-list");
-        model.patterns.slice(0, 12).forEach(pat => {
+        model.patterns.forEach(pat => {
           const label = langCode() === "de" && pat.displayNameDe ? pat.displayNameDe : locText(pat.displayName || pat.id);
           const btn = el("button", "acf-jump-btn");
           btn.type = "button";

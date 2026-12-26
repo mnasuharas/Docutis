@@ -24,24 +24,24 @@
         de: "Melanom vs. Melanozytärer Nävus"
       },
       shared: {
-        en: "Both can present as small brown macules or papules with a brown pigment network and central darkening.",
-        tr: "Her ikisi de kahverengi pigment ağı ve santral koyulaşma gösteren küçük kahverengi makül veya papül şeklinde görülebilir.",
-        de: "Beide können als kleine braune Makulae oder Papeln mit braunem Pigmentnetz und zentraler Verdunklung auftreten."
+        en: "Both small brown macules have an uneven brown network on dermoscopy.",
+        tr: "Her iki küçük kahverengi makülde dermoskopide düzensiz kahverengi bir ağ görülüyor.",
+        de: "Beide kleinen braunen Makulae zeigen dermatoskopisch ein unregelmäßiges braunes Netz."
       },
       discriminating: {
-        en: "Assess overall architectural symmetry, abrupt versus gradual network variation, outlier ('ugly duckling') status, and documented evolution over time.",
-        tr: "Genel yapısal simetri, ağ yapısında ani veya kademeli değişim, diğer benlerden farklı görünüm ve zaman içinde değişim öyküsü birlikte değerlendirilir.",
-        de: "Beurteilt werden architektonische Symmetrie, abrupte versus gleichmäßige Netzvariation, Ausreißer-Charakter und dokumentierte Veränderung im Verlauf."
+        en: "The network darkens centrally in both. In the melanoma example, note a separate lateral lobe and possible small dark dots.",
+        tr: "Her ikisinde de ağ merkezde koyulaşıyor. Melanom örneğinde yandaki ayrı loba ve olası küçük koyu noktalara dikkat edin.",
+        de: "Bei beiden wird das Netz zur Mitte hin dunkler. Achten Sie beim Melanom auf einen seitlichen Lappen und mögliche kleine dunkle Punkte."
       },
       nonSpecific: {
-        en: "An uneven pigment network or small diameter can occur in both atypical melanocytic naevi and early melanoma in situ; neither finding settles the diagnosis alone.",
-        tr: "Düzensiz pigment ağı veya küçük çap hem atipik melanositik nevüste hem de erken melanom in situda görülebilir; tek başına tanı koydurmaz.",
-        de: "Ein unregelmäßiges Pigmentnetz oder geringer Durchmesser kann sowohl bei atypischen Nävi als auch beim frühen Melanoma in situ vorkommen und ist allein nicht beweisend."
+        en: "The atypical network does not distinguish these lesions. The possible dots are not a diagnostic rule.",
+        tr: "Atipik ağ bu iki lezyonu ayırt ettirmiyor. Olası noktalar bir tanı ölçütü olarak genellenemez.",
+        de: "Das atypische Netz erlaubt hier keine Unterscheidung. Aus den möglichen Punkten lässt sich keine diagnostische Regel ableiten."
       },
       limitations: {
-        en: "In the published paired figure (case-g25-01 & case-g25-02), dermoscopy justified excision of both lesions and histopathology separated them. Static images cannot replace excision and histopathology when atypia overlaps.",
-        tr: "Yayımlanan eşleşmiş olgularda (case-g25-01 ve case-g25-02) dermoskopi her iki lezyonun eksizyonunu gerekçelendirmiş, ayrımı histopatoloji yapmıştır. Örtüşen atipide tek kare görüntü histopatolojinin yerini tutmaz.",
-        de: "In den publizierten Vergleichsfällen (case-g25-01 & case-g25-02) begründete die Dermatoskopie die Exzision beider Läsionen; erst die Histopathologie trennte sie."
+        en: "The figure caption reports histological diagnoses of melanoma in situ and lentiginous melanocytic nevus with cytological atypia. Slides are unavailable.",
+        tr: "Şekil açıklamasında histopatolojik tanılar in situ melanom ve sitolojik atipili lentijinöz melanositik nevüs olarak bildiriliyor. Preparatlar mevcut değil.",
+        de: "Die Abbildungslegende nennt als histologische Diagnosen ein Melanoma in situ und einen lentiginösen melanozytären Nävus mit zytologischer Atypie. Schnittpräparate fehlen."
       }
     },
     {
@@ -57,31 +57,31 @@
         de: "Melanom vs. Seborrhoische Keratose"
       },
       shared: {
-        en: "Both may show dark brown-to-black pigmentation, asymmetric shape, multiple shades, or raised verrucous surfaces that trigger clinical concern.",
-        tr: "Her ikisi de koyu kahverengi-siyah pigmentasyon, asimetrik şekil, çoklu renk tonları veya kabarık yüzey nedeniyle klinik şüphe uyandırabilir.",
-        de: "Beide können dunkelbraune bis schwarze Pigmentierung, Asymmetrie, mehrere Farbtöne oder erhabene Oberflächen zeigen."
+        en: "Both pigmented lesions on the trunk have a darker focus.",
+        tr: "Gövde üzerindeki her iki pigmente lezyonda daha koyu bir odak bulunuyor.",
+        de: "Beide pigmentierten Läsionen am Rumpf haben einen dunkleren Fokus."
       },
       discriminating: {
-        en: "Seborrhoeic keratosis typically exhibits sharply demarcated borders, keratin-filled comedo-like openings, milia-like cysts, and fissures/ridges; melanoma lacks pure keratinocytic architecture and may show atypical network, irregular dots/globules, or polymorphous vessels.",
-        tr: "Seboreik keratozda keskin sınırlar, komedon benzeri açıklıklar, milia benzeri kistler ve fissür/sırtlar görülür; melanomda atipik ağ, düzensiz nokta/globüller veya polimorf damarlar aranır.",
-        de: "Seborrhoische Keratosen zeigen oft scharfe Begrenzung, komedonenartige Öffnungen, milienähnliche Zysten und Fissuren/Kämme; Melanome weisen eher atypisches Netz, unregelmäßige Punkte/Globuli oder polymorphe Gefäße auf."
+        en: "On dermoscopy, compare the central asymmetric grey-brown blotch in the melanoma with the eccentric dark cluster and tiny pale dots on the broader tan keratosis.",
+        tr: "Dermoskopide melanomun merkezindeki asimetrik gri-kahverengi lekeyi, daha geniş ve açık kahverengi keratozdaki eksantrik koyu kümeyle ve küçük soluk noktalarla karşılaştırın.",
+        de: "Vergleichen Sie dermatoskopisch den zentralen asymmetrischen graubraunen Fleck beim Melanom mit der exzentrischen dunklen Ansammlung und den kleinen hellen Punkten der breiteren hellbraunen Keratose."
       },
       nonSpecific: {
-        en: "Dark pigmentation, scale, crust, or a 'stuck-on' clinical impression are non-specific — melanomas can mimic seborrhoeic keratosis ('seborrhoeic keratosis-like melanoma').",
-        tr: "Koyu pigmentasyon, kabuklanma veya 'yapışık' klinik görünüm özgül değildir; melanomlar seboreik keratozu taklit edebilir.",
-        de: "Dunkle Pigmentierung, Krusten oder ein aufgeklebt wirkender Eindruck sind unspezifisch — Melanome können seborrhoische Keratosen imitieren."
+        en: "Dark pigment alone does not distinguish these lesions.",
+        tr: "Koyu pigment tek başına bu lezyonları ayırt ettirmez.",
+        de: "Dunkles Pigment allein trennt diese Läsionen nicht."
       },
       limitations: {
-        en: "When dermoscopic features are discordant, irritated, or partially obscured by crust/keratin, a benign label must not be assumed without histopathologic confirmation.",
-        tr: "Dermoskopik bulgular uyumsuzsa, lezyon irriteyse veya kabuk/keratin yapıları örtüyorsa histopatolojik doğrulama olmadan benign kabul edilmemelidir.",
-        de: "Bei diskordanten, irritierten oder durch Krusten verdeckten Befunden darf keine benigne Diagnose ohne histopathologische Klärung unterstellt werden."
+        en: "The ISIC metadata record histological confirmation for both lesions. No slides are provided. The differences describe these two examples only.",
+        tr: "ISIC üst verilerine göre iki lezyonun tanısı da histopatolojik olarak doğrulanmış. Preparatlar paylaşılmamış. Farklar bu iki örneği betimliyor.",
+        de: "Die ISIC-Metadaten nennen für beide Läsionen eine histologische Sicherung. Präparate fehlen. Die Unterschiede beziehen sich auf diese beiden Beispiele."
       }
     },
     {
       id: "lm-vs-pak",
       leftDiseaseId: "lentigo-maligna",
       rightDiseaseId: "actinic-keratosis",
-      leftCaseId: "case-b20261202-01",
+      leftCaseId: "case-g25-05",
       rightCaseId: "case-g30-01",
       comparisonId: "cmp-g30-pak-lm",
       title: {
@@ -90,24 +90,24 @@
         de: "Lentigo maligna vs. Pigmentierte Aktinische Keratose"
       },
       shared: {
-        en: "Both occur on chronically sun-damaged facial skin as flat, irregular brown-to-gray macules displaying a facial pseudonetwork around follicular openings.",
-        tr: "Her ikisi de kronik güneş hasarlı yüz derisinde, folikül açıklıkları çevresinde fasiyal psödoağ oluşturan düz, düzensiz kahverengi-gri maküller olarak ortaya çıkar.",
-        de: "Beide treten auf chronisch lichtgeschädigter Gesichtshaut als flache, unregelmäßige braun-graue Makulae mit fazialem Pseudonetz um Follikelöffnungen auf."
+        en: "Both facial macules show brown pigment interrupted by pale follicular openings on dermoscopy.",
+        tr: "Yüzdeki iki makülde de dermoskopide kahverengi pigment açık renkli folikül açıklıklarıyla kesintiye uğruyor.",
+        de: "Bei beiden Gesichtsmakulae unterbrechen helle Follikelöffnungen dermatoskopisch die braune Pigmentierung."
       },
       discriminating: {
-        en: "Lentigo maligna favours asymmetric pigmented follicular openings, rhomboidal structures, annular-granular grey dots, and obliteration of follicles; pigmented actinic keratosis often displays rough palpable scale, white follicular rosettes, or strawberry-like erythema.",
-        tr: "Lentigo malignada asimetrik pigmente folikül açıklıkları, romboidal yapılar, anüler-granüler gri noktalar ve folikül silinmesi ön plandadır; pigmente aktinik keratozda palpe edilebilir pürüzlü skuam ve beyaz foliküler rozetler eşlik edebilir.",
-        de: "Lentigo maligna zeigt häufig asymmetrisch pigmentierte Follikelöffnungen, rhomboide Strukturen und anulär-granuläre graue Punkte; pigmentierte aktinische Keratosen zeigen oft tastbare Schuppung und weiße Follikelrosetten."
+        en: "In the lentigo maligna image, grey dots cluster around several openings and pigment is denser on one side. In the actinic keratosis image, the pigment is more uniform and no perifollicular grey dots are seen.",
+        tr: "Lentigo maligna görüntüsünde bazı açıklıkların çevresinde gri noktalar kümeleniyor ve bir yanda pigment daha yoğun. Aktinik keratoz görüntüsünde pigment daha homojen, folikül çevresinde gri noktalar seçilmiyor.",
+        de: "Bei der Lentigo maligna gruppieren sich graue Punkte um mehrere Öffnungen. Das Pigment ist einseitig dichter. Bei der aktinischen Keratose ist es gleichmäßiger, perifollikuläre graue Punkte sind hier nicht zu erkennen."
       },
       nonSpecific: {
-        en: "A facial pseudonetwork, grey-brown dots around follicles, and subtle erythema overlap substantially between lentigo maligna and pigmented actinic keratosis.",
-        tr: "Fasiyal psödoağ, folikül çevresi gri-kahverengi noktalar ve hafif eritem iki antite arasında yüksek oranda örtüşür.",
-        de: "Faziales Pseudonetz, grau-braune perifolikuläre Punkte und leichtes Erythem überschneiden sich zwischen beiden Entitäten stark."
+        en: "The facial pseudonetwork is shared. A lack of visible grey dots in one frame cannot exclude lentigo maligna in another lesion.",
+        tr: "Yüzdeki psödoağ iki örnekte de var. Tek bir karede gri noktaların seçilememesi başka bir lezyonda lentigo malignayı dışlama ölçütü olamaz.",
+        de: "Beide zeigen ein faziales Pseudonetz. Fehlende sichtbare graue Punkte in dieser Aufnahme sind kein Ausschlusskriterium für eine Lentigo maligna bei einer anderen Läsion."
       },
       limitations: {
-        en: "Clinical and dermoscopic overlap on sun-damaged facial skin is a classic diagnostic trap; biopsy of the most suspicious area (and histopathology with melanocytic stains when indicated) is frequently required.",
-        tr: "Güneş hasarlı yüz derisinde klinik ve dermoskopik örtüşme klasik bir tanısal tuzaktır; en şüpheli alandan biyopsi ve histopatoloji sıklıkla gereklidir.",
-        de: "Die Überlappung auf lichtgeschädigter Gesichtshaut ist ein klassischer Fallstrick; häufig ist eine Biopsie mit Histopathologie erforderlich."
+        en: "The figure caption names the lesions. The methods report histology at study level. Individual histology reports are unavailable.",
+        tr: "Tanılar şekil açıklamasından alındı. Yöntem bölümünde histopatolojik doğrulama çalışma düzeyinde bildiriliyor. Bireysel raporlar mevcut değil.",
+        de: "Die Diagnosen stammen aus der Bildlegende. Der Methodenteil beschreibt die histologische Sicherung auf Studienebene. Individuelle Befundberichte fehlen."
       }
     },
     {
@@ -123,24 +123,24 @@
         de: "Pigmentiertes Basalzellkarzinom vs. Melanom"
       },
       shared: {
-        en: "Both can appear as asymmetric dark brown, blue-grey, or black plaques/nodules with ulceration or vascular structures on sun-exposed skin.",
-        tr: "Her ikisi de güneş gören deride ülserasyon veya damar yapıları eşlik edebilen asimetrik koyu kahverengi, mavi-gri veya siyah plak/nodül olarak görülebilir.",
-        de: "Beide können als asymmetrische dunkelbraune, blaugraue oder schwarze Plaques/Knoten mit Ulzeration oder Gefäßstrukturen auftreten."
+        en: "Brown and blue-grey areas are visible in both dermoscopic images.",
+        tr: "Her iki dermoskopi görüntüsünde kahverengi ve mavi-gri alanlar seçiliyor.",
+        de: "Beide dermatoskopischen Bilder zeigen braune und blaugraue Areale."
       },
       discriminating: {
-        en: "Pigmented BCC typically lacks a true pigment network and shows large blue-grey ovoid nests, maple-leaf-like areas, spoke-wheel structures, and sharp in-focus arborizing vessels; melanoma more commonly demonstrates atypical pigment network, irregular streaks, or polymorphous vessels.",
-        tr: "Pigmente BCC'de gerçek pigment ağı genellikle yoktur; büyük mavi-gri ovoid yuvalar, akçaağaç yaprağı benzeri alanlar, tekerlek teli yapıları ve keskin dallanan damarlar görülür; melanomda atipik pigment ağı, düzensiz çizgiler veya polimorf damarlar ön plandadır.",
-        de: "Pigmentierte Basalzellkarzinome weisen meist kein echtes Pigmentnetz auf, sondern blaugraue ovoide Nester, ahornblattartige Strukturen und scharf fokussierte baumartige Gefäße; Melanome zeigen eher atypisches Netz, unregelmäßige Streifen oder polymorphe Gefäße."
+        en: "The basal cell carcinoma shows dark plugged openings, a white streak and curved red vessels. In the melanoma, uneven dark areas lie among blue-grey, brown and pink tones.",
+        tr: "Bazal hücreli karsinomda koyu renkli tıkalı açıklıklar, beyaz bir çizgi ve kıvrımlı kırmızı damarlar görülüyor. Melanomda mavi-gri, kahverengi ve pembe tonlar arasında düzensiz koyu alanlar var.",
+        de: "Beim Basalzellkarzinom fallen dunkle verstopfte Öffnungen, ein weißer Streifen und gebogene rote Gefäße auf. Beim Melanom liegen unregelmäßige dunkle Areale zwischen blaugrauen, braunen und rosafarbenen Anteilen."
       },
       nonSpecific: {
-        en: "Blue-grey colour, ulceration, and shiny white structures can appear in both malignancies and do not exclude melanoma.",
-        tr: "Mavi-gri renk, ülserasyon ve parlak beyaz yapılar her iki malignitede de bulunabilir ve melanomu dışlamaz.",
-        de: "Blaugraue Farbe, Ulzeration und glänzend weiße Strukturen kommen bei beiden Malignomen vor und schließen ein Melanom nicht aus."
+        en: "Blue-grey colour alone does not distinguish the diagnoses.",
+        tr: "Mavi-gri renk tek başına iki tanıyı ayırt ettirmez.",
+        de: "Die blaugraue Farbe allein erlaubt keine Unterscheidung."
       },
       limitations: {
-        en: "Both diagnoses require histopathologic confirmation and appropriate surgical planning; never treat an equivocal pigmented lesion destructively without tissue diagnosis.",
-        tr: "Her iki tanı da histopatolojik doğrulama ve uygun cerrahi planlama gerektirir; şüpheli pigmente bir lezyona doku tanısı olmadan destrüktif tedavi uygulanmamalıdır.",
-        de: "Beide Diagnosen erfordern eine histopathologische Sicherung; unklare pigmentierte Läsionen dürfen nicht ohne Gewebediagnostik destruktiv behandelt werden."
+        en: "Histology is described in the basal cell carcinoma case report. For the melanoma, ISIC records histological confirmation without the report or slides.",
+        tr: "Bazal hücreli karsinomun histopatolojik bulguları olgu sunumunda açıklanıyor. Melanom için ISIC kaydı histopatolojik doğrulama bildiriyor ancak rapor ve preparat yok.",
+        de: "Der Fallbericht zum Basalzellkarzinom beschreibt die Histologie. Beim Melanom nennen die ISIC-Daten eine histologische Sicherung ohne Befundbericht oder Schnittpräparate."
       }
     },
     {
@@ -156,24 +156,24 @@
         de: "Seborrhoische Keratose vs. Aktinische Keratose"
       },
       shared: {
-        en: "Both are common scaly or hyperkeratotic lesions on sun-exposed adult skin and may present with tan-brown surface crusts or rough texture.",
-        tr: "Her ikisi de erişkinlerin güneş gören derisinde sık görülen skuamlı veya hiperkeratotik lezyonlardır ve kahverengimsi kabuk veya pürüzlü yüzey gösterebilir.",
-        de: "Beide sind häufige schuppende oder hyperkeratotische Läsionen auf lichtexponierter Haut mit bräunlichen Krusten oder rauer Oberfläche."
+        en: "Both examples show brown tones and a pink background or rim on dermoscopy.",
+        tr: "İki örnekte de dermoskopide kahverengi tonlar ve pembe bir zemin veya kenar görülüyor.",
+        de: "Beide Beispiele zeigen dermatoskopisch Brauntöne und einen rosa Hintergrund oder Randsaum."
       },
       discriminating: {
-        en: "Seborrhoeic keratosis tends to be sharply demarcated with waxy stuck-on scale, comedo-like openings, milia-like cysts, and cerebriform ridges; actinic keratosis arises on field-cancerized skin with ill-defined gritty scale, erythematous background, and follicular keratin plugs (strawberry pattern).",
-        tr: "Seboreik keratoz keskin sınırlı, mumsu yapışık skuamlı, komedon benzeri açıklıklı ve serebriform sırtlıdır; aktinik keratoz alan kanserizasyonu zemininde belirsiz sınırlı zımpara benzeri skuam, eritem ve foliküler keratin tıkaçları (çilek paterni) gösterir.",
-        de: "Seborrhoische Keratosen sind meist scharf begrenzt mit wachsartiger Schuppung, komedonenartigen Öffnungen und zerebriformen Furchen; aktinische Keratosen zeigen auf lichtgeschädigter Haut unscharf begrenzte raue Schuppung, Erythem und follikuläre Keratinpfropfen."
+        en: "Compare the brown recesses within a pink rim in the seborrhoeic keratosis with clustered red-brown points and pale flakes on pink skin in the actinic keratosis.",
+        tr: "Seboreik keratozda pembe kenarın içindeki kahverengi çukurcukları, aktinik keratozda pembe zemin üzerindeki kümelenmiş kırmızı-kahverengi noktalar ve açık renkli skuamlarla karşılaştırın.",
+        de: "Vergleichen Sie die braunen Vertiefungen innerhalb des rosa Saums der seborrhoischen Keratose mit gruppierten rotbraunen Punkten und hellen Schuppen auf rosa Grund bei der aktinischen Keratose."
       },
       nonSpecific: {
-        en: "Surface hyperkeratosis, crusting, and focal erythema are non-specific and can obscure underlying features of squamous cell carcinoma in situ or invasive SCC.",
-        tr: "Yüzeyel hiperkeratoz, kabuklanma ve fokal eritem özgül değildir; altta yatan skuamöz hücreli karsinom in situ veya invaziv SCC bulgularını örtebilir.",
-        de: "Oberflächliche Hyperkeratose, Krusten und fokales Erythem sind unspezifisch und können ein Plattenepithelkarzinom verdecken."
+        en: "Pink colour and crust alone do not resolve the distinction.",
+        tr: "Pembe renk ve krut tek başına ayrım sağlamıyor.",
+        de: "Rosafärbung und Krustenbildung allein erlauben keine sichere Abgrenzung."
       },
       limitations: {
-        en: "Induration, tenderness, rapid thickening, bleeding, or failure to respond to expected care warrants biopsy to exclude invasive squamous cell carcinoma.",
-        tr: "Endürasyon, hassasiyet, hızlı kalınlaşma, kanama veya beklenen yanıtsızlık durumunda invaziv skuamöz hücreli karsinomu dışlamak için biyopsi gerekir.",
-        de: "Induration, Druckschmerz, rasches Wachstum, Blutung oder fehlendes Ansprechen erfordern eine Biopsie zum Ausschluss eines invasiven Plattenepithelkarzinoms."
+        en: "ISIC metadata list histological confirmation in both cases. The reports and slides are not provided.",
+        tr: "ISIC üst verilerinde her iki vaka için histopatolojik doğrulama bildiriliyor. Raporlar ve preparatlar mevcut değil.",
+        de: "Die ISIC-Metadaten geben für beide Fälle eine histologische Sicherung an. Befundberichte und Präparate fehlen."
       }
     }
   ]);
@@ -182,9 +182,9 @@
     eyebrow: ["Docutis Academy · Contrastive Learning", "Docutis Academy · Karşılaştırmalı Öğrenme", "Docutis Academy · Kontrastives Lernen"],
     title: ["Contrastive Diagnostic Comparisons", "Karşılaştırmalı Tanısal Analiz", "Kontrastive Differenzialvergleiche"],
     intro: [
-      "Examine two distinct verified lesions side by side. Separate clinical from dermoscopic observations, compare shared and discriminating features, and note where images alone cannot settle the diagnosis.",
-      "Doğrulanmış iki ayrı lezyonu yan yana inceleyin. Klinik ve dermoskopik bulguları ayırın, ortak ve ayırt edici özellikleri karşılaştırın ve görüntünün tek başına yetersiz kaldığı sınırları görün.",
-      "Untersuchen Sie zwei geprüfte Läsionen im Direktvergleich. Trennen Sie klinische und dermatoskopische Befunde, vergleichen Sie Gemeinsamkeiten und Unterscheidungsmerkmale und beachten Sie die Grenzen der Bildgebung."
+      "Examine two lesions from separate cases side by side. Separate clinical from dermoscopic observations, compare shared and discriminating features, and note where images alone cannot settle the diagnosis.",
+      "Farklı vakalara ait iki lezyonu yan yana inceleyin. Klinik ve dermoskopik bulguları ayırın, ortak ve ayırt edici özellikleri karşılaştırın ve görüntünün tek başına yetersiz kaldığı sınırları görün.",
+      "Untersuchen Sie zwei Läsionen aus unterschiedlichen Fällen im Direktvergleich. Trennen Sie klinische und dermatoskopische Befunde, vergleichen Sie Gemeinsamkeiten und Unterscheidungsmerkmale und beachten Sie die Grenzen der Bildgebung."
     ],
     caution: [
       "Separate lesions from distinct cases are compared for educational contrast — never read them as one lesion. No single clinical or dermoscopic finding is pathognomonic.",
@@ -194,7 +194,7 @@
     clinical: ["Clinical view", "Klinik görünüm", "Klinische Ansicht"],
     dermoscopy: ["Dermoscopy view", "Dermoskopik görünüm", "Dermatoskopische Ansicht"],
     shared: ["Shared features", "Ortak bulgular", "Gemeinsame Merkmale"],
-    discriminating: ["Discriminating features", "Ayırt edici özellikler", "Unterscheidungsmerkmale"],
+    discriminating: ["Differences in these examples", "Bu örneklerdeki farklar", "Unterschiede in diesen Beispielen"],
     nonSpecific: ["Non-specific findings", "Özgül olmayan bulgular", "Unspezifische Befunde"],
     limitations: ["Diagnostic limitations", "Tanısal sınırlar", "Diagnostische Grenzen"],
     caseObsClinical: ["Documented clinical observations", "Kayıtlı klinik gözlemler", "Dokumentierte klinische Beobachtungen"],
@@ -202,7 +202,9 @@
     openAtlas: ["Open in Atlas", "Atlas’ta aç", "Im Atlas öffnen"],
     practiseCase: ["Practise this case in Focus", "Bu vakayı Focus’ta çalış", "Diesen Fall in Focus üben"],
     openLegacyLab: ["Open Contrast Lab exercises", "Contrast Lab alıştırmalarını aç", "Contrast-Lab-Übungen öffnen"],
-    loading: ["Loading verified case records…", "Doğrulanmış vaka kayıtları yükleniyor…", "Geprüfte Fallakten werden geladen…"],
+    loading: ["Loading case records…", "Vaka kayıtları yükleniyor…", "Falldaten werden geladen…"],
+    loadError: ["Could not load comparison cases.", "Karşılaştırma vakaları yüklenemedi.", "Die Vergleichsfälle konnten nicht geladen werden."],
+    imageMissing: ["No image in this modality.", "Bu yöntemle çekilmiş görüntü yok.", "Keine Aufnahme für diese Modalität vorhanden."],
     reviewNotice: [
       "Educational comparison draft · clinician review required · does not replace histopathology or clinical judgment.",
       "Eğitsel karşılaştırma taslağı · hekim incelemesi gerekli · histopatolojinin veya klinik yargının yerini tutmaz.",
@@ -289,7 +291,8 @@
     card.appendChild(el("p", "acc-side-sub", `${locText(caseRecord.diagnosisLabel)} · ${caseRecord.id}`));
 
     const imgs = Array.isArray(caseRecord.images) ? caseRecord.images : [];
-    const chosenImg = imgs.find(i => i.type === modality) || imgs[0];
+    const chosenImg = imgs.find(i => i.type === modality);
+    if (!chosenImg) card.appendChild(el("p", "", t("imageMissing")));
     if (chosenImg && win.DOCUTIS_VIEWER?.create) {
       const v = win.DOCUTIS_VIEWER.create({
         id: chosenImg.id || chosenImg.src,
@@ -307,13 +310,13 @@
     const clinObs = obs.filter(o => (o.modality || o.type) === "clinical").map(o => o.text).filter(Boolean);
     const dermObs = obs.filter(o => (o.modality || o.type) === "dermoscopy").map(o => o.text).filter(Boolean);
 
-    if (clinObs.length) {
+    if (modality === "clinical" && clinObs.length) {
       card.appendChild(el("h4", "", t("caseObsClinical")));
       const ul = el("ul");
       clinObs.forEach(line => ul.appendChild(el("li", "", locText(line))));
       card.appendChild(ul);
     }
-    if (dermObs.length) {
+    if (modality === "dermoscopy" && dermObs.length) {
       card.appendChild(el("h4", "", t("caseObsDerm")));
       const ul = el("ul");
       dermObs.forEach(line => ul.appendChild(el("li", "", locText(line))));
@@ -359,7 +362,7 @@
       ]);
     } catch (_) {
       if (token !== renderToken) return;
-      host.replaceChildren(el("p", "", "Could not load comparison cases."));
+      host.replaceChildren(el("p", "", t("loadError")));
       return;
     }
     if (token !== renderToken) return;

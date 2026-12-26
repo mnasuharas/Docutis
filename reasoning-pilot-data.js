@@ -17,7 +17,7 @@
     source_documented: {
       en: "Source-documented finding",
       tr: "Kaynakta belgelenmiş bulgu",
-      de: "Quellendokumentierter Befund"
+      de: "In der Quelle dokumentiert"
     },
     clinician_reviewed: {
       en: "Clinician-reviewed finding",
@@ -26,12 +26,12 @@
     },
     draft_observation: {
       en: "Draft educational synthesis (unreviewed)",
-      tr: "Taslak eğitim sentezi (incelenmedi)",
-      de: "Entwurfs-Synthese (ungeprüft)"
+      tr: "Eğitim amaçlı yorum (henüz incelenmedi)",
+      de: "Didaktische Einordnung (ungeprüft)"
     },
     disease_level: {
       en: "General disease-level knowledge",
-      tr: "Genel hastalık düzeyi bilgi",
+      tr: "Hastalığa ilişkin genel bilgi",
       de: "Allgemeines Krankheitswissen"
     },
     unavailable: {
@@ -41,288 +41,368 @@
     }
   });
 
-  const CASES = [
+  const RECORDS = [
     {
-      caseId: "case-g18-01",
-      diagnosisLabel: "Cutaneous melanoma",
-      modality: "clinical-only",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The NCI source catalogue identifies this lesion as asymmetrical cutaneous melanoma and notes that one side is visibly thicker than the other." },
-        { tier: "source_documented", text: "The clinical photograph shows a dark brown-black lesion with asymmetric elevation/thickness." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Pigmented keratinocyte tumor", tier: "draft_observation", rationale: "A dark raised keratinocyte tumour (such as pigmented BCC or irritated SK) can mimic asymmetric pigmentation clinically; the recorded NCI catalogue diagnosis is melanoma, though clinical appearance alone does not exclude keratinocytic mimics." },
-        { diagnosis: "Hemorrhage in a benign lesion", tier: "draft_observation", rationale: "Intralesional haemorrhage can appear very dark brown-black, but the source catalogue specifically classifies this lesion as asymmetrical melanoma rather than a haemorrhagic benign lesion." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Asymmetric thickness between the two halves of the dark brown-black lesion." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "Dark colour and asymmetry alone are non-specific and do not prove melanoma without dermoscopy and histopathology." },
-        { tier: "source_documented", text: "The measuring scale along the lower edge is a photographic reference artifact, not a clinical lesion feature." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology report, Breslow thickness, histologic subtype, dermoscopic structures, and clinical evolution history are not provided in the source record." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Dermoscopic examination, lesion evolution history (ABCDE / EFG), full-body skin check, and excisional biopsy with histopathology when melanoma is suspected." }
-      ]
+      caseId: "case-g18-01", diagnosisLabel: "Cutaneous melanoma", modality: "clinical-only",
+      confirmationMethod: "source_dataset_diagnosis", histopathologySource: null,
+      imageIds: ["img-g18-01"],
+      observationIds: ["obs-g18-01a","obs-g18-01b","obs-g18-01c"]
     },
     {
-      caseId: "case-g18-06",
-      diagnosisLabel: "Superficial spreading melanoma with a contiguous nodule",
-      modality: "clinical-only",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The NCI source caption describes advanced malignant melanoma composed of a radial-growth superficial spreading melanoma plaque contiguous with a pink amelanotic vertical-growth nodule." },
-        { tier: "source_documented", text: "The clinical photograph shows a raised shiny red nodule immediately adjacent to a smaller dark brown macule." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Pigmented lesion with a separate angioma", tier: "source_documented", rationale: "While a shiny red papule can mimic a vascular lesion, the source record explicitly documents a single contiguous melanoma with radial and vertical growth phases rather than two unrelated lesions." },
-        { diagnosis: "Nodular basal cell carcinoma", tier: "draft_observation", rationale: "A pink shiny nodule can closely mimic nodular BCC; however, the contiguous dark brown macular component and NCI source classification point to melanoma rather than BCC." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Contiguity of a raised shiny red/pink amelanotic nodule directly abutting a flat dark brown pigmented macule." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "Black marker ink around the field is a clinical marking artifact and must not be read as a lesion border." },
-        { tier: "draft_observation", text: "A shiny red nodule on its own is non-specific and overlaps with vascular tumours, nodular BCC, and amelanotic melanoma." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology report, Breslow depth, ulceration status, dermoscopy, and patient outcome are absent from the source record." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Dermoscopy (assessing polymorphous/atypical vessels and residual pigment), regional lymph node palpation, and urgent excisional biopsy with full staging histopathology." }
-      ]
+      caseId: "case-g18-06", diagnosisLabel: "Superficial spreading melanoma with a contiguous nodule", modality: "clinical-only",
+      confirmationMethod: "source_dataset_diagnosis", histopathologySource: null,
+      imageIds: ["img-g18-06"],
+      observationIds: ["obs-g18-06a","obs-g18-06b","obs-g18-06c"]
     },
     {
-      caseId: "case-g18-07",
-      diagnosisLabel: "Superficial spreading melanoma arising from a dysplastic nevus",
-      modality: "clinical-only",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The NCI source caption classifies this lesion as superficial spreading melanoma arising from a dysplastic nevus, mapping the pink-tan flat component (at the printed arrow) to the nevus, the blue-black raised component to invasive melanoma, and the adjacent gray zone to regression." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Melanoma without a precursor nevus", tier: "source_documented", rationale: "A dark raised melanoma can occur de novo, but the source caption specifically documents a contiguous flat brown-pink precursor nevus component at the arrow." },
-        { diagnosis: "Pigmented basal cell carcinoma", tier: "draft_observation", rationale: "Irregular dark pigmentation can occur in pigmented BCC, but clinical photography cannot demonstrate BCC-specific dermoscopic structures and the source classification is melanoma arising in a dysplastic nevus." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Three distinct contiguous zones: a flatter brown-pink area, an adjacent blue-black raised area with an uneven edge, and a gray zone along the lower left." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "Gray coloration clinically does not by itself confirm histological regression without dermoscopy and pathology." },
-        { tier: "source_documented", text: "The printed arrow is a source figure annotation rather than an anatomical structure." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology slides, Breslow thickness, mitotic rate, and dermoscopic views are not included in the source record." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Dermoscopic evaluation of all three colour zones, clinical history of focal change within a pre-existing naevus, and complete excisional biopsy with dermatopathology." }
-      ]
+      caseId: "case-g18-07", diagnosisLabel: "Superficial spreading melanoma arising from a dysplastic nevus", modality: "clinical-only",
+      confirmationMethod: "source_dataset_diagnosis", histopathologySource: null,
+      imageIds: ["img-g18-07"],
+      observationIds: ["obs-g18-07a","obs-g18-07b","obs-g18-07c"]
     },
     {
-      caseId: "case-b20261202-01",
-      diagnosisLabel: "Lentigo maligna (melanoma in situ)",
-      modality: "clinical+dermoscopy",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The published case narrative confirms melanoma in situ of lentigo maligna type on histopathology with SOX-10 and MART-1 immunohistochemical staining." },
-        { tier: "source_documented", text: "Clinical and dermoscopic views show a faint light-brown cheek patch with a finely speckled dermoscopic surface on sun-exposed facial skin." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Solar lentigo", tier: "draft_observation", rationale: "Clinically a faint light-brown facial macule closely mimics solar lentigo; however, in this lesion the speckled dermoscopic appearance was non-reassuring and biopsy confirmed lentigo maligna." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Subtle light-brown facial macule on sun-damaged cheek skin with fine speckling on dermoscopy." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "Angled lines and follicular dots are not clearly resolvable in this dermoscopic frame; faint brown colour alone overlaps heavily with solar lentigo and early pigmented actinic keratosis." },
-        { tier: "source_documented", text: "Purple skin-marker ink and the printed millimetre scale are procedural frame artifacts." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology slides, lesion duration/evolution, and reflectance confocal microscopy (RCM) findings are not shown in this case record." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "High-resolution non-contact polarized dermoscopy of follicular openings, comparison with surrounding facial lentigines, RCM if available, and targeted/excisional biopsy." }
-      ]
+      caseId: "case-b20261202-01", diagnosisLabel: "Lentigo maligna (melanoma in situ)", modality: "clinical+dermoscopy",
+      confirmationMethod: "histopathology", histopathologySource: "case_text",
+      imageIds: ["img-b20261202-01a","img-b20261202-01b"],
+      observationIds: ["obs-b20261202-01a","obs-b20261202-01b"]
     },
     {
-      caseId: "case-b20261202-03",
-      diagnosisLabel: "Melanoma in situ",
-      modality: "clinical+dermoscopy",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The source case narrative reports histopathology confined to the epidermis with no dermal invasion, classifying the lesion as melanoma in situ." },
-        { tier: "source_documented", text: "The paired images show an uneven dark brown-black abdominal plaque with irregular dark zones, a red-brown lower area, and scattered white specks on dermoscopy." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Melanocytic nevus", tier: "draft_observation", rationale: "A small dark abdominal plaque can resemble a benign or atypical melanocytic naevus, but the combination of uneven outline, multiple dark brown-black tones, and a distinct red-brown zone warranted biopsy, which confirmed melanoma in situ." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Uneven clinical outline combined with dermoscopic colour asymmetry (irregular dark brown-black areas alongside a red-brown lower zone and scattered white specks)." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "Peripheral streaks/projections are not clearly resolvable in this frame and must not be inferred." },
-        { tier: "source_documented", text: "The printed scale and small triangle marker at the top of the dermoscopic field are image artifacts." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology slides, sequential digital dermoscopy change over time, and total naevus phenotype (ugly-duckling context) are not available." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Comparison against the patient's other naevi (ugly-duckling sign), history of recent change, and complete excisional biopsy for histopathologic confirmation." }
-      ]
+      caseId: "case-b20261202-03", diagnosisLabel: "Melanoma in situ", modality: "clinical+dermoscopy",
+      confirmationMethod: "histopathology", histopathologySource: "case_text",
+      imageIds: ["img-b20261202-03a","img-b20261202-03b"],
+      observationIds: ["obs-b20261202-03a","obs-b20261202-03b"]
     },
     {
-      caseId: "case-b20261202-04",
-      diagnosisLabel: "Invasive cutaneous melanoma",
-      modality: "clinical+dermoscopy",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The source case report documents histopathology of this scalp crown lesion as invasive melanoma with vertical growth, Clark level III, and Breslow thickness 1.4 mm." },
-        { tier: "source_documented", text: "Dermoscopy shows a grey-blue centre, asymmetric brown pigment toward one side, and adjacent red-brown crust." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Seborrheic keratosis", tier: "source_documented", rationale: "The source paper notes that this scalp lesion was initially suspected to be a seborrhoeic keratosis, but the grey-blue central pigmentation and crust did not support a classic stuck-on SK plate, and histopathology proved invasive melanoma." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Grey-blue central coloration with asymmetric peripheral brown pigment and adjacent red-brown crust on the scalp." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "Printed yellow circle, blue arrows, black chevrons, and millimetre scale are source figure annotations, not dermoscopic structures; the circle alone does not prove a blue-white veil." },
-        { tier: "source_documented", text: "Overlying scalp hairs partially obscure the clinical and dermoscopic fields." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology slides, ulceration/mitotic index details, and nodal staging results are not included in the teaching record." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Careful scalp examination parting overlying hair, polarized/immersion dermoscopy, excisional biopsy, and guideline-based staging (including sentinel lymph node discussion for Breslow 1.4 mm)." }
-      ]
+      caseId: "case-b20261202-04", diagnosisLabel: "Invasive cutaneous melanoma", modality: "clinical+dermoscopy",
+      confirmationMethod: "histopathology", histopathologySource: "case_text",
+      imageIds: ["img-b20261202-04a","img-b20261202-04b"],
+      observationIds: ["obs-b20261202-04a","obs-b20261202-04b"]
     },
     {
-      caseId: "case-b20261202-11",
-      diagnosisLabel: "Acral melanoma in situ",
-      modality: "clinical+dermoscopy",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The source case text reports histopathology confirming residual acral melanoma in situ (and a subsequent post-treatment punch biopsy also showed in situ disease)." },
-        { tier: "source_documented", text: "Clinical and dermoscopic views show a small brown macule with small dark brown dots on ridged plantar skin adjacent to a pale scar." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Acral melanocytic nevus", tier: "draft_observation", rationale: "A small plantar macule with dark dots can appear orderly and mimic a benign acral naevus; however, its location beside a prior scar and the source histopathology establish residual acral melanoma in situ." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Pigmented macule with dark brown dots arising on ridged plantar skin immediately adjacent to a pale scar." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "A classic parallel ridge pattern is not clearly resolvable in this dermoscopic frame; small dark dots alone cannot separate benign acral naevus from early acral melanoma in situ." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology slides, prior resection margin details, and higher-magnification furrow-versus-ridge ink-test views are not available." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "High-magnification acral dermoscopy (clarifying ridge vs furrow pigment distribution), review of prior pathology/scar history, and excisional biopsy of recurrent/residual plantar pigment." }
-      ]
+      caseId: "case-b20261202-11", diagnosisLabel: "Acral melanoma in situ", modality: "clinical+dermoscopy",
+      confirmationMethod: "histopathology", histopathologySource: "case_text",
+      imageIds: ["img-b20261202-11a","img-b20261202-11b"],
+      observationIds: ["obs-b20261202-11a","obs-b20261202-11b"]
     },
     {
-      caseId: "case-b20261203-01",
-      diagnosisLabel: "Subungual melanoma in situ",
-      modality: "clinical+dermoscopy",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "The published case results report subungual melanoma in situ on biopsy, with histologic atypia predominantly in the nail fold." },
-        { tier: "source_documented", text: "Clinical and dermoscopic images show a brown patch on the proximal nail fold contiguous with a darker longitudinal streak in the nail plate, with unevenly distributed light and dark brown pigment." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Nail matrix nevus", tier: "draft_observation", rationale: "A benign nail matrix naevus can also produce longitudinal melanonychia, but contiguous uneven brown pigmentation extending onto the proximal nail fold (periungual pigment) raises strong suspicion for subungual melanoma and biopsy confirmed melanoma in situ." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Uneven light and dark brown pigment on the proximal nail fold contiguous with a darker longitudinal band in the nail plate." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "A longitudinal brown nail band on its own does not distinguish benign nail matrix naevus from subungual melanoma." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology slides, optical coherence tomography (OCT) images referenced in the source paper, patient age, and band evolution timeline are not included." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Full-nail and periungual dermoscopy (evaluating band width, parallelism, and Hutchinson/micro-Hutchinson sign), trauma/medication history, and nail matrix/fold biopsy." }
-      ]
+      caseId: "case-b20261203-01", diagnosisLabel: "Subungual melanoma in situ", modality: "clinical+dermoscopy",
+      confirmationMethod: "histopathology", histopathologySource: "case_text",
+      imageIds: ["img-b20261203-01a","img-b20261203-01b"],
+      observationIds: ["obs-b20261203-01-clinical","obs-b20261203-01-dermoscopy"]
     },
     {
-      caseId: "case-b20261203-09",
-      diagnosisLabel: "Melanoma, subtype not specified",
-      modality: "clinical+dermoscopy",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "Linked public ISIC records for both clinical and dermoscopic images confirm the same lesion with histopathology as the confirmation method for melanoma (subtype not specified)." },
-        { tier: "source_documented", text: "The images show uneven dark brown and black zones curving around a paler area on the back, with blue-gray, brown, and pink tones on dermoscopy." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Pigmented basal cell carcinoma", tier: "draft_observation", rationale: "Dark brown-black curved areas and blue-gray tones can overlap with pigmented BCC; however, overall multi-colour asymmetry (blue-gray, dark brown/black, and pink) is suspicious for melanoma and histopathology in ISIC confirmed melanoma." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Marked colour and architectural asymmetry with uneven dark brown-black areas distributed among blue-gray, brown, and pink tones." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "A single image pair cannot establish clinical evolution or prove a diagnosis from one isolated colour clue; blue-gray and dark zones also occur in pigmented BCC and benign mimics." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Specific melanoma histologic subtype, Breslow thickness, pathology slides, and lesion history are not provided in the public ISIC metadata." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Complete clinical history, full-body skin check, polarized dermoscopy for arborizing vessels vs melanocytic structures, and excisional biopsy with histopathology." }
-      ]
+      caseId: "case-b20261203-09", diagnosisLabel: "Melanoma, subtype not specified", modality: "clinical+dermoscopy",
+      confirmationMethod: "histopathology", histopathologySource: "dataset_metadata",
+      imageIds: ["img-b20261203-09-clinical","img-b20261203-09-dermoscopy"],
+      observationIds: ["obs-b20261203-09-clinical","obs-b20261203-09-dermoscopy"]
     },
     {
-      caseId: "case-s20261204-01",
-      diagnosisLabel: "Cutaneous melanoma",
-      modality: "clinical+dermoscopy",
-      reviewStatus: "clinician review required",
-      clinicalReview: null,
-      provenance: "ai-draft-awaiting-clinician-review",
-      whySupported: [
-        { tier: "source_documented", text: "Matching public ISIC records link the clinical and polarized dermoscopic photographs to the same lesion with histopathology confirming cutaneous melanoma." },
-        { tier: "source_documented", text: "Polarized dermoscopy reveals an asymmetric brown-to-gray central blotch with a darker focal centre, faint adjacent light-brown pigment patches, and background pink vessels." }
-      ],
-      whyAlternativesLessLikely: [
-        { diagnosis: "Seborrheic keratosis", tier: "draft_observation", rationale: "Clinically a small dark gray-brown spot on sun-damaged back skin can appear understated like a small seborrhoeic keratosis or lentigo, but dermoscopy lacks classic sharply demarcated milia-like cysts or comedo-like openings and instead shows an asymmetric brown-gray blotch; histopathology confirmed melanoma." }
-      ],
-      mostUsefulFindings: [
-        { tier: "source_documented", text: "Asymmetric brown-to-gray central blotch with a darker focal centre on polarized dermoscopy despite a small, understated clinical appearance." }
-      ],
-      nonSpecificFindings: [
-        { tier: "source_documented", text: "Small clinical size and adjacent freckles on pale sun-damaged skin are non-specific and can falsely reassure if dermoscopy is omitted." }
-      ],
-      cannotBeDetermined: [
-        { tier: "unavailable", text: "Histopathology report, Breslow depth, histologic subtype, and lesion growth timeline are not provided in the ISIC metadata." }
-      ],
-      additionalExamNeeded: [
-        { tier: "disease_level", text: "Routine dermoscopy of small dark 'ugly-duckling' spots on sun-damaged skin, evolution history, and excisional biopsy when asymmetric gray-brown blotches are present." }
-      ]
+      caseId: "case-s20261204-01", diagnosisLabel: "Cutaneous melanoma", modality: "clinical+dermoscopy",
+      confirmationMethod: "histopathology", histopathologySource: "dataset_metadata",
+      imageIds: ["img-s20261204-01-clinical","img-s20261204-01-dermoscopy"],
+      observationIds: ["obs-s20261204-01-clinical","obs-s20261204-01-dermoscopy"]
     }
   ];
 
-  const BY_ID = Object.freeze(Object.fromEntries(CASES.map(c => [c.caseId, c])));
+  const QUESTIONS = {
+    whySupported: ["What is the basis for the recorded diagnosis?", "Kayıtlı tanı neye dayanıyor?", "Worauf beruht die dokumentierte Diagnose?"],
+    whyAlternativesLessLikely: ["How do the alternatives compare?", "Ayırıcı tanıda nelere dikkat edilmeli?", "Was ist bei der Differenzialdiagnose zu beachten?"],
+    mostUsefulFindings: ["Which findings are most useful?", "Hangi bulgular yol gösteriyor?", "Welche Befunde sind besonders hilfreich?"],
+    nonSpecificFindings: ["Which findings are non-specific?", "Hangi bulgular özgül değil?", "Welche Befunde sind unspezifisch?"],
+    cannotBeDetermined: ["What cannot be determined from the images?", "Görüntülerden hangi sonuçlar çıkarılamaz?", "Was lässt sich anhand der Bilder nicht beurteilen?"],
+    additionalExamNeeded: ["What other information matters?", "Hangi ek bilgiler önemli?", "Welche weiteren Angaben sind wichtig?"]
+  };
+
+  // Evidence keys refer to fields of the enclosing case, never to a different lesion.
+  // The case-level IDs above pin the exact image set and the observations being translated.
+  const source = (text, tr, de, evidence = ["diagnosticGroundTruth"]) => ({ tier: "source_documented", text, tr, de, evidence });
+  const observation = (text, tr, de) => ({ tier: "draft_observation", text, tr, de, evidence: ["observations"] });
+  const comparison = (text, tr, de) => ({ tier: "draft_observation", text, tr, de, evidence: ["observations", "differentials"] });
+  const missing = (text, tr, de) => ({ tier: "unavailable", text, tr, de, evidence: ["diagnosticGroundTruth", "images"] });
+
+  const ANSWERS = {
+    "case-g18-01": {
+      whySupported: [source(
+        "The NCI catalogue describes an asymmetric cutaneous melanoma. The caption does not specify histological confirmation.",
+        "NCI kataloğunda lezyon asimetrik kutanöz melanom olarak tanımlanıyor. Görsel açıklamasında histolojik doğrulamadan söz edilmiyor.",
+        "Der NCI-Katalog beschreibt ein asymmetrisches kutanes Melanom. Die Bildlegende enthält keine Angabe zur histologischen Sicherung.")],
+      whyAlternativesLessLikely: [comparison(
+        "The asymmetric elevation draws attention, but the clinical photograph alone cannot exclude a pigmented keratinocyte tumour.",
+        "Kabarıklığın asimetrik olması dikkat çekiyor. Klinik fotoğraf tek başına pigmente keratinositik bir tümörü dışlamaya yetmiyor.",
+        "Die unterschiedlich starke Erhabenheit fällt auf. Ein pigmentierter keratinozytärer Tumor lässt sich klinisch anhand dieses Fotos nicht ausschließen.")],
+      mostUsefulFindings: [observation(
+        "One side of the dark brown to black lesion appears thicker than the other. No measurement was taken from the scale at the lower edge.",
+        "Koyu kahverengi ile siyah arasındaki lezyonun bir yarısı diğerinden kalın görünüyor. Alt kenardaki cetvelden ölçüm yapılmamış.",
+        "Eine Hälfte der dunkelbraunen bis schwarzen Läsion wirkt dicker als die andere. Am Maßstab am unteren Bildrand wurde kein Messwert abgelesen.")],
+      nonSpecificFindings: [comparison(
+        "The intensity of the dark colour alone does not establish bleeding within a benign lesion.",
+        "Rengin koyuluğu tek başına iyi huylu bir lezyon içinde kanama olduğunu göstermez.",
+        "Die dunkle Farbe allein belegt keine Einblutung in eine gutartige Läsion.")],
+      cannotBeDetermined: [missing(
+        "Neither Breslow thickness nor histological subtype can be read from this clinical photograph.",
+        "Bu klinik fotoğraftan Breslow kalınlığı veya histolojik alt tip belirlenemez.",
+        "Aus dem klinischen Foto lassen sich weder die Breslow-Tumordicke noch der histologische Subtyp ableiten.")],
+      additionalExamNeeded: [missing(
+        "No dermoscopic image or biopsy report is available for comparison.",
+        "Karşılaştırma için dermoskopi görüntüsü veya biyopsi raporu bulunmuyor.",
+        "Zum Abgleich liegen weder eine dermatoskopische Aufnahme noch ein Biopsiebefund vor.")]
+    },
+    "case-g18-06": {
+      whySupported: [source(
+        "The NCI caption describes superficial spreading melanoma with a contiguous amelanotic nodule. It does not cite a pathology report.",
+        "NCI görsel açıklamasında bitişiğinde amelanotik bir nodül bulunan yüzeyel yayılan melanom tarif ediliyor. Patoloji raporuna atıf yok.",
+        "Die NCI-Bildlegende beschreibt ein superfiziell spreitendes Melanom mit angrenzendem amelanotischem Knoten. Sie nennt keinen histologischen Befund.")],
+      whyAlternativesLessLikely: [comparison(
+        "When considering a separate angioma, note that the nodule directly abuts the pigmented macule. Contact alone cannot establish a common origin.",
+        "Ayrı bir anjiyom olasılığını değerlendirirken nodülün pigmente maküle bitişik olduğuna dikkat edin. Bitişik olmaları tek başına ortak kökeni göstermez.",
+        "Bei der Frage nach einem eigenständigen Angiom fällt auf, dass der Knoten direkt an die pigmentierte Makula grenzt. Die Nachbarschaft allein belegt keinen gemeinsamen Ursprung.")],
+      mostUsefulFindings: [observation(
+        "Clinically, a shiny red nodule is adjacent to a smaller dark brown macule. The black outline is marker ink.",
+        "Klinik fotoğrafta parlak kırmızı bir nodülün yanında daha küçük, koyu kahverengi bir makül görülüyor. Siyah çizgi kalemle yapılmış bir işaret.",
+        "Klinisch liegt neben einem glänzend roten Knoten eine kleinere dunkelbraune Makula. Die schwarze Umrandung stammt von einem Markierstift.")],
+      nonSpecificFindings: [comparison(
+        "The reddish nodule alone does not distinguish this lesion from nodular basal cell carcinoma.",
+        "Kırmızımsı nodül tek başına bu lezyonu nodüler bazal hücreli karsinomdan ayırt ettirmez.",
+        "Der rötliche Knoten allein erlaubt keine Abgrenzung vom nodulären Basalzellkarzinom.")],
+      cannotBeDetermined: [missing(
+        "The photograph does not establish Breslow thickness or the individual prognosis.",
+        "Fotoğraftan Breslow kalınlığı veya hastaya özgü prognoz belirlenemez.",
+        "Breslow-Tumordicke und individuelle Prognose lassen sich aus dem Foto nicht ableiten.")],
+      additionalExamNeeded: [missing(
+        "The record lacks both a histology report and follow-up for this person.",
+        "Kayıtta histopatoloji raporu ve hastanın izlem bilgileri bulunmuyor.",
+        "Ein histologischer Befund und Angaben zum individuellen Verlauf fehlen.")]
+    },
+    "case-g18-07": {
+      whySupported: [source(
+        "The NCI caption describes superficial spreading melanoma arising in a dysplastic nevus. It interprets the grey area as regression.",
+        "NCI görsel açıklamasında displastik nevüsten gelişen yüzeyel yayılan melanom tarif ediliyor. Gri alan regresyon olarak yorumlanıyor.",
+        "Die NCI-Bildlegende beschreibt ein superfiziell spreitendes Melanom auf dem Boden eines dysplastischen Nävus und deutet das graue Areal als Regression.")],
+      whyAlternativesLessLikely: [comparison(
+        "To consider melanoma with or without a precursor nevus, examine the flatter component as well. The photograph alone cannot establish the lesion’s origin.",
+        "Melanomun bir nevüsten gelişip gelişmediğini değerlendirirken daha düz olan bölüme de bakın. Fotoğraf tek başına lezyonun kökenini göstermez.",
+        "Bei der Frage nach einem vorbestehenden Nävus ist auch der flachere Anteil zu beachten. Die Entstehung lässt sich anhand des Fotos allein nicht klären.")],
+      mostUsefulFindings: [observation(
+        "The printed arrow points to a flatter pink-brown area beside an elevated blue-black area with an uneven edge. Grey is visible at the lower left.",
+        "Basılı ok, kenarı düzensiz mavi-siyah kabarıklığın yanındaki daha düz pembe-kahverengi alanı gösteriyor. Sol altta gri bir alan seçiliyor.",
+        "Der aufgedruckte Pfeil markiert einen flacheren rosa-braunen Bereich neben einem unregelmäßig begrenzten, erhabenen blauschwarzen Areal. Links unten ist ein grauer Bezirk zu erkennen.")],
+      nonSpecificFindings: [comparison(
+        "Clinical colour alone cannot exclude pigmented basal cell carcinoma.",
+        "Klinik fotoğraftaki renk tek başına pigmente bazal hücreli karsinomu dışlamaz.",
+        "Die klinisch sichtbare Farbe allein schließt ein pigmentiertes Basalzellkarzinom nicht aus.")],
+      cannotBeDetermined: [missing(
+        "This clinical image alone cannot confirm invasion or regression, or assess dermoscopic leaf-like areas.",
+        "Bu klinik görüntü tek başına invazyonu veya regresyonu doğrulamaz. Dermoskopik yaprak benzeri alanlar değerlendirilemez.",
+        "Das klinische Foto allein belegt weder Invasion noch Regression. Dermatoskopische blattartige Strukturen sind damit nicht beurteilbar.")],
+      additionalExamNeeded: [missing(
+        "Neither dermoscopy nor a histology report is available to check the caption’s interpretation.",
+        "Görsel açıklamasındaki yorumu değerlendirmek için dermoskopi görüntüsü veya histopatoloji raporu bulunmuyor.",
+        "Zur Überprüfung der Bildinterpretation fehlen eine dermatoskopische Aufnahme und ein histologischer Befund.")]
+    },
+    "case-b20261202-01": {
+      whySupported: [source(
+        "The article reports histological confirmation of lentigo maligna (melanoma in situ) in the cheek lesion, including SOX-10 and MART-1 staining.",
+        "Makaleye göre yanaktaki lezyonda SOX-10 ve MART-1 boyamalarını da içeren histopatolojik inceleme lentigo maligna (in situ melanom) tanısını doğrulamış.",
+        "Laut Fallbericht wurde die Lentigo maligna (Melanoma in situ) an der Wange histologisch gesichert. Dabei kamen auch SOX-10- und MART-1-Färbungen zum Einsatz.")],
+      whyAlternativesLessLikely: [comparison(
+        "Compare the faint facial patch with a solar lentigo. The closer view adds fine speckling, but this finding alone does not resolve the differential.",
+        "Yüzdeki silik lekeyi solar lentigo ile karşılaştırın. Dermoskopide ince beneklenme seçilse de bu bulgu tek başına ayrım için yeterli değil.",
+        "Als Differenzialdiagnose des blassen Gesichtsflecks kommt eine Lentigo solaris infrage. Die dermatoskopisch erkennbare feine Sprenkelung allein klärt die Abgrenzung nicht.")],
+      mostUsefulFindings: [observation(
+        "Clinically, a faint light-brown patch is visible on the cheek. Dermoscopy shows fine speckling. The purple ink and scale are external markings.",
+        "Klinik fotoğrafta yanakta silik, açık kahverengi bir leke görülüyor. Dermoskopide ince beneklenme seçiliyor. Mor mürekkep ve cetvel dışarıdan eklenmiş işaretler.",
+        "Klinisch zeigt sich an der Wange ein blasser hellbrauner Fleck, dermatoskopisch eine feine Sprenkelung. Violette Tinte und Maßstab sind externe Markierungen.")],
+      nonSpecificFindings: [comparison(
+        "A light-brown colour alone does not distinguish lentigo maligna from solar lentigo.",
+        "Açık kahverengi renk tek başına lentigo maligna ile solar lentigoyu ayırt ettirmez.",
+        "Die hellbraune Farbe allein erlaubt keine Unterscheidung zwischen Lentigo maligna und Lentigo solaris.")],
+      cannotBeDetermined: [missing(
+        "The images do not show the histological findings. No tissue sections are included.",
+        "Görüntüler histopatolojik bulguları göstermiyor. Doku kesitleri kayıtta yer almıyor.",
+        "Der histologische Befund ist anhand der Bilder nicht nachvollziehbar. Schnittpräparate liegen nicht vor.")],
+      additionalExamNeeded: [source(
+        "The case history gives a duration of several months. This information comes from the article.",
+        "Makalede aktarılan öyküye göre lezyon birkaç aydır mevcutmuş.",
+        "Der im Artikel wiedergegebenen Anamnese zufolge bestand die Läsion seit mehreren Monaten.", ["patientContext.presentationNotes"])]
+    },
+    "case-b20261202-03": {
+      whySupported: [source(
+        "The article reports melanoma in situ confined to the epidermis, with no dermal invasion on histology.",
+        "Makalede histopatolojik incelemede dermal invazyon saptanmadığı ve melanomun epidermisle sınırlı olduğu (in situ melanom) bildiriliyor.",
+        "Der Fallbericht beschreibt histologisch ein auf die Epidermis begrenztes Melanoma in situ ohne dermale Invasion.")],
+      whyAlternativesLessLikely: [comparison(
+        "Compare the irregular clinical outline and the distribution of dark areas with a melanocytic nevus. Neither finding rules out a nevus.",
+        "Klinik fotoğraftaki düzensiz sınırı ve koyu alanların dağılımını melanositik nevüsle karşılaştırın. Bu bulgular nevüsü dışlamaz.",
+        "Vergleichen Sie die unregelmäßige Begrenzung und die Verteilung dunkler Areale mit einem melanozytären Nävus. Beide Befunde schließen einen Nävus nicht aus.")],
+      mostUsefulFindings: [observation(
+        "A small brown-black plaque has an uneven outline on the abdomen. Dermoscopy shows irregular dark areas and a red-brown area below, with scattered white specks.",
+        "Karında sınırları düzensiz küçük, kahverengi-siyah bir plak görülüyor. Dermoskopide düzensiz koyu alanlar, altta kırmızı-kahverengi bir bölge ve dağınık beyaz benekler seçiliyor.",
+        "Am Bauch zeigt sich eine kleine unregelmäßig begrenzte braunschwarze Plaque. Dermatoskopisch fallen unregelmäßige dunkle Areale, unten ein rotbrauner Bereich und verstreute weiße Sprenkel auf.")],
+      nonSpecificFindings: [comparison(
+        "Several colours within this plaque do not establish melanoma. The scale and triangle are printed marks.",
+        "Plakta birden çok rengin bulunması melanom tanısı koydurmaz. Cetvel ve üçgen basılı işaretlerdir.",
+        "Die Mehrfarbigkeit der Plaque allein belegt kein Melanom. Maßstab und Dreieck sind aufgedruckt.")],
+      cannotBeDetermined: [missing(
+        "The image pair cannot establish whether dermal invasion is present. The histology slide is unavailable.",
+        "İki görüntüden dermal invazyon olup olmadığı belirlenemez. Histopatoloji preparatı mevcut değil.",
+        "Ob eine dermale Invasion vorliegt, lässt sich am Bildpaar nicht beurteilen. Das histologische Präparat fehlt.")],
+      additionalExamNeeded: [source(
+        "A change in the lesion was reported in the history. These images represent only one time point.",
+        "Öyküde lezyonda değişiklik bildiriliyor. Bu görüntüler yalnızca tek bir zaman noktasını gösteriyor.",
+        "In der Anamnese wird eine Veränderung der Läsion beschrieben. Die Bilder zeigen nur einen Zeitpunkt.", ["patientContext.presentationNotes", "images"])]
+    },
+    "case-b20261202-04": {
+      whySupported: [source(
+        "The case report describes histologically confirmed invasive melanoma with vertical growth on the scalp.",
+        "Olgu sunumuna göre saçlı derideki lezyonda vertikal büyüme gösteren invaziv melanom histopatolojik olarak doğrulanmış.",
+        "Der Fallbericht beschreibt ein histologisch gesichertes invasives Melanom mit vertikalem Wachstum an der Kopfhaut.")],
+      whyAlternativesLessLikely: [comparison(
+        "The authors initially considered seborrhoeic keratosis because the lesion looked stuck on. Compare that impression with the grey-blue centre and pigment concentrated on one side.",
+        "Yazarlar deriye yapışmış gibi görünmesi nedeniyle önce seboreik keratoz düşünmüş. Bu izlenimi gri-mavi merkez ve bir tarafta yoğunlaşan pigmentle birlikte değerlendirin.",
+        "Der wie aufgeklebt wirkende Befund ließ die Autoren zunächst an eine seborrhoische Keratose denken. Vergleichen Sie diesen Eindruck mit dem graublauen Zentrum und der einseitigen Pigmentverteilung.")],
+      mostUsefulFindings: [observation(
+        "Hair partly obscures a dark crusted spot clinically. Dermoscopy shows a grey-blue centre, brown pigment on one side and reddish-brown crust nearby.",
+        "Klinik fotoğrafta saçlar koyu renkli, krutlu lezyonu kısmen örtüyor. Dermoskopide gri-mavi bir merkez, bir yanda kahverengi pigment ve yakınında kırmızımsı kahverengi krut seçiliyor.",
+        "Klinisch verdecken Haare teilweise einen dunklen verkrusteten Fleck. Dermatoskopisch zeigen sich ein graublaues Zentrum, seitlich braunes Pigment und daneben eine rotbraune Kruste.")],
+      nonSpecificFindings: [comparison(
+        "The crust alone does not resolve the diagnosis. The circle, arrows, chevrons and scale are printed markings.",
+        "Krut tek başına tanı koydurmaz. Daire, oklar, köşeli işaretler ve cetvel basılı işaretlerdir.",
+        "Die Kruste allein klärt die Diagnose nicht. Kreis, Pfeile, Winkelzeichen und Maßstab sind aufgedruckt.")],
+      cannotBeDetermined: [missing(
+        "Breslow thickness and Clark level cannot be measured from either image. No histology slide is provided.",
+        "Breslow kalınlığı ve Clark düzeyi bu görüntülerden belirlenemez. Histopatoloji preparatı paylaşılmamış.",
+        "Breslow-Tumordicke und Clark-Level lassen sich aus diesen Bildern nicht bestimmen. Das histologische Präparat liegt nicht vor.")],
+      additionalExamNeeded: [source(
+        "The case history describes a symptom-free lesion present for six months.",
+        "Olgu öyküsüne göre lezyon altı aydır varmış ve yakınmaya yol açmamış.",
+        "Anamnestisch bestand die symptomlose Läsion seit sechs Monaten.", ["patientContext.presentationNotes"])]
+    },
+    "case-b20261202-11": {
+      whySupported: [source(
+        "The article reports residual acral melanoma in situ on histology of the plantar macule.",
+        "Makaleye göre ayak tabanındaki makülün histopatolojik incelemesinde rezidüel akral in situ melanom saptanmış.",
+        "Im Fallbericht wird histologisch ein residuelles akrales Melanoma in situ in der plantaren Makula beschrieben.")],
+      whyAlternativesLessLikely: [comparison(
+        "The dots can look orderly, as in an acral melanocytic nevus. Their relationship to the skin ridges is too unclear to settle the distinction.",
+        "Noktalar akral melanositik nevüsteki gibi düzenli görünebilir. Deri sırtlarıyla ilişkileri ayrım yapmaya yetecek kadar net değil.",
+        "Die Punkte können wie bei einem akralen melanozytären Nävus geordnet wirken. Ihre Lage zu den Hautleisten ist für eine Abgrenzung zu undeutlich.")],
+      mostUsefulFindings: [observation(
+        "Clinically, a small brown macule lies beside a pale scar on the sole. Dermoscopy shows small dark brown dots on ridged skin.",
+        "Klinik fotoğrafta ayak tabanında açık renkli bir skarın yanında küçük kahverengi bir makül görülüyor. Dermoskopide deri çizgileri ve küçük koyu kahverengi noktalar seçiliyor.",
+        "Klinisch liegt an der Fußsohle eine kleine braune Makula neben einer hellen Narbe. Dermatoskopisch zeigen sich kleine dunkelbraune Punkte auf der Leistenhaut.")],
+      nonSpecificFindings: [comparison(
+        "The presence of dark dots alone is not diagnostic of melanoma.",
+        "Koyu renkli noktalar tek başına melanom tanısı koydurmaz.",
+        "Dunkle Punkte allein belegen kein Melanom.")],
+      cannotBeDetermined: [missing(
+        "No reliable ridge pattern can be identified in this image. Histological sections are unavailable.",
+        "Bu görüntüde sırt paterni güvenilir biçimde tanımlanamıyor. Histopatolojik kesitler mevcut değil.",
+        "Ein Leistenmuster lässt sich hier nicht sicher bestimmen. Histologische Schnitte liegen nicht vor.")],
+      additionalExamNeeded: [source(
+        "These images preceded topical treatment. The article reports persistent in situ disease in a later punch biopsy.",
+        "Görüntüler topikal tedaviden önce çekilmiş. Makalede daha sonraki punch biyopside in situ hastalığın sürdüğü bildiriliyor.",
+        "Die Bilder entstanden vor der Lokaltherapie. Laut Artikel zeigte eine spätere Stanzbiopsie weiterhin ein Melanoma in situ.", ["diagnosticGroundTruth", "patientContext.presentationNotes"])]
+    },
+    "case-b20261203-01": {
+      whySupported: [source(
+        "The article reports subungual melanoma in situ on biopsy. The authors localize most of the histological atypia to the nail fold.",
+        "Makalede biyopside subungual in situ melanom saptandığı bildiriliyor. Yazarlara göre histolojik atipi ağırlıklı olarak tırnak kıvrımında.",
+        "Laut Artikel ergab die Biopsie ein subunguales Melanoma in situ. Die histologischen Atypien lagen nach Angaben der Autoren überwiegend im Nagelfalz.")],
+      whyAlternativesLessLikely: [comparison(
+        "When considering a nail matrix nevus, look beyond the band to the adjacent pigment on the nail fold. The image does not resolve the differential.",
+        "Tırnak matriksi nevüsünü değerlendirirken bandın yanı sıra komşu tırnak kıvrımındaki pigmente de bakın. Görüntü kesin ayrım sağlamıyor.",
+        "Achten Sie bei der Frage nach einem Nagelmatrixnävus neben dem Streifen auch auf das Pigment am angrenzenden Nagelfalz. Das Bild allein klärt die Differenzialdiagnose nicht.")],
+      mostUsefulFindings: [observation(
+        "Clinically, a brown patch by the proximal nail fold touches a darker streak in the nail plate. Dermoscopy shows uneven light and dark brown pigmentation extending across the junction.",
+        "Klinik fotoğrafta proksimal tırnak kıvrımı yanındaki kahverengi leke, tırnak plağındaki daha koyu banda bitişik. Dermoskopide kıvrım ile plak arasında devamlılık gösteren açık ve koyu kahverengi pigment düzensiz dağılmış.",
+        "Klinisch grenzt ein brauner Fleck am proximalen Nagelfalz an einen dunkleren Streifen der Nagelplatte. Dermatoskopisch geht die ungleichmäßige hell- und dunkelbraune Pigmentierung des Falzes in die der Platte über.")],
+      nonSpecificFindings: [comparison(
+        "A pigmented nail band alone does not distinguish a matrix nevus from melanoma.",
+        "Tırnaktaki pigmente bant tek başına matriks nevüsü ile melanomu ayırt ettirmez.",
+        "Ein pigmentierter Nagelstreifen allein erlaubt keine Abgrenzung zwischen Matrixnävus und Melanom.")],
+      cannotBeDetermined: [missing(
+        "The distribution of cellular atypia cannot be read from these photographs.",
+        "Hücresel atipinin dağılımı bu fotoğraflardan belirlenemez.",
+        "Die Verteilung der Zellatypien ist auf diesen Fotos nicht beurteilbar.")],
+      additionalExamNeeded: [missing(
+        "Optical coherence tomography images are not part of this exercise.",
+        "Bu alıştırmada optik koherens tomografi görüntüleri yer almıyor.",
+        "Aufnahmen der optischen Kohärenztomografie sind in dieser Übung nicht enthalten.")]
+    },
+    "case-b20261203-09": {
+      whySupported: [source(
+        "The ISIC records link both images to the same lesion and list melanoma confirmed by histopathology. They do not specify the subtype.",
+        "ISIC kayıtları her iki görüntüyü aynı lezyonla ilişkilendiriyor ve melanom tanısının histopatolojik olarak doğrulandığını belirtiyor. Alt tip belirtilmemiş.",
+        "Die ISIC-Datensätze ordnen beide Bilder derselben Läsion zu und nennen ein histologisch gesichertes Melanom ohne Angabe des Subtyps.")],
+      whyAlternativesLessLikely: [comparison(
+        "In the comparison with pigmented basal cell carcinoma, examine the overall asymmetry and distribution of dark areas. These findings do not exclude either diagnosis.",
+        "Pigmente bazal hücreli karsinomla karşılaştırırken genel asimetriye ve koyu alanların dağılımına bakın. Bu bulgular iki tanıdan birini dışlamaya yetmez.",
+        "Achten Sie beim Vergleich mit einem pigmentierten Basalzellkarzinom auf die Asymmetrie und die Verteilung dunkler Areale. Diese Befunde schließen keine der beiden Diagnosen aus.")],
+      mostUsefulFindings: [observation(
+        "Clinically, uneven dark areas curve around a paler area on the back. Dermoscopy shows irregular dark areas among blue-grey, brown and pink tones.",
+        "Klinik fotoğrafta sırttaki düzensiz koyu alanlar daha açık bir alanın çevresinde kıvrılıyor. Dermoskopide mavi-gri, kahverengi ve pembe tonlar arasında düzensiz koyu alanlar seçiliyor.",
+        "Klinisch ziehen sich ungleichmäßige dunkle Areale um einen helleren Bezirk am Rücken. Dermatoskopisch zeigen sich unregelmäßige dunkle Areale zwischen blaugrauen, braunen und rosafarbenen Anteilen.")],
+      nonSpecificFindings: [comparison(
+        "The blue-grey colour alone cannot distinguish these lesions.",
+        "Mavi-gri renk tek başına bu lezyonları ayırt ettirmez.",
+        "Die blaugraue Farbe allein ermöglicht keine Unterscheidung der Läsionen.")],
+      cannotBeDetermined: [missing(
+        "A single pair of images cannot establish change over time or the histological subtype.",
+        "Tek bir görüntü çifti zaman içindeki değişimi veya histolojik alt tipi göstermez.",
+        "An einem einzelnen Bildpaar lassen sich weder der zeitliche Verlauf noch der histologische Subtyp ablesen.")],
+      additionalExamNeeded: [missing(
+        "The histopathology report and slides are unavailable for independent assessment.",
+        "Bağımsız değerlendirme için histopatoloji raporu ve preparatlar mevcut değil.",
+        "Für eine unabhängige Beurteilung fehlen der histologische Befundbericht und die Schnittpräparate.")]
+    },
+    "case-s20261204-01": {
+      whySupported: [source(
+        "The matching ISIC records identify cutaneous melanoma in the same lesion and list histopathology as the confirmation method.",
+        "Birbiriyle eşleşen ISIC kayıtları aynı lezyon için kutanöz melanom tanısını ve doğrulama yöntemi olarak histopatolojiyi bildiriyor.",
+        "Die übereinstimmenden ISIC-Datensätze nennen für dieselbe Läsion ein kutanes Melanom und als Sicherungsmethode die Histopathologie.")],
+      whyAlternativesLessLikely: [comparison(
+        "Compare the compact asymmetric blotch with the broader tan plaque in the seborrhoeic keratosis example. This difference describes the examples and cannot exclude keratosis.",
+        "Sınırlı bir alandaki asimetrik pigment lekesini seboreik keratoz örneğindeki daha geniş, açık kahverengi plakla karşılaştırın. İki örnek arasındaki bu fark keratozu dışlamaz.",
+        "Vergleichen Sie den kompakten asymmetrischen Pigmentfleck mit der breiteren hellbraunen Plaque im Beispiel der seborrhoischen Keratose. Dieser Unterschied zwischen den Beispielen schließt eine Keratose nicht aus.")],
+      mostUsefulFindings: [observation(
+        "Clinically, a small grey-brown spot is inconspicuous on sun-damaged back skin. Polarized dermoscopy shows a central asymmetric brown-grey blotch with a darker focus.",
+        "Sırttaki güneş hasarlı deride küçük gri-kahverengi leke klinik fotoğrafta güç seçiliyor. Polarize dermoskopide merkezde daha koyu bir odak içeren asimetrik kahverengi-gri bir pigment lekesi görülüyor.",
+        "Klinisch fällt der kleine graubraune Fleck auf lichtgeschädigter Rückenhaut kaum auf. Die polarisierte Dermatoskopie zeigt zentral einen asymmetrischen braungrauen Pigmentfleck mit einem dunkleren Fokus.")],
+      nonSpecificFindings: [comparison(
+        "Small size alone does not exclude melanoma in this example.",
+        "Bu örnekte lezyonun küçük olması tek başına melanomu dışlamaz.",
+        "Die geringe Größe allein schließt in diesem Beispiel ein Melanom nicht aus.")],
+      cannotBeDetermined: [missing(
+        "Neither histological subtype nor Breslow thickness can be inferred from these photographs.",
+        "Bu fotoğraflardan histolojik alt tip veya Breslow kalınlığı belirlenemez.",
+        "Histologischer Subtyp und Breslow-Tumordicke lassen sich aus diesen Fotos nicht ableiten.")],
+      additionalExamNeeded: [missing(
+        "The dataset does not provide a pathology report or tissue sections for comparison.",
+        "Veri kümesinde karşılaştırma için patoloji raporu veya doku kesiti yok.",
+        "Der Datensatz enthält weder einen histologischen Befundbericht noch Schnittpräparate zum Abgleich.")]
+    }
+  };
+
+  const CASES = RECORDS.map(record => ({
+    ...record,
+    contentVersion: 2,
+    reviewStatus: "clinician review required",
+    clinicalReview: null,
+    provenance: "ai-draft-awaiting-clinician-review",
+    ...ANSWERS[record.caseId]
+  }));
+  const BY_ID = new Map(CASES.map(c => [c.caseId, c]));
+
+  function getSections(caseId, lang = "en") {
+    const entry = BY_ID.get(caseId);
+    if (!entry) return [];
+    const index = lang === "tr" ? 1 : lang === "de" ? 2 : 0;
+    return Object.entries(QUESTIONS).map(([field, labels]) => ({
+      field,
+      heading: labels[index],
+      items: entry[field].map(item => ({ tier: item.tier, text: index ? item[lang] : item.text }))
+    }));
+  }
 
   return {
     schemaVersion: "docutis-reasoning-pilot-v1",
@@ -331,8 +411,9 @@
     provenance: "ai-draft-awaiting-clinician-review",
     provenanceTiers: PROVENANCE_TIERS,
     cases: CASES,
+    getSections,
     getByCaseId(caseId) {
-      return BY_ID[caseId] || null;
+      return BY_ID.get(caseId) || null;
     }
   };
 });

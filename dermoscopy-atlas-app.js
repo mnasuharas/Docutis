@@ -1,6 +1,6 @@
 /* Interactive Dermoscopy Atlas — integrates all 45 canonical patterns from pattern-data.js
    with search, role/modality filtering (strictly separating diagnostic structures, descriptive morphology,
-   contextual features, and frame artifacts), reusable pattern detail pages, verified example inspection
+   contextual features, and frame artifacts), reusable pattern detail pages, case-linked examples
    via shared image-viewer.js, and full Disease -> Pattern -> Example -> Case -> Session continuity. */
 (function (root, factory) {
   "use strict";
@@ -67,7 +67,7 @@
     limitations: ["Diagnostic limitations & non-specificity", "Tanısal sınırlar ve özgüllük uyarısı", "Diagnostische Grenzen & Unspezifität"],
     doesNotProve: ["Does not prove on its own", "Tek başına kanıtlamaz", "Beweist allein nicht"],
     usualRole: ["Usual interpretive role", "Genel yorumlama rolü", "Übliche diagnostische Rolle"],
-    verifiedExamples: ["Verified example images", "Doğrulanmış örnek görseller", "Geprüfte Beispielbilder"],
+    verifiedExamples: ["Images linked to case observations", "Vaka gözlemleriyle ilişkili görüntüler", "Bilder zu dokumentierten Fallbeobachtungen"],
     relatedCases: ["Related cases", "İlgili vakalar", "Verwandte Fälle"],
     openCase: ["Practise case in Focus", "Vakayı Focus’ta çalış", "Fall in Focus üben"],
     openAtlas: ["Read in Atlas", "Atlas’ta incele", "Im Atlas nachlesen"],
@@ -76,9 +76,9 @@
     relatedPatterns: ["Related patterns", "İlgili paternler", "Verwandte Muster"],
     noExamples: ["No directly linked case image is registered for this pattern yet.", "Bu patern için doğrudan bağlı örnek görsel henüz kayıtlı değildir.", "Für dieses Muster ist noch kein direkt verknüpftes Beispielbild hinterlegt."],
     exampleNote: [
-      "Verified case examples are shown for educational context. Presence of a pattern in one image never establishes a diagnosis on its own.",
-      "Doğrulanmış vaka örnekleri eğitim bağlamı için gösterilir. Bir görselde paternin varlığı tek başına tanı koydurmaz.",
-      "Geprüfte Fallbeispiele dienen dem Lehrkontext. Das Vorliegen eines Musters in einem Bild sichert allein keine Diagnose."
+      "These examples use explicit case observations. Their interpretation awaits clinician review. A single finding cannot establish a diagnosis.",
+      "Örnekler vaka kayıtlarındaki gözlemlere dayanıyor. Yorumlar hekim incelemesi bekliyor. Tek bir bulgu tanı koydurmaz.",
+      "Die Beispiele beruhen auf dokumentierten Fallbeobachtungen. Die ärztliche Prüfung steht aus. Ein Einzelbefund sichert keine Diagnose."
     ]
   };
 
@@ -149,27 +149,26 @@
     });
   }
 
-  function findCasesForPattern(pattern, indexCases) {
-    const direct = (indexCases || []).filter(c => {
-      const pList = Array.isArray(c.patterns) ? c.patterns : [];
-      const dfList = Array.isArray(c.dermoscopicFeatures) ? c.dermoscopicFeatures : [];
-      const hasDirect = pList.some(x => (typeof x === "string" ? x : (x?.patternId || x?.id)) === pattern.id) ||
-        dfList.some(x => (typeof x === "string" ? x : (x?.patternId || x?.id)) === pattern.id);
-      return hasDirect;
+  // Canonical IDs and local case-pattern IDs are different namespaces.
+  // A disease association, an uncertain feature or an absent feature is never an example.
+  function linkedImage(pattern, record, registry = win.DOCUTIS_PATTERNS) {
+    if (!registry || !record || !["diagnostic_structure", "descriptive_morphology"].includes(pattern?.educationalRole)) return null;
+    const observations = (record.patterns || []).filter(item =>
+      (registry.links || []).some(link => link.canonicalId === pattern.id && link.casePatternId === item.id));
+    if (observations.some(item => item.certainty !== "clearly_visible")) return null;
+    const dermToken = (record.dermoscopicFeatures || []).some(item => registry.dermoscopicTokenLinks?.[item.token] === pattern.id);
+    if (!observations.length && !dermToken) return null;
+    const images = (record.images || []).filter(image => {
+      if (dermToken && image.type !== "dermoscopy") return false;
+      if (pattern.modality === "both") return ["clinical", "dermoscopy"].includes(image.type);
+      if (pattern.modality === "dermoscopic") return image.type === "dermoscopy";
+      return pattern.modality === "clinical" && image.type === "clinical";
     });
-    if (direct.length) return direct;
-    // Secondary match strictly via curriculum skills or matching modality + documented diagnosis association
-    const assoc = [...(pattern.malignantAssociations || []), ...(pattern.benignAssociations || [])].map(s => String(s).toLowerCase());
-    if (!assoc.length || pattern.educationalRole === "image_artifact_or_annotation") return [];
-    return (indexCases || []).filter(c => {
-      const d = String(c.diseaseId || "").replace(/-/g, " ").toLowerCase();
-      const modMatch = pattern.modality === "dermoscopic"
-        ? (c.images || []).some(i => i.type === "dermoscopy")
-        : pattern.modality === "clinical"
-          ? (c.images || []).some(i => i.type === "clinical")
-          : true;
-      return modMatch && assoc.some(a => d.length >= 4 && (a.includes(d) || d.includes(a)));
-    }).slice(0, 6);
+    return images.length === 1 ? images[0] : null;
+  }
+
+  function findCasesForPattern(pattern, indexCases, registry = win.DOCUTIS_PATTERNS) {
+    return Array.from(indexCases || []).filter(c => linkedImage(pattern, c, registry));
   }
 
   let activePatternId = "";
@@ -262,11 +261,11 @@
       card.append(el("h3", "", t("definition")), el("p", "", locText(pattern.definition)));
       infoCol.appendChild(card);
     }
-    if (Array.isArray(pattern.lookFor) && pattern.lookFor.length) {
+    if (pattern.lookFor?.length) {
       const card = el("article", "acf-framework-card");
       card.appendChild(el("h3", "", t("lookFor")));
       const ul = el("ul");
-      pattern.lookFor.forEach(item => ul.appendChild(el("li", "", locText(item))));
+      [].concat(pattern.lookFor).forEach(item => ul.appendChild(el("li", "", locText(item))));
       card.appendChild(ul);
       infoCol.appendChild(card);
     }
@@ -319,7 +318,7 @@
     limCard.appendChild(el("h3", "", t("limitations")));
     if (pattern.doesNotProve) {
       const c = el("div", "aca-callout is-caution");
-      c.append(el("strong", "", t("doesNotProve") + ": "), document.createTextNode(locText(pattern.doesNotProve)));
+      c.append(el("strong", "", t("doesNotProve") + ": "), document.createTextNode([].concat(pattern.doesNotProve).map(locText).join(" ")));
       limCard.appendChild(c);
     }
     if (pattern.limitsOfClaim) limCard.appendChild(el("p", "", locText(pattern.limitsOfClaim)));
@@ -341,7 +340,7 @@
     }
     infoCol.appendChild(limCard);
 
-    // Right: Verified example images + Related cases + Related patterns
+    // Right: Images linked to case observations + Related cases + Related patterns
     const mediaCol = el("div");
     const examplesCard = el("article", "acf-framework-card");
     examplesCard.appendChild(el("h3", "", t("verifiedExamples")));
@@ -354,10 +353,7 @@
         try {
           const full = await win.DOCUTIS_LOAD_CASE_RECORD(candidate.id);
           if (token !== renderToken) return;
-          const img = (full.images || []).find(i =>
-            pattern.modality === "dermoscopic" ? i.type === "dermoscopy" :
-              pattern.modality === "clinical" ? i.type === "clinical" : true
-          ) || (full.images || [])[0];
+          const img = linkedImage(pattern, full);
           if (img && win.DOCUTIS_VIEWER?.create) {
             const v = win.DOCUTIS_VIEWER.create({
               id: img.id || img.src,
@@ -572,6 +568,7 @@
     MODALITY_META,
     filterPatterns,
     findCasesForPattern,
+    linkedImage,
     openPattern,
     render,
     mount

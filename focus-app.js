@@ -131,6 +131,7 @@
     const text = String(value);
     const code = langCode();
     if (code === "en") return text;
+    if (code === "de" && win.DOCUTIS_GERMAN_CASE_LOCALE?.[text]) return win.DOCUTIS_GERMAN_CASE_LOCALE[text];
     if (win?.DOCUTIS_LOCALE?.translate) {
       const translated = win.DOCUTIS_LOCALE.translate(text);
       if (translated) return translated;
@@ -247,7 +248,8 @@
   function buildFeedbackModel(caseRecord, context = {}) {
     const lang = context.lang || "en";
     const howToThinkMap = context.howToThink || {};
-    const patternsList = context.patterns || [];
+    const registry = context.patternRegistry || win.DOCUTIS_PATTERNS;
+    const patternsList = context.patterns || registry?.patterns || [];
     const comparisonsList = context.comparisons || [];
 
     const observations = Array.isArray(caseRecord.observations) ? caseRecord.observations : [];
@@ -279,10 +281,15 @@
       }
     }
     const linkedComparisons = comparisonsList.filter(cmp =>
+      cmp.caseIdA === caseRecord.id || cmp.caseIdB === caseRecord.id ||
       (Array.isArray(caseRecord.compareWith) && caseRecord.compareWith.includes(cmp.id)) ||
       (Array.isArray(cmp.caseIds) && cmp.caseIds.includes(caseRecord.id))
     );
+    const relatedCaseIds = new Set();
     for (const cmp of linkedComparisons) {
+      for (const id of [cmp.caseIdA, cmp.caseIdB, ...(cmp.caseIds || [])]) {
+        if (id && id !== caseRecord.id) relatedCaseIds.add(id);
+      }
       if (cmp.contrastPoint || cmp.teachingSummary || cmp.summary) {
         whyNotAlternatives.push({
           mimic: cmp.title || "",
@@ -291,7 +298,7 @@
       }
     }
     const differentials = Array.isArray(caseRecord.differentials)
-      ? caseRecord.differentials.map(d => typeof d === "string" ? d : (d.name || d.condition || d.label || "")).filter(Boolean)
+      ? caseRecord.differentials.map(d => typeof d === "string" ? d : (d.diagnosis || d.name || d.condition || d.label || "")).filter(Boolean)
       : [];
 
     // 3. Which clues matter?
@@ -309,19 +316,9 @@
       }
     }
 
-    // Match DOCUTIS_PATTERNS library entries linked by ID, dermoscopicFeatures, or diagnosis association
-    const directIds = new Set();
-    for (const rp of rawPatterns) {
-      if (typeof rp === "string") directIds.add(rp);
-      else if (rp?.patternId) directIds.add(rp.patternId);
-      else if (rp?.id) directIds.add(rp.id);
-    }
-    for (const df of (Array.isArray(caseRecord.dermoscopicFeatures) ? caseRecord.dermoscopicFeatures : [])) {
-      if (typeof df === "string") directIds.add(df);
-      else if (df?.patternId) directIds.add(df.patternId);
-      else if (df?.id) directIds.add(df.id);
-    }
-    const linkedPatterns = patternsList.filter(p => directIds.has(p.id));
+    // Apply the same certainty and image-modality checks as the pattern atlas.
+    const linkedImage = context.linkedImage || win.DOCUTIS_DERM_ATLAS?.linkedImage;
+    const linkedPatterns = patternsList.filter(p => linkedImage?.(p, caseRecord, registry));
 
     // 4. Which findings are non-specific? (ONLY from verified explicit fields!)
     const nonSpecificFindings = [];
@@ -333,7 +330,9 @@
       }
     }
     for (const p of linkedPatterns) {
-      if (p.doesNotProve) nonSpecificFindings.push(`${p.displayName || p.id}: ${p.doesNotProve}`);
+      for (const limit of [].concat(p.doesNotProve || [])) {
+        if (limit && !nonSpecificFindings.includes(limit)) nonSpecificFindings.push(limit);
+      }
     }
 
     // 5. When is image-based differentiation insufficient? (ONLY from verified explicit fields!)
@@ -361,6 +360,7 @@
       closestMimic: typeof caseRecord.closestMimic === "string" ? caseRecord.closestMimic : (caseRecord.closestMimic?.name || caseRecord.closestMimic?.label || ""),
       whyNotAlternatives,
       differentials,
+      relatedCaseIds: [...relatedCaseIds],
       whichCluesMatter,
       nonSpecificFindings,
       whenImageInsufficient,
@@ -483,16 +483,16 @@
   function openPatternModal(pattern) {
     const continuity = win.DOCUTIS_CONTINUITY;
     const index = win.DOCUTIS_CASE_INDEX || win.DOCUTIS_CASES;
-    const sampleCase = (index?.cases || []).find(c => Array.isArray(c.patterns) && c.patterns.includes(pattern.id));
+    const sampleCase = win.DOCUTIS_DERM_ATLAS?.findCasesForPattern?.(pattern, index?.cases)?.[0];
     openSimpleModal(locText(pattern.displayName || pattern.id), dialog => {
       if (pattern.definition) dialog.appendChild(el("p", "", locText(pattern.definition)));
-      if (Array.isArray(pattern.lookFor) && pattern.lookFor.length) {
+      if (pattern.lookFor?.length) {
         const list = el("ul");
-        pattern.lookFor.forEach(item => list.appendChild(el("li", "", locText(item))));
+        [].concat(pattern.lookFor).forEach(item => list.appendChild(el("li", "", locText(item))));
         dialog.appendChild(list);
       }
       if (pattern.doesNotProve) {
-        const caution = el("div", "aca-callout is-caution", locText(pattern.doesNotProve));
+        const caution = el("div", "aca-callout is-caution", [].concat(pattern.doesNotProve).map(locText).join(" "));
         dialog.appendChild(caution);
       }
       dialog.appendChild(el("p", "", t("patternCaution")));
@@ -1082,7 +1082,7 @@
         }
         if (feedbackModel.howToThinkText) {
           card.appendChild(buildFold(t("reasoningDraft"), body => {
-            body.appendChild(el("p", "", feedbackModel.howToThinkText));
+            body.appendChild(el("p", "", locText(feedbackModel.howToThinkText)));
           }, false));
         }
         leftCol.appendChild(card);
@@ -1154,7 +1154,7 @@
           : lang === "de"
             ? "Pilotprojekt Klinisches Denken (Entwurf — Ärztliche Prüfung ausstehend)"
             : "Clinical Reasoning Pilot (Draft — Awaiting Clinician Review)";
-        sum.append(el("strong", "", pilotTitle), el("span", "acf-badge is-warn", pilotEntry.reviewStatus));
+        sum.append(el("strong", "", pilotTitle), el("span", "acf-badge is-warn", lang === "tr" ? "Hekim incelemesi gerekiyor" : lang === "de" ? "Ärztliche Prüfung erforderlich" : "Clinician review required"));
         details.appendChild(sum);
         const note = el("p", "acc-side-sub", lang === "tr"
           ? "Bu 6 soruluk yapılandırılmış taslak eğitim amaçlıdır ve hekim onayı taşımaz. Her ifade kaynak düzeyini açıkça belirtir."
@@ -1171,17 +1171,14 @@
             const li = el("li");
             const badge = el("span", "acf-badge", tierLabel(it.tier));
             badge.style.marginRight = "6px";
-            li.append(badge, document.createTextNode(it.diagnosis ? `${it.diagnosis}: ${it.rationale}` : it.text));
+            li.append(badge, document.createTextNode(it.text));
             ul.appendChild(li);
           });
           details.appendChild(ul);
         };
-        appendList("1. Why is the recorded diagnosis supported?", pilotEntry.whySupported);
-        appendList("2. Why are the available alternatives less likely?", pilotEntry.whyAlternativesLessLikely);
-        appendList("3. Which findings are most useful?", pilotEntry.mostUsefulFindings);
-        appendList("4. Which findings are non-specific?", pilotEntry.nonSpecificFindings);
-        appendList("5. What cannot be determined from the available images?", pilotEntry.cannotBeDetermined);
-        appendList("6. Which additional examination or information is relevant?", pilotEntry.additionalExamNeeded);
+        win.DOCUTIS_REASONING_PILOT.getSections(caseId, lang).forEach(({ heading, items }, index) => {
+          appendList(`${index + 1}. ${heading}`, items);
+        });
         leftCol.appendChild(details);
       }
 
@@ -1201,12 +1198,7 @@
       }
 
       // Related cases from compareWith or same diseaseId
-      const compareCaseIds = new Set();
-      for (const cmp of (index.comparisons || [])) {
-        if (Array.isArray(cmp.caseIds) && cmp.caseIds.includes(caseId)) {
-          cmp.caseIds.forEach(cid => { if (cid !== caseId) compareCaseIds.add(cid); });
-        }
-      }
+      const compareCaseIds = new Set(feedbackModel.relatedCaseIds);
       const sameDiseaseCases = index.cases.filter(c => c.id !== caseId && c.diseaseId && c.diseaseId === caseRecord.diseaseId).slice(0, 3);
       sameDiseaseCases.forEach(c => compareCaseIds.add(c.id));
       const relatedIds = [...compareCaseIds].slice(0, 4);
