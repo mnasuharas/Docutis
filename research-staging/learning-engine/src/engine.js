@@ -1,9 +1,9 @@
 /* Joins store, registry and rules. Owns the review session. No DOM. Time and randomness are injectable. */
 (function (root, factory) {
   "use strict";
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./calendar"), require("./scheduler"), require("./integrity"), require("./analytics"), require("./model"), require("./transfer"));
-  else (root.DLE = root.DLE || {}).engine = factory(root.DLE.calendar, root.DLE.scheduler, root.DLE.integrity, root.DLE.analytics, root.DLE.model, root.DLE.transfer);
-})(typeof window !== "undefined" ? window : globalThis, function (calendar, scheduler, integrity, analytics, model, transfer) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./calendar"), require("./scheduler"), require("./integrity"), require("./analytics"), require("./model"), require("./transfer"), require("./adapter"), require("../data/diagnosis-levels"));
+  else (root.DLE = root.DLE || {}).engine = factory(root.DLE.calendar, root.DLE.scheduler, root.DLE.integrity, root.DLE.analytics, root.DLE.model, root.DLE.transfer, root.DLE.adapter, root.DLE.levels);
+})(typeof window !== "undefined" ? window : globalThis, function (calendar, scheduler, integrity, analytics, model, transfer, adapter, levels) {
   "use strict";
   const RETRY_GAP = 4;
   function create({ store, registry, now = Date.now, rng = Math.random, timeZone }) {
@@ -66,7 +66,7 @@
 
     function prepare(session) {
       const caseId = session.queue[session.index];
-      session.item = { caseId, token: token(), startedAt: now(), options: registry.options(caseId), first: null, pick: null, confidence: null, help: [], eventId: null };
+      session.item = { caseId, token: token(), startedAt: now(), options: registry.options(caseId), first: null, pick: null, detail: null, level: S().settings.assessment, confidence: null, help: [], eventId: null };
     }
     function begin(ids, { mode = "quick", targeted = false } = {}) {
       const list = ids.filter(id => registry.cases.has(id));
@@ -102,12 +102,29 @@
     function choose(pick) {
       const item = current();
       if (!item || (pick !== "?" && !item.options.includes(pick))) return null;
+      if (item.pick !== pick) item.detail = null; // the specific answers belong to the chosen group
       item.pick = pick;
       if (!item.first) {
         item.first = { outcome: outcomeOf(item.caseId, pick), pick: pick === "?" ? null : pick };
         log("impression", item.caseId, { first: item.first }, item.token);
       } else store.save();
       return item;
+    }
+    /* Advanced level: specific diagnoses inside the group that the learner chose. The list depends on that choice only,
+       never on the right answer, so it gives nothing away. Groups without a supportable split return an empty list. */
+    const detailChoices = item => item && item.level === "advanced" && item.first && item.pick && item.pick !== "?" ? levels.choices(item.pick) : [];
+    function specify(id) {
+      const item = current();
+      if (!item || (id !== "?" && !detailChoices(item).includes(id))) return null;
+      item.detail = item.detail === id ? null : id; store.save();
+      return item;
+    }
+    /* Graded only if the group was right and the record names a diagnosis that the images can support. */
+    function detailOf(item) {
+      if (!item.detail) return {};
+      const known = registry.cases.get(item.caseId).specific, right = item.pick === registry.groupOfCase(item.caseId) && known && known.entity;
+      const outcome = !right ? "not_assessed" : item.detail === "?" ? "insufficient" : item.detail === right ? "correct" : "incorrect";
+      return { detail: { outcome, pick: item.detail === "?" ? null : item.detail } };
     }
     function help(kind) {
       const item = current();
@@ -122,11 +139,11 @@
       const session = S().session, item = current();
       if (!item || !item.first || !item.pick) return null;
       const check = integrityNow(item.caseId), retry = session.index >= session.retryFrom;
-      const event = log("attempt", item.caseId, {
+      const event = log("attempt", item.caseId, Object.assign({
         outcome: outcomeOf(item.caseId, item.pick), pick: item.pick === "?" ? null : item.pick, first: item.first,
         confidenceRaw: item.confidence ? { value: item.confidence, scale: "engine-3" } : null, blind: check.blind, reasons: check.reasons,
         help: item.help, retry, seconds: Math.max(1, Math.round((now() - item.startedAt) / 1000))
-      }, item.token);
+      }, item.level === "advanced" ? { level: "advanced" } : {}, detailOf(item)), item.token);
       if (!event) return null;
       item.eventId = event.id;
       log("reveal", item.caseId, {}, item.token);
@@ -164,6 +181,22 @@
     function reveal(caseId) {
       if (!S().events.some(e => e.kind === "reveal" && e.caseId === caseId)) log("reveal", caseId);
     }
+    /* An answer given in Focus, Training or Blickdiagnosen, passed on by the adapter. The module's own result is kept;
+       the blind flag can only be withdrawn here. The same answer is never stored twice. */
+    function record(source, payload) {
+      const built = adapter.convert(source, payload, { now: now(), timeZone, startHour: S().settings.startHour, groupOfCase: registry.groupOfCase, knownCase: id => registry.cases.has(id) });
+      if (!built.ok) return built;
+      const stored = [];
+      for (const event of built.events) {
+        if (event.kind === "attempt") {
+          const check = integrity.assess(event.caseId, S(), { source, storageOk: store.storageOk }, registry.lesionOf);
+          event.reasons = [...new Set([...event.reasons, ...check.reasons])]; event.blind = event.blind && !event.reasons.length;
+        }
+        const saved = store.append(event);
+        if (saved) stored.push(saved);
+      }
+      return { ok: true, events: stored, duplicate: !stored.length };
+    }
     function setBasis(basis) { if (model.BASES.includes(basis)) { S().historyBasis = basis; store.save(); } }
     const dashboard = days => analytics.dashboard({ events: S().events, registry, cards: cards(), statusOf, today: today(), days });
     const confidenceReport = (days, scope) => analytics.confidenceReport({ events: S().events, registry, today: today(), days, scope });
@@ -173,13 +206,21 @@
       const parsed = transfer.read(text, importContext());
       return parsed.ok ? Object.assign(parsed, { preview: transfer.preview(S(), parsed) }) : parsed;
     }
+    /* Only on the learner's explicit request, after the backup file was saved: begins a new, empty log.
+       Every case that was ever met stays marked as met, so no later answer can count as a first one. The old log also stays as safety copy. */
+    function startNewLog() {
+      const old = S(), next = model.empty();
+      for (const k of ["settings", "bookmarks", "later", "suspended"]) next[k] = JSON.parse(JSON.stringify(old[k]));
+      next.prior = [...new Set([...old.prior, ...old.events.map(e => e.caseId)])]; next.historyBasis = old.historyBasis;
+      return store.commit(next);
+    }
     function applyImport(parsed, options, storeOptions) {
       const result = transfer.apply(S(), parsed, Object.assign({ lesionOf: registry.lesionOf }, options));
       return result.ok ? store.commit(result.state, storeOptions) : result;
     }
     return Object.freeze({
-      store, registry, today, now, cards, statusOf, mark, overview, queue, begin, start, resume, seen, choose, help, rate, submit, hard, next, stop, toggle, reveal, setBasis,
-      integrityNow, outcomeOf, clockBehind, dashboard, confidenceReport, mistakes, importText, applyImport,
+      store, registry, today, now, cards, statusOf, mark, overview, queue, begin, start, resume, seen, choose, detailChoices, specify, record, help, rate, submit, hard, next, stop, toggle, reveal, setBasis,
+      integrityNow, outcomeOf, clockBehind, dashboard, confidenceReport, mistakes, importText, applyImport, startNewLog,
       card: id => cards().get(registry.lesionOf(id)) || null,
       pace: () => analytics.secondsPerCase(S().events), exportText: () => transfer.exportText(S(), now())
     });

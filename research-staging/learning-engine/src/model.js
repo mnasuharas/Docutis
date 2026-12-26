@@ -6,9 +6,12 @@
 })(typeof window !== "undefined" ? window : globalThis, function (calendar, confidence, integrity, scheduler) {
   "use strict";
   const FORMAT = "docutis-learning-engine";
-  const VERSION = 1;
+  const VERSION = 2; // 1: v0.1. 2: adds assessment level, specific diagnosis and the form in which a choice was recorded.
   const SOURCES = Object.freeze(["engine", "focus", "blick", "training", "practice", "case", "atlas", "contrast", "pattern", "reference", "differential"]);
   const OUTCOMES = Object.freeze(["correct", "incorrect", "insufficient"]);
+  const ORIGINS = Object.freeze(["learning-v2", "adapter"]);
+  const LEVELS = Object.freeze(["standard", "advanced"]);
+  const DETAILS = Object.freeze(["correct", "incorrect", "insufficient", "not_assessed"]);
   const BASES = Object.freeze(["unset", "none_declared", "imported", "unknown", "demo"]);
   const validCase = id => typeof id === "string" && /^case-[a-zA-Z0-9_-]{1,100}$/.test(id);
   const validId = id => typeof id === "string" && /^[\w:.-]{1,240}$/.test(id);
@@ -16,13 +19,13 @@
   const isObject = v => Boolean(v) && typeof v === "object" && !Array.isArray(v);
   const oneOf = (list, v) => list.includes(v) ? v : null;
 
-  const defaults = () => ({ intervals: scheduler.cleanConfig(null), newPerDay: 10, reviewsPerDay: 0, startHour: 0, retryInSession: true, lang: null, theme: null });
+  const defaults = () => ({ intervals: scheduler.cleanConfig(null), newPerDay: 10, reviewsPerDay: 0, startHour: 0, retryInSession: true, assessment: "standard", lang: null, theme: null });
   function cleanSettings(raw) {
     const d = defaults(), s = isObject(raw) ? raw : {};
     const int = (v, lo, hi, fallback) => Number.isInteger(v) && v >= lo && v <= hi ? v : fallback;
     return {
       intervals: scheduler.cleanConfig(s.intervals), newPerDay: int(s.newPerDay, 0, 200, d.newPerDay), reviewsPerDay: int(s.reviewsPerDay, 0, 500, d.reviewsPerDay),
-      startHour: int(s.startHour, 0, 6, d.startHour), retryInSession: s.retryInSession !== false,
+      startHour: int(s.startHour, 0, 6, d.startHour), retryInSession: s.retryInSession !== false, assessment: oneOf(LEVELS, s.assessment) || d.assessment,
       lang: oneOf(["tr", "de", "en"], s.lang), theme: oneOf(["light", "dark"], s.theme)
     };
   }
@@ -34,13 +37,23 @@
     if (!outcome) return null;
     return { outcome, pick: validGroup(raw.pick) ? raw.pick : null };
   }
+  /* How the module recorded the choice. A position in a shuffled list names no diagnosis, so it never becomes a pick. */
+  function cleanChosen(raw) {
+    if (!isObject(raw)) return null;
+    if (raw.basis === "case" && validCase(raw.value) || raw.basis === "label" && validGroup(raw.value) || raw.basis === "position" && Number.isInteger(raw.value) && raw.value >= 0 && raw.value < 20) return { basis: raw.basis, value: raw.value };
+    return null;
+  }
+  function cleanDetail(raw) {
+    if (!isObject(raw) || !DETAILS.includes(raw.outcome)) return null;
+    return { outcome: raw.outcome, pick: validGroup(raw.pick) ? raw.pick : null };
+  }
   /* Returns a clean copy with known fields only, or null. Free text is never accepted. */
   function cleanEvent(raw) {
     if (!isObject(raw) || !validId(raw.id) || !validCase(raw.caseId) || !SOURCES.includes(raw.source) || !integrity.KINDS.includes(raw.kind)) return null;
     if (!Number.isFinite(raw.at) || raw.at < 0 || raw.at > 8.64e15 || !calendar.isDay(raw.day)) return null;
     const event = { id: raw.id, kind: raw.kind, caseId: raw.caseId, source: raw.source, at: raw.at, day: raw.day };
     if (raw.synthetic === true) event.synthetic = true;
-    if (raw.origin === "learning-v2") event.origin = "learning-v2";
+    if (ORIGINS.includes(raw.origin)) event.origin = raw.origin;
     if (raw.kind === "impression") { event.first = cleanImpression(raw.first); return event.first ? event : null; }
     if (raw.kind !== "attempt") return event;
     const outcome = oneOf(OUTCOMES, raw.outcome);
@@ -53,6 +66,11 @@
       hard: raw.hard === true, help: Array.isArray(raw.help) ? raw.help.filter(h => h === "site" || h === "dermoscopy") : [],
       retry: raw.retry === true, seconds: Number.isFinite(raw.seconds) && raw.seconds > 0 && raw.seconds <= 3600 ? Math.round(raw.seconds) : null
     });
+    // Optional fields appear only where they were really recorded; older answers are never filled in.
+    if (raw.level === "advanced") event.level = "advanced";
+    const chosen = cleanChosen(raw.chosen), detail = cleanDetail(raw.detail);
+    if (chosen) event.chosen = chosen;
+    if (detail) event.detail = detail;
     if (event.reasons.length) event.blind = false; // Contradictory records are never blind.
     return event;
   }
@@ -79,6 +97,7 @@
         options: Array.isArray(item.options) ? item.options.filter(validGroup).slice(0, 6) : [],
         first: cleanImpression(item.first), pick: item.pick === "?" || validGroup(item.pick) ? item.pick : null,
         confidence: oneOf(confidence.LEVELS, item.confidence), help: Array.isArray(item.help) ? item.help.filter(h => h === "site" || h === "dermoscopy") : [],
+        level: oneOf(LEVELS, item.level) || "standard", detail: item.detail === "?" || validGroup(item.detail) ? item.detail : null,
         eventId: validId(item.eventId) ? item.eventId : null
       } : null
     };
@@ -87,7 +106,7 @@
   /* Never throws. Reports how many records had to be dropped instead of hiding it. */
   function clean(raw) {
     if (!isObject(raw) || raw.format !== FORMAT) return { ok: false, error: "format" };
-    if (raw.version !== VERSION) return { ok: false, error: Number(raw.version) > VERSION ? "newer" : "version" };
+    if (raw.version !== 1 && raw.version !== VERSION) return { ok: false, error: Number(raw.version) > VERSION ? "newer" : "version" };
     if (!Array.isArray(raw.events)) return { ok: false, error: "schema" };
     const state = empty(), seen = new Set(), lost = new Set();
     let dropped = 0, duplicates = 0;
@@ -109,5 +128,5 @@
   }
   const sameEvent = (a, b) => JSON.stringify(cleanEvent(a)) === JSON.stringify(cleanEvent(b));
 
-  return Object.freeze({ FORMAT, VERSION, SOURCES, OUTCOMES, BASES, validCase, validGroup, defaults, cleanSettings, empty, cleanEvent, clean, sameEvent });
+  return Object.freeze({ FORMAT, VERSION, SOURCES, ORIGINS, LEVELS, OUTCOMES, BASES, validCase, validGroup, defaults, cleanSettings, empty, cleanEvent, clean, sameEvent });
 });

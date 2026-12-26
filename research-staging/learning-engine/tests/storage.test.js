@@ -1,9 +1,11 @@
 "use strict";
 const test = require("node:test"), assert = require("node:assert/strict");
-const { store: S, model, transfer, bench, memory, event, load } = require("./helpers");
+const { store: S, codec, model, transfer, bench, memory, event, load } = require("./helpers");
 const NS = "docutis-research-learning-v01";
 const ctx = b => ({ now: b.clock.ms, timeZone: "UTC", startHour: 0, groupOfCase: b.registry.groupOfCase, knownCase: id => b.registry.cases.has(id) });
 const plain = v => JSON.parse(JSON.stringify(v));
+const plainState = b => plain(b.store.state); // the form that v0.1 exported
+const onDisk = text => codec.decode(JSON.parse(text));
 function filled() {
   const b = bench(), ids = b.registry.lesions.slice(0, 5);
   b.answer(ids[0], "correct", { confidence: "high" }); b.answer(ids[1], "incorrect", { confidence: "high", first: "correct" }); b.answer(ids[2], "insufficient");
@@ -29,7 +31,7 @@ test("export and import round trip keeps every answer, mark and setting", () => 
   assert.deepEqual(b.engine.applyImport(parsed, { mode: "replace" }), { ok: true });
   for (const key of ["events", "bookmarks", "suspended", "later", "settings", "historyBasis"]) assert.deepEqual(plain(b.store.state[key]), plain(a.store.state[key]), key);
   assert.deepEqual([...b.engine.cards()], [...a.engine.cards()]);
-  assert.equal(JSON.parse(text).session, null);
+  assert.equal(JSON.parse(text).state.session, null);
 });
 test("importing the same file twice adds nothing", () => {
   const b = filled(), n = b.store.state.events.length, parsed = b.engine.importText(b.engine.exportText());
@@ -39,7 +41,7 @@ test("importing the same file twice adds nothing", () => {
   assert.equal(b.store.append(b.store.state.events[0]), null, "a duplicate event is refused");
 });
 test("a differing record is reported; the learner decides which one stays", () => {
-  const b = filled(), raw = JSON.parse(b.engine.exportText()), i = raw.events.findIndex(e => e.kind === "attempt" && e.outcome === "incorrect");
+  const b = filled(), raw = plainState(b), i = raw.events.findIndex(e => e.kind === "attempt" && e.outcome === "incorrect");
   raw.events[i].outcome = "correct";
   const parsed = b.engine.importText(JSON.stringify(raw));
   assert.equal(parsed.preview.conflicts.length, 1);
@@ -95,12 +97,12 @@ test("records from the future are skipped and make their case unknown", () => {
   assert.deepEqual([parsed.future, parsed.incoming.events.length, parsed.incoming.prior], [1, 0, ["case-b20261203-06"]]);
 });
 test("synthetic data never mixes with real progress", () => {
-  const b = filled(), raw = JSON.parse(b.engine.exportText()); raw.synthetic = true;
+  const b = filled(), raw = plainState(b); raw.synthetic = true;
   const parsed = b.engine.importText(JSON.stringify(raw));
   for (const mode of ["merge", "replace"]) assert.deepEqual(b.engine.applyImport(parsed, { mode }), { ok: false, error: "synthetic" });
 });
 test("free text and identifying fields are dropped on import", () => {
-  const b = filled(), raw = JSON.parse(b.engine.exportText());
+  const b = filled(), raw = plainState(b);
   raw.patient = "Example Name"; raw.events.forEach(e => { e.note = "Example Name"; }); raw.settings.name = "Example Name";
   b.engine.applyImport(b.engine.importText(JSON.stringify(raw)), { mode: "replace" });
   assert.equal(b.storage.data[NS].includes("Example Name"), false);
@@ -115,14 +117,14 @@ test("corrupt storage is kept, reported and not overwritten", () => {
   }
 });
 test("readable records survive next to damaged ones", () => {
-  const b = filled(), raw = JSON.parse(b.storage.data[NS]), lost = raw.events[0].caseId;
+  const b = filled(), raw = onDisk(b.storage.data[NS]), lost = raw.events[0].caseId;
   raw.events[0].day = "nonsense"; raw.events.push(null, { kind: "attempt" });
   const m = memory({ [NS]: JSON.stringify(raw) }), s = S.create(m);
   assert.deepEqual([s.health, s.dropped, s.state.events.length], ["ok", 3, raw.events.length - 3]);
   assert.ok(s.state.prior.includes(lost)); assert.ok(m.data[NS + ".corrupt"]);
 });
 test("a newer version is left untouched", () => {
-  const raw = '{"format":"docutis-learning-engine","version":2,"events":[]}', m = memory({ [NS]: raw }), s = S.create(m);
+  const raw = '{"format":"docutis-learning-engine","version":3,"events":[]}', m = memory({ [NS]: raw }), s = S.create(m);
   assert.equal(s.health, "newer"); assert.equal(s.save(), false); assert.equal(m.data[NS], raw);
 });
 test("a full storage keeps the last saved state and withdraws the blind flag", () => {
@@ -134,7 +136,7 @@ test("a full storage keeps the last saved state and withdraws the blind flag", (
   assert.deepEqual(b.store.reset(), { ok: false, error: "backup" }, "no destructive step without a backup");
   assert.equal(b.store.state.events.length > 4, true);
   m.setItem = set; b.store.save();
-  assert.equal(b.store.health, "ok"); assert.ok(m.data[NS].includes(e.id));
+  assert.equal(b.store.health, "ok"); assert.ok(onDisk(m.data[NS]).events.some(x => x.id === e.id));
 });
 test("disabled storage falls back to memory", () => {
   for (const storage of [null, { getItem() { throw new Error("denied"); }, setItem() { throw new Error("denied"); } }]) {
@@ -154,7 +156,7 @@ test("reset makes a backup, keeps language and theme, and can be undone", () => 
 test("two tabs join their answers; a reset in one tab is respected by the other", () => {
   const m = memory(), a = bench({ storage: m }), b = bench({ storage: m, basis: null, seed: 9 }), [x, y, z] = a.registry.lesions;
   a.answer(x, "correct"); b.answer(y, "incorrect");
-  const cases = () => new Set(JSON.parse(m.data[NS]).events.map(e => e.caseId));
+  const cases = () => new Set(onDisk(m.data[NS]).events.map(e => e.caseId));
   assert.deepEqual(cases(), new Set([x, y]));
   a.store.reset(); b.answer(z, "correct");
   assert.equal(cases().has(x), false, "deleted answers do not come back");

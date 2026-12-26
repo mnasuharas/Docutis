@@ -31,6 +31,7 @@
     const li = document.createElement("li"); li.textContent = (error ? "✗ " : "✓ ") + name + (error ? " — " + error : ""); if (error) li.className = "bad"; document.getElementById("log").append(li);
   }
   const answer = async (right, level) => {
+    await until(() => $("[data-pick]"), "answers"); // the case record loads first
     const item = state().session.item, group = app().registry.groupOfCase(item.caseId), pick = right === null ? "?" : right ? group : item.options.find(o => o !== group);
     await click('[data-pick="' + pick + '"]'); if (level) await click('.dle-conf [data-key="' + level + '"]'); await click("#dle-check");
   };
@@ -44,8 +45,8 @@
   await check("full review: first impression, final answer, reveal, summary, saved schedule", async () => {
     await open("lang=en"); await click(".dle-basis .dle-btn"); await click("#dle-start");
     ok(!$("#dle-check") && !$(".dle-explain"), "final step visible too early");
-    const id = state().session.item.caseId, label = app().registry.cases.get(id).record.diagnosisLabel;
-    ok($(".dle-photo img").alt.includes("without diagnosis") && !d.title.includes(label), "diagnosis leaks before the answer");
+    const id = state().session.item.caseId, label = app().registry.cases.get(id).label;
+    await until(() => $(".dle-photo img"), "picture"); ok($(".dle-photo img").alt.includes("without diagnosis") && !d.title.includes(label), "diagnosis leaks before the answer");
     await answer(true, "high");
     ok($(".dle-serif").textContent === label, "recorded diagnosis missing"); ok(d.body.textContent.includes(app().t("en", "blind_yes")), "blind note missing");
     eq(app().engine.card(id).due, "2027-01-02", "next review");
@@ -54,7 +55,7 @@
   });
   await check("an interrupted session continues after a reload", async () => {
     await open("lang=en"); await click(".dle-basis .dle-btn"); await click("#dle-start"); await answer(true); await click("#dle-next");
-    const id = state().session.item.caseId; await click('[data-pick="?"]'); await open("lang=en"); await click("#dle-resume");
+    const id = state().session.item.caseId; await until(() => $('[data-pick="?"]'), "answers"); await click('[data-pick="?"]'); await open("lang=en"); await click("#dle-resume"); await until(() => $("[data-pick]"), "answers");
     eq([state().session.item.caseId, $('[data-pick="?"]').getAttribute("aria-pressed")], [id, "true"], "session");
   });
   await check("not enough information is a separate outcome", async () => {
@@ -68,15 +69,43 @@
   });
   await check("mistakes: image opens only on request; bookmark, suspend, pairs, filter and repeat work", async () => {
     await open("demo=1&lang=en", "mistakes"); ok(!$(".dle-mistake img"), "image visible without a request");
-    const total = $$(".dle-mistake").length; await click(".dle-mistake [data-flip^=img]"); ok($(".dle-mistake img"), "image did not open"); ok(d.activeElement.dataset.flip, "focus lost");
-    await click(".dle-mistake [data-flip^=exp]"); ok($(".dle-mistake .dle-explain li"), "no explanation");
+    const total = $$(".dle-mistake").length; await click(".dle-mistake [data-flip^=img]"); await until(() => $(".dle-mistake img"), "picture"); ok($(".dle-mistake img"), "image did not open"); ok(d.activeElement.dataset.flip, "focus lost");
+    await click(".dle-mistake [data-flip^=exp]"); await until(() => $(".dle-mistake .dle-explain"), "explanation"); ok($(".dle-mistake .dle-explain li"), "no explanation");
     const mark = $(".dle-mistake [data-mark^=suspended]"), key = mark.dataset.mark; const was = mark.getAttribute("aria-pressed"); await click(mark); ok($('[data-mark="' + key + '"]').getAttribute("aria-pressed") !== was, "suspend");
     await click('[data-key="pairs"]'); ok($$(".dle-pair").length > 3, "pairs"); await click("#dle-mhigh"); ok($("#dle-mhigh").checked, "filter"); await click('[data-key="list"]'); ok($$(".dle-mistake").length <= total, "filter has no effect");
-    await click(".dle-mistake .is-primary"); ok($(".dle-answers"), "repeat did not start");
+    await click(".dle-mistake .is-primary"); await until(() => $(".dle-answers"), "answers"); ok($(".dle-answers"), "repeat did not start");
   });
   await check("custom review: diagnosis filter warns and is not blind", async () => {
     await open("lang=en"); await click(".dle-basis .dle-btn"); $(".dle-custom").open = true; const s = $('select[name="group"]'); s.value = "melanoma"; s.dispatchEvent(new w.Event("change")); await wait(20);
     ok(![...$$(".dle-custom .dle-hint")].some(n => n.hidden), "no warning"); await click("#dle-custom-start"); eq(app().registry.groupOfCase(state().session.item.caseId), "melanoma", "filter"); await answer(true); ok(!state().events.find(e => e.kind === "attempt").blind, "blind");
+  });
+  await check("start: no case record and no dictionary is loaded before a case is opened", async () => {
+    for (const l of ["tr", "de", "en"]) {
+      await open("lang=" + l); await click(".dle-basis .dle-btn");
+      const big = () => w.performance.getEntriesByType("resource").map(e => e.name.split("/").pop().split("?")[0]).filter(n => /locale|case-index|pattern-data/.test(n)).concat(app().source.loadedChunks().filter(n => n.startsWith("case-chunks/")));
+      await go("mistakes"); await go("progress"); await go("today"); eq(big(), [], l + " loaded early");
+      await click("#dle-start"); await until(() => $("[data-pick]"), "answers"); ok(app().source.loadedChunks().filter(n => n.startsWith("case-chunks/")).length <= 2, "too many case files");
+      await click("[data-pick='?']"); await click("#dle-check"); await until(() => $(".dle-explain"), "explanation"); ok(!/\{\w+\}|undefined|null/.test($(".dle-main").textContent), "raw value"); clean();
+    }
+  });
+  await check("a case that fails to load records nothing and can be tried again", async () => {
+    await open("lang=en"); await click(".dle-basis .dle-btn");
+    const append = w.document.head.append; w.document.head.append = n => { setTimeout(() => n.onerror ? n.onerror() : n.dispatchEvent(new w.Event("error")), 5); };
+    await click("#dle-start"); await until(() => $("[data-retry]"), "message"); ok(!$("[data-pick]"), "answers without a case"); eq(state().events.length, 0, "recorded");
+    w.document.head.append = append; await click("[data-retry]"); await until(() => $("[data-pick]"), "second try"); await until(() => state().events.some(e => e.kind === "image"), "image");
+  });
+  await check("advanced level: asks for the specific diagnosis only after a group choice and never against the schedule", async () => {
+    await open("lang=en"); await click(".dle-basis .dle-btn"); await click('.dle-level [data-key="advanced"]'); ok(state().settings.assessment === "advanced", "level");
+    const run = async (id, group, detail) => { app().engine.stop(); app().engine.begin([id]); await go("review"); await until(() => $("[data-pick]") && state().session.item.caseId === id, "answers"); ok(!$("[data-detail]"), "shown before a choice"); await click('[data-pick="' + group + '"]'); const n = $$("[data-detail]").length; if (detail) await click('[data-detail="' + detail + '"]'); await click("#dle-check"); const e = state().events.filter(x => x.kind === "attempt").pop(); return { n, e }; };
+    let r = await run("case-g22-01", "cutaneous-haemorrhage", "subcorneal-haematoma"); eq([r.n, r.e.outcome, r.e.detail.outcome], [3, "correct", "incorrect"], "wrong specific answer"); eq(app().engine.card("case-g22-01").lastErrorDay || null, null, "schedule counted it as an error");
+    r = await run("case-g21-07", "lentigo-maligna"); eq([r.n, r.e.detail || null], [0, null], "lentigo maligna must not be split"); ok($("#dle-support"), "no reason shown");
+    r = await run("case-g18-01", "melanoma", "acral-melanoma"); eq([r.n, r.e.detail.outcome], [5, "not_assessed"], "unspecific source");
+    await go("progress"); ok($(".dle-main").textContent.includes(app().t("en", "detail_card")), "no card");
+  });
+  await check("storage: size is shown, an old v0.1 record is read, a full store deletes nothing", async () => {
+    const day = "2026-12-20", id = "case-g18-01", old = { format: "docutis-learning-engine", version: 1, rev: 3, epoch: 0, historyBasis: "none_declared", events: [{ id: "engine:" + id + ":attempt:a-1", kind: "attempt", caseId: id, source: "engine", at: Date.parse(day + "T10:00:00Z"), day, outcome: "correct", pick: "melanoma", first: null, confidence: "high", confidenceRaw: { value: "high", scale: "engine-3" }, blind: true, reasons: [], hard: false, help: [], retry: false, seconds: 9 }], prior: [], bookmarks: {}, later: {}, suspended: {}, settings: {}, session: null };
+    localStorage.setItem(NS, JSON.stringify(old)); await open("lang=en", "settings"); eq([app().store.health, state().events.length, state().events[0].blind], ["ok", 1, true], "v0.1"); ok($("#dle-storage progress"), "no meter"); ok(!$("#dle-newlog"), "offered too early");
+    app().engine.setBasis("none_declared"); ok(JSON.parse(localStorage.getItem(NS)).pack === 1, "not packed"); await open("lang=en", "settings"); eq([state().events.length, state().events[0].confidence], [1, "high"], "packed form");
   });
   await check("settings: invalid intervals are refused, valid ones move due dates", async () => {
     await open("demo=1&lang=en", "settings"); const f = $("form"); f.elements.ladder.value = "30, 14"; f.requestSubmit(); await wait(20); ok(!$("form .dle-error").hidden, "no error"); f.elements.ladder.value = "10, 20, 40"; f.elements.confident.value = "5"; f.requestSubmit(); await wait(20);
@@ -100,12 +129,12 @@
   await check("without storage the page still works", async () => {
     await open("lang=en&storage=off"); ok($(".dle-notice.is-warn"), "no message"); await click("#dle-start"); await answer(true); ok($(".dle-serif"), "no feedback"); ok(!localStorage.getItem(NS), "wrote to storage");
   });
-  await check("layout: no horizontal overflow and 44px targets from 320 to 1920px in three languages", async () => {
+  await check("layout: no horizontal overflow and 44px targets at 320, 375, 390 and 430px in three languages and up to 1920px", async () => {
     const bad = [];
-    for (const [width, lang] of [[320, "de"], [320, "tr"], [360, "en"], [390, "tr"], [768, "de"], [1024, "de"], [1440, "tr"], [1920, "de"]]) {
+    for (const [width, lang] of [320, 375, 390, 430].flatMap(n => ["tr", "de", "en"].map(l => [n, l])).concat([[768, "de"], [1024, "de"], [1440, "tr"], [1920, "de"]])) {
       await open("demo=1&lang=" + lang, "today", width, 800);
       for (const v of VIEWS.concat("review", "feedback")) {
-        if (v === "review") { await go("today"); await click("#dle-start"); } else if (v === "feedback") await answer(false, "high"); else await go(v);
+        if (v === "review") { state().settings.assessment = "advanced"; app().engine.stop(); app().engine.begin(["case-g22-01", "case-g26-04"]); await go("review"); await until(() => $("[data-pick]"), "answers"); await click('[data-pick="cutaneous-haemorrhage"]'); ok($$("[data-detail]").length === 3, "no specific question"); } else if (v === "feedback") await answer(false, "high"); else await go(v);
         if (v === "today") $(".dle-custom").open = true;
         if (d.documentElement.scrollWidth > width) bad.push(width + " " + lang + " " + v + " overflow " + d.documentElement.scrollWidth);
         for (const n of $$("button, select, summary, .dle-nav a, .dle-check, input:not([type=checkbox])")) { const r = n.getBoundingClientRect(); if (r.width && r.height < 43.5) bad.push(width + " " + v + " " + (n.id || n.className || n.tagName) + " " + r.height.toFixed(0) + "px"); }

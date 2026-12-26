@@ -1,11 +1,13 @@
 /* The only code that touches browser storage. Uses its own namespace and refuses every other key. */
 (function (root, factory) {
   "use strict";
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./model"));
-  else (root.DLE = root.DLE || {}).store = factory(root.DLE.model);
-})(typeof window !== "undefined" ? window : globalThis, function (model) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./model"), require("./codec"));
+  else (root.DLE = root.DLE || {}).store = factory(root.DLE.model, root.DLE.codec);
+})(typeof window !== "undefined" ? window : globalThis, function (model, codec) {
   "use strict";
   const NAMESPACE = "docutis-research-learning-v01";
+  // The browser gives one site about 5 million characters, shared with the production pages. The prototype stops well before that.
+  const LIMIT = 1500000, NEAR = 0.8;
   const isQuota = e => Boolean(e) && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
 
   function create(storage, options = {}) {
@@ -17,10 +19,13 @@
     const remove = key => storage.removeItem(guard(key));
 
     let state = model.empty();
-    let health = "ok"; // ok | disabled | corrupt | newer | quota
+    const limit = options.limit || LIMIT;
+    let size = 0;      // characters of the last written or read state
+    let health = "ok"; // ok | disabled | corrupt | newer | quota | full
     let dropped = 0, knownRev = 0;
 
-    const writable = () => health === "ok" || health === "quota";
+    const writable = () => health === "ok" || health === "quota" || health === "full";
+    const encode = codec.encoder(), pack = () => JSON.stringify(encode(state));
     function load() {
       dropped = 0;
       if (!storage) { health = "disabled"; return state; }
@@ -28,13 +33,13 @@
       try { raw = get(KEYS.state); } catch { health = "disabled"; return state; }
       if (raw === null || raw === undefined) { state = model.empty(); health = "ok"; knownRev = 0; return state; }
       let parsed;
-      try { parsed = JSON.parse(raw); } catch { return quarantine(raw); }
+      try { parsed = codec.decode(JSON.parse(raw)); } catch { return quarantine(raw); }
       const result = model.clean(parsed);
       if (!result.ok) {
         if (result.error === "newer") { state = model.empty(); health = "newer"; return state; }
         return quarantine(raw);
       }
-      state = result.state; knownRev = state.rev; health = "ok"; dropped = result.dropped;
+      state = result.state; knownRev = state.rev; health = "ok"; size = raw.length; dropped = result.dropped;
       if (dropped) { try { set(KEYS.corrupt, raw); } catch { /* The readable part still loads. */ } }
       return state;
     }
@@ -47,7 +52,7 @@
     /* Another tab may have saved in the meantime: join its answers instead of overwriting them. */
     function absorb(fresh) {
       let other;
-      try { other = model.clean(JSON.parse(get(KEYS.state))); } catch { return; }
+      try { other = model.clean(codec.decode(JSON.parse(get(KEYS.state)))); } catch { return; }
       if (!other.ok || other.state.rev === knownRev) return;
       if (other.state.epoch !== state.epoch) { // The other tab reset, replaced or restored the data: follow it.
         const session = state.session;
@@ -69,8 +74,11 @@
       try {
         absorb(fresh);
         state.rev += 1;
-        set(KEYS.state, JSON.stringify(state));
-        knownRev = state.rev; health = "ok";
+        const text = pack();
+        // Too large: the last saved state stays as it is, the new answer stays in this window, and the page says so. Nothing is deleted.
+        if (text.length > limit) { state.rev -= 1; health = "full"; return false; }
+        set(KEYS.state, text);
+        knownRev = state.rev; size = text.length; health = "ok";
         return true;
       } catch (error) { health = isQuota(error) ? "quota" : "disabled"; return false; }
     }
@@ -95,10 +103,22 @@
     function commit(next, { withoutBackup = false } = {}) {
       if (!backup() && !withoutBackup) return { ok: false, error: "backup" };
       const previous = state, previousHealth = health;
+      let before = null;
+      try { before = get(KEYS.state); } catch { /* handled below */ }
       state = next;
       // A deliberate replacement must not absorb the state that it replaces.
-      try { set(KEYS.state, JSON.stringify(Object.assign(state, { rev: Math.max(knownRev, previous.rev) + 1, epoch: previous.epoch + 1 }))); }
-      catch (error) { state = previous; health = previousHealth; return { ok: false, error: isQuota(error) ? "quota" : "storage" }; }
+      try {
+        Object.assign(state, { rev: Math.max(knownRev, previous.rev) + 1, epoch: previous.epoch + 1 });
+        const text = pack();
+        if (text.length > limit) { state = previous; health = previousHealth; return { ok: false, error: "full" }; }
+        set(KEYS.state, text);
+        if (get(KEYS.state) !== text) throw new Error("read back"); // what was written must be what is there
+        size = text.length;
+      } catch (error) {
+        state = previous; health = previousHealth;
+        try { if (before !== null && get(KEYS.state) !== before) set(KEYS.state, before); } catch { /* The safety copy is still there. */ }
+        return { ok: false, error: isQuota(error) ? "quota" : "storage" };
+      }
       knownRev = state.rev; health = "ok"; dropped = 0;
       return { ok: true };
     }
@@ -109,17 +129,24 @@
     };
     function restore() {
       let result;
-      try { result = model.clean(JSON.parse(get(KEYS.backup))); } catch { return { ok: false, error: "none" }; }
+      try { result = model.clean(codec.decode(JSON.parse(get(KEYS.backup)))); } catch { return { ok: false, error: "none" }; }
       return result.ok ? commit(result.state) : { ok: false, error: result.error };
     }
     const rawCorrupt = () => { try { return get(KEYS.corrupt); } catch { return null; } };
     const dropCorrupt = () => { try { remove(KEYS.corrupt); return true; } catch { return false; } };
 
+    /* Characters used by each stored copy, and roughly how many more answers fit at the size of the learner's own answers. */
+    function usage() {
+      const len = key => { try { return (storage && get(key) || "").length; } catch { return 0; } };
+      const answers = state.events.reduce((n, e) => n + (e.kind === "attempt" ? 1 : 0), 0), each = answers >= 20 ? Math.max(40, size / answers) : 130;
+      return { state: size, backup: len(KEYS.backup), corrupt: len(KEYS.corrupt), limit, ratio: size / limit, near: size >= limit * NEAR, room: Math.max(0, Math.floor((limit - size) / each)) };
+    }
+
     load();
     return Object.freeze({
-      KEYS, load, save, append, backup, hasBackup, commit, reset, restore, rawCorrupt, dropCorrupt,
+      KEYS, load, save, append, backup, hasBackup, commit, reset, restore, rawCorrupt, dropCorrupt, usage,
       get state() { return state; }, get health() { return health; }, get dropped() { return dropped; },
-      get storageOk() { return writable() && health !== "quota"; }
+      get storageOk() { return writable() && health !== "quota" && health !== "full"; }
     });
   }
   /* Stable join by time. Events that were already stored keep their relative order. */
@@ -133,5 +160,5 @@
     }
     return out.concat(extra.slice(i));
   }
-  return Object.freeze({ NAMESPACE, create, mergeEvents, isQuota });
+  return Object.freeze({ NAMESPACE, LIMIT, create, mergeEvents, isQuota });
 });

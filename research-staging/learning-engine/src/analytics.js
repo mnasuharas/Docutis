@@ -78,7 +78,10 @@
       const s = statusOf(id);
       if (s.state === "suspended") timing.suspended += 1; else if (s.timing === "due" || s.timing === "overdue") timing[s.timing] += 1;
     }
+    const specific = answered.filter(r => r.event.detail), asked = specific.filter(r => r.event.detail.outcome !== "not_assessed");
+    const tallied = bucket(); asked.forEach(r => { tallied[r.event.detail.outcome] += 1; });
     return {
+      detail: { any: specific.length > 0, rate: rate(tallied), notAssessed: specific.length - asked.length },
       studied: new Set(rows.map(r => r.lesion)).size, reviewed: new Set(rows.filter(r => r.type === "review").map(r => r.lesion)).size,
       unseen: registry.lesions.filter(id => !studied.has(id)).length, total: registry.lesions.length, timing,
       first: tally(rows.filter(r => r.type === "first")), firstOpen: tally(rows.filter(r => r.type === "first_open")), review: tally(rows.filter(r => r.type === "review")),

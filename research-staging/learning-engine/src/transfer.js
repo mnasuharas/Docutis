@@ -1,9 +1,9 @@
 /* Export, import preview and merge. Reads only text that the learner supplied. Never reads production storage. */
 (function (root, factory) {
   "use strict";
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./model"), require("./store"), require("./calendar"), require("./confidence"), require("./integrity"));
-  else (root.DLE = root.DLE || {}).transfer = factory(root.DLE.model, root.DLE.store, root.DLE.calendar, root.DLE.confidence, root.DLE.integrity);
-})(typeof window !== "undefined" ? window : globalThis, function (model, store, calendar, confidence, integrity) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./model"), require("./codec"), require("./store"), require("./calendar"), require("./confidence"), require("./integrity"));
+  else (root.DLE = root.DLE || {}).transfer = factory(root.DLE.model, root.DLE.codec, root.DLE.store, root.DLE.calendar, root.DLE.confidence, root.DLE.integrity);
+})(typeof window !== "undefined" ? window : globalThis, function (model, codec, store, calendar, confidence, integrity) {
   "use strict";
   const MAX_CHARS = 8000000;
   const FUTURE = 2 * calendar.DAY;
@@ -13,10 +13,45 @@
   });
   const isObject = v => Boolean(v) && typeof v === "object" && !Array.isArray(v);
 
+  /* Backup file. backupVersion describes this wrapper, state.version the learning data, state.pack the row form.
+     The check value finds damaged, shortened or edited files. It is not a protection against a deliberate forgery. */
+  const BACKUP = "docutis-learning-backup", BACKUP_VERSION = 1;
+  function checksum(text) {
+    let a = 2166136261, b = 5381;
+    for (let i = 0; i < text.length; i += 1) { const c = text.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; }
+    return (a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0");
+  }
+  const count = events => ({ events: events.length, attempts: events.filter(e => e.kind === "attempt").length, cases: new Set(events.map(e => e.caseId)).size });
   function exportText(state, now) {
-    const copy = JSON.parse(JSON.stringify(state));
-    copy.session = null; // An open session belongs to this device.
-    return JSON.stringify(Object.assign(copy, { exportedAt: new Date(now).toISOString(), synthetic: state.historyBasis === "demo" }), null, 1);
+    const copy = JSON.parse(JSON.stringify(codec.encode(Object.assign({}, state, { session: null })))); // An open session belongs to this device.
+    return JSON.stringify({
+      format: BACKUP, backupVersion: BACKUP_VERSION, app: "docutis-learning-engine", createdAt: new Date(now).toISOString(), synthetic: state.historyBasis === "demo",
+      counts: count(state.events), checksum: checksum(JSON.stringify(copy)), state: copy
+    }, null, 1);
+  }
+  /* Checks the wrapper and returns the plain learning data. Nothing damaged is read in part. */
+  function openBackup(raw) {
+    if (!Number.isInteger(raw.backupVersion)) return { ok: false, error: "schema" };
+    if (raw.backupVersion > BACKUP_VERSION) return { ok: false, error: "newer" };
+    if (!isObject(raw.state) || checksum(JSON.stringify(raw.state)) !== raw.checksum) return { ok: false, error: "damaged" };
+    let state;
+    try { state = codec.decode(raw.state); } catch { return { ok: false, error: "damaged" }; }
+    const result = model.clean(state);
+    if (result.ok && (result.dropped || !isObject(raw.counts) || count(result.state.events).events !== raw.counts.events)) return { ok: false, error: "damaged" };
+    return result.ok ? Object.assign(result, { createdAt: typeof raw.createdAt === "string" ? raw.createdAt : null }) : result;
+  }
+
+  /* What the old record really says about the choice. Focus kept a position in a list that is shuffled per case and
+     depends on the case text of that day, so the diagnosis behind it stays unknown. Training kept nothing. */
+  const chosenOf = e => model.validCase(e.finalPick) ? { basis: "case", value: e.finalPick } : Number.isInteger(e.choice) ? { basis: "position", value: e.choice } : null;
+  /* The same answer recorded twice: once live with the diagnosis, once from the old log without it. */
+  function richer(mine, theirs) {
+    if ((mine.origin === "adapter") === (theirs.origin === "adapter") || ["kind", "caseId", "source", "outcome"].some(k => mine[k] !== theirs[k])) return null;
+    const [live, log] = mine.origin === "adapter" ? [mine, theirs] : [theirs, mine];
+    if (live.kind !== "attempt") return live;
+    if (live.pick && log.pick && live.pick !== log.pick || live.confidence && log.confidence && live.confidence !== log.confidence) return null;
+    const blind = live.blind && log.blind; // the more careful of the two statements
+    return Object.assign({}, live, { blind, reasons: blind ? [] : [...new Set([...live.reasons, ...log.reasons])] });
   }
 
   /* learning-history.js v2 -> engine events. groupOfCase resolves a picked case id to its diagnosis group. */
@@ -44,7 +79,7 @@
         Object.assign(out, {
           outcome: e.final, pick: pick(e.finalPick), first: e.first ? { outcome: e.first, pick: pick(e.firstPick) } : null,
           confidenceRaw: level.level ? { value: level.raw, scale: level.scale } : null,
-          blind: e.blind === true && !reasons.length, reasons, help: [e.additional && "site", e.dermoscopy && "dermoscopy"].filter(Boolean)
+          blind: e.blind === true && !reasons.length, reasons, chosen: chosenOf(e), help: [e.additional && "site", e.dermoscopy && "dermoscopy"].filter(Boolean)
         });
       }
       const cleaned = model.cleanEvent(out);
@@ -79,11 +114,11 @@
     let raw;
     try { raw = JSON.parse(text); } catch { return { ok: false, error: "json" }; }
     if (!isObject(raw)) return { ok: false, error: "format" };
-    let incoming, type, dropped = 0, duplicates = 0;
-    if (raw.format === model.FORMAT) {
-      const result = model.clean(raw);
+    let incoming, type, dropped = 0, duplicates = 0, createdAt = null;
+    if (raw.format === model.FORMAT || raw.format === BACKUP) { // The first form is an export from v0.1 or unwrapped data.
+      const result = raw.format === BACKUP ? openBackup(raw) : model.clean(codec.decode(raw));
       if (!result.ok) return result;
-      incoming = result.state; dropped = result.dropped; duplicates = result.duplicates; type = "engine";
+      incoming = result.state; dropped = result.dropped; duplicates = result.duplicates; type = "engine"; createdAt = result.createdAt && Number.isFinite(Date.parse(result.createdAt)) ? result.createdAt : null;
     } else {
       const bundle = isObject(raw.keys) ? raw.keys : raw;
       const keys = {};
@@ -113,7 +148,7 @@
     }
     const unknownCases = new Set(incoming.events.map(e => e.caseId).filter(id => ctx.knownCase && !ctx.knownCase(id)));
     const synthetic = raw.synthetic === true || incoming.historyBasis === "demo" || incoming.events.some(e => e.synthetic);
-    return { ok: true, type, incoming, dropped, duplicates, future: future.length, unknownCases: unknownCases.size, synthetic };
+    return { ok: true, type, incoming, dropped, duplicates, future: future.length, unknownCases: unknownCases.size, synthetic, createdAt };
   }
 
   /* Compares a parsed import with the current state. */
@@ -122,7 +157,7 @@
     let added = 0, same = 0; const conflicts = [];
     for (const e of parsed.incoming.events) {
       const mine = own.get(e.id);
-      if (!mine) added += 1; else if (model.sameEvent(mine, e)) same += 1; else conflicts.push(e.id);
+      if (!mine) added += 1; else if (model.sameEvent(mine, e) || richer(mine, e)) same += 1; else conflicts.push(e.id);
     }
     const days = parsed.incoming.events.map(e => e.day).sort();
     return {
@@ -156,7 +191,9 @@
     const own = new Map(next.events.map((e, i) => [e.id, i]));
     const added = [];
     for (const e of incoming.events) {
-      if (!own.has(e.id)) added.push(e);
+      if (!own.has(e.id)) { added.push(e); continue; }
+      const full = richer(next.events[own.get(e.id)], e);
+      if (full) next.events[own.get(e.id)] = full; // keeps the record that names the choice
       else if (options.conflicts === "incoming") next.events[own.get(e.id)] = e;
     }
     next.events = store.mergeEvents(next.events, added);
@@ -168,5 +205,5 @@
     if (a !== "demo" && b !== "unset") next.historyBasis = a === "unset" ? b : parsed.type === "history" && b === "imported" ? "imported" : rank.indexOf(b) < rank.indexOf(a) ? b : a;
     return { ok: true, state: recheck(next, lesionOf) };
   }
-  return Object.freeze({ PRODUCTION, MAX_CHARS, exportText, read, preview, apply, recheck, fromHistoryV2 });
+  return Object.freeze({ PRODUCTION, MAX_CHARS, BACKUP, BACKUP_VERSION, checksum, exportText, read, preview, apply, recheck, fromHistoryV2 });
 });

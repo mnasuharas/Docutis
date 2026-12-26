@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const here = path.join(__dirname, ".."), root = path.join(here, "../..");
-const DLE = Object.fromEntries(["calendar", "confidence", "integrity", "scheduler", "model", "store", "transfer", "analytics", "engine", "registry", "demo"].map(n => [n, require("../src/" + n)]));
+const DLE = Object.fromEntries(["calendar", "confidence", "codec", "adapter", "integrity", "scheduler", "model", "store", "transfer", "analytics", "engine", "registry", "demo", "source"].map(n => [n, require("../src/" + n)]));
 const links = require("../data/lesion-links");
 /* Production case files are evaluated in a sandbox: read only, no globals leak into the tests. */
 let production;
