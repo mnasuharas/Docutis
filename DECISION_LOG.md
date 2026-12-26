@@ -58,3 +58,11 @@ This log records durable architectural, UX, and medical-governance decisions so 
 ## ADR-011 — Draft-Isolated Annotation & Clinical Reasoning Provenance Model
 - **Status:** Accepted (2026-12-26, Phase 2.2 PR B & C)
 - **Decision:** Keep all unreviewed draft annotations (`docutis-draft-annotations-v1` in `localStorage`) and AI-drafted clinical reasoning (`reasoning-pilot-data.js`) strictly separated from production clinician-reviewed data (`DOCUTIS_VIEWER.verifiedAnnotations`, `review-status.json`). Require explicit provenance-tier tags (`source_documented`, `clinician_reviewed`, `draft_observation`, `disease_level`, `unavailable`) on every pilot statement and require human `docutis-human-clinical-review-v1` attestation via `clinician-review-workbench.html` before any decision is applied to `review-data.js`.
+
+## ADR-012 — Shared Learning History v2 & Diagnostic Hint vs. Exposure Separation
+- **Status:** Accepted (2026-12-26, Phase 2.2.1)
+- **Decision:** Consolidate cross-module learning activity into `learning-history.js` (`docutis-learning-v2`) with backward-compatible migration from legacy `docutis-ac-atlas-revealed-v1`, `docutis-weak-spot-v1`, and `docutis-blick-v1` without fabricating dates or blind flags. Separate study hints (`hint`) from actual answer exposure (`answer`), and track real image visibility (`observe`) rather than marking every case in a disease-specific queue as seen on page load.
+
+## ADR-013 — Image-Version-Bound Draft Annotations & Versioned Local Review History
+- **Status:** Accepted (2026-12-26, Phase 2.2.1)
+- **Decision:** Bind local draft annotations (`annotation-workbench.js`) to exact `imageId`, natural dimensions, and SHA-256 image digest; store local clinician review decisions (`clinician-review-policy.js`) as append-only versioned entries bound to both public `contentFingerprint` and local bundle digests; validate exported single-case candidate packets via read-only `scripts/validate-local-review.js`.
