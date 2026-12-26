@@ -4,6 +4,7 @@
   if (typeof module === "object" && module.exports) module.exports = text;
   else { root.DLE = root.DLE || {}; (root.DLE.i18n = root.DLE.i18n || {}).de = text; }
 })(typeof window !== "undefined" ? window : globalThis, {
+  "ins_s": "+{n} × nicht genug Information",
   "app": "Persönliches Lernen",
   "prototype": "Forschungsprototyp v0.1",
   "skip": "Zum Inhalt springen",
@@ -357,5 +358,5 @@
   "seen_case": "Fall mit dokumentierter Diagnose: {x}",
   "unseen_case": "Fall ohne gezeigte Diagnose",
   "pct": "{n} %",
-  "versus_short": "und"
+  "versus_short": "vs."
 });

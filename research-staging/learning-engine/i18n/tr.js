@@ -4,6 +4,7 @@
   if (typeof module === "object" && module.exports) module.exports = text;
   else { root.DLE = root.DLE || {}; (root.DLE.i18n = root.DLE.i18n || {}).tr = text; }
 })(typeof window !== "undefined" ? window : globalThis, {
+  "ins_s": "+{n} × bilgi yetersiz",
   "app": "Kişisel öğrenme",
   "prototype": "Araştırma prototipi v0.1",
   "skip": "İçeriğe geç",
@@ -178,7 +179,7 @@
   "next": "Sonraki vaka",
   "finish": "Özeti göster",
   "summary": "Oturum tamamlandı",
-  "summary_text": "{n} yanıttan {c} tanesi kayıtlı tanıyla uyumlu.",
+  "summary_text": "Yanıtların {c} / {n} oranında kayıtlı tanıyla uyumlu.",
   "summary_ins": "{n} vakada \"bilgi yeterli değil\" seçildi, ayrı sayıldı.",
   "summary_retry": "Bu oturumdaki {n} yineleme sayılmaz.",
   "back_today": "Bugün sayfasına dön",
@@ -221,10 +222,10 @@
   "acc_review_text": "Sonraki günler, vaka önceden biliniyor",
   "few": "Yüzde için yanıt sayısı az",
   "few_s": "az veri",
-  "ratio": "{n} yanıttan {c} doğru",
+  "ratio": "{c} / {n} doğru",
   "range": "olası aralık %{a}–{b}",
   "plus_ins": "ayrıca {n} × bilgi yeterli değil",
-  "open_first": "{n} ilk yanıt kör değildi ve ayrı tutulur ({c} doğru).",
+  "open_first": "{n} ilk yanıt kör değildi ve ayrı tutulur (doğru: {c}).",
   "practice_n": "Aynı gün yapılan {n} yineleme sayılmaz.",
   "ret_title": "Araya göre hatırlama",
   "ret_text": "Önceki yanıttan geçen güne göre tekrarlardaki doğru yanıtlar.",
@@ -271,7 +272,7 @@
   "c_pattern_insufficient": "Karşılaştırma için düşük ve yüksek güvenle en az 10'ar yanıt gerekir.",
   "c_descr": "Bu yalnızca kendi yanıtlarını betimler, istatistiksel test değildir.",
   "c_months": "Zaman içinde yüksek güvenli yanlışlar",
-  "c_month_row": "Yüksek güvenli {n} yanıttan {w} tanesi yanlış",
+  "c_month_row": "Yüksek güvenli yanıtlarda yanlış: {w} / {n}",
   "c_shift": "İlk izlenim ve son karar",
   "stayed_correct": "Baştan doğru",
   "corrected": "Sonradan doğruya döndü",
@@ -280,7 +281,7 @@
   "shift_other": "\"Bilgi yeterli değil\" içeren",
   "shift_none": "İlk izlenim kayıtlı değil",
   "c_practice": "Daha çok çalışılabilecek kategoriler",
-  "c_practice_row": "{n} yanıttan {w} yanlış, {h} tanesi yüksek güvenle",
+  "c_practice_row": "Yanlış: {w} / {n}, yüksek güvenle: {h}",
   "c_practice_none": "En az 5 yanıtı ve yanlışı olan kategori yok.",
   "c_small": "5'ten az yanıtı olan {n} kategori listelenmiyor.",
   "c_open": "Yüksek güvenli yanlışları aç",
@@ -357,5 +358,5 @@
   "seen_case": "Kayıtlı tanısı {x} olan vaka",
   "unseen_case": "Tanısı açılmamış vaka",
   "pct": "%{n}",
-  "versus_short": "ve"
+  "versus_short": "vs."
 });
