@@ -1,5 +1,18 @@
 # Progress
 
+## Version 2.3.3.1 (2026-12-26): single clinician approval
+
+| Task | Result |
+|---|---|
+| Approval rule | One clinician for A, B and C; additional opinions are optional and never block. D cannot be approved. Replaces every earlier two-clinician instruction |
+| Production export | Kept separate and strict: GREEN, privacy clearance, three language reviews, no open flag, accepted confirmation method |
+| Reconciliation | Merged with 92df60c without rewriting history; its export checks and texts are kept, together with stable reviewer IDs, evidence, migration and archive handling of 2.3.3 |
+| Migration from 2.3.3 | Active: 109 of 109 unchanged. Archive: 1 of 1 unchanged |
+| Migration from 2.3.2 | Active: 95 unchanged, 14 need a new review. Archive: 1 of 1 unchanged |
+| Ethics waivers | New evidence category; audit of 50 existing cases in the private package; no case cleared or removed |
+| `case-d20261224-12` | Correction prepared on a separate branch, not deployed |
+
+
 ## Version 2.3.3 (2026-12-26): quality and governance
 
 | Task | Result |
@@ -8,10 +21,10 @@
 | B Author correspondence | 31 private drafts for 34 of the 42 YELLOW cases; for 8 cases the open question is not one an author can answer. Nothing was sent |
 | C Two-clinician workflow | Stable reviewer IDs, separate sessions, hidden earlier decisions, conflict and resolution records, no duplicate approvals |
 | D Evidence | All 315 recorded general statements and all 109 take-home messages now have a full-text passage; 14 cases changed. Matching was AI-assisted and needs clinician confirmation |
-| E Migration | Browser records and export files of 2.3.1 and 2.3.2 are accepted; approvals of the 96 unchanged cases stay valid |
+| E Migration | Browser records and export files of 2.3.1 and 2.3.2 are accepted; approvals of unchanged cases stay valid (95 active and the archived one) |
 | Pool | p23-059 excluded, history kept: 109 candidates |
 
-No clinician approval exists. The second clinician is not assigned, so all 33 GREEN category C cases stay pending.
+No clinician approval exists. The two-clinician rule of this version was replaced in 2.3.3.1.
 
 ## Version 2.3.2 (2026-12-26): review and publication preparation
 

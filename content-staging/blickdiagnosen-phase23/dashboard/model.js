@@ -9,7 +9,7 @@
   const LANGS = ["tr", "de", "en"];
   const FORMAT = "docutis-p23-review-export/2", FORMATS = ["docutis-p23-review-export/1", FORMAT];   // files from 2.3.1 and 2.3.2 stay readable
   const EVENT = "docutis-p23-event/1";
-  const KINDS = ["edit", "image", "flag", "flag_close", "note", "language", "privacy", "later", "reopen", "resolution"];
+  const KINDS = ["edit", "image", "flag", "flag_close", "note", "language", "privacy", "later", "reopen", "resolution"];   // "resolution" is only read: entries written by 2.3.3
   const OUTCOMES = ["approve", "changes", "reject"];
   const SECTIONS = ["images", "observations", "interpretations", "dermoscopic-features", "differentials",
     "diagnostic-ground-truth", "teaching-points", "safety-notice", "provenance"];
@@ -169,7 +169,7 @@
 
   // ---- status ------------------------------------------------------------
   // Names are typed locally and are not authenticated. Two entries count as one person when the ID or the name matches;
-  // titles, word order, initials and missing middle names are ignored, so that doubt never creates a second approval.
+  // titles, word order, initials and missing middle names are ignored, so that one person is never listed twice.
   const TITLES = new Set("dr prof professor med doc doç doçent uzm uzman op pd priv doz dozent phd msc md mr mrs ms herr frau sayın dipl arzt ärztin asst assoc".split(" "));
   const nameOf = r => r.reviewer?.displayName || r.reviewerName || r.displayName || "";
   const idOf = r => r.reviewer?.id || r.reviewerId || "";
@@ -184,61 +184,31 @@
     return any && !x.length;
   }
   const isVerdict = x => !!x.verdict;
-  const LOUD = ["note", "flag", "flag_close", "language", "privacy", "later", "reopen", "resolution"];
-  // Independent review of category C: until the signed-in reviewer has decided on the current version, other people's
-  // decisions, notes, flags and checks are left out of everything the interface computes or shows. Text edits stay,
-  // because everybody must review the same version; only their author is withheld.
-  function sight(c, rows, events, b, me) {
-    const mine = x => !!me && samePerson(x, me), own = rows.filter(r => r.caseId === c.caseId && mine(r));
-    const all = {rows, events, sealed: false, any: false};
-    if (c.approvalsNeeded !== 2 || own.some(r => covers(b, r))) return all;
-    const last = own.map(r => r.savedAt).sort().at(-1) || "";
-    const hide = x => x.caseId === c.caseId && !mine(x) && (isVerdict(x) ? !last || covers(b, x) : LOUD.includes(x.kind) && x.at > last);
-    const seen = {rows: rows.filter(r => !hide(r)), events: events.filter(e => !hide(e)), sealed: true};
-    return {...seen, any: seen.rows.length < rows.length || seen.events.length < events.length};
-  }
   // Latest standing decision of each reviewer. "reopen" and "later" replace an earlier decision without deleting it.
-  function replay(caseId, rows, events, each = () => {}) {
+  function standing(caseId, rows, events) {
     const list = [...rows.filter(r => r.caseId === caseId), ...events.filter(e => e.caseId === caseId && (e.kind === "later" || e.kind === "reopen"))];
     let now = [];
-    for (const x of list.sort(byTime)) { now = [...now.filter(y => !samePerson(x, y)), x]; each(now); }
+    for (const x of list.sort(byTime)) { now = [...now.filter(y => !samePerson(x, y)), x]; }
     return now;
   }
-  const standing = (caseId, rows, events) => replay(caseId, rows, events);
-  const side = x => P().approvals.includes(x.verdict) ? "approve" : x.verdict === "rejected" ? "reject" : "changes";
-  // Different decisions on the same version. A resolution records how it was settled; it is never counted as an approval.
-  function disagreement(c, rows, events, b) {
-    const pick = now => now.filter(x => isVerdict(x) && covers(b, x));
-    const differ = now => new Set(now.map(side)).size > 1, key = now => now.map(x => x.id).sort().join(" ");
-    let last = null;
-    const now = pick(replay(c.caseId, rows, events, n => { const x = pick(n); if (differ(x)) last = x; }));
-    const settled = last && latest(events, c.caseId, "resolution", e => [...e.data.decisionIds].sort().join(" ") === key(last));
-    return {open: differ(now), last, resolution: settled || null, ok: !last || !!settled && !differ(now)};
-  }
-  // The second opinion counts as independent only if it was given before any other decision on the case was visible.
-  function independence(c, rows, b) {
-    const list = rows.filter(r => r.caseId === c.caseId).sort(byTime);
-    const free = r => r.session ? r.session.independent === true : !list.some(x => x.savedAt < r.savedAt && !samePerson(x, r));
-    const people = [];
-    for (const r of list.filter(r => covers(b, r) && P().approvals.includes(r.verdict))) if (!people.some(p => samePerson(p, r))) people.push(r);
-    return people.map(p => ({name: nameOf(p), ok: list.some(r => samePerson(r, p) && free(r))}));
-  }
-  function clinicalStatus(c, rows, events, b) {
-    const need = c.approvalsNeeded, now = standing(c.caseId, rows, events), split = disagreement(c, rows, events, b);
+  // One clinician decides. If the primary reviewer has an entry for the current version, that entry counts;
+  // otherwise one valid approval is enough. Everything else is an additional opinion: shown, never blocking.
+  function clinicalStatus(c, rows, events, b, primary) {
+    const need = c.approvalsNeeded, now = standing(c.caseId, rows, events), yes = x => P().approvals.includes(x.verdict);
     const current = now.filter(x => isVerdict(x) && covers(b, x)), stale = now.filter(x => isVerdict(x) && !covers(b, x));
-    const approvals = current.filter(x => P().approvals.includes(x.verdict)), out = split.open && split.resolution?.data.outcome;
+    const lead = primary && now.find(x => samePerson(x, primary) && (!isVerdict(x) || covers(b, x)));
+    const deciding = lead ? [lead].filter(isVerdict) : current, approval = need ? deciding.find(yes) : null;
     let state = "pending";
-    if (split.open && !out) state = "conflict";
-    else if (out === "approve") state = "redecide";
-    else if (out) state = out === "reject" ? "rejected" : "changes";
-    else if (current.some(x => x.verdict === "rejected")) state = "rejected";
-    else if (current.some(x => x.verdict === "changes_requested")) state = "changes";
-    else if (approvals.length) state = need && approvals.length >= need ? "approved" : "partial";
-    else if (stale.some(x => P().approvals.includes(x.verdict))) state = "invalidated";
+    if (lead && !isVerdict(lead)) state = lead.kind === "reopen" ? "reopened" : "later";
+    else if (approval) state = "approved";
+    else if (deciding.some(x => x.verdict === "rejected")) state = "rejected";
+    else if (deciding.some(x => x.verdict === "changes_requested")) state = "changes";
+    else if (stale.some(yes)) state = "invalidated";
     else if (stale.length) state = "outdated";
     else if (now.some(x => x.kind === "reopen")) state = "reopened";
     else if (now.some(x => x.kind === "later")) state = "later";
-    return {state, approvals: approvals.length, need, stale, current, split, independence: independence(c, rows, b),
+    const counted = approval || lead || deciding[0];
+    return {state, approvals: approval ? 1 : 0, need, stale, current, additional: counted ? current.filter(x => x.id !== counted.id) : [],
       added: current.filter(x => x.bundle !== b.bundle)};
   }
   // What happened to decisions that were made on an earlier package. Nothing is changed here, only described.
@@ -269,7 +239,8 @@
     const e = latest(events, caseId, "privacy");
     return !e ? "pending" : e.data.hash !== hash ? "invalidated" : e.data.verdict;
   }
-  // Publication readiness is a report, never an action. Consent light, face and category D stay blocking
+  // Publication readiness is a report, never an action. Consent light, face, category D and the production
+  // confirmation rule stay blocking
   // whatever is approved here; only an updated evidence register in a new package can change them.
   function gates(c, {clinical, languages, privacy, flags}) {
     const d = c.confirmation.verificationCategory === "D", light = c.consentRegister.light;
@@ -281,8 +252,7 @@
       {key: "face", ok: !c.privacyCrop, fixed: true},
       {key: "verification", ok: !d, fixed: true, detail: c.confirmation.verificationCategory},
       {key: "flags", ok: !flags.length, detail: String(flags.length)},
-      ...(clinical.need > 1 ? [{key: "independence", ok: clinical.independence.filter(x => x.ok).length >= clinical.need, detail: `${clinical.independence.filter(x => x.ok).length}/${clinical.need}`}] : []),
-      {key: "conflict", ok: clinical.split.ok},
+      {key: "production", ok: !!c.confirmation.meetsCurrentProductionRule, fixed: true},
       ...(c.excluded ? [{key: "pool", ok: false, fixed: true}] : [])
     ];
   }
@@ -331,7 +301,7 @@
     }
     return out;
   }
-  return {LANGS, FORMAT, FORMATS, EVENT, KINDS, OUTCOMES, covers, bindingFor, samePerson, nameOf, sight, side, disagreement, migration, SECTIONS, FLAGS, TEXTS, sha256, ensureCrypto, at, editable, effective, chosenImage, record, binding,
+  return {LANGS, FORMAT, FORMATS, EVENT, KINDS, covers, bindingFor, samePerson, nameOf, migration, SECTIONS, FLAGS, TEXTS, sha256, ensureCrypto, at, editable, effective, chosenImage, record, binding,
     languageContent, languageHash, privacyHash, standing, person, clinicalStatus, latest, openFlags, languageStatus, privacyStatus, gates,
     checkEvent, checkRow, reviewerId, plan, clone, byTime};
 });

@@ -9,12 +9,19 @@ Eğitim amaçlı taslaktır. Hiçbir vaka onaylı değildir; kararı yalnızca h
 3. Sağ panelde hekim bilgilerini kaydet. Yayındaki profilini tek düğmeyle doldurabilirsin.
 4. İlk oturumun on vakası açık gelir. Klasörün yerini ve tarayıcıyı değiştirme: kararlar bu tarayıcıda saklanır. Gizli pencere kullanma.
 
-## 2.3.2'de karar verdiysen
+## Önceki sürümde karar verdiysen
 
-- Aynı tarayıcıda eski kararların ilk açılışta kendiliğinden kopyalanır. Eski kayıt silinmez.
-- Kopyalanmazsa: 2.3.2'yi aç, “Verileri taşı” → “Kararları dışa aktar”, sonra dosyayı 2.3.3'te içe aktar.
-- “Verileri taşı” → “Önceki kararların durumu” hangi kararların geçerli kaldığını gösterir. Metni değişen 14 vaka yeniden inceleme ister: p23-014, 018, 029, 035, 037, 038, 041, 056, 057, 068, 069, 070, 096, 100.
-- 2.3.3'te karar vermeye başladıktan sonra 2.3.2'de devam etme. 2.3.2 yeni dosyaları okuyamaz.
+| Geldiğin sürüm | Etkin 109 vaka | Arşiv (p23-059) |
+|---|---|---|
+| 2.3.3 | 109 değişmedi, 0 yeniden inceleme | değişmedi |
+| 2.3.2 | 95 değişmedi, 14 yeniden inceleme | değişmedi |
+
+1. Aynı bilgisayar ve tarayıcıda yeni paketi aç. 2.3.3 kararların doğrudan görünür. 2.3.2 kararların ilk açılışta kopyalanır; eski kayıt silinmez.
+2. Görünmezse eski sürümü aç, “Verileri taşı” → “Kararları dışa aktar”. Dosyayı 2.3.3.1'de içe aktar.
+3. “Verileri taşı” → “Önceki kararların durumu” sonucu gösterir; etkin vakalar ve arşiv ayrı sayılır.
+4. 2.3.2'den gelirken yeniden inceleme isteyen vakalar: p23-014, 018, 029, 035, 037, 038, 041, 056, 057, 068, 069, 070, 096, 100.
+5. 2.3.3'te tek onayla bekleyen C vakaları artık onaylı görünür. Uzlaşma kayıtları geçmişte okunur kalır.
+6. 2.3.3.1'de karar vermeye başladıktan sonra eski sürümde devam etme.
 
 ## Bir vakayı inceleme
 
@@ -36,21 +43,17 @@ Eğitim amaçlı taslaktır. Hiçbir vaka onaylı değildir; kararı yalnızca h
 - Onay; görüntünün, metnin ve kanıtın tam o sürümüne bağlıdır. Biri değişirse onay geçersiz olur.
 - Türkçe, Almanca ve İngilizce ayrı ayrı onaylanır.
 - Gizlilik kararı klinik karardan bağımsızdır. SARI ve KIRMIZI durumu bu panoda yükseltilemez.
-- p23-059 aday havuzunda değil; yalnızca arşiv olarak görünür ve karar kabul etmez.
+- A, B ve C vakalarında tek hekim onayı yeterlidir. İkinci hekim gerekmez.
+- Klinik onay yayın izni değildir. Üretim dosyasına ancak şunların tümü tamamsa aday yazılır: YEŞİL durum, gizlilik kararı, üç dil incelemesi, açık işaret olmaması ve üretimin kabul ettiği doğrulama yöntemi. C vakaları ve yama testli vakalar bugünkü üretim kuralında aday olmaz.
+- p23-059 arşivdedir; yalnızca okunur ve karar kabul etmez.
 - D vakaları onaylanamaz. Düzeltme veya ek kanıt isteyebilirsin.
 - Yarıda kalan form ve açık düzenleme geri gelir. Beyan kutusunu yeniden işaretlemen gerekir.
 
-## İki hekimli vakalar (C)
+## Ek görüş (isteğe bağlı)
 
-İkinci hekim henüz belirlenmedi; 33 YEŞİL C vakası bekliyor.
+Başka bir hekim kendi adıyla görüş yazabilir veya dosyasını gönderebilir. Bu görüş “Ek görüşler” altında görünür. Senin kararını değiştirmez ve onayı engellemez.
 
-1. Her hekim kendi adıyla ayrı oturum açar. Pano her hekime kalıcı bir kimlik numarası verir.
-2. En iyisi: ikinci hekim paketi kendi bilgisayarında açar ve dışa aktardığı dosyayı sana verir. Aynı bilgisayarda önce “Oturumu bitir” düğmesine bas.
-3. Başka bir hekimin kararı varsa pano, ikinci hekim kendi kararını kaydedene kadar ne varlığını ne içeriğini gösterir. Eski sürüme ait bir karar da gizli kalır.
-4. Kararlar farklıysa vaka “Hekimler farklı karar verdi” durumuna geçer. Konuşun, sonucu ve gerekçeyi yazın. Bu kayıt onay sayılmaz; ardından her iki hekim yeniden karar verir.
-5. Aynı hekim aynı sürümü iki kez onaylayamaz. İki onay için iki farklı kişi gerekir.
-
-**Sınır:** Ad ve kimlik elle girilir; pano kişinin gerçekten o hekim olduğunu doğrulayamaz. Gizleme de yalnızca iş akışı desteğidir: dışa aktarılan dosyayı açan kişi kararları okuyabilir. Dosyayı ikinci hekime kararından önce verme.
+**Sınır:** Ad elle girilir; pano kişinin gerçekten o hekim olduğunu doğrulayamaz.
 
 ## Yedek
 
@@ -63,7 +66,10 @@ Her oturum sonunda “Verileri taşı” → “Kararları dışa aktar”. Dosy
 | `private/REVIEW_QUEUES.csv` | Beş kuyruk, sıra ve riskler |
 | `private/YONETICI_OZETI_TR.md` | Kısa özet ve bekleyen kararlar |
 | `private/correspondence/OKU_BENI.md` | 31 yazar mektubu taslağı, öncelik ve gönderim kuralları |
-| `private/MEVCUT_VAKA_DENETIMI_case-d20261224-12.md` | Yayındaki kiraz anjiyomu vakasının denetimi ve öneri |
+| `private/correspondence/ONCELIKLI_15_MEKTUP_OZETI.md` | İlk 15 mektubun kısa özeti |
+| `private/hiba/HIBA_DENETIM_RAPORU.md` | Yayındaki 50 HIBA vakasının etik muafiyet denetimi |
+| `private/case-d20261224-12/DUZELTME_RAPORU.md` | Yayındaki vakanın hazır düzeltmesi ve yama dosyası |
+| `private/MEVCUT_VAKA_DENETIMI_case-d20261224-12.md` | Düzeltmeden önceki denetim |
 | `private/TIBBI_KANIT_TAMAMLAMA_RAPORU.md` | Kanıt sonuçları ve değişen metinler |
 | `private/TAKE_HOME_EVIDENCE_AUDIT.csv` | “Akılda kalsın” cümleleri, kaynak ve pasaj |
 | `private/EVIDENCE_AUDIT_BEFORE_AFTER.csv` | 94 zayıf ifadenin öncesi ve sonrası |

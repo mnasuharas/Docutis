@@ -1,72 +1,79 @@
-Docutis Blickdiagnosen 2.3.3: otomatik test sonuçları, 2026-12-26
+Docutis Blickdiagnosen 2.3.3.1: otomatik test sonuçları, 2026-12-26
 Test hekimleri ve test kararları yalnızca geçici tarayıcı profilinde oluşturuldu; pakette karar yoktur.
 
 [Paket doğrulama]
 110 cases, 3417 trilingual strings checked, 0 problems
 
 [Panel testleri]
-PASS  opens offline on the ten strongest cases, Turkish first, image visible  2005 ms
-PASS  queues hold 24, 33, 7, 42 and 3 cases, the archive one, without double counting  2106 ms
-PASS  search and category, risk and status filters  2118 ms
-PASS  zoom and pan, original figure with crop frame, resolutions  3227 ms
-PASS  every case renders in TR, DE and EN with verified image (1-37)  34202 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
-PASS  every case renders in TR, DE and EN with verified image (38-74)  39515 ms
-PASS  approval needs identity, all sections, source check and human attestation  1775 ms
-PASS  text edit invalidates approval and only the edited language; restore makes it valid again  2764 ms
-PASS  diagnosis, differential, correct answer and evidence state after editing  2097 ms
-PASS  correction request, reopening, rejection and review later  2127 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
-PASS  every case renders in TR, DE and EN with verified image (75-110)  39247 ms
-PASS  category C needs two different clinicians; import merges their files  3878 ms
-PASS  D cannot be approved; YELLOW, RED and face cases never become ready  2015 ms
-PASS  clinical approval and privacy decision are independent; privacy crop voids both  1561 ms
-PASS  category C is never listed as production candidate, neither after one approval nor after two  3333 ms
-PASS  flags block approval; private notes stay out of the production packet  2633 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
-PASS  export and import round trip; altered files are refused  13711 ms
-PASS  interrupted session: browser killed, form and open editor recovered, attestation not  8156 ms
-PASS  second window cannot silently overwrite a newer decision  4927 ms
-PASS  damaged image blocks decisions  1558 ms
-PASS  phone width, keyboard-only use, dark mode  2868 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
+PASS  opens offline on the ten strongest cases, Turkish first, image visible
+PASS  queues hold 24, 33, 7, 42 and 3 cases, the archive one, without double counting
+PASS  search and category, risk and status filters
+PASS  zoom and pan, original figure with crop frame, resolutions
+PASS  every case renders in TR, DE and EN with verified image (1-37)
+PASS  no script error or blocked resource
+PASS  no network request
+PASS  every case renders in TR, DE and EN with verified image (38-74)
+PASS  approval needs identity, all sections, source check and human attestation
+PASS  text edit invalidates approval and only the edited language; restore makes it valid again
+PASS  diagnosis, differential, correct answer and evidence state after editing
+PASS  correction request, reopening, rejection and review later
+PASS  no script error or blocked resource
+PASS  no network request
+PASS  every case renders in TR, DE and EN with verified image (75-110)
+PASS  A, B and C need one clinician; the decision survives transfer without a second signature
+PASS  D cannot be approved; YELLOW, RED and face cases never become ready
+PASS  clinical approval and privacy decision are independent; privacy crop voids both
+PASS  clinical approval and production eligibility are separate: C, YELLOW, RED and D are never exported as candidates
+PASS  a missing language review or a missing privacy decision blocks production export
+PASS  flags block approval; private notes stay out of the production packet
+PASS  no script error or blocked resource
+PASS  no network request
+PASS  export and import round trip; altered files are refused
+PASS  interrupted session: browser killed, form and open editor recovered, attestation not
+PASS  second window cannot silently overwrite a newer decision
+PASS  damaged image blocks decisions
+PASS  phone width, keyboard-only use, dark mode
+PASS  no script error or blocked resource
+PASS  no network request
 
 [Hekim iş akışı testleri]
-PASS  second reviewer sees no trace of the first assessment until submitting an own one  6937 ms
-PASS  imported decision of another clinician stays concealed until the own decision  9435 ms
-PASS  after a content change the earlier decisions are void and the new round is concealed again  9304 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
-PASS  the same person cannot give the second approval under another spelling  10111 ms
-PASS  changing the name asks whether it is a correction or another clinician; drafts stay separate  5412 ms
-PASS  repeated approval is refused and a double click stores one decision  4932 ms
-PASS  an unrelated edit, language or interface change leaves an approval untouched  6386 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
-PASS  disagreement blocks the case; a resolution is not an approval; the dissenter decides again  11638 ms
-PASS  changing sides without a recorded resolution keeps the disagreement open  6338 ms
-PASS  resolution as rejection keeps the case without approval; later edit opens a new round  6271 ms
-PASS  decision taken while another decision is visible is not counted as independent  7353 ms
-PASS  excluded case p23-059 accepts no decision and never becomes ready; package holds no decision  1873 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
+PASS  an additional opinion is shown but never blocks or removes a valid approval
+PASS  no second-reviewer step is left in the interface, in any language
+PASS  the entry of the primary clinician decides; without one, a single approval is enough
+PASS  a content change voids the approval of A, B and C; the earlier decision stays readable
+PASS  no script error or blocked resource
+PASS  no network request
+PASS  the same person is recognised under another spelling and cannot approve twice
+PASS  changing the name asks whether it is a correction or another clinician; drafts stay separate
+PASS  repeated approval is refused and a double click stores one decision
+PASS  an unrelated edit, language or interface change leaves an approval untouched
+PASS  no script error or blocked resource
+PASS  no network request
+PASS  archived case cannot return to an active queue, not even through an imported decision
+PASS  excluded case p23-059 accepts no decision and never becomes ready; package holds no decision
+PASS  no script error or blocked resource
+PASS  no network request
 
-[Taşıma ve içe aktarma testleri: 2.3.2 → 2.3.3]
-PASS  110 cases: only the 14 cases with their own changes need a new review; all other fingerprints are identical  5988 ms
-PASS  file exported by 2.3.2 imports unchanged, twice without duplicates, and a new export reads back  19235 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
-PASS  browser store of 2.3.2 is copied once, checked, left unchanged, and later additions follow  18962 ms
-PASS  a damaged earlier record is refused and reported; intact ones are kept  5543 ms
-PASS  conflict between two clinicians' 2.3.2 files is found after migration  9856 ms
-PASS  no script error or blocked resource   0 ms
-PASS  no network request  0 ms
+[Taşıma ve içe aktarma testleri: 2.3.2 ve 2.3.3 → 2.3.3.1]
+PASS  110 cases: only the 14 cases with their own changes need a new review; all other fingerprints are identical
+PASS  file exported by 2.3.2 imports unchanged, twice without duplicates, and a new export reads back
+PASS  no script error or blocked resource
+PASS  no network request
+PASS  browser store of 2.3.2 is copied once, checked, left unchanged, and later additions follow
+PASS  a damaged earlier record is refused and reported; intact ones are kept
+PASS  different decisions in two 2.3.2 files: both are kept, the approval counts, the other is an additional opinion
+PASS  no script error or blocked resource
+PASS  no network request
+PASS  2.3.3 fingerprints are identical for all 109 active cases and the archived case
+PASS  decisions made in 2.3.3 continue in the same browser: partial C becomes approved, a recorded resolution stays in the history
+PASS  no script error or blocked resource
+PASS  no network request
+
+[Taşıma sayıları]
+2.3.3 → 2.3.3.1: etkin 109 vakanın 109’u değişmedi; arşivdeki 1 vaka değişmedi
+2.3.2 → 2.3.3.1: etkin 109 vakanın 95’i değişmedi, 14’ü yeniden inceleme ister; arşivdeki 1 vaka değişmedi
 
 [Önizleme]
 OK: 110 vaka × 3 dil × 2 ekran genişliği, 660 görünüm
 
-Chromium ile denendi. Firefox ve Safari'de denenmedi.
+Toplam 59 PASS, 0 FAIL. Chromium ile denendi. Firefox ve Safari’de denenmedi.

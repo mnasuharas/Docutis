@@ -32,7 +32,7 @@
 |---|---:|---:|
 | Production pool today | 62 | 88 |
 | plus GREEN cases in A or B with sufficient resolution (24) | 86 | 64 |
-| plus GREEN cases in C, only if two clinicians approve each (33) | 119 | 31 |
+| plus GREEN cases in C, after one clinical approval per case and a production rule change (33) | 119 | 31 |
 | plus YELLOW cases in A–C, only if each question is settled (35, without the low-resolution case) | 154 | 0 |
 
 None of these cases is approved. The last two rows are the best possible outcome, not a forecast. The 11 candidates taken from the existing library are already Docutis cases but are not yet in the Blickdiagnosen pool.

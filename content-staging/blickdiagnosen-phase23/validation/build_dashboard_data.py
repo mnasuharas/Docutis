@@ -45,7 +45,7 @@ def risks(c):
     v = c['confirmation']['verificationCategory']; l = c['consentRegister']['light']; q = c['quality']
     weak = any(x['judgement'] != 'supported' for x in c['claims'].values())
     return [k for k, on in dict(
-        privacy_red=l == 'RED', privacy_yellow=l == 'YELLOW', face=c['caseId'] in crops, minor=c['minor'], two_reviewers=v == 'C', verification_d=v == 'D',
+        privacy_red=l == 'RED', privacy_yellow=l == 'YELLOW', face=c['caseId'] in crops, minor=c['minor'], verification_d=v == 'D',
         low_resolution=c['image']['lowResolution'], image_limited=bool(c['image']['note']), evidence_partial=weak, insufficient_info=c['proposeInsufficientInformationOption'],
         existing_case=bool(c['existingCaseId']), shared_article=c['shared'], figure_in_production='production' in c['image']['note'].lower(), below_90=q['total'] < 90).items() if on]
 dois = collections.Counter(c['source']['doi'] or c['source']['title'] for c in cases)
@@ -65,7 +65,7 @@ for c in cases:
     c['shared'] = dois[c['source']['doi'] or c['source']['title']] > 1
     c['consentStatement'] = reg[cid]['consent_statement']; c['sourceReopened'] = reg[cid]['source_reopened']
     c['issues'] = (['Higher-resolution original not available'] if c['image']['lowResolution'] else []) + [v for v in (c['image']['note'], c['confirmation']['note']) if v]
-    c['privacyCrop'] = crops.get(cid); c['queue'] = queue(c); c['risks'] = risks(c); c['approvalsNeeded'] = {'A': 1, 'B': 1, 'C': 2, 'D': None}[c['confirmation']['verificationCategory']]
+    c['privacyCrop'] = crops.get(cid); c['queue'] = queue(c); c['risks'] = risks(c); c['approvalsNeeded'] = {'A': 1, 'B': 1, 'C': 1, 'D': None}[c['confirmation']['verificationCategory']]
     case, h = embed(c['image']['file']); assert h == c['source']['outputSha256'], cid
     c['image']['sha256'] = h; blob = {'case': case}
     if c['privacyCrop']: blob['privacy'], h2 = embed(c['privacyCrop']['file']); assert h2 == c['privacyCrop']['sha256']
@@ -99,7 +99,7 @@ W('SCORE_COMPARISON.csv', cmpr)
 C = collections.Counter
 summ = dict(queues=C(r['queue'] for r in rows), firstSession=[r['case_id'] for r in rows if r['first_session']], evidenceBefore=C(o['judgement_before'] for o in out), evidenceAfter=C(o['judgement_after'] for o in out), claimsReworded=sum(o['action'].startswith('claim narrowed') for o in out), allClaims=C(r['judgement'] for r in ref), takeHome=C(c['takeHomeEvidence']['judgement'] for c in cases if c['takeHomeEvidence']), excluded=[c['caseId'] for c in cases if c['excluded']], languageEdits=C(x[1] for x in log), scoreMean=[round(sum(c[k] for c in cmpr) / 110, 1) for k in ('v2_3_2', 'v2_3_3')], score90=[sum(c[k] >= 90 for c in cmpr) for k in ('v2_3_2', 'v2_3_3')], raised=sum(c['change'] > 0 for c in cmpr), lowered=sum(c['change'] < 0 for c in cmpr))
 json.dump(summ, open(D + 'reports/review_summary.json', 'w'), ensure_ascii=False, indent=1)
-data = dict(package=dict(version=doc['version'], generated=doc['generated'], baseline='origin/main 6f6fc48', datasetHash=sha(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode())), terms=terms, cases=cases)
+data = dict(package=dict(version=doc['version'], generated=doc['generated'], baseline='origin/main 6f6fc48', primaryReviewer=dict(displayName=open(D + 'cases/drafts/primary_reviewer.txt', encoding='utf8').read().strip()), datasetHash=sha(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode())), terms=terms, cases=cases)
 open(D + 'dashboard/data/cases.js', 'w', encoding='utf8').write('window.P23_DATA=' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/').replace('\u2028', ' ') + ';\n')
 print(json.dumps(summ, ensure_ascii=False)); miss = set()
 for c in cases:

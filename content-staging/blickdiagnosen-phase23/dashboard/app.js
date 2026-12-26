@@ -8,6 +8,7 @@
   const ordered = [...D.cases].sort((a, b) => (a.queue || 9) - (b.queue || 9) || a.rank - b.rank);
   const CARD = {images: ["images"], diagnosis: ["diagnostic-ground-truth"], documented: ["observations", "dermoscopic-features"],
     interpretation: ["interpretations"], differentials: ["differentials"], teachingPoints: ["teaching-points"], safety: ["safety-notice"], source: ["provenance"]};
+  const VERDICT = {approved: "approve", approved_with_minor_corrections: "approve", changes_requested: "request", rejected: "reject"}, primary = D.package.primaryReviewer || null;
   let ui = "tr", textLang = "tr", view = "first", filters = {}, reviewer = null, active = null, cur = null, form = null, urls = [], busy = false, storageOk = false, session = null, imageTab = "case", openEditor = null, saveTimer = 0;
   const formKey = id => `form:${reviewer?.id || "-"}:${id}`;   // unfinished forms belong to one reviewer
   const same = x => !!reviewer && M.samePerson(x, reviewer);
@@ -71,11 +72,11 @@
     return one;
   }
   function statusOf(base) {
-    const {c, binding, hashes} = cache.get(base.caseId), seen = M.sight(c, S.rows(), S.events(), binding, reviewer), {rows, events} = seen;
-    const clinical = M.clinicalStatus(c, rows, events, binding);
+    const {c, binding, hashes} = cache.get(base.caseId), rows = S.rows(), events = S.events();
+    const clinical = M.clinicalStatus(c, rows, events, binding, primary);
     const languages = Object.fromEntries(M.LANGS.map(l => [l, M.languageStatus(events, base.caseId, l, hashes[l])]));
     const privacy = M.privacyStatus(events, base.caseId, hashes.privacy), flags = M.openFlags(events, base.caseId);
-    return {seen, clinical, languages, privacy, flags, gates: M.gates(c, {clinical, languages, privacy, flags})};
+    return {clinical, languages, privacy, flags, gates: M.gates(c, {clinical, languages, privacy, flags})};
   }
 
   // ---- header and case list ----------------------------------------------
@@ -83,7 +84,7 @@
     document.documentElement.lang = ui; document.title = t("title"); $("skip").textContent = t("skip");
     const pick = h("select", {id: "uiLang", "aria-label": t("language"), onchange: async e => { ui = e.target.value; await S.setMeta("ui", ui); all(); }},
       [["tr", "Türkçe"], ["de", "Deutsch"], ["en", "English"]].map(([v, l]) => h("option", {value: v, selected: v === ui}, l)));
-    const pool = D.cases.filter(c => !c.excluded), done = pool.filter(c => ["approved", "partial", "changes", "rejected", "conflict", "redecide"].includes(statusOf(c).clinical.state)).length;
+    const pool = D.cases.filter(c => !c.excluded), done = pool.filter(c => ["approved", "changes", "rejected"].includes(statusOf(c).clinical.state)).length;
     $("top").replaceChildren(
       btn(t("menu"), () => { document.body.classList.toggle("menu"); $("queue").querySelector("select")?.focus(); }, "menu-btn", {id: "menuBtn"}),
       h("div", {class: "brand"}, h("strong", {}, t("title")), h("small", {}, t("sub"))),
@@ -110,7 +111,7 @@
     const select = (id, label, key, values) => h("label", {}, label, h("select", {id, onchange: e => { filters[key] = e.target.value; queue(id); }},
       h("option", {value: ""}, t("any")), values.map(([v, l]) => h("option", {value: v, selected: filters[key] === v}, l))));
     const cats = [...new Map(D.cases.map(c => [c.diseaseClassification, c.clinicalCategory[ui]])).entries()].sort((a, b) => a[1].localeCompare(b[1], ui));
-    const states = ["pending", "approved", "partial", "conflict", "redecide", "changes", "rejected", "later", "invalidated", "outdated", "reopened"];
+    const states = ["pending", "approved", "changes", "rejected", "later", "invalidated", "outdated", "reopened"];
     const risks = [...new Set(D.cases.flatMap(c => c.risks))];
     const items = list.map(c => {
       const s = statusOf(c).clinical.state;
@@ -269,7 +270,7 @@
     const nav = where => h("div", {class: "row nav"}, btn("← " + t("prev"), () => go(-1), "", {disabled: i < 1, id: "prev" + where}), i >= 0 && h("span", {}, t("of", {a: i + 1, b: list.length})), btn(t("next") + " →", () => go(1), "", {disabled: i < 0 || i >= list.length - 1, id: "next" + where}));
     const langTabs = h("div", {class: "tabs", role: "group", "aria-label": t("textLang")}, h("span", {}, t("textLang")), [["tr", "TR"], ["de", "DE"], ["en", "EN"], ["all", t("sideBySide")]].map(([v, l]) =>
       btn(l, async () => { textLang = v; await S.setMeta("textLang", v); caseView(); }, "tab", {"aria-pressed": String(textLang === v), data: {text: v}})));
-    const notices = [c.excluded && h("p", {class: "note bad", id: "excludedNote"}, t("excludedNote")), c.approvalsNeeded === 2 && !c.excluded && h("p", {class: "note", id: "blindNote"}, t(status.seen.sealed ? "sealed" : "unsealed")),
+    const notices = [c.excluded && h("p", {class: "note bad", id: "excludedNote"}, t("excludedNote")),
       status.clinical.added.length > 0 && h("p", {class: "note warn", id: "addedNote"}, t("addedNote"))];
     const title = h("section", {class: "title"}, h("div", {}, h("h1", {}, c.diagnosis[ui]), h("p", {class: "small"}, `${c.caseId} · ${t("q" + c.queue)} ${c.excluded ? "" : " · #" + c.rank} · ${c.clinicalCategory[ui]} · ${c.difficultyLabel[ui]}`),
       h("div", {class: "chips"}, h("span", {class: "state " + status.clinical.state, id: "caseState"}, t("s_" + status.clinical.state)), h("span", {class: "chip light-" + r.light}, t("light_" + r.light)), c.risks.filter(x => !x.startsWith("privacy_")).map(x => h("span", {class: "chip warn"}, t("r_" + x))))), nav("Top"));
@@ -326,23 +327,22 @@
       btn(t("saveNote"), () => after(t("saved"), async () => { await event("note", {text: form.privateNote ?? ""}); form.privateNote = null; await S.setMeta(formKey(active), form); }), "", {id: "saveNote"})], {tick: false});
   }
   function history() {
-    const {seen, clinical} = cur.status, b = cur.binding, standing = new Set(M.standing(active, seen.rows, seen.events).map(x => x.id));
-    const rows = seen.rows.filter(r => r.caseId === active).map(r => ({at: r.savedAt, r})), events = seen.events.filter(e => e.caseId === active).map(e => ({at: e.at, e}));
-    const who = x => seen.sealed && !same(x) ? t("someone") : M.nameOf(x);
+    const b = cur.binding, standing = new Set(M.standing(active, S.rows(), S.events()).map(x => x.id));
+    const rows = S.rows().filter(r => r.caseId === active).map(r => ({at: r.savedAt, r})), events = S.events().filter(e => e.caseId === active).map(e => ({at: e.at, e}));
     const list = [...rows, ...events].sort((a, b) => b.at.localeCompare(a.at));
     const show = v => typeof v === "string" ? v : JSON.stringify(v);
     return card("log", list.length ? h("ol", {class: "log", id: "log"}, list.map(({at, r, e}) => {
       if (r) {
         const ok = M.covers(b, r), diff = ok ? [] : P.differences(r.snapshot, b.earlier.snapshot), over = !standing.has(r.id);
-        return h("li", {}, h("strong", {}, t({approved: "approve", approved_with_minor_corrections: "approve", changes_requested: "request", rejected: "reject"}[r.verdict] || r.verdict)), ` · ${t("version")} ${r.version} · ${r.reviewer.displayName} (${r.reviewer.professionalRole}) · ${when(at)} `, h("span", {class: "chip " + (ok && !over ? "good" : "warn")}, t(!ok ? "invalid" : over ? "superseded" : "valid")), ok && r.bundle !== b.bundle && h("span", {class: "chip warn"}, t("addedChip")),
-          h("small", {}, ` ${r.reviewer.id} · ${r.session ? `${t("sessionWord")} ${r.session.id.slice(0, 8)} · ${t(r.session.independent ? "independentYes" : "independentNo")}` : t("independentUnknown")}`),
+        return h("li", {}, h("strong", {}, t(VERDICT[r.verdict] || r.verdict)), ` · ${t("version")} ${r.version} · ${r.reviewer.displayName} (${r.reviewer.professionalRole}) · ${when(at)} `, h("span", {class: "chip " + (ok && !over ? "good" : "warn")}, t(!ok ? "invalid" : over ? "superseded" : "valid")), ok && r.bundle !== b.bundle && h("span", {class: "chip warn"}, t("addedChip")),
+          h("small", {}, ` ${r.reviewer.id}${r.session ? ` · ${t("sessionWord")} ${r.session.id.slice(0, 8)}` : ""}`),
           r.requiredCorrections.length > 0 && h("ul", {}, r.requiredCorrections.map(x => h("li", {}, x))), r.reviewerNotes && h("p", {}, r.reviewerNotes),
           !ok && more(`${t("differences")} (${diff.length})`, diff.slice(0, 40).map(d => h("div", {class: "diff"}, h("code", {}, d.path), h("del", {}, show(d.before)), h("ins", {}, show(d.after))))), h("p", {class: "mono"}, r.bundle));
       }
       const d = e.data, what = {edit: () => [`${t("edit")}: ${d.path}${d.lang ? " (" + d.lang.toUpperCase() + ")" : ""}`, h("div", {class: "diff"}, h("del", {}, d.before), h("ins", {}, d.value))],
         image: () => [`${t("imageChoice")}: ${t(d.choice === "privacy" ? "privacyImage" : "caseImage")}`], flag: () => [`${t("f_" + d.type)}: ${d.text}`], flag_close: () => [t("closeFlag") + ": " + (S.events().find(x => x.id === d.flagId)?.data.text || "")],
         note: () => [t("privateNote"), h("p", {}, d.text)], language: () => [`${t("langReview")} ${name(d.lang)}: ${t("l_" + d.verdict)}`], privacy: () => [`${t("g_privacy")}: ${t("p_" + d.verdict)}`, h("p", {}, d.note)], later: () => [t("later"), d.text && h("p", {}, d.text)], resolution: () => [`${t("resolutionTitle")}: ${t("o_" + d.outcome)}`, h("p", {}, d.reason)], reopen: () => [t("reopen"), h("p", {}, d.reason)]}[e.kind]();
-      return h("li", {}, what[0], h("small", {}, ` · ${who(e)} · ${when(at)}`), what.slice(1));
+      return h("li", {}, what[0], h("small", {}, ` · ${M.nameOf(e)} · ${when(at)}`), what.slice(1));
     })) : h("p", {id: "log"}, t("noLog")), {tick: false});
   }
 
@@ -386,21 +386,14 @@
     if (!await ask(h("p", {}, t("endSessionAsk")), t("endSession"))) return;
     await flush(); reviewer = null; await S.setMeta("reviewer", null); await newSession(); loadForm(active); await render(); banner(t("sessionEnded"));
   }
-  function conflictBox() {
-    const {split} = cur.status.clinical;
-    if (!split.last || split.ok && !split.open) return null;
-    const lines = split.last.map(x => h("li", {}, `${M.nameOf(x)}: ${t("o_" + M.side(x))}`, x.requiredCorrections.length > 0 && h("ul", {}, x.requiredCorrections.map(y => h("li", {}, y))), x.reviewerNotes && h("p", {}, x.reviewerNotes)));
-    const outcome = h("select", {id: "resolveOutcome"}, h("option", {value: ""}, "–"), M.OUTCOMES.map(o => h("option", {value: o}, t("o_" + o)))), reason = h("textarea", {id: "resolveReason", rows: 3}), msg = h("p", {role: "alert", class: "bad-text"});
-    return h("div", {class: "note warn conflict", id: "conflict"}, h("h3", {}, t("conflictTitle")), h("ul", {}, lines), split.resolution ? h("p", {id: "resolved"}, `${t("resolutionTitle")}: ${t("o_" + split.resolution.data.outcome)}. ${split.resolution.data.reason}`) : null,
-      split.resolution ? h("p", {}, t(split.resolution.data.outcome === "approve" ? "resolveNext" : "resolveKept")) : [h("p", {}, t("conflictHint")), h("label", {}, t("resolveOutcome"), outcome), h("label", {}, t("resolveReason"), reason), msg,
-        btn(t("resolveSave"), () => {
-          if (!reviewer) return say("needIdentity");
-          if (!outcome.value || !reason.value.trim()) { msg.textContent = t("resolveNeed"); return; }
-          after(t("saved"), () => event("resolution", {outcome: outcome.value, reason: reason.value.trim(), decisionIds: split.last.map(x => x.id).sort(), bundle: cur.binding.bundle}));
-        }, "primary", {id: "resolveSave"})]);
+  // Optional opinions of other clinicians: information only.
+  function opinions() {
+    const list = cur.status.clinical.additional;
+    if (!list.length) return null;
+    return h("div", {class: "note", id: "opinions"}, h("h3", {}, t("opinions")), h("ul", {}, list.map(x => h("li", {}, `${M.nameOf(x)}: ${t(VERDICT[x.verdict])}`, x.requiredCorrections.length > 0 && h("ul", {}, x.requiredCorrections.map(y => h("li", {}, y))), x.reviewerNotes && h("p", {}, x.reviewerNotes)))), h("p", {class: "small"}, t("opinionsNote")));
   }
   function panel() {
-    const {c, status} = cur, V = c.confirmation.verificationCategory, stand = M.standing(active, status.seen.rows, status.seen.events).find(same), off = !!c.excluded;
+    const {c, status} = cur, V = c.confirmation.verificationCategory, stand = M.standing(active, S.rows(), S.events()).find(same), off = !!c.excluded;
     unattest();
     const missing = status.gates.filter(g => !g.ok);
     const attest = h("input", {type: "checkbox", id: "attest", onchange: e => { attested = e.isTrusted && e.target.checked; }});
@@ -409,8 +402,8 @@
     $("panel").replaceChildren(h("section", {class: "card"}, h("header", {}, h("h2", {}, t("decision"))),
       h("details", {open: !reviewer, id: "identityBox"}, h("summary", {}, reviewer ? `${t("identity")}: ${reviewer.displayName}` : t("identity")), identity(), reviewer && btn(t("endSession"), endSession, "", {id: "endSession"})),
       h("p", {class: "small"}, reviewer && h("span", {class: "mono", id: "reviewerId"}, reviewer.id), " ", h("span", {id: "notAuth"}, t("notAuthenticated"))),
-      facts([[t("required"), String(c.approvalsNeeded ?? "–")], [t("status"), h("span", {class: "state " + status.clinical.state}, t("s_" + status.clinical.state))], c.approvalsNeeded === 2 && [t("g_independence"), status.seen.sealed ? "–" : status.clinical.independence.map(x => `${x.name}: ${t(x.ok ? "yes" : "independentOpen")}`).join("; ") || "–"]]),
-      conflictBox(),
+      facts([[t("required"), String(c.approvalsNeeded ?? "–")], [t("status"), h("span", {class: "state " + status.clinical.state}, t("s_" + status.clinical.state))]]),
+      opinions(),
       V === "D" && h("p", {class: "note warn"}, t("blockedD")), c.consentRegister.light === "RED" && h("p", {class: "note bad"}, t("blockedRed")), !cur.verified && h("p", {class: "note bad"}, t("imageFail")),
       h("p", {id: "scopeCount"}), h("label", {class: "tick wide"}, h("input", {type: "checkbox", id: "markAll", checked: form.sections.length === M.SECTIONS.length, onchange: e => { form.sections = e.target.checked ? [...M.SECTIONS] : []; document.querySelectorAll('[id^="tick-"]').forEach(x => { x.checked = e.target.checked; }); unattest(); scope(); persist(); }}), t("markAll")),
       area("corrections", "corrections", 3), area("decisionNote", "note", 2),
@@ -440,7 +433,7 @@
       if (!form.source) return say("needSource");
       if (corrections.length) return say("openCorrections");
       const mine = cur.status.clinical.current.find(x => same(x) && P.approvals.includes(x.verdict));
-      if (mine && mine.bundle === cur.binding.bundle) return say(cur.c.approvalsNeeded > 1 ? "sameReviewer" : "alreadyApproved");
+      if (mine && mine.bundle === cur.binding.bundle) return say("alreadyApproved");
     } else {
       if (!form.sections.length) return say("needOne");
       if (!corrections.length) return say("needCorrections");
@@ -449,8 +442,8 @@
     if (cur.c.excluded) return say("excludedNote");
     const rows = S.rows().filter(r => r.caseId === active), {earlier, ...b} = cur.binding;
     if (!session) await newSession();
-    // Independent = no other person's decision on this case was visible in this profile before this one.
-    const mark = {id: session.id, startedAt: session.startedAt, independent: !cur.status.seen.rows.some(r => r.caseId === active && !same(r))};
+    // Recorded for the history and for readers of format 2: was no other person's decision on this case visible?
+    const mark = {id: session.id, startedAt: session.startedAt, independent: !S.rows().some(r => r.caseId === active && !same(r))};
     after(t("savedDecision"), async () => {
       await S.decide({caseId: active, fingerprint: b.fingerprint, bundle: b.bundle, snapshot: b.snapshot, reviewer: {...reviewer}, reviewDate: P.today(), reviewedSections: [...form.sections], supplementalSections: [],
         evidenceSourcesChecked: form.source ? [...b.snapshot.evidence] : [], verdict, requiredCorrections: corrections, reviewerNotes: form.note.trim(), attestationVersion: P.attestationVersion, attestationText: P.attestationText, provenance: "human-submitted", session: mark}, b, P.heads(rows));
@@ -471,7 +464,7 @@
     // Full private history stays in the file; candidates are only approvals of cases that pass every check and the current production rule.
     for (const c of D.cases) {
       const now = cache.get(c.caseId), st = statusOf(c);
-      if (!c.confirmation.meetsCurrentProductionRule || st.gates.some(g => !g.ok)) continue;
+      if (st.gates.some(g => !g.ok)) continue;   // includes the production confirmation rule, languages, privacy, consent, pool
       for (const row of st.clinical.current.filter(r => P.approvals.includes(r.verdict))) { try { candidates.push(P.candidate(row, M.bindingFor(now.binding, row))); } catch { /* no public consent or local-only verdict */ } }
     }
     const pack = {format: M.FORMAT, package: D.package, exportedAt: new Date().toISOString(), exportedBy: reviewer?.displayName || null, notice: "Private clinician review data. Do not publish.", identityAssurance: "Reviewer names and IDs were typed on the local computer. They are self-declared and not independently authenticated.", clinical, events, productionCandidates: candidates};
@@ -507,10 +500,10 @@
   function loadForm(id) { form = {...blankForm(), ...(S.meta(formKey(id)) || {})}; openEditor = form.editor; }
   // Decisions from earlier packages: which still count, which got additional evidence, which need another look.
   function report(extra = []) {
-    const list = M.migration(D.cases, c => ({...statusOf(c).seen, binding: cache.get(c.caseId).binding})), box = $("ask");
+    const list = M.migration(D.cases, c => ({rows: S.rows(), events: S.events(), binding: cache.get(c.caseId).binding})), box = $("ask");
     const group = kind => { const l = list.filter(x => x.kind === kind); return h("section", {data: {kind, n: String(l.length)}}, h("h3", {}, `${t("m_" + kind)}: ${l.length}`), l.length > 0 && h("ul", {}, l.map(x => h("li", {}, btn(`${x.caseId} · ${byId.get(x.caseId).diagnosis[ui]}`, () => { box.close(); view = "all"; open(x.caseId, true); }, "link"), ` ${x.name}, ${when(x.at)}`, x.paths.length > 0 && h("small", {}, " · " + x.paths.slice(0, 6).join(", ")))))); };
     box.onclose = null;
-    box.replaceChildren(h("h2", {}, t("reportBtn")), ...extra, h("div", {id: "report"}, ["kept", "added", "again", "archived"].map(group)), h("p", {class: "small"}, t("reportNote")), h("div", {class: "row"}, btn(t("close"), () => box.close(), "primary", {id: "reportClose"})));
+    box.replaceChildren(h("h2", {}, t("reportBtn")), ...extra, h("p", {id: "reportCounts"}, t("reportCounts", {a: list.filter(x => x.kind !== "archived").length, b: list.filter(x => x.kind === "archived").length, c: D.cases.filter(c => !c.excluded).length, d: D.cases.filter(c => c.excluded).length})), h("div", {id: "report"}, ["kept", "added", "again", "archived"].map(group)), h("p", {class: "small"}, t("reportNote")), h("div", {class: "row"}, btn(t("close"), () => box.close(), "primary", {id: "reportClose"})));
     box.showModal();
   }
   // One-way copy from the store of an earlier package. Every record passes the same checks as an imported file.

@@ -8,7 +8,7 @@ test(1, "opens offline on the ten strongest cases, Turkish first, image visible"
   assert.equal(await p.getAttribute("html", "lang"), "tr"); assert.equal(await p.locator(".item").count(), 10);
   await p.waitForFunction(() => document.querySelector("#imageHolder img").naturalWidth > 100);
   assert.equal(await p.evaluate(() => P23_DATA.cases.filter(c => c.firstSession).every(c => c.queue === 1)), true);
-  assert.equal(await p.locator(".state.approved,.state.partial").count(), 0, "package must contain no decision"); await p.context().close();
+  assert.equal(await p.locator(".state.approved").count(), 0, "package must contain no decision"); await p.context().close();
 });
 test(1, "queues hold 24, 33, 7, 42 and 3 cases, the archive one, without double counting", async () => {
   const p = await fresh(), seen = new Set();
@@ -66,10 +66,12 @@ test(2, "correction request, reopening, rejection and review later", async () =>
   await p.click("#reopen"); await p.fill("#reopenReason", "TEST gerekçe"); await p.click("#askYes"); await waitState(p, "reopened");
   await p.check("#tick-images"); await p.fill("#corrections", "TEST ret"); await p.check("#attest"); await p.click("#reject"); await waitState(p, "rejected"); await p.click("#later"); await waitState(p, "later"); assert(await p.locator("#log > li").count() === 4, "earlier decisions stay in history"); await p.context().close();
 });
-test(3, "category C needs two different clinicians; import merges their files", async () => {
-  const a = await fresh(); await identify(a); await go(a, "p23-008"); await approve(a); await waitState(a, "partial"); await approve(a); assert.match(await a.locator("#decisionMessage").innerText(), /başka bir hekim/); assert.equal(await state(a), "partial"); const fa = await exportFile(a, "a.json");
-  const b = await fresh(); await identify(b, TWO); await go(b, "p23-008"); await approve(b); await waitState(b, "partial"); await importFile(b, fa); await waitState(b, "approved"); assert.equal(await gate(b, "clinical"), "true");
-  await importFile(b, fa, false); assert.match(await b.locator("#banner").innerText(), /Yeni kayıt yok/); await edit(b, "content.takeHome", "tr", "TEST"); await waitState(b, "invalidated"); await a.context().close(); await b.context().close();
+test(3, "A, B and C need one clinician; the decision survives transfer without a second signature", async () => {
+  const a = await fresh(); await identify(a, ME, true);
+  assert.deepEqual(await a.evaluate(() => Object.fromEntries(["A", "B", "C", "D"].map(v => [v, [...new Set(P23_DATA.cases.filter(c => c.confirmation.verificationCategory === v).map(c => c.approvalsNeeded))]]))), {A: [1], B: [1], C: [1], D: [null]});
+  const pick = await a.evaluate(() => ["A", "B", "C"].map(v => P23_DATA.cases.find(c => c.queue > 0 && c.queue < 3 && c.confirmation.verificationCategory === v).caseId));
+  for (const id of pick) { await go(a, id); await approve(a); await waitState(a, "approved"); assert.equal(await gate(a, "clinical"), "true", id); }
+  const fa = await exportFile(a, "a.json"), b = await fresh(); await importFile(b, fa); for (const id of pick) { await go(b, id); assert.equal(await state(b), "approved", id); } await a.context().close(); await b.context().close();
 });
 test(3, "D cannot be approved; YELLOW, RED and face cases never become ready", async () => {
   const p = await fresh(); await identify(p); await go(p, "p23-064"); assert(await p.isDisabled("#approve"));
@@ -77,7 +79,7 @@ test(3, "D cannot be approved; YELLOW, RED and face cases never become ready", a
   assert.match(await p.locator("#card-privacy").innerText(), /SARI/); await go(p, "p23-001"); assert.equal(await gate(p, "consent"), "false"); await go(p, "p23-085"); assert.equal(await gate(p, "face"), "false"); await p.context().close();
 });
 test(3, "clinical approval and privacy decision are independent; privacy crop voids both", async () => {
-  const p = await fresh(); await identify(p); await go(p, "p23-070"); await approve(p); await p.waitForSelector("#caseState.partial, #caseState.approved"); assert.equal(await gate(p, "privacy"), "false"); await p.fill("#privacyNote", "TEST"); await p.click("#privacy-not_clear"); await p.waitForSelector("#privacyState.warn"); assert.notEqual(await state(p), "invalidated");
+  const p = await fresh(); await identify(p); await go(p, "p23-070"); await approve(p); await waitState(p, "approved"); assert.equal(await gate(p, "privacy"), "false"); await p.fill("#privacyNote", "TEST"); await p.click("#privacy-not_clear"); await p.waitForSelector("#privacyState.warn"); assert.notEqual(await state(p), "invalidated");
   await p.click("[data-tab=privacy]"); await p.click("#choosePrivacy"); await waitState(p, "invalidated"); assert.match(await p.locator("#privacyState").innerText(), /yeniden değerlendir/); assert.equal(await gate(p, "face"), "false"); await p.context().close();
 });
 const candidates = async (p, f) => JSON.parse(fs.readFileSync(await exportFile(p, f))).productionCandidates;
@@ -85,9 +87,16 @@ async function clearChecks(p) {
   for (const l of ["tr", "de", "en"]) { await p.click("#langOk-" + l); await p.waitForSelector(`#lang-${l}.good`); }
   await p.fill("#privacyNote", "TEST"); await p.click("#privacy-clear"); await p.waitForSelector("#privacyState.good");
 }
-test(3, "category C is never listed as production candidate, neither after one approval nor after two", async () => {
-  const p = await fresh(); await identify(p); await go(p, "p23-008"); await approve(p); await waitState(p, "partial"); await clearChecks(p); assert.equal((await candidates(p, "c1.json")).length, 0);
-  const q = await fresh(); await identify(q, TWO); await go(q, "p23-008"); await approve(q); await waitState(q, "partial"); await importFile(q, await exportFile(p, "c2.json")); await waitState(q, "approved"); assert.equal((await candidates(q, "c3.json")).length, 0); await p.context().close(); await q.context().close();
+test(3, "clinical approval and production eligibility are separate: C, YELLOW, RED and D are never exported as candidates", async () => {
+  const p = await fresh(); await identify(p, ME, true);
+  for (const [id, blocked] of [["p23-008", "production"], ["p23-010", "consent"], ["p23-006", "consent"]]) { await go(p, id); await approve(p); await waitState(p, "approved"); await clearChecks(p); assert.equal(await gate(p, "clinical"), "true", id); assert.equal(await gate(p, blocked), "false", id); }
+  assert.equal((await candidates(p, "c1.json")).length, 0); await p.context().close();
+});
+test(3, "a missing language review or a missing privacy decision blocks production export", async () => {
+  const p = await fresh(); await identify(p, ME, true); await approve(p); await waitState(p, "approved"); assert.equal((await candidates(p, "m0.json")).length, 0);
+  await p.fill("#privacyNote", "TEST"); await p.click("#privacy-clear"); await p.waitForSelector("#privacyState.good"); for (const l of ["tr", "de"]) { await p.click("#langOk-" + l); await p.waitForSelector(`#lang-${l}.good`); } assert.equal(await gate(p, "lang_en"), "false"); assert.equal((await candidates(p, "m1.json")).length, 0, "English review missing");
+  await p.click("#langOk-en"); await p.waitForSelector("#lang-en.good"); assert.equal((await candidates(p, "m2.json")).length, 1); await p.fill("#privacyNote", "TEST"); await p.click("#privacy-not_clear"); await p.waitForSelector("#privacyState.warn"); assert.equal((await candidates(p, "m3.json")).length, 0, "privacy decision negative");
+  await p.fill("#privacyNote", "TEST"); await p.click("#privacy-clear"); await p.waitForSelector("#privacyState.good"); await edit(p, "content.takeHome", "tr", "TEST yeni metin"); await waitState(p, "invalidated"); assert.equal((await candidates(p, "m4.json")).length, 0, "changed text voids the approval"); await p.context().close();
 });
 test(3, "flags block approval; private notes stay out of the production packet", async () => {
   const p = await fresh(); await identify(p, ME, true); await p.selectOption("#flagType", "evidence_needed"); await p.fill("#flagText", "TEST kanıt"); await p.click("#addFlag"); await p.waitForSelector("#card-flags .note"); await approve(p); assert.match(await p.locator("#decisionMessage").innerText(), /işaretleri/);

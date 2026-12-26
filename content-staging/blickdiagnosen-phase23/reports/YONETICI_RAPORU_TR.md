@@ -1,31 +1,40 @@
-# Blickdiagnosen Faz 2.3.3: Yönetici özeti
+# Blickdiagnosen Faz 2.3.3.1: Yönetici özeti
 
 Tarih: 26.12.2026. Tüm tıbbi metinler **hekim incelemesi bekleyen taslaktır**. Hiçbir vaka onaylanmadı veya yayımlanmadı. Üretim değişmedi, hiçbir ileti gönderilmedi.
 
 ## Sonuç
 
-p23-059 aday havuzundan çıkarıldı ve arşivde kaldı. Havuzda 109 vaka var. 2.3.2'de verdiğin kararlar taşınıyor; içeriği değişmeyen 96 vakada onaylar geçerli kalıyor.
+p23-059 aday havuzundan çıkarıldı ve arşivde kaldı. Havuzda 109 vaka var. Klinik onay için tek hekim yeter.
+
+| Geçiş | Etkin 109 vaka | Arşiv |
+|---|---|---|
+| 2.3.3 → 2.3.3.1 | 109 değişmedi | 1 değişmedi |
+| 2.3.2 → 2.3.3.1 | 95 değişmedi, 14 yeniden inceleme | 1 değişmedi |
 
 | Kuyruk | Vaka | Ne gerekir? |
 |---|---:|---|
 | 1 · YEŞİL, A/B | 24 | Bir hekim onayı |
-| 2 · YEŞİL, C | 33 | İki bağımsız hekim ve üretim kuralında değişiklik; ikinci hekim belirlenmedi, hepsi bekliyor |
+| 2 · YEŞİL, C | 33 | Bir hekim onayı; yayın için ayrıca üretim kuralında değişiklik |
 | 3 · YEŞİL, D | 7 | Daha güçlü tanı kanıtı |
 | 4 · SARI | 42 | Onam veya tanınabilirlik sorusunun çözülmesi |
 | 5 · KIRMIZI | 3 | Karantina |
 | Arşiv | 1 | p23-059, karar kabul etmez |
 
+## Tek hekim kuralı
+
+A, B ve C vakalarında bir hekimin klinik onayı yeterlidir. Ek görüş isteğe bağlıdır ve onayı engellemez. D onaylanamaz. Klinik onay ile yayın uygunluğu ayrıdır: SARI, KIRMIZI, gizlilik kararı veya dil incelemesi eksik ya da doğrulama yöntemi uygun olmayan vaka üretim dosyasına girmez.
+
+## Etik kurul muafiyeti
+
+Yeni kanıt kategorisi: “DOCUMENTED ETHICS WAIVER — REVIEW REQUIRED”. Muafiyet tek başına ret veya izin nedeni değildir. Ayrıntılı denetim özel pakettedir.
+
 ## Mevcut vaka case-d20261224-12
 
-Yazılı denetim ve öneri özel pakette. Üretim değiştirilmedi.
+Düzeltme içerik dalından ayrı bir dalda hazır; yayına alınmadı.
 
 ## Yazar mektupları
 
-31 taslak yalnızca özel pakette. Hiçbiri gönderilmedi.
-
-## İki hekimli inceleme
-
-Kalıcı hekim kimliği, ayrı oturum, önceki kararın gizlenmesi, görüş ayrılığı ve uzlaşma kaydı eklendi. Uzlaşma onay sayılmaz. Pano, girilen adın gerçekten o hekime ait olduğunu doğrulayamaz.
+31 taslak ve öncelik özeti yalnızca özel pakette. Hiçbiri gönderilmedi.
 
 ## Tıbbi kanıt
 
@@ -35,7 +44,7 @@ Aynı ölçütlerle ortalama puan 88,7; 90 ve üzeri 42 vaka. Bir vakanın puan�
 
 ## Kararını bekleyenler
 
-1. case-d20261224-12 için denetim önerisi
-2. Bireysel onamı etik kurulca kaldırılmış veri setleri kabul edilecek mi?
-3. Hangi mektuplar gönderilsin?
-4. İkinci hekim kim olacak?
+1. Etik kurul muafiyetli mevcut vakaların tek tek değerlendirilmesi
+2. case-d20261224-12 düzeltmesinin yayına alınması
+3. Gönderilecek mektuplar
+4. C kategorisinin üretim kuralı
