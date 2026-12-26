@@ -56,6 +56,7 @@
   function status(caseId, hint=false) {
     const s=read(), prior=s.prior.includes(caseId), exposed=s.seen.includes(caseId);
     const repeat=s.events.some(e=>e.caseId===caseId && e.kind==="attempt");
+    hint = hint || s.events.some(e=>e.caseId===caseId && e.kind==="hint");
     return {prior,exposed,repeat,hint,blind:writable&&!prior&&!exposed&&!repeat&&!hint};
   }
   function append(entry) {

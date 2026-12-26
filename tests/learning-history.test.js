@@ -65,3 +65,14 @@ test("observing a pattern without revealing the answer does not mark a whole dia
   assert.equal(api.append(attempt).blind,false);
   assert.equal(api.status("case-b").blind,true);
 });
+test("a displayed diagnostic hint survives switching modules without counting as an answer",()=>{
+  const storage=store();
+  create(storage).append({kind:"hint",caseId:"case-a",source:"focus"});
+  const api=create(storage);
+  assert.equal(api.status("case-a").exposed,false);
+  assert.equal(api.status("case-a").blind,false);
+  assert.equal(api.status("case-b").blind,true);
+  const result=api.append(attempt);
+  assert.equal(result.hint,true);
+  assert.equal(result.blind,false);
+});
