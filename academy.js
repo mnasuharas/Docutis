@@ -83,6 +83,22 @@
     for (const [id, labels] of Object.entries(extras)) links.set(id,say(...labels));
     return links;
   }
+  // Menu order. A module missing here still shows, under "More", so a new course card is never lost.
+  const groups = [
+    [null,["mainContent"]],
+    [["Clinic","Klinik","Klinik"],["searchPanel","praxis","decisionTreesModule","biopsyExcisionModule","topicalGuideModule","nachsorgeModule"]],
+    [["Case practice","Vaka pratiği","Fallpraxis"],["learn","trainingModule","generalPracticeModule","caseModule","inflammatoryCaseModule","quizModule"]],
+    [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
+    [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["inSituModule","contrastLabModule","mimicModule","pinkCaseModule"]],
+    [["Hair and nails","Saç ve tırnak","Haare und Nägel"],["scalpHairModule","nailChangesModule","hairnailCasesModule"]],
+    [["More","Diğer","Weitere"],[]],
+    [["Docutis","Docutis","Docutis"],["about"]]
+  ];
+  function grouped(links) {
+    const placed = new Set(groups.flatMap(([,ids])=>ids));
+    const rest = [...links.keys()].filter(id=>!placed.has(id));
+    return groups.map(([title,ids])=>[title && say(...title),(ids.length ? ids : rest).filter(id=>links.has(id))]);
+  }
   function browse(saved) {
     open(saved ? say("Saved modules","Kaydedilen modüller","Gespeicherte Module") : say("All modules","Tüm modüller","Alle Module"));
     const list = make("div","ac-list");
@@ -94,21 +110,27 @@
     const links = directory();
     function fill() {
       list.replaceChildren();
-      for (const [id,label] of links) {
-        if ((saved && !pins.has(id)) || !label.toLocaleLowerCase(root.lang).includes(filter.value.toLocaleLowerCase(root.lang))) continue;
-        const row = make("div","ac-row");
-        const a = make("a","",label);
-        a.href = id === "praxis" ? "praxis.html" : base + "#" + id;
-        const pin = button("", () => {
-          if (pins.has(id)) pins.delete(id); else pins.add(id);
-          write("pins",[...pins].join(","));
-          if (saved) fill(); else pin.setAttribute("aria-pressed",String(pins.has(id)));
-        });
-        pin.setAttribute("aria-pressed",String(pins.has(id)));
-        pin.setAttribute("aria-label",say("Save","Kaydet","Speichern") + " · " + label);
-        pin.append(glyph("saved"));
-        row.append(a,pin);
-        list.append(row);
+      for (const [title,ids] of grouped(links)) {
+        const rows = [];
+        for (const id of ids) {
+          const label = links.get(id);
+          if ((saved && !pins.has(id)) || !label.toLocaleLowerCase(root.lang).includes(filter.value.toLocaleLowerCase(root.lang))) continue;
+          const row = make("div","ac-row");
+          const a = make("a","",label);
+          a.href = id === "praxis" ? "praxis.html" : base + "#" + id;
+          const pin = button("", () => {
+            if (pins.has(id)) pins.delete(id); else pins.add(id);
+            write("pins",[...pins].join(","));
+            if (saved) fill(); else pin.setAttribute("aria-pressed",String(pins.has(id)));
+          });
+          pin.setAttribute("aria-pressed",String(pins.has(id)));
+          pin.setAttribute("aria-label",say("Save","Kaydet","Speichern") + " · " + label);
+          pin.append(glyph("saved"));
+          row.append(a,pin);
+          rows.push(row);
+        }
+        if (rows.length && title && !saved) list.append(make("h3","ac-group",title));
+        list.append(...rows);
       }
       if (!list.childElementCount) list.append(make("p","",say("No modules here.","Burada henüz modül yok.","Keine Module vorhanden.")));
     }
