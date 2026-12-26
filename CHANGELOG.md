@@ -4,6 +4,10 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Ordered module menu
+
+- The All modules menu groups its links under headings (clinic, case practice, pattern training, difficult distinctions, hair and nails) instead of following the page order. Home comes first and About last.
+
 ### Image consent cleanup and a lighter case screen
 
 - Withdraw six cases added on 25 December and their seven images because the source articles do not clearly state consent for publishing the images: `case-e20261225-11`, `case-e20261225-12`, `case-e20261225-13`, `case-p20261225-01`, `case-p20261225-04` and `case-p20261225-15`. The library now has 223 cases (63 core, 160 context-only, 0 excluded) and 115 true clinical-dermoscopic pairs.
