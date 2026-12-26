@@ -2,7 +2,8 @@
   "use strict";
   const root = document.getElementById("contrastLabApp"), earlyLessons = window.DOCUTIS_CONTRAST_LAB;
   const pinkLessons = window.DOCUTIS_PINK_CONTRASTS || [];
-  const lessons = [...(earlyLessons || []), ...pinkLessons];
+  const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
+  const lessons = [...(earlyLessons || []), ...pinkLessons].filter(lesson => playable(lesson.sides.map(side => side.image)));
   if (!root || !lessons || !lessons.length) return;
   const key = "docutis-contrast-lab-revisit-v1";
   let queue = [], index = 0, sides = [], answers = [{}, {}], decision = "", reflection = "", revealed = false, detailedOpen = false, completed = [], saved = [], remember = false, storageFailed = false, currentSet = [];

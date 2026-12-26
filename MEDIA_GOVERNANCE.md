@@ -48,3 +48,7 @@ Before adding media, confirm all of the following:
 7. The source URL, license evidence and metadata date are recorded in the pull request.
 
 Never scrape images, copy from search results, infer a license, or mark media clinician reviewed because automated tests pass.
+
+## Putting an image on hold
+
+`image-quarantine.js` lists images that wait for a rights or privacy decision. `hidden` images are replaced by a neutral placeholder before the browser requests them, and exercises that depend on them are left out. `review` images stay visible. The two review workbenches load the same list. Do not write a reason into this public file; it belongs in the private register. The files remain in the repository and reachable by direct address, so a hold is not a deletion.

@@ -512,7 +512,6 @@ window.DOCUTIS_HAIRNAIL_CASES = {
     },
     {
       id: "hn-hair-05",
-      onHold: true,
       domain: "hair",
       relatedRecordId: "scalp-psoriasis",
       sourceIds: [4, 11],
