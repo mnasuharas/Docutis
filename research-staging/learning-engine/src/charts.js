@@ -26,7 +26,8 @@
     const ticks = height => points.map((p, i) => i % every === 0 ? svg("text", { x: x(i), y: height - 7, "text-anchor": "middle" }, p.short) : null);
     const lines = SERIES.map(key => {
       const drawn = points.map((p, i) => ({ i, r: p[key] })).filter(p => p.r.n);
-      return [svg("path", { d: drawn.map((p, k) => (k ? "L" : "M") + x(p.i).toFixed(1) + " " + y(p.r.value).toFixed(1)).join(""), class: "dle-path is-" + key }),
+      const at = p => x(p.i).toFixed(1) + " " + y(p.r.value).toFixed(1); // a line next to a small sample is only a faint hint
+      return [drawn.slice(1).map((p, k) => svg("path", { d: "M" + at(drawn[k]) + "L" + at(p), class: "dle-path is-" + key + (p.r.n >= 5 && drawn[k].r.n >= 5 ? "" : " is-few") })),
         drawn.map(p => key === "first" ? svg("circle", { cx: x(p.i), cy: y(p.r.value), r: 4.5, class: "is-first" + (p.r.n >= 5 ? "" : " is-few") }) : svg("rect", { x: x(p.i) - 4.2, y: y(p.r.value) - 4.2, width: 8.4, height: 8.4, class: "is-review" + (p.r.n >= 5 ? "" : " is-few") }))];
     });
     const base = V - B, high = v => v / many * (base - 8), wide = Math.min(24, step * 0.62);

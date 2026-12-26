@@ -416,7 +416,7 @@
   "err_count": "Wie oft verfehlt",
   "lesion_note": "Verschiedene Fotos derselben Läsion zählen als ein Fall.",
   "trend": "Richtige Antworten im Zeitverlauf",
-  "trend_text": "Erstkontakte und Wiederholungen sind getrennt gezeichnet. Hohle Punkte stehen für weniger als 5 Antworten.",
+  "trend_text": "Erstkontakte und Wiederholungen sind getrennt gezeichnet. Hohle Punkte und gestrichelte Linien stehen für weniger als 5 Antworten.",
   "trend_tap": "Tippe auf einen Zeitraum, um die Zahlen zu sehen.",
   "volume": "Antworten je Zeitraum",
   "t_none": "keine Antwort",

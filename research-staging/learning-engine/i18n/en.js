@@ -416,7 +416,7 @@
   "err_count": "Times missed",
   "lesion_note": "Different photographs of one lesion count as one case.",
   "trend": "Correct answers over time",
-  "trend_text": "First encounters and reviews are drawn separately. Hollow points stand for fewer than 5 answers.",
+  "trend_text": "First encounters and reviews are drawn separately. Hollow points and dashed lines stand for fewer than 5 answers.",
   "trend_tap": "Tap a time span to see the numbers.",
   "volume": "Answers per time span",
   "t_none": "no answer",

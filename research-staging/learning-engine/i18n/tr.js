@@ -416,7 +416,7 @@
   "err_count": "Kaç kez yanıldın?",
   "lesion_note": "Aynı lezyonun farklı fotoğrafları tek vaka sayılır.",
   "trend": "Doğru yanıtların zamana göre değişimi",
-  "trend_text": "İlk karşılaşmalar ve tekrarlar ayrı çizilir. İçi boş noktalar 5'ten az yanıt demektir.",
+  "trend_text": "İlk karşılaşmalar ve tekrarlar ayrı çizilir. İçi boş nokta ve kesik çizgi, 5'ten az yanıt demektir.",
   "trend_tap": "Sayıları görmek için bir zaman dilimine dokun.",
   "volume": "Dönemlere göre yanıt sayısı",
   "t_none": "yanıt yok",
