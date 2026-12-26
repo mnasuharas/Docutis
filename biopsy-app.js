@@ -80,6 +80,7 @@
       #biopsyExcisionApp .map {display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:start}
       #biopsyExcisionApp .facts {grid-template-columns:repeat(4,1fr)}
     }
+    @media screen { #biopsyPocketCard.print-only {display:none} }
     @media print {
       #biopsyExcisionApp #biopsyPocketCard {display:block!important;color:black;background:white;font:10pt/1.3 system-ui;box-shadow:none;padding:0}
       #biopsyPocketCard :is(button,sup) {display:none!important}
@@ -288,7 +289,7 @@
       const line = box(parent,"row");
       if (parts.length>1) add(line,"strong",parts.shift());
       const body = add(line,"p",parts[0]);
-      cite(body,ids);
+      if (ids) cite(body,ids);
     }
     function section(content,refsByRow,collapsed=false,widget=null) {
       const title = local(content[0]);
@@ -349,12 +350,14 @@
         }
         if (answers[index]!==undefined) answer(answers[index]);
       });
-      const card = add(root,"div",null,{id:"biopsyPocketCard"});
-      add(card,"h3",local(labels.sub)+" · "+local(labels.pocket));
-      data.pocket.forEach((entry,i)=>row(card,entry,["blood pre","bcc aad diagnosis esmo","post skin"][i]));
-      add(card,"small",local(labels.note));
-      button(card,local(labels.print),()=>window.print()).setAttribute("class","primary");
     }
+    // The browser print command must also work from the four reference tabs.
+    const card = add(root,"div",null,{id:"biopsyPocketCard",class:active===4 ? "" : "print-only"});
+    add(card,"h3",local(labels.sub)+" · "+local(labels.pocket));
+    data.pocket.forEach((entry,i)=>row(card,entry,active===4 && ["blood pre","bcc aad diagnosis esmo","post skin"][i]));
+    // Preserve the shared print disclaimer hook.
+    add(card,"small",local(labels.note),{class:"insitu-banner"});
+    button(card,local(labels.print),()=>window.print()).setAttribute("class","primary");
     root.appendChild(bibliography);
     if (focusTab) buttons[active].focus({preventScroll:true});
     if (focusTab || active) buttons[active].scrollIntoView?.({block:"nearest",inline:"nearest"});

@@ -235,3 +235,13 @@ test("trilingual teaching strings have equivalent fields and no commercial names
   verify(data);
   assert.doesNotMatch(read("biopsy-data.js")+read("biopsy-app.js"),/\b(?:Xylocaine|Marcain|Marcaine|Naropin|Citanest|Eliquis|Pradaxa|Xarelto|Lixiana|Marcumar|Coumadin|Plavix|Aspirin|Ultracain)\b/i);
 });
+
+test("the printable reference and educational disclaimer are available from every tab", () => {
+  const {select,doc,data} = mount();
+  for (let i=0;i<5;i++) {
+    select(i);
+    const card = doc.getElementById("biopsyPocketCard");
+    assert.equal(card.className, i===4 ? "" : "print-only");
+    assert.ok(card.textContent.includes(data.labels.note.en));
+  }
+});
