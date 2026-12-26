@@ -1,83 +1,79 @@
-# Özet: Ayırıcı Tanı Eğitmeni v0.1
+# Özet: Ayırıcı Tanı Eğitmeni v0.2
 
 > DRAFT — CLINICIAN REVIEW REQUIRED (Taslak – klinisyen incelemesi gerekli)
 
-Prototip çalışıyor ve yerel olarak incelenebilir. Tıbbi içeriğin hiçbiri henüz bir klinisyen tarafından incelenmedi; bu nedenle yayına hazır değil.
+Prototip beş modla ve üç dilde çalışıyor. Tıbbi içeriğin hiçbiri henüz bir hekim tarafından onaylanmadı; bu nedenle yayına hazır değil. Birleştirme, yayın veya PR yapılmadı.
 
 ## Sayılar
 
-| Konu | Sonuç |
-|---|---|
-| İncelenen kayıt | 492 (223 olgu, 229 ISIC görüntüsü, 40 diğer kayıt) |
-| Uygun karşılaştırma | 52 |
-| Uygulanan karşılaştırma | 20 (16 mevcut kayıttan, 4 yeni) |
-| Yedekte bekleyen uygun karşılaştırma | 32 |
-| Uygun bulunmayan mevcut karşılaştırma | 33 |
-| Ertelenen (inflamatuvar, enfeksiyöz, oral) | 24 |
-| Tanı grubu | 15 |
-| Alıştırma | 58 |
+| Konu | v0.1 | v0.2 |
+|---|---|---|
+| Karşılaştırma | 20 | 48 |
+| Tanı grubu | 15 | 29 |
+| Kullanılan olgu | 39 | 85 |
+| Ayrılabilir / belirsiz | 13 / 7 | 32 / 16 |
+| Puanlanmayan karşılaştırma | 0 | 3 |
+| Mod | 4 | 5 |
 
-Kayıtların tümü betikle okundu ve sınıflandırıldı. Görüntülerin hepsine tek tek bakılmadı; uygulanan çiftlerin ve yakın adayların görüntüleri incelendi. Yedekteki çiftler yalnızca kayıt düzeyinde değerlendirildi.
+Yeni görüntü alınmadı. Tüm görüntüler depoda zaten vardı.
 
-## Modlara göre alıştırmalar
+## Yenilikler
 
-| Mod | Alıştırma |
-|---|---|
-| A: Yan yana karşılaştırma | 13 |
-| B: Ayırt ettirici ipucunu bul | 13 |
-| C: Rehberli karşılaştırma (puansız) | 20 |
-| D: Tanısal belirsizlik | 12 (7 belirsiz, 5 ayrılabilir) |
+- **Adım adım klinik akıl yürütme (E modu):** İlk izlenim, en yol gösterici yapı, en önemli alternatif, bunu destekleyen veya zayıflatan bulgu, bilginin yeterliliği ve eksik bilgi. Kanıt yetersizse ilgili adım atlanıyor.
+- **Tekrar koruması:** Bir oturumda aynı lezyon iki kez gösterilmiyor. Daha önce tanısı açılan lezyon “tekrar” olarak işaretleniyor ve sonuca sayılmıyor.
+- **Klinik inceleme ekranı:** Görüntüler, iddialar, kaynaklar ve üç dil tek sayfada. Tek hekim onayı yeterli. İçerik değişirse onay geçersiz görünüyor. Çeviriler ayrı inceleniyor.
+- **Öğrenme motoru bağlantısı:** Olaylar, öğrenme motoru dalındaki kodla uyumlu. Uygun belirsizlik yanıtı yanlış sayılmıyor.
+- **Görünüm:** Daha büyük görüntüler, koyu tema, birlikte yakınlaştırma, iki görüntüyü yan yana büyütme.
 
-20 karşılaştırmanın 13’ünde kayıtlı bir bulgu taraflardan birini destekliyor. 7’sinde görüntüler güvenilir bir ayrıma izin vermiyor; uygulama bunu açıkça söylüyor.
+## Dört olgunun yeniden değerlendirilmesi
 
-## Klinik inceleme
+| Çift | Karar | Neden |
+|---|---|---|
+| ddx-011 | Puansız | BHK için histopatoloji kaydı yok |
+| ddx-013 | Puansız | Keratoakantom için histopatoloji kaydı yok |
+| ddx-016 | Puanlı | Melanomun histopatolojisi kayıtlı; karşı lezyon açıkça anjiyokeratom olarak adlandırılıyor |
+| ddx-017 | Puansız | İki tırnak lezyonunda da histopatoloji yok, hemorajinin takibi yok |
 
-- 20 çiftin tümü ve üç dildeki metinler incelenmeli.
-- Önce şu dört çift: ddx-011, ddx-013, ddx-016, ddx-017. Bunlarda en az bir tarafın histopatolojisi belgelenmemiş.
-- Literatürde yalnızca PubMed özetleri okundu. Sayılar yayından önce tam metinlerle karşılaştırılmalı.
-- Ayrıntılı sorular ve onay tablosu: `CLINICIAN-REVIEW-QUEUE.md`.
+## Kanıt denetimi
 
-## Eksik içerik
+695 iddia sınıflandırıldı: 267 olgu kaydında var (A), 97 genel literatür bilgisi (B), 14 yalnızca görüntüde fark edildi (C), 317 klinisyen onayı gerektiriyor (D). D sınıfının büyük bölümü bu modül için yazılmış öğretim cümleleridir.
 
-İstenen iki karşılaştırma mevcut olgularla kurulamadı:
+40 kaynağın 10’u tam metin, 30’u yalnızca PubMed özeti olarak okunabildi. Bu 30 kaynaktaki ifadeler yayından önce tam metinle karşılaştırılmalı.
 
-- **Bowen hastalığı – yüzeyel BHK:** Uygun dermoskopik çift yok.
-- **Tromboze anjiyom – melanom:** Tromboze olarak etiketlenmiş olgu yok. Yerine anjiyokeratom kullanıldı ve bu açıkça belirtildi.
+## Sizden beklenenler
 
-Keratoakantom, subungual hemoraji ve tırnak melanomu için daha güçlü doğrulanmış olgular gerekiyor. Öncelikli liste: `CONTENT-GAPS.md`.
+1. İnceleme ekranında önce puansız üç çifti ve C veya D sınıfı görüntü bulgusu içeren çiftleri değerlendirin: ddx-022, 023, 024, 028, 042, 048.
+2. ddx-005 için karar verin: Yayındaki Academy bu çiftte farkları sıralıyor, bu modül ise çifti belirsiz sayıyor.
+3. Sekiz işaretleme isteğine bakın. Hiçbir ok veya alan çizilmedi.
+4. Almanca ve Türkçe metinleri ayrıca onaylayın.
 
-## Mevcut olgularda fark edilenler
+Karar dosyasını dışa aktarın, ancak herkese açık depoya eklemeyin.
 
-Bu kayıtlar değiştirilmedi:
+## Kurulamayan karşılaştırmalar
 
-- `case-g26-01` ile `case-b20261202-12` ve `case-g26-02` ile `case-b20261202-13` aynı kaynak şekil panellerini kullanıyor, ancak ayrı olgu sayılıyor.
-- `case-x20261203-02` kaydındaki “daha koyu kenar” ifadesi görüntüyle tam örtüşmüyor olabilir.
+- **Yüzeyel BHK – Bowen hastalığı:** Uygun dermoskopik görüntü yok.
+- **BHK – intradermal nevüs:** Bu alt tiple kaydedilmiş olgu yok.
+- **Tromboze anjiyom – melanom:** Tromboze olarak kaydedilmiş olgu yok; anjiyokeratom kullanıldı.
+
+Ayrıntılı liste: `CONTENT-GAPS.md`.
+
+## Entegrasyon önerisi
+
+Ayrı bir modül eklenmemeli. Yayındaki karşılaştırma modülü “İncele” ve “Alıştır” bölümleriyle genişletilmeli. Örtüşen dört çift birleştirilmeli (ddx-001, 005, 008, 044). Ayrıntılar: `INTEGRATION-PROPOSAL.md`.
 
 ## Testler
 
-- Modülün testleri: 35/35 başarılı (18 veri ve mantık, 17 tarayıcı).
-- Deponun mevcut testleri: 685/685 başarılı.
-- Yapılmayanlar: Safari, Firefox, gerçek telefon, iki parmakla yakınlaştırma ve ekran okuyucu testi.
+| Test | Sonuç |
+|---|---|
+| Modülün mantık ve veri testleri | 42/42 |
+| Modülün tarayıcı testleri (Chromium) | 37/37 |
+| Deponun mevcut testleri | 717/717 |
 
-## Yerel önizleme
-
-Depo kök klasöründe:
-
-```sh
-git fetch origin research/differential-trainer-v01
-git worktree add ../docutis-ddx origin/research/differential-trainer-v01
-cd ../docutis-ddx
-python3 -m http.server 8080
-```
-
-Adres: <http://localhost:8080/research-staging/differential-trainer/?lang=tr>
-
-## Çalışma alanı
-
-Çalışma ayrı bir Git worktree içinde ve `research/differential-trainer-v01` dalında yapıldı. Değişikliklerin tümü `research-staging/differential-trainer/` içinde. Birleştirme, yayın veya PR yapılmadı.
+Yapılamayanlar: Firefox, Safari, gerçek telefon, iki parmakla yakınlaştırma ve ekran okuyucu.
 
 ## Sınırlamalar
 
 - Tanılar geliştirici araçlarıyla görülebilir; uygulama sınav için uygun değildir.
-- Bazı kaynak görüntüler çok küçük (en küçüğü 272 piksel genişliğinde).
-- Bu klasör `main` dalına alınırsa GitHub Pages üzerinden adresi bilen herkes açabilir. Onaya kadar araştırma dalında kalmalı.
+- Bazı kaynak görüntüler çok küçük.
+- Sayfa yenilenince önceden görülen lezyonlar unutulur.
+- Bu klasör `main` dalına alınırsa adresi bilen herkes açabilir. Onaya kadar araştırma dalında kalmalı.

@@ -1,17 +1,15 @@
 /* DRAFT — CLINICIAN REVIEW REQUIRED. Editorial assessment of every stored comparison record, used by build-reports.js.
-   R = eligible reserve (formal criteria met, not built in v0.1). U = unsuitable. D = deferred (outside the tumour scope of v0.1).
+   R = eligible reserve (formal criteria met, not built). U = unsuitable. D = deferred (outside the tumour scope).
    Implemented records are derived from data/comparisons.js and are not listed here. Third entry = modality to use. */
 "use strict";
 const LABEL = "Neither side has histopathology and only clinical photographs are shared.";
 const DEPTH = "Melanoma in situ and invasive melanoma differ by depth, which a photograph or dermoscopy cannot show. The pair would invite guessing invasion.";
 const D = "dermoscopy", C = "clinical";
 const existing = {
-  "cmp-hiba-20261203-01": ["R", "Pink field with red foci in both. Overlap is large, so it would be an uncertainty exercise.", D],
-  "cmp-hiba-20261203-03": ["R", "Red raised lesions with real overlap. Vessel wording must be checked by a clinician first.", D],
-  "cmp-hiba-20261203-05": ["R", "Second melanoma/nevus pair. Reuses the melanoma of ddx-006, so it was held back.", D],
-  "cmp-hiba-20261203-06": ["R", "Nevus vs seborrheic keratosis is a common benign question. Lower priority than malignant mimics.", D],
-  "cmp-hiba-20261203-07": ["R", "Keratinising lesions with same-dataset verification on both sides.", D],
-  "cmp-hiba-20261203-09": ["R", "Third actinic keratosis/SCC pair. Two are already implemented.", D],
+  "cmp-hiba-20261203-01": ["R", "Viewed for v0.2. Pink field with red foci on both sides, no difference worth teaching. Would only repeat the message of ddx-023.", D],
+  "cmp-hiba-20261203-05": ["R", "Viewed for v0.2. The difference is too obvious, and the melanoma is already used in ddx-006.", D],
+  "cmp-hiba-20261203-06": ["R", "Benign question that repeats the point of ddx-010 with weaker images.", D],
+  "cmp-hiba-20261203-07": ["R", "Seborrheic keratosis vs actinic keratosis. Already an exercise in the Academy contrastive module; it should be moved over during integration instead of being written twice.", D],
   "cmp-hiba-20261203-10": ["U", "Dermatofibroma and BCC are not close mimics in these frames; the stored record names no discriminator. The dermatofibroma is used in ddx-010."],
   "cmp-lid-bcc-trichoblastoma": ["R", "Same question and same source study as ddx-020. Images are only 262 px wide.", D],
   "cmp-invasive-scc-bowen-erosion": ["U", "The Bowen dermoscopy frame is largely hidden by film reflections, and views and crops differ. Invasion cannot be read from either image."],
@@ -29,38 +27,20 @@ const existing = {
   "cmp-nail-color": ["U", LABEL + " Intact against destroyed plate gives the answer away. Replaced by ddx-017."],
   "cmp-g24-face-mark": ["U", "Both sides are melanoma, only clinical photographs are shared, and ink marks are visible."],
   "cmp-g24-back-color": ["U", LABEL + " Marker dots are visible on one side."],
-  "cmp-g25-pink-vessels": ["R", "Good vessel contrast, but the BCC has a source label only. ddx-012 uses a BCC with recorded histopathology instead.", D],
-  "cmp-g26-heel": ["R", "Regular strokes vs irregular pigment with a blotch. Reuses the nevus of ddx-019; images are 335 px wide.", D],
-  "cmp-g26-ridge": ["R", "Line width relative to pale bands. Valuable, but ridge and furrow positions are only probable. Needs a clinician first.", D],
-  "cmp-g26-blood": ["R", "Blood vs acral melanoma. The haematoma has no histopathology or documented follow-up.", D],
+  "cmp-g25-pink-vessels": ["R", "Repeats ddx-012, and the BCC has a source label only.", D],
+  "cmp-g26-ridge": ["R", "Line width relative to pale bands. Ridge and furrow positions are only probable in the record, so a clinician has to confirm them first.", D],
   "cmp-g26-nail-broad": ["U", "Small child against adult: age and nail size are visible and give the answer away."],
   "cmp-g26-nail-narrow": ["U", "Child against adult, and the melanoma has a source label only."],
-  "cmp-g27-furrow-ridge-same-study": ["R", "Line width in two frames of one study. The nevus label rests on follow-up, not tissue.", D],
-  "cmp-g27-furrow-ridge-histology": ["R", "Histopathology on both sides. Printed panel letters and an instrument scale on one side need the letter note.", D],
+  "cmp-g27-furrow-ridge-same-study": ["R", "Overlaps with ddx-034, which has histopathology on both sides. This nevus label rests on follow-up.", D],
   "cmp-g27-furrow-both-poles": ["U", "Only the melanoma image carries printed author arrows, which is an answer cue. Cluster vs single patch, sole vs palm."],
-  "cmp-g27-nail-adult-regular-irregular": ["R", "Regular vs irregular bands. The melanoma has a source label only; both images are already used elsewhere.", D],
+  "cmp-g27-nail-adult-regular-irregular": ["R", "The melanoma has a source label only, so the pair could not be graded.", D],
   "cmp-g27-nail-age-context": ["U", "Both lesions are benign nevi, so there is no diagnosis to separate."],
-  "cmp-x20261203-02": ["R", "Second dermatofibroma/nevus pair. The stored wording \"darker rim\" should be checked against the image first.", D],
-  "cmp-x20261203-03": ["R", "Third seborrheic keratosis/melanoma pair.", D],
-  "cmp-x20261203-04": ["R", "Melanoma/BCC. The BCC is already used in ddx-012.", D],
-  "cmp-x20261203-05": ["R", "SCC/BCC is a relevant question that v0.1 does not cover.", D],
-  "cmp-s20261204-02": ["R", "Further melanoma/nevus pair.", D],
-  "cmp-s20261204-03": ["R", "BCC/SCC is a relevant question that v0.1 does not cover.", D],
-  "cmp-d20261224-01": ["R", "Relevant vascular mimic. The pyogenic granuloma has a source label only.", D],
-  "cmp-d20261224-02": ["R", "Relevant vascular mimic. The lymphangioma has a source label only.", D],
+  "cmp-x20261203-02": ["R", "Second dermatofibroma/nevus pair. The stored wording \"darker rim\" does not clearly match the image.", D],
+  "cmp-x20261203-05": ["R", "SCC/BCC is covered by ddx-031 with clearer vessels.", D],
+  "cmp-s20261204-02": ["R", "Viewed for v0.2. The difference is too obvious for a comparison exercise.", D],
   "cmp-d20261224-03": ["U", "Mammary Paget disease and lichen planus-like keratosis are not usual alternatives to each other; site decides."],
-  "cmp-d20261224-04": ["R", "Dermatofibrosarcoma protuberans/dermatofibroma is important, but the literature base for this module was not prepared.", D],
   "cmp-d20261224-06": ["U", "The contrast is too obvious to train a comparison. The angioma has a source label only."],
-  "cmp-d20261224-08": ["R", "Black network vs melanoma. The ink spot lentigo has a source label only.", D],
-  "cmp-d20261224-09": ["R", "BCC/nevus, histopathology recorded on both sides.", D],
-  "cmp-d20261224-10": ["R", "Clinical photographs only, histopathology recorded on both sides.", C],
-  "cmp-d20261224-11": ["R", "Clinical photographs only, histopathology recorded on both sides.", C],
-  "cmp-d20261224-12": ["R", "Clinical photographs only. The keratosis has a source label only.", C],
   "cmp-d20261224-13": ["U", "The crusted papule beside the vessels on one side gives the answer away. The telangiectasia has a source label only."],
-  "cmp-d20261224-14": ["R", "Melanoma/dermatofibroma is a classic trap; worth building next.", D],
-  "cmp-m20261224-10": ["R", "Second melanoma in situ/atypical nevus pair. Expected verdict: uncertain.", D],
-  "cmp-m20261224-12": ["R", "Melanoma in situ/lichen planus-like keratosis. Expected verdict: uncertain.", D],
-  "cmp-p20261225-01": ["R", "Pigmented BCC/seborrheic keratosis is a relevant question that v0.1 does not cover.", D],
   "cmp-p20261225-02": ["U", "Only clinical photographs are shared, and the sites and ages differ visibly."],
   "cmp-p20261225-07": ["U", "Skin against oral mucosa: the site alone gives the answer away."]
 };
@@ -75,11 +55,12 @@ const considered = [
   ["case-d20261224-09", "case-d20261224-12", "Melanoma vs thrombosed angioma", "The angioma is not labelled thrombosed. Calling it so would be an invented finding."],
   ["case-x20261203-06", "case-g18-16", "SCC vs keratoacanthoma, dermoscopy", "The only keratoacanthoma in the registry is a clinical atlas plate, so no dermoscopic pair is possible."],
   ["case-g24-01", "case-g25-06", "Facial melanoma in situ vs solar lentigo", "The melanoma side has a source label only, and the record calls its dermoscopy equivocal. ddx-007 is stronger."],
-  ["case-g31-01", "case-d20261224-13", "Melanoacanthoma vs melanoma", "The dermoscopy frame is 253 px wide; structures cannot be judged."]
+  ["case-g31-01", "case-d20261224-13", "Melanoacanthoma vs melanoma", "The dermoscopy frame is 253 px wide; structures cannot be judged."],
+  ["case-bcc-nodular-dermoscopy", "case-d20261224-18", "BCC vs intradermal nevus", "Requested topic. No case in the registry is recorded as an intradermal nevus, and the subtype must not be assumed. ddx-029 covers BCC vs nevus without naming a subtype."]
 ];
 /* Registry cases that appear in no stored comparison and in no pair of this module. */
 const uncompared = {
-  "case-acral-melanoma-plantar": ["unsuitable", "Clinical photograph only. The acral comparison in v0.1 is dermoscopic (ddx-019)."],
+  "case-acral-melanoma-plantar": ["unsuitable", "Clinical photograph only. The acral comparison is dermoscopic (ddx-019)."],
   "case-bcc-pigmented-dermoscopy": ["candidate", "Possible partner for seborrheic keratosis or melanoma. Source label only; ddx-006 uses a BCC with recorded histopathology."],
   "case-ak-field-hand": ["unsuitable", "Shows a field of several lesions, not one lesion that can be compared."],
   "case-scc-ak-paraspinal": ["unsuitable", "Two diagnoses in one photograph, source label only."],
@@ -97,27 +78,21 @@ const uncompared = {
   "case-b20261130-04": ["unsuitable", "Rare tumour without a counterpart in the registry; heavy crust."],
   "case-b20261130-05": ["unsuitable", "The inflammatory halo is unique to this case and gives it away."],
   "case-b20261202-01": ["candidate", "Lesion-level histopathology, but purple ink marks surround the lesion. A partner with comparable marks is needed."],
-  "case-b20261202-02": ["candidate", "Lesion-level histopathology. Strong candidate against a facial lentigo or pigmented actinic keratosis with matching evidence."],
-  "case-b20261202-03": ["candidate", "Possible partner for a dark nevus. A white image background on one side could act as a cue."],
   "case-b20261202-04": ["unsuitable", "Printed author marks point at the findings on this side only."],
   "case-b20261202-05": ["candidate", "Possible partner for amelanotic melanoma or pyogenic granuloma. Rare BCC variant; must be named as such."],
   "case-b20261202-06": ["unsuitable", "Two tumours in one lesion; it cannot stand for either diagnosis."],
   "case-b20261202-07": ["unsuitable", "Two tumours in one lesion; it cannot stand for either diagnosis."],
-  "case-b20261202-08": ["candidate", "Possible partner for a blue-black melanoma or a pigmented BCC; no closely matching frame was found."],
   "case-b20261202-09": ["unsuitable", "The white patch around the nevus is unique to this case and gives it away."],
   "case-b20261202-10": ["unsuitable", "The horn covers the lesion; the dermatofibroma itself cannot be judged."],
   "case-b20261202-11": ["candidate", "Lesion-level histopathology. Low contrast; possible second acral pair after clinical review."],
   "case-b20261202-12": ["unsuitable", "Same source figure panel as case-g26-01 at a larger size. Using both would repeat a patient. The larger file could replace the smaller one."],
   "case-b20261202-13": ["unsuitable", "Same source figure panel as case-g26-02, which ddx-019 uses. The larger file could replace the smaller one."],
-  "case-b20261202-14": ["candidate", "Possible partner for case-b20261202-15 from the same study: diffuse pigment in both, study-level histopathology."],
-  "case-b20261202-15": ["candidate", "Possible partner for case-b20261202-14 from the same study: diffuse pigment in both, study-level histopathology."],
+  "case-b20261202-14": ["unsuitable", "Viewed for v0.2. Both frames of this study are blurred; structures cannot be named."],
+  "case-b20261202-15": ["unsuitable", "Viewed for v0.2. Both frames of this study are blurred; structures cannot be named."],
   "case-b20261202-16": ["unsuitable", "The dominant finding is nail plate destruction; there is no comparable partner."],
-  "case-b20261202-17": ["candidate", "Possible benign partner for a pigmented nail band. The full digit with a scale differs from the crops of the other nail cases."],
   "case-b20261202-18": ["candidate", "Possible benign partner for a pigmented nail band. The drug history, not the image, supports the diagnosis."],
-  "case-t20261203-01": ["candidate", "No stored comparison. Possible partner for case-t20261203-05 (nevus); histopathology recorded on both sides."],
-  "case-t20261203-02": ["candidate", "No stored comparison. Possible partner for case-t20261203-03 (SCC)."],
-  "case-t20261203-03": ["candidate", "No stored comparison. Possible partner for case-t20261203-02 (BCC)."],
+  "case-t20261203-02": ["candidate", "Viewed for v0.2. Soft focus; vessels cannot be judged reliably."],
+  "case-t20261203-03": ["candidate", "Viewed for v0.2. Soft focus; vessels cannot be judged reliably."],
   "case-t20261203-04": ["candidate", "No stored comparison. Contrast with most melanoma frames would be too obvious."],
-  "case-t20261203-05": ["candidate", "No stored comparison. Possible partner for case-t20261203-01 (melanoma)."]
 };
 module.exports = { existing, deferred, DEFER, considered, uncompared };

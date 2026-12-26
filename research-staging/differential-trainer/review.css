@@ -33,3 +33,7 @@
 .ddr-note { white-space: pre-wrap; }
 .ddr-hash { font-family: ui-monospace, monospace; font-size: .78rem; }
 @media (max-width: 760px) { .ddr-case dl, .ddr-text { grid-template-columns: 1fr; } .ddr-bar > * { width: 100%; } }
+@media (max-width: 760px) { .ddr-modes :is(tbody, tr, th, td) { display: block; } .ddr-modes td:empty { display: none; } }
+.ddr-decision > *, .ddr-bar > * { min-width: 0; }
+.ddr select { width: 100%; max-width: 100%; }
+.ddr .ddx-top select { width: auto; }

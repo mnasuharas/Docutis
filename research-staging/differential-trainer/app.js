@@ -200,7 +200,10 @@
     log.sessionStarted({ mode: state.filter.mode, exercises: plan.items.length, heldBack: plan.held.length });
     openItem();
   }
+  /* Only the pictures of the current exercise stay in memory; a long session would otherwise strain phones. */
+  const release = viewers => { for (const viewer of viewers || []) { const canvas = viewer.root.querySelector("canvas"); if (canvas) canvas.width = canvas.height = 0; } };
   function openItem() {
+    release(state.work && state.work.viewers); pictures.clear();
     const item = state.items[state.index], pair = pairById.get(item.pairId), view = () => ({ s: 1, x: 0, y: 0 });
     item.review ||= lesionsOf(pair).some(id => state.revealed.has(id));
     state.work = { item, answer: null, confidence: null, done: false, grade: null, hint: false, active: "A", views: { A: view(), B: view() }, viewers: [], dialog: [], step: 0, picks: {}, opened: Date.now(), log: log.comparisonStarted(item, pair, state.targeted) };
