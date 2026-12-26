@@ -3,477 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Docutis Academy · Local Clinician Case &amp; Annotation Review Workbench</title>
-  <link rel="stylesheet" href="academy.css?v=phase21-20261226">
-  <link rel="stylesheet" href="academy-modules.css?v=phase22-20261226">
-  <style>
-    :root { --bg:#faf9f6; --card:#ffffff; --ink:#14171a; --muted:#5a626a; --line:#e3e0d8; --accent:#0d6a63; --warn:#9a5b13; --danger:#a62c2b; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
-    header.crw-top { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-    header.crw-top h1 { margin:0; font-size:1.18rem; }
-    .crw-banner { background:#fff7e6; border-bottom:1px solid #f0d7a3; color:#5c3809; padding:10px 24px; font-size:0.9rem; }
-    .crw-layout { display:grid; grid-template-columns:310px minmax(0, 1fr); min-height:calc(100vh - 110px); }
-    @media (max-width: 960px) { .crw-layout { grid-template-columns:minmax(0, 1fr); } aside.crw-sidebar { max-height:none; border-right:0; border-bottom:1px solid var(--line); } }
-    aside.crw-sidebar { background:var(--card); border-right:1px solid var(--line); padding:16px; display:flex; flex-direction:column; gap:10px; max-height:calc(100vh - 110px); overflow:auto; min-width:0; }
-    main.crw-main { padding:20px 24px 48px; max-width:1180px; min-width:0; width:100%; }
-    .crw-grid { display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:18px; align-items:start; }
-    .crw-grid > div { min-width:0; }
-    @media (max-width: 1080px) { .crw-grid { grid-template-columns:minmax(0, 1fr); } }
-    @media (max-width: 600px) { main.crw-main { padding:14px 12px 36px; } .crw-meta-dl { grid-template-columns:1fr; } .crw-checks { grid-template-columns:1fr; } }
-    .crw-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; max-width:100%; overflow-wrap:anywhere; }
-    .crw-card h2, .crw-card h3 { margin:0 0 10px; font-size:1.02rem; }
-    .crw-list { display:flex; flex-direction:column; gap:6px; }
-    .crw-item { text-align:left; width:100%; border:1px solid var(--line); background:#fff; border-radius:8px; padding:9px 10px; cursor:pointer; font-size:0.86rem; }
-    .crw-item:hover { border-color:var(--accent); }
-    .crw-item.is-active { border-color:var(--accent); background:#eef6f5; }
-    .crw-item small { display:block; color:var(--muted); margin-top:2px; }
-    .crw-input, .crw-select, .crw-textarea { width:100%; padding:8px 10px; border:1px solid #cfd4d9; border-radius:8px; font:inherit; font-size:0.9rem; background:#fff; color:var(--ink); }
-    .crw-textarea { min-height:84px; resize:vertical; }
-    .crw-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:8px; border:1px solid #cfd4d9; background:#fff; color:var(--ink); cursor:pointer; font:inherit; font-size:0.88rem; text-decoration:none; }
-    .crw-btn.is-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .crw-btn.is-danger { border-color:var(--danger); color:var(--danger); }
-    .crw-pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.75rem; border:1px solid var(--line); background:#f4f3ef; margin-right:6px; }
-    .crw-pill.is-warn { background:#fff3d6; border-color:#e6c57a; color:#6b4108; }
-    .crw-pill.is-ok { background:#e6f4f1; border-color:#9cd1c7; color:#0b564f; }
-    .crw-pill.is-bad { background:#fdecea; border-color:#e8b4b0; color:#8f2422; }
-    .crw-form-row { margin-bottom:10px; }
-    .crw-form-row label { display:block; font-size:0.84rem; font-weight:600; margin-bottom:4px; }
-    .crw-checks { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; font-size:0.84rem; }
-    .crw-viewer-slot { min-height:300px; margin-bottom:12px; }
-    .crw-meta-dl { display:grid; grid-template-columns:140px 1fr; gap:6px 10px; font-size:0.86rem; margin:0; }
-    .crw-meta-dl dt { color:var(--muted); font-weight:600; }
-    .crw-meta-dl dd { margin:0; word-break:break-word; }
-    .crw-empty { color:var(--muted); font-style:italic; }
-  </style>
+  <title>Docutis Academy</title>
+  <link rel="stylesheet" href="academy.css?v=221">
+  <link rel="stylesheet" href="clinician-review.css?v=221">
 </head>
-<body>
-  <header class="crw-top">
-    <div>
-      <h1>Docutis Academy · Clinician Case &amp; Annotation Review Workbench</h1>
-      <div style="font-size:0.84rem;color:var(--muted)">Local-only governance tool · Compatible with <code>REVIEW_SCHEMA.md</code> (<code>docutis-human-clinical-review-v1</code>)</div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="crw-btn" href="index.html#focusModule">← Docutis Focus</a>
-      <a class="crw-btn" href="annotation-workbench.html">Annotation Workbench</a>
-      <a class="crw-btn" href="academy-review.html">Static Review Packet</a>
-      <button type="button" class="crw-btn is-primary" id="exportDecisionsBtn">Export Auditable JSON Packet</button>
-    </div>
-  </header>
-
-  <div class="crw-banner" role="note">
-    <strong>Governance boundary:</strong> Decisions recorded here are stored strictly in local browser storage (<code>docutis-clinician-review-drafts-v1</code>) and never mutate <code>review-status.json</code> automatically. AI agents must never impersonate a clinician or submit attestations. To publish approved decisions, export the JSON packet and apply human-approved entries to <code>review-data.js</code> followed by <code>node scripts/review-governance.js --write</code>.
-  </div>
-
-  <div class="crw-layout">
-    <aside class="crw-sidebar" aria-label="Case review queue">
-      <label for="queueFilter" style="font-size:0.84rem;font-weight:600">Review Queue</label>
-      <select id="queueFilter" class="crw-select">
-        <option value="pilot">10-Case Reasoning Pilot Queue (Priority)</option>
-        <option value="melanoma_missing">51 Melanoma / Melanocytic Missing whyNot</option>
-        <option value="decided">Cases with Local Decisions</option>
-        <option value="all">All 223 Production Cases</option>
+<body data-no-translate>
+  <header>
+    <a class="brand" href="index.html">Docutis Academy</a>
+    <a href="index.html#focusModule">Focus</a>
+    <a href="annotation-workbench.html" data-word="annotations"></a>
+    <a href="academy-review.html" data-word="packet"></a>
+    <label><span data-word="language"></span>
+      <select id="docutisLanguage">
+        <option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option>
       </select>
-      <input id="queueSearch" type="search" class="crw-input" placeholder="Filter by case ID or diagnosis…" aria-label="Filter cases">
-      <div id="queueStats" style="font-size:0.82rem;color:var(--muted)">Loading cases…</div>
-      <div id="caseList" class="crw-list" role="listbox" aria-label="Cases"></div>
-    </aside>
-
-    <main class="crw-main" id="reviewMain">
-      <div class="crw-card">
-        <h2>Select a case from the queue</h2>
-        <p class="crw-empty">Inspect original unfiltered images, source attribution, recorded diagnosis, morphology, dermoscopic findings, differential drafts, and local draft annotations before recording a human review decision.</p>
-      </div>
-    </main>
+    </label>
+  </header>
+  <div role="region" aria-labelledby="reviewTitle">
+  <h1 id="reviewTitle" data-word="title"></h1>
+  <p class="notice" role="note" data-word="notice"></p>
   </div>
-
-  <script src="case-index.js?v=phase21-20261226"></script>
-  <script src="case-data.js?v=phase22-20261226"></script>
-  <script src="review-status.js?v=phase21-20261226"></script>
-  <script src="review-status-cases.js?v=phase21-20261226"></script>
-  <script src="reasoning-pilot-data.js?v=phase22-20261226"></script>
-  <script src="image-viewer.js?v=phase22-20261226"></script>
-  <script>
-    (function () {
-      "use strict";
-      const STORAGE_KEY = "docutis-clinician-review-drafts-v1";
-      const ANNO_KEY = "docutis-draft-annotations-v1";
-      const MELANOMA_CATS = new Set(["Melanocytic malignancies", "Melanoma", "Malignant melanocytic", "Melanocytic malignancy"]);
-      const SECTIONS = [
-        ["diagnosis", "Recorded diagnosis & ground truth"],
-        ["clinical_morphology", "Clinical morphology"],
-        ["dermoscopic_findings", "Dermoscopic findings"],
-        ["differential_reasoning", "Differential diagnosis & pilot draft"],
-        ["draft_annotations", "Draft image annotations"],
-        ["sources_and_licensing", "Sources, attribution & licensing"]
-      ];
-
-      const queueFilter = document.getElementById("queueFilter");
-      const queueSearch = document.getElementById("queueSearch");
-      const queueStats = document.getElementById("queueStats");
-      const caseListEl = document.getElementById("caseList");
-      const mainEl = document.getElementById("reviewMain");
-      const exportBtn = document.getElementById("exportDecisionsBtn");
-
-      const fullCases = (window.DOCUTIS_CASES && window.DOCUTIS_CASES.cases) || [];
-      const fullById = new Map(fullCases.map(c => [c.id, c]));
-      const indexCases = (window.DOCUTIS_CASE_INDEX && window.DOCUTIS_CASE_INDEX.cases) || fullCases;
-      const pilotApi = window.DOCUTIS_REASONING_PILOT || null;
-      const reviewStatusCases = (window.DOCUTIS_REVIEW_STATUS_CASES && window.DOCUTIS_REVIEW_STATUS_CASES.assets) || {};
-      let activeCaseId = "";
-
-      function loadDecisions() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) { return {}; }
-      }
-      function saveDecisions(map) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-      }
-      function loadDraftAnnotations(imageId) {
-        try {
-          const all = JSON.parse(localStorage.getItem(ANNO_KEY) || "{}");
-          return Array.isArray(all[imageId]) ? all[imageId] : [];
-        } catch (_) { return []; }
-      }
-      function el(tag, cls, text) {
-        const n = document.createElement(tag);
-        if (cls) n.className = cls;
-        if (text !== undefined && text !== null) n.textContent = String(text);
-        return n;
-      }
-
-      function getFilteredCases() {
-        const mode = queueFilter.value;
-        const q = (queueSearch.value || "").trim().toLowerCase();
-        const decisions = loadDecisions();
-        return indexCases.filter(c => {
-          if (mode === "pilot" && !(pilotApi && pilotApi.getByCaseId(c.id))) return false;
-          if (mode === "melanoma_missing" && !MELANOMA_CATS.has(c.category)) return false;
-          if (mode === "decided" && !decisions[c.id]) return false;
-          if (q) {
-            const hay = `${c.id} ${c.title || ""} ${c.diagnosisLabel || ""} ${c.category || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-      }
-
-      function renderSidebar() {
-        const list = getFilteredCases();
-        const decisions = loadDecisions();
-        const decidedCount = Object.keys(decisions).length;
-        queueStats.textContent = `${list.length} cases shown · ${decidedCount} local decisions saved`;
-        caseListEl.replaceChildren();
-        for (const c of list) {
-          const btn = el("button", "crw-item" + (c.id === activeCaseId ? " is-active" : ""));
-          btn.type = "button";
-          const local = decisions[c.id];
-          const badge = local ? `[${local.verdict}] ` : "";
-          btn.append(el("strong", "", `${badge}${c.id}`));
-          btn.append(el("small", "", `${c.diagnosisLabel || c.title || ""} · ${c.category || ""}`));
-          btn.addEventListener("click", () => openCase(c.id));
-          caseListEl.appendChild(btn);
-        }
-      }
-
-      async function openCase(caseId) {
-        activeCaseId = caseId;
-        renderSidebar();
-        const full = fullById.get(caseId);
-        if (!full) {
-          mainEl.replaceChildren(el("div", "crw-card", `Case record not found: ${caseId}`));
-          return;
-        }
-        const statusRec = reviewStatusCases[`case:${caseId}`] || null;
-        const pilot = pilotApi ? pilotApi.getByCaseId(caseId) : null;
-        const decisions = loadDecisions();
-        const existing = decisions[caseId] || null;
-
-        mainEl.replaceChildren();
-
-        // Top summary card
-        const top = el("section", "crw-card");
-        const h2 = el("h2", "", `${full.id} — ${full.diagnosisLabel || full.title}`);
-        top.appendChild(h2);
-        const badges = el("div");
-        badges.append(
-          el("span", "crw-pill is-warn", `Public status: ${statusRec ? statusRec.status : (full.reviewStatus || "review required")}`),
-          el("span", "crw-pill", `Category: ${full.category || "—"}`),
-          el("span", "crw-pill", `Images: ${(full.images || []).length}`)
-        );
-        if (pilot) badges.append(el("span", "crw-pill is-ok", "In 10-case reasoning pilot"));
-        if (existing) badges.append(el("span", "crw-pill is-ok", `Local draft verdict: ${existing.verdict}`));
-        top.appendChild(badges);
-        mainEl.appendChild(top);
-
-        const grid = el("div", "crw-grid");
-
-        // Left column: Images + Source/Governance + Clinical/Dermoscopic Observations + Pilot Draft
-        const leftCol = el("div");
-
-        const imgCard = el("section", "crw-card");
-        imgCard.appendChild(el("h3", "", "1. Original Unfiltered Images & Draft Annotations"));
-        const images = Array.isArray(full.images) ? full.images : [];
-        if (!images.length) {
-          imgCard.appendChild(el("p", "crw-empty", "No images attached."));
-        } else {
-          for (const img of images) {
-            const imgId = img.id || img.src;
-            const draftAnnos = loadDraftAnnotations(imgId);
-            const slot = el("div", "crw-viewer-slot");
-            if (window.DOCUTIS_VIEWER && window.DOCUTIS_VIEWER.create) {
-              const viewerEl = window.DOCUTIS_VIEWER.create({
-                id: imgId,
-                src: img.src,
-                type: img.type || "clinical",
-                alt: img.alt || "",
-                annotations: draftAnnos
-              }, { disclosed: true, eager: true, allowDraftAnnotations: true });
-              slot.appendChild(viewerEl);
-            }
-            imgCard.appendChild(slot);
-            const metaLine = el("p", "", `Image ID: ${imgId} · Modality: ${img.type || "unknown"} · Local draft annotations: ${draftAnnos.length}`);
-            metaLine.style.fontSize = "0.82rem";
-            metaLine.style.color = "var(--muted)";
-            imgCard.appendChild(metaLine);
-          }
-          const annoLink = el("a", "crw-btn", "Inspect / edit draft annotations in Annotation Workbench →");
-          annoLink.href = `annotation-workbench.html?case=${encodeURIComponent(full.id)}`;
-          imgCard.appendChild(annoLink);
-        }
-        leftCol.appendChild(imgCard);
-
-        const srcCard = el("section", "crw-card");
-        srcCard.appendChild(el("h3", "", "2. Source Provenance, Ground Truth & Fingerprint"));
-        const dl = el("dl", "crw-meta-dl");
-        const addRow = (k, v) => { dl.append(el("dt", "", k), el("dd", "", v || "—")); };
-        addRow("Confirmed label", full.diagnosticGroundTruth && full.diagnosticGroundTruth.confirmedDiagnosis);
-        addRow("Confirmation", full.diagnosticGroundTruth && full.diagnosticGroundTruth.confirmationMethod);
-        addRow("Ground truth notes", full.diagnosticGroundTruth && full.diagnosticGroundTruth.confirmationNotes);
-        addRow("Confidence note", full.diagnosticGroundTruth && full.diagnosticGroundTruth.confidenceNote);
-        addRow("Governance hash", statusRec && statusRec.fingerprint ? statusRec.fingerprint : "Run scripts/review-governance.js");
-        const srcText = (full.images || []).map(i => [i.sourceName || i.source, i.license, i.attribution].filter(Boolean).join(" · ")).filter(Boolean).join(" | ");
-        addRow("Image sources", srcText || (full.source && full.source.citation) || "See case record");
-        srcCard.appendChild(dl);
-        leftCol.appendChild(srcCard);
-
-        const obsCard = el("section", "crw-card");
-        obsCard.appendChild(el("h3", "", "3. Clinical Morphology, Dermoscopy & Recorded Differentials"));
-        if (Array.isArray(full.observations) && full.observations.length) {
-          const ul = el("ul");
-          full.observations.forEach(o => ul.appendChild(el("li", "", `${o.modality ? `[${o.modality}] ` : ""}${o.text || o}`)));
-          obsCard.appendChild(ul);
-        }
-        if (full.modalityIntegration) {
-          const p = el("p");
-          p.append(el("strong", "", "Modality integration: "), document.createTextNode(typeof full.modalityIntegration === "string" ? full.modalityIntegration : JSON.stringify(full.modalityIntegration)));
-          obsCard.appendChild(p);
-        }
-        if (Array.isArray(full.differentials) && full.differentials.length) {
-          obsCard.appendChild(el("h4", "", "Recorded Differentials"));
-          const ul = el("ul");
-          full.differentials.forEach(d => ul.appendChild(el("li", "", `${d.diagnosis}: ${d.teachingDistinction || (d.supportingFeatures || []).join("; ")}`)));
-          obsCard.appendChild(ul);
-        }
-        leftCol.appendChild(obsCard);
-
-        if (pilot) {
-          const pCard = el("section", "crw-card");
-          pCard.appendChild(el("h3", "", "4. Clinical Reasoning Pilot Draft (Awaiting Clinician Review)"));
-          pCard.appendChild(el("span", "crw-pill is-warn", `${pilot.reviewStatus} · ${pilot.provenance}`));
-          const addPilotSection = (label, items) => {
-            pCard.appendChild(el("h4", "", label));
-            const ul = el("ul");
-            (items || []).forEach(it => {
-              const li = el("li");
-              li.append(el("span", "crw-pill", it.tier), document.createTextNode(it.diagnosis ? `${it.diagnosis}: ${it.rationale}` : it.text));
-              ul.appendChild(li);
-            });
-            pCard.appendChild(ul);
-          };
-          addPilotSection("1. Why supported?", pilot.whySupported);
-          addPilotSection("2. Why alternatives less likely?", pilot.whyAlternativesLessLikely);
-          addPilotSection("3. Most useful findings", pilot.mostUsefulFindings);
-          addPilotSection("4. Non-specific findings", pilot.nonSpecificFindings);
-          addPilotSection("5. Cannot be determined from images", pilot.cannotBeDetermined);
-          addPilotSection("6. Additional exam / diagnostic info", pilot.additionalExamNeeded);
-          leftCol.appendChild(pCard);
-        }
-
-        // Right column: Auditable Human Clinician Review Form
-        const rightCol = el("div");
-        const formCard = el("section", "crw-card");
-        formCard.appendChild(el("h3", "", "Clinician Review Decision (Local Draft)"));
-        const form = document.createElement("form");
-
-        const mkField = (id, labelText, type, val, placeholder) => {
-          const row = el("div", "crw-form-row");
-          const lbl = el("label", "", labelText);
-          lbl.htmlFor = id;
-          const inp = el("input", "crw-input");
-          inp.id = id;
-          inp.type = type;
-          inp.value = val || "";
-          if (placeholder) inp.placeholder = placeholder;
-          row.append(lbl, inp);
-          form.appendChild(row);
-          return inp;
-        };
-
-        const todayIso = new Date().toISOString().slice(0, 10);
-        const reviewerId = mkField("crwReviewerId", "Reviewer ID", "text", existing?.reviewerId || "", "e.g. rev-owner-01");
-        const reviewerName = mkField("crwReviewerName", "Consented Display Name", "text", existing?.reviewerName || "", "e.g. Dr. M. Nasuharas");
-        const reviewerRole = mkField("crwReviewerRole", "Exact Professional Role (per REVIEW_SCHEMA.md)", "text", existing?.reviewerRole || "", "e.g. Physician — Dermatology resident");
-        const reviewDate = mkField("crwReviewDate", "Review Date (ISO YYYY-MM-DD)", "date", existing?.reviewedAt || todayIso, "");
-        const reviewVersion = mkField("crwVersion", "Review Version", "number", String(existing?.version || 1), "1");
-
-        const vRow = el("div", "crw-form-row");
-        const vLbl = el("label", "", "Verdict");
-        vLbl.htmlFor = "crwVerdict";
-        const verdictSel = el("select", "crw-select");
-        verdictSel.id = "crwVerdict";
-        [
-          ["approved", "approved — Approve exact content & fingerprint"],
-          ["approved_with_minor_corrections", "approved_with_minor_corrections — Approve after listed minor edits"],
-          ["changes_requested", "changes_requested — Require clinical revisions"],
-          ["rejected", "rejected — Reject draft / do not publish"],
-          ["not_reviewed", "not_reviewed — Defer review"]
-        ].forEach(([val, lbl]) => {
-          const o = el("option", "", lbl);
-          o.value = val;
-          if (existing && existing.verdict === val) o.selected = true;
-          verdictSel.appendChild(o);
-        });
-        vRow.append(vLbl, verdictSel);
-        form.appendChild(vRow);
-
-        const sRow = el("div", "crw-form-row");
-        sRow.appendChild(el("label", "", "Reviewed Sections"));
-        const checksDiv = el("div", "crw-checks");
-        const existingSections = new Set(existing?.reviewedSections || SECTIONS.map(s => s[0]));
-        SECTIONS.forEach(([key, label]) => {
-          const l = document.createElement("label");
-          l.style.fontWeight = "400";
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.value = key;
-          cb.checked = existingSections.has(key);
-          l.append(cb, document.createTextNode(" " + label));
-          checksDiv.appendChild(l);
-        });
-        sRow.appendChild(checksDiv);
-        form.appendChild(sRow);
-
-        const nRow = el("div", "crw-form-row");
-        const nLbl = el("label", "", "Required Corrections & Clinical Notes");
-        nLbl.htmlFor = "crwNotes";
-        const notes = el("textarea", "crw-textarea");
-        notes.id = "crwNotes";
-        notes.value = existing?.notes || "";
-        notes.placeholder = "Document exact wording corrections, non-specificity notes, or reasons for rejection…";
-        nRow.append(nLbl, notes);
-        form.appendChild(nRow);
-
-        const attRow = el("div", "crw-form-row");
-        const attLbl = document.createElement("label");
-        attLbl.style.fontWeight = "400";
-        const attCb = document.createElement("input");
-        attCb.type = "checkbox";
-        attCb.id = "crwAttest";
-        attCb.checked = Boolean(existing?.attestation === "docutis-human-clinical-review-v1");
-        attLbl.append(attCb, document.createTextNode(" I confirm I am a human clinician personally attesting this decision (docutis-human-clinical-review-v1)."));
-        attRow.appendChild(attLbl);
-        form.appendChild(attRow);
-
-        const msgBox = el("p", "", "");
-        msgBox.style.fontSize = "0.85rem";
-
-        const actions = el("div");
-        actions.style.display = "flex";
-        actions.style.gap = "8px";
-        actions.style.flexWrap = "wrap";
-        const saveBtn = el("button", "crw-btn is-primary", "Save Local Decision");
-        saveBtn.type = "submit";
-        const clearBtn = el("button", "crw-btn is-danger", "Delete Local Decision");
-        clearBtn.type = "button";
-        actions.append(saveBtn, clearBtn);
-        form.append(actions, msgBox);
-
-        form.addEventListener("submit", ev => {
-          ev.preventDefault();
-          if (!reviewerId.value.trim() || !reviewerRole.value.trim()) {
-            msgBox.textContent = "Reviewer ID and exact professional role are required.";
-            msgBox.style.color = "var(--danger)";
-            return;
-          }
-          if (!attCb.checked) {
-            msgBox.textContent = "Human clinician attestation checkbox must be confirmed.";
-            msgBox.style.color = "var(--danger)";
-            return;
-          }
-          const checkedSections = [...checksDiv.querySelectorAll("input:checked")].map(i => i.value);
-          const all = loadDecisions();
-          all[full.id] = {
-            schemaVersion: "docutis-human-clinical-review-v1",
-            decisionId: `dec-${full.id}-v${Number(reviewVersion.value) || 1}`,
-            assetId: `case:${full.id}`,
-            assetType: "case",
-            fingerprint: (statusRec && statusRec.fingerprint) || null,
-            reviewerId: reviewerId.value.trim(),
-            reviewerName: reviewerName.value.trim(),
-            reviewerRole: reviewerRole.value.trim(),
-            reviewedAt: reviewDate.value || todayIso,
-            version: Number(reviewVersion.value) || 1,
-            verdict: verdictSel.value,
-            reviewedSections: checkedSections,
-            notes: notes.value.trim(),
-            attestation: "docutis-human-clinical-review-v1",
-            provenance: "human-submitted",
-            savedAtIso: new Date().toISOString()
-          };
-          saveDecisions(all);
-          msgBox.textContent = `Saved locally for ${full.id} (${verdictSel.value}). Export JSON when ready to apply to review-data.js.`;
-          msgBox.style.color = "var(--accent)";
-          renderSidebar();
-        });
-
-        clearBtn.addEventListener("click", () => {
-          const all = loadDecisions();
-          delete all[full.id];
-          saveDecisions(all);
-          openCase(full.id);
-        });
-
-        formCard.appendChild(form);
-        rightCol.appendChild(formCard);
-
-        grid.append(leftCol, rightCol);
-        mainEl.appendChild(grid);
-      }
-
-      exportBtn.addEventListener("click", () => {
-        const decisions = loadDecisions();
-        const payload = {
-          schemaVersion: "docutis-human-clinical-review-v1",
-          exportedAt: new Date().toISOString(),
-          note: "Apply verified human-submitted decisions to review-data.js and run node scripts/review-governance.js --write",
-          decisions: Object.values(decisions)
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `docutis-clinician-review-decisions-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-
-      queueFilter.addEventListener("change", renderSidebar);
-      queueSearch.addEventListener("input", renderSidebar);
-
-      renderSidebar();
-      const first = getFilteredCases()[0];
-      if (first) openCase(first.id);
-    })();
-  </script>
+  <div class="layout">
+    <aside>
+      <label><span data-word="queue"></span>
+        <select id="queueFilter">
+          <option value="pilot" data-word="pilot"></option>
+          <option value="melanoma_missing" data-word="backlog"></option>
+          <option value="decided" data-word="decided"></option>
+          <option value="all" data-word="all"></option>
+        </select>
+      </label>
+      <label><span data-word="search"></span><input id="queueSearch" type="search"></label>
+      <p id="queueStats" role="status"></p>
+      <div id="caseList"></div>
+      <button type="button" id="backup" data-word="backup"></button>
+      <p data-word="private"></p>
+      <p id="backupResult" role="alert"></p>
+    </aside>
+    <main id="reviewMain" tabindex="-1"></main>
+  </div>
+  <!-- Legacy docutis-clinician-review-drafts-v1 is read-only. In schema
+       docutis-human-clinical-review-v1, approved_with_minor_corrections and
+       changes_requested are supported. A rejected decision stays local. -->
+  <script src="case-data.js?v=221"></script>
+  <script src="case-batches.js?v=221"></script>
+  <script src="review-status.js?v=221"></script>
+  <script src="review-status-cases.js?v=221"></script>
+  <script src="reasoning-pilot-data.js?v=221"></script>
+  <script src="image-viewer.js?v=221"></script>
+  <script src="training-locale.js?v=221"></script>
+  <script src="case-prose-locale.js?v=221"></script>
+  <script src="differential-locale.js?v=221"></script>
+  <script src="locale.js?v=221"></script>
+  <script src="german-case-locale.js?v=221"></script>
+  <script src="german-locale.js?v=221"></script>
+  <script src="clinician-review-policy.js?v=221"></script>
+  <script src="clinician-review-words.js?v=221"></script>
+  <script src="clinician-review.js?v=221"></script>
 </body>
 </html>
