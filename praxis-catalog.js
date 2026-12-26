@@ -147,7 +147,6 @@
         if (handoutList) {
           const { note, language: noteLanguage } = handoutFor(id);
           link(item, note.title, "?handout=" + encodeURIComponent(id), noteLanguage);
-          if (language.value === "en") add(item, "span", entry.germanName).lang = "de";
         } else if (language.value === "tr") {
           link(item, titlesTr.chapters[id] || entry.turkishName, "?chapter=" + encodeURIComponent(id), "tr");
         } else if (language.value === "de") {
