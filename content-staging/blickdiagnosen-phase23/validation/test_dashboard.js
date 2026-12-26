@@ -7,7 +7,7 @@ test(1, "opens offline on the ten strongest cases, Turkish first, image visible"
   const p = await fresh({offline: true});
   assert.equal(await p.getAttribute("html", "lang"), "tr"); assert.equal(await p.locator(".item").count(), 10);
   await p.waitForFunction(() => document.querySelector("#imageHolder img").naturalWidth > 100);
-  assert.equal(await p.evaluate(() => P23_DATA.cases.filter(c => c.firstSession).every(c => c.queue === 1)), true);
+  assert.equal(await p.evaluate(() => P23_DATA.cases.filter(c => c.firstSession).every(c => c.queue === 1 && !c.minor && c.consentRegister.light === "GREEN" && c.gates.licence === "pass" && !c.privacyCrop)), true);
   assert.equal(await p.locator(".state.approved").count(), 0, "package must contain no decision"); await p.context().close();
 });
 test(1, "queues hold 24, 33, 7, 42 and 3 cases, the archive one, without double counting", async () => {
@@ -87,10 +87,22 @@ async function clearChecks(p) {
   for (const l of ["tr", "de", "en"]) { await p.click("#langOk-" + l); await p.waitForSelector(`#lang-${l}.good`); }
   await p.fill("#privacyNote", "TEST"); await p.click("#privacy-clear"); await p.waitForSelector("#privacyState.good");
 }
-test(3, "clinical approval and production eligibility are separate: C, YELLOW, RED and D are never exported as candidates", async () => {
+test(3, "approval, confirmation method and privacy are separate: a complete C case becomes a candidate, YELLOW and RED never do", async () => {
   const p = await fresh(); await identify(p, ME, true);
-  for (const [id, blocked] of [["p23-008", "production"], ["p23-010", "consent"], ["p23-006", "consent"]]) { await go(p, id); await approve(p); await waitState(p, "approved"); await clearChecks(p); assert.equal(await gate(p, "clinical"), "true", id); assert.equal(await gate(p, blocked), "false", id); }
-  assert.equal((await candidates(p, "c1.json")).length, 0); await p.context().close();
+  for (const [id, blocked] of [["p23-010", "consent"], ["p23-006", "consent"]]) { await go(p, id); await approve(p); await waitState(p, "approved"); await clearChecks(p); assert.equal(await gate(p, "clinical"), "true", id); assert.equal(await gate(p, blocked), "false", id); }
+  assert.equal((await candidates(p, "c1.json")).length, 0); await go(p, "p23-009"); assert.equal(await gate(p, "candidacy"), "true"); assert.equal(await gate(p, "clinical"), "false", "an eligible method is not an approval"); assert.match(await p.locator("[data-gate=candidacy]").innerText(), /klinik tanı/);
+  await approve(p); await waitState(p, "approved"); assert.equal((await candidates(p, "c2.json")).length, 0, "approval alone is not enough"); await clearChecks(p); assert.equal((await candidates(p, "c3.json")).length, 1); await p.context().close();
+});
+test(3, "candidacy by method: A, B, C and documented patch tests; D and undocumented patch tests never", async () => {
+  const p = await fresh(); const r = await p.evaluate(() => {
+    const by = {}; for (const c of P23_DATA.cases) { const k = [c.confirmation.verificationCategory, c.candidacy.basis, c.candidacy.ok].join(" "); by[k] = (by[k] || 0) + 1; }
+    const full = {clinical: {state: "approved", approvals: 1, need: 1}, languages: {tr: "ok", de: "ok", en: "ok"}, privacy: "clear", flags: []}, none = {clinical: {state: "pending", approvals: 0, need: 1}, languages: {}, privacy: "pending", flags: []};
+    const c = structuredClone(P23_DATA.cases.find(c => c.caseId === "p23-069")), bad = (x, s) => P23_MODEL.gates(x, s).filter(g => !g.ok).map(g => g.key).join();
+    const nc = structuredClone(c); nc.source.license = "CC BY-NC 4.0"; const open = structuredClone(c); open.gates.licence = "open"; const patch = structuredClone(c); patch.candidacy.ok = false;
+    return {by, ready: bad(c, full), nc: bad(nc, full), open: bad(open, full), patch: bad(patch, full), noApproval: bad(c, none), licenceOnly: P23_MODEL.gates(c, none).find(g => g.key === "licence").ok};
+  });
+  assert.deepEqual(r.by, {"A histopathology true": 14, "B laboratory true": 27, "B patch true": 4, "C clinical true": 51, "D insufficient false": 14});
+  assert.deepEqual([r.ready, r.nc, r.open, r.patch], ["", "licence", "licence", "candidacy"], "approval never settles the licence"); assert.equal(r.noApproval, "clinical,lang_tr,lang_de,lang_en,privacy"); assert.equal(r.licenceOnly, true, "a clear licence never settles the clinical review"); await p.context().close();
 });
 test(3, "a missing language review or a missing privacy decision blocks production export", async () => {
   const p = await fresh(); await identify(p, ME, true); await approve(p); await waitState(p, "approved"); assert.equal((await candidates(p, "m0.json")).length, 0);

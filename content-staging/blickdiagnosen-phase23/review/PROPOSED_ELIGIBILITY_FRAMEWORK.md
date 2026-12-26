@@ -1,11 +1,11 @@
 # Verification categories in staging
 
-Decided by the owner for Phase 2.3.1. **Staging only: the production rule (histopathology or laboratory test) is unchanged.** The letters name the kind of proof; they are not a ranking.
+Permanent owner decision: one human clinician approval is enough for A, B and C. D stays out. The matching production rule is proposed in a separate pull request (#318) and is not merged. The letters name the kind of proof; they are not a ranking.
 
 | Category | Meaning | First 60 | New 50 | All |
 |---|---|---:|---:|---:|
 | A | Confirmed by histopathology | 12 | 2 | 14 |
-| B | Suitable laboratory, microbiological or patch test confirmation | 17 | 14 | 31 |
+| B | Suitable laboratory or microbiological confirmation, or a patch test | 17 | 14 | 31 |
 | C | Documented clinical diagnosis; needs approval by one human clinician | 29 | 22 | 51 |
 | D | Insufficient or uncertain verification (source label only) | 2 | 12 | 14 |
 
@@ -13,6 +13,23 @@ Decided by the owner for Phase 2.3.1. **Staging only: the production rule (histo
 - Category describes the report in the source. Some A and B cases carry a note, for example when the biopsy came from another site or the proof is reported for the whole study group (`verification` and `issues` in `CLINICAL_REVIEW_QUEUE.csv`).
 - D cases are not eligible until stronger evidence supports reclassification.
 - C and D must not be used for suspected malignancy.
+
+## Publication candidacy
+
+A case becomes a candidate only when every row is met. No row can replace another.
+
+| Check | Requirement |
+|---|---|
+| Confirmation method | A, B or C; for a patch test, the source must document its link to the clinical diagnosis |
+| Clinical approval | One human clinician, for the exact content version |
+| Languages | Turkish, German and English each reviewed |
+| Image licence | CC BY 4.0, CC BY-SA 4.0, CC0 1.0 or public domain, with no exception for the figure |
+| Consent and privacy | GREEN, a positive privacy decision, no unresolved face question |
+| Pool | Not archived, no open flag |
+
+- The method is always shown as recorded: histopathology, laboratory test, patch test or clinical diagnosis.
+- Exposure, timing, contact area or improvement after avoidance can document the link of a patch test. All four patch-test cases have such a passage. Three of them stay YELLOW for other reasons.
+- By method alone, 96 of the 110 records qualify: A 14, laboratory 27, patch test 4, C 51. The archived case is category D and stays out of the pool.
 
 ## Uncertainty
 

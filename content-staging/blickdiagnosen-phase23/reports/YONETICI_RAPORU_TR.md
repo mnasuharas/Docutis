@@ -1,4 +1,4 @@
-# Blickdiagnosen Faz 2.3.3.1: Yönetici özeti
+# Blickdiagnosen Faz 2.3.4: Yönetici özeti
 
 Tarih: 26.12.2026. Tüm tıbbi metinler **hekim incelemesi bekleyen taslaktır**. Hiçbir vaka onaylanmadı veya yayımlanmadı. Üretim değişmedi, hiçbir ileti gönderilmedi.
 
@@ -8,13 +8,13 @@ p23-059 aday havuzundan çıkarıldı ve arşivde kaldı. Havuzda 109 vaka var. 
 
 | Geçiş | Etkin 109 vaka | Arşiv |
 |---|---|---|
-| 2.3.3 → 2.3.3.1 | 109 değişmedi | 1 değişmedi |
-| 2.3.2 → 2.3.3.1 | 95 değişmedi, 14 yeniden inceleme | 1 değişmedi |
+| 2.3.3.1 veya 2.3.3 → 2.3.4 | 109 değişmedi | 1 değişmedi |
+| 2.3.2 → 2.3.4 | 95 değişmedi, 14 yeniden inceleme | 1 değişmedi |
 
 | Kuyruk | Vaka | Ne gerekir? |
 |---|---:|---|
 | 1 · YEŞİL, A/B | 24 | Bir hekim onayı |
-| 2 · YEŞİL, C | 33 | Bir hekim onayı; yayın için ayrıca üretim kuralında değişiklik |
+| 2 · YEŞİL, C | 33 | Bir hekim onayı; siteye eklemek için önce PR #318 birleştirilmeli |
 | 3 · YEŞİL, D | 7 | Daha güçlü tanı kanıtı |
 | 4 · SARI | 42 | Onam veya tanınabilirlik sorusunun çözülmesi |
 | 5 · KIRMIZI | 3 | Karantina |
@@ -22,7 +22,7 @@ p23-059 aday havuzundan çıkarıldı ve arşivde kaldı. Havuzda 109 vaka var. 
 
 ## Tek hekim kuralı
 
-A, B ve C vakalarında bir hekimin klinik onayı yeterlidir. Ek görüş isteğe bağlıdır ve onayı engellemez. D onaylanamaz. Klinik onay ile yayın uygunluğu ayrıdır: SARI, KIRMIZI, gizlilik kararı veya dil incelemesi eksik ya da doğrulama yöntemi uygun olmayan vaka üretim dosyasına girmez.
+A, B ve C vakalarında bir hekimin klinik onayı yeterlidir. Ek görüş isteğe bağlıdır ve onayı engellemez. D onaylanamaz. Yama testi, klinik tanıyla ilişkisi kaynakta belgeliyse kabul edilir. Klinik onay ile yayın uygunluğu ayrıdır: SARI, KIRMIZI, gizlilik kararı veya dil incelemesi eksik ya da doğrulama yöntemi uygun olmayan vaka üretim dosyasına girmez.
 
 ## Etik kurul muafiyeti
 
@@ -30,7 +30,7 @@ Yeni kanıt kategorisi: “DOCUMENTED ETHICS WAIVER — REVIEW REQUIRED”. Muaf
 
 ## Mevcut vaka case-d20261224-12
 
-Düzeltme içerik dalından ayrı bir dalda hazır; yayına alınmadı.
+Düzeltme PR #317'de; birleştirilmedi, yayına alınmadı.
 
 ## Yazar mektupları
 
@@ -45,6 +45,6 @@ Aynı ölçütlerle ortalama puan 88,7; 90 ve üzeri 42 vaka. Bir vakanın puan�
 ## Kararını bekleyenler
 
 1. Etik kurul muafiyetli mevcut vakaların tek tek değerlendirilmesi
-2. case-d20261224-12 düzeltmesinin yayına alınması
+2. PR #317: case-d20261224-12 düzeltmesi
 3. Gönderilecek mektuplar
-4. C kategorisinin üretim kuralı
+4. PR #318: C ve yama testi kuralı

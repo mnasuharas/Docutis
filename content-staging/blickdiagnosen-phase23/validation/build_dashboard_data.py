@@ -21,6 +21,13 @@ ref = R('private/MEDICAL_REFERENCE_AUDIT.csv'); claims = R('private/CASE_CLAIM_A
 KP = {'Typical morphology or defining feature of the diagnosis': 'K', 'Common pitfall': 'P', 'Next diagnostic step': 'N'}
 core = {(r['diagnosis'], KP[r['claim_type']]): r for r in ref if r['claim_type'] in KP}; alt = {r['diagnosis']: r for r in ref if r['claim_type'] not in KP}
 crops = privacy_crops.build()
+patch = {r['case_id']: r['relevance_documented'] == 'yes' for r in R('private/PATCH_TEST_RELEVANCE.csv')}
+# Publication candidacy by confirmation method only. It says nothing about approval, licence, consent or privacy,
+# and it is not part of the reviewed content, so it cannot change or void a decision.
+def candidacy(c):
+    m = c['confirmation']['method']; d = c['confirmation']['verificationCategory'] == 'D'
+    basis = 'insufficient' if d else 'clinical' if m in ('clin', 'derm') else {'histo': 'histopathology', 'lab': 'laboratory', 'patch': 'patch'}[m]
+    return dict(basis=basis, ok=not d and (m != 'patch' or patch.get(c['caseId'], False)))
 terms = {}
 for l in open(D + 'cases/drafts/ui_terms.txt', encoding='utf8'):
     if l.strip():
@@ -65,17 +72,18 @@ for c in cases:
     c['shared'] = dois[c['source']['doi'] or c['source']['title']] > 1
     c['consentStatement'] = reg[cid]['consent_statement']; c['sourceReopened'] = reg[cid]['source_reopened']
     c['issues'] = (['Higher-resolution original not available'] if c['image']['lowResolution'] else []) + [v for v in (c['image']['note'], c['confirmation']['note']) if v]
-    c['privacyCrop'] = crops.get(cid); c['queue'] = queue(c); c['risks'] = risks(c); c['approvalsNeeded'] = {'A': 1, 'B': 1, 'C': 1, 'D': None}[c['confirmation']['verificationCategory']]
+    c['privacyCrop'] = crops.get(cid); c['candidacy'] = candidacy(c); c['queue'] = queue(c); c['risks'] = risks(c); c['approvalsNeeded'] = {'A': 1, 'B': 1, 'C': 1, 'D': None}[c['confirmation']['verificationCategory']]
     case, h = embed(c['image']['file']); assert h == c['source']['outputSha256'], cid
     c['image']['sha256'] = h; blob = {'case': case}
     if c['privacyCrop']: blob['privacy'], h2 = embed(c['privacyCrop']['file']); assert h2 == c['privacyCrop']['sha256']
     open(f'{D}dashboard/data/img/{cid}.js', 'w').write(f'(window.P23_IMG=window.P23_IMG||{{}})[{json.dumps(cid)}]={json.dumps(blob)};\n')
 # order inside a queue: total quality, then evidence, then teaching value (differential + reasoning + integration), then image size
 key = lambda c: (-c['quality']['total'], -c['quality']['evidence'], -(c['quality']['differential'] + c['quality']['reasoning'] + c['quality']['integration']), len([r for r in c['risks'] if r not in ('below_90',)]), -min(c['image']['width'], c['image']['height']), c['caseId'])
+opening = 0   # first session: strongest green A/B cases; children come later, their extra protection is an owner decision
 rows = []
 for q in range(6):
     for n, c in enumerate(sorted((c for c in cases if c['queue'] == q), key=key), 1):
-        c['rank'] = n; c['firstSession'] = q == 1 and n <= 10
+        c['rank'] = n; c['firstSession'] = q == 1 and not c['minor'] and (opening := opening + 1) <= 10
         rows.append(dict(queue=q, rank=n, first_session='yes' if c['firstSession'] else '', case_id=c['caseId'], diagnosis=c['diagnosis']['en'], tani=c['diagnosis']['tr'], category=c['diseaseClassification'], verification=c['confirmation']['verificationCategory'], consent_light=c['consentRegister']['light'], approvals_needed='none; excluded' if c['excluded'] else c['approvalsNeeded'] or 'verification first', quality=c['quality']['total'], evidence=c['quality']['evidence'], teaching_value=c['quality']['differential'] + c['quality']['reasoning'] + c['quality']['integration'], image_px=f"{c['image']['width']}x{c['image']['height']}", risks='; '.join(c['risks'])))
 assert len(rows) == len({r['case_id'] for r in rows}) == 110
 W('private/REVIEW_QUEUES.csv', rows)

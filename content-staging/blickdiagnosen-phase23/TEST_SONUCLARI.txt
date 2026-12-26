@@ -1,4 +1,4 @@
-Docutis Blickdiagnosen 2.3.3.1: otomatik test sonuçları, 2026-12-26
+Docutis Blickdiagnosen 2.3.4: otomatik test sonuçları, 2026-12-26
 Test hekimleri ve test kararları yalnızca geçici tarayıcı profilinde oluşturuldu; pakette karar yoktur.
 
 [Paket doğrulama]
@@ -23,7 +23,8 @@ PASS  every case renders in TR, DE and EN with verified image (75-110)
 PASS  A, B and C need one clinician; the decision survives transfer without a second signature
 PASS  D cannot be approved; YELLOW, RED and face cases never become ready
 PASS  clinical approval and privacy decision are independent; privacy crop voids both
-PASS  clinical approval and production eligibility are separate: C, YELLOW, RED and D are never exported as candidates
+PASS  approval, confirmation method and privacy are separate: a complete C case becomes a candidate, YELLOW and RED never do
+PASS  candidacy by method: A, B, C and documented patch tests; D and undocumented patch tests never
 PASS  a missing language review or a missing privacy decision blocks production export
 PASS  flags block approval; private notes stay out of the production packet
 PASS  no script error or blocked resource
@@ -54,8 +55,9 @@ PASS  excluded case p23-059 accepts no decision and never becomes ready; package
 PASS  no script error or blocked resource
 PASS  no network request
 
-[Taşıma ve içe aktarma testleri: 2.3.2 ve 2.3.3 → 2.3.3.1]
+[Taşıma ve içe aktarma testleri: 2.3.2, 2.3.3 ve 2.3.3.1 → 2.3.4]
 PASS  110 cases: only the 14 cases with their own changes need a new review; all other fingerprints are identical
+PASS  2.3.3.1: every content, language and privacy fingerprint is identical, so every decision stays valid
 PASS  file exported by 2.3.2 imports unchanged, twice without duplicates, and a new export reads back
 PASS  no script error or blocked resource
 PASS  no network request
@@ -70,10 +72,10 @@ PASS  no script error or blocked resource
 PASS  no network request
 
 [Taşıma sayıları]
-2.3.3 → 2.3.3.1: etkin 109 vakanın 109’u değişmedi; arşivdeki 1 vaka değişmedi
-2.3.2 → 2.3.3.1: etkin 109 vakanın 95’i değişmedi, 14’ü yeniden inceleme ister; arşivdeki 1 vaka değişmedi
+2.3.3.1 ve 2.3.3 → 2.3.4: etkin 109 vakanın 109’u değişmedi; arşivdeki 1 vaka değişmedi
+2.3.2 → 2.3.4: etkin 109 vakanın 95’i değişmedi, 14’ü yeniden inceleme ister; arşivdeki 1 vaka değişmedi
 
 [Önizleme]
 OK: 110 vaka × 3 dil × 2 ekran genişliği, 660 görünüm
 
-Toplam 59 PASS, 0 FAIL. Chromium ile denendi. Firefox ve Safari’de denenmedi.
+Toplam 61 PASS, 0 FAIL. Chromium ile denendi. Firefox ve Safari’de denenmedi.

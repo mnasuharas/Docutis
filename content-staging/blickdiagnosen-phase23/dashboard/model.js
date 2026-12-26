@@ -239,8 +239,9 @@
     const e = latest(events, caseId, "privacy");
     return !e ? "pending" : e.data.hash !== hash ? "invalidated" : e.data.verdict;
   }
-  // Publication readiness is a report, never an action. Consent light, face, category D and the production
-  // confirmation rule stay blocking
+  const LICENCES = ["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0", "Public domain"];
+  // Publication readiness is a report, never an action. Consent light, licence, face, category D and the
+  // confirmation method stay blocking
   // whatever is approved here; only an updated evidence register in a new package can change them.
   function gates(c, {clinical, languages, privacy, flags}) {
     const d = c.confirmation.verificationCategory === "D", light = c.consentRegister.light;
@@ -252,7 +253,8 @@
       {key: "face", ok: !c.privacyCrop, fixed: true},
       {key: "verification", ok: !d, fixed: true, detail: c.confirmation.verificationCategory},
       {key: "flags", ok: !flags.length, detail: String(flags.length)},
-      {key: "production", ok: !!c.confirmation.meetsCurrentProductionRule, fixed: true},
+      {key: "licence", ok: c.gates.licence === "pass" && LICENCES.includes(c.source.license), fixed: true, detail: c.source.license},
+      {key: "candidacy", ok: !!c.candidacy?.ok, fixed: true, detail: c.candidacy?.basis},
       ...(c.excluded ? [{key: "pool", ok: false, fixed: true}] : [])
     ];
   }

@@ -411,7 +411,7 @@
       h("div", {class: "verdicts"}, btn(t("approve"), () => decide("approved"), "approve", {id: "approve", disabled: V === "D" || !cur.verified || off}), btn(t("request"), () => decide("changes_requested"), "request", {id: "request", disabled: !cur.verified || off}), btn(t("reject"), () => decide("rejected"), "reject", {id: "reject", disabled: !cur.verified || off}),
         btn(t("later"), () => after(t("s_later"), async () => { await event("later", {text: form.note.trim()}); }), "later", {id: "later", disabled: off})),
       stand && stand.verdict && btn(t("reopen"), reopen, "link", {id: "reopen"}), h("p", {id: "decisionMessage", role: "alert", class: "bad-text"}), h("small", {id: "draftState"})),
-      h("section", {class: "card"}, h("header", {}, h("h2", {}, t("gates"))), h("ul", {class: "gates", id: "gates"}, status.gates.map(g => h("li", {class: g.ok ? "ok" : "no", data: {gate: g.key, ok: String(g.ok)}}, h("span", {"aria-hidden": "true"}, g.ok ? "✓" : "–"), t("g_" + g.key), g.detail && h("small", {}, " " + g.detail), !g.ok && g.fixed && h("small", {}, " · " + t("fixedGate"))))),
+      h("section", {class: "card"}, h("header", {}, h("h2", {}, t("gates"))), h("ul", {class: "gates", id: "gates"}, status.gates.map(g => h("li", {class: g.ok ? "ok" : "no", data: {gate: g.key, ok: String(g.ok)}}, h("span", {"aria-hidden": "true"}, g.ok ? "✓" : "–"), t("g_" + g.key), g.detail && h("small", {}, " " + (g.key === "candidacy" ? t("basis_" + g.detail) : g.detail)), !g.ok && g.fixed && h("small", {}, " · " + t("fixedGate"))))),
         h("p", {id: "readiness", class: "note"}, missing.length ? t("notReady", {a: missing.length}) : t("ready"))));
     scope();
   }
@@ -461,10 +461,10 @@
   async function exportAll() {
     await flush(); await S.refresh();
     const clinical = S.rows(), events = S.events(), candidates = [];
-    // Full private history stays in the file; candidates are only approvals of cases that pass every check and the current production rule.
+    // Full private history stays in the file; candidates are only approvals of cases that pass every check.
     for (const c of D.cases) {
       const now = cache.get(c.caseId), st = statusOf(c);
-      if (st.gates.some(g => !g.ok)) continue;   // includes the production confirmation rule, languages, privacy, consent, pool
+      if (st.gates.some(g => !g.ok)) continue;   // includes the confirmation method, licence, languages, privacy, consent, pool
       for (const row of st.clinical.current.filter(r => P.approvals.includes(r.verdict))) { try { candidates.push(P.candidate(row, M.bindingFor(now.binding, row))); } catch { /* no public consent or local-only verdict */ } }
     }
     const pack = {format: M.FORMAT, package: D.package, exportedAt: new Date().toISOString(), exportedBy: reviewer?.displayName || null, notice: "Private clinician review data. Do not publish.", identityAssurance: "Reviewer names and IDs were typed on the local computer. They are self-declared and not independently authenticated.", clinical, events, productionCandidates: candidates};

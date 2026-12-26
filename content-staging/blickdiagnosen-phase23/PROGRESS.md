@@ -1,5 +1,18 @@
 # Progress
 
+## Version 2.3.4 (2026-12-26): closing
+
+| Task | Result |
+|---|---|
+| Integrity | 109 active cases and the archived p23-059: images, hashes, texts, licences and references checked, 0 problems |
+| Candidacy rule | A, B, C and patch tests with documented clinical relevance; D out. Computed outside the reviewed content |
+| Independence | Clinical approval, image licence and privacy are separate gates, covered by tests |
+| Earlier decisions | All 110 content, language and privacy fingerprints are identical to 2.3.3.1 |
+| First session | Ten strongest GREEN A/B cases without open licence or privacy question; cases of minors come later |
+| Production | Two open pull requests, not merged: #317 (`case-d20261224-12`) and #318 (confirmation methods) |
+
+No clinician approval exists. This closes the work package; no further phase was started.
+
 ## Version 2.3.3.1 (2026-12-26): single clinician approval
 
 | Task | Result |

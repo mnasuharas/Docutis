@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Phase 2.3.3.1 staging package from draft texts, crops and source metadata.
+"""Builds the Phase 2.3.4 staging package from draft texts, crops and source metadata.
 
 Inputs live in a private work directory (env P23_WORK): crops.json, crops/, dupres.json,
 parsed_all.json, parsed2.json, xml/, refs.json, refs2.json, reuse.json.
@@ -12,7 +12,7 @@ from terms import DX, SITE, DOMAIN, CONF, LEVEL, NONSPEC, HELP, UI
 W = os.environ['P23_WORK'].rstrip('/') + '/'
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 REPO = os.path.abspath(D + '../..') + '/'
-LG = ('en', 'tr', 'de'); ACCESS = '2026-12-26'; VERSION = '2.3.3.1'
+LG = ('en', 'tr', 'de'); ACCESS = '2026-12-26'; VERSION = '2.3.4'
 os.chdir(W); sys.path.insert(0, W)
 import aud, ev as evsrc, evcheck   # private evidence readers
 mcrop = {c['sid']: c for c in json.load(open(W + 'crops4.json'))}; mfig = json.load(open(W + 'mfig.json')); mdup = json.load(open(W + 'dup4.json'))

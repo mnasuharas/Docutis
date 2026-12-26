@@ -1,5 +1,5 @@
 // Migration from packages 2.3.2 and 2.3.3: every fingerprint, the browser stores, and exported files.
-// Usage: node test_migration.js <new package folder> <part 1-3> <extracted 2.3.2 folder> <extracted 2.3.3 folder>. Test data only.
+// Usage: node test_migration.js <new package folder> <part 1-3> <extracted 2.3.2 folder> <extracted 2.3.3 folder> <extracted 2.3.3.1 folder>. Test data only.
 "use strict";
 const {fs, path, assert, root, tmp, ME, TWO, watch, ready, start, fresh, identify, go, state, waitState, gate, approve, edit, exportFile, importFile, test, run} = require("./test_helpers.js");
 const old = path.resolve(process.argv[4] || process.env.P23_OLD || "../2.3.2"), oldUrl = "file://" + old + "/INCELEMEYI_BASLAT.html";
@@ -15,7 +15,7 @@ async function decide(p, kind, reason) { await p.check("#tick-images"); await p.
 const lastRelease = path.resolve(process.argv[5] || process.env.P23_LAST || "../2.3.3"), lastUrl = "file://" + lastRelease + "/INCELEMEYI_BASLAT.html";
 
 test(1, "110 cases: only the 14 cases with their own changes need a new review; all other fingerprints are identical", async () => {
-  const a = load(old), b = load(root); assert.equal(a.package.version, "2.3.2"); assert.equal(b.package.version, "2.3.3.1"); assert.deepEqual(a.cases.map(c => c.caseId), b.cases.map(c => c.caseId));
+  const a = load(old), b = load(root); assert.equal(a.package.version, "2.3.2"); assert.equal(b.package.version, "2.3.4"); assert.deepEqual(a.cases.map(c => c.caseId), b.cases.map(c => c.caseId));
   globalThis.DOCUTIS_REVIEW_POLICY = require(old + "/dashboard/vendor/clinician-review-policy.js"); const M1 = require(old + "/dashboard/model.js"), M2 = require(root + "/dashboard/model.js");
   assert.equal(fs.readFileSync(old + "/dashboard/vendor/clinician-review-policy.js", "utf8"), fs.readFileSync(root + "/dashboard/vendor/clinician-review-policy.js", "utf8"), "production policy unchanged");
   const moved = [], priv = [], lang = {tr: [], de: [], en: []};
@@ -27,6 +27,11 @@ test(1, "110 cases: only the 14 cases with their own changes need a new review; 
   }
   assert.deepEqual(moved, CHANGED); const active = b.cases.filter(c => !c.excluded).map(c => c.caseId), arch = b.cases.filter(c => c.excluded).map(c => c.caseId); assert.deepEqual([active.length, active.filter(x => !moved.includes(x)).length, active.filter(x => moved.includes(x)).length], [109, 95, 14]); assert.deepEqual(arch, ["p23-059"]); assert(!moved.includes(arch[0])); assert.deepEqual(priv, [], "no privacy decision is invalidated"); const text = CHANGED.filter(c => !["p23-029", "p23-057"].includes(c));
   assert.deepEqual(lang.en, text); assert.deepEqual(lang.tr, text); assert.deepEqual(lang.de, text.filter(c => !["p23-068", "p23-069", "p23-070"].includes(c)));
+});
+test(1, "2.3.3.1: every content, language and privacy fingerprint is identical, so every decision stays valid", async () => {
+  if (!process.argv[6]) throw new Error("path of the extracted 2.3.3.1 package missing");
+  const a = load(path.resolve(process.argv[6])), b = load(root); assert.equal(a.package.version, "2.3.3.1"); globalThis.DOCUTIS_REVIEW_POLICY = require(root + "/dashboard/vendor/clinician-review-policy.js"); const M = require(root + "/dashboard/model.js"); assert.equal(b.cases.length, 110);
+  for (let i = 0; i < 110; i++) { const x = M.effective(a.cases[i], []), y = M.effective(b.cases[i], []); assert.equal((await M.binding(x, x.image.sha256)).bundle, (await M.binding(y, y.image.sha256)).bundle, y.caseId); assert.equal(await M.privacyHash(x), await M.privacyHash(y), y.caseId); for (const l of M.LANGS) assert.equal(await M.languageHash(x, l), await M.languageHash(y, l), y.caseId); }
 });
 test(1, "file exported by 2.3.2 imports unchanged, twice without duplicates, and a new export reads back", async () => {
   const c0 = (await fresh()).context(), p = await openOld(c0); await identify(p); await approve(p); await waitState(p, "approved"); await go(p, "p23-008"); await approve(p); await waitState(p, "partial"); await go(p, "p23-056"); await approve(p); await p.waitForSelector("#caseState.approved, #caseState.partial"); await go(p, "p23-059"); await decide(p, "#request", "TEST archive"); await waitState(p, "changes");

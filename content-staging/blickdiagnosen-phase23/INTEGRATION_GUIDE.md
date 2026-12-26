@@ -8,7 +8,7 @@ For the developer of the live app, only **after** clinician approval. This packa
 4. Map fields: `content.visibleMorphology` → `observations`; `sourceDiagnosticFindings` → `diagnosticGroundTruth.confirmationNotes`; `draftInterpretation` → `interpretations`; `alternatives` → `differentials[].teachingDistinction`; `takeHome` → `teachingPoints`; `source` and `gates` → image licence, consent and modification fields.
 5. The app keeps English in records and Turkish/German in locale dictionaries. Add each sentence from the trilingual file there.
 6. 61 diagnoses have no case in the library yet; check disease IDs in `atlasRelationship`.
-7. Categories C and D do not meet the production rule. Do not loosen the test; the owner must change the rule first.
+7. Category D never qualifies. Category C and new patch-test cases need the rule from pull request #318; do not add them before it is merged. After that, a C case also needs its clinician approval in `review-status.json`.
 8. The production pool is built as 5 rows with 4 answer groups. This package uses four named options per case, so either add cases to the groups or add per-case options. `uncertainty.role` tells whether "image alone is insufficient" is the preferred answer (`pref`) or only offered (`opt`).
 9. Keep attribution, source title and licence link hidden until the answer. File names, alt text and patient line are neutral.
 10. Update the ledger, service-worker cache and tests as in earlier batches, then test search, cards, details, links, keyboard and mobile width.
