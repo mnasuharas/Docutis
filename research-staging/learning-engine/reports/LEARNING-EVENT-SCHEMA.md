@@ -1,4 +1,6 @@
-# Learning event schema, version 2
+# Learning event schema, version 3
+
+**Version 3 (v0.3)** adds one optional field to `attempt`: `limited: true`, written when the learner left the diagnosis open and the case record says that the picture does not settle it. Settings gain `sessionSize` (5, 10, 15 or 20). Versions 1 and 2 are read and written back as version 3; old answers keep their group ids. The rest of this page describes version 2 and still holds.
 
 One idea carries the design: **answers are stored, conclusions are calculated.** Due dates, percentages and confusion pairs are never saved, so they cannot drift away from the answers.
 

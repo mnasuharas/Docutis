@@ -2,15 +2,30 @@
 
 **Status: draft. No clinician has approved any mapping.** The table for the review is [clinician-review-matrix.en.md](../review/clinician-review-matrix.en.md) ([Turkish](../review/clinician-review-matrix.tr.md), [CSV](../review/clinician-review-matrix.csv)). Its decision fields are empty and a test keeps them empty.
 
-## Audit result
+## v0.3: regrouping
 
-| Finding | Number |
+| Finding | v0.2 | v0.3 |
+| --- | --- | --- |
+| Answer groups | 64 | 64 |
+| Groups with several recorded labels | 18 | 16 |
+| Cases where "Cannot be determined from the image" is accepted | 0 | 61 |
+
+| Change | Groups |
 | --- | --- |
-| Answer groups | 64 |
-| Groups with several recorded labels | 18, confirmed |
-| Recorded labels inside these 18 groups | 73 |
-| Labels that may be asked for at the advanced level | 27, in 8 groups, 40 cases |
-| Labels that are not asked for | 46 |
+| Split | Herpes simplex into eczema herpeticum and localized herpes simplex |
+| Split | "Eczema or contact dermatitis" into hand eczema and contact dermatitis |
+| Merged | Lentigo without a stated type into benign lentigo |
+| Merged | Melanoacanthoma into seborrheic keratosis; the exact name is shown after the answer |
+
+Stored answers keep the old group ids. `taxonomy.current` reads them with the group that replaced theirs.
+
+**Answer lists** follow `data/answer-rules.js`. Two diagnoses that the photograph cannot separate are never offered against each other, in general or for one named case. Standard has 4 answers. Advanced has up to 6, with the closest look-alikes first.
+
+**Limited cases** name a reason: tissue, test, history, view or source. There, leaving the diagnosis open is accepted and not an error. Elsewhere it stays available and is counted apart.
+
+**Product decisions of 26 December 2026** (not a clinical approval): `case-g21-07` is asked as the lentigo maligna spectrum, keeps its source label, says that no tissue result is recorded, and never asks about invasion. `case-e20261225-07` is asked as eczema herpeticum, a clinical diagnosis without a virus test, with its relation to herpes simplex in the data.
+
+**What is left for a physician:** [seven questions](../review/physician-questions.tr.md). One physician is enough. All approval fields are empty.
 
 ## Two levels
 
@@ -39,14 +54,12 @@
 | Pair | Standard | Advanced |
 | --- | --- | --- |
 | Lentigo maligna, lentigo maligna melanoma | One group | Not asked. Invasion is a tissue finding, and `case-g21-07` has no tissue report on its source page |
-| Herpes simplex, eczema herpeticum | One group | Not asked. The urgency of eczema herpeticum may justify a group of its own |
-| Hyperkeratotic hand eczema, photoallergic contact dermatitis | One group | Not asked. The second rests on exposure and a photopatch test |
+| Herpes simplex, eczema herpeticum | Two groups since v0.3 | Not asked further |
+| Hyperkeratotic hand eczema, photoallergic contact dermatitis | Two groups since v0.3 | Not asked. The second rests on exposure and a photopatch test |
 | Plaque psoriasis, palmoplantar psoriasis | One group | Asked, the site is visible |
 | Subungual haemorrhage, subcorneal haematoma | One group | Asked, the site is visible |
 
 ## Other points for the reviewer
 
-- Some single-label groups can hardly be recognized from an image alone, for example DRESS, mycobacterial cellulitis and malignant melanocytic matricoma. They are marked priority 1.
-- Trichoblastoma is scored against basal cell carcinoma, although the two look alike.
-- Some filled-in wrong answers are weak, for example vitiligo for a blood spot under a nail.
+- Some single-label groups can hardly be recognized from an image alone, for example DRESS, mycobacterial cellulitis and malignant melanocytic matricoma. They are marked priority 1 and accept an open answer.
 - Several specific diagnoses rest on one or two cases. That is enough to practise and too few to measure a skill.

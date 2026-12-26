@@ -1,8 +1,10 @@
-# Personal learning engine, prototype v0.2
+# Personal learning engine, prototype v0.3
 
 A self-contained research prototype for phases 3.4 to 3.6 of Docutis Academy: local spaced repetition, a learning dashboard with a mistake library, and confidence analysis. It uses the real Docutis cases read-only and stores progress only in the browser.
 
-New in v0.2: two assessment levels with a clinician-review matrix, case records loaded on demand, an event adapter for Focus, Training and Blickdiagnosen, compact storage, and a checked backup file.
+New in v0.3: regrouped diagnoses with fair answer lists, an accepted "cannot be determined" for 61 cases, priority for errors made while sure, weak topics and repeated errors with their own sessions, 5 to 20 cases a day, charts for 7, 30 and 90 days, a simpler phone home screen, and a licence and consent record for every image.
+
+From v0.2: two assessment levels with a clinician-review matrix, case records loaded on demand, an event adapter for Focus, Training and Blickdiagnosen, compact storage, and a checked backup file.
 
 **Status:** research prototype. It is not linked from the site, not deployed and not clinically reviewed. Turkish summary: [reports/SUMMARY-TR.md](reports/SUMMARY-TR.md).
 
@@ -30,11 +32,12 @@ Serve the folder over HTTP. Opening the file directly has not been tested.
 node --test research-staging/learning-engine/tests/*.test.js
 ```
 
-The tests need Node 22 and no packages. Two generated parts are checked by the tests; rebuild them after production cases or the draft mapping change:
+The tests need Node 22 and no packages. Three generated parts are checked by the tests; rebuild them after production cases or the draft mapping change:
 
 ```sh
 node research-staging/learning-engine/tools/build-catalogue.js
 node research-staging/learning-engine/tools/build-matrix.js
+node research-staging/learning-engine/tools/build-image-licences.js
 ```
 
 `tests/measure.html` and `tools/measure-load.js` compare the loading of two versions. `tests/browser.html` runs the page itself in any browser; add `?sabotage=1` to see the checks fail on a damaged page. Results and gaps: [reports/QA-REPORT.md](reports/QA-REPORT.md).
@@ -63,9 +66,9 @@ Do not commit an export to this repository. It is your personal study record.
 | `src/registry.js`, `src/source.js`, `src/engine.js` | Case catalogue, loading of single cases, session logic without DOM |
 | `src/app.js`, `src/dom.js`, `src/charts.js` | Interface |
 | `src/demo.js` | Generator for the synthetic learner |
-| `data/` | Verified lesion links, draft answer groups and specific diagnoses, generated case catalogue, missing Turkish labels |
-| `review/` | Clinician-review matrix and its draft reasoning |
-| `tools/` | Builders for catalogue and matrix, load comparison |
+| `data/` | Verified lesion links, draft answer groups, rules for answer lists and specific diagnoses, generated case catalogue, missing Turkish labels |
+| `review/` | Seven open questions for a physician, full matrix and its draft reasoning |
+| `tools/` | Builders for catalogue, matrix and image licences, load comparison |
 | `i18n/` | Turkish, German and English texts |
 | `tests/`, `screenshots/`, `reports/` | Checks, pictures of the running page, documentation |
 
@@ -76,6 +79,7 @@ Everything in `src/` except the four interface files also runs in Node, so the r
 - [CURRENT-ARCHITECTURE-AUDIT.md](reports/CURRENT-ARCHITECTURE-AUDIT.md)
 - [SCHEDULING-RESEARCH.md](reports/SCHEDULING-RESEARCH.md)
 - [DIAGNOSIS-LEVELS.md](reports/DIAGNOSIS-LEVELS.md)
+- [IMAGE-LICENCES-TR.md](reports/IMAGE-LICENCES-TR.md) (Turkish) and [IMAGE-LICENCES.csv](reports/IMAGE-LICENCES.csv)
 - [PERFORMANCE.md](reports/PERFORMANCE.md)
 - [LEARNING-EVENT-SCHEMA.md](reports/LEARNING-EVENT-SCHEMA.md)
 - [DATA-MIGRATION-PROPOSAL.md](reports/DATA-MIGRATION-PROPOSAL.md)

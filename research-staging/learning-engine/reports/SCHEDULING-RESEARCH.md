@@ -38,6 +38,7 @@ Found through PubMed; read as abstracts, not as full papers.
 | --- | --- |
 | Incorrect | 1 day, back to the start |
 | Not enough information | 1 day, one step back |
+| Left open, and the record says that the picture does not settle the case | 14 days, accepted, not an error (v0.3) |
 | Marked as hard | 1 day, one step back |
 | Correct, uncertain | 3 days; later the current interval is repeated |
 | Correct, certain | 7 days, then 14, 30, 60, 90 |
@@ -60,7 +61,9 @@ All intervals can be changed in Settings. The dates are then recalculated from t
 1. Open errors with high confidence
 2. Longest overdue
 3. Most errors
-4. New cases up to the daily limit (10)
+4. New cases up to the daily limit (20)
+
+A daily session holds 5, 10, 15 or 20 cases. Weak topics and repeated errors have their own sessions; those answers never count as first encounters.
 
 Ties are shuffled with a seed, so tests are repeatable. A missed case returns once at the end of the session, but only if it was answered at least four places earlier. In a short session it simply waits until tomorrow. The extra round is practice and is not counted.
 

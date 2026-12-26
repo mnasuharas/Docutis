@@ -44,7 +44,8 @@ A test compares the import with events written by the real `learning-history.js`
 | Two tabs | Answers are joined; a reset wins over older data |
 | Same event with different content | Reported; the learner chooses which to keep |
 | Dates in the future | Skipped; the case counts as seen before |
-| Demo and real data | Never mixed |
+| Demo and real data | Separate keys. Refused on loading, saving, joining and replacing, in both directions |
+| Answers with a group that was split or merged | Stored answer unchanged, read through `taxonomy.current` |
 
 ## Backup file
 

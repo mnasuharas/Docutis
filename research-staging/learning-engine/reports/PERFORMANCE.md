@@ -1,5 +1,7 @@
 # Loading and performance
 
+**v0.3:** the start needs 91 KB of scripts (compressed) instead of 76 KB in v0.2, the first exercise 107 KB instead of 92 KB. The difference is the answer rules, the longer texts and the new analysis. Measured with `tools/measure-load.js`. Times in the browser were not measured again. Everything below is from v0.2.
+
 v0.1 was measured before any change to the loading. Both versions were then measured with the same page and the same script on 26 December 2026.
 
 ## What changed

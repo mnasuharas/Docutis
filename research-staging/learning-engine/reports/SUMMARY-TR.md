@@ -1,95 +1,100 @@
-# Kişisel öğrenme sistemi v0.2: yönetici özeti
+# Kişisel öğrenme sistemi v0.3: sonuç raporu
 
-26 Aralık 2026. Araştırma prototipi. Siteye bağlı değil, yayında değil. Tanı eşlemelerini hiçbir hekim onaylamadı.
+26 Aralık 2026. Araştırma prototipi. Siteye bağlı değil, yayında değil. Hiçbir tanı grubu hekim onayı almadı.
 
 ## Kısaca
 
-v0.2 çalışıyor. 64 tanı grubu denetlendi, iki değerlendirme düzeyi eklendi, vakalar artık açıldıkça yükleniyor, yedekleme güvenli hâle geldi. Canlı sitenin hiçbir dosyası değişmedi.
+İstediğin yedi bölüm uygulandı. İki vaka kararın işlendi, tanı grupları yeniden düzenlendi, ana ekran sadeleşti, ilerleme grafikleri eklendi ve 340 görselin lisansı kaynağında kontrol edildi. Canlı sitenin hiçbir dosyası değişmedi.
 
-## Tanı grupları
+## 1. İki vaka
 
-18 grupta birden fazla kayıtlı etiket var; bağımsız incelemenin sayısı doğru. İnceleme tablosu 64 grubun hepsini, etiketleri, vaka numaralarını, kanıtı, gerekçeyi ve hekime soruyu içeriyor. **Karar alanları boş.**
-
-- **Standart düzey:** hastalık grubu sorulur.
-- **İleri düzey:** görüntüde dayanağı varsa kayıtlı özgül tanı da sorulur. 8 grupta, 40 vakada, 18 özgül tanı.
-- "Bu görüntülerden anlaşılamaz" her zaman seçilebilir ve yanlış sayılmaz.
-- Özgül yanıt tekrar planını değiştirmez.
-
-| Özellikle istenen çiftler | İleri düzey önerisi |
+| Vaka | Şimdi nasıl |
 | --- | --- |
-| Lentigo maligna, lentigo maligna melanomu | Sorulmaz. İnvazyon doku bulgusudur |
-| Herpes simpleks, egzama herpetikum | Sorulmaz. Kanıt eşit değil |
-| Hiperkeratotik el egzaması, fotoallerjik kontakt dermatit | Sorulmaz. İkincisi öykü ve fotoyama testine dayanıyor |
-| Plak ve palmoplantar psoriazis | Sorulur, yer görülüyor |
-| Subungual hemoraji, subkorneal hematom | Sorulur, yer görülüyor |
+| `case-g21-07` | "Lentigo maligna spektrumu" altında. Kaynaktaki tanı adı ve doku sonucunun olmadığı yanıttan sonra gösteriliyor. İnvaziv / in situ ayrımı sorulmuyor. Melanom bu vakada ayrı seçenek olarak gelmiyor |
+| `case-e20261225-07` | Egzama herpetikum ayrı bir yanıt ve herpes simpleks ile ilişkisi kayıtlı. Klinik tanı olduğu ve virüs testi yapılmadığı yazıyor. Öykü istenirse açılıyor, acil durum uyarısı yanıttan sonra geliyor |
 
-**Dikkat çeken iki bulgu:** lentigo maligna melanomu etiketli tek vakanın (`case-g21-07`) kaynağında doku raporu yok. Egzama herpetikum vakası (`case-e20261225-07`) virüs testi olmayan klinik bir tanı ve acil bir tablo olduğu için ayrı yanıt hak edebilir.
+İkisinde de "Görüntüden belirlenemez" kabul edilen bir yanıt.
 
-## Hız: önce ve sonra
+## 2. Tanı grupları
 
-v0.1, yükleme değiştirilmeden önce ölçüldü. İki sürüm aynı sayfayla, Türkçe arayüzde ve Chromium'da ölçüldü.
+64 grubun hepsi yeniden incelendi. Sayı yine 64, çünkü iki grup ayrıldı ve iki grup başka bir grupla birleşti. Birden fazla etiket içeren grup sayısı 18'den 16'ya indi.
 
-| Ölçüm | v0.1 | v0.2 |
-| --- | --- | --- |
-| Açılışta yüklenen vaka dosyası | 18 | 0 |
-| Açılışta inen veri | 644 KB | 110 KB |
-| İlk soruya kadar inen veri | 644 KB | 143 KB |
-| İlk ziyarette sayfanın hazır olması | 1,8 ve 2,0 sn | 0,8 - 0,9 sn |
-| İlk ziyarette ilk soru, görselle | 1,9 ve 2,2 sn | 1,5 - 1,6 sn |
-| Tekrar ziyarette ilk soru | 79 - 85 ms | 77 - 86 ms |
-| Kod ve verinin belleği, açılışta | 4,5 MB | 0,5 MB |
+- **Ayrıldı:** herpes simpleks, "egzama herpetikum" ve "herpes simpleks, sınırlı" oldu.
+- **Ayrıldı:** "egzama veya kontakt dermatit", "el egzaması" ve "kontakt dermatit" oldu.
+- **Birleşti:** türü belirtilmemiş lentigo, "benign lentigo" grubuna girdi.
+- **Birleşti:** melanoakantom, "seboreik keratoz" grubuna girdi. Özgün adı yanıttan sonra gösteriliyor.
 
-Asıl kazanç inen veride. Çok hızlı bir bağlantıda ölçüldüğü için süre farkı küçük; tekrar ziyarette fark yok. Bellek, tarayıcıda değil Node ile ölçüldü. Çeviri sözlükleri ilk açıklamada iniyor ve en büyük parça olarak kalıyor.
+Başka değişenler:
 
-## Veri ve süreklilik
+- **Tek doğru yanıt:** fotoğrafta ayırt edilemeyen tanılar artık aynı soruda karşı karşıya gelmiyor.
+- **Belirsiz vakalar:** 61 vakada "Görüntüden belirlenemez" doğru kabul ediliyor ve yanlış sayılmıyor. Diğerlerinde seçilebiliyor, ama ayrı sayılıyor.
+- **Standart düzey:** 4 seçenek.
+- **İleri düzey:** çoğunlukla 6 seçenek, en çok benzeyen tanılar önce. 40 vakada özgül tanı da soruluyor.
+- **Terimler:** grup adları Türkçe, Almanca ve İngilizce olarak gözden geçirildi.
 
-- **Bağdaştırıcı:** Focus ve Training'de seçilen tanı, İlk Bakışta Tanı'da seçilen vaka saklanabiliyor. Henüz siteye bağlı değil. Eski kayıtlardaki eksik seçimler tahmin edilmiyor.
-- **Yedek:** sürüm numaralı ve kontrol değerli dosya. Bozuk, eksik veya daha yeni dosya bütünüyle reddediliyor. Geri yüklemeden önce güvenlik kopyası alınıyor.
-- **Büyüme:** yanıt başına 1 KB yerine yaklaşık 96 bayt. Yaklaşık 15.000 yanıta yer var. Dolmadan uyarıyor, hiçbir şeyi kendiliğinden silmiyor.
-- **Kopya lezyonlar:** eski kayıtta iki kez kör sayılmış lezyon, burada bir kez sayılıyor. Bağlantılar taslak PR #314 ile aynı.
+**Hekime kalan 7 soru** [ayrı bir listede](../review/physician-questions.tr.md). Her biri "1A" gibi yanıtlanabilir. Hepsinin çalışan bir varsayılanı var. Tek hekimin yanıtı yetiyor, onay alanları boş.
 
-## Testler
+## 3. Öğrenme sistemi
+
+- **Emin olduğun yanlışlar önce:** günlük tekrarda ve bütün listelerde başta geliyor.
+- **Tekrarlayan hatalar:** örneğin aynı iki tanıyı birden çok vakada karıştırmak veya aynı vakada yeniden yanılmak. Her birinin yanında "Çalış" düğmesi var.
+- **Zorlandığım konular:** en az iki kez yanıldığın tanılardan oturum kuruyor, araya karıştırdığın tanıları ekliyor.
+- **Oturum:** 5, 10, 15 veya 20 vaka.
+- **Grafikler:** 7, 30 ve 90 gün. İlk karşılaşma ve tekrar ayrı çizgi. Az yanıta dayanan bölümler kesik çizgili.
+- **Aynı lezyon:** farklı fotoğrafları tek vaka sayılıyor.
+- **Veri:** yalnızca bu tarayıcıda. Demo ve kendi yanıtların ayrı yerlerde duruyor, içe aktarırken de karışmıyor.
+- **Yedek:** indirilen JSON dosyası boş bir tarayıcıda geri yüklendi, yanıtlar ve tekrar günleri aynı çıktı. v0.2 kayıtları ve yedekleri de açılıyor.
+
+## 4. Mobil tasarım
+
+Ana ekranda önce günlük tekrar var ve başlat düğmesi 320 × 568 piksellik ekranda bile kaydırmadan görünüyor. Diğer seçenekler altta, ayrıntılar kapalı. İfadeler üç dilde yeniden yazıldı, örneğin "Emin olduğum hâlde yanıldıklarım".
+
+## 5. Görsel lisansları
+
+| | Görsel |
+| --- | --- |
+| Ticari kullanıma uygun görünüyor | 318 |
+| Koşullu uygun (aynı lisansla paylaşma şartı) | 2 |
+| Hak sahibi belirsiz | 20 |
+
+Hasta onamı ayrı değerlendirildi: 147 görselde belgelenmiş, 110 görselde etik kurul onam aramamış, 36 görselde belirsiz, 47 görselde bilinmiyor. Ayrıntılar [lisans raporunda](IMAGE-LICENCES-TR.md). Bu hukuki görüş değildir. Yeni görsel eklenmedi.
+
+## 6. Testler
 
 | Test | Sonuç |
 | --- | --- |
-| Prototipin birim testleri | 99 / 99 geçti |
-| Tarayıcı kontrolleri, Chromium 159 | 20 / 20 geçti |
-| Koda bilerek konan 29 hata | 29'u da yakalandı |
+| Prototipin birim testleri | 122 / 122 geçti |
+| Tarayıcı kontrolleri, Chromium 159 | 26 / 26 geçti |
+| Yeni koda bilerek konan 16 hata | 16'sı da yakalandı |
 | Deponun kendi testleri | 717 test: 713 geçti, 0 başarısız, 4 atlandı |
 
-Atlanan 4 test yerel Chrome istiyor ve burada çalışmadı. 320, 375, 390 ve 430 piksel genişlikler üç dilde denendi.
+320, 375, 390 ve 430 piksel genişlikte üç dilde taşma, okunabilirlik ve düğme boyu denetlendi. Atlanan 4 depo testi yerel Chrome istiyor ve burada çalışmadı.
 
-**Firefox ve Safari denenmedi**, çünkü burada yoklar. Gerçek telefon, ekran okuyucu ve gerçek kullanıcı verisi de denenmedi.
+**Firefox ve WebKit (Safari) denenmedi**, çünkü burada yoklar. Gerçek telefon ve ekran okuyucu da denenmedi. İkisi için `tests/browser.html` sayfasını o tarayıcıda açmak yeterli.
 
-## Bilinen sınırlar
+## 7. Sınırlar
 
-- Gruplar, özgül tanılar ve çeviriler taslak; hekim onayı gerekiyor.
-- Birçok özgül tanıda yalnızca bir veya iki vaka var. Alıştırma için yeter, beceri ölçmek için az.
-- DRESS veya mikobakteriyel selülit gibi bazı tanılar yalnızca görüntüden zor tanınır. Tabloda öncelik 1 olarak işaretli.
-- Vakalar değişince küçük vaka dizini yeniden üretilmeli; bir test bunu haber veriyor.
-
-## Siteye eklemeden önce
-
-1. İnceleme tablosunu hekim olarak doldurmak.
-2. Firefox, Safari ve gerçek telefonda `tests/browser.html` sayfasını açmak.
-3. Focus ve Training'e seçilen tanıyı bir alan olarak eklemek.
-4. Taslak PR #314'ü değerlendirmek.
-
-Ayrıca canlı sitedeki öğrenme geçmişinin de boyut sınırı yok. Dolarsa yeni yanıtlar kaydedilmez. Bu, koddan okundu, tarayıcıda denenmedi.
+- Gruplar, seçenekler, öykü cümleleri ve çeviriler taslak. Klinik olarak hekim bakmadı.
+- Bazı tanılarda yalnızca bir veya iki vaka var. Alıştırmaya yeter, beceri ölçmeye yetmez.
+- Tekrar aralıkları deneme değerleri, kanıtlanmış değiller.
+- Demo adresi üçüncü taraf bir önizleme servisinden (raw.githack.com) açılıyor. Kendi yanıtlarını orada uzun süre biriktirme, adres her sürümde değişiyor. Yanıtlarını yedek dosyasıyla taşıyabilirsin.
 
 ## Dal ve kayıtlar
 
 - Dal: `research/personal-learning-engine-v01`
-- Test edilen kod: `41a6621`. Sonraki kayıtlar yalnızca belge, tablo ve görüntü ekler.
-- Bütün değişiklikler `research-staging/learning-engine/` içinde. Birleştirme, yayın veya PR yok.
+- Test edilen kod: `e58ec37`. Sonraki kayıt yalnızca belge ve ekran görüntüsü ekler.
+- Bütün değişiklikler `research-staging/learning-engine/` içinde. Birleştirme, yayın veya PR yok. PR #314'e dokunulmadı.
 
 ## Dosyalar
 
-- İnceleme tablosu: [Türkçe](../review/clinician-review-matrix.tr.md), [İngilizce](../review/clinician-review-matrix.en.md), [CSV](../review/clinician-review-matrix.csv)
-- Raporlar: [Tanı düzeyleri](DIAGNOSIS-LEVELS.md), [Hız](PERFORMANCE.md), [Test](QA-REPORT.md), [Geçiş ve yedek](DATA-MIGRATION-PROPOSAL.md), [Entegrasyon](INTEGRATION-PROPOSAL.md)
+- [Hekime 7 soru](../review/physician-questions.tr.md), [tam inceleme tablosu](../review/clinician-review-matrix.tr.md)
+- [Görsel lisans raporu](IMAGE-LICENCES-TR.md), [bütün satırlar](IMAGE-LICENCES.csv)
+- [Tanı düzeyleri](DIAGNOSIS-LEVELS.md), [test raporu](QA-REPORT.md), [hız](PERFORMANCE.md)
 
 ## Ekran görüntüleri
 
-Telefon: [Değerlendirme düzeyi](../screenshots/mobile-01-today-level-tr.webp) · [Özgül tanı sorusu](../screenshots/mobile-02-specific-question-tr.webp) · [Geri bildirim](../screenshots/mobile-03-feedback-tr.webp) · [Yanlışlarım](../screenshots/mobile-04-mistakes-tr.webp) · [İlerlemem](../screenshots/mobile-05-progress-tr.webp)
+Telefon: [Bugün](../screenshots/mobile-01-today-tr.webp) · [Öykülü vaka](../screenshots/mobile-02-history-tr.webp) · [Lentigo maligna](../screenshots/mobile-03-lentigo-maligna-tr.webp) · [İlerlemem](../screenshots/mobile-04-progress-tr.webp) · [Yanlışlarım](../screenshots/mobile-05-mistakes-tr.webp) · [Egzama herpetikum, İngilizce](../screenshots/mobile-06-eczema-herpeticum-en.webp)
 
-Masaüstü: [Bugün, Almanca ve koyu](../screenshots/desktop-01-today-de-dark.webp) · [Geri bildirim](../screenshots/desktop-02-feedback-advanced-tr.webp) · [Depolama](../screenshots/desktop-03-settings-storage-tr.webp)
+Küçük telefon, Almanca ve koyu: [Bugün](../screenshots/small-phone-01-today-de-dark.webp) · [İlerlemem](../screenshots/small-phone-02-progress-de-dark.webp)
+
+Masaüstü: [Bugün](../screenshots/desktop-01-today-tr.webp) · [İlerlemem](../screenshots/desktop-02-progress-tr.webp)
