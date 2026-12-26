@@ -20,17 +20,17 @@ Optional parameters: `?lang=de`, `?lang=tr`, `?theme=dark`, and `?seed=7` for a 
 
 | Mode | Task | Pairs available |
 |---|---|---|
-| A Side-by-side challenge | Which case has the named diagnosis? | 30 |
-| B Find the distinguishing clue | Which documented finding helps most? | 30 |
+| A Side-by-side challenge | Which case has the named diagnosis? | 22 |
+| B Find the distinguishing clue | Which documented finding helps most? | 22 |
 | C Guided comparison | First impression, then the full comparison (not graded) | 48 |
-| D Diagnostic uncertainty | Do the images support a distinction at all? | 23 |
+| D Diagnostic uncertainty | Do the images support a distinction at all? | 21 |
 | E Clinical reasoning | Six short steps from first impression to missing information (not graded) | 48 |
 
 A session never shows the same lesion twice, so it is shorter than the number of pairs. The pairs left over are offered afterwards and marked as review.
 
 "I cannot tell" on a separable pair counts as cautious, not as wrong. On an uncertain pair, choosing a side is marked as more certainty than the images allow, even if the choice matches the label.
 
-A pair is graded only if its malignant side has recorded histopathology. ddx-011, ddx-013 and ddx-017 do not meet this. ddx-005 is held back until a clinician has decided on it. These four appear only in modes C and E.
+A pair is graded only if its malignant side has recorded histopathology. ddx-011, ddx-013 and ddx-017 do not meet this. Ten more pairs (ddx-005, 007, 008, 016, 035, 037, 038, 040, 043, 047) are held back by a temporary product decision until a clinician has reviewed them; `reports/CLINICAL-DECISIONS.md` gives the reasons. These 13 appear only in modes C and E and are never graded. 35 pairs are graded.
 
 An exercise can be answered only when both images have loaded.
 
@@ -77,7 +77,7 @@ node tests/webdriver.js --browser=firefox --driver=<geckodriver>  # Firefox or W
 | Report | Content |
 |---|---|
 | `SUMMARY-TR.md` | Summary in Turkish |
-| `CLINICAL-DECISIONS.md` | Decisions only a clinician can take |
+| `CLINICAL-DECISIONS.md` | Product decisions of 2026-12-26 and the clinical questions behind them |
 | `REVIEW-TABLE-48.md`, `.csv` | All comparisons in one table |
 | `LITERATURE-VERIFICATION.md` | What was read for each reference |
 | `ASSET-CASE-IDS.md`, `.csv` | Images, case IDs and registry records |

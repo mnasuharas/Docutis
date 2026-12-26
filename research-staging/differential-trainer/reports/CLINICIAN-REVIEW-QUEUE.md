@@ -23,26 +23,25 @@ Priority 1: at least one side has no documented histopathology. Priority 2: the 
 |---|---|---|---|---|---|---|---|
 | 1 | ddx-011 | BCC vs sebaceous hyperplasia | separable | 1 | Branching vessels across the lesion, compared with clustered yellow-white lobules. | no | case-bcc-nodular-dermoscopy, case-g21-08 |
 | 1 | ddx-013 | SCC vs keratoacanthoma | uncertain | 3 | The keratoacanthoma label comes from an atlas plate without a quoted tissue report. The growth history is unknown for both lesions. | no | case-g18-16 |
-| 1 | ddx-016 | Vascular lesion vs melanoma | separable | 2 | Several round, sharply bounded dark areas in a blue-violet field. | yes | case-d20261224-10 |
+| 1 | ddx-016 | Vascular lesion vs melanoma | separable | 2 | Several round, sharply bounded dark areas in a blue-violet field. | no | case-d20261224-10 |
 | 1 | ddx-017 | Subungual hemorrhage vs nail melanoma | separable | 1 | Longitudinal bands of different width and color, compared with a homogeneous red-black area with globules at its border. | no | case-g26-07, case-g27-06 |
-| 1 | ddx-035 | Acral hemorrhage vs acral melanoma | separable | 1 | Homogeneous red to maroon area with a sharp border and no lines. | yes | case-g26-04 |
-| 1 | ddx-037 | Kaposi sarcoma vs pyogenic granuloma | uncertain | 3 | Several colors are more in keeping with one diagnosis, yet the pyogenic granuloma label itself has no recorded histopathology. | yes | case-d20261224-02 |
-| 1 | ddx-038 | Kaposi sarcoma vs lymphangioma | separable | 1 | Closely packed chambers with crisp borders separated by pale lines. | yes | case-d20261224-04 |
-| 1 | ddx-040 | Melanoma vs ink spot lentigo | separable | 1 | Uneven pigment with a jagged edge and an extension, compared with a net of thin lines that looks similar everywhere. | yes | case-d20261224-16 |
-| 1 | ddx-043 | SCC vs seborrheic keratosis | separable | 2 | Thick crust with violet-red discoloration extending from the base. | yes | case-d20261224-24 |
-| 1 | ddx-047 | Bowen disease vs psoriasis | uncertain | 3 | Shape and arrangement of the vessels would be the decisive structures. Neither image shows them reliably. | yes | case-i20261224-02 |
+| 1 | ddx-035 | Acral hemorrhage vs acral melanoma | separable | 1 | Homogeneous red to maroon area with a sharp border and no lines. | no | case-g26-04 |
+| 1 | ddx-037 | Kaposi sarcoma vs pyogenic granuloma | uncertain | 3 | Several colors are more in keeping with one diagnosis, yet the pyogenic granuloma label itself has no recorded histopathology. | no | case-d20261224-02 |
+| 1 | ddx-038 | Kaposi sarcoma vs lymphangioma | separable | 1 | Closely packed chambers with crisp borders separated by pale lines. | no | case-d20261224-04 |
+| 1 | ddx-040 | Melanoma vs ink spot lentigo | separable | 1 | Uneven pigment with a jagged edge and an extension, compared with a net of thin lines that looks similar everywhere. | no | case-d20261224-16 |
+| 1 | ddx-043 | SCC vs seborrheic keratosis | separable | 2 | Thick crust with violet-red discoloration extending from the base. | no | case-d20261224-24 |
+| 1 | ddx-047 | Bowen disease vs psoriasis | uncertain | 3 | Shape and arrangement of the vessels would be the decisive structures. Neither image shows them reliably. | no | case-i20261224-02 |
 | 2 | ddx-003 | Melanoma vs melanocytic nevus | separable | 2 | Diffuse pink areas mixed with patchy brown pigment, compared with a single band that fades evenly. | yes | none |
 | 2 | ddx-004 | Melanoma vs seborrheic keratosis | separable | 1 | Blue-gray and black areas together with an irregular edge. | yes | none |
 | 2 | ddx-006 | Pigmented BCC vs melanoma | separable | 2 | Discrete blue-gray to brown clusters set apart by pink tissue. | yes | none |
-| 2 | ddx-007 | Lentigo maligna / melanoma in situ vs lentigo | separable | 2 | Gray dots around the follicular openings. | yes | none |
-| 2 | ddx-008 | Lentigo maligna vs pigmented actinic keratosis | separable | 3 | Gray dots around follicles with one-sided density, compared with even brown pigment that spares the openings. | yes | none |
+| 2 | ddx-007 | Lentigo maligna / melanoma in situ vs lentigo | separable | 2 | Probable gray dots around the follicular openings. | no | none |
+| 2 | ddx-008 | Lentigo maligna vs pigmented actinic keratosis | separable | 3 | Probable gray dots around follicles with one-sided density, compared with even brown pigment that spares the openings. | no | none |
 | 2 | ddx-010 | Dermatofibroma vs melanocytic nevus | separable | 1 | Central pale area with an even light-brown halo. | yes | none |
 | 2 | ddx-012 | Amelanotic melanoma vs BCC | separable | 2 | Fine short irregular vessels together with red dots, compared with large, conspicuous vessels. | yes | none |
 | 2 | ddx-014 | Actinic keratosis vs SCC | separable | 1 | A localized central keratin mass, compared with fine diffuse scale. | yes | none |
 | 2 | ddx-018 | Benign longitudinal melanonychia vs subungual melanoma in situ | separable | 2 | Uneven pigment on the nail fold that continues into the plate. | yes | none |
 | 2 | ddx-019 | Acral nevus vs acral melanoma | separable | 2 | Irregular distribution of strokes and dots, compared with evenly spaced rows of one color. | yes | none |
 | 2 | ddx-021 | Actinic keratosis vs SCC | separable | 1 | A projecting keratin mass on a pink base, compared with flat flakes and red-brown points. | yes | none |
-| 2 | ddx-022 | Amelanotic melanoma vs BCC | separable | 2 | Conspicuous winding red lines around a pink zone, compared with fine red lines on a pink surface. | yes | none |
 | 2 | ddx-024 | Melanoma vs seborrheic keratosis | separable | 2 | Unequal dark and light brown areas, compared with one textured surface with pale specks. | yes | none |
 | 2 | ddx-028 | BCC vs seborrheic keratosis | separable | 2 | Blue-gray areas together with curved red vessels. | yes | none |
 | 2 | ddx-029 | Pigmented BCC vs melanocytic nevus | separable | 2 | Brown edge around the blue-gray center, compared with a blue-black nodule without brown network. | yes | none |
@@ -62,6 +61,7 @@ Priority 1: at least one side has no documented histopathology. Priority 2: the 
 | 3 | ddx-009 | Lentigo maligna / melanoma in situ vs lentigo | uncertain | 3 | The slightly darker spots are subtle. The record mentions no gray in the melanoma in situ, so the familiar warning color is missing. | yes | none |
 | 3 | ddx-015 | Actinic keratosis vs SCC | uncertain | 3 | The recorded findings are nearly the same. The shape of the scale is not a validated discriminator. | yes | none |
 | 3 | ddx-020 | BCC vs trichoblastoma | uncertain | 3 | The remaining differences are minor. The source study itself considers these features unreliable for the distinction. | yes | none |
+| 3 | ddx-022 | Amelanotic melanoma vs BCC | uncertain | 3 | Both records describe red lines, once as conspicuous and winding, once as fine. Neither records branching or caliber, so these vessels must not be called arborizing. The thickness of the red lines alone does not separate the two diagnoses. | yes | none |
 | 3 | ddx-023 | Amelanotic melanoma vs BCC | uncertain | 3 | While the text was prepared, brown pigment at the base of the melanoma and curved vessels in the carcinoma were suspected on the images. Neither is in the case records, so neither counts as a finding until a clinician confirms it. | yes | none |
 | 3 | ddx-025 | Melanoma vs dermatofibroma | uncertain | 3 | The arrangement differs, but black pigment or crust with pink is alarming in both. The images do not justify excluding melanoma in either. | yes | none |
 | 3 | ddx-026 | Melanoma vs melanocytic nevus | uncertain | 3 | Gray-brown and thick bands are of interest, but the record does not link them to a validated criterion. | yes | none |
@@ -80,7 +80,7 @@ Priority 1: at least one side has no documented histopathology. Priority 2: the 
 | ddx-011 | The BCC has no histopathology. The pair is now unscored (modes C and E). Is it still useful? |
 | ddx-012 | Are the fine vessels in the melanoma image visible enough at this resolution? |
 | ddx-013 | The clinical SCC image shows a second small lesion that the source does not describe. The pair is now unscored. Is it still suitable? Is showing keratoacanthoma and SCC as separate labels acceptable? |
-| ddx-016 | The task asked for thrombosed angioma. The available case is an angiokeratoma, and the module says so. It stays graded, because the melanoma has recorded histopathology and the angiokeratoma is named as such. Do you agree? |
+| ddx-016 | The task asked for thrombosed angioma. The available case is an angiokeratoma, and the module says so. It is not graded, because the angiokeratoma has a source label only. Is the label acceptable? |
 | ddx-017 | Neither nail has histopathology, and the haemorrhage has no follow-up. The pair is now unscored and teaches the open question. Do you agree? |
 | ddx-018 | The melanoma image is only 272 px wide. Is the pigment of the nail fold judgeable? |
 | ddx-019 | Ridges and furrows cannot be assigned in either image. Is regularity alone an acceptable clue? |
@@ -90,7 +90,7 @@ Priority 1: at least one side has no documented histopathology. Priority 2: the 
 | ddx-022, ddx-028, ddx-042, ddx-048 | The case findings are now limited to what the record says. Do they describe the images correctly? |
 | ddx-024 | Are the small dark round structures comedo-like openings? They are not recorded and not used. |
 | ddx-023 | If brown pigment at the base of the nodule is confirmed, the pair could become separable. |
-| ddx-037, ddx-038 | The benign side has a source label only. The Kaposi sarcoma has recorded histopathology. Acceptable as graded pairs? |
+| ddx-037, ddx-038 | The benign side has a source label only. The Kaposi sarcoma has recorded histopathology. The pairs are not graded for this reason. Is the label acceptable? |
 | ddx-040 | The ink spot lentigo has a source label only. Acceptable? |
 | Mode D | Is the mix of uncertain and separable exercises right? |
 | Colour | Several frames have a blue, purple or yellow cast. Which pairs suffer from it? |

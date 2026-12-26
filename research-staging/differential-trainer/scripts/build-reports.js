@@ -196,7 +196,7 @@ ${table(["Topic", "Question"], [
   ["ddx-011", "The BCC has no histopathology. The pair is now unscored (modes C and E). Is it still useful?"],
   ["ddx-012", "Are the fine vessels in the melanoma image visible enough at this resolution?"],
   ["ddx-013", "The clinical SCC image shows a second small lesion that the source does not describe. The pair is now unscored. Is it still suitable? Is showing keratoacanthoma and SCC as separate labels acceptable?"],
-  ["ddx-016", "The task asked for thrombosed angioma. The available case is an angiokeratoma, and the module says so. It stays graded, because the melanoma has recorded histopathology and the angiokeratoma is named as such. Do you agree?"],
+  ["ddx-016", "The task asked for thrombosed angioma. The available case is an angiokeratoma, and the module says so. It is not graded, because the angiokeratoma has a source label only. Is the label acceptable?"],
   ["ddx-017", "Neither nail has histopathology, and the haemorrhage has no follow-up. The pair is now unscored and teaches the open question. Do you agree?"],
   ["ddx-018", "The melanoma image is only 272 px wide. Is the pigment of the nail fold judgeable?"],
   ["ddx-019", "Ridges and furrows cannot be assigned in either image. Is regularity alone an acceptable clue?"],
@@ -206,7 +206,7 @@ ${table(["Topic", "Question"], [
   ["ddx-022, ddx-028, ddx-042, ddx-048", "The case findings are now limited to what the record says. Do they describe the images correctly?"],
   ["ddx-024", "Are the small dark round structures comedo-like openings? They are not recorded and not used."],
   ["ddx-023", "If brown pigment at the base of the nodule is confirmed, the pair could become separable."],
-  ["ddx-037, ddx-038", "The benign side has a source label only. The Kaposi sarcoma has recorded histopathology. Acceptable as graded pairs?"],
+  ["ddx-037, ddx-038", "The benign side has a source label only. The Kaposi sarcoma has recorded histopathology. The pairs are not graded for this reason. Is the label acceptable?"],
   ["ddx-040", "The ink spot lentigo has a source label only. Acceptable?"],
   ["Mode D", "Is the mix of uncertain and separable exercises right?"],
   ["Colour", "Several frames have a blue, purple or yellow cast. Which pairs suffer from it?"]])}

@@ -83,6 +83,10 @@ Three independent safeguards decide whether an image may be shown. This module a
 
 All 85 images were found in the registry with an equal hash, and none is on hold. See `ASSET-CASE-IDS.md`.
 
+Compared on 2026-12-26 with the hold list and the five images added to it that day: no comparison uses a held image. Two comparisons use the dermoscopy of a case whose clinical photograph is on hold (`case-g25-06` in ddx-007, `case-g30-01` in ddx-008). Whether a hold applies to the whole case is for the owner of the list to say; at the integration the gate would need the case ID for that.
+
+The licence version of DCA-0256 and DCA-0350 is not stated at the source. If the owner withdraws them, ddx-011 (DCA-0256), ddx-018 and ddx-036 (DCA-0350) go: 45 comparisons and 33 graded ones remain.
+
 ## Clinical review
 
 `review.html` follows the production policy: SHA-256 over canonical JSON, append-only history, human declaration, one clinician. Its decisions refer to comparisons, not to cases, so they are kept separate from the production case review. For publication, an approved decision would be turned into a public record with verdict, date and content version, without notes.
@@ -92,7 +96,7 @@ All 85 images were found in the registry with an equal hash, and none is on hold
 | Step | Change | Depends on |
 |---|---|---|
 | 0 | Branches for registry, quarantine and lesion mapping merged | Their owners |
-| 1 | Clinical approval of a first group of pairs, for example the 30 graded separable ones; the questions in `CLINICAL-DECISIONS.md` first | Reviewer |
+| 1 | Clinical approval of a first group of pairs, for example the 22 graded separable ones; the questions in `CLINICAL-DECISIONS.md` before any held pair is graded | Reviewer |
 | 2 | Pair data and texts moved to production files; cases read from the loaders | 1 |
 | 3 | `image-viewer.js`: hidden file name and shared zoom | Owner of the viewer |
 | 4 | Practise view inside `contrastive-app.js`; four pairs merged | 2, 3 |

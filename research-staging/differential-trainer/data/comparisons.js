@@ -32,7 +32,7 @@
     pair("ddx-019", "acral", "case-g26-03", "case-g26-02", D, 2, "separable", true, ["saida2004"], "cmp-g26-fibrillar"),
     pair("ddx-020", "bcc-tb", "case-b20261203-03", "case-b20261203-02", D, 3, "uncertain", false, ["slawinska2022"], "cmp-nasal-bcc-trichoblastoma"),
     pair("ddx-021", "ak-scc", "case-b20261203-17", "case-b20261203-18", D, 1, "separable", true, ["zalaudek2012", "rosendahl2012"], "cmp-hiba-20261203-09"),
-    pair("ddx-022", "mel-pink-bcc", "case-x20261203-05", "case-x20261203-09", D, 2, "separable", false, ["argenziano2004", "menzies2008"], "cmp-x20261203-04"),
+    pair("ddx-022", "mel-pink-bcc", "case-x20261203-05", "case-x20261203-09", D, 3, "uncertain", false, ["argenziano2004", "menzies2008"], "cmp-x20261203-04"),
     pair("ddx-023", "mel-pink-bcc", "case-b20261203-11", "case-b20261203-08", D, 3, "uncertain", false, ["menzies2008", "argenziano2004"], "cmp-hiba-20261203-03"),
     pair("ddx-024", "mel-sk", "case-x20261203-04", "case-x20261203-03", D, 2, "separable", false, ["carrera2017"], "cmp-x20261203-03"),
     pair("ddx-025", "mel-df", "case-d20261224-27", "case-d20261224-28", D, 3, "uncertain", false, ["zaballos2008", "garbe2025"], "cmp-d20261224-14"),
@@ -63,8 +63,10 @@
   const set = (id, extra) => Object.assign(root.DDX_COMPARISONS.find(p => p.id === id), extra);
   /* Reassessed for v0.2: the malignant side has no recorded histopathology, so the pair teaches but is never graded. */
   for (const id of ["ddx-011", "ddx-013", "ddx-017"]) set(id, { scored: false });
-  /* Decision of the project owner for v0.2.1: ungraded and uncertain until a clinician has reviewed the pair. Both sides have dataset histopathology. */
-  set("ddx-005", { scored: false, clinicalHold: true });
+  /* Temporary product decisions of the project owner, 2026-12-26 (reports/CLINICAL-DECISIONS.md). They are NOT a clinical approval: clinicalReview stays null.
+     Held back, modes C and E only: 005 is uncertain; 007 and 008 rest on gray dots recorded as probable; the benign side of the others has a source label only.
+     022 is rated uncertain since the same decision and stays in mode D, where recognizing uncertainty is the exercise. */
+  for (const id of ["005", "007", "008", "016", "035", "037", "038", "040", "043", "047"]) set("ddx-" + id, { scored: false, clinicalHold: true });
   const needs = {
     "001": "histo compare followup", "002": "clinical compare histo", "003": "histo history", "004": "histo clinical", "005": "histo compare", "006": "histo clinical", "007": "histo whole", "008": "histo palpation whole",
     "009": "histo focus history", "010": "palpation clinical", "011": "histo clinical", "012": "histo history", "013": "histo history", "014": "palpation histo history", "015": "histo palpation", "016": "histo clinical",

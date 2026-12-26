@@ -119,7 +119,7 @@ test("the correct answer follows the cases after randomisation", () => {
   }
 });
 test("exercise pools, filters and repeat list", () => {
-  assert.deepEqual(E.MODES.map(mode => E.pool(pairs, { mode }).length), [30, 30, 48, 23, 48]);
+  assert.deepEqual(E.MODES.map(mode => E.pool(pairs, { mode }).length), [22, 22, 48, 21, 48]);
   for (const mode of ["A", "B"]) assert.ok(E.pool(pairs, { mode }).every(p => p.verdict === "separable"), "an uncertain pair is offered as separable");
   assert.ok(E.pool(pairs, { mode: "C", level: "1" }).every(p => p.difficulty === 1));
   assert.ok(E.pool(pairs, { mode: "C", group: "ak-scc" }).every(p => p.group === "ak-scc"));
@@ -156,7 +156,7 @@ test("a graded pair has recorded histopathology on its malignant side; others ar
     assert.equal(pair.scored, weak.length === 0 && !pair.clinicalHold, `${pair.id} ${weak}`);
     if (!pair.scored) for (const mode of ["A", "B", "D"]) assert.equal(E.inMode(pair, mode), false, pair.id);
   }
-  assert.deepEqual(pairs.filter(p => !p.scored).map(p => p.id), ["ddx-005", "ddx-011", "ddx-013", "ddx-017"]);
+  assert.deepEqual(pairs.filter(p => !p.scored).map(p => p.id), ["ddx-005", "ddx-007", "ddx-008", "ddx-011", "ddx-013", "ddx-016", "ddx-017", "ddx-035", "ddx-037", "ddx-038", "ddx-040", "ddx-043", "ddx-047"]);
 });
 test("lesion links mirror the learning-engine mapping and add nothing", t => {
   let source;
@@ -215,15 +215,20 @@ test("quotation marks and percent signs follow the language", () => {
 
 /* ---------- v0.2.1 ---------- */
 const V021 = ["ddx-022", "ddx-023", "ddx-024", "ddx-028", "ddx-042", "ddx-048"];
-test("v0.2.1: scope is frozen, ddx-005 waits for the clinician, 16 uncertain pairs stay uncertain", () => {
+test("v0.2.1: scope is frozen, held pairs wait for the clinician, 17 uncertain pairs", () => {
   assert.equal(pairs.length, 48); assert.deepEqual(E.MODES, ["A", "B", "C", "D", "E"]);
-  assert.deepEqual(pairs.filter(p => p.verdict === "uncertain").map(p => p.id.slice(4)), ["001", "002", "005", "009", "013", "015", "020", "023", "025", "026", "027", "032", "036", "037", "047", "048"]);
-  assert.deepEqual(pairs.filter(p => p.clinicalHold).map(p => p.id), ["ddx-005"]);
+  assert.deepEqual(pairs.filter(p => p.verdict === "uncertain").map(p => p.id.slice(4)), ["001", "002", "005", "009", "013", "015", "020", "022", "023", "025", "026", "027", "032", "036", "037", "047", "048"]);
+  assert.deepEqual(pairs.filter(p => p.clinicalHold).map(p => p.id.slice(4)), ["005", "007", "008", "016", "035", "037", "038", "040", "043", "047"]);
 });
-test("v0.2.1: ddx-016 is graded because the melanoma has recorded histopathology and the clue is in the case record", () => {
-  const pair = pairs.find(p => p.id === "ddx-016"); assert.equal(pair.scored, true); assert.deepEqual(pair.basis, {});
-  assert.equal(cases[pair.target].verification.confirmationMethod, "histopathology"); assert.equal(cases[pair.other].verification.tier, "label");
-  assert.match(cases[pair.other].observations.join(" "), /sharply bounded|round, black|round black/i);
+test("product decisions: a graded pair never rests on a benign source label or on a probable key finding", () => {
+  for (const pair of pairs.filter(p => p.scored)) assert.ok([pair.target, pair.other].every(id => cases[id].verification.tier !== "label"), pair.id);
+  for (const pair of pairs.filter(p => p.clinicalHold)) assert.deepEqual(E.MODES.filter(mode => E.inMode(pair, mode)), ["C", "E"], pair.id);
+  for (const id of ["ddx-007", "ddx-008"]) { assert.deepEqual(pairs.find(p => p.id === id).basis, { D: ["target.0"] }); for (const [lang, word] of [["en", /probable/i], ["de", /wahrscheinlich/i], ["tr", /olası/i]]) { const c = i18n[lang].pairs[id]; for (const text of [c.target[0], c.clue, c.weighs, c.options[0][1]]) assert.match(text, word, `${id} ${lang}`); } }
+});
+test("product decisions: 022 stays uncertain, 034 is described as bands, nothing is recorded as a clinical approval", () => {
+  assert.equal(pairs.find(p => p.id === "ddx-022").verdict, "uncertain"); assert.equal(E.inMode(pairs.find(p => p.id === "ddx-022"), "D"), true);
+  for (const lang of LANGS) { const c = i18n[lang].pairs["ddx-034"]; for (const text of [c.whySimilar, ...c.shared, ...c.target, ...c.other, c.clue, c.weighs, c.takeHome, ...c.options.flat()]) assert.doesNotMatch(text, /ridge pattern|Leistenmuster|sırt patern/i, `${lang}: ${text}`); }
+  for (const pair of pairs) assert.equal(pair.clinicalReview, null);
 });
 test("v0.2.1: the six reviewed pairs list recorded findings only", () => {
   for (const id of V021) assert.deepEqual(pairs.find(p => p.id === id).basis, {}, id);

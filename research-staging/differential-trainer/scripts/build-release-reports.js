@@ -28,7 +28,7 @@ write("REVIEW-TABLE-48.md", `# 48 karşılaştırmanın inceleme tablosu
 
 ${HEAD}\`scripts/build-release-reports.js\` ile üretildi. Olgu kimlikleri, doğrulama düzeyi, modlar, kaynaklar ve boş karar sütunları \`REVIEW-TABLE-48.csv\` dosyasında. Kararın kendisi \`review.html\` ekranında verilir.
 
-- **Öncelik 1:** Kararınız modülün davranışını değiştirebilir. Ayrıntı: \`CLINICAL-DECISIONS.md\`.
+- **Öncelik 1:** Geçici ürün kararı var; klinik doğrulama modülün davranışını değiştirebilir. Ayrıntı: \`CLINICAL-DECISIONS.md\`.
 - **Öncelik 2:** Doğrulanmamış bulgu, dokuyla doğrulanmamış tanı, puansız çift veya işaretleme isteği var.
 - **Öncelik 3:** Olağan inceleme.
 

@@ -24,7 +24,7 @@ Karşılaştırılan sürüm: dal `research/personal-learning-engine-v01`, commi
 - Motor başarı oranını doğru ve yanlış yanıtlardan hesaplıyor. “Ayırt edilemez” yanıtı bu orana girmiyor.
 - `limited: true` olunca motor bunu kabul edilen yanıt sayıyor: Aralık en az 14 gün oluyor, eksik kaydı oluşmuyor.
 - Belirsiz çiftte taraf seçmek olgu düzeyinde yanıt olarak gönderilmiyor; ne doğru ne yanlış sayılıyor.
-- Puansız dört çift (ddx-005, 011, 013, 017) ile B, C ve E modları hiç `attempt` göndermiyor.
+- Puansız 13 çift (ddx-005, 007, 008, 011, 013, 016, 017, 035, 037, 038, 040, 043, 047) ile B, C ve E modları hiç `attempt` göndermiyor.
 - Görüntülerden biri yüklenmediyse yanıt gönderilmiyor.
 
 ## Başka modülde görülen lezyon

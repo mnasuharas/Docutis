@@ -6,7 +6,7 @@
 
   function inMode(pair, mode) {
     if (mode === "C" || mode === "E") return true;
-    if (!pair.scored) return false; /* no recorded histopathology on the malignant side: teaching only */
+    if (!pair.scored) return false; /* no recorded histopathology on the malignant side, or held until a clinical decision: teaching only */
     if (mode === "D") return pair.verdict === "uncertain" || pair.control;
     return pair.verdict === "separable";
   }
