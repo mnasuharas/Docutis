@@ -70,6 +70,7 @@
     img.addEventListener("error", () => { img.hidden = true; node("p", say("Image unavailable. Keep assessment uncertain or skip.", "Görsel yüklenemedi. Değerlendirmeyi belirsiz bırakın veya geçin."), frame); });
     const caption = node("figcaption", (asset.type === "clinical" ? say("Clinical", "Klinik") : say("Dermoscopy", "Dermoskopi")) + " · " + asset.credit + " · ", figure);
     link(asset.license, asset.licenseUrl, caption);
+    if (asset.modification || (asset.modificationStatus && asset.modificationStatus !== "unmodified")) node("span", say(" · cropped/re-encoded", " · kırpıldı/yeniden kodlandı"), caption);
     if (asset.type === "dermoscopy") {
       const marker = node("span", "", frame); marker.className = "pink-marker"; marker.hidden = true; marker.setAttribute("aria-hidden", "true");
       function place() {

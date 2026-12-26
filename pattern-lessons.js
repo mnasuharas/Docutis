@@ -120,6 +120,7 @@
     }, { once: true });
     const credit = add(figure, "figcaption", asset.creator + " · ");
     link(credit, asset.license, asset.licenseUrl);
+    if (asset.modificationStatus && asset.modificationStatus !== "unmodified") add(credit, "span", t(" · cropped/re-encoded", " · kırpıldı/yeniden kodlandı"));
   }
   function render() {
     root.replaceChildren();

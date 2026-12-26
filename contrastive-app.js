@@ -303,6 +303,7 @@
       }, { disclosed: true, eager: true });
       activeViewers.push(v);
       card.appendChild(v);
+      if (win.DOCUTIS_VIEWER.imageCredit) card.appendChild(win.DOCUTIS_VIEWER.imageCredit(chosenImg));
       win.DOCUTIS_HISTORY?.observe(v.querySelector("img"),caseRecord.id,"contrast");
     }
 
