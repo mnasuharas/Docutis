@@ -150,3 +150,13 @@ test("guards hold on their own: transfer, one lesion missed twice, amelanotic lo
   for (const c of cases.filter(x => x.group === "pyogenic-granuloma")) for (const list of both(c)) assert.ok(!list.includes("melanoma"), c.id);
   assert.ok(rules.BLOCK.get("pyogenic-granuloma").includes("melanoma"));
 });
+
+test("counted words follow the number in German and English", () => {
+  const plural = /\{(\w+)\|([^|}]*)\|([^}]*)\}/g;
+  for (const l of ["en", "de"]) {
+    const dict = require("../i18n/" + l), used = Object.entries(dict).filter(([, v]) => v.includes("|"));
+    assert.ok(used.length >= 10, l);
+    for (const [k, v] of used) { assert.ok([...v.matchAll(plural)].every(m => v.includes("{" + m[1] + "}")), l + " " + k); assert.doesNotMatch(v.replace(plural, ""), /\|/, l + " " + k); }
+  }
+  assert.ok(Object.values(require("../i18n/tr")).every(v => !v.includes("|")));
+});

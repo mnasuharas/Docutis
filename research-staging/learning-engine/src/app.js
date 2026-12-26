@@ -26,6 +26,7 @@
   let theme = params.get("theme") || store.state.settings.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   const t = (key, vars) => {
     let text = DLE.i18n[lang][key] ?? DLE.i18n.en[key] ?? key;
+    if (vars) text = text.replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (all, k, one, many) => Number(vars[k]) === 1 ? one : many); // {n|case|cases}
     if (vars) for (const [k, v] of Object.entries(vars)) text = text.split("{" + k + "}").join(v);
     return text;
   };
