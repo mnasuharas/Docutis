@@ -4,7 +4,7 @@
   const NS = "docutis-research-learning-v01.suite", results = [], wait = ms => new Promise(r => setTimeout(r, ms));
   const clean = () => Object.keys(localStorage).filter(k => k.startsWith(NS)).forEach(k => localStorage.removeItem(k));
   const others = () => JSON.stringify(Object.keys(localStorage).filter(k => !k.startsWith(NS)).sort().map(k => [k, localStorage[k]]));
-  const before = others(), holder = document.getElementById("frame"), only = new URLSearchParams(location.search).get("only");
+  const before = others(), holder = document.getElementById("frame"), only = new URLSearchParams(location.search).get("only"), sabotage = new URLSearchParams(location.search).get("sabotage");
   let frame, w, d;
   const until = async (test, what, ms = 15000) => { const end = Date.now() + ms; while (Date.now() < end) { try { const v = test(); if (v) return v; } catch { /* still loading */ } await wait(25); } throw new Error("Timed out: " + what); };
   async function open(query = "", hash = "today", width = 1280, height = 900) {
@@ -14,6 +14,8 @@
     holder.append(frame);
     await until(() => frame.contentDocument.documentElement.dataset.ready === "1" && frame.contentDocument.querySelector("h1"), "page ready " + query);
     w = frame.contentWindow; d = frame.contentDocument; w.confirm = () => true;
+    // ?sabotage=1 damages the page on purpose, so a reviewer can see that the checks are able to fail.
+    if (sabotage) { const css = d.createElement("style"); css.textContent = ".dle-btn{min-height:20px!important;padding:0!important} main,main p{color:#bbb!important}"; d.head.append(css); w.DLE.app.registry.groupOfCase = () => "none"; }
   }
   const $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const app = () => w.DLE.app, state = () => app().store.state;
@@ -107,6 +109,7 @@
         if (v === "today") $(".dle-custom").open = true;
         if (d.documentElement.scrollWidth > width) bad.push(width + " " + lang + " " + v + " overflow " + d.documentElement.scrollWidth);
         for (const n of $$("button, select, summary, .dle-nav a, .dle-check, input:not([type=checkbox])")) { const r = n.getBoundingClientRect(); if (r.width && r.height < 43.5) bad.push(width + " " + v + " " + (n.id || n.className || n.tagName) + " " + r.height.toFixed(0) + "px"); }
+        const end = v === "review" && $(".dle-bar-top .dle-btn"); if (end && end.offsetWidth > 260) bad.push(width + " " + lang + " end button stretched to " + end.offsetWidth);
         for (const n of $$("h1,h2,h3,.dle-btn,.dle-nav a,.dle-tile span,.dle-answer,dt,dd")) if (n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).display !== "inline" && n.clientWidth) bad.push(width + " " + lang + " " + v + " clipped: " + n.textContent.slice(0, 30));
       }
       await click(".dle-bar-top .dle-btn");

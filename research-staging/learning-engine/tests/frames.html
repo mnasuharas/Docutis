@@ -5,6 +5,8 @@
 <script>
 (async () => {
   const p = new URLSearchParams(location.search), wait = ms => new Promise(r => setTimeout(r, ms)), get = (k, d) => p.get(k) || d;
+  // Cleared before the frames load: clearing afterwards would reach them as a change made in another tab.
+  Object.keys(localStorage).filter(k => k.includes(".suite-frame")).forEach(k => localStorage.removeItem(k));
   for (const [i, view] of get("views", "today,review,feedback").split(",").entries()) {
     const f = document.createElement("iframe"), session = view === "review" || view === "feedback";
     f.width = get("w", 390); f.height = get("h", 844); f.title = view;
@@ -20,7 +22,6 @@
     if (view === "mistakes" && get("open")) { d.querySelector("[data-flip^=img]").click(); await wait(500); }
     f.contentWindow.scrollTo(0, Number(get("scroll", 0)));
   }
-  Object.keys(localStorage).filter(k => k.includes(".suite-frame")).forEach(k => localStorage.removeItem(k));
   document.title = "Preview frames ready"; document.documentElement.dataset.ready = "1";
 })();
 </script></body></html>
