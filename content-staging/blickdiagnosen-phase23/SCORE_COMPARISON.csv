@@ -1,0 +1,111 @@
+﻿case_id,diagnosis,v2_3_1,v2_3_2,change,changed_part,limit_below_90
+p23-001,Tinea corporis,92,92,0,,
+p23-002,Plaque psoriasis,97,97,0,,
+p23-003,Allergic contact dermatitis,91,92,1,reasoning 14->15,
+p23-004,Herpes zoster,90,90,0,,
+p23-005,Scabies,95,95,0,,
+p23-006,Trichotillomania,85,86,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; metadata 7/10; integration 3/5
+p23-007,Onychomycosis,95,95,0,,
+p23-008,Acne vulgaris (nodulocystic),84,85,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-009,Vitiligo,84,85,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-010,Dermatitis herpetiformis,94,94,0,,
+p23-011,Tinea faciei,92,93,1,reasoning 14->15,
+p23-012,Guttate psoriasis,94,95,1,reasoning 14->15,
+p23-013,Lichen planus,97,97,0,,
+p23-014,Nummular eczema,89,89,0,,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-015,Erysipelas / cellulitis,96,97,1,reasoning 14->15,
+p23-016,Viral wart,84,85,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-017,Crusted scabies,96,97,1,reasoning 14->15,
+p23-018,Androgenetic alopecia,82,83,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-019,Nail psoriasis,89,89,0,,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-020,Erythema nodosum,82,82,0,,evidence 19/25; image 13/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-021,Tinea capitis,94,95,1,reasoning 14->15,
+p23-022,Pityriasis versicolor,95,95,0,,
+p23-023,Palmoplantar psoriasis,85,85,0,,evidence 23/25; image 10/20; differential 14/15; multilingual 8/10
+p23-024,Pityriasis rosea,88,89,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-025,Varicella,95,95,0,,
+p23-026,Molluscum contagiosum,86,86,0,,evidence 21/25; image 17/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-027,Cutaneous larva migrans,88,89,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-028,Onychomycosis,95,95,0,,
+p23-029,Hidradenitis suppurativa,86,87,1,reasoning 14->15,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-030,Granuloma annulare,92,93,1,reasoning 14->15,
+p23-031,Pityriasis versicolor,95,95,0,,
+p23-032,Cutaneous candidiasis,94,95,1,reasoning 14->15,
+p23-033,Tinea incognito (scalp and neck),89,89,0,,image 14/20; differential 14/15; multilingual 8/10; metadata 8/10
+p23-034,Plaque psoriasis,89,89,0,,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-035,Pityriasis rosea,84,85,1,reasoning 14->15,evidence 19/25; image 19/20; differential 14/15; multilingual 8/10; metadata 7/10; integration 3/5
+p23-036,Cutaneous larva migrans,86,87,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-037,Erythema migrans,88,89,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-038,Frontal fibrosing alopecia,90,91,1,reasoning 14->15,
+p23-039,Habit-tic deformity of the nails,85,86,1,reasoning 14->15,evidence 19/25; image 17/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-040,Nail lichen planus,96,97,1,reasoning 14->15,
+p23-041,Vitiligo,84,85,1,reasoning 14->15,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-042,Infantile haemangioma,89,89,0,,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-043,Granuloma annulare,84,85,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-044,Urticaria,88,89,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-045,Fixed drug eruption,91,91,0,,
+p23-046,Fixed drug eruption,93,93,0,,
+p23-047,Prurigo nodularis,86,87,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-048,Chilblains (perniosis),85,86,1,reasoning 14->15,evidence 19/25; image 17/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-049,Erythema multiforme,90,91,1,reasoning 14->15,
+p23-050,Plaque psoriasis,87,87,0,,evidence 19/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-051,Tinea capitis,94,95,1,reasoning 14->15,
+p23-052,Alopecia areata,85,85,0,,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-053,Erythema migrans,88,89,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-054,Vitiligo,82,83,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-055,Scabies,91,91,0,,
+p23-056,Tinea capitis,94,95,1,reasoning 14->15,
+p23-057,Secondary syphilis,92,92,0,,
+p23-058,Venous leg ulcer,84,85,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-059,Cherry angioma,77,79,2,reasoning 13->15,evidence 13/25; image 19/20; differential 14/15; multilingual 8/10; metadata 7/10; integration 3/5
+p23-060,Seborrhoeic keratosis,84,84,0,,evidence 16/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-061,Atopic dermatitis,85,85,0,,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-062,Atopic dermatitis,88,88,0,,evidence 19/25; image 19/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-063,Atopic dermatitis,93,93,0,,
+p23-064,Impetiginised atopic dermatitis,77,79,2,reasoning 13->15,evidence 16/25; image 13/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-065,Impetiginised atopic dermatitis,87,89,2,reasoning 13->15,image 14/20; differential 14/15; multilingual 8/10; metadata 8/10
+p23-066,Chronic hand eczema,86,87,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-067,Dyshidrotic eczema,86,87,1,reasoning 14->15,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-068,Allergic contact dermatitis,89,90,1,reasoning 14->15,
+p23-069,Allergic contact dermatitis,89,90,1,reasoning 14->15,
+p23-070,Allergic contact dermatitis,85,86,1,reasoning 14->15,evidence 24/25; image 14/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-071,Seborrhoeic dermatitis,87,87,0,,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-072,Stasis dermatitis,84,84,0,,evidence 19/25; image 15/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-073,Impetigo,94,95,1,reasoning 14->15,
+p23-074,Staphylococcal scalded skin syndrome,93,95,2,reasoning 13->15,
+p23-075,Carbuncle,91,91,0,,
+p23-076,Cellulitis,92,93,1,reasoning 14->15,
+p23-077,Bacterial folliculitis,92,93,1,reasoning 14->15,
+p23-078,Chronic paronychia,86,86,0,,evidence 16/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-079,Bacterial folliculitis,92,93,1,reasoning 14->15,
+p23-080,Acne vulgaris (nodulocystic),82,83,1,reasoning 14->15,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-081,Rosacea,79,80,1,reasoning 14->15,evidence 16/25; image 16/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-082,Perioral dermatitis,83,83,0,,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-083,Drug-induced acneiform eruption,86,87,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-084,Childhood granulomatous periorificial dermatitis,78,78,0,,evidence 19/25; image 11/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-085,Facial demodicosis,89,89,0,,evidence 21/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-086,Eczema herpeticum,83,84,1,reasoning 14->15,evidence 16/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-087,"Hand, foot and mouth disease",89,89,0,,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-088,Herpes labialis,79,80,1,reasoning 14->15,evidence 16/25; image 16/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-089,Herpes zoster ophthalmicus,87,87,0,,evidence 19/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-090,Herpes zoster,87,87,0,,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-091,Molluscum contagiosum,85,85,0,,evidence 16/25; image 19/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-092,Tinea corporis,95,95,0,,
+p23-093,Tinea corporis,97,97,0,,
+p23-094,Malassezia folliculitis,78,78,0,,evidence 16/25; image 14/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-095,Pityriasis versicolor,89,89,0,,image 12/20; differential 14/15; multilingual 8/10
+p23-096,Symptomatic dermographism,82,83,1,reasoning 14->15,evidence 16/25; image 17/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-097,Urticaria multiforme,86,86,0,,evidence 16/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-098,Hereditary angioedema,97,97,0,,
+p23-099,Melasma,81,81,0,,evidence 19/25; image 14/20; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-100,Idiopathic guttate hypomelanosis,90,91,1,reasoning 14->15,
+p23-101,Post-inflammatory hyperpigmentation,81,83,2,reasoning 13->15,evidence 19/25; image 14/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-102,Lichen planopilaris,94,95,1,reasoning 14->15,
+p23-103,Female pattern hair loss,87,87,0,,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-104,Folliculitis decalvans,85,85,0,,evidence 19/25; image 16/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-105,Maculopapular cutaneous mastocytosis,82,83,1,reasoning 14->15,evidence 16/25; image 17/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-106,Scabies,84,84,0,,evidence 16/25; differential 14/15; multilingual 8/10; metadata 8/10; integration 3/5
+p23-107,Infantile haemangioma,87,87,0,,evidence 19/25; image 18/20; differential 14/15; multilingual 8/10; integration 3/5
+p23-108,Port-wine stain,88,89,1,reasoning 14->15,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-109,Flea bites,85,86,1,reasoning 14->15,evidence 16/25; differential 14/15; multilingual 8/10; integration 3/5
+p23-110,Inverse psoriasis,89,89,0,,evidence 19/25; differential 14/15; multilingual 8/10; integration 3/5

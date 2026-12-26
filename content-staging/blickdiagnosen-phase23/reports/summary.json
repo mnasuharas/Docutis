@@ -1,5 +1,5 @@
 {
- "version": "2.3.1",
+ "version": "2.3.2",
  "all": {
   "total": 110,
   "diagnoses": 81,
@@ -21,10 +21,10 @@
    "p23-084"
   ],
   "shortEdge600": 55,
-  "q90": 40,
-  "qmin": 77,
+  "q90": 42,
+  "qmin": 78,
   "qmax": 97,
-  "qmean": 88.1,
+  "qmean": 88.7,
   "eligibleAB": 24,
   "eligibleC": 33,
   "domain": {
@@ -89,9 +89,9 @@
   "lowres": [],
   "shortEdge600": 35,
   "q90": 28,
-  "qmin": 77,
+  "qmin": 79,
   "qmax": 97,
-  "qmean": 89.3,
+  "qmean": 89.8,
   "eligibleAB": 14,
   "eligibleC": 19,
   "domain": {
@@ -152,10 +152,10 @@
    "p23-084"
   ],
   "shortEdge600": 20,
-  "q90": 12,
-  "qmin": 77,
+  "q90": 14,
+  "qmin": 78,
   "qmax": 97,
-  "qmean": 86.8,
+  "qmean": 87.4,
   "eligibleAB": 10,
   "eligibleC": 14,
   "domain": {
@@ -204,14 +204,12 @@
   "pref": 14
  },
  "claims": {
-  "supported": 178,
-  "partly supported": 61,
-  "not located": 4
+  "supported": 242,
+  "partly supported": 1
  },
  "claimsAlternatives": {
-  "not located": 8,
-  "supported": 43,
-  "partly supported": 21
+  "supported": 70,
+  "partly supported": 2
  },
  "answerPos": {
   "2": 28,

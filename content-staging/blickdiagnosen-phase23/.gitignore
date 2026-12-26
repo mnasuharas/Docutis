@@ -8,3 +8,7 @@ __pycache__/
 *.zip
 private/
 validation/rules.py
+validation/privacy_crops.py
+dashboard/data/
+dashboard/originals/
+docutis-review-export*.json

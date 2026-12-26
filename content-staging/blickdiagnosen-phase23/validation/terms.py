@@ -18,20 +18,20 @@ angk|Angiokeratoma|Anjiyokeratom|Angiokeratom
 artu|Arterial leg ulcer|Arteriyel bacak ülseri|Arterielles Beinulkus
 beau|Beau lines|Beau çizgileri|Beau-Linien
 bp|Bullous pemphigoid|Büllöz pemfigoid|Bullöses Pemphigoid
-bruise|Bruise (haematoma)|Morluk (hematom)|Hämatom
+bruise|Bruise (haematoma)|Ekimoz (hematom)|Hämatom
 callus|Callus|Nasır (kallus)|Schwiele
 cand|Cutaneous candidiasis|Kutanöz kandidiyaz|Kutane Candidose
 carp|Confluent and reticulated papillomatosis|Konfluen ve retiküle papillomatoz|Konfluierende und retikulierte Papillomatose
 cellu|Cellulitis|Selülit|Phlegmone
-cherry|Cherry angioma|Kiraz anjiyom|Seniles Angiom
+cherry|Cherry angioma|Kiraz anjiyomu|Seniles Angiom
 chil|Chilblains (perniosis)|Perniyo (soğuk şişliği)|Perniones (Frostbeulen)
-cle|Chilblain lupus|Perniyo lupus|Chilblain-Lupus
+cle|Chilblain lupus|Chilblain lupus|Chilblain-Lupus
 clm|Cutaneous larva migrans|Kutanöz larva migrans|Larva migrans cutanea
 cscab|Crusted scabies|Kurutlu uyuz|Scabies crustosa
 cyst|Infected epidermoid cyst|Enfekte epidermoid kist|Entzündete Epidermoidzyste
 dh|Dermatitis herpetiformis|Dermatitis herpetiformis|Dermatitis herpetiformis
-dhsv|Disseminated herpes simplex|Yaygın herpes simpleks|Disseminierter Herpes simplex
-dhz|Disseminated herpes zoster|Yaygın herpes zoster|Disseminierter Herpes zoster
+dhsv|Disseminated herpes simplex|Dissemine herpes simpleks|Disseminierter Herpes simplex
+dhz|Disseminated herpes zoster|Dissemine herpes zoster|Disseminierter Herpes zoster
 drugex|Viral or drug-induced exanthem|Viral veya ilaca bağlı ekzantem|Virales oder Arzneimittelexanthem
 dvt|Deep vein thrombosis|Derin ven trombozu|Tiefe Venenthrombose
 dys|Dyshidrotic eczema|Dishidrotik egzama|Dyshidrotisches Ekzem
@@ -48,7 +48,7 @@ furun|Furuncle|Furonkül|Furunkel
 ga|Granuloma annulare|Granüloma anülare|Granuloma anulare
 gmult|Erythema multiforme|Eritema multiforme|Erythema multiforme
 green|Green nail syndrome (Pseudomonas)|Yeşil tırnak sendromu (Pseudomonas)|Green-Nail-Syndrom (Pseudomonas)
-gutt|Guttate psoriasis|Guttat psoriazis|Psoriasis guttata
+gutt|Guttate psoriasis|Guttat psoriasis|Psoriasis guttata
 habit|Habit-tic deformity of the nails|Alışkanlık tiki tırnak deformitesi|Habit-Tic-Deformität der Nägel
 hfmd|Hand, foot and mouth disease|El-ayak-ağız hastalığı|Hand-Fuß-Mund-Krankheit
 hs|Hidradenitis suppurativa|Hidradenitis süpürativa|Hidradenitis suppurativa / Acne inversa
@@ -63,7 +63,7 @@ ih|Infantile haemangioma|İnfantil hemanjiyom|Infantiles Hämangiom
 impbull|Bullous impetigo|Büllöz impetigo|Bullöse Impetigo
 impetigo|Impetigo|İmpetigo|Impetigo contagiosa
 insect|Insect bite reaction|Böcek ısırığı reaksiyonu|Insektenstichreaktion
-invpso|Inverse psoriasis|İnvers psoriazis|Psoriasis inversa
+invpso|Inverse psoriasis|İnvers psoriasis|Psoriasis inversa
 ka0|Multiple keratoacanthomas|Çoklu keratoakantom|Multiple Keratoakanthome
 lep|Leprosy|Lepra|Lepra
 lp|Lichen planus|Liken planus|Lichen planus
@@ -74,7 +74,7 @@ moll|Molluscum contagiosum|Molluskum kontagiozum|Molluscum contagiosum
 morph|Morphoea|Morfea|Morphea
 nlp|Nail lichen planus|Tırnak liken planusu|Lichen planus der Nägel
 nmel|Nodular melanoma|Nodüler melanom|Noduläres Melanom
-npso|Nail psoriasis|Tırnak psoriazisi|Nagelpsoriasis
+npso|Nail psoriasis|Tırnak psoriasisi|Nagelpsoriasis
 numm|Nummular eczema|Numuler egzama|Nummuläres Ekzem
 ony|Onychomycosis|Onikomikoz|Onychomykose
 palba|Pityriasis alba|Pitriyazis alba|Pityriasis alba
@@ -84,19 +84,19 @@ pih|Post-inflammatory pigment change|Postinflamatuvar pigment değişikliği|Pos
 pih0|Post-inflammatory hypopigmentation|Postinflamatuvar hipopigmentasyon|Postinflammatorische Hypopigmentierung
 pn|Prurigo nodularis|Prurigo nodülaris|Prurigo nodularis
 pr|Pityriasis rosea|Pitriyazis rozea|Pityriasis rosea
-pso|Plaque psoriasis|Plak psoriazis|Plaque-Psoriasis
-psopp|Palmoplantar psoriasis|Palmoplantar psoriazis|Psoriasis palmoplantaris
+pso|Plaque psoriasis|Plak psoriasis|Plaque-Psoriasis
+psopp|Palmoplantar psoriasis|Palmoplantar psoriasis|Psoriasis palmoplantaris
 pv|Pityriasis versicolor|Pitriyazis versikolor|Pityriasis versicolor
 pvhypo|Pityriasis versicolor|Pitriyazis versikolor|Pityriasis versicolor
 pwb|Port-wine stain|Porto şarabı lekesi|Feuermal (Naevus flammeus)
 pyo|Pyoderma gangrenosum|Piyoderma gangrenozum|Pyoderma gangraenosum
 ray|Raynaud phenomenon|Raynaud fenomeni|Raynaud-Phänomen
 rosacea|Rosacea|Rozase|Rosazea
-scab|Scabies|Uyuz (skabiyes)|Skabies
+scab|Scabies|Uyuz (skabies)|Skabies
 sccis|Squamous cell carcinoma in situ|İn situ skuamöz hücreli karsinom|Plattenepithelkarzinom in situ (Morbus Bowen)
 scct|Squamous cell carcinoma in an ulcer|Ülser zemininde skuamöz hücreli karsinom|Plattenepithelkarzinom im Ulkus
 scle|Subacute cutaneous lupus erythematosus|Subakut kutanöz lupus eritematozus|Subakut-kutaner Lupus erythematodes
-scpso|Scalp psoriasis|Saçlı deri psoriazisi|Kopfhautpsoriasis
+scpso|Scalp psoriasis|Saçlı deri psoriasisi|Kopfhautpsoriasis
 seb|Seborrhoeic dermatitis|Seboreik dermatit|Seborrhoisches Ekzem
 sk|Seborrhoeic keratosis|Seboreik keratoz|Seborrhoische Keratose
 subh|Subungual haematoma|Subungual hematom|Subunguales Hämatom
@@ -109,7 +109,7 @@ tfac|Tinea faciei|Tinea fasiyei|Tinea faciei
 tincog|Tinea incognito (scalp and neck)|Tinea inkognito (saçlı deri ve ense)|Tinea incognita (Kopfhaut und Nacken)
 tman|Tinea manuum|Tinea manuum (el mantarı)|Tinea manuum
 tped|Tinea pedis|Tinea pedis (ayak mantarı)|Tinea pedis
-tpedm|Tinea of the sole|Ayak tabanı mantarı|Tinea der Fußsohle
+tpedm|Tinea of the sole|Plantar tinea pedis|Tinea pedis der Fußsohle
 traction|Traction alopecia|Traksiyon alopesisi|Traktionsalopezie
 traumnail|Traumatic nail change|Travmatik tırnak değişikliği|Traumatische Nagelveränderung
 ttm|Trichotillomania|Trikotillomani|Trichotillomanie
@@ -120,7 +120,7 @@ vlu|Venous leg ulcer|Venöz bacak ülseri|Venöses Beinulkus
 vmal|Venous malformation|Venöz malformasyon|Venöse Malformation
 wart|Viral wart|Viral siğil|Viruswarze
 angch|Angular cheilitis|Angüler keilit|Mundwinkelrhagaden (Cheilitis angularis)
-artif|Scratch wounds (excoriations)|Kaşıma yaraları (ekskoriasyonlar)|Kratzwunden (Exkoriationen)
+artif|Scratch wounds (excoriations)|Ekskoriasyonlar (kaşıma izleri)|Exkoriationen (Kratzwunden)
 burn|Scald burn|Haşlanma yanığı|Verbrühung
 carb|Carbuncle|Karbonkül (şirpençe)|Karbunkel
 ccca|Central centrifugal cicatricial alopecia|Santral sentrifugal sikatrisyel alopesi|Zentrale zentrifugale vernarbende Alopezie
@@ -134,8 +134,8 @@ eh|Eczema herpeticum|Egzama herpetikum|Ekzema herpeticatum
 erythr|Erythrasma|Eritrazma|Erythrasma
 etr|Rosacea|Rozase|Rosazea
 flea|Flea bites|Pire ısırıkları|Flohstiche
-fphl|Female pattern hair loss|Kadın tipi saç kaybı|Weiblicher anlagebedingter Haarausfall
-fpso|Facial psoriasis|Yüz psoriazisi|Gesichtspsoriasis
+fphl|Female pattern hair loss|Kadın tipi saç kaybı|Androgenetische Alopezie der Frau
+fpso|Facial psoriasis|Yüz psoriasisi|Gesichtspsoriasis
 hae|Hereditary angioedema|Herediter anjiyoödem|Hereditäres Angioödem
 hsvl|Herpes labialis|Herpes labialis (uçuk)|Herpes labialis
 hzo|Herpes zoster ophthalmicus|Herpes zoster oftalmikus|Zoster ophthalmicus
@@ -152,12 +152,12 @@ photo0|Photosensitive rash|Fotosensitif döküntü|Lichtdermatose
 pihh|Post-inflammatory hyperpigmentation|Postinflamatuvar hiperpigmentasyon|Postinflammatorische Hyperpigmentierung
 pod|Perioral dermatitis|Perioral dermatit|Periorale Dermatitis
 ppp0|Palmoplantar pustulosis|Palmoplantar püstüloz|Pustulosis palmoplantaris
-pseudof|Pseudofolliculitis barbae|Psödofolikülitis barbe|Pseudofolliculitis barbae
+pseudof|Pseudofolliculitis barbae|Psödofolikülitis barba|Pseudofolliculitis barbae
 sccu|Ulcerated squamous cell carcinoma|Ülsere skuamöz hücreli karsinom|Ulzeriertes Plattenepithelkarzinom
 ssss|Staphylococcal scalded skin syndrome|Stafilokoksik haşlanmış deri sendromu|Staphylococcal Scalded Skin Syndrome (SSSS)
 stas|Stasis dermatitis|Staz dermatiti|Stauungsdermatitis
 tbarb|Tinea barbae|Tinea barba|Tinea barbae
-um|Urticaria multiforme|Ürtikerya multiforme|Urticaria multiformis
+um|Urticaria multiforme|Ürtikarya multiforme|Urticaria multiformis
 urtang|Allergic angioedema|Alerjik anjiyoödem|Allergisches (histaminvermitteltes) Angioödem
 ''')
 SITE = T('''
@@ -189,9 +189,9 @@ arm|Arm|Kol|Arm
 sole|Sole of the foot|Ayak tabanı|Fußsohle
 soles|Soles of the feet|Ayak tabanları|Fußsohlen
 foot|Back of the foot|Ayak sırtı|Fußrücken
-shins|Shins|Bacak ön yüzleri|Schienbeine
+shins|Shins|Pretibial bölge|Schienbeine
 forearm|Forearm|Ön kol|Unterarm
-popl|Back of the knee|Diz arkası|Kniekehle
+popl|Back of the knee|Popliteal bölge|Kniekehle
 palms|Palms|Avuç içleri|Handflächen
 efold|Arm; exact site not given|Kol; tam yer belirtilmemiş|Arm; genaue Stelle nicht angegeben
 efoldn|Skin fold of the arm|Kol kıvrımı|Beuge des Arms
@@ -231,11 +231,11 @@ nail|Nails|Tırnaklar|Nägel
 acne|Acne and follicular diseases|Akne ve folikül hastalıkları|Akne und follikuläre Erkrankungen
 paediatric|Paediatric dermatology|Çocuk dermatolojisi|Pädiatrische Dermatologie
 pigmentary|Pigment disorders|Pigment bozuklukları|Pigmentstörungen
-autoimmune|Autoimmune and blistering diseases|Otoimmün ve büllöz hastalıklar|Autoimmune und bullöse Erkrankungen
+autoimmune|Autoimmune and blistering diseases|Otoimmün ve büllöz hastalıklar|Autoimmun- und bullöse Erkrankungen
 venereology|Venereology|Venereoloji|Venerologie
-vascular|Vascular leg disease|Damar kaynaklı bacak hastalığı|Gefäßbedingte Beinerkrankung
-tumour|Common benign tumours|Sık iyi huylu tümörler|Häufige gutartige Tumoren
-other|Drug, urticarial and granulomatous reactions|İlaç, ürtiker ve granülomatöz reaksiyonlar|Arznei-, Urtikaria- und granulomatöse Reaktionen
+vascular|Vascular leg disease|Vasküler bacak hastalıkları|Gefäßbedingte Beinerkrankung
+tumour|Common benign tumours|Sık benign tümörler|Häufige gutartige Tumoren
+other|Drug, urticarial and granulomatous reactions|İlaç, ürtiker ve granülomatöz reaksiyonlar|Arzneireaktionen, Urtikaria und granulomatöse Reaktionen
 ''')
 CONF = T('''
 histo|Histopathology|Histopatoloji|Histopathologie
@@ -252,14 +252,14 @@ a|Advanced|İleri|Experte
 ''')
 NONSPEC = T('''
 red|Redness occurs in many inflammatory and infectious skin diseases.|Kızarıklık birçok inflamatuvar ve enfeksiyöz deri hastalığında görülür.|Rötung kommt bei vielen entzündlichen und infektiösen Hautkrankheiten vor.
-scale|Scale alone does not separate eczema, psoriasis and fungal infection.|Skuam tek başına egzama, psoriazis ve mantarı ayırt ettirmez.|Schuppung allein trennt Ekzem, Psoriasis und Pilzinfektion nicht.
+scale|Scale alone does not separate eczema, psoriasis and fungal infection.|Skuam tek başına egzama, psoriasis ve mantarı ayırt ettirmez.|Schuppung allein trennt Ekzem, Psoriasis und Pilzinfektion nicht.
 crust|Crusts can follow scratching, infection or any broken skin.|Kurut kaşıma, enfeksiyon veya herhangi bir deri bütünlüğü bozulmasını izleyebilir.|Krusten können nach Kratzen, Infektion oder jeder Hautverletzung entstehen.
 pust|Pustules may be infectious or sterile.|Püstüller enfeksiyöz veya steril olabilir.|Pusteln können infektiös oder steril sein.
 ves|Vesicles occur in viral, allergic and autoimmune diseases.|Veziküller viral, alerjik ve otoimmün hastalıklarda görülür.|Bläschen kommen bei viralen, allergischen und autoimmunen Erkrankungen vor.
 alo|Hair loss as such does not show its cause.|Saç kaybı tek başına nedenini göstermez.|Haarverlust allein zeigt die Ursache nicht.
-naild|Broken or lifted nails occur in fungal, inflammatory and traumatic disease.|Bozulmuş veya ayrılmış tırnak mantar, inflamasyon ve travmada görülür.|Zerstörte oder abgelöste Nägel kommen bei Pilz, Entzündung und Trauma vor.
+naild|Broken or lifted nails occur in fungal, inflammatory and traumatic disease.|Bozulmuş veya ayrılmış tırnak mantar, inflamasyon ve travmada görülür.|Dystrophe oder abgelöste Nägel kommen bei Pilz, Entzündung und Trauma vor.
 yel|Yellow or green nail colour is not proof of one germ.|Sarı veya yeşil tırnak rengi tek bir etkeni kanıtlamaz.|Gelbe oder grüne Nagelfarbe beweist keinen bestimmten Erreger.
-hypo|Light patches have many causes; degree of whiteness and scale matter.|Açık lekelerin birçok nedeni vardır; beyazlık derecesi ve skuam önemlidir.|Helle Flecken haben viele Ursachen; Weißgrad und Schuppung zählen.
+hypo|Light patches have many causes; degree of whiteness and scale matter.|Açık renkli maküllerin birçok nedeni vardır; beyazlık derecesi ve skuam önemlidir.|Helle Flecken haben viele Ursachen; Weißgrad und Schuppung zählen.
 pig|Dark colour often remains after inflammation of any kind.|Koyu renk her tür inflamasyondan sonra kalabilir.|Dunkle Farbe bleibt oft nach Entzündungen jeder Art zurück.
 ann|A ring shape alone does not give the diagnosis.|Halka biçimi tek başına tanı koydurmaz.|Die Ringform allein ergibt keine Diagnose.
 kera|Thick horny skin may be reactive, viral, inflammatory or neoplastic.|Kalın boynuzsu deri reaktif, viral, inflamatuvar veya neoplastik olabilir.|Verdickte Hornhaut kann reaktiv, viral, entzündlich oder neoplastisch sein.
@@ -282,7 +282,7 @@ palp|Palpation|Palpasyon|Palpation
 temp|Temperature and general condition|Ateş ve genel durum|Temperatur und Allgemeinzustand
 mucosa|Examination of the mucosa|Mukoza muayenesi|Untersuchung der Schleimhäute
 dif|Direct immunofluorescence|Direkt immünfloresan|Direkte Immunfluoreszenz
-wood|Wood's lamp|Wood lambası|Wood-Licht
+wood|Wood's lamp|Wood ışığı|Wood-Licht
 exo|Travel, outdoor and cold exposure|Seyahat, açık hava ve soğuk maruziyeti|Reise-, Freiland- und Kälteexposition
 scrape|Skin scraping for mites|Akar için deri kazıntısı|Hautgeschabsel auf Milben
 dopp|Pulses, ankle-brachial index and duplex ultrasound|Nabız, ayak bileği-kol indeksi ve dupleks ultrason|Pulse, Knöchel-Arm-Index und Duplexsonographie

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Phase 2.3.1 staging package from draft texts, crops and source metadata.
+"""Builds the Phase 2.3.2 staging package from draft texts, crops and source metadata.
 
 Inputs live in a private work directory (env P23_WORK): crops.json, crops/, dupres.json,
 parsed_all.json, parsed2.json, xml/, refs.json, refs2.json, reuse.json.
@@ -12,18 +12,19 @@ from terms import DX, SITE, DOMAIN, CONF, LEVEL, NONSPEC, HELP, UI
 W = os.environ['P23_WORK'].rstrip('/') + '/'
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 REPO = os.path.abspath(D + '../..') + '/'
-LG = ('en', 'tr', 'de'); ACCESS = '2026-12-26'; VERSION = '2.3.1'
+LG = ('en', 'tr', 'de'); ACCESS = '2026-12-26'; VERSION = '2.3.2'
 os.chdir(W); sys.path.insert(0, W)
 import aud, ev as evsrc, evcheck   # private evidence readers
 mcrop = {c['sid']: c for c in json.load(open(W + 'crops4.json'))}; mfig = json.load(open(W + 'mfig.json')); mdup = json.load(open(W + 'dup4.json'))
 hires = {x['sid']: x for x in json.load(open(W + 'hires.json'))}; meta = json.load(open(W + 'refmeta.json')); reopened = json.load(open(W + 'reopen.json'))
 NOTES = aud.notes(); EV = evcheck.load()
 ALT = json.load(open(D + 'cases/drafts/evidence_alternatives.json'))   # second search round: judged passages
-_rv = rules.verdict; XV = {}
-for k_, (vd_, z_) in ALT.items():
+_rv = rules.verdict; XV = {}; EXTRA = {}   # EXTRA: further judged passages per claim
+for k_, (vd_, z_, *x_) in ALT.items():
     if k_.startswith('NL:') and z_:
         _, a_, b_ = k_.split(':'); p_ = z_[0][3:]; XV[a_, b_] = vd_; EV[a_, b_] = ('second round', p_, z_[6])
-        meta.setdefault(p_, dict(title=z_[3].rstrip('.'), journal=z_[4], year=z_[5], pmid=z_[1], doi=z_[2], pmcid=z_[0]))
+        EXTRA[a_, b_] = x_[0] if x_ else []
+        for q_ in [z_] + EXTRA[a_, b_]: meta.setdefault(q_[0][3:], dict(title=q_[3].rstrip('.'), journal=q_[4], year=q_[5], pmid=q_[1], doi=q_[2], pmcid=q_[0]))
 rules.verdict = lambda dx, t: XV.get((dx, t)) or _rv(dx, t)
 UNC = {}
 for l in open(D + 'cases/drafts/uncertainty.txt', encoding='utf8'):
@@ -52,7 +53,8 @@ def refs_for(r):
         if k in aud.M: add(aud.M[k], 'open-access full text searched and relevant passages read')
     for t in 'KPN':
         v = EV.get((r['dx'], t))
-        if v and v[2]: add(v[1], 'open-access full text searched and relevant passages read')
+        if v and v[2]:
+            for p in [v[1]] + [q[0][3:] for q in EXTRA.get((r['dx'], t), [])]: add(p, 'open-access full text searched and relevant passages read')
     for k in r['refs']:
         if k in REF and REF[k] not in o:
             x = refdb[REF[k]]; o[x[3]] = dict(title=x[0], journal=x[1], year=x[2], pmid=x[3], doi=x[4], use=OLDUSE)
@@ -101,7 +103,7 @@ for f in sorted(glob.glob(D + 'cases/drafts/b*.txt')):
 BASE = {x['case_id']: x for x in csv.DictReader(open(D + 'validation/baseline_v2.3.0.csv', encoding='utf-8-sig'))}
 MMETA = json.load(open(W + 'mmeta.json'))
 os.makedirs(D + 'images', exist_ok=True)
-for f in glob.glob(D + 'images/*'): os.remove(f)
+for f in glob.glob(D + 'images/*.*'): os.remove(f)
 cases = []; REG = []; IQ = []; CLAIM = []; ledger = []; lic = []; dupes = []; qual = []; queue = []; trans = {}
 for n, r in enumerate(raw, 1):
     sid = r['sid']; cid = f'p23-{n:03d}'; new = sid[0] in 'NM'; t = r['t']; imgcmp = None
@@ -187,13 +189,14 @@ def wcsv(p, rows):
 wcsv('IMAGE_SOURCE_LEDGER.csv', ledger); wcsv('LICENSE_AND_CONSENT_AUDIT.csv', lic); wcsv('DUPLICATE_REPORT.csv', dupes); wcsv('QUALITY_ASSESSMENT.csv', qual); os.makedirs(D + 'private', exist_ok=True); wcsv('private/CLINICAL_REVIEW_QUEUE_FULL.csv', queue); wcsv('CLINICAL_REVIEW_QUEUE.csv', [{**q, 'issues': re.sub(r'Consent or privacy: .*?(?=; Higher-res|; Biopsy|; Uncertainty|$)', 'Consent or privacy question open (private register)', q['issues'])} for q in queue]); wcsv('IMAGE_QUALITY_COMPARISON.csv', IQ)
 os.makedirs(D + 'private', exist_ok=True); wcsv('private/CONSENT_LICENCE_EVIDENCE_REGISTER.csv', REG); wcsv('private/CASE_CLAIM_AUDIT.csv', CLAIM)
 KTXT = {'K': 'Typical morphology or defining feature of the diagnosis', 'P': 'Common pitfall', 'N': 'Next diagnostic step'}; mref = []
+def more(z): return ' || '.join(f"{q[3]} {q[4]} {q[5]}, doi:{q[2]}: {q[6]}" for q in z)
 for dx in sorted({r['dx'] for r in raw}):
     for t_ in 'KPN':
         v = EV.get((dx, t_)); vd = rules.verdict(dx, t_); m = meta[v[1]] if v and v[2] else {}
-        mref.append(dict(diagnosis=DX[dx]['en'], claim_type=KTXT[t_], claim_en=NOTES[dx][t_][0] if t_ in 'PN' else KTXT['K'], judgement=vd, reference=f"{m['title']}. {m['journal']} {m['year']}" if m and vd != 'not located' else '', pmid=m.get('pmid', '') if vd != 'not located' else '', doi=m.get('doi', '') if vd != 'not located' else '', passage=(v[2][:300] if v and v[2] and vd != 'not located' else ''), action='clinician to confirm' if vd == 'supported' else 'clinician to confirm and add a source'))
+        mref.append(dict(diagnosis=DX[dx]['en'], claim_type=KTXT[t_], claim_en=NOTES[dx][t_][0] if t_ in 'PN' else KTXT['K'], judgement=vd, reference=f"{m['title']}. {m['journal']} {m['year']}" if m and vd != 'not located' else '', pmid=m.get('pmid', '') if vd != 'not located' else '', doi=m.get('doi', '') if vd != 'not located' else '', passage=(v[2][:440] if v and v[2] and vd != 'not located' else ''), further_evidence=more(EXTRA.get((dx, t_), [])), action='clinician to confirm' if vd == 'supported' else 'clinician to confirm and add a source'))
 core = len(mref)
-for k_, (vd_, z_) in ALT.items():
-    if not k_.startswith('NL:'): mref.append(dict(diagnosis=k_, claim_type='Distinguishing feature as alternative diagnosis', claim_en=' / '.join(dict.fromkeys(x['text_en'] for x in CLAIM if x['concerns'] == k_)), judgement=vd_, reference=f'{z_[3]} {z_[4]} {z_[5]}' if z_ else '', pmid=z_[1] if z_ else '', doi=z_[2] if z_ else '', passage=z_[6][:300] if z_ else '', action='clinician to confirm' if vd_ == 'supported' else 'clinician to confirm and add a source'))
+for k_, (vd_, z_, *x_) in ALT.items():
+    if not k_.startswith('NL:'): mref.append(dict(diagnosis=k_, claim_type='Distinguishing feature as alternative diagnosis', claim_en=' / '.join(dict.fromkeys(x['text_en'] for x in CLAIM if x['concerns'] == k_)), judgement=vd_, reference=f'{z_[3]} {z_[4]} {z_[5]}' if z_ else '', pmid=z_[1] if z_ else '', doi=z_[2] if z_ else '', passage=z_[6][:440] if z_ else '', further_evidence=more(x_[0] if x_ else []), action='clinician to confirm' if vd_ == 'supported' else 'clinician to confirm and add a source'))
 wcsv('private/MEDICAL_REFERENCE_AUDIT.csv', mref)
 rej = []; RJ = {x['pmc'][3:]: x for x in json.load(open(W + 'cand3.json'))}
 for l in open(D + 'rejected/rejected_input.txt', encoding='utf8'):

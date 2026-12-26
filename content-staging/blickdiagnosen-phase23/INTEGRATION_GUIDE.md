@@ -2,7 +2,7 @@
 
 For the developer of the live app, only **after** clinician approval. This package changes no production file.
 
-1. Take only GREEN cases with signed decisions in `CLINICAL_REVIEW_QUEUE.csv`: one clinician for A and B, two independent clinicians for C. Never take RED or D cases. Staging IDs `p23-001` to `p23-110` are provisional; assign production IDs.
+1. Take only GREEN cases with current decisions in the dashboard export (`productionCandidates`, each in the packet format of `scripts/validate-local-review.js`): one clinician for A and B, two independent clinicians for C. Never take RED or D cases. Staging IDs `p23-001` to `p23-110` are provisional; assign production IDs. A new ID or field layout changes the fingerprint, so the clinician must confirm the final production record again in the production workbench.
 2. Eleven records have an `existingCaseId`. Update these; do not create a second case or image.
 3. Copy only approved photographs from the private package. Check SHA-256 against the ledger.
 4. Map fields: `content.visibleMorphology` → `observations`; `sourceDiagnosticFindings` → `diagnosticGroundTruth.confirmationNotes`; `draftInterpretation` → `interpretations`; `alternatives` → `differentials[].teachingDistinction`; `takeHome` → `teachingPoints`; `source` and `gates` → image licence, consent and modification fields.

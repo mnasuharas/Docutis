@@ -1,0 +1,49 @@
+{
+ "queues": {
+  "1": 24,
+  "2": 33,
+  "3": 7,
+  "4": 42,
+  "5": 4
+ },
+ "firstSession": [
+  "p23-093",
+  "p23-002",
+  "p23-013",
+  "p23-017",
+  "p23-015",
+  "p23-040",
+  "p23-098",
+  "p23-007",
+  "p23-092",
+  "p23-102"
+ ],
+ "evidenceBefore": {
+  "partly supported": 82,
+  "not located": 12
+ },
+ "evidenceAfter": {
+  "supported": 91,
+  "partly supported": 3
+ },
+ "claimsReworded": 41,
+ "allClaims": {
+  "supported": 312,
+  "partly supported": 3
+ },
+ "languageEdits": {
+  "TR": 488,
+  "DE": 192,
+  "EN": 55
+ },
+ "scoreMean": [
+  88.1,
+  88.7
+ ],
+ "score90": [
+  40,
+  42
+ ],
+ "raised": 58,
+ "lowered": 0
+}

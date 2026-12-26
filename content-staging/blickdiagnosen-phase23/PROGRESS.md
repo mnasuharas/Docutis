@@ -1,6 +1,21 @@
 # Progress
 
-Last update: 2026-12-26. Version 2.3.1. Branch `content/blickdiagnosen-general-dermatology-phase23`.
+## Version 2.3.2 (2026-12-26): review and publication preparation
+
+| Task | Result |
+|---|---|
+| A Dashboard | Offline review dashboard for all 110 cases; production review policy reused unchanged; second-clinician rule, invalidation, export, import and recovery tested |
+| B Queues | 24 / 33 / 7 / 42 / 4 cases, no case twice; first session of ten |
+| C Evidence audit | The 94 weak general statements were searched again in open-access full texts. 41 were reworded or narrowed. 91 now have a matching passage, 3 are partly supported and stay marked. Matching was AI-assisted and needs clinician confirmation |
+| D Language and quality | All 110 cases read in Turkish and German, 735 text edits logged. Same rubric: mean 88.1 → 88.7, cases at 90 or more 40 → 42 |
+| Low-resolution case | p23-084: no larger original found |
+| Face cases | Tighter crop proposed for all eight; privacy status unchanged |
+
+No clinician approval exists. Not done: review by a human clinician; AWMF register (blocked in this environment); contact with authors.
+
+## Version 2.3.1
+
+Branch `content/blickdiagnosen-general-dermatology-phase23`.
 
 | Task | Result |
 |---|---|
