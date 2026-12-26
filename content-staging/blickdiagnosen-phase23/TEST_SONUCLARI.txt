@@ -1,33 +1,26 @@
 Docutis Blickdiagnosen 2.3.2: otomatik test sonuçları, 2026-12-26
 
 [Panel testleri: Chromium, yerel dosya, test verisi geçici profilde]
-PASS  opens offline on the ten strongest cases, Turkish first, image visible  849 ms
-PASS  queues hold 24, 33, 7, 42 and 4 cases without double counting  979 ms
-PASS  search and category, risk and status filters  1192 ms
-PASS  zoom and pan, original figure with crop frame, resolutions  1346 ms
-PASS  every case renders in TR, DE and EN with verified image (1-37)  24106 ms
+PASS  opens offline on the ten strongest cases, Turkish first, image visible  743 ms
+PASS  queues hold 24, 33, 7, 42 and 4 cases without double counting  784 ms
+PASS  search and category, risk and status filters  887 ms
+PASS  zoom and pan, original figure with crop frame, resolutions  1069 ms
+PASS  every case renders in TR, DE and EN with verified image (1-37)  19712 ms
 PASS  no script error or blocked resource   0 ms
 PASS  no network request  0 ms
-PASS  every case renders in TR, DE and EN with verified image (38-74)  25311 ms
-PASS  approval needs identity, all sections, source check and human attestation  1670 ms
-PASS  text edit invalidates approval and only the edited language; restore makes it valid again  2414 ms
-PASS  diagnosis, differential, correct answer and evidence state after editing  1769 ms
-PASS  correction request, reopening, rejection and review later  1894 ms
-PASS  every case renders in TR, DE and EN with verified image (75-110)  25228 ms
-PASS  category C needs two different clinicians; import merges their files  3429 ms
-PASS  D cannot be approved; YELLOW, RED and face cases never become ready  1576 ms
-PASS  clinical approval and privacy decision are independent; privacy crop voids both  1376 ms
-PASS  flags block approval; private notes stay out of the production packet  1734 ms
-PASS  export and import round trip; altered files are refused  6544 ms
-PASS  interrupted session: browser killed, form and open editor recovered, attestation not  4426 ms
-PASS  second window cannot silently overwrite a newer decision  3175 ms
-PASS  damaged image blocks decisions  1183 ms
-PASS  phone width, keyboard-only use, dark mode  1858 ms
-
-[Paket denetimi]
+PASS  every case renders in TR, DE and EN with verified image (38-74)  18959 ms
+PASS  approval needs identity, all sections, source check and human attestation  1827 ms
+PASS  text edit invalidates approval and only the edited language; restore makes it valid again  2842 ms
+PASS  diagnosis, differential, correct answer and evidence state after editing  1940 ms
+PASS  correction request, reopening, rejection and review later  1927 ms
+PASS  every case renders in TR, DE and EN with verified image (75-110)  19876 ms
+PASS  one clinician approves C and the decision survives transfer without a second signature  3975 ms
+PASS  D cannot be approved; YELLOW, RED and face cases never become ready  1898 ms
+PASS  clinical approval and privacy decision are independent; privacy crop voids both  1440 ms
+PASS  flags block approval; private notes stay out of the production packet  2750 ms
+PASS  export and import round trip; altered files are refused  5438 ms
+PASS  interrupted session: browser killed, form and open editor recovered, attestation not  3964 ms
+PASS  second window cannot silently overwrite a newer decision  2590 ms
+PASS  damaged image blocks decisions  887 ms
+PASS  phone width, keyboard-only use, dark mode  1713 ms
 110 cases, 3417 trilingual strings checked, 0 problems
-
-[Eski önizleme regresyonu]
-OK: 110 cases x 3 languages x 2 widths, 660 case views; filters, keyboard, images, neutral pre-answer text
-
-Firefox ve Safari'de denenmedi.

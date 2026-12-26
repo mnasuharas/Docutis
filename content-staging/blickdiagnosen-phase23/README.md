@@ -11,7 +11,7 @@ Isolated content package with 110 candidates: 60 revised from version 2.3.0 and 
 | `IMAGE_QUALITY_COMPARISON.csv` | Image size in version 2.3.0 and now, and where the file came from |
 | `DUPLICATE_REPORT.csv`, `REJECTED_CANDIDATES.csv` | Duplicate checks; rejected and quarantined figures |
 | `QUALITY_ASSESSMENT.csv` | Internal score before and after (not clinical validation) |
-| `CLINICAL_REVIEW_QUEUE.csv` | Review list with priority and room for two reviewers |
+| `CLINICAL_REVIEW_QUEUE.csv` | Review list with priority and one clinician per case |
 | `review/PROPOSED_ELIGIBILITY_FRAMEWORK.md` | Verification categories A–D as decided for staging |
 | `INCELEMEYI_BASLAT.html`, `dashboard/` | Clinician review dashboard: local, offline, Turkish / German / English |
 | `HEKIM_KILAVUZU_TR.md` | Instructions for the reviewing clinician (Turkish) |

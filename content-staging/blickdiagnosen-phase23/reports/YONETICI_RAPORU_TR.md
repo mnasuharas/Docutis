@@ -9,7 +9,7 @@ Tarih: 26.12.2026. Tüm tıbbi metinler **hekim incelemesi bekleyen taslaktır**
 | Kuyruk | Vaka | Ne gerekir? |
 |---|---:|---|
 | 1 · YEŞİL, A/B | 24 | Bir hekim onayı |
-| 2 · YEŞİL, C | 33 | İki bağımsız hekim onayı ve üretim kuralında değişiklik |
+| 2 · YEŞİL, C | 33 | Bir hekim onayı ve üretim kuralında değişiklik |
 | 3 · YEŞİL, D | 7 | Daha güçlü tanı kanıtı |
 | 4 · SARI | 42 | Onam veya tanınabilirlik sorusunun çözülmesi |
 | 5 · KIRMIZI | 4 | Karantina; yazardan yazılı açıklama |
@@ -38,6 +38,6 @@ Hepsi için daha dar kırpma önerildi. p23-083, 085 ve 089'da lezyon bilgisi b�
 
 ## Kararını bekleyenler
 
-1. İkinci hekim kim olacak? 33 vaka buna bağlı.
+1. C kategorisinde tek hekim onayı yeterlidir. Canlı yayın uygunluğu ayrıca değerlendirilir.
 2. Görüntüleri ayrıca anmayan 22 onam için yazarlara yazılsın mı?
 3. p23-059 çıkarılsın mı? Kaynakta özgül tanı ve bireysel onam yok.

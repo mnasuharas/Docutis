@@ -26,6 +26,10 @@ async function approve(p) { await p.check("#markAll"); await p.check("#sourceTic
 async function edit(p, field, lang, value) { await p.click(`[data-path="${field}"] .tools button`); assert((await p.inputValue("#edit-" + lang)).length > 1, "editor shows current text"); await p.fill("#edit-" + lang, value); await p.click("#editSave"); await p.waitForFunction(v => !document.querySelector("#editSave") && document.querySelector("#log")?.textContent.includes(v), value); }
 async function exportFile(p, name) { await p.evaluate(() => { document.getElementById("transfer").open = true; }); const [d] = await Promise.all([p.waitForEvent("download"), p.click("#exportBtn")]); const f = path.join(tmp, name); await d.saveAs(f); return f; }
 async function importFile(p, f, accept = true) { await p.setInputFiles("#importFile", f); if (accept) { await p.click("#askYes"); await p.waitForSelector("#banner .note.ok"); } else await p.waitForSelector("#banner .note"); }
+async function clearChecks(p) {
+  for (const l of ["tr", "de", "en"]) { await p.click("#langOk-" + l); await p.waitForSelector("#lang-" + l + ".good"); }
+  await p.fill("#privacyNote", "TEST"); await p.click("#privacy-clear"); await p.waitForSelector("#privacyState.good");
+}
 const test = (group, name, fn) => tests.push({group, name, fn}), tests = [];
 
 test(1, "opens offline on the ten strongest cases, Turkish first, image visible", async () => {
@@ -91,9 +95,13 @@ test(2, "correction request, reopening, rejection and review later", async () =>
   await p.click("#reopen"); await p.fill("#reopenReason", "TEST gerekçe"); await p.click("#askYes"); await waitState(p, "reopened");
   await p.check("#tick-images"); await p.fill("#corrections", "TEST ret"); await p.check("#attest"); await p.click("#reject"); await waitState(p, "rejected"); await p.click("#later"); await waitState(p, "later"); assert(await p.locator("#log > li").count() === 4, "earlier decisions stay in history"); await p.context().close();
 });
-test(3, "category C needs two different clinicians; import merges their files", async () => {
-  const a = await fresh(); await identify(a); await go(a, "p23-008"); await approve(a); await waitState(a, "partial"); await approve(a); assert.match(await a.locator("#decisionMessage").innerText(), /başka bir hekim/); assert.equal(await state(a), "partial"); const fa = await exportFile(a, "a.json");
-  const b = await fresh(); await identify(b, TWO); await go(b, "p23-008"); await approve(b); await waitState(b, "partial"); await importFile(b, fa); await waitState(b, "approved"); assert.equal(await gate(b, "clinical"), "true");
+test(3, "one clinician approves C and the decision survives transfer without a second signature", async () => {
+  const a = await fresh(); await identify(a, ME, true); await go(a, "p23-008");
+  assert(await a.evaluate(() => P23_DATA.cases.filter(c => c.confirmation.verificationCategory === "C").every(c => c.approvalsNeeded === 1)));
+  await approve(a); await waitState(a, "approved"); await clearChecks(a);
+  const fa = await exportFile(a, "a.json");
+  assert.equal(JSON.parse(fs.readFileSync(fa)).productionCandidates.length, 0);
+  const b = await fresh(); await identify(b); await go(b, "p23-008"); await importFile(b, fa); await waitState(b, "approved"); assert.equal(await gate(b, "clinical"), "true");
   await importFile(b, fa, false); assert.match(await b.locator("#banner").innerText(), /Yeni kayıt yok/); await edit(b, "content.takeHome", "tr", "TEST"); await waitState(b, "invalidated"); await a.context().close(); await b.context().close();
 });
 test(3, "D cannot be approved; YELLOW, RED and face cases never become ready", async () => {
@@ -108,6 +116,8 @@ test(3, "clinical approval and privacy decision are independent; privacy crop vo
 test(3, "flags block approval; private notes stay out of the production packet", async () => {
   const p = await fresh(); await identify(p, ME, true); await p.selectOption("#flagType", "evidence_needed"); await p.fill("#flagText", "TEST kanıt"); await p.click("#addFlag"); await p.waitForSelector("#card-flags .note"); await approve(p); assert.match(await p.locator("#decisionMessage").innerText(), /işaretleri/);
   await p.click("#card-flags .note button"); await p.waitForFunction(() => !document.querySelector("#card-flags .note")); await p.fill("#privateNote", "TEST GIZLI"); await p.click("#saveNote"); await p.waitForFunction(() => document.querySelector("#log").textContent.includes("TEST GIZLI")); await p.check("#attest"); await p.click("#approve"); await waitState(p, "approved");
+  assert.equal(JSON.parse(fs.readFileSync(await exportFile(p, "blocked.json"))).productionCandidates.length, 0);
+  await clearChecks(p);
   const pack = JSON.parse(fs.readFileSync(await exportFile(p, "f.json"))); assert.equal(pack.productionCandidates.length, 1); const k = pack.productionCandidates[0]; assert.deepEqual(Object.keys(k).sort(), ["attestationVersion", "decisions", "reviewers", "schemaVersion"]); assert(!JSON.stringify(k).includes("GIZLI")); assert(JSON.stringify(pack.events).includes("GIZLI"));
   assert.deepEqual(Object.keys(k.decisions[0]).sort(), ["assetId", "assetType", "attestationText", "attestationVersion", "contentFingerprint", "evidenceSourcesChecked", "id", "provenance", "requiredCorrections", "reviewDate", "reviewedSections", "reviewerId", "reviewerRole", "schemaVersion", "supersededBy", "verdict"]); await p.context().close();
 });

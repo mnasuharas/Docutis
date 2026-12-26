@@ -29,7 +29,7 @@ Eğitim amaçlı taslaktır. Hiçbir vaka onaylı değildir; kararı yalnızca h
 - Onay; görüntünün, metnin ve kanıtın tam o sürümüne bağlıdır. Biri değişirse onay geçersiz olur.
 - Türkçe, Almanca ve İngilizce ayrı ayrı onaylanır.
 - Gizlilik kararı klinik karardan bağımsızdır. SARI ve KIRMIZI durumu bu panoda yükseltilemez.
-- C vakalarında iki farklı hekim gerekir. İkinci hekim aynı paketi kendi bilgisayarında açar ve kararlarını dışa aktarır; sen o dosyayı içe aktarırsın.
+- A, B ve C vakalarında bir hekimin klinik onayı yeterlidir. Dil ve gizlilik kararları ayrıca kaydedilir. C vakalarının klinik onayı canlı yayın izni vermez.
 - D vakaları onaylanamaz. Düzeltme veya ek kanıt isteyebilirsin.
 - Yarıda kalan form ve açık düzenleme geri gelir. Beyan kutusunu yeniden işaretlemen gerekir.
 

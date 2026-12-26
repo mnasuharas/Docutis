@@ -6,12 +6,12 @@ Decided by the owner for Phase 2.3.1. **Staging only: the production rule (histo
 |---|---|---:|---:|---:|
 | A | Confirmed by histopathology | 12 | 2 | 14 |
 | B | Suitable laboratory, microbiological or patch test confirmation | 17 | 14 | 31 |
-| C | Documented clinical diagnosis; needs approval by two independent human clinicians | 29 | 22 | 51 |
+| C | Documented clinical diagnosis; needs approval by one human clinician | 29 | 22 | 51 |
 | D | Insufficient or uncertain verification (source label only) | 2 | 12 | 14 |
 
 - No case has a clinician approval yet. AI review does not count as an approval, so every C case is pending.
 - Category describes the report in the source. Some A and B cases carry a note, for example when the biopsy came from another site or the proof is reported for the whole study group (`verification` and `issues` in `CLINICAL_REVIEW_QUEUE.csv`).
-- D cases are not eligible until better proof is found, or two clinicians agree and a dangerous mimic is excluded.
+- D cases are not eligible until stronger evidence supports reclassification.
 - C and D must not be used for suspected malignancy.
 
 ## Uncertainty

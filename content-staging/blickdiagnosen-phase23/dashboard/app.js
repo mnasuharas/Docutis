@@ -394,8 +394,6 @@
       if (form.sections.length < M.SECTIONS.length) return say("needSections");
       if (!form.source) return say("needSource");
       if (corrections.length) return say("openCorrections");
-      const mine = cur.status.clinical.current.find(x => M.person(x) === M.person({reviewerName: reviewer.displayName}) && P.approvals.includes(x.verdict));
-      if (mine && cur.c.approvalsNeeded > 1) return say("sameReviewer");
     } else {
       if (!form.sections.length) return say("needOne");
       if (!corrections.length) return say("needCorrections");
@@ -419,11 +417,11 @@
   async function exportAll() {
     await flush(); await S.refresh();
     const clinical = S.rows(), events = S.events(), candidates = [];
-    // Projection into the production packet, one per standing approval or correction request, only for cases without a fixed block.
+    // Keep full private history separate from candidates that pass every release check.
     for (const c of D.cases) {
       const now = cache.get(c.caseId), st = statusOf(c);
-      if (st.gates.some(g => g.fixed && !g.ok)) continue;
-      for (const row of st.clinical.current) { try { candidates.push(P.candidate(row, now.binding)); } catch { /* no public consent or local-only verdict */ } }
+      if (!c.confirmation.meetsCurrentProductionRule || st.gates.some(g => !g.ok)) continue;
+      for (const row of st.clinical.current.filter(r => P.approvals.includes(r.verdict))) { try { candidates.push(P.candidate(row, now.binding)); } catch { /* no public consent or local-only verdict */ } }
     }
     const pack = {format: M.FORMAT, package: D.package, exportedAt: new Date().toISOString(), exportedBy: reviewer?.displayName || null, notice: "Private clinician review data. Do not publish.", clinical, events, productionCandidates: candidates};
     download(`docutis-review-export-${fileStamp()}.json`, JSON.stringify(pack, null, 1), "application/json");
