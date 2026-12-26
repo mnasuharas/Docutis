@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script>document.documentElement.classList.remove("no-js");</script>
-  <script>(function () { try { var lang = localStorage.getItem("docutis-language"); if (lang === "de") { var g = document.createElement("link"); g.rel = "preload"; g.as = "script"; g.href = "german-locale.js?v=consent-split-20261225"; document.head.appendChild(g); return; } if (lang !== "tr") return; var l; l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "clinical-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "differential-locale.js?v=tr-chips-20261127"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "profile-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "remainder-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "coding-locale.js?v=leaks-1"; document.head.appendChild(l); if (window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
+  <script>(function () { try { var lang = localStorage.getItem("docutis-language"); if (lang === "de") { var g = document.createElement("link"); g.rel = "preload"; g.as = "script"; g.href = "german-locale.js?v=phase25-20261226"; document.head.appendChild(g); return; } if (lang !== "tr") return; var l; l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "clinical-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "differential-locale.js?v=tr-chips-20261127"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "profile-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "remainder-locale.js?v=natural-tr-20261204"; document.head.appendChild(l); l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = "coding-locale.js?v=leaks-1"; document.head.appendChild(l); if (window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#faf7f4">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
@@ -28,14 +28,15 @@
   <template id="studyStyle"><link rel="stylesheet" href="source-study.css?v=20261202-1"></template>
   <template id="academyModulesStyle"><link rel="stylesheet" href="academy-modules.css?v=phase21-20261226"></template>
   <link rel="stylesheet" href="contrast-lab.css?v=brand-b2-20261208">
-  <link rel="stylesheet" href="studio.css?v=nav-guides-v25-20261226">
+  <link rel="stylesheet" href="studio.css?v=phase25-20261226">
   <link rel="stylesheet" href="mimic.css?v=blind-transfer-1">
   <link rel="stylesheet" href="insitu.css?v=general-practice-20261225">
   <link rel="stylesheet" href="praxis-pilot.css?v=brand-b2-20261208">
 
-  <link rel="stylesheet" href="academy.css?v=nav-guides-v25-20261226">
-  <script src="learning-history.js?v=integration-221" defer></script>
-  <script src="academy.js?v=nav-guides-v25-20261226" defer></script>
+  <link rel="stylesheet" href="academy.css?v=phase25-20261226">
+  <script src="lesion-identity.js?v=lesion-identity-20261226b" defer></script>
+  <script src="learning-history.js?v=lesion-identity-20261226b" defer></script>
+  <script src="academy.js?v=phase25-20261226" defer></script>
 </head>
 
 <body>
@@ -118,6 +119,7 @@
     </div>
     <div class="studio-more-path">
       <a href="blickdiagnosen.html" style="grid-column:1/-1" class="studio-secondary-card studio-secondary-clinical" data-en="Blickdiagnosen · Try five clinical photos →" data-tr="Klinikten Tanıya · 5 fotoğraflık tur&nbsp;→" data-de="Blickdiagnosen · Fünf klinische Bilder →">Blickdiagnosen · Try five clinical photos →</a>
+      <a href="scores.html" style="grid-column:1/-1" class="studio-secondary-card studio-secondary-scores" data-en="Dermatology Scores · Open the calculators →" data-tr="Dermatoloji Skorları · Hesaplayıcıları aç →" data-de="Dermatologische Scores · Rechner öffnen →">Dermatology Scores · Open the calculators →</a>
       <a href="#caseModule" data-en="Prefer guided cases? Open the case collection →" data-tr="Rehberli vaka mı istersin? Vaka koleksiyonunu aç →" data-de="Geführte Fälle bevorzugt? Fallsammlung öffnen →" class="studio-secondary-card studio-secondary-cases">Prefer guided cases? Open the case collection →</a>
       <a href="#inSituModule" data-en="Explore In Situ Hunter →" data-tr="In Situ Avcısı'nı keşfet →" data-de="In-Situ-Trainer entdecken →" class="studio-secondary-card studio-secondary-insitu">Explore In Situ Hunter →</a>
     </div>
@@ -597,6 +599,7 @@
 
 </main>
 
+<script src="image-quarantine.js"></script>
 <script src="clinical-schema.js"></script>
 <script src="data.js?v=five-records-20261128"></script>
 <script src="media-data.js?v=photo-quiz-20261128"></script>
@@ -607,29 +610,29 @@
 <script src="review-ui.js?v=emergency-20261225"></script>
 <script src="locale-core.js?v=course-icons-20261226"></script>
 <script src="heading-case.js?v=hc-1"></script>
-<script src="locale.js?v=blick-20261226"></script>
+<script src="locale.js?v=phase25-20261226"></script>
 <template id="localeScripts">
 <script src="clinical-locale.js?v=natural-tr-20261204"></script>
 <script src="differential-locale.js?v=tr-chips-20261127"></script>
 <script src="profile-locale.js?v=hwg-clean-20261208"></script>
 <script src="remainder-locale.js?v=hwg-clean-20261208"></script>
 <script src="coding-locale.js?v=leaks-1"></script>
-<script src="training-locale.js?v=course-icons-20261226"></script>
-<script src="case-prose-locale.js?v=consent-split-20261225"></script>
+<script src="training-locale.js?v=bvl-20261226"></script>
+<script src="case-prose-locale.js?v=bvl-20261226"></script>
 </template>
 <template id="caseScripts">
-<script src="case-data.js?v=training-24dec-20261224" data-group="core"></script>
-<script src="case-index.js?v=consent-split-20261225" data-group="index"></script>
+<script src="case-data.js?v=bvl-20261226" data-group="core"></script>
+<script src="case-index.js?v=bvl-20261226" data-group="index"></script>
 <script src="pattern-data.js" data-group="patterndata"></script>
-<script src="case-app.js?v=integration-221" data-group="cases"></script>
+<script src="case-app.js?v=bvl-20261226" data-group="cases"></script>
 <script src="source-study-data.js?v=20261202-6" data-group="sources"></script>
-<script src="source-study-app.js?v=german-source-studies-20261203" data-group="sources"></script>
+<script src="source-study-app.js?v=hold-20261226" data-group="sources"></script>
 <script src="pattern-exercise.js?v=en-headings-2" data-group="pattern"></script>
-<script src="training-data.js?v=nail-bcc-20261203" data-group="trainkit"></script>
+<script src="training-data.js?v=bvl-20261226" data-group="trainkit"></script>
 <script src="training-engine.js?v=pediatric-20261225" data-group="trainkit"></script>
-<script src="weak-spot.js?v=general-practice-20261225" data-group="trainkit"></script>
-<script src="training-app.js?v=integration-221" data-group="training"></script>
-<script src="general-practice-app.js?v=integration-221" data-group="practice"></script>
+<script src="weak-spot.js?v=lesion-identity-20261226b" data-group="trainkit"></script>
+<script src="training-app.js?v=credits-20261226" data-group="training"></script>
+<script src="general-practice-app.js?v=bvl-20261226" data-group="practice"></script>
 <script src="subtle-clue-data.js?v=tr-headings-1" data-group="cluedata"></script>
 <script src="early-clue-data.js?v=nc-replace-20261208" data-group="cluedata"></script>
 <script src="subtle-clue-app.js?v=de-lessons-20261203b" data-group="clues"></script>
@@ -637,22 +640,22 @@
 <script src="contrast-lab-media.js?v=more-contrast-20261204" data-group="contrastdata"></script>
 <script src="contrast-lab-data.js?v=more-contrast-20261204" data-group="contrastdata"></script>
 <script src="pink-media.js?v=no-nc-20261208" data-group="pink-assets"></script>
-<script src="pink-case-data.js?v=no-nc-20261208" data-group="pink-assets"></script>
+<script src="pink-case-data.js?v=credits-20261226" data-group="pink-assets"></script>
 <script src="contrast-pink-data.js?v=pink-nodule-source-20261211" data-group="contrast"></script>
-<script src="contrast-lab-app.js?v=more-contrast-20261204" data-group="contrast"></script>
-<script src="pink-case-app.js?v=integration-221" data-group="pink"></script>
+<script src="contrast-lab-app.js?v=credits-20261226" data-group="contrast"></script>
+<script src="pink-case-app.js?v=credits-20261226" data-group="pink"></script>
 <script src="pattern-context-data.js?v=tr-headings-1" data-group="context"></script>
-<script src="pattern-context-app.js?v=german-exercises-20261203" data-group="context"></script>
+<script src="pattern-context-app.js?v=credits-20261226" data-group="context"></script>
 <script src="mimic-data.js?v=no-nc-20261208" data-group="mimic"></script>
-<script src="mimic-app.js?v=german-exercises-20261203" data-group="mimic"></script>
-<script src="pattern-lessons.js?v=german-exercises-20261203" data-group="lessons"></script>
-<script src="transfer-practice.js?v=german-exercises-20261203" data-group="lessons"></script>
+<script src="mimic-app.js?v=credits-20261226" data-group="mimic"></script>
+<script src="pattern-lessons.js?v=credits-20261226" data-group="lessons"></script>
+<script src="transfer-practice.js?v=hold-20261226" data-group="lessons"></script>
 </template>
 <template id="caseChunkScripts">
 <script src="case-chunks/b20261130.js?v=consent-split-20261225"></script>
 <script src="case-chunks/b20261202.js?v=consent-split-20261225"></script>
 <script src="case-chunks/b20261203.js?v=consent-split-20261225"></script>
-<script src="case-chunks/d20261224.js?v=consent-split-20261225"></script>
+<script src="case-chunks/d20261224.js?v=bvl-20261226"></script>
 <script src="case-chunks/e20261225.js?v=consent-split-20261225"></script>
 <script src="case-chunks/goal-18.js?v=consent-split-20261225"></script>
 <script src="case-chunks/goal-21-24.js?v=consent-split-20261225"></script>
@@ -669,27 +672,27 @@
 <script src="case-chunks/x20261203.js?v=consent-split-20261225"></script>
 </template>
 <template id="caseReviewScripts">
-<script src="review-status-cases.js?v=consent-split-20261225"></script>
+<script src="review-status-cases.js?v=bvl-20261226"></script>
 </template>
 <template id="insituScripts">
-<script src="weak-spot.js?v=general-practice-20261225"></script>
+<script src="weak-spot.js?v=lesion-identity-20261226b"></script>
 <script src="insitu-app.js?v=general-practice-20261225"></script>
 </template>
 <template id="biopsyScripts">
-<script src="biopsy-data.js?v=de-biopsy-atlas-20261207"></script>
+<script src="biopsy-data.js?v=authors-20261226"></script>
 <script src="biopsy-app.js?v=legal-fix-20261208"></script>
 </template>
 <template id="nailScripts">
 <script src="nail-data.js?v=nails-scc-20261208"></script>
-<script src="nail-app.js?v=nav-guides-v25-20261226"></script>
+<script src="nail-app.js?v=phase25-20261226"></script>
 </template>
 <template id="hairScripts">
-<script src="hair-data.js?v=hair-img-20261209"></script>
-<script src="hair-app.js?v=nav-guides-v25-20261226"></script>
+<script src="hair-data.js?v=hair-src-20261226"></script>
+<script src="hair-app.js?v=phase25-20261226"></script>
 </template>
 <template id="hairnailCaseScripts">
-<script src="hairnail-case-data.js?v=hairnail-cases-20261209"></script>
-<script src="hairnail-case-app.js?v=nav-guides-v25-20261226"></script>
+<script src="hairnail-case-data.js?v=hold-20261226"></script>
+<script src="hairnail-case-app.js?v=phase25-20261226"></script>
 </template>
 <template id="topicalGuideScripts">
 <script src="topical-guide-data.js?v=topical-trees-20261225"></script>
@@ -704,39 +707,41 @@
 <script src="outpatient-locale.js?v=outpatient-b3-20261205"></script>
 </template>
 <template id="viewerScripts">
-<script src="image-viewer.js?v=integration-221"></script>
+<script src="image-viewer.js?v=credits-20261226"></script>
 </template>
 <template id="focusScripts">
-<script src="academy-continuity.js?v=integration-221"></script>
+<script src="academy-continuity.js?v=lesion-identity-20261226b"></script>
 <script src="reasoning-pilot-data.js?v=integration-221"></script>
-<script src="focus-app.js?v=integration-221"></script>
+<script src="focus-app.js?v=bvl-20261226"></script>
 </template>
 <template id="atlasScripts">
-<script src="academy-continuity.js?v=integration-221"></script>
-<script src="contrastive-app.js?v=integration-221"></script>
-<script src="atlas-app.js?v=integration-221"></script>
+<script src="academy-continuity.js?v=lesion-identity-20261226b"></script>
+<script src="contrastive-app.js?v=credits-20261226"></script>
+<script src="atlas-app.js?v=lesion-identity-20261226b"></script>
 </template>
 <template id="contrastiveScripts">
-<script src="academy-continuity.js?v=integration-221"></script>
-<script src="contrastive-app.js?v=integration-221"></script>
+<script src="academy-continuity.js?v=lesion-identity-20261226b"></script>
+<script src="contrastive-app.js?v=credits-20261226"></script>
 </template>
 <template id="dermoscopyAtlasScripts">
-<script src="academy-continuity.js?v=integration-221"></script>
-<script src="dermoscopy-atlas-app.js?v=integration-221"></script>
+<script src="academy-continuity.js?v=lesion-identity-20261226b"></script>
+<script src="dermoscopy-atlas-app.js?v=credits-20261226"></script>
 </template>
-<script src="case-loader.js?v=phase22-20261226"></script>
+<template id="nachsorgeScripts">
+<script src="nachsorge-app.js?v=de-followup-search-20261205"></script>
+</template>
+<script src="case-loader.js?v=phase25-20261226"></script>
   <script>(function () { try { if (localStorage.getItem("docutis-language") === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
 <script src="praxis-pilot-data.js?v=legal-inn-20261208"></script>
 <script src="praxis-catalog-data.js?v=outpatient-b3-20261205"></script>
 <script src="praxis-title-tr.js?v=tr-titles-1"></script>
 <script src="praxis-pilot.js?v=legal-inn-20261208"></script>
-<script src="app.js?v=nav-guides-v25-20261226"></script>
+<script src="app.js?v=phase25-20261226"></script>
 <script src="melanoma-staging.js"></script>
 <script src="followup-app.js?v=german-exercises-20261203"></script>
-<script src="nachsorge-app.js?v=de-followup-search-20261205"></script>
-<script src="quiz-app.js?v=quiz-image-zoom-20261128"></script>
+<script src="quiz-app.js?v=credits-20261226"></script>
 <script src="study-strip.js?v=no-gamification-20261204c"></script>
-<script src="studio.js?v=nav-guides-v25-20261226"></script>
+<script src="studio.js?v=phase25-20261226"></script>
 <script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { var register = function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }; window.setTimeout(function () { if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 8000 }); else register(); }, 3000); });</script>
 
 

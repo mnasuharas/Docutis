@@ -250,7 +250,7 @@
         if (seenIds.has(item.id)) continue;
         seenIds.add(item.id);
       }
-      const duplicateKey = item.duplicateOf || item.sameLesionAs || item.duplicateLesionId;
+      const duplicateKey = window.DOCUTIS_LESIONS?.idOf?.(item.id) || item.duplicateOf || item.sameLesionAs || item.duplicateLesionId;
       if (duplicateKey) {
         if (seenLesions.has(duplicateKey)) continue;
         seenLesions.add(duplicateKey);
@@ -701,6 +701,14 @@
       if (item.anatomicalSite) appendTextElement(metadata, "div", `Anatomical site: ${item.anatomicalSite}`);
       appendTextElement(metadata, "div", `License: ${item.license} · Attribution: ${item.attribution}`);
       appendTextElement(metadata, "div", `Patient-identifiable content: No · Consent basis: ${item.consentBasis}`);
+      const licence = /^CC ?(BY(?:-SA)?|0) (\d\.\d)$/.exec(item.license || "");
+      if (licence) {
+        const licenceLink = appendTextElement(metadata, "a", `${item.license} (opens in a new tab)`);
+        licenceLink.href = licence[1] === "0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : `https://creativecommons.org/licenses/${licence[1].toLowerCase()}/${licence[2]}/`;
+        licenceLink.target = "_blank";
+        licenceLink.rel = "noopener noreferrer";
+        metadata.appendChild(document.createElement("br"));
+      }
       const sourceLink = appendTextElement(metadata, "a", `${item.source} (opens in a new tab)`);
       sourceLink.href = item.sourceUrl;
       sourceLink.target = "_blank";
@@ -795,7 +803,11 @@
       link.addEventListener("click", event => {
         if (event && typeof event.preventDefault === "function") event.preventDefault();
         if (step.kind === "quiz") window.DOCUTIS_QUIZ_APP?.openQuestion?.(step.assetId);
-        if (step.kind === "follow-up") window.DOCUTIS_NACHSORGE_APP?.openProtocol?.(step.assetId);
+        if (step.kind === "follow-up") {
+          const openFollowUp = () => window.DOCUTIS_NACHSORGE_APP?.openProtocol?.(step.assetId);
+          if (window.DOCUTIS_NACHSORGE_APP) openFollowUp();
+          else window.DOCUTIS_LOAD_NACHSORGE?.().then(openFollowUp).catch(() => {});
+        }
         if (step.kind === "case") openCaseId(step.assetId);
         const target = document.getElementById(step.targetId);
         if (target) {

@@ -8121,7 +8121,7 @@ row({
 row({
   "id": "cand-d20261224-12",
   "goal": 39,
-  "diagnosisLabel": "Cherry angioma",
+  "diagnosisLabel": "Benign vascular lesion",
   "sourceLabel": "HIBA Skin Lesions (2019–2022), ISIC Archive collection 251",
   "sourceUrl": "https://api.isic-archive.com/images/ISIC_3388616/",
   "partnerUrl": "https://api.isic-archive.com/images/ISIC_5916445/",
@@ -8182,7 +8182,7 @@ row({
     }
   ],
   "status": "accepted",
-  "reason": "Both image records share lesion ID IL_6898262. ISIC collection 251 and DOI 10.34970/587329 record CC BY 4.0. The release reports ethics approval and a consent waiver for secondary use. No histopathology is recorded for this image; none is claimed. Full frames inspected; educational draft, clinician review required.",
+  "reason": "Both image records share lesion ID IL_6898262. ISIC collection 251 and DOI 10.34970/587329 record CC BY 4.0. The release reports ethics approval and a consent waiver for secondary use. The records name only a benign vascular soft-tissue proliferation, without a specific type or histopathology; none is claimed. Full frames inspected; educational draft, clinician review required.",
   "dateChecked": "2026-12-24",
   "integrated": true,
   "caseId": "case-d20261224-12"

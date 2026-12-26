@@ -102,3 +102,27 @@ test("index.html lazy-loads hairnailCaseScripts and exposes #hairnailCasesModule
   const eager = html.replace(/<template[\s\S]*?<\/template>/g, "");
   assert.doesNotMatch(eager, /hairnail-case-data\.js|hairnail-case-app\.js/, "hairnail case scripts must be lazy-loaded");
 });
+
+test("hair and nail cases show the panels their text describes", () => {
+  const data = loadGlobal("hairnail-case-data.js", "DOCUTIS_HAIRNAIL_CASES");
+  const byId = Object.fromEntries(data.cases.map(c => [c.id, c]));
+  // These crops hold other panels than their file names say (see THIRD_PARTY_LICENSES.md).
+  const wrongCrops = ["hn-hair-05-sebderm.webp", "hn-hair-04-trichoscopy.webp", "hn-hair-03-trichoscopy.webp"];
+  for (const c of data.cases) for (const img of c.images) {
+    assert.ok(!wrongCrops.some(name => img.src.endsWith(name)), `${c.id} shows the mislabelled crop ${img.src}`);
+  }
+  // hn-hair-05 has no seborrheic dermatitis image, so no text may point to one.
+  assert.equal(byId["hn-hair-05"].images.length, 1);
+  assert.doesNotMatch(JSON.stringify(byId["hn-hair-05"]), /Image 2|Bild 2|Görsel 2/);
+  // The source key of Fig. 1B names a salmon patch as number 2, not spikes.
+  const caption = byId["hn-nail-02"].images[1].caption;
+  assert.match(caption.en, /2 = salmon patch/);
+  assert.match(caption.de, /2 = Lachsfleck/);
+  assert.match(caption.tr, /2 = somon lekesi/);
+});
+
+test("a case with a hidden image is kept in the data but the app never offers it", () => {
+  const app = fs.readFileSync(path.join(root, "hairnail-case-app.js"), "utf8");
+  assert.match(app, /source\.cases\.filter\(c => playable\(c\.images\)\)/);
+  assert.equal(app.match(/DOCUTIS_HAIRNAIL_CASES/g).length, 1, "the app reads the cases only through the filter");
+});

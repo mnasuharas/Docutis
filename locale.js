@@ -1470,7 +1470,7 @@
     if (language !== "de" || window.DOCUTIS_GERMAN_CASE_LOCALE) return Promise.resolve();
     if (!germanCasesPending) germanCasesPending = new Promise(function (resolve) {
       const script = document.createElement("script");
-      script.src = "german-case-locale.js?v=consent-split-20261225";
+      script.src = "german-case-locale.js?v=bvl-20261226";
       script.onload = resolve;
       script.onerror = function () { germanCasesPending = null; script.remove(); resolve(); };
       document.head.appendChild(script);
@@ -1586,7 +1586,7 @@
     if (language === "de" && !window.DOCUTIS_GERMAN_LOCALE && !germanPending) {
       germanPending = true;
       const script = document.createElement("script");
-      script.src = "german-locale.js?v=blick-20261226";
+      script.src = "german-locale.js?v=phase25-20261226";
       script.onload = warmGermanCases;
       script.onerror = function () { germanPending = false; script.remove(); };
       document.head.appendChild(script);

@@ -169,6 +169,7 @@
   window.DOCUTIS_LOAD_HAIRNAIL_CASES = makeLoader("hairnailCaseScripts");
   window.DOCUTIS_LOAD_TOPICAL_GUIDE = makeLoader("topicalGuideScripts");
   window.DOCUTIS_LOAD_DECISION_TREES = makeLoader("decisionTreeScripts");
+  window.DOCUTIS_LOAD_NACHSORGE = makeLoader("nachsorgeScripts");
   window.DOCUTIS_LOAD_CASE_REVIEWS = makeLoader("caseReviewScripts", true);
   window.DOCUTIS_LOAD_REFERENCE = makeLoader("referenceScripts", true);
 
