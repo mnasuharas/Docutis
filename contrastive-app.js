@@ -300,6 +300,7 @@
       }, { disclosed: true, eager: true });
       activeViewers.push(v);
       card.appendChild(v);
+      win.DOCUTIS_HISTORY?.observe(v.querySelector("img"),caseRecord.id,"contrast");
     }
 
     const obs = Array.isArray(caseRecord.observations) ? caseRecord.observations : [];
@@ -365,11 +366,7 @@
 
     const continuity = win.DOCUTIS_CONTINUITY;
     const lang = langCode();
-    // Viewing both diagnosed cases in contrastive mode exposes their diagnoses; isolate from blind stats!
-    continuity?.markAtlasRevealed?.(leftCase.id);
-    continuity?.markAtlasRevealed?.(rightCase.id);
-
-    document.title = `Docutis Academy · ${pair.title[lang] || pair.title.en}`;
+    if (!document.getElementById("contrastiveModule")?.hidden) document.title = `Docutis Academy · ${pair.title[lang] || pair.title.en}`;
     clearViewers();
 
     const wrap = el("div", "ac-atlas acc-root");

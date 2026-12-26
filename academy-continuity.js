@@ -35,7 +35,9 @@
     }
   }
 
+  let fallback;
   function readSession(store) {
+    if (!store && fallback) return fallback;
     const storage = store || safeStorage("session");
     if (!storage) return defaultSession();
     try {
@@ -53,11 +55,14 @@
 
   function writeSession(state, store) {
     const storage = store || safeStorage("session");
+    if (!store && !storage) fallback = state;
     if (!storage) return false;
     try {
       storage.setItem(SESSION_KEY, JSON.stringify(Object.assign(defaultSession(), state, { schemaVersion: 1 })));
+      if (!store) fallback = null;
       return true;
     } catch (_) {
+      if (!store) fallback = state;
       return false;
     }
   }
@@ -116,7 +121,9 @@
   }
 
   function isAtlasRevealed(caseId, store) {
-    return Boolean(caseId) && getAtlasRevealed(store).includes(caseId);
+    // Legacy API asks whether a case must be excluded. A contextual hint is session-only.
+    return Boolean(caseId) && (getAtlasRevealed(store).includes(caseId) ||
+      (!store && !!readSession().answers[caseId]?.hint));
   }
 
   function getCaseState(session, caseId) {
@@ -157,6 +164,8 @@
     writeSession(session);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
+      url.searchParams.delete("compare");
+      url.searchParams.delete("pattern");
       url.searchParams.set("condition", session.atlasDiseaseId);
       url.searchParams.delete("focusCase");
       url.hash = "#atlasModule";
@@ -171,9 +180,6 @@
 
   function openFocusCase(caseId, options = {}) {
     const session = readSession();
-    if (options.fromAtlas) {
-      markAtlasRevealed(caseId);
-    }
     if (options.preserveOriginFrom && !session.originCaseId) {
       session.originCaseId = options.preserveOriginFrom;
     } else if (options.clearOrigin) {
@@ -183,12 +189,14 @@
       session.currentCaseId = caseId;
       if (options.fromAtlas) {
         const cur = getCaseState(session, caseId);
-        session.answers[caseId] = Object.assign({}, cur, { blindExcluded: true });
+        session.answers[caseId] = Object.assign({}, cur, { blindExcluded: true, hint: true });
       }
     }
     writeSession(session);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
+      url.searchParams.delete("compare");
+      url.searchParams.delete("pattern");
       url.searchParams.delete("condition");
       if (caseId && options.includeUrlParam) url.searchParams.set("focusCase", caseId);
       else url.searchParams.delete("focusCase");
@@ -204,6 +212,10 @@
     const session = readSession();
     const target = session.originCaseId || session.currentCaseId;
     session.originCaseId = "";
+    if (session.originQueue) {
+      Object.assign(session, session.originQueue);
+      delete session.originQueue;
+    }
     if (target) session.currentCaseId = target;
     writeSession(session);
     openFocusCase(target, { clearOrigin: true });
@@ -213,8 +225,10 @@
     const session = readSession();
     const list = Array.isArray(caseIds) ? caseIds.filter(Boolean) : [];
     if (!list.length) return;
-    if (options.fromAtlas) {
-      list.forEach(id => markAtlasRevealed(id));
+    // A disease-specific queue is a hint, not proof that any answer has been viewed.
+    if (!session.originQueue && session.currentCaseId) {
+      session.originQueue = {mode:session.mode, queue:session.queue};
+      session.originCaseId ||= session.currentCaseId;
     }
     if (options.preserveOriginFrom && !session.originCaseId) {
       session.originCaseId = options.preserveOriginFrom;
@@ -225,6 +239,8 @@
     writeSession(session);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
+      url.searchParams.delete("compare");
+      url.searchParams.delete("pattern");
       url.searchParams.delete("condition");
       url.searchParams.delete("focusCase");
       url.hash = "#focusModule";

@@ -391,11 +391,12 @@
       imgBtn.style.overflow = "hidden";
       const im = el("img");
       im.src = item.src;
+      win.DOCUTIS_HISTORY?.observe(im,item.caseId,"atlas");
       im.alt = locText(item.alt || diseaseTitle);
       im.loading = "lazy";
       imgBtn.appendChild(im);
       imgBtn.addEventListener("click", () => {
-        if (item.caseId) continuity.markAtlasRevealed(item.caseId);
+        if (item.caseId && imgBtn.querySelector("img")?.naturalWidth) win.DOCUTIS_HISTORY?.expose(item.caseId,"atlas");
         win.DOCUTIS_VIEWER?.openModal?.([{
           id: item.id,
           src: item.src,
@@ -578,20 +579,20 @@
       const fig = el("figure", "aca-gallery");
       const paintGallery = () => {
         const item = galleryItems[galIdx];
-        if (item.caseId) continuity.markAtlasRevealed(item.caseId);
         fig.replaceChildren();
         const imgBtn = el("button", "aca-gallery-btn");
         imgBtn.type = "button";
         imgBtn.setAttribute("aria-label", `${t("fullscreen")} · ${locText(item.caption || item.alt || diseaseTitle)}`);
         const img = el("img");
         img.src = item.src;
+        win.DOCUTIS_HISTORY?.observe(img,item.caseId,"atlas");
         img.alt = locText(item.alt || diseaseTitle);
         img.decoding = "async";
         const pill = el("span", "aca-gallery-zoom-pill", t("fullscreen"));
         pill.prepend(glyph("full"));
         imgBtn.append(img, pill);
         imgBtn.addEventListener("click", () => {
-          if (item.caseId) continuity.markAtlasRevealed(item.caseId);
+          if (item.caseId && imgBtn.querySelector("img")?.naturalWidth) win.DOCUTIS_HISTORY?.expose(item.caseId,"atlas");
           win.DOCUTIS_VIEWER?.openModal?.([{
             id: item.id,
             src: item.src,

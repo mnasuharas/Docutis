@@ -54,9 +54,9 @@
     loadError: ["Could not load this case record.", "Bu vaka kaydı yüklenemedi.", "Diese Fallakte konnte nicht geladen werden."],
     retry: ["Retry", "Tekrar dene", "Erneut versuchen"],
     atlasExcluded: [
-      "Previously revealed via Atlas — excluded from blind assessment statistics.",
-      "Daha önce Atlas üzerinden açıldı — kör değerlendirme istatistiklerine dahil edilmez.",
-      "Zuvor im Atlas geöffnet — aus der verblindeten Auswertung ausgeschlossen."
+      "Practice only. This case does not count as a new blind attempt.",
+      "Alıştırma amaçlıdır. Yeni bir kör değerlendirme olarak sayılmaz.",
+      "Übungsfall. Zählt nicht als neuer verblindeter Versuch."
     ],
     whyDiagnosis: ["Why this diagnosis?", "Neden bu tanı?", "Warum diese Diagnose?"],
     whyNotOthers: ["Why not the alternatives?", "Neden diğer seçenekler değil?", "Warum nicht die Alternativen?"],
@@ -616,12 +616,18 @@
     }
 
     const session = continuity.readSession();
-    const urlCase = new URL(win.location.href).searchParams.get("focusCase");
+    const url = new URL(win.location.href);
+    const urlCase = url.searchParams.get("focusCase");
     if (urlCase && index.cases.some(c => c.id === urlCase) && session.currentCaseId !== urlCase) {
       session.currentCaseId = urlCase;
       continuity.writeSession(session);
     }
 
+    if (urlCase && session.currentCaseId === urlCase && !session.queue.includes(urlCase)) {
+      session.mode = "all";
+      session.queue = buildQueueForMode("all");
+      continuity.writeSession(session);
+    }
     if (!session.queue.length) {
       session.queue = buildQueueForMode(session.mode || "core");
       if (!session.queue.length) {
@@ -637,6 +643,11 @@
     }
 
     const caseId = session.currentCaseId;
+    if (url.hash === "#focusModule" || urlCase) {
+      for (const key of ["focusCase","compare","condition","pattern"]) url.searchParams.delete(key);
+      url.hash = "#focusModule";
+      win.history.replaceState({...win.history.state,focusId:caseId, focusMode:session.mode, focusQueue:session.queue}, "", url);
+    }
     const posInQueue = session.queue.indexOf(caseId);
     const totalCount = session.queue.length;
     const displayNum = posInQueue >= 0 ? posInQueue + 1 : 1;
@@ -663,7 +674,11 @@
     activeCaseRecord = caseRecord;
     activeChoices = buildChoices(caseRecord, index.cases);
     const caseState = continuity.getCaseState(session, caseId);
-    const atlasExcluded = Boolean(caseState.blindExcluded || continuity.isAtlasRevealed(caseId));
+    const history = win.DOCUTIS_HISTORY;
+    const hint = !!caseState.hint || session.mode.startsWith("disease:");
+    const atlasExcluded = caseState.revealed ? caseState.blindExcluded :
+      Boolean(caseState.blindExcluded || continuity.isAtlasRevealed(caseId) || hint || !history?.status(caseId).blind);
+    if (hint) history?.append({caseId,source:"focus",kind:"hint"});
     const disclosed = Boolean(caseState.revealed);
     const prov = pairProvenanceFor(caseId);
     const verifiedPair = prov && (prov.provenance === "same_lesion_confirmed" || prov.provenance === "source_documented_pair");
@@ -686,7 +701,7 @@
 
     let viewMode = modes.includes(caseState.viewMode) ? caseState.viewMode : modes[0];
     if (viewMode !== caseState.viewMode) {
-      continuity.setCaseState(caseId, { viewMode });
+      continuity.setCaseState(caseId, { viewMode, dermoscopy: caseState.dermoscopy || ["compare","dermoscopy"].includes(viewMode) });
     }
 
     // Anti-leakage document title
@@ -698,7 +713,7 @@
     wrap.dataset.blind = disclosed ? "0" : "1";
 
     // Return-to-original-session banner when viewing a related or Atlas-linked case
-    if (session.originCaseId && session.originCaseId !== caseId) {
+    if (session.originCaseId && (session.originCaseId !== caseId || session.originQueue)) {
       const banner = el("div", "acf-return-banner");
       banner.appendChild(el("strong", "", t("returnSession")));
       const retBtn = el("button", "acf-btn is-accent", t("returnSession"));
@@ -751,7 +766,7 @@
         return;
       }
       continuity.updateSession({
-        mode: nextMode,
+        mode: nextMode, originQueue: null,
         queue: nextQueue,
         currentCaseId: nextQueue[0] || index.cases[0].id,
         originCaseId: ""
@@ -780,7 +795,7 @@
       }
       dot.setAttribute("aria-label", `${t("caseLabel")} ${i + 1}`);
       dot.addEventListener("click", () => {
-        continuity.updateSession({ currentCaseId: stepId, originCaseId: "" });
+        continuity.updateSession({ currentCaseId: stepId });
         render();
       });
       stepsWrap.appendChild(dot);
@@ -826,7 +841,7 @@
       if (m === "compare") mBtn.appendChild(glyph("pair"));
       mBtn.appendChild(el("span", "", t(m)));
       mBtn.addEventListener("click", () => {
-        continuity.setCaseState(caseId, { viewMode: m });
+        continuity.setCaseState(caseId, { viewMode: m, dermoscopy: caseState.dermoscopy || ["compare","dermoscopy"].includes(m) });
         render();
       });
       modeBar.appendChild(mBtn);
@@ -943,10 +958,14 @@
       form.addEventListener("submit", event => {
         event.preventDefault();
         const latest = continuity.getCaseState(continuity.readSession(), caseId);
-        if (latest.selectedIndex == null) return;
+        if (latest.selectedIndex == null || latest.revealed || token !== currentRenderToken) return;
         const picked = activeChoices[latest.selectedIndex];
         const isCorrect = Boolean(picked?.isCorrect);
-        const excluded = Boolean(latest.blindExcluded || continuity.isAtlasRevealed(caseId));
+        const attempt = history?.append({caseId, source:"focus",kind:"attempt",token:history.token(),
+          confidence:latest.confidence,choice:latest.selectedIndex,dermoscopy:!!latest.dermoscopy,
+          hint:hint || !!latest.blindExcluded,final:isCorrect?"correct":"incorrect"});
+        const excluded = !attempt?.blind;
+        history?.expose(caseId,"focus");
         // Only record genuine blind attempts into DOCUTIS_WEAK_SPOT! Never contaminate blind stats with Atlas-revealed cases.
         if (!excluded && !latest.recordedInWeakSpot && win.DOCUTIS_WEAK_SPOT?.record) {
           win.DOCUTIS_WEAK_SPOT.record({
@@ -1034,7 +1053,7 @@
       nextBtn.addEventListener("click", () => {
         const curIdx = session.queue.indexOf(caseId);
         const nextId = session.queue[(curIdx + 1) % session.queue.length] || session.queue[0];
-        continuity.updateSession({ currentCaseId: nextId, originCaseId: "" });
+        continuity.updateSession({ currentCaseId: nextId });
         render();
       });
       actionStack.appendChild(nextBtn);
@@ -1288,6 +1307,12 @@
     win.addEventListener("docutis:locale-ready", () => {
       if (!document.getElementById("focusModule")?.hidden) render();
     });
+    win.addEventListener("popstate", ({state}) => {
+      if (win.location.hash === "#focusModule" && state?.focusId) {
+        win.DOCUTIS_CONTINUITY.updateSession({currentCaseId:state.focusId,mode:state.focusMode,queue:state.focusQueue});
+        render();
+      }
+    }, true);
     win.addEventListener("docutis:focus-open", () => render());
     render();
   }

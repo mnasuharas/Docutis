@@ -359,7 +359,6 @@
               pattern.modality === "clinical" ? i.type === "clinical" : true
           ) || (full.images || [])[0];
           if (img && win.DOCUTIS_VIEWER?.create) {
-            continuity?.markAtlasRevealed?.(full.id);
             const v = win.DOCUTIS_VIEWER.create({
               id: img.id || img.src,
               src: img.src,
@@ -369,6 +368,7 @@
             }, { disclosed: true, eager: true });
             activeViewers.push(v);
             examplesCard.appendChild(v);
+            win.DOCUTIS_HISTORY?.observe(v.querySelector("img"),full.id,"pattern",false);
             const capRow = el("div", "aca-hero-actions");
             capRow.style.margin = "8px 0 14px";
             const openBtn = el("button", "acf-btn is-primary", `${t("openCase")} (${full.id})`);
