@@ -15,7 +15,7 @@
     await until(() => frame.contentDocument.documentElement.dataset.ready === "1" && frame.contentDocument.querySelector("h1"), "page ready " + query);
     w = frame.contentWindow; d = frame.contentDocument; w.confirm = () => true;
     // ?sabotage=1 damages the page on purpose, so a reviewer can see that the checks are able to fail.
-    if (sabotage) { const css = d.createElement("style"); css.textContent = ".dle-btn{min-height:20px!important;padding:0!important} main,main p{color:#bbb!important}"; d.head.append(css); w.DLE.app.registry.groupOfCase = () => "none"; }
+    if (sabotage) { const css = d.createElement("style"); css.textContent = ".dle-btn{min-height:20px!important;padding:0!important} main,main p{color:#bbb!important}"; d.head.append(css); $(".dle-notice")?.remove(); }
   }
   const $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
   const app = () => w.DLE.app, state = () => app().store.state;
