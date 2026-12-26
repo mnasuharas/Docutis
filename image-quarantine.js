@@ -1,4 +1,5 @@
-/* Images on hold. "hidden": the app shows a neutral placeholder and never requests the file.
+/* Images on hold. "hidden": the app shows a neutral placeholder and never requests the file. The service worker drops cached
+   copies, and GitHub Pages does not publish the file. After changing this list run: node scripts/pages-exclude.js --write
    "review": listed for the owner's decision, still shown. The files stay in the repository; this list only controls display.
    To release an image, delete its line. Reasons are deliberately not given here; they are in the private register. */
 (function () {
@@ -79,5 +80,6 @@
       return setAttribute.call(this, name, value);
     };
   }
-  window.DOCUTIS_QUARANTINE = Object.freeze({ list: LIST, isHidden, playable });
+  // The service worker loads this file too, and it has no window.
+  (typeof window === "undefined" ? self : window).DOCUTIS_QUARANTINE = Object.freeze({ list: LIST, isHidden, playable });
 }());

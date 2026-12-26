@@ -96,6 +96,7 @@ jobs:
           node scripts/media.js
           node scripts/image-registry.js
           node scripts/image-licence-check.js
+          node scripts/pages-exclude.js
           node scripts/quiz.js
           node scripts/review-governance.js
 
