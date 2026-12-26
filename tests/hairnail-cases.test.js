@@ -120,3 +120,11 @@ test("hair and nail cases show the panels their text describes", () => {
   assert.match(caption.de, /2 = Lachsfleck/);
   assert.match(caption.tr, /2 = somon lekesi/);
 });
+
+test("a case on hold is kept in the data but the app never offers it", () => {
+  const data = loadGlobal("hairnail-case-data.js", "DOCUTIS_HAIRNAIL_CASES");
+  assert.deepEqual(data.cases.filter(c => c.onHold).map(c => c.id), ["hn-hair-05"]);
+  const app = fs.readFileSync(path.join(root, "hairnail-case-app.js"), "utf8");
+  assert.match(app, /source\.cases\.filter\(c => !c\.onHold\)/);
+  assert.equal(app.match(/DOCUTIS_HAIRNAIL_CASES/g).length, 1, "the app reads the cases only through the filter");
+});
