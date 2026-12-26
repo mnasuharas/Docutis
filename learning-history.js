@@ -1,11 +1,11 @@
 /* Keep learning activity separate from review records. No clinical prose, identities or free text. */
 (function (root, create) {
   "use strict";
-  if (typeof module !== "undefined") module.exports = create;
+  if (typeof module !== "undefined") module.exports = storage => create(storage, require("./lesion-identity.js"));
   if (root) {
     let storage;
     try { storage = root.localStorage; } catch {}
-    root.DOCUTIS_HISTORY = create(storage);
+    root.DOCUTIS_HISTORY = create(storage, root.DOCUTIS_LESIONS);
     root.DOCUTIS_HISTORY.read();
     try {
       const s=JSON.parse(root.sessionStorage.getItem("docutis-academy-continuity-v1"));
@@ -14,7 +14,7 @@
       }
     } catch {}
   }
-})(typeof window !== "undefined" ? window : null, function create(storage) {
+})(typeof window !== "undefined" ? window : null, function create(storage, lesions) {
   "use strict";
   const key = "docutis-learning-v2";
   const valid = s => typeof s === "string" && /^case-[a-zA-Z0-9_-]{1,100}$/.test(s);
@@ -54,10 +54,13 @@
     try { if(writable)storage.setItem(key,JSON.stringify(s)); } catch {writable=false}
   }
   function status(caseId, hint=false) {
-    const s=read(), prior=s.prior.includes(caseId), exposed=s.seen.includes(caseId);
-    const repeat=s.events.some(e=>e.caseId===caseId && e.kind==="attempt");
-    hint = hint || s.events.some(e=>e.caseId===caseId && e.kind==="hint");
-    return {prior,exposed,repeat,hint,blind:writable&&!prior&&!exposed&&!repeat&&!hint};
+    // Verified duplicate records of one lesion share what the learner already knows. Stored ids are never rewritten.
+    // Without the lesion list a duplicate cannot be recognised, so nothing counts as blind.
+    const s=read(), ids=lesions?lesions.members(caseId):[caseId];
+    const prior=ids.some(id=>s.prior.includes(id)), exposed=ids.some(id=>s.seen.includes(id));
+    const repeat=s.events.some(e=>ids.includes(e.caseId) && e.kind==="attempt");
+    hint = hint || s.events.some(e=>ids.includes(e.caseId) && e.kind==="hint");
+    return {prior,exposed,repeat,hint,blind:!!lesions&&writable&&!prior&&!exposed&&!repeat&&!hint};
   }
   function append(entry) {
     const {caseId,source,kind}=entry;
@@ -71,7 +74,7 @@
       first:results.includes(entry.first)?entry.first:null, final:results.includes(entry.final)?entry.final:null,
       firstPick:valid(entry.firstPick)?entry.firstPick:null, finalPick:valid(entry.finalPick)?entry.finalPick:null,
       choice:Number.isInteger(entry.choice)?entry.choice:null};
-    if(kind==="answer" && !flags.exposed)s.seen.push(caseId);
+    if(kind==="answer" && !s.seen.includes(caseId))s.seen.push(caseId);
     s.events.push(event);
     try { if(writable)storage.setItem(key,JSON.stringify(s)); }
     catch { writable=false; event.blind=false; }

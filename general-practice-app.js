@@ -353,7 +353,11 @@
       node.addEventListener("click", onClick);
       return node;
     }
-    function pool() { return selectCases(engine, context, state.theme); }
+    function pool() {
+      const cases = selectCases(engine, context, state.theme);
+      const ids = new Set(window.DOCUTIS_LESIONS?.unique(cases.map(item => item.id)) ?? cases.map(item => item.id));
+      return cases.filter(item => ids.has(item.id));
+    }
 
     function start(ids) {
       state.queue = ids;
@@ -458,6 +462,8 @@
         img.loading = "lazy";
         img.decoding = "async";
         figure.appendChild(img);
+        const credit = window.DOCUTIS_VIEWER?.imageCredit?.(image, { blind: !state.revealed });
+        if (credit) figure.appendChild(credit);
         figures.appendChild(figure);
       });
       wrap.appendChild(figures);

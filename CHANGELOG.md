@@ -4,6 +4,13 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Duplicate lesions and blind answers
+
+- Two lesions are in the library twice: `case-g26-01` / `case-b20261202-12` and `case-g26-02` / `case-b20261202-13` (same article, same figure panels, different crops). Answering or seeing one record no longer leaves the other one open for a second blind score.
+- Add `lesion-identity.js`, a short hand-verified list of case ids that show the same lesion. Answers, exposure and hints are shared inside a pair. Nothing is linked automatically.
+- A Focus set, a general practice session and the review order hold each lesion once. A case opened by its own link still opens under its own id. The full Focus set therefore has 221 lesions; the library keeps all 223 case records.
+- Saved progress, bookmarks and earlier answers are not changed or merged. No clinical text, fingerprint or review status changed.
+
 ### Docutis Academy Phase 2.2.1 — Unified Learning, Clinical Governance & Release Candidate (`integration/docutis-academy-phase2-2-1`)
 
 - Unified Phase 2.1 (`#305`) and Phase 2.2 (`#306`, `#310`, `#311`) with deployed `main` (`#307` Blickdiagnosen, `#308` topic-grouped module menu, `#309` pattern loading) on one clean integration branch without duplicating clinical records.

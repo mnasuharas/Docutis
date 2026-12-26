@@ -3,7 +3,8 @@
   "use strict";
   const root = document.getElementById("pinkCaseApp");
   if (!root || !window.DOCUTIS_PINK_CASES) return;
-  const cases = window.DOCUTIS_PINK_CASES;
+  const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
+  const cases = window.DOCUTIS_PINK_CASES.filter(item => playable(item.images));
   const tr = () => document.documentElement.lang === "tr";
   const de = () => document.documentElement.lang === "de";
   const german = en => en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE?.translate(en) || en);
@@ -70,6 +71,7 @@
     img.addEventListener("error", () => { img.hidden = true; node("p", say("Image unavailable. Keep assessment uncertain or skip.", "Görsel yüklenemedi. Değerlendirmeyi belirsiz bırakın veya geçin."), frame); });
     const caption = node("figcaption", (asset.type === "clinical" ? say("Clinical", "Klinik") : say("Dermoscopy", "Dermoskopi")) + " · " + asset.credit + " · ", figure);
     link(asset.license, asset.licenseUrl, caption);
+    if (asset.modification || (asset.modificationStatus && asset.modificationStatus !== "unmodified")) node("span", say(" · cropped/re-encoded", " · kırpıldı/yeniden kodlandı"), caption);
     if (asset.type === "dermoscopy") {
       const marker = node("span", "", frame); marker.className = "pink-marker"; marker.hidden = true; marker.setAttribute("aria-hidden", "true");
       function place() {
@@ -93,7 +95,7 @@
     const shortcut = document.getElementById("pinkCaseLink");
     if (shortcut) shortcut.textContent = say("Practise pink lesions", "Pembe lezyonları çalış");
     const title = node("h3", say("Pink lesions: vessels before labels", "Pembe Lezyonlar: Tanıdan Önce Damarlar"), root); title.tabIndex = -1; title.setAttribute("aria-level", "2");
-    node("p", say("Educational draft · clinician review required. Nine selected cases: five melanomas and four mimics, including other cancers. Not screening prevalence, a diagnostic device or a competence test. Source image annotations may remain. Answers stay in this tab and reset on reload.", "Eğitim taslağı · hekim incelemesi gerekir. Seçilmiş 9 vaka: beş melanom ve diğer kanserleri de içeren dört taklitçi. Tarama sıklığını temsil etmez; tanı cihazı veya yetkinlik sınavı değildir. Kaynak görsel işaretleri bulunabilir. Yanıtlar bu sekmede kalır ve yenilemede sıfırlanır."), root);
+    node("p", say("Educational draft · clinician review required. Selected cases: melanomas and mimics, including other cancers. Not screening prevalence, a diagnostic device or a competence test. Source image annotations may remain. Answers stay in this tab and reset on reload.", "Eğitim taslağı · hekim incelemesi gerekir. Seçilmiş vakalar: melanomlar ve diğer kanserleri de içeren taklitçiler. Tarama sıklığını temsil etmez; tanı cihazı veya yetkinlik sınavı değildir. Kaynak görsel işaretleri bulunabilir. Yanıtlar bu sekmede kalır ve yenilemede sıfırlanır."), root);
     if (phase === "intro") {
       node("p", say("Observe the matched clinical and dermoscopic views, choose visible structures, commit to an impression, then open history. Compare with the source only afterwards. Some melanomas here are thick; this set is not a collection of early or in-situ melanoma.", "Eşleşmiş klinik ve dermoskopik görüntüleri inceleyin, görülen yapıları seçin, ilk izlenimi kaydedin; ardından öyküyü açın. Kaynakla sonra karşılaştırın. Buradaki bazı melanomlar kalındır; bu set erken veya in situ melanom dizisi değildir."), root);
       button("Start shuffled cases", "Karışık vakalara başla", root, () => start()); return;

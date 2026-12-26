@@ -14,14 +14,14 @@ class Element {
   dispatch(name) { this.events[name]?.({ preventDefault() {} }); }
   findAll(tag) { return [...(this.tag === tag ? [this] : []), ...this.children.flatMap(child => child.findAll(tag))]; }
 }
-function boot() {
+function boot(quarantine) {
   const root = new Element("div"), language = new Element("select"), memory = new Map();
   const document = {
     documentElement: { lang: "en" },
     createElement: tag => new Element(tag),
     getElementById: id => ({ transferPracticeApp: root, docutisLanguage: language })[id]
   };
-  const window = { localStorage: { getItem: key => memory.get(key), setItem: (key, value) => memory.set(key, value) } };
+  const window = { DOCUTIS_QUARANTINE: quarantine, localStorage: { getItem: key => memory.get(key), setItem: (key, value) => memory.set(key, value) } };
   for (const name of ["case-data.js", "transfer-practice.js"]) vm.runInNewContext(fs.readFileSync(path.join(base, name), "utf8"), { window, document });
   const button = name => root.findAll("button").find(node => node.textContent === name);
   const sources = () => root.findAll("a").filter(node => node.textContent === "Open source publication" || node.textContent === "Kaynak yayını aç");
@@ -32,7 +32,7 @@ test("blind transfer uses ten distinct histology-linked cases absent from guided
   const { root, window, button, sources } = boot();
   const usedInGuided = new Set(["early-micro-1", "early-micro-2", "case-g25-02", "case-g30-02", "case-g25-05", "case-g25-06", "case-g27-03", "case-g26-02"]);
   const seen = new Set(), labels = [];
-  button("Start ten-case round").dispatch("click");
+  button("Start the round").dispatch("click");
   for (let i = 0; i < 10; i += 1) {
     const images = root.findAll("img");
     assert.equal(images.length, 2);
@@ -61,7 +61,7 @@ test("blind transfer uses ten distinct histology-linked cases absent from guided
 
 test("choices survive Turkish switching and a missed structure returns in the repeat round", () => {
   const { root, language, document, memory, button, sources } = boot();
-  button("Start ten-case round").dispatch("click");
+  button("Start the round").dispatch("click");
   let selects = root.findAll("select");
   selects[0].value = "1"; selects[0].dispatch("change");
   selects.slice(1).forEach(select => { select.value = "0"; select.dispatch("change"); });
@@ -86,4 +86,17 @@ test("choices survive Turkish switching and a missed structure returns in the re
   root.findAll("form")[0].dispatch("submit");
   button("Turu bitir").dispatch("click");
   assert.equal(button("Kaçırılan vakaları tekrarla (1)"), undefined);
+});
+
+test("a transfer case with a hidden image leaves the round", () => {
+  const hidden = "assets/media/cases/case-53-clinical.jpg";
+  const { root, button } = boot({ playable: images => images.every(image => image.src !== hidden) });
+  button("Start the round").dispatch("click");
+  for (let i = 0; i < 9; i += 1) {
+    assert.ok(root.findAll("img").every(image => image.src !== hidden));
+    for (const select of root.findAll("select")) { select.value = "0"; select.dispatch("change"); }
+    root.findAll("form")[0].dispatch("submit");
+    button(i === 8 ? "Finish round" : "Next unseen case").dispatch("click");
+  }
+  assert.equal(root.findAll("img").length, 0);
 });

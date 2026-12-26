@@ -256,7 +256,8 @@
       $("ImageSelect").value = String(imageIndex);
       $("ImageSelect").disabled = false;
       const raw = detail.images[imageIndex];
-      if (!raw?.id || !crypto.subtle) throw new Error("Image unavailable");
+      // An image on hold is neither fetched nor shown here.
+      if (!raw?.id || window.DOCUTIS_QUARANTINE?.isHidden(raw.src) || !crypto.subtle) throw new Error("Image unavailable");
       // Hash the exact bytes used in the preview. Concurrent case changes must not attach stale results.
       const response = await fetch(raw.src, { cache: "no-store", mode: "same-origin" });
       if (!response.ok) throw new Error("Image unavailable");

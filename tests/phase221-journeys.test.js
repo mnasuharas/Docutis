@@ -144,22 +144,23 @@ test("End-to-end integration journeys (Scenarios A, B, C, D, E, F) in real brows
     await go(`${base}/index.html`);
     await evalJs(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem("docutis-language", "tr");`);
     await go(`${base}/index.html?lang=tr`);
-    await waitFor(`document.querySelector('a.studio-secondary-card[href="blickdiagnosen.html"]')?.textContent.includes("İlk Bakışta Tanı")`, "Turkish home card name");
+    await waitFor(`document.querySelector('a.studio-secondary-card[href="blickdiagnosen.html"]')?.textContent.includes("Klinikten Tanıya")`, "Turkish home card name");
+    assert.notEqual(await evalJs(`getComputedStyle(document.querySelector(".studio-secondary-clinical"), "::before").backgroundImage`), "none");
     await waitFor(`document.querySelector('button[aria-label="Tüm modüller"]') !== null`, "Turkish directory button");
     await evalJs(`document.querySelector('button[aria-label="Tüm modüller"]').click()`);
-    assert.equal(await evalJs(`document.querySelector('dialog a[href="blickdiagnosen.html"]')?.textContent`), "İlk Bakışta Tanı");
+    assert.equal(await evalJs(`document.querySelector('dialog a[href="blickdiagnosen.html"]')?.textContent`), "Klinikten Tanıya");
     await go(`${base}/blickdiagnosen.html?lang=tr`);
     await waitFor(`document.querySelector("button.primary") !== null`, "Turkish Blick landing loaded");
-    assert.equal(await evalJs(`document.querySelector("main h1").textContent`), "İlk Bakışta Tanı");
-    assert.equal(await evalJs(`document.title`), "İlk Bakışta Tanı · Docutis Academy");
+    assert.equal(await evalJs(`document.querySelector("main h1").textContent`), "Klinikten Tanıya");
+    assert.equal(await evalJs(`document.title`), "Klinikten Tanıya · Docutis Academy");
     await evalJs(`document.querySelector("button.primary").click()`);
     await waitFor(`document.querySelector("main progress") !== null`, "Turkish question loaded");
-    assert.match(await evalJs(`document.querySelector("main h1").textContent`), /^İlk Bakışta Tanı\s+·/);
+    assert.match(await evalJs(`document.querySelector("main h1").textContent`), /^Klinikten Tanıya\s+·/);
     await evalJs(`(() => { const state = JSON.parse(localStorage.getItem("docutis-blick-v1")); const id = state.run.item.id; sessionStorage.setItem("docutis-blick-return-v1", JSON.stringify({ view: "results", results: [{ id, pick: "?", first: "?" }] })); })()`);
     await go(`${base}/blickdiagnosen.html?lang=tr`);
-    await waitFor(`document.querySelector("main .tag")?.textContent === "İlk Bakışta Tanı"`, "Turkish round summary name");
+    await waitFor(`document.querySelector("main .tag")?.textContent === "Klinikten Tanıya"`, "Turkish round summary name");
     await go(`${base}/index.html?from=blick#focusModule`);
-    await waitFor(`document.getElementById("blickReturn")?.textContent === "← İlk Bakışta Tanı’ya dön"`, "Turkish return link");
+    await waitFor(`document.getElementById("blickReturn")?.textContent === "← Klinikten Tanıya bölümüne dön"`, "Turkish return link");
     await evalJs(`localStorage.clear(); sessionStorage.clear();`);
     await go(`${base}/blickdiagnosen.html?lang=de`);
     await waitFor(`document.querySelector("button.primary") !== null`, "German Blick landing loaded");
@@ -246,6 +247,43 @@ test("End-to-end integration journeys (Scenarios A, B, C, D, E, F) in real brows
     await waitFor(`document.querySelector("main progress") !== null || document.querySelector("button.primary") !== null`, "Exam state restored after refresh");
     const leakedAfterRefresh = await evalJs(`document.querySelector('a[href*="from=blick"][href*="#focusModule"]') !== null`);
     assert.equal(leakedAfterRefresh, false, "Exam answers remain hidden after browser refresh");
+
+    // Scenario G: one lesion under two case ids scores as blind once, and one Focus set shows it once
+    const answerFocus = async caseId => {
+      await go(`${base}/index.html?focusCase=${caseId}#focusModule`);
+      await waitFor(`window.DOCUTIS_CONTINUITY?.readSession().currentCaseId === "${caseId}" && document.querySelector("#focusApp [data-focus-submit]") !== null`, `${caseId} question`);
+      const before = await evalJs(`(() => {
+        const session = window.DOCUTIS_CONTINUITY.readSession();
+        return { warned: document.querySelector("#focusApp .acf-badge.is-warn") !== null,
+          pair: session.queue.filter(id => ["case-g26-01", "case-b20261202-12"].includes(id)), length: session.queue.length };
+      })()`);
+      await evalJs(`(() => { document.querySelector('#focusApp input[type="radio"]').click(); document.querySelector("#focusApp [data-focus-submit]").click(); })()`);
+      await waitFor(`document.getElementById("focusDiscussion") !== null`, `${caseId} feedback`);
+      return before;
+    };
+    await evalJs(`localStorage.clear(); sessionStorage.clear();`);
+    const firstRecord = await answerFocus("case-g26-01");
+    assert.deepEqual(firstRecord, { warned: false, pair: ["case-g26-01"], length: 221 });
+    const linked = await evalJs(`document.querySelector("#focusDiscussion").textContent.includes("case-b20261202-12")`);
+    assert.equal(linked, false, "the duplicate is not offered as a related case");
+    const secondRecord = await answerFocus("case-b20261202-12");
+    assert.deepEqual(secondRecord, { warned: true, pair: ["case-b20261202-12"], length: 221 });
+    const scores = await evalJs(`(() => ({
+      attempts: JSON.parse(localStorage.getItem("docutis-learning-v2")).events.filter(e => e.kind === "attempt").map(e => [e.caseId, e.blind]),
+      weak: Object.keys(JSON.parse(localStorage.getItem("docutis-weak-spot-v1")).cases)
+    }))()`);
+    assert.deepEqual(scores, { attempts: [["case-g26-01", true], ["case-b20261202-12", false]], weak: ["case-g26-01"] });
+
+    // A tab session saved before the link existed still holds both records: it collapses and keeps the answered one.
+    await evalJs(`(() => {
+      const session = window.DOCUTIS_CONTINUITY.readSession();
+      Object.assign(session, { queue: ["case-g25-01", "case-g26-01", "case-b20261202-12"], currentCaseId: "case-g25-01", mode: "saved" });
+      delete session.answers["case-g26-01"];
+      window.DOCUTIS_CONTINUITY.writeSession(session);
+    })()`);
+    await go(`${base}/index.html?resume=1#focusModule`);
+    await waitFor(`document.querySelector("#focusApp .acf-title")?.textContent.includes("/ 02")`, "old session shows each lesion once");
+    assert.deepEqual(await evalJs(`window.DOCUTIS_CONTINUITY.readSession().queue`), ["case-g25-01", "case-b20261202-12"]);
 
     socket.close();
   } finally {
