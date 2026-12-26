@@ -6,7 +6,7 @@
   const others = () => JSON.stringify(Object.keys(localStorage).filter(k => !k.startsWith(NS)).sort().map(k => [k, localStorage[k]]));
   const before = others(), holder = document.getElementById("frame"), only = new URLSearchParams(location.search).get("only"), sabotage = new URLSearchParams(location.search).get("sabotage");
   let frame, w, d;
-  const until = async (test, what, ms = 15000) => { const end = Date.now() + ms; while (Date.now() < end) { try { const v = test(); if (v) return v; } catch { /* still loading */ } await wait(25); } throw new Error("Timed out: " + what); };
+  const until = async (test, what, ms = 15000) => { const end = Date.now() + ms; while (Date.now() < end) { try { const v = test(); if (v) return v; } catch { /* still loading */ } await wait(25); } throw new Error("Timed out: " + what + " | " + (d && d.querySelector("main") ? d.querySelector("main").textContent.slice(0, 160) : "")); };
   async function open(query = "", hash = "today", width = 1280, height = 900) {
     if (frame) frame.remove();
     frame = document.createElement("iframe"); frame.width = width; frame.height = height; frame.style.transform = "scale(.28)";
@@ -90,7 +90,7 @@
   });
   await check("a case that fails to load records nothing and can be tried again", async () => {
     await open("lang=en"); await click(".dle-basis .dle-btn");
-    const append = w.document.head.append; w.document.head.append = n => { setTimeout(() => n.onerror ? n.onerror() : n.dispatchEvent(new w.Event("error")), 5); };
+    const append = w.document.head.append; w.document.head.append = n => { setTimeout(() => n.dispatchEvent(new w.Event("error")), 5); };
     await click("#dle-start"); await until(() => $("[data-retry]"), "message"); ok(!$("[data-pick]"), "answers without a case"); eq(state().events.length, 0, "recorded");
     w.document.head.append = append; await click("[data-retry]"); await until(() => $("[data-pick]"), "second try"); await until(() => state().events.some(e => e.kind === "image"), "image");
   });

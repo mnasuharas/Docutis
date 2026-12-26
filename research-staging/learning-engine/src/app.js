@@ -50,7 +50,11 @@
   const say = text => { $("dle-live").textContent = ""; setTimeout(() => { $("dle-live").textContent = text; }, 30); };
 
   /* ---------- loading ---------- */
-  const script = src => new Promise((resolve, reject) => document.head.append(h("script", { src: ROOT + src, onload: resolve, onerror: () => reject(new Error(src)) })));
+  // A download that neither finishes nor fails must not leave the learner waiting: after 20 seconds it counts as failed and can be tried again.
+  const script = src => new Promise((resolve, reject) => {
+    const stop = setTimeout(() => reject(new Error("slow " + src)), 20000);
+    document.head.append(h("script", { src: ROOT + src, onload: () => { clearTimeout(stop); resolve(); }, onerror: event => { clearTimeout(stop); event.target.remove(); reject(new Error(src)); } }));
+  });
   const languages = {};
   /* The production dictionaries (1 to 2 MB) hold the case texts. Names of diagnoses and patterns come with the catalogue. */
   function loadLanguage(code) {
