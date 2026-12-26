@@ -18,6 +18,7 @@
     saved: "M5 3H19V21L12 16 5 21Z", menu: "M3 5H21M3 12H21M3 19H21",
     full: "M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15",
     book: "M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21",
+    guides: "M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-2.5 14-4-1z",
     grid: "M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"
   };
   function glyph(name) {
@@ -73,11 +74,12 @@
     atlasModule:["Docutis Atlas (6 Flagships)","Docutis Atlas (6 Hastalık)","Docutis Atlas (6 Erkrankungen)"],
     contrastiveModule:["Contrastive Learning","Karşılaştırmalı Öğrenme","Kontrastives Lernen"],
     dermoscopyAtlasModule:["Dermoscopy Atlas (45 Patterns)","Dermoskopi Atlası (45 Patern)","Dermatoskopie-Atlas (45 Muster)"],
-    nailChangesModule:["Nails","Tırnaklar","Nägel"],
-    scalpHairModule:["Scalp & hair","Saç ve saçlı deri","Kopfhaut und Haare"],
-    hairnailCasesModule:["Hair & nail cases","Saç ve tırnak vakaları","Haar- und Nagelfälle"],
-    topicalGuideModule:["Topical therapy","Topikal tedavi","Topische Therapie"],
-    decisionTreesModule:["Decision trees","Karar ağaçları","Entscheidungsbäume"]
+    clinicalGuidesModule:["Clinical Guides","Klinik Rehberler","Klinische Leitfäden"],
+    nailChangesModule:["Nail Disorders","Tırnak Hastalıkları","Nagelerkrankungen"],
+    scalpHairModule:["Hair and Scalp Disorders","Saç ve Saçlı Deri Hastalıkları","Haar- und Kopfhauterkrankungen"],
+    hairnailCasesModule:["Hair and Nail Cases","Saç ve Tırnak Vakaları","Haar- und Nagelfälle"],
+    topicalGuideModule:["Topical Therapy","Topikal Tedavi","Topische Therapie"],
+    decisionTreesModule:["Clinical Decision Trees","Klinik Karar Ağaçları","Klinische Entscheidungsbäume"]
   };
   const pins = new Set((read("pins") || "").split(",").filter(Boolean));
   function directory() {
@@ -92,11 +94,11 @@
   // Menu order. A module missing here still shows, under "More", so a new course card is never lost.
   const groups = [
     [null,["mainContent"]],
-    [["Clinic","Klinik","Klinik"],["searchPanel","atlasModule","praxis","scores","decisionTreesModule","biopsyExcisionModule","topicalGuideModule","nachsorgeModule"]],
-    [["Case practice","Vaka pratiği","Fallpraxis"],["learn","blick","focusModule","trainingModule","generalPracticeModule","caseModule","inflammatoryCaseModule","quizModule"]],
+    [["Clinic","Klinik","Klinik"],["searchPanel","atlasModule","praxis","scores","biopsyExcisionModule","nachsorgeModule"]],
+    [["Clinical Guides","Klinik Rehberler","Klinische Leitfäden"],["clinicalGuidesModule","nailChangesModule","scalpHairModule","topicalGuideModule","decisionTreesModule"]],
+    [["Case practice","Vaka pratiği","Fallpraxis"],["learn","blick","focusModule","trainingModule","generalPracticeModule","caseModule","hairnailCasesModule","inflammatoryCaseModule","quizModule"]],
     [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","dermoscopyAtlasModule","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
     [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["inSituModule","contrastLabModule","contrastiveModule","mimicModule","pinkCaseModule"]],
-    [["Hair and nails","Saç ve tırnak","Haare und Nägel"],["scalpHairModule","nailChangesModule","hairnailCasesModule"]],
     [["More","Diğer","Weitere"],[]],
     [["Docutis","Docutis","Docutis"],["about"]]
   ];
@@ -178,7 +180,7 @@
   }
   apply();
   new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:["lang"]});
-  all(".studio-path").forEach((a,i)=>a.prepend(glyph(["grid","search","book"][i])));
+  all(".studio-path").forEach((a,i)=>a.prepend(glyph(["grid","search","book","guides"][i] || "book")));
   const hero = $(".studio-hero-mark");
   if (hero) {
     for (const img of all(".studio-art-pair img")) {

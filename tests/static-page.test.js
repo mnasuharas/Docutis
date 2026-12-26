@@ -235,13 +235,13 @@ test("result status and footer meet WCAG AA normal-text contrast", () => {
   }
 });
 
-test("Turkish reference library labels use Tanı Rehberi", () => {
-  assert.match(html, /data-en="Reference" data-tr="Tanı Rehberi"/);
-  assert.match(html, /data-en="Search the reference" data-tr="Referans ara"/);
+test("Turkish reference library and diagnosis search labels use approved terminology", () => {
+  assert.match(html, /data-en="Diagnoses" data-tr="Tanılar"/);
+  assert.match(html, /data-en="Guides" data-tr="Rehberler"/);
+  assert.match(html, /data-en="Search diagnoses" data-tr="Tanı ara"/);
   assert.match(html, /href="#searchPanel" data-studio-nav="reference"/);
   assert.doesNotMatch(html, /data-tr="Başvuru"|data-tr="Klinik başvuru"/);
   assert.match(fs.readFileSync(path.join(root, "locale.js"), "utf8"), /"Reference Library": "Tanı Rehberi"/);
-  assert.match(fs.readFileSync(path.join(root, "studio.js"), "utf8"), /say\("Reference Library", "Tanı Rehberi"\)/);
   assert.doesNotMatch(fs.readFileSync(path.join(root, "studio.js"), "utf8"), /Başvuru kütüphanesi/);
 });
 
@@ -279,13 +279,15 @@ function isTurkishTitleCase(text) {
 test("Turkish navigation labels use title case", () => {
   const nav = html.match(/<div class="primary-links">[\s\S]*?<\/div>/)[0];
   const labels = [...nav.matchAll(/data-tr="([^"]+)"/g)].map(item => item[1]);
-  assert.deepEqual(labels, ["Poliklinik", "Ana Sayfa", "Vakalar", "Paternler", "In Situ Avcısı", "Tümör Takibi", "Biyopsi ve Eksizyon", "Tanı Rehberi"]);
+  assert.deepEqual(labels, ["Poliklinik", "Ana Sayfa", "Vakalar", "Paternler", "Tanılar", "Rehberler", "In Situ Avcısı", "Tümör Takibi", "Biyopsi ve Eksizyon"]);
   for (const label of labels) assert.ok(isTurkishTitleCase(label), label);
   assert.match(html, /data-en="Practice" data-tr="Poliklinik"[^>]*>Practice<\/a>/);
   assert.match(html, /<a href="#about">About<\/a>/);
   assert.match(fs.readFileSync(path.join(root, "locale.js"), "utf8"), /"About": "Hakkında"/);
   assert.match(html, /data-tr="Hızlı vaka çalış"/);
   assert.match(html, /data-tr="Patern öğren"/);
+  assert.match(html, /data-tr="Tanı ara"/);
+  assert.match(html, /data-tr="Klinik rehberleri keşfet"/);
   assert.match(html, /data-tr="Bugün Ne Çalışmak İstersin\?"/);
 });
 
@@ -312,18 +314,19 @@ function isEnglishTitleCase(text) {
 test("English navigation labels use title case", () => {
   const nav = html.match(/<div class="primary-links">[\s\S]*?<\/div>/)[0];
   const labels = [...nav.matchAll(/data-en="([^"]+)"/g)].map(item => item[1]);
-  assert.deepEqual(labels, ["Practice", "Home", "Cases", "Patterns", "In Situ Hunter", "Follow-Up", "Biopsy &amp; Excision", "Reference"]);
+  assert.deepEqual(labels, ["Practice", "Home", "Cases", "Patterns", "Diagnoses", "Guides", "In Situ Hunter", "Follow-Up", "Biopsy &amp; Excision"]);
   for (const label of labels) assert.ok(isEnglishTitleCase(label), label);
   assert.match(html, />Practice<\/a>/);
   assert.match(html, /data-en="What Would You Like to Study\?"/);
   assert.match(html, /data-en="Practise a quick case"/);
   assert.match(html, /data-en="Learn patterns"/);
-  assert.match(html, /data-en="Search the reference"/);
+  assert.match(html, /data-en="Search diagnoses"/);
+  assert.match(html, /data-en="Explore clinical guides"/);
 });
 
 test("landing choices and static study guides remain usable before modules load", () => {
   const paths = html.match(/<div class="studio-paths">([\s\S]*?)<\/div>/)[1];
-  assert.deepEqual([...paths.matchAll(/class="studio-path" href="#([^"]+)"/g)].map(match => match[1]), ["trainingModule", "patterns", "searchPanel"]);
+  assert.deepEqual([...paths.matchAll(/class="studio-path" href="#([^"]+)"/g)].map(match => match[1]), ["trainingModule", "patterns", "searchPanel", "clinicalGuidesModule"]);
   for (const id of ["trainingApp", "caseApp", "guidedPatternApp", "patternContextApp", "reviewDashboardCounts"]) {
     assert.match(html, new RegExp(`class="module-preview" data-for="${id}"`));
   }

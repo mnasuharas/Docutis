@@ -595,35 +595,6 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
   .biopsy-step-img { height: auto; max-height: 260px; }
 }
 
-.guide-entry-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 14px;
-}
-.guide-entry-grid .nail-entry-card { margin-top: 0; }
-.nail-entry-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 14px;
-  padding: 14px 18px;
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--brand-red);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--brand-ink);
-  text-decoration: none;
-  box-shadow: var(--shadow-subtle);
-  transition: border-color .15s ease, transform .15s ease;
-}
-.nail-entry-card:hover { border-color: var(--brand-red); transform: translateY(-1px); text-decoration: none; }
-.nail-entry-card:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
-.nail-entry-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.nail-entry-copy strong { font-size: 1rem; font-weight: 800; color: var(--brand-ink); }
-.nail-entry-copy span { font-size: .875rem; color: var(--color-text-secondary); line-height: 1.4; }
-.nail-entry-arrow { font-size: 1.25rem; font-weight: 700; color: var(--brand-red); flex-shrink: 0; }
 
 .nail-module { max-width: 1120px; margin: 0 auto 48px; }
 .nail-header { margin-bottom: 18px; }
@@ -747,7 +718,6 @@ body[data-studio-view] .notice { margin-top: 36px; font-size: .78rem; color: var
 .praxis-tool-links a { min-height: 44px; }
 
 @media (max-width: 760px) {
-  .guide-entry-grid { grid-template-columns: minmax(0, 1fr); }
   .hair-basics-grid { grid-template-columns: minmax(0, 1fr); }
   .nail-anatomy-grid { grid-template-columns: minmax(0, 1fr); }
   .nail-detail { padding: 16px; }
@@ -838,21 +808,54 @@ body { background: var(--bento-canvas); }
   .training-case > .training-actions { border-radius: 28px; }
 }
 
-/* Phone bottom tab bar */
+/* Phone bottom tab bar (5 primary destinations) */
 .bottom-tabs { display: none; }
 @media (max-width: 700px) {
   .site-header { position: static; }
-  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
-  .bottom-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--color-surface); border-top: 1px solid var(--color-border); box-shadow: 0 -8px 24px rgba(20, 21, 23, .06); }
-  .bottom-tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; border-radius: 14px; color: var(--color-text-secondary); font-size: .7rem; font-weight: 700; text-decoration: none; text-align: center; }
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+  .bottom-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--color-surface); border-top: 1px solid var(--color-border); box-shadow: 0 -8px 24px rgba(20, 21, 23, .06); }
+  .bottom-tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 50px; padding: 4px 2px; border-radius: 12px; color: var(--color-text-secondary); font-size: clamp(.625rem, 2.75vw, .72rem); line-height: 1.15; font-weight: 700; text-decoration: none; text-align: center; }
+  .bottom-tabs a span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bottom-tabs a[aria-current="page"] { color: var(--brand-red-strong); background: var(--brand-red-soft); }
   .bottom-tabs a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
-  .bottom-tabs svg { width: 22px; height: 22px; }
-  .training-case > .training-actions { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+  .bottom-tabs svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .training-case > .training-actions { position: sticky; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
   .studio-path { min-height: 0; flex-direction: row; align-items: center; }
   .studio-path .studio-arrow { align-self: center; }
 }
-@media (prefers-reduced-motion: reduce) { .bottom-tabs a { transition: none; } }
+@media (max-width: 350px) {
+  .bottom-tabs { padding-inline: 2px; gap: 1px; }
+  .bottom-tabs a { font-size: .61rem; padding-inline: 1px; }
+  .bottom-tabs svg { width: 19px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .bottom-tabs a, .guide-card, .guide-practice-cta { transition: none; transform: none; } }
+
+/* Clinical Guides Hub */
+.guides-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.guide-card { display: flex; align-items: flex-start; gap: 16px; min-width: 0; padding: 20px 22px; border: 1px solid var(--color-border); border-radius: var(--bento-radius, 20px); background: var(--color-surface); color: var(--color-text); text-decoration: none; box-shadow: var(--shadow-subtle); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.guide-card:hover { border-color: var(--brand-red); box-shadow: var(--shadow-raised); transform: translateY(-2px); text-decoration: none; }
+.guide-card:focus-visible, .guide-practice-cta:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.guide-card-icon { flex: 0 0 44px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 13px; background: var(--brand-red-soft); color: var(--brand-red-strong); }
+.guide-card-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.guide-card-copy { display: flex; flex-direction: column; gap: 5px; flex: 1 1 auto; min-width: 0; }
+.guide-card-copy h3 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.25; color: var(--brand-ink); }
+.guide-card-copy p { margin: 0; font-size: .9rem; line-height: 1.48; color: var(--color-text-secondary); }
+.guide-card-arrow { flex: 0 0 auto; align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bento-canvas, #f5f1ec); color: var(--brand-red-strong); font-size: 1.05rem; font-weight: 700; }
+.guide-card:hover .guide-card-arrow { background: var(--brand-red); color: #fff; }
+@media (max-width: 700px) {
+  .guides-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .guide-card { padding: 16px; gap: 13px; border-radius: 18px; }
+  .guide-card-icon { flex-basis: 40px; width: 40px; height: 40px; border-radius: 11px; }
+  .guide-card-icon svg { width: 21px; height: 21px; }
+  .guide-card-arrow { width: 30px; height: 30px; font-size: .95rem; }
+}
+.card-footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; }
+.card-footer-meta .icd { margin-top: 0; }
+.card-case-count { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--brand-red-soft); color: var(--brand-red-strong); font-size: .75rem; font-weight: 700; line-height: 1.3; }
+.guide-practice-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 18px; padding: 14px 18px; border: 1px solid var(--color-border); border-left: 4px solid var(--brand-red); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-subtle); }
+.guide-practice-bar p { margin: 0; font-size: .9rem; color: var(--color-text-secondary); }
+.guide-practice-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 16px; border-radius: 999px; background: var(--brand-red); color: #fff; font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
+.guide-practice-cta:hover { background: var(--brand-red-strong); color: #fff; text-decoration: none; }
 
 /* ===== Bento inner pages (2026-12-25) =====
    Case collection, pattern hub, condition record and follow-up screens use the

@@ -124,6 +124,7 @@
   // Dictionaries arrive on demand. Rebuild only when one is replaced, rather
   // than translating and normalizing every title on every search keystroke.
   let germanSearchIndex;
+  let germanNameMap;
   let indexedGermanReference;
   let indexedGermanLocale;
   let indexedTurkishLocale;
@@ -132,20 +133,27 @@
       indexedTurkishLocale = window.DOCUTIS_CLINICAL_LOCALE;
       searchIndex = buildSearchIndex();
       germanSearchIndex = null;
+      germanNameMap = null;
     }
     const reference = window.DOCUTIS_GERMAN_REFERENCE;
     const locale = window.DOCUTIS_GERMAN_LOCALE;
     if (document.documentElement?.lang !== "de" || !reference) return searchIndex;
     if (!germanSearchIndex || reference !== indexedGermanReference || locale !== indexedGermanLocale) {
-      germanSearchIndex = searchIndex.map(({ disease, fields }) => ({
-        disease,
-        fields: fields.concat([
-          ...[disease.name, categoryTitle(disease.category), subcategoryTitle(disease.subcategory)]
-            .map(label => reference[label] || locale?.[label]),
-          // Match the aliases already displayed in the German condition detail.
-          reference[`Alternative name: ${disease.alternative}`]?.replace(/^Alternativbezeichnung:\s*/, "")
-        ].filter(Boolean).map(normalizeSearch))
-      }));
+      germanNameMap = new Map();
+      germanSearchIndex = searchIndex.map(({ disease, fields }) => {
+        const deName = reference[disease.name] || locale?.[disease.name];
+        if (deName) germanNameMap.set(disease.id, deName);
+        return {
+          disease,
+          fields: fields.concat([
+            deName,
+            ...[categoryTitle(disease.category), subcategoryTitle(disease.subcategory)]
+              .map(label => reference[label] || locale?.[label]),
+            // Match the aliases already displayed in the German condition detail.
+            reference[`Alternative name: ${disease.alternative}`]?.replace(/^Alternativbezeichnung:\s*/, "")
+          ].filter(Boolean).map(normalizeSearch))
+        };
+      });
       indexedGermanReference = reference;
       indexedGermanLocale = locale;
     }
@@ -201,7 +209,67 @@
     hideDetails({ restoreFocus: true });
   }
 
-  function createCard(disease) {
+  function activeLang() {
+    const lang = document.documentElement?.lang;
+    return lang === "tr" || lang === "de" ? lang : "en";
+  }
+
+  function localizedDiseaseName(disease) {
+    const lang = activeLang();
+    if (lang === "tr") {
+      return window.DOCUTIS_LOCALE?.conditionName?.(disease.name) || window.DOCUTIS_LOCALE?.translate?.(disease.name) || disease.name;
+    }
+    if (lang === "de") {
+      if (!germanNameMap && window.DOCUTIS_GERMAN_REFERENCE) currentSearchIndex();
+      return germanNameMap?.get(disease.id) || disease.name;
+    }
+    return disease.name;
+  }
+
+  function sortDiseasesAlphabetically(list) {
+    const lang = activeLang();
+    const collator = typeof Intl === "object" && Intl.Collator
+      ? new Intl.Collator(lang, { sensitivity: "base", numeric: true })
+      : null;
+    return list.slice().sort((a, b) => {
+      const nameA = localizedDiseaseName(a);
+      const nameB = localizedDiseaseName(b);
+      return collator ? collator.compare(nameA, nameB) : nameA.localeCompare(nameB, lang);
+    });
+  }
+
+  function buildCaseCountMap() {
+    const cases = (window.DOCUTIS_CASE_INDEX || window.DOCUTIS_CASES)?.cases;
+    const counts = new Map();
+    if (!Array.isArray(cases)) return counts;
+    const seenIds = new Set();
+    const seenLesions = new Set();
+    for (const item of cases) {
+      if (!item || !item.diseaseId) continue;
+      if (item.id) {
+        if (seenIds.has(item.id)) continue;
+        seenIds.add(item.id);
+      }
+      const duplicateKey = window.DOCUTIS_LESIONS?.idOf?.(item.id) || item.duplicateOf || item.sameLesionAs || item.duplicateLesionId;
+      if (duplicateKey) {
+        if (seenLesions.has(duplicateKey)) continue;
+        seenLesions.add(duplicateKey);
+      } else if (item.id) {
+        seenLesions.add(item.id);
+      }
+      counts.set(item.diseaseId, (counts.get(item.diseaseId) || 0) + 1);
+    }
+    return counts;
+  }
+
+  function formatCaseCount(count) {
+    const lang = activeLang();
+    if (lang === "tr") return `${count} vaka`;
+    if (lang === "de") return `${count} ${count === 1 ? "Fall" : "Fälle"}`;
+    return `${count} ${count === 1 ? "case" : "cases"}`;
+  }
+
+  function createCard(disease, caseCounts) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "card";
@@ -210,7 +278,16 @@
     appendTextElement(card, "span", disease.name, "card-title");
     appendTextElement(card, "span", subcategoryTitle(disease.subcategory), "subcategory-label");
     appendTextElement(card, "span", disease.description, "card-description");
-    appendTextElement(card, "span", compactCodingLabel(disease), "icd");
+    const footer = document.createElement("span");
+    footer.className = "card-footer-meta";
+    appendTextElement(footer, "span", compactCodingLabel(disease), "icd");
+    const caseCount = caseCounts ? (caseCounts.get(disease.id) || 0) : 0;
+    if (caseCount > 0) {
+      const badge = appendTextElement(footer, "span", formatCaseCount(caseCount), "card-case-count");
+      badge.setAttribute("data-no-translate", "");
+      badge.dataset.caseCount = String(caseCount);
+    }
+    card.appendChild(footer);
     card.addEventListener("click", () => {
       lastOpenedCard = card;
       showDisease(disease.id, { updateUrl: true });
@@ -219,9 +296,11 @@
   }
 
   let renderedMatches;
-  // While searching, a guide stays above the results only if it matches the query.
-  // With no matching condition, every guide stays available as a next step.
+  let renderedLang;
+  let renderedCaseTotal = -1;
+  // Kept for backwards-compatibility when a test harness mounts legacy guideEntries.
   function updateGuideEntries(conditionCount) {
+    if (!guideCards.length) return;
     const terms = normalizeSearch(searchInput.value).split(" ").filter(Boolean);
     guideCards.forEach(card => {
       const text = normalizeSearch(Array.from(card.querySelectorAll("strong"))
@@ -234,14 +313,20 @@
 
   function renderCards(options = {}) {
     const matches = filteredDiseases();
-    if (options.preserveDetails && matches.length === renderedMatches?.length &&
+    const lang = activeLang();
+    const caseCounts = buildCaseCountMap();
+    const caseTotal = caseCounts.size;
+    if (options.preserveDetails && !options.force && renderedLang === lang && renderedCaseTotal === caseTotal &&
+        matches.length === renderedMatches?.length &&
         matches.every((disease, index) => disease === renderedMatches[index])) return;
     renderedMatches = matches;
+    renderedLang = lang;
+    renderedCaseTotal = caseTotal;
     const focusedCard = options.preserveDetails && document.activeElement?.dataset?.conditionId;
     const openedCard = options.preserveDetails && lastOpenedCard?.dataset.conditionId;
     const sections = [];
     data.categories.forEach(category => {
-      const categoryDiseases = matches.filter(disease => disease.category === category.id);
+      const categoryDiseases = sortDiseasesAlphabetically(matches.filter(disease => disease.category === category.id));
       if (!categoryDiseases.length) return;
       const section = document.createElement("section");
       section.className = "category-section";
@@ -250,7 +335,7 @@
       heading.id = `category-${category.id}`;
       const grid = document.createElement("div");
       grid.className = "category-grid";
-      categoryDiseases.forEach(disease => grid.appendChild(createCard(disease)));
+      categoryDiseases.forEach(disease => grid.appendChild(createCard(disease, caseCounts)));
       section.appendChild(grid);
       sections.push(section);
     });
@@ -718,7 +803,11 @@
       link.addEventListener("click", event => {
         if (event && typeof event.preventDefault === "function") event.preventDefault();
         if (step.kind === "quiz") window.DOCUTIS_QUIZ_APP?.openQuestion?.(step.assetId);
-        if (step.kind === "follow-up") window.DOCUTIS_NACHSORGE_APP?.openProtocol?.(step.assetId);
+        if (step.kind === "follow-up") {
+          const openFollowUp = () => window.DOCUTIS_NACHSORGE_APP?.openProtocol?.(step.assetId);
+          if (window.DOCUTIS_NACHSORGE_APP) openFollowUp();
+          else window.DOCUTIS_LOAD_NACHSORGE?.().then(openFollowUp).catch(() => {});
+        }
         if (step.kind === "case") openCaseId(step.assetId);
         const target = document.getElementById(step.targetId);
         if (target) {
@@ -765,9 +854,19 @@
     return true;
   }
 
+  const GUIDE_LINKS = [
+    ["scalpHairModule", new Set(["alopecia-areata", "androgenetic-alopecia", "tinea-capitis", "pediculosis-capitis", "telogen-effluvium"])],
+    ["nailChangesModule", new Set(["onychomycosis", "nail-psoriasis", "chronic-paronychia", "nail-lichen-planus"])]
+  ];
+  const saveRefCtx = id => { try { window.sessionStorage?.setItem("docutis-ref-context-v1", JSON.stringify({ conditionId: id || null, query: searchInput?.value || "", category: activeCategory || "all", scrollY: window.scrollY || 0 })); } catch (_) {} };
+  const guideLabel = id => {
+    const g = (window.DOCUTIS_GUIDES_REGISTRY || []).find(x => x.id === id);
+    const i = activeLang() === "tr" ? 1 : activeLang() === "de" ? 2 : 0;
+    return (g ? g.title[i] : id) + " →";
+  };
+
   function addCrossLinks(parent, disease) {
-    const links = disease.crossLinks;
-    if (!links) return;
+    const links = disease.crossLinks || {};
     const entries = [
       ...(links.cases || []).map(id => ({ label: "Practice case", href: "#caseModule", kind: "case", id })),
       ...(links.patterns || []).map(id => ({ label: "Dermoscopy pattern", href: "#guidedPatternModule", kind: "pattern", id })),
@@ -775,6 +874,10 @@
       ...(links.praxis || []).map(id => ({ label: "Practice chapter", href: `praxis.html?chapter=${encodeURIComponent(id)}`, kind: "praxis", id })),
       ...(links.handouts || []).map(id => ({ label: "Patient information", href: `praxis.html?handout=${encodeURIComponent(id)}`, kind: "handout", id }))
     ];
+    GUIDE_LINKS.forEach(([gid, ids]) => { if (ids.has(disease.id)) entries.push({ label: guideLabel(gid), href: `#${gid}`, kind: "guide" }); });
+    if (/topical\s+(?:cortico)?steroid/i.test(JSON.stringify(disease.treatment || "") + JSON.stringify(disease.clinicalProfile?.treatment || ""))) {
+      entries.push({ label: guideLabel("topicalGuideModule"), href: "#topicalGuideModule", kind: "guide" });
+    }
     if (!entries.length) return;
     const section = document.createElement("section");
     section.className = "detail-section";
@@ -785,13 +888,17 @@
     for (const item of entries) {
       const li = document.createElement("li");
       li.className = "learning-path-step";
-      const a = appendTextElement(li, "a", `${item.label}: ${item.id}`, "learning-path-link");
+      const a = appendTextElement(li, "a", item.kind === "guide" ? item.label : `${item.label}: ${item.id}`, "learning-path-link");
       a.href = item.href;
-      if (item.kind === "case") {
+      if (item.kind === "guide") a.setAttribute("data-no-translate", "");
+      if (item.kind === "case" || item.kind === "guide") {
         a.addEventListener("click", event => {
-          if (event?.preventDefault) event.preventDefault();
-          window.location.hash = "#caseModule";
-          openCaseId(item.id);
+          saveRefCtx(disease.id);
+          if (item.kind === "case") {
+            event?.preventDefault?.();
+            window.location.hash = "#caseModule";
+            openCaseId(item.id);
+          }
         });
       }
       list.appendChild(li);
@@ -1192,14 +1299,44 @@
     const language = document.documentElement?.lang;
     const reference = window.DOCUTIS_GERMAN_REFERENCE;
     const locale = window.DOCUTIS_GERMAN_LOCALE;
-    const changed = (searchLanguage !== language && (language === "de" || searchLanguage === "de")) ||
+    const changed = searchLanguage !== language ||
       (language === "de" && (reference !== searchGermanReference || locale !== searchGermanLocale));
     searchLanguage = language;
     searchGermanReference = reference;
     searchGermanLocale = locale;
-    if (changed && normalizeSearch(searchInput.value)) renderCards({ preserveDetails: true });
+    if (changed) renderCards({ preserveDetails: true, force: true });
   };
-  window.DOCUTIS_SEARCH = Object.freeze({ normalize: normalizeSearch });
+  window.DOCUTIS_REFRESH_CASE_COUNTS = function () {
+    renderCards({ preserveDetails: true, force: true });
+  };
+  window.DOCUTIS_RESTORE_REFERENCE_CONTEXT = function () {
+    try {
+      const raw = window.sessionStorage?.getItem("docutis-ref-context-v1");
+      if (!raw) return false;
+      const ctx = JSON.parse(raw);
+      window.sessionStorage.removeItem("docutis-ref-context-v1");
+      if (ctx.category && ctx.category !== activeCategory) {
+        activeCategory = ctx.category;
+        filtersElement?.querySelectorAll("button").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
+        });
+      }
+      if (typeof ctx.query === "string" && searchInput && searchInput.value !== ctx.query) {
+        searchInput.value = ctx.query;
+      }
+      renderCards({ preserveUrl: true, preserveDetails: true, force: true });
+      if (ctx.conditionId && ctx.conditionId !== displayedCondition) {
+        showDisease(ctx.conditionId, { updateUrl: false });
+      }
+      if (typeof ctx.scrollY === "number" && ctx.scrollY > 0 && typeof window.scrollTo === "function") {
+        window.requestAnimationFrame?.(() => window.scrollTo(0, ctx.scrollY));
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  };
+  window.DOCUTIS_SEARCH = Object.freeze({ normalize: normalizeSearch, sortDiseases: sortDiseasesAlphabetically, caseCounts: buildCaseCountMap });
   window.DOCUTIS_REFRESH_LEARNING_PATH = function () {
     if (!displayedCondition || detailsElement.hidden) return;
     const path = document.getElementById("detail-learning-path");

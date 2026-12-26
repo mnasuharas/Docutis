@@ -369,6 +369,20 @@
     renderAnatomyDiagram(root);
     renderRedFlags(root, data);
 
+    const practiceBar = el(root, "div", "", "guide-practice-bar");
+    el(practiceBar, "p", lang() === "tr"
+      ? "Tırnak bulgularını görselli onikoskopi vakalarıyla pekiştirin."
+      : lang() === "de"
+        ? "Vertiefen Sie Nagelbefunde mit bebilderten Onychoskopie-Übungsfällen."
+        : "Reinforce nail findings with illustrated onychoscopy teaching cases.");
+    el(practiceBar, "a", lang() === "tr"
+      ? "İlgili vakalarla pratik yap →"
+      : lang() === "de"
+        ? "Mit passenden Fällen üben →"
+        : "Practise related cases →", "guide-practice-cta", {
+      href: "?hairnailDomain=nail#hairnailCasesModule"
+    });
+
     // Filter + search toolbar
     const controls = el(root, "div", "", "nail-controls");
     const hasDiagnoses = data.records.some(r => r.group === "diagnosis");

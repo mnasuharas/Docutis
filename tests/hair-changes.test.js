@@ -24,7 +24,7 @@ test("hair-data.js and hair-app.js are lazy-loaded inside <template id=\"hairScr
   assert.ok(tpl, "hairScripts template must exist");
   assert.match(tpl[1], /hair-data\.js/);
   assert.match(tpl[1], /hair-app\.js/);
-  assert.match(html, /class="[^"]*hair-entry-card[^"]*"/);
+  assert.match(html, /id="clinicalGuidesModule"[\s\S]*href="#scalpHairModule"/);
   assert.match(html, /<section id="scalpHairModule"/);
   assert.match(html, /<div id="scalpHairApp"/);
 });
