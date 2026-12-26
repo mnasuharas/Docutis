@@ -610,6 +610,14 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       line.appendChild(link);
+      if (entry.licenseUrl) {
+        const licence = element("a", entry.license);
+        licence.href = entry.licenseUrl;
+        licence.target = "_blank";
+        licence.rel = "noopener noreferrer";
+        line.appendChild(element("span", " · "));
+        line.appendChild(licence);
+      }
       sources.appendChild(line);
     });
     reveal.appendChild(sources);

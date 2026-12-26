@@ -761,7 +761,50 @@
     return dialog;
   }
 
+  /* One complete image credit: author, source, licence link, change note, ShareAlike notice.
+     blind: hides the source name and link, because an article title can give away the diagnosis. */
+  const CREDIT_TEXT = {
+    summary: { en: "Image credit and licence", tr: "Görsel kaynağı ve lisansı", de: "Bildnachweis und Lizenz" },
+    source: { en: "Source", tr: "Kaynak", de: "Quelle" },
+    changed: { en: "Changed by Docutis (cropped or re-encoded)", tr: "Docutis tarafından değiştirildi (kırpıldı veya yeniden kodlandı)", de: "Von Docutis bearbeitet (zugeschnitten oder neu kodiert)" },
+    shareAlike: { en: "This adapted image is licensed under", tr: "Bu uyarlanmış görselin lisansı:", de: "Diese bearbeitete Aufnahme steht unter" },
+    later: { en: "The source opens after your answer.", tr: "Kaynak, yanıtından sonra açılır.", de: "Die Quelle erscheint nach Ihrer Antwort." }
+  };
+  // The file name on Wikimedia Commons is the title of the work; CC licences before 4.0 ask for the title.
+  function workTitle(url) {
+    const name = /commons\.wikimedia\.org\/wiki\/File:([^?#]+)/.exec(url || "");
+    try { return name ? `“${decodeURIComponent(name[1]).replace(/_/g, " ").replace(/\.\w{3,4}$/, "")}”` : ""; } catch { return ""; }
+  }
+  function imageCredit(image, options = {}) {
+    const lang = ["tr", "de"].includes(document.documentElement?.lang) ? document.documentElement.lang : "en";
+    const say = key => CREDIT_TEXT[key][lang];
+    const box = document.createElement("details");
+    box.className = "acf-fold dv-credit";
+    box.setAttribute("data-no-translate", "");
+    const summary = document.createElement("summary");
+    summary.textContent = say("summary");
+    const line = document.createElement("p");
+    const link = (label, href) => {
+      if (!/^https?:\/\//.test(href || "")) return document.createTextNode(label);
+      const a = document.createElement("a");
+      a.textContent = label; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+      return a;
+    };
+    const parts = [document.createTextNode(image.creator || image.author || image.credit || image.attribution || "")];
+    if (!options.blind && image.sourceUrl) parts.push(link(image.source || workTitle(image.sourceUrl) || say("source"), image.sourceUrl));
+    if (image.license) parts.push(link(image.license, image.licenseUrl));
+    if (image.modificationStatus && image.modificationStatus !== "unmodified") {
+      parts.push(document.createTextNode(say("changed")));
+      if (/BY-SA/i.test(image.license || "")) parts.push(document.createTextNode(`${say("shareAlike")} ${image.license}`));
+    }
+    if (options.blind) parts.push(document.createTextNode(say("later")));
+    parts.forEach((part, index) => { if (index) line.append(" · "); line.append(part); });
+    box.append(summary, line);
+    return box;
+  }
+
   return Object.freeze({
+    imageCredit,
     create,
     openModal,
     stateFor,
