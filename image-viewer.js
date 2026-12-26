@@ -35,6 +35,9 @@
     reset: ["Reset zoom", "Yakınlaştırmayı sıfırla", "Zurücksetzen"],
     lens: ["Magnifier", "Büyüteç", "Lupe"],
     annotation: ["Verified annotations", "Doğrulanmış işaretlemeler", "Geprüfte Markierungen"],
+    draft: ["Draft annotations", "Taslak işaretlemeler", "Markierungen im Entwurf"],
+    noDraft: ["No annotations in this draft.", "Bu taslakta işaretleme yok.", "Dieser Entwurf enthält keine Markierungen."],
+    draw: ["Select a point or enter its coordinates below.", "Bir nokta seçin veya aşağıya koordinatlarını girin.", "Wählen Sie einen Punkt oder geben Sie unten seine Koordinaten ein."],
     noROI: [
       "No verified annotations for this image.",
       "Bu görsel için doğrulanmış işaretleme yok.",
@@ -94,45 +97,71 @@
     transforms.clear();
   }
 
-  function isValidPointPair(pair) {
-    return Array.isArray(pair) && pair.length === 2 && Number.isFinite(pair[0]) && Number.isFinite(pair[1]);
-  }
-
+  // Workbench paths are absolute vertex lists. Legacy reviewed SVG paths can also contain curves.
   function validateAnnotationGeometry(item) {
     if (!item || typeof item !== "object") return false;
+    const d = item.imageDimensions;
+    if (d && (!Number.isSafeInteger(d.width) || d.width <= 0 || !Number.isSafeInteger(d.height) || d.height <= 0)) return false;
+    const inside = (x, y) => Number.isFinite(x) && Number.isFinite(y) && x >= 0 && y >= 0 &&
+      (!d || (x <= d.width && y <= d.height));
     const kind = item.type || (typeof item.path === "string" ? "path" : "");
-    if (kind === "point") return Number.isFinite(item.x) && Number.isFinite(item.y);
-    if (kind === "arrow") return Number.isFinite(item.x1) && Number.isFinite(item.y1) && Number.isFinite(item.x2) && Number.isFinite(item.y2);
-    if (kind === "polyline") return Array.isArray(item.points) && item.points.length >= 2 && item.points.every(isValidPointPair);
-    if (kind === "polygon") return Array.isArray(item.points) && item.points.length >= 3 && item.points.every(isValidPointPair);
-    if (kind === "path") return typeof item.path === "string" && item.path.trim().length > 0;
-    return false;
+    if (kind === "point") return inside(item.x, item.y);
+    if (kind === "arrow") return inside(item.x1, item.y1) && inside(item.x2, item.y2) && (item.x1 !== item.x2 || item.y1 !== item.y2);
+    if (kind === "path") {
+      if (typeof item.path !== "string" || !/^\s*[Mm][\s,0-9.eE+\-]+[LlHhVvQqTtSsCcAa][MmLlHhVvQqTtSsCcAaZz\s,0-9.eE+\-]+$/.test(item.path)) return false;
+      if (!item.points) {
+        // Bound workbench paths must carry inspectable vertices. Older SVG records predate that field.
+        if (item.sourceFingerprint) return false;
+        const tokens = item.path.match(/[MmLlHhVvQqTtSsCcAaZz]|[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g) || [];
+        const counts = { M: 2, L: 2, H: 1, V: 1, Q: 4, T: 2, S: 4, C: 6, A: 7, Z: 0 };
+        let current;
+        for (let i = 0; i < tokens.length;) {
+          if (Object.hasOwn(counts, tokens[i].toUpperCase())) current = tokens[i++].toUpperCase();
+          if (!current) return false;
+          const size = counts[current];
+          if (!size) { current = null; continue; }
+          const args = tokens.slice(i, i + size).map(Number);
+          if (args.length !== size || !args.every(Number.isFinite)) return false;
+          i += size;
+        }
+        return true;
+      }
+      if (!Array.isArray(item.points) || item.points.some(pt => !Array.isArray(pt)) || item.path !== pathFromPoints(item.points)) return false;
+    } else if (kind !== "polyline" && kind !== "polygon") return false;
+    return Array.isArray(item.points) && item.points.length >= (kind === "polygon" ? 3 : 2) &&
+      item.points.every(pt => Array.isArray(pt) && pt.length === 2 && inside(...pt)) &&
+      new Set(item.points.map(pt => pt.join(","))).size >= (kind === "polygon" ? 3 : 2);
+  }
+
+  function pathFromPoints(points) {
+    return "M" + points.map(pt => pt.join(" ")).join(" L");
   }
 
   function validateAnnotationRecord(item, expectedImageId, options = {}) {
     if (!item || typeof item !== "object") return false;
-    if (expectedImageId && item.imageId !== expectedImageId) return false;
+    if (!item.imageId || (expectedImageId && item.imageId !== expectedImageId)) return false;
+    if (item.sourceFingerprint && !/^sha256:[a-f0-9]{64}$/.test(item.sourceFingerprint)) return false;
+    if (options.sourceFingerprint && item.sourceFingerprint !== options.sourceFingerprint) return false;
     if (item.coordinateSpace !== "natural-pixels") return false;
     if (!validateAnnotationGeometry(item)) return false;
     if (!options.allowDraft) {
       // Production mode: strictly requires verified clinician review + provenance metadata. Never auto-approve drafts.
       if (item.reviewStatus !== "clinician reviewed") return false;
-      if (!item.source || !item.reviewId) return false;
-      if (!item.reviewedAt && !item.reviewerId && !item.reviewerRole) {
-        // Legacy Phase 2.1 format allowed source + reviewId + clinician reviewed; keep backward compatible while supporting extended metadata.
-      }
-      if (item.reviewedAt && !/^\d{4}-\d{2}-\d{2}$/.test(String(item.reviewedAt))) return false;
-      if (item.imageDimensions) {
-        if (!(Number.isFinite(item.imageDimensions.width) && item.imageDimensions.width > 0 &&
-              Number.isFinite(item.imageDimensions.height) && item.imageDimensions.height > 0)) return false;
-      }
+      const present = value => typeof value === "string" && value.trim();
+      if (!present(item.source) || !present(item.reviewId)) return false;
+      if (item.decision && item.decision !== "approved") return false;
+      // Legacy source + reviewId records are still accepted. Versioned exports need explicit provenance.
+      if (item.sourceFingerprint && (!present(item.reviewerId) || !present(item.reviewerRole) || !item.reviewedAt ||
+          !item.imageDimensions || !Number.isSafeInteger(item.version) || item.version < 1)) return false;
+      if (item.reviewedAt && (!/^\d{4}-\d{2}-\d{2}$/.test(item.reviewedAt) ||
+          !Number.isFinite(Date.parse(item.reviewedAt)) || new Date(item.reviewedAt).toISOString().slice(0, 10) !== item.reviewedAt)) return false;
     }
     return true;
   }
 
   function filterVerifiedAnnotations(imageId, extraList, options = {}) {
     const source = [
-      ...(verifiedAnnotations[imageId] || []),
+      ...(Object.hasOwn(verifiedAnnotations, imageId) ? verifiedAnnotations[imageId] : []),
       ...(Array.isArray(extraList) ? extraList : [])
     ];
     return source.filter(item => validateAnnotationRecord(item, imageId, options));
@@ -147,7 +176,7 @@
     svg.setAttribute("viewBox", `0 0 ${naturalWidth} ${naturalHeight}`);
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", t("annotation", lang));
+    svg.setAttribute("aria-label", t(options.allowDraft ? "draft" : "annotation", lang));
     const unit = Math.max(2, Math.round(Math.min(naturalWidth, naturalHeight) * 0.008));
 
     for (const r of regions) {
@@ -205,12 +234,15 @@
         p.setAttribute("d", r.path);
         p.setAttribute("stroke-width", String(unit));
         g.appendChild(p);
+        const start = r.points?.[0] || r.path.match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g);
+        if (start) [lx, ly] = start.slice(0, 2).map(Number);
       }
 
-      if (showLabels && labelText && (lx || ly)) {
+      if (showLabels && labelText) {
         const txt = document.createElementNS(ns, "text");
         txt.setAttribute("x", String(Math.max(unit * 2, Math.min(naturalWidth - unit * 4, lx))));
         txt.setAttribute("y", String(Math.max(unit * 5, Math.min(naturalHeight - unit * 2, ly))));
+        if (lx > naturalWidth / 2) txt.setAttribute("text-anchor", "end");
         txt.setAttribute("font-size", String(Math.max(12, unit * 4.5)));
         txt.setAttribute("fill", "#ffffff");
         txt.setAttribute("stroke", "#101215");
@@ -250,6 +282,9 @@
     const lang = langCode(options.lang);
     const disclosed = Boolean(options.disclosed);
     const full = Boolean(options.full);
+    const allowDraft = disclosed && options.allowDraftAnnotations === true;
+    const draw = allowDraft && typeof options.onImagePoint === "function" ? options.onImagePoint : null;
+    let showLabels = options.showAnnotationLabels !== false;
     const onFullscreen = typeof options.onFullscreen === "function" ? options.onFullscreen : null;
     const onClose = typeof options.onClose === "function" ? options.onClose : null;
     const imgId = image.id || image.src || "image";
@@ -271,7 +306,7 @@
     stage.className = "dv-stage";
     stage.tabIndex = 0;
     stage.setAttribute("role", "group");
-    stage.setAttribute("aria-label", `${label}. ${t("hint", lang)}`);
+    stage.setAttribute("aria-label", `${label}. ${t(draw ? "draw" : "hint", lang)}`);
     stage.setAttribute("aria-keyshortcuts", "+ - 0 ArrowLeft ArrowRight ArrowUp ArrowDown L F");
 
     const plane = document.createElement("div");
@@ -299,7 +334,7 @@
     roiStatus.className = "dv-roi";
     roiStatus.setAttribute("role", "status");
     roiStatus.hidden = true;
-    roiStatus.textContent = t("noROI", lang);
+    roiStatus.textContent = t(allowDraft ? "noDraft" : "noROI", lang);
 
     stage.append(plane, glass, missing, roiStatus);
 
@@ -328,7 +363,7 @@
     bar.append(zoomOutBtn, scaleBtn, zoomInBtn, sep, lensBtn);
     let annotationBtn = null;
     if (disclosed) {
-      annotationBtn = makeToolButton("annotation", "target", t("annotation", lang), v.marks);
+      annotationBtn = makeToolButton("annotation", "target", t(allowDraft ? "draft" : "annotation", lang), v.marks);
       bar.appendChild(annotationBtn);
     }
     bar.appendChild(canvasBtn);
@@ -341,7 +376,15 @@
 
     rootEl.append(stage, bar);
 
-    const regions = disclosed ? filterVerifiedAnnotations(imgId, image.annotations, { allowDraft: Boolean(options.allowDraftAnnotations) }) : [];
+    const check = { allowDraft, sourceFingerprint: image.sourceFingerprint };
+    let regions = disclosed ? filterVerifiedAnnotations(imgId, image.annotations, check) : [];
+    if (allowDraft) {
+      rootEl.setDraftAnnotations = (items, labels = true) => {
+        regions = filterVerifiedAnnotations(imgId, items, check);
+        showLabels = labels;
+        paint();
+      };
+    }
     let lx;
     let ly;
     let lastTap = 0;
@@ -369,10 +412,14 @@
       lensBtn.setAttribute("aria-pressed", String(v.lens));
       canvasBtn.setAttribute("aria-pressed", String(v.dim));
       if (annotationBtn) annotationBtn.setAttribute("aria-pressed", String(v.marks));
-      roiStatus.hidden = !disclosed || !v.marks || regions.length > 0;
+      const visible = v.marks && photo.naturalWidth ? regions.filter(r =>
+        (!r.sourceFingerprint || r.sourceFingerprint === image.sourceFingerprint) &&
+        (!r.imageDimensions || (r.imageDimensions.width === photo.naturalWidth &&
+          r.imageDimensions.height === photo.naturalHeight))) : [];
+      roiStatus.hidden = !!draw || !disclosed || !v.marks || visible.length > 0 || !photo.naturalWidth;
       plane.querySelectorAll("svg.dv-roi-svg").forEach(node => node.remove());
-      if (disclosed && v.marks && regions.length && photo.naturalWidth) {
-        plane.appendChild(buildAnnotationSvg(regions, photo.naturalWidth, photo.naturalHeight, { lang, showLabels: options.showAnnotationLabels !== false }));
+      if (visible.length) {
+        plane.appendChild(buildAnnotationSvg(visible, photo.naturalWidth, photo.naturalHeight, { lang, showLabels, allowDraft }));
       }
       glass.hidden = !v.lens || !photo.naturalWidth || photo.hidden;
       if (!glass.hidden) {
@@ -424,7 +471,9 @@
       if (onFullscreen) {
         onFullscreen(image, disclosed);
       } else {
-        openModal([image], { disclosed, lang, title: label });
+        openModal([{ ...image, annotations: regions }], {
+          disclosed, lang, title: label, allowDraftAnnotations: allowDraft, showAnnotationLabels: showLabels
+        });
       }
     }
 
@@ -553,8 +602,17 @@
     });
 
     stage.addEventListener("pointerup", event => {
-      pointers.delete(event.pointerId);
-      if (dragged || v.lens || pointers.size) return;
+      if (!pointers.delete(event.pointerId) || dragged || v.lens || pointers.size) return;
+      if (draw) {
+        // The photo and SVG share one transformed plane. Coordinates are CSS pixels even at high DPR.
+        const rect = photo.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        if (x >= 0 && x <= 1 && y >= 0 && y <= 1 && photo.naturalWidth) {
+          draw([Math.round(x * photo.naturalWidth), Math.round(y * photo.naturalHeight)]);
+        }
+        return;
+      }
       const now = Date.now();
       if (now - lastTap < 340) {
         const [x, y] = pos(event);
@@ -624,6 +682,8 @@
     head.className = "dv-dialog-head";
     const heading = document.createElement("strong");
     heading.className = "dv-dialog-title";
+    dialog.setAttribute("aria-labelledby", "dv-dialog-title");
+    heading.id = "dv-dialog-title";
     heading.textContent = options.title || (isPair ? "Docutis Pro" : modalityLabel(list[0].type, lang));
     const closeBtn = makeToolButton("close", "close", t("close", lang));
     closeBtn.addEventListener("click", () => dialog.close());
@@ -657,6 +717,8 @@
           lang,
           disclosed,
           full: true,
+          allowDraftAnnotations: options.allowDraftAnnotations,
+          showAnnotationLabels: options.showAnnotationLabels,
           eager: true,
           onClose: targets.length === 1 ? () => dialog.close() : null
         });
@@ -705,6 +767,7 @@
     stateFor,
     resetAll,
     verifiedAnnotations,
+    pathFromPoints,
     validateAnnotationGeometry,
     validateAnnotationRecord,
     filterVerifiedAnnotations,

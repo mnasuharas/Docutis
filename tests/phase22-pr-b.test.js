@@ -43,9 +43,9 @@ test("Verified annotation engine validates points, arrows, polylines, polygons, 
   assert.deepEqual(viewer.verifiedAnnotations, {}, "production registry stays empty until clinician review");
 
   const baseMeta = {
-    imageId: "img-g25-01b",
+    imageId: "test-sheet",
     coordinateSpace: "natural-pixels",
-    source: "De Giorgi et al. 2026",
+    source: "Non-medical geometric fixture",
     reviewId: "rev-001",
     reviewerId: "clinician-1",
     reviewerRole: "Physician — Dermatology",
@@ -55,10 +55,10 @@ test("Verified annotation engine validates points, arrows, polylines, polygons, 
     reviewStatus: "clinician reviewed"
   };
 
-  const validPoint = { ...baseMeta, type: "point", x: 120, y: 140, label: "Dark dot" };
-  const validArrow = { ...baseMeta, type: "arrow", x1: 40, y1: 50, x2: 110, y2: 130, label: "Thickened line" };
-  const validPolyline = { ...baseMeta, type: "polyline", points: [[10, 20], [50, 60], [90, 80]], label: "Ridge" };
-  const validPolygon = { ...baseMeta, type: "polygon", points: [[20, 20], [100, 20], [80, 110]], label: "Atypical zone" };
+  const validPoint = { ...baseMeta, type: "point", x: 120, y: 140, label: "Centre" };
+  const validArrow = { ...baseMeta, type: "arrow", x1: 40, y1: 50, x2: 110, y2: 130, label: "Arrow" };
+  const validPolyline = { ...baseMeta, type: "polyline", points: [[10, 20], [50, 60], [90, 80]], label: "Line" };
+  const validPolygon = { ...baseMeta, type: "polygon", points: [[20, 20], [100, 20], [80, 110]], label: "Triangle" };
 
   // Draft and invalid entries MUST be rejected in production mode
   const draftPoint = { ...validPoint, reviewStatus: "draft — clinician review required" };
@@ -67,14 +67,14 @@ test("Verified annotation engine validates points, arrows, polylines, polygons, 
   const invalidPolygon = { ...validPolygon, points: [[10, 10], [20, 20]] }; // < 3 points
   const badDate = { ...validPoint, reviewedAt: "26/12/2026" };
 
-  const productionAccepted = viewer.filterVerifiedAnnotations("img-g25-01b", [
+  const productionAccepted = viewer.filterVerifiedAnnotations("test-sheet", [
     validPoint, validArrow, validPolyline, validPolygon,
     draftPoint, wrongImage, badCoordSpace, invalidPolygon, badDate
   ]);
   assert.equal(productionAccepted.length, 4, "only 4 clinician-reviewed natural-pixel primitives accepted");
 
   // Local clinician review workbench may preview draft geometry explicitly when allowDraft: true
-  const workbenchAccepted = viewer.filterVerifiedAnnotations("img-g25-01b", [draftPoint], { allowDraft: true });
+  const workbenchAccepted = viewer.filterVerifiedAnnotations("test-sheet", [draftPoint], { allowDraft: true });
   assert.equal(workbenchAccepted.length, 1);
 
   // Workbench HTML exists and explicitly preserves draft/production separation
@@ -191,7 +191,7 @@ test("Browser E2E: Interactive Dermoscopy Atlas navigation and SVG annotation ge
       document.body.appendChild(host);
       const viewerEl = window.DOCUTIS_VIEWER.create({
         id: 'test-img',
-        src: 'assets/media/cases/case-33-dermoscopy.jpg',
+        src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="teal"/></svg>'),
         type: 'dermoscopy',
         alt: 'Test',
         annotations: [{

@@ -3,286 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Docutis · Local Clinician Annotation &amp; Review Workbench</title>
+  <title>Docutis · Annotation workbench</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
-  <link rel="stylesheet" href="academy.css?v=phase21-20261226">
-  <link rel="stylesheet" href="academy-modules.css?v=phase22-20261226">
-  <style>
-    .wb-shell { max-width: 1320px; margin: 0 auto; padding: 20px; font: 15px/1.55 system-ui, sans-serif; }
-    .wb-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 20px; align-items: start; }
-    .wb-canvas-wrap { position: relative; background: #101215; border-radius: 16px; overflow: hidden; border: 1px solid var(--ac-line); }
-    .wb-canvas-wrap img { display: block; width: 100%; height: auto; filter: none !important; user-select: none; }
-    .wb-canvas-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .wb-panel { background: var(--ac-panel); border: 1px solid var(--ac-line); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-    .wb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-    .wb-input, .wb-textarea { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--ac-line); background: var(--ac-paper); color: var(--ac-ink); font: inherit; }
-    .wb-list-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--ac-line); border-radius: 12px; margin-bottom: 6px; }
-    .wb-code { width: 100%; min-height: 150px; font: 12px/1.45 ui-monospace, SFMono-Regular, monospace; padding: 10px; border-radius: 12px; border: 1px solid var(--ac-line); background: var(--ac-paper); color: var(--ac-ink); }
-    @media (max-width: 900px) { .wb-grid { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="academy.css?v=integration-221">
+  <link rel="stylesheet" href="annotation-workbench.css?v=integration-221">
   <script src="case-index.js?v=consent-split-20261225" defer></script>
-  <script src="image-viewer.js?v=phase21-20261226" defer></script>
+  <script src="case-loader.js?v=phase22-20261226" defer></script>
+  <script src="image-viewer.js?v=integration-221" defer></script>
+  <script src="annotation-workbench.js?v=integration-221" defer></script>
 </head>
 <body>
-  <main class="wb-shell">
-    <header class="wb-panel">
-      <p class="aca-eyebrow">Docutis Governance · Local-Only Clinician Tool (Zero Backend)</p>
-      <h1 style="margin:0 0 8px;">Clinician Annotation &amp; Review Workbench</h1>
-      <p class="aca-callout is-caution">
-        <strong>Governance Rule:</strong> Draft annotations stay strictly local in this browser (<code>docutis-draft-annotations-v1</code>) and are <strong>never</strong> published automatically to production learners. Only an authorized clinician may inspect, correct, approve, or reject annotations and export a versioned decision JSON for repository review.
-      </p>
+  <main class="wb-shell" data-storage="docutis-draft-annotations-v1" data-space="natural-pixels">
+    <header>
       <div class="wb-row">
-        <label for="wbCaseSelect"><strong>Case:</strong></label>
-        <select id="wbCaseSelect" class="acf-select"></select>
-        <label for="wbImageSelect"><strong>Image:</strong></label>
-        <select id="wbImageSelect" class="acf-select"></select>
-        <a class="acf-btn" href="index.html#focusModule">← Back to Docutis Academy</a>
+        <a href="index.html#focusModule" class="brand">Docutis Academy</a>
+        <a id="wbReviewLink" href="clinician-review-workbench.html" data-word="review"></a>
+        <label><span data-word="language"></span>
+          <select id="wbLanguage">
+            <option value="en" lang="en">English</option>
+            <option value="tr" lang="tr">Türkçe</option>
+            <option value="de" lang="de">Deutsch</option>
+          </select>
+        </label>
+      </div>
+      <h1 data-word="title">Annotation workbench</h1>
+      <p data-word="privacy"></p>
+      <div class="wb-row">
+        <label><span data-word="case"></span> <select id="wbCaseSelect"></select></label>
+        <label><span data-word="image"></span> <select id="wbImageSelect"></select></label>
       </div>
     </header>
-
+    <div id="wbNotice" role="alert"></div>
     <div class="wb-grid">
-      <section class="wb-panel">
+      <section>
+        <h2 data-word="draw"></h2>
         <div class="wb-row">
-          <label for="wbTool"><strong>Primitive:</strong></label>
-          <select id="wbTool" class="acf-select">
-            <option value="point">Point (1 click)</option>
-            <option value="arrow">Arrow (2 clicks: tail → tip)</option>
-            <option value="polyline">Polyline (multi-click + Finish)</option>
-            <option value="polygon">Polygon (3+ clicks + Finish)</option>
-          </select>
-          <button type="button" id="wbFinishShape" class="acf-btn">Finish shape</button>
-          <button type="button" id="wbCancelShape" class="acf-btn">Cancel</button>
-          <label><input type="checkbox" id="wbToggleLabels" checked> Show labels</label>
-          <label><input type="checkbox" id="wbToggleOverlay" checked> Show overlay</label>
+          <label><span data-word="tool"></span>
+            <select id="wbTool">
+              <option value="point" data-word="point"></option>
+              <option value="arrow" data-word="arrow"></option>
+              <option value="polyline" data-word="polyline"></option>
+              <option value="polygon" data-word="polygon"></option>
+              <option value="path" data-word="path"></option>
+            </select>
+          </label>
+          <label><span data-word="label"></span> <input type="text" id="wbLabelInput" maxlength="120"></label>
+          <label><input type="checkbox" id="wbToggleLabels" checked> <span data-word="labels"></span></label>
         </div>
+        <p data-word="instructions"></p>
+        <div id="wbStage"></div>
         <div class="wb-row">
-          <input type="text" id="wbLabelInput" class="wb-input" placeholder="Optional clinical label (e.g. Atypical pigment network)">
+          <button type="button" id="wbFinishShape" data-word="finish" disabled></button>
+          <button type="button" id="wbCancelShape" data-word="cancel" disabled></button>
+          <p id="wbProgress" role="status"></p>
         </div>
-        <div class="wb-canvas-wrap" id="wbStage">
-          <img id="wbImg" alt="Selected clinical or dermoscopic image for natural-pixel annotation">
-        </div>
-        <p id="wbImgMeta" class="acc-side-sub" style="margin-top:8px;"></p>
+        <form id="wbCoordinates" class="wb-row">
+          <label>X <input id="wbX" type="number" min="0" required></label>
+          <label>Y <input id="wbY" type="number" min="0" required></label>
+          <button id="wbAddPoint" data-word="add" disabled></button>
+        </form>
+        <p id="wbImgMeta" role="status"></p>
+        <p id="wbCredit"></p>
       </section>
-
       <aside>
-        <section class="wb-panel">
-          <h2 style="margin:0 0 10px;font-size:1.15rem;">Draft Annotations (Unpublished)</h2>
-          <div id="wbDraftList"></div>
-        </section>
-
-        <section class="wb-panel">
-          <h2 style="margin:0 0 10px;font-size:1.15rem;">Clinician Decision Metadata</h2>
-          <div class="wb-row"><input type="text" id="wbReviewerId" class="wb-input" placeholder="Reviewer ID (e.g. rev-owner-01)"></div>
-          <div class="wb-row"><input type="text" id="wbReviewerRole" class="wb-input" placeholder="Exact role (e.g. Physician — Dermatology)"></div>
-          <div class="wb-row"><input type="text" id="wbReviewDate" class="wb-input" placeholder="ISO date (YYYY-MM-DD)"></div>
+        <section>
+          <h2 data-word="drafts"></h2>
           <div class="wb-row">
-            <button type="button" id="wbExportBtn" class="acf-btn is-primary">Export Versioned JSON</button>
-            <button type="button" id="wbClearDraftsBtn" class="acf-btn">Clear Local Drafts</button>
+            <button id="wbUndo" data-word="undo" disabled></button>
+            <button id="wbRedo" data-word="redo" disabled></button>
+            <button id="wbClearDraftsBtn" data-word="clear" disabled></button>
           </div>
-          <textarea id="wbExportOut" class="wb-code" readonly aria-label="Exported annotation review JSON"></textarea>
+          <div id="wbDraftList"></div>
+          <p id="wbLegacy" role="status"></p>
+        </section>
+        <section>
+          <h2 data-word="export"></h2>
+          <p data-word="metadata"></p>
+          <form id="wbExport">
+            <label><span data-word="reviewer"></span><input type="text" id="wbReviewerId" maxlength="100"></label>
+            <label><span data-word="role"></span><input type="text" id="wbReviewerRole" maxlength="100"></label>
+            <label><span data-word="date"></span><input type="date" id="wbReviewDate"></label>
+            <button id="wbExportBtn" data-word="generate" disabled></button>
+            <label><span data-word="output"></span><textarea id="wbExportOut" readonly rows="7"></textarea></label>
+          </form>
         </section>
       </aside>
     </div>
   </main>
-
-  <script>
-  (function () {
-    "use strict";
-    const DRAFT_KEY = "docutis-draft-annotations-v1";
-    const caseSelect = document.getElementById("wbCaseSelect");
-    const imgSelect = document.getElementById("wbImageSelect");
-    const toolSelect = document.getElementById("wbTool");
-    const labelInput = document.getElementById("wbLabelInput");
-    const stage = document.getElementById("wbStage");
-    const imgEl = document.getElementById("wbImg");
-    const metaEl = document.getElementById("wbImgMeta");
-    const draftList = document.getElementById("wbDraftList");
-    const exportOut = document.getElementById("wbExportOut");
-    const toggleLabels = document.getElementById("wbToggleLabels");
-    const toggleOverlay = document.getElementById("wbToggleOverlay");
-    document.getElementById("wbReviewDate").value = new Date().toISOString().slice(0, 10);
-
-    let pendingPoints = [];
-    let activeCase = null;
-    let activeImage = null;
-
-    function readDrafts() {
-      try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "[]"); } catch (_) { return []; }
-    }
-    function writeDrafts(list) {
-      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(list)); } catch (_) {}
-    }
-
-    function currentImageDrafts() {
-      if (!activeImage) return [];
-      return readDrafts().filter(d => d.imageId === activeImage.id);
-    }
-
-    function paintOverlay() {
-      stage.querySelectorAll("svg.dv-roi-svg").forEach(n => n.remove());
-      if (!toggleOverlay.checked || !imgEl.naturalWidth || !window.DOCUTIS_VIEWER?.buildAnnotationSvg) return;
-      const items = currentImageDrafts().filter(d => d.decision !== "rejected");
-      if (!items.length) return;
-      const svg = window.DOCUTIS_VIEWER.buildAnnotationSvg(items, imgEl.naturalWidth, imgEl.naturalHeight, {
-        showLabels: toggleLabels.checked
-      });
-      stage.appendChild(svg);
-    }
-
-    function renderDraftList() {
-      const items = currentImageDrafts();
-      draftList.replaceChildren();
-      if (!items.length) {
-        const p = document.createElement("p");
-        p.textContent = "No local draft annotations for this image. Click on the image to place natural-pixel coordinates.";
-        draftList.appendChild(p);
-        return;
-      }
-      items.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "wb-list-item";
-        const info = document.createElement("div");
-        info.innerHTML = `<strong>${item.type}</strong> · ${item.label || "(no label)"}<br><small>Status: ${item.decision || "draft"} · v${item.version || 1}</small>`;
-        const acts = document.createElement("div");
-        acts.className = "wb-row";
-        acts.style.margin = "0";
-        for (const [label, decision] of [["Approve", "approved_local"], ["Reject", "rejected"], ["Delete", "delete"]]) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "acf-btn";
-          b.style.minHeight = "34px";
-          b.style.padding = "4px 10px";
-          b.textContent = label;
-          b.addEventListener("click", () => {
-            let all = readDrafts();
-            if (decision === "delete") all = all.filter(x => x.id !== item.id);
-            else all = all.map(x => x.id === item.id ? Object.assign({}, x, { decision }) : x);
-            writeDrafts(all);
-            renderDraftList();
-            paintOverlay();
-          });
-          acts.appendChild(b);
-        }
-        row.append(info, acts);
-        draftList.appendChild(row);
-      });
-    }
-
-    function commitShape() {
-      if (!activeImage || !imgEl.naturalWidth) return;
-      const kind = toolSelect.value;
-      const base = {
-        id: "draft-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-        imageId: activeImage.id,
-        caseId: activeCase.id,
-        type: kind,
-        coordinateSpace: "natural-pixels",
-        imageDimensions: { width: imgEl.naturalWidth, height: imgEl.naturalHeight },
-        label: labelInput.value.trim(),
-        reviewStatus: "draft — clinician review required",
-        decision: "draft",
-        version: 1,
-        source: activeImage.src
-      };
-      if (kind === "point" && pendingPoints.length >= 1) {
-        base.x = pendingPoints[0][0];
-        base.y = pendingPoints[0][1];
-      } else if (kind === "arrow" && pendingPoints.length >= 2) {
-        base.x1 = pendingPoints[0][0];
-        base.y1 = pendingPoints[0][1];
-        base.x2 = pendingPoints[1][0];
-        base.y2 = pendingPoints[1][1];
-      } else if ((kind === "polyline" && pendingPoints.length >= 2) || (kind === "polygon" && pendingPoints.length >= 3)) {
-        base.points = pendingPoints.slice();
-      } else {
-        return;
-      }
-      const all = readDrafts();
-      all.push(base);
-      writeDrafts(all);
-      pendingPoints = [];
-      renderDraftList();
-      paintOverlay();
-    }
-
-    imgEl.addEventListener("click", ev => {
-      if (!imgEl.naturalWidth || !activeImage) return;
-      const rect = imgEl.getBoundingClientRect();
-      const nx = Math.round(((ev.clientX - rect.left) / rect.width) * imgEl.naturalWidth);
-      const ny = Math.round(((ev.clientY - rect.top) / rect.height) * imgEl.naturalHeight);
-      pendingPoints.push([nx, ny]);
-      const kind = toolSelect.value;
-      if (kind === "point" || (kind === "arrow" && pendingPoints.length === 2)) {
-        commitShape();
-      }
-    });
-
-    document.getElementById("wbFinishShape").addEventListener("click", commitShape);
-    document.getElementById("wbCancelShape").addEventListener("click", () => { pendingPoints = []; });
-    toggleLabels.addEventListener("change", paintOverlay);
-    toggleOverlay.addEventListener("change", paintOverlay);
-
-    document.getElementById("wbExportBtn").addEventListener("click", () => {
-      const payload = {
-        schemaVersion: 1,
-        exportedAt: new Date().toISOString(),
-        note: "Local clinician review export. Draft items remain unpublished until committed through repository review.",
-        reviewerId: document.getElementById("wbReviewerId").value.trim() || null,
-        reviewerRole: document.getElementById("wbReviewerRole").value.trim() || null,
-        reviewedAt: document.getElementById("wbReviewDate").value.trim() || null,
-        annotations: currentImageDrafts()
-      };
-      exportOut.value = JSON.stringify(payload, null, 2);
-    });
-
-    document.getElementById("wbClearDraftsBtn").addEventListener("click", () => {
-      const rest = readDrafts().filter(d => !activeImage || d.imageId !== activeImage.id);
-      writeDrafts(rest);
-      renderDraftList();
-      paintOverlay();
-    });
-
-    function selectImage(idx) {
-      if (!activeCase) return;
-      const raw = (activeCase.images || [])[idx] || activeCase.images?.[0];
-      if (!raw) return;
-      activeImage = Object.assign({ id: raw.id || `${activeCase.id}-${raw.type}-${idx}` }, raw);
-      pendingPoints = [];
-      imgEl.onload = () => {
-        metaEl.textContent = `Image ID: ${activeImage.id} · Natural pixels: ${imgEl.naturalWidth} × ${imgEl.naturalHeight} · Path: ${activeImage.src}`;
-        renderDraftList();
-        paintOverlay();
-      };
-      imgEl.src = activeImage.src;
-    }
-
-    function selectCase(caseId) {
-      const list = window.DOCUTIS_CASE_INDEX?.cases || [];
-      activeCase = list.find(c => c.id === caseId) || list[0];
-      if (!activeCase) return;
-      imgSelect.replaceChildren();
-      (activeCase.images || []).forEach((im, idx) => {
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = `${im.type} (${im.src.split("/").pop()})`;
-        imgSelect.appendChild(opt);
-      });
-      selectImage(0);
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      const cases = window.DOCUTIS_CASE_INDEX?.cases || [];
-      cases.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c.id;
-        opt.textContent = `${c.id} · ${c.title || ""}`;
-        caseSelect.appendChild(opt);
-      });
-      caseSelect.addEventListener("change", () => selectCase(caseSelect.value));
-      imgSelect.addEventListener("change", () => selectImage(Number(imgSelect.value)));
-      if (cases.length) selectCase(cases[0].id);
-    });
-  })();
-  </script>
+  <template id="caseScripts"></template>
+<template id="caseChunkScripts">
+<script src="case-chunks/b20261130.js?v=consent-split-20261225"></script>
+<script src="case-chunks/b20261202.js?v=consent-split-20261225"></script>
+<script src="case-chunks/b20261203.js?v=consent-split-20261225"></script>
+<script src="case-chunks/d20261224.js?v=consent-split-20261225"></script>
+<script src="case-chunks/e20261225.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-18.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-21-24.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-25.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-26.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-27.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-29-33.js?v=consent-split-20261225"></script>
+<script src="case-chunks/i20261224.js?v=consent-split-20261225"></script>
+<script src="case-chunks/m20261224.js?v=consent-split-20261225"></script>
+<script src="case-chunks/p20261225.js?v=consent-split-20261225"></script>
+<script src="case-chunks/pilot.js?v=consent-split-20261225"></script>
+<script src="case-chunks/s20261204.js?v=consent-split-20261225"></script>
+<script src="case-chunks/t20261203.js?v=consent-split-20261225"></script>
+<script src="case-chunks/x20261203.js?v=consent-split-20261225"></script>
+</template>
 </body>
 </html>
