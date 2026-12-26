@@ -37,8 +37,31 @@ New files: the modules from `src/`, renamed to the production style, and the tex
 
 **In Situ.** Keep its own card boxes for now. Show both due counts next to each other and join them only after a decision about the content.
 
+## Module by module
+
+| Module | Gives | Takes | Change needed |
+| --- | --- | --- | --- |
+| Focus | Answers with confidence | Order of due cases, later | Store the chosen diagnosis |
+| Training | Answers | Nothing | Store the chosen diagnosis |
+| Blickdiagnosen | Answers, chosen case, confidence | Nothing | None. Its error list should not mix in "not enough information" |
+| Atlas, case library, contrast pages | Reveals and image views | Nothing | None, they already report to the learning history |
+| `weak-spot.js` | Totals | Nothing | Keep during the change; later calculate the same view from events and retire the store |
+| Differential trainer | Nothing yet | Nothing | Events as described above |
+| Progress backup | In Situ only | Academy keys | Extend it |
+
+**One source of truth.** The learning history stays the only place for answers. Schedules, weak spots and percentages are calculated from it. While old and new stores exist side by side, only the history is written; the others are read.
+
+**No double counting.** Every event id contains source, case, kind and a token, so a repeated write or import is stored once. Linked lesions share one card.
+
+## Compatibility and way back
+
+- New fields are optional, so today's code can still read the history.
+- A version 3 store gets its own key. The version 2 key stays untouched for at least one release.
+- To go back, remove the menu entry and the page. No old record has been changed, so nothing needs to be restored. Answers given only in the new store would be missing in the old view.
+
 ## Performance
 
+- Current limits in the repository tests for the home page: 300 KB compressed, 30 scripts, 10 style sheets. The new page should stay off the home page and be measured against the same limits.
 - Own code is about 70 KB compressed, texts in three languages included. Load only the active language in production.
 - The prototype loads every case chunk at the start, because the index has no diagnosis label. With the label in the index, only the current case is needed.
 - Keep the engine off the home page; a due count needs only `calendar`, `scheduler` and the history.

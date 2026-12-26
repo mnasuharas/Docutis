@@ -74,7 +74,7 @@ Depodaki 3 başarısız test, çalışma ortamında yerel Chrome olmadığı iç
 
 - Dal: `research/personal-learning-engine-v01`
 - Başlangıç noktası: `b7ef312`
-- Test edilen son kod: `be3a82d`. Sonraki kayıt yalnızca bu özeti ve ekran görüntülerini ekler.
+- Test edilen son kod: `be3a82d`. Sonraki kayıtlar yalnızca belge ve ekran görüntüsü ekler (`dd8778c` ve dalın son kaydı).
 - Önceki kayıtlar: `bd081ae`, `0990f8d`, `f13289b`, `02ab335`, `af5019e`, `21f4f2b`
 
 Çalışma sırasında ana dala #313 eklendi. Yeni Türkçe ad "İlk Bakışta Tanı" prototipe de işlendi; dal birleştirilmedi.
