@@ -70,6 +70,7 @@
     focusModule:["Docutis Focus","Docutis Focus","Docutis Focus"],
     atlasModule:["Docutis Atlas (6 Flagships)","Docutis Atlas (6 Hastalık)","Docutis Atlas (6 Erkrankungen)"],
     contrastiveModule:["Contrastive Learning","Karşılaştırmalı Öğrenme","Kontrastives Lernen"],
+    dermoscopyAtlasModule:["Dermoscopy Atlas (45 Patterns)","Dermoskopi Atlası (45 Patern)","Dermatoskopie-Atlas (45 Muster)"],
     nailChangesModule:["Nails","Tırnaklar","Nägel"],
     scalpHairModule:["Scalp & hair","Saç ve saçlı deri","Kopfhaut und Haare"],
     hairnailCasesModule:["Hair & nail cases","Saç ve tırnak vakaları","Haar- und Nagelfälle"],
@@ -188,7 +189,8 @@
       photos = all('img[src*="case-33-"]',img.closest(".media-gallery")).filter(visible);
     }
     if (photos.length !== 2 || !photos.includes(img)) photos = [img];
-    if (window.DOCUTIS_VIEWER?.openModal) {
+    const launchShared = () => {
+      if (!window.DOCUTIS_VIEWER?.openModal) return false;
       const items = photos.map((source, idx) => ({
         id: source.dataset.imageId || source.getAttribute("src") || ("pro-" + idx),
         src: source.currentSrc || source.src,
@@ -202,6 +204,11 @@
         disclosed: !img.closest("[data-blind='1']"),
         initialIndex: Math.max(0, photos.indexOf(img))
       });
+      return true;
+    };
+    if (launchShared()) return;
+    if (window.DOCUTIS_LOAD_VIEWER) {
+      window.DOCUTIS_LOAD_VIEWER().then(() => { if (!launchShared()) open("Docutis Pro", true); }).catch(() => {});
       return;
     }
     open("Docutis Pro", true);
