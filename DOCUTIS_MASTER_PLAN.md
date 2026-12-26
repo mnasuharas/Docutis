@@ -1,6 +1,6 @@
 # Docutis Master Plan
 
-**Last updated:** 2026-12-26  
+**Last updated:** 2026-12-26
 **Scope:** Canonical architectural and strategic master plan for **Docutis** and **Docutis Academy**.
 
 This document integrates the product vision, system architecture, medical governance, and multi-phase roadmap into a single operational blueprint. It complements — and does not duplicate — existing authoritative repository specifications:
@@ -20,15 +20,15 @@ This document integrates the product vision, system architecture, medical govern
 
 Docutis is organized around four non-negotiable pillars:
 
-1. **Image-First Active Learning (`Docutis Focus`)**  
+1. **Image-First Active Learning (`Docutis Focus`)**
    Trainees and clinicians examine real clinical photographs, dermoscopic images, and verified same-lesion pairs before revealing diagnoses, supported by structured clinical reasoning and honest uncertainty boundaries.
-2. **Editorial Clinical Knowledge (`Docutis Atlas` & `Reference Library`)**  
+2. **Editorial Clinical Knowledge (`Docutis Atlas` & `Reference Library`)**
    Reusable, data-driven disease pages anchored in traceable guidelines, verified multi-example image galleries, dermoscopic morphology, histopathology, differentials, and transparent review status.
-3. **Structured Continuity & Local Mastery**  
-   A seamless, state-preserving learning loop:  
-   `Case (Focus) → Feedback → Disease Atlas → Dermoscopic Pattern → Related Case → Return to Original Session`  
+3. **Structured Continuity & Local Mastery**
+   A seamless, state-preserving learning loop:
+   `Case (Focus) → Feedback → Disease Atlas → Dermoscopic Pattern → Related Case → Return to Original Session`
    backed strictly by local browser storage (`localStorage` / `sessionStorage`) with zero external tracking, zero accounts required, and zero gamified rewards.
-4. **Medical Governance & Open-Source Lightweight Architecture**  
+4. **Medical Governance & Open-Source Lightweight Architecture**
    Static HTML, CSS, and vanilla JavaScript compatible with GitHub Pages; zero build tools or third-party runtime dependencies; strict separation between educational software and regulated clinical decision support (including any future **Docutis Vision** integration).
 
 ---

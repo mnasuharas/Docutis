@@ -1,7 +1,7 @@
 # Docutis Project Status
 
-**Snapshot date:** 2026-12-26  
-**Active integration branch:** `feature/docutis-academy-phase2-1` (based on `main` at `01c1ae4`)  
+**Snapshot date:** 2026-12-26
+**Active integration branch:** `feature/docutis-academy-phase2-1` (based on `main` at `01c1ae4`)
 **Deployment policy:** Hold merge to `main` and production deployment pending explicit owner approval after review.
 
 ---

@@ -1,6 +1,6 @@
 # Clinical Review Backlog — Structured Educational Explanations & Governance
 
-**Generated from production registries on:** 2026-12-26  
+**Generated from production registries on:** 2026-12-26
 **Policy:** Under [MEDICAL_GOVERNANCE.md](MEDICAL_GOVERNANCE.md) and [DECISION_LOG.md](DECISION_LOG.md) (ADR-006), Docutis Focus renders each of the five structured educational reasoning questions **only** where existing supported evidence exists. Unsupported prose is never fabricated to fill interface panels.
 
 ---

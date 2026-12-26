@@ -8,17 +8,17 @@ Docutis exists to make structured, transparent, evidence-grounded dermatology ed
 
 ## Core Principles
 
-1. **Visual Literacy Before Label Recall**  
+1. **Visual Literacy Before Label Recall**
    Dermatology is an observational discipline. Learners should examine morphology, symmetry, borders, colour distribution, vessels, and clinical context before seeing a diagnosis label.
-2. **Honest Uncertainty Over False Certainty**  
+2. **Honest Uncertainty Over False Certainty**
    Real clinical photographs and dermoscopic images frequently overlap across benign mimics and malignancies. Docutis explicitly teaches *when an image cannot settle the diagnosis* and why history, follow-up, or histopathology is required.
-3. **Calm, Clinical Craft Without Gamification**  
+3. **Calm, Clinical Craft Without Gamification**
    Docutis deliberately avoids artificial retention mechanics (no reward points, no artificial day counters, no leaderboards). Motivation comes from clinical relevance, clarity of explanation, and genuine diagnostic growth.
-4. **Transparent Provenance & Review Boundaries**  
+4. **Transparent Provenance & Review Boundaries**
    Every image carries traceable licensing, attribution, and modification notes; every clinical claim links to primary guidelines or peer-reviewed literature; every unit displays its independent clinical review status honestly.
-5. **Privacy-First Local Architecture**  
+5. **Privacy-First Local Architecture**
    All learning history, saved case lists, language preferences, and theme settings remain strictly on the learner's device (`localStorage` / `sessionStorage`). No user accounts, tracking pixels, or server-side telemetry are required.
-6. **Lightweight, Offline-Capable Access**  
+6. **Lightweight, Offline-Capable Access**
    Built with pure HTML, CSS, and vanilla JavaScript for fast mobile loading on clinic networks, low-bandwidth connections, and offline review via Service Worker caching.
 
 ## Target Audiences
