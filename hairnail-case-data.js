@@ -9,47 +9,47 @@ window.DOCUTIS_HAIRNAIL_CASES = {
   sources: [
     {
       id: 1,
-      citation: "Addari G, Atzori L, Ferreli C, et al. Trichoscopy of tinea capitis: clinical and dermoscopic correlation. J Clin Med. 2025 (PMC11766191).",
+      citation: "Addari G, Corbeddu M, Mugheddu C, Chessa M, et al. Tinea Capitis Induced by Barber Shaving: Isolation of Trichophyton tonsurans. J Clin Med. 2025;14(2):622 (PMC11766191).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11766191/"
     },
     {
       id: 2,
-      citation: "Kołcz K, Żychowska M, Sawińska E, Reich A. Clinical and trichoscopic features of lichen planopilaris and frontal fibrosing alopecia. J Clin Med. 2024 (PMC11355708).",
+      citation: "Kołcz K, Krawczyk-Wołoszyn K, Reich A, Żychowska M. Pruritus in Lichen Planopilaris and Frontal Fibrosing Alopecia—Clinical Characteristics and Dermoscopic Correlations. J Clin Med. 2024;13(16):4898 (PMC11355708).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355708/"
     },
     {
       id: 3,
-      citation: "Brunetti T, et al. Trichoscopy in common non-scarring and scarring alopecias: practical diagnostic patterns. Dermatopathology. 2026 (PMC13605222).",
+      citation: "Brunetti T, Misciali C, Rapparini L, et al. Scalp Biopsies for Alopecia. Dermatopathology (Basel). 2026;13(3):44 (PMC13605222).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
     },
     {
       id: 4,
-      citation: "Kaizhi L, et al. Dermoscopic differentiation between scalp psoriasis and seborrheic dermatitis. Front Med. 2022 (PMC9669613).",
+      citation: "Yu Z, Kaizhi S, Jianwen H, et al. A deep learning-based approach toward differentiating scalp psoriasis and seborrheic dermatitis from dermoscopic images. Front Med (Lausanne). 2022;9:965423 (PMC9669613).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/"
     },
     {
       id: 5,
-      citation: "Moulonguet I, et al. Longitudinal melanonychia: clinical and onychoscopic evaluation in children and adolescents. Dermatopathology. 2026;13(1):13 (PMC13024796).",
+      citation: "Moulonguet I, Caucanas M, Goettmann S. Longitudinal Melanonychia in Children: Clinical and Histopathologic Features and Management with Literature Update. Dermatopathology (Basel). 2026;13(1):13 (PMC13024796).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13024796/"
     },
     {
       id: 6,
-      citation: "Abdo HM, et al. Dermoscopic features of distal lateral subungual onychomycosis and clinical mimics. Sci Rep. 2024;14:21506 (PMC11408611).",
+      citation: "Abdo HM, Hassab-El-Naby HM, Bashtar MR, et al. Prevalence of onychomycosis among psoriasis patients: a clinico-mycological and dermoscopic comparative cross sectional study. Sci Rep. 2024 (PMC11408611).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11408611/"
     },
     {
       id: 7,
-      citation: "Yang Y, et al. Preoperative dermoscopy and clinical evaluation of subungual glomus tumor. Front Med. 2025;12:1607299 (PMC12392112).",
+      citation: "Zhong J, Ali K, Yang P, Zhao X, et al. A microscopic transungual surgical approach for subungual glomus tumor resection. Front Med (Lausanne). 2025;12:1607299 (PMC12392112).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12392112/"
     },
     {
       id: 8,
-      citation: "Zhang X, et al. Clinical and dermoscopic follow-up of green nail syndrome (chloronychia). Front Med. 2026;13:1751352 (PMC12967951).",
+      citation: "Zhang A, Kuang H, Chang F, Li H, et al. Pseudomonas aeruginosa and Burkholderia cepacia complex co-infection in green nail syndrome: a case report. Front Med (Lausanne). 2026;13:1751352 (PMC12967951).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12967951/"
     },
     {
       id: 9,
-      citation: "Wang H, et al. Amelanotic subungual melanoma presenting as a non-healing nail-bed nodule. Front Med. 2026;13:1991898 (PMC13690673).",
+      citation: "Wang H, Wang P, Suo Y, Lu K, et al. Amelanotic subungual melanoma becoming clinically apparent within 24 h after minor blunt trauma: a case report. Front Med (Lausanne). 2026;13:1991898 (PMC13690673).",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13690673/"
     },
     {
@@ -327,7 +327,7 @@ window.DOCUTIS_HAIRNAIL_CASES = {
           sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
         },
         {
-          src: "assets/media/hairnail-cases/hn-hair-03-trichoscopy.webp",
+          src: "assets/media/hair/vellus-anisotrichosis.webp",
           role: "trichoscopy",
           alt: {
             tr: "Trikoskopide kalın terminal kıllar ile ince vellus kılların bir arada bulunması ve tekli foliküler üniteler",
@@ -436,7 +436,7 @@ window.DOCUTIS_HAIRNAIL_CASES = {
           sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605222/"
         },
         {
-          src: "assets/media/hairnail-cases/hn-hair-04-trichoscopy.webp",
+          src: "assets/media/hair/yellow-dots.webp",
           role: "trichoscopy",
           alt: {
             tr: "Trikoskopide sarı noktalar, siyah noktalar, kırık kıllar ve korunmuş folikül ağızları",
@@ -521,60 +521,42 @@ window.DOCUTIS_HAIRNAIL_CASES = {
         en: "Scaly Scalp: Psoriasis vs. Seborrheic Dermatitis"
       },
       history: {
-        tr: "Erişkin hasta, aylardır tekrarlayan saçlı deri kepeklenmesi, eritem ve kaşıntı yakınmasıyla başvuruyor. İki farklı hastanın trikoskopi görüntüleri karşılaştırma amacıyla yan yana inceleniyor.",
-        de: "Erwachsene Person mit seit Monaten rezidivierender Kopfhautschuppung, Rötung und Juckreiz. Zum Vergleich werden die Trichoskopiebilder zweier typischer Befunde gegenübergestellt.",
-        en: "Adult patient presenting with months of recurrent scalp scaling, erythema, and pruritus. Two representative trichoscopic images are compared side by side."
+        tr: "Erişkin hasta, aylardır tekrarlayan saçlı deri kepeklenmesi, eritem ve kaşıntı yakınmasıyla başvuruyor. Dört panelden oluşan bir trikoskopi görüntüsü inceleniyor.",
+        de: "Erwachsene Person mit seit Monaten rezidivierender Kopfhautschuppung, Rötung und Juckreiz. Beurteilt wird eine Trichoskopieabbildung aus vier Teilbildern.",
+        en: "Adult patient presenting with months of recurrent scalp scaling, erythema, and pruritus. A trichoscopic image made up of four panels is reviewed."
       },
       images: [
         {
-          src: "assets/media/hairnail-cases/hn-hair-05-psoriasis.webp",
+          src: "assets/media/hair/scalp-psoriasis.webp",
           role: "trichoscopy",
           alt: {
-            tr: "Saçlı deri psoriazisinde beyaz-gümüşi skuamlar ve düzenli dağılmış kırmızı noktalar/kıvrık halkalar",
-            de: "Kopfhautpsoriasis mit weißlich-silbriger Schuppung und regelmäßig verteilten roten Punkten/Schlingen",
-            en: "Scalp psoriasis showing silvery-white scales and regularly distributed red dots and twisted loops"
+            tr: "Saçlı deri dermoskopisi, dört panel: kırmızı zemin, kırmızı noktalar ve beyaz-sarımsı skuam",
+            de: "Dermatoskopie der Kopfhaut, vier Teilbilder: roter Grund, rote Punkte und weißlich-gelbliche Schuppung",
+            en: "Scalp dermoscopy, four panels: red background, red dots, and white to yellowish scale"
           },
           caption: {
-            tr: "Görsel 1 (A–B): beyaz-gümüşi skuamlar ve düzenli dağılmış kırmızı noktalar / kıvrık damar halkaları (Fig. 1A–B'den kırpıldı).",
-            de: "Bild 1 (A–B): silbrig-weiße Schuppung sowie regelmäßig verteilte rote Punkte und gewundene Gefäßschlingen (aus Abb. 1A–B zugeschnitten).",
-            en: "Image 1 (A–B): silvery-white scaling with regularly distributed red dots and twisted red loops (cropped from Fig. 1A–B)."
+            tr: "Kaynak şeklin A–D panelleri. Kaynak, dermoskopide halka ve firkete biçimli damarların görülebildiğini bildiriyor (Fig. 1A–D'den kırpıldı).",
+            de: "Teilbilder A–D der Quellabbildung. Laut Quelle sind dermatoskopisch ring- und haarnadelförmige Gefäße erkennbar (aus Abb. 1A–D zugeschnitten).",
+            en: "Panels A–D of the source figure. The source reports that annular and hairpin vessels can be seen on dermoscopy (cropped from Fig. 1A–D)."
           },
-          author: "Kaizhi et al. (Front Med, 2022)",
-          license: "CC BY 4.0",
-          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-          sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/"
-        },
-        {
-          src: "assets/media/hairnail-cases/hn-hair-05-sebderm.webp",
-          role: "trichoscopy",
-          alt: {
-            tr: "Seboreik dermatitte sarımsı skuamlar ve ince dallanan arborizan damarlar",
-            de: "Seborrhoische Dermatitis mit gelblicher Schuppung und feinen verzweigten arborisierenden Gefäßen",
-            en: "Seborrheic dermatitis showing yellowish scales and thin arborizing vessels"
-          },
-          caption: {
-            tr: "Görsel 2 (E–F): sarımsı yağlı skuamlar ve ince dallanan (arborizan) damarlar (Fig. 1E–F'den kırpıldı).",
-            de: "Bild 2 (E–F): gelbliche fettige Schuppung und feine verzweigte (arborisierende) Gefäße (aus Abb. 1E–F zugeschnitten).",
-            en: "Image 2 (E–F): yellowish greasy scales and thin arborizing vessels (cropped from Fig. 1E–F)."
-          },
-          author: "Kaizhi et al. (Front Med, 2022)",
+          author: "Yu et al. (Front Med, 2022)",
           license: "CC BY 4.0",
           licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
           sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/"
         }
       ],
       differentials: [
-        { tr: "Saçlı deri psoriazisi (Görsel 1)", de: "Kopfhautpsoriasis (Bild 1)", en: "Scalp psoriasis (Image 1)" },
-        { tr: "Seboreik dermatit (Görsel 2)", de: "Seborrhoische Dermatitis (Bild 2)", en: "Seborrheic dermatitis (Image 2)" },
+        { tr: "Saçlı deri psoriazisi (ön tanı)", de: "Kopfhautpsoriasis (Verdachtsdiagnose)", en: "Scalp psoriasis (preliminary diagnosis)" },
+        { tr: "Seboreik dermatit", de: "Seborrhoische Dermatitis", en: "Seborrheic dermatitis" },
         { tr: "Tinea capitis / tinea amiantacea", de: "Tinea capitis / Tinea amiantacea", en: "Tinea capitis / tinea amiantacea" },
         { tr: "Alerjik kontakt dermatit (saç boyası vb.)", de: "Allergisches Kontaktekzem (z. B. Haarfärbemittel)", en: "Allergic contact dermatitis (e.g., hair dye)" }
       ],
       questions: [
         {
           prompt: {
-            tr: "1. Saçlı deri psoriazisini (Görsel 1) seboreik dermatitten (Görsel 2) ayıran en önemli damar paterni nedir?",
-            de: "1. Welches Gefäßmuster unterscheidet die Kopfhautpsoriasis (Bild 1) am besten von der seborrhoischen Dermatitis (Bild 2)?",
-            en: "1. Which vascular pattern best distinguishes scalp psoriasis (Image 1) from seborrheic dermatitis (Image 2)?"
+            tr: "1. Genel olarak saçlı deri psoriazisini seboreik dermatitten ayıran en önemli damar paterni nedir?",
+            de: "1. Welches Gefäßmuster unterscheidet die Kopfhautpsoriasis im Allgemeinen am besten von der seborrhoischen Dermatitis?",
+            en: "1. Which vascular pattern generally best distinguishes scalp psoriasis from seborrheic dermatitis?"
           },
           options: [
             { tr: "Psoriaziste düzenli kırmızı noktalar/kıvrık halkalar; seboreik dermatitte ince dallanan (arborizan) damarlar", de: "Bei Psoriasis regelmäßige rote Punkte/gewundene Schlingen; bei seborrhoischer Dermatitis feine arborisierende Gefäße", en: "Regular red dots/twisted loops in psoriasis; thin arborizing vessels in seborrheic dermatitis" },
@@ -586,9 +568,9 @@ window.DOCUTIS_HAIRNAIL_CASES = {
         },
         {
           prompt: {
-            tr: "2. Görsel 1'deki beyaz-gümüşi skuam + düzenli kırmızı nokta/kıvrık halka paterni hangi ön tanıyı destekler?",
-            de: "2. Welche Verdachtsdiagnose stützt das Muster in Bild 1 (silbrig-weiße Schuppen + regelmäßige rote Punkte/Schlingen)?",
-            en: "2. Which preliminary diagnosis is supported by Image 1 (silvery-white scales + regular red dots/twisted loops)?"
+            tr: "2. Görseldeki kırmızı zemin, beyaz skuam ve kırmızı noktasal/kıvrık damarlar hangi ön tanıyı destekler?",
+            de: "2. Welche Verdachtsdiagnose stützt das Muster im Bild (roter Grund, weiße Schuppung, rote punkt-/schlingenförmige Gefäße)?",
+            en: "2. Which preliminary diagnosis is supported by the image (red background, white scale, red dotted/looped vessels)?"
           },
           options: [
             { tr: "Saçlı deri psoriazisi", de: "Kopfhautpsoriasis", en: "Scalp psoriasis" },
@@ -614,9 +596,9 @@ window.DOCUTIS_HAIRNAIL_CASES = {
         }
       ],
       explanation: {
-        tr: "Trikoskopi saçlı deri psoriazisi ile seboreik dermatiti ayırt etmede yüksek yarar sağlar: psoriaziste gümüşi-beyaz yoğun skuamlar ve düzenli dağılmış kırmızı noktalar/kıvrık kırmızı halkalar (glomerüler damarlar) görülürken, seboreik dermatitte sarımsı skuamlar ve ince dallanan arborizan damarlar ön plandadır. Tırnak ve vücut muayenesi ayrımı güçlendirir; geçiş olgularında (sebopsoriazis) her iki özellik bir arada bulunabilir.",
-        de: "Die Trichoskopie hilft deutlich bei der Unterscheidung von Kopfhautpsoriasis und seborrhoischer Dermatitis: Psoriasis zeigt silbrig-weiße Schuppen sowie regelmäßig verteilte rote Punkte und gewundene Gefäßschlingen, während seborrhoische Dermatitis gelbliche Schuppen und feine arborisierende Gefäße aufweist. Eine Inspektion von Nägeln und Prädilektionsstellen ergänzt die Einordnung.",
-        en: "Trichoscopy strongly aids differentiation between scalp psoriasis and seborrheic dermatitis: psoriasis displays silvery-white scales with regularly arranged red dots and twisted red loops (glomerular vessels), whereas seborrheic dermatitis shows yellowish scales and thin arborizing vessels. Checking nails and classic body sites further refines the assessment."
+        tr: "Görsel saçlı deri psoriazisini gösterir; bu vakada seboreik dermatit görüntüsü yoktur, karşılaştırma metinle yapılır. Trikoskopi saçlı deri psoriazisi ile seboreik dermatiti ayırt etmede yüksek yarar sağlar: psoriaziste gümüşi-beyaz yoğun skuamlar ve düzenli dağılmış kırmızı noktalar/kıvrık kırmızı halkalar (glomerüler damarlar) görülürken, seboreik dermatitte sarımsı skuamlar ve ince dallanan arborizan damarlar ön plandadır. Tırnak ve vücut muayenesi ayrımı güçlendirir; geçiş olgularında (sebopsoriazis) her iki özellik bir arada bulunabilir.",
+        de: "Das Bild zeigt eine Kopfhautpsoriasis; ein Bild der seborrhoischen Dermatitis enthält dieser Fall nicht, der Vergleich erfolgt im Text. Die Trichoskopie hilft deutlich bei der Unterscheidung von Kopfhautpsoriasis und seborrhoischer Dermatitis: Psoriasis zeigt silbrig-weiße Schuppen sowie regelmäßig verteilte rote Punkte und gewundene Gefäßschlingen, während seborrhoische Dermatitis gelbliche Schuppen und feine arborisierende Gefäße aufweist. Eine Inspektion von Nägeln und Prädilektionsstellen ergänzt die Einordnung.",
+        en: "The image shows scalp psoriasis; this case has no image of seborrheic dermatitis, so the comparison is made in the text. Trichoscopy strongly aids differentiation between scalp psoriasis and seborrheic dermatitis: psoriasis displays silvery-white scales with regularly arranged red dots and twisted red loops (glomerular vessels), whereas seborrheic dermatitis shows yellowish scales and thin arborizing vessels. Checking nails and classic body sites further refines the assessment."
       }
     },
     {
@@ -771,14 +753,14 @@ window.DOCUTIS_HAIRNAIL_CASES = {
           src: "assets/media/hairnail-cases/hn-nail-02-onychoscopy.webp",
           role: "onychoscopy",
           alt: {
-            tr: "Onikoskopide girintili çıkıntılı proksimal onikoliz sınırı (sivri çıkıntılar/spikes) ve distal subungual hiperkeratoz",
-            de: "Onychoskopie mit gezacktem proximalem Onycholyserand (Spikes) und distaler subungualer Hyperkeratose",
-            en: "Onychoscopy showing jagged proximal onycholytic border (spikes) and distal subungual hyperkeratosis"
+            tr: "Onikoskopide distal subungual hiperkeratoz ve onikoliz; görüntüde kaynağın numaralı okları var",
+            de: "Onychoskopie mit distaler subungualer Hyperkeratose und Onycholyse; das Bild enthält die nummerierten Pfeile der Quelle",
+            en: "Onychoscopy showing distal subungual hyperkeratosis and onycholysis; the image carries the numbered arrows of the source"
           },
           caption: {
-            tr: "Onikoskopi: distal subungual hiperkeratoz (1) ve proksimale uzanan girintili-çıkıntılı onikoliz sınırı / spikes (2) (Fig. 1B'den kırpıldı).",
-            de: "Onychoskopie: distale subunguale Hyperkeratose (1) und gezackter proximaler Onycholyserand / Spikes (2) (aus Abb. 1B zugeschnitten).",
-            en: "Onychoscopy: distal subungual hyperkeratosis (1) and jagged proximal onycholytic border / spikes (2) (cropped from Fig. 1B)."
+            tr: "Onikoskopi, kaynağın numaralarıyla: 1 = subungual hiperkeratoz, 2 = somon lekesi, 3 = yapısız alan (onikoliz), 4 = pitting (Fig. 1B'den kırpıldı).",
+            de: "Onychoskopie mit den Nummern der Quelle: 1 = subunguale Hyperkeratose, 2 = Lachsfleck, 3 = strukturloses Areal (Onycholyse), 4 = Tüpfel (aus Abb. 1B zugeschnitten).",
+            en: "Onychoscopy with the numbers of the source: 1 = subungual hyperkeratosis, 2 = salmon patch, 3 = structureless area (onycholysis), 4 = pitting (cropped from Fig. 1B)."
           },
           author: "Abdo et al. (Sci Rep, 2024)",
           license: "CC BY 4.0",
@@ -795,23 +777,23 @@ window.DOCUTIS_HAIRNAIL_CASES = {
       questions: [
         {
           prompt: {
-            tr: "1. Onikoskopide (B) onikomikoz (DLSO) lehine en karakteristik bulgu hangisidir?",
-            de: "1. Welches onychoskopische Merkmal in (B) spricht am stärksten für eine DLSO?",
-            en: "1. Which onychoscopic feature in (B) most strongly supports DLSO?"
+            tr: "1. Psoriazisli erişkinlerin incelendiği bir çalışmadan alınan bu onikoskopi (B) nasıl yorumlanmalıdır?",
+            de: "1. Wie ist diese Onychoskopie (B) aus einer Studie an Personen mit Psoriasis zu deuten?",
+            en: "1. How should this onychoscopy (B), taken from a study of people with psoriasis, be interpreted?"
           },
           options: [
-            { tr: "Proksimale doğru girintili çıkıntılı onikoliz sınırı (spikes) ve distal subungual hiperkeratoz", de: "Gezackter proximaler Onycholyserand (Spikes) und distale subunguale Hyperkeratose", en: "Jagged proximal onycholytic border (spikes) and distal subungual hyperkeratosis" },
-            { tr: "Düz çizgisel onikoliz sınırı ve belirgin eritematöz sınır bandı", de: "Glatt-linearer Onycholyserand mit breitem erythematösem Randsaum", en: "Smooth linear onycholytic border with a broad erythematous rim" },
-            { tr: "Mavi-mor subungual vasküler makül", de: "Blau-violette subunguale Gefäßmakula", en: "Blue-violaceous subungual vascular macule" },
-            { tr: "Homojen açık kahverengi longitudinal bant", de: "Homogenes hellbraunes Längsband", en: "Homogeneous light-brown longitudinal band" }
+            { tr: "Subungual hiperkeratoz ve onikoliz her iki hastalıkta olabilir; somon lekesi ve pitting psoriazisi düşündürür. Onikomikoz için mikolojik inceleme gerekir", de: "Subunguale Hyperkeratose und Onycholyse kommen bei beiden vor; Lachsfleck und Tüpfel sprechen für Psoriasis. Eine Onychomykose muss mykologisch geklärt werden", en: "Subungual hyperkeratosis and onycholysis occur in both; salmon patch and pitting point to psoriasis. Onychomycosis needs mycological testing" },
+            { tr: "Subungual hiperkeratoz tek başına onikomikozu kanıtlar", de: "Subunguale Hyperkeratose allein beweist eine Onychomykose", en: "Subungual hyperkeratosis alone proves onychomycosis" },
+            { tr: "Pitting görülmesi mantar enfeksiyonunu dışlar", de: "Tüpfel schließen eine Pilzinfektion aus", en: "Pitting rules out a fungal infection" },
+            { tr: "Görünüm tırnak matriksi melanomuna özgüdür", de: "Das Bild ist typisch für ein Nagelmatrixmelanom", en: "The appearance is specific for nail matrix melanoma" }
           ],
           correctIndex: 0
         },
         {
           prompt: {
-            tr: "2. Bu görünümde en olası ön tanı hangisidir?",
-            de: "2. Was ist die wahrscheinlichste Verdachtsdiagnose?",
-            en: "2. What is the most likely preliminary diagnosis?"
+            tr: "2. Kaynakta bu tırnağın KOH incelemesi, kültürü ve histopatolojisi mantar için pozitiftir. Hangi tanıyı destekler?",
+            de: "2. In der Quelle waren KOH-Präparat, Kultur und Histologie dieses Nagels positiv für Pilze. Welche Diagnose wird gestützt?",
+            en: "2. In the source, KOH microscopy, culture, and histology of this nail were positive for fungus. Which diagnosis is supported?"
           },
           options: [
             { tr: "Distal-lateral subungual onikomikoz (DLSO)", de: "Distal-laterale subunguale Onychomykose (DLSO)", en: "Distal-lateral subungual onychomycosis (DLSO)" },
@@ -837,9 +819,9 @@ window.DOCUTIS_HAIRNAIL_CASES = {
         }
       ],
       explanation: {
-        tr: "Onikomikoz klinik olarak tırnak psoriazisi ve travmatik onikolizi sıkça taklit eder. Onikoskopide proksimale doğru uzanan girintili-çıkıntılı sınır ('spikes') ve ufalanan subungual hiperkeratoz DLSO lehinedir; psoriaziste ise onikoliz sınırı tipik olarak daha düzdür ve eritematöz bir sınır ('yağ damlası' benzeri) ile pitting eşlik eder. Kılavuzlar, özellikle sistemik tedavi (ör. terbinafin veya itrakonazol) öncesinde mikolojik doğrulama (KOH + kültür/PCR veya PAS) yapılmasını önerir; psoriazis ve onikomikozun aynı tırnakta birlikte bulunabileceği de unutulmamalıdır.",
-        de: "Onychomykose, Nagelpsoriasis und traumatische Onycholyse sehen klinisch oft ähnlich aus. Ein gezackter proximaler Onycholyserand ('Spikes') und krümelige subunguale Hyperkeratose sprechen onychoskopisch für eine DLSO, während Nagelpsoriasis meist einen glatten Rand mit erythematösem Saum, Ölflecken und Tüpfeln zeigt. Leitlinien empfehlen vor längerer antimykotischer Therapie (z. B. Terbinafin, Itraconazol, Amorolfin oder Ciclopirox) stets den mykologischen Nachweis.",
-        en: "Onychomycosis frequently mimics nail psoriasis and traumatic onycholysis clinically. A jagged proximal onycholytic border ('spikes') and friable subungual hyperkeratosis favour DLSO on onychoscopy, whereas nail psoriasis typically exhibits a smoother border with an erythematous rim, oil-drop macules, and pitting. Guidelines recommend mycological confirmation (KOH + culture/PCR or PAS) prior to prolonged antifungal therapy (e.g., terbinafine, itraconazole, amorolfine, or ciclopirox)."
+        tr: "Görüntü, psoriazisli hastalarda onikomikoz sıklığını inceleyen bir çalışmadandır; kaynak bu tırnakta Trichosporon türü bildirmiştir. Kaynağın bu görüntüde işaretlediği bulgular arasında spikes yoktur. Onikomikoz klinik olarak tırnak psoriazisi ve travmatik onikolizi sıkça taklit eder. Onikoskopide proksimale doğru uzanan girintili-çıkıntılı sınır ('spikes') ve ufalanan subungual hiperkeratoz DLSO lehinedir; psoriaziste ise onikoliz sınırı tipik olarak daha düzdür ve eritematöz bir sınır ('yağ damlası' benzeri) ile pitting eşlik eder. Kılavuzlar, özellikle sistemik tedavi (ör. terbinafin veya itrakonazol) öncesinde mikolojik doğrulama (KOH + kültür/PCR veya PAS) yapılmasını önerir; psoriazis ve onikomikozun aynı tırnakta birlikte bulunabileceği de unutulmamalıdır.",
+        de: "Das Bild stammt aus einer Studie zur Häufigkeit der Onychomykose bei Psoriasis; die Quelle berichtet für diesen Nagel Trichosporon spp. Spikes sind in diesem Bild von der Quelle nicht markiert. Onychomykose, Nagelpsoriasis und traumatische Onycholyse sehen klinisch oft ähnlich aus. Ein gezackter proximaler Onycholyserand ('Spikes') und krümelige subunguale Hyperkeratose sprechen onychoskopisch für eine DLSO, während Nagelpsoriasis meist einen glatten Rand mit erythematösem Saum, Ölflecken und Tüpfeln zeigt. Leitlinien empfehlen vor längerer antimykotischer Therapie (z. B. Terbinafin, Itraconazol, Amorolfin oder Ciclopirox) stets den mykologischen Nachweis.",
+        en: "The image comes from a study of how often onychomycosis occurs in people with psoriasis; the source reports a Trichosporon species in this nail. The source does not mark spikes in this image. Onychomycosis frequently mimics nail psoriasis and traumatic onycholysis clinically. A jagged proximal onycholytic border ('spikes') and friable subungual hyperkeratosis favour DLSO on onychoscopy, whereas nail psoriasis typically exhibits a smoother border with an erythematous rim, oil-drop macules, and pitting. Guidelines recommend mycological confirmation (KOH + culture/PCR or PAS) prior to prolonged antifungal therapy (e.g., terbinafine, itraconazole, amorolfine, or ciclopirox)."
       }
     },
     {
@@ -871,7 +853,7 @@ window.DOCUTIS_HAIRNAIL_CASES = {
             de: "Onychoskopie (1): rötlich-violetter subungualer Herd mit feinen verzweigten Gefäßen (aus Abb. 1b zugeschnitten).",
             en: "Onychoscopy (1): reddish-violaceous subungual macule with fine ramified vessels (cropped from Fig. 1b)."
           },
-          author: "Yang et al. (Front Med, 2025)",
+          author: "Zhong et al. (Front Med, 2025)",
           license: "CC BY 4.0",
           licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
           sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12392112/"
@@ -889,7 +871,7 @@ window.DOCUTIS_HAIRNAIL_CASES = {
             de: "Onychoskopie (2): proximaler violetter subungualer Befund mit distaler Längsspaltung (aus Abb. 1d zugeschnitten).",
             en: "Onychoscopy (2): proximal violaceous subungual appearance with distal longitudinal splitting (cropped from Fig. 1d)."
           },
-          author: "Yang et al. (Front Med, 2025)",
+          author: "Zhong et al. (Front Med, 2025)",
           license: "CC BY 4.0",
           licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
           sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12392112/"
