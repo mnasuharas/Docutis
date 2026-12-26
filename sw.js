@@ -56,6 +56,10 @@ async function precache() {
   lazy.add("assets/brand/docutis-logo-hero.webp");
   lazy.add("assets/brand/icon-512.png");
   lazy.add("manifest.webmanifest");
+  // The small recognition shell uses the same stamped dependencies as the Academy.
+  // Large case and workbench records remain demand-driven.
+  for (const path of ["blickdiagnosen.html","blick.js?v=integration-221","blick.css?v=integration-221",
+    "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html"]) lazy.add(path);
   eager.forEach(url => lazy.delete(url));
   // Avoid even fetching the optional shell to discover its dependencies on slow links.
   const constrained = constrainedConnection();
@@ -173,5 +177,5 @@ self.addEventListener("fetch", event => {
   if (IMAGE_PATTERN.test(url.pathname)) { event.respondWith(staleWhileRevalidate(event, IMAGE_CACHE, IMAGE_LIMIT, false)); return; }
   if (url.pathname.endsWith("/sw.js")) return;
   if (url.searchParams.has("v")) { event.respondWith(staleWhileRevalidate(event, SHELL_CACHE)); return; }
-  event.respondWith(caches.open(SHELL_CACHE).then(cache => networkFirst(request, cache, request, 0)));
+  event.respondWith(caches.open(SHELL_CACHE).then(cache => networkFirst(request, cache, request, 0, !url.search && url.pathname.endsWith(".js"))));
 });

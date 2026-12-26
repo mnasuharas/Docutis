@@ -176,6 +176,17 @@
   function toolbar() {
     const bar = document.getElementById("studioToolbar"), back = document.getElementById("studioBack"), label = document.getElementById("studioScreenLabel");
     bar.hidden = ["home", "learn", "patterns"].includes(current);
+    if (new URLSearchParams(location.search).get("from")==="blick") {
+      let resume = document.getElementById("blickReturn");
+      if (!resume) {
+        resume = document.createElement("a");
+        resume.id = "blickReturn";
+        resume.href = "blickdiagnosen.html#resume";
+        bar.style.flexWrap = "wrap";
+        bar.appendChild(resume);
+      }
+      resume.textContent = say("← Back to Blickdiagnosen", "← Blickdiagnosen’e dön", "← Zurück zu Blickdiagnosen");
+    } else document.getElementById("blickReturn")?.remove();
     const item = catalog.find(item => item.id === current), group = (referenceModules.includes(current) || current === "atlasModule") ? "reference" : (current === "contrastiveModule" || current === "dermoscopyAtlasModule") ? "patterns" : (item ? item.group : "home");
     back.href = group === "reference" ? "#searchPanel" : group === "home" ? "#mainContent" : "#" + group;
     back.textContent = group === "reference"

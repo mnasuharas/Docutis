@@ -371,6 +371,26 @@ test("End-to-end browser QA: Focus, Melanoma Atlas, shared viewer, continuity, a
       assert.ok(overflow <= 2, `horizontal overflow ${overflow}px at ${item.width}px (${item.lang}, dark=${item.dark}, ${item.hash})`);
     }
 
+    // Cross-document return must restore feedback, not advance to the next question.
+    await go("http://127.0.0.1:" + port + "/blickdiagnosen.html");
+    await waitFor(`Boolean(document.querySelector("main .primary"))`, "Blick start");
+    const original = await evalJs(`(() => {
+      document.querySelector("main .primary").click();
+      const run = JSON.parse(localStorage.getItem("docutis-blick-v1")).run;
+      document.querySelector("main [aria-pressed]").click();
+      return run.item.id;
+    })()`);
+    assert.equal(await evalJs(`document.querySelectorAll('main a[href*="focusCase"]').length`),0);
+    await evalJs(`document.querySelector("main .primary").click(); true`);
+    const target = await evalJs(`document.querySelector('main a[href*="focusCase"]').href`);
+    await go(target);
+    await waitFor(`Boolean(document.querySelector("#focusApp .dv-viewer"))`, "Blick to Focus");
+    assert.equal(await evalJs(`DOCUTIS_CONTINUITY.readSession().currentCaseId`), original);
+    assert.equal(await evalJs(`DOCUTIS_HISTORY.status(DOCUTIS_CONTINUITY.readSession().currentCaseId).blind`),false);
+    await go(await evalJs(`document.querySelector("#blickReturn").href`));
+    await waitFor(`Boolean(document.querySelector('main a[href*="focusCase"]'))`, "Blick restored feedback");
+    assert.equal(await evalJs(`JSON.parse(sessionStorage.getItem("docutis-blick-return-v1")).id`),original);
+    assert.equal(await evalJs(`JSON.parse(localStorage.getItem("docutis-blick-v1")).run.results.length`),1);
     socket.close();
   } finally {
     if (chromeSession) await chromeSession.dispose();
