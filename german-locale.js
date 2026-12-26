@@ -587,6 +587,7 @@
   "What Would You Like to Study?": "Was möchtest du lernen?",
   "Practise a quick case": "Kurzen Fall bearbeiten",
   "Blickdiagnosen · Try five clinical photos →": "Blickdiagnosen · Fünf klinische Bilder →",
+  "Dermatology Scores · Open the calculators →": "Dermatologische Scores · Rechner öffnen →",
   "Start mixed-case screening, or choose guided cases from the Cases menu.": "Starte das Training mit gemischten Fällen oder wähle geführte Fälle im Menü „Fälle“.",
   "Learn patterns": "Muster lernen",
   "Search the reference": "Im Nachschlagewerk suchen",
