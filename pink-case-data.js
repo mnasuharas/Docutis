@@ -52,7 +52,7 @@
   window.DOCUTIS_PINK_CASES = records.map(record => {
     const existing = record.existing && window.DOCUTIS_CASES.cases.find(item => item.id === record.existing);
     return { ...record, source: record.source || existing.images[0].sourceUrl,
-      images: existing ? existing.images.filter(image => ["clinical", "dermoscopy"].includes(image.type)).map(image => ({ type: image.type, src: image.src, width: image.dimensions.width, height: image.dimensions.height, credit: image.creator, license: image.license, licenseUrl: image.licenseUrl })) : window.DOCUTIS_PINK_MEDIA.filter(image => image.caseId === record.id),
+      images: existing ? existing.images.filter(image => ["clinical", "dermoscopy"].includes(image.type)).map(image => ({ type: image.type, src: image.src, width: image.dimensions.width, height: image.dimensions.height, credit: image.creator, license: image.license, licenseUrl: image.licenseUrl, modificationStatus: image.modificationStatus })) : window.DOCUTIS_PINK_MEDIA.filter(image => image.caseId === record.id),
       pairingEvidence: record.figure, confirmationMethod: "histopathology", reviewStatus: "clinician review required", clinicalReview: null };
   });
 })();

@@ -145,7 +145,9 @@
         credit.rel = "noopener noreferrer";
         caption.appendChild(credit);
         const license = element("a", item.license, "quiz-media-license");
-        license.href = item.license === "CC BY 4.0" ? "https://creativecommons.org/licenses/by/4.0/" : "https://creativecommons.org/licenses/by-sa/4.0/";
+        const ccVersion = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(item.license);
+        license.href = ccVersion ? `https://creativecommons.org/licenses/${ccVersion[1].toLowerCase()}/${ccVersion[2]}/`
+          : item.license === "CC0 1.0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : item.sourceUrl;
         license.target = "_blank";
         license.rel = "noopener noreferrer";
         caption.appendChild(license);
