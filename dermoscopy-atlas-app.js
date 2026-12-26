@@ -364,6 +364,7 @@
             }, { disclosed: true, eager: true });
             activeViewers.push(v);
             examplesCard.appendChild(v);
+            if (win.DOCUTIS_VIEWER.imageCredit) examplesCard.appendChild(win.DOCUTIS_VIEWER.imageCredit(img));
             win.DOCUTIS_HISTORY?.observe(v.querySelector("img"),full.id,"pattern",false);
             const capRow = el("div", "aca-hero-actions");
             capRow.style.margin = "8px 0 14px";

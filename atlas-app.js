@@ -447,6 +447,12 @@
       contrastivePairs: win.DOCUTIS_CONTRASTIVE?.PAIRS || []
     });
 
+    // media-data.js stores only the licence name.
+    const licenceUrl = name => {
+      const cc = /^CC ?(BY(?:-SA)?|0) (\d\.\d)$/.exec(name || "");
+      if (!cc) return "";
+      return cc[1] === "0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`;
+    };
     const galleryItems = [];
     const seenSrc = new Set();
     for (const m of model.mediaItems) {
@@ -462,6 +468,7 @@
         source: m.source,
         sourceUrl: m.sourceUrl,
         license: m.license,
+        licenseUrl: licenceUrl(m.license),
         attribution: m.attribution,
         caseId: null
       });
@@ -644,7 +651,16 @@
             a.rel = "noopener noreferrer";
             p.appendChild(a);
           } else p.textContent = item.source;
-          if (item.license) p.appendChild(document.createTextNode(` · ${item.license}`));
+          if (item.license) {
+            p.appendChild(document.createTextNode(" · "));
+            const licence = el(item.licenseUrl ? "a" : "span", "", item.license);
+            if (item.licenseUrl) {
+              licence.href = item.licenseUrl;
+              licence.target = "_blank";
+              licence.rel = "noopener noreferrer";
+            }
+            p.appendChild(licence);
+          }
           cb.appendChild(p);
         }
         if (item.attribution) cb.appendChild(el("p", "", item.attribution));

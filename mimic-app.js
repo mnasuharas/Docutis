@@ -68,6 +68,7 @@
     }, { once: true });
     const credit = add(figure, "figcaption", image.creator + " · ");
     link(credit, image.license, image.licenseUrl);
+    if (image.modification || (image.modificationStatus && image.modificationStatus !== "unmodified")) add(credit, "span", t(" · cropped/re-encoded", " · kırpıldı/yeniden kodlandı"));
   }
 
   function link(parent, label, url) {
