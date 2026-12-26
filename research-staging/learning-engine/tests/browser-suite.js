@@ -132,6 +132,7 @@
   await check("layout: no horizontal overflow and 44px targets at 320, 375, 390 and 430px in three languages and up to 1920px", async () => {
     const bad = [];
     for (const [width, lang] of [320, 375, 390, 430].flatMap(n => ["tr", "de", "en"].map(l => [n, l])).concat([[768, "de"], [1024, "de"], [1440, "tr"], [1920, "de"]])) {
+      clean(); // fixed clock and seed: with old answers left in place, a new session could draw the same answer id again
       await open("demo=1&lang=" + lang, "today", width, 800);
       for (const v of VIEWS.concat("review", "feedback")) {
         if (v === "review") { state().settings.assessment = "advanced"; app().engine.stop(); app().engine.begin(["case-g22-01", "case-g26-04"]); await go("review"); await until(() => $("[data-pick]"), "answers"); await click('[data-pick="cutaneous-haemorrhage"]'); ok($$("[data-detail]").length === 3, "no specific question"); } else if (v === "feedback") await answer(false, "high"); else await go(v);
