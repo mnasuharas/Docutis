@@ -39,7 +39,7 @@ const existing = {
   "cmp-x20261203-05": ["R", "SCC/BCC is covered by ddx-031 with clearer vessels.", D],
   "cmp-s20261204-02": ["R", "Viewed for v0.2. The difference is too obvious for a comparison exercise.", D],
   "cmp-d20261224-03": ["U", "Mammary Paget disease and lichen planus-like keratosis are not usual alternatives to each other; site decides."],
-  "cmp-d20261224-06": ["U", "The contrast is too obvious to train a comparison. The angioma has a source label only."],
+  "cmp-d20261224-06": ["U", "The contrast is too obvious to train a comparison. The benign vascular lesion has a source label only."],
   "cmp-d20261224-13": ["U", "The crusted papule beside the vessels on one side gives the answer away. The telangiectasia has a source label only."],
   "cmp-p20261225-02": ["U", "Only clinical photographs are shared, and the sites and ages differ visibly."],
   "cmp-p20261225-07": ["U", "Skin against oral mucosa: the site alone gives the answer away."]
@@ -52,7 +52,7 @@ const deferred = id => /^cmp-(i|e)2026/.test(id) || /^cmp-p20261225-0[34568]$/.t
 const considered = [
   ["case-g32-01", "case-g18-13", "Bowen disease vs superficial BCC", "Requested topic. No shared dermoscopy, the BCC has a source label only, scale differs, and the Bowen lesion is ulcerated and crusted. See CONTENT-GAPS.md."],
   ["case-g32-01", "case-s20261204-05", "Bowen disease vs BCC", "The BCC record has no subtype, so it must not be presented as superficial BCC."],
-  ["case-d20261224-09", "case-d20261224-12", "Melanoma vs thrombosed angioma", "The angioma is not labelled thrombosed. Calling it so would be an invented finding."],
+  ["case-d20261224-09", "case-d20261224-12", "Melanoma vs thrombosed angioma", "Neither the vascular type nor a thrombosis of the benign lesion is confirmed. The stored label is being corrected on the branch claude/practical-clarke-xljxfk."],
   ["case-x20261203-06", "case-g18-16", "SCC vs keratoacanthoma, dermoscopy", "The only keratoacanthoma in the registry is a clinical atlas plate, so no dermoscopic pair is possible."],
   ["case-g24-01", "case-g25-06", "Facial melanoma in situ vs solar lentigo", "The melanoma side has a source label only, and the record calls its dermoscopy equivocal. ddx-007 is stronger."],
   ["case-g31-01", "case-d20261224-13", "Melanoacanthoma vs melanoma", "The dermoscopy frame is 253 px wide; structures cannot be judged."],

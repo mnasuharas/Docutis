@@ -1,4 +1,4 @@
-/* Turns what happens in the trainer into learning events (schema of research-staging/learning-engine, read only, commit ca2f768).
+/* Turns what happens in the trainer into learning events (schema of research-staging/learning-engine, read only, commit 89ca9b2).
    Two layers: "records" describe the whole comparison and stay inside this module; "events" are the per-case events the engine accepts.
    Nothing is stored or sent. No scheduling happens here. */
 (function (root) {
@@ -56,12 +56,16 @@
         if (item.mode !== "B" && (held || grade.outcome === "overcall")) record("diagnostic_uncertainty", { pairId: pair.id, response: held ? (uncertain ? "appropriate" : "cautious") : "overcall" });
         /* No case-level attempt when the learner named a finding (B), when the exercise is not graded (C, E, unscored pairs),
            or when a side was picked although the images do not support it: agreeing with the label is then no proof of recognition. */
+        if (!ctx.shown) { record("images_not_displayed", { pairId: pair.id }); return; } /* an answer without both pictures proves nothing */
         if (item.mode === "B" || !pair.scored || grade.outcome === "impression" || grade.outcome === "overcall") return;
         const reasons = ["reported_not_blind"]; /* the question itself names the diagnosis */
         if (item.review) reasons.unshift("revealed");
         if (ctx.hint) reasons.push("hint");
         if (ctx.filtered) reasons.push("targeted_queue");
+        /* limited: "cannot be determined" was the accepted answer. The engine then neither shortens the interval nor counts a gap. */
+        const limited = uncertain && held ? { limited: true } : {};
         for (const row of perCase(item, answer)) event(ctx, row.caseId, "attempt", {
+          ...limited,
           outcome: row.outcome, pick: row.pick, chosen: row.chosen || null, first: null, confidence, confidenceRaw: { value: confidence, scale: "engine-3" },
           blind: false, reasons, hard: false, help: [], retry: item.review, seconds: seconds || null
         });
@@ -73,5 +77,19 @@
       sessionCompleted(summary) { record("session_completed", { ...summary, repeat: summary.repeat.slice() }); }
     };
   }
-  root.DDX_ADAPTER = { VERSION, SOURCE, create };
+  /* Licence gate, proposal for the integration; the prototype does not call it. It only ever takes pairs away and approves nothing.
+     options: { records, hidden, use }: records of the central image registry (docutis-image-registry/2), paths on hold, intended use.
+     A missing registry, an unknown image or a changed file also withdraws the pair. */
+  function availablePairs(pairs, cases, { records, hidden = [], use }) {
+    const byPath = new Map((records || []).map(record => [record.path, record])), held = new Set(hidden), open = [], withdrawn = [];
+    for (const pair of pairs) {
+      const reasons = [pair.target, pair.other].flatMap(caseId => {
+        const image = cases[caseId].image, record = byPath.get(image.src), code = held.has(image.src) ? "on_hold" : !record ? "not_registered" : record.SHA256 !== image.sha256 ? "file_changed" : !use || !record.permittedUses.includes(use) ? "use_not_permitted" : null;
+        return code ? [{ caseId, assetId: record ? record.assetId : null, code }] : [];
+      });
+      if (reasons.length) withdrawn.push({ pairId: pair.id, reasons }); else open.push(pair);
+    }
+    return { open, withdrawn };
+  }
+  root.DDX_ADAPTER = { VERSION, SOURCE, create, availablePairs };
 }(typeof window === "undefined" ? globalThis : window));

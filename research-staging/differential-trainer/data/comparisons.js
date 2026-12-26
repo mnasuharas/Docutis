@@ -1,8 +1,8 @@
 /* DRAFT — CLINICIAN REVIEW REQUIRED.
    Language-neutral pair definitions. All wording lives in i18n/. Ids are neutral on purpose: they never name a diagnosis.
-   target = the case the learner is asked to find. verdict "separable" = a documented finding favours one side in THESE images.
+   target = the case the learner is asked to find. verdict "separable" = a documented finding favors one side in THESE images.
    verdict "uncertain" = the images do not support a reliable separation; such pairs are only offered in modes C, D and E.
-   scored false = educational only, never graded. Used when the malignant side has no recorded histopathology.
+   scored false = educational only, never graded. Used when the malignant side has no recorded histopathology, or while a clinical decision is pending (clinicalHold).
    needs = information that would help (codes, wording in i18n). basis = findings that are NOT taken from the case record:
    C = seen on the image by the author, D = needs clinician confirmation. Every finding not listed there is class A (documented). */
 (function (root) {
@@ -63,6 +63,8 @@
   const set = (id, extra) => Object.assign(root.DDX_COMPARISONS.find(p => p.id === id), extra);
   /* Reassessed for v0.2: the malignant side has no recorded histopathology, so the pair teaches but is never graded. */
   for (const id of ["ddx-011", "ddx-013", "ddx-017"]) set(id, { scored: false });
+  /* Decision of the project owner for v0.2.1: ungraded and uncertain until a clinician has reviewed the pair. Both sides have dataset histopathology. */
+  set("ddx-005", { scored: false, clinicalHold: true });
   const needs = {
     "001": "histo compare followup", "002": "clinical compare histo", "003": "histo history", "004": "histo clinical", "005": "histo compare", "006": "histo clinical", "007": "histo whole", "008": "histo palpation whole",
     "009": "histo focus history", "010": "palpation clinical", "011": "histo clinical", "012": "histo history", "013": "histo history", "014": "palpation histo history", "015": "histo palpation", "016": "histo clinical",
@@ -72,17 +74,17 @@
     "041": "derm histo", "042": "derm histo", "043": "derm histo palpation", "044": "histo clinical", "045": "histo history", "046": "histo whole", "047": "focus histo clinical", "048": "histo history clinical"
   };
   for (const [id, codes] of Object.entries(needs)) set("ddx-" + id, { needs: codes.split(" ") });
+  /* 022, 023, 024, 028, 042 and 048 list recorded findings only since v0.2.1. What was merely suspected on their images is a question for the clinician. */
   const basis = {
     "001": { D: ["target.0"] }, "004": { C: ["shared.1"] }, "007": { D: ["target.0"] }, "008": { D: ["target.0"] }, "011": { C: ["shared.1"] },
-    "022": { C: ["target.0", "other.1"] }, "023": { D: ["target.1", "other.1"] }, "024": { C: ["shared.0"], D: ["other.1"] }, "026": { C: ["shared.0"] }, "028": { C: ["shared.0", "shared.1"] }, "029": { C: ["shared.0"] },
-    "036": { C: ["shared.1", "other.1"] }, "042": { C: ["shared.1"] }, "047": { D: ["shared.1"] }, "048": { C: ["shared.0", "shared.1"] }
+    "026": { C: ["shared.0"] }, "029": { C: ["shared.0"] }, "036": { C: ["shared.1", "other.1"] }, "047": { D: ["shared.1"] }
   };
   for (const [id, map] of Object.entries(basis)) set("ddx-" + id, { basis: map });
   /* Requests for a clinician to mark a structure. Nothing is drawn by the author. */
   root.DDX_ANNOTATION_REQUESTS = [
     { pair: "ddx-007", caseId: "case-g25-05", structure: "Gray dots around follicular openings", reason: "Recorded as probable. The clue of ddx-007 and ddx-008 depends on it." },
     { pair: "ddx-023", caseId: "case-b20261203-11", structure: "Brown pigment at the base of the nodule", reason: "Seen by the author only. If confirmed, the pair could become separable." },
-    { pair: "ddx-023", caseId: "case-b20261203-08", structure: "Vessels in the red centre", reason: "Vessel type is not recorded." },
+    { pair: "ddx-023", caseId: "case-b20261203-08", structure: "Vessels in the red center", reason: "Vessel type is not recorded." },
     { pair: "ddx-024", caseId: "case-x20261203-03", structure: "Small dark round openings on the surface", reason: "Seen by the author only; comedo-like openings are not recorded." },
     { pair: "ddx-028", caseId: "case-p20261225-02", structure: "Blue-gray areas and curved vessels", reason: "Would show learners which structures outweigh the plugged openings." },
     { pair: "ddx-031", caseId: "case-s20261204-06", structure: "Looped and coiled vessels between the white bands", reason: "Small structures that are hard to find on a phone." },

@@ -4,14 +4,14 @@ const test = require("node:test"), assert = require("node:assert/strict"), fs = 
 const here = path.resolve(__dirname, ".."), root = path.resolve(here, "../..");
 for (const file of ["data/comparisons.js", "data/cases.js", "data/lesions.js", "engine.js", "adapter.js"]) require(path.join(here, file));
 const { DDX_COMPARISONS: pairs, DDX_CASES: cases, DDX_LESIONS: LES, DDX_ENGINE: E, DDX_ADAPTER: A } = globalThis;
-const familyOf = id => LES.familyOf(cases[id]), info = { pairs, familyOf, lesionOf: LES.lesionOf };
+const familyOf = id => LES.groupOf(cases[id]), info = { pairs, familyOf: id => LES.familyOf(cases[id]), lesionOf: LES.lesionOf };
 /* The engine's own code is loaded from its branch into a temporary folder. It is never copied into this module. */
 let engine = null;
 try {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ddx-le-")), tar = path.join(dir, "le.tar");
   execFileSync("git", ["-C", root, "archive", "-o", tar, "origin/research/personal-learning-engine-v01", "research-staging/learning-engine/src", "research-staging/learning-engine/data"], { stdio: "ignore" });
   execFileSync("tar", ["-xf", tar, "-C", dir]); const base = path.join(dir, "research-staging/learning-engine");
-  engine = { model: require(path.join(base, "src/model.js")), taxonomy: require(path.join(base, "data/taxonomy.js")) };
+  engine = { model: require(path.join(base, "src/model.js")), taxonomy: require(path.join(base, "data/taxonomy.js")), scheduler: require(path.join(base, "src/scheduler.js")), analytics: require(path.join(base, "src/analytics.js")) };
   process.on("exit", () => fs.rmSync(dir, { recursive: true, force: true }));
 } catch { /* branch missing: the compatibility tests are skipped */ }
 
@@ -65,4 +65,51 @@ test("the learning engine accepts every event unchanged", t => {
 test("diagnosis groups equal the taxonomy of the learning engine", t => {
   if (!engine) { t.skip("learning-engine branch not available"); return; }
   for (const record of Object.values(cases)) assert.equal(familyOf(record.id), engine.taxonomy.groupOf(record.sourceLabel), record.sourceLabel);
+});
+
+/* ---------- v0.2.1: effect on the learner's record, measured with the engine's own code ---------- */
+const cleaned = (entry, extra) => run(entry, extra).log.events.map(e => engine.model.cleanEvent(e));
+test("an accepted 'cannot be determined' never lowers the success rate or shortens the interval", t => {
+  if (!engine) { t.skip("learning-engine branch not available"); return; }
+  const fair = cleaned(fixture("holds back when the images do not decide")), attempts = fair.filter(e => e.kind === "attempt");
+  assert.equal(attempts.length, 2); for (const e of attempts) { assert.equal(e.limited, true); assert.equal(engine.scheduler.grade(e), "open"); }
+  const rows = engine.analytics.classify(fair), wrong = rows.filter(r => r.event.outcome === "incorrect"); assert.equal(wrong.length, 0);
+  for (const card of engine.scheduler.replay(fair).values()) { assert.equal(card.errors, 0); assert.ok(card.interval >= 14, String(card.interval)); }
+  /* Holding back on a pair whose images do support a side stays an ordinary "insufficient": no error, but an early review. */
+  const held = cleaned(fixture("holds back although a finding helps")).filter(e => e.kind === "attempt"); assert.ok(held.every(e => !e.limited && engine.scheduler.grade(e) === "insufficient"));
+});
+test("ungraded and uncertain answers never create an error in the learner's record", t => {
+  if (!engine) { t.skip("learning-engine branch not available"); return; }
+  for (const pair of pairs) for (const mode of ["C", "D", "E"]) for (const answer of ["right", "wrong", "U"]) {
+    if (!E.inMode(pair, mode) || (mode === "D" && pair.verdict === "separable")) continue;
+    const events = cleaned({ pair: pair.id, mode, answer, confidence: "high" }); assert.ok(!events.some(e => e.kind === "attempt" && e.outcome !== "insufficient"), `${pair.id} ${mode} ${answer}`);
+    for (const card of engine.scheduler.replay(events).values()) assert.equal(card.errors, 0);
+  }
+});
+test("ddx-005 sends no attempt at all while it waits for the clinician", () => {
+  for (const mode of ["C", "E"]) for (const answer of ["right", "wrong", "U"]) assert.equal(run({ pair: "ddx-005", mode, answer, confidence: "high" }).attempts.length, 0);
+});
+test("a mixed-up pair reaches the engine with recorded and chosen diagnosis", t => {
+  if (!engine) { t.skip("learning-engine branch not available"); return; }
+  const events = cleaned(fixture("wrong answer")), registry = { groupOfCase: familyOf };
+  const found = events.filter(e => e.kind === "attempt").map(e => engine.analytics.pairOf(e, registry)); assert.equal(found.length, 2);
+  for (const p of found) assert.deepEqual([p.recorded, p.picked].sort(), ["melanocytic-nevus", "melanoma"]);
+});
+test("a lesion already shown in another module is offered as review, also through its linked case", () => {
+  const pair = pairs.find(p => p.id === "ddx-033"), foreign = ["case-b20261202-12"]; /* shown elsewhere under its other case id */
+  const plan = E.planSession([pair], "A", E.seeded(1), info, new Set(foreign.map(LES.lesionOf))); assert.equal(plan.items[0].review, true);
+  const log = run({ pair: "ddx-033", mode: "A", answer: "right", confidence: "high" }, { review: true }).log; assert.ok(log.events.filter(e => e.kind === "attempt").every(e => e.reasons.includes("revealed") && e.retry));
+});
+
+test("licence gate: a blocked, unknown or changed image takes its pairs away and nothing else", () => {
+  const records = Object.values(cases).map((item, i) => ({ assetId: `T-${i}`, path: item.image.src, SHA256: item.image.sha256, permittedUses: ["free-academy"] })), use = "free-academy", gate = options => globalThis.DDX_ADAPTER.availablePairs(pairs, cases, { records, use, ...options });
+  const src = cases["case-g25-05"].image.src, ids = result => result.withdrawn.map(row => row.pairId), swap = change => records.map(r => r.path === src ? { ...r, ...change } : r);
+  assert.equal(gate({}).open.length, 48); assert.deepEqual(ids(gate({ hidden: [src] })), ["ddx-007", "ddx-008"]); assert.equal(gate({ hidden: [src] }).open.length, 46);
+  assert.deepEqual(ids(gate({ records: records.filter(r => r.path !== src) })), ["ddx-007", "ddx-008"]);
+  assert.equal(gate({ records: swap({ SHA256: "0" }) }).withdrawn[0].reasons[0].code, "file_changed"); assert.equal(gate({ records: swap({ permittedUses: [] }) }).withdrawn[0].reasons[0].code, "use_not_permitted");
+  for (const options of [{ records: null }, { use: undefined }, { use: "paid-academy" }]) assert.equal(gate(options).open.length, 0);
+});
+test("asset table lists every image with its current hash, cases and pairs and gives no commercial approval", () => {
+  const fs = require("fs"), path = require("path"), lines = fs.readFileSync(path.join(__dirname, "../reports/ASSET-CASE-IDS.csv"), "utf8").trim().split("\r\n").slice(1); assert.equal(lines.length, Object.keys(cases).length);
+  for (const item of Object.values(cases)) { const line = lines.find(text => text.includes(`"${item.id}"`)), own = pairs.filter(p => [p.target, p.other].includes(item.id)).map(p => p.id).join(" "); assert.ok(line && line.includes(item.image.sha256) && line.includes(item.image.src) && line.includes(`"${own}"`) && line.endsWith('"none given by this module"'), item.id); }
 });

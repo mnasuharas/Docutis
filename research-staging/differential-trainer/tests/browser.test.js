@@ -266,6 +266,38 @@ const PAGE = "/research-staging/differential-trainer/";
     const widths = []; for (const width of [768, 1024, 1920]) { const page = await open({ viewport: { width, height: 1000 } }, "?seed=7&lang=de"); await noOverflow(page); await start(page, "E"); await noOverflow(page); widths.push((await page.locator("main .ddx-stage").first().boundingBox()).width); await reason(page); await noOverflow(page); await page.context().close(); } assert.ok(widths[0] > 330 && widths[2] > 600, widths.join());
   });
 
+  /* ---------- v0.2.1: load, interruption, memory ---------- */
+  run("slow connection: no answer before both images are there, then everything continues", async () => {
+    const page = await open(); let release; const gate = new Promise(done => { release = done; });
+    await page.route("**/assets/media/**", async route => { await gate; await route.continue(); });
+    await page.check("[name=ddx-mode][value=A]"); await page.click("#ddx-start"); await page.check("[name=ddx-answer][value=A]"); await page.check("[name=ddx-confidence][value=high]"); await page.click(".ddx-form [type=submit]");
+    assert.equal(await page.textContent(".ddx-need"), i18n.en.ui.needImages); assert.equal(await page.locator(".ddx-verdict").count(), 0);
+    release(); await ready(page); await page.click(".ddx-form [type=submit]"); await page.waitForSelector(".ddx-verdict");
+    assert.equal(await page.evaluate(() => window.DDX_SESSION_LOG.events.filter(e => e.kind === "attempt").length), 2); await page.context().close();
+  });
+  run("unstable connection: a failed image is requested again", async () => {
+    const page = await open(); let dropped = 0; const own = store.getStore();
+    await page.route("**/assets/media/**", route => { if (dropped < 2) { dropped += 1; return route.abort(); } return route.continue(); });
+    await start(page, "A"); assert.equal(dropped, 2); own.length = 0; /* the two aborted requests are the point of this test */ await page.context().close();
+  });
+  run("an answer without both images is never reported as an attempt", async () => {
+    const page = await open(), own = store.getStore(); await page.route("**/assets/media/**", route => route.abort());
+    await page.check("[name=ddx-mode][value=A]"); await page.click("#ddx-start"); await page.waitForFunction(() => document.querySelectorAll("main .ddx-stage[data-ready=error]").length === 2);
+    await answer(page, "A"); assert.equal(await page.evaluate(() => window.DDX_SESSION_LOG.events.filter(e => e.kind === "attempt" || e.kind === "image").length), 0); own.length = 0; await page.context().close();
+  });
+  run("interrupted session: reload and going back start clean; records of other modules stay untouched", async () => {
+    const page = await open(); await page.evaluate(() => { localStorage.setItem("docutis-learning-v2", "own data"); localStorage.setItem("docutis-notes", "x"); window.touched = []; });
+    await start(page, "E"); await page.check("[name=ddx-answer] >> nth=0"); await page.click(".ddx-form [type=submit]"); await page.reload(); await page.waitForSelector("#ddx-start"); assert.equal(await page.locator(".ddx-form").count(), 0);
+    await start(page, "A"); await answer(page, "A"); await page.goto("about:blank"); await page.goBack(); await page.waitForSelector("#ddx-start, .ddx-verdict");
+    assert.deepEqual(await page.evaluate(() => { const keys = Object.keys(localStorage).sort(); return [keys, keys.map(k => localStorage.getItem(k))]; }), [["docutis-learning-v2", "docutis-notes"], ["own data", "x"]]); await page.context().close();
+  });
+  if (engine === "chromium") run("memory stays level over all 48 comparisons", async () => {
+    const page = await open({ viewport: { width: 390, height: 844 } }, "?seed=4"), cdp = await page.context().newCDPSession(page); await cdp.send("Performance.enable"); const heap = async () => { await cdp.send("HeapProfiler.collectGarbage"); return (await cdp.send("Performance.getMetrics")).metrics.find(m => m.name === "JSHeapUsedSize").value / 1e6; };
+    const sizes = []; await start(page, "C"); let done = 0;
+    for (let round = 0; round < 6 && done < 48; round += 1) { const n = await total(page); for (let i = 0; i < n; i += 1) { await ready(page); if (done % 12 === 0) sizes.push(await heap()); await answer(page, "U"); const area = await page.evaluate(() => [...document.querySelectorAll("canvas")].reduce((sum, c) => sum + c.width * c.height, 0) * 4 / 1e6); assert.ok(area < 40, `${area} MB of pixels`); await page.click("#ddx-next"); done += 1; } if (done < 48) { await page.click("#ddx-held"); await ready(page); } }
+    assert.equal(done, 48); sizes.push(await heap()); assert.ok(Math.max(...sizes) - sizes[0] < 8, sizes.map(x => x.toFixed(1)).join(" ")); results.push([true, `memory: JS heap ${sizes.map(x => x.toFixed(1)).join(" > ")} MB`]); await page.context().close();
+  });
+
   /* ---------- Review dashboard ---------- */
   const board = (options, query = "?lang=en") => open(options, query, "review.html"), quiet = page => page.evaluate(() => window.touched.filter(x => x !== "storage.getItem"));
   for (const lang of ["en", "de", "tr"]) run(`dashboard shows all pairs completely (${lang})`, async () => {
@@ -293,6 +325,14 @@ const PAGE = "/research-staging/differential-trainer/";
     await page.check("#r-keep"); assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ["docutis-ddx-trainer-review-v1"]); await page.reload(); assert.equal(await page.locator("[data-state=changes_requested]").count(), 1); await page.uncheck("#r-keep"); assert.equal(await page.evaluate(() => localStorage.length), 0); await page.reload(); assert.equal(await page.locator("[data-state=changes_requested]").count(), 0);
     const old = structuredClone(file); old.history[0].version = `sha256-v1:${"0".repeat(64)}`; old.history[0].id = "r-old"; const upload = data => page.setInputFiles("#r-file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from(typeof data === "string" ? data : JSON.stringify(data)) });
     await upload(old); await page.waitForSelector("[data-state=outdated]"); await upload("no json"); await page.waitForFunction(text => document.querySelector(".ddr-message").textContent === text, R18.en.badFile); await page.context().close();
+  });
+  run("dashboard: saved decisions survive reload, a second tab, damaged data and new content", async () => {
+    const KEY = "docutis-ddx-trainer-review-v1", page = await board(), decide = async (tab, id) => { await tab.click(`[data-open=${id}]`); await tab.fill("#r-reviewer", "Test"); await tab.click("[data-verdict=changes_requested]"); await tab.click("#r-back"); };
+    await page.evaluate(() => localStorage.setItem("docutis-learning-v2", "own data")); await page.click("#r-keep"); const second = await page.context().newPage(); await second.goto(page.url());
+    await decide(page, "ddx-001"); await decide(second, "ddx-002"); await page.reload(); const saved = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)).history.map(x => x.pairId), KEY); assert.deepEqual(await saved(), ["ddx-001", "ddx-002"]);
+    await page.evaluate(k => { const f = JSON.parse(localStorage.getItem(k)); f.history[0].version = `sha256-v1:${"0".repeat(64)}`; localStorage.setItem(k, JSON.stringify(f)); }, KEY); await page.reload(); await page.waitForSelector("[data-state=outdated]"); assert.deepEqual(await saved(), ["ddx-001", "ddx-002"]);
+    await page.evaluate(k => localStorage.setItem(k, "{broken"), KEY); await page.reload(); await decide(page, "ddx-003"); assert.deepEqual(await page.evaluate(k => localStorage.getItem(`${k}-damaged`), KEY), "{broken"); assert.deepEqual(await saved(), ["ddx-003"]);
+    await page.click("#r-keep"); assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ["docutis-learning-v2"]); await page.context().close();
   });
   run("dashboard: narrow screens and language switch", async () => {
     for (const width of [320, 390, 768]) { const page = await board({ viewport: { width, height: 844 } }, "?lang=de"); await noOverflow(page); await page.click("[data-open=ddx-012]"); await noOverflow(page); await page.fill("#r-note", "x"); await page.selectOption("#r-lang", "tr"); assert.equal(await page.inputValue("#r-note"), "x"); assert.ok((await page.textContent("main")).includes(R18.tr.claims)); await noOverflow(page); await page.context().close(); }

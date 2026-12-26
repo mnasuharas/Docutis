@@ -1,6 +1,6 @@
 /* Which underlying lesion a case shows, and which diagnosis family it belongs to.
    READ-ONLY MIRROR: the links are maintained by the learning-engine research (research-staging/learning-engine/data/lesion-links.js,
-   branch research/personal-learning-engine-v01, commit ca2f768). This file must never add a link of its own; a test compares both. */
+   branch research/personal-learning-engine-v01, commit 89ca9b2). This file must never add a link of its own; a test compares both. */
 (function (root) {
   "use strict";
   const LINKS = [
@@ -18,5 +18,7 @@
     ["solar-lentigo", /(solar|ink spot) lentigo/i], ["lentigo", /lentigo/i], ["cutaneous-haemorrhage", /h(a)?ematoma|h(a)?emorrhage/i], ["angiokeratoma", /angiokeratoma/i], ["psoriasis", /psoriasis/i], ["kaposi-sarcoma", /kaposi/i], ["pyogenic-granuloma", /pyogenic/i], ["lymphangioma", /lymphangioma/i]
   ];
   const familyOf = record => { const rule = RULES.find(([, test]) => test.test(record.sourceLabel)); if (!rule) throw new Error(`no family for ${record.sourceLabel}`); return rule[0]; };
-  root.DDX_LESIONS = { LINKS, lesionOf, familyOf };
+  /* The learning engine (89ca9b2) keeps a lentigo without a stated type in one group with solar lentigo. The trainer shows it separately. */
+  const groupOf = record => { const family = familyOf(record); return family === "lentigo" ? "solar-lentigo" : family; };
+  root.DDX_LESIONS = { LINKS, lesionOf, familyOf, groupOf };
 }(typeof window === "undefined" ? globalThis : window));

@@ -46,10 +46,10 @@
     },
     sites: {
       "case-g25-01": "Rechter Oberschenkel", "case-g25-02": "Rechter Unterschenkel", "case-m20261224-17": "Rücken", "case-m20261224-18": "Rücken", "case-b20261203-10": "Obere Extremität", "case-b20261203-12": "Rücken",
-      "case-d20261224-13": "Kopf-Hals-Bereich", "case-d20261224-14": "Kopf-Hals-Bereich", "case-s20261204-01": "Rücken", "case-s20261204-02": "Vorderer Rumpf", "case-b20261203-07": "Rücken", "case-b20261203-09": "Rücken",
+      "case-d20261224-13": "Kopf-Hals-Bereich", "case-d20261224-14": "Kopf-Hals-Bereich", "case-s20261204-01": "Rücken", "case-s20261204-02": "Rumpf, ventral", "case-b20261203-07": "Rücken", "case-b20261203-09": "Rücken",
       "case-g25-05": "Gesicht, periorbital", "case-g25-06": "Gesicht, Oberlid", "case-g30-01": "Gesicht, Wange unterhalb des Auges", "case-m20261224-21": "Kopf-Hals-Bereich", "case-m20261224-22": "Kopf-Hals-Bereich", "case-b20261203-22": "Untere Extremität", "case-b20261203-14": "Untere Extremität",
       "case-bcc-nodular-dermoscopy": "Nicht angegeben", "case-g21-08": "Brust", "case-g25-03": "Kopfhaut, Vertex", "case-x20261203-09": "Kopf-Hals-Bereich", "case-b20261203-15": "Obere Extremität", "case-g18-16": "Nicht angegeben", "case-x20261203-06": "Kopf-Hals-Bereich", "case-x20261203-01": "Kopf-Hals-Bereich",
-      "case-b20261203-16": "Untere Extremität", "case-b20261203-19": "Kopf-Hals-Bereich", "case-d20261224-09": "Vorderer Rumpf", "case-d20261224-10": "Nicht angegeben", "case-g26-07": "Großzehe, Nagelorgan", "case-g27-06": "Nagelorgan, Finger oder Zehe nicht angegeben", "case-b20261203-01": "Nagelorgan", "case-g27-05": "Fingernagel",
+      "case-b20261203-16": "Untere Extremität", "case-b20261203-19": "Kopf-Hals-Bereich", "case-d20261224-09": "Rumpf, ventral", "case-d20261224-10": "Nicht angegeben", "case-g26-07": "Großzehe, Nagelorgan", "case-g27-06": "Nagelorgan, Finger oder Zehe nicht angegeben", "case-b20261203-01": "Nagelorgan", "case-g27-05": "Fingernagel",
       "case-g26-03": "Fußsohle", "case-g26-02": "Ferse, Fußsohle", "case-b20261203-03": "Nasenflügel", "case-b20261203-02": "Nasenflügel"
     },
     dx: {
@@ -72,7 +72,7 @@
         uncertainty: "Nicht die Dermatoskopie, sondern die Histopathologie hat diese beiden Läsionen unterschieden. Beide wurden exzidiert.",
         limits: "Zwei Einzelaufnahmen aus einer Publikation, geringe Auflösung, keine Verlaufsbilder.",
         takeHome: "Ein atypisches Netz rechtfertigt die histologische Klärung. Das Ergebnis sagt es nicht voraus.",
-        general: "In einer Studie mit 1285 flachen pigmentierten Läsionen war ein atypisches Netz mit dem Melanoma in situ assoziiert. Im Vergleich allein mit exzidierten Nävi blieben unregelmäßige hyperpigmentierte Areale und betonte Hautfurchen als starke Hinweise übrig."
+        general: "In einer Studie mit 1285 flachen pigmentierten Läsionen war ein atypisches Netz mit dem Melanoma in situ assoziiert. Im Vergleich allein mit exzidierten Nävi blieben unregelmäßige hyperpigmentierte Areale und betonte Hautfelderung als starke Hinweise übrig."
       },
       "ddx-002": {
         objective: "Bemerken, wenn die auffälligere Läsion die Diagnose an sich zieht.",
@@ -129,8 +129,8 @@
       },
       "ddx-005": {
         objective: "Läsionen nicht danach einordnen, wie spektakulär sie aussehen.",
-        whySimilar: "Beide sind pigmentierte Läsionen in lichtgeschädigter Haut am Rumpf mit einem dunkelbraunen bis grauen Fokus.",
-        shared: ["Dunkelbrauner bis grauer Fokus", "Feine Gefäße in oder um die Läsion"],
+        whySimilar: "Beide sind pigmentierte Läsionen am Rumpf mit einem Fokus, der dunkler ist als die Umgebung.",
+        shared: ["Dunklerer Fokus", "Feine Gefäße in oder um die Läsion"],
         target: ["Asymmetrisches braun-graues Areal mit dunklerem Zentrum", "Zarte hellbraune Pigmentflecken daneben"],
         other: ["Breite, warm-hellbraune, unregelmäßig begrenzte Plaque mit exzentrischer dunkler Ansammlung", "Winzige helle Punkte"],
         misleading: ["Die Keratose ist größer, mehrfarbiger und hat den auffälligeren dunklen Fokus.", "Das Melanom ist klein und unscheinbar."],
@@ -156,14 +156,14 @@
         options: [
           ["Einzeln stehende dunkle Ansammlungen mit rosa Gewebe dazwischen", "In einem Bild dokumentiert. Das andere zeigt ungleichmäßige dunkle Areale mit mehreren Farbtönen nebeneinander."],
           ["Blaugraue Farbe", "In beiden Bildern dokumentiert. Die Farbe allein entscheidet nicht."],
-          ["Speichenradartige Areale", "Eine anerkannte Struktur, hier aber in keinem der Bilder dokumentiert."],
+          ["Radspeichenartige Areale", "Eine anerkannte Struktur, hier aber in keinem der Bilder dokumentiert."],
           ["Mehr als ein dunkles Areal", "Beide Läsionen haben mehrere dunkle Areale."]
         ]
       },
       "ddx-007": {
         objective: "Im Gesicht auf Grau um die Follikelöffnungen achten, statt sich auf das Pseudonetz zu verlassen.",
-        whySimilar: "Beide sind flache braune Flecken in Augennähe. Follikelöffnungen unterbrechen das Pigment und erzeugen ein Pseudonetz.",
-        shared: ["Flacher brauner Fleck in lichtgeschädigter Gesichtshaut", "Pigment, das von hellen Follikelöffnungen unterbrochen wird"],
+        whySimilar: "Beide sind braune Läsionen in Augennähe. Follikelöffnungen unterbrechen das Pigment und erzeugen ein Pseudonetz.",
+        shared: ["Brauner Fleck in Gesichtshaut", "Pigment, das von hellen Follikelöffnungen unterbrochen wird"],
         target: ["Graue und graubraune Punkte um mehrere Öffnungen, als wahrscheinlich eingestuft", "Pigment auf einer Seite dichter und dunkler"],
         other: ["Orangebraunes Pigment um die Öffnungen", "Keine grauen Punkte erkennbar; feine Gefäße und weiße Schuppung am Rand"],
         misleading: ["Das faziale Pseudonetz findet sich in beiden Läsionen."],
@@ -391,11 +391,11 @@
         uncertainty: "Leisten und Furchen lassen sich in keinem der Bilder verlässlich zuordnen.",
         limits: "Zwei Läsionen aus zwei Studien. Histopathologie auf Studienebene angegeben.",
         takeHome: "An belasteter Haut zählt die Regelmäßigkeit mehr als der Name des Musters.",
-        general: "In einer multizentrischen Studie mit 712 akralen Läsionen hatte das Parallel-Leisten-Muster für das Melanom eine Spezifität von 99,0 %, eine unregelmäßige diffuse Pigmentierung von 96,6 %. Beide Muster dürfen hier nicht unterstellt werden, da die Leisten nicht abgrenzbar sind.",
+        general: "In einer multizentrischen Studie mit 712 akralen Läsionen hatte das parallele Leistenmuster für das Melanom eine Spezifität von 99,0 %, eine unregelmäßige diffuse Pigmentierung von 96,6 %. Beide Muster dürfen hier nicht unterstellt werden, da die Leisten nicht abgrenzbar sind.",
         options: [
           ["Unregelmäßige Verteilung von Strichen und Punkten", "In einem Bild dokumentiert. Das andere zeigt gleichmäßige Reihen in einem Farbton."],
           ["Kurze schräge braune Striche", "In beiden Bildern vorhanden."],
-          ["Parallel-Leisten-Muster", "In der Literatur hochspezifisch, hier aber in keinem der Bilder zu bestätigen."],
+          ["Paralleles Leistenmuster", "In der Literatur hochspezifisch, hier aber in keinem der Bilder zu bestätigen."],
           ["Aufgedruckte Skala am Rand", "Teil des Bildes, kein Befund."]
         ]
       },

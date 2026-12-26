@@ -51,7 +51,7 @@ test("displayed diagnosis labels stay consistent with the source label", () => {
   const same = {}; for (const id of used) (same[cases[id].sourceLabel] ||= []).push(id);
   for (const ids of Object.values(same)) for (const lang of LANGS) assert.equal(new Set(ids.map(id => i18n[lang].dx[id])).size, 1, `${lang} ${ids}`);
   const family = [[/melanoma|lentigo maligna/i, /melanom|lentigo maligna/i], [/basal cell/i, /basal cell|basalzell|bazal h/i], [/squamous/i, /squamous|plattenepithel|skuamöz/i], [/n(a)?evus/i, /nevus|nävus|nevüs/i],
-    [/seborr/i, /seborr|seboreik/i], [/actinic/i, /actinic|aktini/i], [/angioker/i, /angioker|anjiyoker/i], [/trichobl/i, /trichobl|trikobl/i], [/sebaceous/i, /sebaceous|talgdrüsen|sebase/i], [/dermatofib/i, /dermatofib/i], [/keratoacanth/i, /keratoa/i], [/h(a)?emorrhage|h(a)?ematoma/i, /haemorrhage|blutung|hemoraji|h(a|ä)?ematoma|hämatom|hematom/i],
+    [/seborr/i, /seborr|seboreik/i], [/actinic/i, /actinic|aktini/i], [/angioker/i, /angioker|anjiyoker/i], [/trichobl/i, /trichobl|trikobl/i], [/sebaceous/i, /sebaceous|talgdrüsen|sebase/i], [/dermatofib/i, /dermatofib/i], [/keratoacanth/i, /keratoa/i], [/h(a)?emorrhage|h(a)?ematoma/i, /ha?emorrhage|blutung|hemoraji|h(a|ä)?ematoma|hämatom|hematom/i],
     [/kaposi/i, /kaposi/i], [/pyogenic/i, /pyogen|piyojenik/i], [/lymphang/i, /lymphang|lenfanj/i], [/psoriasis/i, /psoria/i], [/spitz/i, /spitz/i], [/blue/i, /blue|blau|mavi/i], [/lichen/i, /lichen|liken/i], [/protuberans/i, /protuberans/i], [/melanosis/i, /melanos|melanoz/i], [/bowen/i, /bowen/i]];
   for (const id of used) for (const [source, shown] of family) if (source.test(cases[id].sourceLabel)) for (const lang of LANGS) assert.match(i18n[lang].dx[id], shown, `${id} ${lang}`);
 });
@@ -80,7 +80,7 @@ test("separable pairs have a clue and four options, uncertain pairs have neither
   }
 });
 test("mode B options never name a diagnosis", () => {
-  const names = /melanom|n(a|ä)?evus|nevüs|karzinom|carcinom|karsinom|keratos|keratoz|lentigo|angioker|anjiyoker|trichobl|trikobl|dermatofib|hyperplas|hemoraj|haemorrh|blutung/i;
+  const names = /melanom|n(a|ä)?evus|nevüs|karzinom|carcinom|karsinom|keratos|keratoz|lentigo|angioker|anjiyoker|trichobl|trikobl|dermatofib|hyperplas|hemoraj|ha?emorrh|blutung/i;
   for (const lang of LANGS) for (const [id, copy] of Object.entries(i18n[lang].pairs)) for (const option of copy.options || []) assert.doesNotMatch(option[0], names, `${lang} ${id}`);
 });
 test("everything authored is marked as a draft and nothing claims review", () => {
@@ -119,7 +119,7 @@ test("the correct answer follows the cases after randomisation", () => {
   }
 });
 test("exercise pools, filters and repeat list", () => {
-  assert.deepEqual(E.MODES.map(mode => E.pool(pairs, { mode }).length), [30, 30, 48, 24, 48]);
+  assert.deepEqual(E.MODES.map(mode => E.pool(pairs, { mode }).length), [30, 30, 48, 23, 48]);
   for (const mode of ["A", "B"]) assert.ok(E.pool(pairs, { mode }).every(p => p.verdict === "separable"), "an uncertain pair is offered as separable");
   assert.ok(E.pool(pairs, { mode: "C", level: "1" }).every(p => p.difficulty === 1));
   assert.ok(E.pool(pairs, { mode: "C", group: "ak-scc" }).every(p => p.group === "ak-scc"));
@@ -153,10 +153,10 @@ test("a graded pair has recorded histopathology on its malignant side; others ar
   const malignant = new Set(["melanoma", "lentigo-maligna", "basal-cell-carcinoma", "squamous-cell-carcinoma", "squamous-cell-carcinoma-in-situ", "keratoacanthoma", "kaposi-sarcoma", "dermatofibrosarcoma-protuberans"]);
   for (const pair of pairs) {
     const weak = [pair.target, pair.other].filter(id => malignant.has(familyOf(id)) && cases[id].verification.tier === "label");
-    assert.equal(pair.scored, weak.length === 0, `${pair.id} ${weak}`);
+    assert.equal(pair.scored, weak.length === 0 && !pair.clinicalHold, `${pair.id} ${weak}`);
     if (!pair.scored) for (const mode of ["A", "B", "D"]) assert.equal(E.inMode(pair, mode), false, pair.id);
   }
-  assert.deepEqual(pairs.filter(p => !p.scored).map(p => p.id), ["ddx-011", "ddx-013", "ddx-017"]);
+  assert.deepEqual(pairs.filter(p => !p.scored).map(p => p.id), ["ddx-005", "ddx-011", "ddx-013", "ddx-017"]);
 });
 test("lesion links mirror the learning-engine mapping and add nothing", t => {
   let source;
@@ -211,4 +211,32 @@ test("annotation requests refer to used cases and nothing is drawn", () => {
 });
 test("quotation marks and percent signs follow the language", () => {
   for (const pair of pairs) { const de = JSON.stringify(i18n.de.pairs[pair.id]), tr = JSON.stringify(i18n.tr.pairs[pair.id]); assert.doesNotMatch(de, /\d%/, pair.id); assert.doesNotMatch(tr, /\d ?%/, pair.id); assert.doesNotMatch(tr, /[äöüß]{1}[a-z]*ung\b/); }
+});
+
+/* ---------- v0.2.1 ---------- */
+const V021 = ["ddx-022", "ddx-023", "ddx-024", "ddx-028", "ddx-042", "ddx-048"];
+test("v0.2.1: scope is frozen, ddx-005 waits for the clinician, 16 uncertain pairs stay uncertain", () => {
+  assert.equal(pairs.length, 48); assert.deepEqual(E.MODES, ["A", "B", "C", "D", "E"]);
+  assert.deepEqual(pairs.filter(p => p.verdict === "uncertain").map(p => p.id.slice(4)), ["001", "002", "005", "009", "013", "015", "020", "023", "025", "026", "027", "032", "036", "037", "047", "048"]);
+  assert.deepEqual(pairs.filter(p => p.clinicalHold).map(p => p.id), ["ddx-005"]);
+});
+test("v0.2.1: ddx-016 is graded because the melanoma has recorded histopathology and the clue is in the case record", () => {
+  const pair = pairs.find(p => p.id === "ddx-016"); assert.equal(pair.scored, true); assert.deepEqual(pair.basis, {});
+  assert.equal(cases[pair.target].verification.confirmationMethod, "histopathology"); assert.equal(cases[pair.other].verification.tier, "label");
+  assert.match(cases[pair.other].observations.join(" "), /sharply bounded|round, black|round black/i);
+});
+test("v0.2.1: the six reviewed pairs list recorded findings only", () => {
+  for (const id of V021) assert.deepEqual(pairs.find(p => p.id === id).basis, {}, id);
+  const banned = { "ddx-022": /branch|arboriz/i, "ddx-023": /brown pigment|curved vessels|shiny/i, "ddx-024": /round openings|milia/i, "ddx-028": /raised brown|sharply bordered brown/i, "ddx-042": /notched outline|clear border against/i, "ddx-048": /^small lesion$/i };
+  for (const [id, words] of Object.entries(banned)) { const c = i18n.en.pairs[id]; for (const text of [id === "ddx-028" ? "" : c.whySimilar, ...c.shared, ...c.target, ...c.other, c.clue || "", ...(c.options || []).map(o => o[0])]) assert.doesNotMatch(text, words, `${id}: ${text}`); }
+});
+test("v0.2.1: every abstract-only reference has a recorded reason", () => {
+  for (const id of Object.keys(globalThis.DDX_FULLTEXT_BLOCKED)) assert.equal(globalThis.DDX_EVIDENCE[id].access, "abstract", id);
+  assert.equal(Object.values(globalThis.DDX_EVIDENCE).filter(e => e.access === "full text").length, 12);
+});
+test("v0.2.1: one term for one structure in each language", () => {
+  const all = lang => JSON.stringify(i18n[lang].pairs);
+  assert.doesNotMatch(all("de"), /Vorhersagewert|Parallel-Leisten|Speichenradartig|[^n]blattartige|Nagelfalz|Hautfurchen|Keratinmasse/);
+  assert.doesNotMatch(all("tr"), /ispiti|[Kk]eratin boynuzu|pullar|pullanan|ilerleme modeli|mavi-beyaz (örtü|peçe)|çizgisel düzensiz|çizgisel-düzensiz/i);
+  assert.doesNotMatch(JSON.stringify(i18n.en).replace(/cutaneous-haemorrhage/g, ""), /colour|centre|tumour|haem|recognis|grey|favour/i);
 });

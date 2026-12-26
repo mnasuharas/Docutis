@@ -5,9 +5,9 @@
   root.DDX_REFERENCES = {
     garbe2025: r("Garbe C, et al.", "European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024", "Eur J Cancer", 2025, "215:115152", "10.1016/j.ejca.2024.115152", "39700658"),
     stratigos2026: r("Stratigos AJ, et al.", "European consensus-based interdisciplinary guideline for invasive cutaneous squamous cell carcinoma. Part 1: Diagnostics and prevention - Update 2026", "Eur J Cancer", 2026, "243:116763", "10.1016/j.ejca.2026.116763", "42248744"),
-    lallas2018: r("Lallas A, et al.", "Accuracy of Dermoscopic Criteria for the Diagnosis of Melanoma In Situ", "JAMA Dermatol", 2018, "154(4):414-419", "10.1001/jamadermatol.2017.6447", "29466542"),
+    lallas2018: r("Lallas A, et al.", "Accuracy of Dermoscopic Criteria for the Diagnosis of Melanoma In Situ", "JAMA Dermatol", 2018, "154(4):414-419", "10.1001/jamadermatol.2017.6447", "29466542", "PMC5876885"),
     menzies2008: r("Menzies SW, et al.", "Dermoscopic evaluation of amelanotic and hypomelanotic melanoma", "Arch Dermatol", 2008, "144(9):1120-7", "10.1001/archderm.144.9.1120", "18794455"),
-    carrera2017: r("Carrera C, et al.", "Dermoscopic Clues for Diagnosing Melanomas That Resemble Seborrheic Keratosis", "JAMA Dermatol", 2017, "153(6):544-551", "10.1001/jamadermatol.2017.0129", "28355453"),
+    carrera2017: r("Carrera C, et al.", "Dermoscopic Clues for Diagnosing Melanomas That Resemble Seborrheic Keratosis", "JAMA Dermatol", 2017, "153(6):544-551", "10.1001/jamadermatol.2017.0129", "28355453", "PMC5540029"),
     menzies2000: r("Menzies SW, et al.", "Surface microscopy of pigmented basal cell carcinoma", "Arch Dermatol", 2000, "136(8):1012-6", "10.1001/archderm.136.8.1012", "10926737"),
     reiter2021: r("Reiter O, et al.", "Dermoscopic features of basal cell carcinoma and its subtypes: A systematic review", "J Am Acad Dermatol", 2021, "85(3):653-664", "10.1016/j.jaad.2019.11.008", "31706938", "PMC9366765"),
     schiffner2000: r("Schiffner R, et al.", "Improvement of early recognition of lentigo maligna using dermatoscopy", "J Am Acad Dermatol", 2000, "42(1 Pt 1):25-32", "10.1016/s0190-9622(00)90005-7", "10607316"),

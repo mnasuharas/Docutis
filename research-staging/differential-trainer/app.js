@@ -18,7 +18,7 @@
     revealed: new Set() /* lesions whose diagnosis was shown in this tab */
   };
   /* Learning events stay in memory. The adapter is the only place that knows the schema of the learning engine. */
-  const log = window.DDX_ADAPTER.create({ token: Math.floor(rng() * 1e9).toString(36), familyOf });
+  const log = window.DDX_ADAPTER.create({ token: Math.floor(rng() * 1e9).toString(36), familyOf: id => LES.groupOf(CASES[id]) });
   window.DDX_SESSION_LOG = { records: log.records, events: log.events };
   const L = () => window.DDX_I18N[state.lang];
   const t = (key, vars = {}) => L().ui[key].replace(/\{(\w+)\}/g, (all, name) => (name in vars ? vars[name] : all));
@@ -64,13 +64,16 @@
       const vars = { case: t("case" + this.side), modality: t(CASES[this.caseId].modality), dx: dx(this.caseId) };
       this.canvas.setAttribute("aria-label", t(state.work.done ? "imageAltDone" : "imageAlt", vars));
     }
-    load(src) {
+    load(source) { /* a path, or a promise of one */
       let settle; this.ready = new Promise(done => { settle = done; });
+      if (typeof source === "string") this.paint(source, settle); else source.then(src => this.paint(src, settle));
+    }
+    paint(src, settle) {
       const draw = picture => { this.canvas.getContext("2d").drawImage(picture, 0, 0, this.canvas.width, this.canvas.height); this.stage.dataset.ready = "true"; settle(true); };
       if (pictures.has(src)) { draw(pictures.get(src)); return; } /* no blank frame when the answer replaces the form */
-      const picture = new Image();
+      const picture = new Image(); let tries = 0;
       picture.onload = () => { pictures.set(src, picture); draw(picture); };
-      picture.onerror = () => { settle(false); this.stage.dataset.ready = "error"; this.stage.append(h("p", { class: "ddx-stage-error", role: "alert" }, t("imageError"))); };
+      picture.onerror = () => { if ((tries += 1) < 3) { setTimeout(() => { picture.src = src; }, 700 * tries); return; } /* an unstable connection gets two more attempts */ settle(false); this.stage.dataset.ready = "error"; this.stage.append(h("p", { class: "ddx-stage-error", role: "alert" }, t("imageError"))); };
       picture.src = src;
     }
     apply(quiet = false) {
@@ -253,6 +256,8 @@
     if (work.hint) show();
     return h("div", {}, !work.hint && open, box);
   }
+  /* No answer before both pictures are there. A picture that finally failed does not block, but the adapter then reports no attempt. */
+  const loading = () => state.work.viewers.some(viewer => !viewer.stage.dataset.ready);
   const radio = (name, value, text, cls, checked, onchange, type = "radio") => h("label", { class: cls }, h("input", { type, name, value, checked, onchange }), h("span", {}, text));
   function reveal(pair, answer) {
     const work = state.work, item = work.item;
@@ -290,6 +295,7 @@
     };
     return h("form", { class: "ddx-form", "data-step": step.id, onsubmit: event => {
       event.preventDefault();
+      if (loading()) { message.textContent = t("needImages"); return; }
       if (!step.multiple && picks[step.id] === undefined || step.id === "e5" && work.confidence === null) {
         message.textContent = t("needBoth");
         event.currentTarget.querySelector(picks[step.id] === undefined ? "[name=ddx-answer]" : "[name=ddx-confidence]").focus();
@@ -321,6 +327,7 @@
     const work = state.work, message = h("p", { class: "ddx-need", role: "alert" });
     return h("form", { class: "ddx-form", onsubmit: event => {
       event.preventDefault();
+      if (loading()) { message.textContent = t("needImages"); return; }
       if (work.answer === null || work.confidence === null) {
         message.textContent = t("needBoth");
         event.currentTarget.querySelector(work.answer === null ? "[name=ddx-answer]" : "[name=ddx-confidence]").focus();

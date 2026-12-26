@@ -2,7 +2,7 @@
 
 > DRAFT — CLINICIAN REVIEW REQUIRED
 
-Written against `origin/main` at `6f6fc48` (Academy phase 2.2.1). Nothing described here has been done.
+Written against `origin/main` at `6f6fc48` (Academy phase 2.2.1) and compared again with `b077a27`; the changes between them do not affect this module. Nothing described here has been done.
 
 ## Recommendation
 
@@ -10,7 +10,7 @@ Keep one comparison module. Extend the deployed contrastive module (`contrastive
 
 ## What each module does well
 
-| Function | Contrastive module (deployed) | Trainer v0.2 | Keep |
+| Function | Contrastive module (deployed) | Trainer v0.2.1 | Keep |
 |---|---|---|---|
 | Open comparison, no question asked | Yes, 5 pairs | No, answer first | Contrastive, as "Browse" |
 | Exercises with an answer | No, links to Focus | Modes A to E | Trainer, as "Practise" |
@@ -30,7 +30,7 @@ Keep one comparison module. Extend the deployed contrastive module (`contrastive
 | Contrastive pair | Trainer pair | Proposal |
 |---|---|---|
 | `melanoma-vs-nevus` (`case-g25-01`, `case-g25-02`) | ddx-001 | One record. Keep the old id for links. |
-| `melanoma-vs-sk` (`case-s20261204-01`, `case-s20261204-02`) | ddx-005 | One record. The trainer rates it as uncertain, the module lists differences. A clinician decides. |
+| `melanoma-vs-sk` (`case-s20261204-01`, `case-s20261204-02`) | ddx-005 | One record. The trainer rates it as uncertain and does not grade it, the module lists differences. A clinician decides; both must then show the same verdict. |
 | `lm-vs-pak` (`case-g25-05`, `case-g30-01`) | ddx-008 | One record. |
 | `pigmented-bcc-vs-melanoma` (`case-p20261225-02`, `case-b20261203-09`) | ddx-044 | One record. |
 | `sk-vs-ak` (`case-b20261203-20`, `case-b20261203-18`) | none | Keep the pair in "Browse". Exercise text would have to be written. |
@@ -53,13 +53,35 @@ Academy keeps the entry "Contrastive Learning" under "Difficult distinctions". T
 
 - No migration is needed. Existing entries in `docutis-learning-v2` keep their meaning.
 - Production code marks both lesions as seen when an answer is shown. This matters for Focus and Blickdiagnosen, where the same case must not count as a new blind attempt afterwards.
-- The learning engine prototype (branch `research/personal-learning-engine-v01`) already accepts the events of `adapter.js`. A test checks this against its own code. Only one of the two may write to production storage; that should be the engine.
+- The learning engine prototype (branch `research/personal-learning-engine-v01`) already accepts the events of `adapter.js`. A test checks this against its own code (commit 89ca9b2, version 3). Only one of the two may write to production storage; that should be the engine.
 - A comparison is always reported as "not blind", because the question names a diagnosis. It never counts as independent recognition.
 - The trainer has no repetition schedule of its own.
+- Details and open steps: `PERSONAL-LEARNING-INTEGRATION.md`.
 
 ## Duplicate lesions
 
-`data/lesions.js` repeats the verified links of the learning engine for this prototype, and a test compares both. The production mapping belongs to the workstream that corrects the lesion history. No finished mapping was found on `origin/main`. Once it exists, `lesionOf` reads it and the copy is deleted.
+`data/lesions.js` repeats the verified links of the learning engine for this prototype, and a test compares both. The production mapping exists on the branch `fix/duplicate-lesion-blind-integrity` (`lesion-identity.js`, global `DOCUTIS_LESIONS`) with the same two links, but not yet on `main`. After its merge `lesionOf` becomes `DOCUTIS_LESIONS.idOf` and the copy is deleted.
+
+## Image rights
+
+Three independent safeguards decide whether an image may be shown. This module approves nothing and never decides on commercial use.
+
+| Source | Branch, not yet on `main` | Used for |
+|---|---|---|
+| `image-registry.json` | `fix/commercial-image-compliance-v2-3-registry` | Is the file registered and unchanged, and is the intended use listed in `permittedUses`? |
+| `image-quarantine.js` | `fix/commercial-image-compliance-v2-5-quarantine` | Is the image on hold? |
+| `image.sha256` in `data/cases.js` | this module | Compared with the registry |
+
+`DDX_ADAPTER.availablePairs(pairs, cases, { records, hidden, use })` is prepared and tested; the prototype does not call it. Proposal:
+
+1. The gate runs before session planning. Session length, filters and counts then use only the pairs that remain.
+2. One blocked image withdraws every comparison that contains it. No other image is put in its place.
+3. Anything unknown counts as blocked: no registry, no record, changed file, use not listed.
+4. The registry has 728 records and is too large for the browser. A build step should write a short list of the allowed module images, or the gate runs in CI and the result is published with the module.
+5. The image viewer of the trainer draws on a canvas from an `Image` object. The placeholder of `image-quarantine.js` would therefore appear inside an exercise if the gate were skipped. The gate must run first; the placeholder is only the second line of defence.
+6. The learner sees no reason, only fewer exercises. Withdrawn pairs are listed for the owner.
+
+All 85 images were found in the registry with an equal hash, and none is on hold. See `ASSET-CASE-IDS.md`.
 
 ## Clinical review
 
@@ -69,11 +91,12 @@ Academy keeps the entry "Contrastive Learning" under "Difficult distinctions". T
 
 | Step | Change | Depends on |
 |---|---|---|
-| 1 | Clinical approval of a first group of pairs, for example the 30 graded separable ones | Reviewer |
+| 0 | Branches for registry, quarantine and lesion mapping merged | Their owners |
+| 1 | Clinical approval of a first group of pairs, for example the 30 graded separable ones; the questions in `CLINICAL-DECISIONS.md` first | Reviewer |
 | 2 | Pair data and texts moved to production files; cases read from the loaders | 1 |
 | 3 | `image-viewer.js`: hidden file name and shared zoom | Owner of the viewer |
 | 4 | Practise view inside `contrastive-app.js`; four pairs merged | 2, 3 |
-| 5 | Lesion mapping and history connected | Lesion history and learning engine workstreams |
+| 5 | Lesion mapping, history and image gate connected | Step 0; lesion history and learning engine workstreams |
 | 6 | Module tests moved to `tests/`, service worker file list and version raised | 4 |
 
 Each step can be released and reversed on its own.

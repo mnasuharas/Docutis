@@ -1,6 +1,6 @@
 # Differential Diagnosis Trainer
 
-**Experimental v0.2. DRAFT — CLINICIAN REVIEW REQUIRED**
+**Experimental v0.2.1. DRAFT — CLINICIAN REVIEW REQUIRED**
 
 An isolated prototype for Docutis Academy. Learners compare two similar lesions and work out which documented findings help, and when images are not enough. For education only; not a diagnostic aid.
 
@@ -23,14 +23,16 @@ Optional parameters: `?lang=de`, `?lang=tr`, `?theme=dark`, and `?seed=7` for a 
 | A Side-by-side challenge | Which case has the named diagnosis? | 30 |
 | B Find the distinguishing clue | Which documented finding helps most? | 30 |
 | C Guided comparison | First impression, then the full comparison (not graded) | 48 |
-| D Diagnostic uncertainty | Do the images support a distinction at all? | 24 |
+| D Diagnostic uncertainty | Do the images support a distinction at all? | 23 |
 | E Clinical reasoning | Six short steps from first impression to missing information (not graded) | 48 |
 
 A session never shows the same lesion twice, so it is shorter than the number of pairs. The pairs left over are offered afterwards and marked as review.
 
 "I cannot tell" on a separable pair counts as cautious, not as wrong. On an uncertain pair, choosing a side is marked as more certainty than the images allow, even if the choice matches the label.
 
-A pair is graded only if its malignant side has recorded histopathology. ddx-011, ddx-013 and ddx-017 do not meet this and appear only in modes C and E.
+A pair is graded only if its malignant side has recorded histopathology. ddx-011, ddx-013 and ddx-017 do not meet this. ddx-005 is held back until a clinician has decided on it. These four appear only in modes C and E.
+
+An exercise can be answered only when both images have loaded.
 
 ## Files
 
@@ -61,11 +63,28 @@ Run from this folder.
 ```sh
 node scripts/build-cases.js                      # rebuild data/cases.js from the registry (--check: compare only)
 node scripts/build-reports.js                    # rebuild the five generated reports
+node scripts/build-release-reports.js <registry>  # Turkish hand-over tables; <registry> is image-registry.json
 node scripts/build-package.js /tmp/ddx           # copy that runs without repository and server
 node scripts/screenshots.js                      # new screenshots, needs Playwright
 node --test tests/*.test.js                      # everything; browser test needs Playwright
-node tests/browser.test.js --part=1/2            # browser tests in parts; also --only=<text>, --browser=firefox
+node tests/browser.test.js --part=1/2            # browser tests in parts; also --only=<text>
+node tests/webdriver.js --browser=firefox --driver=<geckodriver>  # Firefox or WebKitGTK through WebDriver
 ```
+
+## Hand-over documents (v0.2.1)
+
+| Report | Content |
+|---|---|
+| `SUMMARY-TR.md` | Summary in Turkish |
+| `CLINICAL-DECISIONS.md` | Decisions only a clinician can take |
+| `REVIEW-TABLE-48.md`, `.csv` | All comparisons in one table |
+| `LITERATURE-VERIFICATION.md` | What was read for each reference |
+| `ASSET-CASE-IDS.md`, `.csv` | Images, case IDs and registry records |
+| `ANNOTATION-REQUESTS.md` | Eight requested marks |
+| `EDITORIAL-REVIEW.md` | Language check |
+| `PERSONAL-LEARNING-INTEGRATION.md` | Connection to the learning engine |
+| `INTEGRATION-PROPOSAL.md` | Academy plan and image rights |
+| `QA-REPORT.md` | Tests |
 
 ## Rules
 

@@ -202,7 +202,9 @@ ${table(["Topic", "Question"], [
   ["ddx-019", "Ridges and furrows cannot be assigned in either image. Is regularity alone an acceptable clue?"],
   ["ddx-020", "Printed author arrows are visible on both sides. Acceptable for teaching?"],
   ["case-m20261224-22", "Purple ink is visible beside the lentigo. Does it act as a cue?"],
-  ["ddx-022, ddx-023, ddx-024, ddx-028, ddx-042, ddx-048", "They contain findings of class C or D: seen on the image or recorded as uncertain. Please confirm or reject each one."],
+  ["ddx-005", "Separable or uncertain? The deployed contrastive module lists differences, this module rates the pair as uncertain. It stays ungraded until a clinician has decided."],
+  ["ddx-022, ddx-028, ddx-042, ddx-048", "The case findings are now limited to what the record says. Do they describe the images correctly?"],
+  ["ddx-024", "Are the small dark round structures comedo-like openings? They are not recorded and not used."],
   ["ddx-023", "If brown pigment at the base of the nodule is confirmed, the pair could become separable."],
   ["ddx-037, ddx-038", "The benign side has a source label only. The Kaposi sarcoma has recorded histopathology. Acceptable as graded pairs?"],
   ["ddx-040", "The ink spot lentigo has a source label only. Acceptable?"],
@@ -240,7 +242,7 @@ Bibliographic data: according to PubMed, read on 2026-12-26. "Abstract" means th
 
 ${table(["Reference", "DOI or PMID", "Access", "Section read", "Type of evidence", "Limits", "Used in"], Object.entries(EV).map(([id, e]) => [`${refs[id].authors} ${refs[id].year}`, refs[id].doi ? `[${refs[id].doi}](https://doi.org/${refs[id].doi})` : `PMID ${refs[id].pmid}`, e.access, e.read, e.strength, e.limits, pairs.filter(p => p.refs.includes(id)).map(p => p.id).join(", ")]))}
 
-## Changed since v0.1
+## Wording changed after the audits of v0.1 and v0.2
 
 ${table(["Claim", "Change"], Object.entries(DDX_REVISIONS))}
 

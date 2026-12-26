@@ -129,8 +129,8 @@
       },
       "ddx-005": {
         objective: "Lezyonları ne kadar çarpıcı göründüklerine göre sınıflandırmaktan kaçınmak.",
-        whySimilar: "İkisi de gövdede, güneş hasarlı deride, koyu kahverengi-gri bir odak içeren pigmente lezyonlar.",
-        shared: ["Koyu kahverengi-gri odak", "Lezyonun içinde veya çevresinde ince damarlar"],
+        whySimilar: "İkisi de gövdede, çevresinden daha koyu bir odak içeren pigmente lezyonlar.",
+        shared: ["Daha koyu odak", "Lezyonun içinde veya çevresinde ince damarlar"],
         target: ["Merkezi daha koyu, asimetrik kahverengi-gri alan", "Yanında silik açık kahverengi pigment yamaları"],
         other: ["Geniş, sıcak açık kahverengi, düzensiz sınırlı plak; merkez dışında koyu bir küme", "Çok küçük açık renkli noktalar"],
         misleading: ["Daha büyük, daha çok renkli ve koyu odağı daha belirgin olan lezyon keratoz.", "Melanom ise küçük ve gösterişsiz."],
@@ -162,8 +162,8 @@
       },
       "ddx-007": {
         objective: "Yüzde psödo-ağa güvenmek yerine folikül açıklıklarının çevresinde gri renk aramak.",
-        whySimilar: "İkisi de göz çevresinde düz kahverengi lezyonlar. Folikül açıklıkları pigmenti bölerek psödo-ağ görünümü oluşturuyor.",
-        shared: ["Güneş hasarlı yüz derisinde düz kahverengi lezyon", "Açık renkli folikül açıklıklarıyla bölünen pigment"],
+        whySimilar: "İkisi de göz çevresinde kahverengi lezyonlar. Folikül açıklıkları pigmenti bölerek psödo-ağ görünümü oluşturuyor.",
+        shared: ["Yüz derisinde kahverengi lezyon", "Açık renkli folikül açıklıklarıyla bölünen pigment"],
         target: ["Birçok açıklığın çevresinde gri ve gri-kahverengi noktalar (olası olarak kaydedilmiş)", "Bir tarafta daha yoğun ve koyu pigment"],
         other: ["Açıklıkların çevresinde turuncu-kahverengi pigment", "Gri nokta görülmüyor; kenarda ince damarlar ve beyaz skuam"],
         misleading: ["Yüzdeki psödo-ağ her iki lezyonda da var."],
@@ -188,7 +188,7 @@
         other: ["Folikül açıklıklarını koruyan homojen kahverengi retiküler pigment", "Gri nokta görülmüyor; kızarık zeminde ince damarlar"],
         misleading: ["Pigmente aktinik keratoz, lentigo malignayı taklit etmesiyle bilinir. Bu yanılgı iki yönde de olabilir."],
         clue: "Folikül çevresinde gri noktalar ve tek taraflı yoğunluk; diğerinde ise açıklıkları koruyan homojen kahverengi pigment.",
-        trap: "Yüzdeki her psödo-ağı lentigo maligna saymak ya da gri renk görülmeyince lezyonu temize çıkarmak.",
+        trap: "Yüzdeki her psödo-ağı lentigo maligna saymak ya da gri renk görülmeyince lezyonu benign kabul etmek.",
         uncertainty: "İki tanının ortak özelliği çoktur. Bu görüntü çifti bir kural değil, tek bir örnek sunuyor.",
         limits: "Histopatoloji çalışma düzeyinde belirtilmiş. Palpasyonda hissedilen pürüzlülük görüntüden değerlendirilemez.",
         takeHome: "Burada bir tanıya ağırlık vermek makuldür; yalnızca görüntüye dayanmak değildir.",
@@ -265,7 +265,7 @@
         uncertainty: "Melanom görüntüsündeki damarlar ince; bu çözünürlükte ancak olası olarak değerlendirilebilir.",
         limits: "Tek görüntüler. Melanom görüntüsünü beyaz kıllar kesiyor.",
         takeHome: "Pembe bir lezyonda birden çok damar tipi varsa pigment olmasa da biyopsi düşünün.",
-        general: "Damar izlenen eksize lezyonlarla yapılan bir çalışmada arborizan damarların BHK için pozitif öngörü değeri %94,1 idi. Melanomda en sık çizgisel düzensiz, noktasal ve polimorf damarlar görüldü.",
+        general: "Damar izlenen eksize lezyonlarla yapılan bir çalışmada arborizan damarların BHK için pozitif öngörü değeri %94,1 idi. Melanomda en sık lineer düzensiz, noktasal ve polimorf damarlar görüldü.",
         options: [
           ["Kırmızı noktalarla birlikte ince düzensiz damarlar", "Bir görüntüde kayıtlı. Diğerinde geniş, belirgin ve kıvrımlı damarlar var."],
           ["Küçük krut", "Her iki görüntüde de var."],
@@ -298,7 +298,7 @@
         uncertainty: "Hipertrofik aktinik keratoz da kalın keratin taşıyabilir. Keratin invazyonu kanıtlamaz.",
         limits: "Hassasiyet, endürasyon ve büyüme öyküsü kayıtlı değil.",
         takeHome: "Kırmızı tabanda sınırlı kalın keratin varsa palpe edin; biyopsi eşiğiniz düşük olsun.",
-        general: "Yüz lezyonlarından oluşan bir seride merkezi keratin kitlesi, beyaz yapısız alanlar, firkete veya çizgisel düzensiz damarlar ve ülserasyon invaziv SHK ile ilişkiliydi. Kırmızı psödo-ağ ise aktinik keratozla ilişkiliydi. Aktinik keratoz ve Bowen hastalığıyla karşılaştırıldığında keratinin SHK veya keratoakantom için pozitif öngörü değeri yalnızca %50 idi.",
+        general: "Yüz lezyonlarından oluşan bir seride merkezi keratin kitlesi, beyaz yapısız alanlar, firkete veya lineer düzensiz damarlar ve ülserasyon invaziv SHK ile ilişkiliydi. Kırmızı psödo-ağ ise aktinik keratozla ilişkiliydi. Aktinik keratoz ve Bowen hastalığıyla karşılaştırıldığında keratinin SHK veya keratoakantom için pozitif öngörü değeri yalnızca %50 idi.",
         options: [
           ["Sınırlı merkezi keratin kitlesi", "Bir görüntüde kayıtlı. Diğerinin kaydında merkezde kalın krut görülmediği belirtiliyor."],
           ["Pembe zemin", "Her iki görüntüde de var."],

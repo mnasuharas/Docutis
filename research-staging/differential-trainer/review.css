@@ -18,7 +18,8 @@
 .ddr-nav { margin: 0 0 18px; }
 .ddr-image { display: block; border-radius: 15px; overflow: hidden; background: #101215; }
 .ddr-image img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; }
-.ddr-case h3 { margin-top: 14px; }
+.ddr-case h2 { margin-top: 14px; font-size: 1.17rem; }
+.ddr-case h3 { margin-top: 14px; font-size: 1rem; }
 .ddr-case dl, .ddr-text { display: grid; grid-template-columns: minmax(8em, 13em) 1fr; gap: 4px 16px; margin-top: 8px; font-size: .94rem; }
 .ddr ul, .ddr ol { padding-left: 1.2em; }
 .ddr-section { margin-top: 34px; }

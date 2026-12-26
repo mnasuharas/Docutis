@@ -19,12 +19,21 @@
 
   function store() {
     if (!state.keep) return;
-    try { window.localStorage.setItem(KEY, JSON.stringify({ ...C.exportFile(state.history, new Date().toISOString()), reviewer: state.reviewer })); } catch { state.keep = false; state.message = t("keepFail"); }
+    try {
+      /* A second open tab may have saved decisions in the meantime; an unreadable copy is set aside, never overwritten. */
+      const known = new Set(state.history.map(row => row.id)), current = read();
+      if (current.damaged) window.localStorage.setItem(`${KEY}-damaged`, current.damaged);
+      const missing = current.rows.filter(row => !known.has(row.id)); if (missing.length) state.history = [...state.history, ...missing].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+      window.localStorage.setItem(KEY, JSON.stringify({ ...C.exportFile(state.history, new Date().toISOString()), reviewer: state.reviewer }));
+    } catch { state.keep = false; state.message = t("keepFail"); }
+  }
+  function read() {
+    const raw = window.localStorage.getItem(KEY); if (!raw) return { rows: [], damaged: null };
+    try { const file = JSON.parse(raw), rows = file.history.map(row => C.clean(row, ids)).filter(Boolean); return { rows, reviewer: file.reviewer, damaged: rows.length === file.history.length ? null : raw }; } catch { return { rows: [], damaged: raw }; }
   }
   if (canKeep) try {
-    const raw = JSON.parse(window.localStorage.getItem(KEY) || "null");
-    if (raw) { const own = raw.history.map(row => C.clean(row, ids)).filter(Boolean); Object.assign(state, { keep: true, history: own, reviewer: String(raw.reviewer || "").slice(0, 120) }); }
-  } catch { /* unreadable copy: start empty */ }
+    if (window.localStorage.getItem(KEY)) { const own = read(); Object.assign(state, { keep: true, history: own.rows, reviewer: String(own.reviewer || "").slice(0, 120) }); }
+  } catch { /* storage not available: start empty */ }
 
   const statusOf = (pair, scope) => C.status(state.history, pair.id, scope, VERSION.get(pair.id)[scope]);
   const badge = value => h("span", { class: "ddr-badge", "data-state": value }, t(value));
@@ -46,7 +55,7 @@
         h("label", {}, h("span", {}, t("reviewer")), h("input", { type: "text", id: "r-name", value: state.reviewer, autocomplete: "off", oninput: event => { state.reviewer = event.target.value.slice(0, 120); }, onchange: store })),
         h("label", {}, h("span", {}, t("filter")), select("r-filter", state.filter, [["", t("all")], ...["open", ...C.VERDICTS, "outdated"].map(key => [key, t(key)])], value => { state.filter = value; render(); $("r-filter").focus(); })),
         button(t("export"), exportFile, "ddx-btn", { id: "r-export", disabled: !state.history.length }), h("label", { class: "ddx-btn ddr-file" }, t("import"), file)),
-      canKeep && h("label", { class: "ddx-sync" }, h("input", { type: "checkbox", id: "r-keep", checked: state.keep, onchange: event => { state.keep = event.target.checked; if (state.keep) store(); else window.localStorage.removeItem(KEY); render(); } }), h("span", {}, t("keep"), " ", h("small", {}, t("keepNote")))),
+      canKeep && h("label", { class: "ddx-sync" }, h("input", { type: "checkbox", id: "r-keep", checked: state.keep, onchange: event => { state.keep = event.target.checked; if (state.keep) store(); else for (const key of [KEY, `${KEY}-damaged`]) window.localStorage.removeItem(key); render(); } }), h("span", {}, t("keep"), " ", h("small", {}, t("keepNote")))),
       h("p", { role: "status", class: "ddr-message" }, state.message),
       h("div", { class: "ddx-scroll", tabindex: "0", role: "region", "aria-label": t("list") }, h("table", { class: "ddr-table" }, h("thead", {}, h("tr", {}, [t("list"), t("verdictOf"), t("s_content"), "DE", "TR"].map(text => h("th", { scope: "col" }, text)))),
         h("tbody", {}, rows.map(pair => h("tr", {}, h("th", { scope: "row" }, button(`${pair.id} · ${L().groups[pair.group]}`, () => { state.open = pair.id; state.draft = {}; state.message = ""; render(true); }, "ddx-link", { "data-open": pair.id })), h("td", {}, t(pair.verdict), !pair.scored && ` · ${t("scoredNo")}`), C.scopes.map(scope => h("td", {}, badge(statusOf(pair, scope).state)))))))),
@@ -69,9 +78,9 @@
       h("h1", { tabindex: "-1" }, `${pair.id} · ${L().groups[pair.group]}`),
       h("p", {}, `${t("verdictOf")}: ${t(pair.verdict)} · ${t(pair.scored ? "scoredYes" : "scoredNo")} · ${ui["level" + pair.difficulty]}`),
       h("div", { class: "ddx-diff" }, sides.map(([key, id]) => { const record = CASES[id], tier = record.verification.tier; return h("div", { class: "ddr-case", "data-case": id }, picture(id),
-        h("h3", {}, L().dx[id]), h("dl", {}, [["recordedDx", h("span", { lang: "en" }, record.sourceLabel)], ["limits", ui["tier" + tier[0].toUpperCase() + tier.slice(1)]]].map(([name, value]) => [h("dt", {}, t(name)), h("dd", {}, value)]), h("dt", {}, ui.caseId), h("dd", {}, id), h("dt", {}, ui.source), h("dd", {}, h("span", { lang: "en" }, record.image.attribution), " ", link(record.image.sourceUrl, ui.source)), h("dt", {}, ui.licence), h("dd", {}, record.image.license)),
-        h("h4", {}, t("observations")), h("ul", { lang: "en" }, record.observations.map(text => h("li", {}, text))), h("details", {}, h("summary", {}, ui.sourceNote), h("p", { lang: "en" }, record.verification.confirmationNotes), record.verification.confidenceNote && h("p", { lang: "en" }, record.verification.confidenceNote)),
-        h("h4", {}, ui.differences), h("ul", {}, copy[key].map(text => h("li", {}, text)))); })),
+        h("h2", {}, L().dx[id]), h("dl", {}, [["recordedDx", h("span", { lang: "en" }, record.sourceLabel)], ["limits", ui["tier" + tier[0].toUpperCase() + tier.slice(1)]]].map(([name, value]) => [h("dt", {}, t(name)), h("dd", {}, value)]), h("dt", {}, ui.caseId), h("dd", {}, id), h("dt", {}, ui.source), h("dd", {}, h("span", { lang: "en" }, record.image.attribution), " ", link(record.image.sourceUrl, ui.source)), h("dt", {}, ui.licence), h("dd", {}, record.image.license)),
+        h("h3", {}, t("observations")), h("ul", { lang: "en" }, record.observations.map(text => h("li", {}, text))), h("details", {}, h("summary", {}, ui.sourceNote), h("p", { lang: "en" }, record.verification.confirmationNotes), record.verification.confidenceNote && h("p", { lang: "en" }, record.verification.confidenceNote)),
+        h("h3", {}, ui.differences), h("ul", {}, copy[key].map(text => h("li", {}, text)))); })),
       section(ui.shared, h("ul", {}, copy.shared.map(text => h("li", {}, text)))),
       section(t("limits"), h("p", {}, copy.uncertainty), h("p", {}, copy.limits), h("p", { class: "ddx-small" }, `${ui.needsTitle}: ${pair.needs.map(code => ui["n_" + code]).join("; ")}`)),
       section(t("modes"), h("table", { class: "ddr-table ddr-modes" }, h("tbody", {}, E.MODES.map(mode => { const used = E.inMode(pair, mode); return h("tr", { "data-mode": mode, "data-used": String(used) }, h("th", { scope: "row" }, `${mode} · ${ui["mode" + mode]}`), h("td", {}, t(used ? "inMode" : "notInMode")), h("td", {}, used && modeText(pair, mode, copy, ui))); })))),
