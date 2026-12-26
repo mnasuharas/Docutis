@@ -230,3 +230,200 @@ test("Praxis Batch 1-4 treatment blocks (79 chapters) are complete in TR/DE/EN w
     }
   }
 });
+
+function praxisNode(tag) {
+  const node = {
+    tagName: String(tag).toUpperCase(),
+    children: [],
+    attributes: {},
+    className: "",
+    lang: "",
+    href: "",
+    value: "",
+    type: "",
+    hidden: false,
+    listeners: {},
+    classList: { toggle() {} },
+    appendChild(child) { this.children.push(child); child.parent = this; return child; },
+    replaceChildren(...children) { this.children = []; children.forEach(child => this.appendChild(child)); },
+    setAttribute(name, value) { this.attributes[name] = String(value); if (name === "lang") this.lang = String(value); },
+    getAttribute(name) { return this.attributes[name]; },
+    addEventListener(type, listener) { (this.listeners[type] ||= []).push(listener); },
+    querySelector() { return null; },
+    querySelectorAll() { return []; }
+  };
+  Object.defineProperty(node, "textContent", {
+    get() {
+      if (this.children.length) return this.children.map(child => child.textContent).join("");
+      return this._text || "";
+    },
+    set(value) { this._text = String(value); this.children = []; }
+  });
+  Object.defineProperty(node, "childElementCount", { get() { return this.children.length; } });
+  Object.defineProperty(node, "isConnected", { get() { return true; } });
+  return node;
+}
+
+function renderPraxisCatalogue(language, search = "") {
+  const rootNode = praxisNode("div");
+  const languageSelect = praxisNode("select");
+  languageSelect.value = language;
+  const ids = {
+    praxisCatalogApp: rootNode,
+    praxisLanguage: languageSelect,
+    praxisLanguageLabel: praxisNode("span"),
+    praxisNav: praxisNode("nav"),
+    praxisSkipLink: praxisNode("a"),
+    praxisFooterDisclaimer: praxisNode("p")
+  };
+  const document = {
+    documentElement: { lang: language },
+    title: "",
+    head: praxisNode("head"),
+    body: praxisNode("body"),
+    createElement: praxisNode,
+    getElementById: id => ids[id] || null,
+    querySelector: () => null,
+    querySelectorAll: () => []
+  };
+  const context = {
+    window: {
+      location: { search: "" },
+      DOCUTIS_DATA: { diseases: [] }
+    },
+    document,
+    localStorage: { getItem: () => language, setItem() {} },
+    URLSearchParams
+  };
+  context.window.window = context.window;
+  vm.createContext(context);
+  for (const name of ["praxis-pilot-data.js", "praxis-catalog-data.js", "praxis-title-tr.js", "praxis-chapters-en.js"]) {
+    vm.runInContext(read(name), context);
+  }
+  context.window.DOCUTIS_PRAXIS = {
+    chapters: context.window.DOCUTIS_PRAXIS_CATALOG.chapters,
+    handouts: context.window.DOCUTIS_PRAXIS_CATALOG.handouts,
+    handoutFor: id => ({ note: context.window.DOCUTIS_PRAXIS_CATALOG.handouts[id], language: "tr" }),
+    mountChapter() {},
+    mountOnlyHandout() {}
+  };
+  vm.runInContext(read("praxis-catalog.js"), context);
+  if (search) {
+    const input = [];
+    (function walk(node) {
+      if (node.tagName === "INPUT") input.push(node);
+      for (const child of node.children || []) walk(child);
+    })(rootNode);
+    input[0].value = search;
+    for (const listener of input[0].listeners.input || []) listener();
+  }
+  return { root: rootNode, titlesEn: context.window.DOCUTIS_PRAXIS_TITLES_EN, chapters: context.window.DOCUTIS_PRAXIS_CATALOG.chapters };
+}
+
+function collect(node, predicate, found = []) {
+  if (predicate(node)) found.push(node);
+  for (const child of node.children || []) collect(child, predicate, found);
+  return found;
+}
+
+test("every Praxis catalogue chapter has an English title covering all 92 source chapters", () => {
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(read("praxis-catalog-data.js"), ctx);
+  vm.runInContext(read("praxis-pilot-data.js"), ctx);
+  vm.runInContext(read("praxis-chapters-en.js"), ctx);
+  const chapters = ctx.window.DOCUTIS_PRAXIS_CATALOG.chapters;
+  const titles = ctx.window.DOCUTIS_PRAXIS_TITLES_EN;
+  const english = ctx.window.DOCUTIS_PRAXIS_EN;
+  const ids = Object.keys(chapters);
+  assert.equal(ids.length, 92);
+  assert.deepEqual(Object.keys(titles).sort(), [...ids].sort());
+  const german = /(?<!\p{L})(und|inkl\.?|der|die|das|dem|den|des|mit|bei|oder|von|vom|zur|zum|für|nicht|auch|Neurodermitis|Gürtelrose|Krätze|Warzen|Nagelpilz|Dellwarzen|Altersfleck|Alterswarze|Windpocken|Kopflaus|Hautmaulwurf|Feldkanzerisierung)(?!\p{L})/iu;
+  for (const id of ids) {
+    assert.ok(titles[id] && titles[id].length > 2, id);
+    assert.doesNotMatch(titles[id], /[çğıöşüÇĞİÖŞÜ]/u, `${id} English title contains Turkish characters`);
+    assert.doesNotMatch(titles[id], german, `${id} English title contains German words`);
+    if (english[id]) assert.equal(english[id].title, titles[id], id);
+  }
+  for (const id of ["1.1", "1.2", "1.33", "1.40"]) {
+    assert.equal(english[id], undefined, `${id} remains a verified practice card`);
+    assert.ok(titles[id], `${id} still has an English title`);
+  }
+});
+
+test("English Praxis chapter list and detail heading render only the English title", () => {
+  const { root, titlesEn, chapters } = renderPraxisCatalogue("en");
+  const links = collect(root, node => node.tagName === "A" && String(node.href).startsWith("?chapter="));
+  assert.equal(links.length, 92);
+  for (const link of links) {
+    const id = decodeURIComponent(link.href.slice("?chapter=".length));
+    assert.equal(link.lang, "en", id);
+    assert.equal(link.textContent, titlesEn[id], id);
+    assert.equal(link.children.length, 0, `${id} has no subtitle`);
+    if (chapters[id].germanName !== titlesEn[id]) assert.notEqual(link.textContent, chapters[id].germanName, id);
+    if (chapters[id].turkishName !== titlesEn[id]) assert.notEqual(link.textContent, chapters[id].turkishName, id);
+  }
+  const visible = collect(root, () => true).map(node => node._text || "").join(" ");
+  assert.equal(visible.includes("Aktinische Keratose"), false);
+  assert.equal(visible.includes("Akne vulgaris (sivilce)"), false);
+
+  const detail = (() => {
+    const rootNode = praxisNode("div");
+    const languageSelect = praxisNode("select");
+    languageSelect.value = "en";
+    const ids = {
+      praxisCatalogApp: rootNode,
+      praxisLanguage: languageSelect,
+      praxisLanguageLabel: praxisNode("span"),
+      praxisNav: praxisNode("nav"),
+      praxisSkipLink: praxisNode("a"),
+      praxisFooterDisclaimer: praxisNode("p")
+    };
+    const document = {
+      documentElement: { lang: "en" },
+      title: "",
+      head: praxisNode("head"),
+      createElement: praxisNode,
+      getElementById: id => ids[id] || null,
+      querySelector: () => null,
+      querySelectorAll: () => []
+    };
+    const context = {
+      window: { location: { search: "?chapter=1.6" }, DOCUTIS_DATA: { diseases: [] } },
+      document,
+      localStorage: { getItem: () => "en", setItem() {} },
+      URLSearchParams
+    };
+    vm.createContext(context);
+    for (const name of ["praxis-pilot-data.js", "praxis-catalog-data.js", "praxis-title-tr.js", "praxis-chapters-en.js"]) {
+      vm.runInContext(read(name), context);
+    }
+    context.window.DOCUTIS_PRAXIS = {
+      chapters: context.window.DOCUTIS_PRAXIS_CATALOG.chapters,
+      handouts: context.window.DOCUTIS_PRAXIS_CATALOG.handouts,
+      handoutFor: id => ({ note: context.window.DOCUTIS_PRAXIS_CATALOG.handouts[id], language: "tr" }),
+      mountChapter() {},
+      mountOnlyHandout() {}
+    };
+    vm.runInContext(read("praxis-catalog.js"), context);
+    return { root: rootNode, titlesEn: context.window.DOCUTIS_PRAXIS_TITLES_EN };
+  })();
+  const heading = collect(detail.root, node => node.tagName === "H1")[0];
+  assert.equal(heading.lang, "en");
+  assert.equal(heading.textContent, detail.titlesEn["1.6"]);
+  assert.notEqual(heading.textContent, "Atopische Dermatitis (Neurodermitis)");
+});
+
+test("Praxis chapter search still matches English, German, and Turkish titles", () => {
+  const english = renderPraxisCatalogue("en", "shingles");
+  const englishLinks = collect(english.root, node => node.tagName === "A" && String(node.href).includes("chapter=1.17"));
+  assert.equal(englishLinks.length, 1);
+  assert.equal(englishLinks[0].textContent, english.titlesEn["1.17"]);
+
+  const german = renderPraxisCatalogue("en", "Gürtelrose");
+  const germanLinks = collect(german.root, node => node.tagName === "A" && String(node.href).includes("chapter=1.17"));
+  assert.equal(germanLinks.length, 1);
+
+  const turkish = renderPraxisCatalogue("en", "zona");
+  const turkishLinks = collect(turkish.root, node => node.tagName === "A" && String(node.href).includes("chapter=1.17"));
+  assert.equal(turkishLinks.length, 1);
+});
