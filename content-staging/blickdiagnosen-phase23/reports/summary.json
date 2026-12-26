@@ -1,0 +1,119 @@
+{
+ "total": 60,
+ "new": 49,
+ "currentRule": 28,
+ "newCurrentRule": 25,
+ "confirmation": {
+  "lab": 16,
+  "histo": 12,
+  "patch": 1,
+  "clin": 27,
+  "derm": 2,
+  "expert": 2
+ },
+ "domain": {
+  "fungal": 9,
+  "papulosquamous": 7,
+  "eczema": 2,
+  "viral": 4,
+  "parasitic": 5,
+  "hair": 4,
+  "nail": 5,
+  "acne": 2,
+  "pigmentary": 3,
+  "autoimmune": 1,
+  "bacterial": 3,
+  "paediatric": 3,
+  "other": 8,
+  "venereology": 1,
+  "vascular": 1,
+  "tumour": 2
+ },
+ "difficulty": {
+  "b": 33,
+  "i": 21,
+  "a": 6
+ },
+ "age": {
+  "child/adolescent": 8,
+  "adult": 25,
+  "infant": 4,
+  "older adult": 11,
+  "not recorded": 12
+ },
+ "diagnoses": 46,
+ "noExistingDisease": [
+  "Acne vulgaris (nodulocystic)",
+  "Androgenetic alopecia",
+  "Chilblains (perniosis)",
+  "Cutaneous candidiasis",
+  "Dermatitis herpetiformis",
+  "Erythema nodosum",
+  "Fixed drug eruption",
+  "Fixed drug eruption",
+  "Frontal fibrosing alopecia",
+  "Granuloma annulare",
+  "Granuloma annulare",
+  "Guttate psoriasis",
+  "Habit-tic deformity of the nails",
+  "Hidradenitis suppurativa",
+  "Infantile haemangioma",
+  "Molluscum contagiosum",
+  "Nail lichen planus",
+  "Nail psoriasis",
+  "Nummular eczema",
+  "Onychomycosis",
+  "Onychomycosis",
+  "Pityriasis rosea",
+  "Pityriasis rosea",
+  "Prurigo nodularis",
+  "Tinea faciei",
+  "Tinea incognito (scalp and neck)",
+  "Trichotillomania",
+  "Urticaria",
+  "Varicella",
+  "Viral wart"
+ ],
+ "lowres": [
+  "p23-001",
+  "p23-004",
+  "p23-005",
+  "p23-008",
+  "p23-023",
+  "p23-031",
+  "p23-032"
+ ],
+ "conditional": [
+  "p23-001",
+  "p23-006",
+  "p23-035",
+  "p23-059"
+ ],
+ "q90": 17,
+ "qmin": 79,
+ "qmax": 96,
+ "qmean": 87.1,
+ "answerPos": {
+  "2": 15,
+  "0": 15,
+  "3": 15,
+  "1": 15
+ },
+ "consentScope": {
+  "images named": 36,
+  "publication of the case; images not named separately": 22,
+  "ethics approval / dataset release": 2
+ },
+ "rejected": {
+  "rejected": 45,
+  "quarantined": 9
+ },
+ "ready": 22,
+ "prio": {
+  "3": 10,
+  "1": 22,
+  "2": 28
+ },
+ "insuf": 20,
+ "thirdParty": []
+}

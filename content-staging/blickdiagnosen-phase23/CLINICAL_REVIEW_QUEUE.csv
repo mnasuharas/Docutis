@@ -1,0 +1,61 @@
+﻿case_id,existing_case_id,diagnosis_in_source,category,confirmation,priority,issues,check_photo,check_options,check_en,check_tr,check_de,decision,reviewer,review_date,status
+p23-001,,Tinea corporis,fungal,Laboratory test,3,"Consent: Child aged 11: statement says ""patients consented""; guardian consent is not stated explicitly; Higher-resolution original needed",,,,,,,,,draft awaiting clinician review
+p23-002,,Plaque psoriasis,papulosquamous,Histopathology,1,none known,,,,,,,,,draft awaiting clinician review
+p23-003,,Allergic contact dermatitis,eczema,Patch test,2,"Outside the current histology/laboratory rule: decide on proposed pathway B; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-004,,Herpes zoster,viral,Laboratory test,3,Higher-resolution original needed,,,,,,,,,draft awaiting clinician review
+p23-005,,Scabies,parasitic,Laboratory test,3,Higher-resolution original needed,,,,,,,,,draft awaiting clinician review
+p23-006,,Trichotillomania,hair,Clinical diagnosis,3,"Consent: Statement names consent of ""the patient and his guardian"" although the case describes an adult woman; wording inconsistent; Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-007,,Onychomycosis,nail,Histopathology,1,none known,,,,,,,,,draft awaiting clinician review
+p23-008,,Acne vulgaris (nodulocystic),acne,Clinical diagnosis,3,Higher-resolution original needed; Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-009,,Vitiligo,pigmentary,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-010,,Dermatitis herpetiformis,autoimmune,Histopathology,1,"Vesicles not clearly visible; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-011,,Tinea faciei,fungal,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-012,,Guttate psoriasis,papulosquamous,Histopathology,1,none known,,,,,,,,,draft awaiting clinician review
+p23-013,,Lichen planus,papulosquamous,Histopathology,1,none known,,,,,,,,,draft awaiting clinician review
+p23-014,,Nummular eczema,eczema,Clinical diagnosis,2,"Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-015,,Erysipelas / cellulitis,bacterial,Laboratory test,1,"Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-016,,Viral wart,viral,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-017,,Crusted scabies,parasitic,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-018,,Androgenetic alopecia,hair,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-019,,Nail psoriasis,nail,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-020,,Erythema nodosum,paediatric,Clinical diagnosis,2,"Lesions are faint; a clearer view is desirable; Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-021,,Tinea capitis,fungal,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-022,,Pityriasis versicolor,fungal,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-023,,Palmoplantar psoriasis,papulosquamous,Histopathology,3,"Higher-resolution original needed; Palms photographed from a distance; patterned clothing with lettering in frame; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-024,,Pityriasis rosea,papulosquamous,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-025,,Varicella,viral,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-026,,Molluscum contagiosum,viral,Clinical and dermoscopic,2,Slight blur; Outside the current histology/laboratory rule: decide on proposed pathway B,,,,,,,,,draft awaiting clinician review
+p23-027,,Cutaneous larva migrans,parasitic,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-028,,Onychomycosis,nail,Laboratory test,1,"Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-029,,Hidradenitis suppurativa,acne,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-030,,Granuloma annulare,other,Histopathology,1,none known,,,,,,,,,draft awaiting clinician review
+p23-031,,Pityriasis versicolor,fungal,Laboratory test,3,Higher-resolution original needed; Scale not visible at this size,,,,,,,,,draft awaiting clinician review
+p23-032,,Cutaneous candidiasis,fungal,Laboratory test,3,"Higher-resolution original needed; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-033,,Tinea incognito (scalp and neck),fungal,Laboratory test,1,"Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-034,,Plaque psoriasis,papulosquamous,Clinical diagnosis,2,"Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-035,,Pityriasis rosea,paediatric,Clinical diagnosis,3,"Consent: Child aged 7: statement says consent was obtained ""from the patient""; guardian consent is not stated explicitly; Yellow cast in source; Outside the current histology/laboratory rule: decide on proposed pathway C",,,,,,,,,draft awaiting clinician review
+p23-036,,Cutaneous larva migrans,parasitic,Clinical diagnosis,2,"Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-037,,Erythema migrans,bacterial,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-038,,Frontal fibrosing alopecia,hair,Histopathology,1,"Hairline shown at distance; perifollicular signs not visible; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-039,,Habit-tic deformity of the nails,nail,Clinical diagnosis,2,Nails occupy the lower third; Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-040,,Nail lichen planus,nail,Histopathology,1,"Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-041,,Vitiligo,pigmentary,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-042,,Infantile haemangioma,paediatric,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-043,,Granuloma annulare,other,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-044,,Urticaria,other,Clinical diagnosis,2,"Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-045,,Fixed drug eruption,other,Histopathology,1,"Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-046,,Fixed drug eruption,other,Histopathology,1,"Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-047,,Prurigo nodularis,other,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-048,,Chilblains (perniosis),other,Clinical diagnosis,2,"Lesion occupies a small part of the frame; Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-049,,Erythema multiforme,other,Histopathology,1,"Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-050,case-i20261224-02,Plaque psoriasis,papulosquamous,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-051,case-i20261224-03,Tinea capitis,fungal,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-052,case-i20261224-04,Alopecia areata,hair,Clinical diagnosis,2,Fine scale cannot be judged; Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-053,case-i20261224-13,Erythema migrans,bacterial,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-054,case-i20261224-16,Vitiligo,pigmentary,Clinical diagnosis,2,Outside the current histology/laboratory rule: decide on proposed pathway C,,,,,,,,,draft awaiting clinician review
+p23-055,case-i20261224-17,Scabies,parasitic,Clinical and dermoscopic,2,Outside the current histology/laboratory rule: decide on proposed pathway B,,,,,,,,,draft awaiting clinician review
+p23-056,case-p20261225-09,Tinea capitis,fungal,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-057,case-e20261225-09,Secondary syphilis,venereology,Laboratory test,1,none known,,,,,,,,,draft awaiting clinician review
+p23-058,case-e20261225-20,Venous leg ulcer,vascular,Clinical diagnosis,2,"Outside the current histology/laboratory rule: decide on proposed pathway C; Decide whether ""insufficient information"" should be an option or the preferred answer",,,,,,,,,draft awaiting clinician review
+p23-059,case-d20261224-12,Cherry angioma,tumour,Dataset or expert label,3,Consent: Consent waiver for research use; confirm that the dataset licence and ethics scope cover teaching use; Outside the current histology/laboratory rule: decide on proposed pathway D,,,,,,,,,draft awaiting clinician review
+p23-060,case-d20261224-24,Seborrhoeic keratosis,tumour,Dataset or expert label,2,Outside the current histology/laboratory rule: decide on proposed pathway D,,,,,,,,,draft awaiting clinician review

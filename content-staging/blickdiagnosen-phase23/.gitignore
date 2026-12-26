@@ -1,0 +1,8 @@
+# The repository is public. These stay in the private package.
+images/
+cases/drafts/
+preview/data.js
+CANDIDATE_CASES.json
+TRILINGUAL_CASE_CONTENT.json
+__pycache__/
+*.zip

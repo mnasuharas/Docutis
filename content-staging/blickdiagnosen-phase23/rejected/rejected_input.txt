@@ -1,0 +1,54 @@
+10672611|tinea corporis|rejected|Duplicate: publication already used in Docutis
+9276258|tinea capitis (kerion)|rejected|Duplicate: figure already in production as case-p20261225-09
+12860253|existing publication|rejected|Duplicate: publication already used in Docutis
+13241892|existing publication|rejected|Duplicate: publication already in production as case-e20261225-06
+13058768|general|quarantined|Consent covers treatment or is given as "obtained or waived"; no explicit publication consent
+10082224|keloid|quarantined|Consent covers photography, not publication
+10869181|furunculosis|quarantined|Consent covers the treatment procedure only
+8421798|kerion|quarantined|Consent statement refers to animal owners, not to the patient
+10135205|bullous impetigo, newborn|quarantined|Privacy: infant face visible
+13084717|wart in a tattoo|quarantined|Privacy: identifying tattoo
+11346875|plantar warts|rejected|Resolution too low (206 px high)
+4791924|hand, foot and mouth disease|rejected|Resolution too low (236 px)
+12273547|onychomadesis|rejected|Resolution too low (287 x 186 px)
+5555965|general|rejected|Low resolution and printed arrows
+6988247|rosacea|rejected|Resolution too low (about 210 px)
+11957578|rhinophyma|rejected|Small image with embedded text
+6505311|hand, foot and mouth disease|rejected|Lesions barely visible
+13369513|bullous pemphigoid|rejected|Distant view; no clear blisters
+11910498|nail disease|rejected|Nails too small in the frame
+12078928|acanthosis nigricans|rejected|Faint finding in a syndromic patient; not representative
+12858321|surgical wound|rejected|Lesion altered by surgery
+11814207|ecthyma gangrenosum|rejected|Rare presentation outside the outpatient focus
+10641550|malignant syphilis|rejected|Rare advanced presentation outside the outpatient focus
+13170409|giant condyloma|rejected|Intimate region, advanced presentation
+13240456|juvenile xanthogranuloma|quarantined|Intimate region of a child and contradictory consent wording
+12513300|general|quarantined|Contradictory wording about parental consent
+11992375|genital-area rash|quarantined|Intimate region; diagnosis depends on context not shown
+7363345|general|rejected|Caption text burned into the image; consent names the case only
+12966943|alopecia areata|rejected|Image too small
+13051245|already represented diagnosis|rejected|Diagnosis sufficiently represented
+13019966|already represented diagnosis|rejected|Diagnosis sufficiently represented
+11188238|already represented diagnosis|rejected|Diagnosis sufficiently represented
+12176671|already represented diagnosis|rejected|Diagnosis sufficiently represented
+12336649|already represented diagnosis|rejected|Diagnosis sufficiently represented
+13377480|two diagnoses in one patient|rejected|No single answer possible; may suit a later Focus lesson
+13356588|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+12256331|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+13324907|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+11058715|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+13384874|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+12468030|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+9826016|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+11585823|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+12951671|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+13294704|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+12804624|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+9675954|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+11766397|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+10869255|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+6329052|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+13106942|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+6000848|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+9361802|variant presentation|rejected|Rare variant or insufficient patient-level evidence
+12453617:1|folliculitis|rejected|On final inspection the photograph shows only faint follicular dots; the pustules named in the caption are not recognisable
