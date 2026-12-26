@@ -199,7 +199,7 @@
       Object.keys(cards).map(key => {
         const c = cards[key];
         return '<article class="licensed-card" data-licensed="' + key + '"><h3>' + c.name + "</h3><p>" + c.desc + '</p><div class="notice">' + t("licensedNotice") +
-          "</div><p><strong>" + t("officialSource") + ":</strong> " + c.holder + '<br><a href="' + c.href + '" target="_blank" rel="noopener noreferrer">' + c.href +
+          "</div><p><strong>" + t("officialSource") + ":</strong> " + c.holder + '<br><a href="' + c.href + '" target="_blank" rel="noopener noreferrer">' + c.href.replace(/\/(?!\/)/g, "/<wbr>") +
           "</a></p><p><strong>" + t("literature") + ":</strong> " + c.cite + "</p></article>";
       }).join("") + "</section>";
   }
