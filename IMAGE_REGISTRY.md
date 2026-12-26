@@ -46,3 +46,12 @@ Uses are independent: `free-academy`, `paid-academy`, `premium-library`, `mobile
 ## What must never be added here
 
 Consent forms, patient details, privacy notes on a single image, or correspondence. They belong in the private register.
+
+## Automatic check
+
+`node scripts/image-licence-check.js` runs in CI. It stops a pull request only for a problem that is not in `image-licence-baseline.json`.
+
+- The baseline lists the problems that existed on 2026-12-26. An entry is tied to the file content, so a replaced image must pass the full check.
+- Never add an entry by hand. After fixing problems, run the command with `--prune-baseline`.
+- `--report` prints every problem, also the known ones.
+- Before a paid area opens, add `paid-academy` to `CURRENT_USES` in the script. The check then fails for every displayed image without a recorded permission for paid use.
