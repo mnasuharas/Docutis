@@ -202,7 +202,7 @@ function renderDocument(caseData) {
     header select { min-height: 44px; font: inherit; }
   </style>
   <link rel="stylesheet" href="academy.css?v=menu-order-20261226">
-  <script defer src="academy.js?v=menu-order-20261226"></script>
+  <script defer src="academy.js?v=blick-tr-label-20261226"></script>
 </head>
 <body>
 <header>
