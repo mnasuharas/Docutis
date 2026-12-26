@@ -31,10 +31,6 @@ button:disabled{opacity:.55;cursor:default}
 .photo:hover{background:#1c191b}
 .photo img{width:100%;height:min(63vh,640px);display:block;object-fit:contain}
 .photo span{position:absolute;bottom:12px;right:12px;color:white;background:#151315cf;padding:6px 12px;border-radius:50px;font-size:14px}
-dialog{padding:0;border:0;background:#111;width:100%;max-width:100%;height:100%;max-height:100%;overflow:auto}
-dialog img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
-dialog img.zoom{width:220%;height:220%;cursor:zoom-out}
-dialog button{position:fixed;right:14px;top:14px;font-size:22px}
 progress{width:100%;accent-color:#b61934;height:7px}
 .good{color:var(--green)}
 .row button,.row select{flex:1 1 auto;text-align:center}
@@ -47,3 +43,8 @@ header img{width:104px}
 .photo img{height:clamp(225px,39svh,410px)}
 button,select{padding:9px 11px}
 }
+
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.blick-title{font:inherit;font-weight:700;margin:0;letter-spacing:normal}
+.photo img{filter:none!important}
+.dv-dialog button{min-height:44px}

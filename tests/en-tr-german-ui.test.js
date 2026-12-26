@@ -137,9 +137,13 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
     const socket = new WebSocket(page.webSocketDebuggerUrl);
     let id = 0;
     const pending = new Map();
+    const waiters = [];
     socket.addEventListener("message", event => {
       const message = JSON.parse(event.data);
       if (message.id && pending.has(message.id)) pending.get(message.id)(message);
+      if (message.method === "Page.loadEventFired") {
+        while (waiters.length) waiters.shift()();
+      }
     });
     const send = (method, params = {}) => new Promise(resolve => {
       const messageId = ++id;
@@ -150,18 +154,21 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
     await send("Page.enable");
     await send("Runtime.enable");
 
-    async function go(url) {
-      await send("Page.navigate", { url });
-      await new Promise(resolve => setTimeout(resolve, 450));
-      await loaded();
-    }
-    // The fixed pauses let late scripts render. On a busy runner parsing can take longer, and an unparsed page has no body to scan.
-    async function loaded() {
-      for (const end = Date.now() + 15000; Date.now() < end; await new Promise(resolve => setTimeout(resolve, 50))) {
-        const message = await send("Runtime.evaluate", { expression: `document.readyState !== "loading" && Boolean(document.body)`, returnByValue: true });
+    async function waitFor(expression, description, timeoutMs = 15000) {
+      for (const end = Date.now() + timeoutMs; Date.now() < end; await new Promise(resolve => setTimeout(resolve, 40))) {
+        const message = await send("Runtime.evaluate", { expression, returnByValue: true });
         if (message.result?.result?.value === true) return;
       }
-      throw new Error("page did not finish loading");
+      throw new Error(`timed out waiting for ${description}`);
+    }
+    async function go(url) {
+      const loadEvent = new Promise(resolve => waiters.push(resolve));
+      await send("Page.navigate", { url });
+      await Promise.race([loadEvent, new Promise(resolve => setTimeout(resolve, 15000))]);
+      await loaded();
+    }
+    async function loaded() {
+      await waitFor(`document.readyState === "complete" && Boolean(document.body)`, "page load");
     }
     async function evaluate(expression) {
       const message = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
@@ -170,9 +177,14 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
     }
     async function setLanguage(language) {
       await evaluate(`localStorage.setItem("docutis-language", ${JSON.stringify(language)}); true`);
-      await evaluate("location.reload()");
-      await new Promise(resolve => setTimeout(resolve, 650));
+      const loadEvent = new Promise(resolve => waiters.push(resolve));
+      await evaluate("location.reload(); true");
+      await Promise.race([loadEvent, new Promise(resolve => setTimeout(resolve, 15000))]);
       await loaded();
+      await waitFor(`document.documentElement.lang === ${JSON.stringify(language)}`, `language ${language}`);
+      if (language === "tr") {
+        await evaluate(`window.DOCUTIS_LOAD_LOCALE ? window.DOCUTIS_LOAD_LOCALE().catch(() => {}) : Promise.resolve()`);
+      }
     }
     const collect = `(language) => {
       const hidden = el => {
@@ -232,12 +244,19 @@ test("rendered English and Turkish UI has no German outside citation titles", { 
       await setLanguage(language);
       for (const view of views) {
         await evaluate(`location.hash = ${JSON.stringify(view)}; true`);
-        await new Promise(resolve => setTimeout(resolve, view === "#inSituModule" || view === "#caseModule" || view === "#guidedPatternModule" ? 1200 : 300));
+        await new Promise(resolve => setTimeout(resolve, view === "#inSituModule" || view === "#caseModule" || view === "#guidedPatternModule" ? 900 : 220));
         await scan(`index ${view}`, language);
       }
       const ids = await evaluate(`(window.DOCUTIS_DATA && window.DOCUTIS_DATA.diseases || []).map(item => item.id)`);
-      for (const condition of ids || []) {
-        await go(`http://127.0.0.1:${port}/index.html?condition=${encodeURIComponent(condition)}#details`);
+      for (let idx = 0; idx < (ids || []).length; idx += 1) {
+        const condition = ids[idx];
+        if (idx === 0) {
+          await go(`http://127.0.0.1:${port}/index.html?condition=${encodeURIComponent(condition)}#details`);
+          if (language === "tr") await evaluate(`window.DOCUTIS_LOAD_LOCALE ? window.DOCUTIS_LOAD_LOCALE().catch(() => {}) : Promise.resolve()`);
+        } else {
+          await evaluate(`history.pushState(null, "", "index.html?condition=" + ${JSON.stringify(encodeURIComponent(condition))} + "#details"); window.dispatchEvent(new PopStateEvent("popstate")); true`);
+        }
+        await waitFor(`document.getElementById("details")?.hidden === false`, `condition ${condition}`);
         await scan(`condition ${condition}`, language);
       }
       await go(`http://127.0.0.1:${port}/praxis.html`);

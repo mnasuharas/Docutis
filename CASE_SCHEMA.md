@@ -51,7 +51,7 @@ Generated from `case-data.js` and `pattern-data.js` by `node scripts/project-doc
 | `differentials` | `{ diagnosis, supportingFeatures[], contradictingFeatures[], teachingDistinction }` |
 | `teachingPoints` | Short structured items `{ id, title, text }` |
 | `clinicalAction` | Optional short pointer to the Docutis disease record; no guideline duplication |
-| `annotations` | Optional future regions `{ id, imageId, label, x, y, w, h }` with normalized 0–1 coords; may be `[]`. Do not invent a region from the diagnosis. |
+| `annotations` | Optional array of clinician-reviewed marks in `natural-pixels` for this exact `imageId`. Keep empty until clinical review. Never infer a region from a diagnosis. |
 | `modalityIntegration` | Required only when the case has both a clinical image and a dermoscopic image. Diagnosis-neutral. A clinical photograph is not called dermoscopy. |
 | `localization` | Optional and empty. `roi`, `bbox`, `polygon`, and `crop` on an image, and `localization` on a case pattern, must stay null until image evidence supports them. |
 | `reviewStatus` | Must be `clinician review required` until a genuine physician decision exists |
@@ -70,6 +70,10 @@ Use `histopathology` only when the source explicitly states histopathologic conf
 Free-text labels are allowed alongside tokens when they describe visible findings without fabricating features.
 
 ## Image object requirements
+
+The local annotation editor keeps its own array under `docutis-draft-annotations-v1`. Schema 2 exports include `caseId`, canonical `imageId`, source path `source`, SHA-256 of the displayed file bytes as `sourceFingerprint` (`sha256:<lowercase hex>`), original `imageDimensions` (width and height), `coordinateSpace: "natural-pixels"`, mark `id`, positive integer `version`, optional `label` and `type`. Geometry is a point (`x,y`), arrow (`x1,y1,x2,y2`), polyline or polygon (`points` array of coordinate pairs), or an SVG path (`path` with corresponding vertices). Coordinates start at the top left. An edit increments the mark version. Earlier records without a matching source binding stay in storage and are excluded from overlays and export.
+
+Draft exports retain `decision: "draft"` and `reviewStatus: "draft — clinician review required"`. The optional `reviewerId`, `reviewerRole`, and `reviewedAt` (ISO calendar date) are supplied together by the reviewer or remain null. A separate authorized review tied to the exact version and a repository change are required for publication. A reviewed record requires a `reviewId` and `reviewStatus: "clinician reviewed"`. The learner viewer never reads local drafts.
 
 Each image must include: `id`, `type` (`clinical` \| `dermoscopy` \| `histopathology` \| `other`), local `src` under `assets/media/cases/`, `dimensions`, `alt`, `caption`, `source`, HTTPS `sourceUrl`, `creator`, allowed `license`, HTTPS `licenseUrl` (or documented PD note URL), `attribution`, `attributionRequired`, `modificationStatus` (`unmodified` \| `cropped` \| `annotated` \| `other-described`), optional `modificationsNotes`, ISO `accessDate` and `metadataCheckedAt`, `sourceVerificationStatus` (`verified` for production), `patientIdentifiable: false`, and `consentBasis`.
 

@@ -271,3 +271,17 @@ test("home-page precaching also limits concurrent downloads to six", async () =>
   await done;
   assert.equal(peak, 6);
 });
+
+test("offline Blick can reuse the exact case chunk cached by the Academy shell", async () => {
+  const {handlers,caches} = boot({"index.html":'<template><script src="case-chunks/pilot.js?v=1"></script></template>',
+    "blickdiagnosen.html":"recognition","case-chunks/pilot.js":"case"});
+  let install;
+  handlers.install({waitUntil:p=>{install=p}});
+  await install;
+  const shell = caches.get(CACHE_VERSION+"-shell");
+  assert.ok(await shell.match("blickdiagnosen.html"));
+  fetchStub = async()=>{throw Error("offline")};
+  const base = "https://example.test/Docutis/";
+  assert.equal((await fire(handlers,get(base+"blickdiagnosen.html?lang=tr",{mode:"navigate"}))).body,"recognition");
+  assert.equal((await fire(handlers,get(base+"case-chunks/pilot.js"))).body,"case");
+});

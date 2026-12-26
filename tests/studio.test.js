@@ -177,6 +177,6 @@ test("course hubs focus their headings and render a distinct decorative icon per
     assert.ok(!hub.focused);
     visit(hub);
   }
-  assert.equal(paths.size, 12);
+  assert.equal(paths.size, 13);
   assert.equal(new Set(paths.values()).size, paths.size);
 });

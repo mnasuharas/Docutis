@@ -179,6 +179,10 @@
     const chosen = rec && rec.workingDiagnosis ? String(rec.workingDiagnosis) : "";
     const linked = (window.DOCUTIS_DATA && window.DOCUTIS_DATA.diseases || []).find(item => item.id === caseItem.diseaseId);
     const names = [caseItem.diagnosisLabel, linked && linked.name].filter(Boolean);
+    const history = window.DOCUTIS_HISTORY;
+    if (chosen) history?.append({caseId:caseItem.id,source:"training",kind:"attempt",token:history.token(),
+      dermoscopy:!!rec.dermoscopyShown,final:names.some(name=>name.toLowerCase()===chosen.toLowerCase())?"correct":"incorrect"});
+    history?.expose(caseItem.id,"training");
     if (!chosen) {
       tracker.touch({ caseId: caseItem.id, source: "training", diagnosis: caseItem.diagnosisLabel, category: caseItem.category });
       return;

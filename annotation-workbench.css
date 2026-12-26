@@ -1,0 +1,26 @@
+* { box-sizing:border-box }
+.wb-shell { max-width:1320px; margin:auto; padding:clamp(4px,2vw,20px); font:1rem/1.5 system-ui,sans-serif; overflow-wrap:anywhere }
+.wb-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr); gap:16px; align-items:start }
+.wb-shell :is(section, header) { padding:clamp(10px,2vw,20px); background:var(--ac-panel); border:1px solid var(--ac-line); border-radius:18px; margin-bottom:14px }
+.wb-shell :is(h1,h2,p) { margin:0 0 .7rem }
+.wb-shell h1 { font-size:clamp(1.4rem,3vw,2rem) }
+.wb-shell h2 { font-size:1.15rem }
+.wb-shell a, #wbNotice { color:var(--ac-action) }
+.wb-shell .brand { margin-right:auto }
+.wb-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-block:.6rem }
+.wb-shell label { max-width:100%; min-width:0; display:block; font-weight:600 }
+.wb-shell :is(input:not([type=checkbox]),select,textarea,button:not(.dv-btn)) { min-height:44px; max-width:100%; min-width:0; padding:8px 12px; border-radius:12px; border:1px solid var(--ac-muted); background:var(--ac-paper); color:inherit; font:inherit }
+.wb-shell :is(button,select,label:has(input[type=checkbox])) { cursor:pointer }
+.wb-shell button:not(.dv-btn):disabled { opacity:.55; cursor:default }
+.wb-shell :is(button:not(:disabled),a):hover { border-color:var(--ac-action) }
+.wb-shell :focus-visible { outline:3px solid var(--dv-ring); outline-offset:2px }
+.wb-shell :is(#wbExportBtn,#wbFinishShape) { background:var(--ac-action); color:var(--ac-panel); border-color:transparent }
+#wbExport { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) }
+#wbExport :is(input,textarea) { width:100%; display:block }
+#wbExportOut { font: .85rem/1.5 ui-monospace, monospace }
+#wbImgMeta,#wbCredit,#wbLegacy { font-size:.9rem; color:var(--ac-muted) }
+#wbCoordinates input { width:6.5rem }
+#wbDraftList .wb-row { border-top:1px solid var(--ac-line); padding-top:.5rem }
+#wbDraftList span { flex:1 1 10rem }
+#wbStage .dv-stage:not(.is-active) { cursor:crosshair }
+@media(max-width:900px) { .wb-grid { grid-template-columns:minmax(0,1fr); gap:0 } }
