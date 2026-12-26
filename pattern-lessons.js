@@ -5,6 +5,7 @@
   const pairs = window.DOCUTIS_CONTRAST_LAB;
   if (!root || !pairs) return;
 
+  const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
   const lessons = [
     {
       id: "contrast-03",
@@ -43,7 +44,7 @@
     }
   ].flatMap(spec => {
     const pair = pairs.find(item => item.id === spec.id);
-    return pair ? [{ ...spec, pair }] : [];
+    return pair && playable(pair.sides.map(side => side.image)) ? [{ ...spec, pair }] : [];
   });
 
   const isTurkish = () => document.documentElement.lang === "tr";
