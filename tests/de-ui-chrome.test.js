@@ -118,9 +118,13 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     const socket = new WebSocket(page.webSocketDebuggerUrl);
     let id = 0;
     const pending = new Map();
+    const waiters = [];
     socket.addEventListener("message", event => {
       const message = JSON.parse(event.data);
       if (message.id && pending.has(message.id)) pending.get(message.id)(message);
+      if (message.method === "Page.loadEventFired") {
+        while (waiters.length) waiters.shift()();
+      }
     });
     const send = (method, params = {}) => new Promise(resolve => {
       const messageId = ++id;
@@ -136,9 +140,19 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
       if (message.result?.exceptionDetails) throw new Error(JSON.stringify(message.result.exceptionDetails));
       return message.result?.result?.value;
     };
+    const waitFor = async (expression, description, timeoutMs = 15000) => {
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        if (await evaluate(expression)) return;
+        await new Promise(resolve => setTimeout(resolve, 60));
+      }
+      throw new Error(`Timed out waiting for ${description}`);
+    };
     const go = async url => {
+      const loaded = new Promise(resolve => waiters.push(resolve));
       await send("Page.navigate", { url });
-      await new Promise(resolve => setTimeout(resolve, 700));
+      await Promise.race([loaded, new Promise(resolve => setTimeout(resolve, 15000))]);
+      await waitFor(`document.readyState === "complete" && Boolean(document.body)`, `document ready for ${url}`);
     };
     const leaks = [];
     const scan = async (where, rootSelector) => {
@@ -147,8 +161,10 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     };
 
     await go(`http://127.0.0.1:${port}/index.html`);
-    await evaluate(`localStorage.setItem("docutis-language", "de"); location.reload();`);
-    await new Promise(resolve => setTimeout(resolve, 900));
+    const reloaded = new Promise(resolve => waiters.push(resolve));
+    await evaluate(`localStorage.setItem("docutis-language", "de"); location.reload(); true`);
+    await Promise.race([reloaded, new Promise(resolve => setTimeout(resolve, 15000))]);
+    await waitFor(`document.readyState === "complete" && document.documentElement.lang === "de" && Boolean(window.DOCUTIS_GERMAN_LOCALE)`, "German locale after reload");
     const views = [
       ["Startseite", "#mainContent"],
       ["Fälle", "#learn"],
@@ -165,7 +181,11 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     ];
     for (const [name, hash] of views) {
       await evaluate(`location.hash = ${JSON.stringify(hash)}; true`);
-      await new Promise(resolve => setTimeout(resolve, ["In-Situ-Trainer", "Nachschlagewerk", "Feine Hinweise", "Training", "Nachsorge", "Geführte Fälle", "Vergleiche", "Biopsie & Exzision"].includes(name) ? 1600 : 500));
+      await new Promise(resolve => setTimeout(resolve, ["In-Situ-Trainer", "Nachschlagewerk", "Feine Hinweise", "Training", "Nachsorge", "Geführte Fälle", "Vergleiche", "Biopsie & Exzision"].includes(name) ? 1200 : 350));
+      if (hash === "#searchPanel") await waitFor(`Boolean(window.DOCUTIS_GERMAN_REFERENCE)`, "German reference locale");
+      if (["#caseModule", "#contrastLabModule", "#subtleClueModule", "#trainingModule"].includes(hash)) {
+        await waitFor(`Boolean(window.DOCUTIS_GERMAN_CASE_LOCALE)`, `German case locale for ${name}`);
+      }
       await scan(name);
     }
     await evaluate(`location.hash = "#biopsyExcisionModule"; true`);
@@ -246,7 +266,7 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     await scan("Training Fall");
 
     await go(`http://127.0.0.1:${port}/index.html?condition=cutaneous-melanoma#detail-media`);
-    await new Promise(resolve => setTimeout(resolve, 800));
+    await waitFor(`Boolean(document.querySelector(".media-section")) && Boolean(window.DOCUTIS_GERMAN_LOCALE) && Boolean(window.DOCUTIS_GERMAN_REFERENCE)`, "German media section");
     await scan("Medien", ".media-section");
 
     for (const lang of ["en", "tr", "de"]) {
@@ -337,6 +357,7 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
 
     await send("Network.setBlockedURLs", { urls: ["*outpatient-data.js*"] });
     await go(praxisChapter + "&offline-reference=1");
+    await waitFor(`Boolean(document.querySelector("#detail-praxis h3"))`, "offline Praxis card");
     assert.equal(await evaluate(`document.querySelector("#detail-praxis h3")?.textContent`), "Praxiskarte");
     assert.deepEqual(await relatedLinks(), []);
 
