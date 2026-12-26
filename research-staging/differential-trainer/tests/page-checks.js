@@ -30,14 +30,14 @@
     await open(q); await start("E"); await steps(); must($$(".ddx-steps li[data-step]").length >= 5, "step review"); clean();
   });
   add("all 48 comparisons in guided comparison: pixels belong to the named cases, pictures are released", async () => {
-    await open("?seed=4", 390); await start("C"); const seen = new Set(), heap = []; let peak = 0;
+    await open("?seed=4", 390); await start("C"); const seen = new Set(), heap = []; let peak = 0, compared = 0;
     for (let done = 0; done < 48;) {
       await answer("U"); await ready(); seen.add($(".ddx-evidence").textContent.match(/ddx-0\d\d/)[0]);
-      if (done % 8 === 0) for (const side of ["A", "B"]) { const id = $$(".ddx-source")[side === "A" ? 0 : 1].dataset.case, canvas = $(`main .ddx-viewer[data-side=${side}] canvas`), img = new Image(); img.src = `../../../${CASES[id].image.src}`; await img.decode(); const copy = document.createElement("canvas"); copy.width = canvas.width; copy.height = canvas.height; copy.getContext("2d").drawImage(img, 0, 0, copy.width, copy.height); must(copy.toDataURL() === canvas.toDataURL(), `pixels ${id}`); }
+      if (done % 8 === 0) for (const side of ["A", "B"]) { const id = $$(".ddx-source")[side === "A" ? 0 : 1].dataset.case, canvas = $(`main .ddx-viewer[data-side=${side}] canvas`), img = new Image(); img.src = `../../../${CASES[id].image.src}`; await img.decode(); const copy = document.createElement("canvas"); copy.width = canvas.width; copy.height = canvas.height; copy.getContext("2d").drawImage(img, 0, 0, copy.width, copy.height); let same = null; try { same = copy.toDataURL() === canvas.toDataURL(); } catch { /* a host that redirects images to another domain does not let pages read pixels */ } must(same !== false, `pixels ${id}`); if (same) compared += 1; }
       peak = Math.max(peak, $$("canvas").reduce((n, c) => n + c.width * c.height * 4 / 1e6, 0)); done += 1; if (performance.memory && done % 12 === 1) heap.push((performance.memory.usedJSHeapSize / 1e6).toFixed(1));
       if (!await next() && done < 48) { $("#ddx-held").click(); await ready(); }
     }
-    must(seen.size === 48, `${seen.size} different pairs`); must(peak < 40, `${peak} MB of pixels`); clean(); return `pixels ${peak.toFixed(1)} MB at most${heap.length ? `, JS heap ${heap.join(" > ")} MB` : ""}`;
+    must(seen.size === 48, `${seen.size} different pairs`); must(peak < 40, `${peak} MB of pixels`); clean(); return `${compared ? `${compared} images compared` : "this host does not allow comparing pixels"}, canvases ${peak.toFixed(1)} MB at most${heap.length ? `, JS heap ${heap.join(" > ")} MB` : ""}`;
   });
   add("ddx-005 is offered in guided comparison only, says that it is not graded and sends no attempt", async () => {
     for (const mode of ["A", "D"]) { await open("?seed=7&lang=tr"); if (!await start(mode, "mel-sk")) continue; do { await answer("U"); must(!$(".ddx-evidence").textContent.includes("ddx-005"), `graded in ${mode}`); } while (await next()); must(!$("#ddx-held"), "held back pairs not checked"); }
