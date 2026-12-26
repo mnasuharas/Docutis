@@ -33,6 +33,23 @@ This document consolidates the clinical safety, editorial integrity, image licen
 - **Paired modality rule:** Side-by-side comparison mode is enabled **only** for cases with verified `same_lesion_confirmed` (90 cases) or `source_documented_pair` (25 cases) provenance in `pairProvenance`. Separate lesions sharing a diagnosis are never presented as same-lesion pairs.
 - **Verified annotations only:** `image-viewer.js` accepts annotation overlays only when `disclosed === true` AND the entry contains a verified `imageId`, `source`, `reviewId`, `reviewStatus: "clinician reviewed"`, `coordinateSpace: "natural-pixels"`, and `path`. Never invent annotation coordinates.
 
+## 4a. Confirmation Methods Accepted for Blickdiagnosen
+
+One clinician approval, bound to the exact content version, is enough in every accepted category. There is no second-clinician step.
+
+| Category | How the source confirms the diagnosis | `confirmationMethod` | Accepted |
+|---|---|---|---|
+| A | Histopathology | `histopathology` | yes, one approval |
+| B | Laboratory test | `laboratory_test` | yes, one approval |
+| B, patch test | Patch test with a documented link to the clinical diagnosis | `laboratory_test`, named in the notes | yes, one approval |
+| C | Clinical diagnosis reported by the source | `clinical_diagnosis` | yes, one approval |
+| D | Anything weaker, including `expert_diagnosis`, `source_dataset_diagnosis` and `other` | — | no |
+
+- **Methods stay apart:** Never relabel a clinical diagnosis as histopathology or as a laboratory result. The answer screen shows the recorded method.
+- **Patch tests:** A positive patch test alone is not enough. The case notes must state the source's link between the test and the clinical picture, such as exposure, timing or improvement after avoidance.
+- **Independent checks:** Clinician approval never settles licence, consent or privacy, and none of those settles the clinical review. Each must pass separately.
+- **Enforcement:** `tests/blick.test.js` accepts a `clinical_diagnosis` case only when `review-status.json` lists it as `clinician reviewed`. Category A and B cases that entered the pool before this rule are still drafts marked `clinician review required`; the test does not remove them.
+
 ## 5. Blind Assessment Integrity & Anti-Leakage
 
 - **Pre-reveal protection:** Before a learner submits an answer in Focus, the diagnosis must not leak via page `<title>`, visible headings, image `alt` text, image credits, URL slugs, histopathology frames, or annotation toggles.

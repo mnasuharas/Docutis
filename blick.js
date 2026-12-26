@@ -330,7 +330,8 @@
       el(box,"p",translate(d.teachingDistinction));
     }
     el(box,"small",t("Source confirmation","Kaynakta doğrulama","Bestätigung laut Quelle")+" · "+
-      (c.diagnosticGroundTruth.confirmationMethod==="histopathology"?t("Histopathology","Histopatoloji","Histopathologie"):t("Laboratory test","Laboratuvar testi","Labortest")));
+      ({histopathology:t("Histopathology","Histopatoloji","Histopathologie"),laboratory_test:t("Laboratory test","Laboratuvar testi","Labortest"),
+        clinical_diagnosis:t("Documented clinical diagnosis","Belgelenmiş klinik tanı","Dokumentierte klinische Diagnose")})[c.diagnosticGroundTruth.confirmationMethod]);
     btn(box,title+" →",back,"primary");
     contextActions(box,c);
     if (BLICK_ARTICLES.includes(c.diseaseId)) {
