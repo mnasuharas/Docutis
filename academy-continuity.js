@@ -3,10 +3,10 @@
    Never stores clinical answers, free-text notes, or diagnoses inside bookmark storage. */
 (function (root, factory) {
   "use strict";
-  const api = factory();
+  const api = factory(typeof module === "object" && module && module.exports ? require("./lesion-identity.js") : root?.DOCUTIS_LESIONS);
   if (typeof module === "object" && module && module.exports) module.exports = api;
   if (root) root.DOCUTIS_CONTINUITY = api;
-})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null), function () {
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null), function (lesions) {
   "use strict";
 
   const SESSION_KEY = "docutis-academy-continuity-v1";
@@ -122,8 +122,11 @@
 
   function isAtlasRevealed(caseId, store) {
     // Legacy API asks whether a case must be excluded. A contextual hint is session-only.
-    return Boolean(caseId) && (getAtlasRevealed(store).includes(caseId) ||
-      (!store && !!readSession().answers[caseId]?.hint));
+    // Duplicate records of one verified lesion share the exclusion.
+    if (!caseId) return false;
+    const ids = lesions ? lesions.members(caseId) : [caseId];
+    const revealed = getAtlasRevealed(store), answers = store ? {} : readSession().answers;
+    return ids.some(id => revealed.includes(id) || !!answers[id]?.hint);
   }
 
   function getCaseState(session, caseId) {

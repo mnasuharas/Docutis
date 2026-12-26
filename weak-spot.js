@@ -1,10 +1,10 @@
 /* Local weak-spot tracker. Progress stays in this browser. No network, cookies, or accounts. */
 (function (root, factory) {
   "use strict";
-  const api = factory();
+  const api = factory(typeof module === "object" && module && module.exports ? require("./lesion-identity.js") : root?.DOCUTIS_LESIONS);
   if (typeof module === "object" && module && module.exports) module.exports = api;
   if (root) root.DOCUTIS_WEAK_SPOT = api;
-})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null), function () {
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null), function (lesions) {
   "use strict";
 
   const STORAGE_KEY = "docutis-weak-spot-v1";
@@ -127,11 +127,12 @@
   function queue(caseIds, store, now, limit) {
     const state = read(store);
     const at = Number(now) || Date.now();
-    const ranked = [...new Set(caseIds || [])].map(id => {
-      const row = state.cases[id];
-      const misses = row ? row.misses || 0 : 0;
-      const lastSeen = row ? row.lastSeen || 0 : 0;
-      const unseen = !row || !lastSeen;
+    // One entry per lesion. Progress saved under either id of a verified duplicate counts for its rank.
+    const ranked = (lesions ? lesions.unique(caseIds) : [...new Set(caseIds || [])]).map(id => {
+      const rows = (lesions ? lesions.members(id) : [id]).map(item => state.cases[item]).filter(Boolean);
+      const misses = rows.reduce((sum, row) => sum + (row.misses || 0), 0);
+      const lastSeen = Math.max(0, ...rows.map(row => row.lastSeen || 0));
+      const unseen = !lastSeen;
       const days = lastSeen ? Math.max(0, (at - lastSeen) / DAY) : 365;
       const priority = misses * 1000 + (unseen ? 100 : 0) + days;
       return { id, misses, lastSeen, unseen, priority };
