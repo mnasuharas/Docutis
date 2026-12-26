@@ -462,6 +462,8 @@
         img.loading = "lazy";
         img.decoding = "async";
         figure.appendChild(img);
+        const credit = window.DOCUTIS_VIEWER?.imageCredit?.(image, { blind: !state.revealed });
+        if (credit) figure.appendChild(credit);
         figures.appendChild(figure);
       });
       wrap.appendChild(figures);

@@ -12,7 +12,7 @@
   if (!["de","tr"].includes(lang)) lang = "en";
   const t = (en,tr,de) => ({en,tr,de})[lang];
   document.documentElement.lang = lang;
-  const moduleName = t("Blickdiagnosen","İlk Bakışta Tanı","Blickdiagnosen");
+  const moduleName = t("Blickdiagnosen","Klinikten Tanıya","Blickdiagnosen");
   document.title = moduleName + " · Docutis Academy";
   $("main h1").textContent = moduleName;
   document.body.classList.toggle("dark",read("docutis-ac-mode")==="dark");
