@@ -4,6 +4,10 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Pattern section in cases
+
+- Fix the `render is not defined` error: the pattern section of a case now appears as soon as the pattern library has loaded, without redrawing the rest of the case.
+
 ### Ordered module menu
 
 - The All modules menu groups its links under headings (clinic, case practice, pattern training, difficult distinctions, hair and nails) instead of following the page order. Home comes first and About last.
