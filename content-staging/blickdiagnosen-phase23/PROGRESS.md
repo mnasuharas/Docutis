@@ -1,5 +1,18 @@
 # Progress
 
+## Version 2.3.3 (2026-12-26): quality and governance
+
+| Task | Result |
+|---|---|
+| A Existing case | The production counterpart of p23-059 was audited separately; written recommendation in the private package; production unchanged |
+| B Author correspondence | 31 private drafts for 34 of the 42 YELLOW cases; for 8 cases the open question is not one an author can answer. Nothing was sent |
+| C Two-clinician workflow | Stable reviewer IDs, separate sessions, hidden earlier decisions, conflict and resolution records, no duplicate approvals |
+| D Evidence | All 315 recorded general statements and all 109 take-home messages now have a full-text passage; 14 cases changed. Matching was AI-assisted and needs clinician confirmation |
+| E Migration | Browser records and export files of 2.3.1 and 2.3.2 are accepted; approvals of the 96 unchanged cases stay valid |
+| Pool | p23-059 excluded, history kept: 109 candidates |
+
+No clinician approval exists. The second clinician is not assigned, so all 33 GREEN category C cases stay pending.
+
 ## Version 2.3.2 (2026-12-26): review and publication preparation
 
 | Task | Result |

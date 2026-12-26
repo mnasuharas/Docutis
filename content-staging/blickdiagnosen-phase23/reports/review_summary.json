@@ -1,10 +1,11 @@
 {
  "queues": {
+  "0": 1,
   "1": 24,
   "2": 33,
   "3": 7,
   "4": 42,
-  "5": 4
+  "5": 3
  },
  "firstSession": [
   "p23-093",
@@ -23,27 +24,31 @@
   "not located": 12
  },
  "evidenceAfter": {
-  "supported": 91,
-  "partly supported": 3
+  "supported": 94
  },
- "claimsReworded": 41,
+ "claimsReworded": 42,
  "allClaims": {
-  "supported": 312,
-  "partly supported": 3
+  "supported": 315
  },
+ "takeHome": {
+  "supported": 109
+ },
+ "excluded": [
+  "p23-059"
+ ],
  "languageEdits": {
-  "TR": 488,
-  "DE": 192,
-  "EN": 55
+  "TR": 501,
+  "DE": 202,
+  "EN": 68
  },
  "scoreMean": [
-  88.1,
+  88.7,
   88.7
  ],
  "score90": [
-  40,
+  42,
   42
  ],
- "raised": 58,
+ "raised": 1,
  "lowered": 0
 }

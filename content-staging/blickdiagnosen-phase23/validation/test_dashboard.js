@@ -1,32 +1,7 @@
-// End-to-end test of the review dashboard, opened as a local file. All decisions here are test data in temporary
-// browser profiles; none is stored in the package. Usage: node test_dashboard.js [package folder] [part 1-4]
+// End-to-end test of the review dashboard, opened as a local file. Usage: node test_dashboard.js [package folder] [part 1-4]
 "use strict";
-const {chromium} = require("playwright"), fs = require("fs"), os = require("os"), path = require("path"), assert = require("assert");
-const root = path.resolve(process.argv[2] || path.join(__dirname, "..")), part = process.argv[3], url = "file://" + root + "/INCELEMEYI_BASLAT.html";
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "p23-")), results = [], problems = [], network = [];
-const ME = ["TEST Reviewer One", "Physician (test data)", "Dermatology (test data)"], TWO = ["TEST Reviewer Two", "Physician (test data)", "Dermatology (test data)"];
-let browser;
-const watch = p => { p.on("pageerror", e => problems.push(e.message)); p.on("console", m => { if (m.type() === "error") problems.push(m.text()); }); p.on("request", r => { if (/^https?:/.test(r.url())) network.push(r.url()); }); return p; };
-const ready = p => p.waitForSelector("html[data-ready]", {timeout: 20000});
-async function start(ctx) { ctx.setDefaultTimeout(9000); const p = watch(ctx.pages()[0]?.url() === "about:blank" ? ctx.pages()[0] : await ctx.newPage()); await p.goto(url); await ready(p); return p; }
-const fresh = async (o = {}) => { const ctx = await browser.newContext({viewport: {width: 1440, height: 900}, ...o}); return start(ctx); };
-async function identify(p, who = ME, consent) {
-  if (!await p.locator("#identityBox").evaluate(n => n.open)) await p.click("#identityBox > summary");
-  await p.fill("#revName", who[0]); await p.fill("#revRole", who[1]); await p.fill("#revField", who[2]); await p.setChecked("#revConsent", !!consent); await p.click("#saveIdentity");
-  await p.waitForFunction(n => document.querySelector("#identityBox > summary")?.textContent.includes(n), who[0]);
-}
-async function go(p, id) {
-  await p.selectOption("#viewSelect", "all"); await p.click(`.item[data-id="${id}"]`);
-  await p.waitForFunction(x => document.querySelector("#case .title .small")?.textContent.startsWith(x), id);
-}
-const state = p => p.locator("#caseState").getAttribute("class").then(c => c.replace("state ", ""));
-const waitState = (p, s) => p.waitForSelector(`#caseState.${s}`, {timeout: 8000});
-const gate = (p, k) => p.locator(`[data-gate=${k}]`).getAttribute("data-ok");
-async function approve(p) { await p.check("#markAll"); await p.check("#sourceTick"); await p.check("#attest"); await p.click("#approve"); }
-async function edit(p, field, lang, value) { await p.click(`[data-path="${field}"] .tools button`); assert((await p.inputValue("#edit-" + lang)).length > 1, "editor shows current text"); await p.fill("#edit-" + lang, value); await p.click("#editSave"); await p.waitForFunction(v => !document.querySelector("#editSave") && document.querySelector("#log")?.textContent.includes(v), value); }
-async function exportFile(p, name) { await p.evaluate(() => { document.getElementById("transfer").open = true; }); const [d] = await Promise.all([p.waitForEvent("download"), p.click("#exportBtn")]); const f = path.join(tmp, name); await d.saveAs(f); return f; }
-async function importFile(p, f, accept = true) { await p.setInputFiles("#importFile", f); if (accept) { await p.click("#askYes"); await p.waitForSelector("#banner .note.ok"); } else await p.waitForSelector("#banner .note"); }
-const test = (group, name, fn) => tests.push({group, name, fn}), tests = [];
+const {chromium, fs, path, assert, tmp, ME, TWO, start, fresh, identify, go, state, waitState, gate, approve, edit, exportFile, importFile, test, run} = require("./test_helpers.js");
+
 
 test(1, "opens offline on the ten strongest cases, Turkish first, image visible", async () => {
   const p = await fresh({offline: true});
@@ -35,9 +10,9 @@ test(1, "opens offline on the ten strongest cases, Turkish first, image visible"
   assert.equal(await p.evaluate(() => P23_DATA.cases.filter(c => c.firstSession).every(c => c.queue === 1)), true);
   assert.equal(await p.locator(".state.approved,.state.partial").count(), 0, "package must contain no decision"); await p.context().close();
 });
-test(1, "queues hold 24, 33, 7, 42 and 4 cases without double counting", async () => {
+test(1, "queues hold 24, 33, 7, 42 and 3 cases, the archive one, without double counting", async () => {
   const p = await fresh(), seen = new Set();
-  for (const [q, n] of [["q1", 24], ["q2", 33], ["q3", 7], ["q4", 42], ["q5", 4]]) {
+  for (const [q, n] of [["q1", 24], ["q2", 33], ["q3", 7], ["q4", 42], ["q5", 3], ["q0", 1]]) {
     await p.selectOption("#viewSelect", q); const ids = await p.locator(".item").evaluateAll(l => l.map(x => x.dataset.id));
     assert.equal(ids.length, n); ids.forEach(i => { assert(!seen.has(i)); seen.add(i); });
   }
@@ -61,7 +36,7 @@ for (const [g, from] of [[1, 0], [2, 37], [3, 74]]) test(g, `every case renders 
     await p.click(`.item[data-id="${id}"]`); await p.waitForFunction(x => document.querySelector("#case .title .small")?.textContent.startsWith(x), id);
     for (const l of ["tr", "de", "en"]) { await p.selectOption("#uiLang", l); const text = await p.locator("#layout").innerText(); assert(!/undefined|null|\[object|NaN/.test(text), id + " " + l); }
     await p.click("[data-text=all]"); await p.waitForFunction(() => { const i = document.querySelector("#imageHolder img"); return i?.complete && i.naturalWidth > 50; });
-    const r = await p.evaluate(() => ({t: document.documentElement.scrollWidth <= innerWidth, links: [...document.querySelectorAll("#case a")].every(a => a.href.startsWith("https://") && a.rel.includes("noreferrer")), v: !document.querySelector("#approve")?.disabled || P23_DATA.cases.find(c => document.querySelector(".title .small").textContent.startsWith(c.caseId)).confirmation.verificationCategory === "D"}));
+    const r = await p.evaluate(() => ({t: document.documentElement.scrollWidth <= innerWidth, links: [...document.querySelectorAll("#case a")].every(a => a.href.startsWith("https://") && a.rel.includes("noreferrer")), v: !document.querySelector("#approve")?.disabled || P23_DATA.cases.find(c => document.querySelector(".title .small").textContent.startsWith(c.caseId)).confirmation.verificationCategory === "D" || !!document.querySelector("#excludedNote")}));
     assert(r.t && r.links && r.v, id + JSON.stringify(r)); await p.click("[data-tab=original]"); await p.waitForFunction(() => { const i = document.querySelector("#imageHolder img"); return i?.complete && i.naturalWidth > 50; });
   }
   await p.context().close();
@@ -105,9 +80,19 @@ test(3, "clinical approval and privacy decision are independent; privacy crop vo
   const p = await fresh(); await identify(p); await go(p, "p23-070"); await approve(p); await p.waitForSelector("#caseState.partial, #caseState.approved"); assert.equal(await gate(p, "privacy"), "false"); await p.fill("#privacyNote", "TEST"); await p.click("#privacy-not_clear"); await p.waitForSelector("#privacyState.warn"); assert.notEqual(await state(p), "invalidated");
   await p.click("[data-tab=privacy]"); await p.click("#choosePrivacy"); await waitState(p, "invalidated"); assert.match(await p.locator("#privacyState").innerText(), /yeniden değerlendir/); assert.equal(await gate(p, "face"), "false"); await p.context().close();
 });
+const candidates = async (p, f) => JSON.parse(fs.readFileSync(await exportFile(p, f))).productionCandidates;
+async function clearChecks(p) {
+  for (const l of ["tr", "de", "en"]) { await p.click("#langOk-" + l); await p.waitForSelector(`#lang-${l}.good`); }
+  await p.fill("#privacyNote", "TEST"); await p.click("#privacy-clear"); await p.waitForSelector("#privacyState.good");
+}
+test(3, "category C is never listed as production candidate, neither after one approval nor after two", async () => {
+  const p = await fresh(); await identify(p); await go(p, "p23-008"); await approve(p); await waitState(p, "partial"); await clearChecks(p); assert.equal((await candidates(p, "c1.json")).length, 0);
+  const q = await fresh(); await identify(q, TWO); await go(q, "p23-008"); await approve(q); await waitState(q, "partial"); await importFile(q, await exportFile(p, "c2.json")); await waitState(q, "approved"); assert.equal((await candidates(q, "c3.json")).length, 0); await p.context().close(); await q.context().close();
+});
 test(3, "flags block approval; private notes stay out of the production packet", async () => {
   const p = await fresh(); await identify(p, ME, true); await p.selectOption("#flagType", "evidence_needed"); await p.fill("#flagText", "TEST kanıt"); await p.click("#addFlag"); await p.waitForSelector("#card-flags .note"); await approve(p); assert.match(await p.locator("#decisionMessage").innerText(), /işaretleri/);
   await p.click("#card-flags .note button"); await p.waitForFunction(() => !document.querySelector("#card-flags .note")); await p.fill("#privateNote", "TEST GIZLI"); await p.click("#saveNote"); await p.waitForFunction(() => document.querySelector("#log").textContent.includes("TEST GIZLI")); await p.check("#attest"); await p.click("#approve"); await waitState(p, "approved");
+  assert.equal((await candidates(p, "f0.json")).length, 0, "language and privacy decisions still missing"); await clearChecks(p);
   const pack = JSON.parse(fs.readFileSync(await exportFile(p, "f.json"))); assert.equal(pack.productionCandidates.length, 1); const k = pack.productionCandidates[0]; assert.deepEqual(Object.keys(k).sort(), ["attestationVersion", "decisions", "reviewers", "schemaVersion"]); assert(!JSON.stringify(k).includes("GIZLI")); assert(JSON.stringify(pack.events).includes("GIZLI"));
   assert.deepEqual(Object.keys(k.decisions[0]).sort(), ["assetId", "assetType", "attestationText", "attestationVersion", "contentFingerprint", "evidenceSourcesChecked", "id", "provenance", "requiredCorrections", "reviewDate", "reviewedSections", "reviewerId", "reviewerRole", "schemaVersion", "supersededBy", "verdict"]); await p.context().close();
 });
@@ -135,9 +120,4 @@ test(4, "phone width, keyboard-only use, dark mode", async () => {
   const k = await fresh(); await k.keyboard.press("Tab"); assert.equal(await k.evaluate(() => document.activeElement.id), "skip"); await k.locator("#nextTop").focus(); await k.keyboard.press("Enter"); await k.waitForFunction(() => document.querySelector("#case .title .small").textContent.startsWith("p23-002")); assert.equal(await k.evaluate(() => document.activeElement.id), "case");
   await k.locator("#tick-images").focus(); await k.keyboard.press("Space"); assert(await k.isChecked("#tick-images")); const names = await k.evaluate(() => [...document.querySelectorAll("button,input,select,textarea")].filter(n => !(n.textContent.trim() || n.labels?.length || n.getAttribute("aria-label"))).map(n => n.outerHTML.slice(0, 80))); assert.deepEqual(names, []); await k.context().close();
 });
-(async () => {
-  browser = await chromium.launch();
-  for (const x of tests.filter(x => !part || x.group === +part)) { const t0 = Date.now(); try { await x.fn(); results.push([true, x.name, Date.now() - t0]); } catch (e) { results.push([false, x.name + "\n      " + String(e.message).slice(0, 700), Date.now() - t0]); } }
-  results.push([!problems.length, "no script error or blocked resource " + problems.slice(0, 3).join(" | "), 0], [!network.length, "no network request", 0]);
-  await browser.close(); fs.rmSync(tmp, {recursive: true, force: true}); results.forEach(([ok, n, ms]) => console.log(`${ok ? "PASS" : "FAIL"}  ${n}  ${ms} ms`)); process.exit(results.every(r => r[0]) ? 0 : 1);
-})();
+run();

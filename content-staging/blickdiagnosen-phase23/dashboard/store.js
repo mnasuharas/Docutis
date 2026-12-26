@@ -1,7 +1,7 @@
 /* Local store: IndexedDB on this computer only, append-only for decisions and events. No network. */
 (function () {
   "use strict";
-  const NAME = "docutis-p23-review", STORE = "kv", EV = "docutis-p23-event:", META = "docutis-p23-meta:";
+  const NAME = "docutis-p23-review-233", EARLIER = "docutis-p23-review", STORE = "kv", EV = "docutis-p23-event:", META = "docutis-p23-meta:";
   const P = window.DOCUTIS_REVIEW_POLICY, M = window.P23_MODEL;
   let db = null, map = new Map(), pending = [];
   const done = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(new Error("storage")); });
@@ -21,6 +21,23 @@
     db.onversionchange = () => db.close();
     navigator.storage?.persist?.().catch(() => {});
     await refresh();
+  }
+  // Records of 2.3.0 to 2.3.2 in this browser. Read only: the earlier store is never created, changed or deleted here.
+  async function earlier() {
+    const request = indexedDB.open(EARLIER);
+    let missing = false;
+    request.onupgradeneeded = () => { missing = true; request.transaction.abort(); };
+    let old;
+    try { old = await done(request); } catch (e) { if (missing) return null; throw e; }
+    try {
+      if (!old.objectStoreNames.contains(STORE)) return null;
+      const s = old.transaction(STORE).objectStore(STORE);
+      const [keys, values] = await Promise.all([done(s.getAllKeys()), done(s.getAll())]);
+      const list = keys.map((k, i) => [k, values[i]]), of = p => list.filter(([k]) => k.startsWith(p));
+      const parse = v => { try { return JSON.parse(v); } catch { return null; } };
+      return {clinical: of(P.prefix).filter(([k]) => !map.has(k)).map(([, v]) => parse(v)), events: of(EV).filter(([k]) => !map.has(k)).map(([, v]) => parse(v)),
+        meta: Object.fromEntries(of(META).map(([k, v]) => [k.slice(META.length), parse(v)]))};
+    } finally { old.close(); }
   }
   async function refresh() {
     const s = db.transaction(STORE).objectStore(STORE);
@@ -72,5 +89,5 @@
     plan.events.forEach(e => view.setItem(EV + e.id, JSON.stringify(e)));
     await commit();
   }
-  window.P23_STORE = {open, refresh, rows, events, meta, setMeta, decide, addEvents, merge};
+  window.P23_STORE = {open, earlier, refresh, rows, events, meta, setMeta, decide, addEvents, merge};
 })();

@@ -57,7 +57,7 @@ p23-055,case-i20261224-17,Scabies,parasitic,C,GREEN,2,2,none known,,,,,,,,,,,,dr
 p23-056,case-p20261225-09,Tinea capitis,fungal,B,GREEN,1,1,none known,,,,,,,,,,,,draft awaiting clinician review
 p23-057,case-e20261225-09,Secondary syphilis,venereology,B,GREEN,1,1,Serology,,,,,,,,,,,,draft awaiting clinician review
 p23-058,case-e20261225-20,Venous leg ulcer,vascular,C,GREEN,2,2,none known,,,,,,,,,,,,draft awaiting clinician review
-p23-059,case-d20261224-12,Cherry angioma,tumour,D,RED,further verification first,quarantined,Consent or privacy question open (private register),,,,,,,,,,,,quarantined; no review requested
+p23-059,case-d20261224-12,Cherry angioma,tumour,D,RED,further verification first,excluded,Consent or privacy question open (private register),,,,,,,,,,,,excluded from the candidate pool; history kept
 p23-060,case-d20261224-24,Seborrhoeic keratosis,tumour,D,YELLOW,further verification first,3,Consent or privacy question open (private register),,,,,,,,,,,,draft awaiting clinician review
 p23-061,,Atopic dermatitis,eczema,C,GREEN,2,2,none known,,,,,,,,,,,,draft awaiting clinician review
 p23-062,,Atopic dermatitis,eczema,C,GREEN,2,2,none known,,,,,,,,,,,,draft awaiting clinician review

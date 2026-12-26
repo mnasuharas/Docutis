@@ -37,8 +37,9 @@ def passages(r):
 def claim(r): return dict(judgement=r['judgement'], sources=passages(r))
 
 # queues: exactly one per case
-def queue(c):
+def queue(c):   # 0 = excluded, kept as archive
     l = c['consentRegister']['light']; v = c['confirmation']['verificationCategory']
+    if c['excluded']: return 0
     return 5 if l == 'RED' else 4 if l == 'YELLOW' else 3 if v == 'D' else 2 if v == 'C' else 1
 def risks(c):
     v = c['confirmation']['verificationCategory']; l = c['consentRegister']['light']; q = c['quality']
@@ -56,6 +57,7 @@ for c in cases:
     cid = c['caseId']; dx = c['diagnosis']['en']; x = ctx[cid]
     c['context'] = dict(caption=x['caption'], history=x['history'], figureCited=x['figureCited']); c['original'] = x['original']
     c['claims'] = {'commonPitfall': claim(core[dx, 'P']), 'nextStep': claim(core[dx, 'N']), 'draftInterpretation': claim(core[dx, 'K'])}
+    if 'pitfallEvidence' in c: c['claims']['commonPitfall'] = c.pop('pitfallEvidence')
     for i, a in enumerate(c['content']['alternatives']):
         n = a['name']['en']; r = core.get((n, 'K')) or alt.get(n)
         assert r, (cid, n)
@@ -71,10 +73,10 @@ for c in cases:
 # order inside a queue: total quality, then evidence, then teaching value (differential + reasoning + integration), then image size
 key = lambda c: (-c['quality']['total'], -c['quality']['evidence'], -(c['quality']['differential'] + c['quality']['reasoning'] + c['quality']['integration']), len([r for r in c['risks'] if r not in ('below_90',)]), -min(c['image']['width'], c['image']['height']), c['caseId'])
 rows = []
-for q in range(1, 6):
+for q in range(6):
     for n, c in enumerate(sorted((c for c in cases if c['queue'] == q), key=key), 1):
         c['rank'] = n; c['firstSession'] = q == 1 and n <= 10
-        rows.append(dict(queue=q, rank=n, first_session='yes' if c['firstSession'] else '', case_id=c['caseId'], diagnosis=c['diagnosis']['en'], tani=c['diagnosis']['tr'], category=c['diseaseClassification'], verification=c['confirmation']['verificationCategory'], consent_light=c['consentRegister']['light'], approvals_needed=c['approvalsNeeded'] or 'verification first', quality=c['quality']['total'], evidence=c['quality']['evidence'], teaching_value=c['quality']['differential'] + c['quality']['reasoning'] + c['quality']['integration'], image_px=f"{c['image']['width']}x{c['image']['height']}", risks='; '.join(c['risks'])))
+        rows.append(dict(queue=q, rank=n, first_session='yes' if c['firstSession'] else '', case_id=c['caseId'], diagnosis=c['diagnosis']['en'], tani=c['diagnosis']['tr'], category=c['diseaseClassification'], verification=c['confirmation']['verificationCategory'], consent_light=c['consentRegister']['light'], approvals_needed='none; excluded' if c['excluded'] else c['approvalsNeeded'] or 'verification first', quality=c['quality']['total'], evidence=c['quality']['evidence'], teaching_value=c['quality']['differential'] + c['quality']['reasoning'] + c['quality']['integration'], image_px=f"{c['image']['width']}x{c['image']['height']}", risks='; '.join(c['risks'])))
 assert len(rows) == len({r['case_id'] for r in rows}) == 110
 W('private/REVIEW_QUEUES.csv', rows)
 
@@ -91,13 +93,13 @@ for l in open(D + 'private/evidence_before_v2.3.1.txt', encoding='utf8'):
     out.append(dict(no=len(out) + 1, diagnosis=d, claim_type=r['claim_type'], claim_before=old, judgement_before=before, pmid_before=pmid, passage_before=psg, claim_after=new, judgement_after=r['judgement'], action=act, sources_after=' || '.join(s['reference'] + ' doi:' + s['doi'] for s in src), passages_after=' || '.join(s['passage'] for s in src), judged_by='AI-assisted full-text check; clinician confirmation pending'))
 W('private/EVIDENCE_AUDIT_BEFORE_AFTER.csv', out)
 W('private/LANGUAGE_EDIT_LOG.csv', [dict(record=a, language=b, before=x, after=y) for a, b, x, y in log])
-base = {r['case_id']: r for r in csv.DictReader(open(D + 'validation/baseline_v2.3.1.csv', encoding='utf-8-sig'))}
-cmpr = [dict(case_id=c['caseId'], diagnosis=c['diagnosis']['en'], v2_3_1=int(base[c['caseId']]['total']), v2_3_2=c['quality']['total'], change=c['quality']['total'] - int(base[c['caseId']]['total']), changed_part='; '.join(f"{k} {base[c['caseId']][k]}->{c['quality'][k]}" for k in ('evidence', 'image', 'differential', 'reasoning', 'multilingual', 'metadata', 'integration') if int(base[c['caseId']][k]) != c['quality'][k]), limit_below_90='' if c['quality']['total'] >= 90 else '; '.join(f'{k} {c["quality"][k]}/{m}' for k, m in dict(evidence=25, image=20, differential=15, reasoning=15, multilingual=10, metadata=10, integration=5).items() if c['quality'][k] < m)) for c in cases]
+base = {r['case_id']: r for r in csv.DictReader(open(D + 'validation/baseline_v2.3.2.csv', encoding='utf-8-sig'))}
+cmpr = [dict(case_id=c['caseId'], diagnosis=c['diagnosis']['en'], v2_3_2=int(base[c['caseId']]['total']), v2_3_3=c['quality']['total'], change=c['quality']['total'] - int(base[c['caseId']]['total']), changed_part='; '.join(f"{k} {base[c['caseId']][k]}->{c['quality'][k]}" for k in ('evidence', 'image', 'differential', 'reasoning', 'multilingual', 'metadata', 'integration') if int(base[c['caseId']][k]) != c['quality'][k]), limit_below_90='' if c['quality']['total'] >= 90 else '; '.join(f'{k} {c["quality"][k]}/{m}' for k, m in dict(evidence=25, image=20, differential=15, reasoning=15, multilingual=10, metadata=10, integration=5).items() if c['quality'][k] < m)) for c in cases]
 W('SCORE_COMPARISON.csv', cmpr)
 C = collections.Counter
-summ = dict(queues=C(r['queue'] for r in rows), firstSession=[r['case_id'] for r in rows if r['first_session']], evidenceBefore=C(o['judgement_before'] for o in out), evidenceAfter=C(o['judgement_after'] for o in out), claimsReworded=sum(o['action'].startswith('claim narrowed') for o in out), allClaims=C(r['judgement'] for r in ref), languageEdits=C(x[1] for x in log), scoreMean=[round(sum(c[k] for c in cmpr) / 110, 1) for k in ('v2_3_1', 'v2_3_2')], score90=[sum(c[k] >= 90 for c in cmpr) for k in ('v2_3_1', 'v2_3_2')], raised=sum(c['change'] > 0 for c in cmpr), lowered=sum(c['change'] < 0 for c in cmpr))
+summ = dict(queues=C(r['queue'] for r in rows), firstSession=[r['case_id'] for r in rows if r['first_session']], evidenceBefore=C(o['judgement_before'] for o in out), evidenceAfter=C(o['judgement_after'] for o in out), claimsReworded=sum(o['action'].startswith('claim narrowed') for o in out), allClaims=C(r['judgement'] for r in ref), takeHome=C(c['takeHomeEvidence']['judgement'] for c in cases if c['takeHomeEvidence']), excluded=[c['caseId'] for c in cases if c['excluded']], languageEdits=C(x[1] for x in log), scoreMean=[round(sum(c[k] for c in cmpr) / 110, 1) for k in ('v2_3_2', 'v2_3_3')], score90=[sum(c[k] >= 90 for c in cmpr) for k in ('v2_3_2', 'v2_3_3')], raised=sum(c['change'] > 0 for c in cmpr), lowered=sum(c['change'] < 0 for c in cmpr))
 json.dump(summ, open(D + 'reports/review_summary.json', 'w'), ensure_ascii=False, indent=1)
-data = dict(package=dict(version=doc['version'], generated=doc['generated'], baseline='origin/main b7ef312', datasetHash=sha(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode())), terms=terms, cases=cases)
+data = dict(package=dict(version=doc['version'], generated=doc['generated'], baseline='origin/main 6f6fc48', datasetHash=sha(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode())), terms=terms, cases=cases)
 open(D + 'dashboard/data/cases.js', 'w', encoding='utf8').write('window.P23_DATA=' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/').replace('\u2028', ' ') + ';\n')
 print(json.dumps(summ, ensure_ascii=False)); miss = set()
 for c in cases:

@@ -7,9 +7,10 @@
 })(globalThis, function () {
   "use strict";
   const LANGS = ["tr", "de", "en"];
-  const FORMAT = "docutis-p23-review-export/1";
+  const FORMAT = "docutis-p23-review-export/2", FORMATS = ["docutis-p23-review-export/1", FORMAT];   // files from 2.3.1 and 2.3.2 stay readable
   const EVENT = "docutis-p23-event/1";
-  const KINDS = ["edit", "image", "flag", "flag_close", "note", "language", "privacy", "later", "reopen"];
+  const KINDS = ["edit", "image", "flag", "flag_close", "note", "language", "privacy", "later", "reopen", "resolution"];
+  const OUTCOMES = ["approve", "changes", "reject"];
   const SECTIONS = ["images", "observations", "interpretations", "dermoscopic-features", "differentials",
     "diagnostic-ground-truth", "teaching-points", "safety-notice", "provenance"];
   const FLAGS = ["image_unsuitable", "diagnosis_doubt", "evidence_needed", "other"];
@@ -83,10 +84,12 @@
   }
   function effective(base, events) {
     const c = clone(base);
-    c.imageChoice = "case"; c.edited = {};
+    c.imageChoice = "case"; c.edited = {}; c.baseMoved = {};
     for (const e of events.filter(e => e.caseId === base.caseId && (e.kind === "edit" || e.kind === "image")).sort(byTime)) {
       if (e.kind === "image") { if (e.data.choice === "case" || base.privacyCrop) c.imageChoice = e.data.choice; continue; }
-      const {path, lang, value} = e.data;
+      const {path, lang, value, before} = e.data;
+      // The packaged text changed after this reviewer's first edit: the edit stays, the reader is told.
+      if (path !== "correctKey" && !c.edited[path]?.[lang] && typeof before === "string" && at(base, path)?.[lang] !== before && at(base, path)?.[lang] !== value) (c.baseMoved[path] ||= {})[lang] = before;
       if (path === "correctKey") {
         const o = c.options.find(o => o.key === value);
         if (!o) continue;
@@ -113,6 +116,7 @@
       const path = key.startsWith("alternatives.") ? `content.${key}.feature` : "content." + key;
       if (c.edited[path] || c.edited.correctKey) claim.judgement = "recheck after edit";
     }
+    if (c.takeHomeEvidence && (c.edited["content.takeHome"] || c.edited.correctKey)) c.takeHomeEvidence.judgement = "recheck after edit";
     return c;
   }
   const chosenImage = c => c.imageChoice === "privacy" ? c.privacyCrop : c.image;
@@ -139,8 +143,17 @@
       evidence: {claims: c.claims, references: c.references}
     };
   }
+  // Since 2.3.3 a decision also covers the sources of the take-home message. The earlier record layout is still
+  // computed: a decision made on it stays valid as long as every part it covered is unchanged.
   async function binding(c, digest) {
-    const policy = P(), rec = record(c);
+    const old = record(c), full = c.takeHomeEvidence ? {...old, evidence: {...old.evidence, takeHome: c.takeHomeEvidence}} : old;
+    const now = await bindRecord(full, digest);
+    return {...now, earlier: full === old ? now : await bindRecord(old, digest)};
+  }
+  const covers = (b, x) => x.bundle === b.bundle || x.bundle === b.earlier?.bundle;
+  const bindingFor = (b, row) => row.bundle === b.bundle ? b : b.earlier;
+  async function bindRecord(rec, digest) {
+    const policy = P();
     const asset = {id: rec.id, assetType: "case", schemaVersion: 1, sections: SECTIONS,
       currentFingerprint: await policy.hash(policy.clinicalContent(rec)), evidenceSources: [rec.images[0].sourceUrl]};
     return policy.bind(rec, asset, null, [], {[rec.images[0].id]: "sha256:" + digest});
@@ -155,27 +168,91 @@
     statement: c.consentStatement, license: c.source.license, evidence: c.source.licenseEvidence});
 
   // ---- status ------------------------------------------------------------
-  const person = r => (r.reviewer?.displayName || r.reviewerName || "").trim().toLocaleLowerCase("tr").replace(/\s+/g, " ");
-  // Latest standing decision of each reviewer. "reopen" and "later" replace an earlier decision without deleting it.
-  function standing(caseId, rows, events) {
-    const list = [...rows.filter(r => r.caseId === caseId), ...events.filter(e => e.caseId === caseId && (e.kind === "later" || e.kind === "reopen"))];
-    const map = new Map();
-    list.sort(byTime).forEach(x => map.set(person(x), x));
-    return [...map.values()];
+  // Names are typed locally and are not authenticated. Two entries count as one person when the ID or the name matches;
+  // titles, word order, initials and missing middle names are ignored, so that doubt never creates a second approval.
+  const TITLES = new Set("dr prof professor med doc doç doçent uzm uzman op pd priv doz dozent phd msc md mr mrs ms herr frau sayın dipl arzt ärztin asst assoc".split(" "));
+  const nameOf = r => r.reviewer?.displayName || r.reviewerName || r.displayName || "";
+  const idOf = r => r.reviewer?.id || r.reviewerId || "";
+  const words = r => nameOf(r).toLocaleLowerCase("tr").normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter(w => w && !TITLES.has(w));
+  const person = r => words(r).join(" ");
+  function samePerson(a, b) {
+    if (idOf(a) && idOf(a) === idOf(b)) return true;
+    let [x, y] = [words(a), words(b)].sort((p, q) => p.length - q.length); y = [...y];
+    const take = test => { x = x.filter(w => { const i = y.findIndex(v => test(w, v)); if (i < 0) return true; y.splice(i, 1); return false; }); };
+    const any = x.length > 0;
+    take((w, v) => w === v); take((w, v) => (w.length === 1 || v.length === 1) && w[0] === v[0]);
+    return any && !x.length;
   }
-  function clinicalStatus(c, rows, events, bundle) {
-    const need = c.approvalsNeeded, now = standing(c.caseId, rows, events);
-    const current = now.filter(x => x.verdict && x.bundle === bundle), stale = now.filter(x => x.verdict && x.bundle !== bundle);
-    const approvals = current.filter(x => P().approvals.includes(x.verdict));
+  const isVerdict = x => !!x.verdict;
+  const LOUD = ["note", "flag", "flag_close", "language", "privacy", "later", "reopen", "resolution"];
+  // Independent review of category C: until the signed-in reviewer has decided on the current version, other people's
+  // decisions, notes, flags and checks are left out of everything the interface computes or shows. Text edits stay,
+  // because everybody must review the same version; only their author is withheld.
+  function sight(c, rows, events, b, me) {
+    const mine = x => !!me && samePerson(x, me), own = rows.filter(r => r.caseId === c.caseId && mine(r));
+    const all = {rows, events, sealed: false, any: false};
+    if (c.approvalsNeeded !== 2 || own.some(r => covers(b, r))) return all;
+    const last = own.map(r => r.savedAt).sort().at(-1) || "";
+    const hide = x => x.caseId === c.caseId && !mine(x) && (isVerdict(x) ? !last || covers(b, x) : LOUD.includes(x.kind) && x.at > last);
+    const seen = {rows: rows.filter(r => !hide(r)), events: events.filter(e => !hide(e)), sealed: true};
+    return {...seen, any: seen.rows.length < rows.length || seen.events.length < events.length};
+  }
+  // Latest standing decision of each reviewer. "reopen" and "later" replace an earlier decision without deleting it.
+  function replay(caseId, rows, events, each = () => {}) {
+    const list = [...rows.filter(r => r.caseId === caseId), ...events.filter(e => e.caseId === caseId && (e.kind === "later" || e.kind === "reopen"))];
+    let now = [];
+    for (const x of list.sort(byTime)) { now = [...now.filter(y => !samePerson(x, y)), x]; each(now); }
+    return now;
+  }
+  const standing = (caseId, rows, events) => replay(caseId, rows, events);
+  const side = x => P().approvals.includes(x.verdict) ? "approve" : x.verdict === "rejected" ? "reject" : "changes";
+  // Different decisions on the same version. A resolution records how it was settled; it is never counted as an approval.
+  function disagreement(c, rows, events, b) {
+    const pick = now => now.filter(x => isVerdict(x) && covers(b, x));
+    const differ = now => new Set(now.map(side)).size > 1, key = now => now.map(x => x.id).sort().join(" ");
+    let last = null;
+    const now = pick(replay(c.caseId, rows, events, n => { const x = pick(n); if (differ(x)) last = x; }));
+    const settled = last && latest(events, c.caseId, "resolution", e => [...e.data.decisionIds].sort().join(" ") === key(last));
+    return {open: differ(now), last, resolution: settled || null, ok: !last || !!settled && !differ(now)};
+  }
+  // The second opinion counts as independent only if it was given before any other decision on the case was visible.
+  function independence(c, rows, b) {
+    const list = rows.filter(r => r.caseId === c.caseId).sort(byTime);
+    const free = r => r.session ? r.session.independent === true : !list.some(x => x.savedAt < r.savedAt && !samePerson(x, r));
+    const people = [];
+    for (const r of list.filter(r => covers(b, r) && P().approvals.includes(r.verdict))) if (!people.some(p => samePerson(p, r))) people.push(r);
+    return people.map(p => ({name: nameOf(p), ok: list.some(r => samePerson(r, p) && free(r))}));
+  }
+  function clinicalStatus(c, rows, events, b) {
+    const need = c.approvalsNeeded, now = standing(c.caseId, rows, events), split = disagreement(c, rows, events, b);
+    const current = now.filter(x => isVerdict(x) && covers(b, x)), stale = now.filter(x => isVerdict(x) && !covers(b, x));
+    const approvals = current.filter(x => P().approvals.includes(x.verdict)), out = split.open && split.resolution?.data.outcome;
     let state = "pending";
-    if (current.some(x => x.verdict === "rejected")) state = "rejected";
+    if (split.open && !out) state = "conflict";
+    else if (out === "approve") state = "redecide";
+    else if (out) state = out === "reject" ? "rejected" : "changes";
+    else if (current.some(x => x.verdict === "rejected")) state = "rejected";
     else if (current.some(x => x.verdict === "changes_requested")) state = "changes";
     else if (approvals.length) state = need && approvals.length >= need ? "approved" : "partial";
     else if (stale.some(x => P().approvals.includes(x.verdict))) state = "invalidated";
     else if (stale.length) state = "outdated";
     else if (now.some(x => x.kind === "reopen")) state = "reopened";
     else if (now.some(x => x.kind === "later")) state = "later";
-    return {state, approvals: approvals.length, need, stale, current};
+    return {state, approvals: approvals.length, need, stale, current, split, independence: independence(c, rows, b),
+      added: current.filter(x => x.bundle !== b.bundle)};
+  }
+  // What happened to decisions that were made on an earlier package. Nothing is changed here, only described.
+  function migration(cases, look) {
+    const out = [];
+    for (const c of cases) {
+      const {rows, events, binding: b} = look(c), P1 = P();
+      for (const x of standing(c.caseId, rows, events).filter(isVerdict)) {
+        const kind = c.excluded ? "archived" : x.bundle === b.bundle ? "kept" : covers(b, x) ? "added" : "again";
+        out.push({caseId: c.caseId, id: x.id, name: nameOf(x), verdict: x.verdict, at: x.savedAt, kind,
+          paths: kind === "again" ? [...new Set(P1.differences(x.snapshot, b.earlier.snapshot).map(d => d.path))] : []});
+      }
+    }
+    return out;
   }
   function latest(events, caseId, kind, match = () => true) {
     return events.filter(e => e.caseId === caseId && e.kind === kind && match(e)).sort(byTime).at(-1);
@@ -203,7 +280,10 @@
       {key: "consent", ok: light === "GREEN", fixed: true, detail: light},
       {key: "face", ok: !c.privacyCrop, fixed: true},
       {key: "verification", ok: !d, fixed: true, detail: c.confirmation.verificationCategory},
-      {key: "flags", ok: !flags.length, detail: String(flags.length)}
+      {key: "flags", ok: !flags.length, detail: String(flags.length)},
+      ...(clinical.need > 1 ? [{key: "independence", ok: clinical.independence.filter(x => x.ok).length >= clinical.need, detail: `${clinical.independence.filter(x => x.ok).length}/${clinical.need}`}] : []),
+      {key: "conflict", ok: clinical.split.ok},
+      ...(c.excluded ? [{key: "pool", ok: false, fixed: true}] : [])
     ];
   }
 
@@ -222,12 +302,14 @@
     if (e.kind === "language") fail(LANGS.includes(d.lang) && ["ok", "changes"].includes(d.verdict) && text(d.hash), "badEvent");
     if (e.kind === "privacy") fail(["clear", "not_clear", "needs_evidence"].includes(d.verdict) && text(d.hash) && text(d.note), "badEvent");
     if (e.kind === "reopen") fail(text(d.reason), "badEvent");
+    if (e.kind === "resolution") fail(OUTCOMES.includes(d.outcome) && text(d.reason) && text(d.bundle) && Array.isArray(d.decisionIds) && d.decisionIds.length > 1 && d.decisionIds.every(text), "badEvent");
   }
   async function checkRow(row, cases) {
     const policy = P(), s = row?.snapshot;
     fail(row?.schemaVersion === 2 && text(row.id) && text(row.savedAt) && Array.isArray(row.parents) && Number.isSafeInteger(row.version) &&
       row.version > 0 && s?.content?.id === row.caseId, "badRow");
     fail(cases.has(row.caseId), "unknownCase");
+    fail(row.session === undefined || text(row.session?.id) && typeof row.session.independent === "boolean", "badRow");
     // Recompute both fingerprints: a changed snapshot cannot keep its approval.
     fail(await policy.hash(s.content) === row.fingerprint && await policy.hash(s) === row.bundle, "badHash");
     policy.validate(row, {fingerprint: row.fingerprint, bundle: row.bundle, snapshot: s, extra: []});
@@ -235,7 +317,7 @@
   }
   const reviewerId = name => name.trim().toLocaleLowerCase("tr").replace(/\s+/g, " ");
   async function plan(pack, state, cases) {
-    fail(pack && pack.format === FORMAT && Array.isArray(pack.clinical) && Array.isArray(pack.events), "badFormat");
+    fail(pack && FORMATS.includes(pack.format) && Array.isArray(pack.clinical) && Array.isArray(pack.events), "badFormat");
     const known = new Map([...state.rows, ...state.events].map(x => [x.id, x])), out = {rows: [], events: [], same: 0, rejected: [], package: pack.package};
     for (const [list, target, check] of [[pack.clinical, out.rows, checkRow], [pack.events, out.events, checkEvent]]) {
       for (const x of list) {
@@ -249,7 +331,7 @@
     }
     return out;
   }
-  return {LANGS, FORMAT, EVENT, KINDS, SECTIONS, FLAGS, TEXTS, sha256, ensureCrypto, at, editable, effective, chosenImage, record, binding,
+  return {LANGS, FORMAT, FORMATS, EVENT, KINDS, OUTCOMES, covers, bindingFor, samePerson, nameOf, sight, side, disagreement, migration, SECTIONS, FLAGS, TEXTS, sha256, ensureCrypto, at, editable, effective, chosenImage, record, binding,
     languageContent, languageHash, privacyHash, standing, person, clinicalStatus, latest, openFlags, languageStatus, privacyStatus, gates,
     checkEvent, checkRow, reviewerId, plan, clone, byTime};
 });
