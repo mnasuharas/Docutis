@@ -6,6 +6,8 @@ The four assets are registered as `Project-owned` and attributed to the Docutis 
 
 Case-based learning images live under `assets/media/cases/` and are registered in `case-data.js` (not `media-data.js`). Acceptable licenses match this document: `CC BY 4.0`, `CC BY-SA 4.0`, `CC0 1.0`, `Public domain` and `Project-owned`. See `CASE_SCHEMA.md` and `CASE_LICENSING.md`.
 
+Every image file, whichever module uses it, also needs a record in `image-registry.json`. See [IMAGE_REGISTRY.md](IMAGE_REGISTRY.md).
+
 ## Data model
 
 Media lives in `media-data.js`, independently from clinical content in `data.js`. Each item must provide:

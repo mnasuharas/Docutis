@@ -74,6 +74,7 @@
     img.addEventListener("error", () => { img.hidden = true; node("p", say("Image unavailable; keep assessment uncertain or skip.", "Görsel yüklenemedi; belirsiz bırakın veya geçin."), figure); });
     const credit = node("figcaption", asset.creator + " · ", figure);
     const license = node("a", asset.license, credit); license.href = asset.licenseUrl; license.target = "_blank"; license.rel = "noopener noreferrer";
+    if (asset.crop || asset.modifications || (asset.modificationStatus && asset.modificationStatus !== "unmodified")) node("span", say(" · cropped/re-encoded", " · kırpıldı/yeniden kodlandı"), credit);
     if (suggestedRegion) node("span", " · " + say("Suggested region · unreviewed", "Önerilen bölge · inceleme bekliyor"), credit, "contrast-region-note");
     return frame;
   }
