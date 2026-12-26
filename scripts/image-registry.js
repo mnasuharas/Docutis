@@ -27,7 +27,7 @@ function emptyRecord(file, sha, assetId) {
     assetId, path: file, caseId: [], modules: [], title: null, sourceUrl: null, originalImageUrl: null, sourceFigure: null,
     author: null, copyrightHolder: null, license: null, licenseVersion: null, licenseUrl: null, otherLicenseLabels: [],
     attributionText: null, modifications: null, shareAlikeNotice: null, commercialLicenseStatus: "open", consentStatus: "not-checked",
-    consentEvidence: null, ethicsWaiverStatus: "not-checked", identifiabilityRisk: "restricted", permittedUses: [], restrictions: [],
+    consentEvidence: null, ethicsWaiverStatus: "not-checked", identifiabilityRisk: "restricted", permittedUses: [], evidenceSupportedUses: [], restrictions: [],
     verificationDate: null, evidenceReference: `register:${assetId}`, sourceImageCompared: false,
     reviewStatus: { copyright: "open", privacy: "pending", clinical: "pending" }, privacyReviewStatus: "pending", SHA256: sha, duplicateGroup: null
   };

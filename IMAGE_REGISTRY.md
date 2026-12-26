@@ -37,7 +37,8 @@ An open licence says nothing about patient consent.
 - **`consentEvidence`:** public article, DOI or page that states it
 - **`ethicsWaiverStatus`:** `waived`, `approved` (approval stated, waiver not), `unclear`, `see-source`, `not-stated`, `not-found`, `not-checked` or `not-applicable`
 - **`identifiabilityRisk`:** always `restricted` for patient images. The assessment is in the private register.
-- **`permittedUses`:** uses the evidence supports today. `free-academy` on a record with pending privacy review only describes the existing use. An empty list means the image waits for a decision.
+- **`permittedUses`:** uses that are allowed today. `free-academy` with a pending privacy review only describes the existing use. An empty list means the image waits for a decision. Add a paid use only after a person has decided on copyright and privacy.
+- **`evidenceSupportedUses`:** a suggestion, not a permission. These uses fit the licence and an explicit consent for publication found at the source.
 - **`restrictions`**, **`verificationDate`**, **`evidenceReference`** (key in the private register)
 
 Uses are independent: `free-academy`, `paid-academy`, `premium-library`, `mobile-app`, `paid-pdf`, `social-media`, `advertising`, `presentation`, `commercial-course`, `ai-training`, `ai-validation`, `segmentation-dataset`, `third-party-licensing`.
