@@ -33,8 +33,8 @@ Yayından önce 48 çiftin hekim incelemesi. Onaylar yalnızca `review.html` ekr
 
 | Test | Sonuç |
 |---|---|
-| Modülün mantık ve veri testleri | 54/54 |
-| Tarayıcı kontrolleri, son kod, Chromium | 13/13 |
+| Modülün mantık ve veri testleri | 55/55 |
+| Tarayıcı kontrolleri, son kod, Chromium | 14/14 |
 | Deponun testleri | 713 geçti; 4'ü yerel Chrome olmadığı için çalışmadı |
 
 Önceki oturumun kaydındaki sonuçlar, son düzeltmelerden önceki kod için: Chromium 44/44, Firefox 10/10, WebKitGTK 10/10, depo 717/717.

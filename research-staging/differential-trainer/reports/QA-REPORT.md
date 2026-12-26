@@ -10,8 +10,8 @@ The work was done in two sessions. Session 1 stopped before its edits were saved
 
 | Suite | Session | Passed | Failed | Not run |
 |---|---|---|---|---|
-| `data.test.js`, `adapter.test.js`, `review.test.js` | 2 | 54 | 0 | 0 |
-| `tests/browser.html`, Chromium 159, commit 70b48b9 | 2 | 13 | 0 | 0 |
+| `data.test.js`, `adapter.test.js`, `review.test.js` | 2 | 55 | 0 | 0 |
+| `tests/browser.html`, Chromium 159, commit 0f78232 | 2 | 14 | 0 | 0 |
 | Repository tests, `node --test tests/*.test.js` | 2 | 713 | 0 | 4, need a local Chrome |
 | `browser.test.js`, Chromium through Playwright | 1 | 44 | 0 | 0 |
 | `webdriver.js`, Firefox 162 | 1 | 10 | 0 | 0 |
@@ -23,6 +23,8 @@ Session 1 also ran 60 axe-core scans. They gave one finding, a skipped heading l
 The results of session 1 are taken from its record and belong to an earlier state. The module's code changed after its Chromium run (heading levels; licence gate in `adapter.js`, which the prototype does not call) and changed more after its Firefox and WebKit runs (loading of images, storage of review decisions). Files outside the module are the same in all runs.
 
 These tests check technology and consistency. They do not check whether the medical content is correct.
+
+After the product decisions of 2026-12-26 the three suites of session 2 were run again; the numbers above are from that run. New checks: held pairs never appear in modes A, B or D, 13 pairs carry the "not graded" note, no graded pair rests on a benign source label.
 
 ## Technical checks of v0.2.1
 
