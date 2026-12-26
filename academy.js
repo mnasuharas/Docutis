@@ -67,6 +67,8 @@
 
   // Never store a query, a diagnosis, an answer or an image URL as a bookmark.
   const extras = {
+    focusModule:["Docutis Focus","Docutis Focus","Docutis Focus"],
+    atlasModule:["Docutis Atlas (Melanoma)","Docutis Atlas (Melanom)","Docutis Atlas (Melanom)"],
     nailChangesModule:["Nails","Tırnaklar","Nägel"],
     scalpHairModule:["Scalp & hair","Saç ve saçlı deri","Kopfhaut und Haare"],
     hairnailCasesModule:["Hair & nail cases","Saç ve tırnak vakaları","Haar- und Nagelfälle"],

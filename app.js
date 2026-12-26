@@ -968,10 +968,26 @@
     if (reviewed && review) appendTextElement(meta, "span", `Reviewed: ${review.reviewedAt}`, "detail-meta-item review-date");
     headingGroup.appendChild(meta);
     header.appendChild(headingGroup);
-    const closeButton = appendTextElement(header, "button", "Close details", "close-button");
+    const headerActions = document.createElement("div");
+    headerActions.style.display = "flex";
+    headerActions.style.flexWrap = "wrap";
+    headerActions.style.gap = "8px";
+    headerActions.style.alignItems = "center";
+    const atlasLink = document.createElement("a");
+    atlasLink.className = "close-button";
+    atlasLink.href = `?condition=${encodeURIComponent(disease.id)}#atlasModule`;
+    atlasLink.setAttribute("data-no-translate", "");
+    atlasLink.setAttribute("data-en", "Open in Atlas");
+    atlasLink.setAttribute("data-tr", "Atlas’ta aç");
+    atlasLink.setAttribute("data-de", "Im Atlas öffnen");
+    const activeLang = document.documentElement?.lang;
+    atlasLink.textContent = activeLang === "tr" ? "Atlas’ta aç" : activeLang === "de" ? "Im Atlas öffnen" : "Open in Atlas";
+    headerActions.appendChild(atlasLink);
+    const closeButton = appendTextElement(headerActions, "button", "Close details", "close-button");
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", `Close details for ${disease.name}`);
     closeButton.addEventListener("click", closeDiseaseDetails);
+    header.appendChild(headerActions);
     detailsElement.appendChild(header);
     appendTextElement(detailsElement, "p", reviewed
       ? "Physician review applies to this content version. It does not guarantee correctness or replace professional medical judgment."
