@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Reference source types checkpoint (2026-12-26)
+
+- Localized the missing official-classification type in the source disclosure. All six source types used by the current 100 reference records now have German display labels, including 135 official-classification reference occurrences. Original publication titles, bibliographic values, source URLs and clinical/review data remain unchanged.
+
 ## Reference subcategory checkpoint (2026-12-25)
 
 - Localized the single missing subcategory label (Extramammary Paget disease) shown in the card and opened reference detail. All subcategories assigned to the current 100 reference records now have German mappings; the DermNet citation title is kept verbatim, as before. No diagnosis or source records changed.
