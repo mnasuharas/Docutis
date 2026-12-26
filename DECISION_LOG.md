@@ -43,3 +43,18 @@ This log records durable architectural, UX, and medical-governance decisions so 
 ## ADR-008 — Regulatory Separation for Future Docutis Vision
 - **Status:** Accepted (2026-12-26)
 - **Decision:** Any future bridge between Docutis Academy and Docutis Vision must remain strictly separated at both architectural and regulatory levels; educational modules must never present automated diagnostic scoring or clinical triage claims without formal clinical and regulatory clearance.
+
+## ADR-009 — Lazy-Loaded Shared Image Viewer (`#viewerScripts` / `DOCUTIS_LOAD_VIEWER`)
+- **Status:** Accepted (2026-12-26, Phase 2.2 PR B)
+- **Context:** Expanding `image-viewer.js` to validate and render multi-primitive natural-pixel annotations (`point`, `arrow`, `polyline`, `polygon`, `path`) pushed eager home-page payload slightly above the 300 KB gzipped budget.
+- **Decision:** Move `image-viewer.js` into `<template id="viewerScripts">` loaded on demand via `window.DOCUTIS_LOAD_VIEWER()` before opening Focus, Atlas, Contrastive Learning, Interactive Dermoscopy Atlas, or Academy Pro modals.
+- **Consequences:** Keeps home first-load payload comfortably below 300 KB gzipped while preserving a single canonical viewer implementation across every module.
+
+## ADR-010 — Strict Role & Modality Separation in Interactive Dermoscopy Atlas
+- **Status:** Accepted (2026-12-26, Phase 2.2 PR B)
+- **Decision:** In `dermoscopy-atlas-app.js`, separate all 45 canonical patterns explicitly into four non-overlapping roles (`diagnostic_structure`, `descriptive_morphology`, `contextual_feature`, `image_artifact_or_annotation`) and four modalities (`dermoscopic`, `clinical`, `both`, `none`). Frame artifacts never falsely link to diagnostic case queues.
+- **Rationale:** Prevents conflating global patterns, local structures, colours, observation limits, and photographic artifacts (rulers, ink marks, arrows).
+
+## ADR-011 — Draft-Isolated Annotation & Clinical Reasoning Provenance Model
+- **Status:** Accepted (2026-12-26, Phase 2.2 PR B & C)
+- **Decision:** Keep all unreviewed draft annotations (`docutis-draft-annotations-v1` in `localStorage`) and AI-drafted clinical reasoning (`reasoning-pilot-data.js`) strictly separated from production clinician-reviewed data (`DOCUTIS_VIEWER.verifiedAnnotations`, `review-status.json`). Require explicit provenance-tier tags (`source_documented`, `clinician_reviewed`, `draft_observation`, `disease_level`, `unavailable`) on every pilot statement and require human `docutis-human-clinical-review-v1` attestation via `clinician-review-workbench.html` before any decision is applied to `review-data.js`.
