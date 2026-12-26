@@ -5,6 +5,7 @@
   const language = document.getElementById("praxisLanguage");
   const { chapters, handouts, handoutFor, mountChapter, mountOnlyHandout } = window.DOCUTIS_PRAXIS;
   const titlesTr = window.DOCUTIS_PRAXIS_TITLES_TR || { chapters: {}, conditions: {} };
+  const titlesEn = () => window.DOCUTIS_PRAXIS_TITLES_EN || {};
   const conditionById = id => window.DOCUTIS_DATA.diseases.find(disease => disease.id === id);
   let outpatientRequest;
   const params = new URLSearchParams(window.location.search);
@@ -137,7 +138,7 @@
       const terms = normalize(query).trim().split(/\s+/);
       const matches = entries.filter(([id, entry]) => {
         const germanTitle = handoutList ? window.DOCUTIS_PRAXIS_HANDOUTS_DE?.[id]?.title || "" : "";
-        const text = normalize([id, entry.germanName, germanTitle, titlesTr.chapters[id] || "", entry.turkishName || entry.title, entry.group || ""].join(" "));
+        const text = normalize([id, entry.germanName, germanTitle, titlesTr.chapters[id] || "", titlesEn()[id] || "", entry.turkishName || entry.title, entry.group || ""].join(" "));
         return terms.every(term => text.includes(term));
       });
       status.textContent = matches.length + say(" results", " sonuç");
@@ -152,8 +153,7 @@
         } else if (language.value === "de") {
           link(item, entry.germanName, "?chapter=" + encodeURIComponent(id), "de");
         } else {
-          const a = link(item, entry.germanName, "?chapter=" + encodeURIComponent(id), "de");
-          add(a, "span", entry.turkishName).lang = "tr";
+          link(item, titlesEn()[id] || entry.germanName, "?chapter=" + encodeURIComponent(id), "en");
         }
       }
     }
@@ -213,7 +213,10 @@
     if (chapterId && Object.hasOwn(chapters, chapterId)) {
       const chapter = chapters[chapterId];
       link(root, say("← All Practice Chapters", "← Poliklinik Rehberine Dön"), "praxis.html").className = "praxis-back";
-      add(root, "h1", say(chapter.germanName, titlesTr.chapters[chapterId] || chapter.turkishName)).lang = say("de", "tr");
+      const heading = language.value === "tr" ? (titlesTr.chapters[chapterId] || chapter.turkishName)
+        : language.value === "de" ? chapter.germanName
+          : (titlesEn()[chapterId] || chapter.germanName);
+      add(root, "h1", heading).lang = language.value;
       showRelatedConditions(chapter);
       mountChapter(root, chapterId);
     } else if (handoutId && Object.hasOwn(handouts, handoutId)) {

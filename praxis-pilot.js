@@ -9,7 +9,7 @@
     // English and German chapter prose and patient information load only when that language is chosen.
   const localizedScripts = {
     en: [
-      ["DOCUTIS_PRAXIS_EN", "praxis-chapters-en.js?v=praxis-en-20261204"],
+      ["DOCUTIS_PRAXIS_EN", "praxis-chapters-en.js?v=praxis-en-titles-20261226"],
       ["DOCUTIS_PRAXIS_HANDOUTS_EN", "praxis-handouts-en.js?v=praxis-en-20261204"]
     ],
     de: [
@@ -291,8 +291,13 @@
       const wasOpen = card.querySelector("details")?.open || false;
       card.replaceChildren();
       add(card, "h3", say("Practice Card", "Poliklinik Notu")).id = card.id + "-title";
-      const subtitle = add(card, "p", current() ? titlesTr[id] || chapter.turkishName : chapter.germanName, "praxis-german");
-      subtitle.lang = current() ? "tr" : "de";
+      const lang = document.documentElement.lang;
+      const englishTitle = window.DOCUTIS_PRAXIS_TITLES_EN?.[id] || window.DOCUTIS_PRAXIS_EN?.[id]?.title;
+      const subtitleText = lang === "tr" ? (titlesTr[id] || chapter.turkishName)
+        : lang === "de" ? chapter.germanName
+          : (englishTitle || chapter.germanName);
+      const subtitle = add(card, "p", subtitleText, "praxis-german");
+      subtitle.lang = lang === "tr" || lang === "de" || englishTitle ? lang : "de";
       add(card, "p", say("Germany · Educational draft awaiting clinician review", "Almanya · Hekim incelemesi bekleyen eğitim taslağı"), "praxis-status");
       if (record) verifiedContent(card, record, wasOpen, chapter.verifiedCard);
       else adaptedContent(card, chapter, id);
@@ -329,7 +334,7 @@
     aliases(condition) {
       const chapter = chapters[byCondition.get(condition)];
       if (!chapter) return [];
-      const names = [chapter.germanName, chapter.turkishName, titlesTr[byCondition.get(condition)]].filter(Boolean);
+      const names = [chapter.germanName, chapter.turkishName, titlesTr[byCondition.get(condition)], window.DOCUTIS_PRAXIS_TITLES_EN?.[byCondition.get(condition)]].filter(Boolean);
       const shortNames = names.flatMap(name => [...name.matchAll(/\(([^)]+)\)/g)].map(match => match[1]));
       return [...names, ...shortNames, ...(detailed[chapter.verifiedCard]?.aliases || [])];
     },

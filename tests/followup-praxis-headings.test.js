@@ -49,7 +49,9 @@ test("Praxis Turkish mode hides the German title but search still matches it", (
   assert.doesNotMatch(catalog, /Almanca veya Türkçe ara/);
   assert.match(catalog, /titlesTr/);
   assert.match(catalog, /chapter\.germanName/); // still part of the search text
-  assert.match(pilot, /current\(\) \? titlesTr\[id\] \|\| chapter\.turkishName : chapter\.germanName/);
+  assert.match(pilot, /lang === "tr" \? \(titlesTr\[id\] \|\| chapter\.turkishName\)/);
+  assert.match(pilot, /DOCUTIS_PRAXIS_TITLES_EN/);
+  assert.match(pilot, /englishTitle \|\| chapter\.germanName/);
   // Turkish mode never shows the German title; a localized (e.g. German) handout replaces the Turkish draft instead.
   assert.match(pilot, /if \(!current\(\) && language === "tr"\) add\(sheet, ?"p", ?note\.germanName/);
 });
