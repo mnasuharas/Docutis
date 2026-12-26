@@ -88,17 +88,17 @@
       },
       {
         id: 16,
-        citation: "Kołcz K, Żychowska M, Sawińska E, Reich A. Clinical and dermoscopic presentation of lichen planopilaris and frontal fibrosing alopecia. J Clin Med. 2024;13(16):4898 (PMC11355708).",
+        citation: "Kołcz K, Krawczyk-Wołoszyn K, Reich A, Żychowska M. Pruritus in Lichen Planopilaris and Frontal Fibrosing Alopecia—Clinical Characteristics and Dermoscopic Correlations. J Clin Med. 2024;13(16):4898 (PMC11355708).",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11355708/"
       },
       {
         id: 17,
-        citation: "Addari C, Veraldi S, Nazzaro G, et al. Tinea capitis: clinical and dermoscopic aspects. J Clin Med. 2025;14(2):622 (PMC11766191).",
+        citation: "Addari G, Corbeddu M, Mugheddu C, Chessa M, et al. Tinea Capitis Induced by Barber Shaving: Isolation of Trichophyton tonsurans. J Clin Med. 2025;14(2):622 (PMC11766191).",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11766191/"
       },
       {
         id: 18,
-        citation: "Kaizhi Y, et al. Dermoscopic features of scalp psoriasis and seborrheic dermatitis. Front Med (Lausanne). 2022;9:965423 (PMC9669613).",
+        citation: "Yu Z, Kaizhi S, Jianwen H, et al. A deep learning-based approach toward differentiating scalp psoriasis and seborrheic dermatitis from dermoscopic images. Front Med (Lausanne). 2022;9:965423 (PMC9669613).",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/"
       }
     ],
@@ -1710,7 +1710,7 @@
             de: "Dermatoskopische Beispiele der Kopfhautpsoriasis mit silbrigen Schuppen und Gefäßschlingen (Ausschnitt A–D).",
             en: "Dermoscopic views of scalp psoriasis with silvery scale and red looped vessels (cropped from panels A–D)."
           },
-          author: "Kaizhi et al. (2022), Front Med, PMC9669613, Fig. 1A–D (cropped)",
+          author: "Yu et al. (2022), Front Med, PMC9669613, Fig. 1A–D (cropped)",
           license: "CC BY 4.0",
           licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
           sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669613/"
