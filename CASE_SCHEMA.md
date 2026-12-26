@@ -61,7 +61,7 @@ Generated from `case-data.js` and `pattern-data.js` by `node scripts/project-doc
 
 `histopathology` \| `expert_diagnosis` \| `source_dataset_diagnosis` \| `clinical_diagnosis` \| `laboratory_test` \| `other`
 
-Use `histopathology` only when the source explicitly states histopathologic confirmation. Do not upgrade captions. Use `laboratory_test` when the source reports microscopy, culture, PCR, serology or patch testing as the deciding evidence; the notes must name the test.
+Use `histopathology` only when the source explicitly states histopathologic confirmation. Do not upgrade captions. Use `laboratory_test` when the source reports microscopy, culture, PCR, serology or patch testing as the deciding evidence; the notes must name the test. For a patch test they must also state its documented link to the clinical diagnosis. Which methods Blickdiagnosen accepts is defined in [MEDICAL_GOVERNANCE.md](MEDICAL_GOVERNANCE.md), section 4a.
 
 ### Controlled dermoscopic vocabulary (optional tokens)
 
