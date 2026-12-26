@@ -300,10 +300,67 @@
     return context.cases.filter(item => item.scoredExercise !== false && allowed.has(item.id) && matchesTheme(item, theme || "all"));
   }
 
+  function foldPracticeDiagnosis(value) {
+    return String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").toLowerCase();
+  }
+
+  function practiceDiagnosisKeys(label) {
+    const forms = [String(label || "").trim()];
+    const localizedTr = localize(label, { documentElement: { lang: "tr" } });
+    const localizedDe = localize(label, { documentElement: { lang: "de" } });
+    if (localizedTr) forms.push(localizedTr);
+    if (localizedDe) forms.push(localizedDe);
+    const keys = new Set();
+    for (const form of forms) {
+      for (const stripParentheticals of [false, true]) {
+        let text = foldPracticeDiagnosis(form).replace(/\barising from\b/g, "arising").replace(/\barising in\b/g, "arising");
+        text = stripParentheticals ? text.replace(/\([^)]*\)/g, " ") : text.replace(/[()]/g, " ");
+        const tokens = [];
+        for (const raw of text.replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean)) {
+          if (raw === "a" || raw === "an" || raw === "the") continue;
+          const mapped = ({ naevus: "nevus", naevi: "nevi", haemorrhage: "hemorrhage", haematoma: "hematoma", tumour: "tumor", tumours: "tumors", oedema: "edema", seborrhoeic: "seborrheic" })[raw] || raw;
+          const expanded = ({
+            bcc: ["basal", "cell", "carcinoma"],
+            bhk: ["bazal", "hucreli", "karsinom"],
+            bzk: ["basalzellkarzinom"],
+            scc: ["squamous", "cell", "carcinoma"],
+            cscc: ["cutaneous", "squamous", "cell", "carcinoma"],
+            shk: ["skuamoz", "hucreli", "karsinom"],
+            ak: ["actinic", "keratosis"]
+          })[mapped] || [mapped];
+          for (const part of expanded) {
+            const stemmed = part.length >= 7 && /(es|er|em|en)$/.test(part) && !/(oma|ome|ium|ion|sis)$/.test(part)
+              ? part.replace(/(es|er|em|en)$/, "")
+              : part;
+            if (stemmed) tokens.push(stemmed);
+          }
+        }
+        const key = [...new Set(tokens)].sort().join(" ");
+        if (key) keys.add(key);
+      }
+    }
+    return keys;
+  }
+
+  function samePracticeDiagnosis(left, right) {
+    const a = String(left || "").trim();
+    const b = String(right || "").trim();
+    if (!a || !b) return false;
+    if (a.toLowerCase() === b.toLowerCase()) return true;
+    const keys = practiceDiagnosisKeys(a);
+    for (const key of practiceDiagnosisKeys(b)) if (keys.has(key)) return true;
+    return false;
+  }
+
   function optionsFor(caseItem) {
     const labels = [caseItem.diagnosisLabel, ...(caseItem.differentials || []).map(item => item.diagnosis), caseItem.closestMimic && caseItem.closestMimic.name]
       .map(value => String(value || "").trim()).filter(Boolean);
-    return [...new Set(labels)];
+    const unique = [];
+    for (const label of labels) {
+      if (unique.some(existing => samePracticeDiagnosis(existing, label))) continue;
+      unique.push(label);
+    }
+    return unique;
   }
 
   function displayOptions(caseItem) {

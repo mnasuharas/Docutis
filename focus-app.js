@@ -36,8 +36,8 @@
     next: ["Next case", "Sonraki vaka", "Nächster Fall"],
     prev: ["Previous case", "Önceki vaka", "Vorheriger Fall"],
     restart: ["New session", "Yeni oturum", "Neue Sitzung"],
-    correct: ["Matches recorded diagnosis", "Kayıtlı tanı ile uyumlu", "Stimmt mit dokumentierter Diagnose überein"],
-    wrong: ["Differs from recorded diagnosis", "Kayıtlı tanıdan farklı", "Weicht von dokumentierter Diagnose ab"],
+    correct: ["Correct diagnosis", "Doğru tanı", "Richtige Diagnose"],
+    wrong: ["Incorrect diagnosis", "Yanlış tanı", "Falsche Diagnose"],
     recordedDx: ["Recorded diagnosis", "Kayıtlı tanı", "Dokumentierte Diagnose"],
     yourAnswer: ["Your selection", "Seçiminiz", "Deine Auswahl"],
     keyClue: ["Key clue", "Ayırt edici ipucu", "Entscheidender Hinweis"],
@@ -185,17 +185,135 @@
     return raw;
   }
 
+  const DIAGNOSIS_ABBREVIATIONS = Object.freeze({
+    bcc: ["basal", "cell", "carcinoma"],
+    bhk: ["bazal", "hucreli", "karsinom"],
+    bzk: ["basalzellkarzinom"],
+    scc: ["squamous", "cell", "carcinoma"],
+    cscc: ["cutaneous", "squamous", "cell", "carcinoma"],
+    shk: ["skuamoz", "hucreli", "karsinom"],
+    ak: ["actinic", "keratosis"]
+  });
+
+  const DIAGNOSIS_TOKEN_SYNONYMS = Object.freeze({
+    naevus: "nevus",
+    naevi: "nevi",
+    haemorrhage: "hemorrhage",
+    haematoma: "hematoma",
+    tumour: "tumor",
+    tumours: "tumors",
+    oedema: "edema",
+    seborrhoeic: "seborrheic"
+  });
+
+  function foldDiagnosisText(value) {
+    return String(value || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/ß/g, "ss")
+      .toLowerCase();
+  }
+
+  function stemDiagnosisToken(token) {
+    if (token.length >= 7 && /(es|er|em|en)$/.test(token) && !/(oma|ome|ium|ion|sis)$/.test(token)) {
+      return token.replace(/(es|er|em|en)$/, "");
+    }
+    return token;
+  }
+
+  function canonicalDiagnosisKey(label, stripParentheticals) {
+    let text = foldDiagnosisText(label)
+      .replace(/\barising from\b/g, "arising")
+      .replace(/\barising in\b/g, "arising");
+    text = stripParentheticals ? text.replace(/\([^)]*\)/g, " ") : text.replace(/[()]/g, " ");
+    const tokens = [];
+    for (const raw of text.replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean)) {
+      if (raw === "a" || raw === "an" || raw === "the") continue;
+      const mapped = DIAGNOSIS_TOKEN_SYNONYMS[raw] || raw;
+      const expanded = DIAGNOSIS_ABBREVIATIONS[mapped] || [mapped];
+      for (const part of expanded) {
+        const stemmed = stemDiagnosisToken(part);
+        if (stemmed) tokens.push(stemmed);
+      }
+    }
+    return [...new Set(tokens)].sort().join(" ");
+  }
+
+  function diagnosisLookupForms(label) {
+    const text = String(label || "").trim();
+    const forms = new Set();
+    if (!text) return forms;
+    const add = value => {
+      const next = String(value || "").trim();
+      if (next) forms.add(next);
+    };
+    add(text);
+    add(locText(text));
+    add(win?.DOCUTIS_CASE_PROSE_LOCALE?.[text]);
+    add(win?.DOCUTIS_TRAINING_LOCALE?.[text]);
+    add(win?.DOCUTIS_CLINICAL_LOCALE?.[text]);
+    add(win?.DOCUTIS_DIFFERENTIAL_LOCALE?.[text]);
+    add(win?.DOCUTIS_GERMAN_CASE_LOCALE?.[text]);
+    add(win?.DOCUTIS_GERMAN_LOCALE?.[text]);
+    const translated = win?.DOCUTIS_LOCALE?.translate?.(text);
+    if (translated) add(translated);
+    return forms;
+  }
+
+  function canonicalDiagnosisKeys(label) {
+    const keys = new Set();
+    for (const form of diagnosisLookupForms(label)) {
+      const full = canonicalDiagnosisKey(form, false);
+      const core = canonicalDiagnosisKey(form, true);
+      if (full) keys.add(full);
+      if (core) keys.add(core);
+    }
+    return keys;
+  }
+
+  function sameCanonicalDiagnosis(left, right) {
+    const a = String(left || "").trim();
+    const b = String(right || "").trim();
+    if (!a || !b) return false;
+    if (a.toLowerCase() === b.toLowerCase()) return true;
+    const keys = canonicalDiagnosisKeys(a);
+    for (const key of canonicalDiagnosisKeys(b)) {
+      if (keys.has(key)) return true;
+    }
+    return false;
+  }
+
+  function diagnosisFamilyKey(label, diseaseId) {
+    const id = String(diseaseId || "").trim().toLowerCase();
+    if (id === "basal-cell-carcinoma") return "bcc";
+    const folded = foldDiagnosisText(label);
+    if (/\bbasal cell\b|\bbasalzell|\bbazal hucre|\bbcc\b|\bbhk\b|\bbzk\b/.test(folded)) return "bcc";
+    return id;
+  }
+
+  function sameDiagnosisFamily(caseRecord, entry) {
+    const entryId = typeof entry === "string" ? "" : String(entry?.id || "").trim();
+    const entryName = typeof entry === "string" ? entry : String(entry?.name || entry?.label || "").trim();
+    if (caseRecord?.diseaseId && entryId && caseRecord.diseaseId === entryId) return true;
+    const left = diagnosisFamilyKey(caseRecord?.diagnosisLabel, caseRecord?.diseaseId);
+    const right = diagnosisFamilyKey(entryName, entryId);
+    return Boolean(left && right && left === right && left === "bcc");
+  }
+
+  function candidateDiagnosisLabel(raw) {
+    return String(typeof raw === "string" ? raw : (raw?.name || raw?.label || raw?.condition || raw?.diagnosis || "")).trim();
+  }
+
   function buildChoices(caseRecord, indexCases) {
     const correctLabel = String(caseRecord.diagnosisLabel || caseRecord.title || "").trim();
-    const seen = new Set([correctLabel.toLowerCase()]);
+    const selectedLabels = [correctLabel];
     const distractors = [];
 
     function pushCandidate(raw) {
-      const label = String(typeof raw === "string" ? raw : (raw?.name || raw?.label || raw?.condition || raw?.diagnosis || "")).trim();
+      const label = candidateDiagnosisLabel(raw);
       if (!label) return;
-      const key = label.toLowerCase();
-      if (seen.has(key)) return;
-      seen.add(key);
+      if (selectedLabels.some(existing => sameCanonicalDiagnosis(existing, label))) return;
+      selectedLabels.push(label);
       distractors.push(label);
     }
 
@@ -213,14 +331,20 @@
       }
     }
     if (distractors.length < 3) {
+      const teaching = (win?.DOCUTIS_CASE_INDEX?.teachingDiagnoses || win?.DOCUTIS_CASES?.teachingDiagnoses || [])
+        .filter(d => d && !d.broadCategory && d.name)
+        .map(d => ({ id: d.id, name: d.name }));
+      const diseases = (win?.DOCUTIS_DATA?.diseases || []).filter(d => d && d.name);
       const diagPool = [
-        ...((win?.DOCUTIS_CASE_INDEX?.teachingDiagnoses || win?.DOCUTIS_CASES?.teachingDiagnoses || []).filter(d => !d.broadCategory).map(d => d.name)),
-        ...((win?.DOCUTIS_DATA?.diseases || []).filter(d => d.category === caseRecord.category || !caseRecord.category).map(d => d.name)),
-        ...((win?.DOCUTIS_DATA?.diseases || []).map(d => d.name))
-      ].filter(Boolean);
+        ...teaching,
+        ...diseases.filter(d => d.category === caseRecord.category || !caseRecord.category).map(d => ({ id: d.id, name: d.name })),
+        ...diseases.map(d => ({ id: d.id, name: d.name }))
+      ];
       const offset = hashString(caseRecord.id || "case") % Math.max(1, diagPool.length);
       for (let i = 0; i < diagPool.length && distractors.length < 3; i += 1) {
-        pushCandidate(diagPool[(offset + i) % diagPool.length]);
+        const entry = diagPool[(offset + i) % diagPool.length];
+        if (sameDiagnosisFamily(caseRecord, entry)) continue;
+        pushCandidate(entry.name);
       }
     }
 
@@ -1333,6 +1457,7 @@
     buildChoices,
     buildFeedbackModel,
     sanitizePreRevealText,
-    buildQueueForMode
+    buildQueueForMode,
+    sameCanonicalDiagnosis
   });
 });
