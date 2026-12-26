@@ -29,7 +29,7 @@ Karşılaştırılan sürüm: dal `research/personal-learning-engine-v01`, commi
 
 ## Başka modülde görülen lezyon
 
-Motor aynı lezyonun Focus, Blickdiagnosen veya Atlas'ta açıldığını biliyor; prototip bilmiyor, çünkü üretim kayıtlarını okumuyor. Bağlantı noktası hazır: `engine.js` içindeki `planSession(…, revealed)`, tanısı daha önce açılmış lezyonların kümesini alıyor. Bu lezyonlar sona bırakılıyor ve “tekrar” olarak işaretleniyor. Bağlı kopya olgu da tanınıyor (test edildi). Entegrasyonda küme `DOCUTIS_HISTORY.status` ve motor olaylarından doldurulur.
+Motor aynı lezyonun Focus, Klinikten Tanıya (Blickdiagnosen) veya Atlas'ta açıldığını biliyor; prototip bilmiyor, çünkü üretim kayıtlarını okumuyor. Bağlantı noktası hazır: `engine.js` içindeki `planSession(…, revealed)`, tanısı daha önce açılmış lezyonların kümesini alıyor. Bu lezyonlar sona bırakılıyor ve “tekrar” olarak işaretleniyor. Bağlı kopya olgu da tanınıyor (test edildi). Entegrasyonda küme `DOCUTIS_HISTORY.status` ve motor olaylarından doldurulur.
 
 ## Entegrasyonda yapılacaklar
 

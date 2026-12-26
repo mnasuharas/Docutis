@@ -2,17 +2,51 @@
 
 > DRAFT — CLINICIAN REVIEW REQUIRED
 
-Version 0.2, 2026-12-26. Base: `origin/main` at `6f6fc48`. Environment: Node 22, Chromium through Playwright, Linux.
+Version 0.2.1, 2026-12-26. Base: `origin/main` at `6f6fc48`. Linux, Node 22.
+
+The work was done in two sessions. Session 1 stopped before its edits were saved. Session 2 restored them from the session record and completed the version. Session 2 had no local browser; it opened `tests/browser.html` in a hosted Chromium.
 
 ## Result
 
-| Suite | Passed | Failed |
-|---|---|---|
-| `tests/data.test.js`, `adapter.test.js`, `review.test.js` | 42 | 0 |
-| `tests/browser.test.js` (Chromium) | 37 | 0 |
-| Existing repository tests, `node --test tests/*.test.js` | 717 | 0 |
+| Suite | Session | Passed | Failed | Not run |
+|---|---|---|---|---|
+| `data.test.js`, `adapter.test.js`, `review.test.js` | 2 | 54 | 0 | 0 |
+| `tests/browser.html`, Chromium 159, commit 70b48b9 | 2 | 13 | 0 | 0 |
+| Repository tests, `node --test tests/*.test.js` | 2 | 713 | 0 | 4, need a local Chrome |
+| `browser.test.js`, Chromium through Playwright | 1 | 44 | 0 | 0 |
+| `webdriver.js`, Firefox 162 | 1 | 10 | 0 | 0 |
+| `webdriver.js`, WebKitGTK 2.52 (related to Safari, not Safari) | 1 | 10 | 0 | 0 |
+| Repository tests including Chrome | 1 | 717 | 0 | 0 |
+
+Session 1 also ran 60 axe-core scans. They gave one finding, a skipped heading level on the review page. It is fixed and checked by `tests/browser.html`; the axe scans were not repeated.
+
+The results of session 1 are taken from its record and belong to an earlier state. The module's code changed after its Chromium run (heading levels; licence gate in `adapter.js`, which the prototype does not call) and changed more after its Firefox and WebKit runs (loading of images, storage of review decisions). Files outside the module are the same in all runs.
 
 These tests check technology and consistency. They do not check whether the medical content is correct.
+
+## Technical checks of v0.2.1
+
+| Topic | Result | Session |
+|---|---|---|
+| Phone, tablet, desktop | 320 to 1280 px without horizontal scrolling, three languages, light and dark; widths were emulated | 2 |
+| Memory | All 48 comparisons in one session; canvases 13.4 MB at most, JavaScript heap did not grow | 1 and 2 |
+| Slow connection | No answer is accepted before both images are there | 1 and 2 |
+| Unstable connection | A failed image is requested up to three times; without images no attempt is reported | 1 and 2 |
+| Interrupted session | Reload starts clean | 1 and 2 |
+| Stored records | Records of other modules stay untouched; a review decision survives reload | 1 and 2 |
+| Second tab, damaged saved data | Decisions are kept, the unreadable copy is set aside | 1 |
+| Zoom, enlarged view, focus return | Works | 1 and 2 |
+| Keyboard alone | One whole exercise | 1 |
+| Pixels belong to the named case | Compared; the host used in session 2 does not allow it | 1 |
+
+## Errors found and fixed in v0.2.1
+
+1. An answer could be sent while the images were still loading.
+2. One failed request left an image missing for the whole exercise.
+3. Two open review tabs could overwrite each other's decisions.
+4. An unreadable saved copy of decisions was overwritten.
+5. The review page skipped a heading level.
+6. An accepted "cannot be determined" was not marked as such for the learning engine.
 
 ## Regression tests
 
@@ -45,7 +79,7 @@ These tests check technology and consistency. They do not check whether the medi
 
 ## Not tested
 
-- **Firefox and Safari (WebKit).** Neither browser is installed in this environment. `--browser=firefox` and `--browser=webkit` are prepared.
+- **Safari, and Firefox or WebKit with the final code.** `tests/browser.html` can be opened in any of them on a server and needs no tools.
 - **Real phones and tablets.** Layouts were emulated. The two-finger zoom is implemented but was not tested.
 - **Screen readers.** Roles, names and focus were checked in code only.
 - **External links.** DOI and source links were not opened by the tests.
@@ -60,5 +94,7 @@ These tests check technology and consistency. They do not check whether the medi
 - The dashboard cannot verify the identity of the reviewer. It records the name that was entered.
 
 ## Screenshots
+
+The pictures in `screenshots/` still show v0.2 and could not be renewed without a local browser. Version number and some texts differ.
 
 File names: language, device, mode, step. `A-1-question` is before the answer, `A-3-answer` after it, `E-2-step` the second step of mode E. Mode C is shown in the dark theme. Image credits are visible in the answer screenshots. To limit the size of the repository, German and English have mobile answer screenshots for mode E only, and the full review page is included in Turkish. The private ZIP contains all 81 in high resolution.

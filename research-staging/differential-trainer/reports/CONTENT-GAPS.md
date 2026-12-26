@@ -6,7 +6,7 @@ This list names comparison cases that Docutis does not have, or has only with we
 
 "Lesion-level histopathology" means that the source reports the result for exactly this lesion.
 
-State after v0.2: 48 comparisons are built. The gaps below remain.
+State after v0.2.1: 48 comparisons are built. The gaps below remain.
 
 ## Priority 1: requested comparison cannot be built, or rests on source labels
 

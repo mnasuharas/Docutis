@@ -68,6 +68,7 @@ node scripts/build-package.js /tmp/ddx           # copy that runs without reposi
 node scripts/screenshots.js                      # new screenshots, needs Playwright
 node --test tests/*.test.js                      # everything; browser test needs Playwright
 node tests/browser.test.js --part=1/2            # browser tests in parts; also --only=<text>
+# tests/browser.html                             # checks inside any browser, also on a phone; needs a server, no tools
 node tests/webdriver.js --browser=firefox --driver=<geckodriver>  # Firefox or WebKitGTK through WebDriver
 ```
 
