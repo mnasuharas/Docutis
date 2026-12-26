@@ -1,0 +1,27 @@
+{
+  "accepted_licenses": ["CC0 1.0", "Public domain", "CC BY 4.0", "CC BY-SA 4.0", "Project-owned"],
+  "legacy_licenses": ["CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0"],
+  "license_url_patterns": {
+    "CC0 1.0": "^https?://creativecommons\\.org/publicdomain/zero/1\\.0(/|$)",
+    "Public domain": "^https?://(creativecommons\\.org/publicdomain/mark/1\\.0|www\\.usa\\.gov/government-works)(/|$)",
+    "CC BY 2.0": "^https?://creativecommons\\.org/licenses/by/2\\.0(/|$)",
+    "CC BY 2.5": "^https?://creativecommons\\.org/licenses/by/2\\.5(/|$)",
+    "CC BY 3.0": "^https?://creativecommons\\.org/licenses/by/3\\.0(/|$)",
+    "CC BY 4.0": "^https?://creativecommons\\.org/licenses/by/4\\.0(/|$)",
+    "CC BY-SA 3.0": "^https?://creativecommons\\.org/licenses/by-sa/3\\.0(/|$)",
+    "CC BY-SA 4.0": "^https?://creativecommons\\.org/licenses/by-sa/4\\.0(/|$)"
+  },
+  "needs_attribution": "^CC BY",
+  "documented_consent": ["EXPLICIT_IMAGE_CONSENT", "GENERAL_PUBLICATION_CONSENT", "DOCUMENTED_ETHICS_WAIVER", "CONSENT_WAIVED_OR_NOT_REQUIRED", "NOT APPLICABLE"],
+  "image_level_verification": ["image", "project"],
+  "asset_roots": ["assets"],
+  "asset_extensions": ["jpg", "jpeg", "png", "webp", "gif", "svg", "avif", "tif", "tiff", "bmp"],
+  "reference_files": ["\\.js$", "\\.html$", "\\.css$"],
+  "ignore_paths": ["^research-staging/", "^content-staging/", "^tests/", "^node_modules/", "^\\.git/"],
+  "severity": {
+    "MISSING_LICENSE": "error", "MISSING_ATTRIBUTION": "error", "MISSING_SOURCE_URL": "error", "UNKNOWN_LICENSE": "error", "NC_LICENSE": "error", "ND_LICENSE": "error",
+    "UNVERSIONED_CC": "error", "LICENSE_URL_MISMATCH": "error", "CONFLICTING_RECORDS": "error", "DUPLICATE_RIGHTS_MISMATCH": "error", "NOT_IN_INVENTORY": "error", "FILE_MISSING": "error",
+    "HASH_MISMATCH": "error", "ORPHAN_ASSET": "warning", "BAD_PARENT": "error", "MISSING_MODIFICATION": "error", "MISSING_SHAREALIKE_STATEMENT": "error", "MISSING_PRIVACY_EVIDENCE": "warning",
+    "NOT_VERIFIED_AT_IMAGE_LEVEL": "warning", "EXPIRED_PERMISSION": "error", "LEGACY_LICENSE": "info", "LINK_ONLY": "info", "BROKEN_REFERENCE": "error", "DUPLICATE_RECORD": "error"
+  }
+}

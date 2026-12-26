@@ -1,0 +1,164 @@
+diff --git a/atlas-app.js b/atlas-app.js
+index e6adb3d..cc49947 100644
+--- a/atlas-app.js
++++ b/atlas-app.js
+@@ -644,7 +644,16 @@
+             a.rel = "noopener noreferrer";
+             p.appendChild(a);
+           } else p.textContent = item.source;
+-          if (item.license) p.appendChild(document.createTextNode(` · ${item.license}`));
++          if (item.license) {
++            p.appendChild(document.createTextNode(" · "));
++            const licence = el(item.licenseUrl ? "a" : "span", "", item.license);
++            if (item.licenseUrl) {
++              licence.href = item.licenseUrl;
++              licence.target = "_blank";
++              licence.rel = "noopener noreferrer";
++            }
++            p.appendChild(licence);
++          }
+           cb.appendChild(p);
+         }
+         if (item.attribution) cb.appendChild(el("p", "", item.attribution));
+diff --git a/case-app.js b/case-app.js
+index b592de1..c7a96d7 100644
+--- a/case-app.js
++++ b/case-app.js
+@@ -743,7 +743,15 @@
+ 
+   function renderProvenance(parent, image) {
+     const box = element("div", undefined, "case-provenance");
+-    box.appendChild(element("p", `${image.creator} · ${image.license}`, "case-provenance-line"));
++    const line = element("p", `${image.creator} · `, "case-provenance-line");
++    const licence = element(image.licenseUrl ? "a" : "span", image.license);
++    if (image.licenseUrl) {
++      licence.href = image.licenseUrl;
++      licence.target = "_blank";
++      licence.rel = "noopener noreferrer";
++    }
++    line.appendChild(licence);
++    box.appendChild(line);
+     if (diagnosisRevealed) appendSourcePageLink(box, image);
+     else box.appendChild(element("p", "Source page opens after the diagnosis is revealed.", "case-provenance-held"));
+     let attribution = box;
+diff --git a/contrastive-app.js b/contrastive-app.js
+index fd6d7f1..3021a7d 100644
+--- a/contrastive-app.js
++++ b/contrastive-app.js
+@@ -303,6 +303,7 @@
+       }, { disclosed: true, eager: true });
+       activeViewers.push(v);
+       card.appendChild(v);
++      if (win.DOCUTIS_VIEWER.imageCredit) card.appendChild(win.DOCUTIS_VIEWER.imageCredit(chosenImg));
+       win.DOCUTIS_HISTORY?.observe(v.querySelector("img"),caseRecord.id,"contrast");
+     }
+ 
+diff --git a/dermoscopy-atlas-app.js b/dermoscopy-atlas-app.js
+index 341a16b..5ddc98d 100644
+--- a/dermoscopy-atlas-app.js
++++ b/dermoscopy-atlas-app.js
+@@ -364,6 +364,7 @@
+             }, { disclosed: true, eager: true });
+             activeViewers.push(v);
+             examplesCard.appendChild(v);
++            if (win.DOCUTIS_VIEWER.imageCredit) examplesCard.appendChild(win.DOCUTIS_VIEWER.imageCredit(img));
+             win.DOCUTIS_HISTORY?.observe(v.querySelector("img"),full.id,"pattern",false);
+             const capRow = el("div", "aca-hero-actions");
+             capRow.style.margin = "8px 0 14px";
+diff --git a/general-practice-app.js b/general-practice-app.js
+index 1cf193c..bfc49e7 100644
+--- a/general-practice-app.js
++++ b/general-practice-app.js
+@@ -458,6 +458,8 @@
+         img.loading = "lazy";
+         img.decoding = "async";
+         figure.appendChild(img);
++        const credit = window.DOCUTIS_VIEWER?.imageCredit?.(image, { blind: !state.revealed });
++        if (credit) figure.appendChild(credit);
+         figures.appendChild(figure);
+       });
+       wrap.appendChild(figures);
+diff --git a/image-viewer.js b/image-viewer.js
+index 5226873..2a1762e 100644
+--- a/image-viewer.js
++++ b/image-viewer.js
+@@ -761,7 +761,45 @@
+     return dialog;
+   }
+ 
++  /* One complete image credit: author, source, licence link, change note, ShareAlike notice.
++     blind: hides the source name and link, because an article title can give away the diagnosis. */
++  const CREDIT_TEXT = {
++    summary: { en: "Image credit and licence", tr: "Görsel kaynağı ve lisansı", de: "Bildnachweis und Lizenz" },
++    source: { en: "Source", tr: "Kaynak", de: "Quelle" },
++    changed: { en: "Changed by Docutis (cropped or re-encoded)", tr: "Docutis tarafından değiştirildi (kırpıldı veya yeniden kodlandı)", de: "Von Docutis bearbeitet (zugeschnitten oder neu kodiert)" },
++    shareAlike: { en: "This adapted image is licensed under", tr: "Bu uyarlanmış görselin lisansı:", de: "Diese bearbeitete Aufnahme steht unter" },
++    later: { en: "The source opens after your answer.", tr: "Kaynak, yanıtından sonra açılır.", de: "Die Quelle erscheint nach Ihrer Antwort." }
++  };
++  function imageCredit(image, options = {}) {
++    const lang = ["tr", "de"].includes(document.documentElement?.lang) ? document.documentElement.lang : "en";
++    const say = key => CREDIT_TEXT[key][lang];
++    const box = document.createElement("details");
++    box.className = "acf-fold dv-credit";
++    box.setAttribute("data-no-translate", "");
++    const summary = document.createElement("summary");
++    summary.textContent = say("summary");
++    const line = document.createElement("p");
++    const link = (label, href) => {
++      if (!/^https?:\/\//.test(href || "")) return document.createTextNode(label);
++      const a = document.createElement("a");
++      a.textContent = label; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
++      return a;
++    };
++    const parts = [document.createTextNode(image.creator || image.author || image.credit || image.attribution || "")];
++    if (!options.blind && image.sourceUrl) parts.push(link(image.source || say("source"), image.sourceUrl));
++    if (image.license) parts.push(link(image.license, image.licenseUrl));
++    if (image.modificationStatus && image.modificationStatus !== "unmodified") {
++      parts.push(document.createTextNode(say("changed")));
++      if (/BY-SA/i.test(image.license || "")) parts.push(document.createTextNode(`${say("shareAlike")} ${image.license}`));
++    }
++    if (options.blind) parts.push(document.createTextNode(say("later")));
++    parts.forEach((part, index) => { if (index) line.append(" · "); line.append(part); });
++    box.append(summary, line);
++    return box;
++  }
++
+   return Object.freeze({
++    imageCredit,
+     create,
+     openModal,
+     stateFor,
+diff --git a/quiz-app.js b/quiz-app.js
+index 52be7c0..647fc0a 100644
+--- a/quiz-app.js
++++ b/quiz-app.js
+@@ -145,7 +145,9 @@
+         credit.rel = "noopener noreferrer";
+         caption.appendChild(credit);
+         const license = element("a", item.license, "quiz-media-license");
+-        license.href = item.license === "CC BY 4.0" ? "https://creativecommons.org/licenses/by/4.0/" : "https://creativecommons.org/licenses/by-sa/4.0/";
++        const ccVersion = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(item.license);
++        license.href = ccVersion ? `https://creativecommons.org/licenses/${ccVersion[1].toLowerCase()}/${ccVersion[2]}/`
++          : item.license === "CC0 1.0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : item.sourceUrl;
+         license.target = "_blank";
+         license.rel = "noopener noreferrer";
+         caption.appendChild(license);
+diff --git a/training-app.js b/training-app.js
+index b31357c..95fba0b 100644
+--- a/training-app.js
++++ b/training-app.js
+@@ -610,6 +610,14 @@
+       link.target = "_blank";
+       link.rel = "noopener noreferrer";
+       line.appendChild(link);
++      if (entry.licenseUrl) {
++        const licence = element("a", entry.license);
++        licence.href = entry.licenseUrl;
++        licence.target = "_blank";
++        licence.rel = "noopener noreferrer";
++        line.appendChild(element("span", " · "));
++        line.appendChild(licence);
++      }
+       sources.appendChild(line);
+     });
+     reveal.appendChild(sources);

@@ -1,0 +1,31 @@
+# PROPOSAL ONLY. Not active: GitHub runs workflows only from .github/workflows/.
+# To adopt: move the validator and registry to tools/image-licences/, adjust the paths, copy this file to .github/workflows/.
+name: Image licence check
+on:
+  pull_request:
+    paths: ['assets/**', '**.js', '**.html', 'tools/image-licences/**']
+  schedule:
+    - cron: '23 4 * * 1' # weekly full scan, also finds expired permissions
+permissions:
+  contents: read
+jobs:
+  licences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Test the validator
+        run: node --test tools/image-licences/license-validator.test.js
+      - name: Changed images only (blocks new problems)
+        if: github.event_name == 'pull_request'
+        env: { BASE_SHA: '${{ github.event.pull_request.base.sha }}' }
+        run: node tools/image-licences/license-validator.js --root . --registry tools/image-licences/registry.json --baseline tools/image-licences/baseline.json --mode strict --changed-since "$BASE_SHA" --json report.json
+      - name: Full scan
+        if: always()
+        run: node tools/image-licences/license-validator.js --root . --registry tools/image-licences/registry.json --baseline tools/image-licences/baseline.json --mode advisory --json full-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: image-licence-reports, path: '*report.json' }

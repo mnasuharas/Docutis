@@ -1,0 +1,471 @@
+{
+ "schema": "docutis-image-registry/1",
+ "note": "Deliberately invalid test data. No real photographs.",
+ "records": [
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/good.png",
+   "sha256": "770e607624d689265ca6c44884d0807d9b054d23c473c106c72be9de08b7376c"
+  },
+  {
+   "kind": "file",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/good-sa.png",
+   "sha256": "92e72269b45bbbbe9c3f6c89436a581e3fcd02731a1107525f8811ad111b0252",
+   "sharealike_statement": "Adapted image licensed under CC BY-SA 4.0"
+  },
+  {
+   "kind": "file",
+   "license": null,
+   "license_url": null,
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-missing-license.png",
+   "sha256": "ca0df2c95aa144c1d0ff2ff3c8f967fdc1de9ef0c4120b3726416701b519d619",
+   "expect": [
+    "MISSING_LICENSE"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "\"",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-missing-attribution.png",
+   "sha256": "7e920f3e24019b53e2330b7dc1a6991caf4889c8cd6276f14dd43de86794c2f4",
+   "expect": [
+    "MISSING_ATTRIBUTION"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-missing-source.png",
+   "sha256": "7f1f0ceb7153f22a6be422f545143f26d89dd0853b514cda7e9dde6117d3d9a6",
+   "expect": [
+    "MISSING_SOURCE_URL"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "Free for teaching",
+   "license_url": null,
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-unknown-license.png",
+   "sha256": "dc856a84e880541880807131f8fbd2308bfd431ffc55a9a53f54d9b450cb3731",
+   "expect": [
+    "UNKNOWN_LICENSE"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY-NC-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-nc.png",
+   "sha256": "da9cc8c2bb1a8410060b7f876bbc17974cfa9dd86663cfe954ddf102ef48243e",
+   "expect": [
+    "NC_LICENSE"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY-ND 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-nd.png",
+   "sha256": "34cab272a29c3b9aa076765a642006eea78cdf0bb1a2b5fbe11f8898df8b6bb3",
+   "expect": [
+    "ND_LICENSE"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY-NC-ND 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-nc-nd.png",
+   "sha256": "41ff86d7cdbbd3b402de0cd40e5db97bfa7d160441a199e5cd87754449fa53d7",
+   "expect": [
+    "NC_LICENSE",
+    "ND_LICENSE"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY",
+   "license_url": null,
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-unversioned.png",
+   "sha256": "f784521641d853c558ce957c1cea71008c3c52098467904c43e0504372c85d6c",
+   "expect": [
+    "UNVERSIONED_CC"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-license-url.png",
+   "sha256": "c093348e1eaf40cd32361ebc0f3dac6bf153fa74c5ad557dc20111fb7221034a",
+   "expect": [
+    "LICENSE_URL_MISMATCH"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [
+    "CC BY-NC 4.0"
+   ],
+   "path": "assets/media/bad-conflict.png",
+   "sha256": "86da4dea1a5c0eaa7a551d976adbaa4565c79b5f28975eeaa07bfe40e391a57f",
+   "expect": [
+    "CONFLICTING_RECORDS"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-duplicate-a.png",
+   "sha256": "58100dc8fc06562ce3e578231dc948e083520ee49c4b4ee5a5a28bb4b4003feb",
+   "expect": [
+    "DUPLICATE_RIGHTS_MISMATCH"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-duplicate-b.png",
+   "sha256": "58100dc8fc06562ce3e578231dc948e083520ee49c4b4ee5a5a28bb4b4003feb",
+   "expect": [
+    "DUPLICATE_RIGHTS_MISMATCH"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-orphan.png",
+   "sha256": "ca760dc9075d0f428ef0a7ad9f952f22bebcb7ac4ad8a37cbb443e1ec0fed6b3",
+   "expect": [
+    "ORPHAN_ASSET"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-parent.png",
+   "sha256": "e78fe931a3f4bde756a5a4a2a851e72740952a1aa98ff07c83036f5cdd730a94",
+   "parent": "assets/media/does-not-exist.png",
+   "expect": [
+    "BAD_PARENT"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": null,
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-modification.png",
+   "sha256": "932620539a09b2cf76fe2b595b7f62e6494ee49bb6f26be15e71e4cbbd68caf8",
+   "expect": [
+    "MISSING_MODIFICATION"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-sharealike.png",
+   "sha256": "e820d9b9016ed728196372f7e7bfc69fea06ec9b633a7e55dd9f92d9085c9d48",
+   "expect": [
+    "MISSING_SHAREALIKE_STATEMENT"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "NO_IMAGE_LEVEL_EVIDENCE",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-privacy.png",
+   "sha256": "cd497f61b788d27424de59c2968e2223f6ea8b2d45058f7f31e327a46ba1152b",
+   "expect": [
+    "MISSING_PRIVACY_EVIDENCE"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "article"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-article-level.png",
+   "sha256": "5028a1b3590e0c9f6b27578afdeb3add4d87559fbc4f66ec55d8b721d6caa0c2",
+   "expect": [
+    "NOT_VERIFIED_AT_IMAGE_LEVEL"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-expired.png",
+   "sha256": "94fa7175575fac068ad27636ab57a3949b6395671f928faca8ad693f397051d0",
+   "permission_expires": "2020-01-01",
+   "expect": [
+    "EXPIRED_PERMISSION"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-hash.png",
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "expect": [
+    "HASH_MISMATCH"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/bad-gone.png",
+   "sha256": "d59ff8c4eca19f960d3e434b4d6ecb3d9af122012ceaff447fbd38f7ee843eea",
+   "expect": [
+    "FILE_MISSING",
+    "BROKEN_REFERENCE"
+   ]
+  },
+  {
+   "kind": "file",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "attribution": "Example Author. Example Journal 2024, Fig. 1.",
+   "source_url": "https://example.org/article",
+   "modification": "cropped",
+   "consent_evidence": "EXPLICIT_IMAGE_CONSENT",
+   "verification": {
+    "level": "image",
+    "date": "2026-01-01"
+   },
+   "other_license_records": [],
+   "path": "assets/media/legacy.png",
+   "sha256": "c49fea7425fa7f8699897a97c159c6690267d9003bb78c53fafa8fc15c325d84",
+   "sharealike_statement": "Adapted image licensed under CC BY-SA 3.0",
+   "expect": [
+    "LEGACY_LICENSE"
+   ]
+  },
+  {
+   "kind": "link-only",
+   "path": "https://example.org/nc-article",
+   "license": "CC BY-NC-ND 4.0",
+   "expect": [
+    "LINK_ONLY"
+   ]
+  }
+ ]
+}
