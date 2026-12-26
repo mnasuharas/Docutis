@@ -98,7 +98,7 @@ test("a session retries a missed case once, only after other cases, and does not
   const retry = x.answer(null, "correct", { stop: false, confidence: "high" });
   assert.equal(retry.retry, true); assert.equal(x.engine.next().finished, true);
   assert.equal(x.engine.card(ids[0]).due, "2026-12-02"); assert.equal(x.engine.dashboard(0).practice, 1);
-  const short = bench(); short.engine.begin(ids.slice(0, 2)); short.answer(null, "incorrect", { stop: false }); short.engine.next(); short.answer(null, "correct", { stop: false });
+  const short = bench(); short.engine.begin(ids.slice(0, 2)); short.answer(null, "incorrect", { stop: false }); assert.equal(short.store.state.session.queue.length, 2); short.engine.next(); short.answer(null, "correct", { stop: false });
   assert.equal(short.engine.next().finished, true, "too few cases in between: no retry");
 });
 test("help stays locked until the first impression, and the first impression never changes", () => {

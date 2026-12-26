@@ -132,8 +132,9 @@
       log("reveal", item.caseId, {}, item.token);
       const live = S().session || session;
       live.results.push({ caseId: item.caseId, outcome: event.outcome, eventId: event.id, retry });
-      if (event.outcome === "incorrect" && S().settings.retryInSession && !live.retried.includes(item.caseId)) {
-        live.retried.push(item.caseId); live.queue.push(item.caseId); // at the end; shown again only if other cases lie between
+      // A retry right after its explanation would only test short-term memory, so other cases must lie between.
+      if (event.outcome === "incorrect" && S().settings.retryInSession && !live.retried.includes(item.caseId) && live.queue.length - live.index >= RETRY_GAP) {
+        live.retried.push(item.caseId); live.queue.push(item.caseId);
       }
       store.save();
       return event;
@@ -148,8 +149,6 @@
       const s = S().session;
       if (!s || !s.item || !s.item.eventId) return null;
       s.index += 1;
-      // A retry right after its explanation would only test short-term memory.
-      while (s.index < s.queue.length && s.index >= s.retryFrom && s.index - s.queue.indexOf(s.queue[s.index]) < RETRY_GAP) s.index += 1;
       if (s.index >= s.queue.length) { const results = s.results; S().session = null; store.save(); return { finished: true, results }; }
       prepare(s); store.save();
       return { finished: false };
