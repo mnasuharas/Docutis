@@ -24,14 +24,13 @@
     "Primary navigation": "Hauptnavigation",
     "Open-source project links": "Links zum Open-Source-Projekt",
     "Skip to content": "Zum Inhalt springen",
-    "Turkish Patient Information": "Patienteninformation",
     "Practice Catalogue": "Praxisverzeichnis",
     "Clinician previews. Distribution awaits physician review.": "Vorschau für Ärztinnen und Ärzte. Die Weitergabe wartet auf ärztliche Prüfung.",
     "Treatment considerations, red flags and sources for German dermatology practice.": "Behandlungsüberlegungen, Warnzeichen und Quellen für die dermatologische Praxis in Deutschland.",
     "Practice": "Praxis",
     "Chapters": "Kapitel",
     "Patient Information": "Patienteninformation",
-    "Search in German or Turkish": "Auf Deutsch oder Türkisch suchen",
+    "Search by diagnosis or topic": "Nach Diagnose oder Thema suchen",
     " results": " Ergebnisse",
     "The requested entry was not found.": "Der angeforderte Eintrag wurde nicht gefunden.",
     "← All Practice Chapters": "← Alle Praxiskapitel",
@@ -60,7 +59,7 @@
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute("content", say(
       "Practice archive of treatment considerations for German dermatology. Educational draft pending clinician review.",
-      "Dermatoloji polikliniği için tanı, tedavi ve takip notları; hekim incelemesi bekleyen eğitim taslakları ve Türkçe hasta bilgilendirme metinleri."
+      "Dermatoloji polikliniği için tanı, tedavi ve takip notları; hekim incelemesi bekleyen eğitim taslakları ve hasta bilgilendirme metinleri."
     ));
     document.getElementById("praxisLanguageLabel").textContent = say("Language", "Dil");
     language.setAttribute("aria-label", say("Language", "Dil"));
@@ -106,7 +105,7 @@
       parseInt(a[1].page, 10) - parseInt(b[1].page, 10)) : Object.entries(chapters);
     const hero = add(root, "section", "", "praxis-hero");
     add(hero, "p", say("Practice", "Poliklinik"), "eyebrow").setAttribute("aria-hidden", "true");
-    add(hero, "h1", handoutList ? say("Turkish Patient Information", "Hasta Bilgilendirme")
+    add(hero, "h1", handoutList ? say("Patient Information", "Hasta Bilgilendirme")
       : say("Practice Catalogue", "Poliklinik Rehberi"));
     add(hero, "p", handoutList
       ? say("Clinician previews. Distribution awaits physician review.", "Hekim önizlemeleri. Hasta dağıtımı için hekim onayı bekleniyor.")
@@ -125,7 +124,7 @@
     }
 
     const label = add(root, "label", "", "praxis-search");
-    add(label, "span", say("Search in German or Turkish", "Tanı veya konu ara"), "praxis-search-label");
+    add(label, "span", say("Search by diagnosis or topic", "Tanı veya konu ara"), "praxis-search-label");
     const input = add(label, "input");
     input.type = "search";
     input.value = query;
