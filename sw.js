@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-lesion-identity-20261226b";
+const VERSION = "docutis-sw-bvl-20261226";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -61,7 +61,7 @@ async function precache() {
   const eager = new Set(assetsFromHtml(html.replace(/<template[\s\S]*?<\/template>/g, "")));
   const lazy = new Set(assetsFromHtml(html));
   // The review note and core brand icons must be available offline even when data saver skips optional modules.
-  eager.add("how-to-think-data.js?v=consent-split-20261225");
+  eager.add("how-to-think-data.js?v=bvl-20261226");
   eager.add("assets/brand/icon-32.png");
   eager.add("assets/brand/icon-180.png");
   eager.add("assets/brand/docutis-logo-header.webp");

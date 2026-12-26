@@ -222,8 +222,8 @@ function renderDocument(caseData) {
   <ul>${outsideHtml}</ul>
   ${body}
 </main>
-<script src="case-prose-locale.js?v=consent-split-20261225"></script>
-<script src="locale.js?v=consent-split-20261225"></script>
+<script src="case-prose-locale.js?v=bvl-20261226"></script>
+<script src="locale.js?v=bvl-20261226"></script>
 </body>
 </html>
 `.replace(/[ \t]+$/gm, ""); // empty optional fields leave indent-only lines; keep git diff --check clean

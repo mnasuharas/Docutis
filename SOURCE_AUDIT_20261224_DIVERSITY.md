@@ -31,7 +31,7 @@ HAM10000, BCN20000, MILK10k and BALD were not used: their non-commercial terms d
 | case-d20261224-09 | Cutaneous melanoma | HIBA Skin Lesions | [ISIC_9097641](https://api.isic-archive.com/images/ISIC_9097641/) (clinical)<br>[ISIC_4319626](https://api.isic-archive.com/images/ISIC_4319626/) (dermoscopy) | histopathology | II | 10 |
 | case-d20261224-10 | Angiokeratoma | DERM12345 | [ISIC_7749454](https://api.isic-archive.com/images/ISIC_7749454/) (dermoscopy) | source label | not recorded | 09 |
 | case-d20261224-11 | Cutaneous melanoma | HIBA Skin Lesions | [ISIC_3234368](https://api.isic-archive.com/images/ISIC_3234368/) (clinical)<br>[ISIC_2212637](https://api.isic-archive.com/images/ISIC_2212637/) (dermoscopy) | histopathology | II | 12 |
-| case-d20261224-12 | Cherry angioma | HIBA Skin Lesions | [ISIC_3388616](https://api.isic-archive.com/images/ISIC_3388616/) (clinical)<br>[ISIC_5916445](https://api.isic-archive.com/images/ISIC_5916445/) (dermoscopy) | source label | II | 11 |
+| case-d20261224-12 | Benign vascular lesion (specific type not recorded) | HIBA Skin Lesions | [ISIC_3388616](https://api.isic-archive.com/images/ISIC_3388616/) (clinical)<br>[ISIC_5916445](https://api.isic-archive.com/images/ISIC_5916445/) (dermoscopy) | source label | II | 11 |
 | case-d20261224-13 | Cutaneous melanoma | HIBA Skin Lesions | [ISIC_9098311](https://api.isic-archive.com/images/ISIC_9098311/) (clinical)<br>[ISIC_8786983](https://api.isic-archive.com/images/ISIC_8786983/) (dermoscopy) | histopathology | II | 14 |
 | case-d20261224-14 | Seborrheic keratosis | HIBA Skin Lesions | [ISIC_5959220](https://api.isic-archive.com/images/ISIC_5959220/) (clinical)<br>[ISIC_3750476](https://api.isic-archive.com/images/ISIC_3750476/) (dermoscopy) | histopathology | III | 13 |
 | case-d20261224-15 | Cutaneous melanoma | HIBA Skin Lesions | [ISIC_4661821](https://api.isic-archive.com/images/ISIC_4661821/) (clinical)<br>[ISIC_4719387](https://api.isic-archive.com/images/ISIC_4719387/) (dermoscopy) | histopathology | II | 16 |
@@ -70,3 +70,7 @@ The teaching lines describe the stored images and add cautious limits. No accura
 - Pigmented basal cell carcinoma in skin of color: [doi:10.36849/jdd.9342](https://doi.org/10.36849/jdd.9342)
 
 These were checked as bibliographic records and abstracts, not as full texts.
+
+## Correction, 26 December 2026
+
+case-d20261224-12 was published as “Cherry angioma”. The two ISIC records name only “Benign soft tissue proliferations - Vascular” and record no histopathology or confirmation method. The label is now “Benign vascular lesion”. The images, observations and review status are unchanged. The case stays readable but is excluded from scored exercises, because the source does not support one specific answer.
