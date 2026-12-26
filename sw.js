@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-praxis-en-clean-20261226";
+const VERSION = "docutis-sw-dermsurg-20261226-01";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
