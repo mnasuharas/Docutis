@@ -47,13 +47,14 @@ follde|Folliculitis decalvans|Folikülitis dekalvans|Folliculitis decalvans
 furun|Furuncle|Furonkül|Furunkel
 ga|Granuloma annulare|Granüloma anülare|Granuloma anulare
 gmult|Erythema multiforme|Eritema multiforme|Erythema multiforme
-green|Green nail syndrome (Pseudomonas)|Yeşil tırnak sendromu (Pseudomonas)|Grünes-Nagel-Syndrom (Pseudomonas)
+green|Green nail syndrome (Pseudomonas)|Yeşil tırnak sendromu (Pseudomonas)|Green-Nail-Syndrom (Pseudomonas)
 gutt|Guttate psoriasis|Guttat psoriazis|Psoriasis guttata
 habit|Habit-tic deformity of the nails|Alışkanlık tiki tırnak deformitesi|Habit-Tic-Deformität der Nägel
 hfmd|Hand, foot and mouth disease|El-ayak-ağız hastalığı|Hand-Fuß-Mund-Krankheit
 hs|Hidradenitis suppurativa|Hidradenitis süpürativa|Hidradenitis suppurativa / Acne inversa
 hsv|Herpes simplex|Herpes simpleks|Herpes simplex
 hyphand|Hyperkeratotic hand eczema|Hiperkeratotik el egzaması|Hyperkeratotisches Handekzem
+che|Chronic hand eczema|Kronik el egzaması|Chronisches Handekzem
 hz|Herpes zoster|Herpes zoster (zona)|Herpes zoster
 hzx|Herpes zoster|Herpes zoster (zona)|Herpes zoster
 icd|Irritant contact dermatitis|İritan kontakt dermatit|Irritatives Kontaktekzem
@@ -84,7 +85,7 @@ pih0|Post-inflammatory hypopigmentation|Postinflamatuvar hipopigmentasyon|Postin
 pn|Prurigo nodularis|Prurigo nodülaris|Prurigo nodularis
 pr|Pityriasis rosea|Pitriyazis rozea|Pityriasis rosea
 pso|Plaque psoriasis|Plak psoriazis|Plaque-Psoriasis
-psopp|Palmoplantar psoriasis|Palmoplantar psoriazis|Palmoplantare Psoriasis
+psopp|Palmoplantar psoriasis|Palmoplantar psoriazis|Psoriasis palmoplantaris
 pv|Pityriasis versicolor|Pitriyazis versikolor|Pityriasis versicolor
 pvhypo|Pityriasis versicolor|Pitriyazis versikolor|Pityriasis versicolor
 pwb|Port-wine stain|Porto şarabı lekesi|Feuermal (Naevus flammeus)
@@ -118,6 +119,46 @@ vit|Vitiligo|Vitiligo|Vitiligo
 vlu|Venous leg ulcer|Venöz bacak ülseri|Venöses Beinulkus
 vmal|Venous malformation|Venöz malformasyon|Venöse Malformation
 wart|Viral wart|Viral siğil|Viruswarze
+angch|Angular cheilitis|Angüler keilit|Mundwinkelrhagaden (Cheilitis angularis)
+artif|Scratch wounds (excoriations)|Kaşıma yaraları (ekskoriasyonlar)|Kratzwunden (Exkoriationen)
+burn|Scald burn|Haşlanma yanığı|Verbrühung
+carb|Carbuncle|Karbonkül (şirpençe)|Karbunkel
+ccca|Central centrifugal cicatricial alopecia|Santral sentrifugal sikatrisyel alopesi|Zentrale zentrifugale vernarbende Alopezie
+cgpd|Childhood granulomatous periorificial dermatitis|Çocukluk çağı granülomatöz periorifisyel dermatiti|Granulomatöse periorifizielle Dermatitis des Kindesalters
+cutle|Acute cutaneous lupus erythematosus|Akut kutanöz lupus eritematozus|Akut-kutaner Lupus erythematodes
+demo|Facial demodicosis|Fasiyal demodikoz|Demodikose des Gesichts
+derg|Symptomatic dermographism|Semptomatik dermografizm|Symptomatischer Dermographismus (Urticaria factitia)
+digcyst|Digital mucous cyst|Dijital mukoid kist|Digitale Mukoidzyste
+eb|Epidermolysis bullosa|Epidermolizis bülloza|Epidermolysis bullosa
+eh|Eczema herpeticum|Egzama herpetikum|Ekzema herpeticatum
+erythr|Erythrasma|Eritrazma|Erythrasma
+etr|Rosacea|Rozase|Rosazea
+flea|Flea bites|Pire ısırıkları|Flohstiche
+fphl|Female pattern hair loss|Kadın tipi saç kaybı|Weiblicher anlagebedingter Haarausfall
+fpso|Facial psoriasis|Yüz psoriazisi|Gesichtspsoriasis
+hae|Hereditary angioedema|Herediter anjiyoödem|Hereditäres Angioödem
+hsvl|Herpes labialis|Herpes labialis (uçuk)|Herpes labialis
+hzo|Herpes zoster ophthalmicus|Herpes zoster oftalmikus|Zoster ophthalmicus
+impad|Impetiginised atopic dermatitis|İmpetijinize atopik dermatit|Impetiginisiertes atopisches Ekzem
+lentigo|Solar lentigines|Solar lentigolar|Solare Lentigines
+linder|Linear contact dermatitis|Çizgisel kontakt dermatit|Streifenförmiges Kontaktekzem
+lpp|Lichen planopilaris|Liken planopilaris|Lichen planopilaris
+malf|Malassezia folliculitis|Malassezia foliküliti|Malassezia-Follikulitis
+masto|Maculopapular cutaneous mastocytosis|Makülopapüler kutanöz mastositoz|Makulopapulöse kutane Mastozytose
+mels|Melasma|Melazma|Melasma
+naev|Melanocytic naevi|Melanositik nevüsler|Melanozytäre Nävi
+paron|Chronic paronychia|Kronik paronişi|Chronische Paronychie
+photo0|Photosensitive rash|Fotosensitif döküntü|Lichtdermatose
+pihh|Post-inflammatory hyperpigmentation|Postinflamatuvar hiperpigmentasyon|Postinflammatorische Hyperpigmentierung
+pod|Perioral dermatitis|Perioral dermatit|Periorale Dermatitis
+ppp0|Palmoplantar pustulosis|Palmoplantar püstüloz|Pustulosis palmoplantaris
+pseudof|Pseudofolliculitis barbae|Psödofolikülitis barbe|Pseudofolliculitis barbae
+sccu|Ulcerated squamous cell carcinoma|Ülsere skuamöz hücreli karsinom|Ulzeriertes Plattenepithelkarzinom
+ssss|Staphylococcal scalded skin syndrome|Stafilokoksik haşlanmış deri sendromu|Staphylococcal Scalded Skin Syndrome (SSSS)
+stas|Stasis dermatitis|Staz dermatiti|Stauungsdermatitis
+tbarb|Tinea barbae|Tinea barba|Tinea barbae
+um|Urticaria multiforme|Ürtikerya multiforme|Urticaria multiformis
+urtang|Allergic angioedema|Alerjik anjiyoödem|Allergisches (histaminvermitteltes) Angioödem
 ''')
 SITE = T('''
 lback|Lower back|Bel bölgesi|Unterer Rücken
@@ -150,6 +191,33 @@ soles|Soles of the feet|Ayak tabanları|Fußsohlen
 foot|Back of the foot|Ayak sırtı|Fußrücken
 shins|Shins|Bacak ön yüzleri|Schienbeine
 forearm|Forearm|Ön kol|Unterarm
+popl|Back of the knee|Diz arkası|Kniekehle
+palms|Palms|Avuç içleri|Handflächen
+efold|Arm; exact site not given|Kol; tam yer belirtilmemiş|Arm; genaue Stelle nicht angegeben
+efoldn|Skin fold of the arm|Kol kıvrımı|Beuge des Arms
+forearms|Forearms and hands|Ön kollar ve eller|Unterarme und Hände
+cheekear|Cheek in front of the ear|Kulak önü yanak|Wange vor dem Ohr
+cheeks|Cheeks and nose|Yanaklar ve burun|Wangen und Nase
+nosecheek|Nose and cheek|Burun ve yanak|Nase und Wange
+perioral|Area around the mouth|Ağız çevresi|Mundumgebung
+temple|Temple|Şakak|Schläfe
+kneeleg|Knee and lower leg|Diz ve alt bacak|Knie und Unterschenkel
+beard|Beard area|Sakal bölgesi|Bartbereich
+fingers|Fingers|Parmaklar|Finger
+cheekslow|Lower face|Yüzün alt kısmı|Unteres Gesicht
+cheekbeard|Cheek and beard area|Yanak ve sakal bölgesi|Wange und Bartbereich
+nose|Nose|Burun|Nase
+lips|Lips|Dudaklar|Lippen
+forehead|Forehead and eye area|Alın ve göz çevresi|Stirn und Augenregion
+foreheadm|Forehead|Alın|Stirn
+armhand|Arm and hand|Kol ve el|Arm und Hand
+chestwall|Chest wall|Göğüs duvarı|Brustwand
+chest|Upper chest|Üst göğüs|Obere Brust
+hands|Backs of the hands|El sırtları|Handrücken
+scalpback|Back of the scalp|Saçlı derinin arkası|Hinterkopf
+limbt|Skin; exact site not given|Deri; tam yer belirtilmemiş|Haut; genaue Stelle nicht angegeben
+feet|Feet|Ayaklar|Füße
+flank|Side of the abdomen|Karın yan tarafı|Seitliche Bauchwand
 ''')
 DOMAIN = T('''
 eczema|Eczema and contact dermatitis|Egzama ve kontakt dermatit|Ekzem und Kontaktekzem
@@ -175,7 +243,7 @@ lab|Laboratory test|Laboratuvar testi|Labortest
 patch|Patch test|Yama testi|Epikutantest
 derm|Clinical and dermoscopic|Klinik ve dermoskopik|Klinisch und dermatoskopisch
 clin|Clinical diagnosis|Klinik tanı|Klinische Diagnose
-expert|Dataset or expert label|Veri seti veya uzman etiketi|Datensatz- oder Expertenangabe
+expert|Source label only (dataset or figure legend)|Yalnızca kaynak etiketi (veri seti veya şekil altyazısı)|Nur Quellenangabe (Datensatz oder Bildlegende)
 ''')
 LEVEL = T('''
 b|Beginner|Başlangıç|Einsteiger
@@ -227,7 +295,11 @@ h4|Why not the alternatives?|Neden diğer tanılar değil?|Warum nicht die ander
 h5|Diagnostic limitations|Tanısal sınırlamalar|Diagnostische Grenzen
 h6|Take-home message|Akılda tut!|Merke!
 q|What is the most likely diagnosis?|En olası tanı nedir?|Welche Diagnose ist am wahrscheinlichsten?
-insuf|Insufficient information from the photograph alone|Yalnızca fotoğrafla bilgi yetersiz|Allein anhand des Fotos nicht ausreichend beurteilbar
+insuf|The image alone is insufficient for a reliable diagnosis.|Yalnızca görüntüyle güvenilir tanı konulamaz.|Anhand des Bildes allein ist keine zuverlässige Diagnose möglich.
+pit|Common pitfall|Sık yapılan hata|Häufiger Fehler
+nxt|Next diagnostic step|Sonraki tanı adımı|Nächster diagnostischer Schritt
+res|What would resolve the uncertainty?|Belirsizliği ne giderir?|Was klärt die Unsicherheit?
+lev|Level of diagnostic certainty|Tanısal kesinlik düzeyi|Grad der diagnostischen Sicherheit
 srcf|Findings reported by the source|Kaynağın bildirdiği bulgular|Befunde laut Quelle
 nonsp|Non-specific findings|Özgül olmayan bulgular|Unspezifische Befunde
 helpi|Helpful additional information|Yararlı ek bilgi|Hilfreiche Zusatzinformationen

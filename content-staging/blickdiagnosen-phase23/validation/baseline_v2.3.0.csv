@@ -1,0 +1,61 @@
+﻿case_id,existing_case_id,evidence,image,differential,reasoning,multilingual,metadata,integration,total,target_90,gates,low_resolution,image_note
+p23-001,,25,11,14,14,8,8,5,85,not met,consent conditional,yes,
+p23-002,,25,18,14,14,8,10,5,94,met,all pass,no,
+p23-003,,24,16,14,13,8,10,3,88,not met,all pass,no,
+p23-004,,25,10,14,14,8,10,5,86,not met,all pass,yes,
+p23-005,,25,11,14,14,8,10,5,87,not met,all pass,yes,
+p23-006,,19,20,14,13,8,8,3,85,not met,consent conditional,no,
+p23-007,,25,18,14,14,8,10,5,94,met,all pass,no,
+p23-008,,19,11,14,14,8,10,3,79,not met,all pass,yes,
+p23-009,,19,16,14,14,8,10,3,84,not met,all pass,no,
+p23-010,,25,13,14,13,8,10,5,88,not met,all pass,no,Vesicles not clearly visible
+p23-011,,25,16,14,14,8,10,5,92,met,all pass,no,
+p23-012,,25,14,14,14,8,10,5,90,met,all pass,no,
+p23-013,,25,20,14,14,8,10,5,96,met,all pass,no,
+p23-014,,19,14,14,13,8,10,3,81,not met,all pass,no,
+p23-015,,25,20,14,13,8,10,5,95,met,all pass,no,
+p23-016,,19,16,14,14,8,10,3,84,not met,all pass,no,
+p23-017,,25,20,14,14,8,10,5,96,met,all pass,no,
+p23-018,,19,14,14,14,8,10,3,82,not met,all pass,no,
+p23-019,,19,14,14,14,8,10,3,82,not met,all pass,no,
+p23-020,,19,13,14,13,8,10,3,80,not met,all pass,no,Lesions are faint; a clearer view is desirable
+p23-021,,25,20,14,14,8,10,5,96,met,all pass,no,
+p23-022,,25,16,14,14,8,10,5,92,met,all pass,no,
+p23-023,,23,7,14,13,8,10,5,80,not met,all pass,yes,Palms photographed from a distance; patterned clothing with lettering in frame
+p23-024,,19,18,14,14,8,10,3,86,not met,all pass,no,
+p23-025,,25,14,14,14,8,10,5,90,met,all pass,no,
+p23-026,,21,13,14,14,8,10,3,83,not met,all pass,no,Slight blur
+p23-027,,19,20,14,14,8,10,3,88,not met,all pass,no,
+p23-028,,25,20,14,13,8,10,5,95,met,all pass,no,
+p23-029,,19,16,14,14,8,10,3,84,not met,all pass,no,
+p23-030,,25,14,14,14,8,10,5,90,met,all pass,no,
+p23-031,,25,9,14,14,8,10,5,85,not met,all pass,yes,Scale not visible at this size
+p23-032,,25,11,14,13,8,10,5,86,not met,all pass,yes,
+p23-033,,25,14,14,13,8,10,5,89,not met,all pass,no,
+p23-034,,19,20,14,13,8,10,3,87,not met,all pass,no,
+p23-035,,19,15,14,14,8,8,3,81,not met,consent conditional,no,Yellow cast in source
+p23-036,,19,20,14,13,8,10,3,87,not met,all pass,no,
+p23-037,,19,18,14,14,8,10,3,86,not met,all pass,no,
+p23-038,,25,12,14,13,8,10,5,87,not met,all pass,no,Hairline shown at distance; perifollicular signs not visible
+p23-039,,19,15,14,14,8,10,3,83,not met,all pass,no,Nails occupy the lower third
+p23-040,,25,14,14,13,8,10,5,89,not met,all pass,no,
+p23-041,,19,18,14,14,8,10,3,86,not met,all pass,no,
+p23-042,,19,18,14,14,8,10,3,86,not met,all pass,no,
+p23-043,,19,14,14,14,8,10,3,82,not met,all pass,no,
+p23-044,,19,20,14,13,8,10,3,87,not met,all pass,no,
+p23-045,,25,16,14,13,8,10,5,91,met,all pass,no,
+p23-046,,23,16,14,13,8,10,5,89,not met,all pass,no,
+p23-047,,19,14,14,14,8,10,3,82,not met,all pass,no,
+p23-048,,19,13,14,13,8,10,3,80,not met,all pass,no,Lesion occupies a small part of the frame
+p23-049,,25,16,14,13,8,10,5,91,met,all pass,no,
+p23-050,case-i20261224-02,19,20,14,14,8,9,3,87,not met,all pass,no,
+p23-051,case-i20261224-03,25,20,14,14,8,9,5,95,met,all pass,no,
+p23-052,case-i20261224-04,19,18,14,14,8,9,3,85,not met,all pass,no,Fine scale cannot be judged
+p23-053,case-i20261224-13,19,20,14,14,8,9,3,87,not met,all pass,no,
+p23-054,case-i20261224-16,19,16,14,14,8,9,3,83,not met,all pass,no,
+p23-055,case-i20261224-17,21,20,14,14,8,9,3,89,not met,all pass,no,
+p23-056,case-p20261225-09,25,18,14,14,8,9,5,93,met,all pass,no,
+p23-057,case-e20261225-09,25,16,14,14,8,9,5,91,met,all pass,no,
+p23-058,case-e20261225-20,19,16,14,13,8,9,3,82,not met,all pass,no,
+p23-059,case-d20261224-12,16,19,14,14,8,8,3,82,not met,consent conditional,no,
+p23-060,case-d20261224-24,16,20,14,14,8,9,3,84,not met,all pass,no,

@@ -1,119 +1,293 @@
 {
- "total": 60,
- "new": 49,
- "currentRule": 28,
- "newCurrentRule": 25,
- "confirmation": {
-  "lab": 16,
-  "histo": 12,
-  "patch": 1,
-  "clin": 27,
-  "derm": 2,
-  "expert": 2
+ "version": "2.3.1",
+ "all": {
+  "total": 110,
+  "diagnoses": 81,
+  "verification": {
+   "B": 31,
+   "A": 14,
+   "C": 51,
+   "D": 14
+  },
+  "light": {
+   "RED": 4,
+   "GREEN": 64,
+   "YELLOW": 42
+  },
+  "awaitingClinician": 106,
+  "privacyBlocked": 4,
+  "needsClarification": 42,
+  "lowres": [
+   "p23-084"
+  ],
+  "shortEdge600": 55,
+  "q90": 40,
+  "qmin": 77,
+  "qmax": 97,
+  "qmean": 88.0,
+  "eligibleAB": 24,
+  "eligibleC": 33,
+  "domain": {
+   "fungal": 13,
+   "papulosquamous": 8,
+   "eczema": 14,
+   "viral": 10,
+   "parasitic": 6,
+   "hair": 7,
+   "nail": 5,
+   "acne": 8,
+   "pigmentary": 6,
+   "autoimmune": 1,
+   "bacterial": 10,
+   "paediatric": 6,
+   "other": 11,
+   "venereology": 1,
+   "vascular": 2,
+   "tumour": 2
+  },
+  "difficulty": {
+   "b": 46,
+   "i": 46,
+   "a": 18
+  },
+  "age": {
+   "child/adolescent": 21,
+   "adult": 45,
+   "infant": 8,
+   "older adult": 16,
+   "not recorded": 20
+  },
+  "skinDocumented": {
+   "Fitzpatrick III (source)": 1,
+   "Source: African American patient": 3,
+   "Fitzpatrick I (source)": 1,
+   "Fitzpatrick II (source)": 1,
+   "Fitzpatrick IV (source)": 2,
+   "Source: African American patient; type V (source)": 1,
+   "Source: Caucasian patient": 2,
+   "Source: Chinese patient": 1,
+   "Source: Asian patient": 1
+  }
  },
- "domain": {
-  "fungal": 9,
-  "papulosquamous": 7,
-  "eczema": 2,
-  "viral": 4,
-  "parasitic": 5,
-  "hair": 4,
-  "nail": 5,
-  "acne": 2,
-  "pigmentary": 3,
-  "autoimmune": 1,
-  "bacterial": 3,
-  "paediatric": 3,
-  "other": 8,
-  "venereology": 1,
-  "vascular": 1,
-  "tumour": 2
+ "revised60": {
+  "total": 60,
+  "diagnoses": 46,
+  "verification": {
+   "B": 17,
+   "A": 12,
+   "C": 29,
+   "D": 2
+  },
+  "light": {
+   "RED": 4,
+   "GREEN": 33,
+   "YELLOW": 23
+  },
+  "awaitingClinician": 56,
+  "privacyBlocked": 4,
+  "needsClarification": 23,
+  "lowres": [],
+  "shortEdge600": 35,
+  "q90": 28,
+  "qmin": 77,
+  "qmax": 97,
+  "qmean": 89.0,
+  "eligibleAB": 14,
+  "eligibleC": 19,
+  "domain": {
+   "fungal": 9,
+   "papulosquamous": 7,
+   "eczema": 2,
+   "viral": 4,
+   "parasitic": 5,
+   "hair": 4,
+   "nail": 5,
+   "acne": 2,
+   "pigmentary": 3,
+   "autoimmune": 1,
+   "bacterial": 3,
+   "paediatric": 3,
+   "other": 8,
+   "venereology": 1,
+   "vascular": 1,
+   "tumour": 2
+  },
+  "difficulty": {
+   "b": 33,
+   "i": 21,
+   "a": 6
+  },
+  "age": {
+   "child/adolescent": 8,
+   "adult": 25,
+   "infant": 4,
+   "older adult": 11,
+   "not recorded": 12
+  },
+  "skinDocumented": {
+   "Fitzpatrick III (source)": 1,
+   "Source: African American patient": 1,
+   "Fitzpatrick I (source)": 1,
+   "Fitzpatrick II (source)": 1,
+   "Fitzpatrick IV (source)": 1
+  }
  },
- "difficulty": {
-  "b": 33,
-  "i": 21,
-  "a": 6
+ "new50": {
+  "total": 50,
+  "diagnoses": 43,
+  "verification": {
+   "C": 22,
+   "A": 2,
+   "D": 12,
+   "B": 14
+  },
+  "light": {
+   "GREEN": 31,
+   "YELLOW": 19
+  },
+  "awaitingClinician": 50,
+  "privacyBlocked": 0,
+  "needsClarification": 19,
+  "lowres": [
+   "p23-084"
+  ],
+  "shortEdge600": 20,
+  "q90": 12,
+  "qmin": 77,
+  "qmax": 97,
+  "qmean": 86.7,
+  "eligibleAB": 10,
+  "eligibleC": 14,
+  "domain": {
+   "eczema": 12,
+   "bacterial": 7,
+   "acne": 6,
+   "viral": 6,
+   "fungal": 4,
+   "other": 3,
+   "pigmentary": 3,
+   "hair": 3,
+   "paediatric": 3,
+   "vascular": 1,
+   "parasitic": 1,
+   "papulosquamous": 1
+  },
+  "difficulty": {
+   "b": 13,
+   "a": 12,
+   "i": 25
+  },
+  "age": {
+   "adult": 20,
+   "infant": 4,
+   "older adult": 5,
+   "child/adolescent": 13,
+   "not recorded": 8
+  },
+  "skinDocumented": {
+   "Source: African American patient": 2,
+   "Source: African American patient; type V (source)": 1,
+   "Source: Caucasian patient": 2,
+   "Source: Chinese patient": 1,
+   "Source: Asian patient": 1,
+   "Fitzpatrick IV (source)": 1
+  }
  },
- "age": {
-  "child/adolescent": 8,
-  "adult": 25,
-  "infant": 4,
-  "older adult": 11,
-  "not recorded": 12
+ "before60": {
+  "q90": 17,
+  "mean": 87.1
  },
- "diagnoses": 46,
+ "uncertainty": {
+  "typical": 75,
+  "opt": 16,
+  "none": 5,
+  "pref": 14
+ },
+ "claims": {
+  "supported": 173,
+  "partly supported": 56,
+  "not located": 14
+ },
+ "answerPos": {
+  "2": 28,
+  "0": 28,
+  "3": 27,
+  "1": 27
+ },
+ "newDiagnosesVsOld": 35,
  "noExistingDisease": [
   "Acne vulgaris (nodulocystic)",
   "Androgenetic alopecia",
+  "Atopic dermatitis",
+  "Bacterial folliculitis",
+  "Carbuncle",
+  "Cellulitis",
   "Chilblains (perniosis)",
+  "Childhood granulomatous periorificial dermatitis",
+  "Chronic hand eczema",
+  "Chronic paronychia",
   "Cutaneous candidiasis",
   "Dermatitis herpetiformis",
+  "Drug-induced acneiform eruption",
+  "Dyshidrotic eczema",
+  "Eczema herpeticum",
   "Erythema nodosum",
+  "Facial demodicosis",
+  "Female pattern hair loss",
   "Fixed drug eruption",
-  "Fixed drug eruption",
+  "Flea bites",
+  "Folliculitis decalvans",
   "Frontal fibrosing alopecia",
-  "Granuloma annulare",
   "Granuloma annulare",
   "Guttate psoriasis",
   "Habit-tic deformity of the nails",
+  "Hand, foot and mouth disease",
+  "Hereditary angioedema",
+  "Herpes labialis",
+  "Herpes zoster ophthalmicus",
   "Hidradenitis suppurativa",
+  "Idiopathic guttate hypomelanosis",
+  "Impetiginised atopic dermatitis",
+  "Impetigo",
   "Infantile haemangioma",
+  "Inverse psoriasis",
+  "Lichen planopilaris",
+  "Maculopapular cutaneous mastocytosis",
+  "Malassezia folliculitis",
+  "Melasma",
   "Molluscum contagiosum",
   "Nail lichen planus",
   "Nail psoriasis",
   "Nummular eczema",
   "Onychomycosis",
-  "Onychomycosis",
+  "Perioral dermatitis",
   "Pityriasis rosea",
-  "Pityriasis rosea",
+  "Port-wine stain",
+  "Post-inflammatory hyperpigmentation",
   "Prurigo nodularis",
+  "Rosacea",
+  "Seborrhoeic dermatitis",
+  "Staphylococcal scalded skin syndrome",
+  "Stasis dermatitis",
+  "Symptomatic dermographism",
   "Tinea faciei",
   "Tinea incognito (scalp and neck)",
   "Trichotillomania",
   "Urticaria",
+  "Urticaria multiforme",
   "Varicella",
   "Viral wart"
  ],
- "lowres": [
-  "p23-001",
-  "p23-004",
-  "p23-005",
-  "p23-008",
-  "p23-023",
-  "p23-031",
-  "p23-032"
- ],
- "conditional": [
-  "p23-001",
-  "p23-006",
-  "p23-035",
-  "p23-059"
- ],
- "q90": 17,
- "qmin": 79,
- "qmax": 96,
- "qmean": 87.1,
- "answerPos": {
-  "2": 15,
-  "0": 15,
-  "3": 15,
-  "1": 15
- },
- "consentScope": {
-  "images named": 36,
-  "publication of the case; images not named separately": 22,
-  "ethics approval / dataset release": 2
- },
  "rejected": {
-  "rejected": 45,
+  "rejected": 69,
   "quarantined": 9
  },
- "ready": 22,
  "prio": {
-  "3": 10,
-  "1": 22,
-  "2": 28
+  "quarantined": 4,
+  "1": 24,
+  "3": 49,
+  "2": 33
  },
- "insuf": 20,
- "thirdParty": []
+ "thirdParty": [],
+ "publishedCases": 0
 }

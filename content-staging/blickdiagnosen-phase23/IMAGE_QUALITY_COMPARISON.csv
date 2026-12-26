@@ -1,0 +1,111 @@
+﻿case_id,existing_case_id,size_v2_3_0,size_v2_3_1,short_edge_before,short_edge_now,source_file_pixels,method,reached_600,low_resolution,upscaling,enhancement,note
+p23-001,,246x297,582x714,246,582,1772x1020,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 0.998)
+p23-002,,475x633,950x1267,475,950,950x1267,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-003,,661x406,1323x813,406,813,1323x813,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 0.997)
+p23-004,,333x273,414x341,273,341,953x598,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 0.997)
+p23-005,,284x342,680x881,284,680,680x881,pdf-panel,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 0.99)
+p23-006,,826x890,826x890,826,826,1651x967,unchanged,yes,no,no,no,Publisher PDF checked: no larger usable version
+p23-007,,599x665,599x665,599,599,748x739,unchanged,no,no,no,no,Publisher PDF checked: no larger usable version
+p23-008,,288x294,384x392,288,384,1000x768,"pdf-figure, CMYK to sRGB by ICC profile (embedded in the PDF)",no,no,no,no,Same picture verified against version 2.3.0 (similarity 0.996)
+p23-009,,566x350,680x421,350,421,723x893,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-010,,355x321,710x641,321,641,1420x1001,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-011,,405x362,609x544,362,544,1183x618,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-012,,308x472,600x921,308,600,1382x921,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-013,,602x807,723x969,602,723,723x969,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-014,,308x364,1188x1402,308,1188,2892x2889,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-015,,784x851,784x851,784,784,825x967,unchanged,yes,no,no,no,Publisher PDF checked: no larger usable version
+p23-016,,362x412,434x494,362,434,722x705,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-017,,602x642,723x772,602,723,723x772,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-018,,302x363,354x425,302,354,833x964,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 0.977)
+p23-019,,341x400,1190x1391,341,1190,2400x1600,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 0.997)
+p23-020,,564x732,564x732,564,564,600x763,unchanged,no,no,no,no,Publisher PDF checked: no larger usable version
+p23-021,,661x860,1058x1376,661,1058,1058x1376,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-022,,424x430,637x645,424,637,994x1150,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-023,,706x287,847x345,287,345,911x690,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-024,,500x570,750x855,500,750,1200x1250,"pdf-figure, CMYK to sRGB by ICC profile (SWOP assumed: PDF carries no profile)",yes,no,no,no,Same picture verified against version 2.3.0 (similarity 0.996)
+p23-025,,344x409,875x1041,344,875,1803x1181,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-026,,430x400,645x600,400,600,992x1367,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-027,,650x849,926x1209,650,926,1090x1440,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 0.982)
+p23-028,,688x811,1033x1217,688,1033,1033x1217,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 0.997)
+p23-029,,410x688,493x826,410,493,912x1214,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-030,,602x341,723x409,341,409,723x409,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-031,,287x354,1107x1362,287,1107,2892x1524,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-032,,399x291,721x518,291,518,1350x1116,"pdf-figure, CMYK to sRGB by ICC profile (SWOP assumed: PDF carries no profile)",no,no,no,no,Same picture verified against version 2.3.0 (similarity 0.989)
+p23-033,,338x405,338x405,338,338,704x477,unchanged,no,no,no,no,Publisher PDF checked: no larger usable version
+p23-034,,602x801,723x962,602,723,723x962,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-035,,386x366,1505x1430,366,1430,2765x1590,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-036,,750x988,1500x1976,750,1500,1500x1976,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-037,,653x562,1088x937,562,937,1088x937,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-038,,588x323,1029x566,323,566,1157x596,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-039,,369x447,578x720,369,578,578x720,pdf-panel,no,no,no,no,Same picture verified against version 2.3.0 (similarity 0.904)
+p23-040,,313x359,658x755,313,658,1494x839,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-041,,576x543,576x543,543,543,800x603,unchanged,no,no,no,no,Publisher PDF checked: no larger usable version
+p23-042,,639x465,865x611,465,611,950x711,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 0.988)
+p23-043,,342x601,410x721,342,410,912x728,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-044,,661x770,827x964,661,827,827x964,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-045,,745x442,745x442,442,442,745x442,unchanged,no,no,no,no,Publisher PDF checked: no larger usable version
+p23-046,,572x426,687x511,426,511,723x811,pdf-figure,no,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-047,,337x462,709x971,337,709,1505x1045,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-048,,784x392,1918x959,392,959,1918x1915,pdf-figure,yes,no,no,no,Same picture verified against version 2.3.0 (similarity 1.0)
+p23-049,,405x511,405x511,405,405,676x1023,unchanged,no,no,no,no,Publisher PDF checked: no larger usable version
+p23-050,case-i20261224-02,740x1295,740x1295,740,740,,"existing repository file, unchanged",yes,no,no,no,
+p23-051,case-i20261224-03,661x605,661x605,605,605,,"existing repository file, unchanged",yes,no,no,no,
+p23-052,case-i20261224-04,1420x908,1420x908,908,908,,"existing repository file, unchanged",yes,no,no,no,
+p23-053,case-i20261224-13,1008x1420,1008x1420,1008,1008,,"existing repository file, unchanged",yes,no,no,no,
+p23-054,case-i20261224-16,1420x405,1420x405,405,405,,"existing repository file, unchanged",no,no,no,no,
+p23-055,case-i20261224-17,1420x700,1420x700,700,700,,"existing repository file, unchanged",yes,no,no,no,
+p23-056,case-p20261225-09,500x520,500x520,500,500,,"existing repository file, unchanged",no,no,no,no,
+p23-057,case-e20261225-09,555x355,555x355,355,355,,"existing repository file, unchanged",no,no,no,no,
+p23-058,case-e20261225-20,380x480,380x480,380,380,,"existing repository file, unchanged",no,no,no,no,
+p23-059,case-d20261224-12,768x1024,768x1024,768,768,,"existing repository file, unchanged",yes,no,no,no,
+p23-060,case-d20261224-24,1111x1111,1111x1111,1111,1111,,"existing repository file, unchanged",yes,no,no,no,
+p23-061,,,375x580,,375,2079x1414,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-062,,,708x827,,708,2892x2759,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-063,,,449x545,,449,917x606,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-064,,,346x589,,346,533x654,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-065,,,335x598,,335,1178x610,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-066,,,1036x706,,706,2145x872,image embedded in the publisher PDF,yes,no,no,no,PDF checked as well: no larger version
+p23-067,,,502x623,,502,912x677,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-068,,,464x600,,464,1628x600,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-069,,,448x722,,448,723x1245,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-070,,,437x329,,329,2081x730,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-071,,,1446x525,,525,2892x2629,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-072,,,351x355,,351,731x808,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-073,,,975x672,,672,975x747,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-074,,,653x500,,500,1187x806,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-075,,,360x532,,360,800x612,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-076,,,449x781,,449,898x781,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-077,,,750x419,,419,1500x1047,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-078,,,638x611,,611,750x679,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-079,,,534x560,,534,1187x1191,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-080,,,747x373,,373,1494x1494,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-081,,,703x369,,369,781x596,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-082,,,578x361,,361,722x515,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-083,,,1228x1121,,1121,1890x1121,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-084,,,456x288,,288,1494x525,publisher original from the PMC open-access store,no,yes,no,no,PDF checked as well: no larger version
+p23-085,,,694x900,,694,2892x1799,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-086,,,1343x995,,995,1544x1047,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-087,,,2892x3849,,2892,2892x3849,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-088,,,694x421,,421,694x443,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-089,,,1242x996,,996,1380x1532,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-090,,,4712x1660,,1660,4712x2074,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-091,,,677x630,,630,902x788,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-092,,,776x576,,576,1600x1253,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-093,,,2796x4594,,2796,2796x4594,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-094,,,510x435,,435,1417x483,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-095,,,346x439,,346,1428x477,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-096,,,903x586,,586,903x586,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-097,,,905x962,,905,905x1013,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-098,,,925x862,,862,925x1232,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-099,,,333x857,,333,993x974,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-100,,,1023x1172,,1023,1204x1803,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-101,,,592x337,,337,722x543,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-102,,,491x563,,491,1001x625,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-103,,,732x524,,524,1494x872,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-104,,,433x434,,433,723x723,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-105,,,724x647,,647,905x761,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-106,,,1350x1016,,1016,3600x3445,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-107,,,543x726,,543,723x968,publisher original from the PMC open-access store,no,no,no,no,PDF checked as well: no larger version
+p23-108,,,1648x2390,,1648,2892x3854,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version
+p23-109,,,1304x890,,890,2607x2226,image embedded in the publisher PDF,yes,no,no,no,PDF checked as well: no larger version
+p23-110,,,708x618,,618,1417x1237,publisher original from the PMC open-access store,yes,no,no,no,PDF checked as well: no larger version

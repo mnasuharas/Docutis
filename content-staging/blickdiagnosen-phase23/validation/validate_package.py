@@ -23,16 +23,21 @@ for c in cs:
     ok(len(c['options']) == 4 and sum(o['correct'] for o in c['options']) == 1, i + ' options'); ok(len(c['content']['alternatives']) == 3, i + ' alternatives')
     ok(c['source']['license'] in ('CC BY 4.0', 'CC BY-SA 4.0', 'CC0 1.0', 'Public domain'), i + ' licence'); ok(c['source']['consent'], i + ' consent text'); ok(c['references'], i + ' reference')
     ok(c['reviewStatus'] == 'draft awaiting clinician review', i + ' status')
+    r = c['consentRegister']; ok(r['light'] in ('GREEN', 'YELLOW', 'RED') and (r['light'] == 'GREEN') == (r['openQuestions'] == 'none known'), i + ' light')
+    ok(r['light'] != 'GREEN' or r['explicitImageConsent'] == 'yes', i + ' green without image consent'); ok(c['confirmation']['verificationCategory'] in 'ABCD' and c['confirmation']['clinicianApprovals'] == 0, i + ' verification')
+    ok(c['image']['lowResolution'] == (min(c['image']['width'], c['image']['height']) < 300), i + ' resolution flag'); from PIL import Image; ok(Image.open(f).size == (c['image']['width'], c['image']['height']), i + ' size')
+    ok(len({o['name'][g] for o in c['options'] for g in ('en',)}) == 4 and len({o['name']['tr'] for o in c['options']}) == 4 and len({o['name']['de'] for o in c['options']}) == 4, i + ' option names')
+    ok((c['uncertainty']['role'] in ('pref', 'opt')) == c['proposeInsufficientInformationOption'] and (c['uncertainty']['role'] == 'typical' or c['uncertainty']['resolve']), i + ' uncertainty')
     for g in ('en', 'tr', 'de'):
-        ok(len(tr[i][g]) == 7, f'{i} headings {g}'); ok(c['diagnosis'][g].lower() not in (c['neutralAlt'][g] + c['patient'][g]).lower(), f'{i} leak {g}')
+        ok(len(tr[i][g]) in (9, 10), f'{i} headings {g}'); ok(c['diagnosis'][g].lower() not in (c['neutralAlt'][g] + c['patient'][g]).lower(), f'{i} leak {g}')
 
     if c['source']['origin'] == 'new':
         b = open(f, 'rb').read(); ok(b'Exif' not in b[:4096] and b'http://ns.adobe.com' not in b, i + ' metadata')
-for n in ('IMAGE_SOURCE_LEDGER.csv', 'LICENSE_AND_CONSENT_AUDIT.csv', 'QUALITY_ASSESSMENT.csv', 'CLINICAL_REVIEW_QUEUE.csv'):
+for n in ('IMAGE_SOURCE_LEDGER.csv', 'LICENSE_AND_CONSENT_AUDIT.csv', 'QUALITY_ASSESSMENT.csv', 'CLINICAL_REVIEW_QUEUE.csv', 'IMAGE_QUALITY_COMPARISON.csv', 'private/CONSENT_LICENCE_EVIDENCE_REGISTER.csv'):
     r = list(csv.DictReader(open(D + n, encoding='utf-8-sig'))); ok([x['case_id'] for x in r] == [c['caseId'] for c in cs], n)
 ok(len(list(csv.DictReader(open(D + 'EXISTING_CASE_AUDIT.csv', encoding='utf-8-sig')))) == 118, 'audit rows')
 st = subprocess.run(['git', '-C', D, 'status', '--porcelain', '--untracked-files=all'], capture_output=True, text=True).stdout.splitlines()
 ok(all('content-staging/blickdiagnosen-phase23/' in l for l in st), 'files outside staging')
-df = subprocess.run(['git', '-C', D, 'diff', '--name-only', 'origin/main'], capture_output=True, text=True).stdout.split()
-ok(all(l.startswith('content-staging/blickdiagnosen-phase23/') for l in df), 'branch changes outside staging'); ok(not any(re.search(r'\.(jpe?g|png|webp)$', l) for l in df), 'photograph tracked')
+df = subprocess.run(['git', '-C', D, 'diff', '--name-only', 'origin/main...HEAD'], capture_output=True, text=True).stdout.split()
+ok(all(l.startswith('content-staging/blickdiagnosen-phase23/') for l in df), 'branch changes outside staging'); ok(not any(re.search(r'\.(jpe?g|png|webp)$', l) for l in df), 'photograph tracked'); ok(not any(re.search('/(private|cases/drafts|images)/|CANDIDATE_CASES|TRILINGUAL|preview/data.js', l) for l in df + [x[3:] for x in st]), 'private file visible to git'); ok(len(cs) == 110, 'case count')
 print(f'{len(cs)} cases, {strings} trilingual strings checked, {len(bad)} problems'); print('\n'.join(bad)); sys.exit(bool(bad))

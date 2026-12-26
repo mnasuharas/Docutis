@@ -52,3 +52,27 @@
 6000848|variant presentation|rejected|Rare variant or insufficient patient-level evidence
 9361802|variant presentation|rejected|Rare variant or insufficient patient-level evidence
 12453617:1|folliculitis|rejected|On final inspection the photograph shows only faint follicular dots; the pustules named in the caption are not recognisable
+12924013|phase 2.3.1 expansion|rejected|No consent for publication documented
+13706480|phase 2.3.1 expansion|rejected|Consent only verbal and for taking the photographs
+10532841|phase 2.3.1 expansion|rejected|Consent only oral
+8896184:3|phase 2.3.1 expansion|rejected|Figure reproduced with permission of another publisher
+13717140:2|phase 2.3.1 expansion|rejected|Intimate area of an infant
+13717140:4|phase 2.3.1 expansion|rejected|Intimate area or recognisable face of an infant
+13717140:7|phase 2.3.1 expansion|rejected|Intimate area or recognisable face of an infant
+13717140:8|phase 2.3.1 expansion|rejected|Intimate area or recognisable face of an infant
+5660782:4|phase 2.3.1 expansion|rejected|Recognisable face
+10795644:1|phase 2.3.1 expansion|rejected|Recognisable faces; consent covers study participation only
+11557176|phase 2.3.1 expansion|rejected|Not selected at final figure review
+13744600:2|phase 2.3.1 expansion|rejected|Conflicting consent statements
+11616111|phase 2.3.1 expansion|rejected|Simulated patient, not a real presentation
+10811787|phase 2.3.1 expansion|rejected|AI-generated images
+11421884|phase 2.3.1 expansion|rejected|AI-generated images
+13772259|phase 2.3.1 expansion|rejected|Critically ill infant; heightened protection
+13706408|phase 2.3.1 expansion|rejected|Consent covers photography, not publication; face
+7533796|phase 2.3.1 expansion|rejected|Not selected at final figure review
+8615598|phase 2.3.1 expansion|rejected|Figures reproduced from earlier publications
+13588934|phase 2.3.1 expansion|rejected|Consent covers photography, not publication
+13308900:2|phase 2.3.1 expansion|rejected|No patch test for this patient; allergic cause not proven
+12841827:2|phase 2.3.1 expansion|rejected|Resolution too low after separating the panels
+10135205:1|phase 2.3.1 expansion|rejected|Face of a newborn
+11736088:4|phase 2.3.1 expansion|rejected|Not selected at final figure review

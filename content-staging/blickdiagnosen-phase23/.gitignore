@@ -6,3 +6,5 @@ CANDIDATE_CASES.json
 TRILINGUAL_CASE_CONTENT.json
 __pycache__/
 *.zip
+private/
+validation/rules.py
