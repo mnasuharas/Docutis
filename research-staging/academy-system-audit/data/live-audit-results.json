@@ -1,0 +1,1484 @@
+{
+  "phase_b_modules": {
+    "home": {
+      "url": "http://127.0.0.1:8784/index.html",
+      "title": "Docutis | Dermatology Reference Toolkit",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 4
+    },
+    "blick": {
+      "url": "http://127.0.0.1:8784/blickdiagnosen.html",
+      "title": "Blickdiagnosen · Docutis Academy",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 1
+    },
+    "focus": {
+      "url": "http://127.0.0.1:8784/index.html#focusModule",
+      "title": "Docutis Academy · Focus · Case 01",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 1
+    },
+    "atlas_melanoma": {
+      "url": "http://127.0.0.1:8784/index.html?condition=cutaneous-melanoma#atlasModule",
+      "title": "Docutis Academy · Atlas · Cutaneous Melanoma",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 12
+    },
+    "atlas_bcc": {
+      "url": "http://127.0.0.1:8784/index.html?condition=basal-cell-carcinoma#atlasModule",
+      "title": "Docutis Academy · Atlas · Basal Cell Carcinoma",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 11
+    },
+    "atlas_naevus": {
+      "url": "http://127.0.0.1:8784/index.html?condition=common-acquired-melanocytic-nevus#atlasModule",
+      "title": "Docutis Academy · Atlas · Common Acquired Melanocytic Nevus",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 11
+    },
+    "dermoscopy_atlas": {
+      "url": "http://127.0.0.1:8784/index.html#dermoscopyAtlasModule",
+      "title": "Docutis Academy · Dermoscopic & Clinical Pattern Library",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 0
+    },
+    "contrastive": {
+      "url": "http://127.0.0.1:8784/index.html#contrastiveModule",
+      "title": "Docutis Academy · Melanoma vs. Melanocytic Naevus",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 2
+    },
+    "general_practice": {
+      "url": "http://127.0.0.1:8784/index.html#generalPracticeModule",
+      "title": "Docutis | Dermatology Reference Toolkit",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 0
+    },
+    "quiz": {
+      "url": "http://127.0.0.1:8784/index.html#quizModule",
+      "title": "Docutis | Dermatology Reference Toolkit",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 2
+    },
+    "case_library": {
+      "url": "http://127.0.0.1:8784/index.html#caseModule",
+      "title": "Docutis | Dermatology Reference Toolkit",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 223
+    },
+    "training": {
+      "url": "http://127.0.0.1:8784/index.html#trainingModule",
+      "title": "Docutis | Dermatology Reference Toolkit",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 0
+    },
+    "praxis": {
+      "url": "http://127.0.0.1:8784/praxis.html",
+      "title": "Docutis · Poliklinik Rehberi",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 0
+    },
+    "annotation_wb": {
+      "url": "http://127.0.0.1:8784/annotation-workbench.html",
+      "title": "Docutis · Annotation workbench",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 1
+    },
+    "clinician_wb": {
+      "url": "http://127.0.0.1:8784/clinician-review-workbench.html",
+      "title": "Local clinical review · Docutis Academy",
+      "console_errors": [],
+      "page_errors": [],
+      "failed_requests": [],
+      "broken_images": [],
+      "visible_images": 1
+    }
+  },
+  "phase_c_integrity": {
+    "duplicate_lesion_on_main": {
+      "exposed_g26_01_blind": false,
+      "duplicate_b20261202_12_blind": true,
+      "has_lesion_identity_module": false
+    },
+    "multi_tab_events_preserved": [
+      "case-g25-01",
+      "case-g25-02"
+    ],
+    "corrupted_storage": {
+      "statusAfterCorruption": {
+        "prior": false,
+        "exposed": false,
+        "repeat": false,
+        "hint": false,
+        "blind": false
+      },
+      "rawNotOverwritten": true
+    }
+  },
+  "phase_d_mobile_matrix": {
+    "chromium": [
+      {
+        "w": 320,
+        "h": 568,
+        "page": "home",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "focus",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 360,
+        "h": 800,
+        "page": "home",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 360,
+        "h": 800,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 360,
+        "h": 800,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 360,
+        "h": 800,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 360,
+        "h": 800,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 360,
+        "h": 800,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 375,
+        "h": 812,
+        "page": "home",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 375,
+        "h": 812,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 375,
+        "h": 812,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 375,
+        "h": 812,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 375,
+        "h": 812,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 375,
+        "h": 812,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "blick",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "review",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 393,
+        "h": 852,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 393,
+        "h": 852,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 393,
+        "h": 852,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 393,
+        "h": 852,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 393,
+        "h": 852,
+        "page": "derm",
+        "lang": "de",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 393,
+        "h": 852,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "page": "focus",
+        "lang": "en",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "page": "home",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      }
+    ],
+    "webkit": [
+      {
+        "w": 320,
+        "h": 568,
+        "page": "home",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "focus",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "blick",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "review",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      }
+    ],
+    "firefox": [
+      {
+        "w": 320,
+        "h": 568,
+        "page": "home",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "focus",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "blick",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "page": "review",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 844,
+        "h": 390,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": true,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 768,
+        "h": 1024,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "home",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "blick",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "focus",
+        "lang": "en",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "atlas",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "derm",
+        "lang": "de",
+        "dark": false,
+        "overflow_px": 0
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "page": "review",
+        "lang": "tr",
+        "dark": false,
+        "overflow_px": 0
+      }
+    ],
+    "safe_area_css": {
+      "style.css": 4,
+      "studio.css": 3,
+      "academy.css": 5
+    }
+  },
+  "phase_e_trilingual_hits": [],
+  "phase_f_performance": {
+    "home": {
+      "domContentLoadedMs": 418,
+      "loadEventMs": 421,
+      "resourceCount": 41,
+      "transferKb": 1259.1,
+      "heapMb": 9.54,
+      "duplicateRequests": {},
+      "lcpMs": 228,
+      "cls": 0.1842
+    },
+    "blick": {
+      "domContentLoadedMs": 71,
+      "loadEventMs": 121,
+      "resourceCount": 16,
+      "transferKb": 1181.9,
+      "heapMb": 9.54,
+      "duplicateRequests": {},
+      "lcpMs": 100,
+      "cls": 0.0301
+    },
+    "focus": {
+      "domContentLoadedMs": 355,
+      "loadEventMs": 487,
+      "resourceCount": 53,
+      "transferKb": 1015.7,
+      "heapMb": 9.54,
+      "duplicateRequests": {},
+      "lcpMs": 468,
+      "cls": 1.1929
+    },
+    "atlas_melanoma": {
+      "domContentLoadedMs": 431,
+      "loadEventMs": 684,
+      "resourceCount": 71,
+      "transferKb": 2455.9,
+      "heapMb": 11.35,
+      "duplicateRequests": {},
+      "lcpMs": 204,
+      "cls": 1.517
+    },
+    "atlas_bcc": {
+      "domContentLoadedMs": 500,
+      "loadEventMs": 674,
+      "resourceCount": 72,
+      "transferKb": 505.3,
+      "heapMb": 12.11,
+      "duplicateRequests": {}
+    },
+    "atlas_naevus": {
+      "domContentLoadedMs": 363,
+      "loadEventMs": 572,
+      "resourceCount": 72,
+      "transferKb": 924.2,
+      "heapMb": 11.35,
+      "duplicateRequests": {}
+    },
+    "dermoscopy_atlas": {
+      "domContentLoadedMs": 364,
+      "loadEventMs": 444,
+      "resourceCount": 49,
+      "transferKb": 25.4,
+      "heapMb": 9.54,
+      "duplicateRequests": {}
+    },
+    "contrastive": {
+      "domContentLoadedMs": 404,
+      "loadEventMs": 507,
+      "resourceCount": 51,
+      "transferKb": 0,
+      "heapMb": 9.54,
+      "duplicateRequests": {}
+    },
+    "general_practice": {
+      "domContentLoadedMs": 357,
+      "loadEventMs": 380,
+      "resourceCount": 45,
+      "transferKb": 27,
+      "heapMb": 9.54,
+      "duplicateRequests": {}
+    },
+    "quiz": {
+      "domContentLoadedMs": 361,
+      "loadEventMs": 366,
+      "resourceCount": 41,
+      "transferKb": 0,
+      "heapMb": 9.54,
+      "duplicateRequests": {}
+    },
+    "case_library": {
+      "domContentLoadedMs": 411,
+      "loadEventMs": 547,
+      "resourceCount": 63,
+      "transferKb": 4476.9,
+      "heapMb": 9.54,
+      "duplicateRequests": {}
+    },
+    "training": {
+      "domContentLoadedMs": 377,
+      "loadEventMs": 485,
+      "resourceCount": 46,
+      "transferKb": 1564.9,
+      "heapMb": 10.11,
+      "duplicateRequests": {}
+    },
+    "praxis": {
+      "domContentLoadedMs": 105,
+      "loadEventMs": 124,
+      "resourceCount": 18,
+      "transferKb": 995.2,
+      "heapMb": 9.54,
+      "duplicateRequests": {}
+    },
+    "annotation_wb": {
+      "domContentLoadedMs": 86,
+      "loadEventMs": 102,
+      "resourceCount": 9,
+      "transferKb": 244.2,
+      "heapMb": 9.54,
+      "duplicateRequests": {}
+    },
+    "clinician_wb": {
+      "domContentLoadedMs": 204,
+      "loadEventMs": 213,
+      "resourceCount": 19,
+      "transferKb": 5851,
+      "heapMb": 16.31,
+      "duplicateRequests": {}
+    }
+  },
+  "phase_g_accessibility": {
+    "home": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Learn dermatology through real cases."
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 7,
+      "targetsUnder44px": 12
+    },
+    "blick": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Blickdiagnosen"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 1,
+      "unlabeledSample": [
+        "<a href=\"index.html\"><img alt=\"Docutis Academy\" src=\"assets/brand/academy.svg\" width=\"128\"></a>"
+      ],
+      "targetsUnder24px": 1,
+      "targetsUnder44px": 3
+    },
+    "focus": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Image-first case practice"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 11,
+      "targetsUnder44px": 32
+    },
+    "atlas_melanoma": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Docutis Atlas"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 11,
+      "unlabeledSample": [
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case"
+      ],
+      "targetsUnder24px": 11,
+      "targetsUnder44px": 28
+    },
+    "atlas_bcc": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Docutis Atlas"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 10,
+      "unlabeledSample": [
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case"
+      ],
+      "targetsUnder24px": 21,
+      "targetsUnder44px": 38
+    },
+    "atlas_naevus": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Docutis Atlas"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 10,
+      "unlabeledSample": [
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case",
+        "<button class=\"aca-gallery-btn\" type=\"button\" style=\"border-radius: 12px; overflow: hidden;\"><img src=\"assets/media/case"
+      ],
+      "targetsUnder24px": 9,
+      "targetsUnder44px": 25
+    },
+    "dermoscopy_atlas": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Dermoscopy Atlas"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 7,
+      "targetsUnder44px": 11
+    },
+    "contrastive": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Contrastive Learning"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 7,
+      "targetsUnder44px": 32
+    },
+    "general_practice": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Context case practice"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 11,
+      "targetsUnder44px": 15
+    },
+    "quiz": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Cross-condition quiz"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 14,
+      "targetsUnder44px": 22
+    },
+    "case_library": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Guided & independent"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 8,
+      "targetsUnder44px": 12
+    },
+    "training": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Mixed case practice"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 14,
+      "targetsUnder44px": 18
+    },
+    "praxis": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Poliklinik Rehberi"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 0,
+      "unlabeledSample": [],
+      "targetsUnder24px": 0,
+      "targetsUnder44px": 4
+    },
+    "annotation_wb": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Annotation workbench"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 7,
+      "unlabeledSample": [
+        "<input type=\"text\" id=\"wbLabelInput\" maxlength=\"120\">",
+        "<input type=\"checkbox\" id=\"wbToggleLabels\" checked=\"\">",
+        "<input id=\"wbX\" type=\"number\" min=\"0\" required=\"\" max=\"894\">",
+        "<input id=\"wbY\" type=\"number\" min=\"0\" required=\"\" max=\"1430\">",
+        "<input type=\"text\" id=\"wbReviewerId\" maxlength=\"100\">"
+      ],
+      "targetsUnder24px": 2,
+      "targetsUnder44px": 10
+    },
+    "clinician_wb": {
+      "visibleH1Count": 1,
+      "visibleH1": [
+        "Local clinical review"
+      ],
+      "imgsWithoutAlt": 0,
+      "filteredMedicalImgs": 0,
+      "unlabeledControls": 7,
+      "unlabeledSample": [
+        "<input id=\"queueSearch\" type=\"search\">",
+        "<input id=\"crwReviewerId\" name=\"reviewerId\">",
+        "<input id=\"crwDisplayName\" name=\"displayName\">",
+        "<input id=\"crwProfessionalRole\" name=\"professionalRole\">",
+        "<input id=\"crwSpecialtyOrField\" name=\"specialtyOrField\">"
+      ],
+      "targetsUnder24px": 17,
+      "targetsUnder44px": 27
+    },
+    "prefers_reduced_motion_css": {
+      "style.css": 1,
+      "studio.css": 2,
+      "praxis-pilot.css": 1,
+      "insitu.css": 1
+    }
+  }
+}
