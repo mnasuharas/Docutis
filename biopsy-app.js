@@ -1,525 +1,368 @@
-/* Biopsy & Excision outpatient resident atlas. Presentation only; content lives in biopsy-data.js. */
-(function () {
+/* Lazy outpatient workstation. Keep all styling local to the module. */
+(() => {
   "use strict";
   const root = document.getElementById("biopsyExcisionApp");
-  if (!root) return;
+  const data = window.DOCUTIS_BIOPSY_DATA;
+  if (!root || !data) return;
+  const {labels, tabs} = data;
+  let active = 0, weight = "70", site = 0;
+  const answers = [];
+  const lang = () => ["de","tr"].includes(document.documentElement.lang) ? document.documentElement.lang : "en";
+  const local = value => value[lang()];
+  const number = value => value.toLocaleString(lang(), {maximumFractionDigits: 3});
 
-  const SVG_NS = "http://www.w3.org/2000/svg";
-  const state = {
-    activeIndex: 0,
-    miniCaseMargin: {},
-    miniCaseClosure: {},
-    miniCaseRevealed: {},
-    miniCaseNotice: {}
+  function add(parent, tag, text, attrs = {}) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text != null) node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+  const box = (parent, name) => add(parent,"div",null,{class:name});
+  const button = (parent, text, action) => {
+    const node = add(parent,"button",text,{type:"button"});
+    node.addEventListener("click",action);
+    return node;
   };
-
-  function lang() {
-    const value = document.documentElement.lang;
-    return value === "tr" || value === "de" ? value : "en";
+  function fold(parent, title) {
+    const node = add(parent,"details");
+    add(node,"summary",title);
+    return node;
   }
 
-  function german(en) {
-    if (lang() !== "de" || typeof en !== "string") return en;
-    const trimmed = en.trim();
-    const translated = window.DOCUTIS_LOCALE?.translate(en) || window.DOCUTIS_LOCALE?.translate(trimmed);
-    return translated ? en.replace(trimmed, () => translated.trim()) : en;
-  }
-
-  function pick(pair) {
-    if (!pair || typeof pair !== "object") return pair || "";
-    if (lang() === "tr") return pair.tr || pair.en || "";
-    if (lang() === "de") return pair.de || german(pair.en || "");
-    return pair.en || "";
-  }
-
-  function pickCells(pair) {
-    if (lang() === "tr") return pair.tr;
-    if (lang() === "de") return pair.de || pair.en.map(german);
-    return pair.en;
-  }
-
-  function say(en, tr, de) {
-    if (lang() === "tr") return tr;
-    if (lang() === "de") return de || german(en);
-    return en;
-  }
-
-  function add(parent, tag, text, className, attrs) {
-    const el = document.createElement(tag);
-    if (text != null && text !== "") el.textContent = text;
-    if (className) el.className = className;
-    if (attrs) Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-    if (parent) parent.appendChild(el);
-    return el;
-  }
-
-  function svgEl(tag, attrs, parent) {
-    const el = document.createElementNS(SVG_NS, tag);
-    if (attrs) Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
-    if (parent) parent.appendChild(el);
-    return el;
-  }
-
-  function renderEllipseRstlSvg(container) {
-    const grid = add(container, "div", "", "insitu-grid");
-    const c1 = add(grid, "div", "", "insitu-card");
-    add(c1, "h4", say("Schematic: Ellipse Geometry & Orientation", "Şematik: Elips Geometrisi ve Yönelim"), "insitu-card-title");
-    const svg1 = svgEl("svg", {
-      viewBox: "0 0 320 180",
-      width: "100%",
-      role: "img",
-      "aria-label": say("Schematic fusiform excision with 3:1 to 4:1 ratio, 30 degree apex angle, and 12 o'clock suture", "3:1-4:1 oranlı, 30 derece tepe açılı ve saat 12 sütürlü fuziform eksizyon şeması")
-    }, c1);
-    svg1.style.maxWidth = "320px";
-    svg1.style.height = "auto";
-    svg1.style.display = "block";
-
-    for (let y = 30; y <= 150; y += 30) {
-      svgEl("line", { x1: 15, y1: y, x2: 305, y2: y, stroke: "#cbd5e1", "stroke-dasharray": "5,4", "stroke-width": 1.5 }, svg1);
+  add(document.head,"style",`
+    #biopsyExcisionApp {max-width:1100px;margin:auto;color:var(--ac-ink);line-height:1.55;overflow-wrap:anywhere}
+    #biopsyExcisionApp * {box-sizing:border-box;min-width:0}
+    #biopsyExcisionApp :is(h2,h3,p,figure,dl,dd) {margin:0;color:inherit}
+    #biopsyExcisionModule:has(#bx-panel) {background:transparent;border:0;box-shadow:none;padding-inline:0}
+    #biopsyExcisionApp h2 {font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.04em;line-height:1.12;margin:.45rem 0}
+    #biopsyExcisionApp h3 {font-size:1.24rem;letter-spacing:-.02em;margin-bottom:.65rem}
+    #biopsyExcisionApp :is(.kicker,a,sup) {color:var(--ac-action);font-weight:700}
+    #biopsyExcisionApp .kicker {font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}
+    #biopsyExcisionApp :is(small,figcaption,.note) {display:block;color:var(--ac-muted);font-size:.84rem}
+    #biopsyExcisionApp [role=tablist] {display:flex;overflow-x:auto;gap:6px;scrollbar-width:thin;padding:6px 3px;margin:1.15rem 0}
+    #biopsyExcisionApp :is(button,input,select) {font:600 .92rem/1.35 system-ui;color:var(--ac-ink);background:var(--ac-panel);border:1px solid var(--ac-line);border-radius:14px;padding:10px 15px;margin:0;min-height:44px;max-width:100%}
+    #biopsyExcisionApp button {cursor:pointer}
+    #biopsyExcisionApp [role=tab] {flex:none;white-space:nowrap;border-radius:30px}
+    #biopsyExcisionApp button:is([aria-selected=true],.primary) {background:var(--ac-red);border-color:var(--ac-red);color:white}
+    #biopsyExcisionApp button:is(:hover,[aria-pressed=true]) {border-color:var(--ac-action)}
+    #biopsyExcisionApp :focus-visible {outline:3px solid var(--ac-action);outline-offset:1px}
+    #biopsyExcisionApp [role=tabpanel],#biopsyPocketCard {border-radius:22px;background:var(--ac-panel);padding:clamp(15px,3vw,32px);box-shadow:var(--ac-shadow)}
+    #biopsyExcisionApp :is(details,.block + .block) {border-top:1px solid var(--ac-line);margin-top:20px;padding-top:18px}
+    #biopsyExcisionApp summary {cursor:pointer;font-weight:700;padding:6px 0;min-height:40px}
+    #biopsyExcisionApp .row {display:grid;gap:6px 20px;padding:.8rem 0;font-size:.96rem}
+    #biopsyExcisionApp .row + .row {border-top:1px solid var(--ac-line)}
+    #biopsyExcisionApp sup {margin-left:.28em;font-size:.78em;line-height:0}
+    #biopsyExcisionApp sup a {text-decoration:none;padding:2px}
+    #biopsyExcisionApp .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px;margin:14px 0}
+    #biopsyExcisionApp svg {width:100%;max-width:440px;display:block;margin:auto;background:var(--ac-paper);border-radius:15px}
+    #biopsyExcisionApp figcaption {padding:8px 0}
+    #biopsyExcisionApp .photos button {width:100%;padding:0;overflow:hidden}
+    #biopsyExcisionApp img {width:100%;height:200px;object-fit:contain;display:block}
+    #biopsyExcisionApp .controls {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0;font-weight:600}
+    #biopsyExcisionApp input[type=number] {width:90px}
+    #biopsyExcisionApp input[type=range] {flex:1 1 150px;accent-color:var(--ac-red);padding:0}
+    #biopsyExcisionApp table {width:100%;table-layout:fixed;font-size:.91rem;border-collapse:collapse}
+    #biopsyExcisionApp :is(th,td) {text-align:left;background:transparent;color:inherit;padding:10px 4px;border:0;border-bottom:1px solid var(--ac-line)}
+    #biopsyExcisionApp th:first-child {width:46%}
+    #biopsyExcisionApp :is(thead,.alert,.result,.facts) {background:var(--ac-tint)}
+    #biopsyExcisionApp :is(.alert,.facts,.result) {padding:15px;border-radius:14px;margin-top:14px}
+    #biopsyExcisionApp .facts {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    #biopsyExcisionApp dt {font-size:.86rem;color:var(--ac-muted)}
+    #biopsyExcisionApp dd {font-weight:bold}
+    #biopsyExcisionApp .options {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    #biopsyExcisionApp .options button {text-align:left}
+    #biopsyExcisionApp .result:empty {display:none}
+    #biopsyExcisionApp li {padding:5px;scroll-margin-top:120px}
+    #biopsyPocketCard {margin-top:18px}
+    @media(min-width:760px) {
+      #biopsyExcisionApp .row:has(strong) {grid-template-columns: minmax(155px,26%) 1fr}
+      #biopsyExcisionApp .map {display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:start}
+      #biopsyExcisionApp .facts {grid-template-columns:repeat(4,1fr)}
     }
-    svgEl("path", { d: "M 40 90 Q 160 22 280 90 Q 160 158 40 90 Z", fill: "rgba(23,50,78,0.08)", stroke: "#17324e", "stroke-width": 2.5 }, svg1);
-    svgEl("circle", { cx: 160, cy: 90, r: 28, fill: "none", stroke: "#0f766e", "stroke-width": 1.5, "stroke-dasharray": "3,3" }, svg1);
-    svgEl("circle", { cx: 160, cy: 90, r: 16, fill: "#7c3f2c" }, svg1);
-    svgEl("line", { x1: 160, y1: 54, x2: 160, y2: 36, stroke: "#b91c1c", "stroke-width": 2.5 }, svg1);
-    const st = svgEl("text", { x: 168, y: 42, "font-size": 11, "font-weight": 700, fill: "#b91c1c", "font-family": "system-ui, sans-serif" }, svg1);
-    st.textContent = say("12h stitch", "Saat 12 sütürü");
-    const apex = svgEl("text", { x: 46, y: 78, "font-size": 11, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg1);
-    apex.textContent = "<=30°";
-    const ratio = svgEl("text", { x: 160, y: 170, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg1);
-    ratio.textContent = say("L:W = 3:1 to 4:1 · Parallel to RSTL", "U:G = 3:1–4:1 · RSTL'ye paralel");
-
-    const c2 = add(grid, "div", "", "insitu-card");
-    add(c2, "h4", say("Schematic: RSTL Map (Face & Trunk)", "Şematik: RSTL Haritası (Yüz ve Gövde)"), "insitu-card-title");
-    const svg2 = svgEl("svg", {
-      viewBox: "0 0 320 180",
-      width: "100%",
-      role: "img",
-      "aria-label": say("Schematic relaxed skin tension lines on the face and trunk", "Yüz ve gövdede gevşek deri gerilim çizgilerinin şematik görünümü")
-    }, c2);
-    svg2.style.maxWidth = "320px";
-    svg2.style.height = "auto";
-    svg2.style.display = "block";
-
-    svgEl("ellipse", { cx: 85, cy: 90, rx: 46, ry: 60, fill: "#f8fafc", stroke: "#475569", "stroke-width": 2 }, svg2);
-    svgEl("path", { d: "M 55 50 Q 85 45 115 50", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
-    svgEl("path", { d: "M 52 58 Q 85 53 118 58", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
-    svgEl("path", { d: "M 55 95 Q 48 112 58 128", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
-    svgEl("path", { d: "M 115 95 Q 122 112 112 128", fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
-    const fl = svgEl("text", { x: 85, y: 168, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg2);
-    fl.textContent = say("Face: follow creases", "Yüz: kırışıklık hatları");
-
-    svgEl("rect", { x: 185, y: 35, width: 95, height: 110, rx: 14, fill: "#f8fafc", stroke: "#475569", "stroke-width": 2 }, svg2);
-    for (let y = 55; y <= 125; y += 22) {
-      svgEl("path", { d: `M 195 ${y} Q 232 ${y + 8} 270 ${y}`, fill: "none", stroke: "#0f766e", "stroke-width": 1.8 }, svg2);
+    @media screen { #biopsyPocketCard.print-only {display:none} }
+    @media print {
+      #biopsyExcisionApp #biopsyPocketCard {display:block!important;color:black;background:white;font:10pt/1.3 system-ui;box-shadow:none;padding:0}
+      #biopsyPocketCard :is(button,sup) {display:none!important}
+      #biopsyExcisionApp #biopsyPocketCard .row {font-size:10pt;display:block}
+      #biopsyPocketCard strong {display:block}
+      #biopsyExcisionApp #biopsyPocketCard small {color:black}
     }
-    const tl = svgEl("text", { x: 232, y: 168, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#17324e", "font-family": "system-ui, sans-serif" }, svg2);
-    tl.textContent = say("Trunk: transverse arcs", "Gövde: transvers yaylar");
-  }
+  `);
 
-  function appendSupRefs(parent, citationIds, modId, sourceIndexMap, getDetails) {
-    const nums = [...new Set((citationIds || []).map(id => sourceIndexMap.get(id)).filter(Boolean))].sort((a, b) => a - b);
-    if (!nums.length) return;
-    const sup = add(parent, "sup", "", "biopsy-sup");
-    nums.forEach((num, idx) => {
-      if (idx > 0) add(sup, "span", ",");
-      const a = add(sup, "a", String(num), null, {
-        href: `#biopsy-src-${modId}-${num}`,
-        "aria-label": say("Source", "Kaynak") + " " + num
-      });
-      a.addEventListener("click", () => {
-        const details = getDetails();
-        if (details) details.open = true;
-      });
+  function diagram(parent, title, height, draw) {
+    const figure = add(parent,"figure");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    figure.appendChild(svg);
+    for (const [k,v] of Object.entries({viewBox:"0 0 320 "+height,role:"img","aria-label":title,
+      fill:"none",stroke:"currentColor","stroke-width":1.6,"stroke-linecap":"round","stroke-linejoin":"round"})) svg.setAttribute(k,v);
+    const accent = "var(--ac-action)";
+    function shape(tag, attrs) {
+      const node = document.createElementNS(svg.namespaceURI,tag);
+      Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));
+      svg.appendChild(node);
+      return node;
+    }
+    const path = (d,stroke="currentColor",fill="none",dash="none") => shape("path",{d,stroke,fill,"stroke-dasharray":dash});
+    const label = (x,y,text) => {
+      shape("text",{x,y,stroke:"none",fill:"currentColor","font-size":14,"font-weight":600,"text-anchor":"middle"}).textContent=text;
+    };
+    draw(path,label,accent);
+    add(figure,"figcaption",title);
+  }
+  function ellipse(parent,title) {
+    diagram(parent,title,176,(p,l,a)=>{
+      p("M27 85 C101 65 105 47 160 47 S219 65 293 85 C219 105 215 123 160 123 S101 105 27 85Z",a,"var(--ac-tint)");
+      p("M110 85H293 M160 47V123","currentColor","none","4 5");
+      p("M143 80 Q144 65 163 70 Q188 79 171 96 Q151 108 143 80Z",a,a);
+      p("M154 40L166 54M166 40L154 54 M27 139v10m0 -5H293m0 -5v10");
+      l(160,28,"12 h"); l(82,90,"≈30°"); l(160,165,"3:1 – 4:1");
+    });
+  }
+  function tension(parent,title) {
+    diagram(parent,title,176,(p,l,a)=>{
+      p("M28 70C17 -1 135 -3 124 70Q118 125 76 140Q35 125 28 70Z M45 69q10 -6 20 0M87 69q10 -6 20 0M76 74l-4 13h8M64 106q12 4 24 0");
+      p("M214 19q0 12 -37 16l-15 43 18 6 12 -22Q205 106 189 145H275Q259 106 272 62l12 22 18 -6 -15 -43Q250 31 250 19M213 32q19 19 38 0");
+      p("M49 38q27 -7 54 0M44 47q32 -6 64 0M42 57q34 -6 68 0M42 65l-9 -4M42 72l-9 5M110 65l9 -4M110 72l9 5M62 84l-13 20M90 84l13 20M66 119h20",a);
+      for (let y=52;y<140;y+=14) p("M202 "+y+" q30 10 60 0",a);
+      l(158,163,"RSTL");
+    });
+  }
+  function danger(parent) {
+    diagram(parent,local(data.zones[0]),261,(p,l,a)=>{
+      p("M94 209L109 153C44 83 102 12 171 24Q234 32 231 91L226 102L245 130L231 134L234 151L227 158Q237 188 212 188L173 181L173 213L224 238M94 209L47 238", "currentColor","var(--ac-panel)");
+      p("M131 113C104 82 101 143 126 138L131 121M200 100q11 -8 21 0M204 86l18 2M214 151h18M126 141L98 228M131 143L156 224");
+      p("M134 110L196 62M127 135Q142 207 217 171M116 171L75 203","#268b89","none","5 3");
+      p("M134 132Q142 94 132 66L145 42M133 68L111 51M184 183Q182 157 210 137L219 106",a);
+      p("M132 116L209 144","#c88a26");
+      [[177,64],[159,194],[81,179],[119,79],[202,123],[169,119]].forEach(([x,y],i)=>l(x,y,i+1));
+      l(255,35,"VII · XI");
+    });
+  }
+  function suture(parent,title,i) {
+    diagram(parent,title,138,(p,l,a)=>{
+      p("M15 52H126Q145 52 152 33L160 49L168 33Q175 52 194 52H305V117H15Z","var(--ac-muted)","var(--ac-tint)");
+      p("M15 65H124Q142 65 153 49M167 49Q178 65 196 65H305M160 49V116","var(--ac-muted)","none","4 4");
+      p(["M160 98C99 101 101 59 150 60L170 60C219 59 221 101 160 98M154 92l12 12M166 92l-12 12",
+        "M110 44C105 113 215 113 210 44L174 28H146L110 44M104 38l12 12M116 38l-12 12",
+        "M71 42C75 133 245 133 249 42L182 44Q160 84 138 44L71 42M65 36l12 12M77 36L65 48"][i],a);
+      p("M142 27l7 -10 4 8M178 27l-7 -10 -4 8",a);
     });
   }
 
-  function render() {
-    const data = window.DOCUTIS_BIOPSY_DATA;
-    if (!data) return;
+  function calculator(parent) {
+    const controls = box(parent,"controls");
+    add(controls,"label",local(labels.kg),{for:"bx-weight"});
+    const input = add(controls,"input",null,{id:"bx-weight",type:"number",inputmode:"decimal",min:30,max:200,step:"0.1"});
+    const slider = add(controls,"input",null,{type:"range",min:30,max:200,step:"0.1","aria-label":local(labels.kg)});
+    input.value = weight;
+    const output = add(parent,"div",null,{"aria-live":"polite"});
+    function update() {
+      output.replaceChildren();
+      weight = input.value;
+      const kg = Number(weight);
+      const valid = kg >= 30 && kg <= 200 && Number.isInteger(kg * 10);
+      input.setAttribute("aria-invalid",!valid);
+      if (!valid) {
+        add(output,"p",local(labels.invalid));
+        return;
+      }
+      slider.value = weight;
+      const table = add(output,"table",null,{"aria-label":local(data.dose[0])});
+      const header = add(add(table,"thead"),"tr");
+      [local(labels.drug),"mg","mL"].forEach(text=>add(header,"th",text,{scope:"col"}));
+      const body = add(table,"tbody");
+      for (const [name,rates,cap,strengths] of data.drugs) {
+        for (const strength of strengths) {
+          const row = add(body,"tr");
+          const percent = number(strength/10);
+          const concentration = lang()==="tr" ? "%"+percent : percent+"%";
+          const agent = local(name);
+          const label = agent.includes("{strength}") ? agent.replace("{strength}",concentration) : agent+" "+concentration;
+          const title = add(row,"th",label,{scope:"row"});
+          add(title,"small",rates.map(number).join("–")+" mg/kg · ≤"+cap+" mg");
+          const amounts = rates.map(rate=>Math.min(cap,kg*rate));
+          // Truncate at hundredths rather than rounding a volume above its limit.
+          for (const divisor of [1,strength]) {
+            const values = amounts.map(mg=>number(Math.floor(mg*100/divisor+1e-9)/100));
+            add(row,"td",[...new Set(values)].join("–"));
+          }
+        }
+      }
+    }
+    input.addEventListener("input",update);
+    slider.addEventListener("input",()=>{input.value=slider.value; update();});
+    update();
+  }
 
-    const sourceMap = new Map(data.sources.map(s => [s.id, s]));
-    const photos = data.photos || {};
+  function selector(parent) {
+    const controls = box(parent,"controls");
+    add(controls,"label",local(labels.site),{for:"bx-site"});
+    const select = add(controls,"select",null,{id:"bx-site"});
+    data.sites.forEach(([title],index)=>add(select,"option",local(title),{value:index}));
+    select.value = String(site);
+    const fields = add(parent,"dl",null,{class:"facts","aria-live":"polite"});
+    function update() {
+      fields.replaceChildren();
+      site = Number(select.value);
+      const [,deep,skin,arc,days] = data.sites[site];
+      const values = [deep,skin,local(labels.needle)+" · "+arc,days];
+      local(labels.fields).split("|").forEach((label,i)=>{
+        const field = box(fields,"field");
+        add(field,"dt",label);
+        add(field,"dd",values[i]);
+      });
+    }
+    select.addEventListener("change",update);
+    update();
+  }
+
+  function gallery(parent,keys) {
+    const photos = keys.map(k=>data.photos[k]).filter(photo=>!window.DOCUTIS_QUARANTINE?.isHidden(photo.src));
+    if (!photos.length) return;
+    const grid = box(fold(parent,local(labels.gallery)),"grid photos");
+    for (const photo of photos) {
+      const title = ({de:photo.titleDe,tr:photo.titleTr,en:photo.title})[lang()];
+      const figure = add(grid,"figure");
+      const open = button(figure,null,()=>window.DOCUTIS_VIEWER?.openModal({...photo,title,alt:title},{title,lang:lang(),disclosed:true}));
+      add(open,"img",null,{src:photo.src,alt:title,loading:"lazy"});
+      const caption = add(figure,"figcaption");
+      add(caption,"a",title,{href:photo.sourceUrl});
+      add(caption,"span"," · "+photo.creator+" · "+local(labels.adapted)+" · ");
+      add(caption,"a",photo.license,{href:photo.licenseUrl});
+    }
+  }
+
+  function render(focusTab=false) {
     root.replaceChildren();
-
-    const header = add(root, "header", "", "insitu-header");
-    add(header, "p", say("Outpatient Surgery · Resident Atlas", "Poliklinik Cerrahisi · Asistan Atlası"), "eyebrow");
-    add(header, "h2", say("Biopsy & Excision", "Biyopsi ve Eksizyon"));
-    add(header, "p", say(
-      "Photo-led outpatient surgical atlas for dermatology residents. Clinical recommendations follow published guidelines and open-access surgical references.",
-      "Dermatoloji asistanları için fotoğraf odaklı poliklinik cerrahisi atlası. Klinik öneriler güncel kılavuzlara ve açık erişimli cerrahi kaynaklara dayanır."
-    ), "insitu-lead");
-
-    const banner = add(header, "div", "", "insitu-banner");
-    add(banner, "p", pick(data.disclaimer), "insitu-disclaimer", { role: "note" });
-
-    const tabs = add(root, "div", "", "insitu-tabs", {
-      role: "tablist",
-      "aria-label": say("Biopsy and excision modules", "Biyopsi ve eksizyon modülleri")
-    });
-    tabs.style.gridTemplateColumns = "repeat(auto-fit, minmax(170px, 1fr))";
-
-    data.modules.forEach((mod, idx) => {
-      const selected = idx === state.activeIndex;
-      const btn = add(tabs, "button", "", "insitu-tab", {
-        type: "button",
-        role: "tab",
-        id: "biopsy-tab-" + mod.id,
-        "aria-selected": String(selected),
-        "aria-controls": "biopsy-panel-" + mod.id,
-        tabindex: selected ? "0" : "-1"
-      });
-      add(btn, "span", String(mod.number), "insitu-tab-number");
-      add(btn, "span", pick(mod.title));
-      btn.addEventListener("click", () => {
-        state.activeIndex = idx;
-        render();
-        document.getElementById("biopsy-tab-" + mod.id)?.focus();
-      });
-      btn.addEventListener("keydown", event => {
-        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+    add(root,"p",local(labels.sub),{class:"kicker"});
+    add(root,"h2",local(labels.title));
+    add(root,"p",local(labels.note),{class:"note",role:"note"});
+    const strip = add(root,"div",null,{role:"tablist","aria-label":local(labels.sub)});
+    const buttons = tabs.map((title,i)=>{
+      function activate(index) {
+        active = (index+tabs.length)%tabs.length;
+        render(true);
+      }
+      const tab = button(strip,local(title),()=>activate(i));
+      tab.setAttribute("role","tab");
+      tab.setAttribute("id","bx-tab-"+i);
+      tab.setAttribute("aria-controls","bx-panel");
+      tab.setAttribute("aria-selected",i===active);
+      tab.setAttribute("tabindex",i===active ? 0 : -1);
+      tab.addEventListener("keydown",event=>{
+        const index = {ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[event.key];
+        if (index === undefined) return;
         event.preventDefault();
-        const total = data.modules.length;
-        if (event.key === "ArrowRight") state.activeIndex = (idx + 1) % total;
-        else if (event.key === "ArrowLeft") state.activeIndex = (idx - 1 + total) % total;
-        else if (event.key === "Home") state.activeIndex = 0;
-        else if (event.key === "End") state.activeIndex = total - 1;
-        render();
-        document.getElementById("biopsy-tab-" + data.modules[state.activeIndex].id)?.focus();
+        activate(index);
       });
+      return tab;
     });
-
-    const mod = data.modules[state.activeIndex] || data.modules[0];
-    const sourceIndexMap = new Map(mod.sourceIds.map((id, idx) => [id, idx + 1]));
-    let sourceDetails = null;
-    const getDetails = () => sourceDetails;
-
-    const panel = add(root, "section", "", "insitu-panel", {
-      role: "tabpanel",
-      id: "biopsy-panel-" + mod.id,
-      "aria-labelledby": "biopsy-tab-" + mod.id,
-      tabindex: "0"
-    });
-
-    add(panel, "h3", `${mod.number}. ${pick(mod.title)}`, "insitu-part-title");
-    add(panel, "p", pick(mod.summary), "insitu-lead");
-
-    function renderStepList(container, steps) {
-      const seq = add(container, "ol", "", "biopsy-steps");
-      steps.forEach((step, idx) => {
-        const photo = step.photoId ? photos[step.photoId] : null;
-        const li = add(seq, "li", "", "biopsy-step-card");
-        if (photo) {
-          const fig = add(li, "figure", "", "biopsy-step-figure");
-          add(fig, "img", "", "biopsy-step-img", {
-            src: photo.src,
-            width: String(photo.width),
-            height: String(photo.height),
-            alt: pick(step.alt),
-            loading: "lazy"
-          });
-          const cap = add(fig, "figcaption", "", "biopsy-step-caption");
-          add(cap, "span", String(idx + 1), "biopsy-step-num", { "aria-hidden": "true" });
-          const txt = add(cap, "span", pick(step.caption), "biopsy-step-text");
-          if (step.citationIds) appendSupRefs(txt, step.citationIds, mod.id, sourceIndexMap, getDetails);
-          const credit = add(fig, "p", `${photo.creator} · `, "biopsy-step-credit");
-          add(credit, "a", photo.license, null, { href: photo.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
-          if (/BY-SA/i.test(photo.license || "")) {
-            add(credit, "span", say(` · Adapted — licensed under ${photo.license}`, ` · Düzenlendi — ${photo.license} ile lisanslıdır`, ` · Bearbeitet — lizenziert unter ${photo.license}`));
-          }
-        } else {
-          const cap = add(li, "div", "", "biopsy-step-caption");
-          add(cap, "span", String(idx + 1), "biopsy-step-num", { "aria-hidden": "true" });
-          const txt = add(cap, "span", pick(step.caption), "biopsy-step-text");
-          if (step.citationIds) appendSupRefs(txt, step.citationIds, mod.id, sourceIndexMap, getDetails);
+    const panel = add(root,"div",null,{role:"tabpanel",id:"bx-panel","aria-labelledby":"bx-tab-"+active,tabindex:0});
+    const refs = new Map();
+    const bibliography = document.createElement("details");
+    add(bibliography,"summary",local(labels.sources));
+    const list = add(bibliography,"ol");
+    function cite(node,ids) {
+      const sup = add(node,"sup");
+      ids.split(" ").forEach((key,i)=>{
+        const id = "bx-ref-"+key;
+        if (!refs.has(key)) {
+          const [label,url] = data.sources[key];
+          const item = add(list,"li",null,{id,tabindex:-1});
+          add(item,"a",label,{href:url,target:"_blank",rel:"noopener noreferrer"});
+          refs.set(key,{item,num:refs.size+1});
         }
-      });
-    }
-
-    if (mod.steps && mod.steps.length) {
-      add(panel, "h4", say("Key steps", "Temel adımlar", "Wichtige Schritte"), "insitu-subtitle");
-      renderStepList(panel, mod.steps);
-    }
-
-    if (mod.techniques && mod.techniques.length) {
-      mod.techniques.forEach(tech => {
-        const sec = add(panel, "section", "", "biopsy-technique-section");
-        add(sec, "h4", pick(tech.title), "insitu-subtitle");
-        const metaGrid = add(sec, "div", "", "insitu-grid");
-        const indCard = add(metaGrid, "article", "", "insitu-card");
-        add(indCard, "h5", say("Indication", "Endikasyon", "Indikation"), "insitu-card-title");
-        const indP = add(indCard, "p", pick(tech.indication));
-        if (tech.indicationCitations) appendSupRefs(indP, tech.indicationCitations, mod.id, sourceIndexMap, getDetails);
-
-        const contraCard = add(metaGrid, "article", "", "insitu-card");
-        add(contraCard, "h5", say("When NOT to use", "Ne zaman UYGULANMAZ", "Wann NICHT anwenden"), "insitu-card-title");
-        const contraP = add(contraCard, "p", pick(tech.contraindication));
-        if (tech.contraindicationCitations) appendSupRefs(contraP, tech.contraindicationCitations, mod.id, sourceIndexMap, getDetails);
-
-        if (tech.equipment && tech.equipment.length) {
-          const eqBox = add(sec, "div", "", "insitu-card");
-          add(eqBox, "h5", say("Equipment", "Gerekli malzemeler", "Instrumentarium"), "insitu-card-title");
-          const ul = add(eqBox, "ul", "", "insitu-facts");
-          tech.equipment.forEach(item => add(ul, "li", pick(item)));
-        }
-        if (tech.steps && tech.steps.length) {
-          add(sec, "h5", say("Step-by-step", "Adım adım uygulama", "Schrittweise Durchführung"), "insitu-card-title");
-          renderStepList(sec, tech.steps);
-        }
-        if (tech.pitfalls && tech.pitfalls.length) {
-          const det = add(sec, "details", "", "insitu-callout insitu-outcome-biopsy");
-          add(det, "summary", say("Common pitfalls", "Sık hatalar", "Häufige Fehler"));
-          const ul = add(det, "ul", "", "insitu-facts");
-          tech.pitfalls.forEach(item => add(ul, "li", pick(item)));
-        }
-        if (tech.refer && tech.refer.length) {
-          const det = add(sec, "details", "", "insitu-callout biopsy-refer-box");
-          add(det, "summary", say("When to refer", "Ne zaman sevk edilmeli", "Wann überweisen"));
-          const ul = add(det, "ul", "", "insitu-facts");
-          tech.refer.forEach(item => add(ul, "li", pick(item)));
-        }
-      });
-    }
-
-    if (mod.svg === "ellipse-rstl") renderEllipseRstlSvg(panel);
-
-    if (mod.cards && mod.cards.length) {
-      const grid = add(panel, "div", "", "insitu-grid");
-      mod.cards.forEach(card => {
-        const box = add(grid, "article", "", "insitu-card");
-        add(box, "h4", pick(card.title), "insitu-card-title");
-        const p = add(box, "p", pick(card.body));
-        if (card.citationIds) appendSupRefs(p, card.citationIds, mod.id, sourceIndexMap, getDetails);
-      });
-    }
-
-    function renderTable(tbl, tIdx) {
-      const captionId = `biopsy-tbl-${mod.id}-${tIdx}`;
-      const wrap = add(panel, "div", "", "nachsorge-table-wrap", {
-        tabindex: "0",
-        role: "region",
-        "aria-labelledby": captionId
-      });
-      const table = add(wrap, "table", "", "insitu-table");
-      const caption = add(table, "caption", pick(tbl.title), "biopsy-table-caption", { id: captionId });
-      if (tbl.citationIds) appendSupRefs(caption, tbl.citationIds, mod.id, sourceIndexMap, getDetails);
-      const thead = add(table, "thead");
-      const headRow = add(thead, "tr");
-      const headers = pickCells(tbl.headers);
-      headers.forEach(h => add(headRow, "th", h, null, { scope: "col" }));
-
-      const tbody = add(table, "tbody");
-      tbl.rows.forEach(row => {
-        const tr = add(tbody, "tr");
-        const cells = pickCells(row.cells);
-        cells.forEach((cell, cIdx) => {
-          if (cIdx === 0) add(tr, "th", cell, null, { scope: "row" });
-          else add(tr, "td", cell);
+        const {item,num} = refs.get(key);
+        if (i) add(sup,"span",",");
+        const link = add(sup,"a",num,{href:"#"+id,"aria-label":local(labels.sources)+" "+num});
+        link.addEventListener("click",e=>{
+          e.preventDefault();
+          bibliography.open = true;
+          item.focus();
+          item.scrollIntoView?.({block:"center"});
         });
       });
     }
-
-    const tableList = [];
-    if (mod.table) tableList.push(mod.table);
-    if (mod.tables && mod.tables.length) tableList.push(...mod.tables);
-    tableList.forEach((tbl, tIdx) => renderTable(tbl, tIdx));
-
-    if (mod.miniCases && mod.miniCases.length) {
-      const mcSection = add(panel, "section", "", "biopsy-minicases-section", { id: `biopsy-minicases-${mod.id}` });
-      add(mcSection, "h4", say(
-        "Clinical Surgical Mini-Cases (Self-Check)",
-        "Klinik Cerrahi Mini Vakalar (Öz-Değerlendirme)",
-        "Klinische chirurgische Fallübungen (Selbsttest)"
-      ), "insitu-subtitle");
-      add(mcSection, "p", say(
-        "Choose the guideline margin/method and closure approach for each scenario, then reveal the qualitative surgical review. No score or pass mark is recorded.",
-        "Her senaryo için kılavuza uygun sınır/yöntem ve kapatma yaklaşımını seçin, ardından nitel cerrahi değerlendirmeyi açın. Puan veya geçme notu tutulmaz.",
-        "Wählen Sie für jedes Szenario Sicherheitsabstand/Verfahren und Wundverschluss und blenden Sie dann die qualitative Auswertung ein. Es werden keine Punkte vergeben."
-      ), "insitu-lead");
-
-      const mcGrid = add(mcSection, "div", "", "insitu-grid");
-      mod.miniCases.forEach(mc => {
-        const card = add(mcGrid, "article", "", "insitu-card", { id: `biopsy-mc-${mc.id}` });
-        add(card, "h5", pick(mc.title), "insitu-card-title");
-        add(card, "p", pick(mc.vignette));
-
-        const chosenMargin = state.miniCaseMargin[mc.id] || "";
-        const chosenClosure = state.miniCaseClosure[mc.id] || "";
-        const revealed = Boolean(state.miniCaseRevealed[mc.id]);
-
-        const renderChoiceGroup = (kind, question, options, selectedId) => {
-          const fs = add(card, "fieldset", "", "insitu-fieldset");
-          add(fs, "legend", pick(question));
-          const list = add(fs, "div", "", "insitu-answers");
-          options.forEach(opt => {
-            const isSelected = selectedId === opt.id;
-            const btnId = `biopsy-mc-${mc.id}-${kind}-${opt.id}`;
-            const btn = add(list, "button", pick(opt.label), `insitu-button insitu-answer${isSelected ? " insitu-active" : ""}`, {
-              type: "button",
-              id: btnId,
-              "aria-pressed": String(isSelected)
-            });
-            btn.addEventListener("click", () => {
-              if (kind === "margin") state.miniCaseMargin[mc.id] = opt.id;
-              else state.miniCaseClosure[mc.id] = opt.id;
-              state.miniCaseNotice[mc.id] = false;
-              render();
-              document.getElementById(btnId)?.focus();
-            });
-          });
-        };
-
-        renderChoiceGroup("margin", mc.marginQuestion, mc.marginOptions, chosenMargin);
-        renderChoiceGroup("closure", mc.closureQuestion, mc.closureOptions, chosenClosure);
-
-        const actions = add(card, "div", "", "insitu-row");
-        const checkBtnId = `biopsy-mc-${mc.id}-check`;
-        const checkBtn = add(actions, "button", say(
-          "Check surgical plan",
-          "Cerrahi planı kontrol et",
-          "OP-Plan prüfen"
-        ), "insitu-button insitu-primary", { type: "button", id: checkBtnId });
-        checkBtn.addEventListener("click", () => {
-          if (!state.miniCaseMargin[mc.id] || !state.miniCaseClosure[mc.id]) {
-            state.miniCaseNotice[mc.id] = true;
-          } else {
-            state.miniCaseNotice[mc.id] = false;
-            state.miniCaseRevealed[mc.id] = true;
-          }
-          render();
-          document.getElementById(checkBtnId)?.focus();
-        });
-
-        if (chosenMargin || chosenClosure || revealed) {
-          const resetBtnId = `biopsy-mc-${mc.id}-reset`;
-          const resetBtn = add(actions, "button", say(
-            "Reset case",
-            "Vakayı sıfırla",
-            "Fall zurücksetzen"
-          ), "insitu-button", { type: "button", id: resetBtnId });
-          resetBtn.addEventListener("click", () => {
-            delete state.miniCaseMargin[mc.id];
-            delete state.miniCaseClosure[mc.id];
-            delete state.miniCaseRevealed[mc.id];
-            delete state.miniCaseNotice[mc.id];
-            render();
-            document.getElementById(checkBtnId)?.focus();
-          });
+    function row(parent,value,ids) {
+      const parts = local(value).split("|");
+      const line = box(parent,"row");
+      if (parts.length>1) add(line,"strong",parts.shift());
+      const body = add(line,"p",parts[0]);
+      if (ids) cite(body,ids);
+    }
+    function section(content,refsByRow,collapsed=false,widget=null) {
+      const title = local(content[0]);
+      const node = collapsed ? fold(panel,title) : box(panel,"block");
+      if (!collapsed) add(node,"h3",title);
+      if (widget) widget(node);
+      content.slice(1).forEach((value,i)=>row(node,value,Array.isArray(refsByRow)?refsByRow[i]:refsByRow));
+      return node;
+    }
+    if (active===0) {
+      section(data.plan,["diagnosis","skin"]);
+      section(data.geometry,["ellipse","tension"],false,node=>{
+        const grid = box(node,"grid");
+        ellipse(grid,local(data.geometry[1]).split("|")[0]);
+        tension(grid,local(data.geometry[2]).split("|")[0]);
+      });
+      const zone = fold(panel,local(data.zones[0]));
+      const map = box(zone,"map");
+      danger(map);
+      const key = box(map,"legend");
+      data.zones.slice(1).forEach((value,i)=>row(key,value,["face","face","neck","face","face","duct"][i]));
+      section(data.prevention,["blood","blood","blood","blood","pre","endo pre"],true);
+      gallery(panel,["marking-melanoma","marking-defect","nail-melanoma","acral-sole"]);
+    } else if (active===1) {
+      section(data.dose,["doses ropi pril toxicity","pril doses"],false,calculator);
+      const alert = section(data.rescue,"last");
+      alert.setAttribute("class","block alert");
+      section(data.blocks,["buffer","blocks","repair"],true);
+      section(data.procedures,"skin",true);
+      gallery(panel,["punch-4mm","punch-defects","punch-formalin","curettage-melanoma"]);
+    } else if (active===2) {
+      section(data.closure,"needle repair",false,selector);
+      section(data.layers,["post","needle","needle","needle"],false,node=>{
+        const grid = box(node,"grid");
+        data.layers.slice(2).forEach((value,i)=>suture(grid,local(value).split("|")[0],i));
+      });
+      section(data.ladder,["recon","recon","recon","graft"],true);
+      section(data.after,["post","post","post","post","scar"],true);
+      gallery(panel,["simple-interrupted","primary-closure","eyelid-suturing","scalp-closure","shoulder-closure","scalp-defect","scalp-healed"]);
+    } else if (active===3) {
+      section(data.oncology,["bcc","bcc mohs","aad scc","aad scc","diagnosis","esmo mm"]);
+      section(data.pathology,["mohs","skin","mm aad"],true);
+      gallery(panel,["specimen-formalin","gross-sectioning","orientation-ink","bread-loafing","mohs-ear"]);
+    } else {
+      data.cases.forEach(([correct,source,content],index)=>{
+        const [prompt,a,b,reason] = local(content).split("|");
+        const item = fold(panel,(index+1)+". "+prompt);
+        const options = box(item,"options");
+        const result = add(item,"div",null,{class:"result",role:"status"});
+        const choices = [a,b].map((text,i)=>button(options,text,()=>answer(i)));
+        function answer(i) {
+          answers[index] = i;
+          choices.forEach((choice,n)=>choice.setAttribute("aria-pressed",i===n));
+          result.replaceChildren();
+          add(result,"strong",local(correct===i?labels.yes:labels.no)+" ");
+          add(result,"span",reason);
+          cite(result,source);
         }
-
-        const live = add(card, "div", "", "", { role: "status", "aria-live": "polite" });
-        if (state.miniCaseNotice[mc.id]) {
-          add(live, "p", say(
-            "Select both a margin/method option and a closure option before checking.",
-            "Kontrol etmeden önce hem sınır/yöntem hem de kapatma seçeneğini işaretleyin.",
-            "Bitte wählen Sie vor der Prüfung sowohl Abstand/Verfahren als auch Wundverschluss aus."
-          ), "insitu-callout biopsy-refer-box");
-        } else if (revealed) {
-          const marginOk = chosenMargin === mc.correctMarginId;
-          const closureOk = chosenClosure === mc.correctClosureId;
-          const bothOk = marginOk && closureOk;
-          const box = add(live, "div", "", `insitu-callout ${bothOk ? "insitu-outcome-follow-up" : "insitu-outcome-biopsy"}`);
-          const findLabel = (opts, id) => {
-            const hit = opts.find(o => o.id === id);
-            return hit ? pick(hit.label) : "";
-          };
-          const mLine = add(box, "p", "", marginOk ? "insitu-result-ok" : "insitu-result-miss");
-          add(mLine, "strong", marginOk
-            ? say("✓ Margin & method: concordant with guidelines.", "✓ Sınır ve yöntem: kılavuzla uyumlu.", "✓ Abstand & Verfahren: leitliniengerecht.")
-            : say("! Margin & method: review guideline option — ", "! Sınır ve yöntem: kılavuz seçeneğini gözden geçirin — ", "! Abstand & Verfahren: Leitlinienoption prüfen — ")
-          );
-          if (!marginOk) add(mLine, "span", findLabel(mc.marginOptions, mc.correctMarginId));
-
-          const cLine = add(box, "p", "", closureOk ? "insitu-result-ok" : "insitu-result-miss");
-          add(cLine, "strong", closureOk
-            ? say("✓ Closure / next step: appropriate.", "✓ Kapatma / sonraki adım: uygun.", "✓ Wundverschluss / nächster Schritt: passend.")
-            : say("! Closure / next step: review preferred approach — ", "! Kapatma / sonraki adım: önerilen yaklaşımı gözden geçirin — ", "! Wundverschluss / nächster Schritt: bevorzugte Option prüfen — ")
-          );
-          if (!closureOk) add(cLine, "span", findLabel(mc.closureOptions, mc.correctClosureId));
-
-          const rat = add(box, "p", pick(mc.rationale));
-          if (mc.citationIds) appendSupRefs(rat, mc.citationIds, mod.id, sourceIndexMap, getDetails);
-        }
+        if (answers[index]!==undefined) answer(answers[index]);
       });
     }
-
-    if (mod.pitfalls) {
-      const box = add(panel, "aside", "", "insitu-callout insitu-outcome-biopsy");
-      add(box, "h4", pick(mod.pitfalls.title), "insitu-card-title");
-      const ul = add(box, "ul", "", "insitu-facts");
-      mod.pitfalls.items.forEach(item => add(ul, "li", pick(item)));
-    }
-
-    if (mod.refer) {
-      const box = add(panel, "aside", "", "insitu-callout biopsy-refer-box");
-      add(box, "h4", pick(mod.refer.title), "insitu-card-title");
-      const ul = add(box, "ul", "", "insitu-facts");
-      mod.refer.items.forEach(item => add(ul, "li", pick(item)));
-    }
-
-    // Sources for this module (collapsed by default)
-    sourceDetails = add(panel, "details", "", "insitu-source-list", { id: `biopsy-sources-${mod.id}` });
-    add(sourceDetails, "summary", say("Sources", "Kaynaklar", "Quellen"));
-    const ol = add(sourceDetails, "ol", "", "biopsy-sources-list");
-    mod.sourceIds.forEach((id, idx) => {
-      const s = sourceMap.get(id);
-      if (!s) return;
-      const li = add(ol, "li", "", null, { id: `biopsy-src-${mod.id}-${idx + 1}` });
-      add(li, "strong", `[${idx + 1}] ${s.short} — `);
-      add(li, "span", `${s.title} (${s.authors}, ${s.year}). `);
-      add(li, "a", s.url, null, { href: s.url, target: "_blank", rel: "noopener noreferrer" });
-    });
-
-    if (data.pocketCard) {
-      const pc = add(root, "section", "", "insitu-panel biopsy-pocket-card", { id: "biopsyPocketCard" });
-      const bar = add(pc, "div", "", "insitu-flow-bar");
-      add(bar, "h3", pick(data.pocketCard.title), "insitu-part-title");
-      const actions = add(bar, "div", "", "insitu-flow-actions insitu-print-hide");
-      const printBtn = add(actions, "button", pick(data.pocketCard.printButton), "insitu-button insitu-primary", { type: "button" });
-      printBtn.addEventListener("click", () => { if (typeof window.print === "function") window.print(); });
-      add(actions, "span", pick(data.pocketCard.printHint), "insitu-muted");
-      const pGrid = add(pc, "div", "", "insitu-grid");
-      data.pocketCard.cards.forEach(card => {
-        const box = add(pGrid, "article", "", "insitu-card");
-        add(box, "h4", pick(card.title), "insitu-card-title");
-        const ul = add(box, "ul", "", "insitu-facts");
-        card.items.forEach(item => add(ul, "li", pick(item)));
-      });
-    }
-
-    const photoEntries = Object.entries(photos);
-    if (photoEntries.length) {
-      const gal = add(root, "details", "", "insitu-source-list biopsy-atlas-gallery", { id: "biopsyAtlasGallery" });
-      add(gal, "summary", say(
-        `Atlas Photo Index (${photoEntries.length} open-licence clinical & surgical photos)`,
-        `Atlas Fotoğraf Dizini (${photoEntries.length} açık lisanslı klinik ve cerrahi fotoğraf)`,
-        `Atlas-Bildverzeichnis (${photoEntries.length} offen lizenzierte klinische und chirurgische Fotos)`
-      ));
-      const gGrid = add(gal, "div", "", "insitu-grid");
-      photoEntries.forEach(([, p]) => {
-        const title = lang() === "de" ? p.titleDe || p.title : p.title;
-        const card = add(gGrid, "article", "", "insitu-card");
-        add(card, "img", "", "biopsy-step-img", {
-          src: p.src,
-          width: String(p.width),
-          height: String(p.height),
-          alt: title,
-          loading: "lazy"
-        });
-        add(card, "h5", title, "insitu-card-title");
-        const meta = add(card, "p", `${p.creator} · `, "biopsy-step-credit");
-        add(meta, "a", p.license, null, { href: p.licenseUrl, target: "_blank", rel: "noopener noreferrer" });
-        if (/BY-SA/i.test(p.license || "")) {
-          add(meta, "span", say(` · Adapted — licensed under ${p.license}`, ` · Düzenlendi — ${p.license} ile lisanslıdır`, ` · Bearbeitet — lizenziert unter ${p.license}`));
-        }
-      });
-    }
-
-    add(root, "p", pick(data.disclaimer), "insitu-disclaimer insitu-disclaimer-foot", { role: "note" });
+    // The browser print command must also work from the four reference tabs.
+    const card = add(root,"div",null,{id:"biopsyPocketCard",class:active===4 ? "" : "print-only"});
+    add(card,"h3",local(labels.sub)+" · "+local(labels.pocket));
+    data.pocket.forEach((entry,i)=>row(card,entry,active===4 && ["blood pre","bcc aad diagnosis esmo","post skin"][i]));
+    // Preserve the shared print disclaimer hook.
+    add(card,"small",local(labels.note),{class:"insitu-banner"});
+    button(card,local(labels.print),()=>window.print()).setAttribute("class","primary");
+    root.appendChild(bibliography);
+    if (focusTab) buttons[active].focus({preventScroll:true});
+    if (focusTab || active) buttons[active].scrollIntoView?.({block:"nearest",inline:"nearest"});
   }
-
-  window.addEventListener("docutis:locale-ready", render);
-  const langSelect = document.getElementById("docutisLanguage");
-  if (langSelect) langSelect.addEventListener("change", render);
-
+  window.addEventListener("docutis:locale-ready",()=>render());
+  document.getElementById("docutisLanguage")?.addEventListener("change",()=>render());
   render();
-}());
+})();
