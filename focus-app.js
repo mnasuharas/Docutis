@@ -406,7 +406,10 @@
     return list.find(item => item.caseId === caseId) || null;
   }
 
-  function buildQueueForMode(mode) {
+  // A session shows each lesion once, even if the library holds two records of it.
+  const onePerLesion = (ids, keep) => win?.DOCUTIS_LESIONS?.unique(ids, keep) ?? ids;
+
+  function buildQueueForMode(mode, keep) {
     const index = win?.DOCUTIS_CASE_INDEX || win?.DOCUTIS_CASES;
     const allCases = (index?.cases || []).filter(c => Array.isArray(c.images) && c.images.length > 0);
     const provMap = new Map((index?.pairProvenance || []).map(p => [p.caseId, p.provenance]));
@@ -437,7 +440,7 @@
       pool = allCases.filter(c => savedIds.has(c.id));
     }
 
-    const ids = pool.map(c => c.id);
+    const ids = onePerLesion(pool.map(c => c.id), keep);
     if (win?.DOCUTIS_WEAK_SPOT?.queue && mode !== "saved") {
       const ranked = win.DOCUTIS_WEAK_SPOT.queue(ids);
       return ranked.map(item => item.id);
@@ -625,7 +628,13 @@
 
     if (urlCase && session.currentCaseId === urlCase && !session.queue.includes(urlCase)) {
       session.mode = "all";
-      session.queue = buildQueueForMode("all");
+      session.queue = buildQueueForMode("all", [urlCase]);
+      continuity.writeSession(session);
+    }
+    // Sessions saved before duplicates were linked, and queues opened from the Atlas, may still hold both records.
+    const singles = onePerLesion(session.queue, [session.currentCaseId, ...session.queue.filter(id => session.answers[id]?.revealed)]);
+    if (singles.length !== session.queue.length) {
+      session.queue = singles;
       continuity.writeSession(session);
     }
     if (!session.queue.length) {
@@ -742,7 +751,7 @@
       ["paired", t("modePaired")],
       ["melanoma", t("modeMelanoma")],
       ["context", t("modeContext")],
-      ["all", `${t("modeAll")} (${index.cases.length})`],
+      ["all", `${t("modeAll")} (${onePerLesion(index.cases.map(c => c.id)).length})`],
       ["saved", `${t("modeSaved")} (${continuity.getBookmarks().length})`]
     ];
     if (String(session.mode || "").startsWith("disease:")) {
@@ -1199,9 +1208,9 @@
 
       // Related cases from compareWith or same diseaseId
       const compareCaseIds = new Set(feedbackModel.relatedCaseIds);
-      const sameDiseaseCases = index.cases.filter(c => c.id !== caseId && c.diseaseId && c.diseaseId === caseRecord.diseaseId).slice(0, 3);
+      const sameDiseaseCases = index.cases.filter(c => c.id !== caseId && !win.DOCUTIS_LESIONS?.same(c.id, caseId) && c.diseaseId && c.diseaseId === caseRecord.diseaseId).slice(0, 3);
       sameDiseaseCases.forEach(c => compareCaseIds.add(c.id));
-      const relatedIds = [...compareCaseIds].slice(0, 4);
+      const relatedIds = onePerLesion([...compareCaseIds]).slice(0, 4);
       if (relatedIds.length) {
         rightCol.appendChild(el("h3", "", t("relatedCases")));
         const rList = el("div", "acf-link-list");
