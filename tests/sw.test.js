@@ -42,9 +42,10 @@ function boot(files, options) {
   };
   const context = {
     self: { location: { origin: "https://example.test" }, addEventListener: (type, fn) => { handlers[type] = fn; }, skipWaiting: async () => {}, clients: { claim: async () => {} }, navigator: options && options.navigator },
-    caches: { open: async name => { if (!caches.has(name)) caches.set(name, new FakeCache()); return caches.get(name); }, keys: async () => [...caches.keys(), "docutis-sw-0-shell", "other"], delete: async name => { deleted.push(name); caches.delete(name); return true; } },
+    caches: { open: async name => { if (!caches.has(name)) caches.set(name, new FakeCache()); return caches.get(name); }, keys: async () => [...new Set([...caches.keys(), "docutis-sw-0-shell", "other"])], delete: async name => { deleted.push(name); caches.delete(name); return true; } },
     fetch: (...args) => fetchStub(...args), Request: class { constructor(url, init) { this.url = new URL(url, "https://example.test/Docutis/").href; this.init = init; this.method = "GET"; } },
-    Response: { error: () => ({ error: true }) }, URL, Promise, setTimeout, clearTimeout, console
+    Response: class { constructor(body, init) { this.body = body; this.status = init.status; this.ok = init.status < 400; } static error() { return { error: true }; } },
+    importScripts: name => vm.runInContext(read(name), context, { filename: name }), URL, Promise, setTimeout, clearTimeout, console
   };
   vm.createContext(context);
   vm.runInContext(read("sw.js"), context, { filename: "sw.js" });
@@ -225,6 +226,28 @@ test("image cache survives releases and old photographs migrate without network 
     assert.ok(response.ok);
   }
   await Promise.all(fire.waiting);
+});
+
+test("images on hold leave every cache of an earlier worker and are never served again", async () => {
+  const { handlers, caches, fetched } = boot({ "assets/media/hair/tinea-capitis.webp": "still on the server" });
+  const held = "assets/media/hair/tinea-capitis.webp", other = "assets/media/hair/telogen-effluvium.webp";
+  for (const name of ["docutis-sw-previous-images", "docutis-sw-previous-shell", IMAGE_CACHE]) {
+    const cache = new FakeCache();
+    await cache.put(held, { ok: true, body: "held" });
+    await cache.put(held + "?v=2", { ok: true, body: "held" });
+    await cache.put(other, { ok: true, body: "photo" });
+    caches.set(name, cache);
+  }
+  let done;
+  handlers.activate({ waitUntil: promise => { done = promise; } });
+  await done;
+  for (const cache of caches.values()) assert.ok((await cache.keys()).every(request => !request.url.includes("tinea-capitis")));
+  assert.ok(await caches.get(IMAGE_CACHE).match(other), "other photographs stay available offline");
+  for (const extra of [{}, { mode: "navigate" }]) {
+    const response = await fire(handlers, get("https://example.test/Docutis/" + held + "?x=1", extra));
+    assert.equal(response.status, 404);
+  }
+  assert.ok(!fetched.some(url => url.includes(held)));
 });
 
 test("slow connections skip optional precaching and shell discovery", async () => {

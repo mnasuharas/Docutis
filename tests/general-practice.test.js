@@ -25,7 +25,9 @@ test("general practice selects only context-only cases and keeps Goal 20 counts 
   assert.equal(rows.filter(row => row.status === "context_only").length, 160);
   assert.equal(rows.filter(row => row.status === "excluded").length, 0);
   const all = practice.selectCases(engine, context, "all");
-  assert.equal(all.length, 160);
+  // case-d20261224-12 stays context-only but is not scored: its source names no specific diagnosis.
+  assert.equal(all.length, 159);
+  assert.equal(all.some(item => item.id === "case-d20261224-12"), false);
   assert.ok(all.every(item => context.eligibility.get(item.id).status === "context_only"));
   assert.ok(all.some(item => item.id.startsWith("case-i20261224-")));
 });

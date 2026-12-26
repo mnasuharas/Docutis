@@ -743,7 +743,15 @@
 
   function renderProvenance(parent, image) {
     const box = element("div", undefined, "case-provenance");
-    box.appendChild(element("p", `${image.creator} · ${image.license}`, "case-provenance-line"));
+    const line = element("p", `${image.creator} · `, "case-provenance-line");
+    const licence = element(image.licenseUrl ? "a" : "span", image.license);
+    if (image.licenseUrl) {
+      licence.href = image.licenseUrl;
+      licence.target = "_blank";
+      licence.rel = "noopener noreferrer";
+    }
+    line.appendChild(licence);
+    box.appendChild(line);
     if (diagnosisRevealed) appendSourcePageLink(box, image);
     else box.appendChild(element("p", "Source page opens after the diagnosis is revealed.", "case-provenance-held"));
     let attribution = box;
@@ -1799,7 +1807,7 @@
       if (current) { current.addEventListener("load", loaded, { once: true }); return; }
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=consent-split-20261225";
+      script.src = "how-to-think-data.js?v=bvl-20261226";
       script.onload = loaded;
       script.onerror = () => script.remove();
       document.head.appendChild(script);

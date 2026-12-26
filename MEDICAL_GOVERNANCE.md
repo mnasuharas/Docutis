@@ -47,7 +47,7 @@ One clinician approval, bound to the exact content version, is enough in every a
 
 - **Methods stay apart:** Never relabel a clinical diagnosis as histopathology or as a laboratory result. The answer screen shows the recorded method.
 - **Patch tests:** A positive patch test alone is not enough. The case notes must state the source's link between the test and the clinical picture, such as exposure, timing or improvement after avoidance.
-- **Independent checks:** Clinician approval never settles licence, consent or privacy, and none of those settles the clinical review. Each must pass separately.
+- **Independent checks:** Clinician approval never settles licence, consent or privacy, and none of those settles the clinical review. Each must pass separately, and a test keeps every case with an image on hold out of the pool.
 - **Enforcement:** `tests/blick.test.js` accepts a `clinical_diagnosis` case only when `review-status.json` lists it as `clinician reviewed`. Category A and B cases that entered the pool before this rule are still drafts marked `clinician review required`; the test does not remove them.
 
 ## 5. Blind Assessment Integrity & Anti-Leakage

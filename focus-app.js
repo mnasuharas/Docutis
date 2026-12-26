@@ -214,7 +214,7 @@
     }
     if (distractors.length < 3) {
       const diagPool = [
-        ...((win?.DOCUTIS_CASE_INDEX?.teachingDiagnoses || win?.DOCUTIS_CASES?.teachingDiagnoses || []).map(d => d.name)),
+        ...((win?.DOCUTIS_CASE_INDEX?.teachingDiagnoses || win?.DOCUTIS_CASES?.teachingDiagnoses || []).filter(d => !d.broadCategory).map(d => d.name)),
         ...((win?.DOCUTIS_DATA?.diseases || []).filter(d => d.category === caseRecord.category || !caseRecord.category).map(d => d.name)),
         ...((win?.DOCUTIS_DATA?.diseases || []).map(d => d.name))
       ].filter(Boolean);
@@ -378,7 +378,7 @@
     if (!howToThinkPromise) {
       howToThinkPromise = new Promise(resolve => {
         const script = document.createElement("script");
-        script.src = "how-to-think-data.js?v=consent-split-20261225";
+        script.src = "how-to-think-data.js?v=bvl-20261226";
         script.onload = () => resolve(win.DOCUTIS_HOW_TO_THINK || {});
         script.onerror = () => { howToThinkPromise = null; resolve({}); };
         document.head.appendChild(script);
@@ -406,7 +406,10 @@
     return list.find(item => item.caseId === caseId) || null;
   }
 
-  function buildQueueForMode(mode) {
+  // A session shows each lesion once, even if the library holds two records of it.
+  const onePerLesion = (ids, keep) => win?.DOCUTIS_LESIONS?.unique(ids, keep) ?? ids;
+
+  function buildQueueForMode(mode, keep) {
     const index = win?.DOCUTIS_CASE_INDEX || win?.DOCUTIS_CASES;
     const allCases = (index?.cases || []).filter(c => Array.isArray(c.images) && c.images.length > 0);
     const provMap = new Map((index?.pairProvenance || []).map(p => [p.caseId, p.provenance]));
@@ -437,7 +440,9 @@
       pool = allCases.filter(c => savedIds.has(c.id));
     }
 
-    const ids = pool.map(c => c.id);
+    // Cases without a specific source diagnosis stay in the library and in saved cases, but not in practice queues.
+    if (mode !== "all" && mode !== "saved" && !String(mode).startsWith("disease:")) pool = pool.filter(c => c.scoredExercise !== false);
+    const ids = onePerLesion(pool.map(c => c.id), keep);
     if (win?.DOCUTIS_WEAK_SPOT?.queue && mode !== "saved") {
       const ranked = win.DOCUTIS_WEAK_SPOT.queue(ids);
       return ranked.map(item => item.id);
@@ -625,7 +630,13 @@
 
     if (urlCase && session.currentCaseId === urlCase && !session.queue.includes(urlCase)) {
       session.mode = "all";
-      session.queue = buildQueueForMode("all");
+      session.queue = buildQueueForMode("all", [urlCase]);
+      continuity.writeSession(session);
+    }
+    // Sessions saved before duplicates were linked, and queues opened from the Atlas, may still hold both records.
+    const singles = onePerLesion(session.queue, [session.currentCaseId, ...session.queue.filter(id => session.answers[id]?.revealed)]);
+    if (singles.length !== session.queue.length) {
+      session.queue = singles;
       continuity.writeSession(session);
     }
     if (!session.queue.length) {
@@ -679,7 +690,8 @@
     const atlasExcluded = caseState.revealed ? caseState.blindExcluded :
       Boolean(caseState.blindExcluded || continuity.isAtlasRevealed(caseId) || hint || !history?.status(caseId).blind);
     if (hint) history?.append({caseId,source:"focus",kind:"hint"});
-    const disclosed = Boolean(caseState.revealed);
+    const unscored = caseRecord.scoredExercise === false;
+    const disclosed = unscored || Boolean(caseState.revealed);
     const prov = pairProvenanceFor(caseId);
     const verifiedPair = prov && (prov.provenance === "same_lesion_confirmed" || prov.provenance === "source_documented_pair");
 
@@ -742,7 +754,7 @@
       ["paired", t("modePaired")],
       ["melanoma", t("modeMelanoma")],
       ["context", t("modeContext")],
-      ["all", `${t("modeAll")} (${index.cases.length})`],
+      ["all", `${t("modeAll")} (${onePerLesion(index.cases.map(c => c.id)).length})`],
       ["saved", `${t("modeSaved")} (${continuity.getBookmarks().length})`]
     ];
     if (String(session.mode || "").startsWith("disease:")) {
@@ -1005,7 +1017,7 @@
       const verdictBadge = el("div", "acf-verdict" + (isCorrect ? " is-good" : ""));
       verdictBadge.setAttribute("role", "status");
       verdictBadge.append(glyph(isCorrect ? "check" : "x"), el("span", "", isCorrect ? t("correct") : t("wrong")));
-      verdictPanel.appendChild(verdictBadge);
+      if (!unscored) verdictPanel.appendChild(verdictBadge);
 
       verdictPanel.appendChild(el("div", "", t("recordedDx")));
       const dxHeading = el("h3", "acf-diagnosis-title", locText(caseRecord.diagnosisLabel));
@@ -1013,7 +1025,8 @@
       dxHeading.tabIndex = -1;
       verdictPanel.appendChild(dxHeading);
 
-      if (caseState.selectedLabel) {
+      if (unscored) verdictPanel.appendChild(el("p", "acf-unscored-note", locText(caseRecord.scoredExerciseNote)));
+      if (caseState.selectedLabel && !unscored) {
         const pickedLine = el("p", "", `${t("yourAnswer")}: ${locText(caseState.selectedLabel)}`);
         verdictPanel.appendChild(pickedLine);
       }
@@ -1199,9 +1212,9 @@
 
       // Related cases from compareWith or same diseaseId
       const compareCaseIds = new Set(feedbackModel.relatedCaseIds);
-      const sameDiseaseCases = index.cases.filter(c => c.id !== caseId && c.diseaseId && c.diseaseId === caseRecord.diseaseId).slice(0, 3);
+      const sameDiseaseCases = index.cases.filter(c => c.id !== caseId && !win.DOCUTIS_LESIONS?.same(c.id, caseId) && c.diseaseId && c.diseaseId === caseRecord.diseaseId).slice(0, 3);
       sameDiseaseCases.forEach(c => compareCaseIds.add(c.id));
-      const relatedIds = [...compareCaseIds].slice(0, 4);
+      const relatedIds = onePerLesion([...compareCaseIds]).slice(0, 4);
       if (relatedIds.length) {
         rightCol.appendChild(el("h3", "", t("relatedCases")));
         const rList = el("div", "acf-link-list");

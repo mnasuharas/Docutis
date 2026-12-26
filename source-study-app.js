@@ -1,8 +1,9 @@
 (function () {
   "use strict";
   const root = document.getElementById("sourceStudyApp");
-  const studies = window.DOCUTIS_SOURCE_STUDIES;
-  if (!root || !Array.isArray(studies)) return;
+  if (!root || !Array.isArray(window.DOCUTIS_SOURCE_STUDIES)) return;
+  const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
+  const studies = window.DOCUTIS_SOURCE_STUDIES.filter(item => playable(item.images));
   const tr = () => document.documentElement.lang === "tr";
   const de = () => document.documentElement.lang === "de";
   const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;

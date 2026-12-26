@@ -6,6 +6,8 @@ The four assets are registered as `Project-owned` and attributed to the Docutis 
 
 Case-based learning images live under `assets/media/cases/` and are registered in `case-data.js` (not `media-data.js`). Acceptable licenses match this document: `CC BY 4.0`, `CC BY-SA 4.0`, `CC0 1.0`, `Public domain` and `Project-owned`. See `CASE_SCHEMA.md` and `CASE_LICENSING.md`.
 
+Every image file, whichever module uses it, also needs a record in `image-registry.json`. See [IMAGE_REGISTRY.md](IMAGE_REGISTRY.md).
+
 ## Data model
 
 Media lives in `media-data.js`, independently from clinical content in `data.js`. Each item must provide:
@@ -46,3 +48,7 @@ Before adding media, confirm all of the following:
 7. The source URL, license evidence and metadata date are recorded in the pull request.
 
 Never scrape images, copy from search results, infer a license, or mark media clinician reviewed because automated tests pass.
+
+## Putting an image on hold
+
+`image-quarantine.js` lists images that wait for a rights or privacy decision. `hidden` images are replaced by a neutral placeholder before the browser requests them, and exercises that depend on them are left out. `review` images stay visible. The two review workbenches load the same list. Do not write a reason into this public file; it belongs in the private register. After changing the list, run `node scripts/pages-exclude.js --write`. It rewrites `_config.yml`, so GitHub Pages does not publish the hidden files; a test fails when the two lists differ. The service worker deletes cached copies. The files remain in the public repository and its history, so a hold is not a deletion.

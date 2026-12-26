@@ -68,6 +68,7 @@
     });
     const caption = node("figcaption", figure, asset.creator + " · ");
     link(caption, asset.license, asset.licenseUrl);
+    if (asset.modificationStatus !== "unmodified") node("span", caption, say(" · cropped/re-encoded", " · kırpıldı/yeniden kodlandı"));
     return frame;
   }
 

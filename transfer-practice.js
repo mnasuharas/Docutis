@@ -59,12 +59,13 @@
       note: ["The article reports a lesion-specific biopsy. Age changes interpretation; irregular lines do not by themselves establish melanoma.", "Makale lezyona ait biyopsi bildirir. Yaş yorumu değiştirir; düzensiz çizgiler tek başına melanomu kanıtlamaz."] }
   ];
   const excluded = new Set(["early-micro-1", "early-micro-2", "case-g25-02", "case-g30-02", "case-g25-05", "case-g25-06", "case-g27-03", "case-g26-02"]);
+  const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
   const cases = specs.flatMap(spec => {
     const record = registry.cases.find(item => item.id === spec.id);
     if (!record || excluded.has(spec.id) || record.reviewStatus !== "clinician review required" || record.diagnosticGroundTruth?.confirmationMethod !== "histopathology") return [];
     const clinical = record.images.find(image => image.type === "clinical");
     const dermoscopy = record.images.find(image => image.type === "dermoscopy");
-    return clinical && dermoscopy && record.differentials?.length >= 3 ? [{ ...spec, record, clinical, dermoscopy }] : [];
+    return clinical && dermoscopy && playable([clinical, dermoscopy]) && record.differentials?.length >= 3 ? [{ ...spec, record, clinical, dermoscopy }] : [];
   });
   const tr = () => document.documentElement.lang === "tr";
   const de = () => document.documentElement.lang === "de";
@@ -129,10 +130,10 @@
     root.replaceChildren();
     const heading = add(root, "h3", t("Blind Transfer Round", "Kör Transfer Turu"));
     heading.tabIndex = -1;
-    add(root, "p", t("Ten different source-linked cases · five melanoma and five benign mimics · clinician review required. Educational practice, not a diagnostic score.", "Kaynaklı 10 farklı vaka · beş melanom ve beş benign taklitçi · hekim incelemesi gerekli. Tanısal puan değil, eğitim çalışması."), "mimic-note");
+    add(root, "p", t("Source-linked cases · melanoma and mimics · clinician review required. Educational practice, not a diagnostic score.", "Kaynaklı vakalar · melanom ve taklitçiler · hekim incelemesi gerekli. Tanısal puan değil, eğitim çalışması."), "mimic-note");
     if (!current) {
       add(root, "p", round ? t("Round complete. Review any missed observations without a score.", "Tur tamamlandı. Kaçırılan gözlemleri puan olmadan tekrar çalış.") : t("After the guided lessons, test what transfers to images you have not seen there. Source diagnoses stay hidden until you commit to all four selections.", "Rehberli derslerden sonra, orada görmediğin görüntülerde öğrendiklerini dene. Dört seçimi tamamlayana kadar kaynak tanıları gizli kalır."));
-      button(root, t("Start ten-case round", "On vakalık tura başla"), () => begin(false));
+      button(root, t("Start the round", "Tura başla"), () => begin(false));
       if (missed.length) button(root, t("Repeat missed cases (" + missed.length + ")", "Kaçırılan vakaları tekrarla (" + missed.length + ")"), () => begin(true));
       return;
     }
