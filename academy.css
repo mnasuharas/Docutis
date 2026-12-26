@@ -1,0 +1,226 @@
+/* Shared navigation and visual language. Keep the clinical canvases unfiltered. */
+:root {
+  --ac-red:#c8101a; --ac-ink:#141517; --ac-paper:#faf7f4; --ac-panel:#fff;
+  --ac-line:#e7e1db; --ac-muted:#57514e; --ac-tint:#fbecee; --ac-action:#a80d16;
+  --ac-shadow:0 4px 24px #29191409; --bento-canvas:var(--ac-paper);
+  --bento-shadow:var(--ac-shadow); --bento-radius:21px; --bento-radius-sm:14px;
+  --radius-lg:21px; --radius-md:15px;
+}
+body { background:var(--ac-paper); color:var(--ac-ink) }
+a.brand { display:block; position:relative; flex:none; width:155px; height:54px;
+  background:transparent url("assets/brand/academy.svg") left center/contain no-repeat;
+  font-size:0; color:transparent; overflow:hidden; border:0; border-radius:0; padding:0 }
+a.brand > * { display:none !important }
+.site-header { padding:0; background:var(--ac-paper); border-bottom:1px solid var(--ac-line) }
+.site-header .nav.ac-ready {
+  display:flex; align-items:center; min-height:80px; margin:auto; padding:12px 18px;
+  flex-wrap:nowrap; gap:12px; border:0; background:transparent; box-shadow:none; border-radius:0
+}
+.ac-ready .primary-links {
+  display:flex; flex:0 1 auto; order:0; flex-wrap:nowrap; margin:auto; padding:4px; gap:0;
+  border:0; border-radius:30px; background:var(--ac-panel); box-shadow:var(--ac-shadow); mask-image:none
+}
+.ac-ready .primary-links a { padding:11px 14px; white-space:nowrap; font-size:.875rem; color:var(--ac-ink) }
+.ac-ready .primary-links a[aria-current="page"] {background:var(--ac-red); color:#fff}
+.ac-ready .primary-links a:nth-child(n+5):not(:nth-child(8)), .ac-ready .nav-oss {display:none}
+.ac-ready .language-switch {margin:0;flex:none}
+.ac-tools,.ac-row,.ac-bar,.ac-controls,.ac-switch {display:flex; align-items:center; gap:8px}
+.ac-tools {flex:none}
+.ac-btn,.ac-dialog .ac-btn {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:42px;min-height:42px;
+  padding:8px;border-radius:24px;background:var(--ac-panel);color:var(--ac-ink);border:1px solid var(--ac-line);
+  cursor:pointer;font:600 .9rem/1.25 system-ui,sans-serif
+}
+.ac-icon {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.ac-tools .ac-btn:nth-child(3) {background:var(--ac-ink);color:var(--ac-paper)}
+.ac-btn:hover,.ac-dialog .ac-btn:hover {border-color:var(--ac-red)}
+.ac-btn:focus-visible,.ac-start:focus-visible,a.brand:focus-visible,.ac-dialog :focus-visible {outline:3px solid #e94751;outline-offset:2px}
+.ac-dialog {
+  margin:auto;width:min(480px,94vw); max-height:88dvh; padding:18px; border:1px solid var(--ac-line);
+  border-radius:22px;background:var(--ac-panel);color:var(--ac-ink);font:1rem/1.5 system-ui,sans-serif;overscroll-behavior:contain
+}
+.ac-dialog::backdrop {background:#101215bb}
+body:has(.ac-dialog[open]) {overflow:hidden}
+.ac-bar,.ac-row {justify-content:space-between}
+.ac-bar {font-size:1.25rem;letter-spacing:-.035em}
+.ac-row {padding:6px 0;border-bottom:1px solid var(--ac-line)}
+.ac-row a {color:inherit;font-weight:600;text-decoration:none;padding:10px 4px;flex:1}
+.ac-row a:hover {color:var(--ac-action)}
+.ac-row [aria-pressed=true] svg {fill:var(--ac-red);color:var(--ac-red)}
+.ac-filter {margin:12px 0; padding:12px 16px; border-radius:15px; width:100%; color:inherit; font:inherit; background:var(--ac-paper); border:1px solid var(--ac-line)}
+.ac-list {margin-bottom:12px}
+.ac-btn.ac-view {margin:8px; padding:9px 16px; background:#181a1e; color:white; border-color:#525456; min-height:40px; align-self:start; justify-self:start}
+.ac-viewer[open] {
+  display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;
+  width:100vw;height:100vh;height:100dvh;max-height:none;max-width:none;
+  color:#f9f8f7;background:#101215;border:none;border-radius:0;
+  padding: max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))
+}
+.ac-viewer .ac-btn {background:#242830;color:#fff;border-color:#393e45;padding-inline:14px}
+.ac-controls,.ac-switch {justify-content:center;flex-wrap:wrap;padding-block:8px}
+.ac-controls output {min-width:64px;text-align:center;color:white}
+.ac-switch .ac-btn[aria-pressed=true] {background:var(--ac-red);border-color:var(--ac-red)}
+.ac-pan {overflow:auto;flex:1;min-height:0;background:#070809;cursor:grab;overscroll-behavior:contain}
+.ac-pan:active {cursor:grabbing}
+.ac-film {display:flex;gap:6px}
+.ac-film > div {flex:1;min-width:0;min-height:0}
+.ac-film img {display:block;pointer-events:none;user-select:none;width:100%;height:100%;object-fit:contain;max-height:none}
+#studioHome .studio-hero-grid,.praxis-catalog .praxis-hero {
+  background:radial-gradient(ellipse at 77% 72%,#dc242e,transparent 56%),linear-gradient(115deg,#a80d16,#c8101a);
+  border-radius:28px;color:#fff;box-shadow:none
+}
+#studioHome .studio-hero-grid {grid-template-columns:minmax(0,1.5fr) minmax(180px,1fr);padding:clamp(26px,4vw,54px)}
+.studio-hero-grid::before,.studio-hero-grid::after {display:none}
+.studio-hero-copy {position:relative;z-index:1}
+#studioHome h1,.praxis-hero :is(h1,p,.eyebrow),#studioHome .studio-lead {color:white}
+#studioHome h1 {letter-spacing:-.055em; font-size:clamp(2.25rem,4.6vw,4rem);line-height:1.02}
+#studioHome .studio-lead {font-size:1rem;line-height:1.5}
+#studioHome .ac-start {
+  display:inline-flex; align-items:center;gap:20px;padding:14px 22px;margin-top:22px;border-radius:24px;
+  background:white;color:#a80d16;font-size:1rem;font-weight:750;text-decoration:none
+}
+.ac-start:after {content:"→";font-size:1.2rem}
+#studioHome .studio-hero-mark {
+  display:block;position:relative;justify-self:center;width:78%;height:auto;aspect-ratio:1;background:none;
+  border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 34px #ffffff09,0 0 0 68px #ffffff0c
+}
+.studio-hero-mark img {position:absolute;object-fit:cover;height:auto;aspect-ratio:1;box-sizing:border-box;border:7px solid white;border-radius:50%;box-shadow:0 8px 24px #42101642}
+.studio-hero-mark img:last-child {width:85%;inset:7.5%}
+.studio-hero-mark img:first-child {width:42%;bottom:0;left:-6%;z-index:1;border-width:4px}
+#studioHome .studio-paths {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#studioHome .studio-path {
+  background:var(--ac-panel);color:var(--ac-ink);position:relative;align-items:start;justify-content:start;gap:14px;
+  border:1px solid var(--ac-line);border-radius:21px;padding:22px;box-shadow:var(--ac-shadow)
+}
+#studioHome .studio-path-copy > span {color:var(--ac-muted)}
+#studioHome .studio-path .ac-icon {box-sizing:content-box;padding:11px;border-radius:14px;background:var(--ac-tint);color:var(--ac-action)}
+#studioHome .studio-arrow {position:absolute;right:15px;top:20px;background:none;color:var(--ac-ink)}
+#studioHome .studio-path:hover,.studio-course:hover {border-color:var(--ac-red);box-shadow:0 6px 20px #76182212}
+#studioHome .studio-section-title {margin-block:28px 16px}
+#studioHome .studio-section-title h2 {font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.04em}
+#studioHome .studio-home-showcase {gap:18px}
+.studio-toolbar {border-radius:18px;padding:12px 16px;background:var(--ac-panel);box-shadow:var(--ac-shadow)}
+.studio-toolbar a,.studio-course-tag {color:var(--ac-action)}
+body .studio-course-section.is-featured .studio-course {background:linear-gradient(115deg,#a80d16,#c8101a)}
+body .studio-course-section.is-featured .studio-course-copy>p {color:white}
+body .studio-course-section.is-featured .studio-course-action {color:#a80d16}
+body[data-studio-view] #mainContent > section:not(.studio-home,.studio-hub,.reference-library,.notice,#caseModule,#nachsorgeModule,#inSituModule) {
+  padding:clamp(14px,2.5vw,30px); border:1px solid var(--ac-line);border-radius:24px;
+  background:var(--ac-panel);box-shadow:var(--ac-shadow);min-width:0
+}
+body main :is(.card,.nail-card,.case-card,.study-card,.insitu-card,.case-starter-card,.biopsy-step-card,.guide-entry,.detail-section,.praxis-catalog-list li,.follow-up-result,.studio-course) {
+  border-radius:20px;box-shadow:var(--ac-shadow);border-color:var(--ac-line)
+}
+body main :is(.module-heading h2,.nail-main-title,.detail-header h2,.studio-hub>h2,.praxis-hero h1,.insitu-title,.section-title) {
+  font-family:system-ui,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:1.12
+}
+body main :is(input[type=search],select) {border-radius:16px;min-height:44px}
+body main :is(.training-primary,.case-primary,.quiz-button,.filter-button[aria-pressed=true],.case-step-tab[aria-selected=true],.praxis-catalog-tabs a[aria-current=page]) {
+  background:var(--ac-red);color:white;border-color:var(--ac-red);border-radius:22px
+}
+body main :is(.media-item,.case-figure,.training-figure,.contrast-photo,.mimic-photo,.pink-figure,.nail-figure) {border-radius:18px;min-width:0}
+body main .media-item img {object-fit:contain}
+body main .detail-content .media-section {grid-column:1/-1}
+#details .media-gallery:has(img[src*="case-33-"]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#details .media-item:has(img[data-schematic-src]) {grid-column:1/-1;order:1}
+#details .media-item:has(img[src*="case-33-"]) img {width:100%;background:#101215;aspect-ratio:4/3;height:auto}
+.praxis-catalog .praxis-hero {padding:clamp(20px,4vw,46px)}
+body:not([data-studio-view]):has(.banner) main {margin:auto;background:var(--ac-panel);border-radius:24px;padding:clamp(16px,3vw,36px)}
+@media(max-width:1100px){
+  .ac-ready .primary-links a {padding-inline:9px;font-size:.8rem}
+  .ac-ready .primary-links a:nth-child(8) {display:none}
+}
+@media(max-width:950px){
+  .ac-ready .primary-links {display:none}
+  .ac-ready .language-switch {margin-left:auto}
+  .site-header .nav.ac-ready {gap:8px;min-height:68px;padding:8px 12px}
+  .ac-tools {gap:5px}
+  .ac-tools .ac-btn {padding:6px;min-width:36px;min-height:38px}
+  a.brand {width:139px;height:48px}
+}
+@media(max-width:700px){
+  .ac-film {flex-direction:column}
+  .ac-switch .ac-btn {padding-inline:10px;font-size:.82rem}
+  #studioHome .studio-hero-grid {grid-template-columns:1fr;isolation:isolate;padding:24px 18px}
+  #studioHome .studio-hero-mark {position:absolute;width:48%;right:-10%;top:8%}
+  #studioHome h1 {font-size:clamp(1.65rem,7vw,2.65rem);max-width:66%}
+  #studioHome .studio-hero-copy .eyebrow {font-size:.65rem;letter-spacing:.05em;padding-inline:0;background:none}
+  #studioHome .studio-lead {font-size:.88rem;padding:0;max-width:65%}
+  #studioHome .ac-start {font-size:.93rem;padding:12px 16px}
+  #studioHome .studio-paths {grid-template-columns:1fr;gap:11px}
+  #studioHome .studio-path {flex-direction:row;align-items:center;padding:15px 42px 15px 13px}
+  #studioHome .studio-path-copy strong {font-size:1.05rem}
+  #studioHome .studio-arrow {right:2px;top:calc(50% - 20px)}
+  #details .media-gallery:has(img[src*="case-33-"]) {grid-template-columns:1fr}
+  body .bottom-tabs {padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+  .ac-ready .language-switch {max-width:68px}
+  .ac-ready .language-pill {padding-inline:6px}
+}
+@media(max-width:480px){
+  a.brand {width:clamp(110px,32vw,138px)}
+  .ac-tools {gap:2px}
+  .ac-tools .ac-btn {min-width:34px;min-height:36px}
+  .ac-ready .language-switch {max-width:56px}
+  .ac-ready .language-globe {display:none}
+}
+@media(max-width:365px){.ac-tools button:nth-child(2){display:none}}
+@media print {
+  .ac-tools,.ac-view,.ac-dialog,.ac-start {display:none!important}
+}
+/* Keep the full, swipeable quick-link rail on phones, including links outside the bottom bar. */
+@media(max-width:700px){
+  .site-header .nav.ac-ready {flex-wrap:wrap;row-gap:3px;padding-bottom:4px}
+  .site-header .ac-ready .primary-links {display:flex;flex:1 0 100%;order:2;overflow-x:auto;max-width:100%;padding:0;background:transparent;box-shadow:none;border-radius:0}
+  .site-header .ac-ready .primary-links a:nth-child(n) {display:flex;align-items:center;height:44px;min-height:44px;flex:none;white-space:nowrap;padding:0 12px}
+}
+@media screen {
+  html.ac-dark {
+    color-scheme:dark;
+    --ac-ink:#f4f5f6;--ac-panel:#1b1e23;--ac-paper:#101215;--ac-line:#363b44;
+    --ac-muted:#c5c9d1;--ac-tint:#411f26;--ac-action:#ffb3b8;--ac-shadow:none;
+    --color-canvas:var(--ac-paper);--color-surface:var(--ac-panel);--color-text:var(--ac-ink);
+    --color-text-secondary:#d8d9df;--color-text-muted:#c5c9d1;--color-border:var(--ac-line);
+    --color-border-strong:#747984;--color-surface-subtle:#20242a;--color-surface-muted:#262930;
+    --color-surface-accent:var(--ac-tint);--color-accent-soft:var(--ac-tint);
+    --brand-red-soft:var(--ac-tint);--color-accent-strong:var(--ac-action);--color-focus:#ff9ba4;
+    --color-info:#afd4ff;--color-success:#b5ead4;--color-danger:#ffb3b8;--color-warning:#ffe5ad
+  }
+  .ac-dark .brand {background-image:url("assets/brand/academy-pro.svg")}
+  .ac-dark :is(.studio-hero-grid,.praxis-catalog .praxis-hero) {border:1px solid var(--ac-line)}
+  .ac-dark #studioHome .studio-hero-grid {background:radial-gradient(circle at 75% 55%,#303741,#16191e 52%)}
+  .ac-dark #studioHome .ac-start {background:#c8101a;color:#fff}
+  .ac-dark :is(.studio-home .stat-item,.studio-course,.studio-hub,.studio-toolbar,.studio-study-actions a,.studio-more-path a,.language-pill,.studio-path-copy,.detail-header,.praxis-catalog,.praxis-catalog-list li,main h1,main h2,main h3,main h4,main summary) {color:var(--ac-ink)}
+  .ac-dark :is(.language-pill,.bottom-tabs,.studio-more-path a,.studio-study-actions a,.detail-section,.card,.nail-card,.praxis-catalog-list li,main input:not([type=radio],[type=checkbox]),main select,main textarea) {background-color:var(--ac-panel);color:var(--ac-ink)}
+  .ac-dark :is(.bottom-tabs a[aria-current=page],.studio-course-tag,.studio-course-action,.studio-toolbar a,.praxis-back,.detail-jump-nav a,.praxis-catalog-list a,main a:not([class]),.stat-item strong,.eyebrow,.footer-oss a) {color:var(--ac-action)}
+  .ac-dark :is(.studio-daily,.studio-context,.case-disclosure,.follow-up-controls,.nail-detail,.search-panel,.module-preview) {color:var(--ac-ink);background:var(--ac-panel)}
+  .ac-dark main :is(.module-badge,.review-badge,.case-badge) {background:#3b3021;color:#ffe3aa}
+  .ac-dark :is(.card-title,.studio-course-copy h3,.studio-course-section-title,.studio-daily h2,.praxis-hero .eyebrow,.detail-header h2,.case-starter-card,.studio-section-title h2) {color:#fff}
+  .ac-dark .studio-course-section.is-featured .studio-course-action {color:#a80d16}
+  .ac-dark .site-header .ac-tools button:nth-child(3) {background:var(--ac-panel);color:white}
+}
+/* Preserve light text on legacy buttons that use the accent as a fill. */
+@media screen {
+  .ac-dark main .insitu-step::before {background-color:var(--ac-red)}
+  .ac-dark main :is(.insitu-tab[aria-selected=true],.insitu-button.insitu-primary,.insitu-button.insitu-active,.biopsy-step-num,.exercise-action,.contrast-primary-btn,.case-button:not(.case-button-secondary),.hero-action-primary,.gp-btn.gp-on),
+  .ac-dark .praxis-catalog .praxis-catalog-tabs a[aria-current=page] {color:white;background:var(--ac-red);border-color:var(--ac-red)}
+  .ac-dark #caseApp .case-button-secondary,.ac-dark main .gp-btn:not(.gp-on),
+  .ac-dark main :is(.detail-meta-item:not(.review-status),.close-button,.clinical-tag,.icd,.nail-badge,.filter-count,.clinic-tool-area,.nail-redflags,.hair-basics-item,.hair-lab-box,.insitu-callout,.quiz-disclaimer,.training-notices) {background:#292d34;color:#f6f7fc}
+  .ac-dark #caseApp .case-button-secondary[aria-pressed=true] {background:#a80d16;color:white}
+  .ac-dark #caseApp .case-starter-card p,.ac-dark .site-footer p,
+  .ac-dark main :is(.result-status,.case-result-status,.training-status-line,.nail-entry-card strong,.nail-entry-arrow,.nail-card-cta,.nail-card-title,.nail-detail-title,.clinic-tool-area span,.insitu-callout li,.hair-lab-box strong,.nail-sup-sep,.clinical-tag) {color:#e8eaed}
+  .ac-dark main :is(.insitu-tab[aria-selected=true] .insitu-tab-number,.filter-button[aria-pressed=true] .filter-count) {background:#fff;color:#a80d16}
+  .ac-dark main .nail-anatomy-fig {background:#242931}
+  .ac-dark main .nail-anatomy-fig svg {background:white}
+}
+body main .section-heading > h2 {font:800 clamp(1.6rem,3vw,2.5rem)/1.12 system-ui,sans-serif;letter-spacing:-.04em}
+@media(max-width:700px) {
+  #studioHome .studio-hero-mark {right:-12%;width:47%}
+  #studioHome h1,#studioHome .studio-lead {max-width:63%}
+}
+@media screen {
+  .ac-dark #caseApp .case-result-status,.ac-dark #details .detail-meta-item:not(.review-status),
+  .ac-dark #details .clinical-tag,.ac-dark main :is(.hair-lab-box,.nail-redflags) :is(li,strong,p,a) {color:#e8eaed}
+  .ac-dark #contrastLabApp .contrast-primary-btn {background:#a80d16;border-color:#a80d16}
+  .ac-dark .nail-anatomy-fig svg {color:#141517}
+  .ac-dark .case-quick-viewer {background:#101215;color:white}
+}
