@@ -214,7 +214,7 @@
     }
     if (distractors.length < 3) {
       const diagPool = [
-        ...((win?.DOCUTIS_CASE_INDEX?.teachingDiagnoses || win?.DOCUTIS_CASES?.teachingDiagnoses || []).map(d => d.name)),
+        ...((win?.DOCUTIS_CASE_INDEX?.teachingDiagnoses || win?.DOCUTIS_CASES?.teachingDiagnoses || []).filter(d => !d.broadCategory).map(d => d.name)),
         ...((win?.DOCUTIS_DATA?.diseases || []).filter(d => d.category === caseRecord.category || !caseRecord.category).map(d => d.name)),
         ...((win?.DOCUTIS_DATA?.diseases || []).map(d => d.name))
       ].filter(Boolean);
@@ -437,6 +437,8 @@
       pool = allCases.filter(c => savedIds.has(c.id));
     }
 
+    // Cases without a specific source diagnosis stay in the library and in saved cases, but not in practice queues.
+    if (mode !== "all" && mode !== "saved" && !String(mode).startsWith("disease:")) pool = pool.filter(c => c.scoredExercise !== false);
     const ids = pool.map(c => c.id);
     if (win?.DOCUTIS_WEAK_SPOT?.queue && mode !== "saved") {
       const ranked = win.DOCUTIS_WEAK_SPOT.queue(ids);
@@ -679,7 +681,8 @@
     const atlasExcluded = caseState.revealed ? caseState.blindExcluded :
       Boolean(caseState.blindExcluded || continuity.isAtlasRevealed(caseId) || hint || !history?.status(caseId).blind);
     if (hint) history?.append({caseId,source:"focus",kind:"hint"});
-    const disclosed = Boolean(caseState.revealed);
+    const unscored = caseRecord.scoredExercise === false;
+    const disclosed = unscored || Boolean(caseState.revealed);
     const prov = pairProvenanceFor(caseId);
     const verifiedPair = prov && (prov.provenance === "same_lesion_confirmed" || prov.provenance === "source_documented_pair");
 
@@ -1005,7 +1008,7 @@
       const verdictBadge = el("div", "acf-verdict" + (isCorrect ? " is-good" : ""));
       verdictBadge.setAttribute("role", "status");
       verdictBadge.append(glyph(isCorrect ? "check" : "x"), el("span", "", isCorrect ? t("correct") : t("wrong")));
-      verdictPanel.appendChild(verdictBadge);
+      if (!unscored) verdictPanel.appendChild(verdictBadge);
 
       verdictPanel.appendChild(el("div", "", t("recordedDx")));
       const dxHeading = el("h3", "acf-diagnosis-title", locText(caseRecord.diagnosisLabel));
@@ -1013,7 +1016,8 @@
       dxHeading.tabIndex = -1;
       verdictPanel.appendChild(dxHeading);
 
-      if (caseState.selectedLabel) {
+      if (unscored) verdictPanel.appendChild(el("p", "acf-unscored-note", locText(caseRecord.scoredExerciseNote)));
+      if (caseState.selectedLabel && !unscored) {
         const pickedLine = el("p", "", `${t("yourAnswer")}: ${locText(caseState.selectedLabel)}`);
         verdictPanel.appendChild(pickedLine);
       }

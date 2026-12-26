@@ -100,6 +100,11 @@
         caseId: "case-g21-01",
         reason: "multi-panel-plate",
         note: "The file is a plate of five separate photographs, not one lesion, so it cannot anchor a single-lesion screening inference."
+      },
+      {
+        caseId: "case-d20261224-12",
+        reason: "diagnosis-too-broad",
+        note: "The ISIC records name a benign vascular soft-tissue proliferation without a specific type or histopathology."
       }
     ],
     limitationText: {
@@ -109,6 +114,7 @@
       "thin-differential": "Fewer than two stored differentials, so there is no usable comparison to reason through.",
       "pre-reveal-leak": "Stored pre-reveal text names a diagnosis, so the lesion cannot be shown blind.",
       "low-resolution": "The smallest stored image side is under the training minimum, so structures may not be judgeable.",
+      "diagnosis-too-broad": "The source names only a broad diagnostic group, not a specific diagnosis, so no answer can be marked right or wrong. The case stays available for reading.",
       "multi-panel-plate": "The file is a plate of several photographs, not one lesion."
     },
     nailUnitNote: "Nail-unit evidence note: one paired nail melanoma in situ is biopsy-confirmed and retained for context. Earlier nail melanoma and haemorrhage examples have weaker confirmation. Check the source evidence for each case.",

@@ -90,3 +90,23 @@ test("the diversity cases read completely in English, Turkish and German", () =>
     assert.equal(de[notes[item.id].en], notes[item.id].de);
   }
 });
+
+test("case 12 names only what its source supports and stays out of scored exercises", () => {
+  const item = batch.find(entry => entry.id === "case-d20261224-12");
+  assert.equal(item.diagnosisLabel, "Benign vascular lesion");
+  assert.equal(item.diagnosticGroundTruth.confirmedDiagnosis, "Benign vascular lesion");
+  assert.match(item.diagnosticGroundTruth.confirmationNotes, /specific type is not named and no histopathology is recorded/);
+  assert.equal(item.reviewStatus, "clinician review required");
+  const partner = batch.find(entry => entry.id === "case-d20261224-11");
+  const comparison = data.comparisons.find(row => row.id === item.compareWith[0]);
+  assert.doesNotMatch(JSON.stringify([item, partner, comparison]), /cherry|angioma/i);
+  assert.equal(item.scoredExercise, false);
+  assert.ok(item.scoredExerciseNote);
+  assert.equal(data.cases.filter(entry => entry.scoredExercise === false).map(entry => entry.id).join(), item.id);
+  assert.equal(data.teachingDiagnoses.find(entry => entry.id === item.diseaseId).broadCategory, true);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "blick-pool.js"), "utf8"), /case-d20261224-12/);
+  const index = fs.readFileSync(path.join(root, "case-index.js"), "utf8").split("\n").find(line => line.startsWith('{"id":"case-d20261224-12"'));
+  assert.match(index, /"scoredExercise":false/);
+  // The separate Commons case with its own caption keeps its recorded diagnosis.
+  assert.equal(data.cases.find(entry => entry.id === "case-g21-05").diagnosisLabel, "Cherry angioma");
+});

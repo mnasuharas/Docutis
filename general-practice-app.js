@@ -297,7 +297,7 @@
 
   function selectCases(engine, context, theme) {
     const allowed = new Set(contextIds(engine, context));
-    return context.cases.filter(item => allowed.has(item.id) && matchesTheme(item, theme || "all"));
+    return context.cases.filter(item => item.scoredExercise !== false && allowed.has(item.id) && matchesTheme(item, theme || "all"));
   }
 
   function optionsFor(caseItem) {
