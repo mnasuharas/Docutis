@@ -1,0 +1,189 @@
+/* Joins store, registry and rules. Owns the review session. No DOM. Time and randomness are injectable. */
+(function (root, factory) {
+  "use strict";
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./calendar"), require("./scheduler"), require("./integrity"), require("./analytics"), require("./model"), require("./transfer"));
+  else (root.DLE = root.DLE || {}).engine = factory(root.DLE.calendar, root.DLE.scheduler, root.DLE.integrity, root.DLE.analytics, root.DLE.model, root.DLE.transfer);
+})(typeof window !== "undefined" ? window : globalThis, function (calendar, scheduler, integrity, analytics, model, transfer) {
+  "use strict";
+  const RETRY_GAP = 4;
+  function create({ store, registry, now = Date.now, rng = Math.random, timeZone }) {
+    const S = () => store.state;
+    const clock = () => ({ timeZone, startHour: S().settings.startHour });
+    const today = () => calendar.dayKey(now(), clock());
+    let cache = null;
+    function cards() {
+      const state = S(), last = state.events[state.events.length - 1];
+      const key = state.epoch + "/" + state.events.length + "/" + (last ? last.id + last.hard : "") + JSON.stringify(state.settings.intervals);
+      if (!cache || cache.key !== key || cache.state !== state) cache = { key, state, cards: scheduler.replay(state.events, { config: state.settings.intervals, lesionOf: registry.lesionOf }) };
+      return cache.cards;
+    }
+    const mark = (kind, id) => S()[kind][registry.lesionOf(id)] || null;
+    const statusOf = id => scheduler.status(cards().get(registry.lesionOf(id)), today(), mark("suspended", id));
+    const token = () => now().toString(36) + "-" + Math.floor(rng() * 0xffffffff).toString(36);
+
+    function log(kind, caseId, extra = {}, tokenValue = token()) {
+      const at = now();
+      return store.append(Object.assign({ id: ["engine", caseId, kind, tokenValue].join(":"), kind, caseId, source: "engine", at, day: calendar.dayKey(at, clock()) },
+        S().historyBasis === "demo" ? { synthetic: true } : {}, extra));
+    }
+    /* The device date is earlier than the newest saved answer. */
+    const clockBehind = () => { const newest = S().events.reduce((m, e) => calendar.max(m, e.day), null); return Boolean(newest) && newest > today(); };
+
+    function doneToday() {
+      const day = today(); let fresh = 0, reviews = 0;
+      for (const r of analytics.classify(S().events, registry.lesionOf)) if (r.event.day === day) { if (r.type === "review") reviews += 1; else if (r.type !== "practice") fresh += 1; }
+      return { fresh, reviews };
+    }
+    function overview() {
+      const map = cards(), out = { due: [], overdue: [], fresh: [], missed: [], high: [], bookmarked: [], later: [], suspended: [], learning: 0, relearning: 0, repeated: [] };
+      for (const id of registry.lesions) {
+        const s = statusOf(id), card = map.get(id);
+        if (mark("bookmarks", id)) out.bookmarked.push(id);
+        if (mark("later", id)) out.later.push(id);
+        if (s.state === "suspended") { out.suspended.push(id); continue; }
+        if (s.timing === "due") out.due.push(id); else if (s.timing === "overdue") out.overdue.push(id); else if (s.state === "new") out.fresh.push(id);
+        if (!card) continue;
+        if (card.lastErrorDay && calendar.diffDays(card.lastErrorDay, today()) <= 14) out.missed.push(id);
+        if (card.highConfidenceErrors > 0 && card.step < 2) out.high.push(id);
+        if (card.repeatedError) out.repeated.push(id);
+        if (s.state === "learning" || s.state === "relearning") out[s.state] += 1;
+      }
+      const done = doneToday(), set = S().settings;
+      out.newLeft = Math.min(out.fresh.length, Math.max(0, set.newPerDay - done.fresh));
+      out.reviewLeft = set.reviewsPerDay ? Math.max(0, set.reviewsPerDay - done.reviews) : null;
+      out.done = done;
+      return out;
+    }
+    function queue({ mode, size = 0, filter = {}, includeNew = true, only = null }) {
+      const done = doneToday(), set = S().settings;
+      let ids = registry.filter(filter);
+      if (only) { const pick = new Set(only.map(registry.lesionOf)); ids = ids.filter(id => pick.has(id)); }
+      return scheduler.buildQueue({
+        ids, cards: cards(), today: today(), suspended: S().suspended, mode, rng, includeNew,
+        limits: { size, newPerDay: set.newPerDay, reviewsPerDay: set.reviewsPerDay, newDoneToday: done.fresh, reviewsDoneToday: done.reviews }
+      });
+    }
+
+    function prepare(session) {
+      const caseId = session.queue[session.index];
+      session.item = { caseId, token: token(), startedAt: now(), options: registry.options(caseId), first: null, pick: null, confidence: null, help: [], eventId: null };
+    }
+    function begin(ids, { mode = "quick", targeted = false } = {}) {
+      const list = ids.filter(id => registry.cases.has(id));
+      if (!list.length) return null;
+      const session = { id: token(), mode, targeted, day: today(), queue: list, index: 0, retried: [], retryFrom: list.length, results: [], item: null };
+      prepare(session); S().session = session; store.save();
+      return session;
+    }
+    const start = opts => begin(queue(opts), { mode: opts.mode, targeted: registry.targeted(opts.filter) });
+    /* A saved session continues only if its cases still exist. */
+    function resume() {
+      const s = S().session;
+      if (!s) return null;
+      if (!s.queue.every(id => registry.cases.has(id))) { S().session = null; store.save(); return null; }
+      if (!s.item) prepare(s);
+      // The page may have closed between saving the answer and saving the session.
+      const answered = ["engine", s.item.caseId, "attempt", s.item.token].join(":");
+      if (!s.item.eventId && S().events.some(e => e.id === answered)) s.item.eventId = answered;
+      return s;
+    }
+    const outcomeOf = (caseId, pick) => !pick || pick === "?" ? "insufficient" : pick === registry.groupOfCase(caseId) ? "correct" : "incorrect";
+    const current = () => { const s = S().session; return s && s.item && !s.item.eventId ? s.item : null; };
+    function integrityNow(caseId) {
+      const s = S().session;
+      return integrity.assess(caseId, S(), { source: "engine", targeted: Boolean(s && s.targeted), storageOk: store.storageOk }, registry.lesionOf);
+    }
+    function seen() { // The photograph was really displayed. This does not reveal a diagnosis.
+      const item = current();
+      if (!item) return;
+      if (S().session.targeted) log("hint", item.caseId, {}, item.token);
+      log("image", item.caseId, {}, item.token);
+    }
+    function choose(pick) {
+      const item = current();
+      if (!item || (pick !== "?" && !item.options.includes(pick))) return null;
+      item.pick = pick;
+      if (!item.first) {
+        item.first = { outcome: outcomeOf(item.caseId, pick), pick: pick === "?" ? null : pick };
+        log("impression", item.caseId, { first: item.first }, item.token);
+      } else store.save();
+      return item;
+    }
+    function help(kind) {
+      const item = current();
+      if (!item || !item.first || item.help.includes(kind)) return;
+      item.help.push(kind); store.save();
+    }
+    function rate(level) {
+      const item = current();
+      if (item) { item.confidence = item.confidence === level ? null : level; store.save(); }
+    }
+    function submit() {
+      const session = S().session, item = current();
+      if (!item || !item.first || !item.pick) return null;
+      const check = integrityNow(item.caseId), retry = session.index >= session.retryFrom;
+      const event = log("attempt", item.caseId, {
+        outcome: outcomeOf(item.caseId, item.pick), pick: item.pick === "?" ? null : item.pick, first: item.first,
+        confidenceRaw: item.confidence ? { value: item.confidence, scale: "engine-3" } : null, blind: check.blind, reasons: check.reasons,
+        help: item.help, retry, seconds: Math.max(1, Math.round((now() - item.startedAt) / 1000))
+      }, item.token);
+      if (!event) return null;
+      item.eventId = event.id;
+      log("reveal", item.caseId, {}, item.token);
+      const live = S().session || session;
+      live.results.push({ caseId: item.caseId, outcome: event.outcome, eventId: event.id, retry });
+      if (event.outcome === "incorrect" && S().settings.retryInSession && !live.retried.includes(item.caseId)) {
+        live.retried.push(item.caseId); live.queue.push(item.caseId); // at the end; shown again only if other cases lie between
+      }
+      store.save();
+      return event;
+    }
+    /* The learner may mark a correct answer as hard after reading the explanation. */
+    function hard(value) {
+      const s = S().session, event = s && s.item && S().events.find(e => e.id === s.item.eventId);
+      if (!event || event.outcome !== "correct") return;
+      event.hard = Boolean(value); cache = null; store.save();
+    }
+    function next() {
+      const s = S().session;
+      if (!s || !s.item || !s.item.eventId) return null;
+      s.index += 1;
+      // A retry right after its explanation would only test short-term memory.
+      while (s.index < s.queue.length && s.index >= s.retryFrom && s.index - s.queue.indexOf(s.queue[s.index]) < RETRY_GAP) s.index += 1;
+      if (s.index >= s.queue.length) { const results = s.results; S().session = null; store.save(); return { finished: true, results }; }
+      prepare(s); store.save();
+      return { finished: false };
+    }
+    function stop() { const s = S().session; S().session = null; store.save(); return s ? s.results : []; }
+    function toggle(kind, id, until) {
+      const key = registry.lesionOf(id), box = S()[kind];
+      if (box[key]) delete box[key]; else box[key] = Object.assign({ day: today() }, until ? { until } : {});
+      store.save();
+      return Boolean(box[key]);
+    }
+    /* Reading a case in the library or a list shows its diagnosis, so it counts as a reveal. */
+    function reveal(caseId) {
+      if (!S().events.some(e => e.kind === "reveal" && e.caseId === caseId)) log("reveal", caseId);
+    }
+    function setBasis(basis) { if (model.BASES.includes(basis)) { S().historyBasis = basis; store.save(); } }
+    const dashboard = days => analytics.dashboard({ events: S().events, registry, cards: cards(), statusOf, today: today(), days });
+    const confidenceReport = (days, scope) => analytics.confidenceReport({ events: S().events, registry, today: today(), days, scope });
+    const mistakes = () => analytics.mistakes({ events: S().events, registry, cards: cards() });
+    const importContext = () => ({ now: now(), timeZone, startHour: S().settings.startHour, groupOfCase: registry.groupOfCase, knownCase: id => registry.cases.has(id) });
+    function importText(text) {
+      const parsed = transfer.read(text, importContext());
+      return parsed.ok ? Object.assign(parsed, { preview: transfer.preview(S(), parsed) }) : parsed;
+    }
+    function applyImport(parsed, options, storeOptions) {
+      const result = transfer.apply(S(), parsed, Object.assign({ lesionOf: registry.lesionOf }, options));
+      return result.ok ? store.commit(result.state, storeOptions) : result;
+    }
+    return Object.freeze({
+      store, registry, today, now, cards, statusOf, mark, overview, queue, begin, start, resume, seen, choose, help, rate, submit, hard, next, stop, toggle, reveal, setBasis,
+      integrityNow, outcomeOf, clockBehind, dashboard, confidenceReport, mistakes, importText, applyImport,
+      card: id => cards().get(registry.lesionOf(id)) || null,
+      pace: () => analytics.secondsPerCase(S().events), exportText: () => transfer.exportText(S(), now())
+    });
+  }
+  return Object.freeze({ RETRY_GAP, create });
+});
