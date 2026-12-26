@@ -1443,6 +1443,7 @@
     panel.setAttribute("aria-label", "Recorded diagnosis");
     revealBtn.addEventListener("click", () => {
       diagnosisRevealed = !diagnosisRevealed;
+      if (diagnosisRevealed) window.DOCUTIS_HISTORY?.expose(caseItem.id, "case");
       renderDetail(caseItem, "reveal");
     });
     if (diagnosisRevealed) {
@@ -2232,6 +2233,7 @@
       reveal.addEventListener("click", () => {
         if (!descriptions[caseItem.id]) return;
         diagnosisRevealed = true;
+        window.DOCUTIS_HISTORY?.expose(caseItem.id, "case");
         activeStep = STEPS.length - 1;
         if (guided) guided.furthestStep = activeStep;
         renderDetail(caseItem, "quick-result");

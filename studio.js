@@ -21,6 +21,7 @@
   const tr = () => document.documentElement.lang === "tr";
   const say = (en, turkish, de) => tr() ? turkish : document.documentElement.lang === "de" ? (de || window.DOCUTIS_LOCALE.translate(en) || en) : en;
   const catalog = [
+    { id: "focusModule", group: "learn", art: "mixed", title: ["Docutis Focus", "Docutis Focus", "Docutis Focus"], description: ["Image-first case practice across clinical, dermoscopic and verified paired lesions with structured reasoning.", "Klinik, dermoskopik ve doğrulanmış eşleşmiş lezyonlarda görüntü odaklı vaka pratiği ve yapılandırılmış açıklama.", "Bildzentriertes Falltraining mit klinischen, dermatoskopischen und geprüften Paaraufnahmen sowie strukturierter Erklärung."], tag: ["Image-first case practice", "Görüntü odaklı vaka pratiği", "Bildzentriertes Falltraining"] },
     { id: "trainingModule", group: "learn", alsoIn: ["patterns"], art: "mixed", title: ["One Lesion at a Time", "Her Seferinde Bir Lezyon"], description: ["Build an impression, open the available views, then compare with the source.", "İlk izlenimini seç, mevcut görüntüleri aç ve kaynakla karşılaştır."], tag: ["Mixed case practice", "Karma vaka çalışması"] },
     { id: "generalPracticeModule", group: "learn", art: "library", title: ["General Dermatology Practice", "Genel Dermatoloji Pratiği"], description: ["Practise context-only clinical cases by theme, then review stored teaching.", "Bağlam vakalarını temaya göre çalış, ardından kayıtlı öğretimi incele."], tag: ["Context case practice", "Bağlam vakası çalışması"] },
     { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Start with twelve paired cases in five short lessons, or browse the full collection.", "Beş kısa derste 12 eşleşmiş vakayla başla veya tüm koleksiyona göz at."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
@@ -37,7 +38,7 @@
   const reference = document.querySelector(".reference-library");
   const screens = { home: [home], learn: [document.getElementById("learn")], patterns: [document.getElementById("patterns")], reference: [document.getElementById("searchPanel"), reference] };
   const referenceModules = ["nailChangesModule", "scalpHairModule", "hairnailCasesModule", "topicalGuideModule", "decisionTreesModule"];
-  [...catalog.map(item => item.id), "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule", ...referenceModules].forEach(id => { screens[id] = [document.getElementById(id)]; });
+  [...catalog.map(item => item.id), "atlasModule", "contrastiveModule", "dermoscopyAtlasModule", "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule", ...referenceModules].forEach(id => { screens[id] = [document.getElementById(id)]; });
   let current = "home";
   function node(tag, content, parent, className) {
     const el = document.createElement(tag); if (content) el.textContent = content; if (className) el.className = className;
@@ -83,6 +84,7 @@
   ];
   // Decorative line icons. The adjacent text supplies each link's accessible name.
   const coursePaths = {
+    focusModule: "M12 3V6M12 18V21M3 12H6M18 12H21M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z",
     trainingModule: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M12 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
     generalPracticeModule: "M3 7h18v13H3zM8 7V4h8v3M9 13.5h6M12 10.5v6",
     caseModule: "M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5",
@@ -159,6 +161,10 @@
     if (id === "followUpModule") return redirectLegacyFollowUp();
     if ((id === "" || id === "nachsorgeModule") && new URL(window.location.href).searchParams.has("nachsorge")) return "nachsorgeModule";
     if ((id === "" || id === "inSituModule") && new URL(window.location.href).searchParams.has("insitu")) return "inSituModule";
+    if ((id === "" || id === "focusModule") && new URL(window.location.href).searchParams.has("focusCase")) return "focusModule";
+    if ((id === "" || id === "contrastiveModule") && new URL(window.location.href).searchParams.has("compare")) return "contrastiveModule";
+    if ((id === "" || id === "dermoscopyAtlasModule") && new URL(window.location.href).searchParams.has("pattern")) return "dermoscopyAtlasModule";
+    if (id === "atlasModule" || id.startsWith("atlas-sec-")) return "atlasModule";
     if (["mainContent", "studioHome", "pageTitle"].includes(id)) return "home";
     if (id === "patternExercise") return "patternModule";
     if (id === "searchPanel" || id === "conditionsTitle" || id === "cards" || id === "details" || id.startsWith("detail-") || id.startsWith("category-")) return "reference";
@@ -170,12 +176,27 @@
   function toolbar() {
     const bar = document.getElementById("studioToolbar"), back = document.getElementById("studioBack"), label = document.getElementById("studioScreenLabel");
     bar.hidden = ["home", "learn", "patterns"].includes(current);
-    const item = catalog.find(item => item.id === current), group = referenceModules.includes(current) ? "reference" : (item ? item.group : "home");
+    const search = (window.location && window.location.search) || "";
+    const fromBlick = typeof URLSearchParams === "function"
+      ? new URLSearchParams(search).get("from") === "blick"
+      : /(?:^\?|&)from=blick(?:&|$)/.test(search);
+    if (fromBlick) {
+      let resume = document.getElementById("blickReturn");
+      if (!resume) {
+        resume = document.createElement("a");
+        resume.id = "blickReturn";
+        resume.href = "blickdiagnosen.html#resume";
+        bar.style.flexWrap = "wrap";
+        bar.appendChild(resume);
+      }
+      resume.textContent = say("← Back to Blickdiagnosen", "← Blickdiagnosen’e dön", "← Zurück zu Blickdiagnosen");
+    } else document.getElementById("blickReturn")?.remove();
+    const item = catalog.find(item => item.id === current), group = (referenceModules.includes(current) || current === "atlasModule") ? "reference" : (current === "contrastiveModule" || current === "dermoscopyAtlasModule") ? "patterns" : (item ? item.group : "home");
     back.href = group === "reference" ? "#searchPanel" : group === "home" ? "#mainContent" : "#" + group;
     back.textContent = group === "reference"
       ? say("← Reference", "← Tanı Rehberi", "← Nachschlagewerk")
       : group === "home" ? say("← Home", "← Ana Sayfa") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
-    label.textContent = item ? say(...item.tag) : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "scalpHairModule" ? say("Scalp & Hair", "Saçlı Deri ve Saç Hastalıkları", "Kopfhaut & Haare") : current === "hairnailCasesModule" ? say("Hair & Nail Cases", "Saç ve Tırnak Vakaları", "Haar- & Nagelfälle") : current === "topicalGuideModule" ? say("Topical Therapy", "Topikal Tedavi") : current === "decisionTreesModule" ? say("Decision Trees", "Karar Ağaçları") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
+    label.textContent = item ? say(...item.tag) : current === "atlasModule" ? say("Docutis Atlas", "Docutis Atlas", "Docutis Atlas") : current === "contrastiveModule" ? say("Contrastive Learning", "Karşılaştırmalı Öğrenme", "Kontrastives Lernen") : current === "dermoscopyAtlasModule" ? say("Dermoscopy Atlas", "Dermoskopi Atlası", "Dermatoskopie-Atlas") : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "scalpHairModule" ? say("Scalp & Hair", "Saçlı Deri ve Saç Hastalıkları", "Kopfhaut & Haare") : current === "hairnailCasesModule" ? say("Hair & Nail Cases", "Saç ve Tırnak Vakaları", "Haar- & Nagelfälle") : current === "topicalGuideModule" ? say("Topical Therapy", "Topikal Tedavi") : current === "decisionTreesModule" ? say("Decision Trees", "Karar Ağaçları") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
       // Every screen except the landing page needs one level-1 heading.
@@ -183,7 +204,9 @@
       title.hidden = current === "home";
     }
     if (current === "nachsorgeModule") document.title = say("Follow-Up | Docutis", "Tümör Takibi | Docutis");
-    else if (document.documentElement.lang === "de" && referenceModules.includes(current)) {
+    else if (current === "focusModule" || current === "atlasModule" || current === "contrastiveModule" || current === "dermoscopyAtlasModule") {
+      document.title = current === "focusModule" ? "Docutis Academy · Focus" : current === "atlasModule" ? "Docutis Academy · Atlas" : current === "contrastiveModule" ? "Docutis Academy · Contrastive" : "Docutis Academy · Dermoscopy Atlas";
+    } else if (document.documentElement.lang === "de" && referenceModules.includes(current)) {
       const moduleTitle = current === "hairnailCasesModule"
         ? say("Scalp, Hair & Nail Case Practice", "Saç ve Tırnak Vaka Pratiği", "Haar- und Nagelfalltraining")
         : label.textContent;
@@ -255,6 +278,10 @@
     });
   }
   const lazyScreens = {
+    focusModule: ["#focusApp", "DOCUTIS_LOAD_FOCUS", ["Loading Docutis Focus…", "Docutis Focus yükleniyor…", "Docutis Focus wird geladen…"], ["Docutis Focus could not load.", "Docutis Focus yüklenemedi.", "Docutis Focus konnte nicht geladen werden."]],
+    atlasModule: ["#atlasApp", "DOCUTIS_LOAD_ATLAS", ["Loading Docutis Atlas…", "Docutis Atlas yükleniyor…", "Docutis Atlas wird geladen…"], ["Docutis Atlas could not load.", "Docutis Atlas yüklenemedi.", "Docutis Atlas konnte nicht geladen werden."]],
+    contrastiveModule: ["#contrastiveApp", "DOCUTIS_LOAD_CONTRASTIVE", ["Loading contrastive comparisons…", "Karşılaştırmalı analiz yükleniyor…", "Kontrastive Vergleiche werden geladen…"], ["Contrastive comparisons could not load.", "Karşılaştırmalı analiz yüklenemedi.", "Kontrastive Vergleiche konnten nicht geladen werden."]],
+    dermoscopyAtlasModule: ["#dermoscopyAtlasApp", "DOCUTIS_LOAD_DERM_ATLAS", ["Loading Interactive Dermoscopy Atlas…", "İnteraktif Dermoskopi Atlası yükleniyor…", "Interaktiver Dermatoskopie-Atlas wird geladen…"], ["Dermoscopy Atlas could not load.", "Dermoskopi Atlası yüklenemedi.", "Dermatoskopie-Atlas konnte nicht geladen werden."]],
     biopsyExcisionModule: ["#biopsyExcisionApp", "DOCUTIS_LOAD_BIOPSY", ["Loading Biopsy & Excision…", "Biyopsi ve Eksizyon yükleniyor…"], ["Biopsy & Excision could not load.", "Biyopsi ve Eksizyon yüklenemedi."]],
     nailChangesModule: ["#nailChangesApp", "DOCUTIS_LOAD_NAILS", ["Loading Nail Changes…", "Tırnak Değişiklikleri yükleniyor…", "Nagelveränderungen werden geladen…"], ["Nail Changes could not load.", "Tırnak Değişiklikleri yüklenemedi.", "Nagelveränderungen konnten nicht geladen werden."]],
     scalpHairModule: ["#scalpHairApp", "DOCUTIS_LOAD_HAIR", ["Loading Scalp & Hair…", "Saçlı Deri ve Saç Hastalıkları yükleniyor…", "Kopfhaut & Haare werden geladen…"], ["Scalp & Hair could not load.", "Saçlı Deri ve Saç Hastalıkları yüklenemedi.", "Kopfhaut & Haare konnten nicht geladen werden."]],
@@ -269,7 +296,7 @@
     document.body.dataset.studioView = name;
     document.querySelectorAll(".primary-links a").forEach(a => {
       const belongs = a.getAttribute("data-studio-nav") || (a.getAttribute("href") === "#about" ? "about" : "");
-      const section = referenceModules.includes(name) ? "reference" : (catalog.find(item => item.id === name)?.group || name);
+      const section = (referenceModules.includes(name) || name === "atlasModule") ? "reference" : (name === "contrastiveModule" || name === "dermoscopyAtlasModule") ? "patterns" : (catalog.find(item => item.id === name)?.group || name);
       if (belongs === section) {
         a.setAttribute("aria-current", "page");
         a.scrollIntoView?.({ block: "nearest", inline: "nearest" });
@@ -278,7 +305,7 @@
       }
     });
     document.querySelectorAll(".bottom-tabs a").forEach(a => {
-      const section = referenceModules.includes(name) ? "reference" : (catalog.find(item => item.id === name)?.group || name);
+      const section = (referenceModules.includes(name) || name === "atlasModule") ? "reference" : (name === "contrastiveModule" || name === "dermoscopyAtlasModule") ? "patterns" : (catalog.find(item => item.id === name)?.group || name);
       if (a.getAttribute("data-studio-nav") === section) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
@@ -289,6 +316,10 @@
       const [sel, fn, loadMsg, failMsg] = lazyScreens[name];
       prepareLazyScreen(screens[name]?.[0], sel, window[fn], say(...loadMsg), say(...failMsg));
     }
+    if (name === "focusModule" && window.DOCUTIS_FOCUS?.render) window.DOCUTIS_FOCUS.render();
+    if (name === "atlasModule" && window.DOCUTIS_ATLAS?.render) window.DOCUTIS_ATLAS.render();
+    if (name === "contrastiveModule" && window.DOCUTIS_CONTRASTIVE?.render) window.DOCUTIS_CONTRASTIVE.render();
+    if (name === "dermoscopyAtlasModule" && window.DOCUTIS_DERM_ATLAS?.render) window.DOCUTIS_DERM_ATLAS.render();
     if (name === "reference") {
       window.DOCUTIS_LOAD_REFERENCE?.().catch(() => {});
       if (document.documentElement?.lang === "tr") window.DOCUTIS_LOAD_LOCALE?.().catch(() => {});
@@ -306,9 +337,12 @@
   function navigate(hash, focus = true) {
     const name = route(hash), id = hash.replace(/^#/, ""), url = new URL(window.location.href);
     url.hash = hash;
-    if (name !== "reference") url.searchParams.delete("condition");
+    if (name !== "reference" && name !== "atlasModule") url.searchParams.delete("condition");
     if (name !== "nachsorgeModule") url.searchParams.delete("nachsorge");
     if (name !== "inSituModule") url.searchParams.delete("insitu");
+    if (name !== "focusModule") url.searchParams.delete("focusCase");
+    if (name !== "contrastiveModule") url.searchParams.delete("compare");
+    if (name !== "dermoscopyAtlasModule") url.searchParams.delete("pattern");
     if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url.href);
     show(name, focus, id === "mainContent" ? "studioHome" : id);
   }

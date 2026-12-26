@@ -4,6 +4,13 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Docutis Academy Phase 2.2.1 — Unified Learning, Clinical Governance & Release Candidate (`integration/docutis-academy-phase2-2-1`)
+
+- Unified Phase 2.1 (`#305`) and Phase 2.2 (`#306`, `#310`, `#311`) with deployed `main` (`#307` Blickdiagnosen, `#308` topic-grouped module menu, `#309` pattern loading) on one clean integration branch without duplicating clinical records.
+- Added shared v2 learning history (`learning-history.js`) separating blind attempts, study hints, and actual answer exposure across Focus, Atlas, Blickdiagnosen, Dermoscopy Atlas, and Contrastive Learning, plus Blickdiagnosen ↔ Focus round-return continuity.
+- Added image-version-bound local draft annotations (`annotation-workbench.html`, `annotation-workbench.js`) and trilingual versioned local Clinician Review Workbench (`clinician-review-workbench.html`, `clinician-review-policy.js`) with read-only preflight validator (`scripts/validate-local-review.js`).
+- Verified trilingual (EN/TR/DE) 10-case clinical reasoning pilot (`reasoning-pilot-data.js`), evidence-linked Dermoscopy Atlas examples (34 patterns / 76 eligible observation-linked case links), E2E regression tests (`tests/phase221-journeys.test.js`), and multi-browser (Chromium, WebKit, Firefox) responsive QA.
+
 ### Pattern section in cases
 
 - Fix the `render is not defined` error: the pattern section of a case now appears as soon as the pattern library has loaded, without redrawing the rest of the case.

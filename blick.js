@@ -1,7 +1,11 @@
 (() => {
   "use strict";
   const $ = s => document.querySelector(s);
-  const main = $("main"), dialog = $("dialog");
+  const main = $("main"), historyLog = window.DOCUTIS_HISTORY;
+  const resumeKey = "docutis-blick-return-v1";
+  function remember(view,results=[],id="") {
+    try { sessionStorage.setItem(resumeKey,JSON.stringify({view,results,id})); } catch {}
+  }
   function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function save(key,value) { try { localStorage.setItem(key,value); } catch { /* private browsing */ } }
   let lang = new URLSearchParams(location.search).get("lang") || read("docutis-language");
@@ -17,8 +21,9 @@
   };
   $("#theme").ariaLabel = t("Switch theme","Tema değiştir","Design wechseln");
   $("#theme").onclick = () => save("docutis-ac-mode",document.body.classList.toggle("dark")?"dark":"light");
-  $("dialog button").ariaLabel = t("Close","Kapat","Schließen");
-  $("dialog img").onclick = e => e.target.classList.toggle("zoom");
+  $("#language").ariaLabel = t("Language","Dil","Sprache");
+  document.documentElement.classList.toggle("ac-dark",document.body.classList.contains("dark"));
+  $("#theme").addEventListener("click",()=>document.documentElement.classList.toggle("ac-dark",document.body.classList.contains("dark")));
   $("footer").textContent = t("Educational drafts awaiting clinical review. A photo alone may be insufficient for diagnosis. Not for clinical decisions.",
     "Eğitim taslakları hekim incelemesi bekliyor. Tek fotoğraf tanı için yetersiz kalabilir. Klinik karar amacıyla kullanmayın.",
     "Lerninhalte vor ärztlicher Prüfung. Ein Foto allein kann für die Diagnose unzureichend sein. Nicht für klinische Entscheidungen.");
@@ -60,7 +65,11 @@
   try { state = JSON.parse(read(key)) || {}; } catch {}
   const misses = new Set(ids.filter(id=>state.errors?.includes?.(id)));
   let run = state.run;
-  if (!run?.ids?.every?.(id=>ids.includes(id)) || !run.ids.length) run = null;
+  const validRow=row=>ids.includes(row?.id)&&[row.pick,row.first].every(v=>v==null||v==="?"||ids.includes(v));
+  if (!Array.isArray(run?.ids) || !run.ids.every(id=>ids.includes(id)) || !run.ids.length ||
+      !Array.isArray(run.results)||!run.results.every(validRow)||!validRow(run.item)||
+      run.item.id!==run.ids[run.results.length]||!Array.isArray(run.item.order)||
+      !run.item.order.every(id=>ids.includes(id))) run = null;
   function persist() { save(key,JSON.stringify({errors:[...misses],run})); }
   const translate = text => lang==="en" ? text : dict[text];
   const label = id => translate(records[id].diagnosisLabel);
@@ -83,12 +92,13 @@
   const match = (id,pick) => Boolean(pick && pick!=="?" && records[pick].diagnosisLabel===records[id].diagnosisLabel);
   function clear() {
     clearInterval(timer);
-    if (dialog.open) dialog.close();
+    $(".dv-dialog[open]")?.close();
     main.replaceChildren();
     main.focus({preventScroll:true});
     scrollTo(0,0);
   }
   function home() {
+    remember("home");
     clear();
     const wrap = el(main,"div",null,"split");
     const intro = el(wrap,"div");
@@ -131,7 +141,7 @@
     }
   }
   function prepare(render=true) {
-    run.item = {id:run.ids[run.results.length],pick:null,order:shuffle(answers(run.ids[run.results.length]))};
+    run.item = {token:historyLog.token(),id:run.ids[run.results.length],pick:null,order:shuffle(answers(run.ids[run.results.length]))};
     persist();
     if (render) question();
   }
@@ -146,37 +156,36 @@
     const controls = el(box,"div",null,"row");
     const site = el(box,"small");
     const note = el(box,"small");
-    let showing = false;
+    let showing = !!(second && item.showing && !revealed);
     const show = () => {
       img.alt = showing?derm:clinical;
       img.src = (showing?second:first).src;
-      if (item.help || revealed) site.textContent = translate(c.patientContext.anatomicalSite);
+      if (item.site || revealed) site.textContent = translate(c.patientContext.anatomicalSite);
     };
     photo.onclick = () => {
-      const large = $("dialog img");
-      large.src = img.src;
-      large.alt = img.alt;
-      large.className = "";
-      dialog.showModal();
-      dialog.scrollTo(0,0);
+      const current=showing?second:first;
+      window.DOCUTIS_VIEWER.openModal([{id:current.id,src:current.src,type:current.type,
+        alt:img.alt,blindAlt:img.alt}],{lang,disclosed:revealed,title:img.alt});
     };
     if (!revealed) {
       const info = btn(controls,t("Show site","Yerleşimi aç","Lokalisation zeigen"),()=>{
         item.help=true;
+        item.site=true;
         persist();
         site.textContent=translate(c.patientContext.anatomicalSite);
         info.disabled=true;
       });
-      info.disabled=!!item.help || !item.first;
+      info.disabled=!!item.site || !item.first;
     }
     if (second) {
       const toggle = btn(controls,derm,()=>{
         showing=!showing;
-        if (!revealed) { item.help=true; persist(); }
+        if (!revealed) { item.showing=showing; item.dermoscopy=true; item.help=true; persist(); }
         show();
         toggle.textContent=showing?clinical:derm;
       });
       toggle.disabled=!revealed&&!item.first;
+      toggle.textContent=showing?clinical:derm;
     }
     img.onerror = () => {
       note.textContent=t("Image unavailable. Reconnect and reload.","Görsel yüklenemedi. Bağlantıyı kontrol edip yenile.","Bild fehlt. Verbindung prüfen und neu laden.");
@@ -196,12 +205,15 @@
     return img;
   }
   function question() {
+    remember("question");
     clear();
+    run.item.token ||= historyLog.token();
     const item = run.item, c = records[item.id];
     const bar = el(main,"div",null,"row");
-    el(bar,"strong","Blickdiagnosen  ·  "+(run.results.length+1)+" / "+run.ids.length,"push");
+    el(bar,"h1","Blickdiagnosen  ·  "+(run.results.length+1)+" / "+run.ids.length,"push blick-title");
     btn(bar,menu,home);
     const progress = el(main,"progress");
+    progress.ariaLabel=t("Progress","İlerleme","Fortschritt");
     progress.max=run.ids.length;
     progress.value=run.results.length;
     const wrap = el(main,"div",null,"split");
@@ -215,6 +227,8 @@
       item.pick=id;
       if (!item.first) {
         item.first=id;
+        historyLog.append({caseId:item.id,token:item.token,source:"blick",kind:"impression",
+          first:outcome(item.id,id),firstPick:id,exam:run.exam});
         persist();
         question();
       } else {
@@ -270,7 +284,14 @@
       btn(form,run.exam?next:t("Check answer","Yanıtı kontrol et","Antwort prüfen"),()=>submit(item),"primary");
     }
   }
+  function outcome(id,pick) {
+    return !pick||pick==="?" ? "insufficient" : match(id,pick)?"correct":"incorrect";
+  }
   function submit(item) {
+    if (!run || item!==run.item || run.results.includes(item)) return;
+    historyLog.append({caseId:item.id,source:"blick",kind:"attempt",token:item.token,exam:run.exam,
+      additional:item.site,dermoscopy:item.dermoscopy,confidence:item.confidence,
+      first:outcome(item.id,item.first),final:outcome(item.id,item.pick),firstPick:item.first,finalPick:item.pick});
     if (item.pick==="?") item.pick=null;
     run.results.push(item);
     const done=run.results.length===run.ids.length;
@@ -283,17 +304,19 @@
     if (done) {run=null;persist();}
     else prepare(exam);
     const advance = done ? ()=>summary(results) : question;
-    if (!exam) feedback(item,advance,done?t("Results","Sonuçlar","Ergebnis"):next);
+    if (!exam) feedback(item,advance,done?t("Results","Sonuçlar","Ergebnis"):next,done?results:[]);
     else if (done) advance();
   }
-  function feedback(item,back,title) {
+  function feedback(item,back,title,results) {
+    remember("feedback",results.length?results:[item],item.id);
+    historyLog.expose(item.id,"blick");
     clear();
     const c=records[item.id], correct=match(item.id,item.pick);
     const wrap=el(main,"div",null,"split");
     gallery(wrap,c,item,true);
     const box=el(wrap,"div",null,"card stack");
     el(box,"strong",correct?t("Correct","Doğru","Richtig"):t("Recorded diagnosis","Kayıtlı tanı","Dokumentierte Diagnose"),correct?"good":"tag");
-    el(box,"h2",label(c.id));
+    el(box,"h1",label(c.id),"blick-title");
     el(box,"small",display(item.first)+" → "+display(item.pick)+(item.confidence?" · "+item.confidence+"/3":""));
     el(box,"strong",clinical);
     el(box,"p",translate(c.observations[0].text));
@@ -306,14 +329,41 @@
     el(box,"small",t("Source confirmation","Kaynakta doğrulama","Bestätigung laut Quelle")+" · "+
       (c.diagnosticGroundTruth.confirmationMethod==="histopathology"?t("Histopathology","Histopatoloji","Histopathologie"):t("Laboratory test","Laboratuvar testi","Labortest")));
     btn(box,title+" →",back,"primary");
+    contextActions(box,c);
     if (BLICK_ARTICLES.includes(c.diseaseId)) {
-      const reference=link(box,t("Disease reference ↗","Hastalık bilgisi ↗","Krankheitsbild ↗"),"./?condition="+encodeURIComponent(c.diseaseId));
+      const reference=link(box,t("Disease reference ↗","Hastalık bilgisi ↗","Krankheitsbild ↗"),"index.html?condition="+encodeURIComponent(c.diseaseId));
       reference.target="_blank";
       reference.rel="noopener";
     }
     btn(box,menu,home);
   }
+  function contextActions(box,c) {
+    const jump=(text,key,id,hash)=>link(box,text,"index.html?from=blick&"+key+"="+encodeURIComponent(id)+"#"+hash);
+    jump(t("Explore in Focus","Focus’ta incele","In Focus ansehen"),"focusCase",c.id,"focusModule");
+    const disease=c.diseaseId==="melanocytic-nevus"?"common-acquired-melanocytic-nevus":c.diseaseId;
+    const comparisons={
+      "cutaneous-melanoma":"melanoma-vs-nevus","common-acquired-melanocytic-nevus":"melanoma-vs-nevus",
+      "seborrheic-keratosis":"melanoma-vs-sk","basal-cell-carcinoma":"pigmented-bcc-vs-melanoma",
+      "lentigo-maligna":"lm-vs-pak","actinic-keratosis":"sk-vs-ak"
+    };
+    if(Object.hasOwn(comparisons,disease)) {
+      jump(t("Disease atlas","Hastalık atlası","Krankheitsatlas"),"condition",disease,"atlasModule");
+      jump(t("Compare diagnoses","Tanıları karşılaştır","Diagnosen vergleichen"),"compare",comparisons[disease],"contrastiveModule");
+    }
+    if(!pairs.has(c.id))return;
+    (window.DOCUTIS_PATTERNS?Promise.resolve():load("pattern-data")).then(()=>{
+      if (!box.isConnected) return;
+      const data=window.DOCUTIS_PATTERNS;
+      const refs=new Set((c.dermoscopicFeatures||[]).map(f=>data.dermoscopicTokenLinks[f.token]));
+      for(const obs of c.patterns||[]) if(obs.certainty==="clearly_visible")
+        refs.add(data.links.find(l=>l.casePatternId===obs.id)?.canonicalId);
+      const pattern=data.patterns.find(p=>p.modality==="dermoscopic" && refs.has(p.id) && p.educationalRole==="diagnostic_structure");
+      if(pattern) jump(t("Related dermoscopic pattern","İlgili dermoskopik patern","Passendes dermatoskopisches Muster"),"pattern",pattern.id,"dermoscopyAtlasModule");
+    }).catch(()=>{}); // This optional route is unavailable if the registry is not cached.
+  }
   function summary(results) {
+    remember("results",results);
+    results.forEach(r=>historyLog.expose(r.id,"blick"));
     clear();
     const score=k=>results.filter(r=>match(r.id,r[k])).length+" / "+results.length;
     el(main,"p","Blickdiagnosen","tag");
@@ -321,7 +371,7 @@
     el(main,"p",t("First impression","İlk izlenim","Erster Eindruck")+" · "+score("first")+"   →   "+t("Final","Son karar","Endergebnis")+" · "+score("pick"));
     const panel=el(main,"div",null,"card stack");
     results.forEach((r,i)=>{
-      const b=btn(panel,(i+1)+".  "+(match(r.id,r.pick)?"✓ ":"↺ ")+label(r.id)+(r.help?t(" · with help"," · ek bilgiyle"," · mit Hilfe"):""),()=>feedback(r,()=>summary(results),t("Results","Sonuçlar","Ergebnis")));
+      const b=btn(panel,(i+1)+".  "+(match(r.id,r.pick)?"✓ ":"↺ ")+label(r.id)+(r.help?t(" · with help"," · ek bilgiyle"," · mit Hilfe"):""),()=>feedback(r,()=>summary(results),t("Results","Sonuçlar","Ergebnis"),results));
       if (match(r.id,r.pick)) b.className="good";
     });
     btn(panel,menu,home,"primary");
@@ -337,6 +387,18 @@
     records=window.DOCUTIS_CASE_DETAILS;
     pairs=new Map(DOCUTIS_CASE_INDEX.pairProvenance.filter(p=>["same_lesion_confirmed","source_documented_pair"].includes(p.provenance)).map(p=>[p.caseId,p]));
     if (ids.some(id=>!records[id]||!label(id))) throw Error("Incomplete case data");
+    let saved;
+    try { saved=JSON.parse(sessionStorage.getItem(resumeKey)); } catch {}
+    if(saved?.view==="question" && run) return question();
+    if(Array.isArray(saved?.results) && saved.results.length && saved.results.every(validRow)) {
+      const rows=saved.results;
+      if(saved.view==="results")return summary(rows);
+      const item=rows.find(r=>r.id===saved.id);
+      if(item && saved.view==="feedback") {
+        const ongoing=run && run.results.at(-1)?.token===item.token && item.token;
+        return feedback(item,ongoing?question:()=>summary(rows),ongoing?next:t("Results","Sonuçlar","Ergebnis"),ongoing?[]:rows);
+      }
+    }
     home();
   }
   init().catch(()=>{

@@ -480,6 +480,10 @@
         const reveal = button(text("reveal"), () => {
           if (!state.chosen) return;
           state.revealed = true;
+          const history = window.DOCUTIS_HISTORY;
+          history?.append({caseId:caseItem.id,source:"practice",kind:"attempt",token:history.token(),
+            final:state.chosen===caseItem.diagnosisLabel?"correct":"incorrect"});
+          history?.expose(caseItem.id,"practice");
           tracker && tracker.record({
             caseId: caseItem.id,
             source: "general",

@@ -67,6 +67,11 @@
 
   // Never store a query, a diagnosis, an answer or an image URL as a bookmark.
   const extras = {
+    blick:["Blickdiagnosen","Blickdiagnosen","Blickdiagnosen"],
+    focusModule:["Docutis Focus","Docutis Focus","Docutis Focus"],
+    atlasModule:["Docutis Atlas (6 Flagships)","Docutis Atlas (6 Hastalık)","Docutis Atlas (6 Erkrankungen)"],
+    contrastiveModule:["Contrastive Learning","Karşılaştırmalı Öğrenme","Kontrastives Lernen"],
+    dermoscopyAtlasModule:["Dermoscopy Atlas (45 Patterns)","Dermoskopi Atlası (45 Patern)","Dermatoskopie-Atlas (45 Muster)"],
     nailChangesModule:["Nails","Tırnaklar","Nägel"],
     scalpHairModule:["Scalp & hair","Saç ve saçlı deri","Kopfhaut und Haare"],
     hairnailCasesModule:["Hair & nail cases","Saç ve tırnak vakaları","Haar- und Nagelfälle"],
@@ -86,10 +91,10 @@
   // Menu order. A module missing here still shows, under "More", so a new course card is never lost.
   const groups = [
     [null,["mainContent"]],
-    [["Clinic","Klinik","Klinik"],["searchPanel","praxis","decisionTreesModule","biopsyExcisionModule","topicalGuideModule","nachsorgeModule"]],
-    [["Case practice","Vaka pratiği","Fallpraxis"],["learn","trainingModule","generalPracticeModule","caseModule","inflammatoryCaseModule","quizModule"]],
-    [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
-    [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["inSituModule","contrastLabModule","mimicModule","pinkCaseModule"]],
+    [["Clinic","Klinik","Klinik"],["searchPanel","atlasModule","praxis","decisionTreesModule","biopsyExcisionModule","topicalGuideModule","nachsorgeModule"]],
+    [["Case practice","Vaka pratiği","Fallpraxis"],["learn","blick","focusModule","trainingModule","generalPracticeModule","caseModule","inflammatoryCaseModule","quizModule"]],
+    [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","dermoscopyAtlasModule","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
+    [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["inSituModule","contrastLabModule","contrastiveModule","mimicModule","pinkCaseModule"]],
     [["Hair and nails","Saç ve tırnak","Haare und Nägel"],["scalpHairModule","nailChangesModule","hairnailCasesModule"]],
     [["More","Diğer","Weitere"],[]],
     [["Docutis","Docutis","Docutis"],["about"]]
@@ -117,7 +122,7 @@
           if ((saved && !pins.has(id)) || !label.toLocaleLowerCase(root.lang).includes(filter.value.toLocaleLowerCase(root.lang))) continue;
           const row = make("div","ac-row");
           const a = make("a","",label);
-          a.href = id === "praxis" ? "praxis.html" : base + "#" + id;
+          a.href = id === "blick" ? "blickdiagnosen.html" : id === "praxis" ? "praxis.html" : base + "#" + id;
           const pin = button("", () => {
             if (pins.has(id)) pins.delete(id); else pins.add(id);
             write("pins",[...pins].join(","));
@@ -207,50 +212,35 @@
       photos = all('img[src*="case-33-"]',img.closest(".media-gallery")).filter(visible);
     }
     if (photos.length !== 2 || !photos.includes(img)) photos = [img];
-    open("Docutis Pro",true);
-    let scale = 1;
-    const tabs = make("div","ac-switch");
-    const stage = make("div","ac-pan");
-    stage.tabIndex = 0;
-    const film = make("div","ac-film");
-    stage.append(film);
-    const controls = make("div","ac-controls");
-    const meter = make("output","");
-    function zoom(value) {
-      scale = Math.min(4,Math.max(1,value));
-      film.style.width = film.style.height = scale * 100 + "%";
-      meter.textContent = Math.round(scale*100) + "%";
-      stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,(stage.scrollHeight-stage.clientHeight)/2);
-    }
-    function display(index) {
-      film.replaceChildren();
-      for (const source of index === 2 ? photos : [photos[index]]) {
-        const frame = make("div","");
-        const image = make("img","");
-        image.alt = source.alt;
-        image.src = source.currentSrc || source.src;
-        frame.append(image);
-        film.append(frame);
-      }
-      all("button",tabs).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
-      zoom(1);
-    }
-    if (photos.length === 2) {
-      [say("Image 1","Görsel 1","Bild 1"),say("Image 2","Görsel 2","Bild 2"),say("Compare","Karşılaştır","Vergleichen")].forEach((name,i)=>tabs.append(button(name,()=>display(i))));
-      dialog.append(tabs);
-    }
-    controls.append(button("−",()=>zoom(scale-.5)),meter,button("+",()=>zoom(scale+.5)),button(say("Reset","Sıfırla","Zurücksetzen"),()=>zoom(1)));
-    dialog.append(stage,controls);
-    display(photos.indexOf(img));
-    let drag;
-    stage.onpointerdown = e => {
-      if (e.pointerType !== "mouse") return;
-      e.preventDefault();
-      stage.setPointerCapture(e.pointerId);
-      drag = [stage.scrollLeft+e.clientX,stage.scrollTop+e.clientY];
+    const launchShared = () => {
+      if (!window.DOCUTIS_VIEWER?.openModal) return false;
+      const items = photos.map((source, idx) => ({
+        id: source.dataset.imageId || source.getAttribute("src") || ("pro-" + idx),
+        src: source.currentSrc || source.src,
+        type: /dermoscopy/i.test(source.src || "") ? "dermoscopy" : "clinical",
+        alt: source.alt,
+        blindAlt: source.alt,
+        label: photos.length === 2 ? say("Image " + (idx + 1), "Görsel " + (idx + 1), "Bild " + (idx + 1)) : undefined
+      }));
+      window.DOCUTIS_VIEWER.openModal(items, {
+        title: "Docutis Pro",
+        disclosed: !img.closest("[data-blind='1']"),
+        initialIndex: Math.max(0, photos.indexOf(img))
+      });
+      return true;
     };
-    stage.onlostpointercapture = ()=>{drag = null;};
-    stage.onpointermove = e => { if (drag) stage.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY); };
+    if (launchShared()) return;
+    if (window.DOCUTIS_LOAD_VIEWER) {
+      window.DOCUTIS_LOAD_VIEWER().then(() => { if (!launchShared()) open("Docutis Pro", true); }).catch(() => {});
+      return;
+    }
+    open("Docutis Pro", true);
+    const frame = make("div", "ac-pan");
+    const copy = make("img", "");
+    copy.alt = img.alt;
+    copy.src = img.currentSrc || img.src;
+    frame.append(copy);
+    dialog.append(frame);
   }
   function decorate(node) {
     if (node.nodeType !== 1) return;

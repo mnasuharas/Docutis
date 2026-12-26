@@ -72,3 +72,12 @@ git diff --check
 ```
 
 `Clinician reviewed` means only that a consented human physician approved the declared sections of the exact fingerprint shown. It does not mean the content is complete, universally applicable, current forever, or a substitute for individual professional judgment.
+
+## Local Clinician Review Workbench (Phase 2.2.1)
+
+`clinician-review-workbench.html` (backed by `clinician-review-policy.js`, `clinician-review-words.js`, and `clinician-review.js`) provides a trilingual (EN/TR/DE), local-only browser interface for reviewing individual cases, original unfiltered images, draft annotations, and pilot reasoning content:
+
+- **Append-only local decision history:** Each saved decision is stored locally under an immutable versioned key so previous decisions remain preserved when a newer decision is recorded. Legacy `docutis-clinician-review-drafts-v1` values are never overwritten or deleted.
+- **Exact fingerprint & bundle binding:** Decisions bind both the public `sha256-v1` case `contentFingerprint` and a local composite bundle hash covering image digests, pilot reasoning version, and draft annotation versions. Missing fingerprints, missing sections, or modified content fail closed and flag stale approvals as invalidated.
+- **Local-only `rejected` verdict:** A `rejected` verdict stays strictly in local review history and is excluded from public candidate exports.
+- **Read-only preflight validation:** Exported single-case public candidate JSON packets can be checked locally with `node scripts/validate-local-review.js candidate.json`. The script is strictly read-only and never writes, merges, approves, or publishes decisions. Public status changes only after a human reviewer applies the verified entry to `review-data.js` and runs `node scripts/review-governance.js --write`.

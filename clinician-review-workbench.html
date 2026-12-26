@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docutis Academy</title>
+  <link rel="stylesheet" href="academy.css?v=221">
+  <link rel="stylesheet" href="clinician-review.css?v=221">
+</head>
+<body data-no-translate>
+  <header>
+    <a class="brand" href="index.html">Docutis Academy</a>
+    <a href="index.html#focusModule">Focus</a>
+    <a href="annotation-workbench.html" data-word="annotations"></a>
+    <a href="academy-review.html" data-word="packet"></a>
+    <label><span data-word="language"></span>
+      <select id="docutisLanguage">
+        <option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option>
+      </select>
+    </label>
+  </header>
+  <div role="region" aria-labelledby="reviewTitle">
+  <h1 id="reviewTitle" data-word="title"></h1>
+  <p class="notice" role="note" data-word="notice"></p>
+  </div>
+  <div class="layout">
+    <aside>
+      <label><span data-word="queue"></span>
+        <select id="queueFilter">
+          <option value="pilot" data-word="pilot"></option>
+          <option value="melanoma_missing" data-word="backlog"></option>
+          <option value="decided" data-word="decided"></option>
+          <option value="all" data-word="all"></option>
+        </select>
+      </label>
+      <label><span data-word="search"></span><input id="queueSearch" type="search"></label>
+      <p id="queueStats" role="status"></p>
+      <div id="caseList"></div>
+      <button type="button" id="backup" data-word="backup"></button>
+      <p data-word="private"></p>
+      <p id="backupResult" role="alert"></p>
+    </aside>
+    <main id="reviewMain" tabindex="-1"></main>
+  </div>
+  <!-- Legacy docutis-clinician-review-drafts-v1 is read-only. In schema
+       docutis-human-clinical-review-v1, approved_with_minor_corrections and
+       changes_requested are supported. A rejected decision stays local. -->
+  <script src="case-data.js?v=221"></script>
+  <script src="case-batches.js?v=221"></script>
+  <script src="review-status.js?v=221"></script>
+  <script src="review-status-cases.js?v=221"></script>
+  <script src="reasoning-pilot-data.js?v=221"></script>
+  <script src="image-viewer.js?v=221"></script>
+  <script src="training-locale.js?v=221"></script>
+  <script src="case-prose-locale.js?v=221"></script>
+  <script src="differential-locale.js?v=221"></script>
+  <script src="locale.js?v=221"></script>
+  <script src="german-case-locale.js?v=221"></script>
+  <script src="german-locale.js?v=221"></script>
+  <script src="clinician-review-policy.js?v=221"></script>
+  <script src="clinician-review-words.js?v=221"></script>
+  <script src="clinician-review.js?v=221"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docutis · Annotation workbench</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
+  <link rel="stylesheet" href="academy.css?v=integration-221">
+  <link rel="stylesheet" href="annotation-workbench.css?v=integration-221">
+  <script src="case-index.js?v=consent-split-20261225" defer></script>
+  <script src="case-loader.js?v=phase22-20261226" defer></script>
+  <script src="image-viewer.js?v=integration-221" defer></script>
+  <script src="annotation-workbench.js?v=integration-221" defer></script>
+</head>
+<body>
+  <main class="wb-shell" data-storage="docutis-draft-annotations-v1" data-space="natural-pixels">
+    <header>
+      <div class="wb-row">
+        <a href="index.html#focusModule" class="brand">Docutis Academy</a>
+        <a id="wbReviewLink" href="clinician-review-workbench.html" data-word="review"></a>
+        <label><span data-word="language"></span>
+          <select id="wbLanguage">
+            <option value="en" lang="en">English</option>
+            <option value="tr" lang="tr">Türkçe</option>
+            <option value="de" lang="de">Deutsch</option>
+          </select>
+        </label>
+      </div>
+      <h1 data-word="title">Annotation workbench</h1>
+      <p data-word="privacy"></p>
+      <div class="wb-row">
+        <label><span data-word="case"></span> <select id="wbCaseSelect"></select></label>
+        <label><span data-word="image"></span> <select id="wbImageSelect"></select></label>
+      </div>
+    </header>
+    <div id="wbNotice" role="alert"></div>
+    <div class="wb-grid">
+      <section>
+        <h2 data-word="draw"></h2>
+        <div class="wb-row">
+          <label><span data-word="tool"></span>
+            <select id="wbTool">
+              <option value="point" data-word="point"></option>
+              <option value="arrow" data-word="arrow"></option>
+              <option value="polyline" data-word="polyline"></option>
+              <option value="polygon" data-word="polygon"></option>
+              <option value="path" data-word="path"></option>
+            </select>
+          </label>
+          <label><span data-word="label"></span> <input type="text" id="wbLabelInput" maxlength="120"></label>
+          <label><input type="checkbox" id="wbToggleLabels" checked> <span data-word="labels"></span></label>
+        </div>
+        <p data-word="instructions"></p>
+        <div id="wbStage"></div>
+        <div class="wb-row">
+          <button type="button" id="wbFinishShape" data-word="finish" disabled></button>
+          <button type="button" id="wbCancelShape" data-word="cancel" disabled></button>
+          <p id="wbProgress" role="status"></p>
+        </div>
+        <form id="wbCoordinates" class="wb-row">
+          <label>X <input id="wbX" type="number" min="0" required></label>
+          <label>Y <input id="wbY" type="number" min="0" required></label>
+          <button id="wbAddPoint" data-word="add" disabled></button>
+        </form>
+        <p id="wbImgMeta" role="status"></p>
+        <p id="wbCredit"></p>
+      </section>
+      <aside>
+        <section>
+          <h2 data-word="drafts"></h2>
+          <div class="wb-row">
+            <button id="wbUndo" data-word="undo" disabled></button>
+            <button id="wbRedo" data-word="redo" disabled></button>
+            <button id="wbClearDraftsBtn" data-word="clear" disabled></button>
+          </div>
+          <div id="wbDraftList"></div>
+          <p id="wbLegacy" role="status"></p>
+        </section>
+        <section>
+          <h2 data-word="export"></h2>
+          <p data-word="metadata"></p>
+          <form id="wbExport">
+            <label><span data-word="reviewer"></span><input type="text" id="wbReviewerId" maxlength="100"></label>
+            <label><span data-word="role"></span><input type="text" id="wbReviewerRole" maxlength="100"></label>
+            <label><span data-word="date"></span><input type="date" id="wbReviewDate"></label>
+            <button id="wbExportBtn" data-word="generate" disabled></button>
+            <label><span data-word="output"></span><textarea id="wbExportOut" readonly rows="7"></textarea></label>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <template id="caseScripts"></template>
+<template id="caseChunkScripts">
+<script src="case-chunks/b20261130.js?v=consent-split-20261225"></script>
+<script src="case-chunks/b20261202.js?v=consent-split-20261225"></script>
+<script src="case-chunks/b20261203.js?v=consent-split-20261225"></script>
+<script src="case-chunks/d20261224.js?v=consent-split-20261225"></script>
+<script src="case-chunks/e20261225.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-18.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-21-24.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-25.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-26.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-27.js?v=consent-split-20261225"></script>
+<script src="case-chunks/goal-29-33.js?v=consent-split-20261225"></script>
+<script src="case-chunks/i20261224.js?v=consent-split-20261225"></script>
+<script src="case-chunks/m20261224.js?v=consent-split-20261225"></script>
+<script src="case-chunks/p20261225.js?v=consent-split-20261225"></script>
+<script src="case-chunks/pilot.js?v=consent-split-20261225"></script>
+<script src="case-chunks/s20261204.js?v=consent-split-20261225"></script>
+<script src="case-chunks/t20261203.js?v=consent-split-20261225"></script>
+<script src="case-chunks/x20261203.js?v=consent-split-20261225"></script>
+</template>
+</body>
+</html>
