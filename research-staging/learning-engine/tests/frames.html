@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Preview frames</title>
-<style>body{margin:0;padding:16px;background:#d9d4cf;display:flex;gap:16px;align-items:flex-start}iframe{border:0;border-radius:18px;background:#fff;flex:none}</style></head><body>
+<style>body{margin:0;padding:16px;background:#d9d4cf;display:flex;gap:16px;align-items:flex-start}iframe{border:0;border-radius:18px;background:#fff;flex:none}</style></head><body aria-hidden="true">
 <!-- Shows the running prototype at a chosen width, for example ?w=390&h=844&lang=tr&views=today,review,feedback,mistakes -->
 <script>
 (async () => {
@@ -8,18 +8,19 @@
   for (const [i, view] of get("views", "today,review,feedback").split(",").entries()) {
     const f = document.createElement("iframe"), session = view === "review" || view === "feedback";
     f.width = get("w", 390); f.height = get("h", 844); f.title = view;
-    f.src = "../index.html?suite=1&demo=1&seed=" + get("seed", "s") + "&now=2026-12-26T10:00:00Z&lang=" + get("lang", "tr") + "&theme=" + get("theme", "light") + "#" + (session ? "today" : view);
+    f.src = "../index.html?suite=frame" + i + "&demo=1&seed=" + get("seed", "s") + "&now=2026-12-26T10:00:00Z&lang=" + get("lang", "tr") + "&theme=" + get("theme", "light") + "#" + (session ? "today" : view);
     document.body.append(f);
     while (f.contentDocument?.documentElement.dataset.ready !== "1" || !f.contentDocument.querySelector("h1")) await wait(50);
-    const d = f.contentDocument, app = f.contentWindow.DLE.app; f.contentWindow.HTMLElement.prototype.focus = () => {};
+    const d = f.contentDocument, app = f.contentWindow.DLE.app; f.contentWindow.HTMLElement.prototype.focus = () => {}; d.documentElement.style.scrollbarWidth = "none";
     if (session) {
       app.engine.stop(); app.engine.begin([get("case", "case-b20261203-06")], { mode: "single" }); f.contentWindow.location.hash = "review"; await wait(400);
-      if (view === "feedback" || get("step", "")) { const it = app.store.state.session.item, right = app.registry.groupOfCase(it.caseId); d.querySelector('[data-pick="' + it.options.find(o => o !== right) + '"]').click(); await wait(60); d.querySelector('.dle-conf [data-key="high"]').click(); await wait(60); }
+      if (view === "feedback" || get("step")) { const it = app.store.state.session.item, right = app.registry.groupOfCase(it.caseId); d.querySelector('[data-pick="' + it.options.find(o => o !== right) + '"]').click(); await wait(60); d.querySelector('.dle-conf [data-key="high"]').click(); await wait(60); }
       if (view === "feedback") { d.querySelector("#dle-check").click(); await wait(400); }
     }
-    if (view === "mistakes" && get("open", "")) { d.querySelector("[data-flip^=img]").click(); await wait(500); }
+    if (view === "mistakes" && get("open")) { d.querySelector("[data-flip^=img]").click(); await wait(500); }
     f.contentWindow.scrollTo(0, Number(get("scroll", 0)));
   }
+  Object.keys(localStorage).filter(k => k.includes(".suite-frame")).forEach(k => localStorage.removeItem(k));
   document.title = "Preview frames ready"; document.documentElement.dataset.ready = "1";
 })();
 </script></body></html>

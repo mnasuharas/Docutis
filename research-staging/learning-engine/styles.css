@@ -84,7 +84,7 @@ html { background:var(--ac-paper) }
   .dle-body { padding-bottom:calc(110px + env(safe-area-inset-bottom)) } .dle-top { min-height:62px } .dle-top > img { width:116px } .dle-top .dle-tag { order:4; flex-basis:100%; border:0; padding:0 0 6px }
   .dle-nav { position:fixed; z-index:5; left:0; right:0; bottom:0; margin:0; gap:0; border-radius:20px 20px 0 0; padding:6px 4px calc(6px + env(safe-area-inset-bottom)); border-width:1px 0 0 }
   .dle-nav a { flex:1 1 0; flex-direction:column; gap:2px; padding:6px 2px; min-height:52px; border-radius:14px; font-size:.7rem; line-height:1.15 } .dle-nav a[aria-current=page] { background:var(--ac-tint); color:var(--ac-action) } .dle-nav .dle-icon { display:block } .dle-long { display:none } .dle-short { display:inline }
-  .dle-tiles { grid-template-columns:repeat(2,minmax(0,1fr)) } .dle-bar-top { grid-template-columns:minmax(0,1fr) auto } .dle-bar-top progress { grid-column:1 / -1; order:5 }
+  .dle-photo img { max-height:38vh } .dle-tiles { grid-template-columns:repeat(2,minmax(0,1fr)) } .dle-bar-top { grid-template-columns:minmax(0,1fr) auto } .dle-bar-top progress { grid-column:1 / -1; order:5 }
   .dle-accs { grid-template-columns:minmax(0,1fr) } .dle-filters > *, .dle-filters .dle-field { flex:1 1 100% }
 }
 @media (max-width:430px) { .dle-options { grid-template-columns:minmax(0,1fr) } .dle-option { min-height:0 } .dle-matrix.is-three { grid-template-columns:minmax(0,1fr) } .dle-bar { grid-template-columns:minmax(0,1fr) auto } .dle-bar-track { grid-column:1 / -1; order:3 } .dle-bar-note { grid-column:1 / -1; order:4 } .dle-facts > div { gap:8px } }

@@ -179,7 +179,7 @@
   "next": "Sonraki vaka",
   "finish": "Özeti göster",
   "summary": "Oturum tamamlandı",
-  "summary_text": "Yanıtların {c} / {n} oranında kayıtlı tanıyla uyumlu.",
+  "summary_text": "Kayıtlı tanıyla uyumlu yanıt: {c} / {n}.",
   "summary_ins": "{n} vakada \"bilgi yeterli değil\" seçildi, ayrı sayıldı.",
   "summary_retry": "Bu oturumdaki {n} yineleme sayılmaz.",
   "back_today": "Bugün sayfasına dön",

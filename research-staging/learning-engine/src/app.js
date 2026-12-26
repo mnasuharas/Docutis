@@ -6,7 +6,7 @@
   const VIEWS = ["today", "mistakes", "progress", "confidence", "settings"];
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
-  const demo = params.get("demo") === "1", suite = params.get("suite") === "1";
+  const demo = params.get("demo") === "1", suite = /^[a-z0-9]{1,12}$/.test(params.get("suite") || "") ? params.get("suite") : null;
   // Test hooks: a fixed date and seed make screenshots and browser tests repeatable.
   const offset = Number.isFinite(Date.parse(params.get("now"))) ? Date.parse(params.get("now")) - Date.now() : 0;
   const now = () => Date.now() + offset;

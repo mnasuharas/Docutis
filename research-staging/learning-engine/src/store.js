@@ -9,7 +9,7 @@
   const isQuota = e => Boolean(e) && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
 
   function create(storage, options = {}) {
-    const base = NAMESPACE + (options.suite ? ".suite" : "") + (options.demo ? ".demo" : ""); // .suite is used by tests/browser.html only
+    const base = NAMESPACE + (options.suite ? ".suite" + (options.suite === "1" ? "" : "-" + options.suite) : "") + (options.demo ? ".demo" : ""); // .suite is used by the pages in tests/ only
     const KEYS = Object.freeze({ state: base, backup: base + ".backup", corrupt: base + ".corrupt" });
     const guard = key => { if (!Object.values(KEYS).includes(key)) throw new Error("Storage key outside the prototype namespace: " + key); return key; };
     const get = key => storage.getItem(guard(key));
