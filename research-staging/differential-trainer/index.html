@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Differential Diagnosis Trainer · Docutis prototype</title>
+<link rel="icon" href="../../assets/brand/icon-32.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- DRAFT — CLINICIAN REVIEW REQUIRED. Isolated research prototype, not linked from the production site. -->
+<div class="ddx" id="ddx">
+  <a class="ddx-skip" href="#ddx-main" id="ddx-skip">Skip to content</a>
+  <header class="ddx-top">
+    <div class="ddx-brand"><img src="../../assets/brand/academy.svg" alt="Docutis Academy" width="142"><span id="ddx-proto"></span></div>
+    <label class="ddx-lang"><span id="ddx-lang-label">Language</span>
+      <select id="ddx-lang"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="tr" lang="tr">Türkçe</option></select>
+    </label>
+  </header>
+  <aside class="ddx-draft" aria-labelledby="ddx-draft-mark"><strong id="ddx-draft-mark" lang="en">DRAFT — CLINICIAN REVIEW REQUIRED</strong> <span id="ddx-draft-text"></span></aside>
+  <main id="ddx-main" tabindex="-1"><noscript>This prototype needs JavaScript.</noscript></main>
+  <footer class="ddx-foot"><p id="ddx-disclaimer"></p><p id="ddx-session"></p></footer>
+</div>
+<script src="data/comparisons.js"></script>
+<script src="data/cases.js"></script>
+<script src="data/references.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/de.js"></script>
+<script src="i18n/tr.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

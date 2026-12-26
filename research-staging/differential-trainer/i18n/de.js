@@ -4,7 +4,7 @@
   (root.DDX_I18N = root.DDX_I18N || {}).de = {
     ui: {
       title: "Differenzialdiagnose-Trainer", tagline: "Warum ähnelt diese Läsion einer anderen Diagnose, und welche Befunde helfen bei der Unterscheidung?",
-      prototype: "Forschungsprototyp v0.1", draftLocal: "Entwurf – ärztliche Prüfung erforderlich. Auch die Übersetzung ist ungeprüft.",
+      prototype: "Forschungsprototyp v0.1", draftLocal: "Entwurf – ärztliche Prüfung erforderlich.",
       disclaimer: "Nur zu Ausbildungszwecken. Kein Diagnoseinstrument und kein Ersatz für ärztliches Urteil, Histopathologie oder aktuelle Leitlinien.",
       sessionOnly: "Der Fortschritt besteht nur in diesem Tab und geht beim Schließen oder Neuladen verloren.",
       language: "Sprache", mode: "Lernmodus", difficulty: "Schwierigkeit", group: "Diagnosegruppe", allLevels: "Alle Stufen", allGroups: "Alle Gruppen",
@@ -36,6 +36,7 @@
       next: "Nächste Übung", finish: "Zur Auswertung", summary: "Auswertung der Sitzung", sumDone: "Beantwortet", sumCorrect: "Durch Befunde gestützt", sumCautious: "Zurückhaltend", sumReview: "Zu wiederholen", sumHigh: "Nicht zutreffend trotz hoher Sicherheit", sumUnscored: "Nicht gewertete Eindrücke",
       sumNote: "Die Zahlen beziehen sich nur auf diese Sitzung. Sie sind kein Maß für fachliche Kompetenz.", repeat: "{n} Übungen wiederholen", newSession: "Neue Sitzung", item: "Übung", result: "Ergebnis", conf: "Sicherheit", allClear: "In dieser Sitzung gibt es nichts zu wiederholen.",
       tierLesion: "Histopathologie in der Originalpublikation für diese Läsion berichtet", tierStudy: "Histopathologie für die Studie insgesamt angegeben, nicht für dieses einzelne Bild", tierDataset: "Histopathologie in den Metadaten des Datensatzes vermerkt; Befund und Schnitte liegen nicht vor", tierLabel: "Nur Diagnoseangabe der Quelle; keine Histopathologie dokumentiert", tierUnspecified: "Histopathologie genannt, Quelle nicht nachvollziehbar",
+      creditLater: "Bildnachweise und Lizenzen erscheinen zusammen mit der Antwort.", answered: "Beantwortet", chosen: "Ihre Wahl", modality: "Modalität", skip: "Zum Inhalt springen",
       translation: "Deutsche Fassung ohne ärztliche Prüfung. Im Zweifel gilt der englische Quelltext."
     },
     groups: {

@@ -36,6 +36,7 @@
       next: "Next exercise", finish: "Show summary", summary: "Session summary", sumDone: "Answered", sumCorrect: "Matched the evidence", sumCautious: "Cautious", sumReview: "To review", sumHigh: "Not matched despite high confidence", sumUnscored: "Unscored impressions",
       sumNote: "These counts describe this session only. They are not a measure of competence.", repeat: "Repeat {n} exercises", newSession: "New session", item: "Exercise", result: "Result", conf: "Confidence", allClear: "Nothing to repeat in this session.",
       tierLesion: "Histopathology reported for this lesion in the source publication", tierStudy: "Histopathology stated for the study as a whole, not for this image individually", tierDataset: "Histopathology recorded in dataset metadata; report and slides not available", tierLabel: "Source label only; no histopathology documented", tierUnspecified: "Histopathology named without a traceable source",
+      creditLater: "Image credits and licences appear together with the answer.", answered: "Answered", chosen: "Your choice", modality: "Modality", skip: "Skip to content",
       translation: ""
     },
     groups: {

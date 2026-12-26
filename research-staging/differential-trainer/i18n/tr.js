@@ -4,7 +4,7 @@
   (root.DDX_I18N = root.DDX_I18N || {}).tr = {
     ui: {
       title: "Ayırıcı Tanı Eğitmeni", tagline: "Bu lezyon neden başka bir tanıya benziyor ve hangi bulgular ayırmaya yardımcı oluyor?",
-      prototype: "Araştırma prototipi v0.1", draftLocal: "Taslak – klinisyen incelemesi gerekli. Çeviri de henüz incelenmedi.",
+      prototype: "Araştırma prototipi v0.1", draftLocal: "Taslak – klinisyen incelemesi gerekli.",
       disclaimer: "Yalnızca eğitim amaçlıdır. Tanı aracı değildir; klinik değerlendirmenin, histopatolojinin veya güncel kılavuzların yerini tutmaz.",
       sessionOnly: "İlerleme yalnızca bu sekmede tutulur; sekmeyi kapatınca veya yenileyince silinir.",
       language: "Dil", mode: "Öğrenme modu", difficulty: "Zorluk", group: "Tanı grubu", allLevels: "Tüm düzeyler", allGroups: "Tüm gruplar",
@@ -36,6 +36,7 @@
       next: "Sonraki alıştırma", finish: "Özeti göster", summary: "Oturum özeti", sumDone: "Yanıtlanan", sumCorrect: "Bulgularla uyumlu", sumCautious: "Temkinli", sumReview: "Tekrar edilecek", sumHigh: "Çok emin olunan uyumsuz yanıt", sumUnscored: "Puanlanmayan izlenim",
       sumNote: "Bu sayılar yalnızca bu oturuma aittir; mesleki yeterlilik ölçüsü değildir.", repeat: "{n} alıştırmayı tekrarla", newSession: "Yeni oturum", item: "Alıştırma", result: "Sonuç", conf: "Emin olma", allClear: "Bu oturumda tekrar edilecek alıştırma yok.",
       tierLesion: "Histopatoloji, kaynak yayında bu lezyon için bildirilmiş", tierStudy: "Histopatoloji çalışmanın geneli için belirtilmiş; bu görüntü için ayrıca belirtilmemiş", tierDataset: "Histopatoloji veri kümesi kaydında yer alıyor; rapor ve preparatlar mevcut değil", tierLabel: "Yalnızca kaynak tanısı var; histopatoloji belgelenmemiş", tierUnspecified: "Histopatoloji belirtilmiş, ancak kaynağı izlenemiyor",
+      creditLater: "Görüntü kaynakları ve lisanslar yanıtla birlikte gösterilir.", answered: "Yanıtlandı", chosen: "Seçiminiz", modality: "Görüntüleme yöntemi", skip: "İçeriğe geç",
       translation: "Türkçe metin klinisyen incelemesinden geçmemiştir. Tereddüt halinde İngilizce kaynak metni esas alın."
     },
     groups: {
