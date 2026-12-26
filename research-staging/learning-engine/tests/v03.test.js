@@ -130,3 +130,23 @@ test("chart steps cover the period exactly, and first encounters and reviews are
 test("session sizes 5, 10, 15 and 20 are kept and deliver that many cases", () => {
   for (const n of [5, 10, 15, 20]) { const b = bench(); b.store.state.settings.sessionSize = n; b.store.save(); assert.equal(b.engine.queue({ mode: "quick", size: n }).length, n); assert.equal(S.create(b.storage).state.settings.sessionSize, n); } assert.equal(model.cleanSettings({ sessionSize: 7 }).sessionSize, 10);
 });
+
+test("image licences: every used image has a complete record, and licence and consent are judged apart", () => {
+  const { rows, FILES } = require("../tools/build-image-licences"), { registry } = load();
+  const images = [...registry.cases.values()].flatMap(c => c.record.images);
+  assert.equal(rows.length, images.length);
+  for (const r of rows) for (const k of ["lisans", "hak_sahibi", "atif", "kaynak", "ticari", "ticari_not", "onam", "onam_not"]) assert.ok(r[k], r.dosya + " " + k);
+  assert.ok(rows.every(r => !/NC|ND/.test(r.lisans)), "a licence forbids commercial use or changes");
+  assert.ok(rows.some(r => r.ticari === "Uygun görünüyor" && r.onam === "Bilinmiyor"), "consent follows the licence");
+  for (const [name, text] of Object.entries(FILES)) assert.equal(fs.readFileSync(path.join(here, "reports", name), "utf8"), text, name + " is out of date");
+});
+
+test("guards hold on their own: transfer, one lesion missed twice, amelanotic look-alikes", () => {
+  const parsed = { type: "engine", synthetic: true, incoming: { events: [], settings: {} } };
+  assert.deepEqual(transfer.apply({ historyBasis: "none_declared", events: [], settings: {} }, parsed, { mode: "replace" }), { ok: false, error: "synthetic" });
+  const wrong = day => Object.assign(event("case-g18-01", day), { outcome: "incorrect", pick: "melanocytic-nevus", confidence: "medium" });
+  const found = analytics.errorPatterns({ events: [wrong("2026-12-10"), wrong("2026-12-20")], registry, cards: new Map(), today: "2026-12-26", days: 30 }).map(p => p.type);
+  assert.ok(found.includes("again") && !found.includes("pair"), found.join());
+  for (const c of cases.filter(x => x.group === "pyogenic-granuloma")) for (const list of both(c)) assert.ok(!list.includes("melanoma"), c.id);
+  assert.ok(rules.BLOCK.get("pyogenic-granuloma").includes("melanoma"));
+});

@@ -386,7 +386,7 @@
   "sure_text": "Du warst sicher, aber es war eine andere Diagnose. Diese zuerst.",
   "weak_title": "Meine schwierigen Themen",
   "weak_none": "Zurzeit kein schwieriges Thema. Ein Thema erscheint nach zwei Fehlern.",
-  "weak_text": "Zuerst deine Fehlerfälle, gemischt mit den verwechselten Diagnosen. Diese Antworten zählen nicht als Erstkontakt.",
+  "weak_text": "Deine Fehlerfälle haben Vorrang, gemischt mit den verwechselten Diagnosen. Diese Antworten zählen nicht als Erstkontakt.",
   "weak_row": "{w} von {n} falsch, bei {h} warst du sicher",
   "weak_start": "Diese Themen üben",
   "mist_title": "Alle meine Fehler",

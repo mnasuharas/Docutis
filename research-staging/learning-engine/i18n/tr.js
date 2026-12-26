@@ -386,7 +386,7 @@
   "sure_text": "Emindin, ama tanı başkaydı. Önce bunlara bakmakta fayda var.",
   "weak_title": "Zorlandığım konular",
   "weak_none": "Şu anda öne çıkan bir konu yok. Bir konuda iki kez yanılınca burada görünür.",
-  "weak_text": "Önce yanıldığın vakalar gelir, araya karıştırdığın tanılar da eklenir. Bu yanıtlar ilk karşılaşma sayılmaz.",
+  "weak_text": "Yanıldığın vakalara öncelik verilir, araya karıştırdığın tanılar da eklenir. Bu yanıtlar ilk karşılaşma sayılmaz.",
   "weak_row": "{n} yanıtın {w} tanesi yanlış, {h} tanesinde emindin",
   "weak_start": "Bu konuları çalış",
   "mist_title": "Bütün yanlışlarım",

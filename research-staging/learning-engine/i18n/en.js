@@ -386,7 +386,7 @@
   "sure_text": "You were sure and the diagnosis was different. These come first.",
   "weak_title": "My weak topics",
   "weak_none": "No weak topic at the moment. A topic appears after two mistakes in it.",
-  "weak_text": "Your missed cases first, mixed with the diagnoses you confused them with. These answers do not count as first encounters.",
+  "weak_text": "Cases you missed get priority, mixed with the diagnoses you confused them with. These answers do not count as first encounters.",
   "weak_row": "{w} of {n} wrong, {h} of them while sure",
   "weak_start": "Practise these topics",
   "mist_title": "All my mistakes",
