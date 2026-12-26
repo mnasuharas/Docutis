@@ -4,7 +4,7 @@
    The decision columns are always empty. Nothing here may fill them. */
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
-const taxonomy = require("../data/taxonomy"), levels = require("../data/diagnosis-levels"), reasoning = require("../review/clinical-review-data");
+const taxonomy = require("../data/taxonomy"), levels = require("../data/diagnosis-levels"), reasoning = require("../review/clinical-review-data"), { names } = require("../data/case-catalogue");
 const { load } = require("../tests/helpers");
 const out = path.join(__dirname, "../review");
 const { registry } = load();
@@ -31,7 +31,7 @@ function groups() {
       const level = levels.forLabel(label) || { entity: null, support: "single" };
       return { label, ids: cases.map(c => c.id), methods, entity: level.entity, support: level.support, images: { clinical: cases.filter(c => c.clinical).length, dermoscopy: cases.filter(c => c.dermoscopy).length } };
     });
-    return { id, order: i, priority, labels, multi: labels.length > 1, names: taxonomy.named(id) || [labels[0].label, labels[0].label, labels[0].label], reason: { en, tr }, ask: { en: askEn, tr: askTr }, n: labels.reduce((n, l) => n + l.ids.length, 0) };
+    return { id, order: i, priority, labels, multi: labels.length > 1, names: taxonomy.named(id) || [labels[0].label, names.tr[labels[0].label], names.de[labels[0].label]], reason: { en, tr }, ask: { en: askEn, tr: askTr }, n: labels.reduce((n, l) => n + l.ids.length, 0) };
   }).sort((a, b) => Number(b.multi) - Number(a.multi) || (a.multi ? a.order - b.order : a.priority - b.priority || a.order - b.order));
 }
 const all = groups(), multi = all.filter(g => g.multi);

@@ -74,7 +74,7 @@
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
-| Subungual haemorrhage | 2: case-g22-01, case-g27-06 | klinik 2 | **Subungual kanama** (sorulabilir: yer görülüyor) |
+| Subungual haemorrhage | 2: case-g22-01, case-g27-06 | klinik 2 | **Subungual hemoraji** (sorulabilir: yer görülüyor) |
 | Subcorneal haematoma | 1: case-g26-04 | klinik 1 | **Subkorneal hematom** (sorulabilir: yer görülüyor) |
 
 **Gerekçe:** İkisi de keratin içindeki veya altındaki kandır; tabaka ve yer ile ayrılır. Tırnak altı ya da kalın deri içi yerleşim görüntüde seçilir. Üç vaka da klinik tanıdır. Bu gruba eklenen yanlış seçenekler zayıf (vitiligo, alopesi areata), bu da case-g22-01 sorusunu fazla kolaylaştırıyor.
@@ -345,9 +345,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 21. Malignant melanocytic matricoma
+### 21. Malign melanositik matrikoma
 
-Öncelik 1 · Standart yanıt: **Malignant melanocytic matricoma** · `malignant-melanocytic-matricoma`
+Öncelik 1 · Standart yanıt: **Malign melanositik matrikoma** · `malignant-melanocytic-matricoma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -359,9 +359,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 22. Trichoblastoma
+### 22. Trikoblastom
 
-Öncelik 1 · Standart yanıt: **Trichoblastoma** · `trichoblastoma`
+Öncelik 1 · Standart yanıt: **Trikoblastom** · `trichoblastoma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -373,9 +373,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 23. Mammary Paget disease
+### 23. Meme Paget hastalığı
 
-Öncelik 1 · Standart yanıt: **Mammary Paget disease** · `mammary-paget-disease`
+Öncelik 1 · Standart yanıt: **Meme Paget hastalığı** · `mammary-paget-disease`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -387,9 +387,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 24. Dermatofibrosarcoma protuberans
+### 24. Dermatofibrosarkoma protuberans
 
-Öncelik 1 · Standart yanıt: **Dermatofibrosarcoma protuberans** · `dermatofibrosarcoma-protuberans`
+Öncelik 1 · Standart yanıt: **Dermatofibrosarkoma protuberans** · `dermatofibrosarcoma-protuberans`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -401,9 +401,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 25. Cutaneous Rosai-Dorfman disease
+### 25. Kutanöz Rosai-Dorfman hastalığı
 
-Öncelik 1 · Standart yanıt: **Cutaneous Rosai-Dorfman disease** · `cutaneous-rosai-dorfman-disease`
+Öncelik 1 · Standart yanıt: **Kutanöz Rosai-Dorfman hastalığı** · `cutaneous-rosai-dorfman-disease`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -415,9 +415,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 26. Pigmented demodicosis
+### 26. Pigmentli demodikoz
 
-Öncelik 1 · Standart yanıt: **Pigmented demodicosis** · `pigmented-demodicosis`
+Öncelik 1 · Standart yanıt: **Pigmentli demodikoz** · `pigmented-demodicosis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -429,9 +429,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 27. Mycobacterial cellulitis
+### 27. Mikobakteriyel selülit
 
-Öncelik 1 · Standart yanıt: **Mycobacterial cellulitis** · `mycobacterial-cellulitis`
+Öncelik 1 · Standart yanıt: **Mikobakteriyel selülit** · `mycobacterial-cellulitis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -443,9 +443,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 28. Necrotizing fasciitis
+### 28. Nekrotizan fasiit
 
-Öncelik 1 · Standart yanıt: **Necrotizing fasciitis** · `necrotizing-fasciitis`
+Öncelik 1 · Standart yanıt: **Nekrotizan fasiit** · `necrotizing-fasciitis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -457,9 +457,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 29. Pityriasis rosea-like eruption
+### 29. Pitriyazis rozea benzeri döküntü
 
-Öncelik 1 · Standart yanıt: **Pityriasis rosea-like eruption** · `pityriasis-rosea-like-eruption`
+Öncelik 1 · Standart yanıt: **Pitriyazis rozea benzeri döküntü** · `pityriasis-rosea-like-eruption`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -471,9 +471,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 30. Lichenoid drug eruption
+### 30. Likenoid ilaç döküntüsü
 
-Öncelik 1 · Standart yanıt: **Lichenoid drug eruption** · `lichenoid-drug-eruption`
+Öncelik 1 · Standart yanıt: **Likenoid ilaç döküntüsü** · `lichenoid-drug-eruption`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -485,9 +485,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 31. Drug reaction with eosinophilia and systemic symptoms (DRESS)
+### 31. Eozinofili ve sistemik semptomlarla seyreden ilaç reaksiyonu (DRESS)
 
-Öncelik 1 · Standart yanıt: **Drug reaction with eosinophilia and systemic symptoms (DRESS)** · `drug-reaction-with-eosinophilia-and-systemic-symptoms-dress`
+Öncelik 1 · Standart yanıt: **Eozinofili ve sistemik semptomlarla seyreden ilaç reaksiyonu (DRESS)** · `drug-reaction-with-eosinophilia-and-systemic-symptoms-dress`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -499,9 +499,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 32. Toxic epidermal necrolysis
+### 32. Toksik epidermal nekroliz
 
-Öncelik 1 · Standart yanıt: **Toxic epidermal necrolysis** · `toxic-epidermal-necrolysis`
+Öncelik 1 · Standart yanıt: **Toksik epidermal nekroliz** · `toxic-epidermal-necrolysis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -513,9 +513,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 33. Pyoderma gangrenosum
+### 33. Piyoderma gangrenozum
 
-Öncelik 1 · Standart yanıt: **Pyoderma gangrenosum** · `pyoderma-gangrenosum`
+Öncelik 1 · Standart yanıt: **Piyoderma gangrenozum** · `pyoderma-gangrenosum`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -555,9 +555,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 36. Melanoacanthoma
+### 36. Melanoakantom
 
-Öncelik 2 · Standart yanıt: **Melanoacanthoma** · `melanoacanthoma`
+Öncelik 2 · Standart yanıt: **Melanoakantom** · `melanoacanthoma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -583,9 +583,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 38. Kaposi sarcoma
+### 38. Kaposi sarkomu
 
-Öncelik 2 · Standart yanıt: **Kaposi sarcoma** · `kaposi-sarcoma`
+Öncelik 2 · Standart yanıt: **Kaposi sarkomu** · `kaposi-sarcoma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -597,9 +597,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 39. Pyogenic granuloma
+### 39. Piyojenik granülom
 
-Öncelik 2 · Standart yanıt: **Pyogenic granuloma** · `pyogenic-granuloma`
+Öncelik 2 · Standart yanıt: **Piyojenik granülom** · `pyogenic-granuloma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -611,9 +611,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 40. Lymphangioma
+### 40. Lenfanjiyom
 
-Öncelik 2 · Standart yanıt: **Lymphangioma** · `lymphangioma`
+Öncelik 2 · Standart yanıt: **Lenfanjiyom** · `lymphangioma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -625,9 +625,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 41. Oral squamous papilloma
+### 41. Oral skuamöz papillom
 
-Öncelik 2 · Standart yanıt: **Oral squamous papilloma** · `oral-squamous-papilloma`
+Öncelik 2 · Standart yanıt: **Oral skuamöz papillom** · `oral-squamous-papilloma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -653,9 +653,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 43. Scabies
+### 43. Uyuz
 
-Öncelik 2 · Standart yanıt: **Scabies** · `scabies`
+Öncelik 2 · Standart yanıt: **Uyuz** · `scabies`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -667,9 +667,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 44. Cutaneous leishmaniasis
+### 44. Kutanöz layşmanyaz (şark çıbanı)
 
-Öncelik 2 · Standart yanıt: **Cutaneous leishmaniasis** · `cutaneous-leishmaniasis`
+Öncelik 2 · Standart yanıt: **Kutanöz layşmanyaz (şark çıbanı)** · `cutaneous-leishmaniasis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -681,9 +681,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 45. Bullous erysipelas
+### 45. Büllöz erizipel
 
-Öncelik 2 · Standart yanıt: **Bullous erysipelas** · `bullous-erysipelas`
+Öncelik 2 · Standart yanıt: **Büllöz erizipel** · `bullous-erysipelas`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -695,9 +695,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 46. Secondary syphilis
+### 46. İkincil sifiliz
 
-Öncelik 2 · Standart yanıt: **Secondary syphilis** · `secondary-syphilis`
+Öncelik 2 · Standart yanıt: **İkincil sifiliz** · `secondary-syphilis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -709,9 +709,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 47. Erythema migrans
+### 47. Eritema migrans
 
-Öncelik 2 · Standart yanıt: **Erythema migrans** · `erythema-migrans`
+Öncelik 2 · Standart yanıt: **Eritema migrans** · `erythema-migrans`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -723,9 +723,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 48. Erythema annulare centrifugum
+### 48. Eritema anülare sentrifugum
 
-Öncelik 2 · Standart yanıt: **Erythema annulare centrifugum** · `erythema-annulare-centrifugum`
+Öncelik 2 · Standart yanıt: **Eritema anülare sentrifugum** · `erythema-annulare-centrifugum`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -737,9 +737,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 49. Erythema multiforme
+### 49. Eritema multiforme
 
-Öncelik 2 · Standart yanıt: **Erythema multiforme** · `erythema-multiforme`
+Öncelik 2 · Standart yanıt: **Eritema multiforme** · `erythema-multiforme`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -751,9 +751,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 50. Pemphigus vulgaris
+### 50. Pemfigus vulgaris
 
-Öncelik 2 · Standart yanıt: **Pemphigus vulgaris** · `pemphigus-vulgaris`
+Öncelik 2 · Standart yanıt: **Pemfigus vulgaris** · `pemphigus-vulgaris`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -765,9 +765,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 51. Leukocytoclastic vasculitis
+### 51. Lökositoklastik vaskülit
 
-Öncelik 2 · Standart yanıt: **Leukocytoclastic vasculitis** · `leukocytoclastic-vasculitis`
+Öncelik 2 · Standart yanıt: **Lökositoklastik vaskülit** · `leukocytoclastic-vasculitis`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -779,9 +779,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 52. Venous leg ulcer
+### 52. Venöz bacak ülseri
 
-Öncelik 2 · Standart yanıt: **Venous leg ulcer** · `venous-leg-ulcer`
+Öncelik 2 · Standart yanıt: **Venöz bacak ülseri** · `venous-leg-ulcer`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -793,9 +793,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 53. Discoid lupus erythematosus
+### 53. Diskoid lupus eritematozus
 
-Öncelik 2 · Standart yanıt: **Discoid lupus erythematosus** · `discoid-lupus-erythematosus`
+Öncelik 2 · Standart yanıt: **Diskoid lupus eritematozus** · `discoid-lupus-erythematosus`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -807,9 +807,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 54. Darier disease
+### 54. Darier hastalığı
 
-Öncelik 2 · Standart yanıt: **Darier disease** · `darier-disease`
+Öncelik 2 · Standart yanıt: **Darier hastalığı** · `darier-disease`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -821,9 +821,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 55. Membranous aplasia cutis congenita
+### 55. Membranöz aplazya kutis konjenita
 
-Öncelik 2 · Standart yanıt: **Membranous aplasia cutis congenita** · `membranous-aplasia-cutis-congenita`
+Öncelik 2 · Standart yanıt: **Membranöz aplazya kutis konjenita** · `membranous-aplasia-cutis-congenita`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -835,9 +835,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 56. Angiokeratoma
+### 56. Anjiyokeratom
 
-Öncelik 3 · Standart yanıt: **Angiokeratoma** · `angiokeratoma`
+Öncelik 3 · Standart yanıt: **Anjiyokeratom** · `angiokeratoma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -849,9 +849,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 57. Cherry angioma
+### 57. Kiraz anjiyomu
 
-Öncelik 3 · Standart yanıt: **Cherry angioma** · `cherry-angioma`
+Öncelik 3 · Standart yanıt: **Kiraz anjiyomu** · `cherry-angioma`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -863,9 +863,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 58. Spider telangiectasia
+### 58. Örümcek telenjiektazi
 
-Öncelik 3 · Standart yanıt: **Spider telangiectasia** · `spider-telangiectasia`
+Öncelik 3 · Standart yanıt: **Örümcek telenjiektazi** · `spider-telangiectasia`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -877,9 +877,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 59. Sebaceous hyperplasia
+### 59. Sebase hiperplazi
 
-Öncelik 3 · Standart yanıt: **Sebaceous hyperplasia** · `sebaceous-hyperplasia`
+Öncelik 3 · Standart yanıt: **Sebase hiperplazi** · `sebaceous-hyperplasia`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -891,9 +891,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 60. Pityriasis versicolor
+### 60. Pitriyazis versikolor
 
-Öncelik 3 · Standart yanıt: **Pityriasis versicolor** · `pityriasis-versicolor`
+Öncelik 3 · Standart yanıt: **Pitriyazis versikolor** · `pityriasis-versicolor`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -905,9 +905,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 61. Cutaneous larva migrans
+### 61. Kutanöz larva migrans
 
-Öncelik 3 · Standart yanıt: **Cutaneous larva migrans** · `cutaneous-larva-migrans`
+Öncelik 3 · Standart yanıt: **Kutanöz larva migrans** · `cutaneous-larva-migrans`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -919,9 +919,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 62. Herpes zoster
+### 62. Herpes zoster (zona)
 
-Öncelik 3 · Standart yanıt: **Herpes zoster** · `herpes-zoster`
+Öncelik 3 · Standart yanıt: **Herpes zoster (zona)** · `herpes-zoster`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|
@@ -933,9 +933,9 @@
 
 **Hekim kararı:** ☐ onay ☐ değişiklik ☐ sorudan çıkar. Not:            Ad, tarih:
 
-### 63. Alopecia areata
+### 63. Alopesi areata (saçkıran)
 
-Öncelik 3 · Standart yanıt: **Alopecia areata** · `alopecia-areata`
+Öncelik 3 · Standart yanıt: **Alopesi areata (saçkıran)** · `alopecia-areata`
 
 | Kayıtlı etiket | Vaka | Kanıt | İleri düzey önerisi |
 |---|---|---|---|

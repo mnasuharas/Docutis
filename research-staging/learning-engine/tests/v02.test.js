@@ -118,6 +118,9 @@ test("connected to the real learning-history.js: nothing changes there, faults s
   const n = b.store.state.events.length, parsed = b.engine.importText(box.data["docutis-learning-v2"]);
   assert.deepEqual([parsed.preview.conflicts, parsed.preview.added, parsed.preview.same], [[], 1, n], "only the Atlas view is new");
   assert.equal(b.engine.applyImport(parsed, { mode: "merge" }).ok, true); assert.equal(b.store.state.events.filter(e => e.kind === "attempt")[0].pick, "melanoma", "the richer record stays");
+  const strict = plain(JSON.parse(box.data["docutis-learning-v2"])); strict.events.find(e => e.token === "f1").blind = false; const again = bench({ basis: "none_declared" }); again.clock.ms = b.clock.ms;
+  again.engine.record("focus", { caseId: x, token: "f1", final: "incorrect", label: "Melanoma", confidence: "high", blind: true }); again.engine.applyImport(again.engine.importText(JSON.stringify(strict)), { mode: "merge" });
+  const joined = again.store.state.events.find(e => e.kind === "attempt" && e.caseId === x); assert.deepEqual([joined.pick, joined.blind, joined.reasons], ["melanoma", false, ["reported_not_blind"]], "the more careful statement wins");
   const broken = adapter.connect(create(memory()), () => { throw new Error("engine fault"); }); assert.ok(broken.append(entries[0]));
 });
 test("an answer passed on twice is stored once; a repeat or the other copy of a lesion is not blind", () => {
@@ -142,12 +145,12 @@ test("the compact form is lossless and about a tenth of the size", () => {
 });
 test("unusual records survive the compact form unchanged", () => {
   const e = (id, extra) => model.cleanEvent(Object.assign({ id, kind: "attempt", caseId: "case-g18-01", source: "engine", at: NOW, day: "2026-12-26", outcome: "correct" }, extra));
-  const events = [e("odd id".replace(" ", "_")), e("engine:case-g18-01:attempt:a:b"), e("engine:case-g18-01:attempt:x", { day: "2027-03-01", help: ["dermoscopy", "site"], seconds: 3600, chosen: { basis: "position", value: 0 }, detail: { outcome: "not_assessed", pick: "x" }, level: "advanced" }), e("v2:blick:case-g18-01:attempt:y", { source: "blick", origin: "learning-v2", confidenceRaw: { value: "2", scale: "blick-3" }, reasons: ["repeat", "hint"], hard: true, retry: true }), e("engine:case-g18-01:attempt:z", { at: 0, day: "1970-01-01" }), model.cleanEvent({ id: "v2:focus:case-g18-01:answer:", kind: "reveal", caseId: "case-g18-01", source: "focus", at: NOW, day: "2026-12-26", origin: "learning-v2" })];
-  const state = Object.assign(model.empty(), { events }), packed = codec.encode(state); assert.deepEqual(Object.keys(packed.plain), ["0", "1"]); assert.deepEqual(plain(codec.decode(plain(packed)).events), plain(events));
+  const events = [e("odd id".replace(" ", "_")), e("engine:case-g18-01:attempt:a:b"), e("engine:case-g18-01:attempt:half", { at: NOW + 0.5 }), e("engine:case-g18-01:attempt:x", { day: "2027-03-01", help: ["dermoscopy", "site"], seconds: 3600, chosen: { basis: "position", value: 0 }, detail: { outcome: "not_assessed", pick: "x" }, level: "advanced" }), e("v2:blick:case-g18-01:attempt:y", { source: "blick", origin: "learning-v2", confidenceRaw: { value: "2", scale: "blick-3" }, reasons: ["repeat", "hint"], hard: true, retry: true }), e("engine:case-g18-01:attempt:z", { at: 0, day: "1970-01-01" }), model.cleanEvent({ id: "v2:focus:case-g18-01:answer:", kind: "reveal", caseId: "case-g18-01", source: "focus", at: NOW, day: "2026-12-26", origin: "learning-v2" })];
+  const state = Object.assign(model.empty(), { events }), packed = codec.encode(state); assert.deepEqual(Object.keys(packed.plain), ["0", "1", "2"]); assert.deepEqual(plain(codec.decode(plain(packed)).events), plain(events));
 });
 test("the remembering encoder gives the same result after every kind of change", () => {
   const encode = codec.encoder(), state = Object.assign({}, demoState, { events: demoState.events.map(e => Object.assign({}, e)) }), same = what => assert.deepEqual(plain(codec.decode(plain(encode(state))).events), plain(state.events), what);
-  same("first"); state.events.find(e => e.kind === "attempt" && e.outcome === "correct").hard = true; same("hard mark"); state.events.splice(10, 0, Object.assign({}, state.events[3], { id: state.events[3].id + "q" })); same("joined from another tab");
+  same("first"); state.events.find(e => e.kind === "attempt" && e.outcome === "correct" && !e.hard).hard = true; same("hard mark"); state.events.splice(10, 0, Object.assign({}, state.events[3], { id: state.events[3].id + "q" })); same("joined from another tab");
   state.events = state.events.slice(0, 40); same("shorter"); state.events = []; same("empty"); state.events = demoState.events.slice(5, 9); same("replaced");
 });
 test("v0.1 data is read, kept complete and written in the new version", () => {
