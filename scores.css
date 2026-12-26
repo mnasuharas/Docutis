@@ -58,7 +58,8 @@ html.ac-dark .band.mild{background:#1a2b28;color:#9ad4cc}
 .panel > .region-head > div:first-child{flex:1 1 220px;min-width:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .seg button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
-.region-head,.day-head,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.region-head,.day-head,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stepper{flex:0 0 auto}
 .pill{display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--red-strong);font-weight:750;font-size:13px}
 .badge{min-width:44px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--soft);color:var(--red-strong);font-weight:750;font-variant-numeric:tabular-nums}
 .slider-row{margin:12px 0}
@@ -94,7 +95,10 @@ summary::-webkit-details-marker{display:none}
 .warn{color:var(--red-strong);font-weight:700}
 .licensed-card,.panel,.region,.day{scroll-margin-top:220px}
 .licensed-card h3{margin:0 0 8px;font-size:22px}
-.licensed-card a{color:var(--red-strong);display:inline-flex;align-items:center;min-height:44px}
+.panel a,details a{max-width:100%;overflow-wrap:anywhere}
+.licensed-card a{color:var(--red-strong);display:inline-flex;align-items:center;min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.picker,.panel,.region,.day,.licensed-card,.score-card,.map,.legend,.fields,.toolbar,.seg{max-width:100%;min-width:0}
+.region-head>*,.day-head>*,.row>*,.slider-row label,.legend-list div,.breakdown div{min-width:0}
 .notice{background:var(--bg);border-radius:12px;padding:12px;margin:10px 0}
 footer{padding:24px 0 40px;color:var(--muted);font-size:14px}
 @media(min-width:721px){
