@@ -1,0 +1,57 @@
+# Docutis Master Plan
+
+**Last updated:** 2026-12-26  
+**Scope:** Canonical architectural and strategic master plan for **Docutis** and **Docutis Academy**.
+
+This document integrates the product vision, system architecture, medical governance, and multi-phase roadmap into a single operational blueprint. It complements — and does not duplicate — existing authoritative repository specifications:
+
+- [PRODUCT_VISION.md](PRODUCT_VISION.md) — product mission, audience, and educational boundaries
+- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — visual language, typography, themes, and shared viewer standards
+- [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) — 18-item phased roadmap with governance status
+- [MEDICAL_GOVERNANCE.md](MEDICAL_GOVERNANCE.md) — clinical review, anti-leakage, licensing, and regulatory boundaries
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) — current production metrics, phase completion, and open gaps
+- [DECISION_LOG.md](DECISION_LOG.md) — architectural and editorial decisions (ADR format)
+- [CLINICAL_REVIEW_BACKLOG.md](CLINICAL_REVIEW_BACKLOG.md) — structured case-specific explanation gaps awaiting clinician review
+- Existing technical & governance references: [README.md](README.md), [ROADMAP.md](ROADMAP.md), [REVIEW_SCHEMA.md](REVIEW_SCHEMA.md), [MEDIA_GOVERNANCE.md](MEDIA_GOVERNANCE.md), [CASE_SCHEMA.md](CASE_SCHEMA.md), [PAIRED_MODALITY.md](PAIRED_MODALITY.md), [TRAINING_ELIGIBILITY.md](TRAINING_ELIGIBILITY.md), [AGENTS.md](AGENTS.md).
+
+---
+
+## 1. Strategic Pillars
+
+Docutis is organized around four non-negotiable pillars:
+
+1. **Image-First Active Learning (`Docutis Focus`)**  
+   Trainees and clinicians examine real clinical photographs, dermoscopic images, and verified same-lesion pairs before revealing diagnoses, supported by structured clinical reasoning and honest uncertainty boundaries.
+2. **Editorial Clinical Knowledge (`Docutis Atlas` & `Reference Library`)**  
+   Reusable, data-driven disease pages anchored in traceable guidelines, verified multi-example image galleries, dermoscopic morphology, histopathology, differentials, and transparent review status.
+3. **Structured Continuity & Local Mastery**  
+   A seamless, state-preserving learning loop:  
+   `Case (Focus) → Feedback → Disease Atlas → Dermoscopic Pattern → Related Case → Return to Original Session`  
+   backed strictly by local browser storage (`localStorage` / `sessionStorage`) with zero external tracking, zero accounts required, and zero gamified rewards.
+4. **Medical Governance & Open-Source Lightweight Architecture**  
+   Static HTML, CSS, and vanilla JavaScript compatible with GitHub Pages; zero build tools or third-party runtime dependencies; strict separation between educational software and regulated clinical decision support (including any future **Docutis Vision** integration).
+
+---
+
+## 2. Production Technical Architecture (Phase 2.1)
+
+| Layer | Production Files | Responsibility |
+| --- | --- | --- |
+| **Shell & Routing** | `index.html`, `studio.js`, `academy.js`, `praxis.html` | Single-page module shell, lazy-loading orchestration, trilingual switcher (EN/TR/DE), light/dark themes, module bookmarks. |
+| **Data Loaders** | `case-loader.js`, `case-index.js`, `case-chunks/*.js`, `data.js`, `outpatient-data.js`, `media-data.js`, `pattern-data.js`, `followup-data.js`, `how-to-think-data.js` | Single source of truth for all 223 cases, 340 case images, 115 verified pairs, 45 patterns, 65 core + 35 outpatient conditions, and 7 follow-up protocols. Zero duplicate clinical databases. |
+| **Shared Image Viewer** | `image-viewer.js`, `academy.css` | Canonical pan/zoom, touch gestures, circular magnifier, fullscreen modal, light/dark canvas, keyboard controls, and verified-only annotation infrastructure shared across Focus, Atlas, Academy Pro, and future pattern modules. |
+| **Learning Continuity** | `academy-continuity.js`, `weak-spot.js` | Session persistence across navigation/refresh/back button; opaque `caseId` bookmarks; Atlas-to-Focus exposure tracking to keep blind assessment statistics uncontaminated. |
+| **Docutis Focus** | `focus-app.js`, `academy-modules.css` | Image-first case practice across all 223 compatible cases (clinical-only, dermoscopy-only, verified pairs, dermoscopy+histopathology), structured 5-question educational feedback framework, anti-leakage protections. |
+| **Docutis Atlas** | `atlas-app.js`, `academy-modules.css` | Reusable data-driven disease page template; flagship Melanoma (`cutaneous-melanoma`) production page with multi-image verified gallery, sticky TOC, pattern modals, and guideline references. |
+| **Offline & Budgets** | `sw.js`, `tests/first-load-budget.test.js` | Stamped stale-while-revalidate asset caching, persistent image cache, strict <= 300 KB gzipped home first-load budget. |
+
+---
+
+## 3. Quality & Governance Gates
+
+Every production change must pass all gates before merging to `main`:
+
+1. **Automated Validation Scripts:** `scripts/case.js`, `scripts/pattern.js`, `scripts/paired-modality.js`, `scripts/clinical-review.js --validate`, `scripts/clinical-schema.js`, `scripts/follow-up.js`, `scripts/media.js`, `scripts/quiz.js`, `scripts/review-governance.js`, `scripts/project-docs.js --check`, `scripts/academy-review.js --check`.
+2. **Full Dependency-Free Test Suite:** `CI=true node --test tests/*.test.js` (including language-leak sweeps in EN/TR/DE, first-load budget, service worker offline behavior, no-gamification checks, and Phase 2.1 integration tests).
+3. **Medical & Licensing Integrity:** No fabricated clinical prose, no invented annotation coordinates, no unverified diagnostic answer keys, no colour filters on clinical photographs, and explicit review-required status until physician attestation is recorded in `review-data.js`.
+4. **Explicit Approval Gate:** Integration branches require explicit owner review and approval prior to merging into `main` or deploying to GitHub Pages.
