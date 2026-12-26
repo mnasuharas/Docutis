@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex, nofollow">
+<title>Startup measurement</title>
+<style>body{font:14px system-ui;margin:16px}iframe{width:390px;height:844px;border:1px solid #ccc}pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<!-- Opens the prototype in a frame and measures it from outside, so the same page can measure older commits.
+     ?base=<path to index.html, same origin>&runs=5&lang=tr  Several bases are separated by commas. The first run of a base is the only one with an empty browser cache. -->
+<h1>Startup measurement</h1><pre id="out">running</pre><div id="stage"></div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), runs = Number(q.get("runs") || 5), lang = q.get("lang") || "tr", bases = (q.get("base") || "../index.html").split(",");
+  const wait = ms => new Promise(r => setTimeout(r, ms)), out = [];
+  const until = async (test, ms = 60000) => { const end = performance.now() + ms; for (;;) { const v = test(); if (v) return v; if (performance.now() > end) throw new Error("timeout"); await wait(4); } };
+  const clear = () => Object.keys(localStorage).filter(k => k.startsWith("docutis-research-learning-v01.suitemeasure")).forEach(k => localStorage.removeItem(k));
+  const sum = w => {
+    const rows = [...w.performance.getEntriesByType("navigation"), ...w.performance.getEntriesByType("resource")], cut = r => r.initiatorType === "img" || /\.(jpg|webp|png)$/.test(r.name.split("?")[0]);
+    const add = (list, key) => Math.round(list.reduce((n, r) => n + (r[key] || 0), 0) / 1024);
+    const code = rows.filter(r => !cut(r));
+    return { files: code.length, transferKB: add(code, "transferSize"), encodedKB: add(code, "encodedBodySize"), decodedKB: add(code, "decodedBodySize"), chunks: code.filter(r => r.name.includes("/case-chunks/")).length, imageKB: add(rows.filter(cut), "encodedBodySize") };
+  };
+  const mid = list => list.slice().sort((a, b) => a - b)[Math.floor(list.length / 2)];
+  for (const base of bases) {
+    const rows = [];
+    for (let i = 0; i < runs; i += 1) {
+      clear();
+      const frame = document.createElement("iframe");
+      frame.src = base + "?suite=measure&seed=measure&lang=" + lang; document.getElementById("stage").replaceChildren(frame);
+      try {
+        const w = await until(() => frame.contentWindow && frame.contentWindow.location.href !== "about:blank" && frame.contentWindow), d = () => w.document;
+        await until(() => d().documentElement && d().documentElement.dataset.ready);
+        const ready = Math.round(w.performance.now()), atStart = sum(w), heap = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null;
+        const click = w.performance.now(); (await until(() => d().getElementById("dle-start"))).click();
+        await until(() => { const p = d().querySelector(".dle-photo img"); return p && p.complete && p.naturalWidth; });
+        const shown = w.performance.now();
+        rows.push({ ready, clickToImage: Math.round(shown - click), firstExercise: ready + Math.round(shown - click), start: atStart, exercise: sum(w), heapMB: heap });
+      } catch (error) { rows.push({ error: String(error.message || error) }); }
+      await wait(150);
+    }
+    const good = rows.filter(r => !r.error), warm = good.slice(1);
+    out.push({ base, lang, cold: rows[0], warmMedian: warm.length ? { runs: warm.length, ready: mid(warm.map(r => r.ready)), clickToImage: mid(warm.map(r => r.clickToImage)), firstExercise: mid(warm.map(r => r.firstExercise)) } : null, errors: rows.length - good.length });
+    clear();
+  }
+  document.getElementById("stage").replaceChildren();
+  document.getElementById("out").textContent = navigator.userAgent + "\n" + JSON.stringify(out, null, 1);
+  document.title = "Measurement finished";
+})();
+</script>
+</body>
+</html>
