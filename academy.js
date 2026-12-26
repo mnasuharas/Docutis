@@ -68,6 +68,7 @@
   // Never store a query, a diagnosis, an answer or an image URL as a bookmark.
   const extras = {
     blick:["Blickdiagnosen","Klinikten Tanıya","Blickdiagnosen"],
+    scores:["Dermatology Scores","Dermatoloji Skorları","Dermatologische Scores"],
     focusModule:["Docutis Focus","Docutis Focus","Docutis Focus"],
     atlasModule:["Docutis Atlas (6 Flagships)","Docutis Atlas (6 Hastalık)","Docutis Atlas (6 Erkrankungen)"],
     contrastiveModule:["Contrastive Learning","Karşılaştırmalı Öğrenme","Kontrastives Lernen"],
@@ -91,7 +92,7 @@
   // Menu order. A module missing here still shows, under "More", so a new course card is never lost.
   const groups = [
     [null,["mainContent"]],
-    [["Clinic","Klinik","Klinik"],["searchPanel","atlasModule","praxis","decisionTreesModule","biopsyExcisionModule","topicalGuideModule","nachsorgeModule"]],
+    [["Clinic","Klinik","Klinik"],["searchPanel","atlasModule","praxis","scores","decisionTreesModule","biopsyExcisionModule","topicalGuideModule","nachsorgeModule"]],
     [["Case practice","Vaka pratiği","Fallpraxis"],["learn","blick","focusModule","trainingModule","generalPracticeModule","caseModule","inflammatoryCaseModule","quizModule"]],
     [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","dermoscopyAtlasModule","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
     [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["inSituModule","contrastLabModule","contrastiveModule","mimicModule","pinkCaseModule"]],
@@ -122,7 +123,7 @@
           if ((saved && !pins.has(id)) || !label.toLocaleLowerCase(root.lang).includes(filter.value.toLocaleLowerCase(root.lang))) continue;
           const row = make("div","ac-row");
           const a = make("a","",label);
-          a.href = id === "blick" ? "blickdiagnosen.html" : id === "praxis" ? "praxis.html" : base + "#" + id;
+          a.href = id === "blick" ? "blickdiagnosen.html" : id === "praxis" ? "praxis.html" : id === "scores" ? "scores.html" : base + "#" + id;
           const pin = button("", () => {
             if (pins.has(id)) pins.delete(id); else pins.add(id);
             write("pins",[...pins].join(","));

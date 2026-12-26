@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-pages-hold-20261226";
+const VERSION = "docutis-sw-scores-20261226";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -72,7 +72,9 @@ async function precache() {
   // The small recognition shell uses the same stamped dependencies as the Academy.
   // Large case and workbench records remain demand-driven.
   for (const path of ["blickdiagnosen.html","blick.js?v=klinikten-taniya-20261226","blick.css?v=integration-221",
-    "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html"]) lazy.add(path);
+    "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html",
+    "scores.html","scores.css?v=scores-20261226","scores-engine.js?v=scores-20261226","scores-app.js?v=scores-20261226",
+    "scores-words.js?v=scores-20261226","scores-art.js?v=scores-20261226"]) lazy.add(path);
   eager.forEach(url => lazy.delete(url));
   // Avoid even fetching the optional shell to discover its dependencies on slow links.
   const constrained = constrainedConnection();
