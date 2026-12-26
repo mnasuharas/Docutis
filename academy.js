@@ -185,50 +185,29 @@
       photos = all('img[src*="case-33-"]',img.closest(".media-gallery")).filter(visible);
     }
     if (photos.length !== 2 || !photos.includes(img)) photos = [img];
-    open("Docutis Pro",true);
-    let scale = 1;
-    const tabs = make("div","ac-switch");
-    const stage = make("div","ac-pan");
-    stage.tabIndex = 0;
-    const film = make("div","ac-film");
-    stage.append(film);
-    const controls = make("div","ac-controls");
-    const meter = make("output","");
-    function zoom(value) {
-      scale = Math.min(4,Math.max(1,value));
-      film.style.width = film.style.height = scale * 100 + "%";
-      meter.textContent = Math.round(scale*100) + "%";
-      stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,(stage.scrollHeight-stage.clientHeight)/2);
+    if (window.DOCUTIS_VIEWER?.openModal) {
+      const items = photos.map((source, idx) => ({
+        id: source.dataset.imageId || source.getAttribute("src") || ("pro-" + idx),
+        src: source.currentSrc || source.src,
+        type: /dermoscopy/i.test(source.src || "") ? "dermoscopy" : "clinical",
+        alt: source.alt,
+        blindAlt: source.alt,
+        label: photos.length === 2 ? say("Image " + (idx + 1), "Görsel " + (idx + 1), "Bild " + (idx + 1)) : undefined
+      }));
+      window.DOCUTIS_VIEWER.openModal(items, {
+        title: "Docutis Pro",
+        disclosed: !img.closest("[data-blind='1']"),
+        initialIndex: Math.max(0, photos.indexOf(img))
+      });
+      return;
     }
-    function display(index) {
-      film.replaceChildren();
-      for (const source of index === 2 ? photos : [photos[index]]) {
-        const frame = make("div","");
-        const image = make("img","");
-        image.alt = source.alt;
-        image.src = source.currentSrc || source.src;
-        frame.append(image);
-        film.append(frame);
-      }
-      all("button",tabs).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
-      zoom(1);
-    }
-    if (photos.length === 2) {
-      [say("Image 1","Görsel 1","Bild 1"),say("Image 2","Görsel 2","Bild 2"),say("Compare","Karşılaştır","Vergleichen")].forEach((name,i)=>tabs.append(button(name,()=>display(i))));
-      dialog.append(tabs);
-    }
-    controls.append(button("−",()=>zoom(scale-.5)),meter,button("+",()=>zoom(scale+.5)),button(say("Reset","Sıfırla","Zurücksetzen"),()=>zoom(1)));
-    dialog.append(stage,controls);
-    display(photos.indexOf(img));
-    let drag;
-    stage.onpointerdown = e => {
-      if (e.pointerType !== "mouse") return;
-      e.preventDefault();
-      stage.setPointerCapture(e.pointerId);
-      drag = [stage.scrollLeft+e.clientX,stage.scrollTop+e.clientY];
-    };
-    stage.onlostpointercapture = ()=>{drag = null;};
-    stage.onpointermove = e => { if (drag) stage.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY); };
+    open("Docutis Pro", true);
+    const frame = make("div", "ac-pan");
+    const copy = make("img", "");
+    copy.alt = img.alt;
+    copy.src = img.currentSrc || img.src;
+    frame.append(copy);
+    dialog.append(frame);
   }
   function decorate(node) {
     if (node.nodeType !== 1) return;
