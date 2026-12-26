@@ -121,8 +121,9 @@ document.addEventListener("DOMContentLoaded", () => {
     c.images.forEach(im => {
       const fig = el("figure");
       const annotations = binding?.snapshot.annotations.filter(a => a.imageId === im.id) || [];
-      const src = binding ? URL.createObjectURL(blobs.get(im.id)) : im.src;
-      if (binding) imageURLs.add(src);
+      // An image on hold keeps its own address, so image-quarantine.js replaces it with the placeholder.
+      const src = binding && !window.DOCUTIS_QUARANTINE?.isHidden(im.src) ? URL.createObjectURL(blobs.get(im.id)) : im.src;
+      if (src.startsWith("blob:")) imageURLs.add(src);
       const viewer = window.DOCUTIS_VIEWER.create({...im,src,alt:local(im.alt),annotations,
         sourceFingerprint:binding?.snapshot.imageDigests[im.id]}, {disclosed:true,eager:true,allowDraftAnnotations:true,lang:language.value});
       const cap = el("figcaption");

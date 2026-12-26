@@ -55,4 +55,23 @@ test("every listed file still exists, is listed once, and no structured case wou
 test("the quarantine loads before every other page script that can show an image", () => {
   const page = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.ok(page.indexOf("image-quarantine.js") < page.indexOf("clinical-schema.js"));
+  for (const name of ["clinician-review-workbench.html", "annotation-workbench.html"]) {
+    const html = fs.readFileSync(path.join(root, name), "utf8");
+    assert.equal(html.match(/<script src="([^"?]+)/)[1], "image-quarantine.js", name);
+  }
+  // Both workbenches show blob copies of the images, which the list cannot recognise by address.
+  for (const name of ["clinician-review.js", "annotation-workbench.js"]) {
+    assert.match(fs.readFileSync(path.join(root, name), "utf8"), /DOCUTIS_QUARANTINE\?\.isHidden\(/, name);
+  }
+});
+
+test("the images the owner put on hold on 2026-12-26 are hidden, and the case that needs one is not offered", () => {
+  const { api } = load();
+  for (const file of ["hair/scalp-psoriasis.webp", "hairnail-cases/hn-hair-05-psoriasis.webp", "hairnail-cases/hn-hair-05-sebderm.webp", "cases/case-38-clinical.jpg", "cases/case-53-clinical.jpg"]) {
+    assert.ok(api.isHidden("assets/media/" + file), file);
+  }
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "hairnail-case-data.js"), "utf8"), context);
+  const held = context.window.DOCUTIS_HAIRNAIL_CASES.cases.filter(item => !api.playable(item.images)).map(item => item.id);
+  assert.equal(held.join(), "hn-hair-05");
 });

@@ -5,8 +5,9 @@
   const host = document.getElementById("hairnailCasesApp");
   const source = window.DOCUTIS_HAIRNAIL_CASES;
   if (!host || !source || !Array.isArray(source.cases)) return;
-  // A case on hold stays in the data but is not offered until its image is decided.
-  const data = { ...source, cases: source.cases.filter(c => !c.onHold) };
+  // A case with a hidden image stays in the data but is not offered until the image is decided.
+  const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
+  const data = { ...source, cases: source.cases.filter(c => playable(c.images)) };
 
   const UI = {
     eyebrow: {
