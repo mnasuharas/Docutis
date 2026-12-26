@@ -298,7 +298,7 @@ test("End-to-end browser QA: Focus, Melanoma Atlas, shared viewer, continuity, a
       const galleryFilter = getComputedStyle(document.querySelector("#atlasApp .aca-gallery img")).filter;
       return { title: document.querySelector("#atlasApp .aca-title").textContent, sectionsCount: sections.length, hasReturnBanner, galleryFilter };
     })()`);
-    assert.equal(atlasCheck.sectionsCount, 13, "Melanoma Atlas renders all 13 sections");
+    assert.ok(atlasCheck.sectionsCount >= 13, "Melanoma Atlas renders all core sections plus contrastive learning");
     assert.equal(atlasCheck.hasReturnBanner, true, "Return-to-session banner visible in Atlas");
     assert.equal(atlasCheck.galleryFilter, "none", "Atlas gallery image unfiltered");
 

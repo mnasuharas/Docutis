@@ -188,6 +188,7 @@
   }
   window.DOCUTIS_LOAD_FOCUS = makeAcademyLoader("focusScripts", ["index", "patterndata", "trainkit"], false);
   window.DOCUTIS_LOAD_ATLAS = makeAcademyLoader("atlasScripts", ["index", "patterndata"], true);
+  window.DOCUTIS_LOAD_CONTRASTIVE = makeAcademyLoader("contrastiveScripts", ["index", "patterndata"], true);
 
   function turkish() {
     try { return localStorage.getItem("docutis-language") === "tr"; } catch (error) { return false; }
