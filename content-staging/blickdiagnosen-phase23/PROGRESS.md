@@ -1,30 +1,24 @@
 # Progress
 
-Last update: 2026-12-26. Branch `content/blickdiagnosen-general-dermatology-phase23`, started from `main` at d562b25.
+Last update: 2026-12-26. Version 2.3.1. Branch `content/blickdiagnosen-general-dermatology-phase23`.
 
-| Step | Result |
+| Task | Result |
 |---|---|
-| A Existing-case audit | 118 of 118: A 21, B 34, C 51, D 12 |
-| B Gap analysis | Done |
-| C Research | About 4,700 + 1,300 article hits; 3,483 full texts read by script; 1,152 figures screened as thumbnails; about 83 inspected closely |
-| D Image quality | 60 staged; 7 below 300 px on the short side |
-| E Duplicates | No new duplicate in 49 new images; 2 duplicate pairs found in the existing library |
-| F–H Case records, reasoning, EN/TR/DE | 60 cases, 46 diagnoses; drafts only |
-| I Local preview | Done and tested |
+| 1 Verification categories | All 110 assigned. A 14, B 31, C 51, D 14. No clinician approval exists |
+| 2 Uncertainty | 20 cases reviewed singly: 6 preferred answer, 9 extra option, 5 option withdrawn. 15 of the new cases added |
+| 3 Consent and licence | Seven separate fields per case. GREEN 64, YELLOW 42, RED 4. Sources of all 11 existing images reopened |
+| 4 Image quality | 41 of 49 images replaced by the larger file in the publisher PDF. The 7 images below 300 px are now 341 to 1,107 px on the short side |
+| 5 Medical audit | See below |
+| 6–7 Expansion | 50 new candidates in 11 categories; all CC BY 4.0 |
+| Duplicates | No duplicate among 110 images; two duplicate pairs in the existing library, known since 2.3.0 |
+| Rejected or quarantined figures | 78 in total |
 
-| Batch | Cases | State |
-|---|---|---|
-| 01 | p23-001 to 010 | drafted, checked |
-| 02 | p23-011 to 020 | drafted, checked |
-| 03 | p23-021 to 030 | drafted, checked |
-| 04 | p23-031 to 040 | drafted, checked |
-| 05 | p23-041 to 049 | drafted, checked; the tenth image was quarantined |
-| 06 | p23-050 to 060 | existing images, new drafts |
+**Quarantined (RED):** p23-001, 006, 035, 059. The public sources do not settle the consent or label question; only the authors, the publisher or the dataset owner can.
 
-**Status counts:** 28 cases meet the current histology/laboratory rule (25 new, 3 existing). 22 of these have no known image or consent problem. 32 need a decision on the proposed framework. 4 need consent clarification: p23-001, 006, 035, 059.
-**Rejected or quarantined after close review:** 54 (45 rejected, 9 quarantined).
-**Internal score:** 79–96, mean 87.1; 17 cases reach 90. Not clinical validation.
+**Score, same rubric as 2.3.0:** first 60 cases: mean 87.1 → 89.3, 17 → 28 at 90 or more. New 50: mean 86.8, 12 at 90 or more. Larger images explain most of the gain. Scores fell for some cases, because consent is now judged more strictly. The target of 90 was **not** reached for 70 cases. Common reasons: clinical diagnosis only, small image, open consent question.
 
-**Checks run:** `validate_package.py` (60 cases, 1,610 trilingual strings, 0 problems); `test_preview.js` (all cases, 3 languages, desktop and mobile, filters, keyboard; passed). All changes are inside the staging directory.
+**Medical audit:** for each of the 81 diagnoses three general statements (typical picture, pitfall, next step) were compared with open-access full texts: 178 supported, 61 partly, 4 without a passage. For 72 further alternative diagnoses the distinguishing feature was checked: 43 supported, 21 partly, 8 without a passage. The audit works at the level of the core statement, not of every sentence. A clinician must confirm all of it.
 
-**Not done:** clinician review; native-speaker review; full-text reading of the disease-level references (bibliographic data only); Commons search (rate-limited); licence pages of existing records were not reopened; no live-app tests, because no production file changed.
+**Checks run:** `validate_package.py` (110 cases, 3,417 trilingual strings, 0 problems); `test_preview.js` (all cases, 3 languages, desktop and mobile, filters, keyboard; passed). All changes are inside the staging directory.
+
+**Not done:** clinician review; full language edit of the first 60 cases (only single passages were corrected); review by native-speaking clinicians; contact with authors; licence version of the dataset image p23-060 (data.mendeley.com is blocked here); tinea pedis case; live-app tests, because no production file changed.

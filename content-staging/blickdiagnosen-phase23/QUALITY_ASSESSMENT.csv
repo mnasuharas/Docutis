@@ -1,6 +1,6 @@
 ﻿case_id,existing_case_id,evidence,image,differential,reasoning,multilingual,metadata,integration,total,target_90,light,low_resolution,image_note,before_v2_3_0,change
 p23-001,,25,18,14,15,8,7,5,92,met,RED,no,,85,7
-p23-002,,25,20,14,13,8,10,5,95,met,GREEN,no,,94,1
+p23-002,,25,20,14,15,8,10,5,97,met,GREEN,no,,94,3
 p23-003,,24,20,14,14,8,8,3,91,met,YELLOW,no,,88,3
 p23-004,,25,13,14,15,8,10,5,90,met,GREEN,no,,86,4
 p23-005,,25,20,14,15,8,8,5,95,met,YELLOW,no,,87,8
@@ -9,19 +9,19 @@ p23-007,,25,18,14,15,8,10,5,95,met,GREEN,no,,94,1
 p23-008,,19,16,14,14,8,10,3,84,not met,GREEN,no,,79,5
 p23-009,,19,16,14,14,8,10,3,84,not met,GREEN,no,,84,0
 p23-010,,25,19,14,15,8,8,5,94,met,YELLOW,no,Vesicles not clearly visible,88,6
-p23-011,,25,18,14,13,8,8,5,91,met,YELLOW,no,,92,-1
+p23-011,,25,18,14,14,8,8,5,92,met,YELLOW,no,,92,0
 p23-012,,25,20,14,14,8,8,5,94,met,YELLOW,no,,90,4
 p23-013,,25,20,14,15,8,10,5,97,met,GREEN,no,,96,1
 p23-014,,19,20,14,15,8,10,3,89,not met,GREEN,no,,81,8
 p23-015,,25,20,14,14,8,10,5,96,met,GREEN,no,,95,1
 p23-016,,19,16,14,14,8,10,3,84,not met,GREEN,no,,84,0
-p23-017,,25,20,14,13,8,10,5,95,met,GREEN,no,,96,-1
+p23-017,,25,20,14,14,8,10,5,96,met,GREEN,no,,96,0
 p23-018,,19,16,14,14,8,8,3,82,not met,YELLOW,no,,82,0
 p23-019,,19,20,14,15,8,10,3,89,not met,GREEN,no,,82,7
 p23-020,,19,13,14,15,8,10,3,82,not met,GREEN,no,Lesions are faint; a clearer view is desirable,80,2
 p23-021,,25,20,14,14,8,8,5,94,met,YELLOW,no,,96,-2
 p23-022,,25,20,14,15,8,8,5,95,met,YELLOW,no,,92,3
-p23-023,,23,10,14,13,8,10,5,83,not met,GREEN,no,Palms photographed from a distance; patterned clothing with lettering in frame,80,3
+p23-023,,23,10,14,15,8,10,5,85,not met,GREEN,no,Palms photographed from a distance; patterned clothing with lettering in frame,80,5
 p23-024,,19,20,14,14,8,10,3,88,not met,GREEN,no,,86,2
 p23-025,,25,20,14,15,8,8,5,95,met,YELLOW,no,,90,5
 p23-026,,21,17,14,15,8,8,3,86,not met,YELLOW,no,Slight blur,83,3
@@ -32,13 +32,13 @@ p23-030,,25,16,14,14,8,10,5,92,met,GREEN,no,,90,2
 p23-031,,25,18,14,15,8,10,5,95,met,GREEN,no,Scale not visible at this size,85,10
 p23-032,,25,18,14,14,8,10,5,94,met,GREEN,no,,86,8
 p23-033,,25,14,14,15,8,8,5,89,not met,YELLOW,no,,89,0
-p23-034,,19,20,14,13,8,10,3,87,not met,GREEN,no,,87,0
+p23-034,,19,20,14,15,8,10,3,89,not met,GREEN,no,,87,2
 p23-035,,19,19,14,14,8,7,3,84,not met,RED,no,Yellow cast in source,81,3
 p23-036,,19,20,14,14,8,8,3,86,not met,YELLOW,no,,87,-1
-p23-037,,19,20,14,13,8,10,3,87,not met,GREEN,no,,86,1
+p23-037,,19,20,14,14,8,10,3,88,not met,GREEN,no,,86,2
 p23-038,,25,16,14,14,8,8,5,90,met,YELLOW,no,Hairline shown at distance; perifollicular signs not visible,87,3
 p23-039,,19,17,14,14,8,10,3,85,not met,GREEN,no,Nails occupy the lower third,83,2
-p23-040,,25,20,14,13,8,10,5,95,met,GREEN,no,,89,6
+p23-040,,25,20,14,14,8,10,5,96,met,GREEN,no,,89,7
 p23-041,,19,18,14,14,8,8,3,84,not met,YELLOW,no,,86,-2
 p23-042,,19,20,14,15,8,10,3,89,not met,GREEN,no,,86,3
 p23-043,,19,16,14,14,8,10,3,84,not met,GREEN,no,,82,2
@@ -48,10 +48,10 @@ p23-046,,23,18,14,15,8,10,5,93,met,GREEN,no,,89,4
 p23-047,,19,20,14,14,8,8,3,86,not met,YELLOW,no,,82,4
 p23-048,,19,17,14,14,8,10,3,85,not met,GREEN,no,Lesion occupies a small part of the frame,80,5
 p23-049,,25,16,14,14,8,8,5,90,met,YELLOW,no,,91,-1
-p23-050,case-i20261224-02,19,20,14,13,8,8,3,85,not met,YELLOW,no,,87,-2
+p23-050,case-i20261224-02,19,20,14,15,8,8,3,87,not met,YELLOW,no,,87,0
 p23-051,case-i20261224-03,25,20,14,14,8,8,5,94,met,YELLOW,no,,95,-1
 p23-052,case-i20261224-04,19,18,14,15,8,8,3,85,not met,YELLOW,no,Fine scale cannot be judged,85,0
-p23-053,case-i20261224-13,19,20,14,13,8,10,3,87,not met,GREEN,no,,87,0
+p23-053,case-i20261224-13,19,20,14,14,8,10,3,88,not met,GREEN,no,,87,1
 p23-054,case-i20261224-16,19,16,14,14,8,8,3,82,not met,YELLOW,no,,83,-1
 p23-055,case-i20261224-17,21,20,14,15,8,10,3,91,met,GREEN,no,,89,2
 p23-056,case-p20261225-09,25,18,14,14,8,10,5,94,met,GREEN,no,,93,1
@@ -71,7 +71,7 @@ p23-069,,24,16,14,14,8,10,3,89,not met,GREEN,no,,,
 p23-070,,24,14,14,14,8,8,3,85,not met,YELLOW,no,Eyes blurred by the source,,
 p23-071,,19,18,14,15,8,10,3,87,not met,GREEN,no,,,
 p23-072,,19,15,14,15,8,10,3,84,not met,GREEN,no,Small crop from a multi-panel figure,,
-p23-073,,25,20,14,13,8,8,5,93,met,YELLOW,no,,,
+p23-073,,25,20,14,14,8,8,5,94,met,YELLOW,no,,,
 p23-074,,25,18,14,13,8,10,5,93,met,GREEN,no,,,
 p23-075,,25,16,14,15,8,8,5,91,met,YELLOW,no,,,
 p23-076,,25,16,14,14,8,10,5,92,met,GREEN,no,,,
@@ -102,10 +102,10 @@ p23-100,,21,20,14,14,8,10,3,90,met,GREEN,no,,,
 p23-101,,19,14,14,13,8,10,3,81,not met,GREEN,no,,,
 p23-102,,25,18,14,14,8,10,5,94,met,GREEN,no,,,
 p23-103,,19,18,14,15,8,10,3,87,not met,GREEN,no,,,
-p23-104,,19,16,14,13,8,10,3,83,not met,GREEN,no,,,
-p23-105,,16,17,14,13,8,10,3,81,not met,GREEN,no,Lesions small in frame,,
+p23-104,,19,16,14,15,8,10,3,85,not met,GREEN,no,,,
+p23-105,,16,17,14,14,8,10,3,82,not met,GREEN,no,Lesions small in frame,,
 p23-106,,16,20,14,15,8,8,3,84,not met,YELLOW,no,,,
 p23-107,,19,18,14,15,8,10,3,87,not met,GREEN,no,,,
-p23-108,,19,20,14,13,8,10,3,87,not met,GREEN,no,,,
+p23-108,,19,20,14,14,8,10,3,88,not met,GREEN,no,,,
 p23-109,,16,20,14,14,8,10,3,85,not met,GREEN,no,,,
 p23-110,,19,20,14,15,8,10,3,89,not met,GREEN,no,,,

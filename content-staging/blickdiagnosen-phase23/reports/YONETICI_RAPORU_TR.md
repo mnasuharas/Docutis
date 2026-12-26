@@ -1,50 +1,65 @@
-# Blickdiagnosen Faz 2.3: Yönetici raporu
+# Blickdiagnosen Faz 2.3.1: Yönetici raporu
 
-Tarih: 26.12.2026. Tüm tıbbi metinler **klinisyen incelemesi bekleyen taslaktır**; hiçbir vaka onaylanmadı veya canlı uygulamaya eklenmedi.
+Tarih: 26.12.2026. Tüm tıbbi metinler **klinisyen incelemesi bekleyen taslaktır**. Hiçbir olgu onaylanmadı, yayımlanmadı veya canlı uygulamaya eklenmedi.
 
 ## Sonuç
 
-60 vakalık üç dilli paket hazır: 49 yeni görüntü ve mevcut kütüphaneden 11 görüntü, toplam 46 tanı. Hedeflenen yaklaşık 88 vakaya ulaşılmadı. Kalan boşluğu doldurmak için ölçütleri gevşetmedim.
+Pakette artık 110 aday var: gözden geçirilen ilk 60 olgu ve 50 yeni aday. Bunların 57'si lisans, onam ve çözünürlük açısından son hekim incelemesine hazır. Dört olgu karantinada. 90 puan hedefine 40 olgu ulaştı, 70 olgu ulaşmadı.
 
-| 150 hedefine göre | Sayı |
-|---|---:|
-| Bugünkü havuz | 62 |
-| Mevcut kurala uyan vakalar onaylanırsa (28) | 90 |
-| 60 vakanın tümü onaylanırsa | 122 |
-| Histolojili 10 tümör vakası da eklenirse | 132 |
+| | İlk 60 | Yeni 50 | Toplam |
+|---|---:|---:|---:|
+| Aday | 60 | 50 | 110 |
+| Farklı tanı | 46 | 43 | 81 |
+| Histolojiyle doğrulanmış (A) | 12 | 2 | 14 |
+| Laboratuvar veya yama testiyle doğrulanmış (B) | 17 | 14 | 31 |
+| Klinik tanı, iki hekim onayı gerekli (C) | 29 | 22 | 51 |
+| Doğrulama yetersiz veya belirsiz (D) | 2 | 12 | 14 |
+| Hekim onayı bekleyen | 56 | 50 | 106 |
+| Gizlilik veya onam nedeniyle karantinada (KIRMIZI) | 4 | 0 | 4 |
+| Onamı netleştirilmeli (SARI) | 23 | 19 | 42 |
+| Son incelemeye uygun (YEŞİL) | 33 | 31 | 64 |
+| Kısa kenarı 300 pikselin altında | 0 | 1 | 1 |
+| 90 puan ve üzeri | 28 | 12 | 40 |
+| Onaydan sonra bugünkü kurala uyabilecek (YEŞİL, A veya B) | 14 | 10 | 24 |
+| İki hekim onayı ve kural değişikliği olursa eklenebilecek (YEŞİL, C) | 19 | 14 | 33 |
 
-## Mevcut vakaların denetimi
+YEŞİL, hukuki veya klinik onay anlamına gelmez.
 
-118 vakanın tümü incelendi: A (uygun) 21, B (düzeltmeyle uygun) 34, C (bu amaç için uygun değil) 51, D (dışlanmalı veya karantina) 12. Kütüphanede iki kopya çift var: `case-b20261202-12` ile `case-g26-01`, `case-b20261202-13` ile `case-g26-02`.
+## 150 hedefine kalan
 
-## Yeni araştırma
+| Varsayım | Havuz | Eksik |
+|---|---:|---:|
+| Bugünkü havuz | 62 | 88 |
+| 24 olgu onaylanırsa | 86 | 64 |
+| 33 klinik tanılı olgu da onaylanırsa | 119 | 31 |
+| Onamı netleşen 35 SARI olgu da eklenirse | 154 | 0 |
 
-3.483 tam metin betikle tarandı, 1.152 şekil küçük görüntüyle, yaklaşık 83 şekil yakından incelendi. 49'u kabul edildi. 54 aday reddedildi veya karantinaya alındı: başlıca nedenler nadir varyant ya da yetersiz hasta düzeyi kanıt, düşük çözünürlük, yetersiz onam, tanınabilirlik ve kopya yayın.
+Son iki satır en iyi olasılıktır, tahmin değildir.
 
-## Kategoriler
+## Yapılanlar
 
-Mantar 9, papüloskuamöz 7, parazit 5, tırnak 5, saç 4, viral 4, bakteriyel 3, pigment 3, çocuk 3, egzama 2, akne grubu 2, otoimmün 1, venereoloji 1, ilaç/ürtiker/granülom 8, venöz ülser 1, iyi huylu tümör 2.
+- **Tanısal belirsizlik:** İşaretli 20 olgu tek tek incelendi. 6 olguda "Yalnızca görüntüyle güvenilir tanı konulamaz" en savunulabilir yanıt, 9 olguda ek seçenek. 5 olguda görüntü yeterince tipik olduğu için seçenek kaldırıldı. Yeni 15 olguya da eklendi. Her birinde belirsizliği neyin gidereceği yazıyor.
+- **Görüntüler:** 41 görüntü, yayınevi PDF'indeki daha büyük özgün dosyayla değiştirildi. 300 pikselin altındaki 7 görüntünün tümü artık bu sınırın üzerinde; ikisi 600 pikseli de geçti. Yapay büyütme veya iyileştirme yapılmadı.
+- **Mevcut 11 görüntü:** Lisans ve onam kaynakları yeniden açıldı. 5'i YEŞİL, 5'i SARI, 1'i KIRMIZI.
+- **Tıbbi denetim:** 81 tanı için 243 temel ifade açık erişimli tam metinlerle karşılaştırıldı: 178'i destekleniyor, 61'i kısmen destekleniyor, 4'ü için kaynak bulunamadı. Ayırıcı tanıdaki 72 hastalığın 43'ü destekleniyor, 21'i kısmen, 8'i için kaynak bulunamadı. Her cümle ayrı ayrı doğrulanmadı.
+- **Puan:** Ölçütler ve ağırlıklar aynı. İlk 60 olgunun ortalaması 87,1'den 89,3'e, 90 ve üzeri olgu sayısı 17'den 28'e çıktı. Yeni olguların ortalaması 86,8.
+- **Genişleme:** Egzama 12, bakteriyel 7, akne/rozase 6, viral 6, mantar 4, ürtiker/alerji 3, pigment 3, saç 3, çocuk 3, diğer 3. Mantarda bir eksik var: onamı ve boyutu uygun tinea pedis görüntüsü bulunamadı.
 
-Deri tipi yalnızca 5 vakada kaynakta belgelenmiş (Fitzpatrick I, II, III, IV ve "African American" ifadesi). Fotoğraflarda koyu tenli başka kişiler de var, ancak deri tipi tahmin edilmedi.
+## Karantinadaki dört olgu
 
-## Doğrulama, görüntü ve onam
-
-- Histoloji 12, laboratuvar 16, yama testi 1, klinik ve dermoskopi 2, klinik tanı 27, veri seti/uzman etiketi 2.
-- 49 yeni görüntünün tümü CC BY 4.0. Paylaşım koşullu (SA) görüntü yok.
-- 7 görüntünün kısa kenarı 300 pikselin altında; daha yüksek çözünürlüklü özgün görüntü gerekir.
-- 4 vakada onam netleşmeli: p23-001 ve p23-035 (çocuk, veli onamı açık yazılmamış), p23-006 (çelişkili ifade), p23-059 (onam muafiyeti).
-- 22 vakada onam yayını kapsıyor, görüntüleri ayrıca anmıyor.
-
-## Çeviri ve kalite
-
-60 vakanın tümü Türkçe, Almanca ve İngilizce. Boş veya çevrilmemiş alan yok; dil ve klinik redaksiyon yapılmadı. İç kalite puanı 79–96, ortalama 87,1; 17 vaka 90 ve üzerinde. Bu puan klinik doğrulama değildir.
+| Olgu | Neden | Ne çözer? |
+|---|---|---|
+| p23-001 | 11 yaşında çocuk; veli onamı açık yazılmamış | Yazar veya yayınevinden yazılı açıklama |
+| p23-006 | Erişkin kadın için "hasta ve velisi" ifadesi | Aynı |
+| p23-035 | 7 yaşında çocuk; onam "hastadan" alınmış | Aynı |
+| p23-059 | Kaynakta özgül tanı yok, bireysel onam alınmamış | Çıkarılması önerilir |
 
 ## Kararınız gereken konular
 
-1. Klinik tanıyla kesinleşen hastalıklar (vitiligo, ürtiker, akne) için önerilen ayrı yol kabul edilecek mi? 32 vaka buna bağlı.
-2. 20 vakada "Yalnızca fotoğrafla bilgi yetersiz" seçeneği kullanılsın mı?
-3. Görüntüleri ayrıca anmayan yayın onamı yeterli mi?
+1. Öncelik 1'deki 24 olguyu kim, öncelik 2'deki 33 olguyu hangi iki hekim bağımsız inceleyecek?
+2. Görüntüleri ayrıca anmayan yayın onamı sizin için yeterli mi? SARI olguların yaklaşık yarısı buna bağlı.
+3. Yüzün bir bölümü görünen 8 yeni olgu kullanılsın mı? Önerim, hukuki görüş alınana kadar kullanılmaması.
 
-## Önerilen sonraki kategoriler
+## Sınırlar
 
-Egzama (10), bakteriyel (5), akne/rozase (4), viral (4), otoimmün (3), saç (3). Sık hastalıkların iyi görüntüleri açık yayınlarda az; en gerçekçi kaynak, yazılı öğretim ve yayın onamlı kendi klinik fotoğraflarınızdır.
+İlk 60 olgunun metinlerinde yalnızca sınırlı dil düzeltmesi yapıldı. Türkçe ve Almanca metinleri, ana dili bu diller olan bir hekim henüz okumadı. Yazarlarla iletişime geçilmedi. p23-060'ın lisans sürümü bu ortamdan yeniden doğrulanamadı.

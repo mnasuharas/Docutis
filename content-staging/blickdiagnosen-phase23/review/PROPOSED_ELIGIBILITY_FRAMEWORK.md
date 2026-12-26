@@ -1,20 +1,35 @@
-# Proposed eligibility framework
+# Verification categories in staging
 
-**Proposal for clinician decision. The production rule (histopathology or laboratory test only) is unchanged.**
+Decided by the owner for Phase 2.3.1. **Staging only: the production rule (histopathology or laboratory test) is unchanged.** The letters name the kind of proof; they are not a ranking.
 
-Problem: vitiligo, urticaria, acne, androgenetic alopecia and erythema migrans are normally diagnosed clinically. Under the current rule they can never enter Blickdiagnosen.
+| Category | Meaning | First 60 | New 50 | All |
+|---|---|---:|---:|---:|
+| A | Confirmed by histopathology | 12 | 2 | 14 |
+| B | Suitable laboratory, microbiological or patch test confirmation | 17 | 14 | 31 |
+| C | Documented clinical diagnosis; needs approval by two independent human clinicians | 29 | 22 | 51 |
+| D | Insufficient or uncertain verification (source label only) | 2 | 12 | 14 |
 
-| Pathway | Evidence in the source | Staged cases | Proposal |
-|---|---|---:|---|
-| A | Histopathology or laboratory test for this patient | 28 | Eligible as today |
-| B | Other objective test: relevant patch test, or mite/characteristic structures on dermoscopy | 3 | Eligible after one clinician confirms the test fits the picture |
-| C | Clinical diagnosis by the treating team | 27 | Only for diseases where clinical diagnosis is standard; two clinicians agree independently from the photograph and source; label "clinical diagnosis" shown after the answer |
-| D | Dataset or expert label only | 2 | Not eligible unless two clinicians agree and a malignant mimic is excluded; benign tumours preferably with histology |
+- No case has a clinician approval yet. AI review does not count as an approval, so every C case is pending.
+- Category describes the report in the source. Some A and B cases carry a note, for example when the biopsy came from another site or the proof is reported for the whole study group (`verification` and `issues` in `CLINICAL_REVIEW_QUEUE.csv`).
+- D cases are not eligible until better proof is found, or two clinicians agree and a dangerous mimic is excluded.
+- C and D must not be used for suspected malignancy.
 
-Always required: licence, consent, privacy and provenance gates; a named reviewer and date; no pathway C or D for suspected malignancy.
+## Uncertainty
 
-Open decisions:
-1. Accept pathways B and C?
-2. For 20 cases, should "Insufficient information from the photograph alone" be offered as an option, or be the preferred answer?
-3. Is publication consent for "the case" enough when images are not named separately (22 cases)?
-4. Is a consent waiver plus open dataset licence enough (existing cherry angioma case)?
+Option text: "The image alone is insufficient for a reliable diagnosis." All 20 cases marked in version 2.3.0 were reviewed one by one, and 15 new cases were added.
+
+| Decision | First 60 | New 50 |
+|---|---:|---:|
+| Insufficient image is the defensible answer | 6 | 8 |
+| Offered as an extra option | 9 | 7 |
+| Option withdrawn: the image supports a most likely diagnosis | 5 | 0 |
+
+Each of these 35 cases names the information that would settle the diagnosis. Every case shows two separate lines: how certain the source diagnosis is, and how much the image alone supports it.
+
+## Consent light
+
+| Light | Meaning |
+|---|---|
+| GREEN | CC BY 4.0 in the article file, no exception for the figure, consent names images, no open question found. Ready for final human review; **not** a legal or clinical approval |
+| YELLOW | Consent does not name images, is limited in purpose, is worded unclearly, or part of a face is visible |
+| RED | Quarantined, must not be used |

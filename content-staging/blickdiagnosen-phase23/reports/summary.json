@@ -24,7 +24,7 @@
   "q90": 40,
   "qmin": 77,
   "qmax": 97,
-  "qmean": 88.0,
+  "qmean": 88.1,
   "eligibleAB": 24,
   "eligibleC": 33,
   "domain": {
@@ -91,7 +91,7 @@
   "q90": 28,
   "qmin": 77,
   "qmax": 97,
-  "qmean": 89.0,
+  "qmean": 89.3,
   "eligibleAB": 14,
   "eligibleC": 19,
   "domain": {
@@ -155,7 +155,7 @@
   "q90": 12,
   "qmin": 77,
   "qmax": 97,
-  "qmean": 86.7,
+  "qmean": 86.8,
   "eligibleAB": 10,
   "eligibleC": 14,
   "domain": {
@@ -204,9 +204,14 @@
   "pref": 14
  },
  "claims": {
-  "supported": 173,
-  "partly supported": 56,
-  "not located": 14
+  "supported": 178,
+  "partly supported": 61,
+  "not located": 4
+ },
+ "claimsAlternatives": {
+  "not located": 8,
+  "supported": 43,
+  "partly supported": 21
  },
  "answerPos": {
   "2": 28,

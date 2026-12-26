@@ -18,6 +18,13 @@ import aud, ev as evsrc, evcheck   # private evidence readers
 mcrop = {c['sid']: c for c in json.load(open(W + 'crops4.json'))}; mfig = json.load(open(W + 'mfig.json')); mdup = json.load(open(W + 'dup4.json'))
 hires = {x['sid']: x for x in json.load(open(W + 'hires.json'))}; meta = json.load(open(W + 'refmeta.json')); reopened = json.load(open(W + 'reopen.json'))
 NOTES = aud.notes(); EV = evcheck.load()
+ALT = json.load(open(D + 'cases/drafts/evidence_alternatives.json'))   # second search round: judged passages
+_rv = rules.verdict; XV = {}
+for k_, (vd_, z_) in ALT.items():
+    if k_.startswith('NL:') and z_:
+        _, a_, b_ = k_.split(':'); p_ = z_[0][3:]; XV[a_, b_] = vd_; EV[a_, b_] = ('second round', p_, z_[6])
+        meta.setdefault(p_, dict(title=z_[3].rstrip('.'), journal=z_[4], year=z_[5], pmid=z_[1], doi=z_[2], pmcid=z_[0]))
+rules.verdict = lambda dx, t: XV.get((dx, t)) or _rv(dx, t)
 UNC = {}
 for l in open(D + 'cases/drafts/uncertainty.txt', encoding='utf8'):
     if l[0] != '#' and l.strip():
@@ -157,7 +164,7 @@ for n, r in enumerate(raw, 1):
     IQ.append(dict(base, size_v2_3_0=imgcmp['v230'], size_v2_3_1=imgcmp['final'], short_edge_before=min(map(int, imgcmp['v230'].split('x'))) if imgcmp['v230'] else '', short_edge_now=mside, source_file_pixels=imgcmp['source'], method=imgcmp['method'], reached_600='yes' if mside >= 600 else 'no', low_resolution='yes' if lowres else 'no', upscaling='no', enhancement='no', note=imgcmp['note']))
     for t_, txt in (('F', 'visible finding (case)'), ('C', 'source finding (case)'), ('W', 'reasoning (general)'), ('A1', 'alternative 1'), ('A2', 'alternative 2'), ('A3', 'alternative 3'), ('L', 'limitation'), ('T', 'take-home message')):
         k = r['alts'][int(t_[1]) - 1] if t_[0] == 'A' else r['dx']
-        st = 'described from the photograph; clinician to check against the image' if t_ == 'F' else 'documented in the image source; read there' if t_ == 'C' else ('typical picture of this diagnosis: ' + rules.verdict(k, 'K') if (k, 'K') in EV else 'not checked in full text; clinician to confirm') if t_ in ('W', 'A1', 'A2', 'A3') else 'inference from the photograph' if t_ == 'L' else 'summary of the above'
+        st = 'described from the photograph; clinician to check against the image' if t_ == 'F' else 'documented in the image source; read there' if t_ == 'C' else ('typical picture of this diagnosis: ' + rules.verdict(k, 'K') if (k, 'K') in EV else 'distinguishing feature: ' + ALT[DX[k]['en']][0] if DX[k]['en'] in ALT else 'not checked in full text; clinician to confirm') if t_ in ('W', 'A1', 'A2', 'A3') else 'inference from the photograph' if t_ == 'L' else 'summary of the above'
         CLAIM.append(dict(base, field=txt, concerns=DX[k]['en'], text_en=t[t_]['en'], status=st))
     if new:
         d = [0, *mdup[sid]] if sid[0] == 'M' else dup[sid]; dupes.append(dict(item=cid, compared_with=d[2], method='pHash incl. mirrored, distance of 64', phash_distance=d[1], sha256_match='yes' if d[3] else 'no', decision='not a duplicate', note='Nearest file of all repository and staged images; unrelated on source comparison' ))
@@ -184,6 +191,9 @@ for dx in sorted({r['dx'] for r in raw}):
     for t_ in 'KPN':
         v = EV.get((dx, t_)); vd = rules.verdict(dx, t_); m = meta[v[1]] if v and v[2] else {}
         mref.append(dict(diagnosis=DX[dx]['en'], claim_type=KTXT[t_], claim_en=NOTES[dx][t_][0] if t_ in 'PN' else KTXT['K'], judgement=vd, reference=f"{m['title']}. {m['journal']} {m['year']}" if m and vd != 'not located' else '', pmid=m.get('pmid', '') if vd != 'not located' else '', doi=m.get('doi', '') if vd != 'not located' else '', passage=(v[2][:300] if v and v[2] and vd != 'not located' else ''), action='clinician to confirm' if vd == 'supported' else 'clinician to confirm and add a source'))
+core = len(mref)
+for k_, (vd_, z_) in ALT.items():
+    if not k_.startswith('NL:'): mref.append(dict(diagnosis=k_, claim_type='Distinguishing feature as alternative diagnosis', claim_en=' / '.join(dict.fromkeys(x['text_en'] for x in CLAIM if x['concerns'] == k_)), judgement=vd_, reference=f'{z_[3]} {z_[4]} {z_[5]}' if z_ else '', pmid=z_[1] if z_ else '', doi=z_[2] if z_ else '', passage=z_[6][:300] if z_ else '', action='clinician to confirm' if vd_ == 'supported' else 'clinician to confirm and add a source'))
 wcsv('private/MEDICAL_REFERENCE_AUDIT.csv', mref)
 rej = []; RJ = {x['pmc'][3:]: x for x in json.load(open(W + 'cand3.json'))}
 for l in open(D + 'rejected/rejected_input.txt', encoding='utf8'):
@@ -199,5 +209,5 @@ def stats(cs):
     g = lambda f: sum(bool(f(c)) for c in cs); L = lambda c: c['consentRegister']['light']; V = lambda c: c['confirmation']['verificationCategory']
     return dict(total=len(cs), diagnoses=len({c['diagnosis']['en'] for c in cs}), verification=C(map(V, cs)), light=C(map(L, cs)), awaitingClinician=g(lambda c: L(c) != 'RED'), privacyBlocked=g(lambda c: L(c) == 'RED'), needsClarification=g(lambda c: L(c) == 'YELLOW'), lowres=[c['caseId'] for c in cs if c['image']['lowResolution']], shortEdge600=g(lambda c: min(c['image']['width'], c['image']['height']) >= 600), q90=g(lambda c: c['quality']['total'] >= 90), qmin=min(c['quality']['total'] for c in cs), qmax=max(c['quality']['total'] for c in cs), qmean=round(sum(c['quality']['total'] for c in cs) / len(cs), 1), eligibleAB=g(lambda c: L(c) == 'GREEN' and V(c) in 'AB' and not c['image']['lowResolution']), eligibleC=g(lambda c: L(c) == 'GREEN' and V(c) == 'C' and not c['image']['lowResolution']), domain=C(c['diseaseClassification'] for c in cs), difficulty=C(c['difficulty'] for c in cs), age=C(c['ageGroup'] for c in cs), skinDocumented=C(c['documentedSkinType'] for c in cs if c['documentedSkinType']))
 old, nw = cases[:60], cases[60:]
-summ = dict(version=VERSION, all=stats(cases), revised60=stats(old), new50=stats(nw), before60=dict(q90=sum(int(x['total']) >= 90 for x in BASE.values()), mean=round(sum(int(x['total']) for x in BASE.values()) / 60, 1)), uncertainty=C(c['uncertainty']['role'] for c in cases), claims=C(x['judgement'] for x in mref), answerPos=C([o['correct'] for o in c['options']].index(True) for c in cases), newDiagnosesVsOld=len({c['diagnosis']['en'] for c in nw} - {c['diagnosis']['en'] for c in old}), noExistingDisease=sorted({c['diagnosis']['en'] for c in cases if not c['atlasRelationship']['existingLibraryCases']}), rejected=C(x['status'] for x in rej), prio=C(str(q['priority']) for q in queue), thirdParty=[c['caseId'] for c in cases if 'check' in c['source']['thirdParty']], publishedCases=0)
+summ = dict(version=VERSION, all=stats(cases), revised60=stats(old), new50=stats(nw), before60=dict(q90=sum(int(x['total']) >= 90 for x in BASE.values()), mean=round(sum(int(x['total']) for x in BASE.values()) / 60, 1)), uncertainty=C(c['uncertainty']['role'] for c in cases), claims=C(x['judgement'] for x in mref[:core]), claimsAlternatives=C(x['judgement'] for x in mref[core:]), answerPos=C([o['correct'] for o in c['options']].index(True) for c in cases), newDiagnosesVsOld=len({c['diagnosis']['en'] for c in nw} - {c['diagnosis']['en'] for c in old}), noExistingDisease=sorted({c['diagnosis']['en'] for c in cases if not c['atlasRelationship']['existingLibraryCases']}), rejected=C(x['status'] for x in rej), prio=C(str(q['priority']) for q in queue), thirdParty=[c['caseId'] for c in cases if 'check' in c['source']['thirdParty']], publishedCases=0)
 json.dump(summ, open(D + 'reports/summary.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(summ, ensure_ascii=False))
