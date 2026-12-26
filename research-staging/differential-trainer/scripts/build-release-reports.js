@@ -17,7 +17,7 @@ const VERDICT = { separable: "Ayrılabilir", uncertain: "Belirsiz" }, TYPE = { d
 const open = pair => Object.entries(pair.basis).flatMap(([kind, keys]) => keys.map(key => { const [list, i] = key.split("."); return `${tr.pairs[pair.id][list][i]} (${kind === "C" ? "yalnızca görüntüde fark edildi" : "olası veya doğrulanmamış"})`; }));
 const labelOnly = pair => [pair.target, pair.other].filter(id => cases[id].verification.tier === "label");
 /* ---- 48 comparisons ---- */
-const FIRST = new Set([5, 7, 8, 16, 23, 24, 37, 38, 40, 43]);
+const FIRST = new Set([5, 7, 8, 16, 22, 23, 24, 34, 35, 37, 38, 40, 43, 47]);
 const priority = pair => FIRST.has(num(pair.id)) ? "1" : open(pair).length || labelOnly(pair).length || !pair.scored || requests.some(r => r.pair === pair.id) ? "2" : "3";
 const HEADS = ["Çift", "Öncelik", "Hedef olgu", "Hedef tanı", "Diğer olgu", "Diğer tanı", "Görüntü", "Düzey", "Karar", "Puanlı", "Modlar", "Hedef doğrulama", "Diğer doğrulama", "Ayırt edici bulgu", "Kalan belirsizlik", "Onay bekleyen bulgular", "Kaynaklar"];
 const rows = pairs.map(pair => { const copy = tr.pairs[pair.id]; return [pair.id, priority(pair), pair.target, tr.dx[pair.target], pair.other, tr.dx[pair.other], TYPE[pair.modality], pair.difficulty, VERDICT[pair.verdict], pair.scored ? "Evet" : "Hayır", E.MODES.filter(mode => E.inMode(pair, mode)).join(" "),

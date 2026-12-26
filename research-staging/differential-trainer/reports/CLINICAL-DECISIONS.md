@@ -7,7 +7,7 @@ Yalnızca hekimin karar verebileceği konular. Kararlar `review.html` ekranında
 | No | Çift | Soru | Şu anki durum | Karar neyi değiştirir |
 |---|---|---|---|---|
 | 1 | ddx-005 Melanom – seboreik keratoz | Görüntüler ayırt ettiriyor mu, yoksa çift belirsiz mi? | Belirsiz ve puansız | “Ayrılabilir” ise puanlanabilir. Yayındaki Academy karşılaştırması ile bu modül aynı kararı göstermeli. |
-| 2 | ddx-016, 037, 038, 040, 043 | Benign tarafın tanısı yalnızca kaynak etiketi. Çift yine de puanlı kalabilir mi? | Puanlı; malign tarafın histopatolojisi veri kümesinde kayıtlı | “Hayır” ise bu çiftler yalnızca C ve E modlarında kalır. |
+| 2 | ddx-016, 035, 037, 038, 040, 043, 047 | Benign tarafın tanısı yalnızca kaynak etiketi. Çift yine de puanlı kalabilir mi? | Puanlı; malign tarafın histopatolojisi kaynakta kayıtlı | “Hayır” ise bu çiftler yalnızca C ve E modlarında kalır. |
 | 3 | ddx-007, ddx-008 | Folikül çevresindeki gri noktalar gerçekten var mı? | Puanlı; bulgu “olası” olarak işaretli | Yoksa iki çiftin ayırt edici ipucu kalkar ve kararları “belirsiz” olur. |
 | 4 | ddx-023 | Melanomun tabanında kahverengi pigment var mı? | Belirsiz; pigment bulgu olarak yazılmadı | Varsa çift ayrılabilir sayılabilir. |
 | 5 | ddx-024 | Keratozun yüzeyindeki koyu, yuvarlak yapılar komedon benzeri açıklık mı? | Ayrılabilir; bu yapılar kullanılmadı | Doğrulanırsa daha güçlü bir ipucu eklenir. |
