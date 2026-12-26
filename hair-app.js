@@ -7,6 +7,11 @@
 
   const state = { group: "all", query: "", selectedId: null };
 
+  // The file name on Wikimedia Commons is the title of the work; CC licences before 4.0 ask for the title.
+  const workTitle = url => {
+    const name = /commons\.wikimedia\.org\/wiki\/File:([^?#]+)/.exec(url || "");
+    try { return name ? "“" + decodeURIComponent(name[1]).replace(/_/g, " ").replace(/\.\w{3,4}$/, "") + "”" : ""; } catch (e) { return ""; }
+  };
   const UI = {
     eyebrow: { tr: "TANI REHBERİ · SAÇLI DERİ VE SAÇ", de: "NACHSCHLAGEWERK · KOPFHAUT & HAARE", en: "REFERENCE · SCALP & HAIR" },
     title: { tr: "Saçlı Deri ve Saç Hastalıkları", de: "Kopfhaut & Haare", en: "Scalp & Hair" },
@@ -179,7 +184,7 @@
         credit.appendChild(document.createTextNode(saNote));
       }
       credit.appendChild(document.createTextNode(" · "));
-      el(credit, "a", t(UI.sourceLink), "", { href: record.image.sourceUrl, target: "_blank", rel: "noopener noreferrer" });
+      el(credit, "a", workTitle(record.image.sourceUrl) || t(UI.sourceLink), "", { href: record.image.sourceUrl, target: "_blank", rel: "noopener noreferrer" });
     }
 
     const addSection = (headingObj, textObj, cls) => {
@@ -292,6 +297,20 @@
     renderBasics(root, data);
     renderRedFlags(root, data);
     renderLabPanel(root, data);
+
+    const practiceBar = el(root, "div", "", "guide-practice-bar");
+    el(practiceBar, "p", lang() === "tr"
+      ? "Saç ve saçlı deri bulgularını görselli trikoskopi vakalarıyla pekiştirin."
+      : lang() === "de"
+        ? "Vertiefen Sie Haar- und Kopfhautbefunde mit bebilderten Trichoskopie-Übungsfällen."
+        : "Reinforce hair and scalp findings with illustrated trichoscopy teaching cases.");
+    el(practiceBar, "a", lang() === "tr"
+      ? "İlgili vakalarla pratik yap →"
+      : lang() === "de"
+        ? "Mit passenden Fällen üben →"
+        : "Practise related cases →", "guide-practice-cta", {
+      href: "?hairnailDomain=hair#hairnailCasesModule"
+    });
 
     const controls = el(root, "div", "", "nail-controls");
     const hasDiagnoses = data.records.some(r => r.group === "diagnosis");

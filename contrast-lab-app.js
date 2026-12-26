@@ -2,7 +2,8 @@
   "use strict";
   const root = document.getElementById("contrastLabApp"), earlyLessons = window.DOCUTIS_CONTRAST_LAB;
   const pinkLessons = window.DOCUTIS_PINK_CONTRASTS || [];
-  const lessons = [...(earlyLessons || []), ...pinkLessons];
+  const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
+  const lessons = [...(earlyLessons || []), ...pinkLessons].filter(lesson => playable(lesson.sides.map(side => side.image)));
   if (!root || !lessons || !lessons.length) return;
   const key = "docutis-contrast-lab-revisit-v1";
   let queue = [], index = 0, sides = [], answers = [{}, {}], decision = "", reflection = "", revealed = false, detailedOpen = false, completed = [], saved = [], remember = false, storageFailed = false, currentSet = [];
@@ -73,6 +74,7 @@
     img.addEventListener("error", () => { img.hidden = true; node("p", say("Image unavailable; keep assessment uncertain or skip.", "Görsel yüklenemedi; belirsiz bırakın veya geçin."), figure); });
     const credit = node("figcaption", asset.creator + " · ", figure);
     const license = node("a", asset.license, credit); license.href = asset.licenseUrl; license.target = "_blank"; license.rel = "noopener noreferrer";
+    if (asset.crop || asset.modifications || (asset.modificationStatus && asset.modificationStatus !== "unmodified")) node("span", say(" · cropped/re-encoded", " · kırpıldı/yeniden kodlandı"), credit);
     if (suggestedRegion) node("span", " · " + say("Suggested region · unreviewed", "Önerilen bölge · inceleme bekliyor"), credit, "contrast-region-note");
     return frame;
   }

@@ -50,6 +50,7 @@
     followup: ["Follow-Up", "Tümör Takibi", "Nachsorge"],
     biopsy: ["Biopsy & Excision", "Biyopsi ve Eksizyon", "Biopsie & Exzision"],
     reference: ["Reference", "Tanı Rehberi", "Nachschlagewerk"],
+    scores: ["Scores", "Skorlar", "Scores"],
     about: ["About", "Hakkında", "Über Docutis"]
   };
   const say = (en, tr) => language.value === "tr" ? tr : language.value === "de" ? (deChrome[en] || en) : en;

@@ -8,6 +8,11 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const state = { group: "all", query: "", selectedId: null };
 
+  // The file name on Wikimedia Commons is the title of the work; CC licences before 4.0 ask for the title.
+  const workTitle = url => {
+    const name = /commons\.wikimedia\.org\/wiki\/File:([^?#]+)/.exec(url || "");
+    try { return name ? "“" + decodeURIComponent(name[1]).replace(/_/g, " ").replace(/\.\w{3,4}$/, "") + "”" : ""; } catch (e) { return ""; }
+  };
   const UI = {
     eyebrow: { tr: "TANI REHBERİ · TIRNAK", de: "NACHSCHLAGEWERK · NÄGEL", en: "REFERENCE · NAILS" },
     title: { tr: "Tırnak Değişiklikleri", de: "Nagelveränderungen", en: "Nail Changes" },
@@ -260,7 +265,7 @@
         credit.appendChild(document.createTextNode(saNote));
       }
       credit.appendChild(document.createTextNode(" · "));
-      el(credit, "a", t(UI.sourceLink), "", { href: record.image.sourceUrl, target: "_blank", rel: "noopener noreferrer" });
+      el(credit, "a", workTitle(record.image.sourceUrl) || t(UI.sourceLink), "", { href: record.image.sourceUrl, target: "_blank", rel: "noopener noreferrer" });
     } else {
       const ph = el(mediaBox, "div", "", "nail-img-placeholder");
       el(ph, "strong", t(UI.imgPlaceholder));
@@ -363,6 +368,20 @@
 
     renderAnatomyDiagram(root);
     renderRedFlags(root, data);
+
+    const practiceBar = el(root, "div", "", "guide-practice-bar");
+    el(practiceBar, "p", lang() === "tr"
+      ? "Tırnak bulgularını görselli onikoskopi vakalarıyla pekiştirin."
+      : lang() === "de"
+        ? "Vertiefen Sie Nagelbefunde mit bebilderten Onychoskopie-Übungsfällen."
+        : "Reinforce nail findings with illustrated onychoscopy teaching cases.");
+    el(practiceBar, "a", lang() === "tr"
+      ? "İlgili vakalarla pratik yap →"
+      : lang() === "de"
+        ? "Mit passenden Fällen üben →"
+        : "Practise related cases →", "guide-practice-cta", {
+      href: "?hairnailDomain=nail#hairnailCasesModule"
+    });
 
     // Filter + search toolbar
     const controls = el(root, "div", "", "nail-controls");

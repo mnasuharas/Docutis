@@ -515,7 +515,7 @@ test("optional educational media renders provenance and recovers from image fail
       reviewStatus: "clinician review required", clinicalReview: null
     }]
   }));
-  elements.cards.querySelectorAll(".card")[0].dispatch("click");
+  elements.cards.querySelectorAll(".card").find(card => card.dataset.conditionId === "actinic-keratosis").dispatch("click");
   assert.equal(elements.details.querySelectorAll(".media-section").length, 1);
   const image = elements.details.querySelectorAll("img")[0];
   assert.equal(image.alt, "Synthetic educational diagram");

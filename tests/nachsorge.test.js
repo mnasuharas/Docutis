@@ -122,6 +122,8 @@ test("navigation exposes the bilingual Nachsorge tab and the draft disclaimer", 
   assert.match(fs.readFileSync(path.join(root, "nachsorge-app.js"), "utf8"), /Eğitim amaçlı taslak, hekim onayı bekliyor\. Güncel kılavuzu esas alın\./);
   assert.match(html, /<section id="followUpModule"[^>]*\shidden[^>]*data-legacy-engine/);
   assert.match(html, /src="nachsorge-app\.js/);
+  assert.ok(html.indexOf('id="nachsorgeScripts"') < html.indexOf('src="case-loader.js'), "the follow-up loader reads nachsorgeScripts when case-loader.js runs");
+  assert.match(html, /<template id="nachsorgeScripts">[\s\S]*nachsorge-app\.js/);
   assert.match(fs.readFileSync(path.join(root, "studio.js"), "utf8"), /searchParams\.has\("nachsorge"\)/);
 });
 

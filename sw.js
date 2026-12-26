@@ -4,10 +4,15 @@
      stamp is fresh on the next visit instead of staying stale.
    - Images: served from cache at once, revalidated in the background, and kept across UI releases.
    - Other same-origin files without a stamp: network first, cached copy as the offline fallback.
+   - Images on hold (image-quarantine.js): never served, and cached copies from earlier visits are deleted.
    Cross-origin requests (for example the optional full-size ISIC download) are never touched. No learner data passes through here. */
 "use strict";
 
-const VERSION = "docutis-sw-klinikten-taniya-20261226";
+// A change to this list alone also installs a new worker, because browsers compare imported scripts.
+importScripts("image-quarantine.js");
+const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
+
+const VERSION = "docutis-sw-phase25-20261226";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -16,6 +21,14 @@ const SHELL_LIMIT = 400;
 const IMAGE_PATTERN = /\.(?:jpe?g|png|webp|gif|svg|avif)$/i;
 const NAVIGATION_TIMEOUT_MS = 5000;
 const PRECACHE_BATCH = 6;
+
+async function dropHeld() {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith("docutis-sw-")) continue;
+    const cache = await caches.open(name);
+    for (const request of await cache.keys()) if (onHold(request.url)) await cache.delete(request);
+  }
+}
 
 function sameOrigin(url) { return url.origin === self.location.origin; }
 
@@ -48,7 +61,7 @@ async function precache() {
   const eager = new Set(assetsFromHtml(html.replace(/<template[\s\S]*?<\/template>/g, "")));
   const lazy = new Set(assetsFromHtml(html));
   // The review note and core brand icons must be available offline even when data saver skips optional modules.
-  eager.add("how-to-think-data.js?v=consent-split-20261225");
+  eager.add("how-to-think-data.js?v=bvl-20261226");
   eager.add("assets/brand/icon-32.png");
   eager.add("assets/brand/icon-180.png");
   eager.add("assets/brand/docutis-logo-header.webp");
@@ -58,8 +71,10 @@ async function precache() {
   lazy.add("manifest.webmanifest");
   // The small recognition shell uses the same stamped dependencies as the Academy.
   // Large case and workbench records remain demand-driven.
-  for (const path of ["blickdiagnosen.html","blick.js?v=klinikten-taniya-20261226","blick.css?v=integration-221",
-    "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html"]) lazy.add(path);
+  for (const path of ["blickdiagnosen.html","blick.js?v=confirmation-20261226","blick.css?v=integration-221",
+    "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html",
+    "scores.html","scores.css?v=scores-20261226","scores-engine.js?v=scores-20261226","scores-app.js?v=scores-20261226",
+    "scores-words.js?v=scores-20261226","scores-art.js?v=scores-20261226"]) lazy.add(path);
   eager.forEach(url => lazy.delete(url));
   // Avoid even fetching the optional shell to discover its dependencies on slow links.
   const constrained = constrainedConnection();
@@ -102,6 +117,7 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
+    await dropHeld();
     const keep = new Set([SHELL_CACHE, IMAGE_CACHE]);
     const images = await caches.open(IMAGE_CACHE);
     for (const key of await caches.keys()) {
@@ -166,6 +182,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (!sameOrigin(url)) return;
+  if (onHold(url.pathname)) { event.respondWith(new Response("", { status: 404, statusText: "Not Found" })); return; }
   if (request.headers.has("range")) return;
   if (request.mode === "navigate") {
     // Deep links such as ?insitu=daily share one cached shell; other pages (praxis.html) keep their own copy.

@@ -66,3 +66,9 @@ This log records durable architectural, UX, and medical-governance decisions so 
 ## ADR-013 — Image-Version-Bound Draft Annotations & Versioned Local Review History
 - **Status:** Accepted (2026-12-26, Phase 2.2.1)
 - **Decision:** Bind local draft annotations (`annotation-workbench.js`) to exact `imageId`, natural dimensions, and SHA-256 image digest; store local clinician review decisions (`clinician-review-policy.js`) as append-only versioned entries bound to both public `contentFingerprint` and local bundle digests; validate exported single-case candidate packets via read-only `scripts/validate-local-review.js`.
+
+## ADR-014 — Verified Lesion Identity for Duplicate Case Records
+- **Status:** Proposed (2026-12-26)
+- **Context:** `case-g26-01` / `case-b20261202-12` and `case-g26-02` / `case-b20261202-13` show the same lesions (doi:10.3390/life14060659, Figure 2, panels a–b and c–d). Learning history keyed only by case id counted a second blind answer for a lesion the learner had already seen.
+- **Decision:** Keep every case id and record. List confirmed duplicates by hand in `lesion-identity.js` with source, panels and basis, and resolve blindness, exposure, hints and session uniqueness through it. Never infer a link at run time from a shared article, figure, patient or diagnosis. If the list is missing, no answer counts as blind.
+- **Consequences:** Stored events are append-only and keep the id that was answered. Histories saved before this change can hold one blind answer under each id of a pair; anything that totals blind answers must count the earliest one per lesion.

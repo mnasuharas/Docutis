@@ -33,6 +33,7 @@ function indexEntry(item, status) {
     patterns: (item.patterns || []).map(({ id, label, certainty, weight }) => ({ id, label, certainty, weight })),
     dermoscopicFeatures: (item.dermoscopicFeatures || []).map(({ token }) => ({ token })),
     ...(item.academy ? { academy: { teachingType: item.academy.teachingType } } : {}),
+    ...(item.scoredExercise === false ? { scoredExercise: false } : {}),
     compareWith: item.compareWith || [], reviewStatus: item.reviewStatus, training: status
   };
 }

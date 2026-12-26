@@ -53,7 +53,7 @@ function startServer() {
 const collect = `(rootSelector) => {
   const english = /\\b(?:the|and|with|your|this|that|these|those|from|for|are|is|were|have|has|not|but|of|to|into|through|before|after|when|where|which|what|would|start|review|records|categories|shown|conditions|search|browse|daily|session|due|streak|loading|retry|practise|practice|recognising|recognizing|cropped|choose|cannot|could|unavailable|please|required|disclaimer|learn|cases|patterns|home|about|clinical|reference|lesson|compare|find|diagnosis|reveal|step|inspect|observe|differential|follow-up)\\b/i;
   const demographic = ${DEMOGRAPHIC_LABEL};
-  const allowed = /^(?:Docutis|GitHub|Deutsch|English|Türkçe|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
+  const allowed = /^(?:Docutis|GitHub|Deutsch|English|Türkçe|Start|← Start|CC BY 4\\.0|ISIC Archive|Melanoma in situ|In situ|Bowen|Merkel|DOI:?.*)$/i;
   const skip = rootSelector
     ? "script, style, noscript, select, option"
     : "script, style, noscript, select, option, #cards, #details, .insitu-grid, .insitu-sources, .biopsy-sources, .case-diff, .case-observation, .case-teaching, .case-pattern, .case-attribution, .card-description, .card-title, figcaption a";
@@ -315,7 +315,7 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     assert.ok(await nailReady());
-    assert.equal(await evaluate("document.title"), "Nagelveränderungen | Docutis");
+    assert.equal(await evaluate("document.title"), "Nagelerkrankungen | Docutis");
     const nailSearch = query => evaluate(`(() => {
       const field = document.querySelector("#nailChangesApp .nail-search-input");
       field.value = ${JSON.stringify(query)};
@@ -326,7 +326,7 @@ test("German mobile UI chrome has no English on the main tabs, follow-up, lesson
     assert.ok((await nailSearch("Tupfelnagel")).includes("Tüpfelnägel (Pitting)"));
     assert.match(await evaluate(`document.querySelector("#nailChangesApp .nail-anatomy-fig:nth-child(2) svg").getAttribute("aria-label")`), /Sagittalschnitt.*Nagelbett/);
     await evaluate(`location.hash = "#mainContent"; true`);
-    for (let i = 0; i < 30 && await evaluate("document.title") === "Nagelveränderungen | Docutis"; i++) {
+    for (let i = 0; i < 30 && await evaluate("document.title") === "Nagelerkrankungen | Docutis"; i++) {
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     assert.equal(await evaluate("document.title"), "Docutis | Dermatologisches Nachschlagewerk");
