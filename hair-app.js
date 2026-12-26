@@ -293,6 +293,20 @@
     renderRedFlags(root, data);
     renderLabPanel(root, data);
 
+    const practiceBar = el(root, "div", "", "guide-practice-bar");
+    el(practiceBar, "p", lang() === "tr"
+      ? "Saç ve saçlı deri bulgularını görselli trikoskopi vakalarıyla pekiştirin."
+      : lang() === "de"
+        ? "Vertiefen Sie Haar- und Kopfhautbefunde mit bebilderten Trichoskopie-Übungsfällen."
+        : "Reinforce hair and scalp findings with illustrated trichoscopy teaching cases.");
+    el(practiceBar, "a", lang() === "tr"
+      ? "İlgili vakalarla pratik yap →"
+      : lang() === "de"
+        ? "Mit passenden Fällen üben →"
+        : "Practise related cases →", "guide-practice-cta", {
+      href: "?hairnailDomain=hair#hairnailCasesModule"
+    });
+
     const controls = el(root, "div", "", "nail-controls");
     const hasDiagnoses = data.records.some(r => r.group === "diagnosis");
     const tabs = [["all", t(UI.filterAll)], ["finding", t(UI.filterFinding)]];

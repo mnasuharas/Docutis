@@ -33,12 +33,21 @@
     { id: "subtleClueModule", group: "patterns", art: "clues", title: ["The Subtle Clue", "Silik İpucunu Fark Et"], description: ["Find a structure, mark its location and compare with a close mimic.", "Yapıyı bul, yerini işaretle ve yakın taklitçisiyle karşılaştır."], tag: ["Clues & counterexamples", "İpuçları ve karşı örnekler"] },
     { id: "patternModule", target: "patternExercise", group: "patterns", art: "pattern", title: ["Start with What You See", "Önce Gördüğünü Tarif Et"], description: ["Work through structures and vessel patterns before opening the diagnosis.", "Tanıyı açmadan önce yapıları ve damar paternlerini çalış."], tag: ["Pattern foundations", "Patern temelleri"] },
     { id: "inflammatoryCaseModule", group: "learn", art: "clues", title: ["Inflammatory and Paediatric Cases", "İnflamatuvar ve Pediatrik Vakalar"], description: ["Compare morphology and distribution in three short practice cases.", "Üç kısa vakada morfoloji ve dağılımı karşılaştır."], tag: ["Clinical reasoning", "Klinik akıl yürütme"] },
+    { id: "hairnailCasesModule", group: "learn", art: "library", title: ["Hair and Nail Cases", "Saç ve Tırnak Vakaları", "Haar- und Nagelfälle"], description: ["Practise 10 illustrated trichoscopy and onychoscopy cases with structured questions.", "Trikoskopi ve onikoskopi görüntüleriyle 10 yapılandırılmış eğitim vakası çalış.", "10 bebilderte Trichoskopie- und Onychoskopie-Übungsfälle mit Fallfragen."], tag: ["Hair and nail cases", "Saç ve tırnak vakaları", "Haar- und Nagelfälle"] },
     { id: "quizModule", group: "learn", alsoIn: ["patterns"], art: "quiz", title: ["A Short Knowledge Check", "Kısa Bir Bilgi Çalışması"], description: ["Review morphology and clinical reasoning across inflammatory, acneiform, infectious and skin-cancer examples.", "İnflamatuvar, akneiform, enfeksiyöz ve deri kanseri örneklerinde morfoloji ve klinik akıl yürütmeyi tekrar et."], tag: ["Cross-condition quiz", "Farklı tanılardan kısa test"] }
   ];
+  const CLINICAL_GUIDES_REGISTRY = Object.freeze([
+    { id: "nailChangesModule", category: "clinical-guides", active: true, icon: "M7 20V9a5 5 0 0 1 10 0v11M9 20v-7a3 3 0 0 1 6 0v7M9 17.5a3 2 0 0 1 6 0M5 20h14", title: ["Nail Disorders", "Tırnak Hastalıkları", "Nagelerkrankungen"], description: ["Nail findings, onychoscopy and differential diagnosis.", "Tırnak bulguları, onikoskopi ve ayırıcı tanı.", "Nagelbefunde, Onychoskopie und Differenzialdiagnose."] },
+    { id: "scalpHairModule", category: "clinical-guides", active: true, icon: "M3 16c4 0 5-2 9-2s5 2 9 2M8 14.5C7.5 10 9 6 12 3M12 14c0-4 1-7.5 3.5-10.5M16 14.5c0-3 .5-6 2.5-8.5M12 14v5a2 2 0 0 1-2 2", title: ["Hair and Scalp Disorders", "Saç ve Saçlı Deri Hastalıkları", "Haar- und Kopfhauterkrankungen"], description: ["Trichoscopy, alopecia and scalp findings.", "Trikoskopi, alopesi ve saçlı deri bulguları.", "Trichoskopie, Alopezie und Kopfhautbefunde."] },
+    { id: "topicalGuideModule", category: "clinical-guides", active: true, icon: "M15 4l5 5-9.5 9.5L5 20l1.5-5.5L15 4zM13 6l5 5M4 20l-1 1M17.5 2.5l4 4-1.5 1.5-4-4z", title: ["Topical Therapy", "Topikal Tedavi", "Topische Therapie"], description: ["Corticosteroid potency classes, vehicle selection and fingertip units (FTU).", "Kortikosteroid güç sınıfları, taşıyıcı seçimi ve parmak ucu birimi (FTU).", "Kortikosteroid-Wirkstärken, Grundlagenwahl und Fingerspitzeneinheit (FTU)."] },
+    { id: "decisionTreesModule", category: "clinical-guides", active: true, icon: "M9 3h6v3H9zM12 6v4M6 10h12M6 10v3M18 10v3M3 13h6v4H3zM15 13h6v4h-6zM6 17v3M18 17v3", title: ["Clinical Decision Trees", "Klinik Karar Ağaçları", "Klinische Entscheidungsbäume"], description: ["Systematic approach from clinical findings to differential diagnosis.", "Klinik bulgulardan ayırıcı tanıya sistematik yaklaşım.", "Systematischer Weg von klinischen Befunden zur Differenzialdiagnose."] }
+  ]);
+  window.DOCUTIS_GUIDES_REGISTRY = CLINICAL_GUIDES_REGISTRY;
   const reference = document.querySelector(".reference-library");
-  const screens = { home: [home], learn: [document.getElementById("learn")], patterns: [document.getElementById("patterns")], reference: [document.getElementById("searchPanel"), reference] };
-  const referenceModules = ["nailChangesModule", "scalpHairModule", "hairnailCasesModule", "topicalGuideModule", "decisionTreesModule"];
-  [...catalog.map(item => item.id), "atlasModule", "contrastiveModule", "dermoscopyAtlasModule", "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule", ...referenceModules].forEach(id => { screens[id] = [document.getElementById(id)]; });
+  const guidesHub = document.getElementById("clinicalGuidesModule");
+  const screens = { home: [home], learn: [document.getElementById("learn")], patterns: [document.getElementById("patterns")], reference: [document.getElementById("searchPanel"), reference], guides: [guidesHub] };
+  const guideModules = CLINICAL_GUIDES_REGISTRY.map(item => item.id);
+  [...catalog.map(item => item.id), "atlasModule", "contrastiveModule", "dermoscopyAtlasModule", "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule", ...guideModules].forEach(id => { screens[id] = [document.getElementById(id)]; });
   let current = "home";
   function node(tag, content, parent, className) {
     const el = document.createElement(tag); if (content) el.textContent = content; if (className) el.className = className;
@@ -65,6 +74,9 @@
         ? el.getAttribute("data-de")
         : say(el.getAttribute("data-en"), el.getAttribute("data-tr"));
     });
+    document.querySelectorAll("[data-en-placeholder][data-tr-placeholder]").forEach(el => {
+      el.setAttribute("placeholder", say(el.getAttribute("data-en-placeholder"), el.getAttribute("data-tr-placeholder"), el.getAttribute("data-de-placeholder")));
+    });
     document.querySelectorAll("[data-en-alt][data-tr-alt]").forEach(el => {
       el.setAttribute("alt", say(el.getAttribute("data-en-alt"), el.getAttribute("data-tr-alt")));
     });
@@ -74,7 +86,7 @@
     const statLabels = [[" condition records", " tanı kaydı"], [" clinical categories", " klinik kategori"], [" oncology follow-up protocols", " onkolojik takip protokolü"]];
     document.querySelectorAll("#libraryStats .stat-item > span").forEach((el, i) => { if (statLabels[i]) el.textContent = say(...statLabels[i]); });
     const stats = document.getElementById("libraryStats"); if (stats) stats.setAttribute("aria-label", say("Current reference coverage", "Güncel kapsam"));
-    renderHubs(); toolbar();
+    renderHubs(); renderGuidesHub(); toolbar();
   }
   const patternSections = [
     { featured: true, title: ["Start here", "Buradan başla", "Hier beginnen"], ids: ["guidedPatternModule"] },
@@ -89,6 +101,7 @@
     generalPracticeModule: "M3 7h18v13H3zM8 7V4h8v3M9 13.5h6M12 10.5v6",
     caseModule: "M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5",
     inflammatoryCaseModule: "M2 12h5l3-8 4 16 3-8h5",
+    hairnailCasesModule: "M7 20V10a5 5 0 0 1 10 0v10M9 16.5a3 2 0 0 1 6 0M12 3v3M8 4.5l1.5 2M16 4.5l-1.5 2",
     quizModule: "M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6",
     patternContextModule: "M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0",
     guidedPatternModule: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
@@ -98,16 +111,46 @@
     subtleClueModule: "M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z",
     patternModule: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
   };
-  function courseIcon(id) {
+  function svgIcon(pathData) {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
     const path = document.createElementNS(ns, "path");
-    path.setAttribute("d", coursePaths[id]);
+    path.setAttribute("d", pathData);
     svg.appendChild(path);
     return svg;
+  }
+  function courseIcon(id) {
+    return svgIcon(coursePaths[id]);
+  }
+  function renderGuidesHub() {
+    if (!guidesHub) return;
+    guidesHub.replaceChildren();
+    node("p", "DOCUTIS / " + say("GUIDES", "REHBERLER", "LEITFÄDEN"), guidesHub, "eyebrow");
+    const title = node("h2", say("Clinical Guides", "Klinik Rehberler", "Klinische Leitfäden"), guidesHub);
+    title.id = "clinicalGuidesTitle";
+    title.tabIndex = -1;
+    node("p", say(
+      "Structured reference guides for nails, hair and scalp, topical therapy and clinical decision trees.",
+      "Tırnak, saç ve saçlı deri, topikal tedavi ve klinik karar ağaçları için yapılandırılmış başvuru rehberleri.",
+      "Strukturierte Leitfäden zu Nägeln, Haaren und Kopfhaut, topischer Therapie und klinischen Entscheidungsbäumen."
+    ), guidesHub, "studio-hub-intro");
+    const grid = node("div", "", guidesHub, "guides-grid");
+    CLINICAL_GUIDES_REGISTRY.filter(item => item.active).forEach(item => {
+      const card = node("a", "", grid, "guide-card");
+      card.href = "#" + item.id;
+      card.dataset.guideId = item.id;
+      const iconWrap = node("span", "", card, "guide-card-icon");
+      iconWrap.setAttribute("aria-hidden", "true");
+      iconWrap.appendChild(svgIcon(item.icon));
+      const copy = node("span", "", card, "guide-card-copy");
+      node("h3", say(...item.title), copy);
+      node("p", say(...item.description), copy);
+      const arrow = node("span", "→", card, "guide-card-arrow");
+      arrow.setAttribute("aria-hidden", "true");
+    });
   }
   function renderHubs() {
     ["learn", "patterns"].forEach(group => {
@@ -166,6 +209,7 @@
     if ((id === "" || id === "dermoscopyAtlasModule") && new URL(window.location.href).searchParams.has("pattern")) return "dermoscopyAtlasModule";
     if (id === "atlasModule" || id.startsWith("atlas-sec-")) return "atlasModule";
     if (["mainContent", "studioHome", "pageTitle"].includes(id)) return "home";
+    if (id === "clinicalGuidesModule" || id === "guides") return "guides";
     if (id === "patternExercise") return "patternModule";
     if (id === "searchPanel" || id === "conditionsTitle" || id === "cards" || id === "details" || id.startsWith("detail-") || id.startsWith("category-")) return "reference";
     if (screens[id]) return id;
@@ -173,9 +217,15 @@
     if (target) { for (const [name, elements] of Object.entries(screens)) if (elements.some(el => el && el.contains(target))) return name; }
     return new URL(window.location.href).searchParams.has("condition") ? "reference" : "home";
   }
+  function navSectionFor(name) {
+    if (name === "guides" || guideModules.includes(name)) return "guides";
+    if (name === "atlasModule") return "reference";
+    if (name === "contrastiveModule" || name === "dermoscopyAtlasModule") return "patterns";
+    return catalog.find(item => item.id === name)?.group || name;
+  }
   function toolbar() {
     const bar = document.getElementById("studioToolbar"), back = document.getElementById("studioBack"), label = document.getElementById("studioScreenLabel");
-    bar.hidden = ["home", "learn", "patterns"].includes(current);
+    bar.hidden = ["home", "learn", "patterns", "guides"].includes(current);
     const search = (window.location && window.location.search) || "";
     const fromBlick = typeof URLSearchParams === "function"
       ? new URLSearchParams(search).get("from") === "blick"
@@ -191,12 +241,15 @@
       }
       resume.textContent = say("← Back to Blickdiagnosen", "← Klinikten Tanıya bölümüne dön", "← Zurück zu Blickdiagnosen");
     } else document.getElementById("blickReturn")?.remove();
-    const item = catalog.find(item => item.id === current), group = (referenceModules.includes(current) || current === "atlasModule") ? "reference" : (current === "contrastiveModule" || current === "dermoscopyAtlasModule") ? "patterns" : (item ? item.group : "home");
-    back.href = group === "reference" ? "#searchPanel" : group === "home" ? "#mainContent" : "#" + group;
-    back.textContent = group === "reference"
-      ? say("← Reference", "← Tanı Rehberi", "← Nachschlagewerk")
-      : group === "home" ? say("← Home", "← Ana Sayfa") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
-    label.textContent = item ? say(...item.tag) : current === "atlasModule" ? say("Docutis Atlas", "Docutis Atlas", "Docutis Atlas") : current === "contrastiveModule" ? say("Contrastive Learning", "Karşılaştırmalı Öğrenme", "Kontrastives Lernen") : current === "dermoscopyAtlasModule" ? say("Dermoscopy Atlas", "Dermoskopi Atlası", "Dermatoskopie-Atlas") : current === "reference" ? say("Reference Library", "Tanı Rehberi") : current === "nailChangesModule" ? say("Nail Changes", "Tırnak Değişiklikleri", "Nagelveränderungen") : current === "scalpHairModule" ? say("Scalp & Hair", "Saçlı Deri ve Saç Hastalıkları", "Kopfhaut & Haare") : current === "hairnailCasesModule" ? say("Hair & Nail Cases", "Saç ve Tırnak Vakaları", "Haar- & Nagelfälle") : current === "topicalGuideModule" ? say("Topical Therapy", "Topikal Tedavi") : current === "decisionTreesModule" ? say("Decision Trees", "Karar Ağaçları") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
+    const item = catalog.find(item => item.id === current), guideItem = CLINICAL_GUIDES_REGISTRY.find(g => g.id === current);
+    const group = guideItem ? "guides" : current === "atlasModule" ? "reference" : (current === "contrastiveModule" || current === "dermoscopyAtlasModule") ? "patterns" : (item ? item.group : "home");
+    back.href = group === "guides" ? "#clinicalGuidesModule" : group === "reference" ? "#searchPanel" : group === "home" ? "#mainContent" : "#" + group;
+    back.textContent = group === "guides"
+      ? say("← Clinical Guides", "← Klinik Rehberler", "← Klinische Leitfäden")
+      : group === "reference"
+        ? say("← Diagnoses", "← Tanılar", "← Diagnosen")
+        : group === "home" ? say("← Home", "← Ana Sayfa", "← Start") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
+    label.textContent = item ? say(...item.tag) : guideItem ? say(...guideItem.title) : current === "guides" ? say("Clinical Guides", "Klinik Rehberler", "Klinische Leitfäden") : current === "atlasModule" ? "Docutis Atlas" : current === "contrastiveModule" ? say("Contrastive Learning", "Karşılaştırmalı Öğrenme", "Kontrastives Lernen") : current === "dermoscopyAtlasModule" ? say("Dermoscopy Atlas", "Dermoskopi Atlası", "Dermatoskopie-Atlas") : current === "reference" ? say("Search diagnoses", "Tanı Ara", "Diagnose suchen") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
       // Every screen except the landing page needs one level-1 heading.
@@ -206,9 +259,9 @@
     if (current === "nachsorgeModule") document.title = say("Follow-Up | Docutis", "Tümör Takibi | Docutis");
     else if (current === "focusModule" || current === "atlasModule" || current === "contrastiveModule" || current === "dermoscopyAtlasModule") {
       document.title = current === "focusModule" ? "Docutis Academy · Focus" : current === "atlasModule" ? "Docutis Academy · Atlas" : current === "contrastiveModule" ? "Docutis Academy · Contrastive" : "Docutis Academy · Dermoscopy Atlas";
-    } else if (document.documentElement.lang === "de" && referenceModules.includes(current)) {
+    } else if (document.documentElement.lang === "de" && (guideModules.includes(current) || current === "hairnailCasesModule" || current === "guides")) {
       const moduleTitle = current === "hairnailCasesModule"
-        ? say("Scalp, Hair & Nail Case Practice", "Saç ve Tırnak Vaka Pratiği", "Haar- und Nagelfalltraining")
+        ? say("Hair and Nail Cases", "Saç ve Tırnak Vakaları", "Haar- und Nagelfalltraining")
         : label.textContent;
       document.title = moduleTitle + " | Docutis";
     } else document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
@@ -290,14 +343,14 @@
     decisionTreesModule: ["#decisionTreesApp", "DOCUTIS_LOAD_DECISION_TREES", ["Loading…", "Yükleniyor…"], ["Load failed.", "Yüklenemedi."]]
   };
 
-  function show(name, focus = false, targetId) {
+  function show(name, focus = false, targetId, options = {}) {
     current = name;
     Object.entries(screens).forEach(([key, elements]) => elements.forEach(el => { if (el) el.hidden = key !== name; }));
     document.body.dataset.studioView = name;
+    const activeSection = navSectionFor(name);
     document.querySelectorAll(".primary-links a").forEach(a => {
       const belongs = a.getAttribute("data-studio-nav") || (a.getAttribute("href") === "#about" ? "about" : "");
-      const section = (referenceModules.includes(name) || name === "atlasModule") ? "reference" : (name === "contrastiveModule" || name === "dermoscopyAtlasModule") ? "patterns" : (catalog.find(item => item.id === name)?.group || name);
-      if (belongs === section) {
+      if (belongs === activeSection) {
         a.setAttribute("aria-current", "page");
         a.scrollIntoView?.({ block: "nearest", inline: "nearest" });
       } else {
@@ -305,8 +358,7 @@
       }
     });
     document.querySelectorAll(".bottom-tabs a").forEach(a => {
-      const section = (referenceModules.includes(name) || name === "atlasModule") ? "reference" : (name === "contrastiveModule" || name === "dermoscopyAtlasModule") ? "patterns" : (catalog.find(item => item.id === name)?.group || name);
-      if (a.getAttribute("data-studio-nav") === section) a.setAttribute("aria-current", "page");
+      if (a.getAttribute("data-studio-nav") === activeSection) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     toolbar();
@@ -320,9 +372,16 @@
     if (name === "atlasModule" && window.DOCUTIS_ATLAS?.render) window.DOCUTIS_ATLAS.render();
     if (name === "contrastiveModule" && window.DOCUTIS_CONTRASTIVE?.render) window.DOCUTIS_CONTRASTIVE.render();
     if (name === "dermoscopyAtlasModule" && window.DOCUTIS_DERM_ATLAS?.render) window.DOCUTIS_DERM_ATLAS.render();
+    if (name === "hairnailCasesModule" && window.DOCUTIS_HAIRNAIL_APP?.syncFromUrl) window.DOCUTIS_HAIRNAIL_APP.syncFromUrl();
     if (name === "reference") {
       window.DOCUTIS_LOAD_REFERENCE?.().catch(() => {});
+      if (window.DOCUTIS_LOAD_CASES && !window.DOCUTIS_CASE_INDEX) {
+        window.DOCUTIS_LOAD_CASES(["index"]).then(() => window.DOCUTIS_REFRESH_CASE_COUNTS?.()).catch(() => {});
+      }
       if (document.documentElement?.lang === "tr") window.DOCUTIS_LOAD_LOCALE?.().catch(() => {});
+      if (options.fromHistory && window.DOCUTIS_RESTORE_REFERENCE_CONTEXT) {
+        window.DOCUTIS_RESTORE_REFERENCE_CONTEXT();
+      }
     }
     if (focus) {
       const target = document.getElementById(targetId) || screens[name]?.find(Boolean);
@@ -343,6 +402,7 @@
     if (name !== "focusModule") url.searchParams.delete("focusCase");
     if (name !== "contrastiveModule") url.searchParams.delete("compare");
     if (name !== "dermoscopyAtlasModule") url.searchParams.delete("pattern");
+    if (name !== "hairnailCasesModule") url.searchParams.delete("hairnailDomain");
     if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url.href);
     show(name, focus, id === "mainContent" ? "studioHome" : id);
   }
@@ -353,16 +413,24 @@
       if (event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest?.("a[href]"); if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
       if (link.matches(".skip-link")) { event.preventDefault(); show(current, true, screens[current]?.find(Boolean)?.id); return; }
-      const href = link.getAttribute("href"); if (!href || !href.startsWith("#")) return;
+      const href = link.getAttribute("href"); if (!href) return;
+      if (href.startsWith("?hairnailDomain=")) {
+        event.preventDefault();
+        const url = new URL(href, window.location.href);
+        if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url.href);
+        show("hairnailCasesModule", true, "hairnailCasesModule");
+        return;
+      }
+      if (!href.startsWith("#")) return;
       const id = href.slice(1);
-      if (!(screens[id] || ["mainContent", "studioHome", "pageTitle", "searchPanel", "patternExercise", "conditionsTitle", "cards", "details"].includes(id))) return;
+      if (!(screens[id] || ["mainContent", "studioHome", "pageTitle", "clinicalGuidesModule", "guides", "searchPanel", "patternExercise", "conditionsTitle", "cards", "details"].includes(id))) return;
       event.preventDefault(); navigate(href, !link.matches(".learning-path-link, .learning-path-launch"));
     }, true);
     document.addEventListener("keydown", event => {
       if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !["INPUT", "TEXTAREA", "SELECT"].includes(event.target?.tagName) && !event.target?.isContentEditable) navigate("#searchPanel", false);
     }, true);
     window.addEventListener("hashchange", () => show(route(window.location.hash), true, window.location.hash.slice(1)));
-    window.addEventListener("popstate", () => show(route(window.location.hash), true, window.location.hash.slice(1)));
+    window.addEventListener("popstate", () => show(route(window.location.hash), true, window.location.hash.slice(1), { fromHistory: true }));
     // Supplemental papers are downloaded only when their disclosure is opened.
     const papers = document.getElementById("sourceStudyDisclosure");
     let papersLoading = false;

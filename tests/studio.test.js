@@ -64,7 +64,7 @@ test("deferred initialization and unknown fragments keep a usable home",()=>{
 });
 test("presentation has three primary landing paths, responsive grids and preserved medical disclosure",()=>{
  const html=fs.readFileSync(path.join(root,"index.html"),"utf8"), css=fs.readFileSync(path.join(root,"studio.css"),"utf8");
- assert.equal((html.match(/class="studio-path"/g)||[]).length,3);assert.match(html,/id="patternModule"/);assert.match(html,/studio-context[\s\S]*case-disclaimer/);
+ assert.equal((html.match(/class="studio-path"/g)||[]).length,4);assert.match(html,/id="patternModule"/);assert.match(html,/studio-context[\s\S]*case-disclaimer/);
  assert.match(css,/@media \(max-width: 700px\)/);assert.match(css,/\.studio-paths, \.studio-course-grid \{ grid-template-columns: minmax\(0, 1fr\)/);assert.match(css,/\[hidden\] \{ display: none !important/);
 });
 
@@ -177,6 +177,6 @@ test("course hubs focus their headings and render a distinct decorative icon per
     assert.ok(!hub.focused);
     visit(hub);
   }
-  assert.equal(paths.size, 13);
+  assert.equal(paths.size, 14);
   assert.equal(new Set(paths.values()).size, paths.size);
 });

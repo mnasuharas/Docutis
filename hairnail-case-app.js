@@ -444,7 +444,19 @@
     renderSources(host);
   }
 
-  render();
+  function syncFromUrl() {
+    try {
+      const domain = new URL(window.location.href).searchParams.get("hairnailDomain");
+      if (domain === "hair" || domain === "nail" || domain === "all") {
+        currentDomain = domain;
+        activeCaseId = null;
+      }
+    } catch (_) { /* ignore */ }
+    render();
+  }
+
+  window.DOCUTIS_HAIRNAIL_APP = { syncFromUrl };
+  syncFromUrl();
   const langControl = document.getElementById("docutisLanguage");
   if (langControl) langControl.addEventListener("change", render);
 }());

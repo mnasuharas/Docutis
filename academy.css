@@ -22,7 +22,7 @@ a.brand > * { display:none !important }
 }
 .ac-ready .primary-links a { padding:11px 14px; white-space:nowrap; font-size:.875rem; color:var(--ac-ink) }
 .ac-ready .primary-links a[aria-current="page"] {background:var(--ac-red); color:#fff}
-.ac-ready .primary-links a:nth-child(n+5):not(:nth-child(8)), .ac-ready .nav-oss {display:none}
+.ac-ready .primary-links a:not([data-studio-primary]):not([href="praxis.html"]), .ac-ready .nav-oss {display:none}
 .ac-ready .language-switch {margin:0;flex:none}
 .ac-tools,.ac-row,.ac-bar,.ac-controls,.ac-switch {display:flex; align-items:center; gap:8px}
 .ac-tools {flex:none}
@@ -88,10 +88,10 @@ body:has(.ac-dialog[open]) {overflow:hidden}
 .studio-hero-mark img {position:absolute;object-fit:cover;height:auto;aspect-ratio:1;box-sizing:border-box;border:7px solid white;border-radius:50%;box-shadow:0 8px 24px #42101642}
 .studio-hero-mark img:last-child {width:85%;inset:7.5%}
 .studio-hero-mark img:first-child {width:42%;bottom:0;left:-6%;z-index:1;border-width:4px}
-#studioHome .studio-paths {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#studioHome .studio-paths {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 #studioHome .studio-path {
   background:var(--ac-panel);color:var(--ac-ink);position:relative;align-items:start;justify-content:start;gap:14px;
-  border:1px solid var(--ac-line);border-radius:21px;padding:22px;box-shadow:var(--ac-shadow)
+  border:1px solid var(--ac-line);border-radius:21px;padding:20px 20px 22px;box-shadow:var(--ac-shadow)
 }
 #studioHome .studio-path-copy > span {color:var(--ac-muted)}
 #studioHome .studio-path .ac-icon {box-sizing:content-box;padding:11px;border-radius:14px;background:var(--ac-tint);color:var(--ac-action)}
@@ -109,7 +109,7 @@ body[data-studio-view] #mainContent > section:not(.studio-home,.studio-hub,.refe
   padding:clamp(14px,2.5vw,30px); border:1px solid var(--ac-line);border-radius:24px;
   background:var(--ac-panel);box-shadow:var(--ac-shadow);min-width:0
 }
-body main :is(.card,.nail-card,.case-card,.study-card,.insitu-card,.case-starter-card,.biopsy-step-card,.guide-entry,.detail-section,.praxis-catalog-list li,.follow-up-result,.studio-course) {
+body main :is(.card,.nail-card,.case-card,.study-card,.insitu-card,.case-starter-card,.biopsy-step-card,.guide-entry,.guide-card,.detail-section,.praxis-catalog-list li,.follow-up-result,.studio-course) {
   border-radius:20px;box-shadow:var(--ac-shadow);border-color:var(--ac-line)
 }
 body main :is(.module-heading h2,.nail-main-title,.detail-header h2,.studio-hub>h2,.praxis-hero h1,.insitu-title,.section-title) {
@@ -127,9 +127,9 @@ body main .detail-content .media-section {grid-column:1/-1}
 #details .media-item:has(img[src*="case-33-"]) img {width:100%;background:#101215;aspect-ratio:4/3;height:auto}
 .praxis-catalog .praxis-hero {padding:clamp(20px,4vw,46px)}
 body:not([data-studio-view]):has(.banner) main {margin:auto;background:var(--ac-panel);border-radius:24px;padding:clamp(16px,3vw,36px)}
-@media(max-width:1100px){
-  .ac-ready .primary-links a {padding-inline:9px;font-size:.8rem}
-  .ac-ready .primary-links a:nth-child(8) {display:none}
+@media(max-width:1180px){
+  #studioHome .studio-paths {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ac-ready .primary-links a {padding-inline:10px;font-size:.82rem}
 }
 @media(max-width:950px){
   .ac-ready .primary-links {display:none}
@@ -190,8 +190,11 @@ body:not([data-studio-view]):has(.banner) main {margin:auto;background:var(--ac-
   .ac-dark :is(.studio-hero-grid,.praxis-catalog .praxis-hero) {border:1px solid var(--ac-line)}
   .ac-dark #studioHome .studio-hero-grid {background:radial-gradient(circle at 75% 55%,#303741,#16191e 52%)}
   .ac-dark #studioHome .ac-start {background:#c8101a;color:#fff}
-  .ac-dark :is(.studio-home .stat-item,.studio-course,.studio-hub,.studio-toolbar,.studio-study-actions a,.studio-more-path a,.language-pill,.studio-path-copy,.detail-header,.praxis-catalog,.praxis-catalog-list li,main h1,main h2,main h3,main h4,main summary) {color:var(--ac-ink)}
-  .ac-dark :is(.language-pill,.bottom-tabs,.studio-more-path a,.studio-study-actions a,.detail-section,.card,.nail-card,.praxis-catalog-list li,main input:not([type=radio],[type=checkbox]),main select,main textarea) {background-color:var(--ac-panel);color:var(--ac-ink)}
+  .ac-dark :is(.studio-home .stat-item,.studio-course,.studio-hub,.studio-toolbar,.studio-study-actions a,.studio-more-path a,.language-pill,.studio-path-copy,.guide-card,.guide-card-copy h3,.guide-practice-bar,.detail-header,.praxis-catalog,.praxis-catalog-list li,main h1,main h2,main h3,main h4,main summary) {color:var(--ac-ink)}
+  .ac-dark :is(.language-pill,.bottom-tabs,.studio-more-path a,.studio-study-actions a,.guide-card,.guide-practice-bar,.detail-section,.card,.nail-card,.praxis-catalog-list li,main input:not([type=radio],[type=checkbox]),main select,main textarea) {background-color:var(--ac-panel);color:var(--ac-ink)}
+  .ac-dark .guide-card-icon,.ac-dark .card-case-count {background:var(--ac-tint);color:var(--ac-action)}
+  .ac-dark .guide-card-arrow {background:#262930;color:var(--ac-action)}
+  .ac-dark .guide-card:hover .guide-card-arrow {background:var(--ac-red);color:#fff}
   .ac-dark :is(.bottom-tabs a[aria-current=page],.studio-course-tag,.studio-course-action,.studio-toolbar a,.praxis-back,.detail-jump-nav a,.praxis-catalog-list a,main a:not([class]),.stat-item strong,.eyebrow,.footer-oss a) {color:var(--ac-action)}
   .ac-dark :is(.studio-daily,.studio-context,.case-disclosure,.follow-up-controls,.nail-detail,.search-panel,.module-preview) {color:var(--ac-ink);background:var(--ac-panel)}
   .ac-dark main :is(.module-badge,.review-badge,.case-badge) {background:#3b3021;color:#ffe3aa}
@@ -208,7 +211,7 @@ body:not([data-studio-view]):has(.banner) main {margin:auto;background:var(--ac-
   .ac-dark main :is(.detail-meta-item:not(.review-status),.close-button,.clinical-tag,.icd,.nail-badge,.filter-count,.clinic-tool-area,.nail-redflags,.hair-basics-item,.hair-lab-box,.insitu-callout,.quiz-disclaimer,.training-notices) {background:#292d34;color:#f6f7fc}
   .ac-dark #caseApp .case-button-secondary[aria-pressed=true] {background:#a80d16;color:white}
   .ac-dark #caseApp .case-starter-card p,.ac-dark .site-footer p,
-  .ac-dark main :is(.result-status,.case-result-status,.training-status-line,.nail-entry-card strong,.nail-entry-arrow,.nail-card-cta,.nail-card-title,.nail-detail-title,.clinic-tool-area span,.insitu-callout li,.hair-lab-box strong,.nail-sup-sep,.clinical-tag) {color:#e8eaed}
+  .ac-dark main :is(.result-status,.case-result-status,.training-status-line,.nail-card-cta,.nail-card-title,.nail-detail-title,.clinic-tool-area span,.insitu-callout li,.hair-lab-box strong,.nail-sup-sep,.clinical-tag) {color:#e8eaed}
   .ac-dark main :is(.insitu-tab[aria-selected=true] .insitu-tab-number,.filter-button[aria-pressed=true] .filter-count) {background:#fff;color:#a80d16}
   .ac-dark main .nail-anatomy-fig {background:#242931}
   .ac-dark main .nail-anatomy-fig svg {background:white}
