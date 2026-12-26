@@ -94,21 +94,134 @@
     transforms.clear();
   }
 
-  function filterVerifiedAnnotations(imageId, extraList) {
+  function isValidPointPair(pair) {
+    return Array.isArray(pair) && pair.length === 2 && Number.isFinite(pair[0]) && Number.isFinite(pair[1]);
+  }
+
+  function validateAnnotationGeometry(item) {
+    if (!item || typeof item !== "object") return false;
+    const kind = item.type || (typeof item.path === "string" ? "path" : "");
+    if (kind === "point") return Number.isFinite(item.x) && Number.isFinite(item.y);
+    if (kind === "arrow") return Number.isFinite(item.x1) && Number.isFinite(item.y1) && Number.isFinite(item.x2) && Number.isFinite(item.y2);
+    if (kind === "polyline") return Array.isArray(item.points) && item.points.length >= 2 && item.points.every(isValidPointPair);
+    if (kind === "polygon") return Array.isArray(item.points) && item.points.length >= 3 && item.points.every(isValidPointPair);
+    if (kind === "path") return typeof item.path === "string" && item.path.trim().length > 0;
+    return false;
+  }
+
+  function validateAnnotationRecord(item, expectedImageId, options = {}) {
+    if (!item || typeof item !== "object") return false;
+    if (expectedImageId && item.imageId !== expectedImageId) return false;
+    if (item.coordinateSpace !== "natural-pixels") return false;
+    if (!validateAnnotationGeometry(item)) return false;
+    if (!options.allowDraft) {
+      // Production mode: strictly requires verified clinician review + provenance metadata. Never auto-approve drafts.
+      if (item.reviewStatus !== "clinician reviewed") return false;
+      if (!item.source || !item.reviewId) return false;
+      if (!item.reviewedAt && !item.reviewerId && !item.reviewerRole) {
+        // Legacy Phase 2.1 format allowed source + reviewId + clinician reviewed; keep backward compatible while supporting extended metadata.
+      }
+      if (item.reviewedAt && !/^\d{4}-\d{2}-\d{2}$/.test(String(item.reviewedAt))) return false;
+      if (item.imageDimensions) {
+        if (!(Number.isFinite(item.imageDimensions.width) && item.imageDimensions.width > 0 &&
+              Number.isFinite(item.imageDimensions.height) && item.imageDimensions.height > 0)) return false;
+      }
+    }
+    return true;
+  }
+
+  function filterVerifiedAnnotations(imageId, extraList, options = {}) {
     const source = [
       ...(verifiedAnnotations[imageId] || []),
       ...(Array.isArray(extraList) ? extraList : [])
     ];
-    return source.filter(item =>
-      item &&
-      item.imageId === imageId &&
-      item.source &&
-      item.reviewId &&
-      item.reviewStatus === "clinician reviewed" &&
-      item.coordinateSpace === "natural-pixels" &&
-      typeof item.path === "string" &&
-      item.path.trim().length > 0
-    );
+    return source.filter(item => validateAnnotationRecord(item, imageId, options));
+  }
+
+  function buildAnnotationSvg(regions, naturalWidth, naturalHeight, options = {}) {
+    const ns = "http://www.w3.org/2000/svg";
+    const lang = langCode(options.lang);
+    const showLabels = options.showLabels !== false;
+    const svg = document.createElementNS(ns, "svg");
+    svg.classList.add("dv-roi-svg");
+    svg.setAttribute("viewBox", `0 0 ${naturalWidth} ${naturalHeight}`);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", t("annotation", lang));
+    const unit = Math.max(2, Math.round(Math.min(naturalWidth, naturalHeight) * 0.008));
+
+    for (const r of regions) {
+      const g = document.createElementNS(ns, "g");
+      g.classList.add("dv-roi-item");
+      if (r.id) g.dataset.annotationId = r.id;
+      const labelText = typeof r.label === "string" ? r.label : (r.label?.[lang] || r.label?.en || "");
+      const kind = r.type || (typeof r.path === "string" ? "path" : "");
+      let lx = 0;
+      let ly = 0;
+
+      if (kind === "point") {
+        const outer = document.createElementNS(ns, "circle");
+        outer.setAttribute("cx", String(r.x));
+        outer.setAttribute("cy", String(r.y));
+        outer.setAttribute("r", String(r.r || unit * 3));
+        outer.setAttribute("stroke-width", String(unit));
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", String(r.x));
+        dot.setAttribute("cy", String(r.y));
+        dot.setAttribute("r", String(Math.max(2, unit)));
+        dot.setAttribute("fill", "currentColor");
+        g.append(outer, dot);
+        lx = r.x + unit * 4;
+        ly = r.y - unit * 2;
+      } else if (kind === "arrow") {
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", String(r.x1));
+        line.setAttribute("y1", String(r.y1));
+        line.setAttribute("x2", String(r.x2));
+        line.setAttribute("y2", String(r.y2));
+        line.setAttribute("stroke-width", String(unit));
+        const angle = Math.atan2(r.y2 - r.y1, r.x2 - r.x1);
+        const head = unit * 4.5;
+        const p1x = r.x2 - head * Math.cos(angle - Math.PI / 6);
+        const p1y = r.y2 - head * Math.sin(angle - Math.PI / 6);
+        const p2x = r.x2 - head * Math.cos(angle + Math.PI / 6);
+        const p2y = r.y2 - head * Math.sin(angle + Math.PI / 6);
+        const tip = document.createElementNS(ns, "polygon");
+        tip.setAttribute("points", `${r.x2},${r.y2} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`);
+        tip.setAttribute("fill", "currentColor");
+        g.append(line, tip);
+        lx = r.x1;
+        ly = r.y1 - unit * 2;
+      } else if (kind === "polyline" || kind === "polygon") {
+        const poly = document.createElementNS(ns, kind);
+        poly.setAttribute("points", r.points.map(pt => `${pt[0]},${pt[1]}`).join(" "));
+        poly.setAttribute("stroke-width", String(unit));
+        if (kind === "polygon") poly.setAttribute("fill", "rgba(200,16,26,0.16)");
+        g.appendChild(poly);
+        lx = r.points[0][0];
+        ly = r.points[0][1] - unit * 2;
+      } else if (kind === "path") {
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", r.path);
+        p.setAttribute("stroke-width", String(unit));
+        g.appendChild(p);
+      }
+
+      if (showLabels && labelText && (lx || ly)) {
+        const txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", String(Math.max(unit * 2, Math.min(naturalWidth - unit * 4, lx))));
+        txt.setAttribute("y", String(Math.max(unit * 5, Math.min(naturalHeight - unit * 2, ly))));
+        txt.setAttribute("font-size", String(Math.max(12, unit * 4.5)));
+        txt.setAttribute("fill", "#ffffff");
+        txt.setAttribute("stroke", "#101215");
+        txt.setAttribute("stroke-width", String(Math.max(1, unit * 0.5)));
+        txt.setAttribute("paint-order", "stroke");
+        txt.textContent = labelText;
+        g.appendChild(txt);
+      }
+      svg.appendChild(g);
+    }
+    return svg;
   }
 
   function modalityLabel(type, lang) {
@@ -228,7 +341,7 @@
 
     rootEl.append(stage, bar);
 
-    const regions = disclosed ? filterVerifiedAnnotations(imgId, image.annotations) : [];
+    const regions = disclosed ? filterVerifiedAnnotations(imgId, image.annotations, { allowDraft: Boolean(options.allowDraftAnnotations) }) : [];
     let lx;
     let ly;
     let lastTap = 0;
@@ -259,18 +372,7 @@
       roiStatus.hidden = !disclosed || !v.marks || regions.length > 0;
       plane.querySelectorAll("svg.dv-roi-svg").forEach(node => node.remove());
       if (disclosed && v.marks && regions.length && photo.naturalWidth) {
-        for (const r of regions) {
-          const ns = "http://www.w3.org/2000/svg";
-          const svg = document.createElementNS(ns, "svg");
-          svg.classList.add("dv-roi-svg");
-          svg.setAttribute("viewBox", `0 0 ${photo.naturalWidth} ${photo.naturalHeight}`);
-          svg.setAttribute("role", "img");
-          svg.setAttribute("aria-label", typeof r.label === "string" ? r.label : (r.label?.[lang] || r.label?.en || t("annotation", lang)));
-          const p = document.createElementNS(ns, "path");
-          p.setAttribute("d", r.path);
-          svg.appendChild(p);
-          plane.appendChild(svg);
-        }
+        plane.appendChild(buildAnnotationSvg(regions, photo.naturalWidth, photo.naturalHeight, { lang, showLabels: options.showAnnotationLabels !== false }));
       }
       glass.hidden = !v.lens || !photo.naturalWidth || photo.hidden;
       if (!glass.hidden) {
@@ -603,7 +705,10 @@
     stateFor,
     resetAll,
     verifiedAnnotations,
+    validateAnnotationGeometry,
+    validateAnnotationRecord,
     filterVerifiedAnnotations,
+    buildAnnotationSvg,
     modalityLabel
   });
 });

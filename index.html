@@ -34,8 +34,7 @@
   <link rel="stylesheet" href="praxis-pilot.css?v=brand-b2-20261208">
 
   <link rel="stylesheet" href="academy.css?v=phase21-20261226">
-  <script src="image-viewer.js?v=phase21-20261226" defer></script>
-  <script src="academy.js?v=phase21-20261226" defer></script>
+  <script src="academy.js?v=phase22-20261226" defer></script>
 </head>
 
 <body>
@@ -556,6 +555,10 @@
     <div id="contrastiveApp"></div>
   </section>
 
+  <section id="dermoscopyAtlasModule" tabindex="-1" class="module-shell" hidden data-no-translate aria-label="Interactive Dermoscopy Atlas">
+    <div id="dermoscopyAtlasApp"></div>
+  </section>
+
   <section id="about" tabindex="-1" class="about-section" aria-labelledby="aboutTitle">
     <div class="section-heading">
       <div>
@@ -726,6 +729,9 @@
 <script src="outpatient-data.js?v=outpatient-b3-20261205"></script>
 <script src="outpatient-locale.js?v=outpatient-b3-20261205"></script>
 </template>
+<template id="viewerScripts">
+<script src="image-viewer.js?v=phase22-20261226"></script>
+</template>
 <template id="focusScripts">
 <script src="academy-continuity.js?v=phase21-20261226"></script>
 <script src="focus-app.js?v=phase21-20261226"></script>
@@ -738,6 +744,10 @@
 <template id="contrastiveScripts">
 <script src="academy-continuity.js?v=phase22-20261226"></script>
 <script src="contrastive-app.js?v=phase22-20261226"></script>
+</template>
+<template id="dermoscopyAtlasScripts">
+<script src="academy-continuity.js?v=phase22-20261226"></script>
+<script src="dermoscopy-atlas-app.js?v=phase22-20261226"></script>
 </template>
 <script src="case-loader.js?v=phase22-20261226"></script>
   <script>(function () { try { if (localStorage.getItem("docutis-language") === "tr" && window.DOCUTIS_LOAD_LOCALE) window.DOCUTIS_LOAD_LOCALE().catch(function () {}); } catch (e) {} }());</script>
