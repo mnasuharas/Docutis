@@ -248,6 +248,43 @@ test("End-to-end integration journeys (Scenarios A, B, C, D, E, F) in real brows
     const leakedAfterRefresh = await evalJs(`document.querySelector('a[href*="from=blick"][href*="#focusModule"]') !== null`);
     assert.equal(leakedAfterRefresh, false, "Exam answers remain hidden after browser refresh");
 
+    // Scenario G: one lesion under two case ids scores as blind once, and one Focus set shows it once
+    const answerFocus = async caseId => {
+      await go(`${base}/index.html?focusCase=${caseId}#focusModule`);
+      await waitFor(`window.DOCUTIS_CONTINUITY?.readSession().currentCaseId === "${caseId}" && document.querySelector("#focusApp [data-focus-submit]") !== null`, `${caseId} question`);
+      const before = await evalJs(`(() => {
+        const session = window.DOCUTIS_CONTINUITY.readSession();
+        return { warned: document.querySelector("#focusApp .acf-badge.is-warn") !== null,
+          pair: session.queue.filter(id => ["case-g26-01", "case-b20261202-12"].includes(id)), length: session.queue.length };
+      })()`);
+      await evalJs(`(() => { document.querySelector('#focusApp input[type="radio"]').click(); document.querySelector("#focusApp [data-focus-submit]").click(); })()`);
+      await waitFor(`document.getElementById("focusDiscussion") !== null`, `${caseId} feedback`);
+      return before;
+    };
+    await evalJs(`localStorage.clear(); sessionStorage.clear();`);
+    const firstRecord = await answerFocus("case-g26-01");
+    assert.deepEqual(firstRecord, { warned: false, pair: ["case-g26-01"], length: 221 });
+    const linked = await evalJs(`document.querySelector("#focusDiscussion").textContent.includes("case-b20261202-12")`);
+    assert.equal(linked, false, "the duplicate is not offered as a related case");
+    const secondRecord = await answerFocus("case-b20261202-12");
+    assert.deepEqual(secondRecord, { warned: true, pair: ["case-b20261202-12"], length: 221 });
+    const scores = await evalJs(`(() => ({
+      attempts: JSON.parse(localStorage.getItem("docutis-learning-v2")).events.filter(e => e.kind === "attempt").map(e => [e.caseId, e.blind]),
+      weak: Object.keys(JSON.parse(localStorage.getItem("docutis-weak-spot-v1")).cases)
+    }))()`);
+    assert.deepEqual(scores, { attempts: [["case-g26-01", true], ["case-b20261202-12", false]], weak: ["case-g26-01"] });
+
+    // A tab session saved before the link existed still holds both records: it collapses and keeps the answered one.
+    await evalJs(`(() => {
+      const session = window.DOCUTIS_CONTINUITY.readSession();
+      Object.assign(session, { queue: ["case-g25-01", "case-g26-01", "case-b20261202-12"], currentCaseId: "case-g25-01", mode: "saved" });
+      delete session.answers["case-g26-01"];
+      window.DOCUTIS_CONTINUITY.writeSession(session);
+    })()`);
+    await go(`${base}/index.html?resume=1#focusModule`);
+    await waitFor(`document.querySelector("#focusApp .acf-title")?.textContent.includes("/ 02")`, "old session shows each lesion once");
+    assert.deepEqual(await evalJs(`window.DOCUTIS_CONTINUITY.readSession().queue`), ["case-g25-01", "case-b20261202-12"]);
+
     socket.close();
   } finally {
     if (chromeSession) await chromeSession.dispose();

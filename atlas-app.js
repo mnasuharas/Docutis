@@ -559,11 +559,13 @@
 
     const heroActions = el("div", "aca-hero-actions");
     if (model.relatedCases.length) {
-      const pracBtn = el("button", "acf-btn is-primary", `${t("practiceCases")} (${model.relatedCases.length})`);
+      const relatedIds = model.relatedCases.map(c => c.id);
+      const practiceIds = win.DOCUTIS_LESIONS?.unique(relatedIds) ?? relatedIds;
+      const pracBtn = el("button", "acf-btn is-primary", `${t("practiceCases")} (${practiceIds.length})`);
       pracBtn.type = "button";
       pracBtn.prepend(glyph("focus"));
       pracBtn.addEventListener("click", () => {
-        continuity.openFocusDiseaseQueue(disease.id, model.relatedCases.map(c => c.id), {
+        continuity.openFocusDiseaseQueue(disease.id, practiceIds, {
           fromAtlas: true,
           preserveOriginFrom: session.originCaseId || ""
         });

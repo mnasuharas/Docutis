@@ -61,7 +61,7 @@ async function precache() {
   const eager = new Set(assetsFromHtml(html.replace(/<template[\s\S]*?<\/template>/g, "")));
   const lazy = new Set(assetsFromHtml(html));
   // The review note and core brand icons must be available offline even when data saver skips optional modules.
-  eager.add("how-to-think-data.js?v=consent-split-20261225");
+  eager.add("how-to-think-data.js?v=bvl-20261226");
   eager.add("assets/brand/icon-32.png");
   eager.add("assets/brand/icon-180.png");
   eager.add("assets/brand/docutis-logo-header.webp");
@@ -71,7 +71,7 @@ async function precache() {
   lazy.add("manifest.webmanifest");
   // The small recognition shell uses the same stamped dependencies as the Academy.
   // Large case and workbench records remain demand-driven.
-  for (const path of ["blickdiagnosen.html","blick.js?v=klinikten-taniya-20261226","blick.css?v=integration-221",
+  for (const path of ["blickdiagnosen.html","blick.js?v=confirmation-20261226","blick.css?v=integration-221",
     "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html",
     "scores.html","scores.css?v=scores-20261226","scores-engine.js?v=scores-20261226","scores-app.js?v=scores-20261226",
     "scores-words.js?v=scores-20261226","scores-art.js?v=scores-20261226"]) lazy.add(path);

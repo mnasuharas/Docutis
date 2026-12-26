@@ -1807,7 +1807,7 @@
       if (current) { current.addEventListener("load", loaded, { once: true }); return; }
       const script = document.createElement("script");
       script.id = "howToThinkDataScript";
-      script.src = "how-to-think-data.js?v=consent-split-20261225";
+      script.src = "how-to-think-data.js?v=bvl-20261226";
       script.onload = loaded;
       script.onerror = () => script.remove();
       document.head.appendChild(script);

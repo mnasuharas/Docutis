@@ -32,17 +32,40 @@ test("Blickdiagnosen has four distinct options per group in each language and li
     }
   }
 });
+// Policy: MEDICAL_GOVERNANCE.md, section 4a. One clinician approval is enough; there is no second-clinician step.
+const reviewed=new Set(JSON.parse(fs.readFileSync(path.join(root,"review-status.json"),"utf8")).assets
+  .filter(a=>a.assetType==="case"&&a.status==="clinician reviewed").map(a=>a.id));
+// A patch test counts only when the source links it to the clinical diagnosis. Quote that link from the case's own notes.
+const patchRelevance={"case-i20261224-10":"the rash stopped once a relative no longer used the product"};
+function eligible(id,truth,isReviewed) {
+  if (truth.confirmationMethod==="histopathology") return true;
+  if (truth.confirmationMethod==="laboratory_test") return !/patch/i.test(truth.confirmationNotes)||
+    Boolean(patchRelevance[id])&&truth.confirmationNotes.includes(patchRelevance[id]);
+  return truth.confirmationMethod==="clinical_diagnosis"&&isReviewed;
+}
+const onHold=new Set(require("../scripts/pages-exclude").hiddenImages());
+test("Blickdiagnosen confirmation rule keeps the methods apart",()=>{
+  const truth=(confirmationMethod,confirmationNotes="")=>({confirmationMethod,confirmationNotes});
+  assert.equal(eligible("x",truth("histopathology"),false),true);
+  assert.equal(eligible("x",truth("laboratory_test","Positive culture."),false),true);
+  assert.equal(eligible("x",truth("clinical_diagnosis"),false),false,"needs one clinician approval");
+  assert.equal(eligible("x",truth("clinical_diagnosis"),true),true);
+  assert.equal(eligible("x",truth("laboratory_test","Positive patch test to nickel."),true),false,"no documented relevance");
+  for (const method of ["expert_diagnosis","source_dataset_diagnosis","other"]) assert.equal(eligible("x",truth(method),true),false,method);
+});
 test("Blickdiagnosen only uses documented clinical cases and traceable image pairs",()=>{
   const seen=new Set();
   for (const id of ids) {
     const c=records[id];
-    assert.ok(["histopathology","laboratory_test"].includes(c.diagnosticGroundTruth.confirmationMethod));
+    assert.ok(eligible(id,c.diagnosticGroundTruth,reviewed.has(id)),id);
     assert.equal(c.observations[0].modality,"clinical");
     const first=c.images.find(i=>i.type==="clinical");
     assert.ok(first);
     assert.ok(!seen.has(first.src));
     seen.add(first.src);
     for (const i of c.images) {
+      // An accepted confirmation method never lifts a licence or privacy hold.
+      assert.ok(!onHold.has(i.src),`${id}: ${i.src} is on hold`);
       assert.ok(fs.existsSync(path.join(root,i.src)));
       assert.ok(i.attribution && i.sourceUrl && i.licenseUrl && i.consentBasis);
       assert.ok(["CC BY 4.0","CC BY-SA 4.0","CC0 1.0","Public domain"].includes(i.license));

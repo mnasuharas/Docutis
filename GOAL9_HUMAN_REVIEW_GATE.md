@@ -33882,7 +33882,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A moist bleeding pink nodule (`case-d20261224-11`)
 
-- **Exact fingerprint:** `sha256-v1:1bca6817ed556162527f1cf18fd1175a8164b0c258358ee4d4f729fde74fa006`
+- **Exact fingerprint:** `sha256-v1:ed2969ac1bc8f8f796dc43732bc47f0945a7417e1ead05e912f3f8736015e69f`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -34001,7 +34001,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "dermoscopicFeatures": [],
   "differentials": [
     {
-      "diagnosis": "Cherry angioma",
+      "diagnosis": "Benign vascular lesion",
       "supportingFeatures": [
         "Both are red raised lesions without a brown network."
       ],
@@ -34064,7 +34064,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: A small dark red papule (`case-d20261224-12`)
 
-- **Exact fingerprint:** `sha256-v1:586fd86965cde4ab2c221ade7ad963de4d13b64bbb9dc5c367e425a7111824a8`
+- **Exact fingerprint:** `sha256-v1:c92c7eab484bf882f7a5e813422c2086d04647fc346b6211ec329efa67e53b9d`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -34083,8 +34083,8 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "id": "case-d20261224-12",
   "slug": "d20261224-12",
   "title": "A small dark red papule",
-  "diagnosisLabel": "Cherry angioma",
-  "diseaseId": "cherry-angioma",
+  "diagnosisLabel": "Benign vascular lesion",
+  "diseaseId": "benign-vascular-lesion",
   "category": "Benign vascular",
   "educationalLevel": "introductory",
   "caseType": "clinical_dermoscopic",
@@ -34149,9 +34149,9 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     }
   ],
   "diagnosticGroundTruth": {
-    "confirmedDiagnosis": "Cherry angioma",
+    "confirmedDiagnosis": "Benign vascular lesion",
     "confirmationMethod": "source_dataset_diagnosis",
-    "confirmationNotes": "Matching public ISIC records identify the same lesion, but no histopathology is recorded; the diagnosis is the label given by the source hospital.",
+    "confirmationNotes": "Matching public ISIC records identify the same lesion. They record only a benign vascular soft-tissue proliferation; the specific type is not named and no histopathology is recorded.",
     "confidenceNote": "The source label is not tissue confirmed, and Docutis clinician review is separate; this case is an educational draft."
   },
   "observations": [
@@ -34201,7 +34201,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
     {
       "id": "tp-d20261224-12-b",
       "title": "Keep evidence levels separate",
-      "text": "Matching public ISIC records identify the same lesion, but no histopathology is recorded; the diagnosis is the label given by the source hospital."
+      "text": "Matching public ISIC records identify the same lesion. They record only a benign vascular soft-tissue proliferation; the specific type is not named and no histopathology is recorded."
     }
   ],
   "compareWith": [
@@ -34214,6 +34214,8 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
   "reviewStatus": "clinician review required",
   "clinicalReview": null,
   "clinicalAction": "For clinical assessment and management principles, consult the linked condition record and current guidance; these images do not define a treatment protocol.",
+  "scoredExercise": false,
+  "scoredExerciseNote": "Reference only: the source names a broad benign vascular group, not a specific diagnosis. This case is therefore not used in scored exercises.",
   "pairedModality": {
     "clinicalObservation": "A small, round, dark red papule with a smooth surface sits on the trunk; a smaller red dot lies below it.",
     "dermoscopicObservation": "Dermoscopy shows an evenly dark red, lobulated and sharply bounded area without ulceration.",
