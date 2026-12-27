@@ -81,13 +81,11 @@
 
   function freshState() {
     return {
-      answers: {},
-      signs: {},
+      session: null,
       regions: {},
       dx: "",
       confidence: null,
-      revealed: false,
-      subStep: 0
+      revealed: false
     };
   }
 
@@ -99,12 +97,9 @@
   let paired = false;
   let requestSeq = 0;
   let activeComponents = [];
-  let advanceTimer = null;
   let currentView = "home";
 
   function clearPage() {
-    clearTimeout(advanceTimer);
-    advanceTimer = null;
     activeComponents.forEach(c => c.dispose?.());
     activeComponents = [];
     page.replaceChildren();
@@ -198,8 +193,7 @@
 
     const wrap = el(page, "div", null, "gd-home");
     const hero = el(wrap, "section", null, "panel gd-hero");
-    el(hero, "div", "DOCUTIS ACADEMY", "kicker");
-    el(hero, "h1", brandTitle());
+    el(hero, "h1", shortTitle());
     el(hero, "p", t(
       "Learn to recognise structures and systematically evaluate dermoscopic images.",
       "Dermatoskopik görüntüleri sistematik olarak değerlendirmeyi ve yapıları tanımayı öğrenin.",
@@ -243,7 +237,7 @@
     );
     addSec(
       t("Pattern library", "Patern kütüphanesi", "Musterbibliothek"),
-      t(`${patterns.allIds.length} dermoscopic schematics & methodology`, `${patterns.allIds.length} dermatoskopik şema ve yöntem`, `${patterns.allIds.length} Schemata & Methodik`),
+      t(`${workflow.ids.length} dermoscopic schematics & methodology`, `${workflow.ids.length} dermatoskopik şema ve yöntem`, `${workflow.ids.length} Schemata & Methodik`),
       renderLibrary
     );
     addSec(
@@ -277,7 +271,7 @@
     return out;
   }
 
-  function renderDrill(findMode, queue = shuffle(patterns.allIds).slice(0, 8), idx = 0) {
+  function renderDrill(findMode, queue = shuffle(workflow.ids).slice(0, 8), idx = 0) {
     currentView = "drill";
     clearPage();
     const top = el(page, "div", null, "gd-topbar");
@@ -289,21 +283,21 @@
     const panel = el(page, "section", null, "panel gd-drill");
     el(panel, "div", t("Structure practice", "Yapı alıştırması", "Strukturtraining") + ` · ${idx + 1} / ${queue.length}`, "kicker");
     const target = queue[idx];
-    el(panel, "h2", findMode ? patterns.label(target, lang) : t("Which structure does this schematic show?", "Bu şema hangi yapıyı gösteriyor?", "Welche Struktur zeigt dieses Schema?"));
-    if (!findMode) panel.append(patterns.icon(target));
+    el(panel, "h2", findMode ? nameOf(target) : t("Which structure does this schematic show?", "Bu şema hangi yapıyı gösteriyor?", "Welche Struktur zeigt dieses Schema?"));
+    if (!findMode) panel.append(workflow.icon(target));
     else el(panel, "p", t("Select the matching schematic illustration.", "Eşleşen şematik çizimi seçin.", "Wählen Sie die passende schematische Darstellung."), "muted");
 
     const grid = el(panel, "div", null, "gd-answers");
     const feedback = el(panel, "div");
     feedback.setAttribute("aria-live", "polite");
-    const options = shuffle([target, ...shuffle(patterns.allIds.filter(k => k !== target)).slice(0, 3)]);
+    const options = shuffle([target, ...shuffle(workflow.ids.filter(k => k !== target)).slice(0, 3)]);
     options.forEach((id, j) => {
-      const b = btn(grid, findMode ? "" : patterns.label(id, lang), () => {
+      const b = btn(grid, findMode ? "" : nameOf(id), () => {
         for (const node of grid.children) node.disabled = true;
         b.classList.add("chosen");
         grid.children[options.indexOf(target)].classList.add("correct");
         el(feedback, "strong", id === target ? t("Correct", "Doğru", "Richtig") : t("Expected structure", "Doğru yapı", "Gesuchte Struktur"));
-        const card = patterns.card(target, lang, true);
+        const card = education(target,true);
         card.open = true;
         feedback.append(card);
         const more = idx + 1 < queue.length;
@@ -311,7 +305,7 @@
           () => more ? renderDrill(findMode, queue, idx + 1) : home(), "primary").focus();
       });
       if (findMode) {
-        b.append(patterns.icon(id));
+        b.append(workflow.icon(id));
         el(b, "span", String.fromCharCode(65 + j));
       }
     });
@@ -323,7 +317,7 @@
     clearPage();
     const top = el(page, "div", null, "gd-topbar");
     btn(top, "← " + shortTitle(), home, "ghost");
-    el(top, "strong", `${patterns.allIds.length} ` + t("schematics", "şema", "Schemata"));
+    el(top, "strong", `${workflow.ids.length} ` + t("schematics", "şema", "Schemata"));
 
     const wrap = el(page, "section", null, "panel");
     el(wrap, "div", t("VISUAL REFERENCE", "GÖRSEL BAŞVURU", "VISUELLE REFERENZ"), "kicker");
@@ -334,14 +328,21 @@
       "Original-Schemata für das systematische Dermatoskopie-Training. Schemata sind Lehrgrafiken, keine klinischen Fotografien."
     ), "muted");
 
-    const langIdx = lang === "tr" ? 1 : lang === "de" ? 2 : 0;
-    for (const group of patterns.groups) {
-      const sec = el(wrap, "div", null, "gd-lib-group");
-      el(sec, "h3", group.label[langIdx]);
-      for (const id of group.items) {
-        sec.append(patterns.card(id, lang, true));
-      }
+    const groups = new Map();
+    for (const id of window.DOCUTIS_DERMO_KB.ids) {
+      const family = engine.getStructure(id,lang).familyLabel;
+      if (!groups.has(family)) groups.set(family,[]);
+      groups.get(family).push(id);
     }
+    for (const [family,ids] of groups) {
+      const sec = el(wrap,"details",null,"gd-lib-group");
+      el(sec,"summary",family+" · "+ids.length);
+      for (const id of ids) sec.append(education(id,true));
+    }
+    const other = workflow.ids.filter(id=>!engine.getStructure(id,lang));
+    const extra = el(wrap,"details",null,"gd-lib-group");
+    el(extra,"summary",t("Other diagrams","Diğer şemalar","Weitere Schemata"));
+    for (const id of other) extra.append(patterns.card(id,lang,true));
 
     const meth = el(wrap, "details", null, "gd-fold");
     el(meth, "summary", t("Educational framework & scientific references", "Eğitim çerçevesi ve bilimsel kaynaklar", "Didaktisches Konzept & wissenschaftliche Quellen"));
@@ -422,14 +423,19 @@
     if (dxKnown) addTile(`${dxMatched} / ${dxKnown}`, t("Diagnoses matched", "Uyumlu tanı", "Passende Diagnosen"));
     addTile(totalAttempts, t("Total guided attempts", "Toplam rehberli deneme", "Geführte Durchgänge"));
 
+    const stats = engine.summarisePerformance(store.guidedAttempts || []).guided;
+    for (const [group,label] of [[stats.first,t("First attempts","İlk denemeler","Erstversuche")],
+        [stats.repeat,t("Repeats","Tekrarlar","Wiederholungen")]]) {
+      if (group.recognitionRate !== null) addTile(Math.round(100*group.recognitionRate)+"%",label+" · "+t("Recognition","Yapı tanıma","Erkennung"));
+    }
     if (Object.keys(missedByStruct).length) {
       el(panel, "h3", t("Structures to review again", "Tekrar gözden geçirilecek yapılar", "Strukturen zum Wiederholen"));
       const reviewList = el(panel, "div", null, "gd-review-group");
       for (const [structId, count] of Object.entries(missedByStruct)) {
         const row = el(reviewList, "div", null, "gd-struct-row");
-        row.append(patterns.icon(structId));
+        row.append(workflow.icon(structId));
         const copy = el(row, "div");
-        el(copy, "strong", patterns.label(structId, lang));
+        el(copy, "strong", nameOf(structId));
         el(copy, "p", t(`Missed in ${count} case(s)`, `${count} vakada gözden kaçtı`, `In ${count} Fall/Fällen übersehen`));
       }
     }
@@ -453,10 +459,19 @@
       const record = await data.load(id, lang);
       if (seq !== requestSeq) return;
       if (!record?.image || window.DOCUTIS_QUARANTINE.isHidden(record.image.src)) throw new Error("Unavailable");
+      const source = window.DOCUTIS_CASE_DETAILS[id];
+      if (!engine.classifyCases([source])[0].eligible.guidedAssessment) throw new Error("Ineligible");
       item = record;
       state = targetState;
       paired = false;
-      renderStage(targetStage);
+      if (state.session?.context?.caseId !== id || state.session.context.presentation !== "cards") {
+        if (state.answers) store.legacySession = store.session;
+        state = freshState();
+        state.session = engine.createSession({caseId:id,anatomicalSite:item.anatomicalSiteRaw,
+          modalities:["dermoscopy"],language:lang,presentation:"cards"});
+      }
+      if (!state.revealed) history?.append({caseId:id,source:"case",kind:"hint",token:"guided",hint:true,dermoscopy:true,additional:true});
+      showQuestion();
     } catch (err) {
       if (seq !== requestSeq) return;
       clearPage();
@@ -470,147 +485,141 @@
   }
 
   // ---- STAGE 1: STEP-BY-STEP SYSTEMATIC ASSESSMENT ----
-  function renderStage1(workPanel, navBar) {
-    const flow = workflow.getSteps(item.siteGroup, state.answers.pigmented_check, lang);
-    const total = flow.steps.length;
-    if (state.subStep >= total) state.subStep = total - 1;
-    if (state.subStep < 0) state.subStep = 0;
-    const current = flow.steps[state.subStep];
+  const engine = window.DOCUTIS_DERMOSCOPY_ENGINE;
+  const nameOf = id => engine.getStructure(id,lang)?.name || patterns.label(id,lang);
 
-    // Substep progress indicator
-    const subProg = el(workPanel, "div", null, "gd-subprogress");
-    const bars = el(subProg, "div", null, "gd-subbars");
-    for (let i = 0; i < total; i++) {
-      const cls = i < state.subStep ? "is-done" : i === state.subStep ? "is-now" : "";
-      el(bars, "span", null, cls);
+  function education(id, revealed) {
+    const tips = engine.getRecognitionTips(id,lang);
+    if (!tips) return patterns.card(id,lang,revealed);
+    const box = el(null,"details",null,"gdp-card");
+    const heading = el(box,"summary");
+    const icon = workflow.icon(id);
+    if (icon) heading.append(icon);
+    else el(heading,"span","·");
+    el(heading,"strong",tips.name);
+    const body = el(box,"div",null,"gd-lesson");
+    const large = workflow.icon(id,true);
+    if (large) body.append(large);
+    el(body,"p",tips.definition);
+    el(body,"p",tips.recognition);
+    if (!revealed) return box;
+
+    const entry = engine.getStructure(id,lang);
+    if (entry.explanation?.text) {
+      const why = el(body,"details",null,"gd-fold");
+      el(why,"summary",t("Why does this structure form?","Bu yapı neden oluşur?","Wie entsteht diese Struktur?"));
+      el(why,"p",entry.explanation.text);
+      el(why,"small",entry.limitation);
     }
-    el(subProg, "span", t(`Step ${state.subStep + 1} of ${total}`, `Adım ${state.subStep + 1} / ${total}`, `Schritt ${state.subStep + 1} von ${total}`), "gd-sublabel");
-
-    el(workPanel, "p", flow.pathwayLabel, "gd-pathway-note");
-    el(workPanel, "div", current.title, "kicker");
-    el(workPanel, "h2", current.question, "gd-question");
-
-    // Visual schematic chips for this step
-    if (current.schemas.length) {
-      const chips = el(workPanel, "div", null, "gdp-vchips");
-      for (const sid of current.schemas) {
-        chips.append(patterns.visualChip(sid, lang, false));
+    const pair = workflow.paired(id);
+    const pairs = entry.comparisons.map(ids=>engine.getComparison(...ids,lang));
+    if (pair || pairs.length) {
+      const compare = el(body,"details",null,"gd-fold");
+      el(compare,"summary",t("Compare","Karşılaştır","Vergleichen"));
+      if (pair) {
+        const grid = el(compare,"div",null,"gd-pair");
+        for (const row of pair) {
+          const figure = el(grid,"figure");
+          figure.append(workflow.visual(row,true));
+          el(figure,"figcaption",workflow.name(row,lang));
+        }
+      }
+      for (const c of pairs) {
+        el(compare,"strong",c.structures.map(nameOf).join(" / "));
+        el(compare,"p",c.keyDifference);
+        el(compare,"small",c.recognitionTip);
       }
     }
-
-    // Response buttons (binary or visual multiple-choice cards)
-    const optsWrap = el(workPanel, "div", null, "gd-binary");
-    const savedVal = state.answers[current.id];
-
-    for (const opt of current.options) {
-      const optBtn = btn(optsWrap, "", () => {
-        state.answers[current.id] = opt.value;
-        workflow.syncStepToSigns(current, opt.value, state.signs);
-        for (const node of optsWrap.children) node.setAttribute("aria-pressed", String(node === optBtn));
-        saveSessionSnapshot();
-        clearTimeout(advanceTimer);
-        advanceTimer = setTimeout(() => {
-          const updatedFlow = workflow.getSteps(item.siteGroup, state.answers.pigmented_check, lang);
-          if (state.subStep + 1 < updatedFlow.steps.length) {
-            state.subStep++;
-            saveSessionSnapshot();
-            renderStage(0);
-          } else {
-            saveSessionSnapshot();
-            renderStage(1);
-          }
-        }, 180);
-      }, "gd-opt-btn");
-      optBtn.setAttribute("aria-pressed", String(savedVal === opt.value));
-      if (opt.patternId) {
-        const ic = patterns.icon(opt.patternId);
-        ic.setAttribute("width", 44);
-        ic.setAttribute("height", 44);
-        optBtn.append(ic);
-      }
-      el(optBtn, "strong", opt.label);
-    }
-
-    // Optional collapsible explanation
-    if (current.why) {
-      const whyDet = el(workPanel, "details", null, "gd-why-box");
-      el(whyDet, "summary", t("Why does this matter?", "Bu bulgu neden önemli?", "Warum ist das wichtig?"));
-      el(whyDet, "p", current.why);
-    }
-
-    // Sticky bottom navigation (Back preserves selections; Next advances cleanly)
-    if (state.subStep > 0) {
-      btn(navBar, "← " + t("Previous", "Önceki", "Zurück"), () => {
-        state.subStep--;
-        saveSessionSnapshot();
-        renderStage(0);
-      });
-    } else {
-      btn(navBar, t("Home", "Ana ekran", "Start"), home);
-    }
-    const isLast = state.subStep + 1 >= total;
-    btn(navBar, isLast ? t("Continue to structures →", "Yapılara geç →", "Weiter zu Strukturen →") : t("Next question →", "Sonraki soru →", "Nächste Frage →"), () => {
-      if (isLast) renderStage(1);
-      else {
-        state.subStep++;
-        saveSessionSnapshot();
-        renderStage(0);
-      }
-    }, "primary");
+    return box;
   }
 
-  // ---- STAGE 2: INTERACTIVE STRUCTURE RECOGNITION ----
-  function renderStage2(workPanel, navBar, candidates) {
-    el(workPanel, "div", t("STAGE 2 · VISUAL RECOGNITION", "2. AŞAMA · GÖRSEL TANIMA", "STUFE 2 · STRUKTURERKENNUNG"), "kicker");
-    el(workPanel, "h2", t("Confirm key structures", "Temel yapıları doğrulayın", "Wichtige Strukturen bestätigen"));
-    el(workPanel, "p", t(
-      "Compare the dermoscopic image with these site-relevant schematics. Tap any schematic to inspect it larger.",
-      "Dermatoskopik görüntüyü bu bölgeye özgü şemalarla karşılaştırın. Daha büyük görmek için şemaya dokunun.",
-      "Vergleichen Sie das Dermatoskopiebild mit diesen lokalisationsbezogenen Schemata. Zum Vergrößern auf ein Schema tippen."
-    ), "muted");
-
-    const list = el(workPanel, "div", null, "gd-s2-list");
-    const responseLabels = [
-      [0, t("Yes, I see it", "Görüyorum", "Ja, erkennbar")],
-      [1, t("No", "Görmüyorum", "Nein")],
-      [2, t("Not sure", "Emin değilim", "Unsicher")]
-    ];
-
-    for (const sid of candidates) {
-      const card = el(list, "div", null, "gd-s2-item");
-      const head = el(card, "div", null, "gd-s2-head");
-      head.append(patterns.icon(sid));
-      const copy = el(head, "div", null, "gd-s2-head-text");
-      el(copy, "strong", patterns.label(sid, lang));
-      el(copy, "small", patterns.tip(sid, lang));
-      btn(head, t("Enlarge", "Büyüt", "Zoom"), () => patterns.openLightbox(sid, lang, false), "gd-s2-zoom");
-
-      const row = el(card, "div", null, "gd-s2-btns");
-      for (const [val, lbl] of responseLabels) {
-        const b = btn(row, lbl, () => {
-          state.signs[sid] = val;
-          for (const child of row.children) child.setAttribute("aria-pressed", String(child === b));
-          saveSessionSnapshot();
-        });
-        b.setAttribute("aria-pressed", String(state.signs[sid] === val));
-      }
-    }
-
-    btn(navBar, "← " + t("Assessment", "Değerlendirme", "Beurteilung"), () => {
-      const flow = workflow.getSteps(item.siteGroup, state.answers.pigmented_check, lang);
-      state.subStep = flow.steps.length - 1;
-      saveSessionSnapshot();
-      renderStage(0);
-    });
-    btn(navBar, t("Continue to diagnosis →", "Tanıya geç →", "Weiter zur Diagnose →"), () => {
-      saveSessionSnapshot();
-      renderStage(2);
-    }, "primary");
+  function showQuestion() {
+    const q = engine.getNextQuestion(state.session,lang);
+    const stopped = engine.getProgress(state.session).stopped;
+    renderStage(stopped ? 0 : !q ? 2 : q.structureId ? 1 : 0);
   }
 
-  // ---- STAGE 3: DIAGNOSIS & EXPLANATION ----
+  function back() {
+    state.session = engine.goBack(state.session);
+    showQuestion();
+  }
+
+  function renderTask(work, nav) {
+    const session = state.session;
+    const q = engine.getNextQuestion(session,lang);
+    const questions = engine.getQuestions(session,lang);
+    const index = questions.findIndex(row => row.id === q?.id);
+    if (engine.getProgress(session).stopped && !q) {
+      el(work,"h2",t("Image not usable","Görüntü değerlendirilemiyor","Bild nicht beurteilbar"));
+      btn(nav,t("Reassess","Yeniden değerlendir","Neu beurteilen"),back);
+      btn(nav,t("Home","Ana ekran","Start"),home);
+      return;
+    }
+    const deck = questions.filter(row => !!row.structureId === !!q.structureId);
+    work.dataset.question = q.id;
+    const pos = deck.findIndex(row=>row.id === q.id);
+    const progress = el(work,"div",null,"gd-subprogress");
+    el(progress,"small",(q.structureId ? t("Schematic","Şema","Schema") : q.screen.title) + " · " + (pos+1) + " / " + deck.length);
+    const bars = el(progress,"div",null,"gd-subbars");
+    deck.forEach((_,i)=>el(bars,"span",null,i<pos?"is-done":i===pos?"is-now":""));
+
+    if (q.structureId) {
+      const info = engine.getRecognitionTips(q.structureId,lang);
+      const row = el(work,"div",null,"gd-target");
+      row.append(workflow.icon(info.structureId));
+      const copy = el(row,"div");
+      el(copy,"h2",info.name);
+      el(copy,"p",info.recognition);
+    } else el(work,"h2",q.text,"gd-question");
+
+    const submit = value => {
+      if (state.session !== session) return;
+      const next = engine.submitObservation(session,{questionId:q.id,value});
+      const rows = engine.getQuestions(next,lang);
+      const following = rows[rows.findIndex(row=>row.id===q.id)+1];
+      state.session = following?.previousAnswer ? engine.goTo(next,following.id) : next;
+      paired = false;
+      showQuestion();
+    };
+    const multiple = q.type === "multiple";
+    const selected = new Set(q.previousAnswer?.values || []);
+    const buttons = el(work,"div",null,q.structureId ? "gd-s2-btns" : "gd-choices");
+    const unsure = q.states.find(row=>row.id==="unsure");
+    const options = q.structureId ? [
+      {id:"yes",label:t("I see it","Görüyorum","Sichtbar")},
+      {id:"no",label:t("I don’t see it","Görmüyorum","Nicht sichtbar")}, unsure
+    ] : [...q.options,unsure];
+    if (index > 0) btn(nav,"← "+t("Back","Geri","Zurück"),back,"ghost");
+    else btn(nav,"← "+t("Home","Ana ekran","Start"),home,"ghost");
+    const next = multiple && btn(nav,t("Continue","Devam","Weiter")+" →",()=>submit([...selected]),"primary");
+    if (next) next.disabled = !selected.size;
+    for (const option of options) {
+      const b = btn(buttons,option.label,()=>{
+        if (!multiple || option.id==="unsure") return submit(option.id);
+        if (selected.has(option.id)) selected.delete(option.id);
+        else {
+          if (option.exclusive) selected.clear();
+          else options.filter(o=>o.exclusive).forEach(o=>selected.delete(o.id));
+          selected.add(option.id);
+        }
+        for (const child of buttons.children) child.setAttribute("aria-pressed",String(selected.has(child.dataset.value)));
+        next.disabled = !selected.size;
+      },"gd-opt-btn");
+      b.dataset.value=option.id;
+      b.setAttribute("aria-pressed",String(selected.has(option.id) || q.previousAnswer?.status===option.id));
+    }
+    if (q.structureId || q.hint) {
+      const more = el(work,"details",null,"gd-why-box");
+      el(more,"summary",t("Look closer","Yakından incele","Genauer ansehen"));
+      if (q.structureId) {
+        more.append(workflow.icon(q.structureId,true));
+        el(more,"p",engine.getRecognitionTips(q.structureId,lang).definition);
+      } else el(more,"p",q.hint);
+    }
+  }
+
   function renderStage3PreReveal(workPanel, navBar) {
-    el(workPanel, "div", t("STAGE 3 · CLINICAL SYNTHESIS", "3. AŞAMA · KLİNİK SENTEZ", "STUFE 3 · KLINISCHE EINORDNUNG"), "kicker");
+
     el(workPanel, "h2", t("What is your most likely diagnosis?", "En olası tanınız nedir?", "Was ist Ihre wahrscheinlichste Diagnose?"));
 
     const dxWrap = el(workPanel, "div", null, "gd-dx-list");
@@ -638,8 +647,9 @@
       b.setAttribute("aria-pressed", String(state.confidence === c.value));
     }
 
-    btn(navBar, "← " + t("Structures", "Yapılar", "Strukturen"), () => renderStage(1));
+    btn(navBar, "← " + t("Structures", "Yapılar", "Strukturen"), back);
     revealBtn = btn(navBar, t("Reveal & review", "Yanıtı gör ve değerlendir", "Auflösen & auswerten"), () => {
+      if (state.revealed) return;
       state.revealed = true;
       recordAttempt();
       saveSessionSnapshot();
@@ -648,25 +658,26 @@
     revealBtn.disabled = !state.dx;
   }
 
+  function feedback() {
+    const source = window.DOCUTIS_CASE_DETAILS[item.id];
+    return engine.getEducationalFeedback(state.session,
+      engine.revealCase(engine.getCaseEvidence(source),source),{language:lang});
+  }
+
   function recordAttempt() {
-    const docIds = item.structures.map(s => s.id);
-    const evalRes = workflow.evaluateStructures(docIds, state.signs);
+    const result = feedback();
     const prev = store.records[item.id];
-    const ok = item.correctId === state.dx;
+    const attempt = engine.createAttempt({caseId:item.id,mode:"guided",previousAttempts:prev?.attempts || 0,
+      diagnosis:{chosen:state.dx,correct:item.correctId},confidence:state.confidence,feedback:result});
+    const ids = rows => rows.map(row => row.structureId);
     store.records[item.id] = {
-      attempts: (prev?.attempts || 0) + 1,
-      answer: state.dx,
-      correct: ok,
-      confidence: state.confidence,
-      recognised: evalRes.recognised,
-      missed: evalRes.missed,
-      uncertain: evalRes.uncertain,
-      unanswered: evalRes.unanswered,
-      lastAt: Date.now()
+      ...prev, attempts:attempt.attemptNumber, answer:state.dx, correct:attempt.diagnosis.correct,
+      confidence:state.confidence, recognised:ids(result.confirmedObservations), missed:ids(result.missedDocumented),
+      uncertain:ids(result.uncertainObservations), unanswered:ids(result.notAsked), lastAt:Date.now()
     };
-    persist();
-    // Isolate from blind assessment statistics in Focus/Blick.
-    history?.expose?.(item.id, "case");
+    store.guidedAttempts = [...(store.guidedAttempts || []),attempt];
+    history?.append({...engine.toHistoryContract(attempt,history.token()),source:"case"});
+    history?.expose(item.id,"case");
   }
 
   function renderStage3Review(workPanel, navBar) {
@@ -698,47 +709,16 @@
     el(workPanel, "p", item.reasoning);
     if (item.verification) el(workPanel, "small", item.verification);
 
-    // 3 & 4. Recognised vs Missed documented structures
-    const docIds = [...new Set(item.structures.map(s => s.id))];
-    const evalRes = workflow.evaluateStructures(docIds, state.signs);
-
-    if (evalRes.recognised.length) {
-      el(workPanel, "h3", t("Correctly recognised structures", "Doğru tanıdığınız yapılar", "Richtig erkannte Strukturen") + ` (${evalRes.recognised.length})`);
-      const g = el(workPanel, "div", null, "gd-review-group");
-      for (const sid of evalRes.recognised) {
-        const row = el(g, "div", null, "gd-struct-row");
-        row.append(patterns.icon(sid));
-        const copy = el(row, "div");
-        el(copy, "strong", "✓ " + patterns.label(sid, lang));
-        for (const s of item.structures.filter(x => x.id === sid)) if (s.note) el(copy, "p", s.note);
+    const result = feedback();
+    for (const key of ["confirmedObservations","missedDocumented","uncertainObservations","contradicted",
+      "agreedAbsences","probableObservations","documentedUncertain","notAsked","unassessable","notJudged"]) {
+      for (const row of result[key]) {
+        const group = el(workPanel,"div",null,"gd-outcome");
+        el(group,"small",row.message);
+        group.append(education(row.structureId,true));
       }
     }
-
-    const notYetFound = [...evalRes.missed, ...evalRes.uncertain, ...evalRes.unanswered];
-    if (notYetFound.length) {
-      el(workPanel, "h3", t("Documented structures to review", "Gözden geçirilecek kayıtlı yapılar", "Dokumentierte Strukturen zum Nachsehen") + ` (${notYetFound.length})`);
-      const g = el(workPanel, "div", null, "gd-review-group");
-      for (const sid of notYetFound) {
-        const statusTag = evalRes.missed.includes(sid)
-          ? t("Missed", "Gözden kaçtı", "Übersehen")
-          : evalRes.uncertain.includes(sid)
-            ? t("Marked uncertain", "Emin değilim", "Als unsicher markiert")
-            : t("Not answered", "Yanıtlanmadı", "Nicht beantwortet");
-        const row = el(g, "div", null, "gd-struct-row");
-        row.append(patterns.icon(sid));
-        const copy = el(row, "div");
-        el(copy, "strong", `${patterns.label(sid, lang)} · ${statusTag}`);
-        for (const s of item.structures.filter(x => x.id === sid)) if (s.note) el(copy, "p", s.note);
-      }
-    }
-
-    if (evalRes.unassessed.length) {
-      el(workPanel, "small",
-        t("Other observations (not documented in this case; absence cannot be inferred): ",
-          "Diğer gözlemler (bu vakada kayıtlı değil; yokluğu varsayılmaz): ",
-          "Weitere Beobachtungen (in diesem Fall nicht dokumentiert; kein Ausschluss): ") +
-        evalRes.unassessed.map(id => patterns.label(id, lang)).join(", "));
-    }
+    for (const limit of result.limits) el(workPanel,"small",limit.text);
 
     // 7. Why alternative diagnoses are less likely (collapsible)
     if (item.differentials.length) {
@@ -787,11 +767,12 @@
     // Assessment notes + Original source (collapsible)
     const notesDet = el(workPanel, "details", null, "gd-fold");
     el(notesDet, "summary", t("Your assessment notes & source", "Değerlendirme notlarınız ve kaynak", "Ihre Beobachtungen & Quelle"));
-    const flow = workflow.getSteps(item.siteGroup, state.answers.pigmented_check, lang);
-    for (const s of flow.steps) {
-      const val = state.answers[s.id];
-      const lbl = s.options.find(o => o.value === val)?.label || "—";
-      el(notesDet, "p", `${s.title}: ${lbl}`, "muted");
+    for (const q of engine.getQuestions(state.session,lang)) {
+      const a = q.previousAnswer;
+      if (!a) continue;
+      const answer = a.status === "answered" ? q.options.filter(o=>a.values.includes(o.id)).map(o=>o.label).join(", ")
+        : q.states.find(o=>o.id===a.status)?.label;
+      el(notesDet,"p",(q.structureId ? nameOf(q.structureId) : q.text)+" · "+answer,"muted");
     }
     if (/^https?:\/\//.test(item.sourceUrl)) {
       const a = el(notesDet, "a", t("Original case source ↗", "Özgün vaka kaynağı ↗", "Originalquelle ↗"));
@@ -826,7 +807,7 @@
 
     // Compact top bar: Back + Case X of Y + anatomical site pill (never diagnosis!)
     const topbar = el(page, "div", null, "gd-topbar");
-    btn(topbar, "← " + shortTitle(), home, "ghost");
+    btn(topbar, "← "+t("Exit","Çık","Beenden"), home, "ghost");
     const meta = el(topbar, "div", null, "gd-case-meta");
     if (item.anatomicalSite) el(meta, "span", item.anatomicalSite, "gd-site-pill");
     el(meta, "strong", t(`Case ${displayNum} of ${totalCases}`, `Vaka ${displayNum} / ${totalCases}`, `Fall ${displayNum} von ${totalCases}`));
@@ -842,7 +823,7 @@
     const media = el(layout, "section", null, "panel gd-media" + (stage === 2 && state.revealed ? " is-stage3" : ""));
 
     const hasClinical = !!(item.clinical && !window.DOCUTIS_QUARANTINE.isHidden(item.clinical.src));
-    if (hasClinical && stage !== 1) {
+    if (hasClinical && stage === 2) {
       const mbar = el(media, "div", null, "gd-media-bar");
       const tabs = el(mbar, "div", null, "gd-tabs");
       [t("Dermoscopy", "Dermatoskopi", "Dermatoskopie"), t("Clinical", "Klinik", "Klinik")].forEach((lbl, i) => {
@@ -854,17 +835,11 @@
       });
     }
 
-    const activeImage = paired && hasClinical ? item.clinical : item.image;
+    const activeImage = stage === 2 && paired && hasClinical ? item.clinical : item.image;
     const disclosed = stage === 2 && state.revealed;
-    const candidates = workflow.stage2Candidates(item.siteGroup, state.answers.pigmented_check, item.structures);
-
-    const mediaComp = stage === 1
+    const mediaComp = stage === 1 && item.regions.length && engine.classifyCases([window.DOCUTIS_CASE_DETAILS[item.id]])[0].eligible.spatialExercise
       ? window.GUIDED_REGIONS.create(item.image, lang, state.regions, {
-          candidates,
-          onRecognise: (patternId, matched) => {
-            if (matched) state.signs[patternId] = 0;
-            saveSessionSnapshot();
-          }
+          candidates: engine.getQuestions(state.session,lang).map(q=>q.structureId).filter(Boolean)
         })
       : viewer.create({
           id: activeImage.id,
@@ -892,8 +867,7 @@
     const navBar = el(page, "nav", null, "gd-actions");
     navBar.setAttribute("aria-label", t("Lesson controls", "Alıştırma kontrolleri", "Übungssteuerung"));
 
-    if (stage === 0) renderStage1(workPanel, navBar);
-    else if (stage === 1) renderStage2(workPanel, navBar, candidates);
+    if (stage < 2) renderTask(workPanel, navBar);
     else if (!state.revealed) renderStage3PreReveal(workPanel, navBar);
     else renderStage3Review(workPanel, navBar);
   }

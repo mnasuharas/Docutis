@@ -83,6 +83,54 @@
     }
   ]);
 
+  // In the integrated reader the engine owns routing, answers and scoring.
+  // Legacy grouped drawings stay independent unless their meaning is exact.
+  if (root.DOCUTIS_DERMOSCOPY_ENGINE) {
+    const assets = new Map(visualLibrary.items.map(row => [row.id, row]));
+    const aliases = {
+      "typical-network":"typical-pigment-network", pseudopods:"pseudopods",
+      dotted:"dotted-vessels", glomerular:"glomerular-vessels", "blue-white-veil":"blue-white-veil",
+      "milia-like":"milia-like-cysts", "homogeneous-blue":"homogeneous-blue-pattern",
+      "fine-telangiectasias":"telangiectasia", comedo:"comedo-like-openings",
+      "spoke-wheel":"spoke-wheel-areas"
+    };
+    const map = new Map();
+    for (const row of assets.values()) {
+      const id = row.canonicalPatternId || aliases[row.id];
+      if (id && root.DOCUTIS_DERMO_KB.get(id)) map.set(id, row);
+    }
+    const ag = { "shiny-white-streaks":"shiny-white-lines", peppering:"regression-pepper-granules" };
+    const agId = id => ag[id] || id;
+    // The streaming drawing is a contrast example, not a new canonical synonym.
+    const name = (row, lang) => {
+      const id = row.canonicalPatternId || aliases[row.id];
+      return root.DOCUTIS_DERMOSCOPY_ENGINE.getRecognitionTips(id,lang)?.name || row.name[lang];
+    };
+    function visual(row, detailed = false) {
+      const img = document.createElement("img");
+      img.className = "gdp-icon";
+      img.src = "visual-library/" + (detailed ? row.detailed : row.thumbnail);
+      img.alt = "";
+      img.loading = detailed ? "lazy" : "eager";
+      return img;
+    }
+    function icon(id, detailed = false) {
+      if (map.has(id)) return visual(map.get(id),detailed);
+      if (root.GUIDED_PATTERNS.allIds.includes(agId(id))) return root.GUIDED_PATTERNS.icon(agId(id));
+      return null;
+    }
+    root.DOCUTIS_GUIDED_WORKFLOW = Object.freeze({
+      REFERENCES, icon, visual, name, paired: id => {
+        const row = map.get(id);
+        return row ? [row, assets.get(row.related)] : null;
+      },
+      ids: Object.freeze([...new Set([...root.GUIDED_PATTERNS.allIds.map(id =>
+        Object.keys(ag).find(key => ag[key] === id) || id), ...map.keys()])])
+    });
+    return;
+  }
+
+  // Standalone 2.0 API for older consumers without the 2.1 engine.
   // Pathway selection depends ONLY on documented anatomical site and learner's pigmentation observation.
   function detectPathway(siteGroup, pigmentationAnswer) {
     if (siteGroup === "nail") return "nail";

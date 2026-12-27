@@ -267,8 +267,36 @@
       ]
     });
 
+  // Compact pilot presentation. Keep one observation per illustrated structure.
+  // These sets depend only on the resolved pathway, never on a record or its findings.
+  const vascular = ["dotted-vessels","glomerular-vessels","arborizing-vessels","telangiectasia","polymorphous-vessels"];
+  const decks = {
+    general_pigmented: ["typical-pigment-network","atypical-pigment-network","pseudopods","blue-white-veil","polymorphous-vessels"],
+    facial_pigmented: ["facial-pseudonetwork","perifollicular-gray-dots","rhomboidal-structures","milia-like-cysts","comedo-like-openings"],
+    acral: ["parallel-ridge-pattern","parallel-furrow-pattern","fibrillar-pattern","irregular-acral-pigmentation","hemorrhagic-structureless-area"],
+    nail: ["longitudinal-nail-plate-lines","hemorrhagic-structureless-area","nail-plate-destruction"],
+    nonpigmented: [...vascular,"shiny-white-streaks"],
+    vascular, keratinising: ["milia-like-cysts","comedo-like-openings","dotted-vessels","glomerular-vessels"],
+    mucosal: ["blue-white-veil","polymorphous-vessels"]
+  };
+  const cards = new Map();
+  function recognitionCards(pathway) {
+    return (decks[pathway] || []).map(structureId => {
+      const key = pathway + ":" + structureId;
+      if (!cards.has(key)) {
+        const existing = rows.find(q => (q.pathways === ALL || q.pathways.includes(pathway)) && q.structureId === structureId && q.type === "yes_no");
+        cards.set(key, existing || Object.freeze({
+          id: "recognise-" + structureId, structureId, type: "yes_no", screen: "structures",
+          level: SCREENS.find(s => s.id === "structures").level, text: KB.get(structureId).name,
+          options: YES_NO, when: Object.freeze([]), reviewStatus: KB.reviewStatus
+        }));
+      }
+      return cards.get(key);
+    });
+  }
+
   const byId = new Map(rows.map(row => [row.id, row]));
   root.DOCUTIS_DERMO_QUESTIONS = Object.freeze({
-    schemaVersion: 1, reviewStatus: KB.reviewStatus, SCREENS, STATES, questions: Object.freeze(rows), get: id => byId.get(id) || null
+    schemaVersion: 1, reviewStatus: KB.reviewStatus, SCREENS, STATES, recognitionCards, questions: Object.freeze(rows), get: id => byId.get(id) || null
   });
 })(typeof window !== "undefined" ? window : globalThis);

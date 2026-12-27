@@ -12,7 +12,7 @@
   const STATUSES = Object.freeze(["answered", ...Object.keys(Q.STATES)]);
   const CONFIDENCE = X.CONFIDENCE;
   // Only these fields enter a session. Everything else, above all diagnosis data, is dropped and named.
-  const CONTEXT_FIELDS = Object.freeze(["caseId", "anatomicalSite", "modalities", "polarisation", "requestedPathway", "depth", "language"]);
+  const CONTEXT_FIELDS = Object.freeze(["caseId", "anatomicalSite", "modalities", "polarisation", "requestedPathway", "depth", "language", "presentation"]);
 
   class EngineError extends Error {
     constructor(code, message) { super(message); this.name = "DermoscopyEngineError"; this.code = code; }
@@ -38,6 +38,7 @@
       caseId: typeof input.caseId === "string" ? input.caseId : null,
       siteCode: P.siteCode(input.anatomicalSite), modalities,
       polarisation: ["polarised", "non_polarised"].includes(input.polarisation) ? input.polarisation : "unknown",
+      presentation: input.presentation === "cards" ? "cards" : "standard",
       requestedPathway: requested, depth: input.depth === "deep" ? "deep" : "routine", language: lang(input.language)
     };
   }
@@ -67,6 +68,10 @@
         return answer && answer.status === "answered" && answer.values.some(value => rule.in.includes(value));
       });
     });
+    if (context.presentation === "cards") {
+      const start = rows.filter(row => row.screen === "context" || row.screen === "overview" || row.id === "acral-pores");
+      return { pathway, questions: quality === "inadequate" ? start : start.concat(Q.recognitionCards(pathway.id)) };
+    }
     const order = Q.SCREENS.map(row => row.id);
     return { pathway, questions: rows.slice().sort((a, b) => order.indexOf(a.screen) - order.indexOf(b.screen) || Q.questions.indexOf(a) - Q.questions.indexOf(b)) };
   }
@@ -133,9 +138,10 @@
   function submitObservation(session, observation) {
     check(session);
     if (!observation || typeof observation !== "object") fail("INVALID_ANSWER", "Observation must be an object");
-    const question = Q.get(observation.questionId);
+    const current = active(session.context, session.answers).questions;
+    const question = current.find(row => row.id === observation.questionId) || Q.get(observation.questionId);
     if (!question) fail("UNKNOWN_QUESTION", "Unknown question: " + observation.questionId);
-    if (!active(session.context, session.answers).questions.includes(question)) fail("QUESTION_NOT_ACTIVE", "Not part of the current path: " + question.id);
+    if (!current.includes(question)) fail("QUESTION_NOT_ACTIVE", "Not part of the current path: " + question.id);
     const old = session.answers[question.id], clean = normalise(question, observation);
     const answers = { ...session.answers, [question.id]: {
       // A learner answer is an observation. It carries no evidence level and cannot become a case finding.
@@ -232,6 +238,10 @@
 
   root.DOCUTIS_DERMOSCOPY_ENGINE = Object.freeze({
     version: VERSION, schemaVersion: SCHEMA, reviewStatus: KB.reviewStatus, purpose: "education_only", languages: KB.languages, EngineError,
+    getQuestions(session, language) {
+      check(session);
+      return active(session.context,session.answers).questions.map(q => present(q,session,language));
+    },
     createSession, getAvailablePathways, getNextQuestion, getScreen, submitObservation, goBack, goTo, getProgress, resetSession,
     getStructure, getComparison, getRecognitionTips,
     getCaseEvidence, revealCase: E.reveal, getEducationalFeedback, validateEvidence: E.validate,

@@ -3,7 +3,7 @@
 html.ac-dark { color-scheme:dark }
 body {
   margin:0;
-  font:16px/1.5 system-ui,-apple-system,sans-serif;
+  font:16px/1.5 system-ui,-apple-system,"DejaVu Sans",sans-serif;
   overflow-wrap:anywhere;
   -webkit-text-size-adjust:100%;
 }
@@ -342,4 +342,55 @@ footer { padding:18px 0 max(36px,env(safe-area-inset-bottom)); font-size:.82rem 
   .gd-s2-btns { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
   .gd-s2-btns button { font-size:.76rem; padding:6px 4px }
   .gd-answers { grid-template-columns:1fr }
+}
+
+/* One observation at a time */
+.gd-choices {display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+.gd-choices button,.gd-s2-btns button {justify-content:center;text-align:center;line-height:1.25}
+.gd-choices button:last-child:nth-child(odd) {grid-column:1/-1}
+.gd-target {display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px}
+.gd-target h2 {font-size:1.12rem;margin:0 0 5px}
+.gd-target p {font-size:.94rem;line-height:1.38;margin:0}
+.gd-target .gdp-icon {width:96px;height:96px}
+img.gdp-icon {border-radius:15%}
+.gd-lesson>.gdp-icon,.gd-why-box>.gdp-icon {width:min(75%,320px);margin:12px auto}
+.gd-pair {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.gd-pair figure {margin:0;font-size:.88rem}
+.gd-pair img,.gdp-card summary .gdp-icon {width:100%}
+.gd-outcome {padding:12px;border-radius:14px;background:var(--ac-paper)}
+.gd-lesson,.gd-lib-group {padding:10px 0}
+.gd-lib-group>summary {font-weight:700}
+.gd-drill>img.gdp-icon {width:136px;margin:auto}
+.gd-media .dv-bar [data-tool="canvas"],.gd-media .dv-bar [data-tool="annotation"] {display:none}
+.gd-media .dv-stage {height:48vh;max-height:460px}
+.gd-media .dv-credit[open] {max-height:96px;overflow:auto}
+.gd-work details {min-width:0}
+@media (max-width:860px) {
+  .gd-media,.gd-media.is-stage3 {position:sticky;top:0}
+  .gd-media .dv-stage,.gd-media.is-stage3 .dv-stage {height:29vh;max-height:270px;min-height:124px}
+  .gd-media .dv-bar button {min-height:38px;min-width:40px}
+  .gd-media .dv-credit summary {font-size:.76rem;padding:2px;min-height:0}
+  .gd-topbar {gap:4px}
+  .gd-case-meta {gap:4px}
+  .gd-actions {padding:5px 12px}
+  .gd-work {padding:12px}
+  .gd-work h2 {font-size:1.05rem;margin:0}
+  .gd-choices button,.gd-s2-btns button {padding:7px 4px;font-size:.86rem;min-height:44px}
+  .gd-target {gap:10px;grid-template-columns:82px 1fr}
+  .gd-target .gdp-icon {width:82px;height:82px}
+  .gd-target p {font-size:.88rem}
+  .gd-layout {grid-template-columns:minmax(0,1fr)}
+  .gd-media {max-height:58vh;overflow:auto}
+  .gd-choices {grid-template-columns:1fr 1fr}
+  .gd-choices button:only-child {grid-column:1/-1}
+  .gd-stages {grid-template-columns:1.36fr 1fr 1fr}
+  .gd-stages li {font-size:clamp(.665rem,3vw,.76rem)}
+  .gd-s2-btns button {font-size:clamp(.7rem,3.25vw,.84rem);padding:5px 2px;overflow-wrap:normal}
+  .gd-subprogress {gap:12px}
+  .gd-subbars span {margin-left:3px}
+  .gd-topbar .ghost {min-height:34px}
+  .gd-media .dv-bar {min-height:42px}
+  .gd-work .gd-choices button {font-size:.82rem}
+  .gd-s2-btns {grid-template-columns:1fr 1.1fr 1fr}
+  .gd-media .dv-bar {justify-content:center}
 }
