@@ -130,7 +130,8 @@
     return;
   }
 
-  // Standalone 2.0 API for older consumers without the 2.1 engine.
+  // Preserve the CommonJS 2.0 contract only. Never run a fallback decision path in the reader.
+  if (typeof module === "undefined" || !module.exports) return;
   // Pathway selection depends ONLY on documented anatomical site and learner's pigmentation observation.
   function detectPathway(siteGroup, pigmentationAnswer) {
     if (siteGroup === "nail") return "nail";

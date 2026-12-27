@@ -619,6 +619,7 @@
   }
 
   function renderStage3PreReveal(workPanel, navBar) {
+    workPanel.classList.add("gd-synthesis");
 
     el(workPanel, "h2", t("What is your most likely diagnosis?", "En olası tanınız nedir?", "Was ist Ihre wahrscheinlichste Diagnose?"));
 
@@ -648,7 +649,7 @@
     }
 
     btn(navBar, "← " + t("Structures", "Yapılar", "Strukturen"), back);
-    revealBtn = btn(navBar, t("Reveal & review", "Yanıtı gör ve değerlendir", "Auflösen & auswerten"), () => {
+    revealBtn = btn(navBar, t("Reveal answer", "Yanıtı göster", "Auflösen"), () => {
       if (state.revealed) return;
       state.revealed = true;
       recordAttempt();
@@ -820,7 +821,7 @@
     });
 
     const layout = el(page, "div", null, "gd-layout");
-    const media = el(layout, "section", null, "panel gd-media" + (stage === 2 && state.revealed ? " is-stage3" : ""));
+    const media = el(layout, "section", null, "panel gd-media" + (stage === 2 && !state.revealed ? " is-choice" : ""));
 
     const hasClinical = !!(item.clinical && !window.DOCUTIS_QUARANTINE.isHidden(item.clinical.src));
     if (hasClinical && stage === 2) {

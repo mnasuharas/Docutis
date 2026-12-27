@@ -329,8 +329,6 @@ footer { padding:18px 0 max(36px,env(safe-area-inset-bottom)); font-size:.82rem 
   .gd-media .dv-bar { padding:2px 4px; gap:2px; flex-wrap:nowrap }
   .gd-media .dv-bar button { min-width:34px; min-height:34px; padding:4px 5px }
   .gd-media .dv-credit { margin:4px 2px 0; font-size:.74rem }
-  .gd-media.is-stage3 { position:static }
-  .gd-media.is-stage3 .dv-stage { max-height:36dvh }
   .gd-work { padding:12px 14px; gap:8px }
   .gd-opt-btn { min-height:46px; padding:10px 12px }
   .gd-stages li { font-size:clamp(.7rem,3vw,.82rem) }
@@ -366,8 +364,7 @@ img.gdp-icon {border-radius:15%}
 .gd-media .dv-credit[open] {max-height:96px;overflow:auto}
 .gd-work details {min-width:0}
 @media (max-width:860px) {
-  .gd-media,.gd-media.is-stage3 {position:sticky;top:0}
-  .gd-media .dv-stage,.gd-media.is-stage3 .dv-stage {height:29vh;max-height:270px;min-height:124px}
+  .gd-media .dv-stage {height:29vh;max-height:270px;min-height:124px}
   .gd-media .dv-bar button {min-height:38px;min-width:40px}
   .gd-media .dv-credit summary {font-size:.76rem;padding:2px;min-height:0}
   .gd-topbar {gap:4px}
@@ -381,6 +378,12 @@ img.gdp-icon {border-radius:15%}
   .gd-target p {font-size:.88rem}
   .gd-layout {grid-template-columns:minmax(0,1fr)}
   .gd-media {max-height:58vh;overflow:auto}
+  .gd-media.is-choice .dv-stage {height:22vh}
+  .gd-synthesis {padding:10px;gap:6px}
+  .gd-synthesis h3 {font-size:.85rem;margin:4px 0 0}
+  .gd-synthesis .gd-dx-list {gap:4px}
+  .gd-synthesis .gd-opt-btn {min-height:44px;padding:6px 9px;line-height:1.25}
+  .gd-synthesis .gd-opt-btn strong {font-size:.86rem}
   .gd-choices {grid-template-columns:1fr 1fr}
   .gd-choices button:only-child {grid-column:1/-1}
   .gd-stages {grid-template-columns:1.36fr 1fr 1fr}
