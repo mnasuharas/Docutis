@@ -28,7 +28,7 @@
   const P = (id, name, summary, d) => Object.freeze({ id, name, summary, reviewStatus: "clinician review required", ...d });
   const PATHWAYS = Object.freeze([
     P("general_pigmented", t("Pigmented lesion", "Pigmentli lezyon", "Pigmentierte Läsion"),
-      t("Colour and symmetry first, then elementary structures, then clues.", "Önce renk ve simetri, sonra temel yapılar, sonra ipuçları.", "Erst Farbe und Symmetrie, dann Grundstrukturen, dann Hinweise."),
+      t("Color and symmetry first, then elementary structures, then clues.", "Önce renk ve simetri, sonra temel yapılar, sonra ipuçları.", "Erst Farbe und Symmetrie, dann Grundstrukturen, dann Hinweise."),
       { sites: Object.freeze(["trunk_extremity", "scalp", "head_neck", "foot_hand_unspecified", "unknown"]), basis: Object.freeze(["revised pattern analysis", "chaos and clues"]),
         referenceIds: Object.freeze(["kittler-terminology-2016", "weber-dermatoscopy-2018", "carrera-criteria-2016"]) }),
     P("nonpigmented", t("Pink or non-pigmented lesion", "Pembe veya pigmentsiz lezyon", "Rosa oder nicht pigmentierte Läsion"),
@@ -36,7 +36,7 @@
       { sites: Object.freeze([]), basis: Object.freeze(["prediction without pigment"]),
         referenceIds: Object.freeze(["rosendahl-prediction-2014", "menzies-hypomelanotic-2008", "argenziano-vessels-2004"]) }),
     P("facial_pigmented", t("Pigmented lesion of the face", "Yüzde pigmentli lezyon", "Pigmentierte Läsion im Gesicht"),
-      t("Follicular openings and grey colour lead. Signs of benign lesions are checked as well.", "Folikül açıklıkları ve gri renk öndedir. İyi huylu lezyon bulgularına da bakılır.", "Follikelöffnungen und Grau stehen vorn. Auch Zeichen gutartiger Läsionen werden geprüft."),
+      t("Follicular openings and gray color lead. Signs of benign lesions are checked as well.", "Folikül açıklıkları ve gri renk öndedir. İyi huylu lezyon bulgularına da bakılır.", "Follikelöffnungen und Grau stehen vorn. Auch Zeichen gutartiger Läsionen werden geprüft."),
       { sites: Object.freeze(["face"]), basis: Object.freeze(["facial criteria", "inverse approach"]),
         referenceIds: Object.freeze(["schiffner-lm-2000", "tschandl-facial-2015", "lallas-lm-pak-2016", "lallas-inverse-2021"]) }),
     P("acral", t("Palm or sole", "Avuç içi veya ayak tabanı", "Handfläche oder Fußsohle"),
@@ -47,8 +47,8 @@
       t("Lines or blood first, then regularity, then plate and surrounding skin.", "Önce çizgi mi kan mı, sonra düzenlilik, sonra plak ve çevre deri.", "Erst Linien oder Blut, dann Regelmäßigkeit, dann Platte und umgebende Haut."),
       { sites: Object.freeze(["nail"]), basis: Object.freeze(["nail pigmentation criteria"]),
         referenceIds: Object.freeze(["ronger-nail-2002", "benati-nail-2017", "koga-nail-2011", "braun-nail-2007"]) }),
-    P("keratinising", t("Scaly or keratinising lesion", "Skuamlı veya keratinize lezyon", "Schuppende oder verhornende Läsion"),
-      t("Keratin signs first, then vessels and haemorrhage.", "Önce keratin bulguları, sonra damarlar ve kanama.", "Erst Keratinzeichen, dann Gefäße und Blutung."),
+    P("keratinising", t("Scaly or keratinizing lesion", "Skuamlı veya keratinize lezyon", "Schuppende oder verhornende Läsion"),
+      t("Keratin signs first, then vessels and hemorrhage.", "Önce keratin bulguları, sonra damarlar ve kanama.", "Erst Keratinzeichen, dann Gefäße und Blutung."),
       { sites: Object.freeze([]), basis: Object.freeze(["keratin clues"]),
         referenceIds: Object.freeze(["rosendahl-scc-2012", "lin-nodular-scc-2014", "zalaudek-progression-2012", "zalaudek-facial-ak-2006"]) }),
     P("vascular", t("Red or purple lesion", "Kırmızı veya mor lezyon", "Rote oder violette Läsion"),
@@ -56,7 +56,7 @@
       { sites: Object.freeze([]), basis: Object.freeze(["lacunar pattern with safety checks"]),
         referenceIds: Object.freeze(["rosendahl-prediction-2014", "zaballos-angiokeratoma-2007", "zaballos-pyogenic-2010"]) }),
     P("mucosal", t("Mucosal lesion", "Mukozal lezyon", "Schleimhautläsion"),
-      t("Colours first, then structureless zones. Evidence is limited.", "Önce renkler, sonra yapısız alanlar. Kanıt sınırlıdır.", "Erst Farben, dann strukturlose Zonen. Die Evidenz ist begrenzt."),
+      t("Colors first, then structureless zones. Evidence is limited.", "Önce renkler, sonra yapısız alanlar. Kanıt sınırlıdır.", "Erst Farben, dann strukturlose Zonen. Die Evidenz ist begrenzt."),
       { sites: Object.freeze(["mucosa"]), basis: Object.freeze(["mucosal colour and structure criteria"]), limitedEvidence: true,
         referenceIds: Object.freeze(["blum-mucosa-2011"]) })
   ]);

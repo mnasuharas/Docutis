@@ -79,10 +79,13 @@
      It references existing record fields and keeps their wording. */
   function reveal(evidence, record) {
     if (!evidence || evidence.caseId !== record.id) throw new Error("Evidence and record belong to different cases");
+    // One source writes the recorded label with an addition in brackets and the differential without it.
+    const options = (record.differentials || []).map(row => row.diagnosis);
+    const recorded = options.find(name => name === record.diagnosisLabel) || options.find(name => record.diagnosisLabel.startsWith(name + " (")) || null;
     return Object.freeze({
       ...evidence, revealed: true, diagnosisLabel: record.diagnosisLabel, diseaseId: record.diseaseId,
       differentials: Object.freeze((record.differentials || []).map(row => Object.freeze({
-        diagnosis: row.diagnosis, isRecordedDiagnosis: row.diagnosis === record.diagnosisLabel,
+        diagnosis: row.diagnosis, isRecordedDiagnosis: row.diagnosis === recorded,
         supporting: Object.freeze([...(row.supportingFeatures || [])]),
         contradicting: Object.freeze([...(row.contradictingFeatures || [])]),
         distinction: row.teachingDistinction || null

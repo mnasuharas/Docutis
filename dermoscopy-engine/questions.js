@@ -80,13 +80,13 @@
   // ---------------------------------------------------------------- level 1
   const SKIN = ["general_pigmented", "nonpigmented", "facial_pigmented", "acral", "keratinising", "vascular"];
   Q("pigment", "overview", "single", SKIN,
-    t("Which colour group dominates?", "Hangi renk grubu baskın?", "Welche Farbgruppe überwiegt?"), {
+    t("Which color group dominates?", "Hangi renk grubu baskın?", "Welche Farbgruppe überwiegt?"), {
       options: [
-        option("melanin", t("Brown, black, grey or blue", "Kahverengi, siyah, gri veya mavi", "Braun, Schwarz, Grau oder Blau")),
+        option("melanin", t("Brown, black, gray or blue", "Kahverengi, siyah, gri veya mavi", "Braun, Schwarz, Grau oder Blau")),
         option("red_purple", t("Red to purple only", "Yalnızca kırmızı-mor", "Nur Rot bis Violett")),
-        option("no_pigment", t("Pink or skin-coloured, no brown", "Pembe veya ten rengi, kahverengi yok", "Rosa oder hautfarben, kein Braun"))
+        option("no_pigment", t("Pink or skin-colored, no brown", "Pembe veya ten rengi, kahverengi yok", "Rosa oder hautfarben, kein Braun"))
       ],
-      hint: t("Look for small brown or grey remnants at the edge before you exclude pigment.", "Pigmenti dışlamadan önce kenarda küçük kahverengi veya gri kalıntı ara.", "Suche am Rand kleine braune oder graue Reste, bevor du Pigment ausschließt.")
+      hint: t("Look for small brown or gray remnants at the edge before you exclude pigment.", "Pigmenti dışlamadan önce kenarda küçük kahverengi veya gri kalıntı ara.", "Suche am Rand kleine braune oder graue Reste, bevor du Pigment ausschließt.")
     });
   Q("keratin-visible", "overview", "yes_no", ["nonpigmented", "keratinising"],
     t("Is thick scale, a horny plug or a white ring visible?", "Kalın skuam, boynuzsu tıkaç veya beyaz halka görülüyor mu?", "Sind dicke Schuppen, ein Hornpfropf oder ein weißer Ring sichtbar?"),
@@ -95,14 +95,14 @@
     t("Are the structures arranged symmetrically?", "Yapılar simetrik dağılıyor mu?", "Sind die Strukturen symmetrisch angeordnet?"),
     { hint: t("Judge what lies inside, not the outline.", "Dış sınırı değil, iç yapıyı değerlendir.", "Beurteile das Innere, nicht den Umriss.") });
   Q("symmetry-colour", "overview", "yes_no", ["general_pigmented", "facial_pigmented", "acral", "mucosal"],
-    t("Are the colours arranged symmetrically?", "Renkler simetrik dağılıyor mu?", "Sind die Farben symmetrisch verteilt?"));
+    t("Are the colors arranged symmetrically?", "Renkler simetrik dağılıyor mu?", "Sind die Farben symmetrisch verteilt?"));
   Q("colours", "overview", "multiple", ["general_pigmented", "facial_pigmented", "mucosal"],
-    t("Which colours do you see?", "Hangi renkleri görüyorsun?", "Welche Farben siehst du?"), {
+    t("Which colors do you see?", "Hangi renkleri görüyorsun?", "Welche Farben siehst du?"), {
       noNone: true, options: [
         option("light_brown", t("Light brown", "Açık kahverengi", "Hellbraun")),
         option("dark_brown", t("Dark brown", "Koyu kahverengi", "Dunkelbraun")),
         option("black", t("Black", "Siyah", "Schwarz")),
-        option("gray", t("Grey", "Gri", "Grau")),
+        option("gray", t("Gray", "Gri", "Grau")),
         option("blue", t("Blue", "Mavi", "Blau")),
         option("red_pink", t("Red or pink", "Kırmızı veya pembe", "Rot oder Rosa")),
         option("white", t("White", "Beyaz", "Weiß")),
@@ -126,7 +126,7 @@
         option("circles", t("Circles", "Halkalar", "Kreise")),
         option("structureless", KB.FAMILIES.structureless), option("white", KB.FAMILIES.white), option("vessels", KB.FAMILIES.vessels)
       ],
-      hint: t("Move from the centre to the edge and name elements only.", "Merkezden kenara ilerle ve yalnızca öğeleri adlandır.", "Gehe vom Zentrum zum Rand und benenne nur Elemente.")
+      hint: t("Move from the center to the edge and name elements only.", "Merkezden kenara ilerle ve yalnızca öğeleri adlandır.", "Gehe vom Zentrum zum Rand und benenne nur Elemente.")
     });
   Q("facial-follicles", "structures", "multiple", ["facial_pigmented"],
     t("What do you see at and between the follicles?", "Foliküllerin çevresinde ve arasında ne görüyorsun?", "Was siehst du an und zwischen den Follikeln?"),
@@ -164,7 +164,7 @@
     t("Do you see sharply bordered red to purple clods?", "Keskin sınırlı kırmızı-mor kümeler görüyor musun?", "Siehst du scharf begrenzte rote bis violette Schollen?"),
     { structureId: "red-lacunae" });
   Q("mucosal-area", "structures", "yes_no", ["mucosal"],
-    t("Is there an area without structure that contains blue, grey or white?", "Mavi, gri veya beyaz içeren yapısız bir alan var mı?", "Gibt es ein strukturloses Areal mit Blau, Grau oder Weiß?"),
+    t("Is there an area without structure that contains blue, gray or white?", "Mavi, gri veya beyaz içeren yapısız bir alan var mı?", "Gibt es ein strukturloses Areal mit Blau, Grau oder Weiß?"),
     { structureId: "mucosal-blue-gray-white-area" });
 
   // ---------------------------------------------------------------- level 3
@@ -185,7 +185,7 @@
       options: seen(["regular-globules", "irregular-globules", "peripheral-globules", "cobblestone-globules", "blue-gray-ovoid-nests", "blue-gray-dots-globules", "concentric-structures", "comedo-like-openings", "red-lacunae"])
     });
   Q("dots-kind", "detail", "multiple", G,
-    t("How are the dots placed and coloured?", "Noktaların yeri ve rengi nasıl?", "Wie sind die Punkte verteilt und gefärbt?"), {
+    t("How are the dots placed and colored?", "Noktaların yeri ve rengi nasıl?", "Wie sind die Punkte verteilt und gefärbt?"), {
       when: [{ question: "elements", in: ["dots"] }],
       options: seen(["regular-dots", "irregular-dots", "peripheral-black-dots-clods", "peppering", "linear-dots"])
     });
@@ -206,10 +206,10 @@
     });
   const VESSELS = ["dotted-vessels", "glomerular-vessels", "comma-vessels", "hairpin-vessels", "arborizing-vessels", "telangiectasia", "linear-irregular-vessels", "corkscrew-vessels", "crown-vessels", "polymorphous-vessels"];
   Q("vessels-general", "detail", "multiple", G,
-    t("Which vessels do you recognise?", "Hangi damarları tanıyorsun?", "Welche Gefäße erkennst du?"),
+    t("Which vessels do you recognize?", "Hangi damarları tanıyorsun?", "Welche Gefäße erkennst du?"),
     { when: [{ question: "elements", in: ["vessels"] }], options: seen(VESSELS) });
   Q("vessels-kind", "detail", "multiple", ["nonpigmented", "keratinising"],
-    t("Which vessels do you recognise?", "Hangi damarları tanıyorsun?", "Welche Gefäße erkennst du?"),
+    t("Which vessels do you recognize?", "Hangi damarları tanıyorsun?", "Welche Gefäße erkennst du?"),
     { options: seen(VESSELS), hint: t("If two or more types are clearly present, say so.", "İki veya daha fazla tip belirginse bunu belirt.", "Nenne es, wenn zwei oder mehr Typen klar vorhanden sind.") });
   Q("vessel-arrangement", "detail", "single", ["nonpigmented"],
     t("How are the vessels arranged?", "Damarlar nasıl dizilmiş?", "Wie sind die Gefäße angeordnet?"), {
@@ -230,7 +230,7 @@
   Q("nail-regularity", "detail", "single", ["nail"],
     t("How regular are the lines?", "Çizgiler ne kadar düzenli?", "Wie regelmäßig sind die Linien?"), {
       when: [{ question: "nail-lines", in: ["yes"] }], options: seen(["regular-nail-lines", "irregular-nail-lines"]),
-      hint: t("Compare colour, width, spacing and direction one by one.", "Renk, kalınlık, aralık ve yönü tek tek karşılaştır.", "Vergleiche Farbe, Breite, Abstand und Richtung einzeln.")
+      hint: t("Compare color, width, spacing and direction one by one.", "Renk, kalınlık, aralık ve yönü tek tek karşılaştır.", "Vergleiche Farbe, Breite, Abstand und Richtung einzeln.")
     });
   Q("nail-surroundings", "detail", "multiple", ["nail"],
     t("What do plate and surrounding skin show?", "Tırnak plağında ve çevre deride ne var?", "Was zeigen Platte und umgebende Haut?"),
@@ -238,7 +238,7 @@
   Q("vascular-checks", "detail", "multiple", ["vascular"],
     t("Does anything speak against red clods as the only structure?", "Kırmızı kümelerin tek yapı olmasına karşı bir bulgu var mı?", "Spricht etwas dagegen, dass rote Schollen die einzige Struktur sind?"), {
       options: [
-        option("brown_pigment", t("Brown or grey pigment", "Kahverengi veya gri pigment", "Braunes oder graues Pigment")),
+        option("brown_pigment", t("Brown or gray pigment", "Kahverengi veya gri pigment", "Braunes oder graues Pigment")),
         option("vessels_in_clods", t("Vessels inside the clods", "Kümelerin içinde damar", "Gefäße in den Schollen")),
         ...seen(["ulceration", "white-collarette", "shiny-white-streaks"])
       ]
@@ -248,7 +248,7 @@
   Q("distribution", "synthesis", "single", ["general_pigmented"],
     t("Where do the most striking structures lie?", "En dikkat çeken yapılar nerede?", "Wo liegen die auffälligsten Strukturen?"), {
       options: [
-        option("even", t("Evenly throughout", "Her yerde eşit", "Gleichmäßig verteilt")), option("central", t("In the centre", "Merkezde", "Im Zentrum")),
+        option("even", t("Evenly throughout", "Her yerde eşit", "Gleichmäßig verteilt")), option("central", t("In the center", "Merkezde", "Im Zentrum")),
         option("all_around", t("All around the edge", "Tüm kenar boyunca", "Rundum am Rand")), option("segment", t("In one segment", "Tek bir bölümde", "In einem Segment")),
         option("scattered", t("Scattered without order", "Düzensiz dağılmış", "Ungeordnet verstreut"))
       ]

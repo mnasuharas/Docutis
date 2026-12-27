@@ -108,6 +108,7 @@ test("no diagnosis leaks before the reveal in any language", () => {
     const after = engine.getEducationalFeedback(s, engine.revealCase(evidence, record));
     assert.equal(after.differential.diagnosis, record.diagnosisLabel);
     assert.equal(after.differential.options.length, record.differentials.length);
+    assert.equal(after.differential.options.filter(row => row.isRecordedDiagnosis).length, 1, id);
   }
 });
 

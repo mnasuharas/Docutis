@@ -7,7 +7,7 @@
   const t = (en, tr, de) => Object.freeze({ en, tr, de });
 
   const NOT_ASSESSABLE = Object.freeze({
-    light_mode: t("The record does not state whether polarised light was used.", "Kayıtta polarize ışık kullanılıp kullanılmadığı belirtilmemiştir.", "Der Fall gibt nicht an, ob polarisiertes Licht verwendet wurde."),
+    light_mode: t("The record does not state whether polarized light was used.", "Kayıtta polarize ışık kullanılıp kullanılmadığı belirtilmemiştir.", "Der Fall gibt nicht an, ob polarisiertes Licht verwendet wurde."),
     change: t("Change over time cannot be read from one frame.", "Zaman içindeki değişim tek görüntüden okunamaz.", "Veränderungen im Verlauf sind aus einem Bild nicht ablesbar."),
     palpation: t("Firmness and elevation cannot be felt in an image.", "Sertlik ve kabarıklık görüntüde elle değerlendirilemez.", "Konsistenz und Erhabenheit lassen sich im Bild nicht tasten."),
     other_nails: t("The other nails are not shown.", "Diğer tırnaklar gösterilmemiştir.", "Die übrigen Nägel sind nicht abgebildet."),
@@ -48,7 +48,7 @@
     M("case-g26-04", "acral", {
       questions: ["pigment", "acral-pores", "acral-lines", "acral-areas"], compare: [["milky-red-areas", "hemorrhagic-structureless-area"], ["parallel-ridge-pattern", "parallel-furrow-pattern"]],
       points: ["tp-g26-04a", "tp-g26-04b"], blind: ["light_mode", "change", "under_blood"], missing: ["spatial", "histology"], review: ["source_strength"],
-      limit: t("The source relies on follow-up, not on tissue. A colour that fits blood does not clear the skin below.", "Kaynak dokuya değil izleme dayanır. Kana uyan renk, altındaki deriyi aklamaz.", "Die Quelle stützt sich auf Verlauf statt Gewebe. Eine Blutfarbe entlastet die Haut darunter nicht.")
+      limit: t("The source relies on follow-up, not on tissue. A color that fits blood does not clear the skin below.", "Kaynak dokuya değil izleme dayanır. Kana uyan renk, altındaki deriyi aklamaz.", "Die Quelle stützt sich auf Verlauf statt Gewebe. Eine Blutfarbe entlastet die Haut darunter nicht.")
     }),
     M("case-g27-05", "nail", {
       questions: ["nail-lines", "nail-blood", "nail-regularity", "nail-surroundings"], compare: [["regular-nail-lines", "irregular-nail-lines"]],
@@ -88,7 +88,7 @@
     M("case-g26-07", "nail", {
       questions: ["nail-lines", "nail-blood", "nail-regularity", "nail-surroundings"], compare: [["regular-nail-lines", "irregular-nail-lines"], ["hemorrhagic-structureless-area", "longitudinal-nail-plate-lines"]],
       points: ["tp-g26-07a", "tp-g26-07b"], blind: ["light_mode", "change", "other_nails"], missing: ["spatial", "histology", "regularity"], review: ["source_strength"],
-      limit: t("Colour below the free edge is recorded as uncertain and must not be taught as skin pigment.", "Serbest kenar altındaki renk belirsiz olarak kayıtlıdır ve deri pigmenti olarak öğretilmemelidir.", "Die Farbe unter dem freien Rand ist als unsicher vermerkt und darf nicht als Hautpigment gelehrt werden.")
+      limit: t("Color below the free edge is recorded as uncertain and must not be taught as skin pigment.", "Serbest kenar altındaki renk belirsiz olarak kayıtlıdır ve deri pigmenti olarak öğretilmemelidir.", "Die Farbe unter dem freien Rand ist als unsicher vermerkt und darf nicht als Hautpigment gelehrt werden.")
     })
   ]);
   const byId = new Map(cases.map(row => [row.caseId, row]));
