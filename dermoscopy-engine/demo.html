@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dermoscopy engine test page</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem}
+header{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;border-bottom:1px solid;padding-bottom:1rem}
+label{display:block}
+fieldset{border:1px solid;border-radius:.5rem;margin:1rem 0;padding:.75rem 1rem}
+legend{font-weight:600}
+.option{padding:.35rem 0}
+button,select{font:inherit;min-height:2.75rem;padding:.3rem .8rem}
+img{max-width:100%;height:auto}
+li{margin:.4rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+.note{font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Dermoscopy engine test page</h1>
+<p class="note">For testing the engine only. This is not the Guided Dermoscopy interface and stores nothing. Educational draft, clinician review required.</p>
+<header>
+<label>Case <select id="case"></select></label>
+<label>Language <select id="language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option></select></label>
+<label>Depth <select id="depth"><option value="routine">Routine</option><option value="deep">Deep</option></select></label>
+<button id="reset" type="button">Start again</button>
+</header>
+<main id="main" aria-live="polite"></main>
+<details><summary>Session data</summary><pre id="state"></pre></details>
+
+<script src="../image-quarantine.js"></script>
+<script src="../pattern-data.js"></script>
+<script src="../case-chunks/goal-25.js"></script>
+<script src="../case-chunks/goal-26.js"></script>
+<script src="../case-chunks/goal-27.js"></script>
+<script src="../case-chunks/m20261224.js"></script>
+<script src="bibliography.js"></script>
+<script src="knowledge-base.js"></script>
+<script src="structure-comparisons.js"></script>
+<script src="evidence.js"></script>
+<script src="pathways.js"></script>
+<script src="questions.js"></script>
+<script src="feedback.js"></script>
+<script src="performance.js"></script>
+<script src="eligibility.js"></script>
+<script src="pilot-map.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  "use strict";
+  const engine = window.DOCUTIS_DERMOSCOPY_ENGINE, records = window.DOCUTIS_CASE_DETAILS, $ = id => document.getElementById(id);
+  const main = $("main");
+  let session, revealed = false;
+  const el = (parent, tag, text, attributes) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    Object.entries(attributes || {}).forEach(([key, value]) => node.setAttribute(key, value));
+    parent.appendChild(node);
+    return node;
+  };
+  // Neutral labels: case titles could give hints.
+  window.DOCUTIS_DERMO_PILOT.ids.forEach((id, i) => el($("case"), "option", "Pilot " + (i + 1), { value: id }));
+
+  function start() {
+    const record = records[$("case").value];
+    revealed = false;
+    session = engine.createSession({
+      caseId: record.id, anatomicalSite: record.patientContext.anatomicalSite, modalities: record.images.map(image => image.type),
+      depth: $("depth").value, language: $("language").value
+    });
+    draw();
+  }
+  function question(q) {
+    const form = el(main, "form"), box = el(form, "fieldset");
+    el(box, "legend", q.text);
+    if (q.hint) el(box, "p", q.hint, { class: "note" });
+    const old = q.previousAnswer, multiple = q.type === "multiple";
+    const add = (id, label, state) => {
+      const row = el(box, "label", "", { class: "option" });
+      const input = el(row, "input", "", { type: multiple && !state ? "checkbox" : "radio", name: state && multiple ? "state" : "answer", value: id });
+      input.checked = !!old && (old.status === id || old.values.includes(id));
+      row.append(" " + label);
+    };
+    q.options.forEach(row => add(row.id, row.label));
+    q.states.forEach(row => add(row.id, row.label, true));
+    const error = el(form, "p", "", { role: "alert" });
+    el(form, "button", "Submit", { type: "submit" });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const picked = [...form.querySelectorAll("input:checked")].map(input => input.value), state = picked.find(id => q.states.some(row => row.id === id));
+      try { session = engine.submitObservation(session, { questionId: q.id, value: state || (multiple ? picked : picked[0]) }); draw(); }
+      catch (problem) { error.textContent = problem.message; }
+    });
+  }
+  function feedback() {
+    const record = records[session.context.caseId];
+    let evidence = engine.getCaseEvidence(record);
+    if (revealed) evidence = engine.revealCase(evidence, record);
+    const f = engine.getEducationalFeedback(session, evidence);
+    el(main, "h2", "Feedback");
+    ["confirmedObservations", "missedDocumented", "contradicted", "probableObservations", "uncertainObservations", "unassessable", "agreedAbsences", "notJudged", "notAsked", "documentedUncertain"].forEach(name => {
+      if (!f[name].length) return;
+      el(main, "h3", name);
+      const list = el(main, "ul");
+      f[name].forEach(row => el(list, "li", row.name + ": " + row.message + (row.note ? " " + row.note : "")));
+    });
+    if (f.distinctions.length) {
+      el(main, "h3", "distinctions");
+      const list = el(main, "ul");
+      f.distinctions.forEach(row => el(list, "li", row.structures.map(item => item.name).join(" / ") + ": " + row.keyDifference));
+    }
+    if (f.differential) {
+      el(main, "h3", "Recorded diagnosis: " + f.differential.diagnosis);
+      const list = el(main, "ul");
+      f.differential.options.forEach(row => el(list, "li", row.diagnosis + ": " + (row.distinction || "")));
+    } else el(main, "button", "Reveal the recorded diagnosis", { type: "button" }).addEventListener("click", () => { revealed = true; draw(); });
+    const pilot = engine.getPilotCase(session.context.caseId, session.context.language), limits = el(main, "ul", "", { class: "note" });
+    [pilot.limitation, ...f.limits.map(row => row.text), f.disclaimer].forEach(text => el(limits, "li", text));
+  }
+  function draw() {
+    main.textContent = "";
+    const record = records[session.context.caseId], image = record.images.find(row => row.type === "dermoscopy"), p = engine.getProgress(session);
+    el(main, "p", p.pathway + " · " + p.answered + "/" + p.total);
+    // The stored alternative text is not used before the answer, because it can describe findings.
+    el(main, "img", "", { src: "../" + image.src, alt: "Dermoscopic image of the selected pilot case" });
+    // The attribution names the article, so it follows the reveal.
+    if (revealed) el(main, "p", image.attribution, { class: "note" });
+    else el(main, "p", image.license + ". Source shown after the reveal.", { class: "note" });
+    const next = engine.getNextQuestion(session);
+    if (next) question(next); else feedback();
+    if (p.answered) el(main, "button", "Back", { type: "button" }).addEventListener("click", () => { session = engine.goBack(session); draw(); });
+    $("state").textContent = JSON.stringify(session, null, 1);
+  }
+  ["case", "language", "depth"].forEach(id => $(id).addEventListener("change", start));
+  $("reset").addEventListener("click", start);
+  start();
+}());
+</script>
+</body>
+</html>
