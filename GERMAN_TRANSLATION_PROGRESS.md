@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Focus teaching feedback checkpoint (2026-12-27)
+
+- German post-answer Focus feedback now joins the separately translated title and prose of the stored teaching point instead of falling back to the concatenated English source. The current case corpus contains 421 titled teaching-point rows with both translations. The source feedback model, selection, scoring, original data and EN/TR rendering remain unchanged. This checkpoint covers this feedback subsection only.
+
 ## Reference source types checkpoint (2026-12-26)
 
 - Localized the missing official-classification type in the source disclosure. All six source types used by the current 100 reference records now have German display labels, including 135 official-classification reference occurrences. Original publication titles, bibliographic values, source URLs and clinical/review data remain unchanged.

@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-focus-dx-20261226b";
+const VERSION = "docutis-sw-de-focus-feedback-20261227";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";

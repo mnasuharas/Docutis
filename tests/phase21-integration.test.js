@@ -112,6 +112,29 @@ test("Focus choices and structured 5-question feedback cover all 223 cases witho
   assert.equal(focus.sanitizePreRevealText("Small brown macule on the thigh", { diagnosisLabel: "Melanoma in situ" }), "Small brown macule on the thigh");
 });
 
+test("German Focus feedback joins localized teaching title and body without changing the model or EN/TR presentation", () => {
+  const cases = loadCaseData().cases;
+  const ctx = vm.createContext({ window: { DOCUTIS_LOCALE: { refresh() {} } } });
+  for (const file of ["german-case-locale.js", "german-locale.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), ctx);
+  const dictionary = ctx.window.DOCUTIS_GERMAN_LOCALE;
+  const translate = text => dictionary[text] || text;
+  let count = 0;
+  for (const item of cases) for (const point of item.teachingPoints || []) {
+    if (!point.title || !point.text) continue;
+    const line = point.title + ": " + point.text;
+    const model = focus.buildFeedbackModel(item);
+    assert.ok(model.whyThisDiagnosis.includes(line));
+    const rendered = focus.localizedTeachingFeedback(line, item.teachingPoints, "de", translate);
+    assert.equal(rendered, dictionary[point.title] + ": " + dictionary[point.text], item.id);
+    assert.equal(focus.localizedTeachingFeedback(line, item.teachingPoints, "en", x => x), line);
+    assert.equal(focus.localizedTeachingFeedback(line, item.teachingPoints, "tr", x => x === line ? "existing Turkish rendering" : x), "existing Turkish rendering");
+    count++;
+  }
+  assert.ok(count >= 421);
+  assert.equal(focus.localizedTeachingFeedback("Other text", [], "de", x => x), "Other text");
+  assert.equal(focus.localizedTeachingFeedback("Title: Missing body", [{title:"Title",text:"Missing body"}], "de", x => x === "Title" ? "Titel" : x), "Title: Missing body");
+});
+
 test("Atlas reusable template renders all 13 sections for melanoma and omits missing sections without fabrication", () => {
   const caseData = loadCaseData();
   const patternData = loadPatternData();
