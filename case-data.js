@@ -6322,7 +6322,7 @@ Object.freeze({
                               id: "img-g18-06",
                               src: "assets/media/cases/case-11-clinical.jpg",
                               dimensions: {
-                                            width: 1400,
+                                            width: 1100,
                                             height: 580
                                           },
                               alt: "Clinical photograph of a shiny red nodule next to a small dark brown macule, inside a black marker line. The ruler has been removed. No diagnosis is included.",

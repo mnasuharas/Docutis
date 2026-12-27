@@ -8355,7 +8355,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
 
 ## case: Red nodule beside a dark macule (`case-g18-06`)
 
-- **Exact fingerprint:** `sha256-v1:9e19965e52b3b102396b211641d852fd7a3db03387f11c18d91b7a1b5aa4e98f`
+- **Exact fingerprint:** `sha256-v1:9e1abc0c00f3b4af49abd0a3b3e44d6715deb3d71a1f2655dd14d720a4aa504c`
 - **Schema version:** 1
 - **Reviewable sections:** `images`, `observations`, `interpretations`, `dermoscopic-features`, `differentials`, `diagnostic-ground-truth`, `teaching-points`, `safety-notice`, `provenance`
 - **Mapped evidence sources:**
@@ -8409,7 +8409,7 @@ For every review unit, select exactly one verdict: `approved`, `approved_with_mi
       "id": "img-g18-06",
       "src": "assets/media/cases/case-11-clinical.jpg",
       "dimensions": {
-        "width": 1400,
+        "width": 1100,
         "height": 580
       },
       "alt": "Clinical photograph of a shiny red nodule next to a small dark brown macule, inside a black marker line. The ruler has been removed. No diagnosis is included.",
