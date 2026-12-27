@@ -1,21 +1,64 @@
 .gdp-icon { display:block; flex:none; max-width:100%; height:auto }
-.gdp-card { color:var(--ac-ink); min-width:0; overflow-wrap:anywhere; font-size:1rem; line-height:1.4 }
+.gdp-card { color:var(--ac-ink); min-width:0; overflow-wrap:anywhere; font-size:1rem; line-height:1.45 }
 .gdp-card > summary {
-  display:grid; grid-template-columns:clamp(42px,11vw,58px) minmax(0,1fr) 22px;
+  display:grid; grid-template-columns:clamp(42px,11vw,54px) minmax(0,1fr) 22px;
   align-items:center; gap:10px; font-weight:650; cursor:pointer; min-height:48px;
-  padding:6px 4px; list-style:none; text-align:start;
+  padding:8px 4px; list-style:none; text-align:start;
 }
 .gdp-card > summary::-webkit-details-marker { display:none }
 .gdp-card > summary::after {
   content:""; width:8px; height:8px; border:solid var(--ac-action); border-width:0 2px 2px 0;
-  transform:rotate(45deg); justify-self:center; margin-bottom:5px;
+  transform:rotate(45deg); justify-self:center; margin-bottom:4px;
 }
-.gdp-card[open] > summary::after { transform:rotate(225deg); margin:5px 0 0 }
-.gdp-card :is(summary,a):focus-visible { outline:3px solid var(--ac-action); outline-offset:2px; border-radius:8px }
-.gdp-body { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; padding:14px; border-radius:14px; background:var(--ac-paper); text-align:start }
-.gdp-body figure { margin:0; flex:0 1 116px; text-align:center; color:var(--ac-muted); font-size:.82rem }
-.gdp-body .gdp-icon { width:100% }
-.gdp-body > div { flex:1 1 154px; min-width:0 }
-.gdp-body p { margin:.3rem 0 0; color:var(--ac-muted) }
-.gdp-body summary,.gdp-body a { color:var(--ac-action); padding:10px 0; cursor:pointer; font-size:.9rem }
+.gdp-card[open] > summary::after { transform:rotate(225deg); margin:4px 0 0 }
+.gdp-card :is(summary,a,button):focus-visible { outline:3px solid var(--ac-action); outline-offset:2px; border-radius:8px }
+.gdp-body { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:center; gap:14px; padding:14px; border-radius:14px; background:var(--ac-paper); text-align:start }
+.gdp-body figure { margin:0; flex:0 1 116px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; color:var(--ac-muted); font-size:.82rem }
+.gdp-body .gdp-icon { width:96px; height:96px }
+.gdp-body > div { flex:1 1 168px; min-width:0 }
+.gdp-body p { margin:.35rem 0 0; color:var(--ac-muted) }
+.gdp-body summary,.gdp-body a { color:var(--ac-action); padding:8px 0; cursor:pointer; font-size:.9rem }
 .gdp-body a { display:block; text-decoration:underline }
+.gdp-enlarge {
+  min-height:36px; padding:4px 10px; font-size:.8rem; border-radius:10px;
+  border:1px solid var(--ac-line); background:var(--ac-panel); color:var(--ac-action); font-weight:600;
+}
+
+/* Visual criteria chip shown inside Stage 1 questions */
+.gdp-vchips { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:8px; margin:12px 0 }
+.gdp-vchip {
+  display:flex; align-items:center; gap:10px; padding:8px 10px; text-align:left; min-height:58px;
+  border:1px solid var(--ac-line); border-radius:14px; background:var(--ac-paper); color:var(--ac-ink);
+  transition:border-color .15s ease, background-color .15s ease;
+}
+.gdp-vchip:hover { border-color:var(--ac-action); background:var(--ac-tint) }
+.gdp-vchip .gdp-icon { width:48px; height:48px; flex:none }
+.gdp-vchip-copy { display:flex; flex-direction:column; min-width:0; gap:2px }
+.gdp-vchip-copy strong { font-size:.88rem; line-height:1.25; font-weight:680 }
+.gdp-vchip-copy small { font-size:.76rem; color:var(--ac-muted); line-height:1.2 }
+
+/* Native <dialog> lightbox for enlarged schematic inspection */
+dialog.gdp-dialog {
+  margin:auto; width:min(460px,92vw); max-height:88dvh; overflow:auto;
+  padding:20px; border:1px solid var(--ac-line); border-radius:20px;
+  background:var(--ac-panel); color:var(--ac-ink); box-shadow:0 18px 48px #00000038;
+}
+dialog.gdp-dialog:modal { overscroll-behavior:contain }
+dialog.gdp-dialog::backdrop { background:#101215b8; overflow:hidden; overscroll-behavior:contain }
+.gdp-dialog-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px }
+.gdp-dialog-head h1 { font-size:1.2rem; line-height:1.25; margin:0; letter-spacing:-.02em }
+.gdp-dialog-close {
+  flex:none; width:44px; height:44px; min-height:44px; padding:0; border-radius:50%;
+  border:1px solid var(--ac-line); background:var(--ac-paper); color:var(--ac-ink);
+  font-size:1.4rem; line-height:1; display:grid; place-items:center;
+}
+.gdp-dialog-figure {
+  margin:0 0 14px; padding:16px; border-radius:16px; background:var(--ac-paper);
+  display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;
+}
+.gdp-dialog-figure .gdp-icon { width:min(180px,55vw); height:auto }
+.gdp-dialog-figure figcaption { font-size:.8rem; color:var(--ac-muted); font-weight:600 }
+.gdp-dialog-body p { margin:6px 0 12px; color:var(--ac-muted); line-height:1.5 }
+.gdp-why { border-top:1px solid var(--ac-line); padding-top:10px; margin-top:10px }
+.gdp-why summary { font-weight:650; color:var(--ac-action); padding:6px 0 }
+.gdp-dialog-body a { display:block; color:var(--ac-action); padding:6px 0; text-decoration:underline; font-size:.9rem }
