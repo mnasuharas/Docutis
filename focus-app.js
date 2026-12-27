@@ -139,6 +139,17 @@
     return text;
   }
 
+  // Feedback model strings stay source-exact; only German presentation joins translated title and prose.
+  function localizedTeachingFeedback(line, teachingPoints, language, translate) {
+    const whole = translate(line);
+    if (language !== "de" || whole !== line) return whole;
+    const point = (teachingPoints || []).find(item => item?.title && item?.text && line === item.title + ": " + item.text);
+    if (!point) return whole;
+    const title = translate(point.title);
+    const text = translate(point.text);
+    return title && text && title !== point.title && text !== point.text ? title + ": " + text : whole;
+  }
+
   function glyph(name) {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
@@ -1206,7 +1217,7 @@
       if (feedbackModel.whyThisDiagnosis.length || feedbackModel.clinicalObs.length || feedbackModel.dermObs.length || feedbackModel.howToThinkText) {
         const card = el("article", "acf-framework-card");
         card.appendChild(el("h3", "", t("whyDiagnosis")));
-        for (const p of feedbackModel.whyThisDiagnosis) card.appendChild(el("p", "", locText(p)));
+        for (const p of feedbackModel.whyThisDiagnosis) card.appendChild(el("p", "", localizedTeachingFeedback(p, caseRecord.teachingPoints, langCode(), locText)));
         if (feedbackModel.clinicalObs.length) {
           card.appendChild(buildFold(t("morphology"), body => {
             feedbackModel.clinicalObs.forEach(line => body.appendChild(el("p", "", locText(line))));
@@ -1456,6 +1467,7 @@
     render,
     buildChoices,
     buildFeedbackModel,
+    localizedTeachingFeedback,
     sanitizePreRevealText,
     buildQueueForMode,
     sameCanonicalDiagnosis
