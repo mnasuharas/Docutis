@@ -22,17 +22,17 @@ The audit reads data. It did not look at images, and it did not infer any findin
 
 | Class | Meaning | Rule | Cases |
 |---|---|---|---|
-| A | Ready for guided educational assessment | Accessible image, at least one clearly visible linked structure, two or more differentials, and histopathology, laboratory or clinical diagnosis named by the source | 20 |
+| A | Ready for guided educational assessment | Accessible image, at least one clearly visible linked structure, two or more differentials, and histopathology, laboratory or clinical diagnosis named by the source | 18 |
 | B | Suitable for partially guided assessment | A dermoscopic observation exists, but its structure is not linked, is only probable, or another requirement of class A is missing | 114 |
 | C | Requires additional clinical review or annotations | No dermoscopic observation, or the diagnosis rests on a dataset label or expert opinion | 9 |
-| D | Not suitable for guided dermoscopy | Image not accessible, or the topic lies outside the tumour, pigment and nail pathways | 15 |
+| D | Not suitable for guided dermoscopy | Image not accessible, or the topic lies outside the tumour, pigment and nail pathways | 17 |
 
 The 65 cases without a dermoscopic image are not suitable either and are not listed below.
 
 | Use | Cases |
 |---|---|
-| Guided assessment (class A or B) | 134 |
-| Structure recognition with a checkable answer | 23 |
+| Guided assessment (class A or B) | 132 |
+| Structure recognition with a checkable answer | 21 |
 | Spatial exercise | 0 |
 
 Spatial exercises need a region that a clinician approved for the exact image. No such region exists.
@@ -43,7 +43,7 @@ Spatial exercises need a region that a clinician approved for the exact image. N
 |---|---|
 | general_pigmented | 105 |
 | acral | 14 |
-| facial_pigmented | 14 |
+| facial_pigmented | 12 |
 | nail | 9 |
 | mucosal | 1 |
 
@@ -103,14 +103,12 @@ Uses: G guided assessment, R structure recognition, S spatial exercise. "none li
 | case-g25-01 | clinical + dermoscopy | Right thigh | general_pigmented | atypical-pigment-network | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g25-02 | clinical + dermoscopy | Right lower leg | general_pigmented | atypical-pigment-network | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g25-05 | clinical + dermoscopy | Face, periorbital region | facial_pigmented | perifollicular-gray-dots (probable), facial-pseudonetwork | 1 | histopathology | GR | documented_structure_with_source_confirmation |
-| case-g25-06 | clinical + dermoscopy | Face, periorbital region, upper eyelid | facial_pigmented | facial-pseudonetwork, perifollicular-gray-dots (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g26-04 | clinical + dermoscopy | Volar fingertip, acral skin | acral | hemorrhagic-structureless-area, parallel-ridge-pattern (not visible) | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
 | case-g26-06 | clinical + dermoscopy | Fifth left finger, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g26-07 | clinical + dermoscopy | Great toe, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
 | case-g27-04 | clinical + dermoscopy | Palmar crease of the left fifth digit, palm side | acral | parallel-furrow-pattern, parallel-ridge-pattern (not visible), irregular-acral-pigmentation | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g27-05 | clinical + dermoscopy | Fingernail, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g27-06 | clinical + dermoscopy | Nail unit of one digit | nail | hemorrhagic-structureless-area, longitudinal-nail-plate-lines (not visible) | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
-| case-g30-01 | clinical + dermoscopy | Face, periorbital region, cheek below the eye | facial_pigmented | facial-pseudonetwork, perifollicular-gray-dots (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g31-01 | clinical + dermoscopy | Right parietal scalp | general_pigmented | cerebriform-surface | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-d20261224-07 | dermoscopy | Not specified; dermoscopic close-up | general_pigmented | arborizing-vessels, telangiectasia | 2 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-d20261224-25 | clinical + dermoscopy | Head and neck | general_pigmented | arborizing-vessels | 1 | histopathology | GR | documented_structure_with_source_confirmation |
@@ -258,6 +256,8 @@ Uses: G guided assessment, R structure recognition, S spatial exercise. "none li
 
 | Case | Images | Site | Pathway | Structures in the record | Text | Confirmation | Uses | Reason |
 |---|---|---|---|---|---|---|---|---|
+| case-g25-06 | clinical + dermoscopy | Face, periorbital region, upper eyelid | - | facial-pseudonetwork, perifollicular-gray-dots (not visible) | 1 | histopathology | - | quarantined_case_image |
+| case-g30-01 | clinical + dermoscopy | Face, periorbital region, cheek below the eye | - | facial-pseudonetwork, perifollicular-gray-dots (not visible) | 1 | histopathology | - | quarantined_case_image |
 | case-i20261224-02 | clinical + dermoscopy | Limb; exact site not specified | - | none linked | 1 | clinical_diagnosis | - | outside_tumour_and_pigment_pathways |
 | case-i20261224-03 | clinical + dermoscopy | Scalp | - | none linked | 1 | laboratory_test | - | outside_tumour_and_pigment_pathways |
 | case-i20261224-04 | clinical + dermoscopy | Scalp | - | none linked | 1 | clinical_diagnosis | - | outside_tumour_and_pigment_pathways |

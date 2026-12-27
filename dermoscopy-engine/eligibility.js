@@ -27,13 +27,19 @@
   /* options: { library, isHidden(src), fileExists(src) } */
   function classify(record, options = {}) {
     const images = record.images || [], dermoscopy = images.filter(image => image.type === "dermoscopy");
-    const hidden = options.isHidden || (() => false), exists = options.fileExists || (() => true);
+    const hidden = src => root.DOCUTIS_QUARANTINE?.isHidden(src) || options.isHidden?.(src), exists = options.fileExists || (() => true);
     const accessible = dermoscopy.filter(image => image.src && !hidden(image.src) && exists(image.src));
     const evidence = E.fromCase(record, options.library || []);
     const site = P.siteCode((record.patientContext || {}).anatomicalSite);
     const freeText = (record.observations || []).filter(row => row.modality === "dermoscopy");
     const documented = evidence.findings.filter(row => row.status === "present");
-    const spatial = dermoscopy.some(image => (image.annotations || []).some(mark => mark.reviewStatus === E.REVIEWED && mark.decision === "approved"));
+    // A reviewed flag alone does not bind geometry to a usable image.
+    const spatial = accessible.some(image => image.sourceFingerprint && image.dimensions &&
+      documented.some(f => f.imageId === image.id && f.level === "spatial" &&
+        E.spatialRegions(image, f.canonicalId).some(mark =>
+          mark.imageDimensions?.width === image.dimensions.width &&
+          mark.imageDimensions?.height === image.dimensions.height &&
+          root.DOCUTIS_VIEWER?.validateAnnotationRecord(mark, image.id, { sourceFingerprint: image.sourceFingerprint }))));
     const method = (record.diagnosticGroundTruth || {}).confirmationMethod || null;
     const reasons = [], missing = [];
 
@@ -48,6 +54,7 @@
 
     let grade;
     if (!dermoscopy.length) { grade = "D"; reasons.push("no_dermoscopic_image"); }
+    else if (images.some(image => hidden(image.src))) { grade = "D"; reasons.push("quarantined_case_image"); }
     else if (!accessible.length) { grade = "D"; reasons.push("dermoscopic_image_not_accessible"); }
     else if (OUT_OF_SCOPE.test(record.category || "")) { grade = "D"; reasons.push("outside_tumour_and_pigment_pathways"); }
     else if (documented.length && STRONG_SOURCES.includes(method) && (record.differentials || []).length >= 2) { grade = "A"; reasons.push("documented_structure_with_source_confirmation"); }

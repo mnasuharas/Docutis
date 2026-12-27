@@ -524,12 +524,9 @@
     nail: ["longitudinal-nail-plate-lines", "hemorrhagic-structureless-area", "nail-plate-destruction"]
   });
 
-  function stage2Candidates(siteGroup, pigmentationAnswer, documentedStructures = []) {
+  function stage2Candidates(siteGroup, pigmentationAnswer) {
     const pathway = detectPathway(siteGroup, pigmentationAnswer);
     const pool = new Set(STAGE2_POOLS[pathway] || STAGE2_POOLS.pigmented);
-    for (const s of documentedStructures) {
-      if (s?.id) pool.add(s.id);
-    }
     // Deterministic alphabetical sort so option order never leaks which structures are documented.
     return [...pool].sort();
   }
@@ -546,10 +543,10 @@
       for (const [optVal, patId] of Object.entries(step.mapsTo.map)) {
         if (answerValue === optVal) signs[patId] = 0;
         else if (answerValue === "unsure") {
-          if (signs[patId] === undefined) signs[patId] = 2;
+          signs[patId] = 2;
         } else if (answerValue === "none") {
           signs[patId] = 1;
-        }
+        } else delete signs[patId];
       }
     }
   }

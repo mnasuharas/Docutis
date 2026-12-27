@@ -20,7 +20,7 @@ function load(extra = []) {
   const context = vm.createContext(window);
   const run = file => vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
   // image-quarantine.js patches image elements only when a browser provides them.
-  ["pattern-data.js", "case-index.js", "image-quarantine.js", ...extra].forEach(run);
+  ["pattern-data.js", "case-index.js", "image-quarantine.js", "image-viewer.js", ...extra].forEach(run);
   fs.readdirSync(path.join(root, "case-chunks")).filter(name => name.endsWith(".js")).sort().forEach(name => run("case-chunks/" + name));
   ENGINE_FILES.forEach(run);
   return window;

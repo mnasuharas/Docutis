@@ -224,6 +224,7 @@
   function findRelatedCases(structureIds, registry, options = {}) {
     const wanted = new Set(structureIds), library = options.library || root.DOCUTIS_PATTERNS || [];
     return freeze(casesOf(registry).filter(record => record.id !== options.excludeCaseId && Array.isArray(record.images)).flatMap(record => {
+      if (record.images.some(image => root.DOCUTIS_QUARANTINE?.isHidden(image.src) || options.isHidden?.(image.src))) return [];
       const shared = E.fromCase(record, library).findings.filter(row => row.status === "present" && wanted.has(row.structureId)).map(row => row.structureId);
       return shared.length ? [{ caseId: record.id, sharedStructures: shared }] : [];
     }).sort((a, b) => b.sharedStructures.length - a.sharedStructures.length || (a.caseId < b.caseId ? -1 : 1)).slice(0, options.limit || 5));
