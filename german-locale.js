@@ -586,6 +586,7 @@
   " · Panels cropped by Docutis": " · Bildausschnitte von Docutis",
   "What Would You Like to Study?": "Was möchtest du lernen?",
   "Practise a quick case": "Kurzen Fall bearbeiten",
+  "Guided dermoscopy · Practice in four steps →": "Geführte Dermatoskopie · In vier Schritten üben →",
   "Blickdiagnosen · Try five clinical photos →": "Blickdiagnosen · Fünf klinische Bilder →",
   "Dermatology Scores · Open the calculators →": "Dermatologische Scores · Rechner öffnen →",
   "Start mixed-case screening, or choose guided cases from the Cases menu.": "Starte das Training mit gemischten Fällen oder wähle geführte Fälle im Menü „Fälle“.",

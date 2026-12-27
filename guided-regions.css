@@ -1,0 +1,13 @@
+.gd-regions { display:grid; min-width:0; gap:.7rem; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+.gd-regions [hidden],.gd-regions output:empty { display:none!important }
+.gd-regions > strong { font-size:.93rem; line-height:1.45 }
+.gd-regions > p,.gd-regions output,.gd-regions details { color:var(--ac-muted); font-size:.87rem; line-height:1.45; margin:0 }
+.gd-regions summary { cursor:pointer; padding:.4rem 0 }
+.gd-region-controls,.gd-regions form { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem }
+.gd-regions label { display:flex; gap:.35rem; align-items:center }
+.gd-regions input { width:5.5rem }
+.gd-region-controls select { flex:1 1 11rem; width:100%; min-width:0; max-width:100% }
+.gd-region-controls :is(button,select),.gd-regions form :is(button,input) { box-sizing:border-box; min-height:44px; border:1px solid var(--ac-line); border-radius:12px; color:inherit; background:var(--ac-panel); font:inherit; padding:.5rem .65rem }
+.gd-region-controls button,.gd-regions form button { cursor:pointer; color:var(--ac-action); font-weight:600 }
+.gd-regions .gd-pin { position:absolute; width:15px; height:15px; border-radius:50%; border:2px solid white; box-shadow:0 0 0 2px #064d61, inset 0 0 0 1px #064d61; transform:translate(-50%,-50%); pointer-events:none }
+.gd-regions .gd-reference { position:absolute; inset:0; width:100%; height:100%; stroke:#1ae7c9; fill:none; pointer-events:none }
