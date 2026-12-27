@@ -525,7 +525,7 @@
         }
       }
       for (const c of pairs) {
-        el(compare,"strong",c.structures.map(nameOf).join(" / "));
+        el(compare,"h3",c.structures.map(row=>row.name).join(" / "));
         el(compare,"p",c.keyDifference);
         el(compare,"small",c.recognitionTip);
       }
