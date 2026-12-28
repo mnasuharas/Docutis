@@ -1,7 +1,7 @@
-/* Content of the image-led melanoma page. Every text is [English, Turkish, German].
+/* Teaching layer of the melanoma page. Every text is [English, Turkish, German].
    Draft: no clinician has reviewed these texts. Numbers in `cite` point to SOURCES.
    Image facts (file, license, attribution) repeat case-data.js so the page need not load the case library;
-   tests/melanoma-page.test.js fails when the two differ. */
+   tests/diagnosis-pages.test.js fails when the two differ. */
 (function () {
   "use strict";
   const t = (en, tr, de, ...cite) => Object.freeze({ text: Object.freeze([en, tr, de]), cite: Object.freeze(cite) });
@@ -147,74 +147,21 @@
     ["E", t("Evolution", "Değişim", "Entwicklung"), t("Change over time", "Zamanla değişme", "Veränderung im Verlauf")]
   ]);
 
-  const UI = Object.freeze({
-    pageTitle: t("Cutaneous melanoma", "Kutanöz melanom", "Kutanes Melanom"),
-    skip: t("Skip to content", "İçeriğe geç", "Zum Inhalt springen"),
-    nav: t("Primary navigation", "Ana gezinme", "Hauptnavigation"),
-    language: t("Language", "Dil", "Sprache"),
-    theme: t("Toggle theme", "Görünümü değiştir", "Darstellung wechseln"),
-    crumb: t("Diagnoses", "Tanılar", "Diagnosen"),
-    group: t("Melanocytic malignancies", "Melanositik maligniteler", "Melanozytäre Malignome"),
+  const TEXT = Object.freeze({
     aka: t("Malignant melanoma of skin · ICD-10 C43", "Derinin malign melanomu · ICD-10 C43", "Malignes Melanom der Haut · ICD-10 C43"),
     lead: t("A malignant melanocytic neoplasm that can metastasize. Prognosis is strongly related to the stage at diagnosis.", "Metastaz yapabilen malign melanositik tümör. Prognoz, tanı anındaki evreyle güçlü biçimde ilişkilidir.", "Eine maligne melanozytäre Neubildung, die metastasieren kann. Die Prognose hängt stark vom Stadium bei Diagnose ab."),
-    pending: t("Clinical review pending", "Hekim incelemesi bekleniyor", "Ärztliche Prüfung ausstehend"),
-    clinical: t("Clinical", "Klinik", "Klinik"), dermoscopy: t("Dermoscopy", "Dermoskopi", "Dermatoskopie"),
-    compareCta: t("Compare with mimics", "Taklitçilerle karşılaştır", "Mit Nachahmern vergleichen"),
-    clinicTitle: t("What to look for in the clinic", "Klinikte neye bakılır?", "Worauf in der Klinik achten?"),
     clinicIntro: t("No single letter makes the diagnosis. Also ask whether the lesion differs from the patient's other moles.", "Tek harf tanı koydurmaz. Lezyonun hastanın diğer benlerinden farklı olup olmadığına da bak.", "Kein einzelner Buchstabe stellt die Diagnose. Frage auch, ob sich die Läsion von den übrigen Muttermalen unterscheidet.", 9),
     missTitle: t("What ABCDE can miss:", "ABCDE'nin kaçırabildiği:", "Was ABCDE übersehen kann:"),
     miss: t("some melanomas are amelanotic. A new and growing nodule may lack pigment.", "bazı melanomlar amelanotiktir. Yeni ve büyüyen bir nodülde pigment bulunmayabilir.", "manche Melanome sind amelanotisch. Einem neuen, wachsenden Knoten kann Pigment fehlen."),
-    dermTitle: t("How strong is each dermoscopic finding?", "Dermoskopide hangi bulgu ne kadar güçlü?", "Wie stark ist welcher dermatoskopische Befund?"),
     dermIntro: t("Meta-analysis of 40 studies and 22,796 lesions. Facial, acral, nail and mucosal lesions are not included.", "40 çalışma ve 22.796 lezyonu birleştiren meta-analiz. Yüz, akral, tırnak ve mukoza lezyonları dahil değil.", "Metaanalyse von 40 Studien und 22.796 Läsionen. Gesicht, akrale Haut, Nägel und Schleimhaut sind nicht enthalten.", 3),
     specTitle: t("Raise suspicion when present", "Görünce şüpheyi artıranlar", "Erhöhen den Verdacht, wenn vorhanden"),
     specHint: t("Specificity: share of non-melanomas without the finding", "Özgüllük: melanom olmayanların bulguyu taşımayan oranı", "Spezifität: Anteil der Nicht-Melanome ohne den Befund"),
     sensTitle: t("Most often present", "En sık bulunanlar", "Am häufigsten vorhanden"),
     sensHint: t("Sensitivity: share of melanomas with the finding", "Duyarlılık: melanomların bulguyu taşıyan oranı", "Sensitivität: Anteil der Melanome mit dem Befund"),
     dermUse: t("Finding none of these does not exclude melanoma. Even the most sensitive one is absent in more than a third of melanomas.", "Hiçbirini görmemek melanomu dışlamaz. En duyarlı bulgu bile melanomların üçte birinden fazlasında yoktur.", "Fehlen alle Befunde, ist ein Melanom nicht ausgeschlossen. Selbst der sensitivste fehlt bei mehr als einem Drittel der Melanome.", 3),
-    mimicTitle: t("Melanoma or a mimic?", "Melanom mu, taklitçisi mi?", "Melanom oder Nachahmer?"),
-    mimicIntro: t("Choose a mimic. The lists describe general clues, not findings confirmed in these photographs.", "Bir taklitçi seç. Listeler genel ipuçlarıdır, bu fotoğraflarda doğrulanmış bulgular değildir.", "Wähle einen Nachahmer. Die Listen nennen allgemeine Hinweise, keine an diesen Fotos bestätigten Befunde."),
-    favours: t("Favors: {x}", "Lehine: {x}", "Spricht für: {x}"),
-    unsure: t("If you cannot tell", "Ayırt edemiyorsan", "Wenn du unsicher bist"),
-    quizTitle: t("Test yourself", "Kendini sına", "Teste dich"),
-    quizCount: t("Question {n} of {m}.", "Soru {n} / {m}.", "Frage {n} von {m}."),
-    quizNote: t("Practice only, not scored.", "Yalnızca alıştırma, puanlanmaz.", "Nur Übung, ohne Wertung."),
-    right: t("Correct.", "Doğru.", "Richtig."), wrong: t("Not this time.", "Bu kez değil.", "Diesmal nicht."),
-    next: t("Next question", "Sonraki soru", "Nächste Frage"), again: t("Start again", "Baştan çöz", "Von vorn beginnen"),
-    stepsTitle: t("What follows a suspicion?", "Şüpheden sonra ne olur?", "Was folgt auf den Verdacht?"),
     stepsIntro: t("Outline from the abstracts of the European guideline, valid until the end of 2026. Decisions belong to the tumor board and the current full guideline.", "2026 sonuna kadar geçerli Avrupa kılavuzunun özetlerinden genel çerçeve. Karar, tümör konseyinde ve güncel tam kılavuzla verilir.", "Überblick aus den Abstracts der europäischen Leitlinie, gültig bis Ende 2026. Entscheidungen trifft das Tumorboard anhand der aktuellen Volltextleitlinie.", 1, 2),
-    followTitle: t("Follow-up intervals", "Takip aralığı", "Nachsorgeintervalle"),
-    followIntro: t("German S3 guideline, version 3.3 (2020). Check for a newer version. Choose a stage.", "Almanya S3 kılavuzu, sürüm 3.3 (2020). Daha yeni sürümü kontrol et. Evreyi seç.", "Deutsche S3-Leitlinie, Version 3.3 (2020). Prüfe, ob es eine neuere gibt. Wähle ein Stadium.", 12),
-    period: t("Period", "Dönem", "Zeitraum"), years: t("Years {a}–{b}", "{a}–{b}. yıl", "Jahre {a}–{b}"),
-    months: t("{x} months", "{x} ay", "{x} Monate"), notRoutine: t("Not routine", "Rutin değil", "Nicht routinemäßig"),
-    stage0: t("The S3 guideline gives no specific interval for stage 0. German expert information supports at least one full-skin examination a year, more often with additional risk factors.", "S3 kılavuzu evre 0 için özel bir aralık vermiyor. Alman uzman bilgisi yılda en az bir tam deri muayenesini, ek risk varsa daha sık muayeneyi destekliyor.", "Die S3-Leitlinie nennt für Stadium 0 kein eigenes Intervall. Deutsche Fachinformationen stützen mindestens eine Ganzkörperuntersuchung pro Jahr, bei weiteren Risikofaktoren häufiger."),
-    ultrasoundNote: t("The ultrasound interval assumes correct staging with sentinel lymph node biopsy.", "Ultrason aralığı, sentinel lenf nodu biyopsisiyle doğru evreleme yapıldığını varsayar.", "Das Sonografieintervall setzt ein korrektes Staging mit Wächterlymphknotenbiopsie voraus."),
-    r0Note: t("Only for completely resected (R0) disease.", "Yalnızca tam çıkarılmış (R0) hastalık için.", "Nur bei vollständig resezierter (R0) Erkrankung."),
-    moreTitle: t("Continue here", "Buradan devam et", "Hier weiterlernen"),
-    trustTitle: t("How far can you rely on this page?", "Bu sayfaya ne kadar güvenebilirsin?", "Wie verlässlich ist diese Seite?"),
-    reviewLabel: t("Clinical review", "Klinik inceleme", "Ärztliche Prüfung"), reviewValue: t("Not done yet", "Henüz yapılmadı", "Noch nicht erfolgt"),
-    draftLabel: t("Text", "Metin", "Text"), draftValue: t("AI-assisted draft from the listed sources", "Listelenen kaynaklardan yapay zekâ destekli taslak", "KI-gestützter Entwurf aus den genannten Quellen"),
-    imagesLabel: t("Images", "Görüntüler", "Bilder"), imagesValue: t("Openly licensed, histopathology recorded in each source", "Açık lisanslı, her kaynakta histopatoloji kayıtlı", "Offen lizenziert, Histopathologie in jeder Quelle vermerkt"),
-    updatedLabel: t("Last changed", "Son değişiklik", "Zuletzt geändert"),
-    sourcesTitle: t("Sources", "Kaynaklar", "Quellen"),
-    sourcesIntro: t("Sources 1 to 9 were read as PubMed abstracts, not as full texts.", "1 ila 9 numaralı kaynaklar tam metin olarak değil, PubMed özetinden okundu.", "Die Quellen 1 bis 9 wurden als PubMed-Abstracts gelesen, nicht im Volltext."),
-    creditsTitle: t("Image credits", "Görüntü atıfları", "Bildnachweise"), adapted: t("Cropped or re-encoded by Docutis.", "Docutis tarafından kırpıldı veya yeniden kodlandı.", "Von Docutis zugeschnitten oder neu kodiert."),
-    codingTitle: t("Coding", "Kodlama", "Kodierung"),
     coding: t("ICD-10 (WHO 2019) C43, with the fourth character by site. ICD-O: topography C44._, morphology 8720/3 when no specific subtype is assigned.", "ICD-10 (WHO 2019) C43, dördüncü karakter anatomik yere göre. ICD-O: topografi C44._, özgül alt tip atanmadığında morfoloji 8720/3.", "ICD-10 (WHO 2019) C43, vierte Stelle nach Lokalisation. ICD-O: Topografie C44._, Morphologie 8720/3, wenn kein spezifischer Subtyp zugeordnet ist."),
-    disclaimer: t("For education only. It does not replace professional judgment or current guidelines.", "Eğitim amaçlıdır. Hekim değerlendirmesinin veya güncel kılavuzun yerini tutmaz.", "Nur zu Lernzwecken. Ersetzt weder ärztliches Urteil noch aktuelle Leitlinien.")
   });
 
-  const SECTIONS = Object.freeze([["clinic", t("Clinic", "Klinik", "Klinik")], ["dermoscopy", UI.dermoscopy], ["mimics", t("Mimics", "Taklitçiler", "Nachahmer")], ["quiz", UI.quizTitle],
-    ["steps", t("After a suspicion", "Şüpheden sonra", "Nach dem Verdacht")], ["follow", t("Follow-up", "Takip", "Nachsorge")], ["sources", UI.sourcesTitle]]);
-  const MORE = Object.freeze([
-    ["index.html#learn", t("Case collection", "Vaka koleksiyonu", "Fallsammlung")],
-    ["index.html#nachsorgeModule", t("Tumor follow-up", "Tümör takibi", "Tumornachsorge")],
-    ["index.html#biopsyExcisionModule", t("Biopsy and excision", "Biyopsi ve eksizyon", "Biopsie und Exzision")]]);
-  const MODALITIES = Object.freeze({
-    clinical_examination: t("Examination", "Muayene", "Untersuchung"), lymph_node_ultrasound: t("Node ultrasound", "Lenf nodu USG", "LK-Sonografie"),
-    s100b: t("S100B", "S100B", "S100B"), cross_sectional_imaging: t("CT, MRI or PET", "BT, MR veya PET", "CT, MRT oder PET") });
-  const STAGES = Object.freeze({ "melanoma-in-situ": t("In situ", "In situ", "In situ"), "stage-ia": t("Stage IA", "Evre IA", "Stadium IA"), "stage-ib-iib": t("Stage IB–IIB", "Evre IB–IIB", "Stadium IB–IIB"), "stage-iic-iv-r0": t("Stage IIC–IV", "Evre IIC–IV", "Stadium IIC–IV") });
-
-  const api = Object.freeze({ reviewStatus: "clinician review required", updated: "2026-12-28", IMAGES, SOURCES, GALLERY, SPECIFIC, SENSITIVE, MIMICS, QUIZ, STEPS, ABCDE, UI, SECTIONS, MORE, MODALITIES, STAGES });
-  if (typeof module === "object" && module.exports) module.exports = api;
-  if (typeof window !== "undefined") window.DOCUTIS_MELANOMA_PAGE = api;
+  module.exports = Object.freeze({ IMAGES, SOURCES, GALLERY, SPECIFIC, SENSITIVE, MIMICS, QUIZ, STEPS, ABCDE, TEXT });
 }());
