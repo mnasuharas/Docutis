@@ -2,6 +2,8 @@
 
 Bu çalışma, Rehberli Dermatoskopi arayüzünün arkasına bağlanabilecek bağımsız bir eğitim motorudur. Arayüze bağlanmadı ve yayımlanmadı. Bütün yeni tıbbi içerik **hekim incelemesi bekleyen taslaktır**.
 
+Güncel durum: [Guided Dermoscopy 2.2 özeti](YONETICI-OZETI-2-2.md). Aşağıdaki sayılar 1. sürüme aittir.
+
 ## Ne hazır?
 
 | Bölüm | Sonuç |

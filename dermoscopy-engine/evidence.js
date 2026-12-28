@@ -1,6 +1,8 @@
 /* Evidence rules of the dermoscopy engine.
    Five levels stay separate. No function here raises a finding from one level to the next.
-   Case evidence is read from the existing case record at run time; nothing is copied or inferred from a diagnosis. */
+   Case evidence is read from the existing case record at run time; nothing is inferred from a diagnosis.
+   Pilot cases may add statements that the original publication or the record text makes about the same lesion
+   (pilot-map.js, SOURCE_EVIDENCE). They stay at level 3 and never replace a finding of the record. */
 (function (root) {
   "use strict";
   const KB = root.DOCUTIS_DERMO_KB;
@@ -22,6 +24,9 @@
   const STATUSES = Object.freeze(["present", "probable", "uncertain", "absent_in_frame"]);
   const REVIEWED = "clinician reviewed";
 
+  // Locators only. Quotes stay in pilot-map.js, so evidence never carries free text before the reveal.
+  const sourceOf = row => Object.freeze({ publication: row.publication ? Object.freeze({ doi: row.publication.doi, locator: row.publication.locator }) : null, recordPath: row.recordText ? row.recordText.path : null });
+
   const linksOf = library => library ? library.links || library : [];
 
   function spatialRegions(image, structureId) {
@@ -29,6 +34,23 @@
     return (image.annotations || []).filter(mark => mark && mark.reviewStatus === REVIEWED && mark.decision === "approved" &&
       mark.reviewId && mark.imageId === image.id && mark.source === image.src && mark.sourceFingerprint &&
       mark.coordinateSpace === "natural-pixels" && mark.patternId === structureId);
+  }
+
+  // Reads "observations.obs-1.text" or "patterns.pat-1.specificityNote". Lists are addressed by id or by position.
+  function textAt(record, path) {
+    return path.split(".").reduce((value, key) => value == null ? value
+      : Array.isArray(value) ? value.find(row => row && row.id === key) || value[key] : value[key], record);
+  }
+  /* Statements that were reconciled by hand for one exact image. A set is ignored as soon as the image, its file or
+     the reconciled patterns differ, and a record statement as soon as its wording is gone. */
+  function supplements(record, dermoscopy) {
+    const pilot = root.DOCUTIS_DERMO_PILOT, set = pilot && pilot.SOURCE_EVIDENCE && pilot.SOURCE_EVIDENCE[record.id];
+    if (!set) return { statements: [], context: [] };
+    const image = dermoscopy.find(row => row.id === set.imageId && row.src === set.imageSrc);
+    const known = new Set((record.patterns || []).map(row => row.id));
+    if (!image || !set.reconciledWith.every(id => known.has(id))) return { statements: [], context: [] };
+    const holds = row => !row.recordText || String(textAt(record, row.recordText.path) || "").includes(row.recordText.quote);
+    return { statements: set.statements.filter(holds), context: set.context.filter(holds) };
   }
 
   /* record: one case record. library: DOCUTIS_PATTERNS or its links array. */
@@ -60,8 +82,20 @@
         clinicianReviewed: confirmed || regions.length > 0
       }));
     }
+    const extra = supplements(record, dermoscopy), present = new Set(findings.map(row => row.structureId));
+    for (const row of extra.statements) {
+      const structure = KB.get(row.structureId);
+      // A linked finding of the record always wins. A gap is filled, never overwritten.
+      if (!structure || !STATUSES.includes(row.status) || present.has(structure.id)) continue;
+      present.add(structure.id);
+      findings.push(Object.freeze({
+        structureId: structure.id, canonicalId: structure.canonicalId || null, casePatternId: null, sourceStatementId: row.id, status: row.status,
+        weight: null, imageId: null, level: "case_documented", clinicianReviewed: false,
+        basis: row.publication ? "publication" : "record_text", conflict: !!row.conflict, source: sourceOf(row)
+      }));
+    }
     return Object.freeze({
-      kind: "case_evidence", caseId: record.id,
+      kind: "case_evidence", caseId: record.id, context: Object.freeze(extra.context.map(row => Object.freeze({ structureId: row.structureId, relation: row.relation, source: sourceOf(row) }))),
       findings: Object.freeze(findings), unlinked: Object.freeze(unlinked), excluded: Object.freeze(excluded),
       dermoscopyImageIds: Object.freeze(dermoscopy.map(image => image.id)),
       caseReviewStatus: record.reviewStatus || null, clinicianReviewed: caseReviewed,
@@ -71,7 +105,7 @@
   }
 
   const EMPTY = Object.freeze({
-    kind: "case_evidence", caseId: null, findings: Object.freeze([]), unlinked: Object.freeze([]), excluded: Object.freeze([]),
+    kind: "case_evidence", caseId: null, context: Object.freeze([]), findings: Object.freeze([]), unlinked: Object.freeze([]), excluded: Object.freeze([]),
     dermoscopyImageIds: Object.freeze([]), caseReviewStatus: null, clinicianReviewed: false, confirmationMethod: null, revealed: false
   });
 
@@ -115,12 +149,13 @@
     }
     if (level.rank >= 3) {
       need(/^case-[\w-]+$/.test(item.caseId || ""), "Case evidence needs a case id");
-      need(!!item.casePatternId, "Case evidence needs the case pattern it comes from");
+      need(!!item.casePatternId || !!item.sourceStatementId, "Case evidence needs the case pattern or the source statement it comes from");
       need(STATUSES.includes(item.status), "Case evidence needs a recorded status");
       need(item.derivedFrom !== "diagnosis", "A finding must not be derived from the diagnosis");
       need(item.sourceModality === undefined || item.sourceModality === "dermoscopy", "Dermoscopic findings need a dermoscopic image");
     }
     if (level.rank === 3) need(item.clinicianReviewed !== true, "Level 3 is not clinician reviewed");
+    if (item.sourceStatementId) need(level.rank === 3, "A source statement never reaches image or spatial evidence");
     if (level.rank >= 4) {
       need(!!item.imageId, "Image evidence needs the exact image id");
       need(item.clinicianReviewed === true && !!item.reviewId, "Image evidence needs a clinician review id");
@@ -131,5 +166,5 @@
     return Object.freeze({ valid: errors.length === 0, errors: Object.freeze(errors) });
   }
 
-  root.DOCUTIS_DERMO_EVIDENCE = Object.freeze({ LEVELS, LEVEL_IDS, CERTAINTY, STATUSES, REVIEWED, EMPTY, fromCase, reveal, validate, spatialRegions });
+  root.DOCUTIS_DERMO_EVIDENCE = Object.freeze({ LEVELS, LEVEL_IDS, CERTAINTY, STATUSES, REVIEWED, EMPTY, fromCase, reveal, validate, spatialRegions, textAt });
 })(typeof window !== "undefined" ? window : globalThis);

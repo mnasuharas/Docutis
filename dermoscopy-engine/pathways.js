@@ -9,15 +9,16 @@
   // First match wins. "Head and neck", "Feet" and similar labels stay unspecific on purpose.
   const SITE_RULES = Object.freeze([
     ["nail", /\bnail\b/i],
+    ["face", /cutaneous (?:upper |lower )?lip|perioral/i],
     ["mucosa", /mucos|vermilion|\blips?\b|genital|vulva|penis|glans|conjunctiv|oral\b/i],
-    ["acral", /\bsoles?\b|plantar|\bpalms?\b|palmar|volar/i],
+    ["acral", /\bsoles?\b|plantar|\bpalms?\b|palmar|\bvolar\b(?!\s+(?:side of the\s+|aspect of the\s+)?(?:left\s+|right\s+)?(?:fore)?(?:arm|wrist)\b)/i],
     ["scalp", /scalp/i],
-    ["face", /\bface\b|facial|cheek|\bnose\b|nasal|forehead|temple|eyelid|periorbital|\bchin\b/i],
+    ["face", /\bface\b|facial|cheek|\bnose\b|nasal|forehead|temple|eyelid|periorbital|\bchin\b|\bmalar\b|\bjaw|zygoma|preauricular|glabella/i],
     ["head_neck", /head and neck|\bneck\b|\bear\b/i],
     ["foot_hand_unspecified", /\bfeet\b|\bfoot\b|\bhands?\b|\btoe\b|\bfinger\b/i],
-    ["trunk_extremity", /trunk|back\b|chest|abdomen|\blegs?\b|\barms?\b|thigh|shin|extremity|shoulder|wrist|limb/i]
+    ["trunk_extremity", /trunk|back\b|chest|abdomen|\blegs?\b|\b(?:fore)?arms?\b|\bflank|buttock|\bgroin\b|axilla|thigh|shin|extremity|shoulder|wrist|limb/i]
   ]);
-  const SITES = Object.freeze([...SITE_RULES.map(row => row[0]), "unknown"]);
+  const SITES = Object.freeze([...new Set(SITE_RULES.map(row => row[0])), "unknown"]);
   function siteCode(text) {
     const value = String(text || "").trim();
     if (SITES.includes(value)) return value;

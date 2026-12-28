@@ -79,7 +79,7 @@ Any other field is dropped, and its name appears in `session.ignoredContextField
 
 ```json
 {
-  "id": "acral-lines", "type": "single", "level": 2,
+  "id": "acral-lines", "type": "multiple", "level": 2,
   "screen": { "id": "structures", "title": "Structures" },
   "text": "Which line pattern do you see?", "hint": null, "structureId": null,
   "options": [{ "id": "parallel-furrow-pattern", "label": "Parallel furrow pattern", "exclusive": false, "structureId": "parallel-furrow-pattern" }],
@@ -128,6 +128,19 @@ feedback = engine.getEducationalFeedback(session, evidence, { relatedCases });
 
 Always show `limits` and `disclaimer`.
 
+### New in 2.2
+
+All additions are optional. Existing fields, ids and groups keep their meaning.
+
+- `code` of a `notJudged` row can be `documented_as_alternative`, `other_frame`, `clinical_only` or `frame_limited` besides `not_judged` and `confirmed_general`. `message` already explains the reason.
+- `basis` is `record_pattern`, `record_text` or `publication`. `source` holds the DOI with figure and the record path.
+- `teaching` is `null` before the reveal. Afterwards it holds `clue`, `commonMistake`, `limitation`, `confusedWith`, `distinction` and `check` in the requested language.
+- `getRecognitionTips(...).lookalikes` lists similar structures by name. It names no diagnosis and is safe before an answer.
+- `getCaseEvidence(...).context` lists structures that cannot be judged in this frame. They are no findings.
+- `acral-lines` accepts several patterns. A single string still works. `no_order` is exclusive.
+- With `presentation: "cards"`, up to one text question without `structureId` follows the cards: `nail-regularity`, `keratin-signs` or `vascular-checks`.
+- A finding from a publication or a record text has `casePatternId: null` and a `sourceStatementId`. It stays at level 3 even if the case is reviewed later; a reviewer adds the pattern to the case file instead.
+
 ## Errors
 
 Invalid input throws `engine.EngineError` with a `code`.
@@ -148,7 +161,7 @@ Invalid input throws `engine.EngineError` with a `code`.
 
 **Comparison:** `structures`, `inCommon`, `keyDifference`, `recognitionTip`, `frequentError`, `limitation`, `relevantDiagnoses`, `referenceIds`.
 
-**Case finding:** `structureId`, `canonicalId`, `casePatternId`, `status` (`present`, `probable`, `uncertain`, `absent_in_frame`), `weight`, `imageId`, `level`, `clinicianReviewed`.
+**Case finding:** `structureId`, `canonicalId`, `casePatternId` or `sourceStatementId`, `status` (`present`, `probable`, `uncertain`, `absent_in_frame`), `weight`, `imageId`, `level`, `clinicianReviewed`.
 
 If `distinguishingFeature` is `null`, use the comparisons of that structure. `getStructure(...).comparisons` lists the pairs.
 

@@ -140,10 +140,12 @@
       ],
       hint: t("Pores mark the ridges.", "Gözenekler sırtları gösterir.", "Poren markieren die Leisten.")
     });
-  Q("acral-lines", "structures", "single", ["acral"],
-    t("Which line pattern do you see?", "Hangi çizgi paternini görüyorsun?", "Welches Linienmuster siehst du?"), {
+  // Several acral patterns can lie in one lesion, and that combination matters. One answer only would hide it.
+  Q("acral-lines", "structures", "multiple", ["acral"],
+    t("Which line patterns do you see?", "Hangi çizgi paternlerini görüyorsun?", "Welche Linienmuster siehst du?"), {
+      noNone: true, hint: t("Check every part of the lesion. More than one pattern can be present.", "Lezyonun her bölümüne bak. Birden fazla patern bulunabilir.", "Prüfe alle Anteile der Läsion. Mehrere Muster können zugleich vorliegen."),
       options: [...seen(["parallel-furrow-pattern", "parallel-ridge-pattern", "lattice-like-pattern", "fibrillar-pattern"]),
-        option("no_order", t("No ordered lines", "Düzenli çizgi yok", "Keine geordneten Linien"))]
+        option("no_order", t("No ordered lines", "Düzenli çizgi yok", "Keine geordneten Linien"), { exclusive: true })]
     });
   Q("nail-lines", "structures", "yes_no", ["nail"],
     t("Do pigmented lines run along the nail plate?", "Tırnak plağı boyunca pigmentli çizgiler uzanıyor mu?", "Verlaufen pigmentierte Linien längs in der Nagelplatte?"),
@@ -153,7 +155,7 @@
     { structureId: "hemorrhagic-structureless-area" });
   Q("ulcer-seen", "structures", "yes_no", ["nonpigmented", "keratinising"],
     t("Is the surface ulcerated?", "Yüzeyde ülserasyon var mı?", "Ist die Oberfläche ulzeriert?"),
-    { structureId: "ulceration", hint: t("Adherent fibres suggest leaking serum.", "Yapışmış lifler serum sızıntısını düşündürür.", "Haftende Fasern deuten auf Serumaustritt hin.") });
+    { structureId: "ulceration", hint: t("Adherent fibers suggest leaking serum.", "Yapışmış lifler serum sızıntısını düşündürür.", "Haftende Fasern deuten auf Serumaustritt hin.") });
   Q("white-clues", "structures", "multiple", ["nonpigmented"],
     t("Which white or pink structures do you see?", "Hangi beyaz veya pembe yapıları görüyorsun?", "Welche weißen oder rosa Strukturen siehst du?"),
     { options: seen(["shiny-white-streaks", "shiny-white-blotches-strands", "scar-like-depigmentation", "milky-red-areas", "milky-red-globules", "yellow-white-lobules"]) });
@@ -279,6 +281,10 @@
     vascular, keratinising: ["milia-like-cysts","comedo-like-openings","dotted-vessels","glomerular-vessels"],
     mucosal: ["blue-white-veil","polymorphous-vessels"]
   };
+  /* Text questions that follow the cards. They cover the step that a pathway depends on where no drawing exists yet.
+     Their own "when" rules apply, so they follow the learner's answers and never the record. */
+  const followUps = { nail: ["nail-regularity"], keratinising: ["keratin-signs"], vascular: ["vascular-checks"] };
+  const cardFollowUps = pathway => (followUps[pathway] || []).map(id => rows.find(row => row.id === id));
   const cards = new Map();
   function recognitionCards(pathway) {
     return (decks[pathway] || []).map(structureId => {
@@ -297,6 +303,6 @@
 
   const byId = new Map(rows.map(row => [row.id, row]));
   root.DOCUTIS_DERMO_QUESTIONS = Object.freeze({
-    schemaVersion: 1, reviewStatus: KB.reviewStatus, SCREENS, STATES, recognitionCards, questions: Object.freeze(rows), get: id => byId.get(id) || null
+    schemaVersion: 1, reviewStatus: KB.reviewStatus, SCREENS, STATES, recognitionCards, cardFollowUps, questions: Object.freeze(rows), get: id => byId.get(id) || null
   });
 })(typeof window !== "undefined" ? window : globalThis);

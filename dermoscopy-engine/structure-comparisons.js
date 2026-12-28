@@ -69,7 +69,7 @@
   C("peppering", "blue-gray-dots-globules", {
     common: t("Both consist of small blue-gray points.", "İkisi de küçük mavi-gri noktalardan oluşur.", "Beide bestehen aus kleinen blaugrauen Punkten."),
     diff: t("Peppering is very fine and dense. Blue-gray globules are larger, rounder and scattered.", "Biberleme çok ince ve yoğundur. Mavi-gri globüller daha büyük, daha yuvarlak ve dağınıktır.", "Die Pfefferung ist sehr fein und dicht. Blaugraue Globuli sind größer, runder und verstreut."),
-    tip: t("Search the rest of the lesion. Arborizing vessels and leaf-like areas favour one, network remnants the other.", "Lezyonun kalanını ara. Dallanan damar ve yaprak benzeri alan birini, ağ kalıntısı diğerini destekler.", "Suche im Rest der Läsion. Arborisierende Gefäße und Blattareale sprechen für das eine, Netzreste für das andere."),
+    tip: t("Search the rest of the lesion. Arborizing vessels and leaf-like areas favor one, network remnants the other.", "Lezyonun kalanını ara. Dallanan damar ve yaprak benzeri alan birini, ağ kalıntısı diğerini destekler.", "Suche im Rest der Läsion. Arborisierende Gefäße und Blattareale sprechen für das eine, Netzreste für das andere."),
     error: t("Deciding on dot size alone at low image resolution.", "Düşük çözünürlükte yalnızca nokta boyutuna göre karar vermek.", "Bei geringer Auflösung allein nach der Punktgröße zu entscheiden."),
     lim: t("Blue-gray dots occur in melanoma as well as in basal cell carcinoma.", "Mavi-gri noktalar hem melanomda hem bazal hücreli karsinomda görülür.", "Blaugraue Punkte kommen bei Melanomen und bei Basalzellkarzinomen vor."),
     refs: ["kittler-terminology-2016", "menzies-bcc-2000", "popadic-blue-2017", "menzies-hypomelanotic-2008"]
@@ -253,7 +253,7 @@
   C("hemorrhagic-structureless-area", "longitudinal-nail-plate-lines", {
     common: t("Both darken the nail and can look black.", "İkisi de tırnağı koyulaştırır ve siyah görünebilir.", "Beide verdunkeln den Nagel und können schwarz wirken."),
     diff: t("Blood forms even areas or round globules with red tones. Melanin bands consist of brown to black lines along the plate.", "Kan, kırmızı tonlu homojen alan veya yuvarlak globül oluşturur. Melanin bantları plak boyunca kahverengi-siyah çizgilerdir.", "Blut bildet gleichmäßige Areale oder runde Globuli mit Rottönen. Melaninbänder bestehen aus braunen bis schwarzen Längslinien."),
-    tip: t("Look at the edges. Red round spots favour blood, parallel lines favour melanin.", "Kenarlara bak. Kırmızı yuvarlak lekeler kanı, paralel çizgiler melanini destekler.", "Achte auf die Ränder. Rote runde Flecken sprechen für Blut, parallele Linien für Melanin."),
+    tip: t("Look at the edges. Red round spots favor blood, parallel lines favor melanin.", "Kenarlara bak. Kırmızı yuvarlak lekeler kanı, paralel çizgiler melanini destekler.", "Achte auf die Ränder. Rote runde Flecken sprechen für Blut, parallele Linien für Melanin."),
     error: t("Closing the case once blood has been found.", "Kan görünce değerlendirmeyi bitirmek.", "Die Beurteilung zu beenden, sobald Blut gefunden ist."),
     lim: t("Nail melanoma can bleed, so blood does not exclude it.", "Tırnak melanomu kanayabilir; kan onu dışlamaz.", "Ein Nagelmelanom kann bluten, Blut schließt es daher nicht aus."),
     refs: ["ronger-nail-2002", "braun-nail-2007", "elmas-hematoma-2020"]

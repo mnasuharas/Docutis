@@ -81,16 +81,16 @@ A word of the recorded diagnosis appears in these fields. An interface must not 
 
 | Case | Class | Pathway | Structures in the record | Uses |
 |---|---|---|---|---|
-| case-g25-01 | A | general_pigmented | atypical-pigment-network | GR |
-| case-g26-04 | A | acral | hemorrhagic-structureless-area, parallel-ridge-pattern (not visible) | GR |
-| case-g27-05 | A | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible) | GR |
-| case-g25-05 | A | facial_pigmented | perifollicular-gray-dots (probable), facial-pseudonetwork | GR |
-| case-m20261224-06 | A | general_pigmented | polymorphous-vessels | GR |
-| case-g27-04 | A | acral | parallel-furrow-pattern, parallel-ridge-pattern (not visible), irregular-acral-pigmentation | GR |
-| case-g26-06 | A | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible) | GR |
+| case-g25-01 | A | general_pigmented | atypical-pigment-network, irregular-globules (probable), blue-white-veil (not visible), dotted-vessels (not visible), glomerular-vessels (not visible), comma-vessels (not visible), hairpin-vessels (not visible), arborizing-vessels (not visible), telangiectasia (not visible), linear-irregular-vessels (not visible), corkscrew-vessels (not visible), crown-vessels (not visible), polymorphous-vessels (not visible), moth-eaten-border (not visible) | GR |
+| case-g26-04 | A | acral | hemorrhagic-structureless-area, parallel-ridge-pattern (not visible), fibrillar-pattern (not visible), parallel-furrow-pattern (not visible), lattice-like-pattern (not visible), irregular-acral-pigmentation (not visible), irregular-blotch (not visible) | GR |
+| case-g27-05 | A | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible), regular-nail-lines, hemorrhagic-structureless-area (not visible) | GR |
+| case-g25-05 | A | facial_pigmented | perifollicular-gray-dots (probable), facial-pseudonetwork, rhomboidal-structures (uncertain), surface-scale (uncertain) | GR |
+| case-m20261224-06 | A | general_pigmented | polymorphous-vessels, shiny-white-blotches-strands (uncertain) | GR |
+| case-g27-04 | A | acral | parallel-furrow-pattern, parallel-ridge-pattern (not visible), irregular-acral-pigmentation, lattice-like-pattern | GR |
+| case-g26-06 | A | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible), irregular-nail-lines, hemorrhagic-structureless-area (not visible), micro-hutchinson-sign (uncertain) | GR |
 | case-g25-02 | A | general_pigmented | atypical-pigment-network | GR |
 | case-g27-06 | A | nail | hemorrhagic-structureless-area, longitudinal-nail-plate-lines (not visible) | GR |
-| case-g26-07 | A | nail | longitudinal-nail-plate-lines, nail-plate-destruction | GR |
+| case-g26-07 | A | nail | longitudinal-nail-plate-lines, nail-plate-destruction, irregular-nail-lines, micro-hutchinson-sign (uncertain), hemorrhagic-structureless-area (uncertain) | GR |
 
 ## All dermoscopy cases
 
@@ -100,14 +100,14 @@ Uses: G guided assessment, R structure recognition, S spatial exercise. "none li
 
 | Case | Images | Site | Pathway | Structures in the record | Text | Confirmation | Uses | Reason |
 |---|---|---|---|---|---|---|---|---|
-| case-g25-01 | clinical + dermoscopy | Right thigh | general_pigmented | atypical-pigment-network | 1 | histopathology | GR | documented_structure_with_source_confirmation |
+| case-g25-01 | clinical + dermoscopy | Right thigh | general_pigmented | atypical-pigment-network, irregular-globules (probable), blue-white-veil (not visible), dotted-vessels (not visible), glomerular-vessels (not visible), comma-vessels (not visible), hairpin-vessels (not visible), arborizing-vessels (not visible), telangiectasia (not visible), linear-irregular-vessels (not visible), corkscrew-vessels (not visible), crown-vessels (not visible), polymorphous-vessels (not visible), moth-eaten-border (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g25-02 | clinical + dermoscopy | Right lower leg | general_pigmented | atypical-pigment-network | 1 | histopathology | GR | documented_structure_with_source_confirmation |
-| case-g25-05 | clinical + dermoscopy | Face, periorbital region | facial_pigmented | perifollicular-gray-dots (probable), facial-pseudonetwork | 1 | histopathology | GR | documented_structure_with_source_confirmation |
-| case-g26-04 | clinical + dermoscopy | Volar fingertip, acral skin | acral | hemorrhagic-structureless-area, parallel-ridge-pattern (not visible) | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
-| case-g26-06 | clinical + dermoscopy | Fifth left finger, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
-| case-g26-07 | clinical + dermoscopy | Great toe, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
-| case-g27-04 | clinical + dermoscopy | Palmar crease of the left fifth digit, palm side | acral | parallel-furrow-pattern, parallel-ridge-pattern (not visible), irregular-acral-pigmentation | 1 | histopathology | GR | documented_structure_with_source_confirmation |
-| case-g27-05 | clinical + dermoscopy | Fingernail, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
+| case-g25-05 | clinical + dermoscopy | Face, periorbital region | facial_pigmented | perifollicular-gray-dots (probable), facial-pseudonetwork, rhomboidal-structures (uncertain), surface-scale (uncertain) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
+| case-g26-04 | clinical + dermoscopy | Volar fingertip, acral skin | acral | hemorrhagic-structureless-area, parallel-ridge-pattern (not visible), fibrillar-pattern (not visible), parallel-furrow-pattern (not visible), lattice-like-pattern (not visible), irregular-acral-pigmentation (not visible), irregular-blotch (not visible) | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
+| case-g26-06 | clinical + dermoscopy | Fifth left finger, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible), irregular-nail-lines, hemorrhagic-structureless-area (not visible), micro-hutchinson-sign (uncertain) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
+| case-g26-07 | clinical + dermoscopy | Great toe, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction, irregular-nail-lines, micro-hutchinson-sign (uncertain), hemorrhagic-structureless-area (uncertain) | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
+| case-g27-04 | clinical + dermoscopy | Palmar crease of the left fifth digit, palm side | acral | parallel-furrow-pattern, parallel-ridge-pattern (not visible), irregular-acral-pigmentation, lattice-like-pattern | 1 | histopathology | GR | documented_structure_with_source_confirmation |
+| case-g27-05 | clinical + dermoscopy | Fingernail, nail unit | nail | longitudinal-nail-plate-lines, nail-plate-destruction (not visible), regular-nail-lines, hemorrhagic-structureless-area (not visible) | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-g27-06 | clinical + dermoscopy | Nail unit of one digit | nail | hemorrhagic-structureless-area, longitudinal-nail-plate-lines (not visible) | 1 | clinical_diagnosis | GR | documented_structure_with_source_confirmation |
 | case-g31-01 | clinical + dermoscopy | Right parietal scalp | general_pigmented | cerebriform-surface | 1 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-d20261224-07 | dermoscopy | Not specified; dermoscopic close-up | general_pigmented | arborizing-vessels, telangiectasia | 2 | histopathology | GR | documented_structure_with_source_confirmation |
@@ -115,7 +115,7 @@ Uses: G guided assessment, R structure recognition, S spatial exercise. "none li
 | case-m20261224-01 | dermoscopy | Head and neck | general_pigmented | telangiectasia | 2 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-m20261224-02 | dermoscopy | Head and neck | general_pigmented | telangiectasia | 2 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-m20261224-04 | dermoscopy | Head and neck | general_pigmented | atypical-pigment-network | 2 | histopathology | GR | documented_structure_with_source_confirmation |
-| case-m20261224-06 | dermoscopy | Posterior trunk | general_pigmented | polymorphous-vessels | 2 | histopathology | GR | documented_structure_with_source_confirmation |
+| case-m20261224-06 | dermoscopy | Posterior trunk | general_pigmented | polymorphous-vessels, shiny-white-blotches-strands (uncertain) | 2 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-m20261224-11 | dermoscopy | Anterior trunk | general_pigmented | atypical-pigment-network | 2 | histopathology | GR | documented_structure_with_source_confirmation |
 | case-m20261224-24 | dermoscopy | Upper extremity | general_pigmented | telangiectasia | 2 | histopathology | GR | documented_structure_with_source_confirmation |
 

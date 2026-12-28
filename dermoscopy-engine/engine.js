@@ -8,7 +8,7 @@
   const KB = root.DOCUTIS_DERMO_KB, C = root.DOCUTIS_DERMO_COMPARISONS, E = root.DOCUTIS_DERMO_EVIDENCE;
   const P = root.DOCUTIS_DERMO_PATHWAYS, Q = root.DOCUTIS_DERMO_QUESTIONS, F = root.DOCUTIS_DERMO_FEEDBACK;
   const L = root.DOCUTIS_DERMO_ELIGIBILITY, X = root.DOCUTIS_DERMO_PERFORMANCE, B = root.DOCUTIS_DERMO_BIBLIOGRAPHY, PILOT = root.DOCUTIS_DERMO_PILOT;
-  const VERSION = "1.0.0", SCHEMA = 1;
+  const VERSION = "1.1.0", SCHEMA = 1;
   const STATUSES = Object.freeze(["answered", ...Object.keys(Q.STATES)]);
   const CONFIDENCE = X.CONFIDENCE;
   // Only these fields enter a session. Everything else, above all diagnosis data, is dropped and named.
@@ -70,7 +70,8 @@
     });
     if (context.presentation === "cards") {
       const start = rows.filter(row => row.screen === "context" || row.screen === "overview" || row.id === "acral-pores");
-      return { pathway, questions: quality === "inadequate" ? start : start.concat(Q.recognitionCards(pathway.id)) };
+      const open = row => row.when.every(rule => answers[rule.question] && answers[rule.question].status === "answered" && answers[rule.question].values.some(value => rule.in.includes(value)));
+      return { pathway, questions: quality === "inadequate" ? start : [...start, ...Q.recognitionCards(pathway.id), ...Q.cardFollowUps(pathway.id).filter(open)] };
     }
     const order = Q.SCREENS.map(row => row.id);
     return { pathway, questions: rows.slice().sort((a, b) => order.indexOf(a.screen) - order.indexOf(b.screen) || Q.questions.indexOf(a) - Q.questions.indexOf(b)) };
@@ -202,6 +203,8 @@
     const row = KB.localise(structureId, language);
     return row ? freeze({
       structureId: row.id, name: row.name, definition: row.definition, recognition: row.recognition, whereToLook: row.whereToLook,
+      // Names only. The full comparison can mention diagnoses and belongs after the reveal.
+      lookalikes: KB.get(row.id).similarStructures.map(id => ({ structureId: id, name: KB.get(id).name[row.language] })),
       descriptiveTerm: row.descriptiveTerm, polarisedOnly: row.polarisedOnly, language: row.language, reviewStatus: row.reviewStatus
     }) : null;
   }

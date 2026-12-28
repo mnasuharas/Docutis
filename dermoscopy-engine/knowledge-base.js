@@ -213,7 +213,7 @@
     syn: ["thick reticular lines", "broad network lines"],
     desc: t("Thick reticular lines", "Kalın ağsı çizgiler", "Dicke retikuläre Linien"),
     loc: ["trunk_extremity"], at: ["whole", "periphery"],
-    def: t("Network lines that are clearly wider than the neighbouring lines, usually in one part of the lesion.",
+    def: t("Network lines that are clearly wider than the neighboring lines, usually in one part of the lesion.",
       "Genellikle lezyonun bir bölümünde, komşu çizgilerden belirgin biçimde kalın ağ çizgileri.",
       "Netzlinien, die deutlich breiter sind als die benachbarten, meist in einem Teil der Läsion."),
     look: t("Compare line width with hole size. In thick lines the line takes up more room than the hole.",
@@ -768,7 +768,7 @@
     desc: t("Thin, short linear vessels with few branches", "Az dallanan, ince ve kısa çizgisel damarlar", "Dünne, kurze lineare Gefäße mit wenigen Ästen"),
     loc: ["any"], at: ["surface"],
     def: t("Thin, short red vessels with few or no branches.", "Hiç dallanmayan veya az dallanan ince, kısa kırmızı damarlar.", "Dünne, kurze rote Gefäße mit wenigen oder keinen Ästen."),
-    look: t("Compare calibre with arborizing vessels. No thick stem is present here.", "Çapı dallanan damarlarla karşılaştır. Burada kalın bir ana dal yoktur.", "Vergleiche das Kaliber mit arborisierenden Gefäßen. Ein dicker Stamm fehlt hier."),
+    look: t("Compare caliber with arborizing vessels. No thick stem is present here.", "Çapı dallanan damarlarla karşılaştır. Burada kalın bir ana dal yoktur.", "Vergleiche das Kaliber mit arborisierenden Gefäßen. Ein dicker Stamm fehlt hier."),
     trap: t("Giving them too much weight in sun-damaged skin, where similar vessels are normal.", "Benzer damarların olağan olduğu güneş hasarlı deride onlara gereğinden fazla anlam yüklemek.", "Sie in lichtgeschädigter Haut überzubewerten, wo ähnliche Gefäße normal sind."),
     lim: t("More frequent in superficial basal cell carcinoma, yet common in normal sun-damaged skin.", "Yüzeyel bazal hücreli karsinomda daha sıktır; normal güneş hasarlı deride de yaygındır.", "Häufiger beim superfiziellen Basalzellkarzinom, aber auch in normaler lichtgeschädigter Haut verbreitet."),
     diff: t("Thin and short without a thick stem; arborizing vessels have a stem and ordered branches.", "İnce ve kısadır, kalın ana dalı yoktur; dallanan damarda ana dal ve düzenli dallar vardır.", "Dünn und kurz ohne dicken Stamm; arborisierende Gefäße haben Stamm und geordnete Äste."),
@@ -781,7 +781,7 @@
     desc: t("Serpentine vessels", "Yılansı damarlar", "Serpentine Gefäße"),
     loc: ["any"], at: ["within"],
     def: t("Red lines with several bends that differ in length, width and direction.", "Uzunluğu, kalınlığı ve yönü değişen, birkaç kıvrımlı kırmızı çizgiler.", "Rote Linien mit mehreren Biegungen und wechselnder Länge, Breite und Richtung."),
-    look: t("Look for lack of order: no common direction, no common calibre.", "Düzensizliği ara: ortak yön ve ortak çap yoktur.", "Achte auf fehlende Ordnung: keine gemeinsame Richtung, kein gemeinsames Kaliber."),
+    look: t("Look for lack of order: no common direction, no common caliber.", "Düzensizliği ara: ortak yön ve ortak çap yoktur.", "Achte auf fehlende Ordnung: keine gemeinsame Richtung, kein gemeinsames Kaliber."),
     trap: t("Describing any single winding vessel as this pattern.", "Tek bir kıvrımlı damarı bu patern olarak tanımlamak.", "Ein einzelnes gewundenes Gefäß als dieses Muster zu beschreiben."),
     lim: t("Frequent in melanoma, but also in flat basal cell carcinoma, squamous cell carcinoma and others.", "Melanomda sıktır; düz bazal hücreli karsinom, skuamöz hücreli karsinom ve başka tümörlerde de olur.", "Häufig beim Melanom, aber auch bei flachem Basalzellkarzinom, Plattenepithelkarzinom und anderen."),
     sim: ["arborizing-vessels", "hairpin-vessels", "corkscrew-vessels", "telangiectasia"], dx: ["melanoma", "amelanotic_melanoma", "basal_cell_carcinoma", "squamous_cell_carcinoma"], spec: "supportive", lvl: 2,
@@ -860,13 +860,13 @@
     desc: t("Red to black structureless zone", "Kırmızı-siyah yapısız alan", "Rote bis schwarze strukturlose Zone"),
     loc: ["acral", "nail"], at: ["within", "nail_plate"],
     def: t("An even red, maroon or red-black area without lines, as seen with blood under horn or nail.", "Boynuzsu tabaka veya tırnak altındaki kana uyan, çizgi içermeyen kırmızı, bordo veya kırmızı-siyah alan.", "Gleichmäßig rotes, weinrotes oder rot-schwarzes Areal ohne Linien, wie bei Blut unter Hornschicht oder Nagel."),
-    look: t("Look for a red tone at the edge and separate round globules nearby.", "Kenarda kırmızı ton ve yakınında ayrı yuvarlak globüller ara.", "Achte auf einen Rotton am Rand und einzelne runde Globuli in der Nähe."),
+    look: t("Look for a red tone at the edge and separate round globules nearby. In the nail, also check for streaks at the distal end.", "Kenarda kırmızı ton ve yakınında ayrı yuvarlak globüller ara. Tırnakta distal uçtaki çizgilenmeye de bak.", "Achte auf einen Rotton am Rand und einzelne runde Globuli in der Nähe. Am Nagel auch auf Streifen am distalen Ende achten."),
     trap: t("Regarding visible blood as proof that no tumor lies beneath.", "Görülen kanı, altında tümör olmadığının kanıtı saymak.", "Sichtbares Blut als Beweis dafür zu werten, dass kein Tumor darunter liegt."),
     lim: t("Blood spots did not exclude nail melanoma. Subcorneal blood can also follow the ridges.", "Kan lekeleri tırnak melanomunu dışlamamıştır. Subkorneal kan sırtları da izleyebilir.", "Blutflecken schlossen ein Nagelmelanom nicht aus. Subkorneales Blut kann auch den Leisten folgen."),
     why: t("The color comes from blood pigment, not melanin.", "Renk melaninden değil, kan pigmentinden kaynaklanır.", "Die Farbe stammt von Blutfarbstoff, nicht von Melanin."),
     whyRefs: ["elmas-hematoma-2020", "rosendahl-prediction-2014"],
     sim: ["red-lacunae", "irregular-blotch", "parallel-ridge-pattern", "irregular-nail-lines"], dx: ["subcorneal_hematoma", "subungual_hemorrhage"], spec: "strong_in_context", lvl: 2,
-    refs: ["elmas-hematoma-2020", "ronger-nail-2002"], ev: "study"
+    refs: ["elmas-hematoma-2020", "ronger-nail-2002", "bertanha-nail-2024"], ev: "study"
   });
   S("white-collarette", "white", {
     n: t("White collarette", "Beyaz yakalık", "Weiße Collerette"),
@@ -947,7 +947,7 @@
     def: t("Several small, sharply seen blue-gray points or rounded clods.", "Net seçilen, çok sayıda küçük mavi-gri nokta veya yuvarlak küme.", "Mehrere kleine, scharf sichtbare blaugraue Punkte oder rundliche Schollen."),
     look: t("Look for sharp focus and scattered placement, and then for other basal cell carcinoma features.", "Net odak ve dağınık yerleşim ara; sonra diğer bazal hücreli karsinom bulgularına bak.", "Achte auf scharfe Abbildung und lockere Verteilung, dann auf weitere Basaliommerkmale."),
     trap: t("Calling them peppering, or the reverse.", "Bunlara biberleme demek veya tersini yapmak.", "Sie als Pfefferung zu bezeichnen oder umgekehrt."),
-    lim: t("Blue clods favoured basal cell carcinoma in one series, but melanoma can show blue-gray dots.", "Bir seride mavi kümeler bazal hücreli karsinom lehineydi; melanomda da mavi-gri nokta görülebilir.", "Blaue Schollen sprachen in einer Serie für ein Basalzellkarzinom, Melanome können aber blaugraue Punkte zeigen."),
+    lim: t("Blue clods favored basal cell carcinoma in one series, but melanoma can show blue-gray dots.", "Bir seride mavi kümeler bazal hücreli karsinom lehineydi; melanomda da mavi-gri nokta görülebilir.", "Blaue Schollen sprachen in einer Serie für ein Basalzellkarzinom, Melanome können aber blaugraue Punkte zeigen."),
     why: t("They correspond to small pigmented tumor nests in the dermis.", "Dermisteki küçük pigmentli tümör yuvalarına karşılık gelir.", "Sie entsprechen kleinen pigmentierten Tumornestern in der Dermis."),
     whyRefs: ["marghoob-afp-2013"],
     sim: ["peppering", "blue-gray-ovoid-nests", "concentric-structures"], dx: ["basal_cell_carcinoma"], spec: "supportive", lvl: 2,
@@ -959,7 +959,7 @@
     desc: t("Loss of surface with blood or serum crust", "Kan veya serum kabuğuyla yüzey kaybı", "Oberflächenverlust mit Blut- oder Serumkruste"),
     loc: ["any"], at: ["surface"],
     def: t("A defect of the surface, often covered by red to orange-brown crust.", "Çoğunlukla kırmızıdan turuncu-kahverengiye değişen kabukla örtülü yüzey kaybı.", "Oberflächendefekt, oft von rötlicher bis orangebrauner Kruste bedeckt."),
-    look: t("Look for fibres or hairs stuck to the surface. They suggest leaking serum.", "Yüzeye yapışmış lif veya kıl ara. Serum sızıntısını düşündürür.", "Achte auf haftende Fasern oder Haare. Sie deuten auf austretendes Serum hin."),
+    look: t("Look for fibers or hairs stuck to the surface. They suggest leaking serum.", "Yüzeye yapışmış lif veya kıl ara. Serum sızıntısını düşündürür.", "Achte auf haftende Fasern oder Haare. Sie deuten auf austretendes Serum hin."),
     trap: t("Explaining it by trauma without a clear history.", "Açık öykü olmadan travmaya bağlamak.", "Sie ohne klare Anamnese auf ein Trauma zurückzuführen."),
     lim: t("Not specific: basal cell carcinoma, squamous cell carcinoma, melanoma and injury can ulcerate.", "Özgül değildir: bazal ve skuamöz hücreli karsinom, melanom ve yaralanma ülsere olabilir.", "Unspezifisch: Basalzell- und Plattenepithelkarzinom, Melanom und Verletzungen können ulzerieren."),
     diff: t("One larger defect; multiple small erosions are tiny and superficial.", "Tek ve daha büyük bir kayıp; küçük erozyonlar çok küçük ve yüzeyeldir.", "Ein größerer Defekt; multiple Erosionen sind winzig und oberflächlich."),
@@ -1039,7 +1039,7 @@
     def: t("White to yellow flakes on the surface of the lesion.", "Lezyon yüzeyinde beyaz-sarı pullar.", "Weiße bis gelbe Schuppen auf der Läsionsoberfläche."),
     look: t("Look dry first. Contact fluid can make scale invisible.", "Önce sıvısız bak. Kontakt sıvısı skuamı görünmez kılabilir.", "Betrachte die Läsion zuerst trocken. Kontaktflüssigkeit kann Schuppen unsichtbar machen."),
     trap: t("Recording scale as absent after applying fluid.", "Sıvı uyguladıktan sonra skuam yok demek.", "Nach Auftragen von Flüssigkeit Schuppen als fehlend zu notieren."),
-    lim: t("Non-specific. On the face it favours pigmented actinic keratosis over lentigo maligna.", "Özgül değildir. Yüzde lentigo malignaya karşı pigmentli aktinik keratozu destekler.", "Unspezifisch. Im Gesicht spricht sie eher für eine pigmentierte aktinische Keratose als für eine Lentigo maligna."),
+    lim: t("Non-specific. On the face it favors pigmented actinic keratosis over lentigo maligna.", "Özgül değildir. Yüzde lentigo malignaya karşı pigmentli aktinik keratozu destekler.", "Unspezifisch. Im Gesicht spricht sie eher für eine pigmentierte aktinische Keratose als für eine Lentigo maligna."),
     diff: t("Flakes lie on the surface; keratin plugs sit in openings.", "Pullar yüzeydedir; keratin tıkaçları açıklıkların içindedir.", "Schuppen liegen auf der Oberfläche; Keratinpfröpfe sitzen in Öffnungen."),
     sim: ["central-keratin-mass"], dx: ["actinic_keratosis", "pigmented_actinic_keratosis", "bowen_disease", "inflammatory_dermatosis"], spec: "non_specific", lvl: 1, ev: "study",
     refs: ["tschandl-facial-2015", "lallas-lm-pak-2016", "zalaudek-bowen-2004", "zalaudek-facial-ak-2006", "rosendahl-prediction-2014"]
@@ -1079,7 +1079,7 @@
     desc: t("White circle around a yellow clod", "Sarı kümeyi çevreleyen beyaz halka", "Weißer Kreis um eine gelbe Scholle"),
     loc: ["face"], at: ["follicles"],
     def: t("Follicular openings with a yellow keratin plug and a white ring.", "Sarı keratin tıkacı ve beyaz halkası olan folikül açıklıkları.", "Follikelöffnungen mit gelbem Keratinpfropf und weißem Ring."),
-    look: t("Compare the plug size with neighbouring follicles.", "Tıkacın boyutunu komşu foliküllerle karşılaştır.", "Vergleiche die Größe des Pfropfes mit benachbarten Follikeln."),
+    look: t("Compare the plug size with neighboring follicles.", "Tıkacın boyutunu komşu foliküllerle karşılaştır.", "Vergleiche die Größe des Pfropfes mit benachbarten Follikeln."),
     trap: t("Counting the same ring as white circle and as targetoid follicle.", "Aynı halkayı hem beyaz halka hem hedef benzeri folikül saymak.", "Denselben Ring als weißen Kreis und als targetoiden Follikel zu zählen."),
     lim: t("Linked to invasive squamous cell carcinoma of the face in a retrospective series without accuracy testing.", "Yüzün invaziv skuamöz hücreli karsinomuyla ilişkisi, doğruluk testi içermeyen retrospektif bir seriye dayanır.", "Bezug zum invasiven Plattenepithelkarzinom des Gesichts aus einer retrospektiven Serie ohne Genauigkeitsprüfung."),
     diff: t("The plug is part of the definition; a white circle needs only the ring.", "Tıkaç tanımın parçasıdır; beyaz halka için yalnızca halka yeterlidir.", "Der Pfropf gehört zur Definition; für einen weißen Kreis genügt der Ring."),
@@ -1197,7 +1197,7 @@
     def: t("Gray-brown to black angled lines that form polygons around follicular openings.", "Folikül açıklıklarının çevresinde çokgen oluşturan gri-kahverengi veya siyah açılı çizgiler.", "Graubraune bis schwarze gewinkelte Linien, die Polygone um Follikelöffnungen bilden."),
     look: t("Look at the pigment between follicles and search for corners.", "Foliküller arasındaki pigmente bak ve köşeleri ara.", "Betrachte das Pigment zwischen den Follikeln und suche Ecken."),
     trap: t("Overcalling the round meshes of a normal facial pseudo-network.", "Normal yüz psödoağının yuvarlak gözlerini romboid saymak.", "Die runden Maschen eines normalen Pseudonetzes im Gesicht überzubewerten."),
-    lim: t("Gray rhomboids favoured lentigo maligna in one comparison, but pigmented actinic keratosis can show them.", "Bir karşılaştırmada gri romboidler lentigo maligna lehineydi; pigmentli aktinik keratozda da görülebilir.", "Graue Rhomben sprachen in einem Vergleich für eine Lentigo maligna, kommen aber auch bei pigmentierter aktinischer Keratose vor."),
+    lim: t("Gray rhomboids favored lentigo maligna in one comparison, but pigmented actinic keratosis can show them.", "Bir karşılaştırmada gri romboidler lentigo maligna lehineydi; pigmentli aktinik keratozda da görülebilir.", "Graue Rhomben sprachen in einem Vergleich für eine Lentigo maligna, kommen aber auch bei pigmentierter aktinischer Keratose vor."),
     sim: ["angulated-lines", "facial-pseudonetwork"], dx: ["lentigo_maligna", "pigmented_actinic_keratosis"], spec: "supportive", lvl: 3,
     refs: ["kittler-terminology-2016", "schiffner-lm-2000", "lallas-lm-pak-2016", "akay-pak-2010"]
   });
@@ -1252,11 +1252,11 @@
     def: t("Thin pigmented lines, solid, dotted or double, that follow the furrows.", "Olukları izleyen, düz, noktalı veya çift ince pigmentli çizgiler.", "Dünne pigmentierte Linien, durchgehend, gepunktet oder doppelt, entlang der Furchen."),
     look: t("Look for pale, broader bands with pores between the thin lines.", "İnce çizgilerin arasında, gözenekli, daha geniş açık renkli bantları ara.", "Suche zwischen den dünnen Linien hellere, breitere Bänder mit Poren."),
     trap: t("Stopping at the benign pattern and missing an irregular blotch elsewhere.", "İyi huylu paternle yetinip başka yerdeki düzensiz blotchu kaçırmak.", "Beim gutartigen Muster stehenzubleiben und einen unregelmäßigen Blotch zu übersehen."),
-    lim: t("The commonest pattern of acral nevi. Asymmetry of structure or color still needs attention.", "Akral nevüslerin en sık paternidir. Yapı veya renk asimetrisi yine de dikkat gerektirir.", "Häufigstes Muster akraler Nävi. Asymmetrie von Struktur oder Farbe verlangt dennoch Beachtung."),
+    lim: t("The commonest pattern of acral nevi, yet a diffuse furrow pattern was also reported in a palmar melanoma in situ. Several colors, asymmetry or a second pattern need attention.", "Akral nevüslerin en sık paternidir; ancak yaygın oluk paterni palmar bir in situ melanomda da bildirilmiştir. Birden fazla renk, asimetri veya ikinci bir patern dikkat gerektirir.", "Häufigstes Muster akraler Nävi, doch auch bei einem palmaren Melanoma in situ wurde ein diffuses Furchenmuster beschrieben. Mehrere Farben, Asymmetrie oder ein zweites Muster verlangen Beachtung."),
     why: t("Nevus cells lie mainly under the furrows, and their melanin rises in columns to the surface.", "Nevüs hücreleri başlıca olukların altında yer alır ve melaninleri sütunlar halinde yüzeye çıkar.", "Nävuszellen liegen vor allem unter den Furchen, ihr Melanin steigt in Säulen zur Oberfläche."),
     whyRefs: ["tanaka-dermoscopy-2006", "dermnet-correlation"],
     sim: ["parallel-ridge-pattern", "lattice-like-pattern"], dx: ["acral_nevus"], spec: "strong_in_context", lvl: 1,
-    refs: ["kittler-terminology-2016", "saida-acral-2004", "saida-acral-2011", "lallas-braaff-2015"]
+    refs: ["kittler-terminology-2016", "saida-acral-2004", "saida-acral-2011", "lallas-braaff-2015", "money-palm-2024"]
   });
   S("lattice-like-pattern", "acral", {
     n: t("Lattice-like pattern", "Kafes benzeri patern", "Gitterartiges Muster"),
@@ -1264,11 +1264,11 @@
     desc: t("Thin lines in the furrows and across the ridges", "Oluklarda ve sırtları kesen ince çizgiler", "Dünne Linien in den Furchen und quer über die Leisten"),
     loc: ["acral"], at: ["ridges_furrows"],
     def: t("Lines along the furrows joined by lines that cross the ridges at right angles.", "Oluklar boyunca uzanan ve sırtları dik kesen çizgilerle birleşen çizgiler.", "Linien entlang der Furchen, verbunden durch Linien, die die Leisten rechtwinklig kreuzen."),
-    look: t("Look for a ladder or grid.", "Merdiven veya kafes görünümünü ara.", "Suche ein Leiter- oder Gitterbild."),
+    look: t("Look for furrow lines joined by short crossings at right angles, like a ladder.", "Oluk çizgilerini dik açıyla birleştiren kısa geçişleri, merdiven benzeri görünümü ara.", "Suche Furchenlinien, die durch kurze rechtwinklige Querlinien wie bei einer Leiter verbunden sind."),
     trap: t("Confusing the grid with an ordinary pigment network.", "Kafesi sıradan pigment ağıyla karıştırmak.", "Das Gitter mit einem gewöhnlichen Pigmentnetz zu verwechseln."),
-    lim: t("Regarded as a benign acral pattern when it is even throughout the lesion.", "Tüm lezyonda düzenliyse iyi huylu akral patern kabul edilir.", "Gilt als gutartiges akrales Muster, wenn es in der ganzen Läsion gleichmäßig ist."),
+    lim: t("Regarded as a benign acral pattern when it is even throughout the lesion. A focal area next to other patterns does not count as such; it was reported in a palmar melanoma in situ.", "Tüm lezyonda düzenliyse iyi huylu akral patern kabul edilir. Başka paternlerin yanındaki odaksal alan bu anlama gelmez; palmar bir in situ melanomda bildirilmiştir.", "Gilt als gutartiges akrales Muster, wenn es in der ganzen Läsion gleichmäßig ist. Ein fokales Areal neben anderen Mustern zählt nicht dazu; es wurde bei einem palmaren Melanoma in situ beschrieben."),
     sim: ["parallel-furrow-pattern", "fibrillar-pattern"], dx: ["acral_nevus"], spec: "strong_in_context", lvl: 2,
-    refs: ["kittler-terminology-2016", "saida-acral-2004", "costello-volar-2018"]
+    refs: ["kittler-terminology-2016", "saida-acral-2004", "costello-volar-2018", "money-palm-2024"]
   });
   S("fibrillar-pattern", "acral", {
     canon: true,
@@ -1279,11 +1279,11 @@
     def: t("Many fine, short lines of similar length that run obliquely across the ridges.", "Sırtları eğik kesen, benzer uzunlukta çok sayıda ince kısa çizgi.", "Viele feine, kurze Linien ähnlicher Länge, die schräg über die Leisten ziehen."),
     look: t("Check that all lines share direction, length and color.", "Tüm çizgilerin yön, uzunluk ve renk bakımından benzediğini denetle.", "Prüfe, ob alle Linien Richtung, Länge und Farbe teilen."),
     trap: t("Taking any fibrillar lesion as benign without judging regularity.", "Düzenliliği değerlendirmeden her fibriler lezyonu iyi huylu saymak.", "Jede fibrilläre Läsion ohne Prüfung der Regelmäßigkeit als gutartig einzustufen."),
-    lim: t("The regular form is a benign pattern but was often biopsied in one cohort. Uneven lines are judged differently.", "Düzenli biçim iyi huylu paterndir; yine de bir kohortta sık biyopsi yapılmıştır. Düzensiz çizgiler farklı değerlendirilir.", "Die regelmäßige Form ist gutartig, wurde in einer Kohorte aber oft biopsiert. Ungleichmäßige Linien werden anders bewertet."),
-    why: t("Slanting columns of pigmented horny cells were found in one nevus examined in transverse sections.", "Enine kesitlerle incelenen bir nevüste eğik pigmentli boynuzsu hücre sütunları bulunmuştur.", "In einem quer geschnittenen Nävus fanden sich schräg verlaufende Säulen pigmentierter Hornzellen."),
-    whyStatus: "proposed", whyRefs: ["palleschi-fibrillar-2006"],
+    lim: t("The regular form is a benign pattern but was often biopsied in one cohort. Uneven lines are judged differently, and on the palm, where body weight does not act, the pattern calls for caution.", "Düzenli biçim iyi huylu paterndir; yine de bir kohortta sık biyopsi yapılmıştır. Düzensiz çizgiler farklı değerlendirilir; vücut ağırlığının etkilemediği avuç içinde bu patern temkin gerektirir.", "Die regelmäßige Form ist gutartig, wurde in einer Kohorte aber oft biopsiert. Ungleichmäßige Linien werden anders bewertet, und an der Handfläche, auf der kein Körpergewicht lastet, ist bei diesem Muster Vorsicht geboten."),
+    why: t("Slanting columns of pigmented horny cells were found in one nevus examined in transverse sections. Pressure from body weight is thought to tilt them.", "Enine kesitlerle incelenen bir nevüste eğik pigmentli boynuzsu hücre sütunları bulunmuştur. Eğimin vücut ağırlığının basısından kaynaklandığı düşünülür.", "In einem quer geschnittenen Nävus fanden sich schräg verlaufende Säulen pigmentierter Hornzellen. Als Ursache der Neigung gilt der Druck des Körpergewichts."),
+    whyStatus: "proposed", whyRefs: ["palleschi-fibrillar-2006", "park-acral-2022"],
     sim: ["lattice-like-pattern", "parallel-ridge-pattern"], dx: ["acral_nevus"], spec: "supportive", lvl: 2,
-    refs: ["kittler-terminology-2016", "costello-volar-2018", "lallas-braaff-2015"]
+    refs: ["kittler-terminology-2016", "costello-volar-2018", "lallas-braaff-2015", "money-palm-2024"]
   });
   S("irregular-acral-pigmentation", "acral", {
     canon: true, overlaps: ["irregular-blotch"],
@@ -1334,11 +1334,11 @@
     desc: t("Lines varying in color, width, spacing or direction", "Rengi, kalınlığı, aralığı veya yönü değişen çizgiler", "Linien mit wechselnder Farbe, Breite, Abstand oder Richtung"),
     loc: ["nail"], at: ["nail_plate"],
     def: t("Nail lines that differ in color, width or spacing, or lose their parallel course.", "Renk, kalınlık veya aralık bakımından değişen ya da paralelliğini yitiren tırnak çizgileri.", "Nagellinien, die sich in Farbe, Breite oder Abstand unterscheiden oder nicht mehr parallel verlaufen."),
-    look: t("Compare the two edges of the band with its middle.", "Bandın iki kenarını ortasıyla karşılaştır.", "Vergleiche beide Ränder des Bandes mit seiner Mitte."),
+    look: t("Compare color, width, spacing and course at both edges of the band with its middle.", "Bandın iki kenarındaki renk, kalınlık, aralık ve gidişi ortasıyla karşılaştır.", "Vergleiche Farbe, Breite, Abstand und Verlauf an beiden Rändern des Bandes mit der Mitte."),
     trap: t("Applying adult criteria to children, whose nevi can look irregular.", "Yetişkin ölçütlerini, nevüsleri düzensiz görünebilen çocuklara uygulamak.", "Kriterien für Erwachsene auf Kinder anzuwenden, deren Nävi unregelmäßig wirken können."),
-    lim: t("Associated with nail melanoma, but benign lesions can be irregular. Histology settles doubtful cases.", "Tırnak melanomuyla ilişkilidir; iyi huylu lezyonlar da düzensiz olabilir. Kuşkulu olguda histoloji belirleyicidir.", "Mit Nagelmelanomen assoziiert, aber auch gutartige Läsionen können unregelmäßig sein. Im Zweifel klärt die Histologie."),
+    lim: t("Associated with nail melanoma, but benign lesions can be irregular, and in children this is common. Histology settles doubtful cases.", "Tırnak melanomuyla ilişkilidir; iyi huylu lezyonlar da düzensiz olabilir ve bu çocuklarda sıktır. Kuşkulu olguda histoloji belirleyicidir.", "Mit Nagelmelanomen assoziiert, aber auch gutartige Läsionen können unregelmäßig sein, bei Kindern sogar häufig. Im Zweifel klärt die Histologie."),
     sim: ["regular-nail-lines", "hemorrhagic-structureless-area"], dx: ["nail_melanoma", "nail_nevus"], spec: "supportive", lvl: 2, ev: "study",
-    refs: ["ronger-nail-2002", "benati-nail-2017", "koga-nail-2011", "weber-dermatoscopy-2018"]
+    refs: ["ronger-nail-2002", "benati-nail-2017", "koga-nail-2011", "weber-dermatoscopy-2018", "morato-childhood-2022"]
   });
   S("micro-hutchinson-sign", "nail", {
     n: t("Micro-Hutchinson sign", "Mikro-Hutchinson bulgusu", "Mikro-Hutchinson-Zeichen"),

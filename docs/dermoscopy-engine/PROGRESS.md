@@ -10,6 +10,13 @@ Branch: `feature/dermoscopy-scientific-engine-v1`. Last update: 2026-12-27.
 - Eligibility audit of all 223 cases and teaching map for the ten pilot cases
 - Six test files, integration guide, test page
 
+## Version 2.2, branch `claude/guided-2-2-science`
+
+- Pilot evidence checked against eight publications and one dataset record; gaps closed with explicit statements only
+- Generated reports: `PILOT-EVIDENCE-MATRIX.md`, `KNOWLEDGE-COVERAGE.md` (`node dermoscopy-engine/audit-science.js --write`)
+- [SCIENTIFIC-AUDIT-2-2.md](SCIENTIFIC-AUDIT-2-2.md), [CLINICIAN-REVIEW-QUEUE.md](CLINICIAN-REVIEW-QUEUE.md) and [YONETICI-OZETI-2-2.md](YONETICI-OZETI-2-2.md)
+- Now 102 references. The numbers below and above describe version 1
+
 ## Partly done
 
 - 90 references were read as abstracts only. Full papers should be checked during clinical review.
@@ -34,4 +41,5 @@ Branch: `feature/dermoscopy-scientific-engine-v1`. Last update: 2026-12-27.
 - Content lives in `dermoscopy-engine/`. Add references to `bibliography.js` only after reading them.
 - After a change of cases or references run `node dermoscopy-engine/audit-cases.js --write` and `node dermoscopy-engine/build-bibliography.js --write`. Tests compare both reports with the data.
 - Run `CI=true node --test tests/*.test.js`.
+- After a change of a pilot case, a structure or a question also run `node dermoscopy-engine/audit-science.js --write`.
 - A case change on `main` can make `CASE-ELIGIBILITY.md` outdated. The test then fails until the report is written again.
