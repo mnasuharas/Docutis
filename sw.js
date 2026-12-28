@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-de-atlas-caption-20261228";
+const VERSION = "docutis-sw-melanoma-page-20261228";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -74,7 +74,8 @@ async function precache() {
   for (const path of ["blickdiagnosen.html","blick.js?v=confirmation-20261226","blick.css?v=integration-221",
     "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html",
     "scores.html","scores.css?v=scores-mobile-20261226","scores-engine.js?v=scores-20261226","scores-app.js?v=scores-mobile-20261226",
-    "scores-words.js?v=scores-20261226","scores-art.js?v=scores-20261226"]) lazy.add(path);
+    "scores-words.js?v=scores-20261226","scores-art.js?v=scores-20261226",
+    "melanoma-page.html","melanoma-page.css?v=melanoma-20261228","melanoma-page-data.js?v=melanoma-20261228","melanoma-page.js?v=melanoma-20261228"]) lazy.add(path);
   eager.forEach(url => lazy.delete(url));
   // Avoid even fetching the optional shell to discover its dependencies on slow links.
   const constrained = constrainedConnection();
