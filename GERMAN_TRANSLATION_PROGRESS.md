@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Atlas case-caption checkpoint (2026-12-28)
+
+- German Atlas gallery and hero captions localize the case title separately from its unchanged case ID, including the fullscreen control label. The current six flagship models identify 32 case-gallery candidates with translated titles. Source data, captions of other media, case IDs, and EN/TR display remain unchanged. This covers the title-plus-ID wrapper only.
+
 ## Focus teaching feedback checkpoint (2026-12-27)
 
 - German post-answer Focus feedback now joins the separately translated title and prose of the stored teaching point instead of falling back to the concatenated English source. The current case corpus contains 421 titled teaching-point rows with both translations. The source feedback model, selection, scoring, original data and EN/TR rendering remain unchanged. This checkpoint covers this feedback subsection only.

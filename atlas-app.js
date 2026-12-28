@@ -148,6 +148,17 @@
     return text;
   }
 
+  // Case titles have translations; the stable case-ID suffix is not part of that dictionary key.
+  function localizedGalleryCaption(item, language, translate) {
+    const raw = item.caption || "";
+    const whole = translate(raw);
+    if (language !== "de" || !item.caseId || whole !== raw) return whole;
+    const suffix = " (" + item.caseId + ")";
+    if (!raw.endsWith(suffix)) return whole;
+    const title = raw.slice(0, -suffix.length);
+    return translate(title) + suffix;
+  }
+
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -408,7 +419,7 @@
       });
       const typeLabel = item.type === "dermoscopy" ? t("dermoscopyImg") : item.type === "illustration" ? t("illustration") : t("photo");
       card.append(imgBtn, el("span", "acf-badge", typeLabel));
-      if (item.caption) card.appendChild(el("small", "", locText(item.caption)));
+      if (item.caption) card.appendChild(el("small", "", localizedGalleryCaption(item, langCode(), locText)));
       grid.appendChild(card);
     });
     return grid;
@@ -590,7 +601,7 @@
         fig.replaceChildren();
         const imgBtn = el("button", "aca-gallery-btn");
         imgBtn.type = "button";
-        imgBtn.setAttribute("aria-label", `${t("fullscreen")} · ${locText(item.caption || item.alt || diseaseTitle)}`);
+        imgBtn.setAttribute("aria-label", `${t("fullscreen")} · ${(item.caption ? localizedGalleryCaption(item, langCode(), locText) : locText(item.alt || diseaseTitle))}`);
         const img = el("img");
         img.src = item.src;
         win.DOCUTIS_HISTORY?.observe(img,item.caseId,"atlas");
@@ -612,7 +623,7 @@
 
         const cap = el("figcaption");
         const typeLabel = item.type === "dermoscopy" ? t("dermoscopyImg") : item.type === "illustration" ? t("illustration") : t("photo");
-        cap.appendChild(el("span", "", `${typeLabel}${item.caption ? " · " + locText(item.caption) : ""}`));
+        cap.appendChild(el("span", "", `${typeLabel}${item.caption ? " · " + localizedGalleryCaption(item, langCode(), locText) : ""}`));
         if (galleryItems.length > 1) {
           const pager = el("div", "aca-pager");
           const prevBtn = el("button", "acf-btn", "←");
@@ -1074,6 +1085,7 @@
     mount,
     render,
     buildAtlasModel,
+    localizedGalleryCaption,
     auditFlagshipCoverage
   });
 });
