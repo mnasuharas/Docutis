@@ -1098,11 +1098,12 @@
     const activeLang = document.documentElement?.lang;
     atlasLink.textContent = activeLang === "tr" ? "Atlas’ta aç" : activeLang === "de" ? "Im Atlas öffnen" : "Open in Atlas";
     headerActions.appendChild(atlasLink);
-    if (disease.id === "cutaneous-melanoma") {
+    // The diagnoses in diagnosis-pages/index.js.
+    if (["cutaneous-melanoma", "basal-cell-carcinoma", "acral-melanoma", "seborrheic-keratosis", "cutaneous-squamous-cell-carcinoma", "dermatofibroma", "actinic-keratosis", "squamous-cell-carcinoma-in-situ", "lentigo-maligna"].includes(disease.id)) {
       const pageLink = document.createElement("a");
       const words = { en: "Image page", tr: "Görselli sayfa", de: "Bildseite" };
       pageLink.className = "close-button";
-      pageLink.href = "melanoma-page.html";
+      pageLink.href = `diagnosis.html?d=${disease.id}`;
       pageLink.setAttribute("data-no-translate", "");
       Object.keys(words).forEach(key => pageLink.setAttribute(`data-${key}`, words[key]));
       pageLink.textContent = words[activeLang] || words.en;

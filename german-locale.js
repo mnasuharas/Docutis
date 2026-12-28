@@ -589,6 +589,7 @@
   "Guided dermoscopy · Practice in four steps →": "Geführte Dermatoskopie · In vier Schritten üben →",
   "Blickdiagnosen · Try five clinical photos →": "Blickdiagnosen · Fünf klinische Bilder →",
   "Dermatology Scores · Open the calculators →": "Dermatologische Scores · Rechner öffnen →",
+  "Diagnoses in pictures · Compare with mimics →": "Diagnosen in Bildern · Mit Nachahmern vergleichen →",
   "Start mixed-case screening, or choose guided cases from the Cases menu.": "Starte das Training mit gemischten Fällen oder wähle geführte Fälle im Menü „Fälle“.",
   "Learn patterns": "Muster lernen",
   "Search the reference": "Im Nachschlagewerk suchen",

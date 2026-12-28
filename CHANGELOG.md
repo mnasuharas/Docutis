@@ -4,9 +4,12 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
-### Image-led melanoma page (draft, clinician review required)
+### Image-led diagnosis pages (draft, clinician review required)
 
-- Add `melanoma-page.html` in English, Turkish and German: eight clinical and dermoscopic pairs, mimic comparison, two unscored practice questions, follow-up intervals read from `followup-data.js`, and numbered sources. The melanoma record links to it. Cases shown there no longer count as blind elsewhere.
+- Add `diagnosis.html`, a list of diagnoses in pictures, and one page each for melanoma, basal cell carcinoma, acral melanoma, seborrheic keratosis, cutaneous squamous cell carcinoma, dermatofibroma, actinic keratosis, squamous cell carcinoma in situ and lentigo maligna, in English, Turkish and German.
+- Each page pairs clinical photographs with dermoscopy, compares the diagnosis with its mimics and lists numbered sources. Disease text and picture descriptions come from the existing records through `scripts/diagnosis-pages.js`; follow-up intervals are read from `followup-data.js`. Seven pages have two unscored practice questions.
+- `melanoma-page.html` forwards to the melanoma page at its new address.
+- The home page, the module menu, the Atlas and the diagnosis records link to the pages. Cases shown there no longer count as blind elsewhere.
 
 ### Duplicate lesions and blind answers
 

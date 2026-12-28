@@ -58,6 +58,7 @@
     references: ["Guidelines, references & review status", "Kılavuzlar, kaynaklar ve inceleme durumu", "Leitlinien, Quellen und Prüfstatus"],
     practiceCases: ["Practise disease session in Focus", "Focus’ta hastalık oturumunu başlat", "Krankheitssitzung in Focus starten"],
     openClassicRecord: ["Open classic reference record", "Klasik tanı kaydını aç", "Klassischen Referenzeintrag öffnen"],
+    openImagePage: ["Open the image page", "Görselli sayfayı aç", "Bildseite öffnen"],
     openFollowUp: ["Open staging & follow-up timeline", "Evreleme ve takip çizelgesini aç", "Staging & Nachsorgeplan öffnen"],
     openContrast: ["Open side-by-side comparison", "Yan yana karşılaştırmayı aç", "Direktvergleich öffnen"],
     openDermAtlas: ["Explore in Dermoscopy Atlas", "Dermoskopi Atlası’nda incele", "Im Dermatoskopie-Atlas ansehen"],
@@ -586,6 +587,12 @@
     const classicLink = el("a", "acf-btn", t("openClassicRecord"));
     classicLink.href = `?condition=${encodeURIComponent(disease.id)}#details`;
     heroActions.appendChild(classicLink);
+    // The diagnoses in diagnosis-pages/index.js.
+    if (["cutaneous-melanoma", "basal-cell-carcinoma", "acral-melanoma", "seborrheic-keratosis", "cutaneous-squamous-cell-carcinoma", "dermatofibroma", "actinic-keratosis", "squamous-cell-carcinoma-in-situ", "lentigo-maligna"].includes(disease.id)) {
+      const pageLink = el("a", "acf-btn", t("openImagePage"));
+      pageLink.href = `diagnosis.html?d=${disease.id}`;
+      heroActions.appendChild(pageLink);
+    }
     heroCopy.appendChild(heroActions);
     hero.appendChild(heroCopy);
 
