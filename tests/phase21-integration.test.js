@@ -135,6 +135,31 @@ test("German Focus feedback joins localized teaching title and body without chan
   assert.equal(focus.localizedTeachingFeedback("Title: Missing body", [{title:"Title",text:"Missing body"}], "de", x => x === "Title" ? "Titel" : x), "Title: Missing body");
 });
 
+test("German Atlas case-gallery captions retain the exact ID and translate the case title only", () => {
+  const cases = loadCaseData();
+  const ctx = vm.createContext({ window: { DOCUTIS_LOCALE: { refresh() {} } } });
+  for (const file of ["data.js", "outpatient-data.js", "german-case-locale.js", "german-locale.js"]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), ctx);
+  const dictionary = ctx.window.DOCUTIS_GERMAN_LOCALE;
+  const translate = text => dictionary[text] || text;
+  let count = 0;
+  for (const id of atlas.FLAGSHIP_IDS) {
+    const disease = ctx.window.DOCUTIS_DATA.diseases.find(row => row.id === id);
+    const model = atlas.buildAtlasModel(disease, { cases: cases.cases, pairProvenance: cases.pairProvenance });
+    for (const item of model.verifiedCaseGalleryCandidates) {
+      const caption = item.title + " (" + item.id + ")";
+      const gallery = {caption, caseId: item.id};
+      assert.ok(dictionary[item.title]);
+      assert.equal(atlas.localizedGalleryCaption(gallery, "de", translate), dictionary[item.title] + " (" + item.id + ")");
+      assert.equal(atlas.localizedGalleryCaption(gallery, "en", x => x), caption);
+      assert.equal(atlas.localizedGalleryCaption(gallery, "tr", x => x === caption ? "existing Turkish rendering" : x), "existing Turkish rendering");
+      count++;
+    }
+  }
+  assert.ok(count >= 32);
+  assert.equal(atlas.localizedGalleryCaption({caption:"External image (case-id)"}, "de", x => x), "External image (case-id)");
+  assert.equal(atlas.localizedGalleryCaption({caption:"Unknown title (case-id)",caseId:"case-id"}, "de", x => x), "Unknown title (case-id)");
+});
+
 test("Atlas reusable template renders all 13 sections for melanoma and omits missing sections without fabrication", () => {
   const caseData = loadCaseData();
   const patternData = loadPatternData();
