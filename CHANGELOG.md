@@ -4,6 +4,10 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Image-led melanoma page (draft, clinician review required)
+
+- Add `melanoma-page.html` in English, Turkish and German: eight clinical and dermoscopic pairs, mimic comparison, two unscored practice questions, follow-up intervals read from `followup-data.js`, and numbered sources. The melanoma record links to it. Cases shown there no longer count as blind elsewhere.
+
 ### Duplicate lesions and blind answers
 
 - Two lesions are in the library twice: `case-g26-01` / `case-b20261202-12` and `case-g26-02` / `case-b20261202-13` (same article, same figure panels, different crops). Answering or seeing one record no longer leaves the other one open for a second blind score.

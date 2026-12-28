@@ -1098,6 +1098,16 @@
     const activeLang = document.documentElement?.lang;
     atlasLink.textContent = activeLang === "tr" ? "Atlas’ta aç" : activeLang === "de" ? "Im Atlas öffnen" : "Open in Atlas";
     headerActions.appendChild(atlasLink);
+    if (disease.id === "cutaneous-melanoma") {
+      const pageLink = document.createElement("a");
+      const words = { en: "Image page", tr: "Görselli sayfa", de: "Bildseite" };
+      pageLink.className = "close-button";
+      pageLink.href = "melanoma-page.html";
+      pageLink.setAttribute("data-no-translate", "");
+      Object.keys(words).forEach(key => pageLink.setAttribute(`data-${key}`, words[key]));
+      pageLink.textContent = words[activeLang] || words.en;
+      headerActions.appendChild(pageLink);
+    }
     const closeButton = appendTextElement(headerActions, "button", "Close details", "close-button");
     closeButton.type = "button";
     closeButton.setAttribute("aria-label", `Close details for ${disease.name}`);
