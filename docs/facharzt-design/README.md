@@ -1,0 +1,39 @@
+# Facharzttraining 2.3 — Visual QA & Redesign Evidence
+
+This directory stores before/after browser-rendered visual QA evidence for the presentation-only UI/UX refinement stacked on PR `#348` (`feature/academy-2-3-facharzttraining`).
+
+- **Base branch:** `feature/academy-2-3-facharzttraining` (`cf8097ee119a5a585210896e67180ca85ce35237`)
+- **Design branch:** `design/academy-2-3-premium-facharzttraining` (PR `#349`)
+- **Renderer:** Headless Chrome (`tests/support/chrome-start.js` + Playwright Chromium) with isolated local test storage fixtures (never shipped in production code)
+- **Scope:** Presentation layer only (`facharzt.html`, `fach/style.css`, `fach/ui.mjs`, `fach/explore.mjs`, `fach/session.mjs`, UI wiring in `fach/app.mjs`, and `tests/facharzt-ui-redesign.test.js`). Protected files (`fach/engine.mjs`, `fach/bank.mjs`, `fach/extra.mjs`, `fach/oral.mjs`, `fach/data.mjs`, `fach/curriculum.mjs`), clinical records, answer keys, scheduling intervals, storage schema (`docutis-fach-v2`), and global Academy architecture remain completely untouched.
+
+## Final Production-Readiness Audit Corrections (Pass 4 & Pass 5)
+
+1. **Exact Dashboard Statistic Filtering (`fach/explore.mjs`, `fach/app.mjs`):** Replaced `jump-topics:all` on *Geübte Themen* with dedicated `practiced` (`x.rows.length > 0 && x.used > 0`) and `available` (`x.rows.length > 0`) filters. Every clickable stat (`Geübte Themen`, `Sicher`, `Wiederholen`, `Noch offen`, `Fällige Fragen`, and `"56 Themen sofort übbar"`) now opens its exact matching dataset with removable active filter chips (`#scope`).
+2. **Honest Mixed Daily Training Preview (`fach/explore.mjs`):** Dynamically computes question count and unique topic count from `plan(all, Math.floor(minutes * 1.5))`, updates live when switching `5 / 10 / 20 Min.`, clearly displays *Gemischtes Training* (`7 Fragen · 7 Themen · ca. 5 Min.`) with *Empfohlener Einstieg*, and provides a subtle secondary *"Nur dieses Thema üben"* action wired to the existing topic-specific handler. Single-topic sessions render naturally without redundant controls.
+3. **Locale-Aware Percentage Rounding (`fach/ui.mjs`):** Replaced floor truncation (`16/178 = 8.9%`) with `computeProgressPercent` / `formatProgressPercent` / `formatWholePercent` (`DE: 9,0 %`, `EN: 9.0%`, `TR: %9,0`), guarding zero denominator, tiny positive values (`0.1%`), and near-complete coverage (`<= 99.9%`, never rounding incomplete coverage to `100%`).
+4. **Compact Topic Detail Layout (`fach/explore.mjs`, `fach/style.css`):** Streamlined topic hero and converted competencies into compact 2-line interactive rows while preserving honest single-question indicators (`1 Frage ≠ Sicher`) and moving attempt history & review dates into a collapsible disclosure. At `390×844` on *Malignes Melanom*, **6 competency titles** are visible in the initial viewport.
+5. **Cleaner Topic Explorer Density & Non-Clipped Filters (`fach/explore.mjs`, `fach/style.css`):** Eliminated repeated status + button labels (*Wiederholen* / *Wiederholen*) in favour of inline status, aligned progress bars, and lightweight directional action buttons. Replaced the half-clipped horizontal filter rail with wrapping primary pills plus a collapsible *Weitere Filter* control.
+6. **German & Turkish Microcopy + Pluralization (`fach/ui.mjs`, `fach/explore.mjs`, `fach/session.mjs`):** Added `plural()` helper across DE/TR/EN (`1 Frage / 2 Fragen`, `1 Thema / 2 Themen`, `1 Versuch / 2 Versuche`), refined DE/TR progress descriptions (keeping the non-prediction disclaimer in the info disclosure), and replaced abrupt TR *"Pekişti"* with *"Pekiştirildi"* / *"Pekiştirilen konular"*.
+7. **Independently Discovered Fixes:** Fixed a pre-existing mobile horizontal overflow on `#home` (`320–430px` and `135%` enlarged text) caused by `.ft-head-link` shrinking inside `.ft-section-head` without `flex: none`; added a paused-exam resume banner in `exams()`; added synchronous double-tap disable guards on active answer buttons.
+
+## Key Before / After Comparisons (Mobile `390×844` & Desktop `1440×900`)
+
+| View | Before (`PR #348`) | After (`Final Audit`) | Key Refinements |
+| --- | --- | --- | --- |
+| New user dashboard (`DE`) | [before/01-new-user-dashboard.png](before/01-new-user-dashboard.png) | [after/01-new-user-dashboard.png](after/01-new-user-dashboard.png) | Welcoming first-time hero with curriculum scope chips, mixed daily preview, and `"56 Themen sofort übbar"` filtering directly to `available`. |
+| Returning user dashboard (`DE`) | [before/02-returning-dashboard.png](before/02-returning-dashboard.png) | [after/02-returning-dashboard.png](after/02-returning-dashboard.png) | Locale-rounded `9,0 %` (`16/178`) ring, natural German copy, dynamic *Gemischtes Training* preview (`7 Fragen · 7 Themen · ca. 5 Min.`), *"Nur dieses Thema üben"*, and exact 5-metric clickable strip. |
+| Topic Explorer (`Themen`) | [before/04-topic-explorer.png](before/04-topic-explorer.png) | [after/04-topic-explorer.png](after/04-topic-explorer.png) | Wrapping filter pills (zero clipped edge), *Weitere Filter* toggle, dense non-redundant rows with inline progress bars and directional actions. |
+| Filtered Practised Topics (`Geübt`) | — | [after/05-filtered-topics.png](after/05-filtered-topics.png) | Clicking *5 Geübte Themen* returns exactly those 5 topics with clear `[Geübt ×]` active filter chip and one-tap reset. |
+| Topic Detail (`Malignes Melanom`) | [before/07-melanoma-detail.png](before/07-melanoma-detail.png) | [after/07-melanoma-detail.png](after/07-melanoma-detail.png) | Compact hero + stacked 44px CTAs + 6 competency titles visible in initial `390×844` viewport; honest `1/1` single-item dots; history & review dates in collapsible disclosure. |
+| Turkish Returning Dashboard (`TR`) | — | [after/19a-turkish-dashboard.png](after/19a-turkish-dashboard.png) | `%9,0` formatting, natural Turkish progress wording, *Karma çalışma*, *Sadece bu konuyu çalış*, and *Pekiştirilen konular*. |
+| English Returning Dashboard (`EN`) | — | [after/20a-english-dashboard.png](after/20a-english-dashboard.png) | `9.0%` formatting, *Mixed training*, *Practise this topic only*, and consistent singular/plural forms. |
+| Dark Mode (`Mobile`) | [before/18a-dark-dashboard.png](before/18a-dark-dashboard.png) | [after/18a-dark-dashboard.png](after/18a-dark-dashboard.png) | Calibrated contrast across returning dashboard and melanoma detail ([after/18b-dark-melanoma.png](after/18b-dark-melanoma.png)). |
+| Desktop (`1440×900`) | [before/21a-desktop-dashboard.png](before/21a-desktop-dashboard.png) | [after/21a-desktop-dashboard.png](after/21a-desktop-dashboard.png) | Balanced 2-column hero, 5-column stat strip, topic explorer ([after/21b-desktop-topics.png](after/21b-desktop-topics.png)), melanoma detail ([after/21c-desktop-melanoma.png](after/21c-desktop-melanoma.png)), and dark mode ([after/21d-desktop-dark.png](after/21d-desktop-dark.png)). |
+| Smallest Viewport (`320×568`) | — | [after/22-long-german-320.png](after/22-long-german-320.png) | Zero horizontal overflow with long German disease names (`Dermatofibrosarcoma protuberans`). |
+
+## Verified QA Matrix
+
+- **Viewports verified with 0 horizontal overflow and 0 nav-tab clipping:** `320×568`, `360×800`, `375×812`, `390×844`, `402×874`, `430×932`, `844×390` (landscape), `768×1024`, `1024×768`, `1440×900`, `1920×1080`, plus `135%` enlarged root text.
+- **Languages & Themes:** DE, TR, EN in both light and dark themes, including mid-session language and theme switching.
+- **Navigation Flows Verified:** Dashboard → Practised topics → Topic → Training → Pause; Dashboard → Recommended topic-only → Training; Dashboard → Due questions → Review → Summary; Topic list → Search → Filter → Topic → Back (search persistence); Exam → Pause → Resume → Complete; Welcome `"56 Themen sofort übbar"` → Available filter.
