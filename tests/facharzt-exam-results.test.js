@@ -562,4 +562,3 @@ test('separates wrong answers from unanswered items in insights, field sorting, 
     )
   }
 })
-
