@@ -483,15 +483,15 @@ test(
     assert.match(dialogs[0], /9 unbeantwortet, 1 markiert/)
     assert.ok(await run('!!progressData().session'))
     await run('setTimeout(()=>{const b=document.querySelector("[data-act=submit]");b.click();b.click()});true')
-    await until('!!document.querySelector(".ft-result-v3")')
+    await until('!!document.querySelector(".ft-sim-result")')
     assert.equal(await run('progressData().session'), null)
     assert.equal(await run('progressData().events.length'), 1)
     const saved = () => run('JSON.parse(localStorage.getItem("docutis-fach-exams-v1")).exams.length')
     assert.equal(await saved(), 1)
-    assert.equal(await run('document.querySelectorAll(" .ft-result-v3 [data-ft-matches~=open]").length'), 9)
+    assert.equal(await run('document.querySelectorAll(".ft-sim-result .ft-review-item").length'), 9)
     await shot('v3-4-result')
     await run('history.back();true')
-    await until('!document.querySelector(".ft-result-v3")')
+    await until('!document.querySelector(".ft-sim-result")')
     assert.equal(await saved(), 1)
 
     // Expiry while the page is closed: answers count once and keep the time of the exam.
@@ -501,7 +501,7 @@ test(
       const d=progressData();for(const k of ['startedAt','since','ends'])d.session[k]-=4e6;localStorage.setItem('docutis-fach-v2',JSON.stringify(d));window.oldEnds=d.session.ends;true`)
     const oldEnds = await run('oldEnds')
     await send('Page.reload')
-    await until('!!document.querySelector(".ft-result-v3")')
+    await until('!!document.querySelector(".ft-sim-result")')
     await run(`${helpers}true`)
     assert.equal(await run('progressData().events.at(-1).at'), oldEnds)
     assert.equal(await run('progressData().events.length'), 2)
@@ -512,7 +512,7 @@ test(
     await until('!!document.querySelector("[data-act=\'strict:10\']")')
     await run(`act('strict:10');document.querySelector('#sim-option-1').click();
       Storage.prototype.setItem=()=>{throw Error('QuotaExceededError')};setTimeout(()=>act('submit'));true`)
-    await until('!!document.querySelector(".ft-result-v3")')
+    await until('!!document.querySelector(".ft-sim-result")')
     assert.ok(await run('!!document.querySelector("[role=alert]")'))
   },
 )
