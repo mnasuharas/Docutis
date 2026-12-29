@@ -21,6 +21,16 @@ window.DOCUTIS_DIAGNOSIS_PAGES = [
   "cover": "assets/media/cases/case-83-dermoscopy.jpg"
  },
  {
+  "id": "common-acquired-melanocytic-nevus",
+  "names": [
+   "Melanocytic nevus",
+   "Melanositik nevüs",
+   "Melanozytärer Nävus"
+  ],
+  "pairs": 8,
+  "cover": "assets/media/cases/batch-20261203-trilingual/05-dermoscopy.jpg"
+ },
+ {
   "id": "acral-melanoma",
   "names": [
    "Acral melanoma",

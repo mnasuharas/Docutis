@@ -588,7 +588,7 @@
     classicLink.href = `?condition=${encodeURIComponent(disease.id)}#details`;
     heroActions.appendChild(classicLink);
     // The diagnoses in diagnosis-pages/index.js.
-    if (["cutaneous-melanoma", "basal-cell-carcinoma", "acral-melanoma", "seborrheic-keratosis", "cutaneous-squamous-cell-carcinoma", "dermatofibroma", "actinic-keratosis", "squamous-cell-carcinoma-in-situ", "lentigo-maligna"].includes(disease.id)) {
+    if (["cutaneous-melanoma", "basal-cell-carcinoma", "common-acquired-melanocytic-nevus", "acral-melanoma", "seborrheic-keratosis", "cutaneous-squamous-cell-carcinoma", "dermatofibroma", "actinic-keratosis", "squamous-cell-carcinoma-in-situ", "lentigo-maligna"].includes(disease.id)) {
       const pageLink = el("a", "acf-btn", t("openImagePage"));
       pageLink.href = `diagnosis.html?d=${disease.id}`;
       heroActions.appendChild(pageLink);

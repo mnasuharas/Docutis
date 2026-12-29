@@ -58,7 +58,7 @@ test("diagnosis pages: images come from the case library, are openly licensed, o
 
 test("diagnosis pages: labels agree with the recorded diagnosis", () => {
   const same = { "cutaneous-melanoma": ["cutaneous-melanoma", "lentigo-maligna", "acral-melanoma"] };
-  const name = { "cutaneous-melanoma": /melanoma/i, "acral-melanoma": /melanoma/i, "lentigo-maligna": /lentigo maligna|melanoma/i, "basal-cell-carcinoma": /basal cell/i, "cutaneous-squamous-cell-carcinoma": /squamous/i, "squamous-cell-carcinoma-in-situ": /bowen/i, "actinic-keratosis": /actinic/i, "seborrheic-keratosis": /seborrheic/i, dermatofibroma: /dermatofibroma/i, "melanocytic-nevus": /nevus/i, "plaque-psoriasis": /psoriasis/i };
+  const name = { "cutaneous-melanoma": /melanoma/i, "acral-melanoma": /melanoma/i, "lentigo-maligna": /lentigo maligna|melanoma/i, "basal-cell-carcinoma": /basal cell/i, "cutaneous-squamous-cell-carcinoma": /squamous/i, "squamous-cell-carcinoma-in-situ": /bowen/i, "actinic-keratosis": /actinic/i, "seborrheic-keratosis": /seborrheic/i, dermatofibroma: /dermatofibroma/i, "common-acquired-melanocytic-nevus": /nevus/i, "plaque-psoriasis": /psoriasis/i };
   for (const page of all) {
     for (const row of page.gallery) assert.ok((same[page.id] || [page.id]).includes(page.images[row.image].diseaseId), `${page.id} ${row.image}`);
     for (const m of page.mimics) for (const [key, label] of [[m.left, m.leftName], [m.right, m.rightName]]) if (key) assert.match(label[0], name[page.images[key].diseaseId], `${page.id} ${key}`);

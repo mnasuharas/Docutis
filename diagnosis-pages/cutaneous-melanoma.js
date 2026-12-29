@@ -120,7 +120,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "look": [
     "Dermoscopic view of a brown lesion with a net of brown lines, darker central areas, a few dark dots, and tick marks at the edge.",
     "Kahverengi çizgilerden oluşan ağı, daha koyu merkez bölgeleri, birkaç koyu noktası ve kenarda ölçek işaretleri olan kahverengi bir lezyonun dermoskopik görünümü.",
-    "Dermatoskopische Ansicht einer braunen Läsion mit einem Netz brauner Linien, dunkleren zentralen Arealen, wenigen dunklen Punkten und Skalenstrichen am Rand. Eine Diagnose ist nicht enthalten."
+    "Dermatoskopische Ansicht einer braunen Läsion mit einem Netz brauner Linien, dunkleren zentralen Arealen, wenigen dunklen Punkten und Skalenstrichen am Rand."
    ]
   },
   "case-b20261202-02": {
@@ -179,7 +179,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
   },
   "case-b20261203-13": {
    "caseId": "case-b20261203-13",
-   "diseaseId": "melanocytic-nevus",
+   "diseaseId": "common-acquired-melanocytic-nevus",
    "clinical": "assets/media/cases/case-89-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-89-dermoscopy.jpg",
    "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_6038442, ISIC_3566586",
