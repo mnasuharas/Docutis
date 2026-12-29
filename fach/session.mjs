@@ -1,5 +1,5 @@
 import { bank, cases, refs } from './data.mjs'
-import { l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, statePill } from './ui.mjs'
+import { l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, plural } from './ui.mjs'
 import { plan } from './engine.mjs'
 
 export function reviews(all) {
@@ -114,7 +114,7 @@ export function reviews(all) {
     ? `<section class="panel ft-review-hero">
         <div class="ft-review-hero-copy">
           <span class="ft-kicker kicker">${esc(t('Fällige Wiederholungen|Zamanı gelen tekrarlar|Due for review'))}</span>
-          <h2>${urgentCount} ${esc(urgentCount === 1 ? t('Aufgabe bereit|soru hazır|item ready') : t('Aufgaben bereit|soru hazır|items ready'))}</h2>
+          <h2>${esc(plural(urgentCount, 'Aufgabe bereit', 'Aufgaben bereit', 'soru hazır', 'item ready', 'items ready'))}</h2>
           <p class="muted">${
             lateRows.length
               ? `${lateRows.length} ${esc(l('late'))}` + (todayRows.length ? ` · ${todayRows.length} ${esc(l('today'))}` : '')
@@ -129,7 +129,7 @@ export function reviews(all) {
           <strong>${esc(t('Heute ist nichts überfällig oder fällig|Bugün için geciken veya bekleyen tekrar yok|Nothing is due or overdue today'))}</strong>
           <small>${
             futureRows.length
-              ? `${futureRows.length} ${esc(t('kommende Wiederholungen eingeplant|yaklaşan tekrar planlandı|upcoming reviews scheduled'))}`
+              ? esc(plural(futureRows.length, 'kommende Wiederholung eingeplant', 'kommende Wiederholungen eingeplant', 'yaklaşan tekrar planlandı', 'upcoming review scheduled', 'upcoming reviews scheduled'))
               : esc(t('Du kannst jederzeit neue Themen oder Lücken trainieren.|İstediğin zaman yeni konular veya eksikler çalışabilirsin.|You can practise new topics or gaps anytime.'))
           }</small>
         </div>
@@ -145,12 +145,24 @@ export function reviews(all) {
     ${oralSection}`
 }
 
-export function exams(all) {
+export function exams(all, resume = null) {
   const count = plan(all, 20, (r) => r.options).length
   const nums = [5, 10, 20].filter((n) => n <= count)
   const scenarios = cases.map((c, i) => [i, t('Fall|Olgu|Case') + ' ' + (i + 1)])
+  const pausedExam = resume && ['exam', 'oral', 'case'].includes(resume.mode)
+  const pausedModeLabel = pausedExam ? l(resume.mode === 'exam' ? 'quick' : resume.mode) : ''
+  const resumeBanner = pausedExam
+    ? `<section class="panel ft-review-calm ft-exam-resume">
+        <div class="ft-review-calm-ico ft-exam-ico-accent">${icon('refresh', 'ft-ico')}</div>
+        <div class="grow">
+          <strong>${esc(t('Pausierte Prüfung|Duraklatılan sınav|Paused exam'))}: ${esc(pausedModeLabel)}</strong>
+          <small>${esc(t('Frage|Soru|Question'))} ${resume.index + 1} / ${resume.queue.length}</small>
+        </div>
+        ${btn('resume', `<span>${esc(l('resume'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary')}
+      </section>`
+    : ''
 
-  return `<div class="ft-exam-intro">
+  return `${resumeBanner}<div class="ft-exam-intro">
     <p class="muted">${esc(t('Drei Prüfungsformate zur realitätsnahen Vorbereitung. Fall- und mündliche Prüfung greifen auf dieselben 15 fiktiven Etappenfälle zu.|Gerçekçi hazırlık için üç sınav formatı. Olgu sınavı ve sözlü sınav aynı 15 aşamalı kurgusal olguyu kullanır.|Three exam formats for structured preparation. Case exam and oral exam draw from the same 15 staged fictional cases.'))}</p>
   </div>
   <div class="ft-exam-grid">

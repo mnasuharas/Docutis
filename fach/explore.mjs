@@ -1,26 +1,55 @@
 import { groups, framework } from './curriculum.mjs'
-import { l, t, say, lang, priority, btn, bar, heading, select, date, esc, icon, statePill, stateTone } from './ui.mjs'
+import {
+  l,
+  t,
+  say,
+  lang,
+  priority,
+  btn,
+  bar,
+  heading,
+  select,
+  date,
+  esc,
+  icon,
+  statePill,
+  stateTone,
+  plural,
+  computeProgressPercent,
+  formatProgressPercent,
+  formatWholePercent,
+} from './ui.mjs'
 import { plan } from './engine.mjs'
 import { cases } from './data.mjs'
 
 export const filters = { query: '', status: 'all', category: '', sort: 'rank' }
+
+const PRIMARY_FILTERS = ['all', 'available', 'practiced', 'review']
+const SECONDARY_FILTERS = ['unsure', 'open', 'solid', 'core']
 
 const action = (x) => l({ open: 'start', solid: 'deepen', review: 'review' }[x.state] || 'resume')
 const count = (x) => x.skills.filter((s) => s.used).length
 const reason = (q) => (q.ready ? l('due') : q.gap ? l(q.result) : q.count ? l('deepen') : l('open'))
 const reasonTone = (q) => (q.ready ? 'warn' : q.gap ? (q.result === 'wrong' ? 'bad' : 'warn') : q.count ? 'info' : 'muted')
 
+const sessionModeLabel = (mode) =>
+  ({
+    exam: l('quick'),
+    oral: l('oral'),
+    case: l('case'),
+    review: l('review'),
+  })[mode] || t('Training|Çalışma|Training')
+
 function topicRow(x, q) {
   const name = say(x.name)
   const hasTasks = x.rows.length > 0
   const practised = count(x)
   const totalSkills = x.skills.length
-  const pct = totalSkills ? Math.round((practised / totalSkills) * 100) : 0
+  const pctLabel = formatWholePercent(practised, totalSkills)
   const tone = q ? reasonTone(q) : stateTone(x.state)
   const statusText = q ? reason(q) : l(x.state)
   const isPending = !hasTasks
-  const actLabel = action(x)
-  const btnTone = x.state === 'review' ? 'ft-btn-quiet ft-btn-quiet-warn' : x.state === 'open' ? 'ft-btn-subtle-link' : 'ft-btn-quiet'
+  const actLabel = q ? l('practice') : action(x)
 
   return `<div class="ft-row line${isPending ? ' ft-row-pending' : ''}">
   <div class="ft-row-body grow">
@@ -31,27 +60,48 @@ function topicRow(x, q) {
     <div class="ft-row-meta">
       <span class="ft-status-inline ft-tone-${tone}"><span class="ft-dot" aria-hidden="true"></span>${esc(statusText)}</span>
       ${q ? `<span class="ft-meta-text">${esc(l(q.skill))}</span>` : ''}
-      ${hasTasks && !q ? `<span class="ft-meta-num">${practised}/${totalSkills} ${esc(totalSkills === 1 ? t('Kompetenz|yetkinlik|skill') : t('Kompetenzen|yetkinlik|skills'))}</span>` : ''}
+      ${
+        hasTasks && !q
+          ? `<span class="ft-row-progress-inline">
+              <span class="ft-meta-num">${practised}/${totalSkills}</span>
+              ${bar(practised, totalSkills, stateTone(x.state))}
+              <span class="ft-bar-label">${esc(pctLabel)}</span>
+            </span>`
+          : ''
+      }
     </div>
-    ${
-      hasTasks
-        ? `<div class="ft-row-bar">${bar(practised, totalSkills, stateTone(x.state))}<span class="ft-bar-label">${pct}%</span></div>`
-        : ''
-    }
   </div>
   <div class="ft-row-end">
     ${
       hasTasks
         ? btn(
             q ? 'one:' + q.id : 'topic:' + x.id,
-            `<span>${esc(actLabel)}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`,
-            btnTone,
-            `aria-label="${esc(actLabel)} · ${esc(name)}"`,
+            icon('chevronRight', 'ft-ico ft-ico-sm'),
+            'ft-row-action' + (x.state === 'review' ? ' ft-row-action-warn' : ''),
+            `aria-label="${esc(actLabel)} · ${esc(name)}" title="${esc(actLabel)}"`,
           )
         : `<span class="ft-row-chevron" aria-hidden="true">${icon('chevronRight', 'ft-ico ft-ico-sm')}</span>`
     }
   </div>
 </div>`
+}
+
+export function dailyPreview(all, minutes) {
+  const recommended = plan(all, Math.floor(minutes * 1.5))
+  const questionCount = recommended.length
+  const topicIds = [...new Set(recommended.map((item) => item.topic))]
+  const topicCount = topicIds.length
+  const firstQuestion = recommended[0] || null
+  const firstTopic = firstQuestion ? all.find((x) => x.id === firstQuestion.topic) : null
+  return {
+    recommended,
+    questionCount,
+    topicIds,
+    topicCount,
+    isMixed: topicCount > 1,
+    firstQuestion,
+    firstTopic,
+  }
 }
 
 export function dashboard(all, minutes, resume) {
@@ -60,11 +110,11 @@ export function dashboard(all, minutes, resume) {
   const skills = available.flatMap((x) => x.skills)
   const n = skills.filter((s) => s.used).length
   const total = skills.length
-  const pc = total ? Math.floor((n / total) * 1000) / 10 : 0
-  const recommended = plan(all, Math.floor(minutes * 1.5))
-  const unique = [...new Set(recommended.map((q) => q.topic))].slice(0, 3)
-  const q = recommended[0]
-  const qTopic = q ? all.find((x) => x.id === q.topic) : null
+  const pc = computeProgressPercent(n, total)
+  const pcText = formatProgressPercent(n, total)
+  const preview = dailyPreview(all, minutes)
+  const { recommended, questionCount, topicIds, topicCount, isMixed, firstQuestion: q, firstTopic: qTopic } = preview
+  const unique = topicIds.slice(0, 3)
   const dueCount = skills.reduce((sum, x) => sum + x.ready, 0)
   const solidCount = available.filter((x) => x.state === 'solid').length
   const reviewCount = available.filter((x) => x.state === 'review').length
@@ -82,6 +132,31 @@ export function dashboard(all, minutes, resume) {
     )
     .join('')}</div>`
 
+  const approxDuration = `${t('ca. |yakl. |~')}${minutes}${t(' Min.| dk| min')}`
+  const qCountText = plural(questionCount, 'Frage', 'Fragen', 'soru', 'question', 'questions')
+  const tCountText = plural(topicCount, 'Thema', 'Themen', 'konu', 'topic', 'topics')
+
+  const dailySummary =
+    q && qTopic
+      ? isMixed
+        ? `<div class="ft-daily-target">
+            <h3 class="ft-daily-topic">${esc(t('Gemischtes Training|Karma çalışma|Mixed training'))}</h3>
+            <p class="ft-daily-meta">${esc(qCountText)} · ${esc(tCountText)} · ${esc(approxDuration)}</p>
+            <div class="ft-daily-entry">
+              <span class="ft-daily-entry-label">${esc(t('Empfohlener Einstieg|Önerilen başlangıç|Recommended start'))}</span>
+              <span class="ft-daily-entry-val"><strong>${esc(say(qTopic.name))}</strong> · ${esc(l(q.skill))}</span>
+            </div>
+          </div>`
+        : `<div class="ft-daily-target">
+            <h3 class="ft-daily-topic">${esc(say(qTopic.name))}</h3>
+            <p class="ft-daily-meta">${esc(qCountText)} · ${esc(approxDuration)} · ${esc(l(q.skill))}</p>
+          </div>`
+      : ''
+
+  const resumeLabel = resume
+    ? `${l('resume')} · ${sessionModeLabel(resume.mode)} (${resume.index + 1}/${resume.queue.length})`
+    : ''
+
   const dailyBlock = `<div class="ft-daily-box">
     <div class="ft-daily-head">
       <span class="ft-kicker kicker">${esc(t('Dein Training für heute|Bugünkü çalışman|Today’s practice'))}</span>
@@ -89,10 +164,7 @@ export function dashboard(all, minutes, resume) {
     </div>
     ${
       q && qTopic
-        ? `<div class="ft-daily-target">
-            <h3 class="ft-daily-topic">${esc(say(qTopic.name))}</h3>
-            <p class="ft-daily-skill">${esc(l(q.skill))} · ${esc(t('Empfohlener Einstieg|Önerilen başlangıç|Recommended focus'))}</p>
-          </div>
+        ? `${dailySummary}
           ${durationControl}
           <div class="ft-daily-actions">
             ${btn('daily', `<span>${esc(l('practice'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary full ft-cta')}
@@ -100,8 +172,17 @@ export function dashboard(all, minutes, resume) {
               resume
                 ? btn(
                     'resume',
-                    `${icon('refresh', 'ft-ico ft-ico-sm')}<span>${esc(l('resume'))} · ${resume.index + 1} / ${resume.queue.length}</span>`,
+                    `${icon('refresh', 'ft-ico ft-ico-sm')}<span>${esc(resumeLabel)}</span>`,
                     'ft-btn-secondary full',
+                  )
+                : ''
+            }
+            ${
+              isMixed
+                ? btn(
+                    'topic:' + qTopic.id,
+                    `<span>${esc(t('Nur dieses Thema üben|Sadece bu konuyu çalış|Practise this topic only'))}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`,
+                    'ft-btn-link ft-daily-topic-only',
                   )
                 : ''
             }
@@ -123,26 +204,26 @@ export function dashboard(all, minutes, resume) {
         </div>
       </div>`
     : `<div class="ft-progress-intro">
-        <div class="ring ft-ring" role="img" aria-label="${esc(l('goals'))}: ${pc.toLocaleString(lang())}%, ${n} ${esc(t('von|/|of'))} ${total}">
+        <div class="ring ft-ring" role="img" aria-label="${esc(l('goals'))}: ${esc(pcText)}, ${n} ${esc(t('von|/|of'))} ${total}">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle class="ft-ring-track" cx="60" cy="60" r="50"/>
             <circle class="ft-ring-fill" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${pc} 100"/>
           </svg>
           <div class="ft-ring-center">
-            <strong>${pc.toLocaleString(lang())}<span class="ft-ring-unit">%</span></strong>
+            <strong>${esc(pcText)}</strong>
             <span class="ft-ring-denom">${n}/${total}</span>
           </div>
         </div>
         <div class="ft-progress-copy">
           <span class="ft-kicker kicker">${esc(l('goals'))}</span>
           <h2 class="ft-hero-title">${esc(t('Dein Lernstand|İlerlemen|Your progress'))}</h2>
-          <p class="ft-hero-note">${esc(t('Abdeckung geübter Lernziele, keine Bestehensprognose.|Çalışılan hedeflerin kapsamı, başarı tahmini değildir.|Coverage of practised objectives, not a pass prediction.'))}</p>
+          <p class="ft-hero-note">${esc(t('Dein Fortschritt basiert auf den bisher geübten Lernzielen.|İlerlemen, şimdiye kadar çalıştığın öğrenme hedeflerine göre hesaplanır.|Your progress reflects the learning objectives you have practised so far.'))}</p>
         </div>
       </div>`
 
   const statsItems = [
-    { n: practiced.length, label: t('Geübte Themen|Çalışılan konular|Topics practised'), tone: 'info', act: 'jump-topics:all' },
-    { n: solidCount, label: l('solid'), tone: solidCount ? 'ok' : 'muted', act: 'jump-topics:solid' },
+    { n: practiced.length, label: t('Geübte Themen|Çalışılan konular|Topics practised'), tone: 'info', act: 'jump-topics:practiced' },
+    { n: solidCount, label: t('Sicher|Pekiştirilen konular|Secure'), tone: solidCount ? 'ok' : 'muted', act: 'jump-topics:solid' },
     { n: reviewCount, label: l('review'), tone: reviewCount ? 'warn' : 'muted', act: 'jump-topics:review' },
     { n: openCount, label: l('open'), tone: 'muted', act: 'jump-topics:open' },
     { n: dueCount, label: t('Fällige Fragen|Bekleyen sorular|Due items'), tone: dueCount ? 'accent' : 'muted', act: 'jump-review' },
@@ -150,7 +231,7 @@ export function dashboard(all, minutes, resume) {
 
   const statsStrip = isNew
     ? `<div class="ft-stats-welcome">
-        <a class="ft-welcome-link" href="#topics">${icon('book', 'ft-ico ft-ico-sm')}<span><strong>${available.length}</strong> ${esc(t('Themen sofort übbar|konu hemen çalışılabilir|topics ready to practise'))}</span>${icon('chevronRight', 'ft-ico ft-ico-sm')}</a>
+        <button type="button" class="ft-welcome-link" data-act="jump-topics:available">${icon('book', 'ft-ico ft-ico-sm')}<span><strong>${available.length}</strong> ${esc(t('Themen sofort übbar|konu hemen çalışılabilir|topics ready to practise'))}</span>${icon('chevronRight', 'ft-ico ft-ico-sm')}</button>
         <a class="ft-welcome-link" href="#exam">${icon('clipboard', 'ft-ico ft-ico-sm')}<span><strong>${cases.length}</strong> ${esc(t('strukturierte Fall- & mündliche Prüfungen|yapılandırılmış olgu ve sözlü sınav|structured case & oral exams'))}</span>${icon('chevronRight', 'ft-ico ft-ico-sm')}</a>
       </div>`
     : `<div class="stats ft-stats-strip" role="group" aria-label="${esc(t('Lernübersicht|Öğrenme özeti|Learning summary'))}">${statsItems
@@ -179,7 +260,7 @@ export function dashboard(all, minutes, resume) {
           .map((id) =>
             topicRow(
               all.find((x) => x.id === id),
-              recommended.find((q) => q.topic === id),
+              recommended.find((item) => item.topic === id),
             ),
           )
           .join('')}
@@ -208,14 +289,14 @@ export function dashboard(all, minutes, resume) {
           <span class="ft-shortcut-ico">${icon('mic', 'ft-ico')}</span>
           <span class="ft-shortcut-copy">
             <strong>${esc(l('oral'))} &amp; ${esc(l('case'))}</strong>
-            <small>${cases.length} ${esc(t('fiktive Fälle in Etappen|aşamalı kurgusal olgu|staged fictional cases'))}</small>
+            <small>${esc(plural(cases.length, 'fiktiver Fall in Etappen', 'fiktive Fälle in Etappen', 'aşamalı kurgusal olgu', 'staged fictional case', 'staged fictional cases'))}</small>
           </span>
           ${icon('chevronRight', 'ft-ico ft-ico-sm ft-muted-ico')}
         </a>
       </div>
       <details class="ft-disclosure">
         <summary>${esc(t('Wie wird der Lernstand ermittelt?|İlerleme nasıl hesaplanır?|How is progress measured?'))}</summary>
-        <p class="ft-disclosure-body">${esc(t('Jede geübte Kompetenz pro Thema zählt einmal, auch bei Selbsteinschätzung. „Sicher“ setzt vollständige Übung, mindestens zwei verschiedene unabhängig gelöste Auswahlfragen und erneuten Abruf nach mindestens 24 Stunden voraus. Bei weniger als zwei Auswahlfragen bleibt die Einstufung offen. Fällige oder unsichere Antworten haben Vorrang. Lernheuristik für verfügbare Aufgaben.|Her konuda çalışılan her beceri öz değerlendirme dahil bir kez sayılır. Pekişme için tüm soruların çalışılması, en az iki farklı test sorusunun yardımsız doğru yanıtlanması ve en az 24 saat sonra tekrar hatırlanması gerekir. İkiden az test sorusunda bu düzey belirlenemez. Öncelik zamanı gelen ve emin olmadığın sorularda. Yalnızca mevcut sorular dikkate alınır.|Each practised skill per topic counts once, including self-assessment. Secure requires practice on all items, independent success on at least two distinct multiple-choice items and recall after at least 24 hours. It is unavailable with fewer than two such items. Due and uncertain answers take priority. This heuristic considers available tasks only.'))}</p>
+        <p class="ft-disclosure-body">${esc(t('Die Prozentzahl zeigt die Abdeckung geübter Lernziele und ist keine Bestehensprognose. Jede geübte Kompetenz pro Thema zählt einmal, auch bei Selbsteinschätzung. „Sicher“ setzt vollständige Übung, mindestens zwei verschiedene unabhängig gelöste Auswahlfragen und erneuten Abruf nach mindestens 24 Stunden voraus. Bei weniger als zwei Auswahlfragen bleibt die Einstufung offen. Fällige oder unsichere Antworten haben Vorrang. Lernheuristik für verfügbare Aufgaben.|Yüzde oranı yalnızca çalıştığın öğrenme hedeflerinin kapsamını gösterir, sınav başarı tahmini değildir. Her konuda çalışılan her yetkinlik öz değerlendirme dahil bir kez sayılır. Pekiştirme düzeyi için tüm soruların çalışılması, en az iki farklı test sorusunun yardımsız doğru yanıtlanması ve en az 24 saat sonra tekrar hatırlanması gerekir. İkiden az test sorusunda bu düzey belirlenemez. Öncelik zamanı gelen ve emin olmadığın sorulardadır. Yalnızca mevcut sorular dikkate alınır.|The percentage reflects coverage of practised learning objectives and is not a pass prediction. Each practised skill per topic counts once, including self-assessment. Secure requires practice on all items, independent success on at least two distinct multiple-choice items and recall after at least 24 hours. It is unavailable with fewer than two such items. Due and uncertain answers take priority. This heuristic considers available tasks only.'))}</p>
       </details>
     </aside>
   </div>`
@@ -227,17 +308,23 @@ export const fold = (s) =>
 export function matches(x, f) {
   const query = fold(f.query.trim())
   const terms = fold([...x.name, x.aliases].join(' '))
-  return (
-    (!query ||
-      (query.length <= 3
-        ? terms.split(/[^a-z0-9]/).includes(query) || x.name.some((n) => fold(n).startsWith(query))
-        : terms.includes(query))) &&
-    (!f.category || x.group === f.category) &&
-    (f.status === 'all' ||
-      f.status === x.state ||
-      (f.status === 'core' && x.priority === 1) ||
-      (f.status === 'unsure' && x.rows.some((q) => q.result === 'unsure')))
-  )
+  const textMatch =
+    !query ||
+    (query.length <= 3
+      ? terms.split(/[^a-z0-9]/).includes(query) || x.name.some((n) => fold(n).startsWith(query))
+      : terms.includes(query))
+  const categoryMatch = !f.category || x.group === f.category
+  const statusMatch =
+    f.status === 'all' ||
+    (f.status === 'practiced' && x.rows.length > 0 && x.used > 0) ||
+    (f.status === 'available' && x.rows.length > 0) ||
+    (f.status === 'solid' && x.rows.length > 0 && x.state === 'solid') ||
+    (f.status === 'review' && x.rows.length > 0 && x.state === 'review') ||
+    (f.status === 'open' && x.rows.length > 0 && !x.used) ||
+    (f.status === 'core' && x.priority === 1) ||
+    (f.status === 'unsure' && x.rows.some((q) => q.result === 'unsure'))
+
+  return textMatch && categoryMatch && statusMatch
 }
 
 export function list(all) {
@@ -253,7 +340,7 @@ export function list(all) {
   const rows = all.filter((x) => matches(x, f)).sort(sort[f.sort])
   const hasFilter = Boolean(f.query.trim() || f.category || f.status !== 'all')
   const meta = `<div class="ft-results-meta">
-    <small role="status" class="ft-results-count">${rows.length} ${rows.length === 1 ? esc(t('Thema|konu|topic')) : esc(t('Themen|konu|topics'))}</small>
+    <small role="status" class="ft-results-count">${esc(plural(rows.length, 'Thema', 'Themen', 'konu', 'topic', 'topics'))}</small>
     ${hasFilter ? btn('clear-filters', `${icon('close', 'ft-ico ft-ico-xs')}<span>${esc(t('Filter zurücksetzen|Filtreleri sıfırla|Reset filters'))}</span>`, 'ft-btn-link') : ''}
   </div>`
 
@@ -270,19 +357,35 @@ export function list(all) {
 }
 
 export function scope() {
-  if (!filters.category) return ''
-  return `<div class="ft-scope-banner">
-    <span>${esc(say(groups[filters.category]))}</span>
-    ${btn('clear-category', icon('close', 'ft-ico ft-ico-xs'), 'ft-chip-clear', `aria-label="${esc(t('Fachgebiet entfernen|Alan filtresini kaldır|Clear field filter'))}"`)}
-  </div>`
+  const chips = []
+  if (filters.status !== 'all') {
+    chips.push(
+      `<span class="ft-scope-banner">
+        <span>${esc(l(filters.status))}</span>
+        ${btn('clear-status', icon('close', 'ft-ico ft-ico-xs'), 'ft-chip-clear', `aria-label="${esc(t('Statusfilter entfernen|Durum filtresini kaldır|Clear status filter'))}"`)}
+      </span>`,
+    )
+  }
+  if (filters.category) {
+    chips.push(
+      `<span class="ft-scope-banner">
+        <span>${esc(say(groups[filters.category]))}</span>
+        ${btn('clear-category', icon('close', 'ft-ico ft-ico-xs'), 'ft-chip-clear', `aria-label="${esc(t('Fachgebiet entfernen|Alan filtresini kaldır|Clear field filter'))}"`)}
+      </span>`,
+    )
+  }
+  return chips.length ? `<div class="ft-scope-row">${chips.join('')}</div>` : ''
 }
 
 export function explorer(all) {
   const search = t('Thema oder Kürzel suchen|Konu veya kısaltma ara|Search topics or abbreviations')
-  const statusKeys = ['all', 'review', 'unsure', 'open', 'solid', 'core']
+  const allKeys = [...PRIMARY_FILTERS, ...SECONDARY_FILTERS]
   const statusCounts = Object.fromEntries(
-    statusKeys.map((k) => [k, all.filter((x) => matches(x, { ...filters, status: k })).length]),
+    allKeys.map((k) => [k, all.filter((x) => matches(x, { ...filters, status: k })).length]),
   )
+  const secondaryActive = SECONDARY_FILTERS.includes(filters.status)
+  const renderPill = (k) =>
+    `<button type="button" class="ft-filter-pill" data-act="filter-status:${k}" data-filter-status="${k}" aria-pressed="${filters.status === k}"><span>${esc(l(k))}</span><span class="ft-pill-count">${statusCounts[k]}</span></button>`
 
   return `<section class="ft-explorer">
   <div class="ft-search-wrap">
@@ -294,14 +397,20 @@ export function explorer(all) {
         : ''
     }
   </div>
-  <div class="ft-filter-rail" role="group" aria-label="${esc(t('Statusfilter|Durum filtresi|Status filter'))}">
-    ${statusKeys
-      .map(
-        (k) =>
-          `<button type="button" class="ft-filter-pill" data-act="filter-status:${k}" data-filter-status="${k}" aria-pressed="${filters.status === k}"><span>${esc(l(k))}</span><span class="ft-pill-count">${statusCounts[k]}</span></button>`,
-      )
-      .join('')}
+  <div class="ft-filter-wrap" role="group" aria-label="${esc(t('Statusfilter|Durum filtresi|Status filter'))}">
+    ${PRIMARY_FILTERS.map(renderPill).join('')}
   </div>
+  <details class="ft-more-filters"${secondaryActive ? ' open' : ''}>
+    <summary class="ft-more-filters-trigger">
+      ${icon('sliders', 'ft-ico ft-ico-xs')}
+      <span>${esc(t('Weitere Filter|Diğer filtreler|More filters'))}</span>
+      ${secondaryActive ? `<span class="ft-dot ft-more-dot" aria-hidden="true"></span>` : ''}
+      ${icon('chevronDown', 'ft-ico ft-ico-xs ft-more-chevron')}
+    </summary>
+    <div class="ft-filter-wrap ft-filter-wrap-sub" role="group" aria-label="${esc(t('Weitere Statusfilter|Ek durum filtreleri|Additional status filters'))}">
+      ${SECONDARY_FILTERS.map(renderPill).join('')}
+    </div>
+  </details>
   <div class="row filters ft-select-row">
     ${select(
       'category',
@@ -373,7 +482,7 @@ export function detail(x) {
     : ''
 
   const latest = (s) => s.rows.slice().sort((a, b) => b.last - a.last)[0]
-  const evidence = (s) => {
+  const evidenceText = (s) => {
     const q = latest(s)
     if (!s.count) return ''
     const result =
@@ -384,32 +493,42 @@ export function detail(x) {
         : q.wins > 1
           ? t('Abruf bestätigt|Tekrar hatırlandı|Recalled again')
           : l(q.result)
-    return `<span class="ft-comp-evidence">${esc(result)} · ${esc(date(s.last))} → ${esc(date(s.due))}</span>`
+    return `${result} · ${date(s.last)} → ${date(s.due)}`
   }
-
-  const coverageText =
-    training >= 0
-      ? t('Lernpfad mit Fallprüfung|Olgu sınavlı öğrenme yolu|Pathway with case exam')
-      : available
-        ? t('Teilabdeckung|Kısmi kapsam|Partial coverage')
-        : l('pending')
 
   const skillVisual = (s) => {
     const tone = stateTone(s.state)
     const countLabel = `${s.used}/${s.rows.length}`
     if (s.rows.length === 1) {
-      // Honest representation for single-item competency: discrete step dot, never a misleading 100% mastery bar.
+      // Honest representation for single-item competency: discrete indicator, never implying mastery.
       const filled = s.used > 0
-      return `<div class="ft-comp-meter ft-comp-single">
+      return `<span class="ft-comp-meter ft-comp-single">
         <span class="ft-single-dot ft-tone-${filled ? tone : 'muted'}${filled ? ' is-filled' : ''}" aria-hidden="true"></span>
-        <span class="ft-comp-ratio">${countLabel} ${esc(t('Aufgabe|soru|item'))}</span>
-      </div>`
+        <span class="ft-comp-ratio">${countLabel}</span>
+      </span>`
     }
-    return `<div class="ft-comp-meter">
+    return `<span class="ft-comp-meter">
       ${bar(s.used, s.rows.length, tone)}
       <span class="ft-comp-ratio">${countLabel}</span>
-    </div>`
+    </span>`
   }
+
+  const practisedList = x.skills.filter((s) => s.count > 0)
+  const historyDisclosure = practisedList.length
+    ? `<details class="ft-disclosure ft-comp-history">
+        <summary>${esc(t('Verlauf & Wiederholungstermine|Geçmiş ve tekrar tarihleri|History & review dates'))} (${practisedList.length})</summary>
+        <div class="ft-history-list">
+          ${practisedList
+            .map(
+              (s) => `<div class="ft-history-row">
+                <strong>${esc(l(s.skill))}</strong>
+                <span>${esc(plural(s.count, 'Versuch', 'Versuche', 'deneme', 'attempt', 'attempts'))} · ${esc(evidenceText(s))}</span>
+              </div>`,
+            )
+            .join('')}
+        </div>
+      </details>`
+    : ''
 
   return `<div class="ft-detail">
   <div class="ft-back-bar">
@@ -423,11 +542,10 @@ export function detail(x) {
     <h1 class="ft-detail-title">${esc(say(x.name))}</h1>
     <div class="ft-detail-summary">
       ${statePill(x.state)}
-      <span class="ft-meta-text">${esc(coverageText)}</span>
-      <span class="ft-meta-num">${available} ${esc(available === 1 ? t('Frage|soru|question') : t('Fragen|soru|questions'))}</span>
+      <span class="ft-meta-num">${esc(plural(available, 'Frage', 'Fragen', 'soru', 'question', 'questions'))}</span>
       ${
         available
-          ? `<span class="ft-meta-num">${practisedSkills}/${totalSkills} ${esc(t('Kompetenzen geübt|yetkinlik çalışıldı|skills practised'))}</span>`
+          ? `<span class="ft-meta-num">${practisedSkills}/${totalSkills} ${esc(totalSkills === 1 ? t('Kompetenz|yetkinlik|skill') : t('Kompetenzen|yetkinlik|skills'))}</span>`
           : ''
       }
     </div>
@@ -445,37 +563,32 @@ export function detail(x) {
     <section class="ft-detail-main">
       ${
         available
-          ? `${heading(
-              t('Kompetenzen|Yetkinlikler|Competencies'),
-              '',
-              t('Nachweis pro klinischer Kompetenz · Einzelfragen begründen noch kein „Sicher“|Her klinik yetkinlik için kanıt · Tek soru henüz pekişme sayılmaz|Evidence per clinical competency · Single items do not establish Secure',
-              ),
-            )}
+          ? `<div class="ft-comp-head">
+              <h2>${esc(t('Kompetenzen|Yetkinlikler|Competencies'))}</h2>
+              <span class="ft-comp-note">${esc(t('1 Frage ≠ Sicher|1 soru ≠ Pekişti|1 item ≠ Secure'))}</span>
+            </div>
             <div class="ft-surface-list ft-comp-list">
               ${x.skills
                 .map((s) => {
                   const tone = stateTone(s.state)
                   const actLabel = action(s)
-                  const cBtnTone = s.state === 'review' ? 'ft-btn-quiet ft-btn-quiet-warn' : s.state === 'open' ? 'ft-btn-subtle-link' : 'ft-btn-quiet'
-                  return `<div class="ft-comp-row line">
-                    <div class="ft-comp-body grow">
-                      <div class="ft-comp-top">
-                        <strong class="ft-comp-name">${esc(l(s.skill))}</strong>
+                  return `<button type="button" class="ft-comp-row ft-comp-btn line" data-act="skill:${s.skill}" aria-label="${esc(actLabel)} · ${esc(l(s.skill))} · ${esc(l(s.state))}">
+                    <span class="ft-comp-main">
+                      <span class="ft-comp-name">${esc(l(s.skill))}</span>
+                      <span class="ft-comp-meta">
                         <span class="ft-status-inline ft-tone-${tone}"><span class="ft-dot" aria-hidden="true"></span>${esc(l(s.state))}</span>
-                      </div>
+                        ${s.count ? `<span class="ft-comp-attempts">· ${esc(plural(s.count, 'Versuch', 'Versuche', 'deneme', 'attempt', 'attempts'))}</span>` : ''}
+                      </span>
+                    </span>
+                    <span class="ft-comp-right">
                       ${skillVisual(s)}
-                      <div class="ft-comp-sub">
-                        <span class="ft-comp-attempts">${s.count ? `${s.count} ${esc(s.count === 1 ? t('Versuch|Deneme|Attempt') : l('sessions'))}` : esc(t('Noch nicht geübt|Henüz çalışılmadı|Not yet practised'))}</span>
-                        ${evidence(s)}
-                      </div>
-                    </div>
-                    <div class="ft-comp-end">
-                      ${btn('skill:' + s.skill, `<span>${esc(actLabel)}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`, cBtnTone, `aria-label="${esc(actLabel)} · ${esc(l(s.skill))}"`)}
-                    </div>
-                  </div>`
+                      ${icon('chevronRight', 'ft-ico ft-ico-xs ft-muted-ico')}
+                    </span>
+                  </button>`
                 })
                 .join('')}
-            </div>`
+            </div>
+            ${historyDisclosure}`
           : ''
       }
     </section>

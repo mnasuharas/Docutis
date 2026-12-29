@@ -214,7 +214,122 @@ test(
     assert.equal(returningCheck.statCells, 5)
     assert.equal(returningCheck.dueBadge, '1')
 
-    // 9. Zero horizontal overflow & zero nav tab clipping across all 10 required widths + landscape
+    // 9. Returning user with 5 practised topics & 16/178 objectives: exact rounding (9,0 %), exact stat filtering, mixed preview, compact detail
+    const { questions: allQs } = await import('../fach/data.mjs')
+    const { topics: allTopics } = await import('../fach/curriculum.mjs')
+    const { overview } = await import('../fach/engine.mjs')
+    const now = Date.now()
+    const day = 86400000
+    const seedEvents = []
+    // Pick 5 topics with tasks: mel (review), hs (review), bcc (solid if >=2 mc), scc (active), pso (early)
+    const melQs = allQs.filter((q) => q.topic === 'mel').slice(0, 4)
+    melQs.forEach((q, idx) => {
+      seedEvents.push({ id: q.id, rev: q.rev, result: idx === 0 ? 'wrong' : q.options ? 'right' : 'self', at: now - day * 3, run: 'r-mel-' + idx })
+    })
+    const hsQs = allQs.filter((q) => q.topic === 'hs').slice(0, 3)
+    hsQs.forEach((q, idx) => {
+      seedEvents.push({ id: q.id, rev: q.rev, result: idx === 0 ? 'unsure' : q.options ? 'right' : 'self', at: now - day * 4, run: 'r-hs-' + idx })
+    })
+    const bccQs = allQs.filter((q) => q.topic === 'bcc')
+    bccQs.forEach((q, idx) => {
+      seedEvents.push({ id: q.id, rev: q.rev, result: q.options ? 'right' : 'self', at: now - day * 10, run: 'r-bcc-a-' + idx })
+      if (q.options) seedEvents.push({ id: q.id, rev: q.rev, result: 'right', at: now - day * 1, run: 'r-bcc-b-' + idx })
+    })
+    const sccQs = allQs.filter((q) => q.topic === 'scc').slice(0, 2)
+    sccQs.forEach((q, idx) => {
+      seedEvents.push({ id: q.id, rev: q.rev, result: q.options ? 'right' : 'self', at: now - day * 1, run: 'r-scc-' + idx })
+    })
+    const psoQ = allQs.find((q) => q.topic === 'pso')
+    seedEvents.push({ id: psoQ.id, rev: psoQ.rev, result: psoQ.options ? 'right' : 'self', at: now - day * 1, run: 'r-pso-0' })
+
+    const fiveTopicState = overview(allTopics, allQs, seedEvents, now)
+    const availCount = fiveTopicState.filter((x) => x.rows.length).length
+    const practCount = fiveTopicState.filter((x) => x.rows.length && x.used).length
+    const solCount = fiveTopicState.filter((x) => x.rows.length && x.state === 'solid').length
+    const revCount = fiveTopicState.filter((x) => x.rows.length && x.state === 'review').length
+    const openCount = availCount - practCount
+    assert.equal(practCount, 5)
+
+    await run(`localStorage.setItem('docutis-fach-v2', ${JSON.stringify(JSON.stringify({ version: 2, events: seedEvents, session: null }))}); location.hash = '#home'`)
+    await send('Page.reload')
+    await until('!!document.querySelector(".ft-hero-returning")')
+
+    // Verify dynamic mixed daily preview and duration switch updates counts & preserves focus
+    const preview5 = await run(`({
+      topic: document.querySelector('.ft-daily-topic')?.textContent,
+      meta: document.querySelector('.ft-daily-meta')?.textContent,
+      hasTopicOnly: !!document.querySelector('.ft-daily-topic-only'),
+    })`)
+    assert.equal(preview5.topic, 'Gemischtes Training')
+    assert.match(preview5.meta, /7 Fragen/)
+    assert.equal(preview5.hasTopicOnly, true)
+
+    await run(`document.querySelector('[data-act="min:10"]').click()`)
+    const preview10 = await run(`({
+      meta: document.querySelector('.ft-daily-meta')?.textContent,
+      focusedAct: document.activeElement?.getAttribute('data-act'),
+    })`)
+    assert.match(preview10.meta, /15 Fragen/)
+    assert.equal(preview10.focusedAct, 'min:10')
+
+    // Verify clicking Geübte Themen (5) returns EXACTLY 5 practised topics + active filter chip + easy removal
+    await run(`document.querySelector('[data-act="jump-topics:practiced"]').click()`)
+    await until('!!document.querySelector("#results .ft-row")')
+    const practicedCheck = await run(`({
+      rowCount: document.querySelectorAll('#results .ft-row').length,
+      scopeText: document.querySelector('#scope')?.textContent,
+      hasClearStatus: !!document.querySelector('[data-act="clear-status"]'),
+    })`)
+    assert.equal(practicedCheck.rowCount, 5)
+    assert.equal(practicedCheck.hasClearStatus, true)
+
+    // Remove filter via chip -> returns all 125
+    await run(`document.querySelector('[data-act="clear-status"]').click()`)
+    assert.equal(await run(`document.querySelectorAll('#results .ft-row').length`), allTopics.length)
+
+    // Verify Sicher, Wiederholen, Noch offen each match their exact counts
+    for (const [status, expected] of [
+      ['solid', solCount],
+      ['review', revCount],
+      ['open', openCount],
+      ['available', availCount],
+    ]) {
+      await run(`location.hash = '#home'`)
+      await until('!!document.querySelector(".ft-hero-returning")')
+      if (status === 'available') {
+        await run(`location.hash = '#topics'`)
+        await until('!!document.querySelector("[data-filter-status=available]")')
+        await run(`document.querySelector('[data-filter-status="available"]').click()`)
+      } else {
+        await run(`document.querySelector('[data-act="jump-topics:${status}"]').click()`)
+      }
+      await until('!!document.querySelector("#results")')
+      assert.equal(
+        await run(`document.querySelectorAll('#results .ft-row').length`),
+        expected,
+        `status ${status} count mismatch`,
+      )
+    }
+
+    // Verify compact Melanoma detail at 390x844 shows at least 3 competency titles in initial viewport
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 1,
+      mobile: true,
+    })
+    await run(`location.hash = '#detail/mel'`)
+    await until('!!document.querySelector(".ft-comp-btn")')
+    const visibleComps = await run(`(() => {
+      const vh = window.innerHeight;
+      return [...document.querySelectorAll('.ft-comp-name')].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= vh;
+      }).length;
+    })()`)
+    assert.ok(visibleComps >= 3, `Expected >= 3 visible competency titles at 390x844, got ${visibleComps}`)
+
+    // 10. Zero horizontal overflow & zero nav tab clipping across all required widths + landscape
     const viewports = [
       [320, 568, true],
       [360, 800, true],
@@ -247,3 +362,66 @@ test(
     }
   },
 )
+
+test('Progress percentage rounding, locale formatting, pluralization and topic filtering boundary cases', async () => {
+  const { computeProgressPercent, formatProgressPercent, formatWholePercent, plural } = await import('../fach/ui.mjs')
+  const { matches, dailyPreview } = await import('../fach/explore.mjs')
+  const { overview } = await import('../fach/engine.mjs')
+  const { questions } = await import('../fach/data.mjs')
+  const { topics } = await import('../fach/curriculum.mjs')
+
+  // Numeric boundary cases
+  assert.equal(computeProgressPercent(0, 0), 0)
+  assert.equal(computeProgressPercent(5, 0), 0)
+  assert.equal(computeProgressPercent(0, 178), 0)
+  assert.equal(computeProgressPercent(16, 178), 9)
+  assert.equal(computeProgressPercent(1, 5000), 0.1)
+  assert.equal(computeProgressPercent(1779, 1780), 99.9)
+  assert.equal(computeProgressPercent(178, 178), 100)
+
+  // Locale-aware formatting (DE, EN, TR)
+  assert.equal(formatProgressPercent(16, 178, 'de'), '9,0\u00A0%')
+  assert.equal(formatProgressPercent(16, 178, 'en'), '9.0%')
+  assert.equal(formatProgressPercent(16, 178, 'tr'), '%9,0')
+  assert.equal(formatProgressPercent(0, 178, 'de'), '0\u00A0%')
+  assert.equal(formatProgressPercent(0, 178, 'en'), '0%')
+  assert.equal(formatProgressPercent(0, 178, 'tr'), '%0')
+  assert.equal(formatProgressPercent(1779, 1780, 'en'), '99.9%')
+  assert.equal(formatProgressPercent(178, 178, 'en'), '100%')
+  assert.equal(formatWholePercent(999, 1000, 'en'), '99%')
+  assert.equal(formatWholePercent(1, 1000, 'en'), '1%')
+  assert.equal(formatWholePercent(0, 10, 'tr'), '%0')
+  assert.equal(formatWholePercent(10, 10, 'de'), '100\u00A0%')
+
+  // Singular / plural
+  assert.equal(plural(1, 'Frage', 'Fragen', 'soru', 'question', 'questions', 'de'), '1 Frage')
+  assert.equal(plural(2, 'Frage', 'Fragen', 'soru', 'question', 'questions', 'de'), '2 Fragen')
+  assert.equal(plural(1, 'Thema', 'Themen', 'konu', 'topic', 'topics', 'de'), '1 Thema')
+  assert.equal(plural(7, 'Thema', 'Themen', 'konu', 'topic', 'topics', 'de'), '7 Themen')
+  assert.equal(plural(1, 'Versuch', 'Versuche', 'deneme', 'attempt', 'attempts', 'de'), '1 Versuch')
+  assert.equal(plural(3, 'Versuch', 'Versuche', 'deneme', 'attempt', 'attempts', 'de'), '3 Versuche')
+  assert.equal(plural(1, 'Frage', 'Fragen', 'soru', 'question', 'questions', 'en'), '1 question')
+  assert.equal(plural(2, 'Frage', 'Fragen', 'soru', 'question', 'questions', 'en'), '2 questions')
+  assert.equal(plural(5, 'Frage', 'Fragen', 'soru', 'question', 'questions', 'tr'), '5 soru')
+
+  // Available vs open vs practiced filtering with zero placeholders leaked
+  const fresh = overview(topics, questions, [])
+  const avail = fresh.filter((x) => matches(x, { query: '', category: '', status: 'available' }))
+  const open = fresh.filter((x) => matches(x, { query: '', category: '', status: 'open' }))
+  const practiced = fresh.filter((x) => matches(x, { query: '', category: '', status: 'practiced' }))
+  assert.equal(avail.length, 56)
+  assert.equal(open.length, 56)
+  assert.equal(practiced.length, 0)
+  assert.ok(open.every((x) => x.rows.length > 0))
+
+  // Single-topic vs mixed daily preview
+  const mixed = dailyPreview(fresh, 5)
+  assert.equal(mixed.isMixed, true)
+  assert.ok(mixed.questionCount >= 5)
+  assert.ok(mixed.topicCount > 1)
+
+  const singleOnly = dailyPreview([fresh.find((x) => x.id === 'mel')], 5)
+  assert.equal(singleOnly.isMixed, false)
+  assert.equal(singleOnly.topicCount, 1)
+})
+

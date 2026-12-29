@@ -2880,3 +2880,357 @@ html.ac-dark .ft-source-link:hover {
     flex-wrap: wrap;
   }
 }
+
+/* ==========================================================================
+   PR #349 Final Audit Polish — Daily Preview, Wrapping Filters, Compact Detail
+   ========================================================================== */
+
+.ft-daily-meta {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  color: var(--ft-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ft-daily-entry {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--ft-radius-sm);
+  background: var(--ft-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ft-daily-entry-label {
+  font: 660 0.7rem / 1.2 var(--ft-font-sans);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--ft-muted);
+}
+
+.ft-daily-entry-val {
+  font-size: 0.85rem;
+  color: var(--ft-ink-soft);
+  line-height: 1.38;
+}
+
+.ft-daily-entry-val strong {
+  font-weight: 640;
+  color: var(--ft-ink);
+}
+
+.ft-daily-topic-only {
+  align-self: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.83rem;
+}
+
+.ft-ring-center strong {
+  font-size: 1.32rem;
+}
+
+@media (max-width: 720px) {
+  .ft-ring-center strong {
+    font-size: 1.14rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .ft-ring-center strong {
+    font-size: 1rem;
+  }
+}
+
+.ft-welcome-link {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  font-weight: 480;
+}
+
+/* Wrapping filter pills — eliminates accidental half-clipped scroll edge */
+.ft-filter-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.ft-filter-wrap-sub {
+  margin-top: 8px;
+}
+
+.ft-more-filters {
+  margin-top: 8px;
+}
+
+.ft-more-filters-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ft-line);
+  background: var(--ft-surface);
+  color: var(--ft-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ft-more-filters-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.ft-more-filters-trigger:hover {
+  border-color: var(--ft-line-strong);
+  color: var(--ft-ink);
+}
+
+.ft-more-dot {
+  color: var(--ft-red);
+}
+
+.ft-more-chevron {
+  transition: transform 0.15s ease;
+}
+
+.ft-more-filters[open] .ft-more-chevron {
+  transform: rotate(180deg);
+}
+
+.ft-scope-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ft-scope-row .ft-scope-banner {
+  margin-top: 0;
+}
+
+/* Dense, non-redundant Topic Explorer rows */
+.ft-row {
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.ft-row-meta {
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+
+.ft-row-progress-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 120px;
+  max-width: 190px;
+}
+
+.ft-row-progress-inline .ft-progress {
+  flex: 1;
+  min-width: 48px;
+  height: 5px;
+}
+
+.ft-row-action {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ft-muted);
+}
+
+.ft-row-action:hover:not(:disabled) {
+  background: var(--ft-subtle);
+  border-color: var(--ft-line);
+  color: var(--ft-ink);
+}
+
+.ft-row-action-warn {
+  color: var(--ft-warn);
+  background: var(--ft-warn-bg);
+  border-color: var(--ft-warn-border);
+}
+
+.ft-row-action-warn:hover:not(:disabled) {
+  background: var(--ft-warn-bg);
+  border-color: var(--ft-warn);
+  color: var(--ft-warn);
+}
+
+/* Compact Topic Detail — 3+ competencies visible in 390x844 initial viewport */
+.ft-back-bar {
+  margin-bottom: 6px;
+}
+
+.ft-detail-hero {
+  padding: clamp(14px, 2.2vw, 24px);
+}
+
+.ft-detail-title {
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  margin-top: 4px;
+}
+
+.ft-detail-summary {
+  margin-top: 8px;
+  gap: 6px 12px;
+  font-size: 0.84rem;
+}
+
+.ft-detail-actions {
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.ft-detail-actions .ft-cta,
+.ft-detail-actions .ft-btn-tonal {
+  min-height: 44px;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+}
+
+.ft-comp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 16px 0 8px;
+}
+
+.ft-comp-head h2 {
+  font: 650 1.04rem / 1.25 var(--ft-font-sans);
+  letter-spacing: -0.015em;
+  color: var(--ft-ink);
+}
+
+.ft-comp-note {
+  font-size: 0.76rem;
+  color: var(--ft-muted);
+}
+
+.ft-comp-btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-weight: 400;
+}
+
+.ft-comp-btn:hover:not(:disabled) {
+  background: var(--ft-hover);
+  border-color: transparent;
+}
+
+.ft-comp-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ft-comp-name {
+  font: 620 0.93rem / 1.28 var(--ft-font-sans);
+  color: var(--ft-ink);
+}
+
+.ft-comp-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 0.79rem;
+  color: var(--ft-muted);
+}
+
+.ft-comp-meta .ft-status-inline {
+  font-size: 0.79rem;
+}
+
+.ft-comp-right {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-comp-right .ft-comp-meter {
+  margin-top: 0;
+  gap: 6px;
+}
+
+.ft-comp-right .ft-progress {
+  width: 44px;
+  height: 5px;
+}
+
+.ft-comp-history {
+  margin-top: 10px;
+}
+
+.ft-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0 12px;
+}
+
+.ft-history-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.8rem;
+  color: var(--ft-muted);
+}
+
+.ft-history-row strong {
+  color: var(--ft-ink);
+  font-weight: 600;
+}
+
+.ft-section-head > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ft-head-link {
+  flex: none;
+}
+
+.ft-exam-resume {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 520px) {
+  .ft-detail-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ft-detail-actions .ft-cta,
+  .ft-detail-actions .ft-btn-tonal {
+    width: 100%;
+  }
+}
+

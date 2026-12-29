@@ -82,7 +82,7 @@ function render() {
     home: () => dashboard(all, minutes, s),
     topics: () => explorer(all),
     review: () => reviews(all),
-    exam: () => exams(all),
+    exam: () => exams(all, s),
     detail: () => detail(x),
     run: () => exercise(s),
     summary: () => summary(finished, all),
@@ -289,7 +289,14 @@ main.onclick = (event) => {
   const [act, arg] = button.dataset.act.split(':')
   if (page === 'run') {
     if (act === 'pause') navigate('home', true)
-    else answer(act, arg, db.data.session)
+    else {
+      if (act === 'pick' || act === 'rate') {
+        main.querySelectorAll('.ft-answer, .ft-rate-btn').forEach((node) => {
+          node.disabled = true
+        })
+      }
+      answer(act, arg, db.data.session)
+    }
     return
   }
   refresh()
@@ -299,6 +306,11 @@ main.onclick = (event) => {
       filters.status = arg
       render()
       main.querySelector(`[data-filter-status="${arg}"]`)?.focus()
+      break
+    case 'clear-status':
+      filters.status = 'all'
+      render()
+      main.querySelector('[data-filter-status="all"]')?.focus()
       break
     case 'clear-query':
       filters.query = ''
