@@ -11,18 +11,18 @@ A competency (one topic and one skill) can become secure only with **2 distinct 
 | Measure | Now |
 | --- | --- |
 | Curriculum topics / with questions / without | 125 / 56 / 69 |
-| Topics that can become secure | 24 of 56 |
-| Competencies that can become secure | 45 of 178 |
-| Competencies with one objective question | 39 |
-| Competencies with self-assessment only | 94 |
+| Topics that can become secure | 56 of 56 |
+| Competencies that can become secure | 77 of 178 |
+| Competencies with one objective question | 19 |
+| Competencies with self-assessment only | 82 |
 
 | Goal | Additional objective questions |
 | --- | --- |
-| Every topic that already has questions can become secure at topic level | 44 |
-| Every existing competency can become secure (includes the line above) | **227** |
+| Every topic that already has questions can become secure at topic level | 0 |
+| Every existing competency can become secure (includes the line above) | **183** |
 | One competency opened in each topic without questions | **138** (69 × 2) |
-| **Minimum for all current gaps** | **365** |
-| Same, with one spare question for flagship and management competencies | 491 |
+| **Minimum for all current gaps** | **321** |
+| Same, with one spare question for flagship and management competencies | 447 |
 
 The spare keeps a competency attainable when a question is revised or withdrawn. It is a recommendation, not an engine requirement. Which further competencies a new topic needs is an editorial decision and is not counted.
 
@@ -32,9 +32,9 @@ The spare keeps a competency attainable when a question is revised or withdrawn.
 | --- | --- | --- | --- |
 | 1 | Core topics without any question | 41 | 82 |
 | 2 | Flagship competencies with exactly one objective question | 0 | 0 |
-| 3 | Topics with self-assessment only | 21 | 42 |
-| 4 | Management, follow-up and emergency competencies elsewhere | 35 | 69 |
-| 5 | Other competencies with too few objective questions | 77 | 116 |
+| 3 | Topics with self-assessment only | 0 | 0 |
+| 4 | Management, follow-up and emergency competencies elsewhere | 39 | 77 |
+| 5 | Other competencies with too few objective questions | 62 | 106 |
 | 6 | Further and supplementary topics without any question | 28 | 56 |
 
 Each gap appears in one group. Within a group, rows are sorted by editorial priority, then management skills first.
@@ -57,18 +57,7 @@ One more objective question makes each of these attainable.
 
 | Topic | Priority | Needed |
 | --- | --- | --- |
-| `nmel` Longitudinal melanonychia | 1 | red +2 |
-| `zoster` Herpes zoster | 1 | red +2, comp +2, clinical +2 |
-| `lyme` Lyme disease | 1 | comp +2, morph +2 |
-| `var` Varicella | 1 | comp +2, morph +2, dd +2 |
-| `imp` Impetigo | 1 | counsel +2, dx +2, path +2 |
-| `par` Chronic paronychia | 1 | counsel +2 |
-| `meas` Measles | 1 | clinical +2, dx +2 |
-| `scar` Scarlet fever | 1 | morph +2, dx +2 |
-| `club` Digital clubbing | 2 | dx +2 |
-| `nbar` Beau lines | 2 | path +2 |
-| `spoon` Koilonychia | 2 | dd +2 |
-| `vers` Pityriasis versicolor | 2 | path +2 |
+
 
 ### 4. Management, follow-up and emergency competencies elsewhere
 
@@ -84,9 +73,12 @@ One more objective question makes each of these attainable.
 | `bcc` Basal cell carcinoma | 1 | red +2 |
 | `drug` Drug eruptions including AGEP and DRESS | 1 | red +2, contra +2, monitor +2 |
 | `syph` Syphilis | 1 | red +2, follow +2, comp +2 |
+| `zoster` Herpes zoster | 1 | red +2, comp +2 |
 | `le` Lupus erythematosus | 1 | contra +2, monitor +2, comp +2, counsel +2 |
 | `acne` Acne vulgaris | 1 | monitor +2, counsel +2 |
 | `hs` Hidradenitis suppurativa | 1 | monitor +2, comp +2, counsel +2 |
+| `lyme` Lyme disease | 1 | comp +2 |
+| `imp` Impetigo | 1 | counsel +2 |
 | `scab` Scabies | 1 | counsel +1 |
 
 ### 5. Other competencies with too few objective questions
@@ -101,42 +93,26 @@ One more objective question makes each of these attainable.
 | `ana` Insect venom allergy and anaphylaxis | 1 | dx +2, dd +2 |
 | `bcc` Basal cell carcinoma | 1 | clinical +2, dd +2, class +2, histo +2 |
 | `bp` Bullous pemphigoid | 1 | clinical +2, morph +2, histo +2 |
-| `cand` Cutaneous candidiasis | 1 | dd +1 |
-| `cap` Tinea capitis | 1 | dd +1 |
-| `contact` Contact dermatitis | 1 | dd +1 |
-| `ctcl` Mycosis fungoides and Sézary syndrome | 1 | dd +1 |
 | `drug` Drug eruptions including AGEP and DRESS | 1 | path +2, histo +2 |
-| `em` Erythema multiforme | 1 | dd +1 |
 | `hs` Hidradenitis suppurativa | 1 | dx +2 |
+| `imp` Impetigo | 1 | path +2 |
 | `le` Lupus erythematosus | 1 | morph +2, dd +2, path +2 |
 | `lp` Lichen planus | 1 | dd +1, morph +1 |
+| `meas` Measles | 1 | dx +2 |
 | `mel` Cutaneous melanoma | 1 | clinical +2, dd +2, derm +2, dx +2 |
 | `onych` Onychomycosis | 1 | histo +2, path +2 |
 | `ped` Tinea pedis | 1 | dd +1, class +1 |
 | `pso` Psoriasis | 1 | dd +2 |
 | `pv` Pemphigus vulgaris | 1 | morph +2, path +2, dd +2, class +2 |
 | `scab` Scabies | 1 | dd +1, clinical +1 |
+| `scar` Scarlet fever | 1 | dx +2 |
 | `scc` Cutaneous squamous cell carcinoma | 1 | path +2, dx +2 |
-| `seb` Seborrhoeic dermatitis | 1 | dd +1 |
-| `ssss` Staphylococcal scalded skin syndrome | 1 | dd +1 |
 | `syph` Syphilis | 1 | clinical +2 |
 | `te` Telogen effluvium | 1 | dd +1, path +1 |
 | `tinea` Tinea / dermatophytoses | 1 | dd +1, dx +1 |
-| `tss` Toxic shock syndrome | 1 | dd +1 |
-| `urt` Urticaria | 1 | dd +1 |
-| `ae` Anagen effluvium | 2 | dd +1 |
-| `crur` Tinea cruris | 2 | dd +1 |
+| `var` Varicella | 1 | morph +2, dd +2 |
 | `dh` Dermatitis herpetiformis | 2 | dd +1, dx +1 |
 | `erythr` Erythrasma | 2 | dd +1, dx +1 |
-| `fifth` Erythema infectiosum | 2 | dd +1 |
-| `fol` Folliculitis | 2 | dd +1 |
-| `num` Nummular eczema | 2 | dd +1 |
-| `pr` Pityriasis rosea | 2 | dd +1 |
-| `sixth` Roseola | 2 | dd +1 |
-| `sweet` Sweet syndrome | 2 | dd +1 |
-| `ttm` Trichotillomania | 2 | dd +1 |
-| `kp` Keratosis pilaris | 3 | dd +1 |
-| `prp` Pityriasis rubra pilaris | 3 | dd +1 |
 
 ### 6. Further and supplementary topics without any question
 
@@ -147,7 +123,7 @@ One more objective question makes each of these attainable.
 - Use a new permanent `id`. A changed question gets a new revision, and earlier answers to it no longer count.
 - Give each new question a different vignette or decision, not a reworded copy. Set the same `lesion` when two questions use the same case.
 - Vary the difficulty. A competency tested at one `level` only shows one depth of knowledge.
-- `dd` questions earn independent credit only in the short exam, because other modes show the topic name. A second format, such as workup or treatment, helps the topic outside exam mode.
+- `dd` questions earn independent credit only in the short exam or mixed diagnostic test, because other modes show the topic name. A second format, such as workup or treatment, helps the topic outside exam mode.
 - Prefer objective questions for treatment, contraindications, monitoring, follow-up and red flags, where self-assessment is the weakest substitute.
 - All new content follows MEDICAL_GOVERNANCE.md and needs physician review.
 
@@ -190,7 +166,7 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 | ak ★ | tx | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | ak ★ | derm | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
 | ak ★ | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| ctcl | dd | 1 | 0 | 1 | 3 | single_question_retained | no | 1 | 1 |
+| ctcl | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
 | pso ★ | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | pso ★ | morph | 2 | 0 | 2 | 1 | long_term | yes | 0 | 1 |
 | pso ★ | path | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
@@ -216,10 +192,10 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 | hs ★ | counsel | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | lp | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
 | lp | morph | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| pr | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| em | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| sweet | dd | 1 | 0 | 1 | 3 | single_question_retained | no | 1 | 1 |
-| prp | dd | 1 | 0 | 1 | 3 | single_question_retained | no | 1 | 1 |
+| pr | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| em | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| sweet | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| prp | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
 | ad ★ | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | ad ★ | path | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
 | ad ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
@@ -229,9 +205,9 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 | ad ★ | counsel | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
 | ad ★ | tx | 0 | 2 | 2 | 1, 3 | self_reported_stable | no | 2 | 3 |
 | ad ★ | monitor | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| contact | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| seb | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| num | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| contact | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| seb | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| num | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | drug ★ | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | drug ★ | morph | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | drug ★ | red | 0 | 2 | 2 | 1 | self_reported_stable | no | 2 | 3 |
@@ -247,7 +223,7 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 | ana ★ | contra | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
 | ana ★ | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
 | ana ★ | follow | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| urt | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
+| urt | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
 | le ★ | clinical | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | le ★ | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | le ★ | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
@@ -273,15 +249,15 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 | pv ★ | class | 0 | 1 | 1 | 3 | self_reported_stable | no | 2 | 3 |
 | dh | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
 | dh | dx | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| zoster | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
+| zoster | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
 | zoster | red | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | zoster | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| lyme | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
+| lyme | morph | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
 | lyme | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
 | scab | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
 | scab | counsel | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 2 |
 | scab | clinical | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| fol | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
+| fol | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
 | erythr | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
 | erythr | dx | 1 | 0 | 1 | 3 | single_question_retained | no | 1 | 1 |
 | tinea | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
@@ -294,12 +270,12 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 | onych ★ | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | onych ★ | tx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
 | onych ★ | counsel | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| cap | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| cap | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | ped | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
 | ped | class | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| crur | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| cand | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| vers | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
+| crur | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| cand | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| vers | path | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
 | syph ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | syph ★ | stage | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | syph ★ | red | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
@@ -307,33 +283,33 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 | syph ★ | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | syph ★ | follow | 0 | 2 | 2 | 1, 2 | self_reported_stable | no | 2 | 3 |
 | syph ★ | monitor | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
-| imp | dx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
+| imp | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
 | imp | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
 | imp | counsel | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
 | var | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
 | var | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
-| var | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| fifth | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| sixth | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| scar | morph | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
+| var | comp | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| fifth | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| sixth | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| scar | morph | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
 | scar | dx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
-| meas | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
+| meas | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
 | meas | dx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
-| kp | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| kp | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | aa | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
 | aa | class | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
 | aga | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
 | aga | clinical | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
 | te | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
 | te | path | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| ttm | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| ae | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| par | counsel | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| club | dx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
-| spoon | dd | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
-| nbar | path | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
-| nmel | red | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| ssss | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| tss | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| ttm | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| ae | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| par | counsel | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| club | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
+| spoon | dd | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
+| nbar | path | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
+| nmel | red | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| ssss | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| tss | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 
 ★ Flagship topic with a full pathway and a staged case.

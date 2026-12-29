@@ -169,7 +169,7 @@ ${per(6).map((b) => `\`${b.topic}\` ${b.name} (${b.priority})`).join(' · ')}
 - Use a new permanent \`id\`. A changed question gets a new revision, and earlier answers to it no longer count.
 - Give each new question a different vignette or decision, not a reworded copy. Set the same \`lesion\` when two questions use the same case.
 - Vary the difficulty. A competency tested at one \`level\` only shows one depth of knowledge.
-- \`dd\` questions earn independent credit only in the short exam, because other modes show the topic name. A second format, such as workup or treatment, helps the topic outside exam mode.
+- \`dd\` questions earn independent credit only in the short exam or mixed diagnostic test, because other modes show the topic name. A second format, such as workup or treatment, helps the topic outside exam mode.
 - Prefer objective questions for treatment, contraindications, monitoring, follow-up and red flags, where self-assessment is the weakest substitute.
 - All new content follows MEDICAL_GOVERNANCE.md and needs physician review.
 

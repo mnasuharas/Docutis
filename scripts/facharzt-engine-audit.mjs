@@ -309,7 +309,7 @@ ${sims.map(({ no, after: x }) => row([no, list(x.evidence), list(x.urgency), x.n
 
 ## Engine-led study
 
-Here each engine chooses the daily questions. Both learners answer by the same fixed rule, described in the script. All modes except the short exam name the topic, so differential-diagnosis questions count as contextual.
+Here each engine chooses the daily questions. Both learners answer by the same fixed rule, described in the script. Practice modes name the topic, unlike the short exam and mixed diagnostic test, so differential-diagnosis questions count as contextual.
 
 | Plan | Engine | Answered | Missed | All 39 core topics seen by day | All 56 topics seen by day | Same topic twice in a row | Unseen questions at the end | Still recallable at the end | Due at the end | Longest overdue, days |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

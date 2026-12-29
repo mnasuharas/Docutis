@@ -6,6 +6,7 @@ const afp = (title, path) => ({ title: 'Am Fam Physician · ' + title,
 const cdc = (title, path, date) => ({ title: 'CDC · ' + title,
   url: 'https://www.cdc.gov/' + path + '.html', date });
 export const sources = {
+  msdVers: {title:'MSD Manual Professional · Tinea Versicolor',url:'https://www.msdmanuals.com/professional/dermatologic-disorders/fungal-skin-infections/tinea-versicolor', date:'2026-12-29'},
   afpRash: afp('The Generalized Rash: Part I. Differential Diagnosis', '2010/0315/p726'),
   afpHair: afp('Hair Loss: Common Causes and Treatment', '2017/0915/p371'),
   afpNail: afp('Evaluation of Nail Abnormalities', '2012/0415/p779'),

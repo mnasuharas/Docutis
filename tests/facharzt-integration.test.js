@@ -84,3 +84,16 @@ test('second checks add distinct objective evidence without revising earlier que
     assert.equal(questions.find(q=>q.id===item.id).review,'draft')
   }
 })
+test('additional topic checks provide two independent questions per targeted skill',async()=>{
+  const {questions}=await setup()
+  const {items}=await import('../fach/topic-checks.mjs')
+  const {availability}=await import('../fach/engine/mastery.mjs')
+  assert.equal(items.length,44)
+  assert.equal(new Set(items.map(q=>q.topic)).size,32)
+  for(const item of items){
+    const own=questions.filter(q=>q.topic===item.topic && q.skill===item.skill)
+    assert.equal(availability(own),'sufficient',item.id)
+    assert.equal(own.find(q=>q.id===item.id).review,'draft')
+    assert.ok(own.some(q=>q.options && q.id!==item.id && q.q.every((v,i)=>v!==item.q[i])))
+  }
+})
