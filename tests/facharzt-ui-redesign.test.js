@@ -169,12 +169,14 @@ test(
     await until('!!document.querySelector(".ft-comp-list")')
     const detailCheck = await run(`(() => ({
       hasBackLink: !!document.querySelector('.ft-back-link[href="#topics"]'),
+      skills: document.querySelectorAll('.ft-comp-list .ft-comp-row').length,
       singleCount: document.querySelectorAll('.ft-comp-single').length,
       progressCount: document.querySelectorAll('.ft-comp-list progress.ft-progress').length,
     }))()`)
     assert.equal(detailCheck.hasBackLink, true)
-    assert.ok(detailCheck.singleCount >= 1)
-    assert.ok(detailCheck.progressCount >= 1)
+    assert.ok(detailCheck.skills >= 3)
+    assert.equal(detailCheck.singleCount, 0)
+    assert.equal(detailCheck.progressCount, detailCheck.skills)
 
     // 6. Dark mode toggle persists to localStorage and html.ac-dark
     await run(`document.querySelector('#theme').click()`)
@@ -424,4 +426,21 @@ test('Progress percentage rounding, locale formatting, pluralization and topic f
   const singleOnly = dailyPreview([fresh.find((x) => x.id === 'mel')], 5)
   assert.equal(singleOnly.isMixed, false)
   assert.equal(singleOnly.topicCount, 1)
+})
+
+test('single-question topic still shows a discrete indicator instead of a progress bar', async t => {
+  const {detail} = await import('../fach/explore.mjs')
+  const {questions} = await import('../fach/data.mjs')
+  const {topics} = await import('../fach/curriculum.mjs')
+  const {overview} = await import('../fach/engine.mjs')
+  const saved = {document: global.document, window: global.window}
+  t.after(() => Object.assign(global,saved))
+  global.document = {documentElement:{lang:'de'}}
+  global.window = {}
+  const sample = {...topics.find(t => t.id === 'mel'), caseId:null, disease:null}
+  const [one] = overview([sample], [questions.find(q => q.topic === 'mel')], [])
+  const html = detail(one)
+  assert.equal((html.match(/ft-comp-single/g)||[]).length,1)
+  assert.match(html,/ft-comp-ratio">0\/1</)
+  assert.doesNotMatch(html,/ft-comp-list[^]*?<progress[^>]*class="ft-progress/)
 })

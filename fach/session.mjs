@@ -1,3 +1,4 @@
+import { coach, oralCheck } from './exam-coach.mjs'
 import { differentialRound, pendingLabel, reviewNote } from './learning-view.mjs'
 import { bank, cases, refs } from './data.mjs'
 import { lang, l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, plural } from './ui.mjs'
@@ -173,7 +174,7 @@ export function exams(all, resume = null) {
     : ''
 
   return `${resumeBanner}<div class="ft-exam-intro">
-    <p class="muted">${esc(t('Vier Prüfungsformate zur realitätsnahen Vorbereitung. Fall- und mündliche Prüfung greifen auf dieselben 15 fiktiven Etappenfälle zu.|Gerçekçi hazırlık için dört sınav formatı. Olgu sınavı ve sözlü sınav aynı 15 aşamalı kurgusal olguyu kullanır.|Four exam formats for structured preparation. Case exam and oral exam draw from the same 15 staged fictional cases.'))}</p>
+    <p class="muted">${esc(t('Vier Prüfungsformate zur realitätsnahen Vorbereitung. Fall- und mündliche Prüfung greifen auf dieselben fiktiven Etappenfälle zu.|Gerçekçi hazırlık için dört sınav formatı. Olgu sınavı ve sözlü sınav aynı kurgusal olgu havuzunu kullanır.|Four exam formats for structured preparation. Case exam and oral exam draw from the same staged fictional cases.'))}</p>
   </div>
   ${card(all)}
   <div class="ft-exam-grid">
@@ -220,7 +221,7 @@ export function exams(all, resume = null) {
       <p class="ft-exam-desc">${esc(t('Fiktive klinische Fälle in Etappen. Formuliere deine Antwort frei und vergleiche sie anschließend mit der Musterlösung.|Aşamalı kurgusal klinik olgular. Yanıtını kendi cümlelerinle oluştur, ardından örnek çözümle karşılaştır.|Staged fictional clinical cases. Formulate your answer freely, then compare with the model answer.'))}</p>
       <ul class="ft-exam-facts">
         <li>${esc(t('Freie Antwort · Selbsteinschätzung|Serbest yanıt · Öz değerlendirme|Free recall · Self-assessment'))}</li>
-        <li>${esc(t('Gleiche 15 Fälle wie in der mündlichen Prüfung|Sözlü sınavla aynı 15 olgu bankası|Shared 15-case bank with oral mode'))}</li>
+        <li>${esc(t('Gleiche Fälle wie in der mündlichen Prüfung|Sözlü sınavla aynı olgu bankası|Shared case bank with oral mode'))}</li>
       </ul>
       <div class="ft-exam-actions ft-exam-stack">
         <label class="ft-field-label" for="scenario">${esc(t('Fall auswählen|Olgu seç|Select case'))}</label>
@@ -302,8 +303,10 @@ function feedback(q, e) {
     ${
       q.oral
         ? `<div class="ft-fb-block"><span class="ft-fb-label">${esc(t('Ergänzung|Ek bilgi|Additional point'))}</span><p>${esc(say(q.extra))}</p></div>
-           <div class="ft-fb-block ft-fb-pitfall"><span class="ft-fb-label">${esc(t('Häufiger Fehler|Sık hata|Common mistake'))}</span><p>${esc(say(q.pitfall))}</p></div>`
-        : `<div class="ft-fb-block"><span class="ft-fb-label">${esc(t('Begründung|Gerekçe|Reasoning'))}</span><p>${esc(say(q.why))}</p></div>`
+           <div class="ft-fb-block ft-fb-pitfall"><span class="ft-fb-label">${esc(t('Häufiger Fehler|Sık hata|Common mistake'))}</span><p>${esc(say(q.pitfall))}</p></div>${oralCheck(q)}`
+        : `<div class="ft-fb-block"><span class="ft-fb-label">${esc(t('Begründung|Gerekçe|Reasoning'))}</span><p>${esc(say(q.why))}</p>
+          ${q.byOption?.[e.pick] ? `<p>${esc(say(q.byOption[e.pick]))}</p>` : ''}
+          ${q.learningPoint ? `<p><strong>${esc(say(q.learningPoint))}</strong></p>` : ''}</div>`
     }
     <div class="ft-fb-sources">
       <span class="ft-fb-label">${esc(t('Quelle|Kaynak|Source'))}</span>
@@ -345,6 +348,7 @@ export function exercise(s) {
     ? `<div class="ft-oral-case">
         <span class="ft-fb-label">${esc(t('Klinischer Fall|Klinik olgu|Clinical case'))}</span>
         <p>${esc(say(q.intro))}</p>
+        ${s.queue.slice(0, s.index + 1).map(r => bank.get(r.id)?.update).filter(Boolean).map(update => `<p>${esc(say(update))}</p>`).join('')}
       </div>
       ${
         prevPrompts.length
@@ -377,6 +381,7 @@ export function exercise(s) {
           ? q.options
             ? optionsBlock()
             : `<p class="ft-recall-hint">${esc(t('Formuliere deine Antwort zuerst laut oder in Gedanken.|Yanıtını önce sesli veya içinden oluştur.|Formulate your answer aloud or silently first.'))}</p>
+              ${q.oral && q.hint ? `<details class="ft-oral-history"><summary>${esc(t('Hinweis anzeigen|İpucunu göster|Show hint'))}</summary><p>${esc(say(q.hint))}</p></details>` : ''}
               <div class="ft-recall-actions">
                 ${s.mode === 'oral' ? btn('timer', `${icon('clock', 'ft-ico ft-ico-sm')}<span class="ft-timer-val">60 s</span>`, 'ft-btn-secondary ft-timer-btn') : ''}
                 ${btn('reveal', `<span>${esc(t('Antwort anzeigen|Yanıtı göster|Show answer'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary ft-cta')}
@@ -418,6 +423,7 @@ export function summary(s, all) {
   return `<article class="session ft-session ft-summary">
     ${heading(t('Auswertung|Sonuçlar|Summary'), '', `${first.length} ${esc(first.length === 1 ? t('Aufgabe|soru|task') : t('Aufgaben|soru|tasks'))}`)}
     ${s.score ? scoreboard(s.score) : ''}
+    ${coach(s, all)}
     <div class="panel ft-summary-card">
       <div class="ft-summary-metrics">
         <div class="ft-sum-tile ft-sum-ok">

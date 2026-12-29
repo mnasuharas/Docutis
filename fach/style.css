@@ -3388,3 +3388,47 @@ html.ac-dark .ft-source-link:hover {
 .ft-evidence-note { display:block; margin-block:.35rem; font-size:.84rem; font-weight:400; line-height:1.45; overflow-wrap:anywhere; }
 .ft-diagnostic { margin-top:1rem; border-top:1px solid var(--ft-line, currentColor); padding-top:1rem; }
 .ft-diagnostic button { white-space:normal; min-height:44px; }
+
+.ft-coach, .ft-oral-check {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ft-coach ol {
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+.ft-coach li, .ft-oral-check details {
+  padding-block: .6rem;
+}
+.ft-coach li + li, .ft-oral-check {
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.ft-coach p, .ft-coach small {
+  display: block;
+  margin: .25rem 0 .45rem;
+}
+.ft-coach button, .ft-coach a, .ft-oral-check summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  cursor: pointer;
+}
+.ft-oral-check summary {
+  display: list-item;
+  padding-top: .5rem;
+  font-weight: 600;
+}
+.ft-oral-check label {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  min-height: 44px;
+  padding-block: .45rem;
+}
+.ft-oral-check input[type="checkbox"] {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+}
