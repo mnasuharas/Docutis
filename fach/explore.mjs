@@ -156,7 +156,7 @@ export function dashboard(all, minutes, resume) {
       : ''
 
   const resumeLabel = resume
-    ? `${l('resume')} · ${sessionModeLabel(resume.mode)} (${resume.index + 1}/${resume.queue.length})`
+    ? `${l('resume')} · ${resume.format === 'exam' ? t('Prüfungsmodus|Sınav modu|Exam mode') : sessionModeLabel(resume.mode)} (${resume.index + 1}/${resume.queue.length})`
     : ''
 
   const dailyBlock = `<div class="ft-daily-box">

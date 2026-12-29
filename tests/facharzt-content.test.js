@@ -75,7 +75,7 @@ test('Facharzttraining source IDs are unambiguous and every draft resolves to a 
   const { refs, bank, questions, cases } = await load('data')
   const { topics } = await load('curriculum')
   const { labels } = await load('ui')
-  const modules = await Promise.all(['bank', 'extra', 'oral', 'pack-ag', 'pack-cc', 'pack-duet', 'pack-gpt'].map(load))
+  const modules = await Promise.all(['bank', 'extra', 'oral', 'pack-ag', 'pack-cc', 'pack-duet', 'pack-gpt', 'oral-board-v3', 'question-upgrades-v3'].map(load))
   assert.equal(
     Object.keys(refs).length,
     modules.reduce((sum, m) => sum + Object.keys(m.sources).length, 0),
@@ -127,9 +127,10 @@ test('Facharzttraining has distinct multilingual assessments, aligned keys and c
   }
 })
 
-test('Facharzttraining case and oral modes share 15 staged self-assessment scenarios', async () => {
+test('Facharzttraining case and oral modes share 35 staged self-assessment scenarios', async () => {
   const { cases } = await load('data')
-  assert.deepEqual(new Set(cases.map((steps) => steps[0].topic)), new Set(flagship))
+  assert.deepEqual(new Set(cases.map((steps) => steps[0].topic)), new Set([...flagship, ...'dfsp mcc ctcl paget zoster ery lyme scab gc hiv sjs eh nf mmp dm ssc lcv angio ulcer pg'.split(' ')]))
+  assert.equal(cases.length,35)
   assert.equal(new Set(cases.map((steps) => steps[0].intro[0])).size, cases.length)
   for (const steps of cases) {
     assert.ok(steps.length >= 3)

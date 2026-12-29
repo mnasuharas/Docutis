@@ -1,4 +1,5 @@
 import { key } from './config.mjs'
+import { restoreSession, statusOf } from '../exam-engine.mjs'
 const helpers = ['view', 'hint', 'reveal']
 const results = [...helpers, 'right', 'wrong', 'unsure', 'self']
 const limit = 100000
@@ -14,15 +15,15 @@ const wellFormed = (e) =>
   e.at >= 1 &&
   results.includes(e.result)
 const pick = ({ id, rev, at, result, run }) => ({ id, rev, at, result, run })
-function readSession(s, bank) {
+function readSession(s, bank, now) {
+  if (s?.mode === 'sim') return restoreSession(s, bank, now)
   const usable =
     s &&
-    ['daily', 'exam', 'sim', 'topic', 'review', 'oral', 'case'].includes(s.mode) &&
+    ['daily', 'exam', 'topic', 'review', 'oral', 'case'].includes(s.mode) &&
     validRun(s.run) &&
     Array.isArray(s.queue) &&
     s.queue.length > 0 &&
     s.queue.length <= 100 &&
-    (s.mode !== 'sim' || Number.isSafeInteger(s.ends)) &&
     Number.isInteger(s.index) &&
     s.index >= 0 &&
     s.index < s.queue.length &&
@@ -32,7 +33,7 @@ function readSession(s, bank) {
         bank.has(e.id) &&
         bank.get(e.id).rev === e.rev &&
         !!bank.get(e.id).oral === ['oral', 'case'].includes(s.mode) &&
-        (!['exam', 'sim'].includes(s.mode) || bank.get(e.id).options) &&
+        (s.mode !== 'exam' || bank.get(e.id).options) &&
         (e.pick == null ||
           (Number.isInteger(e.pick) && e.pick >= 0 && e.pick < bank.get(e.id).options?.length)),
     )
@@ -41,14 +42,13 @@ function readSession(s, bank) {
     run: s.run,
     mode: s.mode,
     index: s.index,
-    ...(s.mode === 'sim' ? { ends: s.ends } : {}),
-    queue: s.queue.map(({ id, rev, pick, revealed, rating }) => ({
-      id,
-      rev,
-      pick,
-      revealed: !!revealed,
-      rating: ['self', 'right', 'wrong', 'unsure'].includes(rating) ? rating : null,
-    })),
+    queue: s.queue.map(({ id, rev, pick, revealed, rating }) => {
+      const q = bank.get(id)
+      // A committed choice decides, not a stored verdict.
+      const known = q.options ? ['unsure'] : ['self', 'wrong', 'unsure']
+      const verdict = pick != null ? statusOf(q, pick) : known.includes(rating) ? rating : null
+      return { id, rev, pick, revealed: q.options ? !!verdict : !!revealed, rating: verdict }
+    }),
   }
 }
 // Splits stored attempts into creditable events and an archive. The archive holds well-formed
@@ -88,7 +88,7 @@ export function decode(raw, bank, strict = false, now = Date.now()) {
   }
   for (const e of data.events) sort(e, strict)
   for (const e of stored) sort(e, false)
-  const session = strict ? null : readSession(data.session, bank)
+  const session = strict ? null : readSession(data.session, bank, now)
   return { value: { version: 2, events, session }, archive }
 }
 export const parse = (raw, bank, strict = false, now = Date.now()) => decode(raw, bank, strict, now).value

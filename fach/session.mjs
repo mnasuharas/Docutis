@@ -161,7 +161,7 @@ export function exams(all, resume = null) {
   const nums = [5, 10, 20].filter((n) => n <= count)
   const scenarios = cases.map((c, i) => [i, t('Fall|Olgu|Case') + ' ' + (i + 1)])
   const pausedExam = resume && ['exam', 'sim', 'oral', 'case'].includes(resume.mode)
-  const pausedModeLabel = pausedExam ? l(resume.mode === 'exam' ? 'quick' : resume.mode) : ''
+  const pausedModeLabel = pausedExam && resume.format === 'exam' ? t('Prüfungsmodus|Sınav modu|Exam mode') : pausedExam ? l(resume.mode === 'exam' ? 'quick' : resume.mode) : ''
   const resumeBanner = pausedExam
     ? `<section class="panel ft-review-calm ft-exam-resume">
         <div class="ft-review-calm-ico ft-exam-ico-accent">${icon('refresh', 'ft-ico')}</div>
@@ -348,6 +348,7 @@ export function exercise(s) {
     ? `<div class="ft-oral-case">
         <span class="ft-fb-label">${esc(t('Klinischer Fall|Klinik olgu|Clinical case'))}</span>
         <p>${esc(say(q.intro))}</p>
+        ${q.expected ? `<small>${esc(t('KI-Entwurf · Einige Quellen sind abgelaufen oder nur teilweise geprüft. Aktuelle Leitlinien abgleichen.|Yapay zekâ taslağı · Bazı kaynakların süresi dolmuş veya yalnızca bir kısmı incelenmiş. Güncel kılavuzlarla karşılaştır.|AI draft · Some sources have expired or were only partially reviewed. Check current guidelines.'))}</small>` : ''}
         ${s.queue.slice(0, s.index + 1).map(r => bank.get(r.id)?.update).filter(Boolean).map(update => `<p>${esc(say(update))}</p>`).join('')}
       </div>
       ${

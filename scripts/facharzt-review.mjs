@@ -21,6 +21,14 @@ for (const q of queue) {
     explanation: q.why?.[i],
     additional: q.extra?.[i],
     pitfall: q.pitfall?.[i],
+    update: q.update?.[i],
+    hint: q.hint?.[i],
+    expected: q.expected?.map(x => x[i]),
+    critical: q.critical?.[i],
+    followUp: q.followUp?.[i],
+    followUpAnswer: q.followUpAnswer?.[i],
+    learningPoint: q.learningPoint?.[i],
+    optionFeedback: q.byOption?.map((x,j) => ({option:q.options[j][i],feedback:x[i]})),
   }))
   console.log(
     JSON.stringify({
