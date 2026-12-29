@@ -75,7 +75,7 @@ test('Facharzttraining source IDs are unambiguous and every draft resolves to a 
   const { refs, bank, questions, cases } = await load('data')
   const { topics } = await load('curriculum')
   const { labels } = await load('ui')
-  const modules = await Promise.all(['bank', 'extra', 'oral'].map(load))
+  const modules = await Promise.all(['bank', 'extra', 'oral', 'pack-ag', 'pack-cc', 'pack-duet', 'pack-gpt'].map(load))
   assert.equal(
     Object.keys(refs).length,
     modules.reduce((sum, m) => sum + Object.keys(m.sources).length, 0),
@@ -143,7 +143,7 @@ test('Facharzttraining case and oral modes share 15 staged self-assessment scena
 test('Facharzttraining conceals sources and feedback before reveal in all three locales', async (t) => {
   const { questions, cases } = await load('data')
   const { exercise } = await load('session')
-  const { labels, languages } = await load('ui')
+  const { labels, languages, esc } = await load('ui')
   const saved = globalThis.document
   t.after(() => {
     if (saved) globalThis.document = saved
@@ -157,13 +157,13 @@ test('Facharzttraining conceals sources and feedback before reveal in all three 
       const mode = q.oral ? 'oral' : q.options ? 'exam' : 'daily'
       const s = { index: 0, queue: [entry], mode, run: 'test' }
       const prompt = exercise(s)
-      assert.ok(prompt.includes(q.q[i]), q.id)
+      assert.ok(prompt.includes(esc(q.q[i])), q.id)
       assert.doesNotMatch(prompt, /class="feedback"|https?:|undefined|#detail\//, q.id)
       if (mode === 'exam') continue
       entry.revealed = true
       const feedback = exercise(s)
-      assert.ok(feedback.includes(q.a[i]) && feedback.includes('https://'), q.id)
-      if (q.oral) assert.ok(feedback.includes(q.extra[i]) && feedback.includes(q.pitfall[i]), q.id)
+      assert.ok(feedback.includes(esc(q.a[i])) && feedback.includes('https://'), q.id)
+      if (q.oral) assert.ok(feedback.includes(esc(q.extra[i])) && feedback.includes(esc(q.pitfall[i])), q.id)
     }
   }
 })

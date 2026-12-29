@@ -126,7 +126,7 @@ The spare keeps a competency attainable when a question is revised or withdrawn.
 | --- | --- | --- | --- |
 ${Object.entries(tiers).map(([n, label]) => row([n, label, per(+n).length, count(per(+n), 'needed')])).join('\n')}
 
-Each gap appears in one group. Within a group, rows are sorted by editorial priority, then management skills first.
+${g.backlog.length ? `Each gap appears in one group. Within a group, rows are sorted by editorial priority, then management skills first.
 
 ### 1. ${tiers[1]}
 
@@ -163,6 +163,8 @@ ${byTopic(per(5)).map((b) => row([`\`${b.topic}\` ${b.name}`, b.priority, b.part
 ### 6. ${tiers[6]}
 
 ${per(6).map((b) => `\`${b.topic}\` ${b.name} (${b.priority})`).join(' · ')}
+
+` : 'Every current competency has sufficient material. This does not certify performance or clinical accuracy.'}
 
 ## Adding questions that count
 

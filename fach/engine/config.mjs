@@ -15,7 +15,7 @@ export const objectiveItemsRequired = 2
 // Mixed-session targets. Unused shares pass to the next bucket that has questions.
 export const mix = { review: 0.4, new: 0.35, consolidation: 0.25 }
 // When more than this many full sessions of due work are waiting, new questions drop to the smaller share.
-export const backlog = { sessions: 1, mix: { review: 0.85, new: 0.15 } }
+export const backlog = { sessions: 1, severeSessions: 3, recoveryDays: 3, mix: { review: 0.85, new: 0.15 } }
 // One topic fills at most this share of a mixed session while other subjects have questions.
 export const topicShare = 0.2
 export const weights = {

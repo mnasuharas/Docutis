@@ -97,3 +97,34 @@ test('additional topic checks provide two independent questions per targeted ski
     assert.ok(own.some(q=>q.options && q.id!==item.id && q.q.every((v,i)=>v!==item.q[i])))
   }
 })
+test('daily introductions reach the last untouched topic without stealing review slots', async()=>{
+  const {engine,questions,all}=await setup()
+  const pristine=all([])
+  const seen=pristine.filter(t=>t.rows.length && t.priority===1).slice(0,30)
+  const late=pristine.find(t=>t.rows.length && t.priority===3)
+  const recent=seen.map((t,i)=>event(t.rows[0],'wrong',1500,'prior'+i))
+  const ids=new Set(seen.map(t=>t.id))
+  const subset=all(recent).filter(t=>ids.has(t.id) || t.id===late.id)
+  const queue=engine.plan(subset,7)
+  assert.equal(queue.filter(q=>q.bucket==='review').length,6)
+  assert.equal(queue.find(q=>q.bucket==='new').topic,late.id)
+  assert.ok(engine.plan(subset,7,q=>q.ready).every(q=>q.ready))
+  const covered=subset.filter(t=>ids.has(t.id))
+  assert.ok(engine.plan(covered,7).every(q=>q.ready))
+  const after=all(recent.map(e=>({...e,at:now-4*engine.day}))).filter(t=>ids.has(t.id))
+  assert.equal(engine.plan(after,7).filter(q=>q.bucket==='new').length,1)
+  assert.equal(engine.plan(covered,7,()=>true,{mix:{new:1}}).filter(q=>q.bucket==='new').length,7)
+})
+test('all packs have unique normalised prompts across the full trilingual bank', async()=>{
+  const {questions}=await setup()
+  for(let i=0;i<3;i++){
+    const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+    const seen=new Map()
+    for(const q of questions){
+      const stem=normalize(q.q[i])
+      assert.ok(stem && !seen.has(stem),q.id+' / '+seen.get(stem))
+      seen.set(stem,q.id)
+      if(q.options) assert.equal(new Set(q.options.map(o=>normalize(o[i]))).size,q.options.length,q.id)
+    }
+  }
+})

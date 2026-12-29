@@ -218,11 +218,12 @@ export function simulate() {
 // Lets each engine choose the questions. The answers follow one fixed rule for both:
 // a question is missed on first sight one time in three, and later when the pause since the last
 // practice exceeds a per-question limit that doubles with every success.
+const activeIds = new Set(questions.map(q => q.topic))
+const coreIds = topics.filter(t => t.priority === 1 && activeIds.has(t.id)).map(t => t.id)
 export function journey(engine, { days = 180, size = 15, active = () => true } = {}) {
   const log = new Log()
   const memory = new Map()
-  const touched = new Set(),
-    core = topics.filter((t) => t.priority === 1 && questions.some((q) => q.topic === t.id)).map((t) => t.id)
+  const touched = new Set()
   const m = { answered: 0, wrong: 0, sameDayRepeats: 0, adjacent: 0, coreSeen: null, allSeen: null, worstOverdue: 0, dueAtEnd: 0 }
   let view
   for (let d = 0; d < days; d++) {
@@ -241,8 +242,8 @@ export function journey(engine, { days = 180, size = 15, active = () => true } =
       m.answered++
       if (!right) m.wrong++
     })
-    if (m.coreSeen === null && core.every((t) => touched.has(t))) m.coreSeen = d + 1
-    if (m.allSeen === null && touched.size === 56) m.allSeen = d + 1
+    if (m.coreSeen === null && coreIds.every((t) => touched.has(t))) m.coreSeen = d + 1
+    if (m.allSeen === null && touched.size === activeIds.size) m.allSeen = d + 1
   }
   const end = start + days * day
   view = engine.overview(topics, questions, log.events, end)
@@ -285,9 +286,9 @@ Every objective question answered correctly without help and every recall questi
 | --- | --- | --- |
 | Topics shown as secure | ${a.solidTopics} of ${a.available} | ${b.solidTopics} of ${b.available} |
 | Competencies shown as secure | ${a.solidSkills} of ${a.skillCoverage.split('/')[1]} | ${b.solidSkills} of ${b.skillCoverage.split('/')[1]} |
-| What the remaining competencies report | no explanation | ${list(Object.fromEntries(Object.entries(e).filter(([k]) => k !== 'secure')))} |
+| What the remaining competencies report | no explanation | ${list(Object.fromEntries(Object.entries(e).filter(([k]) => k !== 'secure'))) || 'None remaining'} |
 
-The secure counts are unchanged on purpose. The remaining competencies lack questions, and the engine now says so instead of leaving them unexplained. CONTENT_GAPS.md lists what is missing.
+This measures the ceiling for this bank under ideal answers. See CONTENT_GAPS.md for the current inventory and optional reserve questions.
 
 ## Twenty learner profiles
 
@@ -311,7 +312,7 @@ ${sims.map(({ no, after: x }) => row([no, list(x.evidence), list(x.urgency), x.n
 
 Here each engine chooses the daily questions. Both learners answer by the same fixed rule, described in the script. Practice modes name the topic, unlike the short exam and mixed diagnostic test, so differential-diagnosis questions count as contextual.
 
-| Plan | Engine | Answered | Missed | All 39 core topics seen by day | All 56 topics seen by day | Same topic twice in a row | Unseen questions at the end | Still recallable at the end | Due at the end | Longest overdue, days |
+| Plan | Engine | Answered | Missed | All ${coreIds.length} core topics seen by day | All ${activeIds.size} topics seen by day | Same topic twice in a row | Unseen questions at the end | Still recallable at the end | Due at the end | Longest overdue, days |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${journeys
   .flatMap(([name, options]) =>

@@ -41,6 +41,15 @@ export function plan(topics, limit = 20, filter = () => true, options = {}) {
     target.new = 1
     target.review--
   }
+  // After first coverage, leave extra room for overdue work in overloaded daily sessions.
+  // Elapsed time since the latest introduction bounds the pause, even across reloads.
+  if (!options.mix && size > 1 && oldest.length > backlog.severeSessions * size &&
+      pools.new.length && !pools.new.some(c => !c.t.used)) {
+    const recent = Object.values(pools).some(pool => pool.some(({ r }) =>
+      r.daysSinceFirstAttempt != null && r.daysSinceFirstAttempt < backlog.recoveryDays))
+    target.new = recent ? 0 : 1
+    target.review = size - target.new
+  }
   const taken = Object.fromEntries(names.map((k) => [k, 0]))
   const out = [],
     ids = new Set(),
@@ -51,6 +60,12 @@ export function plan(topics, limit = 20, filter = () => true, options = {}) {
   const cap = Math.max(2, Math.ceil(size * topicShare))
   function best(k, varied) {
     const repeats = (c) => varied && (c.r.topic === out.at(-1)?.topic || topicUse.get(c.r.topic) >= cap)
+    // Reserve the first new slot for an unseen topic, still in score order.
+    // Review quotas, explicit mixes, filters and lesion exclusions remain in force.
+    if (k === 'new' && !taken.new && !options.mix) {
+      const first = pools.new.find(c => !c.t.used && !topicUse.has(c.r.topic) && !blocked(c) && !repeats(c))
+      if (first) return first
+    }
     // Every second review question is simply the one that has waited longest, so none can starve.
     if (k === 'review' && taken.review % 2) {
       const next = oldest.find((c) => !blocked(c) && !repeats(c))

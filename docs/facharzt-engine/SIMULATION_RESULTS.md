@@ -8,11 +8,11 @@ Every objective question answered correctly without help and every recall questi
 
 | | Before | After |
 | --- | --- | --- |
-| Topics shown as secure | 56 of 56 | 56 of 56 |
-| Competencies shown as secure | 77 of 178 | 77 of 178 |
-| What the remaining competencies report | no explanation | self_reported_stable 82, single_question_retained 19 |
+| Topics shown as secure | 125 of 125 | 125 of 125 |
+| Competencies shown as secure | 247 of 247 | 247 of 247 |
+| What the remaining competencies report | no explanation | None remaining |
 
-The secure counts are unchanged on purpose. The remaining competencies lack questions, and the engine now says so instead of leaving them unexplained. CONTENT_GAPS.md lists what is missing.
+This measures the ceiling for this bank under ideal answers. See CONTENT_GAPS.md for the current inventory and optional reserve questions.
 
 ## Twenty learner profiles
 
@@ -24,20 +24,20 @@ Before and after read the same answers. T = topics, C = competencies.
 | 02 | Opens pages only | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
 | 03 | Reveals every answer first | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
 | 04 | Uses a hint every time | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| 05 | Everything wrong, three days | 0 → 0 | 0 → 0 | 56 → 56 | 0 → 0 | 178 → 178 |
-| 06 | Always unsure | 0 → 0 | 0 → 0 | 56 → 56 | 0 → 0 | 178 → 178 |
+| 05 | Everything wrong, three days | 0 → 0 | 0 → 0 | 125 → 125 | 0 → 0 | 247 → 247 |
+| 06 | Always unsure | 0 → 0 | 0 → 0 | 125 → 125 | 0 → 0 | 247 → 247 |
 | 07 | One question, right daily for 30 days | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| 08 | Six sessions in one hour, first one wrong | 0 → 0 | 0 → 0 | 0 → 56 | 0 → 0 | 0 → 178 |
-| 09 | Right on two days, a week apart | 56 → 56 | 77 → 77 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 08 | Six sessions in one hour, first one wrong | 0 → 0 | 0 → 0 | 0 → 125 | 0 → 0 | 0 → 247 |
+| 09 | Right on two days, a week apart | 125 → 125 | 247 → 247 | 0 → 0 | 0 → 0 | 0 → 0 |
 | 10 | Self-assessment only | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| 11 | Mixed evidence, one in four wrong at first | 55 → 55 | 73 → 73 | 0 → 0 | 0 → 0 | 0 → 0 |
-| 12 | Strong recognition, weak management | 36 → 36 | 63 → 63 | 20 → 20 | 0 → 0 | 53 → 53 |
-| 13 | Two good weeks, back after 90 days | 0 → 0 | 0 → 0 | 56 → 56 | 286 → 286 | 0 → 0 |
-| 14 | Two good weeks, back after one year | 0 → 0 | 0 → 0 | 56 → 56 | 286 → 286 | 0 → 0 |
-| 15 | Three failures, then recovery | 56 → 56 | 77 → 77 | 0 → 0 | 0 → 0 | 0 → 0 |
-| 16 | All objective questions, four spaced rounds | 29 → 29 | 55 → 55 | 0 → 0 | 0 → 0 | 0 → 0 |
-| 17 | Secure learner, bank then grows | 53 → 53 | 76 → 76 | 0 → 0 | 0 → 0 | 0 → 0 |
-| 18 | Question pairs share one lesion | 56 → 16 | 77 → 41 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 11 | Mixed evidence, one in four wrong at first | 121 → 121 | 234 → 234 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 12 | Strong recognition, weak management | 77 → 77 | 166 → 166 | 48 → 48 | 0 → 0 | 81 → 81 |
+| 13 | Two good weeks, back after 90 days | 0 → 0 | 0 → 0 | 125 → 125 | 607 → 607 | 0 → 0 |
+| 14 | Two good weeks, back after one year | 0 → 0 | 0 → 0 | 125 → 125 | 607 → 607 | 0 → 0 |
+| 15 | Three failures, then recovery | 125 → 125 | 247 → 247 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 16 | All objective questions, four spaced rounds | 98 → 98 | 143 → 143 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 17 | Secure learner, bank then grows | 122 → 122 | 244 → 244 | 0 → 0 | 0 → 0 | 0 → 0 |
+| 18 | Question pairs share one lesion | 125 → 30 | 247 → 60 | 0 → 0 | 0 → 0 | 0 → 0 |
 | 19 | Objective questions revised after study | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
 | 20 | Interrupted sessions, resumed next day | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
 
@@ -45,67 +45,67 @@ Before and after read the same answers. T = topics, C = competencies.
 
 | | Available T | Practised T | Unpractised T | Sufficient evidence T / C | Limited evidence T | Weak C (repeated errors) | Competency coverage | Objective questions tried without help |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 56 | 0 | 56 | 0 / 0 | 0 | 0 (0) | 0/178 | 0/173 |
-| 02 | 56 | 27 | 29 | 0 / 0 | 27 | 0 (0) | 104/178 | 0/173 |
-| 03 | 56 | 56 | 0 | 0 / 0 | 56 | 0 (0) | 96/178 | 0/173 |
-| 04 | 56 | 56 | 0 | 0 / 0 | 56 | 0 (0) | 96/178 | 0/173 |
-| 05 | 56 | 56 | 0 | 0 / 0 | 56 | 178 (178) | 178/178 | 173/173 |
-| 06 | 56 | 56 | 0 | 0 / 0 | 56 | 178 (0) | 178/178 | 173/173 |
-| 07 | 56 | 1 | 55 | 0 / 0 | 1 | 0 (0) | 1/178 | 1/173 |
-| 08 | 56 | 56 | 0 | 0 / 0 | 56 | 178 (85) | 178/178 | 173/173 |
-| 09 | 56 | 56 | 0 | 56 / 77 | 0 | 0 (0) | 178/178 | 173/173 |
-| 10 | 56 | 27 | 29 | 0 / 0 | 27 | 0 (0) | 104/178 | 0/173 |
-| 11 | 56 | 56 | 0 | 55 / 73 | 1 | 0 (0) | 178/178 | 173/173 |
-| 12 | 56 | 56 | 0 | 36 / 63 | 20 | 53 (53) | 178/178 | 173/173 |
-| 13 | 56 | 56 | 0 | 56 / 77 | 0 | 0 (0) | 178/178 | 173/173 |
-| 14 | 56 | 56 | 0 | 56 / 77 | 0 | 0 (0) | 178/178 | 173/173 |
-| 15 | 56 | 56 | 0 | 56 / 77 | 0 | 0 (0) | 178/178 | 173/173 |
-| 16 | 56 | 56 | 0 | 29 / 55 | 27 | 0 (0) | 96/178 | 173/173 |
-| 17 | 56 | 56 | 0 | 53 / 76 | 3 | 0 (0) | 178/178 | 173/179 |
-| 18 | 56 | 56 | 0 | 16 / 41 | 40 | 0 (0) | 178/178 | 173/173 |
-| 19 | 56 | 27 | 29 | 0 / 0 | 27 | 0 (0) | 104/178 | 0/173 |
-| 20 | 56 | 56 | 0 | 0 / 0 | 56 | 0 (0) | 178/178 | 173/173 |
+| 01 | 125 | 0 | 125 | 0 / 0 | 0 | 0 (0) | 0/247 | 0/494 |
+| 02 | 125 | 27 | 98 | 0 / 0 | 27 | 0 (0) | 104/247 | 0/494 |
+| 03 | 125 | 125 | 0 | 0 / 0 | 125 | 0 (0) | 247/247 | 0/494 |
+| 04 | 125 | 125 | 0 | 0 / 0 | 125 | 0 (0) | 247/247 | 0/494 |
+| 05 | 125 | 125 | 0 | 0 / 0 | 125 | 247 (247) | 247/247 | 494/494 |
+| 06 | 125 | 125 | 0 | 0 / 0 | 125 | 247 (0) | 247/247 | 494/494 |
+| 07 | 125 | 1 | 124 | 0 / 0 | 1 | 0 (0) | 1/247 | 1/494 |
+| 08 | 125 | 125 | 0 | 0 / 0 | 125 | 247 (247) | 247/247 | 494/494 |
+| 09 | 125 | 125 | 0 | 125 / 247 | 0 | 0 (0) | 247/247 | 494/494 |
+| 10 | 125 | 27 | 98 | 0 / 0 | 27 | 0 (0) | 104/247 | 0/494 |
+| 11 | 125 | 125 | 0 | 121 / 234 | 4 | 0 (0) | 247/247 | 494/494 |
+| 12 | 125 | 125 | 0 | 77 / 166 | 48 | 81 (81) | 247/247 | 494/494 |
+| 13 | 125 | 125 | 0 | 125 / 247 | 0 | 0 (0) | 247/247 | 494/494 |
+| 14 | 125 | 125 | 0 | 125 / 247 | 0 | 0 (0) | 247/247 | 494/494 |
+| 15 | 125 | 125 | 0 | 125 / 247 | 0 | 0 (0) | 247/247 | 494/494 |
+| 16 | 125 | 125 | 0 | 98 / 143 | 27 | 0 (0) | 247/247 | 494/494 |
+| 17 | 125 | 125 | 0 | 122 / 244 | 3 | 0 (0) | 247/247 | 494/500 |
+| 18 | 125 | 125 | 0 | 30 / 60 | 95 | 0 (0) | 247/247 | 494/494 |
+| 19 | 125 | 27 | 98 | 0 / 0 | 27 | 0 (0) | 104/247 | 0/494 |
+| 20 | 125 | 125 | 0 | 0 / 0 | 125 | 0 (0) | 247/247 | 494/494 |
 
 | | Competency evidence levels | Review urgency by question | Next recommendations and first reason |
 | --- | --- | --- | --- |
-| 01 | unpractised 178 | none 286 | mel/clinical (core_topic_unseen), bcc/class (core_topic_unseen), scc/path (core_topic_unseen) |
-| 02 | self_reported 104, unpractised 74 | upcoming 113, none 173 | lp/dd (core_topic_unseen), aa/class (core_topic_unseen), scab/counsel (core_topic_unseen) |
-| 03 | unpractised 82, attempted 96 | none 113, upcoming 173 | zoster/clinical (new_content), imp/path (new_content), var/morph (new_content) |
-| 04 | unpractised 82, attempted 96 | none 113, upcoming 173 | zoster/clinical (new_content), imp/path (new_content), var/morph (new_content) |
-| 05 | attempted 178 | corrective 286 | mel/histo (corrective_review), ak/dx (corrective_review), pso/morph (corrective_review) |
-| 06 | attempted 178 | corrective 286 | mel/histo (uncertain), ak/dx (uncertain), pso/morph (uncertain) |
-| 07 | unpractised 177, emerging 1 | none 285, upcoming 1 | bcc/clinical (core_topic_unseen), scc/path (core_topic_unseen), ak/tx (core_topic_unseen) |
-| 08 | attempted 178 | corrective 286 | mel/histo (corrective_review), ak/dx (corrective_review), pso/morph (corrective_review) |
-| 09 | self_reported_stable 82, secure 77, single_question_retained 19 | upcoming 286 | mel/clinical (retention_check), bcc/class (retention_check), scc/path (retention_check) |
-| 10 | self_reported_stable 104, unpractised 74 | upcoming 113, none 173 | lp/dd (core_topic_unseen), aa/class (core_topic_unseen), scab/counsel (core_topic_unseen) |
-| 11 | self_reported 23, self_reported_stable 59, secure 73, emerging 4, single_question_retained 15, single_question 4 | upcoming 286 | scc/histo (retention_check), ak/dx (retention_check), ana/tx (retention_check) |
-| 12 | self_reported_stable 44, attempted 53, secure 63, single_question_retained 18 | upcoming 209, corrective 77 | acne/comp (corrective_review), ana/tx (corrective_review), syph/stage (corrective_review) |
-| 13 | self_reported_stable 82, secure 77, single_question_retained 19 | overdue 286 | mel/clinical (overdue), bcc/clinical (overdue), scc/path (overdue) |
-| 14 | self_reported_stable 82, secure 77, single_question_retained 19 | overdue 286 | mel/clinical (overdue), bcc/clinical (overdue), scc/path (overdue) |
-| 15 | self_reported_stable 82, secure 77, single_question_retained 19 | upcoming 286 | mel/clinical (retention_check), bcc/class (retention_check), scc/path (retention_check) |
-| 16 | unpractised 82, long_term 55, emerging 22, single_question_retained 19 | none 113, upcoming 173 | zoster/clinical (new_content), imp/path (new_content), var/morph (new_content) |
-| 17 | self_reported_stable 82, secure 76, emerging 1, single_question_retained 19 | upcoming 286, none 6 | mel/tx (new_content), bcc/tx (new_content), scc/tx (new_content) |
-| 18 | self_reported_stable 82, secure 41, single_question_retained 55 | upcoming 286 | mel/clinical (retention_check), bcc/class (retention_check), scc/path (retention_check) |
-| 19 | self_reported_stable 104, unpractised 74 | upcoming 113, none 173 | lp/dd (core_topic_unseen), aa/class (core_topic_unseen), scab/counsel (core_topic_unseen) |
-| 20 | self_reported 82, emerging 77, single_question 19 | upcoming 286 | pso/morph (retention_check), acne/comp (retention_check), hs/class (retention_check) |
+| 01 | unpractised 247 | none 607 | mel/clinical (core_topic_unseen), bcc/class (core_topic_unseen), scc/path (core_topic_unseen) |
+| 02 | self_reported 104, unpractised 143 | upcoming 113, none 494 | nevus/derm (core_topic_unseen), lp/dd (core_topic_unseen), aa/class (core_topic_unseen) |
+| 03 | attempted 247 | none 113, upcoming 494 | bp/clinical (new_content), zoster/red (new_content), lyme/morph (new_content) |
+| 04 | attempted 247 | none 113, upcoming 494 | bp/clinical (new_content), zoster/red (new_content), lyme/morph (new_content) |
+| 05 | attempted 247 | corrective 607 | mel/histo (corrective_review), ak/dx (corrective_review), nevus/derm (corrective_review) |
+| 06 | attempted 247 | corrective 607 | mel/histo (uncertain), ak/dx (uncertain), nevus/derm (uncertain) |
+| 07 | unpractised 246, emerging 1 | none 606, upcoming 1 | bcc/clinical (core_topic_unseen), scc/path (core_topic_unseen), ak/tx (core_topic_unseen) |
+| 08 | attempted 247 | corrective 607 | mel/histo (corrective_review), ak/dx (corrective_review), nevus/derm (corrective_review) |
+| 09 | secure 247 | upcoming 607 | mel/clinical (retention_check), bcc/class (retention_check), scc/path (retention_check) |
+| 10 | self_reported_stable 104, unpractised 143 | upcoming 113, none 494 | nevus/derm (core_topic_unseen), lp/dd (core_topic_unseen), aa/class (core_topic_unseen) |
+| 11 | secure 234, emerging 13 | upcoming 607 | scc/histo (retention_check), ak/dx (retention_check), hs/counsel (retention_check) |
+| 12 | secure 166, attempted 81 | upcoming 397, corrective 210 | acne/comp (corrective_review), hs/counsel (corrective_review), drug/red (corrective_review) |
+| 13 | secure 247 | overdue 607 | mel/clinical (overdue), bcc/clinical (overdue), scc/path (overdue) |
+| 14 | secure 247 | overdue 607 | mel/clinical (overdue), bcc/clinical (overdue), scc/path (overdue) |
+| 15 | secure 247 | upcoming 607 | mel/clinical (retention_check), bcc/class (retention_check), scc/path (retention_check) |
+| 16 | emerging 104, long_term 143 | none 113, upcoming 494 | bp/clinical (new_content), zoster/red (new_content), lyme/morph (new_content) |
+| 17 | secure 244, emerging 3 | upcoming 607, none 6 | bcc/tx (new_content), scc/tx (new_content), mel/tx (new_content) |
+| 18 | single_question_retained 187, secure 60 | upcoming 607 | mel/clinical (retention_check), bcc/class (retention_check), scc/path (retention_check) |
+| 19 | self_reported_stable 104, unpractised 143 | upcoming 113, none 494 | nevus/derm (core_topic_unseen), lp/dd (core_topic_unseen), aa/class (core_topic_unseen) |
+| 20 | emerging 247 | upcoming 607 | ak/class (retention_check), nevus/derm (retention_check), pso/morph (retention_check) |
 
 ## Engine-led study
 
 Here each engine chooses the daily questions. Both learners answer by the same fixed rule, described in the script. Practice modes name the topic, unlike the short exam and mixed diagnostic test, so differential-diagnosis questions count as contextual.
 
-| Plan | Engine | Answered | Missed | All 39 core topics seen by day | All 56 topics seen by day | Same topic twice in a row | Unseen questions at the end | Still recallable at the end | Due at the end | Longest overdue, days |
+| Plan | Engine | Answered | Missed | All 80 core topics seen by day | All 125 topics seen by day | Same topic twice in a row | Unseen questions at the end | Still recallable at the end | Due at the end | Longest overdue, days |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 week, 15 a day | before | 105 | 32 | not reached | not reached | 0 | 209 | 68 | 0 | 0 |
-|  | after | 105 | 24 | 7 | not reached | 0 | 214 | 67 | 2 | 1 |
-| 1 month, 15 a day | before | 450 | 79 | not reached | not reached | 0 | 149 | 127 | 17 | 1 |
-|  | after | 450 | 101 | 7 | not reached | 0 | 123 | 154 | 27 | 3 |
-| 3 months, 7 a day | before | 630 | 60 | not reached | not reached | 2 | 212 | 74 | 9 | 3 |
-|  | after | 630 | 131 | 16 | not reached | 0 | 138 | 138 | 49 | 11 |
-| 6 months, 15 a day | before | 2700 | 163 | not reached | not reached | 3 | 98 | 187 | 27 | 3 |
-|  | after | 2700 | 249 | 7 | 80 | 5 | 0 | 286 | 0 | 0 |
-| 6 months, 7 a day | before | 1260 | 66 | not reached | not reached | 2 | 207 | 79 | 14 | 4 |
-|  | after | 1260 | 286 | 16 | not reached | 0 | 48 | 200 | 123 | 29 |
-| 1 year, weekdays, 7 a day | before | 1827 | 53 | not reached | not reached | 1 | 226 | 60 | 12 | 4 |
-|  | after | 1827 | 443 | 22 | 333 | 0 | 0 | 213 | 217 | 64 |
-| 1 year, 90-day break after day 60 | before | 4125 | 238 | not reached | not reached | 4 | 87 | 199 | 13 | 1 |
-|  | after | 4125 | 525 | 7 | 170 | 1 | 0 | 286 | 0 | 0 |
+| 1 week, 15 a day | before | 105 | 26 | not reached | not reached | 0 | 524 | 75 | 0 | 0 |
+|  | after | 105 | 24 | not reached | not reached | 0 | 531 | 68 | 3 | 1 |
+| 1 month, 15 a day | before | 450 | 80 | not reached | not reached | 1 | 456 | 138 | 19 | 1 |
+|  | after | 450 | 101 | 17 | not reached | 0 | 440 | 152 | 32 | 3 |
+| 3 months, 7 a day | before | 630 | 65 | not reached | not reached | 0 | 527 | 79 | 10 | 3 |
+|  | after | 630 | 124 | 47 | not reached | 0 | 462 | 132 | 41 | 7 |
+| 6 months, 15 a day | before | 2700 | 221 | not reached | not reached | 4 | 371 | 236 | 22 | 2 |
+|  | after | 2700 | 451 | 17 | 62 | 0 | 171 | 432 | 42 | 5 |
+| 6 months, 7 a day | before | 1260 | 73 | not reached | not reached | 0 | 519 | 88 | 13 | 3 |
+|  | after | 1260 | 209 | 47 | 92 | 0 | 399 | 200 | 27 | 6 |
+| 1 year, weekdays, 7 a day | before | 1827 | 64 | not reached | not reached | 6 | 538 | 69 | 14 | 4 |
+|  | after | 1827 | 237 | 74 | 137 | 0 | 395 | 211 | 25 | 8 |
+| 1 year, 90-day break after day 60 | before | 4125 | 362 | not reached | not reached | 6 | 338 | 269 | 13 | 1 |
+|  | after | 4125 | 781 | 17 | 152 | 0 | 88 | 516 | 46 | 5 |

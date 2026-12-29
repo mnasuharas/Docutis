@@ -20,6 +20,7 @@ export function evidence(item, events, now) {
   const seen = new Set(),
     helped = new Set(),
     reveals = []
+  let firstAttempt = null
   let count = 0,
     last = 0,
     due = 0,
@@ -62,6 +63,7 @@ export function evidence(item, events, now) {
     const shown = Math.max(last, reveals.findLast((x) => !own(x))?.at || 0)
     const spoiled = objective && reveals.some(own)
     const fresh = !spoiled && (!shown || at - shown >= day)
+    if (!count) firstAttempt = at
     count++
     last = at
     result = e.result === 'right' && (assisted || !objective) ? 'self' : e.result
@@ -150,6 +152,7 @@ export function evidence(item, events, now) {
     selfRatedStreak: reported,
     lastIndependentSuccess,
     lastMeaningfulAttempt: last,
+    daysSinceFirstAttempt: firstAttempt === null ? null : (now - firstAttempt) / day,
     lastError,
     openErrors,
     openUncertain,

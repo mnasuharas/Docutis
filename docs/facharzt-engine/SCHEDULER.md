@@ -29,8 +29,8 @@ Urgency is `upcoming`, `due`, `overdue` (late by half the interval) or `correcti
 
 1. Questions fall into four groups: **review** (due or open errors), **new**, **consolidation** (at least half the interval has passed) and **early** (everything else, including the last 24 hours).
 2. A mixed session aims for 40% review, 35% new and 25% consolidation. Free places go to review, new, consolidation, then early.
-3. When more reviews are due than the session can hold, the split becomes 85% review and 15% new, with at least one new question.
-4. Within a group, points decide. Every second review place goes to the question that has waited longest, so none is left behind.
+3. When more reviews are due than the session can hold, the split becomes 85% review and 15% new, with at least one available new question in a standard session. After every active topic has been attempted, a backlog exceeding three sessions triggers recovery. During recovery the planner targets one new question every three elapsed days, leaving other slots for review. Spare capacity and topic variety can still introduce additional material. Explicit mixes override these defaults.
+4. The first new slot in a default session goes to an untouched topic if possible, with higher scores first. Other new slots use regular scoring. Every second review place goes to the question that has waited longest, so none is left behind.
 5. Neighbouring questions change topic where possible. One topic fills at most a fifth of the session (at least two questions) while other subjects have material.
 6. Each question ID and each `lesion` appears once. Too little material means a shorter session.
 

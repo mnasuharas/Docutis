@@ -214,7 +214,7 @@ test(
     assert.equal(returningCheck.statCells, 5)
     assert.equal(returningCheck.dueBadge, '1')
 
-    // 9. Returning user with 5 practised topics & 16/178 objectives: exact rounding (9,0 %), exact stat filtering, mixed preview, compact detail
+    // 9. Returning user with 5 practised topics, dynamic coverage and rounding, exact stat filtering, mixed preview, compact detail
     const { questions: allQs } = await import('../fach/data.mjs')
     const { topics: allTopics } = await import('../fach/curriculum.mjs')
     const { overview } = await import('../fach/engine.mjs')
@@ -409,8 +409,9 @@ test('Progress percentage rounding, locale formatting, pluralization and topic f
   const avail = fresh.filter((x) => matches(x, { query: '', category: '', status: 'available' }))
   const open = fresh.filter((x) => matches(x, { query: '', category: '', status: 'open' }))
   const practiced = fresh.filter((x) => matches(x, { query: '', category: '', status: 'practiced' }))
-  assert.equal(avail.length, 56)
-  assert.equal(open.length, 56)
+  const activeCount = new Set(questions.map(q => q.topic)).size
+  assert.equal(avail.length, activeCount)
+  assert.equal(open.length, activeCount)
   assert.equal(practiced.length, 0)
   assert.ok(open.every((x) => x.rows.length > 0))
 

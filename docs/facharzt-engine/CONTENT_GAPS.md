@@ -10,19 +10,19 @@ A competency (one topic and one skill) can become secure only with **2 distinct 
 
 | Measure | Now |
 | --- | --- |
-| Curriculum topics / with questions / without | 125 / 56 / 69 |
-| Topics that can become secure | 56 of 56 |
-| Competencies that can become secure | 77 of 178 |
-| Competencies with one objective question | 19 |
-| Competencies with self-assessment only | 82 |
+| Curriculum topics / with questions / without | 125 / 125 / 0 |
+| Topics that can become secure | 125 of 125 |
+| Competencies that can become secure | 247 of 247 |
+| Competencies with one objective question | 0 |
+| Competencies with self-assessment only | 0 |
 
 | Goal | Additional objective questions |
 | --- | --- |
 | Every topic that already has questions can become secure at topic level | 0 |
-| Every existing competency can become secure (includes the line above) | **183** |
-| One competency opened in each topic without questions | **138** (69 × 2) |
-| **Minimum for all current gaps** | **321** |
-| Same, with one spare question for flagship and management competencies | 447 |
+| Every existing competency can become secure (includes the line above) | **0** |
+| One competency opened in each topic without questions | **0** (0 × 2) |
+| **Minimum for all current gaps** | **0** |
+| Same, with one spare question for flagship and management competencies | 154 |
 
 The spare keeps a competency attainable when a question is revised or withdrawn. It is a recommendation, not an engine requirement. Which further competencies a new topic needs is an editorial decision and is not counted.
 
@@ -30,93 +30,14 @@ The spare keeps a competency attainable when a question is revised or withdrawn.
 
 | Order | Group | Entries | Minimum questions |
 | --- | --- | --- | --- |
-| 1 | Core topics without any question | 41 | 82 |
+| 1 | Core topics without any question | 0 | 0 |
 | 2 | Flagship competencies with exactly one objective question | 0 | 0 |
 | 3 | Topics with self-assessment only | 0 | 0 |
-| 4 | Management, follow-up and emergency competencies elsewhere | 39 | 77 |
-| 5 | Other competencies with too few objective questions | 62 | 106 |
-| 6 | Further and supplementary topics without any question | 28 | 56 |
+| 4 | Management, follow-up and emergency competencies elsewhere | 0 | 0 |
+| 5 | Other competencies with too few objective questions | 0 | 0 |
+| 6 | Further and supplementary topics without any question | 0 | 0 |
 
-Each gap appears in one group. Within a group, rows are sorted by editorial priority, then management skills first.
-
-### 1. Core topics without any question
-
-Each needs at least 2 objective questions in one competency.
-
-`acral` Acral melanoma · `angio` Angioedema · `bio` Infection screening before biologics · `bk` Occupational dermatoses and the German BK process · `bowen` Bowen disease · `bx` Skin biopsy and excision · `compression` Compression therapy · `cryo` Cryotherapy · `ct` Chlamydial infection · `cvi` Chronic venous insufficiency · `dif` Direct immunofluorescence · `dm` Dermatomyositis · `dvt` Deep vein thrombosis · `eh` Eczema herpeticum · `ery` Erysipelas · `gc` Gonorrhoea · `hand` Hand eczema · `hiv` Skin manifestations of HIV · `hpv` Anogenital warts · `hsv` Herpes simplex · `koh` Direct microscopy for fungi · `la` Local anaesthesia · `lcv` Cutaneous small vessel vasculitis · `lm` Lentigo maligna · `mtx` Methotrexate and laboratory monitoring · `nb` Narrowband UVB · `nevus` Melanocytic naevi · `nf` Necrotising fasciitis · `np` Nail psoriasis · `pad` Peripheral arterial disease · `patch` Patch testing · `pg` Pyoderma gangrenosum · `pressure` Pressure injury · `ros` Rosacea · `sjs` Stevens-Johnson syndrome and toxic epidermal necrolysis · `sk` Seborrhoeic keratosis · `spong` Spongiotic dermatitis · `ssc` Systemic sclerosis · `ulcer` Venous leg ulcer · `us` Skin and lymph node ultrasonography · `vit` Vitiligo
-
-### 2. Flagship competencies with exactly one objective question
-
-One more objective question makes each of these attainable.
-
-| Topic | Skills, +1 each |
-| --- | --- |
-
-
-### 3. Topics with self-assessment only
-
-| Topic | Priority | Needed |
-| --- | --- | --- |
-
-
-### 4. Management, follow-up and emergency competencies elsewhere
-
-| Topic | Priority | Needed |
-| --- | --- | --- |
-| `ad` Atopic dermatitis | 1 | tx +2, monitor +2, counsel +2 |
-| `ak` Actinic keratosis and field cancerisation | 1 | tx +2 |
-| `mel` Cutaneous melanoma | 1 | tx +2, red +2 |
-| `onych` Onychomycosis | 1 | tx +2, red +2, counsel +2 |
-| `pso` Psoriasis | 1 | tx +2, monitor +2, comp +2, counsel +2 |
-| `scc` Cutaneous squamous cell carcinoma | 1 | tx +2, red +2, stage +2 |
-| `ana` Insect venom allergy and anaphylaxis | 1 | red +2, contra +2 |
-| `bcc` Basal cell carcinoma | 1 | red +2 |
-| `drug` Drug eruptions including AGEP and DRESS | 1 | red +2, contra +2, monitor +2 |
-| `syph` Syphilis | 1 | red +2, follow +2, comp +2 |
-| `zoster` Herpes zoster | 1 | red +2, comp +2 |
-| `le` Lupus erythematosus | 1 | contra +2, monitor +2, comp +2, counsel +2 |
-| `acne` Acne vulgaris | 1 | monitor +2, counsel +2 |
-| `hs` Hidradenitis suppurativa | 1 | monitor +2, comp +2, counsel +2 |
-| `lyme` Lyme disease | 1 | comp +2 |
-| `imp` Impetigo | 1 | counsel +2 |
-| `scab` Scabies | 1 | counsel +1 |
-
-### 5. Other competencies with too few objective questions
-
-| Topic | Priority | Needed |
-| --- | --- | --- |
-| `aa` Alopecia areata | 1 | dd +1, class +1 |
-| `acne` Acne vulgaris | 1 | path +2, morph +2, class +2 |
-| `ad` Atopic dermatitis | 1 | path +2, clinical +2, dd +2 |
-| `aga` Androgenetic alopecia | 1 | dd +1, clinical +1 |
-| `ak` Actinic keratosis and field cancerisation | 1 | path +2, clinical +2, class +2, derm +2 |
-| `ana` Insect venom allergy and anaphylaxis | 1 | dx +2, dd +2 |
-| `bcc` Basal cell carcinoma | 1 | clinical +2, dd +2, class +2, histo +2 |
-| `bp` Bullous pemphigoid | 1 | clinical +2, morph +2, histo +2 |
-| `drug` Drug eruptions including AGEP and DRESS | 1 | path +2, histo +2 |
-| `hs` Hidradenitis suppurativa | 1 | dx +2 |
-| `imp` Impetigo | 1 | path +2 |
-| `le` Lupus erythematosus | 1 | morph +2, dd +2, path +2 |
-| `lp` Lichen planus | 1 | dd +1, morph +1 |
-| `meas` Measles | 1 | dx +2 |
-| `mel` Cutaneous melanoma | 1 | clinical +2, dd +2, derm +2, dx +2 |
-| `onych` Onychomycosis | 1 | histo +2, path +2 |
-| `ped` Tinea pedis | 1 | dd +1, class +1 |
-| `pso` Psoriasis | 1 | dd +2 |
-| `pv` Pemphigus vulgaris | 1 | morph +2, path +2, dd +2, class +2 |
-| `scab` Scabies | 1 | dd +1, clinical +1 |
-| `scar` Scarlet fever | 1 | dx +2 |
-| `scc` Cutaneous squamous cell carcinoma | 1 | path +2, dx +2 |
-| `syph` Syphilis | 1 | clinical +2 |
-| `te` Telogen effluvium | 1 | dd +1, path +1 |
-| `tinea` Tinea / dermatophytoses | 1 | dd +1, dx +1 |
-| `var` Varicella | 1 | morph +2, dd +2 |
-| `dh` Dermatitis herpetiformis | 2 | dd +1, dx +1 |
-| `erythr` Erythrasma | 2 | dd +1, dx +1 |
-
-### 6. Further and supplementary topics without any question
-
-`af` Acne fulminans (2) · `blue` Blue naevus (2) · `debrid` Wound debridement (2) · `df` Dermatofibroma (2) · `dfsp` Dermatofibrosarcoma protuberans (2) · `eb` Inherited epidermolysis bullosa (2) · `flap` Local flaps (2) · `gran` Granulomatous inflammation (2) · `ich` Ichthyoses (2) · `iface` Interface dermatitis (2) · `jak` Risk assessment with JAK inhibitors (2) · `ka` Keratoacanthoma (2) · `ks` Kaposi sarcoma (2) · `liv` Livedo racemosa and livedoid vasculopathy (2) · `mast` Mastocytosis (2) · `mcc` Merkel cell carcinoma (2) · `mls` Melasma (2) · `mmp` Mucous membrane pemphigoid (2) · `moll` Molluscum contagiosum (2) · `morph` Morphoea (2) · `nlp` Nail lichen planus (2) · `para` Paraneoplastic dermatoses (2) · `puva` Photochemotherapy (2) · `sarc` Sarcoidosis (2) · `solar` Solar lentigo (2) · `uv` Occupational skin cancer in Germany (2) · `paget` Extramammary Paget disease (3) · `xp` Xeroderma pigmentosum (3)
+Every current competency has sufficient material. This does not certify performance or clinical accuracy.
 
 ## Adding questions that count
 
@@ -133,183 +54,252 @@ obj = objective, self = self-assessed, ids = distinct question identities, need 
 
 | Topic | Skill | obj | self | ids | Levels | Highest evidence possible | Secure possible | need | rec |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mel ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| mel ★ | red | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| mel ★ | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| mel ★ | derm | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| mel ★ | dx | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| mel ★ | clinical | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
+| mel ★ | red | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| mel ★ | dd | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| mel ★ | derm | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| mel ★ | dx | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | mel ★ | histo | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | mel ★ | stage | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
-| mel ★ | tx | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| mel ★ | tx | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | mel ★ | follow | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
-| bcc ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| bcc ★ | clinical | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | bcc ★ | morph | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| bcc ★ | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| bcc ★ | dd | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | bcc ★ | path | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| bcc ★ | class | 0 | 2 | 2 | 1, 2 | self_reported_stable | no | 2 | 3 |
-| bcc ★ | histo | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| bcc ★ | red | 0 | 1 | 1 | 3 | self_reported_stable | no | 2 | 3 |
+| bcc ★ | class | 2 | 2 | 4 | 1, 2 | long_term | yes | 0 | 1 |
+| bcc ★ | histo | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| bcc ★ | red | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
 | bcc ★ | tx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| scc ★ | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| scc ★ | red | 0 | 2 | 2 | 1, 2 | self_reported_stable | no | 2 | 3 |
+| scc ★ | path | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| scc ★ | red | 2 | 2 | 4 | 1, 2 | long_term | yes | 0 | 1 |
 | scc ★ | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
 | scc ★ | histo | 2 | 0 | 2 | 1, 3 | long_term | yes | 0 | 1 |
 | scc ★ | class | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
-| scc ★ | dx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| scc ★ | stage | 0 | 1 | 1 | 3 | self_reported_stable | no | 2 | 3 |
-| scc ★ | tx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| ak ★ | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| ak ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| ak ★ | class | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| scc ★ | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| scc ★ | stage | 2 | 1 | 3 | 3 | long_term | yes | 0 | 1 |
+| scc ★ | tx | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| ak ★ | path | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| ak ★ | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| ak ★ | class | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | ak ★ | histo | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
 | ak ★ | counsel | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
-| ak ★ | tx | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| ak ★ | derm | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| ak ★ | tx | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
+| ak ★ | derm | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
 | ak ★ | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
+| dfsp | tx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| paget | dx | 2 | 0 | 2 | 3 | long_term | yes | 0 | 0 |
+| mcc | tx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
 | ctcl | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| para | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| bowen | tx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| ks | tx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| ka | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| nevus | derm | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| blue | derm | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| acral | derm | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| lm | dx | 2 | 0 | 2 | 3 | long_term | yes | 0 | 0 |
+| sk | derm | 2 | 0 | 2 | 1, 3 | long_term | yes | 0 | 0 |
+| df | derm | 2 | 0 | 2 | 1, 3 | long_term | yes | 0 | 0 |
 | pso ★ | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | pso ★ | morph | 2 | 0 | 2 | 1 | long_term | yes | 0 | 1 |
 | pso ★ | path | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| pso ★ | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| pso ★ | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| pso ★ | monitor | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| pso ★ | tx | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| pso ★ | counsel | 0 | 1 | 1 | 3 | self_reported_stable | no | 2 | 3 |
-| acne ★ | path | 0 | 2 | 2 | 1 | self_reported_stable | no | 2 | 3 |
-| acne ★ | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| pso ★ | dd | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| pso ★ | comp | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| pso ★ | monitor | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| pso ★ | tx | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| pso ★ | counsel | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| acne ★ | path | 2 | 2 | 4 | 1, 2 | long_term | yes | 0 | 1 |
+| acne ★ | morph | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | acne ★ | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| acne ★ | counsel | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| acne ★ | class | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| acne ★ | counsel | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| acne ★ | class | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | acne ★ | red | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
 | acne ★ | comp | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| acne ★ | monitor | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| hs ★ | dx | 0 | 2 | 2 | 1, 2 | self_reported_stable | no | 2 | 3 |
+| acne ★ | monitor | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
+| af | tx | 2 | 0 | 2 | 3 | long_term | yes | 0 | 1 |
+| hs ★ | dx | 2 | 2 | 4 | 1, 2 | long_term | yes | 0 | 1 |
 | hs ★ | clinical | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | hs ★ | morph | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | hs ★ | class | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| hs ★ | monitor | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| hs ★ | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| hs ★ | counsel | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| lp | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| lp | morph | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| hs ★ | monitor | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| hs ★ | comp | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| hs ★ | counsel | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| lp | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| lp | morph | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | pr | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| pg | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| ros | tx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| sarc | comp | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
 | em | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
 | sweet | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
 | prp | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
 | ad ★ | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| ad ★ | path | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| ad ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| ad ★ | path | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| ad ★ | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | ad ★ | morph | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| ad ★ | dd | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| ad ★ | dd | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | ad ★ | comp | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| ad ★ | counsel | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| ad ★ | tx | 0 | 2 | 2 | 1, 3 | self_reported_stable | no | 2 | 3 |
-| ad ★ | monitor | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| ad ★ | counsel | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| ad ★ | tx | 2 | 2 | 4 | 1, 2, 3 | long_term | yes | 0 | 1 |
+| ad ★ | monitor | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| hand | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | contact | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | seb | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
 | num | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
-| drug ★ | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| drug ★ | path | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | drug ★ | morph | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| drug ★ | red | 0 | 2 | 2 | 1 | self_reported_stable | no | 2 | 3 |
-| drug ★ | monitor | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| drug ★ | red | 2 | 2 | 4 | 1, 3 | long_term | yes | 0 | 1 |
+| drug ★ | monitor | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
 | drug ★ | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | drug ★ | class | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| drug ★ | histo | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| drug ★ | contra | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| ana ★ | dx | 0 | 2 | 2 | 1, 2 | self_reported_stable | no | 2 | 3 |
-| ana ★ | red | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| drug ★ | histo | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| drug ★ | contra | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| ana ★ | dx | 2 | 2 | 4 | 1, 2, 3 | long_term | yes | 0 | 1 |
+| ana ★ | red | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | ana ★ | clinical | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | ana ★ | tx | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
-| ana ★ | contra | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| ana ★ | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| ana ★ | contra | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| ana ★ | dd | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | ana ★ | follow | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
+| patch | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| mast | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
 | urt | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| angio | tx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
 | le ★ | clinical | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| le ★ | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| le ★ | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| le ★ | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| le ★ | morph | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
+| le ★ | comp | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| le ★ | dd | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | le ★ | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| le ★ | path | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| le ★ | path | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | le ★ | histo | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| le ★ | counsel | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| le ★ | monitor | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| le ★ | contra | 0 | 1 | 1 | 3 | self_reported_stable | no | 2 | 3 |
-| bp ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| bp ★ | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| le ★ | counsel | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| le ★ | monitor | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
+| le ★ | contra | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| dm | comp | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| ssc | comp | 2 | 0 | 2 | 3 | long_term | yes | 0 | 1 |
+| morph | comp | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| bp ★ | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| bp ★ | morph | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | bp ★ | dd | 2 | 2 | 4 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | bp ★ | path | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
-| bp ★ | histo | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| bp ★ | histo | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
 | bp ★ | dx | 2 | 1 | 3 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | pv ★ | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
-| pv ★ | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| pv ★ | path | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| pv ★ | morph | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| pv ★ | path | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
 | pv ★ | histo | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| pv ★ | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| pv ★ | dd | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
 | pv ★ | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
-| pv ★ | class | 0 | 1 | 1 | 3 | self_reported_stable | no | 2 | 3 |
-| dh | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| dh | dx | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| pv ★ | class | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| mmp | comp | 2 | 0 | 2 | 3 | long_term | yes | 0 | 1 |
+| dh | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| dh | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| ery | clinical | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | zoster | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
-| zoster | red | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| zoster | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| zoster | red | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| zoster | comp | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | lyme | morph | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
-| lyme | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| scab | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| scab | counsel | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 2 |
-| scab | clinical | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| lyme | comp | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| scab | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| scab | counsel | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| scab | clinical | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| hsv | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | fol | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
-| erythr | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| erythr | dx | 1 | 0 | 1 | 3 | single_question_retained | no | 1 | 1 |
-| tinea | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| tinea | dx | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| erythr | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| erythr | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| tinea | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| tinea | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | onych ★ | clinical | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| onych ★ | red | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| onych ★ | red | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | onych ★ | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
 | onych ★ | dx | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
-| onych ★ | histo | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| onych ★ | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| onych ★ | tx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| onych ★ | counsel | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| onych ★ | histo | 2 | 1 | 3 | 2, 3 | long_term | yes | 0 | 1 |
+| onych ★ | path | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| onych ★ | tx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| onych ★ | counsel | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | cap | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
-| ped | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| ped | class | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| ped | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| ped | class | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | crur | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | cand | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | vers | path | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
-| syph ★ | clinical | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
+| syph ★ | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
 | syph ★ | stage | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| syph ★ | red | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
-| syph ★ | comp | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 3 |
+| syph ★ | red | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| syph ★ | comp | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | syph ★ | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
-| syph ★ | follow | 0 | 2 | 2 | 1, 2 | self_reported_stable | no | 2 | 3 |
+| syph ★ | follow | 2 | 2 | 4 | 1, 2, 3 | long_term | yes | 0 | 1 |
 | syph ★ | monitor | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| hpv | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| gc | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| ct | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| hiv | dd | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
 | imp | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
-| imp | path | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
-| imp | counsel | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 3 |
-| var | morph | 0 | 1 | 1 | 1 | self_reported_stable | no | 2 | 2 |
-| var | dd | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
+| imp | path | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
+| imp | counsel | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 1 |
+| var | morph | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
+| var | dd | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
 | var | comp | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | fifth | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
 | sixth | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
 | scar | morph | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
-| scar | dx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
+| scar | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
 | meas | clinical | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
-| meas | dx | 0 | 1 | 1 | 2 | self_reported_stable | no | 2 | 2 |
+| meas | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
 | kp | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
-| aa | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| aa | class | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| aga | dd | 1 | 0 | 1 | 1 | single_question_retained | no | 1 | 1 |
-| aga | clinical | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| te | dd | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
-| te | path | 1 | 0 | 1 | 2 | single_question_retained | no | 1 | 1 |
+| moll | clinical | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| aa | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| aa | class | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| aga | dd | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| aga | clinical | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| te | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| te | path | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | ttm | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | ae | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| np | morph | 2 | 0 | 2 | 1 | long_term | yes | 0 | 0 |
+| nlp | clinical | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | par | counsel | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
 | club | dx | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
 | spoon | dd | 2 | 1 | 3 | 1, 2 | long_term | yes | 0 | 0 |
 | nbar | path | 2 | 1 | 3 | 2 | long_term | yes | 0 | 0 |
 | nmel | red | 2 | 1 | 3 | 2 | long_term | yes | 0 | 1 |
+| cvi | class | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| dvt | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| compression | contra | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| liv | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| lcv | dx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| pad | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| bk | counsel | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| uv | class | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| sjs | tx | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 1 |
+| eh | red | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| nf | red | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
 | ssss | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 | tss | dd | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| iface | histo | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| spong | histo | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| gran | histo | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| bx | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| flap | tx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| la | comp | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| nb | tx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| puva | contra | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| cryo | contra | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| mtx | red | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| bio | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| jak | contra | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 1 |
+| eb | class | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| ich | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
+| xp | path | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| vit | tx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| mls | tx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| solar | derm | 2 | 0 | 2 | 1, 3 | long_term | yes | 0 | 0 |
+| ulcer | tx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| pressure | class | 2 | 0 | 2 | 1, 2 | long_term | yes | 0 | 0 |
+| debrid | contra | 2 | 0 | 2 | 2 | long_term | yes | 0 | 1 |
+| us | dx | 2 | 0 | 2 | 2, 3 | long_term | yes | 0 | 0 |
+| dif | dx | 2 | 0 | 2 | 1, 3 | long_term | yes | 0 | 0 |
+| koh | dx | 2 | 0 | 2 | 2 | long_term | yes | 0 | 0 |
 
 ★ Flagship topic with a full pathway and a staged case.
