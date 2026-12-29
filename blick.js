@@ -8,6 +8,7 @@
   }
   function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function save(key,value) { try { localStorage.setItem(key,value); } catch { /* private browsing */ } }
+  const fromExam = new URLSearchParams(location.search).get("from") === "fach";
   let lang = new URLSearchParams(location.search).get("lang") || read("docutis-language");
   if (!["de","tr"].includes(lang)) lang = "en";
   const t = (en,tr,de) => ({en,tr,de})[lang];
@@ -20,7 +21,7 @@
   $("#language").onchange = e => {
     const code = e.target.value.toLowerCase();
     save("docutis-language",code);
-    location.search = "?lang="+code;
+    location.search = "?lang="+code+(fromExam ? "&from=fach" : "");
   };
   $("#theme").ariaLabel = t("Switch theme","Tema değiştir","Design wechseln");
   $("#theme").onclick = () => save("docutis-ac-mode",document.body.classList.toggle("dark")?"dark":"light");
@@ -100,12 +101,16 @@
     main.focus({preventScroll:true});
     scrollTo(0,0);
   }
+  function examReturn(parent) {
+    if (fromExam) link(parent,t("Back to exams","Sınavlara dön","Zurück zu den Prüfungen"),"facharzt.html#exam");
+  }
   function home() {
     remember("home");
     clear();
     const wrap = el(main,"div",null,"split");
     const intro = el(wrap,"div");
     el(intro,"p","Docutis  /  Academy","tag");
+    examReturn(intro);
     el(intro,"h1",moduleName);
     el(intro,"h2",t("One photo. What comes to mind?","Tek fotoğraf. İlk aklına gelen tanı ne?","Ein Bild. Was vermutest du?"));
     el(intro,"p",t("Choose a first impression, then reveal the site or dermoscopy where available. Compare your answer with the documented diagnosis.",
@@ -125,6 +130,7 @@
     const exam = el(panel,"label",null,"row");
     const check = el(exam,"input");
     check.type = "checkbox";
+    if (fromExam) check.checked = true;
     check.style.cssText="width:20px;min-height:22px";
     el(exam,"span",t("Exam · feedback at the end","Sınav · sonuçlar tur sonunda","Prüfung · Auflösung am Ende"));
     const start = btn(panel,t("Start round →","Tura başla →","Runde starten →"),()=>{
@@ -379,6 +385,7 @@
       if (match(r.id,r.pick)) b.className="good";
     });
     btn(panel,menu,home,"primary");
+    examReturn(panel);
   }
   async function init() {
     // Only the seven chunks referenced by the selected cases are needed.

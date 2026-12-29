@@ -1,6 +1,6 @@
 import { differentialRound, pendingLabel, reviewNote } from './learning-view.mjs'
 import { bank, cases, refs } from './data.mjs'
-import { l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, plural } from './ui.mjs'
+import { lang, l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, plural } from './ui.mjs'
 import { plan } from './engine.mjs'
 
 export function reviews(all) {
@@ -242,7 +242,12 @@ export function exams(all, resume = null) {
         ${btn('oral', `<span>${esc(t('Mündliche Prüfung starten|Sözlü sınavı başlat|Start oral exam'))}</span>${icon('arrowRight', 'ft-ico ft-ico-xs')}`, 'primary full ft-cta')}
       </div>
     </section>
-  </div>`
+  </div>
+  <section class="panel ft-diagnostic">
+    <h2>${esc(t('Bildprüfung|Görsel sınav|Image exam'))}</h2>
+    <p class="ft-exam-desc">${esc(t('Klinische Fotos und, falls vorhanden, Dermatoskopie. Die Auflösung erfolgt am Ende der Runde. Das Ergebnis bleibt bei Blickdiagnosen.|Klinik fotoğrafları ve varsa dermoskopi görüntülerini incele. Yanıtlar turun sonunda açılır. Sonuçlar görsel vaka bölümünde ayrı tutulur.|Review clinical photos and dermoscopy where available. Feedback comes at the end. Results stay separate in Visual Diagnosis.'))}</p>
+    <a class="button ft-btn-secondary" href="blickdiagnosen.html?from=fach&amp;lang=${lang()}">${esc(t('Bildprüfung einrichten|Görsel sınavı ayarla|Set up image exam'))}</a>
+  </section>`
 }
 
 // One permutation per attempt. Switching locales must preserve choice indices.

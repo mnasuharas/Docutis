@@ -62,3 +62,13 @@ test('competency messages separate limited content, self-report, new work and de
   const hinted=engine.evidence(c,[event(c,'hint',0),event(c,'right',0)],now)
   assert.notEqual(engine.rollup([retained(a),retained(b),hinted]).state,'solid')
 })
+test('image exam carries locale only, without a patient, case or suggested diagnosis',async t=>{
+  const {session,all}=await setup()
+  const saved=global.document
+  t.after(()=>{global.document=saved})
+  for(const lang of ['tr','de','en']){
+    global.document={documentElement:{lang}}
+    const html=session.exams(all([]))
+    assert.ok(html.includes('href="blickdiagnosen.html?from=fach&amp;lang='+lang+'"'))
+  }
+})
