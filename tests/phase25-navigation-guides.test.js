@@ -250,7 +250,7 @@ test("7-8. Hair and Nail Cases live under Cases and contextual practice links fi
 });
 
 test("9. Klinikten Tanıya preserves its exact Turkish name and red eye icon", () => {
-  assert.match(html, /class="studio-secondary-card studio-secondary-clinical"[^>]*data-tr="Klinikten Tanıya/);
+  assert.match(html, /class="studio-secondary-card studio-secondary-clinical">\s*<span>\s*<strong [^>]*data-tr="Klinikten Tanıya"/);
   assert.match(studioCss, /\.studio-secondary-clinical::before\s*\{[\s\S]*stroke='%23c8101a'[\s\S]*circle cx='12' cy='12' r='3'/);
 });
 
