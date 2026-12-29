@@ -72,3 +72,15 @@ test('image exam carries locale only, without a patient, case or suggested diagn
     assert.ok(html.includes('href="blickdiagnosen.html?from=fach&amp;lang='+lang+'"'))
   }
 })
+test('second checks add distinct objective evidence without revising earlier questions',async()=>{
+  const {questions}=await setup()
+  const {items}=await import('../fach/second-checks.mjs')
+  const keys=new Set(items.map(q=>q.topic+'/'+q.skill))
+  assert.equal(keys.size,32)
+  assert.equal(new Set(items.map(q=>q.topic)).size,15)
+  for(const item of items){
+    const original=questions.filter(q=>q.topic===item.topic && q.skill===item.skill && q.options && q.id!==item.id)
+    assert.ok(original.length && original.every(q=>q.q.every((v,i)=>v!==item.q[i])))
+    assert.equal(questions.find(q=>q.id===item.id).review,'draft')
+  }
+})

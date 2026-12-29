@@ -19,6 +19,8 @@ export function explain(s) {
   if (pending) notes.push(reviewNote(pending))
   else if (strong(s.practisedEvidenceLevel) && s.used < s.rows.length)
     notes.push(t('Bisherige Aufgaben sicher, weitere Aufgaben offen.|Çalıştığın sorularda başarılısın. Henüz çözmediğin sorular var.|Previously practised items are secure. Other items remain open.'))
+  else if (s.used && s.used < s.rows.length)
+    notes.push(t('Weitere Aufgaben offen.|Henüz çözülmemiş sorular var.|More items to practise.'))
   else if (s.evidenceLevel === 'long_term')
     notes.push(t('Auch nach mindestens 30 Tagen sicher abgerufen.|En az 30 gün sonra da doğru hatırladın.|Recalled successfully after at least 30 days.'))
   else if (s.ready && strong(s.evidenceLevel))

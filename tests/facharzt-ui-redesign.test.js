@@ -424,4 +424,3 @@ test('Progress percentage rounding, locale formatting, pluralization and topic f
   assert.equal(singleOnly.isMixed, false)
   assert.equal(singleOnly.topicCount, 1)
 })
-
