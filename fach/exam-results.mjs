@@ -136,6 +136,7 @@ function normalizeScore(score, context) {
 
   return {
     raw: score,
+    blueprint: score?.blueprint,
     items,
     total,
     right,
@@ -227,10 +228,18 @@ function buildFieldRows(score, items, context) {
   })
 }
 
+// Persistent snapshots keep their counters under score and record elapsed duration.
+function historyRow(entry) {
+  if (!entry?.score) return entry
+  const {right,total,open} = entry.score
+  return {...entry,right,total,open,timeUp:entry.duration >= total * SECONDS_PER_QUESTION * 1000}
+}
+
 function isComparableExam(entry, reference) {
   if (!entry || !reference) return false
   if (!Number.isFinite(entry.total) || entry.total <= 0) return false
   if (entry.total !== reference.total) return false
+  if (entry.blueprint !== reference.blueprint || entry.blueprint === null) return false
   const entryMode = entry.mode || 'sim'
   const refMode = reference.mode || 'sim'
   return entryMode === refMode
@@ -238,7 +247,7 @@ function isComparableExam(entry, reference) {
 
 function findPreviousComparable(history, current) {
   if (!Array.isArray(history) || !history.length || !current.total) return null
-  const candidates = history
+  const candidates = history.map(historyRow)
     .filter((h) => h && (!current.runId || h.runId !== current.runId))
     .filter((h) => isComparableExam(h, current))
     .sort((a, b) => (b.endedAt || b.startedAt || 0) - (a.endedAt || a.startedAt || 0))
@@ -1039,6 +1048,7 @@ function renderQuestionReview(model, context, locale) {
               ? `<div class="ft-result-v3-why">
                   <span class="ft-result-v3-meta-label">${esc(tr('Begründung|Gerekçe|Reasoning', locale))}</span>
                   <p>${esc(reasoningText)}</p>
+                  ${q?.learningPoint ? `<p><strong>${esc(pickLocalized(q.learningPoint, locale))}</strong></p>` : ''}
                 </div>`
               : ''
           }
@@ -1149,7 +1159,7 @@ function renderTrendSparkline(comparableChronological, locale) {
 export function renderExamHistory(history, context = {}) {
   const locale = resolveLocale(context)
   const list = Array.isArray(history)
-    ? history
+    ? history.map(historyRow)
         .filter((h) => h && Number.isFinite(h.total) && h.total > 0)
         .sort((a, b) => (b.endedAt || b.startedAt || 0) - (a.endedAt || a.startedAt || 0))
     : []
@@ -1202,11 +1212,11 @@ export function renderExamHistory(history, context = {}) {
               <span class="ft-history-v3-row-date">${esc(formatDate(entry.endedAt || entry.startedAt, locale))}</span>
             </div>
             <div class="ft-history-v3-row-meta">
-              <span>${esc(lenLabel)}</span>
+              <span>${esc(lenLabel)} · ${esc(entry.mode === 'exam' ? tr('Prüfung|Sınav|Exam', locale) : tr('Training|Çalışma|Training', locale))}</span>
               <span class="ft-history-v3-status ft-history-v3-status-${statusTone}">${esc(status)}</span>
               ${
                 !comparable
-                  ? `<span class="ft-history-v3-noncomp">${esc(tr('Anderes Format|Farklı uzunluk|Different length', locale))}</span>`
+                  ? `<span class="ft-history-v3-noncomp">${esc(tr('Anderes Format|Farklı format|Different format', locale))}</span>`
                   : ''
               }
             </div>

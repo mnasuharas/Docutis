@@ -480,3 +480,16 @@ window.__cleanup = mountExamResults(app, (action, payload) => window.__actions.p
     assert.ok(interaction.firstAction.payload.questionIds.length >= 5)
   },
 )
+
+test('history renders engine snapshots and excludes other blueprint versions from trends', async () => {
+  const { renderExamHistory } = await loadModules()
+  const { snapshot } = await import('../fach/exam-history.mjs')
+  const runs = [1,2,3].map(i => snapshot({runId:String(i),mode:'exam',blueprint:1,startedAt:i,endedAt:i+900000,
+    right:i,total:10,open:1,used:900000,items:[]}))
+  const html = renderExamHistory(runs, {locale:'tr'})
+  assert.match(html,/3\/10/)
+  assert.match(html,/Süre doldu/)
+  assert.match(html,/ft-history-v3-line/)
+  runs[0].blueprint=2
+  assert.doesNotMatch(renderExamHistory(runs),/ft-history-v3-line/)
+})
