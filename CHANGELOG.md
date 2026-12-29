@@ -4,6 +4,10 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Exam simulation in Facharzttraining (draft questions, clinician review required)
+
+- Add a timed mock exam with 10, 20 or 40 questions, the key after each answer, early submission and results by field, in German, Turkish and English.
+
 ### Histopathology statement on the image-led pages
 
 - The acral melanoma page and the Bowen disease page said that every image has recorded histopathology. Three cases have only a clinical diagnosis: the nail melanoma, the acral nevus in the second practice question and the plaque psoriasis. The pages now say so at the image credit, in the answer and in the summary.

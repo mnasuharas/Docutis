@@ -4,6 +4,7 @@ import { topics } from './curriculum.mjs'
 import { overview, plan, repository } from './engine.mjs'
 import { l, t, lang, btn, esc } from './ui.mjs'
 import { dashboard, detail, explorer, list, scope, filters, priorities, matches } from './explore.mjs'
+import { clock, duration, expired, remaining, result, simulation, simulationRound } from './simulation.mjs'
 import { reviews, exams, exercise, summary, correct } from './session.mjs'
 
 const $ = (s) => document.querySelector(s)
@@ -69,13 +70,14 @@ function render() {
     !(page === 'summary' && finished)
   )
     page = 'home'
+  if (page === 'run' && expired(s)) return finish(s)
   const active = page === 'detail' ? 'topics' : page
   const running = page === 'run'
   if (running) {
     const current = s.queue[s.index]
     db.record(current, 'view', s.run)
     // A named topic can supply the diagnosis. Never count it as independent recognition.
-    if (s.mode !== 'exam' && bank.get(current.id).skill === 'dd') db.record(current, 'hint', s.run)
+    if (!['exam', 'sim'].includes(s.mode) && bank.get(current.id).skill === 'dd') db.record(current, 'hint', s.run)
     db.save()
   }
   const dueBadge = all.flatMap((tItem) => tItem.skills).reduce((sum, sk) => sum + sk.ready, 0)
@@ -85,7 +87,7 @@ function render() {
     review: () => reviews(all),
     exam: () => exams(all, s),
     detail: () => detail(x),
-    run: () => exercise(s),
+    run: () => (s.mode === 'sim' ? simulation(s) : exercise(s)),
     summary: () => summary(finished, all),
   }[page]()
   syncChrome()
@@ -105,6 +107,7 @@ function render() {
         </div>`) +
     body +
     (running ? '<footer class="ft-footer ft-footer-compact"><p class="ft-disclaimer">' + esc(l('draft')) + '</p></footer>' : footer())
+  if (running && s.mode === 'sim') timer = setInterval(() => tick(s), 1000)
 }
 function focusTop() {
   main.focus({ preventScroll: true })
@@ -189,20 +192,52 @@ main.onchange = async (e) => {
   }
   e.target.value = ''
 }
-function begin(mode, rows) {
+function begin(mode, rows, extra = () => ({})) {
   if (!rows.length) {
     alert(l('empty'))
     return
   }
   if (db.data.session && !confirmReplace()) return
   const run = window.DOCUTIS_HISTORY.token()
-  db.data.session = { mode, run, index: 0, queue: rows.map(({ id, rev }) => ({ id, rev })) }
+  db.data.session = { mode, run, index: 0, queue: rows.map(({ id, rev }) => ({ id, rev })), ...extra() }
   db.save()
   navigate('run')
+}
+function finish(s) {
+  clearInterval(timer)
+  const sim = s.mode === 'sim'
+  const score = sim ? result({ ...s, groupOf: (k) => topics.find((x) => x.id === k).group }) : null
+  const queue = sim ? s.queue.filter((e) => e.rating) : s.queue
+  const prior = overview(
+    topics,
+    questions,
+    db.data.events.filter((e) => e.run !== s.run),
+  )
+  refresh()
+  const cleared = new Set(all.flatMap(x => x.rows.filter(r => !r.unresolvedError && r.wins).map(r => r.id)))
+  finished = {
+    ...s,
+    queue,
+    score,
+    improved: queue.filter(
+      (e) => e.rating === 'right' && cleared.has(e.id) && prior.some((x) => x.rows.some((r) => r.id === e.id && r.unresolvedError)),
+    ),
+  }
+  db.data.session = null
+  db.save()
+  navigate('summary', true)
+}
+function tick(s) {
+  // Compare with the deadline. Browsers slow timers down in background tabs.
+  if (expired(s)) return finish(s)
+  const el = $('#sim-clock')
+  el.textContent = clock(remaining(s))
+  el.parentElement.classList.toggle('is-low', remaining(s) <= 60000)
 }
 function answer(action, arg, s) {
   const e = s.queue[s.index],
     q = bank.get(e.id)
+  if (expired(s)) return finish(s)
   if (action === 'timer') {
     let n = 60
     const el = $('[data-act=timer]')
@@ -229,22 +264,7 @@ function answer(action, arg, s) {
             item.pick == null ? 'unsure' : correct(bank.get(item.id), item.pick) ? 'right' : 'wrong'
           db.record(item, item.rating, s.run)
         }
-      const prior = overview(
-        topics,
-        questions,
-        db.data.events.filter((e) => e.run !== s.run),
-      )
-      refresh()
-      const cleared = new Set(all.flatMap(x => x.rows.filter(r => !r.unresolvedError && r.wins).map(r => r.id)))
-      finished = {
-        ...s,
-        improved: s.queue.filter(
-          (e) => e.rating === 'right' && cleared.has(e.id) && prior.some((x) => x.rows.some((r) => r.id === e.id && r.unresolvedError)),
-        ),
-      }
-      db.data.session = null
-      db.save()
-      navigate('summary', true)
+      finish(s)
       return
     }
   } else if (!e.rating) {
@@ -260,7 +280,7 @@ function answer(action, arg, s) {
       if (
         arg === 'wrong' &&
         !q.oral &&
-        s.mode !== 'exam' &&
+        !['exam', 'sim'].includes(s.mode) &&
         s.queue.filter((r) => r.id === q.id).length === 1
       ) {
         s.queue.push({ id: q.id, rev: q.rev })
@@ -270,7 +290,12 @@ function answer(action, arg, s) {
   }
   db.save()
   render()
-  focusTop()
+  if (s.mode === 'sim' && action === 'pick') {
+    // Keep the marked choices in view and put the keyboard on the next step.
+    const next = $('[data-act=next]')
+    next.focus({ preventScroll: true })
+    next.scrollIntoView({ block: 'nearest' })
+  } else focusTop()
 }
 function isExposed(id) {
   try {
@@ -292,6 +317,11 @@ main.onclick = (event) => {
   const [act, arg] = button.dataset.act.split(':')
   if (page === 'run') {
     if (act === 'pause') navigate('home', true)
+    else if (act === 'submit') {
+      const s = db.data.session
+      if (confirm(t('Prüfung jetzt abgeben? Offene Fragen bleiben unbeantwortet.|Sınav şimdi bitirilsin mi? Kalan sorular boş sayılır.|Submit now? Remaining questions stay unanswered.')))
+        finish(s)
+    }
     else {
       if (act === 'pick' || act === 'rate') {
         main.querySelectorAll('.ft-answer, .ft-rate-btn').forEach((node) => {
@@ -395,6 +425,12 @@ main.onclick = (event) => {
         plan(all, Number(arg), (r) => r.options),
       )
       break
+    case 'sim': {
+      const rows = simulationRound(all, Number(arg))
+      // Read the clock after the confirmation dialog, so the full time is available.
+      begin('sim', rows, () => ({ ends: Date.now() + duration(rows.length) }))
+      break
+    }
     case 'oral':
     case 'case':
       begin(act, cases[arg ?? $('#scenario').value])

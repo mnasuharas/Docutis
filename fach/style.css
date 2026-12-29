@@ -2669,6 +2669,156 @@ html.ac-dark .ft-source-link:hover {
 }
 
 /* ==========================================================================
+   Timed exam simulation
+   ========================================================================== */
+
+.ft-sim-card {
+  margin-bottom: 16px;
+}
+
+.ft-sim-card .ft-exam-sizes {
+  max-width: 460px;
+}
+
+.ft-sim-card .ft-exam-sizes small {
+  display: block;
+  color: inherit;
+  font-weight: 500;
+}
+
+.ft-sim-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 10px 0;
+  background: var(--ft-bg);
+}
+
+.ft-sim-clock {
+  display: inline-flex;
+  flex: none;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--ft-line-strong);
+  border-radius: 999px;
+  background: var(--ft-surface);
+  font-size: 0.95rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ft-sim-clock.is-low {
+  border-color: var(--ft-bad-border);
+  background: var(--ft-bad-bg);
+  color: var(--ft-bad);
+}
+
+.ft-sim-choice s {
+  color: var(--ft-muted);
+}
+
+.ft-sim-choice small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 650;
+}
+
+.ft-sim-key {
+  border: 2px solid var(--ft-ok);
+  background: var(--ft-ok-bg);
+}
+
+.ft-sim-key small,
+.ft-sim-key > .ft-ico {
+  color: var(--ft-ok);
+}
+
+.ft-sim-miss {
+  border: 2px solid var(--ft-bad);
+  background: var(--ft-bad-bg);
+}
+
+.ft-sim-miss small,
+.ft-sim-miss > .ft-ico {
+  color: var(--ft-bad);
+}
+
+.ft-sim-why {
+  margin-top: 14px;
+}
+
+.ft-sim-why summary {
+  min-height: 44px;
+  padding: 11px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ft-sim-why p {
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+
+.ft-sim-submit {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.ft-sim-result {
+  margin-bottom: 16px;
+  padding: 22px;
+}
+
+.ft-sim-score {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.ft-sim-score > strong {
+  font-size: 2.4rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ft-sim-score span {
+  font-weight: 650;
+}
+
+.ft-sim-score small {
+  display: block;
+  color: var(--ft-muted);
+}
+
+.ft-sim-fields {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 14px;
+}
+
+.ft-sim-fields li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ft-line);
+  overflow-wrap: anywhere;
+}
+
+.ft-sim-fields li span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.ft-sim-note {
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Mobile-first refinement & Desktop precision)
    ========================================================================== */
 

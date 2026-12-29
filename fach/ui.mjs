@@ -38,6 +38,7 @@ export const labels = {
   oral: 'Mündliche Prüfung|Sözlü sınav|Oral exam',
   case: 'Fallprüfung|Olgu sınavı|Case exam',
   quick: 'Kurzprüfung|Kısa sınav|Short exam',
+  sim: 'Prüfungssimulation|Sınav simülasyonu|Exam simulation',
   self: 'Selbsteinschätzung|Öz değerlendirme|Self-assessment',
   right: 'Richtig|Doğru|Correct',
   clinical: 'Klinisches Bild|Klinik tablo|Clinical presentation',

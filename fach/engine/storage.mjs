@@ -17,11 +17,12 @@ const pick = ({ id, rev, at, result, run }) => ({ id, rev, at, result, run })
 function readSession(s, bank) {
   const usable =
     s &&
-    ['daily', 'exam', 'topic', 'review', 'oral', 'case'].includes(s.mode) &&
+    ['daily', 'exam', 'sim', 'topic', 'review', 'oral', 'case'].includes(s.mode) &&
     validRun(s.run) &&
     Array.isArray(s.queue) &&
     s.queue.length > 0 &&
     s.queue.length <= 100 &&
+    (s.mode !== 'sim' || Number.isSafeInteger(s.ends)) &&
     Number.isInteger(s.index) &&
     s.index >= 0 &&
     s.index < s.queue.length &&
@@ -31,7 +32,7 @@ function readSession(s, bank) {
         bank.has(e.id) &&
         bank.get(e.id).rev === e.rev &&
         !!bank.get(e.id).oral === ['oral', 'case'].includes(s.mode) &&
-        (s.mode !== 'exam' || bank.get(e.id).options) &&
+        (!['exam', 'sim'].includes(s.mode) || bank.get(e.id).options) &&
         (e.pick == null ||
           (Number.isInteger(e.pick) && e.pick >= 0 && e.pick < bank.get(e.id).options?.length)),
     )
@@ -40,6 +41,7 @@ function readSession(s, bank) {
     run: s.run,
     mode: s.mode,
     index: s.index,
+    ...(s.mode === 'sim' ? { ends: s.ends } : {}),
     queue: s.queue.map(({ id, rev, pick, revealed, rating }) => ({
       id,
       rev,

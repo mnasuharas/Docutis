@@ -36,6 +36,7 @@ const reasonTone = (q) => (q.ready ? 'warn' : q.unresolvedError ? (q.result === 
 const sessionModeLabel = (mode) =>
   ({
     exam: l('quick'),
+    sim: l('sim'),
     oral: l('oral'),
     case: l('case'),
     review: l('review'),

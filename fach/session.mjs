@@ -2,6 +2,7 @@ import { differentialRound, pendingLabel, reviewNote } from './learning-view.mjs
 import { bank, cases, refs } from './data.mjs'
 import { lang, l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, plural } from './ui.mjs'
 import { plan } from './engine.mjs'
+import { card, scoreboard } from './simulation.mjs'
 
 export function reviews(all) {
   const now = new Date()
@@ -158,13 +159,13 @@ export function exams(all, resume = null) {
   const availableDD = differentialRound(all, () => 0).length
   const nums = [5, 10, 20].filter((n) => n <= count)
   const scenarios = cases.map((c, i) => [i, t('Fall|Olgu|Case') + ' ' + (i + 1)])
-  const pausedExam = resume && ['exam', 'oral', 'case'].includes(resume.mode)
+  const pausedExam = resume && ['exam', 'sim', 'oral', 'case'].includes(resume.mode)
   const pausedModeLabel = pausedExam ? l(resume.mode === 'exam' ? 'quick' : resume.mode) : ''
   const resumeBanner = pausedExam
     ? `<section class="panel ft-review-calm ft-exam-resume">
         <div class="ft-review-calm-ico ft-exam-ico-accent">${icon('refresh', 'ft-ico')}</div>
         <div class="grow">
-          <strong>${esc(t('Pausierte Prüfung|Duraklatılan sınav|Paused exam'))}: ${esc(pausedModeLabel)}</strong>
+          <strong>${esc(resume.mode === 'sim' ? t('Laufende Prüfung|Devam eden sınav|Exam in progress') : t('Pausierte Prüfung|Duraklatılan sınav|Paused exam'))}: ${esc(pausedModeLabel)}</strong>
           <small>${esc(t('Frage|Soru|Question'))} ${resume.index + 1} / ${resume.queue.length}</small>
         </div>
         ${btn('resume', `<span>${esc(l('resume'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary')}
@@ -172,8 +173,9 @@ export function exams(all, resume = null) {
     : ''
 
   return `${resumeBanner}<div class="ft-exam-intro">
-    <p class="muted">${esc(t('Drei Prüfungsformate zur realitätsnahen Vorbereitung. Fall- und mündliche Prüfung greifen auf dieselben 15 fiktiven Etappenfälle zu.|Gerçekçi hazırlık için üç sınav formatı. Olgu sınavı ve sözlü sınav aynı 15 aşamalı kurgusal olguyu kullanır.|Three exam formats for structured preparation. Case exam and oral exam draw from the same 15 staged fictional cases.'))}</p>
+    <p class="muted">${esc(t('Vier Prüfungsformate zur realitätsnahen Vorbereitung. Fall- und mündliche Prüfung greifen auf dieselben 15 fiktiven Etappenfälle zu.|Gerçekçi hazırlık için dört sınav formatı. Olgu sınavı ve sözlü sınav aynı 15 aşamalı kurgusal olguyu kullanır.|Four exam formats for structured preparation. Case exam and oral exam draw from the same 15 staged fictional cases.'))}</p>
   </div>
+  ${card(all)}
   <div class="ft-exam-grid">
     <section class="panel ft-exam-card ft-exam-card-primary">
       <div class="ft-exam-head">
@@ -415,6 +417,7 @@ export function summary(s, all) {
 
   return `<article class="session ft-session ft-summary">
     ${heading(t('Auswertung|Sonuçlar|Summary'), '', `${first.length} ${esc(first.length === 1 ? t('Aufgabe|soru|task') : t('Aufgaben|soru|tasks'))}`)}
+    ${s.score ? scoreboard(s.score) : ''}
     <div class="panel ft-summary-card">
       <div class="ft-summary-metrics">
         <div class="ft-sum-tile ft-sum-ok">
