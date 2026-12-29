@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-36-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-36-dermoscopy.jpg",
-   "credit": "Erol Mart and coauthors, International Journal of Dermatology 2026, Figure 2 panel a and Figure 2 panel b",
-   "creditUrl": "https://doi.org/10.1111/ijd.70384",
+   "credits": {
+    "clinical": {
+     "credit": "Erol Mart and coauthors, International Journal of Dermatology 2026, Figure 2 panel a",
+     "url": "https://doi.org/10.1111/ijd.70384",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Erol Mart and coauthors, International Journal of Dermatology 2026, Figure 2 panel b",
+     "url": "https://doi.org/10.1111/ijd.70384",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral melanoma in situ",
     "Akral melanom in situ",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-48-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-48-dermoscopy.jpg",
-   "credit": "Park and Yun, Dermatopathology 2022, Figure 5 panel A and Figure 5 panel B",
-   "creditUrl": "https://doi.org/10.3390/dermatopathology9030035",
+   "credits": {
+    "clinical": {
+     "credit": "Park and Yun, Dermatopathology 2022, Figure 5 panel A",
+     "url": "https://doi.org/10.3390/dermatopathology9030035",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Park and Yun, Dermatopathology 2022, Figure 5 panel B",
+     "url": "https://doi.org/10.3390/dermatopathology9030035",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral melanoma in situ",
     "Akral melanom in situ",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-70-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-70-dermoscopy.jpg",
-   "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel a and Figure 2 panel b",
-   "creditUrl": "https://doi.org/10.3390/life14060659",
+   "credits": {
+    "clinical": {
+     "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel a",
+     "url": "https://doi.org/10.3390/life14060659",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel b",
+     "url": "https://doi.org/10.3390/life14060659",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral melanoma",
     "Akral melanom",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-49-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-49-dermoscopy.jpg",
-   "credit": "Money and coauthors, JAAD Case Reports 2024, Figure 1 panel B and Figure 2 panel A",
-   "creditUrl": "https://doi.org/10.1016/j.jdcr.2024.09.025",
+   "credits": {
+    "clinical": {
+     "credit": "Money and coauthors, JAAD Case Reports 2024, Figure 1 panel B",
+     "url": "https://doi.org/10.1016/j.jdcr.2024.09.025",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Money and coauthors, JAAD Case Reports 2024, Figure 2 panel A",
+     "url": "https://doi.org/10.1016/j.jdcr.2024.09.025",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral lentiginous melanoma in situ",
     "Akral lentijinöz melanom in situ",
@@ -92,8 +148,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-45-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-45-dermoscopy.jpg",
-   "credit": "Dika and coauthors, Journal of Clinical Medicine 2021, Figure 1 panel a and Figure 1 panel b",
-   "creditUrl": "https://doi.org/10.3390/jcm10030478",
+   "credits": {
+    "clinical": {
+     "credit": "Dika and coauthors, Journal of Clinical Medicine 2021, Figure 1 panel a",
+     "url": "https://doi.org/10.3390/jcm10030478",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Dika and coauthors, Journal of Clinical Medicine 2021, Figure 1 panel b",
+     "url": "https://doi.org/10.3390/jcm10030478",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "unconfirmed": true,
    "label": [
     "Nail-unit melanoma",
@@ -111,8 +181,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-72-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-72-dermoscopy.jpg",
-   "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel e and Figure 2 panel f",
-   "creditUrl": "https://doi.org/10.3390/life14060659",
+   "credits": {
+    "clinical": {
+     "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel e",
+     "url": "https://doi.org/10.3390/life14060659",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel f",
+     "url": "https://doi.org/10.3390/life14060659",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral melanoma",
     "Akral melanom",
@@ -129,8 +213,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-69-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-69-dermoscopy.jpg",
-   "credit": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 1 and Figure 2",
-   "creditUrl": "https://doi.org/10.1016/j.jdcr.2023.12.017",
+   "credits": {
+    "clinical": {
+     "credit": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 1",
+     "url": "https://doi.org/10.1016/j.jdcr.2023.12.017",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 2",
+     "url": "https://doi.org/10.1016/j.jdcr.2023.12.017",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Acral melanoma in situ",
     "Akral melanom in situ",
@@ -147,8 +245,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "melanocytic-nevus",
    "clinical": "assets/media/cases/case-71-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-71-dermoscopy.jpg",
-   "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel c and Figure 2 panel d",
-   "creditUrl": "https://doi.org/10.3390/life14060659",
+   "credits": {
+    "clinical": {
+     "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel c",
+     "url": "https://doi.org/10.3390/life14060659",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel d",
+     "url": "https://doi.org/10.3390/life14060659",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral melanocytic nevus",
     "Akral melanositik nevüs",
@@ -165,8 +277,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "melanocytic-nevus",
    "clinical": "assets/media/cases/case-50-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-50-dermoscopy.jpg",
-   "credit": "Park and Yun, Dermatopathology 2022, Figure 2 panel A and Figure 2 panel B",
-   "creditUrl": "https://doi.org/10.3390/dermatopathology9030035",
+   "credits": {
+    "clinical": {
+     "credit": "Park and Yun, Dermatopathology 2022, Figure 2 panel A",
+     "url": "https://doi.org/10.3390/dermatopathology9030035",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Park and Yun, Dermatopathology 2022, Figure 2 panel B",
+     "url": "https://doi.org/10.3390/dermatopathology9030035",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Nail matrix nevus",
     "Tırnak matriksi nevüsü",
@@ -183,8 +309,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-41-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-41-dermoscopy.jpg",
-   "credit": "Han and coauthors, Scientific Reports 2020, Figure 1 panel A and Figure 1 panel B",
-   "creditUrl": "https://doi.org/10.1038/s41598-020-77425-z",
+   "credits": {
+    "clinical": {
+     "credit": "Han and coauthors, Scientific Reports 2020, Figure 1 panel A",
+     "url": "https://doi.org/10.1038/s41598-020-77425-z",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Han and coauthors, Scientific Reports 2020, Figure 1 panel B",
+     "url": "https://doi.org/10.1038/s41598-020-77425-z",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral lentiginous melanoma in situ",
     "Akral lentijinöz melanom in situ",
@@ -201,8 +341,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "melanocytic-nevus",
    "clinical": "assets/media/cases/case-47-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-47-dermoscopy.jpg",
-   "credit": "Erol Mart and coauthors, International Journal of Dermatology 2026, Figure 1 panel a and Figure 1 panel b",
-   "creditUrl": "https://doi.org/10.1111/ijd.70384",
+   "credits": {
+    "clinical": {
+     "credit": "Erol Mart and coauthors, International Journal of Dermatology 2026, Figure 1 panel a",
+     "url": "https://doi.org/10.1111/ijd.70384",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Erol Mart and coauthors, International Journal of Dermatology 2026, Figure 1 panel b",
+     "url": "https://doi.org/10.1111/ijd.70384",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "unconfirmed": true,
    "label": [
     "Acral melanocytic nevus",

@@ -27,7 +27,14 @@
   const wrap = text => esc(text).replace(/([a-zäöü]{4})(karzinom|keratose|fibrom)/g, "$1&shy;$2");
   const num = n => lang === 1 ? `%${n}` : lang === 2 ? `${n} %` : `${n}%`;
   const figure = (src, alt, tag, lazy = true) => `<figure><img src="${held.isHidden(src) ? "" : esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async"><figcaption>${esc(tag)}</figcaption></figure>`;
-  const credit = key => { const i = D.images[key]; return `<a href="${esc(i.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(i.credit)}</a>. CC BY 4.0. ${esc(u("adapted"))}${i.unconfirmed ? ` ${esc(u("noHistology"))}` : ""}`; };
+  const creditLine = (key, type) => {
+    const c = D.images[key].credits[type];
+    return `${esc(u(type))}: <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.credit)}</a>. <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.license)}</a>. ${esc(u(c.change || "adapted"))}`;
+  };
+  const credit = (key, types = ["clinical", "dermoscopy"]) => {
+    const i = D.images[key];
+    return `${types.map(type => creditLine(key, type)).join("<br>")}${i.unconfirmed ? `<br>${esc(u("noHistology"))}` : ""}`;
+  };
   const el = id => document.getElementById(id);
   const link = id => `diagnosis.html?d=${encodeURIComponent(id)}`;
   const bullets = list => `<ul class="facts">${list.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`;
@@ -95,7 +102,12 @@
     const name = pick(D.names);
     document.title = `${name} · Docutis Academy`;
     const unconfirmed = Object.values(D.images).filter(i => i.unconfirmed).map(i => pick(i.label));
-    const shownCredits = [...new Set([...gallery.map(row => row.image), ...D.mimics.flatMap(m => [m.left, m.right]).filter(usable)])];
+    const shownCredits = [];
+    const addCredit = (key, type) => {
+      if (!shownCredits.some(([k, t]) => k === key && t === type)) shownCredits.push([key, type]);
+    };
+    gallery.forEach(row => { addCredit(row.image, "clinical"); addCredit(row.image, "dermoscopy"); });
+    D.mimics.forEach(m => [m.left, m.right].filter(usable).forEach(key => addCredit(key, "dermoscopy")));
     const clinic = D.abcde
       ? section("clinic", u("clinicTitle"), T(D.clinicIntro), `<div class="abcde">${D.abcde.map(([letter, title, note]) => `<div><b>${letter}</b><h3>${esc(pick(title))}</h3><p>${esc(pick(note))}</p></div>`).join("")}</div><p class="notice"><b>${esc(pick(D.clinicMiss[0]))}</b> ${esc(pick(D.clinicMiss[1]))}</p>`)
       : section("clinic", u("clinicTitle"), "", bullets(pick(D.clinic)));
@@ -124,7 +136,7 @@
       ${section("trust", u("trustTitle"), "", `<dl>${[["reviewLabel", u("reviewValue")], ["draftLabel", u("draftValue")], ["imagesLabel", unconfirmed.length ? u("imagesPartly", { x: unconfirmed.join("; ") }) : u("imagesValue")], ["updatedLabel", D.updated]].map(([k, v]) => `<dt>${esc(u(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`, "trust")}
       ${section("sources", u("sourcesTitle"), esc(u("sourcesIntro")), `<ol class="source-list">${D.sources.map((s, n) => reference(s, `source-${n + 1}`)).join("")}</ol>
         <h3 id="source-r" class="also" tabindex="-1">${esc(u("recordSources"))}</h3><ul class="source-list">${D.recordSources.map((s, n) => reference(s, `record-${n + 1}`)).join("")}</ul>
-        <details><summary>${esc(u("codingTitle"))}</summary><p>${esc(pick(D.coding))}</p></details><details><summary>${esc(u("creditsTitle"))}</summary><ul>${shownCredits.map(key => `<li>${credit(key)}</li>`).join("")}</ul></details><p class="intro">${esc(u("disclaimer"))}</p>`)}
+        <details><summary>${esc(u("codingTitle"))}</summary><p>${esc(pick(D.coding))}</p></details><details><summary>${esc(u("creditsTitle"))}</summary><ul>${shownCredits.map(([key, type]) => `<li>${creditLine(key, type)}${D.images[key].unconfirmed ? ` ${esc(u("noHistology"))}` : ""}</li>`).join("")}</ul></details><p class="intro">${esc(u("disclaimer"))}</p>`)}
       </div></div>`;
   }
 

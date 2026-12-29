@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "actinic-keratosis",
    "clinical": "assets/media/cases/case-94-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-94-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3114203, ISIC_5290918",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3114203, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3114203/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5290918, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5290918/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Actinic keratosis",
     "Aktinik keratoz",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "actinic-keratosis",
    "clinical": "assets/media/cases/batch-20261203-contrast/01-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/01-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0973304, ISIC_9323828",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0973304, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0973304/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_9323828, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_9323828/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Actinic keratosis",
     "Aktinik keratoz",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/case-92-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-92-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3804099, ISIC_2134696",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3804099, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3804099/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2134696, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2134696/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous squamous cell carcinoma, subtype not specified",
     "Kutanöz skuamöz hücreli karsinom, alt tip belirtilmemiş",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "squamous-cell-carcinoma-in-situ",
    "clinical": "assets/media/cases/case-56-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-56-dermoscopy.jpg",
-   "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel a and Figure 1 panel b",
-   "creditUrl": "https://doi.org/10.3390/diagnostics14161799",
+   "credits": {
+    "clinical": {
+     "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel a",
+     "url": "https://doi.org/10.3390/diagnostics14161799",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel b",
+     "url": "https://doi.org/10.3390/diagnostics14161799",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma in situ (Bowen disease)",
     "Skuamöz hücreli karsinom in situ (Bowen hastalığı)",
@@ -92,8 +148,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "lentigo-maligna",
    "clinical": "assets/media/cases/case-60-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-60-dermoscopy.jpg",
-   "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1 and Figure 2 left panel",
-   "creditUrl": "https://doi.org/10.3390/life16050863",
+   "credits": {
+    "clinical": {
+     "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1",
+     "url": "https://doi.org/10.3390/life16050863",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2 left panel",
+     "url": "https://doi.org/10.3390/life16050863",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Lentigo maligna (melanoma in situ)",
     "Lentigo maligna (in situ melanom)",
@@ -110,8 +180,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "actinic-keratosis",
    "clinical": "assets/media/cases/case-95-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-95-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4999508, ISIC_8941944",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4999508, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4999508/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_8941944, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8941944/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Actinic keratosis",
     "Aktinik keratoz",
@@ -128,8 +212,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/case-93-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-93-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_8053508, ISIC_9476229",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_8053508, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8053508/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_9476229, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_9476229/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous squamous cell carcinoma, subtype not specified",
     "Kutanöz skuamöz hücreli karsinom, alt tip belirtilmemiş",

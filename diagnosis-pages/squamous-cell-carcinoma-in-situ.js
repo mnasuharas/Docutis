@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "squamous-cell-carcinoma-in-situ",
    "clinical": "assets/media/cases/case-56-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-56-dermoscopy.jpg",
-   "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel a and Figure 1 panel b",
-   "creditUrl": "https://doi.org/10.3390/diagnostics14161799",
+   "credits": {
+    "clinical": {
+     "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel a",
+     "url": "https://doi.org/10.3390/diagnostics14161799",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel b",
+     "url": "https://doi.org/10.3390/diagnostics14161799",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma in situ (Bowen disease)",
     "Skuamöz hücreli karsinom in situ (Bowen hastalığı)",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "squamous-cell-carcinoma-in-situ",
    "clinical": "assets/media/cases/case-74-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-74-dermoscopy.jpg",
-   "credit": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1 panel A and Figure 1 panel B",
-   "creditUrl": "https://doi.org/10.1016/j.jdcr.2024.12.035",
+   "credits": {
+    "clinical": {
+     "credit": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1 panel A",
+     "url": "https://doi.org/10.1016/j.jdcr.2024.12.035",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Ferreira, Braga, Bertolli and Pinto, JAAD Case Reports 2025, Figure 1 panel B",
+     "url": "https://doi.org/10.1016/j.jdcr.2024.12.035",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Pigmented squamous cell carcinoma in situ of the nail",
     "Tırnağın pigmente skuamöz hücreli karsinom in situ'su",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261204-screening/05-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261204-screening/05-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0133773, ISIC_5794546",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0133773, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0133773/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5794546, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5794546/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "plaque-psoriasis",
    "clinical": "assets/media/cases/batch-20261224-inflammatory/02-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-inflammatory/02-dermoscopy.jpg",
-   "credit": "Halip IA and coauthors, Medicina 2025, Figure 1 a and Figure 1 b",
-   "creditUrl": "https://doi.org/10.3390/medicina61111978",
+   "credits": {
+    "clinical": {
+     "credit": "Halip IA and coauthors, Medicina 2025, Figure 1 a",
+     "url": "https://doi.org/10.3390/medicina61111978",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Halip IA and coauthors, Medicina 2025, Figure 1 b",
+     "url": "https://doi.org/10.3390/medicina61111978",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "unconfirmed": true,
    "label": [
     "Plaque psoriasis",
@@ -93,8 +149,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "actinic-keratosis",
    "clinical": "assets/media/cases/batch-20261203-contrast/01-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/01-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0973304, ISIC_9323828",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0973304, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0973304/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_9323828, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_9323828/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Actinic keratosis",
     "Aktinik keratoz",

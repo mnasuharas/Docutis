@@ -40,20 +40,38 @@ test("diagnosis pages: every text exists in three languages and cites a listed s
 
 test("diagnosis pages: images come from the case library, are openly licensed, on disk, not held and marked when histopathology is missing", () => {
   const review = new Set(w.DOCUTIS_QUARANTINE.list.review || []);
+  const registry = new Map((JSON.parse(read("image-registry.json")).records || []).map(item => [item.path, item]));
   for (const page of all) for (const image of Object.values(page.images)) {
     const record = cases.get(image.caseId);
+    assert.equal(image.credit, undefined, `${image.caseId}: combined credit removed`);
+    assert.equal(image.creditUrl, undefined, `${image.caseId}: combined creditUrl removed`);
     for (const type of ["clinical", "dermoscopy"]) {
       const source = record.images.find(item => item.type === type);
+      const reg = registry.get(source.src);
+      const c = image.credits && image.credits[type];
+      assert.ok(c, `${image.caseId}.${type}: missing per-image credit`);
       assert.equal(source.src, image[type]);
       assert.equal(source.license, "CC BY 4.0", image.caseId);
+      assert.equal(c.license, "CC BY 4.0", `${image.caseId}.${type}`);
+      assert.equal(c.licenseUrl, "https://creativecommons.org/licenses/by/4.0/", `${image.caseId}.${type}`);
+      assert.ok(c.credit && c.credit.trim(), `${image.caseId}.${type}: empty credit`);
+      assert.ok(/^https:\/\//.test(c.url), `${image.caseId}.${type}: missing source URL`);
+      assert.ok(words[c.change], `${image.caseId}.${type}: unknown modification key ${c.change}`);
       assert.ok(fs.existsSync(path.join(root, image[type])), image[type]);
       assert.ok(!w.DOCUTIS_QUARANTINE.isHidden(image[type]) && !review.has(image[type]), image[type]);
+      if (reg?.sourceUrl) assert.equal(c.url, reg.sourceUrl, `${image.caseId}.${type}: must use recorded registry URL`);
       const isic = source.attribution.match(/ISIC_\d+/);
-      if (isic) assert.ok(image.credit.includes(isic[0]), image.caseId);
-      else assert.ok(source.attribution.includes(image.creditUrl.replace("https://doi.org/", "")), image.caseId);
+      if (isic) {
+        assert.ok(c.credit.includes(isic[0]), `${image.caseId}.${type}: credit must name ${isic[0]}`);
+        assert.ok(c.url.includes(isic[0]), `${image.caseId}.${type}: ISIC URL must point to individual record ${isic[0]}`);
+      }
     }
     assert.equal(Boolean(image.unconfirmed), record.diagnosticGroundTruth.confirmationMethod !== "histopathology", image.caseId);
   }
+  const app = read("diagnosis-page.js");
+  assert.match(app, /href="\$\{esc\(c\.url\)\}"/, "diagnosis-page.js must link each image source URL");
+  assert.match(app, /href="\$\{esc\(c\.licenseUrl\)\}"/, "diagnosis-page.js must link each image license URL");
+  assert.match(app, /\$\{done \? `[\s\S]*credit\(q\.image\)[\s\S]*` : ""\}/, "quiz credit must remain hidden before answer reveal");
 });
 
 test("diagnosis pages: labels agree with the recorded diagnosis", () => {

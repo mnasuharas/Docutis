@@ -1,40 +1,55 @@
 # Docutis Project Status
 
-**Snapshot date:** 2026-12-26
-**Active release-candidate branch:** `integration/docutis-academy-phase2-2-1` (target: `main` at `d562b25`)
-**Superseded PRs once merged (kept open until owner decision):** `#305` (Phase 2.1), `#306` (Phase 2.2 PR A), `#310` (Phase 2.2 PR B), `#311` (Phase 2.2 PR C)
-**Deployment policy:** Hold merge to `main` and production deployment pending explicit owner authorization after review.
+**Snapshot date:** 2026-12-29
+**Production branch:** `main` (GitHub Pages: `https://mnasuharas.github.io/Docutis/`)
 
 ---
 
-## 1. Deployed vs. Integrated Release-Candidate Status
+## 1. Live Modules on `main`
 
-| Category | Status | Scope |
+| Section | Entry Point | Scope |
 | --- | --- | --- |
-| **Currently deployed in `main`** | Live (`d562b25`) | Blickdiagnosen (`#307`: 62 cases, 20 diagnoses, 48 paired cases, Quick 5/10, Daily, Timed, Exam), topic-grouped module navigation (`#308`), case pattern loading fix (`#309`), reference library (65 core + 35 outpatient), 223 cases, 45 patterns, 7 follow-up protocols. |
-| **Integrated & tested (unpublished)** | Release candidate (`integration/docutis-academy-phase2-2-1`) | Docutis Focus (all 223 cases), 6 Flagship Disease Atlas pages, 5 Contrastive Diagnostic Comparisons, Interactive Dermoscopy Atlas (45 patterns; 34 with eligible observation-linked examples across 76 case links), Shared Image Viewer (`image-viewer.js`), Shared Learning History v2 (`learning-history.js`), Blickdiagnosen ↔ Focus round-return continuity, Image-version-bound Local Annotation Workbench (`annotation-workbench.html`), Versioned Local Clinician Review Workbench (`clinician-review-workbench.html`) + read-only validator (`scripts/validate-local-review.js`), Trilingual 10-case Clinical Reasoning Quality Pilot (`reasoning-pilot-data.js`). |
-| **Pending human clinician review** | Unchanged (`review-status.json` untouched) | 250/255 public governance units (`review required`), 1 `review invalidated`, 10-case reasoning pilot drafts, 189 cases missing case-specific `whyNot`, unsupported Flagship Atlas sections, 0/340 published image annotations. |
+| **Academy 3.0 / Facharzttraining** | `facharzt.html` | Trilingual (DE/TR/EN) dermatology board preparation with 752 draft questions, 20 progressive oral-board scenarios, timed examination simulation, adaptive review, exam results, and comparable exam history. |
+| **Illustrated Diagnosis Pages** | `diagnosis.html` | 9 image-led diagnosis pages (`cutaneous-melanoma`, `basal-cell-carcinoma`, `acral-melanoma`, `seborrheic-keratosis`, `cutaneous-squamous-cell-carcinoma`, `dermatofibroma`, `actinic-keratosis`, `squamous-cell-carcinoma-in-situ`, `lentigo-maligna`) with side-by-side clinical/dermoscopic pairs, mimic comparisons, practice quizzes, follow-up tables, and per-image CC BY 4.0 attributions. |
+| **Guided Dermoscopy & Case Training** | `index.html` | Guided dermoscopy workflow, Pink Lesion Practice (9 matched histology-linked cases with German question labels), In Situ Hunter, Contrastive Learning, Transfer Practice, and Blickdiagnosen (`blickdiagnosen.html`). |
+| **Docutis Focus** | `index.html` | Blind case-practice stream covering the 223-case library (`case-index.js`, `case-chunks/*.js`) with shared image viewer (`image-viewer.js`) and learning continuity (`academy-continuity.js`). |
+| **Docutis Atlas** | `index.html` | Flagship disease atlas pages and interactive dermoscopy pattern atlas (45 canonical patterns in `pattern-data.js`). |
+| **Praxis** | `praxis.html` | Practical dermatology reference tools including tumor follow-up (`followup-data.js`, 7 protocols), biopsy/excision guidance, and topical therapy/FTU guide (INN names only). |
+| **Scores** | `scores.html` | Interactive dermatology scoring calculators in EN/TR/DE. |
 
 ---
 
-## 2. Current Registry & Content Metrics
+## 2. Current Consolidation Changes
 
-| Metric | Current Count | Source of Truth |
+- **Exam feedback (`fach/exam-results.mjs`):** Separated actual wrong answers (`wrong`) from unanswered/blank items (`open`) in field sorting, repeated-error detection, single-item error notes, and field status labels; sample size is evaluated using answered questions (`attempted`), with time-pressure context when time expires.
+- **Per-image attribution (`scripts/diagnosis-pages.js`, `diagnosis-page.js`, `diagnosis-page-words.js`, `diagnosis-pages/*.js`):** Generated separate clinical and dermoscopic attributions using recorded `case-data.js` and `image-registry.json` metadata, linking each ISIC image to its individual ISIC archive URL, linking `CC BY 4.0` to `https://creativecommons.org/licenses/by/4.0/`, and deriving modification statements from recorded crop/re-encoding metadata while keeping quiz credits hidden until reveal.
+- **German Pink Lesion Practice labels (`pink-case-app.js`, `tests/pink-case.test.js`, `GERMAN_TRANSLATION_PROGRESS.md`):** Integrated the ten German exercise question labels from `#350` without altering EN/TR wording, answers, or clinical data.
+- **Cache & service worker (`sw.js`, `diagnosis.html`, `index.html`, `facharzt.html`, `fach/app.mjs`):** Updated service worker `VERSION` (`docutis-sw-consolidation-20261229`) and refreshed `?v=` cache stamps for all changed assets.
+
+---
+
+## 3. Core Content Metrics
+
+| Metric | Count | Source |
 | --- | --- | --- |
-| Core condition records / outpatient records | 65 / 35 | `data.js`, `outpatient-data.js` |
-| Flagship Docutis Atlas pages | 6 (Melanoma, BCC, Melanocytic Naevus, Seborrhoeic Keratosis, Lentigo Maligna, Actinic Keratosis) | `atlas-app.js` |
-| Priority contrastive learning pairs | 5 (all backed by verified paired repository cases) | `contrastive-app.js` |
-| Clinical cases (complete Focus-compatible library) | 223 (65 clinical-only, 41 dermoscopy-only, 115 verified pairs, 2 dermoscopy+histopathology) | `case-index.js` + `case-chunks/*.js` |
-| Blickdiagnosen pool | 62 cases, 20 diagnoses, 48 paired clinical+dermoscopic cases | `blick-pool.js` |
-| Stored case image records | 340 | `case-data.js` / `case-chunks/*.js` |
-| Canonical dermoscopic/clinical patterns | 45 (28 diagnostic structures, 12 descriptive morphology, 1 contextual, 4 frame artifacts; 34 with 76 eligible observation-linked case examples) | `pattern-data.js`, `dermoscopy-atlas-app.js` |
-| Clinical reasoning quality pilot drafts | 10 representative melanoma/melanocytic cases (EN/TR/DE drafts; `clinician review required`) | `reasoning-pilot-data.js` |
-| Public clinical review register (`review-status.json`) | 255 units (4 reviewed, 250 review required, 1 review invalidated — untouched by AI) | `review-status.json` |
+| Reference condition records | 100 | `data.js` |
+| Clinical cases | 223 (115 verified clinical+dermoscopic pairs) | `case-index.js`, `case-chunks/*.js` |
+| Stored case image records | 340 | `case-data.js` |
+| Canonical dermoscopic/clinical patterns | 45 | `pattern-data.js` |
+| Illustrated diagnosis pages | 9 | `diagnosis-pages/*.js` |
+| Tumor follow-up protocols | 7 | `followup-data.js` |
+| Facharzttraining question bank (drafts) | 752 | `fach/data.mjs` |
 
 ---
 
-## 3. Known Limitations & Open Clinical Gates
+## 4. Open Pull Requests Kept Separate
 
-- **Browser emulation vs. physical hardware:** Headless Chromium, Playwright WebKit (`webkit-2388`, mobile `390×844` touch emulation), and Playwright Firefox (`firefox-1572`) were tested in this container, **but physical iPhone Safari, Android Chrome, VoiceOver, NVDA, and Switch Control testing cannot be performed in a remote container** and remain required on real hardware before final release.
-- **Clinical review pending:** No AI agent has upgraded any clinical review status. All 250 `review required` public assets, the 10-case reasoning pilot, and all local draft annotations require independent human clinician review.
-- **Flagship Atlas missing sections:** Unsupported sections remain honestly omitted and tracked in [CLINICAL_REVIEW_BACKLOG.md](CLINICAL_REVIEW_BACKLOG.md).
+- **`#343` (`integration/guided-dermoscopy-2-2`):** Guided Dermoscopy 2.2 integration branch — kept open separately for independent evaluation.
+- **`#346` (`feat/nevus-image-page`):** Draft image-led melanocytic nevus page — kept open separately.
+
+---
+
+## 5. Governance & Review State
+
+- All educational content remains strictly educational and does not replace professional judgment or current clinical guidelines.
+- `review-status.json`, `review-status.js`, and `review-status-cases.js` are maintained separately and are not upgraded by automated changes; draft clinical content remains marked as awaiting clinician review.

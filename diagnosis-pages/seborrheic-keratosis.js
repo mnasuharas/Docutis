@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/batch-20261203-trilingual/04-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-trilingual/04-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_8539737, ISIC_0135184",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_8539737, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8539737/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0135184, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0135184/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/case-97-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-97-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_2436138, ISIC_6284148",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2436138, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2436138/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6284148, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6284148/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/batch-20261224-diversity/14-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/14-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5959220, ISIC_3750476",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_5959220, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5959220/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_3750476, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3750476/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/batch-20261203-contrast/03-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/03-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0799918, ISIC_6486288",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0799918, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0799918/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6486288, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6486288/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -92,8 +148,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/batch-20261204-screening/02-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261204-screening/02-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_2214759, ISIC_4486613",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2214759, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2214759/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4486613, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4486613/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -110,8 +180,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/04-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/04-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_1112864, ISIC_2505335",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1112864, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1112864/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2505335, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2505335/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -128,8 +212,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-83-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-83-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_2845345, ISIC_7709870",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2845345, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2845345/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_7709870, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7709870/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -146,8 +244,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/case-91-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-91-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5784016, ISIC_6824249",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5784016, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5784016/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6824249, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6824249/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous squamous cell carcinoma, subtype not specified",
     "Kutanöz skuamöz hücreli karsinom, alt tip belirtilmemiş",
@@ -164,8 +276,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/case-96-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-96-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_1733229, ISIC_3249490",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1733229, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1733229/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3249490, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3249490/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -182,8 +308,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261224-diversity/27-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/27-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3311204, ISIC_7465137",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_3311204, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3311204/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_7465137, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7465137/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",

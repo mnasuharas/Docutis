@@ -1,7 +1,7 @@
 import { differentialRound } from './learning-view.mjs'
 import { questions, cases, bank, refs } from './data.mjs'
 import { coach } from './exam-coach.mjs'
-import { renderExamHistory, renderExamResults, mountExamResults } from './exam-results.mjs'
+import { renderExamHistory, renderExamResults, mountExamResults } from './exam-results.mjs?v=30-exam-20261229'
 import { topics, groups } from './curriculum.mjs'
 import { overview, plan, repository } from './engine.mjs'
 import { l, t, lang, btn, esc } from './ui.mjs'

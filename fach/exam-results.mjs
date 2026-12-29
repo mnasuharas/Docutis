@@ -208,23 +208,25 @@ function buildFieldRows(score, items, context) {
     }
   }
 
-  // Sample-size-aware prioritisation:
-  // 1) Multi-item fields with misses (confirmed attention area), lowest accuracy first, then most misses
-  // 2) Single-item fields with a miss (limited evidence — never ranked above multi-item gaps)
-  // 3) Perfect fields, largest sample first
+  // Sample-size-aware prioritisation (wrong answers only; unanswered items ranked separately):
+  // 0) Multi-item attempted fields with wrong answers, lowest attempted accuracy first, then most wrong
+  // 1) Single-item attempted fields with a wrong answer (limited evidence — never ranked above multi-item gaps)
+  // 2) Fields with no wrong answers but unanswered items, most unanswered first
+  // 3) Fully answered perfect fields, largest sample first
   return [...map.values()].sort((a, b) => {
-    const aMissed = a.total - a.right
-    const bMissed = b.total - b.right
-    const aTier = aMissed === 0 ? 2 : a.total >= 2 ? 0 : 1
-    const bTier = bMissed === 0 ? 2 : b.total >= 2 ? 0 : 1
+    const aTier = a.wrong > 0 ? (a.attempted >= 2 ? 0 : 1) : a.open > 0 ? 2 : 3
+    const bTier = b.wrong > 0 ? (b.attempted >= 2 ? 0 : 1) : b.open > 0 ? 2 : 3
     if (aTier !== bTier) return aTier - bTier
     if (aTier === 0) {
-      const aRate = a.total ? a.right / a.total : 1
-      const bRate = b.total ? b.right / b.total : 1
+      const aRate = a.attempted ? a.right / a.attempted : 1
+      const bRate = b.attempted ? b.right / b.attempted : 1
       if (aRate !== bRate) return aRate - bRate
-      return bMissed - aMissed || b.total - a.total
+      return b.wrong - a.wrong || b.attempted - a.attempted || b.total - a.total
     }
-    return b.total - a.total || String(a.groupId).localeCompare(String(b.groupId))
+    if (aTier === 2) {
+      return b.open - a.open || b.total - a.total || String(a.groupId).localeCompare(String(b.groupId))
+    }
+    return b.attempted - a.attempted || b.total - a.total || String(a.groupId).localeCompare(String(b.groupId))
   })
 }
 
@@ -297,31 +299,45 @@ function buildInsights(model, confidence, context, locale) {
     })
   }
 
-  // 2. Repeated difficulty in a field (requires >= 2 items in field and >= 2 misses)
-  const repeatedField = model.fields.find((f) => f.total >= 2 && f.total - f.right >= 2)
+  // 2. Repeated difficulty in a field (requires >= 2 attempted items and >= 2 actual wrong answers)
+  const repeatedField = model.fields.find((f) => f.attempted >= 2 && f.wrong >= 2)
   if (repeatedField) {
     const fieldName = lookupGroupName(context?.groups, repeatedField.groupId, locale)
-    const misses = repeatedField.total - repeatedField.right
+    const hasOpen = repeatedField.open > 0
     insights.push({
       id: 'repeated-field',
       tone: 'warn',
       ico: 'layers',
       title: tr(
-        'Wiederholte Fehler in einem Fachgebiet|Bir alanda yinelenen güçlük|Repeated difficulty in one field',
+        'Wiederholte Fehler in einem Fachgebiet|Bir alanda yinelenen hatalar|Repeated errors in one field',
         locale,
       ),
-      body:
-        locale === 'de'
-          ? `${fieldName}: ${repeatedField.right}/${repeatedField.total} richtig (${misses} offen oder falsch). Hier lohnt sich eine gezielte Wiederholung.`
+      body: hasOpen
+        ? locale === 'de'
+          ? `${fieldName}: ${repeatedField.right}/${repeatedField.attempted} beantwortet richtig (${repeatedField.wrong} falsch, ${repeatedField.open} offen). Hier lohnt sich eine gezielte Wiederholung.`
           : locale === 'tr'
-            ? `${fieldName}: ${repeatedField.right}/${repeatedField.total} doğru (${misses} yanlış veya boş). Bu alana odaklanmak yararlı olur.`
-            : `${fieldName}: ${repeatedField.right}/${repeatedField.total} correct (${misses} missed). Focused review in this field is warranted.`,
+            ? `${fieldName}: yanıtlanan ${repeatedField.right}/${repeatedField.attempted} doğru (${repeatedField.wrong} yanlış, ${repeatedField.open} boş). Bu alana odaklanmak yararlı olur.`
+            : `${fieldName}: ${repeatedField.right}/${repeatedField.attempted} answered correct (${repeatedField.wrong} incorrect, ${repeatedField.open} unanswered). Focused review in this field is warranted.`
+        : locale === 'de'
+          ? `${fieldName}: ${repeatedField.right}/${repeatedField.attempted} richtig (${repeatedField.wrong} falsch). Hier lohnt sich eine gezielte Wiederholung.`
+          : locale === 'tr'
+            ? `${fieldName}: ${repeatedField.right}/${repeatedField.attempted} doğru (${repeatedField.wrong} yanlış). Bu alana odaklanmak yararlı olur.`
+            : `${fieldName}: ${repeatedField.right}/${repeatedField.attempted} correct (${repeatedField.wrong} incorrect). Focused review in this field is warranted.`,
     })
   }
 
-  // 3. Unanswered questions / timeout
+  // 3. Unanswered questions / timeout (reported separately from wrong answers)
   if (model.open > 0) {
     const openCount = countLabel(model.open, 'Frage', 'Fragen', 'soru', 'question', 'questions', locale)
+    const wrongCount = countLabel(
+      model.wrong,
+      'falscher Antwort',
+      'falschen Antworten',
+      'yanlış yanıt',
+      'incorrect answer',
+      'incorrect answers',
+      locale,
+    )
     insights.push({
       id: 'unanswered',
       tone: 'warn',
@@ -336,16 +352,28 @@ function buildInsights(model, confidence, context, locale) {
             locale,
           ),
       body: model.timeUp
-        ? locale === 'de'
-          ? `${openCount} blieben bei Zeitablauf offen. Kürzere Entscheidungszeiten bei Routinefragen schaffen Puffer.`
-          : locale === 'tr'
-            ? `Süre dolduğunda ${openCount} boş kaldı. Rutin sorularda daha hızlı karar vermek zaman kazandırır.`
-            : `${openCount} remained unanswered when time expired. Faster decisions on familiar items leave more margin.`
-        : locale === 'de'
-          ? `${openCount} wurden vor Abgabe übersprungen und zählen in der Auswertung als nicht richtig.`
-          : locale === 'tr'
-            ? `${openCount} teslim öncesinde boş bırakıldı ve bu değerlendirmede doğru sayılmadı.`
-            : `${openCount} left unanswered before submission; they count as not correct in this summary.`,
+        ? model.wrong > 0
+          ? locale === 'de'
+            ? `Bei Zeitablauf blieben ${openCount} offen (getrennt von ${wrongCount}). Kürzere Entscheidungszeiten bei Routinefragen schaffen Puffer gegen Zeitdruck.`
+            : locale === 'tr'
+              ? `Süre dolduğunda ${openCount} boş kaldı (${model.wrong} yanlış yanıttan ayrı). Rutin sorularda daha hızlı karar vermek süre baskısını azaltır.`
+              : `${openCount} remained unanswered when time expired (separate from ${wrongCount}). Faster decisions on familiar items reduce time pressure.`
+          : locale === 'de'
+            ? `Bei Zeitablauf blieben ${openCount} offen (0 falsch beantwortet). Kürzere Entscheidungszeiten bei Routinefragen schaffen Puffer gegen Zeitdruck.`
+            : locale === 'tr'
+              ? `Süre dolduğunda ${openCount} boş kaldı (0 yanlış yanıt). Rutin sorularda daha hızlı karar vermek süre baskısını azaltır.`
+              : `${openCount} remained unanswered when time expired (0 incorrect answers). Faster decisions on familiar items reduce time pressure.`
+        : model.wrong > 0
+          ? locale === 'de'
+            ? `${openCount} blieben vor Abgabe offen (getrennt von ${wrongCount}). Offene Fragen zählen in der Gesamtwertung als nicht richtig, gelten aber nicht als inhaltliche Fehler.`
+            : locale === 'tr'
+              ? `${openCount} teslim öncesinde boş bırakıldı (${model.wrong} yanlış yanıttan ayrı). Boş sorular toplam puanda doğru sayılmaz ancak bilgi hatası olarak değerlendirilmez.`
+              : `${openCount} remained unanswered before submission (separate from ${wrongCount}). Unanswered items do not score points, but are not counted as knowledge errors.`
+          : locale === 'de'
+            ? `${openCount} blieben vor Abgabe offen (0 falsch beantwortet). Offene Fragen zählen in der Gesamtwertung als nicht richtig, gelten aber nicht als inhaltliche Fehler.`
+            : locale === 'tr'
+              ? `${openCount} teslim öncesinde boş bırakıldı (0 yanlış yanıt). Boş sorular toplam puanda doğru sayılmaz ancak bilgi hatası olarak değerlendirilmez.`
+              : `${openCount} remained unanswered before submission (0 incorrect answers). Unanswered items do not score points, but are not counted as knowledge errors.`,
     })
   }
 
@@ -396,7 +424,7 @@ function buildInsights(model, confidence, context, locale) {
 
   // 6. Single-item miss note (only when there is no repeated field weakness and still room)
   if (insights.length < 3 && !repeatedField && model.wrong > 0) {
-    const singleMissFields = model.fields.filter((f) => f.total === 1 && f.total - f.right === 1)
+    const singleMissFields = model.fields.filter((f) => f.attempted === 1 && f.wrong === 1)
     if (singleMissFields.length > 0) {
       const names = singleMissFields
         .slice(0, 2)
@@ -412,10 +440,10 @@ function buildInsights(model, confidence, context, locale) {
         ),
         body:
           locale === 'de'
-            ? `In ${names} lag jeweils nur 1 Frage vor. Ein Einzelfehler belegt noch keine generelle Schwäche im Fachgebiet.`
+            ? `In ${names} wurde jeweils nur 1 Frage beantwortet. Ein Einzelfehler belegt noch keine generelle Schwäche im Fachgebiet.`
             : locale === 'tr'
-              ? `${names} alanında yalnızca 1 soru yer aldı. Tek bir hata, alanın genelinde zayıflık olduğunu göstermez.`
-              : `${names} had only 1 question each. A single miss does not establish a general field weakness.`,
+              ? `${names} alanında yalnızca 1 soru yanıtlandı. Tek bir hata, alanın genelinde zayıflık olduğunu göstermez.`
+              : `${names} had only 1 answered question each. A single incorrect answer does not establish a general field weakness.`,
       })
     }
   }
@@ -642,26 +670,39 @@ function renderNextActions(model, confidence, context, locale) {
 }
 
 function fieldTone(row) {
-  const missed = row.total - row.right
-  if (missed === 0) return 'ok'
-  // Never use harsh red for a single missed question or limited 1-question sample
-  if (row.total <= 2 || missed === 1) return 'warn'
-  const rate = row.total ? row.right / row.total : 0
+  if (row.attempted === 0) return 'muted'
+  if (row.wrong === 0) return 'ok'
+  // Never use harsh red for a single wrong answer or limited <=2 attempted sample
+  if (row.attempted <= 2 || row.wrong === 1) return 'warn'
+  const rate = row.attempted ? row.right / row.attempted : 0
   return rate < 0.5 ? 'bad' : 'warn'
 }
 
-function fieldStatusText(row, locale) {
-  const missed = row.total - row.right
-  if (row.total === 1) {
-    return missed === 0
-      ? tr('1 Frage · begrenzte Aussagekraft|1 soru · sınırlı kanıt|1 item · limited sample', locale)
-      : tr('Einzelfrage · begrenzte Aussagekraft|Tek soru · sınırlı kanıt|Single item · limited evidence', locale)
+function fieldStatusText(row, locale, timeUp = false) {
+  if (row.attempted === 0) {
+    return timeUp
+      ? tr('Nicht mehr erreicht (Zeitablauf)|Süre nedeniyle yanıtlanmadı|Not reached (time expired)', locale)
+      : tr('Nicht beantwortet|Yanıtlanmadı|Not answered', locale)
   }
-  if (row.total === 2 && missed > 0) {
-    return tr('Kleine Stichprobe (2 Fragen)|Küçük örneklem (2 soru)|Small sample (2 items)', locale)
+  if (row.attempted === 1) {
+    if (row.wrong === 0) {
+      return row.open > 0
+        ? tr('1 beantwortet · begrenzte Aussagekraft|1 yanıtlandı · sınırlı kanıt|1 answered · limited sample', locale)
+        : tr('1 Frage · begrenzte Aussagekraft|1 soru · sınırlı kanıt|1 item · limited sample', locale)
+    }
+    return tr('Einzelfrage · begrenzte Aussagekraft|Tek soru · sınırlı kanıt|Single item · limited evidence', locale)
   }
-  if (missed === 0) return tr('Alle richtig|Tümü doğru|All correct', locale)
-  if (missed >= 2 && row.right / row.total < 0.5) {
+  if (row.wrong === 0) {
+    return row.open > 0
+      ? tr('Beantwortete richtig|Yanıtlananlar doğru|Answered items correct', locale)
+      : tr('Alle richtig|Tümü doğru|All correct', locale)
+  }
+  if (row.attempted === 2) {
+    return row.open > 0
+      ? tr('Kleine Stichprobe (2 beantwortet)|Küçük örneklem (2 yanıtlandı)|Small sample (2 answered)', locale)
+      : tr('Kleine Stichprobe (2 Fragen)|Küçük örneklem (2 soru)|Small sample (2 items)', locale)
+  }
+  if (row.wrong >= 2 && row.right / row.attempted < 0.5) {
     return tr('Wiederholung priorisieren|Tekrar öncelikli|Prioritise review', locale)
   }
   return tr('Vertiefen|Pekiştir|Consolidate', locale)
@@ -681,12 +722,14 @@ function renderFieldPerformance(model, context, locale) {
         .map((row) => {
           const name = lookupGroupName(context?.groups, row.groupId, locale)
           const tone = fieldTone(row)
-          const pct = row.total > 0 ? Math.round((row.right / row.total) * 100) : 0
-          const note = fieldStatusText(row, locale)
+          const pct = row.attempted > 0 ? Math.round((row.right / row.attempted) * 100) : 0
+          const note = fieldStatusText(row, locale, model.timeUp)
           const scoreLabel =
-            row.open > 0
-              ? `${row.right}/${row.attempted} · ${row.open} ${tr('offen|boş|unanswered', locale)}`
-              : `${row.right}/${row.total}`
+            row.open > 0 && row.wrong > 0
+              ? `${row.right}/${row.attempted} · ${row.wrong} ${tr('falsch|yanlış|incorrect', locale)} · ${row.open} ${tr('offen|boş|unanswered', locale)}`
+              : row.open > 0
+                ? `${row.right}/${row.attempted} · ${row.open} ${tr('offen|boş|unanswered', locale)}`
+                : `${row.right}/${row.total}`
 
           const headerHtml = `<div class="ft-result-v3-field-row">
             <div class="ft-result-v3-field-info">
