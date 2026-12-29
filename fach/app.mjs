@@ -4,8 +4,10 @@ import { topics } from './curriculum.mjs'
 import { overview, plan, repository } from './engine.mjs'
 import { l, t, lang, btn, esc } from './ui.mjs'
 import { dashboard, detail, explorer, list, scope, filters, priorities, matches } from './explore.mjs'
-import { clock, duration, expired, remaining, result, simulation, simulationRound } from './simulation.mjs'
-import { reviews, exams, exercise, summary, correct } from './session.mjs'
+import { clock, expired, remaining, result, simulation, submitQuestion } from './simulation.mjs'
+import { buildExam, createSession, examStep, setConfidence, track } from './exam-engine.mjs'
+import { clearExamHistory, getExamHistory, recentIds, saveExam } from './exam-history.mjs'
+import { reviews, exams, exercise, summary, correct, order } from './session.mjs'
 
 const $ = (s) => document.querySelector(s)
 const main = $('main')
@@ -75,7 +77,8 @@ function render() {
   const running = page === 'run'
   if (running) {
     const current = s.queue[s.index]
-    db.record(current, 'view', s.run)
+    // Paging through an exam paper is not a learning event.
+    if (s.format !== 'exam') db.record(current, 'view', s.run)
     // A named topic can supply the diagnosis. Never count it as independent recognition.
     if (!['exam', 'sim'].includes(s.mode) && bank.get(current.id).skill === 'dd') db.record(current, 'hint', s.run)
     db.save()
@@ -173,6 +176,11 @@ main.oninput = (e) => {
   }
 }
 main.onchange = async (e) => {
+  if (e.target.name === 'sim-option') {
+    const s = db.data.session
+    if (page === 'run' && s) stepExam(s, 'pick', order(bank.get(s.queue[s.index].id), s.run)[Number(e.target.value)], '#' + e.target.id)
+    return
+  }
   if (e.target.id !== 'file') return
   try {
     const file = e.target.files[0]
@@ -192,22 +200,62 @@ main.onchange = async (e) => {
   }
   e.target.value = ''
 }
-function begin(mode, rows, extra = () => ({})) {
+function begin(mode, rows) {
   if (!rows.length) {
     alert(l('empty'))
     return
   }
   if (db.data.session && !confirmReplace()) return
   const run = window.DOCUTIS_HISTORY.token()
-  db.data.session = { mode, run, index: 0, queue: rows.map(({ id, rev }) => ({ id, rev })), ...extra() }
+  db.data.session = { mode, run, index: 0, queue: rows.map(({ id, rev }) => ({ id, rev })) }
   db.save()
   navigate('run')
 }
+function beginTimed(format, size) {
+  const run = window.DOCUTIS_HISTORY.token()
+  const { questions: rows } = buildExam(all, size, {
+    seed: run,
+    previous: recentIds(getExamHistory(storage)),
+    identity: window.DOCUTIS_LESIONS?.idOf,
+  })
+  if (!rows.length) {
+    alert(l('empty'))
+    return
+  }
+  if (db.data.session && !confirmReplace()) return
+  // The clock starts after the dialog, so the full time is available.
+  db.data.session = createSession({ questions: rows, run, format })
+  db.save()
+  navigate('run')
+}
+// Redraws an exam step and returns focus to the control that was used.
+function stepExam(s, action, value, focus) {
+  if (expired(s)) return finish(s)
+  if (!examStep(s, action, value)) return
+  db.save()
+  redraw(focus)
+}
+function redraw(focus) {
+  const open = $('#sim-nav')?.open
+  render()
+  if (open) $('#sim-nav').open = true
+  const target = focus && $(focus)
+  if (target && !target.disabled) target.focus({ preventScroll: true })
+  else focusTop()
+}
 function finish(s) {
+  // Rapid taps, expiry and navigation can all arrive here. Only the running session counts.
+  if (db.data.session !== s) return
   clearInterval(timer)
   const sim = s.mode === 'sim'
+  if (sim) track(s)
   const score = sim ? result({ ...s, groupOf: (k) => topics.find((x) => x.id === k).group }) : null
-  const queue = sim ? s.queue.filter((e) => e.rating) : s.queue
+  const queue = sim
+    ? score.items.filter((x) => x.status !== 'open').map((x) => ({ id: x.id, rev: x.rev, pick: x.pick, revealed: true, rating: x.status }))
+    : s.queue
+  // One event per question and run. Training answers are already there and are not added again.
+  // An exam that ran out while the page was closed keeps its own end time.
+  if (sim) for (const e of queue) db.record(e, e.rating, s.run, score.endedAt)
   const prior = overview(
     topics,
     questions,
@@ -224,7 +272,9 @@ function finish(s) {
     ),
   }
   db.data.session = null
+  // Answers and the end of the session go into one write. The history entry is keyed by run.
   db.save()
+  if (sim) saveExam(score, storage)
   navigate('summary', true)
 }
 function tick(s) {
@@ -253,6 +303,17 @@ function answer(action, arg, s) {
       }
     }, 1000)
     return
+  }
+  if (s.mode === 'sim') {
+    if (action === 'confidence') {
+      if (!e.rating && setConfidence(e, arg)) {
+        db.save()
+        redraw(`[data-act="confidence:${arg}"]`)
+      }
+      return
+    }
+    if (!['pick', 'next'].includes(action)) return
+    track(s)
   }
   if (action === 'next') {
     if (!e.rating) return
@@ -319,10 +380,19 @@ main.onclick = (event) => {
     if (act === 'pause') navigate('home', true)
     else if (act === 'submit') {
       const s = db.data.session
-      if (confirm(t('Prüfung jetzt abgeben? Offene Fragen bleiben unbeantwortet.|Sınav şimdi bitirilsin mi? Kalan sorular boş sayılır.|Submit now? Remaining questions stay unanswered.')))
-        finish(s)
+      if (confirm(submitQuestion(s))) finish(s)
     }
-    else {
+    else if (db.data.session?.format === 'exam') {
+      const s = db.data.session
+      if (expired(s)) finish(s)
+      else if (act === 'confidence') {
+        if (!setConfidence(s.queue[s.index], arg)) return
+        db.save()
+        redraw(`[data-act="confidence:${arg}"]`)
+      } else if (act === 'flag') stepExam(s, act, null, '#sim-flag')
+      else if (act === 'clear') stepExam(s, act, null, '#sim-option-0')
+      else if (['prev', 'next', 'go'].includes(act)) stepExam(s, act, Number(arg))
+    } else {
       if (act === 'pick' || act === 'rate') {
         main.querySelectorAll('.ft-answer, .ft-rate-btn').forEach((node) => {
           node.disabled = true
@@ -425,12 +495,12 @@ main.onclick = (event) => {
         plan(all, Number(arg), (r) => r.options),
       )
       break
-    case 'sim': {
-      const rows = simulationRound(all, Number(arg))
-      // Read the clock after the confirmation dialog, so the full time is available.
-      begin('sim', rows, () => ({ ends: Date.now() + duration(rows.length) }))
+    case 'sim':
+      beginTimed('training', Number(arg))
       break
-    }
+    case 'strict':
+      beginTimed('exam', Number(arg))
+      break
     case 'oral':
     case 'case':
       begin(act, cases[arg ?? $('#scenario').value])
@@ -444,6 +514,7 @@ main.onclick = (event) => {
         )
       ) {
         db.reset()
+        clearExamHistory(storage)
         finished = null
         navigate('home', true)
       }

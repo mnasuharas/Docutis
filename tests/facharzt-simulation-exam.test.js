@@ -41,7 +41,9 @@ test('the clock rounds up, never runs negative, and the score counts open questi
   assert.equal(sim.expired({ mode: 'exam', ends: 5 }, 10), false)
   assert.equal(sim.expired({ mode: 'sim', ends: 5 }, 10), true)
   const [a, b, c] = questions.filter((q) => q.options)
-  const s = { mode: 'sim', ends: sim.duration(3), groupOf: () => 'onc', queue: [{ id: a.id, rating: 'right' }, { id: b.id, rating: 'wrong' }, { id: c.id }] }
+  const key = (q) => q.options.findIndex((o) => o[0] === q.a[0])
+  // Stored ratings contradict every choice on purpose. Only the choice counts.
+  const s = { mode: 'sim', ends: sim.duration(3), groupOf: () => 'onc', queue: [{ id: a.id, pick: key(a), rating: 'wrong' }, { id: b.id, pick: (key(b) + 1) % 3, rating: 'right' }, { id: c.id, rating: 'right' }] }
   const r = sim.result(s, 60000)
   assert.deepEqual([r.right, r.total, r.open, r.used, r.timeUp], [1, 3, 1, 60000, false])
   assert.deepEqual(r.fields, [['onc', { right: 1, total: 3 }]])
@@ -208,7 +210,7 @@ test(
     await run('location.hash="exam";true')
     await until('!!document.querySelector("[data-act=\'sim:10\']")')
     await run(`act('sim:10');act(document.querySelector('.ft-answer').dataset.act);
-      const d=progressData();d.session.ends=Date.now()-1000;localStorage.setItem('docutis-fach-v2',JSON.stringify(d));true`)
+      const d=progressData(),back=d.session.ends-Date.now()+1000;for(const k of ['startedAt','since','ends'])d.session[k]-=back;localStorage.setItem('docutis-fach-v2',JSON.stringify(d));true`)
     await send('Page.reload')
     await until('!!document.querySelector(".ft-sim-result")')
     await run(`${helpers}true`)
