@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Facharzttraining · Docutis Academy</title>
+<link rel="stylesheet" href="academy.css?v=phase25-20261226">
+<link rel="stylesheet" href="fach/style.css?v=23">
+<body>
+<header><a class="brand" href="index.html">Docutis Academy</a>
+<select id="language" aria-label="Sprache"><option value="de">DE</option><option value="tr">TR</option><option value="en">EN</option></select>
+<button id="theme" aria-label="Design"><svg viewBox="0 0 24 24" class="ac-icon" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></header>
+<main tabindex="-1"></main>
+<script src="lesion-identity.js?v=lesion-identity-20261226b"></script>
+<script src="learning-history.js?v=fach23"></script>
+<script src="academy-continuity.js?v=lesion-identity-20261226b"></script>
+<script>
+const root=document.documentElement
+try{
+ root.lang=['tr','en'].includes(localStorage.getItem('docutis-language'))?localStorage.getItem('docutis-language'):'de'
+ root.classList.toggle('ac-dark',localStorage.getItem('docutis-ac-mode')==='dark')
+}catch{}
+document.querySelector('#language').value=root.lang
+import('./fach/app.mjs?v=23').catch(error=>{
+ console.error(error)
+ const retry=document.createElement('button')
+ retry.textContent={de:'Laden fehlgeschlagen · Erneut versuchen',tr:'Yüklenemedi · Tekrar dene',en:'Loading failed · Retry'}[root.lang]
+ retry.onclick=()=>location.reload()
+ document.querySelector('main').replaceChildren(retry)
+})
+</script>
+</body>
+</html>
