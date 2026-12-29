@@ -1,8 +1,8 @@
 import { questions, cases, bank } from './data.mjs'
 import { topics } from './curriculum.mjs'
 import { overview, plan, repository } from './engine.mjs'
-import { l, t, lang, btn } from './ui.mjs'
-import { dashboard, detail, explorer, list, scope, filters, priorities } from './explore.mjs'
+import { l, t, lang, btn, esc } from './ui.mjs'
+import { dashboard, detail, explorer, list, scope, filters, priorities, matches } from './explore.mjs'
 import { reviews, exams, exercise, summary, correct } from './session.mjs'
 
 const $ = (s) => document.querySelector(s)
@@ -36,13 +36,24 @@ const confirmReplace = () =>
     ),
   )
 function footer() {
-  return `<footer><p>${l('draft')}</p>
- ${priorities()}
- <details><summary>${t('Lerndaten auf diesem Gerät|Bu cihazdaki veriler|Progress on this device')}</summary>
- <p>${t('Nur in diesem Browser gespeichert. Import ersetzt den Fortschritt im Facharzttraining. Pausierte Sitzungen sind vom Export ausgenommen.|Yalnızca bu tarayıcıda saklanır. İçe aktarma sınav hazırlığı verilerinin yerini alır. Duraklatılan oturum dışa aktarılmaz.|Saved only in this browser. Import replaces exam training progress. Paused sessions are excluded from export.')}</p>
- <div class="wrap space">${btn('export', t('Exportieren|Dışa aktar|Export'))}${btn('reset', t('Zurücksetzen|Sıfırla|Reset'))}</div>
- <label>${t('Importieren|İçe aktar|Import')}<input type="file" accept=".json" id="file"></label>
- </details></footer>`
+  return `<footer class="ft-footer">
+  <p class="ft-disclaimer">${esc(l('draft'))}</p>
+  <div class="ft-footer-meta">
+    ${priorities()}
+    <details class="ft-footer-disclosure"><summary>${esc(t('Lerndaten auf diesem Gerät|Bu cihazdaki veriler|Progress on this device'))}</summary>
+      <p>${esc(t('Nur in diesem Browser gespeichert. Import ersetzt den Fortschritt im Facharzttraining. Pausierte Sitzungen sind vom Export ausgenommen.|Yalnızca bu tarayıcıda saklanır. İçe aktarma sınav hazırlığı verilerinin yerini alır. Duraklatılan oturum dışa aktarılmaz.|Saved only in this browser. Import replaces exam training progress. Paused sessions are excluded from export.'))}</p>
+      <div class="wrap space">${btn('export', esc(t('Exportieren|Dışa aktar|Export')), 'ft-btn-secondary')}${btn('reset', esc(t('Zurücksetzen|Sıfırla|Reset')), 'ft-btn-ghost')}</div>
+      <label class="ft-file-label">${esc(t('Importieren|İçe aktar|Import'))}<input type="file" accept=".json" id="file"></label>
+    </details>
+  </div>
+</footer>`
+}
+function syncChrome() {
+  document.title = l('title') + ' · Docutis Academy'
+  $('#language').setAttribute('aria-label', t('Sprache|Dil|Language'))
+  $('#theme').setAttribute('aria-label', t('Farbschema wechseln|Temayı değiştir|Toggle theme'))
+  const skip = $('.ft-skip')
+  if (skip) skip.textContent = t('Zum Inhalt springen|İçeriğe geç|Skip to content')
 }
 function render() {
   clearInterval(timer)
@@ -66,6 +77,7 @@ function render() {
     if (s.mode !== 'exam' && bank.get(current.id).skill === 'dd') db.record(current, 'hint', s.run)
     db.save()
   }
+  const dueBadge = all.flatMap((tItem) => tItem.skills).reduce((sum, sk) => sum + sk.ready, 0)
   const body = {
     home: () => dashboard(all, minutes, s),
     topics: () => explorer(all),
@@ -75,17 +87,23 @@ function render() {
     run: () => exercise(s),
     summary: () => summary(finished, all),
   }[page]()
-  document.title = l('title') + ' · Docutis Academy'
-  $('#language').setAttribute('aria-label', t('Sprache|Dil|Language'))
-  $('#theme').setAttribute('aria-label', t('Farbschema wechseln|Temayı değiştir|Toggle theme'))
+  syncChrome()
+  const navLabel = t('Facharzttraining-Navigation|Uzmanlık eğitimi gezinmesi|Specialist exam navigation')
   main.innerHTML =
-    (db.ok ? '' : '<p role="alert">' + l('offline') + '</p>') +
+    (db.ok ? '' : '<p role="alert" class="ft-alert">' + esc(l('offline')) + '</p>') +
     (running
       ? ''
-      : `<div class="head"><${x && page === 'detail' ? 'div' : 'h1'}>${l('title')}</${x && page === 'detail' ? 'div' : 'h1'}></div>
- <nav>${tabs.map((k) => `<a href="#${k}" ${k === active ? 'aria-current="page"' : ''}>${l(k)}</a>`).join('')}</nav>`) +
+      : `<div class="ft-page-header">
+          <div class="head ft-title-row"><${x && page === 'detail' ? 'div class="ft-title-sub"' : 'h1 class="ft-page-title"'}>${esc(l('title'))}</${x && page === 'detail' ? 'div' : 'h1'}></div>
+          <nav class="ft-nav" aria-label="${esc(navLabel)}">${tabs
+            .map(
+              (k) =>
+                `<a href="#${k}" ${k === active ? 'aria-current="page"' : ''}><span>${esc(l(k))}</span>${k === 'review' && dueBadge > 0 ? `<span class="ft-nav-badge" aria-label="${dueBadge} ${esc(t('fällig|bekleyen|due'))}">${dueBadge}</span>` : ''}</a>`,
+            )
+            .join('')}</nav>
+        </div>`) +
     body +
-    (running ? '<footer>' + l('draft') + '</footer>' : footer())
+    (running ? '<footer class="ft-footer ft-footer-compact"><p class="ft-disclaimer">' + esc(l('draft')) + '</p></footer>' : footer())
 }
 function focusTop() {
   main.focus({ preventScroll: true })
@@ -96,6 +114,17 @@ function navigate(name, replace = false) {
   history[replace ? 'replaceState' : 'pushState']({}, '', '#' + name)
   render()
   focusTop()
+}
+function updateExplorerResults() {
+  const sc = $('#scope')
+  const res = $('#results')
+  if (sc) sc.innerHTML = scope()
+  if (res) res.innerHTML = list(all)
+  main.querySelectorAll('[data-filter-status]').forEach((pill) => {
+    const k = pill.dataset.filterStatus
+    const badge = pill.querySelector('.ft-pill-count')
+    if (badge) badge.textContent = String(all.filter((item) => matches(item, { ...filters, status: k })).length)
+  })
 }
 history.scrollRestoration = 'manual'
 window.onpopstate = () => {
@@ -124,8 +153,19 @@ main.oninput = (e) => {
   const { id, value } = e.target
   if (Object.hasOwn(filters, id)) {
     filters[id] = value
-    $('#scope').innerHTML = scope()
-    $('#results').innerHTML = list(all)
+    if (id === 'query') {
+      const wrap = e.target.closest('.ft-search-wrap')
+      const clearBtn = wrap?.querySelector('.ft-search-clear')
+      if (value && !clearBtn && wrap) {
+        wrap.insertAdjacentHTML(
+          'beforeend',
+          btn('clear-query', '<svg class="ft-ico ft-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>', 'ft-search-clear', `aria-label="${esc(t('Suche löschen|Aramayı temizle|Clear search'))}"`),
+        )
+      } else if (!value && clearBtn) {
+        clearBtn.remove()
+      }
+    }
+    updateExplorerResults()
   }
 }
 main.onchange = async (e) => {
@@ -165,10 +205,16 @@ function answer(action, arg, s) {
   if (action === 'timer') {
     let n = 60
     const el = $('[data-act=timer]')
+    const labelEl = el.querySelector('.ft-timer-val') || el
     el.disabled = true
+    el.classList.add('is-running')
     timer = setInterval(() => {
-      el.textContent = --n + ' s'
-      if (!n) clearInterval(timer)
+      labelEl.textContent = --n + ' s'
+      if (!n) {
+        clearInterval(timer)
+        el.classList.remove('is-running')
+        el.classList.add('is-done')
+      }
     }, 1000)
     return
   }
@@ -249,6 +295,37 @@ main.onclick = (event) => {
   refresh()
   const topic = (k) => all.find((x) => x.id === k)
   switch (act) {
+    case 'filter-status':
+      filters.status = arg
+      render()
+      main.querySelector(`[data-filter-status="${arg}"]`)?.focus()
+      break
+    case 'clear-query':
+      filters.query = ''
+      render()
+      $('#query')?.focus()
+      break
+    case 'clear-category':
+      filters.category = ''
+      render()
+      $('#category')?.focus()
+      break
+    case 'clear-filters':
+      filters.query = ''
+      filters.status = 'all'
+      filters.category = ''
+      render()
+      $('#query')?.focus()
+      break
+    case 'jump-topics':
+      filters.status = arg || 'all'
+      filters.category = ''
+      filters.query = ''
+      navigate('topics')
+      break
+    case 'jump-review':
+      navigate('review')
+      break
     case 'focus':
       window.DOCUTIS_HISTORY.prior(arg)
       if (storage && isExposed(arg)) {
@@ -262,7 +339,7 @@ main.onclick = (event) => {
     case 'min':
       minutes = Number(arg)
       render()
-      main.querySelector('[data-act="min:' + arg + '"]').focus()
+      main.querySelector('[data-act="min:' + arg + '"]')?.focus()
       break
     case 'daily':
       begin('daily', plan(all, Math.floor(minutes * 1.5)))

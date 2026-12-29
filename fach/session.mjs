@@ -1,6 +1,7 @@
 import { bank, cases, refs } from './data.mjs'
-import { l, t, say, btn, bar, heading, select, date, sourceLinks } from './ui.mjs'
+import { l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, statePill } from './ui.mjs'
 import { plan } from './engine.mjs'
+
 export function reviews(all) {
   const now = new Date()
   const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
@@ -8,56 +9,215 @@ export function reviews(all) {
     .flatMap((x) => x.rows)
     .filter((q) => q.count)
     .sort((a, b) => a.due - b.due)
-  const groups = {
-    today: (q) => q.ready && q.due >= midnight,
-    late: (q) => q.ready && q.due < midnight,
-    unsure: (q) => q.result === 'unsure',
-    wrong: (q) => q.result === 'wrong',
-    future: (q) => !q.ready,
-  }
+
   const oral = all
-    .map((x, i) => ({ ...x.scenario, i: cases.findIndex((c) => c[0].topic === x.id) }))
+    .map((x) => ({ ...x.scenario, i: cases.findIndex((c) => c[0].topic === x.id) }))
     .filter((x) => x.used)
+
+  const dueRows = rows.filter((q) => q.ready)
+  const lateRows = dueRows.filter((q) => q.due < midnight)
+  const todayRows = dueRows.filter((q) => q.due >= midnight)
+
+  // Prevent the exact same due item from appearing confusingly twice across priority lists:
+  // Urgent due items show their wrong/unsure tag inline; non-due wrong/unsure items appear in their own sections.
+  const shownUrgent = new Set(dueRows.map((q) => q.id))
+  const wrongRows = rows.filter((q) => q.result === 'wrong' && !shownUrgent.has(q.id))
+  const unsureRows = rows.filter((q) => q.result === 'unsure' && !shownUrgent.has(q.id))
+  const futureRows = rows.filter((q) => !q.ready && !['wrong', 'unsure'].includes(q.result))
+
+  const renderQueueRow = (q, showResultTag = false) => {
+    const topicName = say(all.find((x) => x.id === q.topic).name)
+    const resultTag =
+      showResultTag && (q.result === 'wrong' || q.result === 'unsure')
+        ? `<span class="ft-pill ft-pill-${q.result === 'wrong' ? 'bad' : 'warn'}">${esc(q.result === 'wrong' ? l('wrong') : l('unsure'))}</span>`
+        : ''
+    return `<div class="ft-row line">
+      <div class="ft-row-body grow">
+        <div class="ft-row-top">
+          <a class="ft-row-title" href="#detail/${q.topic}">${esc(topicName)}</a>
+          ${resultTag}
+        </div>
+        <div class="ft-row-meta">
+          <span class="ft-meta-text">${esc(l(q.skill))}</span>
+          <span class="ft-meta-num">${esc(date(q.due))}</span>
+        </div>
+      </div>
+      <div class="ft-row-end">
+        ${btn('one:' + q.id, `<span>${esc(l('review'))}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`, 'ft-btn-quiet ft-btn-quiet-warn', `aria-label="${esc(l('review'))} · ${esc(topicName)}"`)}
+      </div>
+    </div>`
+  }
+
+  const renderSection = (key, items, tone = 'muted', showTag = false, collapsible = false) => {
+    if (!items.length) return ''
+    const listHtml = `<div class="ft-surface-list">${items.map((q) => renderQueueRow(q, showTag)).join('')}</div>`
+    if (collapsible) {
+      return `<details class="ft-review-disclosure">
+        <summary>
+          <span class="ft-review-summary-label">${esc(l(key))}</span>
+          <span class="ft-pill ft-pill-${tone}">${items.length}</span>
+        </summary>
+        <div class="ft-disclosure-list">${listHtml}</div>
+      </details>`
+    }
+    return `<section class="ft-review-section">
+      <div class="ft-review-head">
+        <h2>${esc(l(key))}</h2>
+        <span class="ft-pill ft-pill-${tone}">${items.length}</span>
+      </div>
+      ${listHtml}
+    </section>`
+  }
+
   const oralSection = oral.length
-    ? heading(l('oral')) +
-      oral
-        .map(
-          (x) =>
-            `<div class="row line"><div class="grow">${say(x.name)}<small>${l('self')} · ${l(x.state)} · ${date(x.due)}</small></div>${btn('oral:' + x.i, l('review'))}</div>`,
-        )
-        .join('')
-    : ''
-  return (
-    (rows.some((q) => q.ready) ? btn('due', l('review') + ' →', 'primary') : '') +
-    Object.entries(groups)
-      .map(([key, test]) => {
-        const selected = rows.filter(test)
-        return (
-          heading(l(key) + ' · ' + selected.length) +
-          (selected
+    ? `<section class="ft-review-section">
+        <div class="ft-review-head">
+          <h2>${esc(l('oral'))}</h2>
+          <span class="ft-pill ft-pill-info">${oral.length}</span>
+        </div>
+        <div class="ft-surface-list">
+          ${oral
             .map(
-              (q) => `<div class="row line"><div class="grow">
-  <a href="#detail/${q.topic}">${say(all.find((x) => x.id === q.topic).name)}</a><small>${l(q.skill)} · ${date(q.due)}</small></div>
-  ${btn('one:' + q.id, l('review'))}</div>`,
+              (x) => `<div class="ft-row line">
+                <div class="ft-row-body grow">
+                  <div class="ft-row-top"><strong class="ft-row-title-plain">${esc(say(x.name))}</strong></div>
+                  <div class="ft-row-meta">
+                    <span class="ft-meta-text">${esc(l('self'))}</span>
+                    <span class="ft-meta-text">${esc(l(x.state))}</span>
+                    <span class="ft-meta-num">${esc(date(x.due))}</span>
+                  </div>
+                </div>
+                <div class="ft-row-end">${btn('oral:' + x.i, `<span>${esc(l('review'))}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`, 'ft-btn-quiet')}</div>
+              </div>`,
             )
-            .join('') || `<small>${l('empty')}</small>`)
-        )
-      })
-      .join('') +
-    oralSection
-  )
+            .join('')}
+        </div>
+      </section>`
+    : ''
+
+  if (!rows.length && !oral.length) {
+    return `<section class="panel ft-empty-state ft-empty-positive">
+      <div class="ft-empty-ico ft-empty-ico-ok">${icon('checkCircle', 'ft-ico ft-ico-lg')}</div>
+      <h2>${esc(t('Aktuell keine Wiederholungen fällig|Şu an bekleyen tekrar yok|No reviews due right now'))}</h2>
+      <p class="muted">${esc(t('Sobald du Fragen bearbeitest, plant Docutis deine nächsten Wiederholungen automatisch nach Abrufsicherheit ein.|Soruları çözdükçe Docutis bir sonraki tekrarlarını hatırlama güvenine göre otomatik planlar.|As soon as you practise questions, Docutis automatically schedules upcoming reviews based on recall strength.'))}</p>
+      <div class="ft-empty-actions">
+        ${btn('daily', `<span>${esc(l('practice'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary ft-cta')}
+        <a class="ft-btn-secondary button" href="#topics">${esc(t('Themen entdecken|Konuları keşfet|Browse topics'))}</a>
+      </div>
+    </section>`
+  }
+
+  const urgentCount = dueRows.length
+  const actionCount = urgentCount + wrongRows.length + unsureRows.length
+
+  const topBanner = urgentCount
+    ? `<section class="panel ft-review-hero">
+        <div class="ft-review-hero-copy">
+          <span class="ft-kicker kicker">${esc(t('Fällige Wiederholungen|Zamanı gelen tekrarlar|Due for review'))}</span>
+          <h2>${urgentCount} ${esc(urgentCount === 1 ? t('Aufgabe bereit|soru hazır|item ready') : t('Aufgaben bereit|soru hazır|items ready'))}</h2>
+          <p class="muted">${
+            lateRows.length
+              ? `${lateRows.length} ${esc(l('late'))}` + (todayRows.length ? ` · ${todayRows.length} ${esc(l('today'))}` : '')
+              : `${todayRows.length} ${esc(l('today'))}`
+          }</p>
+        </div>
+        ${btn('due', `<span>${esc(l('review'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary ft-cta')}
+      </section>`
+    : `<section class="panel ft-review-calm">
+        <div class="ft-review-calm-ico">${icon('checkCircle', 'ft-ico')}</div>
+        <div class="grow">
+          <strong>${esc(t('Heute ist nichts überfällig oder fällig|Bugün için geciken veya bekleyen tekrar yok|Nothing is due or overdue today'))}</strong>
+          <small>${
+            futureRows.length
+              ? `${futureRows.length} ${esc(t('kommende Wiederholungen eingeplant|yaklaşan tekrar planlandı|upcoming reviews scheduled'))}`
+              : esc(t('Du kannst jederzeit neue Themen oder Lücken trainieren.|İstediğin zaman yeni konular veya eksikler çalışabilirsin.|You can practise new topics or gaps anytime.'))
+          }</small>
+        </div>
+        ${btn('daily', esc(l('practice')), 'ft-btn-secondary')}
+      </section>`
+
+  return `${topBanner}
+    ${renderSection('late', lateRows, 'bad', true, false)}
+    ${renderSection('today', todayRows, 'warn', true, false)}
+    ${renderSection('wrong', wrongRows, 'bad', false, false)}
+    ${renderSection('unsure', unsureRows, 'warn', false, false)}
+    ${renderSection('future', futureRows, 'muted', false, actionCount > 0)}
+    ${oralSection}`
 }
+
 export function exams(all) {
   const count = plan(all, 20, (r) => r.options).length
   const nums = [5, 10, 20].filter((n) => n <= count)
   const scenarios = cases.map((c, i) => [i, t('Fall|Olgu|Case') + ' ' + (i + 1)])
-  return `<div class="cols"><section class="panel"><h2>${l('quick')}</h2>
- <p class="space">${t('Gemischte Auswahlfragen. Rückmeldung erst am Ende. Bereits bearbeitete Fragen können wiederkehren.|Karışık çoktan seçmeli sorular. Geri bildirim sınav sonunda verilir. Önceki sorular tekrar çıkabilir.|Mixed single best answers. Feedback at the end. Previous questions may recur.')}</p>
- <div class="wrap space">${nums.map((n) => btn('exam:' + n, n + ' ' + t('Fragen|soru|questions'))).join('') || l('empty')}</div>
- </section><section class="panel"><h2>${l('case')}</h2>
- <p class="space">${t('Fiktive Fälle in Etappen. Antworte frei und vergleiche danach mit der Musterlösung. Mündlich mit optionaler Bedenkzeit.|Kurgusal olguları adım adım çöz. Yanıtını örnekle karşılaştır. Sözlüde isteğe bağlı süre kullanabilirsin.|Work through fictional cases in stages. Give your own answer, then compare with the model. Optional timer in oral mode.')}</p>
- <div class="wrap space">${select('scenario', l('case'), scenarios, 0)}${btn('case', l('case'))}${btn('oral', l('oral'), 'primary')}</div></section></div>`
+
+  return `<div class="ft-exam-intro">
+    <p class="muted">${esc(t('Drei Prüfungsformate zur realitätsnahen Vorbereitung. Fall- und mündliche Prüfung greifen auf dieselben 15 fiktiven Etappenfälle zu.|Gerçekçi hazırlık için üç sınav formatı. Olgu sınavı ve sözlü sınav aynı 15 aşamalı kurgusal olguyu kullanır.|Three exam formats for structured preparation. Case exam and oral exam draw from the same 15 staged fictional cases.'))}</p>
+  </div>
+  <div class="ft-exam-grid">
+    <section class="panel ft-exam-card ft-exam-card-primary">
+      <div class="ft-exam-head">
+        <span class="ft-exam-ico">${icon('clipboard', 'ft-ico')}</span>
+        <span class="ft-pill ft-pill-info">${esc(t('Auswahlfragen|Çoktan seçmeli|Single best answer'))}</span>
+      </div>
+      <h2>${esc(l('quick'))}</h2>
+      <p class="ft-exam-desc">${esc(t('Gemischte Auswahlfragen aus verfügbaren Themen. Rückmeldung erst am Ende. Bereits bearbeitete Fragen können wiederkehren.|Mevcut konulardan karışık çoktan seçmeli sorular. Geri bildirim sınav sonunda verilir. Önceki sorular tekrar çıkabilir.|Mixed single best answers across available topics. Feedback is deferred until the end. Previous questions may recur.'))}</p>
+      <ul class="ft-exam-facts">
+        <li>${esc(t('Rückmeldung erst nach Abgabe|Geri bildirim sınav sonunda|Deferred feedback at end'))}</li>
+        <li>${esc(t('Wähle 5, 10 oder 20 Fragen|5, 10 veya 20 soru seç|Choose 5, 10 or 20 questions'))}</li>
+      </ul>
+      <div class="ft-exam-actions">
+        ${
+          nums.length
+            ? `<div class="ft-exam-sizes">${nums
+                .map((n, idx) =>
+                  btn(
+                    'exam:' + n,
+                    `<span>${n} ${esc(t('Fragen|soru|questions'))}</span>`,
+                    idx === 0 ? 'primary' : 'ft-btn-secondary',
+                  ),
+                )
+                .join('')}</div>`
+            : `<p class="muted">${esc(l('empty'))}</p>`
+        }
+      </div>
+    </section>
+
+    <section class="panel ft-exam-card">
+      <div class="ft-exam-head">
+        <span class="ft-exam-ico">${icon('layers', 'ft-ico')}</span>
+        <span class="ft-pill ft-pill-muted">${cases.length} ${esc(t('Fälle|olgu|cases'))}</span>
+      </div>
+      <h2>${esc(l('case'))}</h2>
+      <p class="ft-exam-desc">${esc(t('Fiktive klinische Fälle in Etappen. Formuliere deine Antwort frei und vergleiche sie anschließend mit der Musterlösung.|Aşamalı kurgusal klinik olgular. Yanıtını kendi cümlelerinle oluştur, ardından örnek çözümle karşılaştır.|Staged fictional clinical cases. Formulate your answer freely, then compare with the model answer.'))}</p>
+      <ul class="ft-exam-facts">
+        <li>${esc(t('Freie Antwort · Selbsteinschätzung|Serbest yanıt · Öz değerlendirme|Free recall · Self-assessment'))}</li>
+        <li>${esc(t('Gleiche 15 Fälle wie in der mündlichen Prüfung|Sözlü sınavla aynı 15 olgu bankası|Shared 15-case bank with oral mode'))}</li>
+      </ul>
+      <div class="ft-exam-actions ft-exam-stack">
+        <label class="ft-field-label" for="scenario">${esc(t('Fall auswählen|Olgu seç|Select case'))}</label>
+        ${select('scenario', l('case'), scenarios, 0, 'ft-select')}
+        ${btn('case', `<span>${esc(t('Fallprüfung starten|Olgu sınavını başlat|Start case exam'))}</span>${icon('arrowRight', 'ft-ico ft-ico-xs')}`, 'ft-btn-secondary full')}
+      </div>
+    </section>
+
+    <section class="panel ft-exam-card">
+      <div class="ft-exam-head">
+        <span class="ft-exam-ico ft-exam-ico-accent">${icon('mic', 'ft-ico')}</span>
+        <span class="ft-pill ft-pill-warn">${esc(t('Mit 60-s-Timer|60 sn süreli|Optional 60 s timer'))}</span>
+      </div>
+      <h2>${esc(l('oral'))}</h2>
+      <p class="ft-exam-desc">${esc(t('Prüfungsgespräch mit schrittweisen Nachfragen, optionaler 60-Sekunden-Bedenkzeit und typischen Fallstricken.|Adım adım ek sorular, isteğe bağlı 60 saniye düşünme süresi ve sık hatalarla sözlü sınav provası.|Examiner-style progression with follow-up prompts, optional 60-second thinking timer and common pitfalls.'))}</p>
+      <ul class="ft-exam-facts">
+        <li>${esc(t('Optionale Bedenkzeit (60 s)|İsteğe bağlı düşünme süresi (60 sn)|Optional thinking timer (60 s)'))}</li>
+        <li>${esc(t('Nutzt den oben ausgewählten Fall|Yukarıda seçilen olguyu kullanır|Uses the selected case scenario'))}</li>
+      </ul>
+      <div class="ft-exam-actions">
+        ${btn('oral', `<span>${esc(t('Mündliche Prüfung starten|Sözlü sınavı başlat|Start oral exam'))}</span>${icon('arrowRight', 'ft-ico ft-ico-xs')}`, 'primary full ft-cta')}
+      </div>
+    </section>
+  </div>`
 }
+
 // One permutation per attempt. Switching locales must preserve choice indices.
 export function order(q, run) {
   let seed = 0
@@ -70,61 +230,147 @@ export function order(q, run) {
   }
   return indexes
 }
+
 export const correct = (q, pick) => q.options[pick][0] === q.a[0]
+
 const rated = (k) =>
   k === 'wrong'
     ? t('Falsch|Yanlış|Incorrect')
     : k === 'self'
       ? t('Selbst als richtig bewertet|Kendi değerlendirmem doğru|Self-rated correct')
       : l(k)
-function feedback(q, e) {
-  return `<div class="feedback">${e.rating ? '<strong>' + rated(e.rating) + '</strong>' : ''}
- ${e.pick != null ? '<p>' + t('Deine Wahl|Seçimin|Your choice') + ' · ' + say(q.options[e.pick]) + '</p>' : ''}
- <p><b>${t('Kernaussage|Temel nokta|Key point')}</b> · ${say(q.a)}</p>
- ${q.oral ? `<p>${t('Ergänzung|Ek bilgi|Additional point')} · ${say(q.extra)}</p><p>${t('Häufiger Fehler|Sık hata|Common mistake')} · ${say(q.pitfall)}</p>` : '<p>' + say(q.why) + '</p>'}
- <small class="space">${sourceLinks(q, refs)}</small></div>`
+
+const ratingMeta = (k) => {
+  if (k === 'right') return { tone: 'ok', ico: 'checkCircle' }
+  if (k === 'wrong') return { tone: 'bad', ico: 'xCircle' }
+  if (k === 'unsure') return { tone: 'warn', ico: 'helpCircle' }
+  if (k === 'self') return { tone: 'info', ico: 'checkCircle' }
+  return { tone: 'muted', ico: 'book' }
 }
+
+function feedback(q, e) {
+  const rm = ratingMeta(e.rating)
+  return `<div class="feedback ft-feedback ft-feedback-${rm.tone}">
+    ${
+      e.rating
+        ? `<div class="ft-verdict ft-verdict-${rm.tone}">${icon(rm.ico, 'ft-ico ft-ico-sm')}<strong>${esc(rated(e.rating))}</strong></div>`
+        : ''
+    }
+    ${
+      e.pick != null
+        ? `<div class="ft-fb-block ft-fb-choice"><span class="ft-fb-label">${esc(t('Deine Wahl|Seçimin|Your choice'))}</span><p>${esc(say(q.options[e.pick]))}</p></div>`
+        : ''
+    }
+    <div class="ft-fb-block ft-fb-key">
+      <span class="ft-fb-label">${esc(t('Kernaussage|Temel nokta|Key point'))}</span>
+      <p><strong>${esc(say(q.a))}</strong></p>
+    </div>
+    ${
+      q.oral
+        ? `<div class="ft-fb-block"><span class="ft-fb-label">${esc(t('Ergänzung|Ek bilgi|Additional point'))}</span><p>${esc(say(q.extra))}</p></div>
+           <div class="ft-fb-block ft-fb-pitfall"><span class="ft-fb-label">${esc(t('Häufiger Fehler|Sık hata|Common mistake'))}</span><p>${esc(say(q.pitfall))}</p></div>`
+        : `<div class="ft-fb-block"><span class="ft-fb-label">${esc(t('Begründung|Gerekçe|Reasoning'))}</span><p>${esc(say(q.why))}</p></div>`
+    }
+    <div class="ft-fb-sources">
+      <span class="ft-fb-label">${esc(t('Quelle|Kaynak|Source'))}</span>
+      <div class="ft-source-list">${sourceLinks(q, refs)}</div>
+    </div>
+  </div>`
+}
+
 export function exercise(s) {
-  const e = s.queue[s.index],
-    q = bank.get(e.id),
-    exam = s.mode === 'exam'
+  const e = s.queue[s.index]
+  const q = bank.get(e.id)
+  const exam = s.mode === 'exam'
   const mode = q.oral ? l(s.mode) : exam ? l('quick') : l('practice')
   const fiction = t('Fiktive Übung|Kurgusal alıştırma|Fictional exercise')
-  return `<article class="session"><div class="head"><h2>${mode} · ${s.index + 1}/${s.queue.length}</h2>
- ${btn('pause', t('Pausieren|Ara ver|Pause'))}</div>
- ${bar(s.index + Number(!!e.rating), s.queue.length)}
- <div class="panel"><div class="kicker">${fiction}</div>
- ${
-   q.oral
-     ? '<p class="space">' +
-       say(q.intro) +
-       '</p>' +
-       s.queue
-         .slice(0, s.index)
-         .map((r) => '<small class="space">' + say(bank.get(r.id).q) + '</small>')
-         .join('')
-     : ''
- }
- <h2>${say(q.q)}</h2>
- ${
-   !e.revealed
-     ? q.options
-       ? order(q, s.run)
-           .map((i) => btn('pick:' + i, say(q.options[i]), 'answer'))
-           .join('') + btn('rate:unsure', l('unsure'), 'space')
-       : `<p class="muted">${t('Antworte zuerst laut oder in Gedanken.|Önce sesli veya içinden yanıtla.|Answer aloud or silently first.')}</p>
- <div class="wrap space">${s.mode === 'oral' ? btn('timer', '60 s') : ''}${btn('reveal', t('Antwort anzeigen|Yanıtı göster|Show answer'), 'primary')}</div>`
-     : feedback(q, e) +
-       (e.rating
-         ? btn('next', s.index + 1 === s.queue.length ? l('finish') : l('next') + ' →', 'primary')
-         : `<strong>${l('self')}</strong><div class="wrap space">${btn('rate:wrong', rated('wrong'))}${btn('rate:unsure', l('unsure'))}${btn('rate:self', l('right'))}</div>`)
- }
- </div></article>`
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F']
+  const prevPrompts = q.oral ? s.queue.slice(0, s.index) : []
+
+  const optionsBlock = () => {
+    const idxOrder = order(q, s.run)
+    return `<div class="ft-options" role="group" aria-label="${esc(t('Antwortmöglichkeiten|Yanıt seçenekleri|Answer choices'))}">
+      ${idxOrder
+        .map(
+          (i, pos) =>
+            btn(
+              'pick:' + i,
+              `<span class="ft-opt-key" aria-hidden="true">${letters[pos] || pos + 1}</span><span class="ft-opt-text">${esc(say(q.options[i]))}</span>`,
+              'answer ft-answer',
+            ),
+        )
+        .join('')}
+    </div>
+    <div class="ft-question-foot">
+      ${btn('rate:unsure', `${icon('helpCircle', 'ft-ico ft-ico-xs')}<span>${esc(l('unsure'))}</span>`, 'ft-btn-ghost')}
+      ${exam ? `<span class="ft-exam-hint">${esc(t('Rückmeldung erst am Ende|Geri bildirim sonda|Feedback at end'))}</span>` : ''}
+    </div>`
+  }
+
+  const oralHeaderBlock = q.oral
+    ? `<div class="ft-oral-case">
+        <span class="ft-fb-label">${esc(t('Klinischer Fall|Klinik olgu|Clinical case'))}</span>
+        <p>${esc(say(q.intro))}</p>
+      </div>
+      ${
+        prevPrompts.length
+          ? `<details class="ft-oral-history">
+              <summary>${esc(t('Vorherige Fragen|Önceki sorular|Previous prompts'))} (${prevPrompts.length})</summary>
+              <ol class="ft-oral-prev-list">${prevPrompts.map((r) => `<li>${esc(say(bank.get(r.id).q))}</li>`).join('')}</ol>
+            </details>`
+          : ''
+      }`
+    : ''
+
+  return `<article class="session ft-session">
+    <div class="ft-session-bar">
+      <div class="ft-session-meta">
+        <span class="ft-session-mode">${esc(mode)}</span>
+        <span class="ft-session-counter">${s.index + 1} / ${s.queue.length}</span>
+      </div>
+      ${btn('pause', `${icon('pause', 'ft-ico ft-ico-xs')}<span>${esc(t('Pausieren|Ara ver|Pause'))}</span>`, 'ft-btn-quiet')}
+    </div>
+    <div class="ft-session-progress">${bar(s.index + Number(!!e.rating), s.queue.length, 'accent')}</div>
+    <div class="panel ft-question-card">
+      <div class="ft-question-eyebrow">
+        <span class="kicker ft-kicker">${esc(fiction)}</span>
+        ${q.oral ? `<span class="ft-stage-badge">${esc(t('Etappe|Aşama|Stage'))} ${s.index + 1}</span>` : ''}
+      </div>
+      ${oralHeaderBlock}
+      <h2 class="ft-question-prompt">${esc(say(q.q))}</h2>
+      ${
+        !e.revealed
+          ? q.options
+            ? optionsBlock()
+            : `<p class="ft-recall-hint">${esc(t('Formuliere deine Antwort zuerst laut oder in Gedanken.|Yanıtını önce sesli veya içinden oluştur.|Formulate your answer aloud or silently first.'))}</p>
+              <div class="ft-recall-actions">
+                ${s.mode === 'oral' ? btn('timer', `${icon('clock', 'ft-ico ft-ico-sm')}<span class="ft-timer-val">60 s</span>`, 'ft-btn-secondary ft-timer-btn') : ''}
+                ${btn('reveal', `<span>${esc(t('Antwort anzeigen|Yanıtı göster|Show answer'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary ft-cta')}
+              </div>`
+          : `${feedback(q, e)}
+            ${
+              e.rating
+                ? `<div class="ft-next-bar">${btn('next', `<span>${esc(s.index + 1 === s.queue.length ? l('finish') : l('next'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary full ft-cta')}</div>`
+                : `<div class="ft-self-rate">
+                    <span class="ft-fb-label">${esc(l('self'))}</span>
+                    <div class="ft-self-grid">
+                      ${btn('rate:wrong', `${icon('xCircle', 'ft-ico ft-ico-sm')}<span>${esc(rated('wrong'))}</span>`, 'ft-rate-btn ft-rate-bad')}
+                      ${btn('rate:unsure', `${icon('helpCircle', 'ft-ico ft-ico-sm')}<span>${esc(l('unsure'))}</span>`, 'ft-rate-btn ft-rate-warn')}
+                      ${btn('rate:self', `${icon('checkCircle', 'ft-ico ft-ico-sm')}<span>${esc(l('right'))}</span>`, 'ft-rate-btn ft-rate-ok')}
+                    </div>
+                  </div>`
+            }`
+      }
+    </div>
+  </article>`
 }
+
 export function summary(s, all) {
   const first = s.queue.filter((e, i) => s.queue.findIndex((x) => x.id === e.id) === i)
-  const correct = first.filter((x) => x.rating === 'right').length
-  const self = first.filter((x) => x.rating === 'self').length
+  const rightCount = first.filter((x) => x.rating === 'right').length
+  const selfCount = first.filter((x) => x.rating === 'self').length
+  const wrongCount = first.filter((x) => x.rating === 'wrong').length
+  const unsureCount = first.filter((x) => x.rating === 'unsure').length
   const gaps = first.filter((x) => ['wrong', 'unsure'].includes(x.rating))
   const find = (e) => all.find((x) => x.id === bank.get(e.id).topic)
   const describe = (e) => say(find(e).name) + ' · ' + l(bank.get(e.id).skill)
@@ -132,12 +378,71 @@ export function summary(s, all) {
     .map((e) => (bank.get(e.id).oral ? find(e).scenario : find(e)).rows.find((r) => r.id === e.id))
     .filter(Boolean)
     .sort((a, b) => a.due - b.due)[0]
-  return `<article class="session">${heading(t('Auswertung|Sonuçlar|Summary'))}
- <div class="panel"><h3>${first.length} ${t('Aufgaben|soru|tasks')}</h3>
- <p>${l('right')} · ${correct} &nbsp; ${l('self')} ✓ · ${self} &nbsp; ${l('review')} · ${gaps.length}</p>
- ${s.improved?.length ? '<p>' + t('Erneut richtig beantwortet|Bu kez doğru|Now correct') + ' · ' + s.improved.map(describe).join(', ') + '</p>' : ''}
- ${next ? '<p>' + l('review') + ' · ' + date(next.due) + ' · ' + say(all.find((x) => x.id === next.topic).name) + ' · ' + l(next.skill) + '</p>' : ''}
- ${gaps.length ? '<p>' + l('review') + ' · ' + [...new Set(gaps.map(describe))].join(', ') + '</p>' : ''}
- <a class="button space" href="#home">${l('home')}</a></div>
- ${first.map((e) => `<details class="line" ${s.mode === 'exam' ? 'open' : ''}><summary>${describe(e)} · ${rated(e.rating)}</summary><b>${say(bank.get(e.id).q)}</b>${feedback(bank.get(e.id), e)}</details>`).join('')}</article>`
+
+  return `<article class="session ft-session ft-summary">
+    ${heading(t('Auswertung|Sonuçlar|Summary'), '', `${first.length} ${esc(first.length === 1 ? t('Aufgabe|soru|task') : t('Aufgaben|soru|tasks'))}`)}
+    <div class="panel ft-summary-card">
+      <div class="ft-summary-metrics">
+        <div class="ft-sum-tile ft-sum-ok">
+          <strong>${rightCount}</strong>
+          <small>${esc(t('Unabhängig richtig|Yardımsız doğru|Independently correct'))}</small>
+        </div>
+        <div class="ft-sum-tile ft-sum-info">
+          <strong>${selfCount}</strong>
+          <small>${esc(l('self'))}</small>
+        </div>
+        <div class="ft-sum-tile ft-sum-bad">
+          <strong>${wrongCount}</strong>
+          <small>${esc(t('Falsch|Yanlış|Incorrect'))}</small>
+        </div>
+        <div class="ft-sum-tile ft-sum-warn">
+          <strong>${unsureCount}</strong>
+          <small>${esc(l('unsure'))}</small>
+        </div>
+      </div>
+
+      <div class="ft-summary-notes">
+        ${
+          s.improved?.length
+            ? `<div class="ft-sum-note ft-sum-note-ok">${icon('checkCircle', 'ft-ico ft-ico-sm')}<div><strong>${esc(t('Erneut richtig beantwortet|Bu kez doğru|Now correct'))}</strong><p>${esc(s.improved.map(describe).join(', '))}</p></div></div>`
+            : ''
+        }
+        ${
+          next
+            ? `<div class="ft-sum-note">${icon('clock', 'ft-ico ft-ico-sm')}<div><strong>${esc(t('Nächste Wiederholung|Sonraki tekrar|Next scheduled review'))}</strong><p>${esc(date(next.due))} · ${esc(say(all.find((x) => x.id === next.topic).name))} · ${esc(l(next.skill))}</p></div></div>`
+            : ''
+        }
+        ${
+          gaps.length
+            ? `<div class="ft-sum-note ft-sum-note-warn">${icon('target', 'ft-ico ft-ico-sm')}<div><strong>${esc(t('Weiterer Wiederholungsbedarf|Tekrar gerektiren alanlar|Remaining review focus'))}</strong><p>${esc([...new Set(gaps.map(describe))].join(', '))}</p></div></div>`
+            : ''
+        }
+      </div>
+
+      <div class="ft-summary-actions">
+        <a class="button primary ft-cta" href="#home">${esc(l('home'))}${icon('arrowRight', 'ft-ico ft-ico-sm')}</a>
+        ${gaps.length ? `<a class="button ft-btn-secondary" href="#review">${esc(l('review'))}</a>` : `<a class="button ft-btn-secondary" href="#topics">${esc(l('topics'))}</a>`}
+      </div>
+    </div>
+
+    <div class="ft-summary-review-list">
+      <h3 class="ft-subhead">${esc(t('Aufgaben im Detail|Soru ayrıntıları|Question review'))}</h3>
+      ${first
+        .map((e) => {
+          const rm = ratingMeta(e.rating)
+          const qObj = bank.get(e.id)
+          return `<details class="ft-review-item" ${s.mode === 'exam' ? 'open' : ''}>
+            <summary>
+              <span class="ft-review-item-title">${esc(describe(e))}</span>
+              <span class="ft-pill ft-pill-${rm.tone}">${icon(rm.ico, 'ft-ico ft-ico-xs')}${esc(rated(e.rating))}</span>
+            </summary>
+            <div class="ft-review-item-body">
+              <p class="ft-review-q">${esc(say(qObj.q))}</p>
+              ${feedback(qObj, e)}
+            </div>
+          </details>`
+        })
+        .join('')}
+    </div>
+  </article>`
 }

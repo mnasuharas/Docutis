@@ -1,66 +1,229 @@
 import { groups, framework } from './curriculum.mjs'
-import { l, t, say, lang, priority, btn, bar, heading, select, date, esc } from './ui.mjs'
+import { l, t, say, lang, priority, btn, bar, heading, select, date, esc, icon, statePill, stateTone } from './ui.mjs'
 import { plan } from './engine.mjs'
 import { cases } from './data.mjs'
+
 export const filters = { query: '', status: 'all', category: '', sort: 'rank' }
+
 const action = (x) => l({ open: 'start', solid: 'deepen', review: 'review' }[x.state] || 'resume')
 const count = (x) => x.skills.filter((s) => s.used).length
 const reason = (q) => (q.ready ? l('due') : q.gap ? l(q.result) : q.count ? l('deepen') : l('open'))
-function line(x, q) {
+const reasonTone = (q) => (q.ready ? 'warn' : q.gap ? (q.result === 'wrong' ? 'bad' : 'warn') : q.count ? 'info' : 'muted')
+
+function topicRow(x, q) {
   const name = say(x.name)
-  return `<div class="row line"><div class="grow"><a href="#detail/${x.id}">${name}</a>
- <small>${x.priority === 1 ? priority(1) + ' · ' : ''}${q ? reason(q) + ' · ' + l(q.skill) : l(x.state)}</small>
- ${x.rows.length ? bar(count(x), x.skills.length) : ''}</div>
- ${x.rows.length ? btn(q ? 'one:' + q.id : 'topic:' + x.id, action(x), '', `aria-label="${action(x)} · ${name}"`) : ''}</div>`
+  const hasTasks = x.rows.length > 0
+  const practised = count(x)
+  const totalSkills = x.skills.length
+  const pct = totalSkills ? Math.round((practised / totalSkills) * 100) : 0
+  const tone = q ? reasonTone(q) : stateTone(x.state)
+  const statusText = q ? reason(q) : l(x.state)
+  const isPending = !hasTasks
+  const actLabel = action(x)
+  const btnTone = x.state === 'review' ? 'ft-btn-quiet ft-btn-quiet-warn' : x.state === 'open' ? 'ft-btn-subtle-link' : 'ft-btn-quiet'
+
+  return `<div class="ft-row line${isPending ? ' ft-row-pending' : ''}">
+  <div class="ft-row-body grow">
+    <div class="ft-row-top">
+      <a class="ft-row-title" href="#detail/${x.id}">${esc(name)}</a>
+      ${x.priority === 1 ? `<span class="ft-tag ft-tag-core">${esc(priority(1))}</span>` : ''}
+    </div>
+    <div class="ft-row-meta">
+      <span class="ft-status-inline ft-tone-${tone}"><span class="ft-dot" aria-hidden="true"></span>${esc(statusText)}</span>
+      ${q ? `<span class="ft-meta-text">${esc(l(q.skill))}</span>` : ''}
+      ${hasTasks && !q ? `<span class="ft-meta-num">${practised}/${totalSkills} ${esc(totalSkills === 1 ? t('Kompetenz|yetkinlik|skill') : t('Kompetenzen|yetkinlik|skills'))}</span>` : ''}
+    </div>
+    ${
+      hasTasks
+        ? `<div class="ft-row-bar">${bar(practised, totalSkills, stateTone(x.state))}<span class="ft-bar-label">${pct}%</span></div>`
+        : ''
+    }
+  </div>
+  <div class="ft-row-end">
+    ${
+      hasTasks
+        ? btn(
+            q ? 'one:' + q.id : 'topic:' + x.id,
+            `<span>${esc(actLabel)}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`,
+            btnTone,
+            `aria-label="${esc(actLabel)} · ${esc(name)}"`,
+          )
+        : `<span class="ft-row-chevron" aria-hidden="true">${icon('chevronRight', 'ft-ico ft-ico-sm')}</span>`
+    }
+  </div>
+</div>`
 }
+
 export function dashboard(all, minutes, resume) {
   const available = all.filter((x) => x.rows.length)
   const practiced = available.filter((x) => x.used)
   const skills = available.flatMap((x) => x.skills)
-  const n = skills.filter((s) => s.used).length,
-    total = skills.length
+  const n = skills.filter((s) => s.used).length
+  const total = skills.length
   const pc = total ? Math.floor((n / total) * 1000) / 10 : 0
   const recommended = plan(all, Math.floor(minutes * 1.5))
   const unique = [...new Set(recommended.map((q) => q.topic))].slice(0, 3)
   const q = recommended[0]
-  const stats = [
-    [practiced.length, t('Geübte Themen|Çalışılan konular|Topics practised')],
-    [available.filter((x) => x.state === 'solid').length, l('solid')],
-    [available.filter((x) => x.state === 'review').length, l('review')],
-    [available.length - practiced.length, l('open')],
-    [skills.reduce((n, x) => n + x.ready, 0), t('Fällige Fragen|Bekleyen sorular|Due items')],
+  const qTopic = q ? all.find((x) => x.id === q.topic) : null
+  const dueCount = skills.reduce((sum, x) => sum + x.ready, 0)
+  const solidCount = available.filter((x) => x.state === 'solid').length
+  const reviewCount = available.filter((x) => x.state === 'review').length
+  const openCount = available.length - practiced.length
+  const isNew = n === 0
+
+  const durationControl = `<div class="choices ft-segmented" role="group" aria-label="${esc(t('Trainingsdauer|Çalışma süresi|Session length'))}">${[5, 10, 20]
+    .map((m) =>
+      btn(
+        'min:' + m,
+        m + t(' Min.| dk| min'),
+        'ft-seg-btn',
+        'aria-pressed="' + (minutes === m) + '"',
+      ),
+    )
+    .join('')}</div>`
+
+  const dailyBlock = `<div class="ft-daily-box">
+    <div class="ft-daily-head">
+      <span class="ft-kicker kicker">${esc(t('Dein Training für heute|Bugünkü çalışman|Today’s practice'))}</span>
+      ${q ? `<span class="ft-pill ft-pill-${reasonTone(q)}"><span class="ft-dot" aria-hidden="true"></span>${esc(reason(q))}</span>` : ''}
+    </div>
+    ${
+      q && qTopic
+        ? `<div class="ft-daily-target">
+            <h3 class="ft-daily-topic">${esc(say(qTopic.name))}</h3>
+            <p class="ft-daily-skill">${esc(l(q.skill))} · ${esc(t('Empfohlener Einstieg|Önerilen başlangıç|Recommended focus'))}</p>
+          </div>
+          ${durationControl}
+          <div class="ft-daily-actions">
+            ${btn('daily', `<span>${esc(l('practice'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary full ft-cta')}
+            ${
+              resume
+                ? btn(
+                    'resume',
+                    `${icon('refresh', 'ft-ico ft-ico-sm')}<span>${esc(l('resume'))} · ${resume.index + 1} / ${resume.queue.length}</span>`,
+                    'ft-btn-secondary full',
+                  )
+                : ''
+            }
+          </div>`
+        : `<p class="muted">${esc(l('empty'))}</p>`
+    }
+  </div>`
+
+  const heroLeft = isNew
+    ? `<div class="ft-welcome-intro">
+        <span class="ft-kicker kicker">${esc(t('Facharzt Dermatologie|Dermatoloji Uzmanlık|Dermatology Specialist'))}</span>
+        <h2 class="ft-hero-title">${esc(t('Willkommen im Facharzttraining|Uzmanlık Sınavına Hazırlığa Hoş Geldin|Welcome to Specialist Exam Training'))}</h2>
+        <p class="ft-hero-copy">${esc(t('Starte mit einer kurzen Standortbestimmung und entdecke deine persönlichen Lernschwerpunkte.|Kısa bir seviye tespitiyle başla ve kişisel çalışma önceliklerini keşfet.|Start with a brief baseline session and discover your personal study priorities.'))}</p>
+        <div class="ft-scope-chips" aria-label="${esc(t('Verfügbarer Lernumfang|Mevcut içerik kapsamı|Available learning scope'))}">
+          <span class="ft-scope-chip"><strong>${all.length}</strong> ${esc(l('topics'))}</span>
+          <span class="ft-scope-chip"><strong>${available.length}</strong> ${esc(t('mit Aufgaben|sorulu|with tasks'))}</span>
+          <span class="ft-scope-chip"><strong>${total}</strong> ${esc(t('Lernziele|hedef|objectives'))}</span>
+          <span class="ft-scope-chip"><strong>${cases.length}</strong> ${esc(t('Fallprüfungen|olgu|cases'))}</span>
+        </div>
+      </div>`
+    : `<div class="ft-progress-intro">
+        <div class="ring ft-ring" role="img" aria-label="${esc(l('goals'))}: ${pc.toLocaleString(lang())}%, ${n} ${esc(t('von|/|of'))} ${total}">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ft-ring-track" cx="60" cy="60" r="50"/>
+            <circle class="ft-ring-fill" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${pc} 100"/>
+          </svg>
+          <div class="ft-ring-center">
+            <strong>${pc.toLocaleString(lang())}<span class="ft-ring-unit">%</span></strong>
+            <span class="ft-ring-denom">${n}/${total}</span>
+          </div>
+        </div>
+        <div class="ft-progress-copy">
+          <span class="ft-kicker kicker">${esc(l('goals'))}</span>
+          <h2 class="ft-hero-title">${esc(t('Dein Lernstand|İlerlemen|Your progress'))}</h2>
+          <p class="ft-hero-note">${esc(t('Abdeckung geübter Lernziele, keine Bestehensprognose.|Çalışılan hedeflerin kapsamı, başarı tahmini değildir.|Coverage of practised objectives, not a pass prediction.'))}</p>
+        </div>
+      </div>`
+
+  const statsItems = [
+    { n: practiced.length, label: t('Geübte Themen|Çalışılan konular|Topics practised'), tone: 'info', act: 'jump-topics:all' },
+    { n: solidCount, label: l('solid'), tone: solidCount ? 'ok' : 'muted', act: 'jump-topics:solid' },
+    { n: reviewCount, label: l('review'), tone: reviewCount ? 'warn' : 'muted', act: 'jump-topics:review' },
+    { n: openCount, label: l('open'), tone: 'muted', act: 'jump-topics:open' },
+    { n: dueCount, label: t('Fällige Fragen|Bekleyen sorular|Due items'), tone: dueCount ? 'accent' : 'muted', act: 'jump-review' },
   ]
-  return `<section class="hero panel"><div class="row">
- <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="7"><circle cx="50" cy="50" r="44" stroke="var(--ac-line)"/><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${pc} 100" stroke="var(--ac-action)"/></g></svg><strong>${pc.toLocaleString(lang())}%</strong></div>
- <div><small>${l('goals')} · ${n}/${total}</small><h2>${t('Dein Lernstand|İlerlemen|Your progress')}</h2>
- <small>${n ? t('Abdeckung, keine Bestehensprognose.|Kapsamı gösterir, başarı tahmini değildir.|Coverage, not a pass prediction.') : t('Willkommen! Beginne mit einer kurzen Standortbestimmung.|Hoş geldin! Kısa bir değerlendirmeyle başla.|Welcome! Start with a brief assessment.')}</small></div></div>
- <div><h3>${t('Dein Training für heute|Bugünkü çalışman|Today’s practice')}</h3>
- ${
-   q
-     ? `<small>${reason(q)} · ${say(all.find((x) => x.id === q.topic).name)} · ${l(q.skill)}</small>
- <div class="choices">${[5, 10, 20].map((m) => btn('min:' + m, m + t(' Min.| dk| min'), '', 'aria-pressed="' + (minutes === m) + '"')).join('')}</div>
- ${btn('daily', l('practice') + ' →', 'primary full')}
- ${resume ? btn('resume', l('resume') + ' · ' + (resume.index + 1) + ' / ' + resume.queue.length, 'space full') : ''}`
-     : l('empty')
- }</div></section>
- <div class="stats">${stats.map(([n, name]) => `<div><strong>${n}</strong><small>${name}</small></div>`).join('')}</div>
- <div class="cols"><section>${heading(t('Empfohlen|Öneriler|Recommended'))}
- ${unique
-   .map((id) =>
-     line(
-       all.find((x) => x.id === id),
-       recommended.find((q) => q.topic === id),
-     ),
-   )
-   .join('')}
- </section><section>${heading(n ? t('Direktzugriff|Kısayollar|Shortcuts') : t('Einstieg|Başlangıç|Get started'))}
- ${btn('exam:5', t('Kurztest · 5 Fragen|Kısa test · 5 soru|Quick test · 5 questions'), 'full')}
- <a class="button full space" href="#topics">${t('Alle Themen|Tüm konular|All topics')} · ${all.length}</a>
- <details><summary>${t('Wie wird der Lernstand ermittelt?|İlerleme nasıl hesaplanır?|How is progress measured?')}</summary>
- <small>${t('Jede geübte Kompetenz pro Thema zählt einmal, auch bei Selbsteinschätzung. „Sicher“ setzt vollständige Übung, mindestens zwei verschiedene unabhängig gelöste Auswahlfragen und erneuten Abruf nach mindestens 24 Stunden voraus. Bei weniger als zwei Auswahlfragen bleibt die Einstufung offen. Fällige oder unsichere Antworten haben Vorrang. Lernheuristik für verfügbare Aufgaben.|Her konuda çalışılan her beceri öz değerlendirme dahil bir kez sayılır. Pekişme için tüm soruların çalışılması, en az iki farklı test sorusunun yardımsız doğru yanıtlanması ve en az 24 saat sonra tekrar hatırlanması gerekir. İkiden az test sorusunda bu düzey belirlenemez. Öncelik zamanı gelen ve emin olmadığın sorularda. Yalnızca mevcut sorular dikkate alınır.|Each practised skill per topic counts once, including self-assessment. Secure requires practice on all items, independent success on at least two distinct multiple-choice items and recall after at least 24 hours. It is unavailable with fewer than two such items. Due and uncertain answers take priority. This heuristic considers available tasks only.')}</small></details></section></div>`
+
+  const statsStrip = isNew
+    ? `<div class="ft-stats-welcome">
+        <a class="ft-welcome-link" href="#topics">${icon('book', 'ft-ico ft-ico-sm')}<span><strong>${available.length}</strong> ${esc(t('Themen sofort übbar|konu hemen çalışılabilir|topics ready to practise'))}</span>${icon('chevronRight', 'ft-ico ft-ico-sm')}</a>
+        <a class="ft-welcome-link" href="#exam">${icon('clipboard', 'ft-ico ft-ico-sm')}<span><strong>${cases.length}</strong> ${esc(t('strukturierte Fall- & mündliche Prüfungen|yapılandırılmış olgu ve sözlü sınav|structured case & oral exams'))}</span>${icon('chevronRight', 'ft-ico ft-ico-sm')}</a>
+      </div>`
+    : `<div class="stats ft-stats-strip" role="group" aria-label="${esc(t('Lernübersicht|Öğrenme özeti|Learning summary'))}">${statsItems
+        .map(
+          (item) => `<button type="button" class="ft-stat-cell ft-stat-${item.tone}" data-act="${item.act}">
+            <span class="ft-stat-val"><span class="ft-dot" aria-hidden="true"></span><strong>${item.n}</strong></span>
+            <small>${esc(item.label)}</small>
+          </button>`,
+        )
+        .join('')}</div>`
+
+  return `<section class="hero panel ft-hero${isNew ? ' ft-hero-new' : ' ft-hero-returning'}">
+    ${heroLeft}
+    ${dailyBlock}
+  </section>
+  ${statsStrip}
+  <div class="cols ft-dash-grid">
+    <section class="ft-dash-main">
+      ${heading(
+        t('Empfohlen|Öneriler|Recommended'),
+        `<a class="ft-head-link" href="#topics">${esc(t('Alle ansehen|Tümünü gör|View all'))}${icon('chevronRight', 'ft-ico ft-ico-xs')}</a>`,
+        t('Nächste sinnvolle Themen nach deinem Lernstand|İlerlemene göre sıradaki en uygun konular|Next priority topics based on your learning state'),
+      )}
+      <div class="ft-surface-list">
+        ${unique
+          .map((id) =>
+            topicRow(
+              all.find((x) => x.id === id),
+              recommended.find((q) => q.topic === id),
+            ),
+          )
+          .join('')}
+      </div>
+    </section>
+    <aside class="ft-dash-side">
+      ${heading(n ? t('Direktzugriff|Kısayollar|Shortcuts') : t('Einstieg|Başlangıç|Get started'))}
+      <div class="ft-shortcut-card">
+        <button type="button" class="ft-shortcut-item" data-act="exam:5">
+          <span class="ft-shortcut-ico">${icon('target', 'ft-ico')}</span>
+          <span class="ft-shortcut-copy">
+            <strong>${esc(t('Kurztest · 5 Fragen|Kısa test · 5 soru|Quick test · 5 questions'))}</strong>
+            <small>${esc(t('Gemischte Auswahlfragen, Auswertung am Ende|Karışık çoktan seçmeli, sonuçlar sonda|Mixed single-best-answer, feedback at end'))}</small>
+          </span>
+          ${icon('chevronRight', 'ft-ico ft-ico-sm ft-muted-ico')}
+        </button>
+        <a class="ft-shortcut-item" href="#topics">
+          <span class="ft-shortcut-ico">${icon('book', 'ft-ico')}</span>
+          <span class="ft-shortcut-copy">
+            <strong>${esc(t('Alle Themen|Tüm konular|All topics'))} · ${all.length}</strong>
+            <small>${esc(t('Nach Fachgebiet, Status oder Kürzel filtern|Alan, durum veya kısaltmaya göre filtrele|Filter by field, status or abbreviation'))}</small>
+          </span>
+          ${icon('chevronRight', 'ft-ico ft-ico-sm ft-muted-ico')}
+        </a>
+        <a class="ft-shortcut-item" href="#exam">
+          <span class="ft-shortcut-ico">${icon('mic', 'ft-ico')}</span>
+          <span class="ft-shortcut-copy">
+            <strong>${esc(l('oral'))} &amp; ${esc(l('case'))}</strong>
+            <small>${cases.length} ${esc(t('fiktive Fälle in Etappen|aşamalı kurgusal olgu|staged fictional cases'))}</small>
+          </span>
+          ${icon('chevronRight', 'ft-ico ft-ico-sm ft-muted-ico')}
+        </a>
+      </div>
+      <details class="ft-disclosure">
+        <summary>${esc(t('Wie wird der Lernstand ermittelt?|İlerleme nasıl hesaplanır?|How is progress measured?'))}</summary>
+        <p class="ft-disclosure-body">${esc(t('Jede geübte Kompetenz pro Thema zählt einmal, auch bei Selbsteinschätzung. „Sicher“ setzt vollständige Übung, mindestens zwei verschiedene unabhängig gelöste Auswahlfragen und erneuten Abruf nach mindestens 24 Stunden voraus. Bei weniger als zwei Auswahlfragen bleibt die Einstufung offen. Fällige oder unsichere Antworten haben Vorrang. Lernheuristik für verfügbare Aufgaben.|Her konuda çalışılan her beceri öz değerlendirme dahil bir kez sayılır. Pekişme için tüm soruların çalışılması, en az iki farklı test sorusunun yardımsız doğru yanıtlanması ve en az 24 saat sonra tekrar hatırlanması gerekir. İkiden az test sorusunda bu düzey belirlenemez. Öncelik zamanı gelen ve emin olmadığın sorularda. Yalnızca mevcut sorular dikkate alınır.|Each practised skill per topic counts once, including self-assessment. Secure requires practice on all items, independent success on at least two distinct multiple-choice items and recall after at least 24 hours. It is unavailable with fewer than two such items. Due and uncertain answers take priority. This heuristic considers available tasks only.'))}</p>
+      </details>
+    </aside>
+  </div>`
 }
+
 export const fold = (s) =>
   s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i').replaceAll('ß', 'ss')
+
 export function matches(x, f) {
   const query = fold(f.query.trim())
   const terms = fold([...x.name, x.aliases].join(' '))
@@ -76,6 +239,7 @@ export function matches(x, f) {
       (f.status === 'unsure' && x.rows.some((q) => q.result === 'unsure')))
   )
 }
+
 export function list(all) {
   const f = filters
   const rank = (x) => Math.min(4, ...x.rows.map((q) => q.rank))
@@ -87,42 +251,93 @@ export function list(all) {
     due: (a, b) => (a.due || Infinity) - (b.due || Infinity),
   }
   const rows = all.filter((x) => matches(x, f)).sort(sort[f.sort])
-  return (
-    `<small role="status" class="space">${rows.length} ${rows.length === 1 ? t('Thema|konu|topic') : l('topics')}</small>` +
-    (rows.map((x) => line(x)).join('') || l('empty'))
-  )
+  const hasFilter = Boolean(f.query.trim() || f.category || f.status !== 'all')
+  const meta = `<div class="ft-results-meta">
+    <small role="status" class="ft-results-count">${rows.length} ${rows.length === 1 ? esc(t('Thema|konu|topic')) : esc(t('Themen|konu|topics'))}</small>
+    ${hasFilter ? btn('clear-filters', `${icon('close', 'ft-ico ft-ico-xs')}<span>${esc(t('Filter zurücksetzen|Filtreleri sıfırla|Reset filters'))}</span>`, 'ft-btn-link') : ''}
+  </div>`
+
+  if (!rows.length) {
+    return `${meta}<div class="ft-empty-state">
+      <div class="ft-empty-ico">${icon('search', 'ft-ico ft-ico-lg')}</div>
+      <h3>${esc(l('empty'))}</h3>
+      <p class="muted">${esc(t('Für deine aktuelle Suche oder Filterauswahl wurden keine Themen gefunden.|Mevcut arama veya filtre seçiminle eşleşen konu bulunamadı.|No curriculum topics match your current search or filter selection.'))}</p>
+      ${hasFilter ? btn('clear-filters', esc(t('Alle Themen anzeigen|Tüm konuları göster|Show all topics')), 'ft-btn-secondary space') : ''}
+    </div>`
+  }
+
+  return `${meta}<div class="ft-surface-list">${rows.map((x) => topicRow(x)).join('')}</div>`
 }
+
 export function scope() {
-  return filters.category ? `<small class="space">${say(groups[filters.category])}</small>` : ''
+  if (!filters.category) return ''
+  return `<div class="ft-scope-banner">
+    <span>${esc(say(groups[filters.category]))}</span>
+    ${btn('clear-category', icon('close', 'ft-ico ft-ico-xs'), 'ft-chip-clear', `aria-label="${esc(t('Fachgebiet entfernen|Alan filtresini kaldır|Clear field filter'))}"`)}
+  </div>`
 }
+
 export function explorer(all) {
   const search = t('Thema oder Kürzel suchen|Konu veya kısaltma ara|Search topics or abbreviations')
-  return `<input type="search" id="query" aria-label="${search}" placeholder="${search}" value="${esc(filters.query)}">
- <div class="row filters space">${select(
-   'status',
-   t('Filter|Filtre|Filter'),
-   ['all', 'review', 'unsure', 'open', 'solid', 'core'].map((k) => [k, l(k)]),
-   filters.status,
- )}
- ${select('category', t('Fachgebiet|Alan|Field'), [['', t('Fachgebiet|Alan|Field')], ...Object.entries(groups).map(([id, name]) => [id, say(name)])], filters.category)}
- ${select(
-   'sort',
-   t('Sortierung|Sıralama|Sort'),
-   [
-     ['rank', t('Empfohlen|Önerilen|Recommended')],
-     ['alpha', 'A–Z'],
-     ['progress', t('Lernstand|İlerleme|Progress')],
-     ['last', t('Zuletzt geübt|Son çalışma|Last practised')],
-     ['due', t('Fälligkeit|Tekrar tarihi|Due date')],
-   ],
-   filters.sort,
- )}</div>
- <div id="scope">${scope()}</div><div id="results">${list(all)}</div>`
+  const statusKeys = ['all', 'review', 'unsure', 'open', 'solid', 'core']
+  const statusCounts = Object.fromEntries(
+    statusKeys.map((k) => [k, all.filter((x) => matches(x, { ...filters, status: k })).length]),
+  )
+
+  return `<section class="ft-explorer">
+  <div class="ft-search-wrap">
+    <span class="ft-search-ico" aria-hidden="true">${icon('search', 'ft-ico ft-ico-sm')}</span>
+    <input type="search" id="query" class="ft-search-input" aria-label="${esc(search)}" placeholder="${esc(search)}" value="${esc(filters.query)}" autocomplete="off" spellcheck="false">
+    ${
+      filters.query
+        ? btn('clear-query', icon('close', 'ft-ico ft-ico-sm'), 'ft-search-clear', `aria-label="${esc(t('Suche löschen|Aramayı temizle|Clear search'))}"`)
+        : ''
+    }
+  </div>
+  <div class="ft-filter-rail" role="group" aria-label="${esc(t('Statusfilter|Durum filtresi|Status filter'))}">
+    ${statusKeys
+      .map(
+        (k) =>
+          `<button type="button" class="ft-filter-pill" data-act="filter-status:${k}" data-filter-status="${k}" aria-pressed="${filters.status === k}"><span>${esc(l(k))}</span><span class="ft-pill-count">${statusCounts[k]}</span></button>`,
+      )
+      .join('')}
+  </div>
+  <div class="row filters ft-select-row">
+    ${select(
+      'category',
+      t('Fachgebiet|Alan|Field'),
+      [['', t('Alle Fachgebiete|Tüm alanlar|All fields')], ...Object.entries(groups).map(([id, name]) => [id, say(name)])],
+      filters.category,
+      'ft-select',
+    )}
+    ${select(
+      'sort',
+      t('Sortierung|Sıralama|Sort'),
+      [
+        ['rank', t('Empfohlen|Önerilen|Recommended')],
+        ['alpha', 'A–Z'],
+        ['progress', t('Lernstand|İlerleme|Progress')],
+        ['last', t('Zuletzt geübt|Son çalışma|Last practised')],
+        ['due', t('Fälligkeit|Tekrar tarihi|Due date')],
+      ],
+      filters.sort,
+      'ft-select',
+    )}
+  </div>
+  <div id="scope">${scope()}</div>
+  <div id="results">${list(all)}</div>
+  </section>`
 }
+
 export function detail(x) {
   const id = x.id
-  const link = (href, label) =>
-    `<a class="button" href="${href}" target="_blank" rel="noopener">${label}<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>`
+  const resourceLink = (href, label, sub = '', ico = 'book') =>
+    `<a class="ft-resource-item" href="${href}" target="_blank" rel="noopener">
+      <span class="ft-resource-ico">${icon(ico, 'ft-ico ft-ico-sm')}</span>
+      <span class="ft-resource-copy"><strong>${esc(label)}</strong>${sub ? `<small>${esc(sub)}</small>` : ''}</span>
+      ${icon('external', 'ft-ico ft-ico-xs ft-muted-ico')}
+    </a>`
+
   const training = cases.findIndex((c) => c[0].topic === id)
   const shared = window.DOCUTIS_HISTORY
   const continuity = window.DOCUTIS_CONTINUITY
@@ -134,6 +349,8 @@ export function detail(x) {
       history.repeat ||
       continuity.getCaseState(continuity.readSession(), x.caseId).revealed)
   const available = x.rows.length
+  const practisedSkills = count(x)
+  const totalSkills = x.skills.length
   const prior = x.caseId
     ? shared
         .read()
@@ -154,6 +371,7 @@ export function detail(x) {
       ' ' +
       prior.filter((e) => e.final === 'correct').length
     : ''
+
   const latest = (s) => s.rows.slice().sort((a, b) => b.last - a.last)[0]
   const evidence = (s) => {
     const q = latest(s)
@@ -166,29 +384,152 @@ export function detail(x) {
         : q.wins > 1
           ? t('Abruf bestätigt|Tekrar hatırlandı|Recalled again')
           : l(q.result)
-    return `<small>${result} · ${date(s.last)} → ${date(s.due)}</small>`
+    return `<span class="ft-comp-evidence">${esc(result)} · ${esc(date(s.last))} → ${esc(date(s.due))}</span>`
   }
-  return `
- <p class="space kicker">${say(groups[x.group])} · ${priority(x.priority)}</p>
- <div class="head"><h1>${say(x.name)}</h1>${available ? btn('topic:' + id, action(x) + ' →', 'primary') : ''}</div>
- <small>${training >= 0 ? t('Lernpfad mit Fallprüfung|Olgu sınavlı öğrenme yolu|Pathway with case exam') : available ? t('Teilabdeckung|Kısmi kapsam|Partial coverage') : l('pending')} · ${available} ${available === 1 ? t('Frage|soru|question') : t('Fragen|soru|questions')}</small>
- ${x.gap ? btn('gap:' + id, l('gaps'), 'space') : ''}
- <div class="cols"><div>${available ? heading(t('Kompetenzen|Yetkinlikler|Competencies')) : ''}
- ${x.skills.map((s) => `<div class="row line"><div class="grow"><strong>${l(s.skill)}</strong><small>${l(s.state)} · ${s.used}/${s.rows.length} ${s.count ? ' · ' + s.count + ' ' + (s.count === 1 ? t('Versuch|Deneme|Attempt') : l('sessions')) : ''}</small>${evidence(s)}</div>${btn('skill:' + s.skill, action(s), '', `aria-label="${action(s)} · ${l(s.skill)}"`)}</div>`).join('')}</div>
- <div>${heading(t('Weiterlernen|Çalışmaya devam|Further study'))}<div class="wrap">
- ${training >= 0 ? btn('oral:' + training, l('oral')) : ''}
- ${x.disease ? link('index.html?condition=' + x.disease + '#atlasModule', 'Docutis Atlas') + link('index.html?condition=' + x.disease + '#detail-overview', t('Referenz|Kaynak|Reference')) : ''}
- ${x.caseId ? btn('focus:' + x.caseId, 'Focus<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>') : ''}
- ${['hair', 'nail', 'myco'].includes(x.group) ? link('index.html#hairnailCasesModule', t('Haare & Nägel|Saç ve tırnak|Hair & nails')) : ''}
- ${['onc', 'derm'].includes(x.group) ? link('index.html#dermoscopyAtlasModule', l('derm')) + link('index.html#contrastiveModule', l('dd')) : ''}
- ${['mel', 'bcc', 'scc'].includes(id) ? link('index.html#nachsorgeModule', l('follow')) : ''}
- ${link('index.html#caseModule', t('Fallsammlung|Olgu arşivi|Case library'))}
- ${link('blickdiagnosen.html', t('Blickdiagnosen|Klinikten tanıya|Visual diagnosis'))}</div>
- ${attempts ? `<small class="space">${attempts}</small>` : ''}
- ${studied ? `<small class="space">${t('Focus-Fall bereits bearbeitet · kein Kompetenznachweis.|Focus olgusu önceden açılmış · yeterlilik kanıtı sayılmaz.|Focus case previously encountered · no skill credit.')}</small>` : ''}</div></div>`
+
+  const coverageText =
+    training >= 0
+      ? t('Lernpfad mit Fallprüfung|Olgu sınavlı öğrenme yolu|Pathway with case exam')
+      : available
+        ? t('Teilabdeckung|Kısmi kapsam|Partial coverage')
+        : l('pending')
+
+  const skillVisual = (s) => {
+    const tone = stateTone(s.state)
+    const countLabel = `${s.used}/${s.rows.length}`
+    if (s.rows.length === 1) {
+      // Honest representation for single-item competency: discrete step dot, never a misleading 100% mastery bar.
+      const filled = s.used > 0
+      return `<div class="ft-comp-meter ft-comp-single">
+        <span class="ft-single-dot ft-tone-${filled ? tone : 'muted'}${filled ? ' is-filled' : ''}" aria-hidden="true"></span>
+        <span class="ft-comp-ratio">${countLabel} ${esc(t('Aufgabe|soru|item'))}</span>
+      </div>`
+    }
+    return `<div class="ft-comp-meter">
+      ${bar(s.used, s.rows.length, tone)}
+      <span class="ft-comp-ratio">${countLabel}</span>
+    </div>`
+  }
+
+  return `<div class="ft-detail">
+  <div class="ft-back-bar">
+    <a class="ft-back-link" href="#topics">${icon('arrowLeft', 'ft-ico ft-ico-sm')}<span>${esc(l('topics'))}</span></a>
+  </div>
+  <section class="panel ft-detail-hero">
+    <div class="ft-detail-eyebrow">
+      <span class="ft-kicker kicker">${esc(say(groups[x.group]))}</span>
+      <span class="ft-tag${x.priority === 1 ? ' ft-tag-core' : ''}">${esc(priority(x.priority))}</span>
+    </div>
+    <h1 class="ft-detail-title">${esc(say(x.name))}</h1>
+    <div class="ft-detail-summary">
+      ${statePill(x.state)}
+      <span class="ft-meta-text">${esc(coverageText)}</span>
+      <span class="ft-meta-num">${available} ${esc(available === 1 ? t('Frage|soru|question') : t('Fragen|soru|questions'))}</span>
+      ${
+        available
+          ? `<span class="ft-meta-num">${practisedSkills}/${totalSkills} ${esc(t('Kompetenzen geübt|yetkinlik çalışıldı|skills practised'))}</span>`
+          : ''
+      }
+    </div>
+    ${
+      available
+        ? `<div class="ft-detail-actions">
+            ${btn('topic:' + id, `<span>${esc(action(x))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary ft-cta')}
+            ${x.gap ? btn('gap:' + id, `${icon('target', 'ft-ico ft-ico-sm')}<span>${esc(l('gaps'))}</span>`, 'ft-btn-tonal') : ''}
+          </div>`
+        : `<p class="ft-pending-note">${esc(t('Für dieses Curriculum-Thema sind noch keine Facharztfragen hinterlegt. Du kannst bereits die verknüpften Lernressourcen nutzen.|Bu müfredat konusu için henüz uzmanlık sorusu eklenmedi. Bağlantılı öğrenme kaynaklarını şimdiden kullanabilirsin.|Assessments for this curriculum topic are still in preparation. You can already explore the linked learning resources below.'))}</p>`
+    }
+  </section>
+
+  <div class="cols ft-detail-grid">
+    <section class="ft-detail-main">
+      ${
+        available
+          ? `${heading(
+              t('Kompetenzen|Yetkinlikler|Competencies'),
+              '',
+              t('Nachweis pro klinischer Kompetenz · Einzelfragen begründen noch kein „Sicher“|Her klinik yetkinlik için kanıt · Tek soru henüz pekişme sayılmaz|Evidence per clinical competency · Single items do not establish Secure',
+              ),
+            )}
+            <div class="ft-surface-list ft-comp-list">
+              ${x.skills
+                .map((s) => {
+                  const tone = stateTone(s.state)
+                  const actLabel = action(s)
+                  const cBtnTone = s.state === 'review' ? 'ft-btn-quiet ft-btn-quiet-warn' : s.state === 'open' ? 'ft-btn-subtle-link' : 'ft-btn-quiet'
+                  return `<div class="ft-comp-row line">
+                    <div class="ft-comp-body grow">
+                      <div class="ft-comp-top">
+                        <strong class="ft-comp-name">${esc(l(s.skill))}</strong>
+                        <span class="ft-status-inline ft-tone-${tone}"><span class="ft-dot" aria-hidden="true"></span>${esc(l(s.state))}</span>
+                      </div>
+                      ${skillVisual(s)}
+                      <div class="ft-comp-sub">
+                        <span class="ft-comp-attempts">${s.count ? `${s.count} ${esc(s.count === 1 ? t('Versuch|Deneme|Attempt') : l('sessions'))}` : esc(t('Noch nicht geübt|Henüz çalışılmadı|Not yet practised'))}</span>
+                        ${evidence(s)}
+                      </div>
+                    </div>
+                    <div class="ft-comp-end">
+                      ${btn('skill:' + s.skill, `<span>${esc(actLabel)}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`, cBtnTone, `aria-label="${esc(actLabel)} · ${esc(l(s.skill))}"`)}
+                    </div>
+                  </div>`
+                })
+                .join('')}
+            </div>`
+          : ''
+      }
+    </section>
+    <aside class="ft-detail-side">
+      ${heading(t('Weiterlernen|Çalışmaya devam|Further study'))}
+      <div class="ft-resource-list">
+        ${
+          training >= 0
+            ? `<button type="button" class="ft-resource-item ft-resource-accent" data-act="oral:${training}">
+                <span class="ft-resource-ico">${icon('mic', 'ft-ico ft-ico-sm')}</span>
+                <span class="ft-resource-copy"><strong>${esc(l('oral'))}</strong><small>${esc(t('Fiktiver Prüfungsfall in Etappen|Aşamalı kurgusal sözlü olgu|Staged fictional oral case'))}</small></span>
+                ${icon('chevronRight', 'ft-ico ft-ico-sm ft-muted-ico')}
+              </button>`
+            : ''
+        }
+        ${
+          x.disease
+            ? resourceLink('index.html?condition=' + x.disease + '#atlasModule', 'Docutis Atlas', t('Klinische Übersicht & Bildatlas|Klinik özet ve görsel atlas|Clinical overview & image atlas'), 'book') +
+              resourceLink('index.html?condition=' + x.disease + '#detail-overview', t('Referenz|Kaynak|Reference'), t('Strukturierte Krankheitsseite|Yapılandırılmış hastalık sayfası|Structured disease reference'), 'layers')
+            : ''
+        }
+        ${
+          x.caseId
+            ? `<button type="button" class="ft-resource-item" data-act="focus:${x.caseId}">
+                <span class="ft-resource-ico">${icon('target', 'ft-ico ft-ico-sm')}</span>
+                <span class="ft-resource-copy"><strong>Focus</strong><small>${esc(t('Dermatoskopisches Falltraining|Dermoskopik olgu çalışması|Dermoscopic case practice'))}</small></span>
+                ${icon('external', 'ft-ico ft-ico-xs ft-muted-ico')}
+              </button>`
+            : ''
+        }
+        ${['hair', 'nail', 'myco'].includes(x.group) ? resourceLink('index.html#hairnailCasesModule', t('Haare & Nägel|Saç ve tırnak|Hair & nails'), '', 'layers') : ''}
+        ${
+          ['onc', 'derm'].includes(x.group)
+            ? resourceLink('index.html#dermoscopyAtlasModule', l('derm'), '', 'layers') +
+              resourceLink('index.html#contrastiveModule', l('dd'), '', 'layers')
+            : ''
+        }
+        ${['mel', 'bcc', 'scc'].includes(id) ? resourceLink('index.html#nachsorgeModule', l('follow'), '', 'clipboard') : ''}
+        ${resourceLink('index.html#caseModule', t('Fallsammlung|Olgu arşivi|Case library'), '', 'book')}
+        ${resourceLink('blickdiagnosen.html', t('Blickdiagnosen|Klinikten tanıya|Visual diagnosis'), '', 'target')}
+      </div>
+      ${attempts ? `<p class="ft-side-note">${esc(attempts)}</p>` : ''}
+      ${
+        studied
+          ? `<p class="ft-side-note ft-side-note-warn">${esc(t('Focus-Fall bereits bearbeitet · kein Kompetenznachweis.|Focus olgusu önceden açılmış · yeterlilik kanıtı sayılmaz.|Focus case previously encountered · no skill credit.'))}</p>`
+          : ''
+      }
+    </aside>
+  </div>
+</div>`
 }
+
 export function priorities() {
-  return `<details><summary>${t('Warum Kernwissen?|Neden temel bilgi?|How are priorities set?')}</summary>
- <p>${t('Redaktionelle Einordnung nach Weiterbildungszielen in Deutschland und klinischer Bedeutung. Vertiefung ergänzt die Grundlagen, Ergänzungswissen umfasst spezielle Fragestellungen. Keine gemessenen Prüfungshäufigkeiten oder Dringlichkeitsstufen. Maßgeblich ist die zuständige Landesärztekammer.|Almanya’daki uzmanlık hedefleri ve klinik öneme göre editoryal sınıflandırma. İleri konular temeli genişletir, ek bilgiler özel durumları kapsar. Sınav sıklığı veya aciliyet ölçülmez. Yetkili eyalet tabip odasının kuralları geçerlidir.|Editorial priorities reflect German training goals and clinical importance. Further study extends core skills, supplementary topics cover specialised issues. These are neither measured exam frequencies nor urgency ratings. Regional medical chamber rules apply.')}</p>
- ${framework.map((url, i) => `<a href="${url}" target="_blank" rel="noreferrer">${['MWBO', 'FEWP', 'ÄK Nordrhein'][i]}</a>`).join(' · ')}</details>`
+  return `<details class="ft-footer-disclosure"><summary>${esc(t('Warum Kernwissen?|Neden temel bilgi?|How are priorities set?'))}</summary>
+  <p>${esc(t('Redaktionelle Einordnung nach Weiterbildungszielen in Deutschland und klinischer Bedeutung. Vertiefung ergänzt die Grundlagen, Ergänzungswissen umfasst spezielle Fragestellungen. Keine gemessenen Prüfungshäufigkeiten oder Dringlichkeitsstufen. Maßgeblich ist die zuständige Landesärztekammer.|Almanya’daki uzmanlık hedefleri ve klinik öneme göre editoryal sınıflandırma. İleri konular temeli genişletir, ek bilgiler özel durumları kapsar. Sınav sıklığı veya aciliyet ölçülmez. Yetkili eyalet tabip odasının kuralları geçerlidir.|Editorial priorities reflect German training goals and clinical importance. Further study extends core skills, supplementary topics cover specialised issues. These are neither measured exam frequencies nor urgency ratings. Regional medical chamber rules apply.'))}</p>
+  <div class="ft-framework-links">${framework.map((url, i) => `<a href="${url}" target="_blank" rel="noreferrer">${['MWBO', 'FEWP', 'ÄK Nordrhein'][i]}</a>`).join(' · ')}</div></details>`
 }

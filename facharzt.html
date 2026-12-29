@@ -1,16 +1,36 @@
 <!doctype html>
 <html lang="de">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Facharzttraining · Docutis Academy</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-180.png">
 <link rel="stylesheet" href="academy.css?v=phase25-20261226">
-<link rel="stylesheet" href="fach/style.css?v=23">
-<body>
-<header><a class="brand" href="index.html">Docutis Academy</a>
-<select id="language" aria-label="Sprache"><option value="de">DE</option><option value="tr">TR</option><option value="en">EN</option></select>
-<button id="theme" aria-label="Design"><svg viewBox="0 0 24 24" class="ac-icon" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></header>
-<main tabindex="-1"></main>
+<link rel="stylesheet" href="fach/style.css?v=23-ui">
+</head>
+<body class="ft-body">
+<a class="ft-skip visually-hidden" href="#ft-main">Zum Inhalt springen</a>
+<header class="ft-topbar">
+  <div class="ft-topbar-inner">
+    <a class="brand" href="index.html">Docutis Academy</a>
+    <div class="ft-topbar-tools">
+      <div class="ft-lang-wrap">
+        <select id="language" class="ft-lang-select" aria-label="Sprache">
+          <option value="de">DE</option>
+          <option value="tr">TR</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+      <button id="theme" type="button" class="ft-icon-btn" aria-label="Farbschema wechseln">
+        <svg viewBox="0 0 24 24" class="ac-icon ft-icon-moon" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg viewBox="0 0 24 24" class="ac-icon ft-icon-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="ft-main" class="ft-main" tabindex="-1"></main>
 <script src="lesion-identity.js?v=lesion-identity-20261226b"></script>
 <script src="learning-history.js?v=fach23"></script>
 <script src="academy-continuity.js?v=lesion-identity-20261226b"></script>
@@ -21,9 +41,11 @@ try{
  root.classList.toggle('ac-dark',localStorage.getItem('docutis-ac-mode')==='dark')
 }catch{}
 document.querySelector('#language').value=root.lang
-import('./fach/app.mjs?v=23').catch(error=>{
+import('./fach/app.mjs?v=23-ui').catch(error=>{
  console.error(error)
  const retry=document.createElement('button')
+ retry.type='button'
+ retry.className='ft-btn primary'
  retry.textContent={de:'Laden fehlgeschlagen · Erneut versuchen',tr:'Yüklenemedi · Tekrar dene',en:'Loading failed · Retry'}[root.lang]
  retry.onclick=()=>location.reload()
  document.querySelector('main').replaceChildren(retry)
