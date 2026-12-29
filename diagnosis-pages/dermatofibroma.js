@@ -161,7 +161,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
   },
   "case-b20261203-14": {
    "caseId": "case-b20261203-14",
-   "diseaseId": "melanocytic-nevus",
+   "diseaseId": "common-acquired-melanocytic-nevus",
    "clinical": "assets/media/cases/case-90-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-90-dermoscopy.jpg",
    "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_9701230, ISIC_0234964",

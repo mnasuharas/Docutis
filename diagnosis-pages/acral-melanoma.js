@@ -144,7 +144,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
   },
   "case-b20261202-13": {
    "caseId": "case-b20261202-13",
-   "diseaseId": "melanocytic-nevus",
+   "diseaseId": "common-acquired-melanocytic-nevus",
    "clinical": "assets/media/cases/case-71-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-71-dermoscopy.jpg",
    "credit": "Tognetti and coauthors, Life 2024, Figure 2 panel c and Figure 2 panel d",
@@ -162,7 +162,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
   },
   "case-g27-05": {
    "caseId": "case-g27-05",
-   "diseaseId": "melanocytic-nevus",
+   "diseaseId": "common-acquired-melanocytic-nevus",
    "clinical": "assets/media/cases/case-50-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-50-dermoscopy.jpg",
    "credit": "Park and Yun, Dermatopathology 2022, Figure 2 panel A and Figure 2 panel B",
@@ -175,7 +175,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "look": [
     "Dermoscopic view of a nail plate with a narrow light-brown band of thin parallel lines of similar colour, thickness, and spacing.",
     "Rengi, kalınlığı ve aralığı benzer ince paralel çizgilerden oluşan dar açık kahverengi bantlı bir tırnak plağının dermoskopik görünümü.",
-    "Dermatoskopische Ansicht einer Nagelplatte mit einem schmalen hellbraunen Band dünner paralleler Linien mit ähnlicher Farbe, ähnlicher Dicke und ähnlichem Abstand. Eine Diagnose ist nicht enthalten."
+    "Dermatoskopische Ansicht einer Nagelplatte mit einem schmalen hellbraunen Band dünner paralleler Linien mit ähnlicher Farbe, ähnlicher Dicke und ähnlichem Abstand."
    ]
   },
   "case-g26-03": {
@@ -198,7 +198,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
   },
   "case-g27-02": {
    "caseId": "case-g27-02",
-   "diseaseId": "melanocytic-nevus",
+   "diseaseId": "common-acquired-melanocytic-nevus",
    "clinical": "assets/media/cases/case-47-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-47-dermoscopy.jpg",
    "credit": "Erol Mart and coauthors, International Journal of Dermatology 2026, Figure 1 panel a and Figure 1 panel b",

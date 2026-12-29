@@ -19,11 +19,13 @@ const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "diagnosis-pages");
 const UPDATED = "2026-12-29";
 const MIN_PAIRS = 2;
+// Case ids that belong to a record with a longer id. The Atlas uses the same pairing.
+const RECORD_OF = { "melanocytic-nevus": "common-acquired-melanocytic-nevus" };
 
 function load() {
   const window = {};
   const box = vm.createContext({ window, self: window, console, document: { documentElement: { lang: "en" } } });
-  for (const file of ["data.js", "case-data.js", "followup-data.js", "image-quarantine.js", "clinical-locale.js", "remainder-locale.js", "training-locale.js", "case-prose-locale.js", "german-reference-locale.js"]) {
+  for (const file of ["data.js", "outpatient-data.js", "outpatient-locale.js", "case-data.js", "followup-data.js", "image-quarantine.js", "clinical-locale.js", "remainder-locale.js", "training-locale.js", "case-prose-locale.js", "german-reference-locale.js"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, file), "utf8"), box, { filename: file });
   }
   // german-locale.js also registers page behaviour at its end; only its dictionaries are needed here.
@@ -36,7 +38,7 @@ function load() {
 
 function build() {
   const w = load();
-  const turkish = Object.assign({}, w.DOCUTIS_REMAINDER_LOCALE, w.DOCUTIS_CLINICAL_LOCALE, w.DOCUTIS_TRAINING_LOCALE, w.DOCUTIS_CASE_PROSE_LOCALE);
+  const turkish = Object.assign({}, w.DOCUTIS_OUTPATIENT_LOCALE, w.DOCUTIS_REMAINDER_LOCALE, w.DOCUTIS_CLINICAL_LOCALE, w.DOCUTIS_TRAINING_LOCALE, w.DOCUTIS_CASE_PROSE_LOCALE);
   const german = Object.assign({}, w.DOCUTIS_GERMAN_REFERENCE, w.DOCUTIS_GERMAN_LOCALE);
   const cases = new Map(w.DOCUTIS_CASES.cases.map(item => [item.id, item]));
   const review = new Set(w.DOCUTIS_QUARANTINE.list.review || []);
@@ -45,7 +47,7 @@ function build() {
     all.forEach((text, n) => { if (!text) throw new Error(`${where}: no ${["English", "Turkish", "German"][n]} text for "${english.slice(0, 80)}"`); });
     return all;
   };
-  const tidy = text => text.replace(/ (No diagnosis is included|Tanı yer almaz|Es ist keine Diagnose enthalten)\.$/, "");
+  const tidy = text => text.replace(/ (No diagnosis is included|Tanı yer almaz|Es ist keine Diagnose enthalten|Eine Diagnose ist nicht enthalten)\.$/, "");
   // A sentence ends at . ! ? or ; before a capital letter, but not after a short form such as "z. B." or "e.g.".
   const sentences = text => text.replace(/([.!?;])\s+(?=[A-ZÇĞİÖŞÜÄ"(])/g, (match, mark, at) => /(?:\b(?:z|B|d|h|u|a|e\.g|i\.e|bzw|ca|vs|Dr|Nr|Abb|Std)|\b\d)$/.test(text.slice(0, at)) ? match : `${mark}\n`).split("\n").map(part => part.trim().replace(/;$/, ".")).filter(Boolean);
 
@@ -65,7 +67,7 @@ function build() {
     const joined = (a, b) => { const [base, panel] = [a.replace(/, Figure.*$/, ""), b.match(/Figure.*$/)?.[0]]; return a === b ? a : b.startsWith(base) && panel ? `${a} and ${panel}` : `${a}; ${b}`; };
     const own = item => item.attribution.split(/,? (?:https?:|doi:)|\. CC BY/)[0].trim();
     return {
-      caseId, diseaseId: record.diseaseId, clinical: clinical.src, dermoscopy: dermoscopy.src,
+      caseId, diseaseId: RECORD_OF[record.diseaseId] || record.diseaseId, clinical: clinical.src, dermoscopy: dermoscopy.src,
       credit: isic[0] ? `Hospital Italiano de Buenos Aires, ISIC Archive, ${isic.join(", ")}` : joined(own(clinical), own(dermoscopy)),
       creditUrl: isic[0] ? "https://doi.org/10.34970/587329" : `https://doi.org/${doi[0]}`,
       ...(record.diagnosticGroundTruth.confirmationMethod === "histopathology" ? {} : { unconfirmed: true }),

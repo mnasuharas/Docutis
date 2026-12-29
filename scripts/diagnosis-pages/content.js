@@ -25,6 +25,9 @@ const SOURCES = {
   pan: ["Pan Y et al. Dermatoscopy of the solitary red scaly patch or plaque. J Am Acad Dermatol 2008", pub("10.1016/j.jaad.2008.05.013")],
   braun: ["Braun RP et al. Dermoscopy of pigmented seborrheic keratosis. Arch Dermatol 2002", pub("10.1001/archderm.138.12.1556")],
   carrera: ["Carrera C et al. Melanomas that resemble seborrheic keratosis. JAMA Dermatol 2017", pub("10.1001/jamadermatol.2017.0129")],
+  soyer: ["Soyer HP et al. Three-point checklist of dermoscopy. Dermatology 2004", pub("10.1159/000075042")],
+  zalaudek: ["Zalaudek I et al. Dermoscopic nevus subtypes by age and body site. Arch Dermatol 2011", pub("10.1001/archdermatol.2011.149")],
+  framingham: ["Scope A et al. Stability and volatility of nevi in children, Framingham school system. J Invest Dermatol 2011", pub("10.1038/jid.2011.107")],
   s2kbcc: ["S2k-Leitlinie Basalzellkarzinom der Haut, AWMF 032-021", "https://register.awmf.org/assets/guidelines/032-021l_S2k_Basalzellkarzinom-der-Haut_2024-07.pdf"]
 };
 
@@ -93,6 +96,52 @@ const PAGES = {
         why: [t("Blue-gray nests or arborizing vessels are not evident.", "Mavi gri yuva veya dallanan damar seçilmiyor.", "Blaugraue Nester oder verzweigte Gefäße sind nicht erkennbar."), null,
           t("The brown areas are even and sharply edged. In a real patient, doubt still calls for tissue diagnosis.", "Kahverengi alanlar eşit ve keskin kenarlı. Gerçek hastada kararsızlık yine doku tanısı ister.", "Die braunen Areale sind gleichmäßig und scharf begrenzt. Bei echten Patienten verlangt Zweifel dennoch eine Gewebediagnose."),
           t("Several raised, sharply edged brown areas fit a seborrheic keratosis better.", "Keskin kenarlı, kabarık birkaç kahverengi alan seboreik keratoza daha uygun.", "Mehrere erhabene, scharf begrenzte braune Areale passen besser zu einer seborrhoischen Keratose.")] }
+    ]
+  },
+
+  // The cases carry the library's own id "melanocytic-nevus". The Atlas already files them under this record. Shown here are only
+  // cases that the source calls a melanocytic nevus with recorded histopathology, without atypia, recurrence or another qualifier.
+  "common-acquired-melanocytic-nevus": {
+    names: ["Melanocytic nevus", "Melanositik nevüs", "Melanozytärer Nävus"], aka: ["Common acquired nevus, mole", "Sıradan edinsel nevüs, ben", "Gewöhnlicher erworbener Nävus, Muttermal"],
+    gallery: ["case-t20261203-05", "case-x20261203-10", "case-b20261203-13", "case-b20261203-12", "case-s20261204-04", "case-b20261202-13", "case-b20261202-15", "case-g27-05"],
+    charts: [
+      { title: t("On palms and soles: parallel furrow or lattice-like pattern", "Avuç ve tabanda: paralel oluk veya kafes benzeri patern", "An Handflächen und Fußsohlen: paralleles Furchen- oder Gittermuster"), hint: t("712 lesions, 609 of them nevi", "712 lezyon, 609'u nevüs", "712 Läsionen, davon 609 Nävi"),
+        rows: [[98, t("Predictive value for nevus", "Nevüs için öngörü değeri", "Prädiktiver Wert für Nävus")], [93, t("Specificity for nevus", "Nevüs için özgüllük", "Spezifität für Nävus")]] },
+      { title: t("Children followed from age 11 to 14", "11 yaşından 14 yaşına izlenen çocuklar", "Kinder, verfolgt von 11 bis 14 Jahren"), hint: t("936 nevi on the back, 366 children", "Sırtta 936 nevüs, 366 çocuk", "936 Nävi am Rücken, 366 Kinder"), dark: true,
+        rows: [[75, t("Children with at least one new nevus", "En az bir yeni nevüsü çıkan çocuklar", "Kinder mit mindestens einem neuen Nävus")], [69, t("Nevi that kept the same pattern", "Paterni aynı kalan nevüsler", "Nävi mit unverändertem Muster")]] }],
+    chartIntro: t("The usual pattern changes with age. Among 5,481 nevi on the trunk, globules were most common in children and adolescents. After the second decade the reticular pattern led.", "Beklenen patern yaşla değişir. Gövdedeki 5.481 nevüste globüller en çok çocuk ve ergenlerde görüldü. Yirmi yaşından sonra retiküler patern öne geçti.", "Das übliche Muster ändert sich mit dem Alter. Unter 5.481 Nävi am Rumpf waren Globuli bei Kindern und Jugendlichen am häufigsten. Nach dem zweiten Lebensjahrzehnt überwog das retikuläre Muster.", "zalaudek"),
+    chartUse: t("A rim of globules became rare after the third decade and was not seen after the sixth. In an older adult it is unusual, so look twice.", "Kenarda globül halkası otuz yaşından sonra seyrekleşti, altmış yaşından sonra görülmedi. İleri yaşta alışılmadıktır, bir kez daha bak.", "Ein Randsaum aus Globuli wurde nach dem dritten Lebensjahrzehnt selten und kam nach dem sechsten nicht mehr vor. Im höheren Alter ist er ungewöhnlich, also genau hinsehen.", "zalaudek"),
+    mimics: [
+      { tab: N.melanoma, left: "case-x20261203-10", right: "case-d20261224-15", leftName: N.nevus, rightName: N.melanoma,
+        forLeft: [t("None of the three checklist findings is present", "Üç maddelik listedeki bulguların hiçbiri yoktur", "Keiner der drei Checklistenbefunde liegt vor", "soyer"), t("Resembles the patient's other moles", "Hastanın diğer benlerine benzer", "Ähnelt den übrigen Muttermalen", "scope")],
+        forRight: [t("Asymmetry, atypical network or blue-white structures", "Asimetri, atipik ağ veya mavi beyaz yapılar", "Asymmetrie, atypisches Netz oder blauweiße Strukturen", "soyer"), t("Pseudopods, peppering or shiny white structures", "Psödopod, gri noktalar veya parlak beyaz yapılar", "Pseudopodien, graue Punkte oder glänzend weiße Strukturen", "williams"), t("Looks different from the patient's other moles", "Hastanın diğer benlerinden farklı görünür", "Unterscheidet sich von den übrigen Muttermalen", "scope")],
+        unsure: t("A new or changing pigmented lesion in an adult needs a closer look. If dermoscopy leaves doubt, tissue diagnosis is needed.", "Erişkinde yeni veya değişen pigmentli lezyon daha yakından incelenmelidir. Dermoskopi şüpheyi gidermiyorsa doku tanısı gerekir.", "Eine neue oder veränderte pigmentierte Läsion bei Erwachsenen verlangt eine genauere Beurteilung. Lässt die Dermatoskopie Zweifel, ist eine Gewebediagnose nötig.", "record", "eado1") },
+      { tab: N.sk, left: "case-t20261203-05", right: "case-b20261203-21", leftName: N.nevus, rightName: N.sk,
+        forLeft: [t("Regular network or uniform globules", "Düzenli ağ veya eşit globüller", "Regelmäßiges Netz oder gleichförmige Globuli", "record")],
+        forRight: [C.skCysts, C.skEdge],
+        unsure: t("Asymmetric structure, an atypical network or progressive change calls for excision to exclude melanoma.", "Asimetrik yapı, atipik ağ veya ilerleyen değişim, melanomu dışlamak için eksizyon gerektirir.", "Asymmetrische Struktur, ein atypisches Netz oder fortschreitende Veränderung verlangt eine Exzision zum Ausschluss eines Melanoms.", "record") },
+      { tab: N.df, left: "case-b20261203-12", right: "case-x20261203-02", leftName: N.nevus, rightName: N.df,
+        forLeft: [t("Regular network without a white center", "Ortasında beyaz alan olmayan düzenli ağ", "Regelmäßiges Netz ohne weißes Zentrum", "record", "zaballos")],
+        forRight: [t("White center with a fine network around it, seen in 35%", "Ortada beyaz alan, çevresinde ince ağ, %35'inde görülür", "Weißes Zentrum mit feinem Netz darum, bei 35 %", "zaballos")],
+        unsure: t("A network alone does not decide, because 72% of dermatofibromas also show one.", "Tek başına ağ ayırt ettirmez, çünkü dermatofibromların %72'sinde de vardır.", "Ein Netz allein entscheidet nicht, denn auch 72 % der Dermatofibrome zeigen eines.", "zaballos") },
+      { tab: t("On the sole: melanoma", "Tabanda: melanom", "An der Fußsohle: Melanom"), left: "case-b20261202-13", right: "case-g25-04", leftName: N.acralNevus, rightName: N.acral,
+        forLeft: [t("Pigment in the furrows or a lattice-like pattern", "Oluklarda pigment veya kafes benzeri patern", "Pigment in den Furchen oder Gittermuster", "saida"), t("Fibrillar pattern", "Fibriler patern", "Fibrilläres Muster", "braaff")],
+        forRight: [t("Pigment on the ridges, specificity 99%", "Sırtlarda pigment, özgüllük %99", "Pigment auf den Leisten, Spezifität 99 %", "saida"), t("Irregular blotches", "Düzensiz lekeler", "Unregelmäßige Flecken", "braaff")],
+        unsure: t("If you cannot tell whether the pigment lies on the ridge or in the furrow, tissue diagnosis is needed.", "Pigmentin sırtta mı olukta mı olduğunu ayırt edemiyorsan doku tanısı gerekir.", "Ist unklar, ob das Pigment auf der Leiste oder in der Furche liegt, ist eine Gewebediagnose nötig.", "saida", "eado1") },
+      { tab: t("In the nail: melanoma", "Tırnakta: melanom", "Im Nagel: Melanom"), left: "case-g27-05", right: "case-g26-07", leftName: N.nailNevus, rightName: N.nailMelanoma,
+        forLeft: [t("Brown background with regular lines", "Kahverengi zeminde düzenli çizgiler", "Brauner Hintergrund mit regelmäßigen Linien", "ronger")],
+        forRight: [t("Brown background with irregular longitudinal lines", "Kahverengi zeminde düzensiz boyuna çizgiler", "Brauner Hintergrund mit unregelmäßigen Längslinien", "ronger"), t("Micro-Hutchinson sign, rare but seen only in melanoma in this series", "Mikro Hutchinson belirtisi: nadir, bu seride yalnızca melanomda görüldü", "Mikro-Hutchinson-Zeichen, selten, in dieser Serie nur beim Melanom", "ronger")],
+        unsure: t("In doubtful bands histopathology remains the reference.", "Şüpheli bantta ölçüt histopatolojidir.", "Bei zweifelhaften Streifen bleibt die Histopathologie der Maßstab.", "ronger") }
+    ],
+    quiz: [
+      { image: "case-b20261203-14", stem: t("A small oval brown spot on the leg.", "Bacakta küçük, oval, kahverengi bir leke.", "Ein kleiner ovaler brauner Fleck am Bein."), answer: 0, options: [N.nevus, N.melanoma, N.df, N.sk],
+        why: [null, t("The color is fairly uniform and the shape regular. Compare with the patient's other moles before you decide.", "Renk oldukça eşit, şekil düzenli. Karar vermeden önce hastanın diğer benleriyle karşılaştır.", "Die Farbe ist recht einheitlich, die Form regelmäßig. Vor der Entscheidung mit den übrigen Muttermalen vergleichen.", "scope"),
+          t("A white center is not evident. The brown center is fairly uniform.", "Ortada beyaz alan seçilmiyor. Kahverengi merkez oldukça eşit.", "Ein weißes Zentrum ist nicht erkennbar. Die braune Mitte ist recht einheitlich."),
+          t("Milia-like cysts or comedo-like openings are not evident.", "Milia benzeri kist veya komedon benzeri açıklık seçilmiyor.", "Milienartige Zysten oder komedoartige Öffnungen sind nicht erkennbar.")] },
+      { image: "case-s20261204-01", stem: t("A small brown-gray spot on the back.", "Sırtta küçük, kahverengi gri bir leke.", "Ein kleiner braungrauer Fleck am Rücken."), answer: 1, options: [N.nevus, N.melanoma, N.df, N.sk],
+        why: [t("The small size could reassure you. The gray tone and the asymmetric darker focus do not fit a quiet nevus, so tissue diagnosis is needed.", "Küçük olması seni rahatlatabilir. Gri ton ve asimetrik koyu odak sakin bir nevüse uymuyor, bu yüzden doku tanısı gerekir.", "Die geringe Größe kann beruhigen. Der graue Ton und der asymmetrische dunklere Fokus passen nicht zu einem unauffälligen Nävus, daher ist eine Gewebediagnose nötig."), null,
+          t("A central white patch with a peripheral network is not evident.", "Ortada beyaz alan ve çevresinde ağ seçilmiyor.", "Ein zentrales weißes Areal mit peripherem Netz ist nicht erkennbar."),
+          t("Milia-like cysts or comedo-like openings are not evident.", "Milia benzeri kist veya komedon benzeri açıklık seçilmiyor.", "Milienartige Zysten oder komedoartige Öffnungen sind nicht erkennbar.")] }
     ]
   },
 

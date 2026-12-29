@@ -1099,7 +1099,7 @@
     atlasLink.textContent = activeLang === "tr" ? "Atlas’ta aç" : activeLang === "de" ? "Im Atlas öffnen" : "Open in Atlas";
     headerActions.appendChild(atlasLink);
     // The diagnoses in diagnosis-pages/index.js.
-    if (["cutaneous-melanoma", "basal-cell-carcinoma", "acral-melanoma", "seborrheic-keratosis", "cutaneous-squamous-cell-carcinoma", "dermatofibroma", "actinic-keratosis", "squamous-cell-carcinoma-in-situ", "lentigo-maligna"].includes(disease.id)) {
+    if (["cutaneous-melanoma", "basal-cell-carcinoma", "common-acquired-melanocytic-nevus", "acral-melanoma", "seborrheic-keratosis", "cutaneous-squamous-cell-carcinoma", "dermatofibroma", "actinic-keratosis", "squamous-cell-carcinoma-in-situ", "lentigo-maligna"].includes(disease.id)) {
       const pageLink = document.createElement("a");
       const words = { en: "Image page", tr: "Görselli sayfa", de: "Bildseite" };
       pageLink.className = "close-button";
