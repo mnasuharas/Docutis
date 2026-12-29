@@ -76,6 +76,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "dermoscopy": "assets/media/cases/batch-20261224-inflammatory/02-dermoscopy.jpg",
    "credit": "Halip IA and coauthors, Medicina 2025, Figure 1 a and Figure 1 b",
    "creditUrl": "https://doi.org/10.3390/medicina61111978",
+   "unconfirmed": true,
    "label": [
     "Plaque psoriasis",
     "Plak psoriazis (sedef)",

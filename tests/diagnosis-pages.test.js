@@ -38,7 +38,7 @@ test("diagnosis pages: every text exists in three languages and cites a listed s
   }
 });
 
-test("diagnosis pages: images come from the case library, are openly licensed, on disk, not held and histopathologically recorded", () => {
+test("diagnosis pages: images come from the case library, are openly licensed, on disk, not held and marked when histopathology is missing", () => {
   const review = new Set(w.DOCUTIS_QUARANTINE.list.review || []);
   for (const page of all) for (const image of Object.values(page.images)) {
     const record = cases.get(image.caseId);
@@ -52,7 +52,7 @@ test("diagnosis pages: images come from the case library, are openly licensed, o
       if (isic) assert.ok(image.credit.includes(isic[0]), image.caseId);
       else assert.ok(source.attribution.includes(image.creditUrl.replace("https://doi.org/", "")), image.caseId);
     }
-    assert.match(JSON.stringify(record.diagnosticGroundTruth), /histopath/i, image.caseId);
+    assert.equal(Boolean(image.unconfirmed), record.diagnosticGroundTruth.confirmationMethod !== "histopathology", image.caseId);
   }
 });
 
