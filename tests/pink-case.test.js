@@ -110,3 +110,41 @@ test("initialization waits for locale startup and registers its change listener 
   h.language.dispatch("change");
   assert.ok(h.app.textContent.includes("Pink lesions"));
 });
+
+test("German Pink Lesion Practice questions render at each phase, preserving English and Turkish labels and responses", () => {
+  const h = harness(); h.click("Start shuffled");
+  const lang = value => { h.context.document.documentElement.lang = value; h.language.dispatch("change"); };
+  function labels(rows) {
+    for (const [language, column] of [["en", 1], ["de", 2], ["tr", 3], ["de", 2]]) {
+      lang(language);
+      for (const row of rows) {
+        const label = h.app.querySelectorAll("label").find(item => item.children.some(child => child.dataset.answer === row[0]));
+        assert.ok(label, row[0]);
+        assert.equal(label._text, row[column], row[0] + " " + language);
+      }
+    }
+  }
+  labels([
+    ["vessels", "Most evident vessel morphology", "Am deutlichsten erkennbare Gefäßmorphologie", "En belirgin damar biçimi"],
+    ["pigment", "Residual pigment", "Restpigment", "Kalan pigment"],
+    ["visibility", "Certainty of the selected findings", "Sicherheit bei der Beurteilung der ausgewählten Befunde", "Seçilen bulguların kesinliği"],
+    ["location", "Locate the main clue in the dermoscopic image (3 × 3 grid)", "Lokalisiere den wichtigsten Hinweis im dermatoskopischen Bild (3 × 3 Raster)", "Ana ipucunu dermoskopik görüntüde konumlandırın (3 × 3 ızgara)"]
+  ]);
+  for (const key of ["vessels", "white", "pink", "pigment", "visibility"]) h.choose(key, "unassessable");
+  lang("en"); assert.equal(h.app.querySelectorAll("select").find(item => item.dataset.answer === "vessels").value, "unassessable");
+  h.click("Save observations");
+  labels([["confidenceBefore", "Confidence", "Sicherheit der eigenen Einschätzung", "Güven düzeyi"]]);
+  h.choose("before", "other"); h.choose("confidenceBefore", "low"); lang("en"); h.click("open history");
+  labels([
+    ["after", "Working impression after history", "Vorläufige Einschätzung nach der Anamnese", "Öykü sonrası ön tanı"],
+    ["confidenceAfter", "Confidence after history", "Sicherheit der Einschätzung nach der Anamnese", "Öykü sonrası güven düzeyi"],
+    ["effect", "How did history affect your reasoning?", "Wie hat die Anamnese deine Überlegungen beeinflusst?", "Öykü akıl yürütmenizi nasıl etkiledi?"],
+    ["nextStep", "Educational next-step reasoning", "Überlegungen zum nächsten Schritt (Lernübung)", "Eğitsel sonraki adım değerlendirmesi"]
+  ]);
+  h.choose("after", "other"); h.choose("confidenceAfter", "low"); h.choose("effect", "missing"); h.choose("nextStep", "uncertain");
+  lang("en"); h.click("Reveal source");
+  labels([["reflection", "What could mislead you in this case?", "Was könnte dich in diesem Fall in die Irre führen?", "Bu vakada sizi ne yanıltabilir?"]]);
+  assert.equal(h.button("Save reflection").disabled, true);
+  h.choose("reflection", "quality"); lang("en"); h.click("Save reflection");
+  assert.ok(h.app.textContent.includes("2 / 9"));
+});

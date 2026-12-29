@@ -7,7 +7,21 @@
   const cases = window.DOCUTIS_PINK_CASES.filter(item => playable(item.images));
   const tr = () => document.documentElement.lang === "tr";
   const de = () => document.documentElement.lang === "de";
-  const german = en => en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE?.translate(en) || en);
+  // These question labels are specific to this exercise (e.g. confidence is the
+  // learner's confidence, not diagnostic certainty of the source).
+  const germanQuestions = {
+    "Most evident vessel morphology": "Am deutlichsten erkennbare Gefäßmorphologie",
+    "Residual pigment": "Restpigment",
+    "Certainty of the selected findings": "Sicherheit bei der Beurteilung der ausgewählten Befunde",
+    "Locate the main clue in the dermoscopic image (3 × 3 grid)": "Lokalisiere den wichtigsten Hinweis im dermatoskopischen Bild (3 × 3 Raster)",
+    "Confidence": "Sicherheit der eigenen Einschätzung",
+    "Working impression after history": "Vorläufige Einschätzung nach der Anamnese",
+    "Confidence after history": "Sicherheit der Einschätzung nach der Anamnese",
+    "How did history affect your reasoning?": "Wie hat die Anamnese deine Überlegungen beeinflusst?",
+    "Educational next-step reasoning": "Überlegungen zum nächsten Schritt (Lernübung)",
+    "What could mislead you in this case?": "Was könnte dich in diesem Fall in die Irre führen?"
+  };
+  const german = en => en === "Clear" ? "Deutlich sichtbar" : (germanQuestions[en] || window.DOCUTIS_LOCALE?.translate(en) || en);
   const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
   const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
   let queue = [], index = 0, phase = "intro", answers = {}, results = [];
