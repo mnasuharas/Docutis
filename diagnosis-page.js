@@ -27,7 +27,7 @@
   const wrap = text => esc(text).replace(/([a-zäöü]{4})(karzinom|keratose|fibrom)/g, "$1&shy;$2");
   const num = n => lang === 1 ? `%${n}` : lang === 2 ? `${n} %` : `${n}%`;
   const figure = (src, alt, tag, lazy = true) => `<figure><img src="${held.isHidden(src) ? "" : esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async"><figcaption>${esc(tag)}</figcaption></figure>`;
-  const credit = key => { const i = D.images[key]; return `<a href="${esc(i.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(i.credit)}</a>. CC BY 4.0. ${esc(u("adapted"))}`; };
+  const credit = key => { const i = D.images[key]; return `<a href="${esc(i.creditUrl)}" target="_blank" rel="noopener noreferrer">${esc(i.credit)}</a>. CC BY 4.0. ${esc(u("adapted"))}${i.unconfirmed ? ` ${esc(u("noHistology"))}` : ""}`; };
   const el = id => document.getElementById(id);
   const link = id => `diagnosis.html?d=${encodeURIComponent(id)}`;
   const bullets = list => `<ul class="facts">${list.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`;
@@ -59,7 +59,7 @@
     return `<p class="intro">${esc(u("quizCount", { n: question + 1, m: quiz.length }))} ${esc(pick(q.stem))} ${esc(u("quizNote"))}</p>
       <div class="pair">${figure(i.clinical, u("clinical"), u("clinical"))}${figure(i.dermoscopy, u("dermoscopy"), u("dermoscopy"))}</div>
       <div class="options">${q.options.map((o, n) => `<button type="button" data-option="${n}"${done ? " disabled" : ""} class="${done && n === q.answer ? "ok" : done && n === picked ? "bad" : ""}">${esc(pick(o))}</button>`).join("")}</div>
-      <div class="feedback" id="quizFeedback" role="status" tabindex="-1">${done ? `<div><strong>${esc(u(picked === q.answer ? "right" : "wrong"))}</strong>${q.why[picked] ? `<p><b>${esc(pick(q.options[picked]))}:</b> ${T(q.why[picked])}</p>` : ""}<p>${esc(q.reveal ? pick(q.reveal) : `${u("quizReveal", { x: pick(i.label) })} ${row}`)}</p><p class="credit">${credit(q.image)}</p><button type="button" id="quizNext">${esc(u(last ? "again" : "next"))}</button></div>` : ""}</div>`;
+      <div class="feedback" id="quizFeedback" role="status" tabindex="-1">${done ? `<div><strong>${esc(u(picked === q.answer ? "right" : "wrong"))}</strong>${q.why[picked] ? `<p><b>${esc(pick(q.options[picked]))}:</b> ${T(q.why[picked])}</p>` : ""}<p>${esc(q.reveal ? pick(q.reveal) : `${u(i.unconfirmed ? "quizRevealClinical" : "quizReveal", { x: pick(i.label) })} ${row}`)}</p><p class="credit">${credit(q.image)}</p><button type="button" id="quizNext">${esc(u(last ? "again" : "next"))}</button></div>` : ""}</div>`;
   }
 
   function interval(item) {
@@ -94,6 +94,7 @@
   function renderPage() {
     const name = pick(D.names);
     document.title = `${name} · Docutis Academy`;
+    const unconfirmed = Object.values(D.images).filter(i => i.unconfirmed).map(i => pick(i.label));
     const shownCredits = [...new Set([...gallery.map(row => row.image), ...D.mimics.flatMap(m => [m.left, m.right]).filter(usable)])];
     const clinic = D.abcde
       ? section("clinic", u("clinicTitle"), T(D.clinicIntro), `<div class="abcde">${D.abcde.map(([letter, title, note]) => `<div><b>${letter}</b><h3>${esc(pick(title))}</h3><p>${esc(pick(note))}</p></div>`).join("")}</div><p class="notice"><b>${esc(pick(D.clinicMiss[0]))}</b> ${esc(pick(D.clinicMiss[1]))}</p>`)
@@ -120,7 +121,7 @@
       ${care}
       ${follow}
       ${section("more", u("moreTitle"), "", `<div class="more">${more.map(([href, title]) => `<a href="${href}">${esc(title)}</a>`).join("")}</div>`)}
-      ${section("trust", u("trustTitle"), "", `<dl>${[["reviewLabel", u("reviewValue")], ["draftLabel", u("draftValue")], ["imagesLabel", u("imagesValue")], ["updatedLabel", D.updated]].map(([k, v]) => `<dt>${esc(u(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`, "trust")}
+      ${section("trust", u("trustTitle"), "", `<dl>${[["reviewLabel", u("reviewValue")], ["draftLabel", u("draftValue")], ["imagesLabel", unconfirmed.length ? u("imagesPartly", { x: unconfirmed.join("; ") }) : u("imagesValue")], ["updatedLabel", D.updated]].map(([k, v]) => `<dt>${esc(u(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`, "trust")}
       ${section("sources", u("sourcesTitle"), esc(u("sourcesIntro")), `<ol class="source-list">${D.sources.map((s, n) => reference(s, `source-${n + 1}`)).join("")}</ol>
         <h3 id="source-r" class="also" tabindex="-1">${esc(u("recordSources"))}</h3><ul class="source-list">${D.recordSources.map((s, n) => reference(s, `record-${n + 1}`)).join("")}</ul>
         <details><summary>${esc(u("codingTitle"))}</summary><p>${esc(pick(D.coding))}</p></details><details><summary>${esc(u("creditsTitle"))}</summary><ul>${shownCredits.map(key => `<li>${credit(key)}</li>`).join("")}</ul></details><p class="intro">${esc(u("disclaimer"))}</p>`)}

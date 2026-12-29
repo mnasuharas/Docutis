@@ -68,6 +68,7 @@ function build() {
       caseId, diseaseId: record.diseaseId, clinical: clinical.src, dermoscopy: dermoscopy.src,
       credit: isic[0] ? `Hospital Italiano de Buenos Aires, ISIC Archive, ${isic.join(", ")}` : joined(own(clinical), own(dermoscopy)),
       creditUrl: isic[0] ? "https://doi.org/10.34970/587329" : `https://doi.org/${doi[0]}`,
+      ...(record.diagnosticGroundTruth.confirmationMethod === "histopathology" ? {} : { unconfirmed: true }),
       label: three(record.diagnosisLabel, caseId), look: three(dermoscopy.alt, caseId).map(tidy)
     };
   }

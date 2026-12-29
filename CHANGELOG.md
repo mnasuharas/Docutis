@@ -4,6 +4,10 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Histopathology statement on the image-led pages
+
+- The acral melanoma page and the Bowen disease page said that every image has recorded histopathology. Three cases have only a clinical diagnosis: the nail melanoma, the acral nevus in the second practice question and the plaque psoriasis. The pages now say so at the image credit, in the answer and in the summary.
+
 ### Image-led diagnosis pages (draft, clinician review required)
 
 - Add `diagnosis.html`, a list of diagnoses in pictures, and one page each for melanoma, basal cell carcinoma, acral melanoma, seborrheic keratosis, cutaneous squamous cell carcinoma, dermatofibroma, actinic keratosis, squamous cell carcinoma in situ and lentigo maligna, in English, Turkish and German.
