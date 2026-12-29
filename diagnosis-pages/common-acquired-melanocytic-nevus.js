@@ -238,6 +238,7 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "dermoscopy": "assets/media/cases/case-45-dermoscopy.jpg",
    "credit": "Dika and coauthors, Journal of Clinical Medicine 2021, Figure 1 panel a and Figure 1 panel b",
    "creditUrl": "https://doi.org/10.3390/jcm10030478",
+   "unconfirmed": true,
    "label": [
     "Nail-unit melanoma",
     "Tırnak ünitesi melanomu",
