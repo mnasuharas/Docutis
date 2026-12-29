@@ -1,3 +1,4 @@
+import { explain, practiceReason as reason } from './learning-view.mjs'
 import { groups, framework } from './curriculum.mjs'
 import {
   l,
@@ -29,8 +30,8 @@ const SECONDARY_FILTERS = ['unsure', 'open', 'solid', 'core']
 
 const action = (x) => l({ open: 'start', solid: 'deepen', review: 'review' }[x.state] || 'resume')
 const count = (x) => x.skills.filter((s) => s.used).length
-const reason = (q) => (q.ready ? l('due') : q.gap ? l(q.result) : q.count ? l('deepen') : l('open'))
-const reasonTone = (q) => (q.ready ? 'warn' : q.gap ? (q.result === 'wrong' ? 'bad' : 'warn') : q.count ? 'info' : 'muted')
+
+const reasonTone = (q) => (q.ready ? 'warn' : q.unresolvedError ? (q.result === 'wrong' ? 'bad' : 'warn') : q.count ? 'info' : 'muted')
 
 const sessionModeLabel = (mode) =>
   ({
@@ -572,13 +573,15 @@ export function detail(x) {
                 .map((s) => {
                   const tone = stateTone(s.state)
                   const actLabel = action(s)
-                  return `<button type="button" class="ft-comp-row ft-comp-btn line" data-act="skill:${s.skill}" aria-label="${esc(actLabel)} · ${esc(l(s.skill))} · ${esc(l(s.state))}">
+                  const note = explain(s)
+                  return `<button type="button" class="ft-comp-row ft-comp-btn line" data-act="skill:${s.skill}" aria-label="${esc(actLabel)} · ${esc(l(s.skill))} · ${esc(l(s.state))} ${esc(note)}">
                     <span class="ft-comp-main">
                       <span class="ft-comp-name">${esc(l(s.skill))}</span>
                       <span class="ft-comp-meta">
                         <span class="ft-status-inline ft-tone-${tone}"><span class="ft-dot" aria-hidden="true"></span>${esc(l(s.state))}</span>
                         ${s.count ? `<span class="ft-comp-attempts">· ${esc(plural(s.count, 'Versuch', 'Versuche', 'deneme', 'attempt', 'attempts'))}</span>` : ''}
                       </span>
+                      ${note ? `<small class="ft-evidence-note">${esc(note)}</small>` : ''}
                     </span>
                     <span class="ft-comp-right">
                       ${skillVisual(s)}
@@ -588,6 +591,8 @@ export function detail(x) {
                 })
                 .join('')}
             </div>
+            ${x.rows.some(r => r.skill === 'dd' && r.options && r.count && !r.wins)
+              ? `<p class="ft-evidence-note">${esc(t('Mit sichtbarem Thema zählt die Antwort als Übung. Für einen unabhängigen Versuch nutze den gemischten Diagnosetest unter „Prüfung“.|Konu başlığı ipucu verdiği için bu yanıt alıştırma sayılır. Yardımsız denemek için Sınav bölümündeki karma tanı testini kullan.|A named topic provides a hint. For unaided practice, use the mixed diagnostic test under Exam.'))} <a href="#exam">${esc(l('exam'))}</a></p>` : ''}
             ${historyDisclosure}`
           : ''
       }

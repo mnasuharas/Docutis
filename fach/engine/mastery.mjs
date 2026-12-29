@@ -65,6 +65,7 @@ export function rollup(rows) {
   const strong = used.filter((r) => r.wins > 0)
   const secure =
     identities(strong) >= objectiveItemsRequired &&
+    rows.every(r => !r.options || r.wins > 0) &&
     strong.some((r) => r.wins >= 2) &&
     used.length === rows.length &&
     !rows.some((r) => r.unresolvedError)
@@ -135,7 +136,6 @@ export function aggregate(topics, rows) {
     }
     const skills = [...groups].map(([skill, list]) => ({ skill, ...rollup(list) }))
     const stats = rollup(all)
-    if (stats.state === 'solid' && all.some((r) => r.options && !r.wins)) stats.state = 'active'
     // One error in each of two competencies is not a repeated error in either.
     stats.weakness = top(severity, skills.map((s) => s.weakness))
     const names = (test) => skills.filter(test).map((s) => s.skill)

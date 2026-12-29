@@ -1,3 +1,4 @@
+import { differentialRound, pendingLabel, reviewNote } from './learning-view.mjs'
 import { bank, cases, refs } from './data.mjs'
 import { l, t, say, btn, bar, heading, select, date, sourceLinks, esc, icon, plural } from './ui.mjs'
 import { plan } from './engine.mjs'
@@ -23,7 +24,8 @@ export function reviews(all) {
   const shownUrgent = new Set(dueRows.map((q) => q.id))
   const wrongRows = rows.filter((q) => q.result === 'wrong' && !shownUrgent.has(q.id))
   const unsureRows = rows.filter((q) => q.result === 'unsure' && !shownUrgent.has(q.id))
-  const futureRows = rows.filter((q) => !q.ready && !['wrong', 'unsure'].includes(q.result))
+  const corrected = rows.filter(q => !q.ready && q.unresolvedError && ['right', 'self'].includes(q.result))
+  const futureRows = rows.filter(q => !q.ready && !q.unresolvedError && !['wrong', 'unsure'].includes(q.result))
 
   const renderQueueRow = (q, showResultTag = false) => {
     const topicName = say(all.find((x) => x.id === q.topic).name)
@@ -41,6 +43,7 @@ export function reviews(all) {
           <span class="ft-meta-text">${esc(l(q.skill))}</span>
           <span class="ft-meta-num">${esc(date(q.due))}</span>
         </div>
+        ${q.unresolvedError ? `<small class="ft-evidence-note">${esc(reviewNote(q))}</small>` : ''}
       </div>
       <div class="ft-row-end">
         ${btn('one:' + q.id, `<span>${esc(l('review'))}</span>${icon('chevronRight', 'ft-ico ft-ico-xs')}`, 'ft-btn-quiet ft-btn-quiet-warn', `aria-label="${esc(l('review'))} · ${esc(topicName)}"`)}
@@ -50,11 +53,12 @@ export function reviews(all) {
 
   const renderSection = (key, items, tone = 'muted', showTag = false, collapsible = false) => {
     if (!items.length) return ''
+    const label = key === 'pendingCheck' ? pendingLabel() : l(key)
     const listHtml = `<div class="ft-surface-list">${items.map((q) => renderQueueRow(q, showTag)).join('')}</div>`
     if (collapsible) {
       return `<details class="ft-review-disclosure">
         <summary>
-          <span class="ft-review-summary-label">${esc(l(key))}</span>
+          <span class="ft-review-summary-label">${esc(label)}</span>
           <span class="ft-pill ft-pill-${tone}">${items.length}</span>
         </summary>
         <div class="ft-disclosure-list">${listHtml}</div>
@@ -62,7 +66,7 @@ export function reviews(all) {
     }
     return `<section class="ft-review-section">
       <div class="ft-review-head">
-        <h2>${esc(l(key))}</h2>
+        <h2>${esc(label)}</h2>
         <span class="ft-pill ft-pill-${tone}">${items.length}</span>
       </div>
       ${listHtml}
@@ -108,7 +112,7 @@ export function reviews(all) {
   }
 
   const urgentCount = dueRows.length
-  const actionCount = urgentCount + wrongRows.length + unsureRows.length
+  const actionCount = urgentCount + wrongRows.length + unsureRows.length + corrected.length
 
   const topBanner = urgentCount
     ? `<section class="panel ft-review-hero">
@@ -123,7 +127,10 @@ export function reviews(all) {
         </div>
         ${btn('due', `<span>${esc(l('review'))}</span>${icon('arrowRight', 'ft-ico ft-ico-sm')}`, 'primary ft-cta')}
       </section>`
-    : `<section class="panel ft-review-calm">
+    : actionCount
+      ? `<section class="panel ft-review-calm"><div class="grow"><strong>${esc(pendingLabel())}</strong>
+          <p class="muted">${esc(t('Du kannst jetzt üben. Für eine erneute Bewertung müssen seit dem letzten Versuch mindestens 24 Stunden vergangen sein.|Şimdi çalışabilirsin. Yeni bir değerlendirme için son denemenden sonra en az 24 saat geçmeli.|Practise now if you like. A new assessment requires at least 24 hours since your last attempt.'))}</p></div></section>`
+      : `<section class="panel ft-review-calm">
         <div class="ft-review-calm-ico">${icon('checkCircle', 'ft-ico')}</div>
         <div class="grow">
           <strong>${esc(t('Heute ist nichts überfällig oder fällig|Bugün için geciken veya bekleyen tekrar yok|Nothing is due or overdue today'))}</strong>
@@ -141,12 +148,14 @@ export function reviews(all) {
     ${renderSection('today', todayRows, 'warn', true, false)}
     ${renderSection('wrong', wrongRows, 'bad', false, false)}
     ${renderSection('unsure', unsureRows, 'warn', false, false)}
+    ${renderSection('pendingCheck', corrected, 'warn')}
     ${renderSection('future', futureRows, 'muted', false, actionCount > 0)}
     ${oralSection}`
 }
 
 export function exams(all, resume = null) {
   const count = plan(all, 20, (r) => r.options).length
+  const availableDD = differentialRound(all, () => 0).length
   const nums = [5, 10, 20].filter((n) => n <= count)
   const scenarios = cases.map((c, i) => [i, t('Fall|Olgu|Case') + ' ' + (i + 1)])
   const pausedExam = resume && ['exam', 'oral', 'case'].includes(resume.mode)
@@ -191,6 +200,12 @@ export function exams(all, resume = null) {
                 .join('')}</div>`
             : `<p class="muted">${esc(l('empty'))}</p>`
         }
+      </div>
+      <div class="ft-diagnostic">
+        <strong>${esc(t('Differenzialdiagnosen|Ayırıcı tanı|Differential diagnosis'))}</strong>
+        <p class="ft-exam-desc">${esc(t('Gemischte Fragen ohne Themenhinweis. Die letzten 24 Stunden bleiben ausgespart.|Konu başlığı gösterilmez. Son 24 saatte yanıtladığın sorular bu tura girmez.|Mixed questions without topic labels. Items answered in the last 24 hours are excluded.'))}</p>
+        ${availableDD ? btn('diagnostic-test', esc(t('Diagnosetest starten|Karma tanı testine başla|Start mixed diagnostic test')) + ' · ' + availableDD, 'ft-btn-secondary')
+        : `<small>${esc(t('Noch zu wenige unterschiedliche Themen verfügbar. Bitte später erneut versuchen.|Şu an yeterli konu çeşitliliği yok. Daha sonra tekrar dene.|Not enough different topics right now. Try again later.'))}</small>`}
       </div>
     </section>
 
@@ -383,7 +398,9 @@ export function summary(s, all) {
   const selfCount = first.filter((x) => x.rating === 'self').length
   const wrongCount = first.filter((x) => x.rating === 'wrong').length
   const unsureCount = first.filter((x) => x.rating === 'unsure').length
-  const gaps = first.filter((x) => ['wrong', 'unsure'].includes(x.rating))
+  const open = new Set(all.flatMap(x => [...x.rows, ...(x.scenario?.rows || [])].filter(r => r.unresolvedError).map(r => r.id)))
+  const gaps = first.filter(x => open.has(x.id) || ['wrong', 'unsure'].includes(x.rating))
+  const pending = gaps.some(x => x.rating === 'right' || x.rating === 'self')
   const find = (e) => all.find((x) => x.id === bank.get(e.id).topic)
   const describe = (e) => say(find(e).name) + ' · ' + l(bank.get(e.id).skill)
   const next = first
@@ -414,6 +431,7 @@ export function summary(s, all) {
       </div>
 
       <div class="ft-summary-notes">
+        ${pending ? `<p class="ft-evidence-note">${esc(t('Diesmal richtig. Der frühere Fehler bleibt bis zur erneuten Prüfung mit Abstand offen.|Bu kez doğru. Önceki hatanın giderildiğini doğrulamak için aralıklı tekrar gerekiyor.|Correct this time. The earlier gap remains open until a delayed check.'))}</p>` : ''}
         ${
           s.improved?.length
             ? `<div class="ft-sum-note ft-sum-note-ok">${icon('checkCircle', 'ft-ico ft-ico-sm')}<div><strong>${esc(t('Erneut richtig beantwortet|Bu kez doğru|Now correct'))}</strong><p>${esc(s.improved.map(describe).join(', '))}</p></div></div>`

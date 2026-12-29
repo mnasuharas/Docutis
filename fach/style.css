@@ -3234,3 +3234,7 @@ html.ac-dark .ft-source-link:hover {
   }
 }
 
+
+.ft-evidence-note { display:block; margin-block:.35rem; font-size:.84rem; font-weight:400; line-height:1.45; overflow-wrap:anywhere; }
+.ft-diagnostic { margin-top:1rem; border-top:1px solid var(--ft-line, currentColor); padding-top:1rem; }
+.ft-diagnostic button { white-space:normal; min-height:44px; }

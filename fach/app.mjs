@@ -1,3 +1,4 @@
+import { differentialRound } from './learning-view.mjs'
 import { questions, cases, bank } from './data.mjs'
 import { topics } from './curriculum.mjs'
 import { overview, plan, repository } from './engine.mjs'
@@ -233,10 +234,12 @@ function answer(action, arg, s) {
         questions,
         db.data.events.filter((e) => e.run !== s.run),
       )
+      refresh()
+      const cleared = new Set(all.flatMap(x => x.rows.filter(r => !r.unresolvedError && r.wins).map(r => r.id)))
       finished = {
         ...s,
         improved: s.queue.filter(
-          (e) => e.rating === 'right' && prior.some((x) => x.rows.some((r) => r.id === e.id && r.gap)),
+          (e) => e.rating === 'right' && cleared.has(e.id) && prior.some((x) => x.rows.some((r) => r.id === e.id && r.unresolvedError)),
         ),
       }
       db.data.session = null
@@ -382,6 +385,9 @@ main.onclick = (event) => {
       break
     case 'one':
       begin('review', [bank.get(arg)])
+      break
+    case 'diagnostic-test':
+      begin('exam', differentialRound(all))
       break
     case 'exam':
       begin(
