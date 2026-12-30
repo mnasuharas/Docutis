@@ -17,6 +17,8 @@
   }
 
   const context = engine.createContext(window.DOCUTIS_CASES, window.DOCUTIS_DATA, window.DOCUTIS_PATTERNS || null, training);
+  // Keep the clinical eligibility classifications intact while narrowing the playable pool.
+  if (window.DOCUTIS_QUARANTINE?.available) context.cases = context.cases.filter(window.DOCUTIS_QUARANTINE.available);
   const diagnosisOptions = engine.workingDiagnosisOptions(context);
   let uid = 0;
 

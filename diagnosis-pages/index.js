@@ -27,7 +27,7 @@ window.DOCUTIS_DIAGNOSIS_PAGES = [
    "Akral melanom",
    "Akrales Melanom"
   ],
-  "pairs": 7,
+  "pairs": 6,
   "cover": "assets/media/cases/case-36-dermoscopy.jpg"
  },
  {
@@ -87,7 +87,7 @@ window.DOCUTIS_DIAGNOSIS_PAGES = [
    "Lentigo maligna",
    "Lentigo maligna"
   ],
-  "pairs": 2,
+  "pairs": 1,
   "cover": "assets/media/cases/case-60-dermoscopy.jpg"
  }
 ];

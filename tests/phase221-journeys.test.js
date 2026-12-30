@@ -262,12 +262,16 @@ test("End-to-end integration journeys (Scenarios A, B, C, D, E, F) in real brows
       return before;
     };
     await evalJs(`localStorage.clear(); sessionStorage.clear();`);
+    const hidden = new Set(require("../scripts/pages-exclude").hiddenImages());
+    const ids = require("../scripts/case").loadCaseData().cases.filter(item => item.images.some(i => !hidden.has(i.src))).map(item => item.id);
+    const visibleCount = require("../lesion-identity").unique(ids).length;
+    assert.equal(visibleCount, 206);
     const firstRecord = await answerFocus("case-g26-01");
-    assert.deepEqual(firstRecord, { warned: false, pair: ["case-g26-01"], length: 221 });
+    assert.deepEqual(firstRecord, { warned: false, pair: ["case-g26-01"], length: visibleCount });
     const linked = await evalJs(`document.querySelector("#focusDiscussion").textContent.includes("case-b20261202-12")`);
     assert.equal(linked, false, "the duplicate is not offered as a related case");
     const secondRecord = await answerFocus("case-b20261202-12");
-    assert.deepEqual(secondRecord, { warned: true, pair: ["case-b20261202-12"], length: 221 });
+    assert.deepEqual(secondRecord, { warned: true, pair: ["case-b20261202-12"], length: visibleCount });
     const scores = await evalJs(`(() => ({
       attempts: JSON.parse(localStorage.getItem("docutis-learning-v2")).events.filter(e => e.kind === "attempt").map(e => [e.caseId, e.blind]),
       weak: Object.keys(JSON.parse(localStorage.getItem("docutis-weak-spot-v1")).cases)
@@ -277,7 +281,7 @@ test("End-to-end integration journeys (Scenarios A, B, C, D, E, F) in real brows
     // A tab session saved before the link existed still holds both records: it collapses and keeps the answered one.
     await evalJs(`(() => {
       const session = window.DOCUTIS_CONTINUITY.readSession();
-      Object.assign(session, { queue: ["case-g25-01", "case-g26-01", "case-b20261202-12"], currentCaseId: "case-g25-01", mode: "saved" });
+      Object.assign(session, { queue: ["case-g25-01", "case-i20261224-03", "case-g26-01", "case-b20261202-12"], currentCaseId: "case-g25-01", mode: "saved" });
       delete session.answers["case-g26-01"];
       window.DOCUTIS_CONTINUITY.writeSession(session);
     })()`);

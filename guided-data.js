@@ -3,8 +3,8 @@
 (function (root) {
   "use strict";
   const ids = Object.freeze([
-    "case-g25-01", "case-g26-04", "case-g27-05", "case-g25-05", "case-m20261224-06",
-    "case-g27-04", "case-g26-06", "case-g25-02", "case-g27-06", "case-g26-07"
+    "case-g25-01", "case-m20261224-04", "case-g27-05", "case-g25-05", "case-m20261224-06",
+    "case-g27-04", "case-m20261224-11", "case-g25-02", "case-g27-06", "case-g26-07"
   ]);
 
   // The standalone reader loads case dictionaries without the full reference UI.

@@ -3,7 +3,8 @@
 
   const root = document.getElementById("patternContextApp");
   if (!root) return;
-  const lessons = window.DOCUTIS_PATTERN_CONTEXT;
+  const lessons = window.DOCUTIS_PATTERN_CONTEXT.filter(lesson =>
+    lesson.cases.every(item => !window.DOCUTIS_QUARANTINE?.isHidden(item.image.src)));
   const isTurkish = () => document.documentElement.lang === "tr";
   const isGerman = () => document.documentElement.lang === "de";
   const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;

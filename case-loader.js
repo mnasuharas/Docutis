@@ -46,7 +46,14 @@
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = path;
-      script.onload = resolve;
+      script.onload = () => {
+        const index = window.DOCUTIS_CASE_INDEX;
+        const available = window.DOCUTIS_QUARANTINE?.available;
+        if (index && available && /(?:^|\/)case-index\.js(?:\?|$)/.test(path)) {
+          index.cases = index.cases.filter(available);
+        }
+        resolve();
+      };
       script.onerror = () => {
         script.remove();
         reject(new Error("Could not load " + path));
@@ -139,7 +146,8 @@
   // The case list and the practice set-up run on case-index.js. A full record arrives with its chunk when the case opens.
   const chunkPaths = new Map(sources(document.getElementById("caseChunkScripts")).map(path => [path.replace(/^.*\/|\.js.*$/g, ""), path]));
   window.DOCUTIS_CASE_RECORD = function (id) {
-    return (window.DOCUTIS_CASE_DETAILS || {})[id] || (window.DOCUTIS_CASES?.cases || []).find(item => item.id === id) || null;
+    const item = (window.DOCUTIS_CASE_DETAILS || {})[id] || (window.DOCUTIS_CASES?.cases || []).find(item => item.id === id) || null;
+    return window.DOCUTIS_QUARANTINE?.available?.(item) === false ? null : item;
   };
   window.DOCUTIS_LOAD_CASE_RECORD = async function (id) {
     const path = chunkPaths.get((window.DOCUTIS_CASE_INDEX?.cases || []).find(item => item.id === id)?.chunk);

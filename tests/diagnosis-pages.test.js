@@ -86,7 +86,13 @@ test("diagnosis pages: labels agree with the recorded diagnosis", () => {
 
 test("diagnosis pages: a practice case is not shown elsewhere on its page and every wrong option is explained", () => {
   for (const page of all) {
-    assert.ok(page.gallery.length >= 2, page.id);
+    const curated = require("../scripts/diagnosis-pages/content.js").PAGES[page.id].gallery;
+    if (curated) {
+      assert.ok(curated.length >= 2, page.id);
+      assert.deepEqual(page.gallery.map(row => row.image), curated.filter(id => w.DOCUTIS_QUARANTINE.playable(cases.get(id).images)));
+    } else assert.ok(page.gallery.length >= 2, page.id);
+    assert.ok(page.gallery.some(row => row.image === page.cover), page.id);
+    assert.ok(page.mimics.length, page.id);
     const lesion = require("../lesion-identity.js").idOf;
     const open = new Set([...page.gallery.map(row => row.image), ...page.mimics.flatMap(m => [m.left, m.right])].filter(Boolean).map(lesion));
     assert.equal(new Set(page.gallery.map(row => lesion(row.image))).size, page.gallery.length, page.id);

@@ -128,17 +128,22 @@ function build() {
       });
     } else {
       if (page.gallery.length < MIN_PAIRS) throw new Error(`${id}: fewer than ${MIN_PAIRS} pairs`);
+      // Keep the curated set intact. Exclude held pairs from every public projection.
+      const available = key => !key || w.DOCUTIS_QUARANTINE.playable(cases.get(key).images);
+      const gallery = page.gallery.filter(available);
+      if (!gallery.length) throw new Error(`${id}: no publishable pair`);
+      if (!available(result.cover)) result.cover = gallery[0];
       const chartIntro = say(page.chartIntro);
       Object.assign(result, {
         lead: three(disease.description, `${id}.description`),
-        gallery: page.gallery.map(caseId => {
+        gallery: gallery.map(caseId => {
           const record = cases.get(use(caseId));
           return { image: caseId, title: three(record.patientContext.anatomicalSite, caseId), look: three(record.images.find(item => item.type === "dermoscopy").alt, caseId).map(tidy) };
         }),
         clinic: field("clinical"), dermoscopyText: field("dermoscopy"), chartIntro,
         charts: page.charts.map(chart => ({ title: chart.title.text, hint: chart.hint.text, dark: chart.dark, unit: chart.unit, max: chart.max, rows: chart.rows.map(([n, name]) => [n, name.text]) })),
         chartUse: say(page.chartUse),
-        mimics: page.mimics.map(row => ({ tab: row.tab.text, left: use(row.left), right: use(row.right), leftName: row.leftName.text, rightName: row.rightName.text, forLeft: row.forLeft.map(say), forRight: row.forRight.map(say), unsure: say(row.unsure) })),
+        mimics: page.mimics.filter(row => available(row.left) && available(row.right)).map(row => ({ tab: row.tab.text, left: use(row.left), right: use(row.right), leftName: row.leftName.text, rightName: row.rightName.text, forLeft: row.forLeft.map(say), forRight: row.forRight.map(say), unsure: say(row.unsure) })),
         differential: field("differential"), care: field("treatment"), followText: field("followup"),
         quiz: page.quiz.map(row => ({ image: use(row.image), stem: row.stem.text, answer: row.answer, options: row.options.map(item => item.text), why: row.why.map(item => item && say(item)) })),
         coding: (() => { const line = disease.coding.diagnoses.filter(item => /WHO/.test(item.system)).map(item => `${item.system} ${item.version}: ${item.code}`).join(" · "); const o = disease.coding.icdo; const icdo = o ? ` · ICD-O ${o.version}: ${[o.topography?.code, ...(o.morphologies || []).map(item => item.code)].filter(Boolean).join(", ")}` : ""; return [line + icdo, line + icdo, line + icdo]; })()
