@@ -245,6 +245,21 @@ body:has(.dv-dialog[open]) { overflow:hidden }
 .dv-glass { width:min(45%,180px); aspect-ratio:1; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 2px #222; transform:translate(-50%,-50%); background-repeat:no-repeat; background-color:#16191e }
 .dv-roi,.dv-missing { padding:10px 16px; max-width:94%; text-align:center; border-radius:10px; color:#fff; background:#181a1d; font-size:.88rem; line-height:1.4 }
 .dv-roi { bottom:10px }
+.dv-marks { margin:0; padding:10px 16px 12px 32px; border-top:1px solid var(--ac-line); font-size:.88rem; line-height:1.45; overflow-wrap:anywhere }
+.dv-marks[hidden] { display:none }
+.dv-viewer.is-expanded .dv-marks { max-height:24vh; overflow:auto; color:#f4f5f6; border-color:#323741 }
+.dv-pair-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start }
+.dv-pair-cell { min-width:0 }
+.dv-pair .dv-pair-caption { margin:0 0 6px; font:700 .9rem/1.3 system-ui,sans-serif }
+.dv-pair .dv-stage { max-height:52vh }
+.dv-sync { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; margin-bottom:8px }
+.dv-sync-btn { min-height:44px; padding:8px 14px; border-color:var(--ac-line); background:var(--ac-panel) }
+.dv-sync-note { font-size:.84rem; color:var(--ac-muted) }
+.dv-dialog-tabs .dv-sync { margin:0 }
+.dv-dialog-tabs .dv-sync-btn { min-height:40px; border-color:#393e45; background:#242830; color:#fff }
+.dv-dialog-tabs .dv-sync-btn[aria-pressed="true"] { background:#3a1d23; color:#ffb3b8; border-color:#68333c }
+.dv-dialog-tabs .dv-sync-note,.dv-dialog-credit { color:#c5c9d1 }
+.dv-dialog-credit { font:500 .78rem/1.3 system-ui,sans-serif; overflow-wrap:anywhere }
 .dv-bar { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; min-height:54px; padding:6px 8px; background:var(--ac-panel) }
 .dv-viewer.is-expanded .dv-bar { background:#14171c; color:#f4f5f6 }
 .dv-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:42px; min-height:42px; padding:6px 10px; border-radius:24px; border:1px solid transparent; background:transparent; color:inherit; cursor:pointer; font:600 .88rem/1.2 system-ui,sans-serif }
@@ -270,4 +285,12 @@ body:has(.dv-dialog[open]) { overflow:hidden }
 .dv-dialog-cell { display:flex; flex-direction:column; min-height:0; min-width:0; gap:6px }
 .dv-dialog-caption { font:600 .85rem/1.2 system-ui,sans-serif; color:#c5c9d1 }
 @media(max-width:720px){ .dv-dialog-body.is-duo { grid-template-columns:1fr; grid-template-rows:repeat(2,minmax(0,1fr)) } }
+@media(max-width:640px){
+  .dv-pair-grid { grid-template-columns:1fr }
+  .dv-pair .dv-stage { min-height:200px; aspect-ratio:1.45 }
+  .dv-pair .dv-bar,.apl .dv-bar { flex-wrap:nowrap; gap:2px; min-height:48px; padding:3px 4px }
+  .dv-pair .dv-sep,.apl .dv-sep { display:none }
+  .dv-pair .dv-icon-btn,.apl .dv-icon-btn { flex:1 1 34px; min-width:34px; max-width:48px; min-height:44px; width:auto }
+  .dv-pair .dv-scale,.apl .dv-scale { min-width:46px; white-space:nowrap; font-size:.8rem; min-height:44px; padding:6px 2px }
+}
 @media print { .dv-dialog,.dv-bar { display:none !important } }

@@ -69,7 +69,8 @@ All modules (`Focus`, `Atlas`, `Academy Pro`, and future dermoscopy pattern modu
 - **Touch Discipline:** `touch-action: pan-y` at `100%` zoom (preserving vertical page scroll on iPhone Safari); switches to `touch-action: none` only when zoomed (`> 100%`), when magnifier is active, or in fullscreen modal.
 - **Keyboard Controls:** `+`/`=` zoom in, `-` zoom out, `0` reset, `Arrow` keys pan or move lens, `L` toggle magnifier, `F` fullscreen, `Esc` close fullscreen.
 - **Fullscreen Modal:** `<dialog class="dv-dialog">` with `100dvh` height and `env(safe-area-inset-*)` padding for iPhone Safari notches and home indicators.
-- **Verified Annotations:** Rendered only when `disclosed === true` AND an entry matches `{ imageId, source, reviewId, reviewStatus: "clinician reviewed", coordinateSpace: "natural-pixels", path }`. Empty state explicitly states when no verified annotations exist.
+- **Verified Annotations:** Rendered only when `disclosed === true` AND an entry matches `{ imageId, source, reviewId, reviewStatus: "clinician reviewed", coordinateSpace: "natural-pixels", path }`. Empty state explicitly states when no verified annotations exist. Types: `point`, `arrow`, `circle` (`x`, `y`, `r`), `marker` (`x`, `y`, `number` 1–99), `polyline`, `polygon`, `path`. Circles and markers need a text label. Visible marks are repeated as a text list below the image with their position in the full frame.
+- **Side by side:** `createPair(images, options)` shows two images next to each other (stacked at `<= 640px`) with a caption and credit for each. Every image carries its own `disclosed` flag. Zoom and pan are independent; `linkZoom` adds an optional shared zoom level that is off by default.
 
 ---
 

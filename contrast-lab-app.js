@@ -13,7 +13,7 @@
   } catch (error) { /* Bad or blocked storage must not prevent practice. */ }
   const tr = () => document.documentElement.lang === "tr";
   const de = () => document.documentElement.lang === "de";
-  const german = en => en === "Clear" ? "Deutlich sichtbar" : (window.DOCUTIS_LOCALE?.translate(en) || en);
+  const german = en => en === "Clear" ? "Deutlich sichtbar" : en === "Inspect both side by side" ? "Beide nebeneinander betrachten" : (window.DOCUTIS_LOCALE?.translate(en) || en);
   const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
   const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
   const findingOptions = [["white", "White lines / white areas", "Beyaz çizgiler / beyaz alanlar"], ["network", "Network architecture / darker focus", "Ağ mimarisi / koyu odak"], ["follicles", "Pigment around follicular openings", "Foliküler açıklık çevresinde pigment"], ["acral", "Pigment across acral skin markings", "Akral deri çizgilerine göre pigment"], ["vessels", "Vessels / pink areas", "Damarlar / pembe alanlar"], ["surface", "Scale / crust / artifacts", "Skuam / krut / artefaktlar"], ["uncertain", "Cannot assess", "Değerlendirilemiyor"]];
@@ -164,6 +164,13 @@
       node("p", say("Comparison ", "Karşılaştırma ") + (index + 1) + " / " + queue.length, root, "contrast-progress");
       const panels = node("div", "", root, "contrast-panels");
       const frames = [];
+      if (window.DOCUTIS_LOAD_VIEWER) {
+        const inspect = button("Inspect both side by side", "İkisini yan yana incele", null, () => {
+          const images = sides.map((side, i) => ({ ...side.image, type: "dermoscopy", alt: "", label: say("Lesion ", "Lezyon ") + (i === 0 ? "A" : "B"), disclosed: revealed }));
+          window.DOCUTIS_LOAD_VIEWER().then(() => window.DOCUTIS_VIEWER.openModal(images, { initialIndex: "compare", title: inspect.textContent, credits: true })).catch(() => {});
+        });
+        root.insertBefore(inspect, panels);
+      }
       sides.forEach((side, i) => {
         const panel = node("section", "", panels, "contrast-side");
         node("h4", say("Lesion ", "Lezyon ") + (i === 0 ? "A" : "B"), panel);
