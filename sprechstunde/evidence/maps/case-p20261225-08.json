@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-p20261225-08",
+ "lesionId": "case-p20261225-08",
+ "category": "psoriasis-inflammatory",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-p20261225-08-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "Cutaneous and erosive oral lichen planus treated with upadacitinib",
+  "doi": "10.1016/j.jdcr.2026.03.012",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.03.012",
+  "pmcid": "PMC13091930",
+  "textVersion": "PMC13091930.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs"
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "33-year-old woman with oral and genital ulcers and skin lesions, treated as presumed Behçet disease",
+   "locator": "Case report ¶1",
+   "anchor": "presumed diagnoses of Bechet's disease"
+  },
+  {
+   "topic": "history",
+   "text": "Many earlier systemic treatments without success",
+   "locator": "Case report ¶1",
+   "anchor": "She had previously trialed and failed hydroxychloroquine"
+  },
+  {
+   "topic": "examination",
+   "text": "Violaceous to hyperpigmented plaques on the arms; tongue ulcers with Wickham striae; vulvar erosions",
+   "locator": "Case report ¶2",
+   "anchor": "numerous violaceous to hyperpigmented plaques"
+  },
+  {
+   "topic": "histology",
+   "text": "Skin: lichenoid interface dermatitis with dyskeratotic keratinocytes",
+   "locator": "Case report ¶2",
+   "anchor": "robust lichenoid vacuolar interface dermatitis"
+  },
+  {
+   "topic": "immunofluorescence",
+   "text": "IgM cytoid bodies and linear fibrinogen at the junction",
+   "locator": "Case report ¶2",
+   "anchor": "positive for IgM with cytoid bodies"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Antinuclear and related antibodies negative",
+   "locator": "Case report ¶2",
+   "anchor": "negative antinuclear antibody"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors concluded erosive oral and cutaneous lichen planus rather than Behçet disease",
+   "locator": "Case report ¶2",
+   "anchor": "were consistent with erosive oral and cutaneous LP"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Behçet disease and lupus erythematosus",
+   "locator": "Case report ¶2",
+   "anchor": "Lupus was also considered"
+  }
+ ],
+ "management": [
+  {
+   "text": "Upadacitinib 30 mg daily; topical steroid and calcineurin inhibitor as needed",
+   "locator": "Case report ¶3",
+   "anchor": "at a dose of 30 mg daily"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Tongue ulcers and arm plaques",
+    "locator": "Case report ¶2",
+    "anchor": "multiple ulcers with Wickman striae",
+    "sourceFigures": [
+     "Fig 1",
+     "Fig 2",
+     "Fig 3"
+    ]
+   },
+   {
+    "when": "Within 3 weeks",
+    "text": "Skin improved",
+    "locator": "Case report ¶4",
+    "anchor": "significant improvement of her skin within 3 weeks"
+   },
+   {
+    "when": "Weeks 6 to 8",
+    "text": "Oral and genital ulcers improved",
+    "locator": "Case report ¶4",
+    "anchor": "improvement of her oral/genital ulcers within 6 to 8 weeks"
+   },
+   {
+    "when": "Month 8",
+    "text": "Skin and genital lesions resolved; one to three small oral ulcers a month",
+    "locator": "Case report ¶4",
+    "anchor": "At follow-up 8 months after starting upadacitinib",
+    "sourceFigures": [
+     "Fig 4",
+     "Fig 5"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Revising an inherited diagnosis when several treatments have failed"
+ ],
+ "missing": [
+  "No image of the genital findings"
+ ],
+ "limitations": [
+  {
+   "text": "The mucosa was not biopsied; only skin was",
+   "locator": "Case report ¶2",
+   "anchor": "Mucosal biopsy was deferred"
+  },
+  {
+   "text": "Off-label single-patient treatment result; not a recommendation"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

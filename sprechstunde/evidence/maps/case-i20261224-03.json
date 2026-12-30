@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-03",
+ "lesionId": "case-i20261224-03",
+ "category": "hair",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-03-clinical",
+   "img-i20261224-03-dermoscopy"
+  ],
+  "sourceFigures": [
+   "Figure 1",
+   "Figure 2 A"
+  ]
+ },
+ "source": {
+  "title": "Kerion in Disguise: Avoiding Surgical Misdiagnosis in Adolescent Scalp Lesions",
+  "doi": "10.1002/ccr3.72827",
+  "url": "https://doi.org/10.1002/ccr3.72827",
+  "pmcid": "PMC13239149",
+  "textVersion": "PMC13239149.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Consent ¶1",
+   "anchor": "The patient in this manuscript has given written informed consent for the publication of case details."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": true,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "17-year-old male; one-month hairless swollen scalp lesion, incised and drained and given antibiotics without benefit",
+   "locator": "Case History/ Examination ¶1",
+   "anchor": "incision and drainage (I&D) was performed"
+  },
+  {
+   "topic": "history",
+   "text": "No animal contact, contact sport or shared items reported",
+   "locator": "Case History/ Examination ¶1",
+   "anchor": "did not give a history of any animal contacts"
+  },
+  {
+   "topic": "examination",
+   "text": "Irregular red plaque with central ulcer, crust, scale, alopecia and linear scar",
+   "locator": "Case History/ Examination ¶1",
+   "anchor": "an irregular erythematous plaque on the scalp with central ulceration"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Comma hairs, black dots, broken hairs and perifollicular scale",
+   "locator": "Differential Diagnosis, Investigations, and Treatment ¶1",
+   "anchor": "Dermoscopy demonstrated comma hairs"
+  },
+  {
+   "topic": "laboratory",
+   "text": "KOH with fungal elements; culture negative",
+   "locator": "Differential Diagnosis, Investigations, and Treatment ¶1",
+   "anchor": "confirmed the presence of fungal elements suggestive of dermatophytes"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed tinea capitis with kerion",
+   "locator": "Differential Diagnosis, Investigations, and Treatment ¶1",
+   "anchor": "establishing the diagnosis of Tinea capitis"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Bacterial scalp abscess, the earlier surgical working diagnosis",
+   "locator": "Case History/ Examination ¶1",
+   "anchor": "He initially visited the surgery department"
+  }
+ ],
+ "management": [
+  {
+   "text": "Oral griseofulvin 500 mg and 250 mg daily, topical clotrimazole and ketoconazole shampoo",
+   "locator": "Differential Diagnosis, Investigations, and Treatment ¶1",
+   "anchor": "treated with oral griseofulvin"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Plaque with alopecia",
+    "locator": "Case History/ Examination ¶1",
+    "anchor": "Dermatology referral revealed",
+    "sourceFigures": [
+     "FIGURE 1",
+     "FIGURE 2"
+    ]
+   },
+   {
+    "when": "Week 4",
+    "text": "Resolution of inflammation; short broken hairs",
+    "locator": "Conclusion and Results (Outcome and Follow‐Up) ¶1",
+    "anchor": "complete resolution within 4 weeks",
+    "sourceFigures": [
+     "FIGURE 3"
+    ]
+   },
+   {
+    "when": "Week 8 (text) or 12 (legend)",
+    "text": "Hair regrowth with minimal residual change",
+    "locator": "Conclusion and Results (Outcome and Follow‐Up) ¶1",
+    "anchor": "hair regrowth at 8 weeks",
+    "sourceFigures": [
+     "FIGURE 3"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Trichoscopy before cutting a boggy scalp swelling"
+ ],
+ "missing": [
+  "Duration of griseofulvin"
+ ],
+ "limitations": [
+  {
+   "text": "Hair regrowth is dated week 8 in the text and week 12 in the Figure 3 legend",
+   "locator": "FIGURE 3 legend",
+   "anchor": "(12‐week follow‐up)"
+  },
+  {
+   "text": "Species unknown because culture was negative",
+   "locator": "Differential Diagnosis, Investigations, and Treatment ¶1",
+   "anchor": "fungal culture were performed, which came out to be negative"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Patient is 17: confirm that consent is valid for a minor",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

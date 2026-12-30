@@ -1,0 +1,187 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-b20261202-02",
+ "lesionId": "case-b20261202-02",
+ "category": "dermato-oncology",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-b20261202-02a",
+   "img-b20261202-02b"
+  ],
+  "sourceFigures": [
+   "Figure 1",
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "Topical Imiquimod for Lentigo Maligna in a Nonagenarian",
+  "doi": "10.3390/life16050863",
+  "url": "https://doi.org/10.3390/life16050863",
+  "pmcid": "PMC13208758",
+  "textVersion": "PMC13208758.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent has been obtained from the patient to publish this paper."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": true
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "93-year-old woman without earlier skin cancer, referred for a pigmented forehead lesion",
+   "locator": "Case Presentation ¶1",
+   "anchor": "A 93-year-old woman with no prior history of skin cancer"
+  },
+  {
+   "topic": "history",
+   "text": "Gradual enlargement and darkening over years, without symptoms",
+   "locator": "Case Presentation ¶1",
+   "anchor": "gradual enlargement and increased pigmentation without associated symptoms"
+  },
+  {
+   "topic": "examination",
+   "text": "25 × 27 mm macule with irregular dark brown to black pigment",
+   "locator": "Case Presentation ¶2",
+   "anchor": "a 25 × 27 mm macular lesion"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Asymmetrical structureless areas, irregular pigmentation and granular features",
+   "locator": "Figure 2 legend",
+   "anchor": "asymmetrical structureless areas, irregular pigmentation, and granular features"
+  },
+  {
+   "topic": "histology",
+   "text": "All mapping biopsies showed melanoma in situ of lentigo maligna type; adnexal extension, no dermal invasion",
+   "locator": "Case Presentation ¶2",
+   "anchor": "all of which confirmed melanoma in situ of the lentigo maligna type"
+  },
+  {
+   "topic": "follow-up histology",
+   "text": "Repeat mapping biopsies showed complete histological clearance",
+   "locator": "Case Presentation ¶8",
+   "anchor": "Repeat mapping biopsies confirmed complete histological clearance"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors considered non-surgical treatment most appropriate because of age, lesion size and site",
+   "locator": "Case Presentation ¶3",
+   "anchor": "non-surgical management was deemed most appropriate"
+  },
+  {
+   "text": "Authors considered the cheek swelling most likely a reactive inflammatory process caused by imiquimod",
+   "locator": "Case Presentation ¶6",
+   "anchor": "a reactive inflammatory process secondary to topical imiquimod was considered most likely"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Imiquimod 5% cream five times per week for 12 weeks, including a 20 mm margin",
+   "locator": "Case Presentation ¶3",
+   "anchor": "applied five times per week for 12 weeks"
+  },
+  {
+   "text": "Crust debridement, potassium permanganate soaks and topical fusidic acid with hydrocortisone at week 12",
+   "locator": "Case Presentation ¶7",
+   "anchor": "Crust debridement was performed"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "2017",
+    "text": "Lesion documented as slightly under 10 mm",
+    "locator": "Case Presentation ¶1",
+    "anchor": "documented in 2017 as measuring slightly less than 10 mm"
+   },
+   {
+    "when": "Baseline",
+    "text": "Clinical and dermoscopic images, mapping biopsies",
+    "locator": "Case Presentation ¶2",
+    "anchor": "Mapping biopsies were obtained",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 2",
+     "Figure 3"
+    ]
+   },
+   {
+    "when": "Week 2",
+    "text": "Mild erythema and dryness, no symptoms",
+    "locator": "Case Presentation ¶5",
+    "anchor": "At 2 weeks, she was asymptomatic"
+   },
+   {
+    "when": "Week 5",
+    "text": "Dry crust",
+    "locator": "Case Presentation ¶5",
+    "anchor": "At 5 weeks, a dry crust had developed"
+   },
+   {
+    "when": "Week 7",
+    "text": "Superficial erosion",
+    "locator": "Case Presentation ¶5",
+    "anchor": "by week 7 a superficial erosion was noted"
+   },
+   {
+    "when": "Week 12",
+    "text": "Marked erythema, crusting and fissuring; mild swelling of the right cheek",
+    "locator": "Case Presentation ¶6",
+    "anchor": "marked erythema, crusting, and superficial fissuring of the forehead",
+    "sourceFigures": [
+     "Figure 4"
+    ]
+   },
+   {
+    "when": "Week 16 (text)",
+    "text": "Near-normal skin with faint residual pigment; repeat biopsies clear",
+    "locator": "Case Presentation ¶8",
+    "anchor": "At the final follow-up at 16-week",
+    "sourceFigures": [
+     "Figure 5",
+     "Figure 6",
+     "Figure 7"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Biopsy sampling before and after treatment of a large facial pigmented macule",
+  "Telling an expected treatment reaction from infection or progression"
+ ],
+ "missing": [
+  "No differential diagnosis is listed for this patient",
+  "No follow-up beyond week 16 to 18"
+ ],
+ "limitations": [
+  {
+   "text": "The final visit is week 16 in the text but week 18 in the Figure 5 legend",
+   "locator": "Figure 5 legend",
+   "anchor": "(week 18)"
+  },
+  {
+   "text": "The text cites Figure 1 for the lesion of 2017 at under 10 mm, while the Figure 1 legend describes 25 × 27 mm",
+   "locator": "Figure 1 legend",
+   "anchor": "measuring approximately 25 × 27 mm on the forehead"
+  },
+  {
+   "text": "Follow-up ends weeks after treatment, so nothing is known about recurrence"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

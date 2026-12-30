@@ -1,0 +1,135 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-b20261202-17",
+ "lesionId": "case-b20261202-17",
+ "category": "nail",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-b20261202-17a",
+   "img-b20261202-17b"
+  ],
+  "sourceFigures": [
+   "Figure 1",
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "Beyond Melanoma: Hutchinson’s Sign in Subungual Melanocytic Activation – A Case Report",
+  "doi": "10.1159/cde/abvag017",
+  "url": "https://doi.org/10.1159/cde/abvag017",
+  "pmcid": "PMC13688329",
+  "textVersion": "PMC13688329.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Statement of Ethics ¶1",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "33-year-old man; colour change of the left little fingernail over 2 months, no trauma or drugs",
+   "locator": "Case Report/Case Presentation ¶1",
+   "anchor": "a progressive color change in his left little fingernail over 2 months"
+  },
+  {
+   "topic": "examination",
+   "text": "3 mm brown-black band with pigment on the periungual skin",
+   "locator": "Case Report/Case Presentation ¶1",
+   "anchor": "a 3-mm wide longitudinal brownish-black band"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Solitary brown band with parallel lines of varying thickness extending to the cuticle",
+   "locator": "Case Report/Case Presentation ¶1",
+   "anchor": "a solitary, light to dark gradient of brown-colored band"
+  },
+  {
+   "topic": "histology",
+   "text": "More basal melanin, bland melanocytes, no nests",
+   "locator": "Case Report/Case Presentation ¶1",
+   "anchor": "increased basal melanin with normal, bland-looking melanocytes"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed subungual melanosis with a benign Hutchinson sign",
+   "locator": "Case Report/Case Presentation ¶1",
+   "anchor": "consistent with subungual melanosis"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Subungual melanoma",
+   "locator": "Conclusion ¶1",
+   "anchor": "a red flag for subungual melanoma"
+  }
+ ],
+ "management": [
+  {
+   "text": "Tangential excision of the pigmented matrix lesion",
+   "locator": "Case Report/Case Presentation ¶1",
+   "anchor": "A nail matrix tangential excisional biopsy"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "Presentation",
+    "text": "New band",
+    "locator": "Case Report/Case Presentation ¶1",
+    "anchor": "On examination, a 3-mm wide",
+    "sourceFigures": [
+     "Fig. 1",
+     "Fig. 2"
+    ]
+   },
+   {
+    "when": "Surgery",
+    "text": "Matrix lesion excised",
+    "locator": "Case Report/Case Presentation ¶1",
+    "anchor": "excisional biopsy of the pigmented proximal matrix lesion was performed",
+    "sourceFigures": [
+     "Fig. 3",
+     "Fig. 4"
+    ]
+   },
+   {
+    "when": "Month 6",
+    "text": "Nail regrown without dystrophy, but the band had recurred",
+    "locator": "Case Report/Case Presentation ¶1",
+    "anchor": "the band had recurred"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "A positive Hutchinson sign needs histology, not a conclusion"
+ ],
+ "missing": [
+  "Image of the recurrent band"
+ ],
+ "limitations": [
+  {
+   "text": "Lines are regularly spaced in the text and irregularly spaced in the Figure 2 legend",
+   "locator": "Fig. 2 legend",
+   "anchor": "with irregularly spaced parallel lines"
+  },
+  {
+   "text": "The recurrence is not explained or re-biopsied"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}
