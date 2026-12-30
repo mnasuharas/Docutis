@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-19",
+ "lesionId": "case-e20261225-19",
+ "category": "emergency",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-19-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "Angioinvasive Trichophyton rubrum associated necrotizing fasciitis in an immunocompromised patient",
+  "doi": "10.1002/ccr3.7718",
+  "url": "https://doi.org/10.1002/ccr3.7718",
+  "pmcid": "PMC10541569",
+  "textVersion": "PMC10541569.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "CONSENT ¶1",
+   "anchor": "Written informed consent was obtained from the patient to publish this report in accordance with the journal's patient consent policy."
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "69-year-old man with CLL and ITP on steroids, rituximab and ibrutinib",
+   "locator": "CASE PRESENTATION ¶1",
+   "anchor": "A 69‐year‐old male with a history CLL, ITP"
+  },
+  {
+   "topic": "examination",
+   "text": "Painful bright red plaque of the ankle with dusky haemorrhagic papules and scale collarette",
+   "locator": "CASE PRESENTATION ¶2",
+   "anchor": "scattered hemorrhagic, dusky, purple papules within the plaque"
+  },
+  {
+   "topic": "laboratory",
+   "text": "KOH with branching hyphae; platelets 11,000/cmm",
+   "locator": "CASE PRESENTATION ¶2",
+   "anchor": "demonstrated numerous branching hyphae"
+  },
+  {
+   "topic": "imaging",
+   "text": "Subcutaneous oedema and fluid along the fascia, no gas",
+   "locator": "CASE PRESENTATION ¶2",
+   "anchor": "pooling of fluid along the superficial fascia"
+  },
+  {
+   "topic": "operative finding",
+   "text": "Necrosis of dermis, fat and superficial fascia",
+   "locator": "CASE PRESENTATION ¶3",
+   "anchor": "extensive necrosis involving the dermis"
+  },
+  {
+   "topic": "histology",
+   "text": "Hyphae in tissue and inside a thrombosed vessel; cultures grew T. rubrum, S. aureus and E. faecalis",
+   "locator": "CASE PRESENTATION ¶4",
+   "anchor": "intravascularly within a thrombosed blood vessel"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors conclude that immunosuppression allowed deep dermatophyte invasion",
+   "locator": "CONCLUSIONS ¶1",
+   "anchor": "immunosuppression may predispose to deeper infection"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Superficial tinea corporis, the first diagnosis",
+   "locator": "CASE PRESENTATION ¶2",
+   "anchor": "presumed superficial tinea corporis infection"
+  }
+ ],
+ "management": [
+  {
+   "text": "Urgent fasciotomy and debridement, antibacterials, terbinafine 250 mg daily for 12 weeks, skin graft",
+   "locator": "CASE PRESENTATION ¶5",
+   "anchor": "oral terbinafine 250 mg daily for 12 weeks"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "After ibrutinib start",
+    "text": "New painful plaque",
+    "locator": "CASE PRESENTATION ¶2",
+    "anchor": "Following the initiation of ibrutinib"
+   },
+   {
+    "when": "Under 1 week after discharge",
+    "text": "Swelling and ulcer, second admission",
+    "locator": "CASE PRESENTATION ¶2",
+    "anchor": "Less than 1 week from discharge",
+    "sourceFigures": [
+     "FIGURE 1"
+    ]
+   },
+   {
+    "when": "Postoperative day 4",
+    "text": "Opposite leg debrided",
+    "locator": "CASE PRESENTATION ¶4",
+    "anchor": "On postoperative day four"
+   },
+   {
+    "when": "Postoperative day 6",
+    "text": "Wounds stable",
+    "locator": "CASE PRESENTATION ¶4",
+    "anchor": "On postoperative day six",
+    "sourceFigures": [
+     "FIGURE 3"
+    ]
+   },
+   {
+    "when": "Six weeks",
+    "text": "Skin graft",
+    "locator": "CASE PRESENTATION ¶5",
+    "anchor": "split thickness skin grafts 6 weeks postoperatively"
+   },
+   {
+    "when": "Two weeks after terbinafine",
+    "text": "Healed grafts, no recurrence",
+    "locator": "CASE PRESENTATION ¶5",
+    "anchor": "At a clinic visit 2 weeks after completing terbinafine"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Pain out of proportion in an immunosuppressed patient with tinea"
+ ],
+ "missing": [
+  "No image of the healed graft"
+ ],
+ "limitations": [
+  {
+   "text": "Bacteria grew as well, so the dermatophyte was not the only organism",
+   "locator": "CASE PRESENTATION ¶4",
+   "anchor": "methicillin‐susceptible Staphylococcus aureus and Enterococcus faecalis"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

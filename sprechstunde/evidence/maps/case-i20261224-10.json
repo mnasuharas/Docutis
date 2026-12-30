@@ -1,0 +1,130 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-10",
+ "lesionId": "case-i20261224-10",
+ "category": "eczema-contact",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-10-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "Ketoprofen‐induced photoallergic consort contact dermatitis: A difficult diagnosis",
+  "doi": "10.1111/cod.14058",
+  "url": "https://doi.org/10.1111/cod.14058",
+  "pmcid": "PMC9303346",
+  "textVersion": "PMC9303346.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "CONSENT FOR PUBLICATION ¶1",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "34-year-old woman with 7 years of recurrent vesiculobullous eruptions at different sites",
+   "locator": "CASE REPORT ¶2",
+   "anchor": "a 7‐year history of vesico‐bullous eruptions"
+  },
+  {
+   "topic": "history",
+   "text": "Her mother used topical ketoprofen and shared the same lounge chair",
+   "locator": "CASE REPORT ¶6",
+   "anchor": "the patient's mother used topical ketoprofen"
+  },
+  {
+   "topic": "history",
+   "text": "Acute eczema of the knee after a ketoprofen cream 20 years earlier",
+   "locator": "CASE REPORT ¶7",
+   "anchor": "20 years before acute eczema had occurred on one of her knees"
+  },
+  {
+   "topic": "examination",
+   "text": "Well-circumscribed red vesiculobullous areas on the buttocks, shown in the patient's own photographs",
+   "locator": "CASE REPORT ¶3",
+   "anchor": "She showed photos of her latest eruption"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Photopatch test strongly positive to ketoprofen on the irradiated site",
+   "locator": "CASE REPORT ¶8",
+   "anchor": "The patient reacted to ketoprofen 2.5% pet. (+++)"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Earlier patch tests, histology and immunofluorescence were inconclusive",
+   "locator": "CASE REPORT ¶4",
+   "anchor": "All were inconclusive but for a histological picture of spongiosis"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors interpret the course as photoallergic consort dermatitis from indirect contact",
+   "locator": "CASE REPORT ¶1",
+   "anchor": "indirect contact with topical ketoprofen used by her mother"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "The mother stopped topical ketoprofen",
+   "locator": "CASE REPORT ¶8",
+   "anchor": "after her mother discontinued topical ketoprofen"
+  }
+ ],
+ "followUp": {
+  "level": "outcome-only",
+  "timepoints": [
+   {
+    "when": "20 years earlier",
+    "text": "Eczema after ketoprofen cream",
+    "locator": "CASE REPORT ¶7",
+    "anchor": "20 years before acute eczema"
+   },
+   {
+    "when": "Last 7 years",
+    "text": "Recurrent eruptions, repeated consultations",
+    "locator": "CASE REPORT ¶4",
+    "anchor": "Throughout the years she had undergone several dermatological consultations"
+   },
+   {
+    "when": "After avoidance",
+    "text": "No recurrence; length of observation not stated",
+    "locator": "CASE REPORT ¶8",
+    "anchor": "never recurred after her mother discontinued"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Asking about products used by partners and relatives",
+  "Reading a photopatch test"
+ ],
+ "missing": [
+  "Duration of follow-up after avoidance",
+  "No explicit list of differential diagnoses"
+ ],
+ "limitations": [
+  {
+   "text": "The eruption was in remission at the visit, so examination findings come from photographs",
+   "locator": "CASE REPORT ¶2",
+   "anchor": "presently in remission"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

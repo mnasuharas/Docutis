@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-10",
+ "lesionId": "case-e20261225-10",
+ "category": "urticaria-allergy",
+ "fit": "adjacent",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-10-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "Successful management of recurrent erythema multiforme with upadacitinib: A case report",
+  "doi": "10.1016/j.jdcr.2025.03.002",
+  "url": "https://doi.org/10.1016/j.jdcr.2025.03.002",
+  "pmcid": "PMC12083888",
+  "textVersion": "PMC12083888.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from the patient for her photographs and medical information to be published in print and online and"
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "27-year-old woman; vesicles then dusky plaques of palms and soles with oral erosions",
+   "locator": "Case presentation ¶1",
+   "anchor": "presented with vesicular lesions on the bilateral palms"
+  },
+  {
+   "topic": "history",
+   "text": "20 flares in 3 years",
+   "locator": "Case presentation ¶3",
+   "anchor": "the patient had 20 flares of EM"
+  },
+  {
+   "topic": "examination",
+   "text": "One targetoid papule on the left forearm",
+   "locator": "Case presentation ¶1",
+   "anchor": "a single targetoid papule on her left forearm"
+  },
+  {
+   "topic": "histology",
+   "text": "Vacuolar interface dermatitis with dyskeratosis",
+   "locator": "Case presentation ¶2",
+   "anchor": "showed a vacuolar interface dermatitis"
+  },
+  {
+   "topic": "laboratory",
+   "text": "HSV-2 IgG and Mycoplasma IgG positive; Mycoplasma IgM and PCR negative",
+   "locator": "Case presentation ¶3",
+   "anchor": "positive HSV2 IgG and Mycoplasma IgG"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed recurrent erythema multiforme",
+   "locator": "Case presentation ¶2",
+   "anchor": "consistent with EM"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Mycoplasma-induced rash and mucositis was not favoured",
+   "locator": "Case presentation ¶3",
+   "anchor": "were not favored"
+  }
+ ],
+ "management": [
+  {
+   "text": "Valaciclovir, clobetasol, ciclosporin, dapsone and mycophenolate without lasting benefit; prednisone cleared flares",
+   "locator": "Case presentation ¶4",
+   "anchor": "when she discontinued her prednisone, her EM would recur"
+  },
+  {
+   "text": "Upadacitinib 15 mg daily",
+   "locator": "Case presentation ¶4",
+   "anchor": "she was started on upadacitinib 15 mg orally daily"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "Three years",
+    "text": "20 flares",
+    "locator": "Case presentation ¶3",
+    "anchor": "Over a span of 3 years",
+    "sourceFigures": [
+     "Fig 1",
+     "Fig 2",
+     "Fig 3"
+    ]
+   },
+   {
+    "when": "Week 1 of upadacitinib",
+    "text": "Cleared",
+    "locator": "Case presentation ¶4",
+    "anchor": "complete clearance within a week"
+   },
+   {
+    "when": "Interruption",
+    "text": "Relapse within 3 days",
+    "locator": "Case presentation ¶4",
+    "anchor": "recurred within 3 days when she ran out"
+   },
+   {
+    "when": "More than 1 year",
+    "text": "Clear on treatment",
+    "locator": "Case presentation ¶4",
+    "anchor": "taking upadacitinib for over a year"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Telling fixed targetoid lesions from weals"
+ ],
+ "missing": [
+  "No follow-up photograph"
+ ],
+ "limitations": [
+  {
+   "text": "This is erythema multiforme, not urticaria. It is listed only as a neighbouring reactive eruption"
+  },
+  {
+   "text": "Off-label single-patient treatment result; not a recommendation"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

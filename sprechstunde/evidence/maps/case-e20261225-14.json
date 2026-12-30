@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-14",
+ "lesionId": "case-e20261225-14",
+ "category": "urticaria-allergy",
+ "fit": "adjacent",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-14-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "“Black box warning” rash with entecavir - case report",
+  "doi": "10.1186/s12876-020-01452-3",
+  "url": "https://doi.org/10.1186/s12876-020-01452-3",
+  "pmcid": "PMC7501723",
+  "textVersion": "PMC7501723.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "55-year-old man; itchy rash four weeks after starting entecavir",
+   "locator": "Case presentation ¶1",
+   "anchor": "Four weeks after initiation of entecavir therapy"
+  },
+  {
+   "topic": "history",
+   "text": "Other medicines unchanged for a year",
+   "locator": "Case presentation ¶1",
+   "anchor": "a stable medication for one year"
+  },
+  {
+   "topic": "examination",
+   "text": "Extensive scaly red patches of legs and trunk; face, palms, soles and mouth spared",
+   "locator": "Case presentation ¶1",
+   "anchor": "there was extensive erythematous patches with scaly edges"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Eosinophils 1.0 × 10⁹/L, CRP 8.29 mg/dL, normal liver tests",
+   "locator": "Case presentation ¶1",
+   "anchor": "elevated absolute eosinophils count"
+  },
+  {
+   "topic": "histology",
+   "text": "Dyskeratotic cells, perivascular lymphocytes, occasional eosinophils",
+   "locator": "Case presentation ¶2",
+   "anchor": "focal lymphocytes with dyskeratotic cells in the epidermis"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed lichenoid drug eruption due to entecavir",
+   "locator": "Case presentation ¶2",
+   "anchor": "diagnosed with lichenoid drug eruption secondary to entecavir"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Entecavir stopped; prednisolone 30 mg daily tapered over more than two weeks",
+   "locator": "Case presentation ¶3",
+   "anchor": "Entecavir was discontinued immediately"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "Week 4 of entecavir",
+    "text": "Rash began on the legs",
+    "locator": "Case presentation ¶1",
+    "anchor": "he developed multiple pruritic erythematous patches",
+    "sourceFigures": [
+     "Fig. 1"
+    ]
+   },
+   {
+    "when": "Two weeks after stopping",
+    "text": "Marked improvement",
+    "locator": "Case presentation ¶3",
+    "anchor": "improved remarkably after two weeks"
+   },
+   {
+    "when": "Two months later",
+    "text": "Tenofovir alafenamide started and tolerated",
+    "locator": "Case presentation ¶3",
+    "anchor": "Two months later, he was started on"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Building a drug timeline for a new rash"
+ ],
+ "missing": [
+  "No follow-up photograph",
+  "No explicit differential list"
+ ],
+ "limitations": [
+  {
+   "text": "This is a drug eruption, not urticaria. It is listed only as a neighbouring drug hypersensitivity case"
+  },
+  {
+   "text": "No patch or prick test, no rechallenge",
+   "locator": "Case presentation ¶2",
+   "anchor": "Skin patch or prick test was not performed"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

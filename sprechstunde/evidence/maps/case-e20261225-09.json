@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-09",
+ "lesionId": "case-e20261225-09",
+ "category": "infections",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-09-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "The oral manifestations of syphilitic disease: a case report",
+  "doi": "10.1186/s13256-019-2171-z",
+  "url": "https://doi.org/10.1186/s13256-019-2171-z",
+  "pmcid": "PMC6659237",
+  "textVersion": "PMC6659237.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "59-year-old man; one month of submental swelling, fever, sore throat and weight loss",
+   "locator": "Case presentation ¶1",
+   "anchor": "a 1-month history of progressive submental swelling"
+  },
+  {
+   "topic": "examination",
+   "text": "Non-itchy maculopapular rash including palms and soles; patient unaware of it",
+   "locator": "Case presentation ¶2",
+   "anchor": "he was unaware of the rash"
+  },
+  {
+   "topic": "examination",
+   "text": "1 × 1 cm painless ulcer of the hard palate",
+   "locator": "Case presentation ¶2",
+   "anchor": "nontender ulcerative lesion on the hard palate"
+  },
+  {
+   "topic": "laboratory",
+   "text": "RPR 1:512, MHA-TP positive, HIV negative, CSF normal",
+   "locator": "Case presentation ¶4",
+   "anchor": "reactive with a titer of 1:512"
+  },
+  {
+   "topic": "histology",
+   "text": "Lymph node core biopsy: inflammation without malignancy",
+   "locator": "Case presentation ¶4",
+   "anchor": "inflammatory changes with no evidence of malignancy"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "The Figure 2 legend calls the palatal ulcer a primary syphilitic lesion",
+   "locator": "Background ¶1",
+   "anchor": "Primary syphilitic lesion located on the hard palate"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Single intramuscular benzathine penicillin G 2.4 million units",
+   "locator": "Case presentation ¶4",
+   "anchor": "He received a single dose of 2.4 million units benzathine penicillin G"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "Presentation",
+    "text": "Rash, palatal ulcer, lymphadenopathy",
+    "locator": "Case presentation ¶2",
+    "anchor": "A physical examination revealed marked swelling",
+    "sourceFigures": [
+     "Fig. 1",
+     "Fig. 2"
+    ]
+   },
+   {
+    "when": "One week",
+    "text": "Malaise and sore throat improved",
+    "locator": "Case presentation ¶4",
+    "anchor": "over the course of the next week"
+   },
+   {
+    "when": "Four months",
+    "text": "RPR 1:8; rash, nodes and dysphagia resolved",
+    "locator": "Case presentation ¶4",
+    "anchor": "Four months after his initial presentation"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Asymptomatic palm and sole rash as a clue"
+ ],
+ "missing": [
+  "No skin biopsy",
+  "No follow-up photographs"
+ ],
+ "limitations": [
+  {
+   "text": "Calling the ulcer primary and the rash secondary is the authors' reading; dark-field or PCR of the ulcer is not reported"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

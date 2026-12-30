@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-b20261202-03",
+ "lesionId": "case-b20261202-03",
+ "category": "dermato-oncology",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-b20261202-03a",
+   "img-b20261202-03b"
+  ],
+  "sourceFigures": [
+   "Figure 1",
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "Pregnancy-Associated Melanoma: A Molecular Reappraisal of the Hormonal Hypothesis, Illustrated by a Postpartum-Persistent Melanoma In Situ",
+  "doi": "10.3390/diagnostics16152485",
+  "url": "https://doi.org/10.3390/diagnostics16152485",
+  "pmcid": "PMC13464105",
+  "textVersion": "PMC13464105.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent has been obtained from the patient to publish this paper."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "32-year-old woman seen 12 months after birth for a changing pigmented abdominal lesion",
+   "locator": "Case Presentation ¶1",
+   "anchor": "A 32-year-old woman (G1P1) was referred"
+  },
+  {
+   "topic": "history",
+   "text": "Long-standing naevus, stable before pregnancy; enlarged and darkened in the third trimester",
+   "locator": "Case Presentation ¶2",
+   "anchor": "clinically stable for several years before pregnancy"
+  },
+  {
+   "topic": "history",
+   "text": "Severe childhood sunburns; no personal or family history of melanoma",
+   "locator": "Case Presentation ¶1",
+   "anchor": "positive history of severe sunburns during childhood"
+  },
+  {
+   "topic": "examination",
+   "text": "Asymmetrical lesion of about 1.5 × 2 cm with irregular borders and several colours",
+   "locator": "Case Presentation ¶3",
+   "anchor": "measuring approximately 1.5 × 2 cm"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Multicomponent pattern with dark structureless areas, pseudopod-like projections and a central pink-white area",
+   "locator": "Case Presentation ¶4",
+   "anchor": "with a multicomponent pattern composed of"
+  },
+  {
+   "topic": "histology",
+   "text": "Atypical melanocytic proliferation confined to the epidermis; no dermal invasion",
+   "locator": "Case Presentation ¶5",
+   "anchor": "an atypical melanocytic proliferation confined to the epidermis"
+  },
+  {
+   "topic": "immunohistochemistry",
+   "text": "Melan-A positive, reduced p16; PRAME not performed",
+   "locator": "Case Presentation ¶6",
+   "anchor": "positive Melan-A staining"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Staged by the authors as pTis cN0 cM0",
+   "locator": "Case Presentation ¶5",
+   "anchor": "the lesion was staged as pTis cN0 cM0"
+  },
+  {
+   "text": "Authors could not entirely exclude a pre-existing naevus",
+   "locator": "Case Presentation ¶5",
+   "anchor": "a pre-existing naevus could not be entirely excluded"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Excisional biopsy with 5 mm margins; no sentinel node biopsy",
+   "locator": "Case Presentation ¶5",
+   "anchor": "excisional biopsy with 5 mm safety margins"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "Third trimester",
+    "text": "Enlargement, darkening and irregular border",
+    "locator": "Case Presentation ¶2",
+    "anchor": "during the third trimester of gestation"
+   },
+   {
+    "when": "12 months postpartum",
+    "text": "Dermatology assessment and excision",
+    "locator": "Case Presentation ¶2",
+    "anchor": "approximately 12 months after the onset of the changes",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 2",
+     "Figure 3"
+    ]
+   },
+   {
+    "when": "5 months after excision",
+    "text": "No local recurrence and no new suspicious lesion",
+    "locator": "Case Presentation ¶8",
+    "anchor": "At 5 months of follow-up",
+    "sourceFigures": [
+     "Figure 6"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Changing naevus in pregnancy should not be explained away as physiological"
+ ],
+ "missing": [
+  "No named differential diagnoses for this patient beyond a benign pattern"
+ ],
+ "limitations": [
+  {
+   "text": "The clinical course before presentation is patient-reported",
+   "locator": "Case Presentation ¶2",
+   "anchor": "She noted progressive enlargement"
+  },
+  {
+   "text": "No serial images of the lesion are published"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

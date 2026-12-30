@@ -1,0 +1,4236 @@
+[
+ {
+  "id": "PMC11319174",
+  "category": "acne-rosacea",
+  "diagnosis": "Acne fulminans",
+  "patients": "Boy, 14 years",
+  "title": "Acne fulminans treatment: case report and literature review",
+  "journal": "Frontiers in Medicine",
+  "year": 2024,
+  "doi": "10.3389/fmed.2024.1450666",
+  "url": "https://doi.org/10.3389/fmed.2024.1450666",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s), and minor(s)’ legal guardian/next of kin, for the publication of any potentially identifiable images"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": true
+  },
+  "course": {
+   "text": "Treated with methylprednisolone, then isotretinoin; joint symptoms resolved a month after isotretinoin",
+   "locator": "Case presentation ¶5",
+   "anchor": "the joint symptoms resolved"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minor with recognisable face; surgical detour needs expert comment",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12202875",
+  "category": "acne-rosacea",
+  "diagnosis": "Marginal zone lymphoma mimicking phymatous rosacea",
+  "patients": "Man, 84 years",
+  "title": "Marginal zone lymphoma masquerading as phymatous acne rosacea: a case study",
+  "journal": "Skin Health and Disease",
+  "year": 2025,
+  "doi": "10.1093/skinhd/vzaf026",
+  "url": "https://doi.org/10.1093/skinhd/vzaf026",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Patient consent ¶1",
+   "anchor": "Patient information has been de-identified and consent for publication has been obtained."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Resolution after chemotherapy",
+   "locator": "Figure 4 legend",
+   "anchor": "Resolution post-chemotherapy"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Mimic, not rosacea",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12648522",
+  "category": "acne-rosacea",
+  "diagnosis": "Nodulocystic acne in two adolescents",
+  "patients": "2 boys, 16 and 15 years",
+  "title": "Severe nodulocystic acne requiring corticosteroids after social media-induced delay: a two-patient case series",
+  "journal": "Skin Health and Disease",
+  "year": 2025,
+  "doi": "10.1093/skinhd/vzaf074",
+  "url": "https://doi.org/10.1093/skinhd/vzaf074",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Patient consent ¶1",
+   "anchor": "Written informed consent for publication of images and clinical details was obtained from both patients’ guardians."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": true
+  },
+  "course": {
+   "text": "Improved over 3 months after a short prednisone course and further treatment",
+   "locator": "Patient 1 ¶2",
+   "anchor": "Over the following 3 months, the patient showed marked improvement"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minors with recognisable faces",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13092468",
+  "category": "acne-rosacea",
+  "diagnosis": "Severe nodulocystic acne",
+  "patients": "Boy, 16 years",
+  "title": "Safety and feasibility of the ISO-LPR protocol (isotretinoin, laser, and polydeoxyribonucleotide) in severe nodulocystic acne: A case report",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2026.03.018",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.03.018",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Case report ¶11",
+   "anchor": "Written informed consent was obtained from the patient and his legal guardians for the publication of this case report and any accompanying"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": true
+  },
+  "course": {
+   "text": "Remission documented after about 8 months of isotretinoin and laser",
+   "locator": "Clinical course ¶4",
+   "anchor": "after approximately 8 months of uninterrupted isotretinoin therapy"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minor with recognisable face; commercial protocol",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13161871",
+  "category": "acne-rosacea",
+  "diagnosis": "Recurrent rhinophyma",
+  "patients": "Adult with three relapses",
+  "title": "Recurrent Rhinophyma: A Case of Triple Relapse and Therapeutic Challenges",
+  "journal": "Clinical Case Reports",
+  "year": 2026,
+  "doi": "10.1002/ccr3.72690",
+  "url": "https://doi.org/10.1002/ccr3.72690",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics Statement ¶1",
+   "anchor": "Written informed consent was obtained from the patient to publish this case report."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "No recurrence 18 months after complete excision",
+   "locator": "Treatment, Outcomes, and Follow‐Up ¶3",
+   "anchor": "At an 18‐month follow‐up, clinical examination confirmed"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Surgical images may need a content warning",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC6988247",
+  "category": "acne-rosacea",
+  "diagnosis": "Papulopustular rosacea",
+  "patients": "Woman 22 and man 68 years",
+  "title": "Coupled blue and red light-emitting diodes therapy efficacy in patients with rosacea: two case reports",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2020,
+  "doi": "10.1186/s13256-019-2339-6",
+  "url": "https://doi.org/10.1186/s13256-019-2339-6",
+  "figures": [
+   "Fig. 1",
+   "Fig. 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patients for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Photographs at baseline and after five and ten light sessions",
+   "locator": "Fig. 1 legend",
+   "anchor": "after five sessions (b), and after ten sessions (c)"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Device study; no long follow-up",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC7337556",
+  "category": "acne-rosacea",
+  "diagnosis": "Demodex-associated lupus miliaris disseminatus faciei",
+  "patients": "Woman, 47 years",
+  "title": "Demodex-induced Lupus miliaris disseminatus faciei",
+  "journal": "Medicine",
+  "year": 2020,
+  "doi": "10.1097/MD.0000000000021112",
+  "url": "https://doi.org/10.1097/MD.0000000000021112",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The patient provided written informed consent to participate in the study and provided informed consent to utilize photographs."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Repeated facial photographs; lesions resolved at 6 months",
+   "locator": "Case report ¶2",
+   "anchor": "At the 6-month follow-up, the original lesions had completely resolved"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Earlier tuberculosis treatment needs careful framing",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10523424",
+  "category": "acne-rosacea",
+  "diagnosis": "Granulomatous rosacea with early rhinophyma",
+  "patients": "Woman, 41 years",
+  "title": "Treatment of granulomatous rosacea with adalimumab",
+  "journal": "JAAD Case Reports",
+  "year": 2023,
+  "doi": "10.1016/j.jdcr.2023.08.017",
+  "url": "https://doi.org/10.1016/j.jdcr.2023.08.017",
+  "figures": [
+   "Fig 1",
+   "Fig 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Consent for the publication of all patient photographs and medical information was provided by the authors at the time of article submission"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Improvement at 3 months on adalimumab after 12 years of disease",
+   "locator": "Case report ¶3",
+   "anchor": "Clinical improvement was noted at her 3 months follow-up"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12410136",
+  "category": "acne-rosacea",
+  "diagnosis": "Granulomatous rosacea",
+  "patients": "Woman, 44 years",
+  "title": "Granulomatous rosacea treated with tapinarof",
+  "journal": "JAAD Case Reports",
+  "year": 2025,
+  "doi": "10.1016/j.jdcr.2025.06.038",
+  "url": "https://doi.org/10.1016/j.jdcr.2025.06.038",
+  "figures": [
+   "Fig 1",
+   "Fig 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Cleared after 4 months of tapinarof",
+   "locator": "Fig 2 legend",
+   "anchor": "cleared after 4 months of tapinarof treatment"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12717782",
+  "category": "acne-rosacea",
+  "diagnosis": "Morbihan disease",
+  "patients": "Man, 57 years",
+  "title": "Multimodal Management of Morbihan Disease: Isotretinoin, Intralesional Triamcinolone, and Ketotifen in a Recalcitrant Case",
+  "journal": "Cureus",
+  "year": 2025,
+  "doi": "10.7759/cureus.97314",
+  "url": "https://doi.org/10.7759/cureus.97314",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Case presentation ¶6",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report, and a signed consent form has been submitted"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Partial response with recurrence at dose reduction over several visits",
+   "locator": "Case presentation ¶3",
+   "anchor": "the patient subsequently experienced recurrence of edema"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Cureus article: confirm the consent wording",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13081279",
+  "category": "acne-rosacea",
+  "diagnosis": "Severe acne flare under clascoterone",
+  "patients": "Woman, 23 years",
+  "title": "Severe acne induced by clascoterone: A case report",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2026.02.019",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.02.019",
+  "figures": [
+   "Fig 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Flare after 3 weeks, improvement after stopping",
+   "locator": "Case report ¶3",
+   "anchor": "Progressive clinical improvement was observed during follow-up"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Drug causality is an inference",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13529560",
+  "category": "acne-rosacea",
+  "diagnosis": "Occupational acne in electric welders",
+  "patients": "2 men, 30 and 45 years",
+  "title": "Case Report: Acne related to electric welding, a new type of occupational acne",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1909578",
+  "url": "https://doi.org/10.3389/fmed.2026.1909578",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Case 1 recurred with continued exposure; case 2 changed job and has before and after images",
+   "locator": "Case 1 ¶2",
+   "anchor": "the acne continued to recur"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Causal link to welding is the authors' view",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC5663079",
+  "category": "acne-rosacea",
+  "diagnosis": "Facial acne vulgaris",
+  "patients": "Woman, 26 years",
+  "title": "Visually augmented targeted combination light therapy for acne vulgaris: a case report",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2017,
+  "doi": "10.1186/s13256-017-1469-y",
+  "url": "https://doi.org/10.1186/s13256-017-1469-y",
+  "figures": [
+   "Fig. 1",
+   "Fig. 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Baseline and six months after first light treatment",
+   "locator": "Fig. 2 legend",
+   "anchor": "Six months after first treatment"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Device-focused report",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11807935",
+  "category": "acne-rosacea",
+  "diagnosis": "Refractory rosacea",
+  "patients": "Case series",
+  "title": "Successful Treatment of Complex and Refractory Rosacea Using Platelet‐Rich Plasma Injection Therapy: Case Series and Review of the Literature",
+  "journal": "Journal of Cosmetic Dermatology",
+  "year": 2025,
+  "doi": "10.1111/jocd.70031",
+  "url": "https://doi.org/10.1111/jocd.70031",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Materials and Methods ¶1",
+   "anchor": "Informed consents were obtained from all patients (informed consents to discuss their data and informed consents to publish their pictures)."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "One patient without recurrence for 6 months after three treatment rounds",
+   "locator": "Results ¶4",
+   "anchor": "with no recurrence for 6 months"
+  },
+  "educationalValue": 1,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Experimental platelet-rich plasma; low teaching priority",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC8115187",
+  "category": "acne-rosacea",
+  "diagnosis": "Steroid-induced perioral dermatitis",
+  "patients": "Man, 54 years",
+  "title": "Topical Steroid-Induced Perioral Dermatitis (TOP STRIPED): Case Report of a Man Who Developed Topical Steroid-Induced Rosacea-Like Dermatitis (TOP SIDE RED)",
+  "journal": "Cureus",
+  "year": 2021,
+  "doi": "10.7759/cureus.14443",
+  "url": "https://doi.org/10.7759/cureus.14443",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 3.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "ambiguous",
+   "locator": "Back matter",
+   "anchor": "obtained or waived by all participants in this study"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Dated course over several visits, face clear after four weeks of doxycycline",
+   "locator": "Case presentation ¶6",
+   "anchor": "When he returned, after four weeks, his face was clear"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Consent evidence is ambiguous",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "blocked",
+  "blockedReason": "The article states only that consent was obtained or waived",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11965538",
+  "category": "eczema-contact",
+  "diagnosis": "Allergic contact dermatitis to hair dye during dupilumab",
+  "patients": "Adult with atopic dermatitis",
+  "title": "Severe Allergic Contact Dermatitis to Hair Dye in a Patient With Atopic Dermatitis During Dupilumab Therapy",
+  "journal": "Contact Dermatitis",
+  "year": 2025,
+  "doi": "10.1111/cod.14759",
+  "url": "https://doi.org/10.1111/cod.14759",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics Statement ¶1",
+   "anchor": "The patient described in this paper has given her written informed consent to the publication of the case details."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Remission to week 44 with allergen avoidance",
+   "locator": "Case Report ¶2",
+   "anchor": "sustained remission of AD confirmed up to the 44‐week follow‐up"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Image shows patch tests only",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13285226",
+  "category": "eczema-contact",
+  "diagnosis": "Atopic dermatitis in older adults",
+  "patients": "Men 62 and 88 years, third patient 73 years",
+  "title": "Lebrikizumab for atopic dermatitis in the elderly: A case series",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2026.05.012",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.05.012",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The author obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": false
+  },
+  "course": {
+   "text": "Dated photographs from baseline to weeks 29 to 47",
+   "locator": "Fig 1 legend",
+   "anchor": "at baseline (1), week 4 (2) and at week 47 (3)"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Single author; check funding and conflicts",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC8063482",
+  "category": "eczema-contact",
+  "diagnosis": "Dermatitis under immunotherapy complicated by pityriasis versicolor",
+  "patients": "Man, 58 years",
+  "title": "Refractory dermatitis contributed by pityriasis versicolor: a case report",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2021,
+  "doi": "10.1186/s13256-021-02818-1",
+  "url": "https://doi.org/10.1186/s13256-021-02818-1",
+  "figures": [
+   "Fig. 1",
+   "Fig. 2",
+   "Fig. 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Consent for publicationWritten informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Dated severity timeline; resolved within days of fluconazole",
+   "locator": "Case presentation ¶3",
+   "anchor": "The rashes resolved within days after starting fluconazole"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Oncology context",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC9347329",
+  "category": "eczema-contact",
+  "diagnosis": "Occupational hand dermatitis from isothiazolinones",
+  "patients": "Factory worker",
+  "title": "Allergic contact dermatitis to isothiazolinones in a rubber factory: A case report",
+  "journal": "Clinical Case Reports",
+  "year": 2022,
+  "doi": "10.1002/ccr3.6186",
+  "url": "https://doi.org/10.1002/ccr3.6186",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT ¶1",
+   "anchor": "Written informed consent was obtained from the patient to publish this report in accordance with the journal's patient consent policy."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Chronic relapsing course before allergen identification",
+   "locator": "CLINICAL FEATURES ¶1",
+   "anchor": "a chronic relapsing course"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Outcome after avoidance is thin",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10825262",
+  "category": "eczema-contact",
+  "diagnosis": "Photoallergic contact dermatitis with immediate reaction",
+  "patients": "Women, 31 and 48 years",
+  "title": "Type I hypersensitivity in photoallergic contact dermatitis",
+  "journal": "JAAD Case Reports",
+  "year": 2024,
+  "doi": "10.1016/j.jdcr.2023.11.032",
+  "url": "https://doi.org/10.1016/j.jdcr.2023.11.032",
+  "figures": [
+   "Fig 1",
+   "Fig 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": false
+  },
+  "course": {
+   "text": "Case 2 resolved in 10 days",
+   "locator": "Case 2 ¶1",
+   "anchor": "the rash resolved in 10 days"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Long-term course not given",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11332734",
+  "category": "eczema-contact",
+  "diagnosis": "Systemic contact dermatitis from a laundry sanitiser",
+  "patients": "Family of 3, man 36 years",
+  "title": "Systemic contact dermatitis in a family: Case report",
+  "journal": "Medicine",
+  "year": 2024,
+  "doi": "10.1097/MD.0000000000039272",
+  "url": "https://doi.org/10.1097/MD.0000000000039272",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The patients had provided the written informed consent for publication."
+  },
+  "privacy": {
+   "face": "unknown",
+   "minor": true
+  },
+  "course": {
+   "text": "Family returned 3 weeks after the first visit; patch test one month after recovery",
+   "locator": "Figure 2 legend",
+   "anchor": "come back to our department 3 weeks later after the first examination of the husband"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Includes a child; name every person shown in each figure",
+   "The consent sentence does not mention a guardian",
+   "Legends do not say whether a face is shown",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13521815",
+  "category": "eczema-contact",
+  "diagnosis": "Nummular eczema of the lower legs",
+  "patients": "Woman, 68 years",
+  "title": "Acupuncture for nummular eczema of the lower legs in an older adult: a case report",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1917396",
+  "url": "https://doi.org/10.3389/fmed.2026.1917396",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Six dated visits with itch score 8 to 0",
+   "locator": "Follow-up and outcomes ¶1",
+   "anchor": "the bilateral lower-leg lesions had almost completely resolved"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Treatment is acupuncture; use images only for morphology and course",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13648306",
+  "category": "eczema-contact",
+  "diagnosis": "Allergic contact dermatitis to epoxy resin",
+  "patients": "Woman, 41 years",
+  "title": "A New Case of Severe Allergic Contact Dermatitis Following a Recreational Exposure to Epoxy Resin",
+  "journal": "Contact Dermatitis",
+  "year": 2026,
+  "doi": "10.1111/cod.70229",
+  "url": "https://doi.org/10.1111/cod.70229",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "Figure 1 only",
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient for the Figure 1"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Resolved in several days with oral steroid",
+   "locator": "Case Report ¶2",
+   "anchor": "led to resolution of symptoms in several days"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Consent sentence covers Figure 1 only",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC9543630",
+  "category": "eczema-contact",
+  "diagnosis": "Allergic contact dermatitis to an antiseptic",
+  "patients": "2 children, 6 and 4 years",
+  "title": "Allergic contact dermatitis to benzoxonium chloride contained in an antiseptic solution",
+  "journal": "Contact Dermatitis",
+  "year": 2022,
+  "doi": "10.1111/cod.14160",
+  "url": "https://doi.org/10.1111/cod.14160",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "none found"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "No recurrence after avoidance in both children",
+   "locator": "CASE 1 ¶2",
+   "anchor": "After avoidance of the allergen, wound healing delay and dermatitis did not recur"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Consent evidence is missing",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "blocked",
+  "blockedReason": "No consent sentence found in the article",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10733802",
+  "category": "eczema-contact",
+  "diagnosis": "Infected atopic dermatitis after a home-made walnut cream",
+  "patients": "Girl, 4 months",
+  "title": "Complicated atopic dermatitis in a healthy infant: Homemade walnut cream",
+  "journal": "Clinical Case Reports",
+  "year": 2023,
+  "doi": "10.1002/ccr3.8198",
+  "url": "https://doi.org/10.1002/ccr3.8198",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "participation only",
+   "locator": "CONSENT ¶1",
+   "anchor": "Participation in the study was contingent upon signing a written informed consent form"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": true
+  },
+  "course": {
+   "text": "No recurrence of infection at 6 months",
+   "locator": "CASE HISTORY ¶5",
+   "anchor": "In the 6‐month follow‐up, there was no evidence of infection recurrence"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Infant with recognisable face",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "blocked",
+  "blockedReason": "The printed consent covers study participation, not publication, and the face of an infant is shown",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12586287",
+  "category": "eczema-contact",
+  "diagnosis": "Acrylate contact dermatitis from ski boots",
+  "patients": "Man, 48 years",
+  "title": "Allergic Contact Dermatitis to 1.6‐Hexanediol Diacrylate in Ski Boots",
+  "journal": "Contact Dermatitis",
+  "year": 2025,
+  "doi": "10.1111/cod.70005",
+  "url": "https://doi.org/10.1111/cod.70005",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "none found"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Relapse one year later with new boot liners",
+   "locator": "Main text ¶6",
+   "anchor": "The dermatitis quickly relapsed on his lower legs"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Consent evidence is missing",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "blocked",
+  "blockedReason": "No consent sentence found in the article",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13511364",
+  "category": "emergency",
+  "diagnosis": "Kaposi varicelliform eruption in atopic dermatitis",
+  "patients": "Boy, 4 years",
+  "title": "Kaposi’s Varicelliform Eruption in a Child with Atopic Dermatitis: A Case Report",
+  "journal": "Reports - Clinical Practice and Surgical Cases",
+  "year": 2026,
+  "doi": "10.3390/reports9030275",
+  "url": "https://doi.org/10.3390/reports9030275",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written Patient consent was obtained from patient’s legal guardian for publication of the case details and images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Complete resolution at two weeks",
+   "locator": "Case Presentation ¶6",
+   "anchor": "showed complete resolution of the eruption with only mild"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Child; compare with the existing Docutis record of the same diagnosis",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10173478",
+  "category": "hair",
+  "diagnosis": "Alopecia areata with granuloma annulare",
+  "patients": "Girl, 6 years",
+  "title": "Granuloma annulare with alopecia areata in a 6-year-old girl: a case report",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2023,
+  "doi": "10.1186/s13256-023-03864-7",
+  "url": "https://doi.org/10.1186/s13256-023-03864-7",
+  "figures": [
+   "Fig. 1",
+   "Fig. 2",
+   "Fig. 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient’s legal guardians for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": true
+  },
+  "course": {
+   "text": "Hair patches persisted at 3 months while skin improved",
+   "locator": "Case presentation ¶4",
+   "anchor": "areas of alopecia were still present on the patient's scalp"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Child",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10493233",
+  "category": "hair",
+  "diagnosis": "Frontal fibrosing alopecia",
+  "patients": "3 women, first 47 years",
+  "title": "Janus kinase inhibition for the treatment of refractory frontal fibrosing alopecia: A case series and review of the literature",
+  "journal": "JAAD Case Reports",
+  "year": 2023,
+  "doi": "10.1016/j.jdcr.2023.07.037",
+  "url": "https://doi.org/10.1016/j.jdcr.2023.07.037",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "All patients have given written and verbal consent for the use of photographs and medical information to be published in print and"
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": false
+  },
+  "course": {
+   "text": "Paired images at 4 and 12 weeks; case 1 followed to 6 months",
+   "locator": "Case 1 ¶1",
+   "anchor": "sustained absence of itch/erythema noted at 6-month follow-up"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11968338",
+  "category": "hair",
+  "diagnosis": "Central centrifugal cicatricial alopecia",
+  "patients": "3 women, 51, 32 and 62 years",
+  "title": "Adjuvant use of topical metformin with standard therapies in recalcitrant central centrifugal cicatricial alopecia: A case series",
+  "journal": "JAAD Case Reports",
+  "year": 2025,
+  "doi": "10.1016/j.jdcr.2024.12.025",
+  "url": "https://doi.org/10.1016/j.jdcr.2024.12.025",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Paired images; case 2 at 10 months",
+   "locator": "Case 2 ¶1",
+   "anchor": "At 10 months follow up, there was notable improvement in hair density"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label topical metformin",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12068471",
+  "category": "hair",
+  "diagnosis": "Alopecia areata, total scalp involvement",
+  "patients": "Woman, 39 years",
+  "title": "A case of refractory alopecia areata successfully treated by combining delgocitinib ointment with excimer laser",
+  "journal": "Skin Health and Disease",
+  "year": 2025,
+  "doi": "10.1093/skinhd/vzaf013",
+  "url": "https://doi.org/10.1093/skinhd/vzaf013",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Patient consent ¶1",
+   "anchor": "Written patient consent for publication was obtained."
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": false
+  },
+  "course": {
+   "text": "Complete regrowth at one year, no recurrence for 2 years",
+   "locator": "Case presentation ¶1",
+   "anchor": "no recurrence of AA was observed for 2 years"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Combination treatment",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12731785",
+  "category": "hair",
+  "diagnosis": "Hair loss under endocrine breast cancer therapy",
+  "patients": "Case series of women",
+  "title": "The use of oral dutasteride, minoxidil, and finasteride for treating endocrine therapy-induced hair loss from breast cancer treatment: A case series study",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2025.11.001",
+  "url": "https://doi.org/10.1016/j.jdcr.2025.11.001",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Paired images at 3.5 to 37 months",
+   "locator": "Fig 1 legend",
+   "anchor": "3.5 months after (B) oral minoxidil 1.25 mg daily"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Series: link each image pair to its patient text",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13796313",
+  "category": "hair",
+  "diagnosis": "Frontal fibrosing alopecia",
+  "patients": "Woman, 43 years",
+  "title": "The use of upadacitinib in frontal fibrosing alopecia: a case report and literature review",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1957410",
+  "url": "https://doi.org/10.3389/fmed.2026.1957410",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": false
+  },
+  "course": {
+   "text": "Photographs from baseline to week 36",
+   "locator": "Case presentation ¶4",
+   "anchor": "the patient has received upadacitinib for 36 weeks"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC9361802",
+  "category": "hair",
+  "diagnosis": "Telogen effluvium after COVID-19",
+  "patients": "Adult",
+  "title": "Intermittent chronic telogen effluvium with an unusual dermoscopic finding following COVID‐19",
+  "journal": "Clinical Case Reports",
+  "year": 2022,
+  "doi": "10.1002/ccr3.6228",
+  "url": "https://doi.org/10.1002/ccr3.6228",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT ¶1",
+   "anchor": "Published with the written consent of the patient."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Partial recovery after a month, with trichoscopy",
+   "locator": "FIGURE 4 legend",
+   "anchor": "Partial recovery and hair growth after a month"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Unproven supplements in the treatment text",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10591075",
+  "category": "hair",
+  "diagnosis": "Alopecia universalis",
+  "patients": "Child, 4 years",
+  "title": "Case report: Dupilumab therapy for alopecia areata in a 4-year-old patient resistant to baricitinib",
+  "journal": "Frontiers in Medicine",
+  "year": 2023,
+  "doi": "10.3389/fmed.2023.1253795",
+  "url": "https://doi.org/10.3389/fmed.2023.1253795",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the patient legal guardian for the publication of this case report."
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": true
+  },
+  "course": {
+   "text": "Images before, at 3 and at 10 months of dupilumab",
+   "locator": "Case presentation ¶1",
+   "anchor": "after 10 months of dupilumab therapy"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Child; the source uses the SALT score in the reverse direction",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11326510",
+  "category": "hair",
+  "diagnosis": "Frontal fibrosing alopecia in a man",
+  "patients": "Man, 55 years",
+  "title": "The use of topical ruxolitinib 1.5% cream in frontal fibrosing alopecia: A case report",
+  "journal": "JAAD Case Reports",
+  "year": 2024,
+  "doi": "10.1016/j.jdcr.2024.04.034",
+  "url": "https://doi.org/10.1016/j.jdcr.2024.04.034",
+  "figures": [
+   "Fig 1",
+   "Fig 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Facial papules cleared after 3 months",
+   "locator": "Report of a case ¶1",
+   "anchor": "led to resolution of physical symptoms after 3 months of use"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13030698",
+  "category": "hair",
+  "diagnosis": "Alopecia totalis and subtotalis in children",
+  "patients": "Series, first girl 14 years",
+  "title": "Upadacitinib for the Management of Alopecia Totalis and Subtotalis in Pediatric Patients: A Case Series",
+  "journal": "Reports - Clinical Practice and Surgical Cases",
+  "year": 2026,
+  "doi": "10.3390/reports9010073",
+  "url": "https://doi.org/10.3390/reports9010073",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patients to publish this paper."
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": true
+  },
+  "course": {
+   "text": "Median follow-up 14.5 months",
+   "locator": "Results ¶1",
+   "anchor": "the median follow-up duration was 14.5 months"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Children; off-label treatment",
+   "The consent sentence does not mention a guardian",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13279496",
+  "category": "hair",
+  "diagnosis": "Perinaevoid alopecia",
+  "patients": "Man, 44 years",
+  "title": "Repigmentation and hair regrowth in perinevoid alopecia treated with topical gabapentin: A case for neuromodulation",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2026.04.068",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.04.068",
+  "figures": [
+   "Fig 1",
+   "Fig 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Conclusion ¶2",
+   "anchor": "The patient provided written informed consent for publication of clinical details and images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Partial regrowth at 6 months",
+   "locator": "Case report ¶5",
+   "anchor": "After 6 months, the patient reported marked pruritus relief"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13628660",
+  "category": "hair",
+  "diagnosis": "Early alopecia universalis",
+  "patients": "Girl, 2 years at onset",
+  "title": "Early-onset alopecia universalis successfully treated with baricitinib in a toddler: A case report",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2026.08.014",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.08.014",
+  "figures": [
+   "Fig 1",
+   "Fig 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Discussion ¶7",
+   "anchor": "Written informed consent was obtained for treatment and publication of photographs."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": true
+  },
+  "course": {
+   "text": "Full regrowth at age 4, tapering for 4 months",
+   "locator": "Case presentation ¶6",
+   "anchor": "At 4 years of age, the patient achieved complete hair regrowth"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Child; off-label treatment",
+   "The consent sentence does not mention a guardian",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12295823",
+  "category": "infections",
+  "diagnosis": "Tinea incognito mimicking cutaneous lupus",
+  "patients": "Woman, 76 years",
+  "title": "Tinea Incognito Caused by Microsporum spp. Mimicking Subacute Cutaneous Lupus Erythematosus—Case Report",
+  "journal": "Journal of Fungi",
+  "year": 2025,
+  "doi": "10.3390/jof11070530",
+  "url": "https://doi.org/10.3390/jof11070530",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4",
+   "Figure 5",
+   "Figure 6"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent has been obtained from the patient to publish this paper."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Three admissions; image after 3 days of terbinafine",
+   "locator": "Figure 6 legend",
+   "anchor": "Local condition after 3 days of therapy with terbinafine"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Short documented response",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12804606",
+  "category": "infections",
+  "diagnosis": "Kerion in an older adult",
+  "patients": "Woman, 81 years",
+  "title": "Kerion as an atypical presentation of tinea capitis in an elderly patient: A case report",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2025.11.018",
+  "url": "https://doi.org/10.1016/j.jdcr.2025.11.018",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Five-step image series; near-complete regrowth after 5 months",
+   "locator": "Case report ¶5",
+   "anchor": "near-complete hair regrowth after 5 months"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13073832",
+  "category": "infections",
+  "diagnosis": "Tinea incognito mimicking pustular psoriasis",
+  "patients": "Man, 27 years",
+  "title": "Tinea Incognito Imitating Pustular Psoriasis in a Psoriatic Patient Following Immunosuppressive Therapy: Case Report and Narrative Review",
+  "journal": "Journal of Clinical Medicine",
+  "year": 2026,
+  "doi": "10.3390/jcm15072743",
+  "url": "https://doi.org/10.3390/jcm15072743",
+  "figures": [
+   "Figure 2",
+   "Figure 3",
+   "Figure 4",
+   "Figure 5",
+   "Figure 6",
+   "Figure 7",
+   "Figure 8"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The patient has given written informed consent to publish his case, including publication of images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Images at admission, 1 month and 3 months",
+   "locator": "Figure 8 legend",
+   "anchor": "after 3 months of antifungal therapy"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Consent waived for the study part, written consent for the case",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13194509",
+  "category": "infections",
+  "diagnosis": "Tinea barbae under topical ruxolitinib",
+  "patients": "Man, 53 years",
+  "title": "Tinea barbae following ruxolitinib cream application in a vitiligo patient: a case report",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1765822",
+  "url": "https://doi.org/10.3389/fmed.2026.1765822",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the participant/patient(s) for the publication of this case report."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Two episodes documented by dated photographs",
+   "locator": "Figure 1 legend",
+   "anchor": "first episode of tinea barbae caused by T. tonsurans"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Face images",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13553499",
+  "category": "infections",
+  "diagnosis": "Secondary syphilis resembling granuloma annulare",
+  "patients": "Woman, 22 years",
+  "title": "Case Report: A case of secondary syphilis with clinical manifestations resembling granuloma annulare",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1899418",
+  "url": "https://doi.org/10.3389/fmed.2026.1899418",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4",
+   "Figure 5",
+   "Figure 6"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Titre 1:32 to negative at 7 months, healed images",
+   "locator": "Case demonstration ¶4",
+   "anchor": "7 months later, the TRUST test became negative"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Penicillin dose schedule is inconsistent in the source",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC7036192",
+  "category": "infections",
+  "diagnosis": "Tinea faciei",
+  "patients": "Girl, 4 years",
+  "title": "A case of Tinea Faciei caused by Trichophyton benhamiae: first report in China",
+  "journal": "BMC Infectious Diseases",
+  "year": 2020,
+  "doi": "10.1186/s12879-020-4897-z",
+  "url": "https://doi.org/10.1186/s12879-020-4897-z",
+  "figures": [
+   "Fig. 1",
+   "Fig. 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the parents of the patient described in this report."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": true
+  },
+  "course": {
+   "text": "Paired images at 4 weeks of terbinafine",
+   "locator": "Fig. 1 legend",
+   "anchor": "Complete resolution of the plaque with residual erythema after 4 weeks"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Child with face image",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10541571",
+  "category": "infections",
+  "diagnosis": "Periungual warts with fingertip loss",
+  "patients": "Man, 69 years",
+  "title": "Fingertip soft tissue defect caused by periungual warts: A case report",
+  "journal": "Clinical Case Reports",
+  "year": 2023,
+  "doi": "10.1002/ccr3.7866",
+  "url": "https://doi.org/10.1002/ccr3.7866",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT ¶1",
+   "anchor": "Written informed consent was obtained from the patient to publish this report in accordance with the journal's patient consent policy."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "No recurrence for 1 year",
+   "locator": "CASE PRESENTATION ¶2",
+   "anchor": "No recurrence was observed during the 1‐year follow‐up period"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Superficial X-ray therapy; clinical diagnosis only",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11305983",
+  "category": "infections",
+  "diagnosis": "Leishmaniasis mimicking scalp psoriasis",
+  "patients": "Patient with earlier leishmaniasis",
+  "title": "Cutaneous leishmaniasis mimicking psoriasis: A case report",
+  "journal": "Clinical Case Reports",
+  "year": 2024,
+  "doi": "10.1002/ccr3.9299",
+  "url": "https://doi.org/10.1002/ccr3.9299",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT ¶1",
+   "anchor": "Written informed consent was obtained from the patient to publish this report in accordance with the journal's patient consent policy."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Lesion resolved after 20 days",
+   "locator": "Outcome and follow‐up ¶1",
+   "anchor": "culminating in complete resolution after 20 days"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11333851",
+  "category": "infections",
+  "diagnosis": "Crusted scabies",
+  "patients": "Adult man",
+  "title": "An unusual case of crusted scabies in an immunocompetent adult: A case report",
+  "journal": "Clinical Case Reports",
+  "year": 2024,
+  "doi": "10.1002/ccr3.9325",
+  "url": "https://doi.org/10.1002/ccr3.9325",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT ¶1",
+   "anchor": "Written informed consent was obtained from the patient to publish this report in accordance with the journal's patient consent policy."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Lost to follow-up",
+   "locator": "Limitations ¶1",
+   "anchor": "he never returned for his follow‐up visit"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "No outcome",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC7887785",
+  "category": "infections",
+  "diagnosis": "Scabies misread as psychogenic itch",
+  "patients": "Woman, 65 years",
+  "title": "Scabies-induced lichen simplex chronicus misdiagnosed as psychogenic pruritus: a case report",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2021,
+  "doi": "10.1186/s13256-020-02628-x",
+  "url": "https://doi.org/10.1186/s13256-020-02628-x",
+  "figures": [
+   "Fig. 1",
+   "Fig. 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Resolved after empirical treatment",
+   "locator": "Result ¶1",
+   "anchor": "had resolved. Her mood and affect"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "No proof of mites; lindane use needs comment",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10687541",
+  "category": "nail",
+  "diagnosis": "Nail lichen planus",
+  "patients": "Woman, 41 years",
+  "title": "Successful treatment of nail lichen planus with tofacitinib: a case report and review of the literature",
+  "journal": "Frontiers in Medicine",
+  "year": 2023,
+  "doi": "10.3389/fmed.2023.1301123",
+  "url": "https://doi.org/10.3389/fmed.2023.1301123",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Paired images at 6 months; biopsy proven",
+   "locator": "Case presentation ¶2",
+   "anchor": "after 6 months, the appearance of her nails had a significant improvement"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10939694",
+  "category": "nail",
+  "diagnosis": "Subungual glomus tumour",
+  "patients": "Woman, 38 years",
+  "title": "Nail-preserving excision of glomus tumor in the second toe: Case report and literature review",
+  "journal": "Medicine",
+  "year": 2024,
+  "doi": "10.1097/MD.0000000000037398",
+  "url": "https://doi.org/10.1097/MD.0000000000037398",
+  "figures": [
+   "Figure 1",
+   "Figure 3",
+   "Figure 5",
+   "Figure 7",
+   "Figure 9"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The patients involved in this study provided informed consent for the submission and use of their data in this publication."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Nail image 24 months after surgery, no recurrence",
+   "locator": "Figure 9 legend",
+   "anchor": "Clinical photo of the right second toe at 24 mo post-surgery"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Surgical images",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12622604",
+  "category": "nail",
+  "diagnosis": "Yellow nail syndrome",
+  "patients": "Man, 75 years",
+  "title": "Diagnostic challenges of yellow nail syndrome in an older patient with recurrent pleural effusion: A case report",
+  "journal": "Medicine",
+  "year": 2025,
+  "doi": "10.1097/MD.0000000000045864",
+  "url": "https://doi.org/10.1097/MD.0000000000045864",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the patient for publication."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "47 months of follow-up with nail images",
+   "locator": "Outcome and follow-up ¶1",
+   "anchor": "(47 months)"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Vitamin E effect is uncontrolled",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12953527",
+  "category": "nail",
+  "diagnosis": "Nail dystrophy in childhood atopic dermatitis",
+  "patients": "5 children, from 4 years",
+  "title": "Nail dystrophy successfully treated with dupilumab in pediatric atopic dermatitis: case series and literature review",
+  "journal": "Frontiers in Immunology",
+  "year": 2026,
+  "doi": "10.3389/fimmu.2026.1668182",
+  "url": "https://doi.org/10.3389/fimmu.2026.1668182",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the minor(s)’ legal guardian/next of kin for the publication of any potentially identifiable images or data"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Paired nail photographs at 12 or 24 weeks of dupilumab",
+   "locator": "Case presentation ¶2",
+   "anchor": "the nail changes had essentially returned to normal"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Children; no nail biopsy",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13320310",
+  "category": "nail",
+  "diagnosis": "Onychomadesis after hand, foot and mouth disease with green nail",
+  "patients": "Girl, 6 years",
+  "title": "Onychomadesis-associated hand, foot, and mouth disease complicated by green nail syndrome in a pediatric patient: A case report and literature review",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2026.05.007",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.05.007",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Regrowth documented, exact interval not stated",
+   "locator": "Case report ¶4",
+   "anchor": "Follow-up demonstrated resolution of green nail discoloration"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Child; no bacterial culture",
+   "The consent sentence does not mention a guardian",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13574591",
+  "category": "nail",
+  "diagnosis": "Nail psoriasis",
+  "patients": "Boy, 14 years",
+  "title": "Case Report: Near-complete resolution of nail psoriasis with upadacitinib in a pediatric patient",
+  "journal": "Frontiers in Immunology",
+  "year": 2026,
+  "doi": "10.3389/fimmu.2026.1941127",
+  "url": "https://doi.org/10.3389/fimmu.2026.1941127",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Images at baseline, week 10 and week 20 with severity score",
+   "locator": "Case report ¶4",
+   "anchor": "By week 20 of treatment, nearly complete resolution"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minor; earlier treated as onychomycosis without proof",
+   "The consent sentence does not mention a guardian",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC9452826",
+  "category": "nail",
+  "diagnosis": "Green nail syndrome",
+  "patients": "3 adults, 25, 36 and 57 years",
+  "title": "Case report: Novel use of the conventional method- chemical nail avulsion may be effective for treatment of green nail syndrome",
+  "journal": "Frontiers in Medicine",
+  "year": 2022,
+  "doi": "10.3389/fmed.2022.991918",
+  "url": "https://doi.org/10.3389/fmed.2022.991918",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Paired images at 3, 6 and 2 months with culture results",
+   "locator": "Case 1 ¶2",
+   "anchor": "At 3-month follow-up, the nail discoloration had resolved completely"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Chemical avulsion technique needs expert comment",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11856144",
+  "category": "nail",
+  "diagnosis": "Paronychia from a MEK inhibitor",
+  "patients": "Patient, 18 years",
+  "title": "Successful Treatment of MEK Inhibitor-Induced Paronychia in Neurofibromatosis with Photodynamic Therapy: A Case Report and Review of the Therapeutic Options",
+  "journal": "Journal of Clinical Medicine",
+  "year": 2025,
+  "doi": "10.3390/jcm14041104",
+  "url": "https://doi.org/10.3390/jcm14041104",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent has been obtained from the patients to publish this paper."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Remission after one photodynamic session",
+   "locator": "Figure 2 legend",
+   "anchor": "After one session of PDT, the lesions were completely remitted"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Rare indication",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12358754",
+  "category": "nail",
+  "diagnosis": "Green nail syndrome resembling melanonychia",
+  "patients": "Woman, 19 years",
+  "title": "Melanonychia: A Challenging Green Nail Syndrome Case Report",
+  "journal": "Clinical Case Reports",
+  "year": 2025,
+  "doi": "10.1002/ccr3.70723",
+  "url": "https://doi.org/10.1002/ccr3.70723",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Consent ¶1",
+   "anchor": "Written consent for publication was obtained from the patient."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Resolved after one month",
+   "locator": "Main text ¶1",
+   "anchor": "After one month, the lesions resolved"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Culture negative",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13812798",
+  "category": "nail",
+  "diagnosis": "Periungual fibrokeratoma",
+  "patients": "Man, 74 years",
+  "title": "Beyond the Nail Fold: A Case Report of Acquired Periungual Fibrokeratoma in a 74‐Year‐Old Man",
+  "journal": "Clinical Case Reports",
+  "year": 2026,
+  "doi": "10.1002/ccr3.74020",
+  "url": "https://doi.org/10.1002/ccr3.74020",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "purpose not stated",
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient in accordance with the journal's patient consent policy and will be available if requested."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Excised; follow-up started but no result printed",
+   "locator": "Diagnostic Investigations and Treatment ¶1",
+   "anchor": "The patient is maintained on follow‐up to monitor for any recurrence"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "The consent sentence does not say that it covers publication",
+   "Outcome not published",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC2254642",
+  "category": "nail",
+  "diagnosis": "Nail changes from docetaxel",
+  "patients": "Man with cancer",
+  "title": "Nail changes secondary to docetaxel chemotherapy : a case report",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2008,
+  "doi": "10.1186/1752-1947-2-24",
+  "url": "https://doi.org/10.1186/1752-1947-2-24",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 2.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "No nail follow-up",
+   "locator": "Case presentation ¶1",
+   "anchor": "his disease relapsed and he was given docetaxel"
+  },
+  "educationalValue": 1,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Older article: check the licence version",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "blocked",
+  "blockedReason": "Licence is CC BY 2.0, which is not on the allowed list",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11585823",
+  "category": "pediatric",
+  "diagnosis": "Childhood vitiligo",
+  "patients": "12 children, 3 to 16 years",
+  "title": "Case series of topical 1.5% ruxolitinib cream for pediatric vitiligo",
+  "journal": "JAAD Case Reports",
+  "year": 2024,
+  "doi": "10.1016/j.jdcr.2024.02.034",
+  "url": "https://doi.org/10.1016/j.jdcr.2024.02.034",
+  "figures": [
+   "Fig 1",
+   "Fig 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Before and after images; average maximum repigmentation at 6.4 months",
+   "locator": "Case series ¶4",
+   "anchor": "Average maximum repigmentation occurred at 6.4 months"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Children; only group data for most patients",
+   "The consent sentence does not mention a guardian",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11888931",
+  "category": "pediatric",
+  "diagnosis": "Molluscum contagiosum in a zosteriform pattern",
+  "patients": "Girl, 14 years",
+  "title": "Zosteriform Dissemination of Molluscum Contagiosum Infection Diagnosed in an Immunocompetent Girl: A Rare Clinical Presentation",
+  "journal": "Clinical Case Reports",
+  "year": 2025,
+  "doi": "10.1002/ccr3.70301",
+  "url": "https://doi.org/10.1002/ccr3.70301",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient's parents to publish this report in accordance with the journal's patient consent policy."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Cleared by day 45",
+   "locator": "Conclusion and Results ¶1",
+   "anchor": "with lesions completely disappearing by day 45"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minor; thigh images",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12318929",
+  "category": "pediatric",
+  "diagnosis": "Mycoplasma-induced rash and mucositis",
+  "patients": "Boy, 10 years",
+  "title": "Case Report: Mycoplasma pneumoniae-induced rash and mucositis in a child",
+  "journal": "Frontiers in Medicine",
+  "year": 2025,
+  "doi": "10.3389/fmed.2025.1607970",
+  "url": "https://doi.org/10.3389/fmed.2025.1607970",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s), and minor(s)' legal guardian/next of kin, for the publication of any potentially identifiable images"
+  },
+  "privacy": {
+   "face": "face",
+   "minor": true
+  },
+  "course": {
+   "text": "Dated mouth photographs during recovery",
+   "locator": "Figure 1 legend",
+   "anchor": "illustrating the initial severe inflammatory response"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Child; eye and mouth images",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13260400",
+  "category": "pediatric",
+  "diagnosis": "Rapidly involuting congenital haemangioma",
+  "patients": "Newborn boy",
+  "title": "Giant rapidly involuting congenital hemangioma in a neonate: a case report",
+  "journal": "Frontiers in Pediatrics",
+  "year": 2026,
+  "doi": "10.3389/fped.2026.1780760",
+  "url": "https://doi.org/10.3389/fped.2026.1780760",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s), and minor(s)' legal guardian/next of kin, for the publication of any potentially identifiable images"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Measured from 280 mm at birth to not palpable at 12 months",
+   "locator": "Case report ¶4",
+   "anchor": "the mass was no longer palpable by 12 months"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Infant",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13291211",
+  "category": "pediatric",
+  "diagnosis": "Bullous scabies",
+  "patients": "Boy, 12 years",
+  "title": "Unusual Bullous Manifestation of Scabies in Childhood Diagnosed by Dermoscopy: A Case Report",
+  "journal": "Clinical Case Reports",
+  "year": 2026,
+  "doi": "10.1002/ccr3.73030",
+  "url": "https://doi.org/10.1002/ccr3.73030",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Complete resolution 4 weeks after two doses of permethrin",
+   "locator": "Outcome and Follow‐Up ¶1",
+   "anchor": "at 4 weeks of follow‐up"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Scraping negative; diagnosis rests on dermoscopy and criteria",
+   "The consent sentence does not mention a guardian",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13478903",
+  "category": "pediatric",
+  "diagnosis": "Pityriasis lichenoides chronica",
+  "patients": "Boy, 13 years",
+  "title": "Pediatric Pityriasis Lichenoides Chronica, A Rare Case Report",
+  "journal": "Clinical Case Reports",
+  "year": 2026,
+  "doi": "10.1002/ccr3.73331",
+  "url": "https://doi.org/10.1002/ccr3.73331",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient for the publication of this case report and the accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Cleared at 5 months",
+   "locator": "Outcome and Follow‐Up ¶1",
+   "anchor": "eventually completely cleared at the 5‐month follow‐up visit"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "The source calls the patient both boy and her",
+   "The consent sentence does not mention a guardian",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC7455412",
+  "category": "pediatric",
+  "diagnosis": "Herpes zoster in infancy",
+  "patients": "Girl, 11 months",
+  "title": "Herpes zoster in an 11‐month‐old immunocompetent infant: A rare case report",
+  "journal": "Clinical Case Reports",
+  "year": 2020,
+  "doi": "10.1002/ccr3.2912",
+  "url": "https://doi.org/10.1002/ccr3.2912",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT ¶1",
+   "anchor": "Both verbal and written consents were obtained from the parents regarding the publication of the case and photographs."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Paired image on day 7",
+   "locator": "Figure 1 legend",
+   "anchor": "showing the same lesion on 7th day of treatment"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Infant; no PCR",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11833163",
+  "category": "pediatric",
+  "diagnosis": "Infantile scabies",
+  "patients": "Boy, 4 months",
+  "title": "Infantile Scabies in the Democratic Republic of Congo: Observations From the First Case Report",
+  "journal": "Clinical Case Reports",
+  "year": 2025,
+  "doi": "10.1002/ccr3.70220",
+  "url": "https://doi.org/10.1002/ccr3.70220",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Consent ¶1",
+   "anchor": "A written consent was provided and signed by the parents, including the authorization for publishing the clinical information."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "No recurrence after treatment of infant and parents",
+   "locator": "Conclusion and Results ¶1",
+   "anchor": "prevented recurrence of infestation"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Infant",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12620977",
+  "category": "pediatric",
+  "diagnosis": "Palisaded neutrophilic and granulomatous dermatitis",
+  "patients": "Girl, 6 years",
+  "title": "Case Report: Pediatric palisaded neutrophilic and granulomatous dermatitis without systemic diseases treated with sulfasalazine",
+  "journal": "Frontiers in Medicine",
+  "year": 2025,
+  "doi": "10.3389/fmed.2025.1670091",
+  "url": "https://doi.org/10.3389/fmed.2025.1670091",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the minor(s)’ legal guardian/next of kin for the publication of any potentially identifiable images or data"
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": true
+  },
+  "course": {
+   "text": "Before and after 2 months of sulfasalazine",
+   "locator": "FIGURE 1 legend",
+   "anchor": "before and after 2-months sulfasalazine treatment"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Child; rare",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13600841",
+  "category": "pediatric",
+  "diagnosis": "Generalised pustular psoriasis",
+  "patients": "2 boys, 11 years",
+  "title": "Case Report: Successful treatment of pediatric patients with acute generalized pustular psoriasis with secukinumab",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1867541",
+  "url": "https://doi.org/10.3389/fmed.2026.1867541",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the minor(s)' legal guardian/next of kin for the publication of any potentially identifiable images or data"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "No recurrence for 1 year on secukinumab",
+   "locator": "Case 1 ¶1",
+   "anchor": "During the 1-year follow-up period, disease recurrence was not observed"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Children",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10831532",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Hidradenitis suppurativa",
+  "patients": "Man, 19 years",
+  "title": "Successful treatment of ulceration in hidradenitis suppurativa with topical bucladesine: A case report",
+  "journal": "Skin Health and Disease",
+  "year": 2023,
+  "doi": "10.1002/ski2.321",
+  "url": "https://doi.org/10.1002/ski2.321",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CASE REPORT ¶1",
+   "anchor": "Informed consent was obtained from the patient for reproduction of the clinical findings for publication."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Ulcer closed over 2 months, none for 2 years",
+   "locator": "CASE REPORT ¶1",
+   "anchor": "The patient did not experience recurrence 2 years after the treatment"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Gluteal image",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11133675",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Hypertrophic lichen planus misread as squamous cell carcinoma",
+  "patients": "3 women, 72, 60 and 68 years",
+  "title": "Case report: Hypertrophic lichen planus initially misdiagnosed as squamous cell carcinoma",
+  "journal": "Frontiers in Medicine",
+  "year": 2024,
+  "doi": "10.3389/fmed.2024.1342501",
+  "url": "https://doi.org/10.3389/fmed.2024.1342501",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Images before, during and after treatment",
+   "locator": "Patient 1 ¶2",
+   "anchor": "resulting in complete resolution of all lesions"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11807798",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Linear psoriasis under dupilumab",
+  "patients": "Man, 42 years",
+  "title": "Case report: Dupilumab-induced linear psoriasis: a rare presentation",
+  "journal": "Frontiers in Medicine",
+  "year": 2025,
+  "doi": "10.3389/fmed.2024.1527257",
+  "url": "https://doi.org/10.3389/fmed.2024.1527257",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "No recurrence for 6 months, with dermoscopy",
+   "locator": "Case reports ¶2",
+   "anchor": "No recurrent rashes were seen after 6 months of follow-up"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC11342122",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Hypertrophic lichen planus",
+  "patients": "Woman, 45 years",
+  "title": "Treatment of hypertrophic lichen planus using deucravacitinib",
+  "journal": "JAAD Case Reports",
+  "year": 2024,
+  "doi": "10.1016/j.jdcr.2024.06.013",
+  "url": "https://doi.org/10.1016/j.jdcr.2024.06.013",
+  "figures": [
+   "Fig 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Improvement at 1.5 months",
+   "locator": "Case report ¶2",
+   "anchor": "On the first follow-up, 1.5 months later"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Earlier psoriasis label; off-label treatment",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12804624",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Blaschkoid psoriasis",
+  "patients": "Man, 32 years",
+  "title": "Response of recalcitrant Blaschkoid psoriasis to bimekizumab: A case report",
+  "journal": "JAAD Case Reports",
+  "year": 2026,
+  "doi": "10.1016/j.jdcr.2025.10.078",
+  "url": "https://doi.org/10.1016/j.jdcr.2025.10.078",
+  "figures": [
+   "Fig 1",
+   "Fig 2",
+   "Fig 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Images at baseline and week 10",
+   "locator": "Fig 3 legend",
+   "anchor": "before (A) and after 10 weeks of treatment with bimekizumab"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Rare variant",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13076470",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Inverse psoriasis",
+  "patients": "Man, 48 years",
+  "title": "Guselkumab is effective in the treatment of Inverse psoriasis: a case report and literature review",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1789385",
+  "url": "https://doi.org/10.3389/fmed.2026.1789385",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Images before and after 3 doses of guselkumab, with dermoscopy",
+   "locator": "FIGURE 1 legend",
+   "anchor": "After receiving 3 doses of Guselkumab"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Genital and facial images",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13288607",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Psoriasis, atopic dermatitis, acne and hidradenitis in one patient",
+  "patients": "Adult",
+  "title": "Psoriasis, Atopic Dermatitis, Acne, Inverse Psoriasis and Hidradenitis: A Case Report of Multiple Disease in a Same Young Patient",
+  "journal": "Clinical Case Reports",
+  "year": 2026,
+  "doi": "10.1002/ccr3.72354",
+  "url": "https://doi.org/10.1002/ccr3.72354",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4",
+   "Figure 5",
+   "Figure 6"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient for the publication of this case report and any accompanying clinical images."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Dated image sets from baseline to week 52",
+   "locator": "FIGURE 6 legend",
+   "anchor": "52 weeks follow‐up visit"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text screened",
+  "missingChecks": [
+   "Complex case for advanced learners",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13913359",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Vulvar lichen sclerosus",
+  "patients": "Woman, 38 years",
+  "title": "An 8-year diagnostic delay in vulvar lichen sclerosus: a case report of multimodal treatment including recombinant type III humanized collagen",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1998778",
+  "url": "https://doi.org/10.3389/fmed.2026.1998778",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the patient for the publication of this case report, including all clinical details and any potentially"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Eight-year delay, dated images and timeline",
+   "locator": "Case presentation ¶1",
+   "anchor": "had experienced recurrent vulvar pruritus"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Genital images; commercial collagen treatment",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC9755325",
+  "category": "psoriasis-inflammatory",
+  "diagnosis": "Prurigo pigmentosa",
+  "patients": "Boy, 15 years",
+  "title": "Prurigo pigmentosa clinically and immunologically mimicking autoimmune bullous disease: A case report",
+  "journal": "Frontiers in Medicine",
+  "year": 2022,
+  "doi": "10.3389/fmed.2022.1047870",
+  "url": "https://doi.org/10.3389/fmed.2022.1047870",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Relapse on steroid taper, clearance on doxycycline",
+   "locator": "Figure 4 legend",
+   "anchor": "The recurrence of the skin lesions after the tapering of prednisolone"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minor",
+   "The consent sentence does not mention a guardian",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13108199",
+  "category": "urticaria-allergy",
+  "diagnosis": "ACE-inhibitor angioedema in general practice",
+  "patients": "Man, 61 years",
+  "title": "Late-Onset Angiotensin-Converting Enzyme Inhibitor-Induced Angioedema in a General Practitioner’s Practice: A Case Report",
+  "journal": "Reports - Clinical Practice and Surgical Cases",
+  "year": 2026,
+  "doi": "10.3390/reports9020126",
+  "url": "https://doi.org/10.3390/reports9020126",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent has been obtained from the patient to publish the paper and accompanying images."
+  },
+  "privacy": {
+   "face": "partial",
+   "minor": false
+  },
+  "course": {
+   "text": "Six-year history; three photographs in one day",
+   "locator": "Figure 1 legend",
+   "anchor": "(b) swelling of the lower lip at 14:00, same day"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Lip photographs: check recognisability",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13658615",
+  "category": "urticaria-allergy",
+  "diagnosis": "Cholinergic urticaria after forced-air warming",
+  "patients": "Man, 18 years",
+  "title": "Cholinergic urticaria following active forced-air warming in the post-anesthesia care unit: a case report and literature review",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1965980",
+  "url": "https://doi.org/10.3389/fmed.2026.1965980",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the minor(s)' legal guardian/next of kin for the publication of any potentially identifiable images or data"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "No recurrence at 24 hours",
+   "locator": "Case presentation ¶4",
+   "anchor": "A 24-hour postoperative follow-up revealed no recurrence"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Very short follow-up",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC8223884",
+  "category": "urticaria-allergy",
+  "diagnosis": "Urticarial vasculitis in pregnancy",
+  "patients": "Pregnant adult",
+  "title": "SARS‐CoV‐2 infection as a potential triggering factor for urticarial vasculitis during pregnancy: A case report",
+  "journal": "Clinical Case Reports",
+  "year": 2021,
+  "doi": "10.1002/ccr3.4323",
+  "url": "https://doi.org/10.1002/ccr3.4323",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT TO PARTICIPATE AND FOR PUBLICATION ¶1",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Photographs on days 2, 7 and later; resolved by day 10, no recurrence for one month",
+   "locator": "CASE PRESENTATION ¶2",
+   "anchor": "No recurrence was noted during one month"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Infection link is temporal",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC9039355",
+  "category": "urticaria-allergy",
+  "diagnosis": "Chronic spontaneous urticaria in type 1 diabetes",
+  "patients": "Girl, 13 years",
+  "title": "Case Report: Safety and Efficacy of Omalizumab in a 13-Year-Old Patient With Chronic Spontaneous Urticaria and Type 1 Diabetes",
+  "journal": "Frontiers in Immunology",
+  "year": 2022,
+  "doi": "10.3389/fimmu.2022.853561",
+  "url": "https://doi.org/10.3389/fimmu.2022.853561",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics Statement ¶1",
+   "anchor": "Written informed consent was obtained from the minor’s legal guardian for the publication of any potentially identifiable images or data included in"
+  },
+  "privacy": {
+   "face": "unknown",
+   "minor": true
+  },
+  "course": {
+   "text": "Eleven omalizumab doses, no relapse to the time of writing",
+   "locator": "Case Description ¶6",
+   "anchor": "Treatment was completed after 11 administrations of omalizumab"
+  },
+  "educationalValue": 3,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minor",
+   "Legends do not say whether a face is shown",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10156422",
+  "category": "urticaria-allergy",
+  "diagnosis": "Acute urticaria after SARS-CoV-2 infection",
+  "patients": "Man, 37 years",
+  "title": "Urticaria after breakthrough Omicron BA.5.1 severe acute respiratory syndrome coronavirus 2 infection in a triple-vaccinated (Pfizer) patient: a case report",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2023,
+  "doi": "10.1186/s13256-023-03904-2",
+  "url": "https://doi.org/10.1186/s13256-023-03904-2",
+  "figures": [
+   "Fig. 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Resolved 20 days after symptom onset",
+   "locator": "Case presentation and investigations ¶2",
+   "anchor": "100% clinical resolution was reported 20 days after symptom onset"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Infection link is temporal",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10407167",
+  "category": "urticaria-allergy",
+  "diagnosis": "Aspirin-induced urticaria",
+  "patients": "Adult after ischaemic stroke",
+  "title": "Aspirin‐induced urticaria in a recently diagnosed ischemic stroke patient: A case report and literature review",
+  "journal": "Clinical Case Reports",
+  "year": 2023,
+  "doi": "10.1002/ccr3.7704",
+  "url": "https://doi.org/10.1002/ccr3.7704",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "CONSENT ¶1",
+   "anchor": "Written informed consent was obtained from the patient for the publication of this case report and accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Rash almost gone three days later",
+   "locator": "CASE DESCRIPTION ¶6",
+   "anchor": "Three days later, the rashes almost fully subsided"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Legends describe macules; weals must be confirmed",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC12417152",
+  "category": "urticaria-allergy",
+  "diagnosis": "Urticarial vasculitis",
+  "patients": "Woman, 39 years",
+  "title": "Case Report: Upadacitinib in the management of refractory urticarial vasculitis",
+  "journal": "Frontiers in Medicine",
+  "year": 2025,
+  "doi": "10.3389/fmed.2025.1669513",
+  "url": "https://doi.org/10.3389/fmed.2025.1669513",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Marked improvement after 1 month of upadacitinib",
+   "locator": "Case description ¶1",
+   "anchor": "After 1 month, the patient noted drastic improvement"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Off-label treatment",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13613496",
+  "category": "urticaria-allergy",
+  "diagnosis": "Acute urticaria attributed to nicotine lozenges",
+  "patients": "Man, 37 years",
+  "title": "Suspected nicotine-induced acute urticaria following excessive use of smoking cessation lozenges: a case report",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1900012",
+  "url": "https://doi.org/10.3389/fmed.2026.1900012",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3",
+   "Figure 4"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Improved over six days of methylprednisolone",
+   "locator": "Case presentation ¶1",
+   "anchor": "with no new skin lesions observed"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Causality suspected only",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC6591990",
+  "category": "urticaria-allergy",
+  "diagnosis": "Chronic urticaria with vitamin D deficiency",
+  "patients": "Boy, 14 years",
+  "title": "Vitamin D treatment for chronic urticaria: a case report",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2019,
+  "doi": "10.1186/s13256-019-2121-9",
+  "url": "https://doi.org/10.1186/s13256-019-2121-9",
+  "figures": [
+   "Fig. 1"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient and legal guardian for publication of this case report."
+  },
+  "privacy": {
+   "face": "unknown",
+   "minor": true
+  },
+  "course": {
+   "text": "Resolved within 7 days, minor recurrences later",
+   "locator": "Case presentation ¶1",
+   "anchor": "Within 7 days of therapy initiation, his symptoms had completely resolved"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Minor; vitamin D effect is an inference",
+   "Legends do not say whether a face is shown",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC7907169",
+  "category": "urticaria-allergy",
+  "diagnosis": "Mastocytosis first labelled chronic urticaria",
+  "patients": "Man, 18 years",
+  "title": "Case Report: Mastocytosis: The Long Road to Diagnosis",
+  "journal": "Frontiers in Immunology",
+  "year": 2021,
+  "doi": "10.3389/fimmu.2021.635909",
+  "url": "https://doi.org/10.3389/fimmu.2021.635909",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics Statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Course from infancy to diagnosis",
+   "locator": "Case Report ¶1",
+   "anchor": "for “chronic spontaneous urticaria with angioedema”"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Patient was a minor during part of the course",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC8010957",
+  "category": "urticaria-allergy",
+  "diagnosis": "Contact urticaria and lip angioedema from radish",
+  "patients": "Woman, 48 years",
+  "title": "A case of hand urticaria, lip angioedema, and oropharyngeal pruritus induced by Japanese radish through IgE-mediated immediate allergic reaction",
+  "journal": "Allergy, Asthma, and Clinical Immunology : Official Journal of the Canadian Society of Allergy and Clinical Immunology",
+  "year": 2021,
+  "doi": "10.1186/s13223-021-00538-1",
+  "url": "https://doi.org/10.1186/s13223-021-00538-1",
+  "figures": [
+   "Fig. 1",
+   "Fig. 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Consent for publication was obtained from the patient."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "3-year history, cause proven by prick test and IgE blot",
+   "locator": "Case presentation ¶1",
+   "anchor": "a 3 year history of development of urticarial lesions on her hands"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "Images show tests rather than the eruption",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC10893739",
+  "category": "urticaria-allergy",
+  "diagnosis": "Recalcitrant chronic spontaneous urticaria",
+  "patients": "2 adults, first woman 26 years",
+  "title": "Sustained control of recalcitrant chronic spontaneous urticaria after initiation of inflammatory airway diseases treatment: two case reports",
+  "journal": "Journal of Medical Case Reports",
+  "year": 2024,
+  "doi": "10.1186/s13256-024-04436-z",
+  "url": "https://doi.org/10.1186/s13256-024-04436-z",
+  "figures": [
+   "Fig. 1"
+  ],
+  "imageSeries": "nonclinical",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patients for publication of this case report and any accompanying images."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Stepwise treatment with fewer weals",
+   "locator": "Case 1 ¶4",
+   "anchor": "a significantly lower frequency of facial flushing and hives"
+  },
+  "educationalValue": 1,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "No skin photographs",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13207423",
+  "category": "urticaria-allergy",
+  "diagnosis": "Angioedema after semaglutide overdose",
+  "patients": "Woman, 50 years",
+  "title": "Angioedema After Accidental Semaglutide Dosing Error: A Case Report",
+  "journal": "Journal of Clinical Medicine",
+  "year": 2026,
+  "doi": "10.3390/jcm15103705",
+  "url": "https://doi.org/10.3390/jcm15103705",
+  "figures": [
+   "Figure 1",
+   "Figure 2",
+   "Figure 3"
+  ],
+  "imageSeries": "nonclinical",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Back matter",
+   "anchor": "The patient provided written informed consent for publication of this case report."
+  },
+  "privacy": {
+   "face": "no",
+   "minor": false
+  },
+  "course": {
+   "text": "Oedema resolved after intubation",
+   "locator": "Case Presentation ¶2",
+   "anchor": "showed complete resolution of the tongue and glottic edema"
+  },
+  "educationalValue": 1,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "No external photograph; ACE inhibitor history confounds",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC13533748",
+  "category": "urticaria-allergy",
+  "diagnosis": "Chronic spontaneous urticaria with vitiligo",
+  "patients": "Woman, 49 years",
+  "title": "Omalizumab treatment for chronic spontaneous urticaria coinciding with marked improvement of vitiligo: a case report",
+  "journal": "Frontiers in Medicine",
+  "year": 2026,
+  "doi": "10.3389/fmed.2026.1752774",
+  "url": "https://doi.org/10.3389/fmed.2026.1752774",
+  "figures": [
+   "Figure 1"
+  ],
+  "imageSeries": "serial",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "stated",
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "privacy": {
+   "face": "face",
+   "minor": false
+  },
+  "course": {
+   "text": "Followed from 2023 to July 2025, urticaria in remission",
+   "locator": "Case report ¶1",
+   "anchor": "her urticaria was in complete remission"
+  },
+  "educationalValue": 1,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "The photographs show vitiligo, not weals",
+   "Recognisability must be decided figure by figure",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "lead",
+  "status": "clinician review required"
+ },
+ {
+  "id": "PMC5538063",
+  "category": "urticaria-allergy",
+  "diagnosis": "Urticarial vasculitis in a child",
+  "patients": "Girl, 6 years",
+  "title": "Urticaria vasculitis in a child: a case report and literature review",
+  "journal": "Clinical Case Reports",
+  "year": 2017,
+  "doi": "10.1002/ccr3.1027",
+  "url": "https://doi.org/10.1002/ccr3.1027",
+  "figures": [
+   "Figure 1",
+   "Figure 2"
+  ],
+  "imageSeries": "single",
+  "licence": {
+   "article": "CC BY 4.0",
+   "evidence": "Licence link in the article XML and the PMC open data record",
+   "figureCredits": "No third-party credit in any figure legend"
+  },
+  "consent": {
+   "status": "none found"
+  },
+  "privacy": {
+   "face": "no",
+   "minor": true
+  },
+  "course": {
+   "text": "Resolved in 2 weeks, none for 6 months",
+   "locator": "Main text ¶3",
+   "anchor": "In the following 6 months, no new active skin lesions were detected"
+  },
+  "educationalValue": 2,
+  "readDepth": "case text read",
+  "missingChecks": [
+   "No consent sentence found",
+   "Figure files not opened",
+   "Rights of each figure not confirmed on the publisher page"
+  ],
+  "disposition": "blocked",
+  "blockedReason": "No consent sentence found in the article, and the patient is a child",
+  "status": "clinician review required"
+ }
+]
