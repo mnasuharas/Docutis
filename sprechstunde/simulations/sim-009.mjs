@@ -11,7 +11,7 @@ export default visit({
     [t("Gibt es feste Auslöser oder Schwellungen im Mund?", "Belirli bir tetikleyici veya ağız içinde şişme oldu mu?", "Any consistent triggers or swelling inside your mouth?"),
      t("Mal nach dem Essen, mal davor. Im Mund nie.", "Bazen yemekten önce, bazen sonra. Ağzımda hiç olmadı.", "Sometimes before dinner, sometimes after. Never in my mouth.")]
   ],
-  exam: t("Flüchtig wirkende blassrote, erhabene, nicht schuppende Plaques am Rumpf. Keine Purpura.", "Gövdede soluk kırmızı, kabarık, skuamsız plaklar. Purpura yok.", "Pale red raised plaques on the trunk without scale or purpura."),
+  exam: t("Blassrote, erhabene, nicht schuppende Plaques am Rumpf. Keine Purpura.", "Gövdede soluk kırmızı, kabarık, skuamsız plaklar. Purpura yok.", "Pale red raised plaques on the trunk without scale or purpura."),
   actions: [
     t("Reproduzierbare physikalische Reize erfragen", "Tekrarlanabilir fiziksel tetikleyicileri sorgula", "Ask about reproducible physical triggers"),
     t("Aktivität über eine Woche dokumentieren", "Bir haftalık hastalık aktivitesini kaydet", "Record activity over a week"),

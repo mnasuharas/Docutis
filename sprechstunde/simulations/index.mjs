@@ -8,5 +8,8 @@ import v5 from './sim-006.mjs'
 import v6 from './sim-007.mjs'
 import v7 from './sim-008.mjs'
 import v8 from './sim-009.mjs'
+import v9 from './sim-010.mjs'
+import v10 from './sim-011.mjs'
+import v11 from './sim-012.mjs'
 
-export const simulations = validatePack([v0, v1, v2, v3, v4, v5, v6, v7, v8])
+export const simulations = validatePack([v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11])

@@ -26,6 +26,7 @@ export default visit({
   result: t("Eine Tinea corporis ist möglich, ein nummuläres Ekzem bleibt denkbar. Steroide können die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Eine mykologische Probe kann die Einordnung ändern.", "Tinea korporis ve nümmüler egzama düşünülebilir. Steroidler tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Mikolojik örnek ayrımda yardımcı olabilir.", "Tinea corporis and discoid eczema can overlap. Steroids can obscure typical scaling. Contact does not prove transmission. Mycological sampling could clarify the distinction."),
   sources: [
     "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
+    "https://www.cdc.gov/ringworm/treatment/index.html",
     "https://pubmed.ncbi.nlm.nih.gov/32655844/"
   ]
 })

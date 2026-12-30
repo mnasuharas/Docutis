@@ -2,7 +2,7 @@ import { t, visit } from './format.mjs'
 
 export default visit({
   id: 'sim-005', skill: 'history', delayDays: 2,
-  complaint: t("Beim Waschen verliere ich büschelweise Haare.", "Yıkarken saçım tutam tutam dökülüyor.", "My hair comes out in handfuls in the shower."),
+  complaint: t("Ich bin 34 und verliere beim Waschen büschelweise Haare.", "34 yaşındayım, yıkarken saçım tutam tutam dökülüyor.", "I’m 34 and my hair comes out in handfuls in the shower."),
   history: [
     [t("Seit wann und an welchen Stellen?", "Ne zamandır, hangi bölgelerde?", "When did it start and where?"),
      t("Seit sechs Wochen am ganzen Kopf.", "Altı haftadır başımın her yerinde.", "All over for six weeks.")],
@@ -26,6 +26,7 @@ export default visit({
   result: t("Der Abstand zum Fieber passt zu einem telogenen Effluvium, beweist es aber nicht. Die frühere Scheitelverbreiterung spricht für eine mögliche zusätzliche anlagebedingte Ausdünnung. Trichoskopie und gezielte Abklärung möglicher Mangelzustände fehlen.", "Ateş ile dökülme arasındaki süre telogen effluviumla uyumlu ancak nedensellik kesin değil. Daha eski orta hat seyrelmesi eşlik eden tipik dağılımlı saç kaybını düşündürüyor. Trikoskopi ve olası eksikliklere yönelik değerlendirme eksik.", "The delay after fever fits telogen effluvium without proving causality. Earlier widening of the part suggests possible coexisting pattern hair loss. Trichoscopy and a targeted assessment for deficiencies are missing."),
   sources: [
     "https://cdn.bad.org.uk/uploads/2021/12/14161411/Telogen-effluvium-PIL-Oct-2025.pdf",
+    "https://pubmed.ncbi.nlm.nih.gov/20927234/",
     "https://pubmed.ncbi.nlm.nih.gov/26436027/"
   ]
 })
