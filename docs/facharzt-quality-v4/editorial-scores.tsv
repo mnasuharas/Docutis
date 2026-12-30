@@ -1,102 +1,102 @@
 id	accuracy_30	reasoning_20	distractors_15	explanation_15	unambiguity_10	language_10	action	priority	note
-mel-depth	29	14	12	14	10	9	K	3	
-mel-surface	29	15	13	14	10	9	K	3	
-mel-regional	29	15	11	14	10	9	K	3	
+mel-depth	29	14	12	14	10	9	K	3	-
+mel-surface	29	15	13	14	10	9	K	3	-
+mel-regional	29	15	11	14	10	9	K	3	-
 mel-basin	28	14	13	14	8	9	K	3	Learning goal is a trial protocol detail, not a decision
 mel-check-second-read	28	11	7	9	10	9	R	2	Distractors are staging tests that no resident would choose for unclear histology
 mel-check-late-risk	27	10	7	8	9	8	R	2	Absolute distractors (constant, exclusively) give the key away; no decision asked
 mel-check-duet-deep-margin	28	15	12	12	9	9	V	1	Tied to S3 version 3.3; check whether a newer version changes margins
 mel-check-duet-node-first-immunotherapy	28	17	12	11	9	9	V	1	Regulatory status of neoadjuvant use not stated
-mel-check-duet-unpigmented-nail	28	17	12	12	10	9	F	2	
-mel-check-duet-nodules-along-drainage	28	16	12	11	10	9	F	2	
-mel-check-duet-scar-like-plaque	28	16	12	12	9	9	F	2	
+mel-check-duet-unpigmented-nail	28	17	12	12	10	9	F	2	-
+mel-check-duet-nodules-along-drainage	28	16	12	11	10	9	F	2	-
+mel-check-duet-scar-like-plaque	28	16	12	12	9	9	F	2	-
 mel-check-duet-abcd-negative-nodule	28	15	9	12	10	9	F	3	Two distractors are the ABCD negatives already named in the stem
-mel-check-duet-grey-ovoid-nests	29	15	13	12	10	9	F	3	
-mel-check-duet-sudden-dark-lagoons	28	15	13	12	9	9	F	3	
+mel-check-duet-grey-ovoid-nests	29	15	13	12	10	9	F	3	-
+mel-check-duet-sudden-dark-lagoons	28	15	13	12	9	9	F	3	-
 mel-check-duet-specific-structure	27	9	12	11	8	9	R	2	Asks for a rank in one meta-analysis; memorised statistic instead of image reasoning
-mel-check-duet-peppering-white-zone	28	15	11	12	9	9	F	3	
+mel-check-duet-peppering-white-zone	28	15	11	12	9	9	F	3	-
 mel-check-duet-clear-node-ultrasound	28	16	12	12	9	9	V	1	Threshold wording to be checked against the current German guideline
 mel-check-duet-thin-tumour-imaging	26	15	11	11	9	9	V	1	European stage threshold may differ from the German one; learners need both
 bcc-scar	28	6	12	7	10	7	R	2	Topic prefix, recall only
 bcc-pathway	28	6	12	6	10	7	R	2	Topic prefix, recall only; overlaps bcc-check-patched
-bcc-margin	28	16	13	14	9	9	K	3	
-bcc-residual	28	16	13	14	9	9	K	3	
+bcc-margin	28	16	13	14	9	9	K	3	-
+bcc-residual	28	16	13	14	9	9	K	3	-
 bcc-check-rim	28	9	11	8	10	9	R	3	Recall of a morphology pair
 bcc-check-patched	29	6	13	10	10	9	K	3	Useful short knowledge question
-bcc-check-duet-teenager-jaw-cysts	29	16	13	12	10	9	F	2	
-bcc-check-duet-diplopia-medial-canthus	28	17	12	12	10	9	F	2	
-bcc-check-duet-steroid-resistant-plaque	27	14	10	12	9	9	F	3	
-bcc-check-duet-lumbosacral-pink-dome	28	14	12	12	9	9	F	3	
-bcc-check-duet-yellow-lobules-crown	28	15	13	12	10	9	F	3	
-bcc-check-duet-clustered-coiled-vessels	28	15	13	12	10	9	F	3	
-bcc-check-duet-large-trunk-tumour	28	15	11	12	9	9	F	2	
-bcc-check-duet-many-small-nests	28	12	12	12	10	9	F	3	
-bcc-check-duet-cleft-and-mucin	28	14	12	12	9	9	F	3	
-bcc-check-duet-epithelial-marker-pair	28	14	11	12	9	9	F	3	
+bcc-check-duet-teenager-jaw-cysts	29	16	13	12	10	9	F	2	-
+bcc-check-duet-diplopia-medial-canthus	28	17	12	12	10	9	F	2	-
+bcc-check-duet-steroid-resistant-plaque	27	14	10	12	9	9	F	3	-
+bcc-check-duet-lumbosacral-pink-dome	28	14	12	12	9	9	F	3	-
+bcc-check-duet-yellow-lobules-crown	28	15	13	12	10	9	F	3	-
+bcc-check-duet-clustered-coiled-vessels	28	15	13	12	10	9	F	3	-
+bcc-check-duet-large-trunk-tumour	28	15	11	12	9	9	F	2	-
+bcc-check-duet-many-small-nests	28	12	12	12	10	9	F	3	-
+bcc-check-duet-cleft-and-mucin	28	14	12	12	9	9	F	3	-
+bcc-check-duet-epithelial-marker-pair	28	14	11	12	9	9	F	3	-
 scc-plug	27	7	11	7	8	7	R	2	One-line recall; the unsafe conclusion (no histology) is not addressed
-scc-membrane	29	15	13	14	10	9	K	3	
-scc-strands	28	13	13	14	9	9	K	3	
-scc-warty	28	14	13	14	9	9	K	3	
+scc-membrane	29	15	13	14	10	9	K	3	-
+scc-strands	28	13	13	14	9	9	K	3	-
+scc-warty	28	14	13	14	9	9	K	3	-
 scc-check-dermal	29	9	11	8	10	9	R	2	Same objective as scc-membrane; the stem states the answer
 scc-check-bowen	29	6	9	8	10	9	R	3	Definition recall, overlaps the Bowen topic
 scc-check-duet-low-risk-margin	27	14	10	12	8	9	V	1	About 1 mm and 15 mm are implausible; check European 2026 margin text
 scc-check-duet-unresectable-temple	28	16	12	12	9	9	V	1	State the regulatory basis separately from the guideline
-scc-check-duet-painful-forehead	28	16	12	12	10	9	F	2	
-scc-check-duet-firm-neck-node	28	16	12	11	10	9	F	2	
-scc-check-duet-small-but-deep	28	16	12	12	9	9	F	1	
-scc-check-duet-two-brigham-factors	28	15	12	12	9	9	F	1	
-scc-check-duet-photosensitising-diuretic	28	12	11	12	10	9	F	2	
-scc-check-duet-blistering-genodermatosis	28	12	11	12	10	9	F	3	
-scc-check-duet-size-before-punch	27	12	10	11	9	9	F	3	
-scc-check-duet-no-risk-no-scan	27	15	12	12	9	9	V	1	
-ak-third	28	11	13	14	10	9	K	3	
-ak-persist	28	16	13	14	10	9	K	3	
+scc-check-duet-painful-forehead	28	16	12	12	10	9	F	2	-
+scc-check-duet-firm-neck-node	28	16	12	11	10	9	F	2	-
+scc-check-duet-small-but-deep	28	16	12	12	9	9	F	1	-
+scc-check-duet-two-brigham-factors	28	15	12	12	9	9	F	1	-
+scc-check-duet-photosensitising-diuretic	28	12	11	12	10	9	F	2	-
+scc-check-duet-blistering-genodermatosis	28	12	11	12	10	9	F	3	-
+scc-check-duet-size-before-punch	27	12	10	11	9	9	F	3	-
+scc-check-duet-no-risk-no-scan	27	15	12	12	9	9	V	1	-
+ak-third	28	11	13	14	10	9	K	3	-
+ak-persist	28	16	13	14	10	9	K	3	-
 ak-lip	28	10	10	7	9	7	R	2	No vignette; German stem ungrammatical shorthand
 ak-work	27	8	7	5	8	6	R	1	Lesion threshold for BK 5103 missing, two implausible exposures, topic prefix
 ak-check-barrier	28	6	10	8	9	9	R	3	Histology vocabulary only
 ak-check-transplant	28	9	5	8	10	9	R	2	Hay fever and healed contact dermatitis are not plausible competitors
-ak-check-duet-thick-scale-before-light	28	14	12	12	10	9	F	3	
+ak-check-duet-thick-scale-before-light	28	14	12	12	10	9	F	3	-
 ak-check-duet-transplant-field	26	15	12	12	8	9	V	1	Guideline preference order; approval and area limits not stated
-ak-check-duet-uvb-suppressor	28	7	12	11	9	9	K	3	
-ak-check-duet-new-lesions-beside-treated	28	14	11	12	10	9	F	3	
-ak-check-duet-indurated-ear-lesion	29	15	12	12	10	9	F	2	
-ak-check-duet-blurred-lip-border	28	15	13	12	10	9	F	3	
-ak-check-duet-moderate-thickness	28	7	11	11	10	9	K	3	
-ak-check-duet-spiky-downgrowth	28	9	12	12	10	9	K	3	
-ak-check-duet-red-face-white-follicles	28	11	11	11	10	9	F	3	
-ak-check-duet-coiled-vessels-circles	27	15	12	12	9	9	F	3	
+ak-check-duet-uvb-suppressor	28	7	12	11	9	9	K	3	-
+ak-check-duet-new-lesions-beside-treated	28	14	11	12	10	9	F	3	-
+ak-check-duet-indurated-ear-lesion	29	15	12	12	10	9	F	2	-
+ak-check-duet-blurred-lip-border	28	15	13	12	10	9	F	3	-
+ak-check-duet-moderate-thickness	28	7	11	11	10	9	K	3	-
+ak-check-duet-spiky-downgrowth	28	9	12	12	10	9	K	3	-
+ak-check-duet-red-face-white-follicles	28	11	11	11	10	9	F	3	-
+ak-check-duet-coiled-vessels-circles	27	15	12	12	9	9	F	3	-
 dfsp-check-duet-undermining-growth	27	14	10	12	9	9	V	1	Margin figures come from an expired S1 guideline; check against the 2024 European update
-dfsp-check-duet-fusion-target	28	15	12	12	10	9	F	2	
-paget-check-duet-perianal-second-tumour	28	15	12	12	10	9	F	2	
-paget-check-duet-bright-cells-panel	28	14	12	11	10	9	F	3	
+dfsp-check-duet-fusion-target	28	15	12	12	10	9	F	2	-
+paget-check-duet-perianal-second-tumour	28	15	12	12	10	9	F	2	-
+paget-check-duet-bright-cells-panel	28	14	12	11	10	9	F	3	-
 mcc-check-duet-after-clear-excision	26	15	11	12	7	9	V	1	Omission is an accepted option in selected low-risk tumours; stem gives no size or risk factors
-mcc-check-duet-distant-spread	28	14	11	11	10	9	F	2	
+mcc-check-duet-distant-spread	28	14	11	11	10	9	F	2	-
 pattern-ctcl-dd	26	13	11	11	9	8	F	2	Option combines mycosis fungoides and Sézary syndrome although the stem shows only patches and plaques
 ctcl-check-poikiloderma	28	9	8	8	10	9	R	2	Same objective as pattern-ctcl-dd; wheals and pustules are not plausible
-para-check-cc-necrolytic	28	16	12	12	10	9	F	3	
+para-check-cc-necrolytic	28	16	12	12	10	9	F	3	-
 para-check-cc-tripe-palms	27	14	10	12	9	8	F	3	Turkish text keeps the English term without a Turkish gloss
-bowen-check-duet-licensed-topical	28	13	12	12	9	9	F	1	
-bowen-check-duet-fingertip-recurrence	28	15	11	12	10	9	F	2	
-ks-check-duet-untreated-hiv	28	15	12	12	10	9	F	2	
-ks-check-duet-graft-recipient	28	16	12	12	10	9	F	1	
-ka-check-duet-whole-architecture	28	15	12	12	10	9	F	2	
-ka-check-duet-sebaceous-companion	28	16	12	12	10	9	F	2	
-nevus-check-duet-polygonal-globules	28	9	12	11	10	9	K	3	
-nevus-check-duet-three-month-change	28	16	11	12	10	9	F	2	
-blue-check-duet-why-blue	28	10	12	12	10	9	K	3	
-blue-check-duet-new-blue-near-scar	28	16	11	12	10	9	F	2	
-acral-check-duet-pigment-on-ridges	29	13	12	12	10	9	F	2	
-acral-check-duet-no-ridge-still-suspect	28	16	10	12	10	9	F	2	
-lm-check-duet-several-mapped-biopsies	28	15	12	12	10	9	F	2	
-lm-check-duet-pagetoid-partial-sample	28	16	11	12	10	9	F	2	
-sk-check-duet-fissures-and-openings	28	11	12	12	10	9	F	3	
-sk-check-duet-veil-among-cysts	28	16	12	12	10	9	F	2	
-df-check-duet-white-centre-fine-net	28	12	12	12	10	9	F	3	
-df-check-duet-shiny-streaks-limits	28	14	10	12	10	9	F	3	
-pso-fold	28	15	13	14	10	9	K	3	
-pso-drops	28	14	13	14	10	9	K	3	
-pso-nail	28	13	13	14	10	9	K	3	
-pso-digit	28	11	13	14	10	9	K	3	
+bowen-check-duet-licensed-topical	28	13	12	12	9	9	F	1	-
+bowen-check-duet-fingertip-recurrence	28	15	11	12	10	9	F	2	-
+ks-check-duet-untreated-hiv	28	15	12	12	10	9	F	2	-
+ks-check-duet-graft-recipient	28	16	12	12	10	9	F	1	-
+ka-check-duet-whole-architecture	28	15	12	12	10	9	F	2	-
+ka-check-duet-sebaceous-companion	28	16	12	12	10	9	F	2	-
+nevus-check-duet-polygonal-globules	28	9	12	11	10	9	K	3	-
+nevus-check-duet-three-month-change	28	16	11	12	10	9	F	2	-
+blue-check-duet-why-blue	28	10	12	12	10	9	K	3	-
+blue-check-duet-new-blue-near-scar	28	16	11	12	10	9	F	2	-
+acral-check-duet-pigment-on-ridges	29	13	12	12	10	9	F	2	-
+acral-check-duet-no-ridge-still-suspect	28	16	10	12	10	9	F	2	-
+lm-check-duet-several-mapped-biopsies	28	15	12	12	10	9	F	2	-
+lm-check-duet-pagetoid-partial-sample	28	16	11	12	10	9	F	2	-
+sk-check-duet-fissures-and-openings	28	11	12	12	10	9	F	3	-
+sk-check-duet-veil-among-cysts	28	16	12	12	10	9	F	2	-
+df-check-duet-white-centre-fine-net	28	12	12	12	10	9	F	3	-
+df-check-duet-shiny-streaks-limits	28	14	10	12	10	9	F	3	-
+pso-fold	28	15	13	14	10	9	K	3	-
+pso-drops	28	14	13	14	10	9	K	3	-
+pso-nail	28	13	13	14	10	9	K	3	-
+pso-digit	28	11	13	14	10	9	K	3	-
 pso-check-tattoo	29	8	11	8	10	9	R	3	Term recall
 pso-check-folds	28	8	11	7	10	9	R	2	Same objective as pso-fold
 pso-check-ag-upgrade-criteria	27	15	6	11	9	8	R	1	Absolute distractors and longest key; good vignette worth keeping
@@ -109,15 +109,15 @@ pso-check-ag-drug-triggers-counsel	27	7	3	10	9	8	R	2	Emollient and folic acid ar
 pso-check-ag-bimekizumab-candida-counsel	28	9	2	11	10	8	R	1	Fabricated adverse effects as distractors
 pso-check-ag-dd-sec-syphilis	28	12	4	9	10	8	R	1	Melasma and erythema nodosum do not compete with a palmoplantar eruption
 pso-check-ag-dd-tinea-incognita	28	14	5	11	10	8	R	2	Key much longer than distractors, biologic without diagnosis is not plausible
-acne-facial	28	13	13	14	10	9	K	3	
+acne-facial	28	13	13	14	10	9	K	3	-
 acne-drug	27	8	11	6	9	7	R	2	Telegraphic stem, one-line explanation
-acne-fever	28	15	13	14	10	9	K	3	
-acne-pits	28	9	13	14	10	9	K	3	
+acne-fever	28	15	13	14	10	9	K	3	-
+acne-pits	28	9	13	14	10	9	K	3	-
 acne-check-endocrine	28	11	6	9	10	9	R	2	Findings of ordinary acne are no competitors
-acne-check-pigment	28	9	11	8	10	9	R	3	
+acne-check-pigment	28	9	11	8	10	9	R	3	-
 acne-check-ag-iso-ppp-monitor	27	12	5	11	9	8	R	1	Key longest; concrete decision (test timing, contraception end) missing
 acne-check-ag-iso-iih-monitor	28	15	4	11	9	7	R	1	Key contains the explanation; Turkish calls the distractor that requires waiting
-acne-check-ag-antibiotic-stewardship	28	12	10	9	9	8	R	2	
+acne-check-ag-antibiotic-stewardship	28	12	10	9	9	8	R	2	-
 acne-check-ag-topical-retinoid-preg	27	14	9	12	9	8	R	1	State that the ban is precautionary and applies from planning
 acne-check-ag-four-pillars	28	5	3	10	9	8	R	3	Vasculitis and acantholysis are not competitors
 acne-check-ag-cacnes-inflammation	27	6	8	11	9	8	R	3	Dense mechanism recall
@@ -129,147 +129,147 @@ af-check-ag-steroids-first-tx	27	14	7	12	9	8	R	1	Dose and sequence need a dated 
 af-check-ag-iso-induced-tx	27	15	7	12	9	8	R	1	Systemic features beyond bone pain not given
 hs-sites	28	7	5	6	10	7	R	2	Telegraphic stem, implausible sites
 hs-early	27	6	9	5	9	6	R	2	Telegraphic, one-line explanation
-hs-limited	28	13	13	14	10	9	K	3	
-hs-separate	28	13	13	14	10	9	K	3	
-hs-check-recurrent	28	9	6	7	10	9	R	2	
+hs-limited	28	13	13	14	10	9	K	3	-
+hs-separate	28	13	13	14	10	9	K	3	-
+hs-check-recurrent	28	9	6	7	10	9	R	2	-
 hs-check-tunnel	28	7	5	6	10	7	R	3	Stem describes the answer; informal address in German and Turkish
 hs-check-ag-ihs4-monitor	28	9	5	11	9	8	R	2	Should require calculating or interpreting a score
 hs-check-ag-metabolic-monitor	27	8	2	10	9	8	R	2	Antibody profile and muscle biopsy are not competitors
 hs-check-ag-scc-comp	28	14	4	11	10	8	R	1	Distractors labelled benign or uncomplicated
 hs-check-ag-ibd-comp	26	12	6	10	9	5	R	1	German distractor is meaningless (IgA at the papillary tip) and differs from English
 hs-check-ag-not-hygiene-counsel	28	7	4	10	10	9	R	3	Message is right; distractors self-evidently wrong
-hs-check-ag-wound-friction-counsel	27	6	4	10	10	8	R	3	
-hs-check-ag-dx-ultrasound	27	9	8	11	9	8	R	2	
+hs-check-ag-wound-friction-counsel	27	6	4	10	10	8	R	3	-
+hs-check-ag-dx-ultrasound	27	9	8	11	9	8	R	2	-
 hs-check-ag-dx-no-routine-biopsy	28	9	8	11	9	6	R	2	English stem says suspected or established, German and Turkish say typical disease
-pattern-lp-dd	28	11	12	11	10	9	F	3	
+pattern-lp-dd	28	11	12	11	10	9	F	3	-
 pattern-lp-morph	27	9	10	11	9	9	F	3	Asks two questions at once
 lp-check-ag-drug-lichenoid-dd	28	14	7	12	9	8	R	2	Distractor with mucosal disease is excluded by the stem
 lp-check-ag-oral-reticular-morph	28	8	8	11	9	8	R	3	Key contains the discriminator named in the stem
-pattern-pr-dd	28	10	11	10	10	9	F	3	
-pr-check-guttate	28	9	9	7	10	8	R	3	
-pg-check-cc-edge-biopsy	28	14	10	12	10	9	F	2	
-pg-check-cc-not-specific	28	15	11	12	9	9	F	2	
+pattern-pr-dd	28	10	11	10	10	9	F	3	-
+pr-check-guttate	28	9	9	7	10	8	R	3	-
+pg-check-cc-edge-biopsy	28	14	10	12	10	9	F	2	-
+pg-check-cc-not-specific	28	15	11	12	9	9	F	2	-
 ros-check-ag-papulopustular-tx	27	10	6	9	8	8	R	2	Double question; three drugs in the key
 ros-check-ag-erythema-vasoconstrictor-tx	23	11	4	11	8	8	R	1	Names oxymetazoline without its regulatory status in the EU; distractors implausible
-sarc-check-cc-lupus-pernio	28	13	10	12	9	9	F	2	
-sarc-check-cc-cardiac-block	28	15	9	12	10	9	F	2	
-pattern-em-dd	28	10	11	9	10	9	F	3	
+sarc-check-cc-lupus-pernio	28	13	10	12	9	9	F	2	-
+sarc-check-cc-cardiac-block	28	15	9	12	10	9	F	2	-
+pattern-em-dd	28	10	11	9	10	9	F	3	-
 em-check-targets	25	9	9	6	8	8	R	2	Fixed duration of individual lesions given too short to separate from urticaria
-pattern-sweet-dd	28	12	10	10	10	9	F	3	
+pattern-sweet-dd	28	12	10	10	10	9	F	3	-
 sweet-check-distribution	27	6	3	6	10	9	R	2	Only toe webs or under a watch are no competitors
-pattern-prp-dd	28	12	11	10	10	9	F	3	
+pattern-prp-dd	28	12	11	10	10	9	F	3	-
 prp-check-hue	27	7	9	6	9	9	R	3	Repeats pattern-prp-dd
-ad-core	28	10	12	14	9	9	K	3	
-ad-scratch	28	10	13	14	10	9	K	3	
-ad-crust	28	14	13	14	10	9	K	3	
-ad-check-testing	28	13	12	14	9	9	K	3	
+ad-core	28	10	12	14	9	9	K	3	-
+ad-scratch	28	10	13	14	10	9	K	3	-
+ad-crust	28	14	13	14	10	9	K	3	-
+ad-check-testing	28	13	12	14	9	9	K	3	-
 ad-check-infant	28	8	6	8	10	9	R	2	Absolute distractors
 ad-check-colonisation	28	12	8	8	10	8	R	2	Absolute distractors; informal address in Turkish
 ad-check-ag-proactive-tci	27	13	7	11	9	8	R	1	Labelled use, duration and guideline basis to be stated
 ad-check-ag-pregnancy-systemic	22	14	7	10	6	8	C	1	Check whether the updated guideline now prefers another option in pregnancy
-ad-check-ag-dupilumab-ocular	27	14	8	11	9	8	R	1	
+ad-check-ag-dupilumab-ocular	27	14	8	11	9	8	R	1	-
 ad-check-ag-jaki-prac	28	13	4	12	9	8	R	1	High dose to lower infection risk is not plausible
 ad-check-ag-t2t-counsel	26	9	4	11	9	8	R	1	Absolute distractors; threshold to be checked at source
-ad-check-ag-zoster-counsel	28	11	7	11	9	8	R	1	
-ad-check-ag-th2-cytokines	28	6	11	11	9	9	K	3	
-ad-check-ag-il31-pruritus	28	6	11	11	9	9	K	3	
+ad-check-ag-zoster-counsel	28	11	7	11	9	8	R	1	-
+ad-check-ag-th2-cytokines	28	6	11	11	9	9	K	3	-
+ad-check-ag-il31-pruritus	28	6	11	11	9	9	K	3	-
 ad-check-ag-eczema-herpeticum	28	12	4	11	10	8	R	1	Recognition only; next step missing; distractors excluded by their own labels
-ad-check-ag-atopic-stigmata	28	6	12	11	9	9	K	3	
+ad-check-ag-atopic-stigmata	28	6	12	11	9	9	K	3	-
 ad-check-ag-dd-ctcl	28	13	5	11	10	8	R	1	Versicolor and urticarial drug eruption do not last two years as plaques
 ad-check-ag-dd-seborrheic-infant	28	13	5	11	10	8	R	2	Pemphigus vulgaris of infancy and nickel allergy are not competitors
 hand-check-ag-chronic-def-dx	27	7	3	10	9	8	R	2	Double question
 hand-check-ag-patch-mycology-dx	28	14	4	11	9	8	R	2	X-ray and ferritin are not competitors
-pattern-contact-dd	28	11	9	10	10	9	F	3	
-contact-check-distribution	28	12	11	14	9	9	K	3	
-pattern-seb-dd	28	10	11	10	10	9	F	3	
-seb-check-scalp	28	10	11	7	10	9	R	3	
-pattern-num-dd	27	11	12	10	9	9	F	3	
+pattern-contact-dd	28	11	9	10	10	9	F	3	-
+contact-check-distribution	28	12	11	14	9	9	K	3	-
+pattern-seb-dd	28	10	11	10	10	9	F	3	-
+seb-check-scalp	28	10	11	7	10	9	R	3	-
+pattern-num-dd	27	11	12	10	9	9	F	3	-
 num-check-edge	28	10	11	7	10	9	R	3	Same discriminator as pattern-num-dd
-drug-pustules	28	14	13	14	10	9	K	3	
-drug-score	28	11	13	14	10	9	K	3	
-drug-overlap	28	13	13	14	10	9	K	3	
-drug-timeline	28	13	12	14	9	9	K	3	
+drug-pustules	28	14	13	14	10	9	K	3	-
+drug-score	28	11	13	14	10	9	K	3	-
+drug-overlap	28	13	13	14	10	9	K	3	-
+drug-timeline	28	13	12	14	9	9	K	3	-
 drug-check-oedema	28	10	4	8	10	9	R	1	Comedones and a stable macule are no competitors
 drug-check-warning	28	10	6	8	10	9	R	1	Recognition only, key is the only alarming option
-drug-check-cc-myocarditis	28	15	11	12	10	9	F	1	
-drug-check-cc-skin-pain	28	14	11	12	10	9	F	1	
-drug-check-cc-aromatic-switch	28	14	12	12	9	9	F	1	
-drug-check-cc-pregnancy-provocation	28	14	9	12	9	9	F	1	
-drug-check-cc-viral-flare	27	14	9	12	9	9	F	2	
-drug-check-cc-late-autoimmunity	28	15	11	12	10	9	F	1	
-drug-check-cc-hla-carbamazepine	28	11	12	12	10	9	F	2	
-drug-check-cc-agep-il8	28	6	12	11	10	9	K	3	
-drug-check-cc-agep-pustules	28	12	10	12	10	9	F	3	
-drug-check-cc-ten-necrosis	28	14	12	12	10	9	F	2	
-ana-voice	28	14	12	14	10	9	K	3	
-ana-first	29	14	12	14	10	9	K	3	
-ana-site	29	12	12	14	10	9	K	3	
-ana-referral	28	14	11	14	9	9	K	3	
-ana-check-circulation	28	9	11	9	10	9	F	2	
+drug-check-cc-myocarditis	28	15	11	12	10	9	F	1	-
+drug-check-cc-skin-pain	28	14	11	12	10	9	F	1	-
+drug-check-cc-aromatic-switch	28	14	12	12	9	9	F	1	-
+drug-check-cc-pregnancy-provocation	28	14	9	12	9	9	F	1	-
+drug-check-cc-viral-flare	27	14	9	12	9	9	F	2	-
+drug-check-cc-late-autoimmunity	28	15	11	12	10	9	F	1	-
+drug-check-cc-hla-carbamazepine	28	11	12	12	10	9	F	2	-
+drug-check-cc-agep-il8	28	6	12	11	10	9	K	3	-
+drug-check-cc-agep-pustules	28	12	10	12	10	9	F	3	-
+drug-check-cc-ten-necrosis	28	14	12	12	10	9	F	2	-
+ana-voice	28	14	12	14	10	9	K	3	-
+ana-first	29	14	12	14	10	9	K	3	-
+ana-site	29	12	12	14	10	9	K	3	-
+ana-referral	28	14	11	14	9	9	K	3	-
+ana-check-circulation	28	9	11	9	10	9	F	2	-
 ana-check-training	28	7	2	7	10	8	R	1	Safety-critical discharge step with joke distractors (hand over the brand name only)
-ana-check-gpt-stridor	28	13	12	12	10	9	F	1	
-ana-check-gpt-fatigue	28	15	11	12	10	9	F	1	
-ana-check-gpt-route	28	14	12	12	10	9	F	1	
-ana-check-gpt-h1	28	12	12	12	9	9	F	1	
-ana-check-gpt-baseline	28	13	12	11	10	9	F	2	
-ana-check-gpt-components	28	14	12	12	9	9	F	2	
-ana-check-gpt-faint	28	14	12	12	10	9	F	2	
-ana-check-gpt-local	28	14	12	12	10	9	F	2	
-patch-check-ag-late-reading-dx	28	14	7	12	9	8	R	2	
+ana-check-gpt-stridor	28	13	12	12	10	9	F	1	-
+ana-check-gpt-fatigue	28	15	11	12	10	9	F	1	-
+ana-check-gpt-route	28	14	12	12	10	9	F	1	-
+ana-check-gpt-h1	28	12	12	12	9	9	F	1	-
+ana-check-gpt-baseline	28	13	12	11	10	9	F	2	-
+ana-check-gpt-components	28	14	12	12	9	9	F	2	-
+ana-check-gpt-faint	28	14	12	12	10	9	F	2	-
+ana-check-gpt-local	28	14	12	12	10	9	F	2	-
+patch-check-ag-late-reading-dx	28	14	7	12	9	8	R	2	-
 patch-check-ag-allergic-vs-irritant-dx	28	11	9	11	9	6	R	2	Very long options; definition instead of a reading to interpret
-mast-check-cc-systemic-workup	28	13	11	12	10	9	F	2	
-mast-check-cc-darier	28	12	12	12	10	9	F	3	
-pattern-urt-dd	28	9	11	9	10	9	F	3	
-urt-check-wheal	28	10	11	14	10	9	K	3	
-angio-check-cc-laryngeal-attack	28	15	12	12	9	9	F	1	
-angio-check-cc-dental-prophylaxis	28	13	11	12	9	9	F	1	
+mast-check-cc-systemic-workup	28	13	11	12	10	9	F	2	-
+mast-check-cc-darier	28	12	12	12	10	9	F	3	-
+pattern-urt-dd	28	9	11	9	10	9	F	3	-
+urt-check-wheal	28	10	11	14	10	9	K	3	-
+angio-check-cc-laryngeal-attack	28	15	12	12	9	9	F	1	-
+angio-check-cc-dental-prophylaxis	28	13	11	12	9	9	F	1	-
 le-malar	27	7	12	5	9	6	R	2	Telegraphic stem, four-word explanation
-le-ssa	28	13	12	14	10	9	K	3	
-le-basal	28	13	12	14	10	9	K	3	
-le-check-winter	28	8	12	9	10	9	R	3	
+le-ssa	28	13	12	14	10	9	K	3	-
+le-basal	28	13	12	14	10	9	K	3	-
+le-check-winter	28	8	12	9	10	9	R	3	-
 le-check-systemic	28	10	7	9	10	9	R	2	Blistering-disease antibodies are no competitors
-le-check-follicle	28	9	9	9	10	9	F	3	
-le-check-cc-hcq-macula	27	14	10	12	9	9	F	1	
-le-check-cc-thalidomide-pregnancy	28	13	12	12	9	9	F	1	
-le-check-cc-hcq-renal	28	13	11	12	9	9	F	1	
-le-check-cc-thalidomide-nerve	28	14	11	12	10	9	F	1	
-le-check-cc-fetal-block	28	12	12	12	10	9	F	1	
-le-check-cc-panniculitis-atrophy	28	13	11	12	10	9	F	3	
+le-check-follicle	28	9	9	9	10	9	F	3	-
+le-check-cc-hcq-macula	27	14	10	12	9	9	F	1	-
+le-check-cc-thalidomide-pregnancy	28	13	12	12	9	9	F	1	-
+le-check-cc-hcq-renal	28	13	11	12	9	9	F	1	-
+le-check-cc-thalidomide-nerve	28	14	11	12	10	9	F	1	-
+le-check-cc-fetal-block	28	12	12	12	10	9	F	1	-
+le-check-cc-panniculitis-atrophy	28	13	11	12	10	9	F	3	-
 le-check-cc-smoking	28	10	5	11	10	9	R	2	Vegetarian diet and endurance sport are no competitors
-le-check-cc-pregnancy-hcq	28	14	12	12	9	9	F	1	
-le-check-cc-tumidus	28	13	12	12	10	9	F	3	
-le-check-cc-scle-no-atrophy	28	11	11	12	10	9	F	3	
-le-check-cc-dermatomyositis	28	13	11	12	9	9	F	2	
-le-check-cc-scc-in-dle	28	15	12	12	10	9	F	2	
-le-check-cc-uv-apoptosis	28	7	10	12	10	9	K	3	
-le-check-cc-type-one-ifn	28	6	11	11	10	9	K	3	
-dm-check-cc-tif1-cancer	28	13	11	12	10	9	F	1	
-dm-check-cc-mda5-ild	28	15	12	12	10	9	F	1	
-ssc-check-cc-renal-crisis	28	15	12	12	10	9	F	1	
-ssc-check-cc-steroid-risk	28	15	12	12	9	9	F	1	
-morph-check-cc-coup-de-sabre	28	14	11	12	10	9	F	2	
-morph-check-cc-joint-crossing	28	12	11	12	10	9	F	2	
-bp-target	28	13	12	14	9	9	K	3	
-bp-sample	28	13	13	14	10	9	K	3	
-bp-pattern	28	13	12	14	10	9	K	3	
-bp-split	28	13	12	14	9	9	K	3	
-bp-check-complement	28	6	8	7	9	9	R	3	
-bp-check-tense	28	11	12	9	9	9	F	2	
+le-check-cc-pregnancy-hcq	28	14	12	12	9	9	F	1	-
+le-check-cc-tumidus	28	13	12	12	10	9	F	3	-
+le-check-cc-scle-no-atrophy	28	11	11	12	10	9	F	3	-
+le-check-cc-dermatomyositis	28	13	11	12	9	9	F	2	-
+le-check-cc-scc-in-dle	28	15	12	12	10	9	F	2	-
+le-check-cc-uv-apoptosis	28	7	10	12	10	9	K	3	-
+le-check-cc-type-one-ifn	28	6	11	11	10	9	K	3	-
+dm-check-cc-tif1-cancer	28	13	11	12	10	9	F	1	-
+dm-check-cc-mda5-ild	28	15	12	12	10	9	F	1	-
+ssc-check-cc-renal-crisis	28	15	12	12	10	9	F	1	-
+ssc-check-cc-steroid-risk	28	15	12	12	9	9	F	1	-
+morph-check-cc-coup-de-sabre	28	14	11	12	10	9	F	2	-
+morph-check-cc-joint-crossing	28	12	11	12	10	9	F	2	-
+bp-target	28	13	12	14	9	9	K	3	-
+bp-sample	28	13	13	14	10	9	K	3	-
+bp-pattern	28	13	12	14	10	9	K	3	-
+bp-split	28	13	12	14	9	9	K	3	-
+bp-check-complement	28	6	8	7	9	9	R	3	-
+bp-check-tense	28	11	12	9	9	9	F	2	-
 bp-check-ag-gliptin-clinical	28	11	4	11	10	8	R	1	Metformin as sole drug and folic acid are not competitors; next step missing
 bp-check-ag-neuro-clinical	27	6	3	11	9	8	R	2	Epidemiology recall with irrelevant distractors
-bp-check-ag-distribution-morph	28	8	12	12	10	9	F	3	
+bp-check-ag-distribution-morph	28	8	12	12	10	9	F	3	-
 bp-check-ag-healing-morph	28	7	3	11	10	8	R	3	Absolute distractors
 bp-check-ag-histo-prebullous	28	14	8	12	10	8	R	1	Key is far longer than the distractors, which are absolute
-bp-check-ag-histo-biopsy-site	28	11	10	12	10	8	F	2	
-pv-lysis	28	12	12	14	10	9	K	3	
-pv-lateral	28	11	13	14	9	9	K	3	
-pv-pressure	28	11	13	14	9	9	K	3	
-pv-igg	28	13	12	14	10	9	K	3	
+bp-check-ag-histo-biopsy-site	28	11	10	12	10	8	F	2	-
+pv-lysis	28	12	12	14	10	9	K	3	-
+pv-lateral	28	11	13	14	9	9	K	3	-
+pv-pressure	28	11	13	14	9	9	K	3	-
+pv-igg	28	13	12	14	10	9	K	3	-
 pv-check-plane	28	6	11	7	10	9	R	3	Contained in pv-lysis
-pv-check-mucosa	28	11	13	9	10	9	F	2	
-pv-check-ag-oral-erosions-morph	28	8	9	12	10	9	F	3	
-pv-check-ag-crust-healing-morph	27	7	7	11	9	8	R	3	
-pv-check-ag-dsg-compensation-path	28	9	8	12	10	9	F	3	
+pv-check-mucosa	28	11	13	9	10	9	F	2	-
+pv-check-ag-oral-erosions-morph	28	8	9	12	10	9	F	3	-
+pv-check-ag-crust-healing-morph	27	7	7	11	9	8	R	3	-
+pv-check-ag-dsg-compensation-path	28	9	8	12	10	9	F	3	-
 pv-check-ag-igg4-path	27	7	7	11	9	8	R	3	Mechanism recall with implausible IgE and secretory IgA options
 pv-check-ag-dd-pnp	28	14	3	11	10	8	R	1	Psoriasis and epidermolysis bullosa simplex are not competitors
 pv-check-ag-dd-oral-mmp-olp	28	13	4	12	10	8	R	1	Swab and IgE are not competitors; result interpretation not tested
@@ -277,219 +277,219 @@ pv-check-ag-mucosal-vs-mucocut-class	28	8	6	11	10	8	R	2	Definition recall with a
 pv-check-ag-pdai-severity-class	27	6	3	11	9	8	R	2	Melasma and hidradenitis scores are not competitors
 mmp-check-ag-ocular-scarring-comp	28	13	3	12	9	8	R	1	Key much longer; distractors labelled harmless
 mmp-check-ag-aerodigestive-comp	28	14	3	12	9	8	R	1	Distractors labelled uncomplicated
-pattern-dh-dd	28	11	12	10	10	9	F	3	
-pattern-dh-dx	28	12	10	12	10	9	F	2	
-dh-check-ag-linear-iga-dd	28	13	9	12	10	8	R	2	
+pattern-dh-dd	28	11	12	10	10	9	F	3	-
+pattern-dh-dx	28	12	10	12	10	9	F	2	-
+dh-check-ag-linear-iga-dd	28	13	9	12	10	8	R	2	-
 dh-check-ag-biopsy-serology-dx	27	12	7	12	8	7	R	1	Double question; key more than 100 characters
-ery-check-gpt-margin	28	10	12	11	10	9	F	3	
-ery-check-gpt-cheeks	28	10	11	11	10	9	F	3	
+ery-check-gpt-margin	28	10	12	11	10	9	F	3	-
+ery-check-gpt-cheeks	28	10	11	11	10	9	F	3	-
 zoster-check-prodrome	28	6	2	6	10	9	R	2	Scar and calcification are not competitors
-zoster-check-crops	28	11	10	14	10	9	K	3	
-zoster-check-gpt-ear	28	13	12	12	10	9	F	1	
-zoster-check-gpt-spread	28	14	12	12	10	9	F	1	
-zoster-check-gpt-brain	28	13	11	12	10	9	F	1	
-zoster-check-gpt-scar	28	9	12	11	10	9	F	3	
-lyme-check-latency	28	9	11	8	10	9	F	3	
+zoster-check-crops	28	11	10	14	10	9	K	3	-
+zoster-check-gpt-ear	28	13	12	12	10	9	F	1	-
+zoster-check-gpt-spread	28	14	12	12	10	9	F	1	-
+zoster-check-gpt-brain	28	13	11	12	10	9	F	1	-
+zoster-check-gpt-scar	28	9	12	11	10	9	F	3	-
+lyme-check-latency	28	9	11	8	10	9	F	3	-
 lyme-check-expansion	28	7	6	8	10	9	R	3	Absolute time frames in the distractors
-lyme-check-gpt-effusion	28	11	12	11	10	9	F	3	
-lyme-check-gpt-roots	28	13	12	11	10	9	F	2	
-pattern-scab-dd	28	9	11	10	10	9	F	3	
-pattern-scab-counsel	28	12	9	12	9	9	F	1	
-pattern-scab-clinical	28	12	12	12	9	9	F	2	
-scab-check-gpt-itch	28	13	12	11	9	9	F	1	
-scab-check-gpt-outbreak	28	14	12	12	10	9	F	2	
-scab-check-gpt-nodules	28	8	9	11	10	9	F	3	
-hsv-check-gpt-vesicle	28	10	12	11	10	9	F	2	
-hsv-check-gpt-igg	28	13	12	12	10	9	F	2	
-pattern-fol-dd	28	10	11	11	10	9	F	3	
-fol-check-contrast	28	11	11	7	10	9	F	2	
-pattern-erythr-dd	28	11	12	10	10	9	F	3	
-pattern-erythr-dx	27	12	10	11	9	9	F	3	
-erythr-check-gpt-satellite	28	11	12	11	10	9	F	3	
-erythr-check-gpt-rods	27	7	12	10	9	9	K	3	
-pattern-tinea-dd	28	10	11	11	10	9	F	3	
-pattern-tinea-dx	28	13	10	12	9	9	F	2	
-tinea-check-gpt-follicular	28	13	12	11	10	9	F	3	
-tinea-check-gpt-edge	28	10	11	11	10	9	F	3	
-onych-pattern	28	12	13	14	10	9	K	3	
+lyme-check-gpt-effusion	28	11	12	11	10	9	F	3	-
+lyme-check-gpt-roots	28	13	12	11	10	9	F	2	-
+pattern-scab-dd	28	9	11	10	10	9	F	3	-
+pattern-scab-counsel	28	12	9	12	9	9	F	1	-
+pattern-scab-clinical	28	12	12	12	9	9	F	2	-
+scab-check-gpt-itch	28	13	12	11	9	9	F	1	-
+scab-check-gpt-outbreak	28	14	12	12	10	9	F	2	-
+scab-check-gpt-nodules	28	8	9	11	10	9	F	3	-
+hsv-check-gpt-vesicle	28	10	12	11	10	9	F	2	-
+hsv-check-gpt-igg	28	13	12	12	10	9	F	2	-
+pattern-fol-dd	28	10	11	11	10	9	F	3	-
+fol-check-contrast	28	11	11	7	10	9	F	2	-
+pattern-erythr-dd	28	11	12	10	10	9	F	3	-
+pattern-erythr-dx	27	12	10	11	9	9	F	3	-
+erythr-check-gpt-satellite	28	11	12	11	10	9	F	3	-
+erythr-check-gpt-rods	27	7	12	10	9	9	K	3	-
+pattern-tinea-dd	28	10	11	11	10	9	F	3	-
+pattern-tinea-dx	28	13	10	12	9	9	F	2	-
+tinea-check-gpt-follicular	28	13	12	11	10	9	F	3	-
+tinea-check-gpt-edge	28	10	11	11	10	9	F	3	-
+onych-pattern	28	12	13	14	10	9	K	3	-
 onych-mimic	28	7	11	5	9	6	R	2	Telegraphic stem; Turkish leaves Latin term; explanation does not address the key
-onych-sample	28	13	13	14	10	9	K	3	
-onych-species	28	12	13	14	10	9	K	3	
-onych-check-superficial	28	7	12	9	10	9	F	3	
-onych-check-thinning	28	12	8	10	10	9	F	3	
+onych-sample	28	13	13	14	10	9	K	3	-
+onych-species	28	12	13	14	10	9	K	3	-
+onych-check-superficial	28	7	12	9	10	9	F	3	-
+onych-check-thinning	28	12	8	10	10	9	F	3	-
 onych-check-gpt-confirm	28	13	10	11	9	8	F	2	Turkish oje means cosmetic varnish, not medicated lacquer
-onych-check-gpt-reduction	28	9	9	11	10	9	F	3	
-onych-check-gpt-pigment	28	14	12	12	10	9	F	1	
-onych-check-gpt-nodule	28	13	12	12	10	9	F	1	
-onych-check-gpt-outgrowth	28	11	9	10	10	9	F	3	
-onych-check-gpt-reservoir	28	11	10	12	10	9	F	3	
-onych-check-gpt-invasion	28	13	12	12	10	9	F	3	
-onych-check-gpt-speciation	28	13	12	12	10	9	F	3	
-onych-check-gpt-endonyx	28	9	12	11	10	9	K	3	
-onych-check-gpt-candida	28	9	12	11	10	9	K	3	
-pattern-cap-dd	28	11	11	11	10	9	F	3	
+onych-check-gpt-reduction	28	9	9	11	10	9	F	3	-
+onych-check-gpt-pigment	28	14	12	12	10	9	F	1	-
+onych-check-gpt-nodule	28	13	12	12	10	9	F	1	-
+onych-check-gpt-outgrowth	28	11	9	10	10	9	F	3	-
+onych-check-gpt-reservoir	28	11	10	12	10	9	F	3	-
+onych-check-gpt-invasion	28	13	12	12	10	9	F	3	-
+onych-check-gpt-speciation	28	13	12	12	10	9	F	3	-
+onych-check-gpt-endonyx	28	9	12	11	10	9	K	3	-
+onych-check-gpt-candida	28	9	12	11	10	9	K	3	-
+pattern-cap-dd	28	11	11	11	10	9	F	3	-
 cap-check-kerion	28	10	6	6	10	9	R	2	Telogen effluvium and alopecia areata do not compete with a boggy pustular plaque; abscess is missing
-pattern-ped-dd	27	12	12	12	9	9	F	3	
-pattern-ped-class	28	8	12	11	10	9	F	3	
-ped-check-gpt-hyphae	28	12	12	11	10	9	F	3	
-ped-check-gpt-vesicles	28	10	11	11	10	9	F	3	
-pattern-crur-dd	28	11	12	11	10	9	F	3	
+pattern-ped-dd	27	12	12	12	9	9	F	3	-
+pattern-ped-class	28	8	12	11	10	9	F	3	-
+ped-check-gpt-hyphae	28	12	12	11	10	9	F	3	-
+ped-check-gpt-vesicles	28	10	11	11	10	9	F	3	-
+pattern-crur-dd	28	11	12	11	10	9	F	3	-
 crur-check-mimic	28	10	11	7	10	9	R	3	Same discriminator as pattern-crur-dd and pattern-cand-dd
-pattern-cand-dd	28	11	12	11	10	9	F	3	
+pattern-cand-dd	28	11	12	11	10	9	F	3	-
 cand-check-wood	28	8	10	7	10	9	R	3	Repeats pattern-erythr-dd
-vers-check-commensal	27	6	5	8	10	9	R	3	
-vers-check-climate	27	10	11	13	9	8	K	3	
-syph-rash	28	13	13	14	10	9	K	3	
-syph-direct	28	13	13	14	10	9	K	3	
-syph-pair	28	13	13	14	10	9	K	3	
-syph-activity	28	14	13	14	10	9	K	3	
-syph-check-latent	28	9	10	9	10	9	F	3	
-syph-check-rising	28	13	9	9	10	9	F	2	
-syph-check-gpt-diplopia	28	14	11	12	10	9	F	1	
-syph-check-gpt-stroke	28	14	12	11	10	9	F	2	
-syph-check-gpt-rebound	28	16	12	12	10	9	F	1	
-syph-check-gpt-low-start	27	13	10	11	9	9	F	2	
-syph-check-gpt-aorta	28	13	12	11	10	9	F	3	
-syph-check-gpt-gumma	28	12	12	12	10	9	F	3	
-syph-check-gpt-folds	28	10	12	12	10	9	F	3	
-syph-check-gpt-scalp	28	9	11	11	10	9	F	3	
-hpv-check-gpt-inspection	28	12	12	11	10	9	F	3	
-hpv-check-gpt-atypia	28	13	11	12	10	9	F	1	
-gc-check-gpt-smear	28	11	12	11	10	9	F	3	
-gc-check-gpt-susceptibility	28	12	12	11	10	9	F	2	
-ct-check-gpt-self-swab	28	10	12	11	9	9	F	3	
-ct-check-gpt-rectum	28	13	12	11	10	9	F	2	
-hiv-check-gpt-tongue	28	12	12	12	10	9	F	3	
-hiv-check-gpt-spindle	28	13	13	12	10	9	F	3	
-imp-check-sequence	28	12	12	14	10	9	K	3	
-imp-check-sample	28	12	12	14	10	9	K	3	
-imp-check-gpt-scratching	28	11	12	11	10	9	F	3	
-imp-check-gpt-carriage	28	10	11	11	9	9	F	3	
-imp-check-gpt-adhesion	28	6	13	11	10	9	K	3	
-imp-check-gpt-barrier	28	8	11	11	10	9	K	3	
+vers-check-commensal	27	6	5	8	10	9	R	3	-
+vers-check-climate	27	10	11	13	9	8	K	3	-
+syph-rash	28	13	13	14	10	9	K	3	-
+syph-direct	28	13	13	14	10	9	K	3	-
+syph-pair	28	13	13	14	10	9	K	3	-
+syph-activity	28	14	13	14	10	9	K	3	-
+syph-check-latent	28	9	10	9	10	9	F	3	-
+syph-check-rising	28	13	9	9	10	9	F	2	-
+syph-check-gpt-diplopia	28	14	11	12	10	9	F	1	-
+syph-check-gpt-stroke	28	14	12	11	10	9	F	2	-
+syph-check-gpt-rebound	28	16	12	12	10	9	F	1	-
+syph-check-gpt-low-start	27	13	10	11	9	9	F	2	-
+syph-check-gpt-aorta	28	13	12	11	10	9	F	3	-
+syph-check-gpt-gumma	28	12	12	12	10	9	F	3	-
+syph-check-gpt-folds	28	10	12	12	10	9	F	3	-
+syph-check-gpt-scalp	28	9	11	11	10	9	F	3	-
+hpv-check-gpt-inspection	28	12	12	11	10	9	F	3	-
+hpv-check-gpt-atypia	28	13	11	12	10	9	F	1	-
+gc-check-gpt-smear	28	11	12	11	10	9	F	3	-
+gc-check-gpt-susceptibility	28	12	12	11	10	9	F	2	-
+ct-check-gpt-self-swab	28	10	12	11	9	9	F	3	-
+ct-check-gpt-rectum	28	13	12	11	10	9	F	2	-
+hiv-check-gpt-tongue	28	12	12	12	10	9	F	3	-
+hiv-check-gpt-spindle	28	13	13	12	10	9	F	3	-
+imp-check-sequence	28	12	12	14	10	9	K	3	-
+imp-check-sample	28	12	12	14	10	9	K	3	-
+imp-check-gpt-scratching	28	11	12	11	10	9	F	3	-
+imp-check-gpt-carriage	28	10	11	11	9	9	F	3	-
+imp-check-gpt-adhesion	28	6	13	11	10	9	K	3	-
+imp-check-gpt-barrier	28	8	11	11	10	9	K	3	-
 var-check-lung	28	6	11	5	9	9	R	2	Bare frequency recall; explanation repeats the key; no clinical decision
 var-check-neuro	28	9	7	6	10	9	R	3	Stem describes ataxia, key names it
-var-check-gpt-density	28	8	12	11	10	9	F	3	
-var-check-gpt-enanthem	28	9	11	11	10	9	F	3	
-var-check-gpt-acral	28	12	13	12	10	9	F	3	
-var-check-gpt-reactivation	28	12	11	11	10	9	F	3	
-pattern-fifth-dd	28	9	11	10	10	9	F	3	
+var-check-gpt-density	28	8	12	11	10	9	F	3	-
+var-check-gpt-enanthem	28	9	11	11	10	9	F	3	-
+var-check-gpt-acral	28	12	13	12	10	9	F	3	-
+var-check-gpt-reactivation	28	12	11	11	10	9	F	3	-
+pattern-fifth-dd	28	9	11	10	10	9	F	3	-
 fifth-check-adult	27	8	2	7	10	9	R	2	Comedones and nail pits are not competitors
-pattern-sixth-dd	28	10	11	11	10	9	F	3	
-sixth-check-fever	28	10	12	7	10	9	F	3	
-scar-check-surface	28	11	12	14	10	9	K	3	
+pattern-sixth-dd	28	10	11	11	10	9	F	3	-
+sixth-check-fever	28	10	12	7	10	9	F	3	-
+scar-check-surface	28	11	12	14	10	9	K	3	-
 scar-check-spread	28	7	7	6	10	9	R	3	Unilateral rib distribution is no competitor
-scar-check-gpt-false-negative	28	12	12	11	10	9	F	2	
-scar-check-gpt-site	28	10	11	11	10	9	F	3	
+scar-check-gpt-false-negative	28	12	12	11	10	9	F	2	-
+scar-check-gpt-site	28	10	11	11	10	9	F	3	-
 meas-check-prodrome	28	8	7	7	10	9	R	2	Arthritis and zoster prodromes do not compete; contagion and notification missing
-meas-check-direction	28	13	13	14	10	9	K	3	
-meas-check-gpt-early-igm	28	14	10	12	10	9	F	1	
-meas-check-gpt-rna-window	28	12	10	11	10	9	F	2	
-pattern-kp-dd	28	10	11	11	10	9	F	3	
-kp-check-comedones	28	8	9	5	10	9	R	3	
-moll-check-gpt-core	28	9	12	11	10	9	F	3	
-moll-check-gpt-halo	28	11	12	11	10	9	F	3	
-pattern-aa-dd	28	11	12	11	10	8	F	3	
-pattern-aa-class	28	6	10	11	10	9	K	3	
-aa-check-gpt-comma	28	13	12	12	10	9	F	3	
-aa-check-gpt-band	28	9	13	11	10	9	F	3	
-pattern-aga-dd	28	9	10	10	10	8	F	3	
-pattern-aga-clinical	28	10	12	12	9	9	F	3	
-aga-check-gpt-calibre	28	13	12	11	10	8	F	3	
-aga-check-gpt-units	28	10	12	11	10	9	F	3	
-pattern-te-dd	28	12	13	11	10	8	F	3	
-pattern-te-path	28	9	12	12	10	8	K	3	
-te-check-gpt-roots	28	12	12	11	10	8	F	3	
-te-check-gpt-shift	28	8	12	11	10	8	K	3	
-pattern-ttm-dd	28	11	12	12	10	9	F	3	
-ttm-check-nodes	28	10	10	7	10	9	F	3	
-pattern-ae-dd	28	10	12	11	10	8	F	3	
+meas-check-direction	28	13	13	14	10	9	K	3	-
+meas-check-gpt-early-igm	28	14	10	12	10	9	F	1	-
+meas-check-gpt-rna-window	28	12	10	11	10	9	F	2	-
+pattern-kp-dd	28	10	11	11	10	9	F	3	-
+kp-check-comedones	28	8	9	5	10	9	R	3	-
+moll-check-gpt-core	28	9	12	11	10	9	F	3	-
+moll-check-gpt-halo	28	11	12	11	10	9	F	3	-
+pattern-aa-dd	28	11	12	11	10	8	F	3	-
+pattern-aa-class	28	6	10	11	10	9	K	3	-
+aa-check-gpt-comma	28	13	12	12	10	9	F	3	-
+aa-check-gpt-band	28	9	13	11	10	9	F	3	-
+pattern-aga-dd	28	9	10	10	10	8	F	3	-
+pattern-aga-clinical	28	10	12	12	9	9	F	3	-
+aga-check-gpt-calibre	28	13	12	11	10	8	F	3	-
+aga-check-gpt-units	28	10	12	11	10	9	F	3	-
+pattern-te-dd	28	12	13	11	10	8	F	3	-
+pattern-te-path	28	9	12	12	10	8	K	3	-
+te-check-gpt-roots	28	12	12	11	10	8	F	3	-
+te-check-gpt-shift	28	8	12	11	10	8	K	3	-
+pattern-ttm-dd	28	11	12	12	10	9	F	3	-
+ttm-check-nodes	28	10	10	7	10	9	F	3	-
+pattern-ae-dd	28	10	12	11	10	8	F	3	-
 ae-check-regrowth	27	8	6	7	10	7	R	2	Absolute distractors; Turkish spells the term differently from the topic name
-np-check-cc-matrix-pits	28	8	12	12	10	8	F	3	
-np-check-cc-oil-drop	28	8	12	12	10	8	F	3	
+np-check-cc-matrix-pits	28	8	12	12	10	8	F	3	-
+np-check-cc-oil-drop	28	8	12	12	10	8	F	3	-
 nlp-check-ag-pterygium-clinical	27	11	4	11	9	8	R	1	Distractors labelled harmless or self-healing; key contains the interpretation
 nlp-check-ag-isolated-dd-clinical	28	12	5	11	9	8	R	1	Statement-type question with absolute distractors
 par-check-barrier	27	7	6	7	10	7	R	2	Informal address; no management step (irritant avoidance)
-par-check-green	28	8	9	6	10	9	F	3	
-club-check-angle	28	9	12	14	9	9	K	3	
-club-check-profile	28	7	10	8	10	9	F	3	
+par-check-green	28	8	9	6	10	9	F	3	-
+club-check-angle	28	9	12	14	9	9	K	3	-
+club-check-profile	28	7	10	8	10	9	F	3	-
 spoon-check-infant	28	9	6	7	10	8	R	3	Absolute distractors
-spoon-check-iron	28	5	9	8	9	9	F	3	
-nbar-check-fever	28	9	9	7	10	9	F	3	
-nbar-check-contour	28	7	9	7	10	9	F	3	
-nmel-check-distribution	28	10	10	7	10	8	F	2	
-nmel-check-dystrophy	28	14	13	14	10	9	K	3	
-cvi-check-cc-active-ulcer	28	9	12	12	9	9	F	3	
-cvi-check-cc-lipodermatosclerosis	28	10	13	12	9	9	F	3	
-dvt-check-cc-high-probability	28	14	13	12	10	9	F	1	
-dvt-check-cc-low-probability	28	14	12	12	10	9	F	1	
-compression-check-cc-severe-pad	28	15	11	12	10	9	F	1	
-compression-check-cc-heart-failure	28	14	13	12	10	9	F	1	
-liv-check-cc-sneddon	28	13	12	12	10	9	F	3	
-liv-check-cc-vasculopathy	28	13	13	12	10	9	F	3	
-lcv-check-cc-biopsy-age	28	13	12	12	10	9	F	2	
-lcv-check-cc-urinalysis	28	13	8	12	10	9	F	2	
-pad-check-cc-calcified	28	14	13	12	10	9	F	1	
-pad-check-cc-post-exercise	28	14	11	12	10	9	F	2	
+spoon-check-iron	28	5	9	8	9	9	F	3	-
+nbar-check-fever	28	9	9	7	10	9	F	3	-
+nbar-check-contour	28	7	9	7	10	9	F	3	-
+nmel-check-distribution	28	10	10	7	10	8	F	2	-
+nmel-check-dystrophy	28	14	13	14	10	9	K	3	-
+cvi-check-cc-active-ulcer	28	9	12	12	9	9	F	3	-
+cvi-check-cc-lipodermatosclerosis	28	10	13	12	9	9	F	3	-
+dvt-check-cc-high-probability	28	14	13	12	10	9	F	1	-
+dvt-check-cc-low-probability	28	14	12	12	10	9	F	1	-
+compression-check-cc-severe-pad	28	15	11	12	10	9	F	1	-
+compression-check-cc-heart-failure	28	14	13	12	10	9	F	1	-
+liv-check-cc-sneddon	28	13	12	12	10	9	F	3	-
+liv-check-cc-vasculopathy	28	13	13	12	10	9	F	3	-
+lcv-check-cc-biopsy-age	28	13	12	12	10	9	F	2	-
+lcv-check-cc-urinalysis	28	13	8	12	10	9	F	2	-
+pad-check-cc-calcified	28	14	13	12	10	9	F	1	-
+pad-check-cc-post-exercise	28	14	11	12	10	9	F	2	-
 bk-check-ag-hav-early-counsel	27	12	5	11	9	8	R	1	Absolute distractors; legal basis to be checked
 bk-check-ag-unterlassungszwang-counsel	22	11	7	11	9	8	C	1	German explanation cites SGB VII section 9 paragraph 8 for the duty to take part in prevention; check the paragraph
-uv-check-duet-counting-lesions	28	11	13	12	9	9	F	1	
-uv-check-duet-covered-diagnosis	28	11	13	12	9	9	F	1	
-sjs-check-cc-stop-culprit	28	14	11	12	10	9	F	1	
-sjs-check-cc-eye-exam	28	13	11	12	10	9	F	1	
-eh-check-gpt-erosions	28	13	12	12	10	9	F	1	
-eh-check-gpt-eyelid	28	13	10	12	10	9	F	1	
-nf-check-gpt-pain	28	14	10	12	10	9	F	1	
-nf-check-gpt-numb	28	14	12	12	10	9	F	1	
-pattern-ssss-dd	28	12	11	12	10	9	F	2	
-ssss-check-cleavage	28	13	13	14	10	9	K	3	
-pattern-tss-dd	28	13	11	11	10	9	F	1	
+uv-check-duet-counting-lesions	28	11	13	12	9	9	F	1	-
+uv-check-duet-covered-diagnosis	28	11	13	12	9	9	F	1	-
+sjs-check-cc-stop-culprit	28	14	11	12	10	9	F	1	-
+sjs-check-cc-eye-exam	28	13	11	12	10	9	F	1	-
+eh-check-gpt-erosions	28	13	12	12	10	9	F	1	-
+eh-check-gpt-eyelid	28	13	10	12	10	9	F	1	-
+nf-check-gpt-pain	28	14	10	12	10	9	F	1	-
+nf-check-gpt-numb	28	14	12	12	10	9	F	1	-
+pattern-ssss-dd	28	12	11	12	10	9	F	2	-
+ssss-check-cleavage	28	13	13	14	10	9	K	3	-
+pattern-tss-dd	28	13	11	11	10	9	F	1	-
 tss-check-peeling	28	7	4	7	10	9	R	2	Alopecia and nail pits are not competitors; early treatment decision absent
-iface-check-cc-lichenoid-drug	28	12	12	12	9	9	F	3	
-iface-check-cc-shared-pattern	28	13	9	12	10	9	F	3	
+iface-check-cc-lichenoid-drug	28	12	12	12	9	9	F	3	-
+iface-check-cc-shared-pattern	28	13	9	12	10	9	F	3	-
 spong-check-ag-acute-vs-chronic-histo	28	8	9	11	9	7	R	3	Options up to 170 characters
 spong-check-ag-eosinophilic-spong-histo	27	11	4	11	9	7	R	2	Melasma and ichthyosis are not competitors; mixed language abbreviations
-gran-check-cc-annulare-mucin	28	11	12	12	10	9	F	3	
-gran-check-cc-naked-granuloma	28	13	12	12	10	9	F	3	
-bx-check-duet-deep-tender-nodules	28	13	9	12	10	9	F	2	
-bx-check-duet-ulcerated-tumour-site	28	13	10	12	10	9	F	2	
-flap-check-duet-wait-for-margins	28	15	11	12	10	9	F	1	
-flap-check-duet-narrow-long-design	27	13	11	12	9	9	F	3	
-la-check-duet-metallic-taste	28	14	12	12	10	9	F	1	
-la-check-duet-slate-blue-skin	28	14	12	12	10	9	F	1	
-nb-check-cc-painful-erythema	28	13	10	12	10	9	F	2	
-nb-check-cc-persistent-erythema	28	13	11	12	10	9	F	2	
-puva-check-cc-pregnancy	28	13	12	12	10	9	F	1	
-puva-check-cc-ciclosporin	28	13	11	12	9	9	F	1	
-cryo-check-duet-unclear-pigment	28	14	11	12	10	9	F	1	
-cryo-check-duet-cold-precipitation	28	11	10	12	10	9	F	3	
-mtx-check-cc-daily-error	28	15	11	12	9	9	F	1	
-mtx-check-cc-dry-cough	28	13	11	12	10	9	F	1	
-bio-check-cc-positive-igra	28	14	11	12	9	9	F	1	
-bio-check-cc-occult-hbv	28	12	8	12	10	9	F	1	
-jak-check-cc-age-smoking	28	13	11	12	10	9	F	1	
-jak-check-cc-vte-history	28	14	12	12	9	9	F	1	
+gran-check-cc-annulare-mucin	28	11	12	12	10	9	F	3	-
+gran-check-cc-naked-granuloma	28	13	12	12	10	9	F	3	-
+bx-check-duet-deep-tender-nodules	28	13	9	12	10	9	F	2	-
+bx-check-duet-ulcerated-tumour-site	28	13	10	12	10	9	F	2	-
+flap-check-duet-wait-for-margins	28	15	11	12	10	9	F	1	-
+flap-check-duet-narrow-long-design	27	13	11	12	9	9	F	3	-
+la-check-duet-metallic-taste	28	14	12	12	10	9	F	1	-
+la-check-duet-slate-blue-skin	28	14	12	12	10	9	F	1	-
+nb-check-cc-painful-erythema	28	13	10	12	10	9	F	2	-
+nb-check-cc-persistent-erythema	28	13	11	12	10	9	F	2	-
+puva-check-cc-pregnancy	28	13	12	12	10	9	F	1	-
+puva-check-cc-ciclosporin	28	13	11	12	9	9	F	1	-
+cryo-check-duet-unclear-pigment	28	14	11	12	10	9	F	1	-
+cryo-check-duet-cold-precipitation	28	11	10	12	10	9	F	3	-
+mtx-check-cc-daily-error	28	15	11	12	9	9	F	1	-
+mtx-check-cc-dry-cough	28	13	11	12	10	9	F	1	-
+bio-check-cc-positive-igra	28	14	11	12	9	9	F	1	-
+bio-check-cc-occult-hbv	28	12	8	12	10	9	F	1	-
+jak-check-cc-age-smoking	28	13	11	12	10	9	F	1	-
+jak-check-cc-vte-history	28	14	12	12	9	9	F	1	-
 ich-check-ag-collodion-dx	28	11	6	11	9	8	R	2	Statement question; removing the membrane surgically is not a competitor
-xp-check-duet-excision-repair	28	6	13	12	10	9	K	3	
-xp-check-duet-variant-polymerase	28	8	10	12	10	9	F	3	
+xp-check-duet-excision-repair	28	6	13	12	10	9	K	3	-
+xp-check-duet-variant-polymerase	28	8	10	12	10	9	F	3	-
 vit-check-ag-ruxolitinib-tx	26	9	7	12	8	7	R	1	Approval and guideline position mixed; German says contraindicated with wish to conceive/pregnancy, Turkish and English say pregnancy and lactation
 vit-check-ag-nbuvb-tx	27	11	5	11	9	8	R	2	Two-week cure with certain repigmentation is no competitor; key longest
 mls-check-ag-iron-oxide-tx	27	12	4	11	9	8	R	2	Laser instead of sunscreen and UVB-only filter are not competitors
 mls-check-ag-pregnancy-safe-tx	27	13	5	12	9	8	R	1	Distractors contain the word pregnancy as a warning (despite pregnancy)
-solar-check-duet-scalloped-edge	28	11	12	12	10	9	F	3	
-solar-check-duet-grey-around-follicles	28	15	12	12	10	9	F	2	
-ulcer-check-cc-no-antibiotic	28	14	12	12	10	9	F	1	
-ulcer-check-cc-reflux-ablation	28	13	11	12	10	9	F	2	
-pressure-check-cc-stage-one	28	12	13	12	10	9	F	3	
-pressure-check-cc-unstageable	28	12	13	12	10	9	F	3	
-debrid-check-cc-dry-heel	28	13	11	12	10	9	F	1	
-debrid-check-cc-pathergy	28	14	12	12	10	9	F	1	
-us-check-cc-peripheral-flow	27	11	12	12	9	9	F	3	
-us-check-cc-negative-node	28	14	11	12	10	9	F	2	
-dif-check-cc-transport	28	11	12	12	10	9	F	2	
+solar-check-duet-scalloped-edge	28	11	12	12	10	9	F	3	-
+solar-check-duet-grey-around-follicles	28	15	12	12	10	9	F	2	-
+ulcer-check-cc-no-antibiotic	28	14	12	12	10	9	F	1	-
+ulcer-check-cc-reflux-ablation	28	13	11	12	10	9	F	2	-
+pressure-check-cc-stage-one	28	12	13	12	10	9	F	3	-
+pressure-check-cc-unstageable	28	12	13	12	10	9	F	3	-
+debrid-check-cc-dry-heel	28	13	11	12	10	9	F	1	-
+debrid-check-cc-pathergy	28	14	12	12	10	9	F	1	-
+us-check-cc-peripheral-flow	27	11	12	12	9	9	F	3	-
+us-check-cc-negative-node	28	14	11	12	10	9	F	2	-
+dif-check-cc-transport	28	11	12	12	10	9	F	2	-
 eb-check-ag-four-planes-class	28	7	4	11	10	8	R	3	Options restate the stem (EBS/JEB/DEB/Kindler); autoantibodies and adult age cannot classify a hereditary disease
 eb-check-ag-deb-col7a1-class	28	12	10	11	10	9	R	2	Absolute third option (exclusively desmoglein-1); two questions in one; Turkish omits high risk and biallelic variants
 ich-check-ag-xli-vs-iv-dx	28	12	7	11	10	8	R	2	Distractors contain their own disproof (palmar hyperlinearity, adult paraneoplastic)
-dif-check-cc-u-serration	28	12	12	13	10	9	F	2	
-koh-check-gpt-yeast	28	11	12	12	10	9	F	3	
-koh-check-gpt-negative	28	13	10	12	10	9	F	2	
+dif-check-cc-u-serration	28	12	12	13	10	9	F	2	-
+koh-check-gpt-yeast	28	11	12	12	10	9	F	3	-
+koh-check-gpt-negative	28	13	10	12	10	9	F	2	-

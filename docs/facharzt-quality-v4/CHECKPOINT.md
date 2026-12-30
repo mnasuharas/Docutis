@@ -36,11 +36,10 @@ See section 1 of `CLINICIAN_REVIEW_QUEUE.md` and the conflict table in `SOURCE_L
 
 ## Test results
 
-- Baseline on the base commit: 979 tests, 970 passed, 1 skipped, 8 failed. All eight need a Chrome browser, which this environment does not have.
-- With this branch: 990 tests, 981 passed, 1 skipped, the same 8 failed. No introduced failure.
+- GitHub CI on commit b5b6f0d, with Chrome: the complete test suite passed. The job stopped only at the whitespace check, which the following commit fixes.
+- Local, without Chrome: 990 tests, 981 passed, 1 skipped, 8 failed. The same 8 browser tests fail locally on the base commit (979 tests, 970 passed, 1 skipped). No introduced failure.
 - `tests/facharzt-quality-v4.test.js`: 11 of 11 passed.
-- `validate.mjs`: 0 failures in replacements, explanations and drafts. 9 length or unit warnings, looked at one by one and accepted (disease names).
-- The browser-dependent tests still have to run in CI.
+- `validate.mjs`: 0 failures in replacements, explanations and drafts. 9 length or unit warnings, looked at one by one and accepted.
 
 ## Next exact action
 

@@ -12,7 +12,7 @@ const scores = new Map(
     const s = { accuracy, reasoning, distractors, explanation, unambiguity, language }
     for (const k in s) s[k] = Number(s[k])
     s.total = Object.values(s).reduce((a, b) => a + b)
-    return [id, { score: s, action, priority: Number(priority), note: note || '' }]
+    return [id, { score: s, action, priority: Number(priority), note: note === '-' ? '' : note }]
   }),
 )
 const actions = {
