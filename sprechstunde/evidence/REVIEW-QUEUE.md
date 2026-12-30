@@ -11,14 +11,14 @@ Direct means the published diagnosis belongs to the category. Adjacent means it 
 | Dermato-oncology | 6 | 6 | 0 | 4 | 1 | 9 | 0 | 0 | No candidate with long-term follow-up of a keratinocyte cancer |
 | Acne and rosacea | 3 | 0 | 1 | 1 | 0 | 0 | 14 | 14 | The library holds no acne or rosacea case. One neighbouring facial follicular case only |
 | Eczema and contact dermatitis | 4 | 1 | 1 | 1 | 0 | 1 | 8 | 3 | One true contact dermatitis. No usable atopic, nummular or hand eczema |
-| Psoriasis and inflammatory | 3 | 7 | 0 | 5 | 2 | 1 | 9 | 9 | One psoriasis case, an infant. No adult plaque psoriasis with a published course |
+| Psoriasis and inflammatory | 3 | 7 | 0 | 5 | 2 | 1 | 8 | 8 | One psoriasis case, an infant. No adult plaque psoriasis with a published course |
 | Infections | 4 | 4 | 0 | 2 | 2 | 0 | 10 | 8 | No impetigo, wart, molluscum or onychomycosis record |
 | Hair | 2 | 2 | 0 | 2 | 0 | 1 | 12 | 12 | Both are kerion. No usable alopecia areata, androgenetic or scarring alopecia |
 | Nail | 2 | 2 | 0 | 0 | 2 | 2 | 10 | 9 | Both are pigmented bands. No nail psoriasis, onychomycosis or nail lichen planus record |
 | Pediatric | 2 | 2 | 0 | 1 | 0 | 0 | 10 | 8 | No infantile eczema, haemangioma or molluscum record |
 | Urticaria and allergy | 2 | 0 | 2 | 0 | 2 | 0 | 14 | 6 | The library holds no urticaria or angioedema case. Two neighbouring reactive eruptions only |
 | Dermatological emergencies | 2 | 3 | 0 | 2 | 1 | 0 | 1 | 0 | No staphylococcal scalded skin or meningococcal record |
-| **Total** | 30 | 27 | 4 | 18 | 10 | 14 | 88 | 69 |  |
+| **Total** | 30 | 27 | 4 | 18 | 10 | 14 | 87 | 68 |  |
 
 ## Library candidates
 
@@ -68,8 +68,8 @@ Sorted by educational value (1 to 3, AI estimate), then evidence completeness (0
 | case-b20261202-08 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved |
 | case-g26-04 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved. The Docutis record says consent was obtained, which is stronger than the article |
 | case-g30-02 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved |
-| case-b20261130-04 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved. The article was not reopened in this pass |
-| case-b20261130-05 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved. The article was not reopened in this pass |
+| case-b20261130-04 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved. The article text on PMC names CC BY 3.0, while the publisher PDF checked on 2026-11-30 and the Docutis record name CC BY 4.0: confirm the licence version with the publisher |
+| case-b20261130-05 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved. Article reopened on 2026-12-30: the consent sentence is unchanged |
 | case-g31-01 | Dermato-oncology | No consent sentence is printed in the article |
 | case-g26-05 | Nail | No consent sentence is printed in the article, and the patient was a child. Published follow-up would make this valuable if consent can be confirmed with the authors |
 | case-g26-06 | Nail | No consent sentence is printed in the article, and the patient was a child. Published follow-up would make this valuable if consent can be confirmed with the authors |
@@ -79,7 +79,7 @@ Sorted by educational value (1 to 3, AI estimate), then evidence completeness (0
 
 ## External leads of highest educational value
 
-46 of 88 open leads. The rest, and 6 blocked ones, are in `external-leads.json`.
+45 of 87 open leads. The rest, and 7 blocked ones, are in `external-leads.json`.
 
 | # | Source | Category | Diagnosis | Course | Images | Reuse | First thing to check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -91,41 +91,40 @@ Sorted by educational value (1 to 3, AI estimate), then evidence completeness (0
 | 6 | [PMC11968338](https://doi.org/10.1016/j.jdcr.2024.12.025) | Hair | Central centrifugal cicatricial alopecia | Paired images; case 2 at 10 months | serial | 3 | Off-label topical metformin |
 | 7 | [PMC12622604](https://doi.org/10.1097/MD.0000000000045864) | Nail | Yellow nail syndrome | 47 months of follow-up with nail images | serial | 3 | Vitamin E effect is uncontrolled |
 | 8 | [PMC12731785](https://doi.org/10.1016/j.jdcr.2025.11.001) | Hair | Hair loss under endocrine breast cancer therapy | Paired images at 3.5 to 37 months | serial | 3 | Series: link each image pair to its patient text |
-| 9 | [PMC12804606](https://doi.org/10.1016/j.jdcr.2025.11.018) | Infections | Kerion in an older adult | Five-step image series; near-complete regrowth after 5 months | serial | 3 | Figure files not opened |
+| 9 | [PMC12804606](https://doi.org/10.1016/j.jdcr.2025.11.018) | Infections | Kerion in an older adult | Five-step image series; near-complete regrowth after 5 months | serial | 3 | Figures opened on 2026-12-30: scalp only, arrows and frames printed on Figure 1 |
 | 10 | [PMC13073832](https://doi.org/10.3390/jcm15072743) | Infections | Tinea incognito mimicking pustular psoriasis | Images at admission, 1 month and 3 months | serial | 3 | Consent waived for the study part, written consent for the case |
 | 11 | [PMC13553499](https://doi.org/10.3389/fmed.2026.1899418) | Infections | Secondary syphilis resembling granuloma annulare | Titre 1:32 to negative at 7 months, healed images | serial | 3 | Penicillin dose schedule is inconsistent in the source |
 | 12 | [PMC8063482](https://doi.org/10.1186/s13256-021-02818-1) | Eczema and contact dermatitis | Dermatitis under immunotherapy complicated by pityriasis versicolor | Dated severity timeline; resolved within days of fluconazole | serial | 3 | Oncology context |
 | 13 | [PMC8223884](https://doi.org/10.1002/ccr3.4323) | Urticaria and allergy | Urticarial vasculitis in pregnancy | Photographs on days 2, 7 and later; resolved by day 10, no recurrence for one month | serial | 3 | Infection link is temporal |
-| 14 | [PMC9361802](https://doi.org/10.1002/ccr3.6228) | Hair | Telogen effluvium after COVID-19 | Partial recovery after a month, with trichoscopy | serial | 3 | Unproven supplements in the treatment text |
-| 15 | [PMC9452826](https://doi.org/10.3389/fmed.2022.991918) | Nail | Green nail syndrome | Paired images at 3, 6 and 2 months with culture results | serial | 3 | Chemical avulsion technique needs expert comment |
-| 16 | [PMC10493233](https://doi.org/10.1016/j.jdcr.2023.07.037) | Hair | Frontal fibrosing alopecia | Paired images at 4 and 12 weeks; case 1 followed to 6 months | serial | 2 | Off-label treatment |
-| 17 | [PMC11585823](https://doi.org/10.1016/j.jdcr.2024.02.034) | Pediatric | Childhood vitiligo | Before and after images; average maximum repigmentation at 6.4 months | serial | 2 | Children; only group data for most patients |
-| 18 | [PMC11888931](https://doi.org/10.1002/ccr3.70301) | Pediatric | Molluscum contagiosum in a zosteriform pattern | Cleared by day 45 | serial | 2 | Minor; thigh images |
-| 19 | [PMC12068471](https://doi.org/10.1093/skinhd/vzaf013) | Hair | Alopecia areata, total scalp involvement | Complete regrowth at one year, no recurrence for 2 years | serial | 2 | Combination treatment |
-| 20 | [PMC12202875](https://doi.org/10.1093/skinhd/vzaf026) | Acne and rosacea | Marginal zone lymphoma mimicking phymatous rosacea | Resolution after chemotherapy | serial | 2 | Mimic, not rosacea |
-| 21 | [PMC12295823](https://doi.org/10.3390/jof11070530) | Infections | Tinea incognito mimicking cutaneous lupus | Three admissions; image after 3 days of terbinafine | serial | 2 | Short documented response |
-| 22 | [PMC12953527](https://doi.org/10.3389/fimmu.2026.1668182) | Nail | Nail dystrophy in childhood atopic dermatitis | Paired nail photographs at 12 or 24 weeks of dupilumab | serial | 2 | Children; no nail biopsy |
-| 23 | [PMC13108199](https://doi.org/10.3390/reports9020126) | Urticaria and allergy | ACE-inhibitor angioedema in general practice | Six-year history; three photographs in one day | serial | 2 | Lip photographs: check recognisability |
-| 24 | [PMC13161871](https://doi.org/10.1002/ccr3.72690) | Acne and rosacea | Recurrent rhinophyma | No recurrence 18 months after complete excision | serial | 2 | Surgical images may need a content warning |
-| 25 | [PMC13194509](https://doi.org/10.3389/fmed.2026.1765822) | Infections | Tinea barbae under topical ruxolitinib | Two episodes documented by dated photographs | serial | 2 | Face images |
-| 26 | [PMC13260400](https://doi.org/10.3389/fped.2026.1780760) | Pediatric | Rapidly involuting congenital haemangioma | Measured from 280 mm at birth to not palpable at 12 months | serial | 2 | Infant |
-| 27 | [PMC13285226](https://doi.org/10.1016/j.jdcr.2026.05.012) | Eczema and contact dermatitis | Atopic dermatitis in older adults | Dated photographs from baseline to weeks 29 to 47 | serial | 2 | Single author; check funding and conflicts |
-| 28 | [PMC13320310](https://doi.org/10.1016/j.jdcr.2026.05.007) | Nail | Onychomadesis after hand, foot and mouth disease with green nail | Regrowth documented, exact interval not stated | serial | 2 | Child; no bacterial culture |
-| 29 | [PMC13478903](https://doi.org/10.1002/ccr3.73331) | Pediatric | Pityriasis lichenoides chronica | Cleared at 5 months | serial | 2 | The source calls the patient both boy and her |
-| 30 | [PMC13574591](https://doi.org/10.3389/fimmu.2026.1941127) | Nail | Nail psoriasis | Images at baseline, week 10 and week 20 with severity score | serial | 2 | Minor; earlier treated as onychomycosis without proof |
-| 31 | [PMC13796313](https://doi.org/10.3389/fmed.2026.1957410) | Hair | Frontal fibrosing alopecia | Photographs from baseline to week 36 | serial | 2 | Off-label treatment |
-| 32 | [PMC6988247](https://doi.org/10.1186/s13256-019-2339-6) | Acne and rosacea | Papulopustular rosacea | Photographs at baseline and after five and ten light sessions | serial | 2 | Device study; no long follow-up |
-| 33 | [PMC7337556](https://doi.org/10.1097/MD.0000000000021112) | Acne and rosacea | Demodex-associated lupus miliaris disseminatus faciei | Repeated facial photographs; lesions resolved at 6 months | serial | 2 | Earlier tuberculosis treatment needs careful framing |
-| 34 | [PMC7455412](https://doi.org/10.1002/ccr3.2912) | Pediatric | Herpes zoster in infancy | Paired image on day 7 | serial | 2 | Infant; no PCR |
-| 35 | [PMC10173478](https://doi.org/10.1186/s13256-023-03864-7) | Hair | Alopecia areata with granuloma annulare | Hair patches persisted at 3 months while skin improved | serial | 1 | Child |
-| 36 | [PMC11319174](https://doi.org/10.3389/fmed.2024.1450666) | Acne and rosacea | Acne fulminans | Treated with methylprednisolone, then isotretinoin; joint symptoms resolved a month after isotretinoin | serial | 1 | Minor with recognisable face; surgical detour needs expert comment |
-| 37 | [PMC12318929](https://doi.org/10.3389/fmed.2025.1607970) | Pediatric | Mycoplasma-induced rash and mucositis | Dated mouth photographs during recovery | serial | 1 | Child; eye and mouth images |
-| 38 | [PMC12648522](https://doi.org/10.1093/skinhd/vzaf074) | Acne and rosacea | Nodulocystic acne in two adolescents | Improved over 3 months after a short prednisone course and further treatment | serial | 1 | Minors with recognisable faces |
-| 39 | [PMC13092468](https://doi.org/10.1016/j.jdcr.2026.03.018) | Acne and rosacea | Severe nodulocystic acne | Remission documented after about 8 months of isotretinoin and laser | serial | 1 | Minor with recognisable face; commercial protocol |
-| 40 | [PMC7036192](https://doi.org/10.1186/s12879-020-4897-z) | Infections | Tinea faciei | Paired images at 4 weeks of terbinafine | serial | 1 | Child with face image |
-| 41 | [PMC9039355](https://doi.org/10.3389/fimmu.2022.853561) | Urticaria and allergy | Chronic spontaneous urticaria in type 1 diabetes | Eleven omalizumab doses, no relapse to the time of writing | serial | 1 | Minor |
-| 42 | [PMC11965538](https://doi.org/10.1111/cod.14759) | Eczema and contact dermatitis | Allergic contact dermatitis to hair dye during dupilumab | Remission to week 44 with allergen avoidance | single | 3 | Image shows patch tests only |
-| 43 | [PMC13658615](https://doi.org/10.3389/fmed.2026.1965980) | Urticaria and allergy | Cholinergic urticaria after forced-air warming | No recurrence at 24 hours | single | 3 | Very short follow-up |
-| 44 | [PMC9347329](https://doi.org/10.1002/ccr3.6186) | Eczema and contact dermatitis | Occupational hand dermatitis from isothiazolinones | Chronic relapsing course before allergen identification | single | 3 | Outcome after avoidance is thin |
-| 45 | [PMC13291211](https://doi.org/10.1002/ccr3.73030) | Pediatric | Bullous scabies | Complete resolution 4 weeks after two doses of permethrin | single | 2 | Scraping negative; diagnosis rests on dermoscopy and criteria |
-| 46 | [PMC13511364](https://doi.org/10.3390/reports9030275) | Dermatological emergencies | Kaposi varicelliform eruption in atopic dermatitis | Complete resolution at two weeks | single | 2 | Child; compare with the existing Docutis record of the same diagnosis |
+| 14 | [PMC9452826](https://doi.org/10.3389/fmed.2022.991918) | Nail | Green nail syndrome | Paired images at 3, 6 and 2 months with culture results | serial | 3 | Chemical avulsion technique needs expert comment |
+| 15 | [PMC10493233](https://doi.org/10.1016/j.jdcr.2023.07.037) | Hair | Frontal fibrosing alopecia | Paired images at 4 and 12 weeks; case 1 followed to 6 months | serial | 2 | Off-label treatment |
+| 16 | [PMC11585823](https://doi.org/10.1016/j.jdcr.2024.02.034) | Pediatric | Childhood vitiligo | Before and after images; average maximum repigmentation at 6.4 months | serial | 2 | Children; only group data for most patients |
+| 17 | [PMC11888931](https://doi.org/10.1002/ccr3.70301) | Pediatric | Molluscum contagiosum in a zosteriform pattern | Cleared by day 45 | serial | 2 | Lesions on the inner thigh of a 14-year-old: figures should not be used without a separate privacy decision |
+| 18 | [PMC12068471](https://doi.org/10.1093/skinhd/vzaf013) | Hair | Alopecia areata, total scalp involvement | Complete regrowth at one year, no recurrence for 2 years | serial | 2 | Combination treatment |
+| 19 | [PMC12202875](https://doi.org/10.1093/skinhd/vzaf026) | Acne and rosacea | Marginal zone lymphoma mimicking phymatous rosacea | Resolution after chemotherapy | serial | 2 | Mimic, not rosacea |
+| 20 | [PMC12295823](https://doi.org/10.3390/jof11070530) | Infections | Tinea incognito mimicking cutaneous lupus | Three admissions; image after 3 days of terbinafine | serial | 2 | Short documented response |
+| 21 | [PMC12953527](https://doi.org/10.3389/fimmu.2026.1668182) | Nail | Nail dystrophy in childhood atopic dermatitis | Paired nail photographs at 12 or 24 weeks of dupilumab | serial | 2 | Children; no nail biopsy |
+| 22 | [PMC13108199](https://doi.org/10.3390/reports9020126) | Urticaria and allergy | ACE-inhibitor angioedema in general practice | Six-year history; three photographs in one day | serial | 2 | Lip photographs: check recognisability |
+| 23 | [PMC13161871](https://doi.org/10.1002/ccr3.72690) | Acne and rosacea | Recurrent rhinophyma | No recurrence 18 months after complete excision | serial | 2 | Surgical images may need a content warning |
+| 24 | [PMC13194509](https://doi.org/10.3389/fmed.2026.1765822) | Infections | Tinea barbae under topical ruxolitinib | Two episodes documented by dated photographs | serial | 2 | Face images |
+| 25 | [PMC13260400](https://doi.org/10.3389/fped.2026.1780760) | Pediatric | Rapidly involuting congenital haemangioma | Measured from 280 mm at birth to not palpable at 12 months | serial | 2 | Infant |
+| 26 | [PMC13285226](https://doi.org/10.1016/j.jdcr.2026.05.012) | Eczema and contact dermatitis | Atopic dermatitis in older adults | Dated photographs from baseline to weeks 29 to 47 | serial | 2 | Single author; check funding and conflicts |
+| 27 | [PMC13320310](https://doi.org/10.1016/j.jdcr.2026.05.007) | Nail | Onychomadesis after hand, foot and mouth disease with green nail | Regrowth documented, exact interval not stated | serial | 2 | Child; no bacterial culture |
+| 28 | [PMC13478903](https://doi.org/10.1002/ccr3.73331) | Pediatric | Pityriasis lichenoides chronica | Cleared at 5 months | serial | 2 | The source calls the patient both boy and her |
+| 29 | [PMC13574591](https://doi.org/10.3389/fimmu.2026.1941127) | Nail | Nail psoriasis | Images at baseline, week 10 and week 20 with severity score | serial | 2 | Minor; earlier treated as onychomycosis without proof |
+| 30 | [PMC13796313](https://doi.org/10.3389/fmed.2026.1957410) | Hair | Frontal fibrosing alopecia | Photographs from baseline to week 36 | serial | 2 | Off-label treatment |
+| 31 | [PMC6988247](https://doi.org/10.1186/s13256-019-2339-6) | Acne and rosacea | Papulopustular rosacea | Photographs at baseline and after five and ten light sessions | serial | 2 | Device study; no long follow-up |
+| 32 | [PMC7337556](https://doi.org/10.1097/MD.0000000000021112) | Acne and rosacea | Demodex-associated lupus miliaris disseminatus faciei | Repeated facial photographs; lesions resolved at 6 months | serial | 2 | Earlier tuberculosis treatment needs careful framing |
+| 33 | [PMC7455412](https://doi.org/10.1002/ccr3.2912) | Pediatric | Herpes zoster in infancy | Paired image on day 7 | serial | 2 | Infant; no PCR |
+| 34 | [PMC10173478](https://doi.org/10.1186/s13256-023-03864-7) | Hair | Alopecia areata with granuloma annulare | Hair patches persisted at 3 months while skin improved | serial | 1 | Child |
+| 35 | [PMC11319174](https://doi.org/10.3389/fmed.2024.1450666) | Acne and rosacea | Acne fulminans | Treated with methylprednisolone, then isotretinoin; joint symptoms resolved a month after isotretinoin | serial | 1 | Minor with recognisable face; surgical detour needs expert comment |
+| 36 | [PMC12318929](https://doi.org/10.3389/fmed.2025.1607970) | Pediatric | Mycoplasma-induced rash and mucositis | Dated mouth photographs during recovery | serial | 1 | Child; eye and mouth images |
+| 37 | [PMC12648522](https://doi.org/10.1093/skinhd/vzaf074) | Acne and rosacea | Nodulocystic acne in two adolescents | Improved over 3 months after a short prednisone course and further treatment | serial | 1 | Minors with recognisable faces |
+| 38 | [PMC13092468](https://doi.org/10.1016/j.jdcr.2026.03.018) | Acne and rosacea | Severe nodulocystic acne | Remission documented after about 8 months of isotretinoin and laser | serial | 1 | Minor with recognisable face; commercial protocol |
+| 39 | [PMC7036192](https://doi.org/10.1186/s12879-020-4897-z) | Infections | Tinea faciei | Paired images at 4 weeks of terbinafine | serial | 1 | Child with face image |
+| 40 | [PMC9039355](https://doi.org/10.3389/fimmu.2022.853561) | Urticaria and allergy | Chronic spontaneous urticaria in type 1 diabetes | Eleven omalizumab doses, no relapse to the time of writing | serial | 1 | Minor |
+| 41 | [PMC11965538](https://doi.org/10.1111/cod.14759) | Eczema and contact dermatitis | Allergic contact dermatitis to hair dye during dupilumab | Remission to week 44 with allergen avoidance | single | 3 | Image shows patch tests only |
+| 42 | [PMC13658615](https://doi.org/10.3389/fmed.2026.1965980) | Urticaria and allergy | Cholinergic urticaria after forced-air warming | No recurrence at 24 hours | single | 3 | Very short follow-up |
+| 43 | [PMC9347329](https://doi.org/10.1002/ccr3.6186) | Eczema and contact dermatitis | Occupational hand dermatitis from isothiazolinones | Chronic relapsing course before allergen identification | single | 3 | Outcome after avoidance is thin |
+| 44 | [PMC13291211](https://doi.org/10.1002/ccr3.73030) | Pediatric | Bullous scabies | Complete resolution 4 weeks after two doses of permethrin | single | 2 | Scraping negative; diagnosis rests on dermoscopy and criteria |
+| 45 | [PMC13511364](https://doi.org/10.3390/reports9030275) | Dermatological emergencies | Kaposi varicelliform eruption in atopic dermatitis | Complete resolution at two weeks | single | 2 | Child; compare with the existing Docutis record of the same diagnosis |

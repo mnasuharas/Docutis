@@ -87,6 +87,7 @@
    "Mimic, not rosacea",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -187,7 +188,7 @@
   "id": "PMC13161871",
   "category": "acne-rosacea",
   "diagnosis": "Recurrent rhinophyma",
-  "patients": "Adult with three relapses",
+  "patients": "Man, 66 years",
   "title": "Recurrent Rhinophyma: A Case of Triple Relapse and Therapeutic Challenges",
   "journal": "Clinical Case Reports",
   "year": 2026,
@@ -225,6 +226,7 @@
    "Surgical images may need a content warning",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -452,6 +454,7 @@
    "Cureus article: confirm the consent wording",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -690,7 +693,7 @@
   "id": "PMC11965538",
   "category": "eczema-contact",
   "diagnosis": "Allergic contact dermatitis to hair dye during dupilumab",
-  "patients": "Adult with atopic dermatitis",
+  "patients": "Woman, 38 years",
   "title": "Severe Allergic Contact Dermatitis to Hair Dye in a Patient With Atopic Dermatitis During Dupilumab Therapy",
   "journal": "Contact Dermatitis",
   "year": 2025,
@@ -723,7 +726,8 @@
   "readDepth": "case text read",
   "missingChecks": [
    "Image shows patch tests only",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: back with patch test reactions only",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -814,7 +818,7 @@
   "readDepth": "case text read",
   "missingChecks": [
    "Oncology context",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: trunk and limbs, no face, clinic background",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -824,7 +828,7 @@
   "id": "PMC9347329",
   "category": "eczema-contact",
   "diagnosis": "Occupational hand dermatitis from isothiazolinones",
-  "patients": "Factory worker",
+  "patients": "Man, 55 years",
   "title": "Allergic contact dermatitis to isothiazolinones in a rubber factory: A case report",
   "journal": "Clinical Case Reports",
   "year": 2022,
@@ -859,7 +863,8 @@
   "readDepth": "case text read",
   "missingChecks": [
    "Outcome after avoidance is thin",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: hands only",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -952,6 +957,7 @@
    "The consent sentence does not mention a guardian",
    "Legends do not say whether a face is shown",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1385,7 +1391,7 @@
    "anchor": "Written patient consent for publication was obtained."
   },
   "privacy": {
-   "face": "partial",
+   "face": "face",
    "minor": false
   },
   "course": {
@@ -1398,7 +1404,8 @@
   "missingChecks": [
    "Combination treatment",
    "Recognisability must be decided figure by figure",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: whole head with face, eyes covered by bars: still recognisable, scalp views show no face",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1500,7 +1507,7 @@
   "id": "PMC9361802",
   "category": "hair",
   "diagnosis": "Telogen effluvium after COVID-19",
-  "patients": "Adult",
+  "patients": "Girl, 17 years",
   "title": "Intermittent chronic telogen effluvium with an unusual dermoscopic finding following COVID‐19",
   "journal": "Clinical Case Reports",
   "year": 2022,
@@ -1525,18 +1532,21 @@
   },
   "privacy": {
    "face": "no",
-   "minor": false
+   "minor": true
   },
   "course": {
    "text": "Partial recovery after a month, with trichoscopy",
    "locator": "FIGURE 4 legend",
    "anchor": "Partial recovery and hair growth after a month"
   },
-  "educationalValue": 3,
+  "educationalValue": 2,
   "readDepth": "case text read",
   "missingChecks": [
+   "Patient is 17: the consent sentence names only the patient, no guardian",
+   "Hair loss began one week after the infection, far sooner than the usual two to three months, and no infection test was done",
    "Unproven supplements in the treatment text",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1583,6 +1593,7 @@
    "Child; the source uses the SALT score in the reverse direction",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1675,6 +1686,7 @@
    "The consent sentence does not mention a guardian",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1814,6 +1826,7 @@
    "Short documented response",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1857,7 +1870,7 @@
   "educationalValue": 3,
   "readDepth": "case text read",
   "missingChecks": [
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: scalp only, arrows and frames printed on Figure 1",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1906,7 +1919,7 @@
   "readDepth": "case text read",
   "missingChecks": [
    "Consent waived for the study part, written consent for the case",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: body views with underwear and hospital wristbands, no face, Figures 4 to 8 not opened",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -1951,6 +1964,7 @@
    "Face images",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2044,6 +2058,7 @@
    "Child with face image",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2089,6 +2104,7 @@
   "missingChecks": [
    "Superficial X-ray therapy; clinical diagnosis only",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2098,7 +2114,7 @@
   "id": "PMC11305983",
   "category": "infections",
   "diagnosis": "Leishmaniasis mimicking scalp psoriasis",
-  "patients": "Patient with earlier leishmaniasis",
+  "patients": "Man, 70 years",
   "title": "Cutaneous leishmaniasis mimicking psoriasis: A case report",
   "journal": "Clinical Case Reports",
   "year": 2024,
@@ -2133,6 +2149,7 @@
   "readDepth": "case text screened",
   "missingChecks": [
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2142,7 +2159,7 @@
   "id": "PMC11333851",
   "category": "infections",
   "diagnosis": "Crusted scabies",
-  "patients": "Adult man",
+  "patients": "Man, 30 years",
   "title": "An unusual case of crusted scabies in an immunocompetent adult: A case report",
   "journal": "Clinical Case Reports",
   "year": 2024,
@@ -2178,6 +2195,7 @@
   "missingChecks": [
    "No outcome",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2265,7 +2283,7 @@
   "readDepth": "case text read",
   "missingChecks": [
    "Off-label treatment",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: hands and nails only",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2313,6 +2331,7 @@
   "missingChecks": [
    "Surgical images",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2539,7 +2558,7 @@
   "readDepth": "case text read",
   "missingChecks": [
    "Chemical avulsion technique needs expert comment",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: hands and nails only, panel frames printed on Figure 2, Figure 4 not opened",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2584,6 +2603,7 @@
   "missingChecks": [
    "Rare indication",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -2682,7 +2702,7 @@
   "id": "PMC2254642",
   "category": "nail",
   "diagnosis": "Nail changes from docetaxel",
-  "patients": "Man with cancer",
+  "patients": "Man, 66 years",
   "title": "Nail changes secondary to docetaxel chemotherapy : a case report",
   "journal": "Journal of Medical Case Reports",
   "year": 2008,
@@ -2805,8 +2825,10 @@
   "educationalValue": 3,
   "readDepth": "case text read",
   "missingChecks": [
+   "Lesions on the inner thigh of a 14-year-old: figures should not be used without a separate privacy decision",
    "Minor; thigh images",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -3074,6 +3096,7 @@
   "missingChecks": [
    "Infant",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -3436,7 +3459,7 @@
   "id": "PMC13288607",
   "category": "psoriasis-inflammatory",
   "diagnosis": "Psoriasis, atopic dermatitis, acne and hidradenitis in one patient",
-  "patients": "Adult",
+  "patients": "Girl, 17 years",
   "title": "Psoriasis, Atopic Dermatitis, Acne, Inverse Psoriasis and Hidradenitis: A Case Report of Multiple Disease in a Same Young Patient",
   "journal": "Clinical Case Reports",
   "year": 2026,
@@ -3463,7 +3486,7 @@
   },
   "privacy": {
    "face": "face",
-   "minor": false
+   "minor": true
   },
   "course": {
    "text": "Dated image sets from baseline to week 52",
@@ -3473,13 +3496,15 @@
   "educationalValue": 2,
   "readDepth": "case text screened",
   "missingChecks": [
+   "Patient is 17, the earlier entry said adult",
    "Complex case for advanced learners",
    "Recognisability must be decided figure by figure",
    "Figure files not opened",
    "Rights of each figure not confirmed on the publisher page"
   ],
-  "disposition": "lead",
-  "status": "clinician review required"
+  "disposition": "blocked",
+  "status": "clinician review required",
+  "blockedReason": "Figures show the genital and perianal area of a 17-year-old, and no guardian consent is stated"
  },
  {
   "id": "PMC13913359",
@@ -3599,7 +3624,7 @@
    "anchor": "Written informed consent has been obtained from the patient to publish the paper and accompanying images."
   },
   "privacy": {
-   "face": "partial",
+   "face": "face",
    "minor": false
   },
   "course": {
@@ -3612,7 +3637,7 @@
   "missingChecks": [
    "Lip photographs: check recognisability",
    "Recognisability must be decided figure by figure",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: full face, eyes covered by bars: still recognisable",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -3665,7 +3690,7 @@
   "id": "PMC8223884",
   "category": "urticaria-allergy",
   "diagnosis": "Urticarial vasculitis in pregnancy",
-  "patients": "Pregnant adult",
+  "patients": "Pregnant woman, 30 years",
   "title": "SARS‐CoV‐2 infection as a potential triggering factor for urticarial vasculitis during pregnancy: A case report",
   "journal": "Clinical Case Reports",
   "year": 2021,
@@ -3700,7 +3725,7 @@
   "readDepth": "case text read",
   "missingChecks": [
    "Infection link is temporal",
-   "Figure files not opened",
+   "Figures opened on 2026-12-30: lower legs, no face",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -3797,7 +3822,7 @@
   "id": "PMC10407167",
   "category": "urticaria-allergy",
   "diagnosis": "Aspirin-induced urticaria",
-  "patients": "Adult after ischaemic stroke",
+  "patients": "Man, 53 years",
   "title": "Aspirin‐induced urticaria in a recently diagnosed ischemic stroke patient: A case report and literature review",
   "journal": "Clinical Case Reports",
   "year": 2023,
@@ -3966,6 +3991,7 @@
    "Minor; vitamin D effect is an inference",
    "Legends do not say whether a face is shown",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -4053,6 +4079,7 @@
   "missingChecks": [
    "Images show tests rather than the eruption",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
@@ -4141,6 +4168,7 @@
   "missingChecks": [
    "No external photograph; ACE inhibitor history confounds",
    "Figure files not opened",
+   "The consent sentence does not mention images",
    "Rights of each figure not confirmed on the publisher page"
   ],
   "disposition": "lead",
