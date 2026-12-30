@@ -5,9 +5,9 @@ const base = { refs: d.allRefs, topics: d.topicIds, skills: d.skills }
 const sets = {
   'live bank': check(d.live, { ...base, refs: undefined }),
   replacements: check(d.replacementRows, { ...base, needFeedback: true }),
-  explanations: check(d.explanationRows, { ...base, needFeedback: true }),
+  explanations: check(d.explanationRows, { ...base, needFeedback: true, keyAnywhere: true }),
   drafts: check(d.draftRows, { ...base, needFeedback: true }),
-  'bank after acceptance': check(d.merged, { ...base, refs: undefined }),
+  'bank after acceptance': check(d.merged, { ...base, refs: undefined, keyAnywhere: true }),
   compatibility: { failures: [...compatibility(d.upgrades, d.live), ...staleExplanations(d.explanations, d.live)], warnings: [] },
 }
 let failed = 0

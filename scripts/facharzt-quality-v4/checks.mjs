@@ -26,7 +26,7 @@ export const lengthRatio = (options, i, key = 0) =>
   options[key][i].length / Math.max(...options.filter((_, n) => n !== key).map((o) => o[i].length))
 
 // rows: {id, topic, skill, q, options, a?, byOption?, learningPoint?, references}
-export function check(rows, { refs, topics, skills, needFeedback = false, ratio = 1.6, near = 0.6 } = {}) {
+export function check(rows, { refs, topics, skills, needFeedback = false, keyAnywhere = false, ratio = 1.6, near = 0.6 } = {}) {
   const failures = []
   const warnings = []
   const fail = (rule, id, detail = '') => failures.push({ rule, id, detail })
@@ -51,8 +51,9 @@ export function check(rows, { refs, topics, skills, needFeedback = false, ratio 
       fail('invalid-answer-index', id)
       continue
     }
-    // The engine finds the key by its text. Per-option feedback is indexed from the key at position 0.
-    if (key > 0) (q.byOption || needFeedback ? fail : warn)('key-not-first', id, String(key))
+    // The engine finds the key by its text. New wording puts the key first. Explanation sets for live
+    // questions follow the raw option order instead, so keyAnywhere allows the 19 older questions there.
+    if (key > 0 && !keyAnywhere) (q.byOption || needFeedback ? fail : warn)('key-not-first', id, String(key))
     for (let i = 0; i < 3; i++) {
       if (new Set(q.options.map((o) => norm(o[i]))).size !== q.options.length) fail('duplicate-option', id, langs[i])
       if (q.a && q.options.filter((o) => o[i] === q.a[i]).length !== 1) fail('invalid-answer-index', id, langs[i])

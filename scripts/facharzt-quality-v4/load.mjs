@@ -1,7 +1,7 @@
 import { questions, refs } from '../../fach/data.mjs'
 import { topics } from '../../fach/curriculum.mjs'
 import { upgrades } from '../../fach/quality-v4/replacements.mjs'
-import { explanations } from '../../fach/quality-v4/explanations.mjs'
+import { explanations } from '../../fach/quality-v4/explanation-sets.mjs'
 import { drafts, proposedTopics } from '../../fach/quality-v4/drafts.mjs'
 import { sources } from '../../fach/quality-v4/sources.mjs'
 export { upgrades, explanations, drafts, sources, proposedTopics, topics }

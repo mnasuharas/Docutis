@@ -26,7 +26,7 @@ test('no replacement competes with a question that was already upgraded', () => 
 
 test('explanation sets fit live revisions and do not overlap with rewrites', () => {
   assert.deepEqual(checks.staleExplanations(data.explanations, data.live), [])
-  assert.deepEqual(checks.check(data.explanationRows, strict()).failures, [])
+  assert.deepEqual(checks.check(data.explanationRows, { ...strict(), keyAnywhere: true }).failures, [])
   assert.equal(data.explanationRows.length, Object.keys(data.explanations).length)
   for (const id of Object.keys(data.explanations)) assert.ok(!data.upgrades[id], id)
   for (const q of data.explanationRows)
@@ -36,7 +36,7 @@ test('explanation sets fit live revisions and do not overlap with rewrites', () 
 test('replacements and drafts have no deterministic failures', () => {
   assert.deepEqual(checks.check(data.replacementRows, strict()).failures, [])
   assert.deepEqual(checks.check(data.draftRows, strict()).failures, [])
-  assert.deepEqual(checks.check(data.merged, { topics: data.topicIds, skills: data.skills }).failures, [])
+  assert.deepEqual(checks.check(data.merged, { topics: data.topicIds, skills: data.skills, keyAnywhere: true }).failures, [])
 })
 
 test('every proposal carries feedback, learning point, pitfall and draft status', () => {
