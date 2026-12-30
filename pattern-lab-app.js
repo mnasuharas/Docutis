@@ -163,6 +163,7 @@
     save();
   }
   function begin() {
+    syncZoom = false;
     const ids = chooseRound();
     if (!ids.length) { view = "failed"; draw(true); return; }
     state = { version: 1, theme, order: ids, at: 0, used: [] };

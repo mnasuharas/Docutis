@@ -320,9 +320,7 @@ body:has(.dv-dialog[open]) { overflow:hidden }
     gap: 2px;
     min-height: 0;
   }
-  .site-header:has(+ .bottom-tabs) .ac-ready .primary-links a[data-studio-primary] {
-    display: none;
-  }
+
   body:has(#studioHome) .nav.ac-ready .primary-links a {
     padding-inline: 10px;
     color: var(--ac-muted);
