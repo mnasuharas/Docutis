@@ -35,7 +35,10 @@
 
 ## Test results
 
-pending
+- Quality tests: 24 (structure, coverage, sources, revisions, option mapping, three languages, numbers and units, decision import and export, outdated decisions, no registration, review page in Chrome at 375 px)
+- Complete suite on GitHub with Chrome: 1003 of 1003 passed (commit before this documentation update)
+- Local suite without Chrome: 993 passed, 10 skipped because Chrome is missing, 0 failed
+- Base commit: no known baseline failure on GitHub. Locally the browser tests need Chrome
 
 ## Next exact action
 
