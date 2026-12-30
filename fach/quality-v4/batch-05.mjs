@@ -10,9 +10,9 @@ export const rows = [
     cognitiveLevel: "application",
     estimatedDifficulty: 0.35,
     keyRelation: "refocused",
-    references: ["ak","duet352EadoAk"],
+    references: ["ak","duet352EadoAk","qv4OtrScc"],
     stem: [
-      "Vier Patienten haben jeweils mehrere aktinische Keratosen im Gesicht. Wer hat das höchste Risiko für weitere Plattenepithelkarzinome und braucht die engste Kontrolle?",
+      "Mehrere Patienten haben jeweils einige aktinische Keratosen im Gesicht. Wer hat das höchste Risiko für weitere Plattenepithelkarzinome und braucht die engste Kontrolle?",
       "Hastaların her birinin yüzünde birkaç aktinik keratoz var. Yeni skuamöz hücreli karsinom riski en yüksek olan ve en sık izlenmesi gereken kimdir?",
       "Several patients each have a few actinic keratoses on the face. Who has the highest risk of further squamous cell carcinomas and needs the closest follow-up?",
     ],
@@ -226,7 +226,7 @@ export const rows = [
     cognitiveLevel: "management",
     estimatedDifficulty: 0.55,
     keyRelation: "preserved",
-    references: ["duet352Mcc"],
+    references: ["duet352Mcc","qv4MccS2k"],
     stem: [
       "Ein 22 mm großes Merkelzellkarzinom der Schläfe wurde bei einem 74-Jährigen unter Immunsuppression R0 exzidiert. Der Sentinel ist tumorfrei. Was folgt nach der europäischen Leitlinie (2022)?",
       "İmmünsüpresyon altındaki 74 yaşındaki erkeğin şakağındaki 22 mm’lik Merkel hücreli karsinom R0 eksize edilmiş. Sentinel negatif. Avrupa kılavuzuna (2022) göre sonraki adım nedir?",
@@ -248,9 +248,9 @@ export const rows = [
       "In Merkel cell carcinoma, plan sentinel biopsy and radiotherapy from the start.",
     ],
     pitfall: [
-      "Bei sehr kleinen Tumoren ohne Risikofaktoren kann das Tumorboard auf die Bestrahlung verzichten. Die Aussage gilt deshalb nicht ausnahmslos.",
-      "Risk faktörü olmayan çok küçük tümörde konsey radyoterapiden vazgeçebilir; bu nedenle kural istisnasız değildir.",
-      "For very small tumours without risk factors the board may omit radiotherapy, so the rule is not without exception.",
+      "Die deutsche S2k-Leitlinie rät auch bei kleinen Tumoren mit niedrigem Risiko derzeit nicht zum Verzicht. Ausnahmen entscheidet das Tumorboard.",
+      "Alman S2k kılavuzu küçük ve düşük riskli tümörde de şu an radyoterapiden vazgeçmeyi önermez. İstisnaya tümör konseyi karar verir.",
+      "The German S2k guideline currently does not advise omission even for small low-risk tumours. The tumour board decides on exceptions.",
     ],
   },
   {
@@ -407,7 +407,7 @@ export const rows = [
     cognitiveLevel: "differential",
     estimatedDifficulty: 0.5,
     keyRelation: "preserved",
-    keyCorrection: "Live answer says about two days at a fixed site. Individual lesions stay for at least seven days.",
+    keyCorrection: "Live answer says evolution over about two days. Targets do form over roughly 48 hours, but the sign that separates them from wheals is that each lesion stays in place for at least seven days.",
     references: ["qv4EmDn","qv4EmAfp","afpRash"],
     stem: [
       "Ein 24-Jähriger hat seit vier Tagen runde Herde mit dunklem Zentrum, blassem Ring und rotem Rand an Händen und Unterarmen. Zwei am ersten Tag markierte Herde liegen unverändert an derselben Stelle. Was spricht am stärksten gegen eine Urtikaria?",
@@ -516,7 +516,7 @@ export const rows = [
     cognitiveLevel: "differential",
     estimatedDifficulty: 0.35,
     keyRelation: "refocused",
-    references: ["afpRash","pso"],
+    references: ["afpRash","pso","qv4ScalpPso"],
     stem: [
       "Eine 39-Jährige hat am Haaransatz und retroaurikulär scharf begrenzte Plaques mit silbriger Schuppung, die 1 cm auf die Stirn übergreifen. Augenbrauen und Nasolabialfalten sind frei. Mehrere Fingernägel haben Tüpfel. Was ist am wahrscheinlichsten?",
       "39 yaşındaki kadının saç çizgisinde ve kulak arkasında, alına 1 cm taşan, keskin sınırlı ve sedefî skuamlı plaklar var. Kaşlar ve nazolabiyal kıvrımlar temiz. Birkaç el tırnağında pitting görülüyor. En olası tanı hangisidir?",

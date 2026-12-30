@@ -51,7 +51,7 @@ export const explanations09 = {
     originalRevision: "1rh16zp",
     byOption: [
       ["Erhaben, fest und über Wochen wachsend sind die Warnzeichen des nodulären Melanoms, auch ohne Pigment.","Kabarık, sert ve haftalar içinde büyüyen lezyon pigmentsiz de olsa nodüler melanom uyarısıdır.","Elevated, firm and growing over weeks are the warning signs of nodular melanoma, even without pigment."],
-      ["Auch Melanome unter 6 mm kommen vor. Der Durchmesser allein entlastet nicht.","Altı milimetreden küçük melanomlar da vardır. Çap tek başına güven vermez.","Melanomas below 6 mm do occur. Diameter alone is not reassuring."],
+      ["Auch Melanome unter 6 mm kommen vor. Der Durchmesser allein entlastet nicht.","6 mm’den küçük melanomlar da vardır. Çap tek başına güven vermez.","Melanomas below 6 mm do occur. Diameter alone is not reassuring."],
       ["Gleichmäßiges Rosa passt auch zu einem amelanotischen Melanom.","Eşit pembe renk amelanotik melanoma da uyar.","Even pink colour also fits an amelanotic melanoma."],
     ],
     learningPoint: ["Zur ABCD-Regel immer die Frage nach Wachstum stellen: erhaben, fest, wachsend heißt rasch exzidieren.","ABCD kuralına büyüme sorusu eklenir: kabarık, sert ve büyüyen lezyon hızla eksize edilir.","Always add the question of growth to the ABCD rule: elevated, firm and growing means prompt excision."],

@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import { baselineQuestions } from '../../fach/data.mjs'
 import * as d from './load.mjs'
+import { explanations as firstRound } from '../../fach/quality-v4/explanations.mjs'
 import { check, similarity, tokens, lengthRatio } from './checks.mjs'
 const dir = new URL('../../docs/facharzt-quality-v4/', import.meta.url)
 const file = new URL('inventory.json', dir)
@@ -68,6 +69,8 @@ export const questions = d.live.map((q, i) => {
       ? { id: q.id, status: 'proposed, not registered', keyRelation: up.keyRelation, references: up.replacement.references, version: up.replacement.version }
       : null,
     explanationProposal: Boolean(d.explanations[q.id]),
+    alternativeProposal: d.alternatives.find((a) => a.id === q.id)?.kind || null,
+    objectiveClass: d.refocused[q.id]?.class || null,
   }
 })
 const count = (f) => questions.reduce((m, q) => ((m[f(q)] = (m[f(q)] || 0) + 1), m), {})
@@ -85,6 +88,13 @@ export const inventory = {
     proposals: Object.keys(d.upgrades).length,
     explanationSets: Object.keys(d.explanations).length,
     newDrafts: d.drafts.length,
+    alternatives: d.alternatives.length,
+    objectiveClasses: count((q) => q.objectiveClass || 'not refocused'),
+    coverage: {
+      liveBefore: questions.filter((q) => q.explanationForEachOption).length,
+      afterV4: questions.filter((q) => q.explanationForEachOption || q.proposal || firstRound[q.id]).length,
+      afterV41: questions.filter((q) => q.explanationForEachOption || q.proposal || q.explanationProposal).length,
+    },
     requiredAction: count((q) => q.requiredAction),
     actionAndPriority: count((q) => `${q.requiredAction} · P${q.priority}`),
     approvalBlocked: questions.filter((q) => q.approvalBlocked).length,

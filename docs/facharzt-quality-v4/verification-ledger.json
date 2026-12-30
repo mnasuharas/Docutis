@@ -1,14 +1,14 @@
 {
- "about": "What was read for each proposed text. Pages were read on 2026-12-30 through a text extraction service that returned quoted passages, not in the original layout, so page numbers are given only where the extract contained them. \"passage\" means that the claim behind the correct answer was compared with such a passage. Explanations of wrong options, learning points and pitfalls partly rest on general textbook knowledge and were not checked one by one.",
+ "about": "What was read for each proposed text. Pages were read on 2026-12-30 through a text extraction service that returned quoted passages, not in the original layout, so page numbers are given only where the extract contained them. \"passage\" means that the claim behind the correct answer was compared with such a passage. Explanations of wrong options in these texts, learning points and pitfalls partly rest on general textbook knowledge. The explanation sets for unchanged questions are documented in explanation-verification.json.",
  "statusMeaning": {
   "passage": "claim behind the key compared with a source passage",
   "partial": "abstract only, one element unsupported, or source not reachable"
  },
  "counts": {
-  "replacement passage": 126,
-  "replacement partial": 16,
-  "draft passage": 19,
-  "draft partial": 2
+  "replacement passage": 140,
+  "replacement partial": 2,
+  "draft passage": 20,
+  "draft partial": 1
  },
  "sources": [
   {
@@ -355,7 +355,7 @@
    "key": "bcc",
    "title": "AWMF 032-021 · S2k Basalzellkarzinom der Haut, Version 9.0",
    "url": "https://register.awmf.org/assets/guidelines/032-021l_S2k_Basalzellkarzinom-der-Haut_2024-07.pdf",
-   "section": "S2k 2024: risk groups, H-zone, margins",
+   "section": "S2k 2024: p. 9 (PTCH, SMO), p. 15 (sclerosing type), p. 28 table 2 (risk), pp. 18, 20, 37",
    "read": "passage",
    "kind": "guideline",
    "accessDate": "2026-12-30",
@@ -385,11 +385,11 @@
    "key": "cc352ClePath",
    "title": "Cutaneous lupus pathogenesis and therapy · Nat Rev Rheumatol",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616405/",
-   "section": null,
-   "read": "not_reread",
+   "section": "Histology by subtype, lupus band",
+   "read": "passage",
    "kind": "secondary",
    "accessDate": "2026-12-30",
-   "limitation": "Not re-read"
+   "limitation": null
   },
   {
    "key": "cc352Jak",
@@ -465,11 +465,11 @@
    "key": "duet352DfspEu",
    "title": "European interdisciplinary DFSP guideline, update 2024",
    "url": "https://pubmed.ncbi.nlm.nih.gov/39904126/",
-   "section": "Abstract: micrographic surgery first, 2–3 cm otherwise",
-   "read": "abstract",
+   "section": "Recommendations 3, 7, 8, 11, 12 and 15",
+   "read": "passage",
    "kind": "guideline",
    "accessDate": "2026-12-30",
-   "limitation": "Abstract only; conflicts with German S1 margin of 1–2 cm"
+   "limitation": "Author copy in a university repository; margin differs from German S1 (1–2 cm)"
   },
   {
    "key": "duet352EadoAk",
@@ -485,31 +485,31 @@
    "key": "duet352EadoMel1",
    "title": "EADO/EDF/EORTC · Melanoma guideline, Part 1: Diagnostics (update 2024)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/39700658/",
-   "section": "Abstract: diagnostics and staging",
-   "read": "abstract",
+   "section": "Section 6: node ultrasound from pT1b, no substitute for sentinel biopsy; cross-sectional imaging in high-risk stages (IIB and IIC)",
+   "read": "passage",
    "kind": "guideline",
    "accessDate": "2026-12-30",
-   "limitation": "Full text not accessible"
+   "limitation": "Author copy in a university repository"
   },
   {
    "key": "duet352EadoMel2",
    "title": "EADO/EDF/EORTC · Melanoma guideline, Part 2: Treatment (update 2024)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/39709737/",
-   "section": "Abstract: neoadjuvant therapy, sentinel node",
-   "read": "abstract",
+   "section": "Recommendations 6 (sentinel biopsy) and 17 (neoadjuvant therapy)",
+   "read": "passage",
    "kind": "guideline",
    "accessDate": "2026-12-30",
-   "limitation": "Full text not accessible"
+   "limitation": "Author copy in a university repository"
   },
   {
    "key": "duet352EadoScc1",
    "title": "EADO/EDF · Invasive cutaneous SCC, Part 1: Diagnostics and prevention (update 2026)",
    "url": "https://www.guidelines.edf.one/files/guideline-part-i-epidemiology-diagnostics-and-prevention.pdf",
-   "section": null,
-   "read": "not_reread",
+   "section": "Section 5: definition of perineural invasion",
+   "read": "passage",
    "kind": "guideline",
    "accessDate": "2026-12-30",
-   "limitation": "Cited from the existing registry; passage not re-read"
+   "limitation": null
   },
   {
    "key": "duet352EadoScc2",
@@ -529,7 +529,7 @@
    "read": "abstract",
    "kind": "guideline",
    "accessDate": "2026-12-30",
-   "limitation": "Abstract only"
+   "limitation": "Abstract only; German S2k position read separately"
   },
   {
    "key": "duet352Mcs",
@@ -555,11 +555,11 @@
    "key": "duet352SccS3Bowen",
    "title": "GGPO · S3 Actinic keratosis and SCC, chapter 7: Bowen’s disease",
    "url": "https://hub.leitlinienprogramm-onkologie.de/leitlinie/actinic-keratosis-and-squamous-cell-carcinoma-of-the-skin/test",
-   "section": "Chapter 7",
-   "read": "not_reread",
+   "section": "Chapter 7: biopsy before treatment, 5-FU, PDT, imiquimod off-label, surgery",
+   "read": "passage",
    "kind": "guideline",
    "accessDate": "2026-12-30",
-   "limitation": "Cited from the existing registry; passage not re-read"
+   "limitation": "Read through the guideline hub"
   },
   {
    "key": "duet352SccS3Dx",
@@ -778,6 +778,16 @@
    "section": "Definition: more than five AK a year or field above 4 cm²",
    "read": "passage",
    "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4BpHeal",
+   "title": "Ruggiero et al. 2022 · Bullous pemphigoid, doi 10.2147/CCID.S267573",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9014958/",
+   "section": "Blisters commonly heal without scars; milia possible",
+   "read": "passage",
+   "kind": "secondary",
    "accessDate": "2026-12-30",
    "limitation": null
   },
@@ -1002,6 +1012,16 @@
    "limitation": "US guideline"
   },
   {
+   "key": "qv4LiverTox",
+   "title": "LiverTox · Hydroxychloroquine",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548738/",
+   "section": "Acute hepatic injury in porphyria cutanea tarda at higher doses",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
    "key": "qv4LsDn",
    "title": "DermNet · Lichen sclerosus",
    "url": "https://dermnetnz.org/topics/lichen-sclerosus",
@@ -1010,6 +1030,16 @@
    "kind": "secondary",
    "accessDate": "2026-12-30",
    "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4MccS2k",
+   "title": "Vordermark & Höller 2023 · Radiotherapy in the German S2k Merkel cell guideline, doi 10.1007/s00066-023-02068-8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10133063/",
+   "section": "Adjuvant radiotherapy after complete resection; omission not recommended",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Commentary on the German S2k guideline"
   },
   {
    "key": "qv4Melasma",
@@ -1062,6 +1092,16 @@
    "limitation": null
   },
   {
+   "key": "qv4NlpCons",
+   "title": "Iorizzo et al. 2020 · Isolated nail lichen planus, expert consensus, doi 10.1016/j.jaad.2020.02.056",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32112995/",
+   "section": "Diagnosis, first-line triamcinolone, non-response of scarred nails",
+   "read": "passage",
+   "kind": "consensus",
+   "accessDate": "2026-12-30",
+   "limitation": "Read as an accepted manuscript in a university repository"
+  },
+  {
    "key": "qv4OpdInd",
    "title": "EMA · Opdivo EPAR, therapeutic indications",
    "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/opdivo",
@@ -1092,6 +1132,16 @@
    "limitation": "secondary reference, not a guideline"
   },
   {
+   "key": "qv4OtrScc",
+   "title": "Review · Skin cancer in organ transplant recipients (PMC5711582)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711582/",
+   "section": "65 to 100-fold incidence of squamous cell carcinoma; follow-up intervals",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
    "key": "qv4Paronychia",
    "title": "MSD Manual Professional · Chronic paronychia",
    "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/nail-disorders/chronic-paronychia",
@@ -1112,6 +1162,16 @@
    "limitation": "Abstract only"
   },
   {
+   "key": "qv4ParvoIe",
+   "title": "HSE/RCPI Guideline No. 31 · Parvovirus B19 in pregnancy (2014)",
+   "url": "https://www.hse.ie/eng/services/publications/clinical-strategy-and-programmes/parvovirus-b19-exposure-infection-during-pregnancy.pdf",
+   "section": "Recommendations 1 to 4 and section 6.3: IgG and IgM, serial ultrasound for 8 to 12 weeks",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Irish guideline, version of 2014, revision was due in 2017"
+  },
+  {
    "key": "qv4PctAsh",
    "title": "Leaf & Dickey 2024 · Porphyria cutanea tarda, doi 10.1182/hematology.2024000664",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11665602/",
@@ -1130,6 +1190,16 @@
    "kind": "secondary",
    "accessDate": "2026-12-30",
    "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4PctTrial",
+   "title": "Randomised comparison of low-dose hydroxychloroquine and phlebotomy in PCT (PMID 22985607)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22985607/",
+   "section": "100 mg twice weekly against phlebotomy",
+   "read": "abstract",
+   "kind": "primary",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract; too small to prove non-inferiority"
   },
   {
    "key": "qv4PgestDn",
@@ -1162,6 +1232,16 @@
    "limitation": "secondary reference, not a guideline"
   },
   {
+   "key": "qv4PvModels",
+   "title": "Review · Pemphigus models and desmogleins (PMC9205406)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9205406/",
+   "section": "Suprabasal split in pemphigus vulgaris, granular layer in pemphigus foliaceus",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
    "key": "qv4PvPath",
    "title": "Lim et al. 2022 · Front Mol Biosci, doi 10.3389/fmolb.2021.808536",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855930/",
@@ -1190,6 +1270,16 @@
    "kind": "guideline",
    "accessDate": "2026-12-30",
    "limitation": "Valid to 31 December 2026; oxymetazoline is not licensed in Germany"
+  },
+  {
+   "key": "qv4ScalpPso",
+   "title": "Review · Scalp psoriasis and seborrhoeic dermatitis (PMC4969470)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4969470/",
+   "section": "Scale, sites and nail signs of both diseases",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Spread beyond the hairline is not stated"
   },
   {
    "key": "qv4SebInf",
@@ -1250,6 +1340,16 @@
    "kind": "guideline",
    "accessDate": "2026-12-30",
    "limitation": "Validity expired on 31 January 2025; fourfold dose is off-label"
+  },
+  {
+   "key": "qv4XliCase",
+   "title": "Harnett et al. 2023 · Delayed diagnosis of a scaling genodermatosis, doi 10.1136/bcr-2022-253838",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193083/",
+   "section": "Flexures spared, palms not hyperlinear, corneal opacities, cryptorchidism",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Case report with review"
   },
   {
    "key": "qv4XliDn",
@@ -2017,7 +2117,7 @@
     "skin"
    ],
    "status": "partial",
-   "limitation": "Abstract only",
+   "limitation": "Abstract only (specificity 97.3%). Sensitivity of pseudopods not read at source",
    "conflict": null
   },
   {
@@ -2043,8 +2143,9 @@
     "qv4KeyInd",
     "qv4OpdInd"
    ],
-   "status": "partial",
-   "limitation": "European guideline read as abstract only; approval status read in full",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": "Guideline recommendation without a matching EU approval: neither Keytruda nor Opdivo lists neoadjuvant melanoma treatment."
   },
   {
@@ -2056,8 +2157,9 @@
     "duet352MelS3",
     "duet352EadoMel2"
    ],
-   "status": "partial",
-   "limitation": "European threshold read as abstract only",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": "Sentinel node threshold differs: German 1.0 mm (0.75 mm with risk factors), European 0.8 mm with risk factors."
   },
   {
@@ -2071,7 +2173,7 @@
    ],
    "status": "passage",
    "limitation": null,
-   "conflict": "German S3 text: no cross-sectional imaging up to stage IIB without symptoms. European update recommends imaging from IIB (abstract)."
+   "conflict": "German S3 text: no cross-sectional imaging up to stage IIB without symptoms. European update recommends imaging in stages IIB and IIC."
   },
   {
    "id": "bcc-scar",
@@ -2081,8 +2183,9 @@
    "sources": [
     "bcc"
    ],
-   "status": "partial",
-   "limitation": "Subtype description supported; the scar-like presentation is textbook knowledge",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2093,8 +2196,9 @@
    "sources": [
     "bcc"
    ],
-   "status": "partial",
-   "limitation": "Hedgehog mechanism not checked at a passage",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2131,8 +2235,9 @@
    "sources": [
     "ak"
    ],
-   "status": "partial",
-   "limitation": "Perineural threshold of 0.1 mm not checked at a passage",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2144,8 +2249,9 @@
     "ak",
     "duet352SccS3Bowen"
    ],
-   "status": "partial",
-   "limitation": "Cited chapter not re-read",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2193,10 +2299,12 @@
    "basis": "guideline recommendation",
    "sources": [
     "ak",
-    "duet352EadoAk"
+    "duet352EadoAk",
+    "qv4OtrScc"
    ],
-   "status": "partial",
-   "limitation": "Relative risk after transplantation not checked at a passage",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2258,8 +2366,9 @@
     "duet352DfspEu",
     "duet352Mcs"
    ],
-   "status": "partial",
-   "limitation": "Abstract only; margin conflict between European and German guidance",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": "Margins if micrographic surgery is not available: German S1 1–2 cm, European update 2–3 cm."
   },
   {
@@ -2268,11 +2377,13 @@
    "claim": "Adjuvant radiotherapy. Merkel cell carcinoma is radiosensitive and often recurs locally. Size, head location and immunosuppression add to the case for radiotherapy.",
    "basis": "guideline recommendation",
    "sources": [
-    "duet352Mcc"
+    "duet352Mcc",
+    "qv4MccS2k"
    ],
-   "status": "partial",
-   "limitation": "Abstract only",
-   "conflict": "Omitting radiotherapy is accepted in selected low-risk tumours. The new stem names risk factors."
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": "Omission in low-risk tumours is discussed abroad. The German S2k guideline currently advises against it. The stem names risk factors."
   },
   {
    "id": "ctcl-check-poikiloderma",
@@ -2337,7 +2448,7 @@
    ],
    "status": "passage",
    "limitation": null,
-   "conflict": "Live text says about two days at a fixed site. Source read gives at least seven days. Wording corrected, principle unchanged."
+   "conflict": "Live text says evolution over about two days. One source confirms that targets form over 48 hours, another that each lesion stays for at least seven days. The proposal asks about the feature that separates them from wheals."
   },
   {
    "id": "lp-check-ag-drug-lichenoid-dd",
@@ -2371,10 +2482,12 @@
    "basis": "secondary literature",
    "sources": [
     "afpRash",
-    "pso"
+    "pso",
+    "qv4ScalpPso"
    ],
-   "status": "partial",
-   "limitation": "Separate signs supported, the direct comparison is textbook knowledge",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2573,10 +2686,12 @@
    "basis": "guideline recommendation",
    "sources": [
     "bp",
-    "ag352MmpEadv"
+    "ag352MmpEadv",
+    "qv4BpHeal"
    ],
-   "status": "partial",
-   "limitation": "Absence of scarring is not discussed in the source read",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2598,10 +2713,12 @@
    "claim": "Suprabasal. In pemphigus vulgaris the split lies just above the basal layer. The basal cells remain attached to the basement membrane.",
    "basis": "secondary literature",
    "sources": [
-    "pv"
+    "pv",
+    "qv4PvModels"
    ],
-   "status": "partial",
-   "limitation": "Source read says lower epidermis; suprabasal level is textbook knowledge",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2843,14 +2960,16 @@
    "id": "fifth-check-adult",
    "kind": "replacement",
    "claim": "Test parvovirus B19 IgG and IgM. In adults, joint symptoms often dominate. In pregnancy, fetal anaemia and hydrops can follow, so serology and, if infected, ultrasound monitoring are needed.",
-   "basis": "secondary literature",
+   "basis": "guideline recommendation",
    "sources": [
     "afpRash",
     "qv4Parvo",
+    "qv4ParvoIe",
     "qv4RingelBund"
    ],
-   "status": "partial",
-   "limitation": "Pregnancy management read as abstract; adult signs read in full",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -2906,9 +3025,10 @@
    "id": "nlp-check-ag-pterygium-clinical",
    "kind": "replacement",
    "claim": "Prompt intralesional triamcinolone. Dorsal pterygium shows scarring of the matrix in lichen planus. Destroyed matrix does not regrow, so early treatment protects the other nails.",
-   "basis": "secondary literature",
+   "basis": "expert consensus",
    "sources": [
-    "ag352LpRev"
+    "ag352LpRev",
+    "qv4NlpCons"
    ],
    "status": "passage",
    "limitation": null,
@@ -2917,13 +3037,14 @@
   {
    "id": "nlp-check-ag-isolated-dd-clinical",
    "kind": "replacement",
-   "claim": "Nail matrix biopsy. Nail lichen planus can occur in isolation. The lichenoid infiltrate is visible only in matrix tissue.",
-   "basis": "secondary literature",
+   "claim": "Nail matrix biopsy. Nail lichen planus can occur in isolation. Thin, ridged plates point to the matrix, where the lichenoid infiltrate can be shown.",
+   "basis": "expert consensus",
    "sources": [
-    "ag352LpRev"
+    "ag352LpRev",
+    "qv4NlpCons"
    ],
    "status": "partial",
-   "limitation": "Isolated nail disease supported; matrix as biopsy site is textbook knowledge",
+   "limitation": "Consensus supports biopsy at a site chosen by the clinical findings. That thin, ridged plates point to the matrix is textbook knowledge",
    "conflict": null
   },
   {
@@ -3032,11 +3153,13 @@
    "claim": "X-linked recessive ichthyosis. Affected males, inheritance through the mother, dark adherent scale and normal palmar creases suggest steroid sulfatase deficiency.",
    "basis": "secondary literature",
    "sources": [
-    "ag352Xli",
-    "qv4XliDn"
+    "qv4XliDn",
+    "qv4XliCase",
+    "ag352Xli"
    ],
-   "status": "partial",
-   "limitation": "One of two sources blocked",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -3097,7 +3220,7 @@
     "qv4GcDstig"
    ],
    "status": "partial",
-   "limitation": "Lecture slides, not the revised guideline",
+   "limitation": "Lecture slides of 2025 call the test of cure necessary. The revised German guideline was not available",
    "conflict": "Dose and azithromycin combination under revision in Germany, therefore not asked."
   },
   {
@@ -3276,10 +3399,13 @@
    "basis": "secondary literature",
    "sources": [
     "qv4PctDn",
-    "qv4PctAsh"
+    "qv4PctAsh",
+    "qv4LiverTox",
+    "qv4PctTrial"
    ],
-   "status": "partial",
-   "limitation": "Venesection read in full; toxicity of standard-dose hydroxychloroquine not read at source",
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
    "conflict": null
   },
   {
@@ -3319,71 +3445,5 @@
    "conflict": null
   }
  ],
- "notReverified": [
-  "scc-check-duet-small-but-deep",
-  "scc-check-duet-two-brigham-factors",
-  "bowen-check-duet-licensed-topical",
-  "ks-check-duet-graft-recipient",
-  "drug-check-cc-myocarditis",
-  "drug-check-cc-skin-pain",
-  "drug-check-cc-aromatic-switch",
-  "drug-check-cc-pregnancy-provocation",
-  "drug-check-cc-late-autoimmunity",
-  "ana-check-gpt-stridor",
-  "ana-check-gpt-fatigue",
-  "ana-check-gpt-route",
-  "ana-check-gpt-h1",
-  "angio-check-cc-laryngeal-attack",
-  "angio-check-cc-dental-prophylaxis",
-  "le-check-cc-hcq-macula",
-  "le-check-cc-thalidomide-pregnancy",
-  "le-check-cc-hcq-renal",
-  "le-check-cc-thalidomide-nerve",
-  "le-check-cc-fetal-block",
-  "le-check-cc-pregnancy-hcq",
-  "dm-check-cc-tif1-cancer",
-  "dm-check-cc-mda5-ild",
-  "ssc-check-cc-renal-crisis",
-  "ssc-check-cc-steroid-risk",
-  "zoster-check-gpt-ear",
-  "zoster-check-gpt-spread",
-  "zoster-check-gpt-brain",
-  "pattern-scab-counsel",
-  "scab-check-gpt-itch",
-  "onych-check-gpt-pigment",
-  "onych-check-gpt-nodule",
-  "syph-check-gpt-diplopia",
-  "syph-check-gpt-rebound",
-  "hpv-check-gpt-atypia",
-  "meas-check-gpt-early-igm",
-  "dvt-check-cc-high-probability",
-  "dvt-check-cc-low-probability",
-  "compression-check-cc-severe-pad",
-  "compression-check-cc-heart-failure",
-  "pad-check-cc-calcified",
-  "uv-check-duet-counting-lesions",
-  "uv-check-duet-covered-diagnosis",
-  "sjs-check-cc-stop-culprit",
-  "sjs-check-cc-eye-exam",
-  "eh-check-gpt-erosions",
-  "eh-check-gpt-eyelid",
-  "nf-check-gpt-pain",
-  "nf-check-gpt-numb",
-  "pattern-tss-dd",
-  "flap-check-duet-wait-for-margins",
-  "la-check-duet-metallic-taste",
-  "la-check-duet-slate-blue-skin",
-  "puva-check-cc-pregnancy",
-  "puva-check-cc-ciclosporin",
-  "cryo-check-duet-unclear-pigment",
-  "mtx-check-cc-daily-error",
-  "mtx-check-cc-dry-cough",
-  "bio-check-cc-positive-igra",
-  "bio-check-cc-occult-hbv",
-  "jak-check-cc-age-smoking",
-  "jak-check-cc-vte-history",
-  "ulcer-check-cc-no-antibiotic",
-  "debrid-check-cc-dry-heel",
-  "debrid-check-cc-pathergy"
- ]
+ "explanationSets": "explanation-verification.json"
 }

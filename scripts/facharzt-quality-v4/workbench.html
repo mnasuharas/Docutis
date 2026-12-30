@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Docutis · Fachliche Prüfung</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f5;--card:#fff;--ink:#17211f;--soft:#52605d;--line:#d5dcda;--accent:#0b6259;--on:#fff;--good:#e2f2e8;--goodline:#2d7a4c;--warn:#fdf1d8;--warnline:#96690c;--bad:#a5302a}
+@media(prefers-color-scheme:dark){:root{--bg:#121716;--card:#1b2221;--ink:#e8eeec;--soft:#a5b3af;--line:#35403d;--accent:#6fcabd;--on:#0d1a18;--good:#1c3527;--goodline:#6fc191;--warn:#3a2f16;--warnline:#dcae4f;--bad:#f0948d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main,header{max-width:1080px;margin:auto;padding:16px}
+header{padding-bottom:0}
+h1{font-size:1.35rem;margin:0;line-height:1.25}
+h2{font-size:1.15rem;margin:0 0 8px;line-height:1.3}
+h3{font-size:.95rem;margin:0 0 8px;color:var(--soft);font-weight:600}
+p{margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 14px}
+select{width:100%}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.soft{color:var(--soft);font-size:.9rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:10px}
+.filters label{font-size:.85rem;color:var(--soft)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+summary::before{content:"▸";margin-right:8px}
+details[open]>summary::before{content:"▾"}
+.sides{display:grid;gap:14px}
+.sides>*{min-width:0}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.85rem}
+.tag.warn{background:var(--warn);border-color:var(--warnline)}
+.note{background:var(--warn);border-left:4px solid var(--warnline);border-radius:4px;padding:10px 12px;margin:0 0 12px}
+.opts{list-style:none;margin:12px 0;padding:0}
+.opts li{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.opts li.key{background:var(--good);border-color:var(--goodline)}
+.opts strong{display:block}
+.opts .soft{margin-top:4px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.choice{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px}
+#json{min-height:140px;font:13px/1.4 ui-monospace,monospace}
+.sources{margin:0;padding-left:20px}
+.sources li{margin-bottom:6px}
+.sources a{display:inline-block;padding:4px 0}
+#status:empty{display:none}
+@media(min-width:760px){.sides.two{grid-template-columns:1fr 1fr}.choice{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="row between"><h1 id="title"></h1><div class="row" id="langs" role="group" aria-label="Sprache / Dil / Language"></div></div>
+<div id="progress"></div>
+</header>
+<main>
+<div id="status" class="note" role="status"></div>
+<details class="box" id="filterbox"><summary id="filtertitle"></summary><div class="filters" id="filters"></div></details>
+<div id="view"></div>
+<details class="box" id="databox"><summary id="datatitle"></summary><div id="dataview"></div></details>
+<p class="soft" id="foot"></p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict'
+__DECISIONS__
+const { items, generated } = JSON.parse(document.getElementById('data').textContent)
+const byKey = new Map(items.map((i) => [i.key, i]))
+const STORE = 'docutis-fach-review-v1'
+const T = {
+  title: ['Fachliche Prüfung', 'Bilimsel inceleme', 'Clinical review'],
+  decided: ['{0} von {1} entschieden', '{1} kayıttan {0} tanesi karara bağlandı', '{0} of {1} decided'],
+  counts: ['{0} freigegeben, {1} zu überarbeiten, {2} abgelehnt', '{0} onaylandı, {1} düzeltilecek, {2} reddedildi', '{0} approved, {1} to revise, {2} rejected'],
+  staleCount: ['{0} frühere Entscheidungen gelten nicht mehr, weil sich der Text geändert hat.', 'Metin değiştiği için {0} eski karar artık geçerli değil.', '{0} earlier decisions no longer apply because the text changed.'],
+  filters: ['Auswahl: {0} Einträge', 'Filtre: {0} kayıt', 'Selection: {0} items'],
+  topic: ['Thema', 'Konu', 'Topic'], priority: ['Priorität', 'Öncelik', 'Priority'], verification: ['Quellenprüfung', 'Kaynak kontrolü', 'Source check'],
+  kind: ['Art', 'Tür', 'Kind'], status: ['Entscheidung', 'Karar', 'Decision'], objective: ['Lernziel', 'Öğrenme hedefi', 'Learning objective'],
+  all: ['Alle', 'Hepsi', 'All'],
+  p0: ['Zuerst entscheiden', 'Önce karar verilecek', 'Decide first'], p1: ['Hoch', 'Yüksek', 'High'], p2: ['Mittel', 'Orta', 'Medium'], p3: ['Normal', 'Normal', 'Standard'],
+  source: ['Quelle gelesen', 'Kaynak okundu', 'Source read'], partial: ['Teilweise geprüft', 'Kısmen kontrol edildi', 'Partly checked'], secondary: ['Alternative, nicht einzeln belegt', 'Alternatif, ayrıca doğrulanmadı', 'Alternative, not checked singly'],
+  rewrite: ['Neue Fassung', 'Yeni sürüm', 'Rewrite'], alternative: ['Alternative Fassung', 'Alternatif sürüm', 'Alternative wording'], draft: ['Neue Frage', 'Yeni soru', 'New question'], explanation: ['Erklärungen', 'Açıklamalar', 'Explanations'],
+  pending: ['Offen', 'Bekliyor', 'Pending'], approved: ['Freigeben', 'Onayla', 'Approve'], revise: ['Überarbeiten', 'Düzeltilsin', 'Revise'], rejected: ['Ablehnen', 'Reddet', 'Reject'],
+  sPending: ['Offen', 'Bekliyor', 'Pending'], sApproved: ['Freigegeben', 'Onaylandı', 'Approved'], sRevise: ['Zu überarbeiten', 'Düzeltilecek', 'To revise'], sRejected: ['Abgelehnt', 'Reddedildi', 'Rejected'], stale: ['Entscheidung veraltet', 'Kararı eskimiş', 'Outdated decision'],
+  changed: ['Lernziel geändert (B und C)', 'Hedefi değişmiş (B ve C)', 'Changed objective (B and C)'], cA: ['A: gleiches Lernziel', 'A: aynı hedef', 'A: same objective'], cB: ['B: verändertes Lernziel', 'B: değişmiş hedef', 'B: changed objective'], cC: ['C: braucht eigene ID', 'C: yeni kimlik gerekir', 'C: needs its own ID'],
+  round: ['Runde: {0} von {1}', 'Tur: {0} / {1}', 'Round: {0} of {1}'],
+  live: ['Bisherige Frage', 'Mevcut soru', 'Current question'], proposed: ['Vorschlag', 'Öneri', 'Proposal'], same: ['Frage und Antworten bleiben gleich. Neu sind die Erklärungen.', 'Soru ve şıklar aynı kalıyor. Yalnızca açıklamalar yeni.', 'Question and options stay the same. The explanations are new.'],
+  newq: ['Diese Frage ist neu. Es gibt keine bisherige Fassung.', 'Bu soru yeni. Önceki sürümü yok.', 'This question is new. There is no current version.'],
+  reveal: ['Antwort und Erklärungen zeigen', 'Cevabı ve açıklamaları göster', 'Show answer and explanations'], hide: ['Antwort verbergen', 'Cevabı gizle', 'Hide answer'],
+  correct: ['Richtig', 'Doğru', 'Correct'], explain: ['Erklärung', 'Açıklama', 'Explanation'], learn: ['Merksatz', 'Öğrenme noktası', 'Learning point'], pitfall: ['Fehlerquelle', 'Sık hata', 'Pitfall'],
+  sources: ['Quellen', 'Kaynaklar', 'Sources'], passage: ['Textstelle gelesen', 'ilgili bölüm okundu', 'passage read'], abstract: ['nur Zusammenfassung gelesen', 'yalnızca özet okundu', 'abstract only'], not_reread: ['nicht erneut gelesen', 'yeniden okunmadı', 'not read again'],
+  check: ['Prüfhinweis (englisch)', 'Kontrol notu (İngilizce)', 'Check note'], open: ['Zu entscheiden (englisch)', 'Karar verilecek nokta (İngilizce)', 'To decide'],
+  claimOnly: ['Diese Erklärung beruht auf klinischem Allgemeinwissen. In den gelesenen Quellen steht sie nicht.', 'Bu açıklama genel klinik bilgiye dayanıyor. Okunan kaynaklarda geçmiyor.', 'This explanation rests on clinical knowledge. The sources read do not state it.'],
+  claimPart: ['Nur teilweise in den Quellen gefunden.', 'Kaynaklarda yalnızca kısmen bulundu.', 'Only partly found in the sources.'], claimAbs: ['Nur mit einer Zusammenfassung verglichen.', 'Yalnızca özetle karşılaştırıldı.', 'Compared with an abstract only.'], claimClosed: ['Die angegebene Quelle wurde nicht erneut geöffnet.', 'Belirtilen kaynak yeniden açılmadı.', 'The cited source was not opened again.'], claimNot: ['Nicht einzeln mit einer Quelle verglichen.', 'Kaynakla ayrıca karşılaştırılmadı.', 'Not compared with a source on its own.'],
+  was: ['Bisher (englisch)', 'Eski hedef (İngilizce)', 'Before'], now: ['Neu (englisch)', 'Yeni hedef (İngilizce)', 'Now'], altHint: ['Eine Fassung mit dem alten Lernziel liegt vor.', 'Eski hedefi koruyan bir sürüm var.', 'A wording with the old objective exists.'], openAlt: ['Alternative ansehen', 'Alternatifi aç', 'Open alternative'],
+  decision: ['Ihre Entscheidung', 'Kararınız', 'Your decision'], first: ['Bitte zuerst die Antwort zeigen.', 'Önce cevabı açın.', 'Show the answer first.'], note: ['Notiz (freiwillig)', 'Not (isteğe bağlı)', 'Note (optional)'],
+  staleItem: ['Sie hatten hier „{0}“ gewählt. Danach hat sich der Text geändert, bitte neu entscheiden.', 'Burada “{0}” seçmiştiniz. Sonra metin değişti, lütfen yeniden karar verin.', 'You chose “{0}” here. The text has changed since, so please decide again.'],
+  back: ['Zurück', 'Geri', 'Back'], next: ['Weiter', 'İleri', 'Next'], end: ['Runde abschließen', 'Turu bitir', 'Finish round'],
+  done: ['Runde geschafft', 'Tur tamamlandı', 'Round finished'], doneText: ['{0} von {1} Fragen dieser Runde sind entschieden. Sie können hier aufhören, der Stand bleibt auf diesem Gerät gespeichert.', 'Bu turdaki {1} sorudan {0} tanesi karara bağlandı. Burada bırakabilirsiniz, ilerlemeniz bu cihazda kayıtlı kalır.', '{0} of {1} questions in this round are decided. You can stop here, your progress stays on this device.'],
+  doneNoStore: ['{0} von {1} Fragen dieser Runde sind entschieden. Bitte jetzt exportieren, hier wird nichts gespeichert.', 'Bu turdaki {1} sorudan {0} tanesi karara bağlandı. Burada kayıt tutulamıyor, lütfen şimdi dışa aktarın.', '{0} of {1} questions in this round are decided. Please export now, nothing is saved here.'],
+  more: ['Nächste fünf', 'Sonraki beş', 'Next five'], again: ['Runde noch einmal ansehen', 'Turu yeniden aç', 'Look at the round again'], none: ['Keine Einträge in dieser Auswahl.', 'Bu filtrede kayıt yok.', 'No items in this selection.'], reset: ['Auswahl zurücksetzen', 'Filtreyi sıfırla', 'Reset selection'],
+  data: ['Entscheidungen sichern und laden', 'Kararları dışa ve içe aktar', 'Export and import decisions'], reviewer: ['Name der prüfenden Person (freiwillig)', 'İnceleyen kişinin adı (isteğe bağlı)', 'Name of reviewer (optional)'], export: ['Als JSON exportieren', 'JSON olarak dışa aktar', 'Export as JSON'], file: ['JSON-Datei laden', 'JSON dosyası yükle', 'Load JSON file'], paste: ['JSON zum Kopieren oder Einfügen', 'Kopyalamak ya da yapıştırmak için JSON', 'JSON to copy or paste'], load: ['Eingefügten Text laden', 'Yapıştırılan metni yükle', 'Load pasted text'],
+  imported: ['{0} Entscheidungen geladen. Veraltet: {1}, unbekannt: {2}, ungültig: {3}, älter als vorhandene: {4}.', '{0} karar yüklendi. Eskimiş: {1}, bilinmeyen: {2}, geçersiz: {3}, mevcuttan eski: {4}.', '{0} decisions loaded. Outdated: {1}, unknown: {2}, invalid: {3}, older than existing: {4}.'],
+  ejson: ['Der Text ist kein gültiges JSON. Es wurde nichts geändert.', 'Metin geçerli bir JSON değil. Hiçbir şey değişmedi.', 'The text is not valid JSON. Nothing was changed.'], eformat: ['Das ist keine Datei aus dieser Prüfung. Es wurde nichts geändert.', 'Bu dosya bu incelemeye ait değil. Hiçbir şey değişmedi.', 'This file is not from this review. Nothing was changed.'], eversion: ['Die Datei stammt aus einer anderen Version. Es wurde nichts geändert.', 'Dosya başka bir sürümden. Hiçbir şey değişmedi.', 'The file comes from another version. Nothing was changed.'],
+  nosave: ['Dieser Browser speichert hier nichts. Exportieren Sie Ihre Entscheidungen, bevor Sie die Seite schließen.', 'Bu tarayıcı burada kayıt tutmuyor. Sayfayı kapatmadan önce kararlarınızı dışa aktarın.', 'This browser does not save here. Export your decisions before you close the page.'],
+  exported: ['Export erstellt. Falls kein Download startet, kopieren Sie den Text aus dem Feld.', 'Dışa aktarıldı. İndirme başlamazsa metni kutudan kopyalayın.', 'Export created. If no download starts, copy the text from the field.'],
+  foot: ['Alle Inhalte sind Entwürfe. Die Seite sendet nichts und veröffentlicht nichts. Stand: {0}.', 'Bütün içerikler taslaktır. Sayfa hiçbir veri göndermez ve hiçbir şey yayımlamaz. Tarih: {0}.', 'All content is draft. The page sends nothing and publishes nothing. As of {0}.'],
+}
+const LANGS = ['de', 'tr', 'en']
+let lang = 0
+const t = (k, ...v) => T[k][lang].replace(/\{(\d)\}/g, (_, n) => v[n])
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag)
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v)
+    else if (k === 'class') n.className = v
+    else if (k in n && typeof v !== 'string') n[k] = v
+    else n.setAttribute(k, v)
+  }
+  n.append(...kids.flat().filter((x) => x !== null && x !== undefined && x !== false))
+  return n
+}
+const $ = (id) => document.getElementById(id)
+const put = (id, ...kids) => $(id).replaceChildren(...kids.flat().filter(Boolean))
+
+let saves = true
+let memory = {}
+function readStore() {
+  if (!saves) return memory
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE) || '{}')
+    // Stored data runs through the same checks as an import.
+    const r = importDecisions({ format, formatVersion, decisions: Object.entries(raw).map(([key, d]) => ({ key, ...d })) }, items)
+    return r.error ? {} : r.decisions
+  } catch { return memory }
+}
+function writeStore(next) {
+  memory = next
+  try { localStorage.setItem(STORE, JSON.stringify(next)); saves = true } catch { saves = false }
+}
+let decisions = readStore()
+try { localStorage.setItem(STORE + '-test', '1'); localStorage.removeItem(STORE + '-test') } catch { saves = false }
+
+const blank = { topic: '', priority: '', verification: '', kind: '', status: 'pending', objective: '' }
+let filter = { ...blank }
+let round = []
+let at = 0
+let message = ''
+const shown = new Set()
+const matches = (i) => {
+  const s = stateOf(i, decisions)
+  return (!filter.topic || i.topic === filter.topic) && (filter.priority === '' || i.priority === Number(filter.priority)) &&
+    (!filter.verification || i.verification === filter.verification) && (!filter.kind || i.kind === filter.kind) &&
+    (!filter.status || (filter.status === 'stale' ? Boolean(s.stale) : s.state === filter.status)) &&
+    (!filter.objective || (filter.objective === 'changed' ? 'BC'.includes(i.objective?.class || '-') : i.objective?.class === filter.objective))
+}
+function startRound(skip = []) {
+  const left = items.filter(matches)
+  const fresh = left.filter((i) => !skip.includes(i.key))
+  round = (fresh.length ? fresh : left).slice(0, 5).map((i) => i.key)
+  at = 0
+}
+// Fixed but mixed order, so that the correct option is not always on top.
+const mixed = (item, options) => options.map((o, i) => [fingerprint([item.id, o[0]]), i]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((x) => x[1])
+
+function question(item, side, heading) {
+  const open = shown.has(item.key)
+  const claim = { clinical_knowledge: 'claimOnly', partial: 'claimPart', abstract: 'claimAbs', not_reopened: 'claimClosed', not_checked_singly: 'claimNot' }
+  return el('section', { class: 'box' }, el('h3', {}, heading), el('p', {}, el('b', {}, side.q[lang])),
+    el('ul', { class: 'opts' }, mixed(item, side.options).map((i) => el('li', { class: open && i === side.key ? 'key' : '' },
+      el('strong', {}, side.options[i][lang]),
+      open && i === side.key && el('span', { class: 'tag' }, t('correct')),
+      open && side.feedback && el('div', {}, side.feedback[i][lang]),
+      open && side.support && claim[side.support[i]] && el('div', { class: 'soft' }, t(claim[side.support[i]]))))),
+    open && side.why && el('p', {}, el('b', {}, t('explain') + ': '), side.why[lang]),
+    open && side.learningPoint && el('p', {}, el('b', {}, t('learn') + ': '), side.learningPoint[lang]),
+    open && side.pitfall && el('p', {}, el('b', {}, t('pitfall') + ': '), side.pitfall[lang]))
+}
+function sources(list) {
+  return el('ul', { class: 'sources' }, list.map((s) => el('li', {},
+    /^https:\/\//.test(s.url) ? el('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title) : s.title,
+    (s.where || s.read) && el('div', { class: 'soft' }, [s.where, s.read && T[s.read] && t(s.read)].filter(Boolean).join(' · ')),
+    s.says && el('div', { class: 'soft' }, s.says))))
+}
+function save(item, choice, note) {
+  // Read first, so that a second tab does not overwrite newer decisions.
+  decisions = decide(readStore(), item, choice, Date.now(), note)
+  writeStore(decisions)
+}
+function card(item) {
+  const s = stateOf(item, decisions)
+  const open = shown.has(item.key)
+  const name = { approved: 'sApproved', revise: 'sRevise', rejected: 'sRejected' }
+  const live = item.live && question(item, item.live, t('live'))
+  const next = question(item, { ...item.proposed, q: item.proposed.q || item.live.q, support: item.support }, t('proposed'))
+  const note = el('textarea', { id: 'note', maxlength: '2000', oninput: (e) => { save(item, stateOf(item, decisions).state === 'pending' ? null : stateOf(item, decisions).state, e.target.value); header() } })
+  note.value = s.note
+  return el('article', { 'data-key': item.key },
+    el('div', { class: 'box' },
+      el('p', { class: 'soft', id: 'position' }, t('round', at + 1, round.length)),
+      el('h2', { id: 'cardtitle', tabindex: '-1' }, item.topicName[lang]),
+      el('div', { class: 'row' }, el('span', { class: 'tag' }, t(item.kind)), el('span', { class: 'tag' }, t('p' + item.priority)),
+        el('span', { class: 'tag' + (item.verification === 'source' ? '' : ' warn') }, t(item.verification)),
+        item.objective && el('span', { class: 'tag' + (item.objective.class === 'A' ? '' : ' warn') }, t('c' + item.objective.class))),
+      el('p', { class: 'soft' }, item.id)),
+    s.stale && el('p', { class: 'note' }, t('staleItem', t(name[s.former] || 'sPending'))),
+    item.objective && el('div', { class: item.objective.class === 'A' ? 'box' : 'note' }, el('div', {}, el('b', {}, t('was') + ': '), item.objective.original), el('div', {}, el('b', {}, t('now') + ': '), item.objective.proposed),
+      item.objective.alternative && el('p', {}, t('altHint') + ' ', el('button', { type: 'button', onclick: () => { const k = 'alternative:' + item.id; if (!round.includes(k)) round.splice(at + 1, 0, k); at = round.indexOf(k); view(true) } }, t('openAlt')))),
+    item.correction ? el('div', { class: 'note' }, el('p', {}, el('b', {}, t('check') + ': '), item.correction.concern), el('p', {}, el('b', {}, t('open') + ': '), item.correction.decision), sources(item.correction.sources))
+      : item.flag && el('p', { class: 'note' }, el('b', {}, t('check') + ': '), item.flag),
+    el('p', {}, item.kind === 'explanation' ? t('same') : item.kind === 'draft' ? t('newq') : ''),
+    el('p', {}, el('button', { type: 'button', id: 'reveal', class: open ? '' : 'main', 'aria-expanded': String(open), onclick: () => { open ? shown.delete(item.key) : shown.add(item.key); view(); $('reveal').focus() } }, t(open ? 'hide' : 'reveal'))),
+    el('div', { class: 'sides' + (live ? ' two' : '') }, live, next),
+    el('section', { class: 'box' }, el('h3', {}, t('sources')), sources(item.sources)),
+    el('section', { class: 'box' }, el('h3', { id: 'dtitle' }, t('decision')),
+      !open && s.state === 'pending' && el('p', { class: 'soft' }, t('first')),
+      el('div', { class: 'choice', role: 'group', 'aria-labelledby': 'dtitle' }, ['approved', 'revise', 'rejected', 'pending'].map((c) => el('button', { type: 'button', 'data-choice': c, 'aria-pressed': String(s.state === c && c !== 'pending'), disabled: !open && c !== 'pending' && s.state === 'pending',
+        onclick: () => { save(item, c === 'pending' ? null : c); shown.add(item.key); view(); document.querySelector('[data-choice=' + c + ']').focus() } }, t(c)))),
+      el('label', { for: 'note' }, t('note')), note),
+    el('div', { class: 'row between' }, el('button', { type: 'button', id: 'back', disabled: at === 0, onclick: () => { at--; view(true) } }, t('back')),
+      el('button', { type: 'button', id: 'next', class: 'main', onclick: () => { at++; view(true) } }, t(at + 1 < round.length ? 'next' : 'end'))))
+}
+function finished() {
+  const n = round.filter((k) => stateOf(byKey.get(k), decisions).state !== 'pending').length
+  return el('section', { class: 'box' }, el('h2', { id: 'cardtitle', tabindex: '-1' }, t('done')), el('p', {}, t(saves ? 'doneText' : 'doneNoStore', n, round.length)),
+    el('div', { class: 'row' }, el('button', { type: 'button', id: 'more', class: 'main', onclick: () => { startRound(round); view(true) } }, t('more')), el('button', { type: 'button', onclick: () => { at = 0; view(true) } }, t('again'))))
+}
+function header() {
+  const n = tally(items, decisions)
+  const done = n.total - n.pending
+  put('title', t('title'))
+  put('progress', el('div', { class: 'bar', 'aria-hidden': 'true' }, el('i', { style: 'width:' + (100 * done) / n.total + '%' })), el('p', { class: 'soft', id: 'count' }, t('decided', done, n.total) + '. ' + t('counts', n.approved, n.revise, n.rejected) + '.', n.stale ? ' ' + t('staleCount', n.stale) : ''))
+  $('progress').querySelector('i').style.width = (100 * done) / n.total + '%'
+  put('filtertitle', t('filters', items.filter(matches).length))
+}
+function filters() {
+  const topics = [...new Map(items.map((i) => [i.topic, i.topicName[lang]]))].sort((a, b) => a[1].localeCompare(b[1], LANGS[lang]))
+  const sets = {
+    priority: [0, 1, 2, 3].map((p) => [String(p), t('p' + p)]), topic: topics,
+    kind: ['rewrite', 'draft', 'alternative', 'explanation'].map((k) => [k, t(k)]), verification: ['source', 'partial', 'secondary'].map((k) => [k, t(k)]),
+    objective: [['changed', t('changed')], ['A', t('cA')], ['B', t('cB')], ['C', t('cC')]],
+    status: [['pending', t('sPending')], ['approved', t('sApproved')], ['revise', t('sRevise')], ['rejected', t('sRejected')], ['stale', t('stale')]],
+  }
+  put('filters', Object.entries(sets).map(([k, list]) => {
+    const sel = el('select', { id: 'f-' + k, onchange: (e) => { filter[k] = e.target.value; startRound(); header(); view() } }, el('option', { value: '' }, t('all')), list.map(([v, l]) => el('option', { value: v }, l)))
+    sel.value = filter[k]
+    return el('label', {}, t(k), sel)
+  }))
+}
+function load(text) {
+  const r = importDecisions(text, items, readStore())
+  if (r.error) message = t('e' + r.error)
+  else {
+    decisions = r.decisions
+    writeStore(decisions)
+    const n = r.result
+    message = t('imported', n.imported, n.outdated, n.unknown, n.invalid, n.older)
+    startRound()
+  }
+  render()
+  scrollTo(0, 0)
+}
+function dataView() {
+  put('datatitle', t('data'))
+  const who = el('input', { id: 'reviewer', maxlength: '120', style: 'min-height:44px;width:100%' })
+  const box = el('textarea', { id: 'json', spellcheck: 'false' })
+  const file = el('input', { type: 'file', id: 'file', accept: 'application/json,.json', onchange: async () => { if (file.files[0]) load(await file.files[0].text()) } })
+  put('dataview', el('label', {}, t('reviewer'), who),
+    el('p', { class: 'row' }, el('button', { type: 'button', id: 'export', class: 'main', onclick: () => {
+      const now = new Date().toISOString()
+      box.value = JSON.stringify(exportDecisions(readStore(), items, now, who.value), null, 1)
+      const url = URL.createObjectURL(new Blob([box.value], { type: 'application/json' }))
+      el('a', { href: url, download: 'docutis-fach-review-' + now.slice(0, 10) + '.json' }).click()
+      setTimeout(() => URL.revokeObjectURL(url), 5000)
+      $('exportnote').textContent = t('exported')
+    } }, t('export'))), el('p', { class: 'soft', id: 'exportnote', role: 'status' }),
+    el('p', {}, el('label', {}, t('file'), el('br'), file)), el('label', {}, t('paste'), box),
+    el('p', {}, el('button', { type: 'button', id: 'load', onclick: () => load(box.value) }, t('load'))))
+}
+function view(move) {
+  header()
+  $('status').textContent = [message, saves ? '' : t('nosave')].filter(Boolean).join(' ')
+  message = ''
+  if (!round.length) put('view', el('section', { class: 'box' }, el('h2', { id: 'cardtitle', tabindex: '-1' }, t('none')), el('button', { type: 'button', onclick: () => { filter = { ...blank }; startRound(); render() } }, t('reset'))))
+  else put('view', at < round.length ? card(byKey.get(round[at])) : finished())
+  if (move) { scrollTo(0, 0); $('cardtitle').focus({ preventScroll: true }) }
+}
+function render() {
+  document.documentElement.lang = LANGS[lang]
+  put('langs', ['DE', 'TR', 'EN'].map((l, i) => el('button', { type: 'button', 'data-lang': LANGS[i], 'aria-pressed': String(i === lang), onclick: () => { lang = i; render(); document.querySelector('[data-lang=' + LANGS[i] + ']').focus() } }, l)))
+  put('foot', t('foot', generated))
+  filters()
+  dataView()
+  view()
+}
+addEventListener('storage', (e) => { if (e.key === STORE) { decisions = readStore(); header() } })
+startRound()
+render()
+</script>
+</body>
+</html>

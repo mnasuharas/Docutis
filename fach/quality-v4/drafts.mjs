@@ -689,7 +689,7 @@ export const drafts = [
     reviewPriority: "medium",
     cognitiveLevel: "management",
     estimatedDifficulty: 0.55,
-    references: ["qv4PctDn","qv4PctAsh"],
+    references: ["qv4PctDn","qv4PctAsh","qv4LiverTox","qv4PctTrial"],
     stem: [
       "Bei gesicherter Porphyria cutanea tarda ist das Ferritin stark erhöht, das Hämoglobin normal. Alkohol wurde beendet. Welche Therapie ist erste Wahl?",
       "Porfiria kutanea tarda tanısı kesin olan hastada ferritin çok yüksek, hemoglobin normal. Alkol bırakılmış. İlk seçenek tedavi hangisidir?",

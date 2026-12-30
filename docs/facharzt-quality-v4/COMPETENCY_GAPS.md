@@ -63,3 +63,12 @@ Further drafts close decision gaps in existing topics: SCORTEN, methotrexate wit
    - Genital ulcer: herpes, syphilis, lymphogranuloma venereum, aphthae
 6. **Reduce repetition**
    - New questions on lupus, melanoma and atopic dermatitis only for a decision that is not tested yet.
+
+## Status after v4.1
+
+The gaps above are unchanged. Round v4.1 improved existing questions and added no topics. These learning objectives overlap and should be told apart when new questions are planned:
+
+- Early mycosis fungoides: `ad-check-ag-dd-ctcl`, `ctcl-check-poikiloderma`, `pattern-ctcl-dd`
+- Mycology before a steroid: `pso-check-ag-dd-tinea-incognita`, `num-check-edge`, `hand-check-ag-patch-mycology-dx`
+- Wood lamp and erythrasma: `cand-check-wood`, `pattern-erythr-dd`
+- Toxic shock: `tss-check-peeling`, `pattern-tss-dd`

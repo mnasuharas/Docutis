@@ -100,9 +100,9 @@ export const rows = [
       ["Minoxidil kann das Nachwachsen beschleunigen, ist aber keine Voraussetzung.","Minoksidil uzamayı hızlandırabilir ama şart değildir.","Minoxidil may speed regrowth but is not required."],
     ],
     learningPoint: [
-      "Anagenes Effluvium beginnt nach Tagen bis Wochen, telogenes nach zwei bis drei Monaten.",
-      "Anagen effluvium günler-haftalar, telogen effluvium iki-üç ay sonra başlar.",
-      "Anagen effluvium begins after days to weeks, telogen effluvium after two to three months.",
+      "Anagenes Effluvium beginnt nach Tagen bis Wochen, telogenes nach etwa zwei bis vier Monaten.",
+      "Anagen effluvium günler-haftalar, telogen effluvium yaklaşık iki ile dört ay sonra başlar.",
+      "Anagen effluvium begins after days to weeks, telogen effluvium after about two to four months.",
     ],
     pitfall: [
       "Nach taxanhaltiger Therapie ist eine bleibende Alopezie möglich. Eine völlige Rückkehr daher nicht versprechen.",
@@ -120,7 +120,7 @@ export const rows = [
     estimatedDifficulty: 0.45,
     keyRelation: "refocused",
     suggestedSkill: "tx",
-    references: ["ag352LpRev"],
+    references: ["ag352LpRev","qv4NlpCons"],
     stem: [
       "Eine 45-Jährige hat seit acht Monaten dünner werdende, längs gerillte Fingernägel. An zwei Nägeln ist die proximale Nagelfalte keilförmig mit dem Nagelbett verwachsen. Mykologie negativ. Was folgt daraus?",
       "45 yaşındaki kadının el tırnakları sekiz aydır inceliyor ve boyuna çizgileniyor. İki tırnakta proksimal tırnak kıvrımı kama biçiminde tırnak yatağına yapışmış. Mikoloji negatif. Bundan ne çıkar?",
@@ -142,9 +142,9 @@ export const rows = [
       "Pterygium means the damage is permanent, but the disease is still treatable.",
     ],
     pitfall: [
-      "Bei Unsicherheit eine Matrixbiopsie erwägen und über eine mögliche Nageldystrophie aufklären.",
-      "Kuşkuda matriks biyopsisi düşünülmeli, olası tırnak distrofisi anlatılmalıdır.",
-      "If uncertain, consider a matrix biopsy and explain the risk of nail dystrophy.",
+      "Völlig vernarbte Nägel sprechen auf die Injektion nicht mehr an. Behandelt werden die Nägel mit noch aktiver Entzündung.",
+      "Tümüyle skarlaşmış tırnak enjeksiyona yanıt vermez. Tedavi, inflamasyonu süren tırnaklara yapılır.",
+      "Completely scarred nails no longer respond to injection. Treat the nails in which inflammation is still active.",
     ],
   },
   {
@@ -157,7 +157,7 @@ export const rows = [
     estimatedDifficulty: 0.45,
     keyRelation: "refocused",
     suggestedSkill: "dx",
-    references: ["ag352LpRev"],
+    references: ["ag352LpRev","qv4NlpCons"],
     stem: [
       "Ein 50-Jähriger hat dünne, längs gerillte und distal gespaltene Fingernägel. Haut und Mundschleimhaut sind unauffällig. KOH, Kultur und PCR sind negativ. Welche Untersuchung sichert die Verdachtsdiagnose Nagel-Lichen-planus?",
       "50 yaşındaki erkeğin el tırnakları ince, boyuna çizgili ve uçtan yarılmış. Deri ve ağız mukozası normal. KOH, kültür ve PCR negatif. Tırnak liken planusu ön tanısını hangi inceleme doğrular?",
@@ -169,7 +169,7 @@ export const rows = [
       ["ANA und Anti-dsDNA im Serum","Serumda ANA ve anti-dsDNA","Serum ANA and anti-dsDNA"],
     ],
     feedback: [
-      ["Ein Nagel-Lichen-planus kann isoliert auftreten. Sichtbar wird das lichenoide Infiltrat nur im Matrixgewebe.","Tırnak liken planusu tek başına olabilir. Likenoid infiltrat yalnız matriks dokusunda görülür.","Nail lichen planus can occur in isolation. The lichenoid infiltrate is visible only in matrix tissue."],
+      ["Ein Nagel-Lichen-planus kann isoliert auftreten. Dünne, gerillte Platten weisen auf die Matrix hin. Dort lässt sich das lichenoide Infiltrat nachweisen.","Tırnak liken planusu tek başına olabilir. İnce ve çizgili plak matriks tutulumunu düşündürür. Likenoid infiltrat orada gösterilir.","Nail lichen planus can occur in isolation. Thin, ridged plates point to the matrix, where the lichenoid infiltrate can be shown."],
       ["Clipping zeigt Pilze in der Platte, aber keine Entzündung der Matrix.","Tırnak plağı kesiti mantarı gösterir, matriks inflamasyonunu göstermez.","Clipping shows fungi in the plate but not matrix inflammation."],
       ["Autoantikörper helfen bei Verdacht auf Lupus, beweisen aber keinen Lichen planus.","Otoantikorlar lupus kuşkusunda yardımcı olur, liken planusu kanıtlamaz.","Autoantibodies help when lupus is suspected but do not prove lichen planus."],
     ],
@@ -485,7 +485,7 @@ export const rows = [
     cognitiveLevel: "differential",
     estimatedDifficulty: 0.45,
     keyRelation: "preserved",
-    references: ["ag352Xli","qv4XliDn"],
+    references: ["qv4XliDn","qv4XliCase","ag352Xli"],
     stem: [
       "Ein Zwölfjähriger hat seit dem Säuglingsalter große, dunkelbraune, fest haftende Schuppen an Rumpf, Streckseiten und seitlichem Hals. Die Handlinien sind normal. Sein Großvater mütterlicherseits ist ebenfalls betroffen. Was ist am wahrscheinlichsten?",
       "On iki yaşındaki erkekte bebeklikten beri gövdede, ekstansör yüzlerde ve boyun yanlarında iri, koyu kahverengi, sıkı yapışık skuamlar var. Avuç içi çizgileri normal. Anne tarafından dedesinde de aynı hastalık var. En olası tanı hangisidir?",

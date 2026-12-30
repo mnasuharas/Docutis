@@ -7,8 +7,9 @@ const sets = {
   replacements: check(d.replacementRows, { ...base, needFeedback: true }),
   explanations: check(d.explanationRows, { ...base, needFeedback: true, keyAnywhere: true }),
   drafts: check(d.draftRows, { ...base, needFeedback: true }),
+  alternatives: check(d.alternativeRows, { ...base, needFeedback: true }),
   'bank after acceptance': check(d.merged, { ...base, refs: undefined, keyAnywhere: true }),
-  compatibility: { failures: [...compatibility(d.upgrades, d.live), ...staleExplanations(d.explanations, d.live)], warnings: [] },
+  compatibility: { failures: [...compatibility(d.upgrades, d.live), ...staleExplanations(d.explanations, d.live), ...staleExplanations(Object.fromEntries(d.alternatives.map((a) => [a.id, a])), d.live)], warnings: [] },
 }
 let failed = 0
 for (const [name, { failures, warnings }] of Object.entries(sets)) {

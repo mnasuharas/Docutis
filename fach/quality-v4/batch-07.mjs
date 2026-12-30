@@ -588,7 +588,7 @@ export const rows = [
     estimatedDifficulty: 0.45,
     keyRelation: "refocused",
     suggestedSkill: "dx",
-    references: ["afpRash","qv4Parvo","qv4RingelBund"],
+    references: ["afpRash","qv4Parvo","qv4ParvoIe","qv4RingelBund"],
     stem: [
       "Eine 32-jährige Erzieherin in der 14. Schwangerschaftswoche hatte Kontakt mit einem Kind mit Ringelröteln. Seit gestern hat sie Gelenkschmerzen und ein netzförmiges Exanthem an den Armen. Was ist angezeigt?",
       "14. gebelik haftasındaki 32 yaşındaki anaokulu öğretmeni beşinci hastalık geçiren bir çocukla temas etmiş. Dünden beri eklem ağrısı ve kollarında ağsı döküntü var. Ne yapılmalıdır?",

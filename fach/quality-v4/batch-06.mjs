@@ -442,7 +442,7 @@ export const rows = [
     cognitiveLevel: "differential",
     estimatedDifficulty: 0.45,
     keyRelation: "refocused",
-    references: ["bp","ag352MmpEadv"],
+    references: ["bp","ag352MmpEadv","qv4BpHeal"],
     stem: [
       "Bei einem 76-Jährigen mit subepidermalen Blasen heilen die Läsionen am Stamm narbenlos, manchmal bleiben Pigmentflecken. Mundschleimhaut und Augen sind frei. Welche Diagnose passt zu diesem Abheilungsmuster am besten?",
       "Subepidermal bülleri olan 76 yaşındaki erkekte gövdedeki lezyonlar skar bırakmadan iyileşiyor, bazen leke kalıyor. Ağız mukozası ve gözler normal. Bu iyileşme biçimine en uygun tanı hangisidir?",
@@ -514,7 +514,7 @@ export const rows = [
     cognitiveLevel: "application",
     estimatedDifficulty: 0.4,
     keyRelation: "preserved",
-    references: ["pv"],
+    references: ["pv","qv4PvModels"],
     stem: [
       "Ein Patient hat schlaffe Blasen und positives Nikolski-Zeichen. Histologisch sitzen die basalen Keratinozyten wie Grabsteine auf der Basalmembran, darüber liegen losgelöste Zellen. Wo liegt die Spaltebene?",
       "Hastada gevşek büller ve pozitif Nikolski var. Histolojide bazal keratinositler bazal membranda mezar taşı gibi diziliyor, üstlerinde serbest hücreler var. Ayrışma hangi düzeydedir?",
