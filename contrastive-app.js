@@ -260,6 +260,7 @@
   let activePairId = PAIRS[0].id;
   let activeModality = "dermoscopy";
   let activeViewers = [];
+  let syncZoom = false;
   let renderToken = 0;
   let mounted = false;
 
@@ -420,6 +421,9 @@
       renderSideCard(leftCase, pair.leftDiseaseId, activeModality, continuity),
       renderSideCard(rightCase, pair.rightDiseaseId, activeModality, continuity)
     );
+    if (activeViewers.length === 2) {
+      wrap.appendChild(win.DOCUTIS_VIEWER.linkZoom(activeViewers, { on: syncZoom, onChange: on => { syncZoom = on; } }));
+    }
     wrap.appendChild(grid);
 
     // Structured comparative synthesis (Shared / Discriminating / Non-specific / Limitations)

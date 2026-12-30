@@ -25,6 +25,7 @@
     { id: "trainingModule", group: "learn", alsoIn: ["patterns"], art: "mixed", title: ["One Lesion at a Time", "Her Seferinde Bir Lezyon"], description: ["Build an impression, open the available views, then compare with the source.", "İlk izlenimini seç, mevcut görüntüleri aç ve kaynakla karşılaştır."], tag: ["Mixed case practice", "Karma vaka çalışması"] },
     { id: "generalPracticeModule", group: "learn", art: "library", title: ["General Dermatology Practice", "Genel Dermatoloji Pratiği"], description: ["Practise context-only clinical cases by theme, then review stored teaching.", "Bağlam vakalarını temaya göre çalış, ardından kayıtlı öğretimi incele."], tag: ["Context case practice", "Bağlam vakası çalışması"] },
     { id: "caseModule", group: "learn", alsoIn: ["patterns"], art: "library", title: ["The Case Collection", "Vaka Koleksiyonu"], description: ["Start with twelve paired cases in five short lessons, or browse the full collection.", "Beş kısa derste 12 eşleşmiş vakayla başla veya tüm koleksiyona göz at."], tag: ["Guided & independent", "Yönlendirmeli ve bağımsız"] },
+    { id: "patternLabModule", group: "patterns", art: "pattern", title: ["Pattern Recognition Lab", "Patern Tanıma Laboratuvarı", "Mustererkennungslabor"], description: ["Observe, identify, reveal, compare and transfer: one short path through the pattern exercises.", "Gözlemle, tanımla, tanıyı aç, karşılaştır ve uygula: patern çalışmaları için tek bir kısa yol.", "Betrachten, benennen, aufdecken, vergleichen, übertragen: ein kurzer Weg durch die Musterübungen."], tag: ["Five-step practice", "Beş adımlı çalışma", "Übung in fünf Schritten"] },
     { id: "patternContextModule", group: "patterns", art: "pattern", title: ["Pattern and Context", "Patern ve Bağlam"], description: ["Mark a dermoscopic finding and see how its significance changes with age, site and evolution.", "Dermoskopik bulguyu işaretle, anlamının yaşa, yerleşime ve değişim öyküsüne göre nasıl değiştiğini incele."], tag: ["Context in dermoscopy", "Dermoskopide bağlam"] },
     { id: "guidedPatternModule", group: "patterns", art: "pattern", title: ["Key Patterns in Real Images", "Gerçek Görüntülerde Önemli Paternler"], description: ["Compare two dermoscopy images and locate the structure before revealing the diagnosis.", "İki dermoskopi görüntüsünü karşılaştır, yapıyı bul ve ardından kaynak tanısını aç."], tag: ["Guided pattern lessons", "Rehberli patern dersleri"] },
     { id: "mimicModule", group: "patterns", art: "compare", title: ["Mimics and Diagnostic Traps", "Taklitçiler ve Tanısal Tuzaklar"], description: ["Describe real dermoscopy images before comparing clinical views and checking the source diagnosis.", "Gerçek dermoskopi görüntülerini tarif et, klinik görüntüleri karşılaştır ve kaynak tanısını incele."], tag: ["Eight case comparisons", "Sekiz vaka karşılaştırması"] },
@@ -48,7 +49,7 @@
   const screens = { home: [home], learn: [document.getElementById("learn")], patterns: [document.getElementById("patterns")], reference: [document.getElementById("searchPanel"), reference], guides: [guidesHub] };
   const guideModules = CLINICAL_GUIDES_REGISTRY.map(item => item.id);
   [...catalog.map(item => item.id), "atlasModule", "contrastiveModule", "dermoscopyAtlasModule", "evidenceStatus", "about", "nachsorgeModule", "inSituModule", "biopsyExcisionModule", ...guideModules].forEach(id => { screens[id] = [document.getElementById(id)]; });
-  let current = "home";
+  let current = "home", fromLab = false;
   function node(tag, content, parent, className) {
     const el = document.createElement(tag); if (content) el.textContent = content; if (className) el.className = className;
     if (parent) parent.appendChild(el); return el;
@@ -89,8 +90,8 @@
     renderHubs(); renderGuidesHub(); toolbar();
   }
   const patternSections = [
-    { featured: true, title: ["Start here", "Buradan başla", "Hier beginnen"], ids: ["guidedPatternModule"] },
-    { title: ["Foundations", "Temeller", "Grundlagen"], ids: ["patternModule", "patternContextModule", "subtleClueModule"] },
+    { featured: true, title: ["Start here", "Buradan başla", "Hier beginnen"], ids: ["patternLabModule"] },
+    { title: ["Foundations", "Temeller", "Grundlagen"], ids: ["guidedPatternModule", "patternModule", "patternContextModule", "subtleClueModule"] },
     { title: ["Comparisons", "Karşılaştırmalar", "Vergleiche"], ids: ["contrastLabModule", "mimicModule", "pinkCaseModule"] },
     { title: ["Case practice", "Vaka pratiği", "Fallpraxis"], ids: ["trainingModule", "caseModule", "quizModule"] }
   ];
@@ -103,6 +104,7 @@
     inflammatoryCaseModule: "M2 12h5l3-8 4 16 3-8h5",
     hairnailCasesModule: "M7 20V10a5 5 0 0 1 10 0v10M9 16.5a3 2 0 0 1 6 0M12 3v3M8 4.5l1.5 2M16 4.5l-1.5 2",
     quizModule: "M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6",
+    patternLabModule: "M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10",
     patternContextModule: "M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0",
     guidedPatternModule: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
     mimicModule: "M15 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M22 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0",
@@ -249,6 +251,13 @@
       : group === "reference"
         ? say("← Diagnoses", "← Tanılar", "← Diagnosen")
         : group === "home" ? say("← Home", "← Ana Sayfa", "← Start") : group === "learn" ? say("← Case Studio", "← Vaka Eğitimleri") : say("← Pattern Studio", "← Patern Eğitimleri");
+    // An exercise opened from the Pattern Recognition Lab offers the way back to it, until the reader picks another section.
+    if (current === "patternLabModule") fromLab = true;
+    else if (current === "patterns" || group !== "patterns") fromLab = false;
+    else if (fromLab) {
+      back.href = "#patternLabModule";
+      back.textContent = "← " + say(...catalog.find(entry => entry.id === "patternLabModule").title);
+    }
     label.textContent = item ? say(...item.tag) : guideItem ? say(...guideItem.title) : current === "guides" ? say("Clinical Guides", "Klinik Rehberler", "Klinische Leitfäden") : current === "atlasModule" ? "Docutis Atlas" : current === "contrastiveModule" ? say("Contrastive Learning", "Karşılaştırmalı Öğrenme", "Kontrastives Lernen") : current === "dermoscopyAtlasModule" ? say("Dermoscopy Atlas", "Dermoskopi Atlası", "Dermatoskopie-Atlas") : current === "reference" ? say("Search diagnoses", "Tanı Ara", "Diagnose suchen") : current === "nachsorgeModule" ? say("Follow-Up", "Tümör Takibi") : current === "inSituModule" ? say("In Situ Hunter", "In Situ Avcısı") : current === "biopsyExcisionModule" ? say("Biopsy & Excision", "Biyopsi ve Eksizyon") : say("About & Evidence", "Proje ve Kanıtlar");
     const title = document.getElementById("studioScreenTitle");
     if (title) {
@@ -264,7 +273,8 @@
         ? say("Hair and Nail Cases", "Saç ve Tırnak Vakaları", "Haar- und Nagelfalltraining")
         : label.textContent;
       document.title = moduleTitle + " | Docutis";
-    } else document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
+    } else if (current === "patternLabModule") document.title = say(...item.title) + " | Docutis";
+    else document.title = say("Docutis | Dermatology Reference Toolkit", "Docutis | Dermatoloji Eğitim ve Başvuru Kaynağı");
   }
   const caseGroups = {
     caseModule: ["cases"],
@@ -331,6 +341,7 @@
     });
   }
   const lazyScreens = {
+    patternLabModule: ["#patternLabApp", "DOCUTIS_LOAD_PATTERN_LAB", ["Loading…", "Yükleniyor…", "Wird geladen…"], ["The Pattern Recognition Lab could not load.", "Patern Tanıma Laboratuvarı yüklenemedi.", "Das Mustererkennungslabor konnte nicht geladen werden."]],
     focusModule: ["#focusApp", "DOCUTIS_LOAD_FOCUS", ["Loading Docutis Focus…", "Docutis Focus yükleniyor…", "Docutis Focus wird geladen…"], ["Docutis Focus could not load.", "Docutis Focus yüklenemedi.", "Docutis Focus konnte nicht geladen werden."]],
     atlasModule: ["#atlasApp", "DOCUTIS_LOAD_ATLAS", ["Loading Docutis Atlas…", "Docutis Atlas yükleniyor…", "Docutis Atlas wird geladen…"], ["Docutis Atlas could not load.", "Docutis Atlas yüklenemedi.", "Docutis Atlas konnte nicht geladen werden."]],
     contrastiveModule: ["#contrastiveApp", "DOCUTIS_LOAD_CONTRASTIVE", ["Loading contrastive comparisons…", "Karşılaştırmalı analiz yükleniyor…", "Kontrastive Vergleiche werden geladen…"], ["Contrastive comparisons could not load.", "Karşılaştırmalı analiz yüklenemedi.", "Kontrastive Vergleiche konnten nicht geladen werden."]],
