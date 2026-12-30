@@ -327,3 +327,20 @@ test("the local workbench drafts circles and numbered markers without approving 
     assert.equal(await js(`document.querySelectorAll("#wbStage .dv-roi-item").length`), 3);
   });
 });
+
+test("saved transfer must be independent of every pair and prior transfer, including aliases", () => {
+  const source = read("pattern-lab-app.js");
+  const body = source.slice(source.indexOf("function validRound("), source.indexOf("async function load()"));
+  const pairs = [["a","b"],["c","d"],["e","alias"],["f","g"]].map((ids,i) => ({
+    id: String(i), sides: ids.map(id => ({id}))
+  }));
+  const valid = require("node:vm").runInNewContext(body + ";validRound", {
+    pairs, pairById: id => pairs.find(p => p.id === id),
+    members: id => ["a","alias"].includes(id) ? ["a","alias"] : [id]
+  });
+  const s = {theme:"all",order:["0","1"],at:0,flip:false};
+  for (const transfer of ["a","alias","d","missing","e"]) {
+    assert.equal(valid({...s,transfer,used:[transfer]}),transfer === "e");
+  }
+  assert.equal(valid({...s,at:1,transfer:"e",used:["e","e"]}),false);
+});

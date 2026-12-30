@@ -66,6 +66,7 @@
       "Farklı bir lezyon, ipucu yok. Az önce karşılaştırdıklarını kullan.",
       "Eine andere Läsion, ohne Hinweise. Nutzen Sie den Vergleich von eben."
     ],
+    mixedTransfer: ["New topic. Describe this lesion independently.", "Yeni konu. Bu lezyonu bağımsız değerlendir.", "Neues Thema. Beurteilen Sie diese Läsion unabhängig."],
     noTransfer: [
       "No unused image is left. Continue with the transfer round.",
       "Kullanılmamış görüntü kalmadı. Transfer turuyla devam et.",
@@ -107,7 +108,7 @@
     uncertain: ["Cannot assess", "Değerlendirilemiyor", "Nicht beurteilbar"]
   };
 
-  let pairs = null, state = restore(), theme = state?.theme || "all", view = "home", notice = "", active = [], syncZoom = false, loadToken = 0;
+  let pairs = null, state = restore(), theme = state?.theme || "all", view = "home", notice = "", active = [], syncZoom = state?.syncZoom === true, loadToken = 0;
 
   /* ---- Session state: opaque record ids and the learner's own ticks, in the tab's shared Academy session. ---- */
   function restore() {
@@ -155,7 +156,7 @@
     const same = free.filter(item => item.topic === topic);
     Object.assign(state, {
       // Stored pairs list the melanoma first, so the order is drawn for each pair.
-      flip: Math.random() < 0.5, transfer: shuffle(same.length ? same : free)[0]?.id || "",
+      syncZoom, flip: Math.random() < 0.5, transfer: shuffle(same.length ? same : free)[0]?.id || "",
       step: 0, reached: 0, openB: false, openC: false, notes: { a: [], b: [], c: [] }
     });
     if (state.transfer) state.used.push(state.transfer);
@@ -175,13 +176,34 @@
     return { pair, a, b, c: pairs.flatMap(item => item.sides).find(side => side.id === state.transfer) || null };
   }
 
+  function validRound(s) {
+    if (!Array.isArray(s.used) || s.order.length > 5 || typeof s.flip !== "boolean" ||
+        typeof s.transfer !== "string" || s.used.length > s.at + Number(Boolean(s.transfer)) || (s.transfer && s.used.length !== s.at + 1) ||
+        (s.transfer && s.used.at(-1) !== s.transfer)) return false;
+    const seen = new Set();
+    const add = id => {
+      const ids = members(id);
+      if (ids.some(key => seen.has(key))) return false;
+      ids.forEach(key => seen.add(key));
+      return true;
+    };
+    for (const id of s.order) {
+      const pair = pairById(id);
+      if (!pair || (s.theme !== "all" && s.theme !== pair.theme) ||
+          !pair.sides.every(side => add(side.id))) return false;
+    }
+    const available = new Set(pairs.flatMap(pair => pair.sides.map(side => side.id)));
+    return s.used.every(id => available.has(id) && add(id)) &&
+      (Boolean(s.transfer) || [...available].every(id => seen.has(id)));
+  }
+
   async function load() {
     if (pairs) return;
     await Promise.all([window.DOCUTIS_LOAD_VIEWER(), window.DOCUTIS_LOAD_CASES(["contrastdata"])]);
     const playable = window.DOCUTIS_QUARANTINE?.playable || (() => true);
     pairs = window.DOCUTIS_CONTRAST_LAB.filter(pair => playable(pair.sides.map(side => side.image)));
     // Records can change between visits: drop a saved round that names a pair no longer available.
-    if (state && !(state.order.every(pairById) && Array.isArray(state.used) && (!state.transfer || lesions().c))) state = null;
+    if (state && !validRound(state)) state = null;
   }
   async function enter(resume) {
     const token = ++loadToken;
@@ -338,7 +360,7 @@
     heading(wrap, say(STEPS[step]));
     if (step === 3) {
       if (!state.openB) el(wrap, "p", "apl-prompt", say(W.compare));
-      const duo = window.DOCUTIS_VIEWER.createPair([imageOf(a, "A", true), imageOf(b, "B", state.openB)], { syncZoom, onSync: on => { syncZoom = on; } });
+      const duo = window.DOCUTIS_VIEWER.createPair([imageOf(a, "A", true), imageOf(b, "B", state.openB)], { syncZoom, onSync: on => { syncZoom = on; state.syncZoom = on; save(); } });
       active.push(duo);
       wrap.append(duo);
       seen(duo.viewers[0], a);
@@ -359,7 +381,7 @@
 
     const open = step === 2 || (step === 4 && state.openC);
     if (step === 0) el(wrap, "p", "apl-prompt", say(W.observe));
-    if (step === 4 && !open) el(wrap, "p", "apl-prompt", say(c ? W.transfer : W.noTransfer));
+    if (step === 4 && !open) el(wrap, "p", "apl-prompt", say(!c ? W.noTransfer : pairs.some(p => p.theme === pairById(state.order[state.at]).theme && p.sides.some(side => side.id === c.id)) ? W.transfer : W.mixedTransfer));
     const area = el(wrap, "div", "apl-work");
     if (step < 4) single(el(area, "div"), a, "A", open);
     else if (c) single(el(area, "div"), c, "C", open);
