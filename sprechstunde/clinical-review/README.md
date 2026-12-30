@@ -44,3 +44,9 @@ A saved review names the `sha256-v1` fingerprint of the exact content. After any
 - `register.awmf.org` refused automated access. Validity dates come from the guideline documents on `derma.de` and from the official G-BA report.
 - Three sources were read as abstracts only: the European melanoma guideline, the nail diagnostics comparison and the urticarial vasculitis study.
 - Checks find missing sources, spoilers and mismatches. They cannot tell whether a statement is clinically right.
+
+## Release safeguards
+
+The evidence queue has 30 candidates and 15 blocked cases. The archived kerion map is retained for source verification only. The workbench omits image addresses for all blocked records, including safety failures. The public site has a separate media quarantine.
+
+Only items ready for physician review can receive a positive local verdict. Record any requested changes while a question is open. Answering a question does not clear a hold. Update the underlying evidence and rebuild the review before reassessment. Open the workbench again to refresh guideline dates on an offline copy. Claims, consent notes and linked content versions participate in review matching. Earlier files may therefore show as outdated. Retain the original export for reference.

@@ -6,15 +6,33 @@ export const answers = ['ok', 'correction']
 export const verdicts = ['approved', 'approved_with_minor_corrections', 'changes_requested']
 const versionPattern = /^sha256-v1:[0-9a-f]{64}$/
 const filled = s => typeof s === 'string' && s.trim() !== ''
-const day = s => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s
+const day = s => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && Number.isFinite(Date.parse(s + 'T00:00:00Z')) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s
 const need = (ok, why) => { if (!ok) throw new TypeError(why) }
+
+// A saved offline copy can outlive the audit. Never relax a hold based on the device clock.
+export function refreshCurrency(data, date) {
+  const asOf = date > data.asOf ? date : data.asOf
+  const left = until => (Date.parse(until) - Date.parse(asOf)) / 86400000
+  data.expiry = data.sources.filter(s => s.validTo && left(s.validTo) <= data.expiryWarns)
+    .map(({ id, title, validTo }) => ({ id, title, validTo, status: validTo < asOf ? 'expired' : 'expiring' }))
+    .sort((a, b) => a.validTo.localeCompare(b.validTo))
+  for (const item of data.items) {
+    if (!item.state.startsWith('BLOCKED_') && item.nextExpiry && left(item.nextExpiry) <= data.expiryBlocks)
+      item.state = 'NEEDS_SOURCE_VERIFICATION'
+  }
+}
 
 export const checksFor = item => checks.filter(c => c !== 'image' || item.kind !== 'simulation')
 export const blank = item => ({ contentVersion: item.contentVersion, checks: {}, verdict: null, corrections: '', notes: '' })
 export const empty = () => ({ format, reviewer: { name: '', role: '' }, items: {}, decisions: {}, older: [] })
 
 // A saved review counts only for the exact content it was made on.
-export const current = (state, item) => state.items[item.id]?.contentVersion === item.contentVersion ? state.items[item.id] : null
+export const current = (state, item) => {
+  const r = state.items[item.id]
+  if (!r || r.contentVersion !== item.contentVersion) return null
+  if (r.verdict && (!verdicts.includes(r.verdict) || blockers(item, r, r.verdict).length)) return null
+  return r
+}
 export const outdated = (state, item) => Boolean(state.items[item.id] && !current(state, item))
 export const status = (state, item) => {
   const r = current(state, item)
@@ -52,13 +70,13 @@ export function blockers(item, r, verdict) {
     if (list.some(c => r.checks[c] !== 'ok')) out.push('all-checks')
     if (filled(r.corrections)) out.push('open-correction')
     if (verdict === 'approved_with_minor_corrections' && !filled(r.notes)) out.push('note')
-    if (item.state === 'BLOCKED_MEDIA' || item.state === 'BLOCKED_SAFETY') out.push('blocked')
+    if (item.state !== 'READY_FOR_PHYSICIAN_REVIEW') out.push('blocked')
   }
   if (!day(r.reviewDate)) out.push('date')
   return out
 }
 
-export function decide(state, decision, option, note = state.decisions[decision.id]?.note ?? '') {
+export function decide(state, decision, option, note = state.decisions[decision.id]?.version === decision.version ? state.decisions[decision.id].note : '') {
   need(option === null || decision.options.some(o => o.id === option), 'unknown option')
   const decisions = { ...state.decisions }
   if (option === null && !filled(note)) delete decisions[decision.id]
@@ -98,16 +116,16 @@ export function verifyPacket(packet, data) {
   const valid = [], stale = [], invalid = [], seen = new Set()
   for (const r of packet.items) {
     const item = data.items.find(i => i.id === r.id)
-    if (!item || seen.has(r.id) || !versionPattern.test(r.contentVersion ?? '')) { invalid.push(r.id); continue }
+    if (!item || item.kind !== r.kind || seen.has(r.id) || !versionPattern.test(r.contentVersion ?? '')) { invalid.push(r.id); continue }
     seen.add(r.id)
     if (r.contentVersion !== item.contentVersion) { stale.push(r.id); continue }
-    const sound = r.checks && Object.entries(r.checks).every(([k, v]) => checksFor(item).includes(k) && answers.includes(v)) && typeof r.notes === 'string' && typeof r.corrections === 'string'
+    const sound = r.checks && typeof r.checks === 'object' && !Array.isArray(r.checks) && Object.entries(r.checks).every(([k, v]) => checksFor(item).includes(k) && answers.includes(v)) && typeof r.notes === 'string' && typeof r.corrections === 'string'
     if (!sound || (r.verdict !== null && (!verdicts.includes(r.verdict) || blockers(item, r, r.verdict).length))) invalid.push(r.id)
     else valid.push(r.id)
   }
   for (const r of packet.decisions) {
     const d = data.decisions.find(x => x.id === r.id)
-    if (!d || seen.has(r.id) || (r.option !== null && !d.options.some(o => o.id === r.option))) { invalid.push(r.id); continue }
+    if (!d || typeof r.note !== 'string' || !versionPattern.test(r.version ?? '') || seen.has(r.id) || (r.option !== null && !d.options.some(o => o.id === r.option))) { invalid.push(r.id); continue }
     seen.add(r.id)
     ;(r.version === d.version ? valid : stale).push(r.id)
   }

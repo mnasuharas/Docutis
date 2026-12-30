@@ -17,6 +17,7 @@ function journey() {
   }
   try {
     if (sessionStorage.getItem('reload')) {
+      check('restored language', document.documentElement.lang === 'de' && el('#language').value === 'de')
       check('restored inbox', el('[data-group=waiting] button'))
       click('#advance')
       click('[data-group=ready] button')

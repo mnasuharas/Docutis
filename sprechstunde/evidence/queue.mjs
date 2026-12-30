@@ -12,7 +12,7 @@ export const targets = {
   'eczema-contact': ['Eczema and contact dermatitis', 4, 'One true contact dermatitis. No usable atopic, nummular or hand eczema'],
   'psoriasis-inflammatory': ['Psoriasis and inflammatory', 3, 'One psoriasis case, an infant. No adult plaque psoriasis with a published course'],
   infections: ['Infections', 4, 'No impetigo, wart, molluscum or onychomycosis record'],
-  hair: ['Hair', 2, 'Both are kerion. No usable alopecia areata, androgenetic or scarring alopecia'],
+  hair: ['Hair', 2, 'Only kerion remains. No usable alopecia areata, androgenetic or scarring alopecia'],
   nail: ['Nail', 2, 'Both are pigmented bands. No nail psoriasis, onychomycosis or nail lichen planus record'],
   pediatric: ['Pediatric', 2, 'No infantile eczema, haemangioma or molluscum record'],
   'urticaria-allergy': ['Urticaria and allergy', 2, 'The library holds no urticaria or angioedema case. Two neighbouring reactive eruptions only'],

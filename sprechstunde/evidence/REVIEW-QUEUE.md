@@ -13,12 +13,12 @@ Direct means the published diagnosis belongs to the category. Adjacent means it 
 | Eczema and contact dermatitis | 4 | 1 | 1 | 1 | 0 | 1 | 8 | 3 | One true contact dermatitis. No usable atopic, nummular or hand eczema |
 | Psoriasis and inflammatory | 3 | 7 | 0 | 5 | 2 | 1 | 8 | 8 | One psoriasis case, an infant. No adult plaque psoriasis with a published course |
 | Infections | 4 | 4 | 0 | 2 | 2 | 0 | 10 | 8 | No impetigo, wart, molluscum or onychomycosis record |
-| Hair | 2 | 2 | 0 | 2 | 0 | 1 | 12 | 12 | Both are kerion. No usable alopecia areata, androgenetic or scarring alopecia |
+| Hair | 2 | 1 | 0 | 1 | 0 | 2 | 12 | 12 | Only kerion remains. No usable alopecia areata, androgenetic or scarring alopecia |
 | Nail | 2 | 2 | 0 | 0 | 2 | 2 | 10 | 9 | Both are pigmented bands. No nail psoriasis, onychomycosis or nail lichen planus record |
 | Pediatric | 2 | 2 | 0 | 1 | 0 | 0 | 10 | 8 | No infantile eczema, haemangioma or molluscum record |
 | Urticaria and allergy | 2 | 0 | 2 | 0 | 2 | 0 | 14 | 6 | The library holds no urticaria or angioedema case. Two neighbouring reactive eruptions only |
 | Dermatological emergencies | 2 | 3 | 0 | 2 | 1 | 0 | 1 | 0 | No staphylococcal scalded skin or meningococcal record |
-| **Total** | 30 | 27 | 4 | 18 | 10 | 14 | 87 | 68 |  |
+| **Total** | 30 | 26 | 4 | 17 | 10 | 15 | 87 | 68 |  |
 
 ## Library candidates
 
@@ -27,41 +27,41 @@ Sorted by educational value (1 to 3, AI estimate), then evidence completeness (0
 | # | Case | Category | Fit | Value | Evidence | Reuse | Course | First thing to check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [case-b20261202-17](maps/case-b20261202-17.json) | Nail | direct | 3 | 8/8 | 3 | documented-follow-up | Lines are regularly spaced in the text and irregularly spaced in the Figure 2 legend |
-| 2 | [case-i20261224-03](maps/case-i20261224-03.json) | Hair | direct | 3 | 8/8 | 2 | serial-images | Hair regrowth is dated week 8 in the text and week 12 in the Figure 3 legend |
-| 3 | [case-b20261202-03](maps/case-b20261202-03.json) | Dermato-oncology | direct | 3 | 7/8 | 3 | documented-follow-up | The clinical course before presentation is patient-reported |
-| 4 | [case-b20261202-18](maps/case-b20261202-18.json) | Nail | direct | 3 | 7/8 | 3 | documented-follow-up | The drug link is the authors' judgement; no rechallenge or withdrawal data |
-| 5 | [case-e20261225-03](maps/case-e20261225-03.json) | Infections | direct | 3 | 7/8 | 3 | serial-images | The consent sentence is brief and does not mention images |
-| 6 | [case-e20261225-06](maps/case-e20261225-06.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 3 | serial-images | Direct immunofluorescence was nondiagnostic |
-| 7 | [case-e20261225-10](maps/case-e20261225-10.json) | Urticaria and allergy | adjacent | 3 | 7/8 | 3 | documented-follow-up | This is erythema multiforme, not urticaria. It is listed only as a neighbouring reactive eruption |
-| 8 | [case-i20261224-01](maps/case-i20261224-01.json) | Infections | direct | 3 | 7/8 | 3 | serial-images | The text says topical antifungal agents were stopped, although an antibiotic ointment is the only recent topical treatment described |
-| 9 | [case-i20261224-11](maps/case-i20261224-11.json) | Infections | direct | 3 | 7/8 | 3 | documented-follow-up | Immune testing was done during acute infection |
-| 10 | [case-i20261224-14](maps/case-i20261224-14.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 3 | serial-images | Classic coat-sleeve infiltrate was largely absent, so clinicopathological correlation carries the diagnosis |
-| 11 | [case-b20261202-02](maps/case-b20261202-02.json) | Dermato-oncology | direct | 3 | 7/8 | 2 | serial-images | The final visit is week 16 in the text but week 18 in the Figure 5 legend |
-| 12 | [case-i20261224-12](maps/case-i20261224-12.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 2 | documented-follow-up | Must not be taught as evidence that vaccination causes pemphigoid |
-| 13 | [case-i20261224-17](maps/case-i20261224-17.json) | Eczema and contact dermatitis | adjacent | 3 | 7/8 | 2 | serial-images | The diagnosis is scabies. The case is listed for the eczema category only as a mimic |
-| 14 | [case-i20261224-20](maps/case-i20261224-20.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 2 | serial-images | The first external biopsy was reported as fungal dermatitis without a pathogen |
-| 15 | [case-p20261225-09](maps/case-p20261225-09.json) | Hair | direct | 3 | 7/8 | 2 | serial-images | The itraconazole dose is printed implausibly and must not be copied into teaching material |
-| 16 | [case-e20261225-09](maps/case-e20261225-09.json) | Infections | direct | 3 | 6/8 | 3 | documented-follow-up | Calling the ulcer primary and the rash secondary is the authors' reading; dark-field or PCR of the ulcer is not reported |
-| 17 | [case-e20261225-14](maps/case-e20261225-14.json) | Urticaria and allergy | adjacent | 3 | 6/8 | 3 | documented-follow-up | This is a drug eruption, not urticaria. It is listed only as a neighbouring drug hypersensitivity case |
-| 18 | [case-e20261225-07](maps/case-e20261225-07.json) | Dermatological emergencies | direct | 3 | 6/8 | 1 | documented-follow-up | No virological test is reported and no underlying eczema was known, so this stays a clinical diagnosis |
-| 19 | [case-e20261225-17](maps/case-e20261225-17.json) | Dermatological emergencies | direct | 3 | 5/8 | 3 | serial-images | No histology is reported, and an antibiotic given at the same time remains a competing cause |
-| 20 | [case-g27-04](maps/case-g27-04.json) | Dermato-oncology | direct | 3 | 5/8 | 3 | none | Single case that departs from the usual pattern rule; the rule itself should be taught first |
-| 21 | [case-i20261224-10](maps/case-i20261224-10.json) | Eczema and contact dermatitis | direct | 3 | 5/8 | 3 | outcome-only | The eruption was in remission at the visit, so examination findings come from photographs |
-| 22 | [case-g27-01](maps/case-g27-01.json) | Dermato-oncology | direct | 2 | 8/8 | 3 | serial-images | Rare entity; the 9-year course is a single patient |
-| 23 | [case-b20261202-05](maps/case-b20261202-05.json) | Dermato-oncology | direct | 2 | 8/8 | 2 | serial-images | Mohs slides were not independently reviewed |
-| 24 | [case-p20261225-05](maps/case-p20261225-05.json) | Acne and rosacea | adjacent | 2 | 8/8 | 2 | serial-images | This is not acne or rosacea. It is listed only as a neighbouring facial follicular disease |
-| 25 | [case-e20261225-19](maps/case-e20261225-19.json) | Dermatological emergencies | direct | 2 | 7/8 | 3 | serial-images | Bacteria grew as well, so the dermatophyte was not the only organism |
-| 26 | [case-p20261225-08](maps/case-p20261225-08.json) | Psoriasis and inflammatory | direct | 2 | 7/8 | 3 | serial-images | The mucosa was not biopsied; only skin was |
-| 27 | [case-p20261225-16](maps/case-p20261225-16.json) | Psoriasis and inflammatory | direct | 2 | 7/8 | 2 | documented-follow-up | No histology; diagnosis rests on clinical and dermoscopic signs |
-| 28 | [case-e20261225-04](maps/case-e20261225-04.json) | Psoriasis and inflammatory | direct | 2 | 6/8 | 3 | serial-images | The after-image is dated 4 weeks in the Figure 2 legend but resolution is dated 4 months in the text |
-| 29 | [case-p20261225-14](maps/case-p20261225-14.json) | Dermato-oncology | direct | 2 | 6/8 | 3 | serial-images | Dates are approximate in the source |
-| 30 | [case-p20261225-11](maps/case-p20261225-11.json) | Pediatric | direct | 2 | 6/8 | 2 | serial-images | Uncontrolled new drug combination in a child; not a recommendation. Interaction of colchicine with fluconazole needs expert comment |
-| 31 | [case-p20261225-10](maps/case-p20261225-10.json) | Pediatric | direct | 1 | 5/8 | 2 | none | Clinical diagnosis without histology |
+| 2 | [case-b20261202-03](maps/case-b20261202-03.json) | Dermato-oncology | direct | 3 | 7/8 | 3 | documented-follow-up | The clinical course before presentation is patient-reported |
+| 3 | [case-b20261202-18](maps/case-b20261202-18.json) | Nail | direct | 3 | 7/8 | 3 | documented-follow-up | The drug link is the authors' judgement; no rechallenge or withdrawal data |
+| 4 | [case-e20261225-03](maps/case-e20261225-03.json) | Infections | direct | 3 | 7/8 | 3 | serial-images | The consent sentence is brief and does not mention images |
+| 5 | [case-e20261225-06](maps/case-e20261225-06.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 3 | serial-images | Direct immunofluorescence was nondiagnostic |
+| 6 | [case-e20261225-10](maps/case-e20261225-10.json) | Urticaria and allergy | adjacent | 3 | 7/8 | 3 | documented-follow-up | This is erythema multiforme, not urticaria. It is listed only as a neighbouring reactive eruption |
+| 7 | [case-i20261224-01](maps/case-i20261224-01.json) | Infections | direct | 3 | 7/8 | 3 | serial-images | The text says topical antifungal agents were stopped, although an antibiotic ointment is the only recent topical treatment described |
+| 8 | [case-i20261224-11](maps/case-i20261224-11.json) | Infections | direct | 3 | 7/8 | 3 | documented-follow-up | Immune testing was done during acute infection |
+| 9 | [case-i20261224-14](maps/case-i20261224-14.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 3 | serial-images | Classic coat-sleeve infiltrate was largely absent, so clinicopathological correlation carries the diagnosis |
+| 10 | [case-b20261202-02](maps/case-b20261202-02.json) | Dermato-oncology | direct | 3 | 7/8 | 2 | serial-images | The final visit is week 16 in the text but week 18 in the Figure 5 legend |
+| 11 | [case-i20261224-12](maps/case-i20261224-12.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 2 | documented-follow-up | Must not be taught as evidence that vaccination causes pemphigoid |
+| 12 | [case-i20261224-17](maps/case-i20261224-17.json) | Eczema and contact dermatitis | adjacent | 3 | 7/8 | 2 | serial-images | The diagnosis is scabies. The case is listed for the eczema category only as a mimic |
+| 13 | [case-i20261224-20](maps/case-i20261224-20.json) | Psoriasis and inflammatory | direct | 3 | 7/8 | 2 | serial-images | The first external biopsy was reported as fungal dermatitis without a pathogen |
+| 14 | [case-p20261225-09](maps/case-p20261225-09.json) | Hair | direct | 3 | 7/8 | 2 | serial-images | The itraconazole dose is printed implausibly and must not be copied into teaching material |
+| 15 | [case-e20261225-09](maps/case-e20261225-09.json) | Infections | direct | 3 | 6/8 | 3 | documented-follow-up | Calling the ulcer primary and the rash secondary is the authors' reading; dark-field or PCR of the ulcer is not reported |
+| 16 | [case-e20261225-14](maps/case-e20261225-14.json) | Urticaria and allergy | adjacent | 3 | 6/8 | 3 | documented-follow-up | This is a drug eruption, not urticaria. It is listed only as a neighbouring drug hypersensitivity case |
+| 17 | [case-e20261225-07](maps/case-e20261225-07.json) | Dermatological emergencies | direct | 3 | 6/8 | 1 | documented-follow-up | No virological test is reported and no underlying eczema was known, so this stays a clinical diagnosis |
+| 18 | [case-e20261225-17](maps/case-e20261225-17.json) | Dermatological emergencies | direct | 3 | 5/8 | 3 | serial-images | No histology is reported, and an antibiotic given at the same time remains a competing cause |
+| 19 | [case-g27-04](maps/case-g27-04.json) | Dermato-oncology | direct | 3 | 5/8 | 3 | none | Single case that departs from the usual pattern rule; the rule itself should be taught first |
+| 20 | [case-i20261224-10](maps/case-i20261224-10.json) | Eczema and contact dermatitis | direct | 3 | 5/8 | 3 | outcome-only | The eruption was in remission at the visit, so examination findings come from photographs |
+| 21 | [case-g27-01](maps/case-g27-01.json) | Dermato-oncology | direct | 2 | 8/8 | 3 | serial-images | Rare entity; the 9-year course is a single patient |
+| 22 | [case-b20261202-05](maps/case-b20261202-05.json) | Dermato-oncology | direct | 2 | 8/8 | 2 | serial-images | Mohs slides were not independently reviewed |
+| 23 | [case-p20261225-05](maps/case-p20261225-05.json) | Acne and rosacea | adjacent | 2 | 8/8 | 2 | serial-images | This is not acne or rosacea. It is listed only as a neighbouring facial follicular disease |
+| 24 | [case-e20261225-19](maps/case-e20261225-19.json) | Dermatological emergencies | direct | 2 | 7/8 | 3 | serial-images | Bacteria grew as well, so the dermatophyte was not the only organism |
+| 25 | [case-p20261225-08](maps/case-p20261225-08.json) | Psoriasis and inflammatory | direct | 2 | 7/8 | 3 | serial-images | The mucosa was not biopsied; only skin was |
+| 26 | [case-p20261225-16](maps/case-p20261225-16.json) | Psoriasis and inflammatory | direct | 2 | 7/8 | 2 | documented-follow-up | No histology; diagnosis rests on clinical and dermoscopic signs |
+| 27 | [case-e20261225-04](maps/case-e20261225-04.json) | Psoriasis and inflammatory | direct | 2 | 6/8 | 3 | serial-images | The after-image is dated 4 weeks in the Figure 2 legend but resolution is dated 4 months in the text |
+| 28 | [case-p20261225-14](maps/case-p20261225-14.json) | Dermato-oncology | direct | 2 | 6/8 | 3 | serial-images | Dates are approximate in the source |
+| 29 | [case-p20261225-11](maps/case-p20261225-11.json) | Pediatric | direct | 2 | 6/8 | 2 | serial-images | Uncontrolled new drug combination in a child; not a recommendation. Interaction of colchicine with fluconazole needs expert comment |
+| 30 | [case-p20261225-10](maps/case-p20261225-10.json) | Pediatric | direct | 1 | 5/8 | 2 | none | Clinical diagnosis without histology |
 
 ## Blocked library cases
 
 | Case | Category | Reason |
 | --- | --- | --- |
+| case-i20261224-03 | Hair | Minor. The consent statement mentions case details but does not name a guardian or cover images explicitly. Clinician review outstanding. Duration of griseofulvin. Hair regrowth is dated week 8 in the text and week 12 in the Figure 3 legend. Species unknown because culture was negative |
 | case-b20261202-11 | Dermato-oncology | The article says only that the photographs were taken with patient consent; consent to publication is not stated. The Docutis record says the article states consent to publish, which is stronger than the article. Three-year course with progression would make this valuable if the authors confirm consent |
 | case-b20261202-01 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved |
 | case-b20261202-04 | Dermato-oncology | The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved. The source reports no completed follow-up |

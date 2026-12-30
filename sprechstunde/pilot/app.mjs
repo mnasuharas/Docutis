@@ -10,6 +10,8 @@ const status = document.querySelector('#status')
 const key = 'docutis.sprechstunde.pilot.tab.v1'
 let session = fresh(), active = null, dispose, warning = false
 try {
+  const preferred = sessionStorage.getItem(key + '.language')
+  if (['de', 'tr', 'en'].includes(preferred)) language.value = preferred
   const saved = sessionStorage.getItem(key)
   if (saved) session = restore(saved)
 } catch { warning = true }
@@ -151,6 +153,7 @@ function show(id, question) {
 }
 home.onclick = () => show(null)
 language.onchange = () => {
+  try { sessionStorage.setItem(key + '.language', language.value) } catch { warning = true }
   const picks = [...app.querySelectorAll('input:checked')].map(input => input.value)
   show(active)
   for (const input of app.querySelectorAll('input')) if (picks.includes(input.value)) input.click()

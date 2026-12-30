@@ -1,7 +1,10 @@
-import { answered, answers, blockers, blank, checksFor, current, decide, edit, empty, exportPacket, progress, restore, select, status, verdicts, wordDiff } from './model.mjs'
+import { refreshCurrency, answered, answers, blockers, blank, checksFor, current, decide, edit, empty, exportPacket, progress, restore, select, status, verdicts, wordDiff } from './model.mjs'
 
 const data = JSON.parse(document.getElementById('data').textContent)
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-') }
+refreshCurrency(data, today())
 const words = {
+  expired: ['Abgelaufen am', 'Süresi doldu', 'Expired on'],
   title: ['Prüfplatz Sprechstunde', 'Sprechstunde inceleme', 'Sprechstunde review'],
   notice: ['KI-Entwurf. Nichts ist ärztlich freigegeben. Ihre Eingaben bleiben auf diesem Gerät.', 'Yapay zekâ taslağı. Hiçbir içerik hekim onaylı değil. Girdikleriniz bu cihazda kalır.', 'AI draft. Nothing is clinically approved. Your entries stay on this device.'],
   start: ['Start', 'Başlangıç', 'Start'], decide: ['Entscheiden', 'Kararlar', 'Decide'], content: ['Inhalte', 'İçerik', 'Content'], course: ['Verlauf', 'İzlem', 'Follow-up'], sources: ['Quellen', 'Kaynaklar', 'Sources'],
@@ -29,7 +32,7 @@ const enums = {
   'images-named': ['nennt Bilder', 'görselleri belirtiyor', 'mentions images'], 'images-not-named': ['nennt keine Bilder', 'görselleri belirtmiyor', 'does not mention images'], 'obtained-or-waived': ['nur „erteilt oder entfallen“', 'yalnızca “alındı veya muaf tutuldu”', 'only “obtained or waived”'], 'photographs-only': ['nur für die Aufnahme', 'yalnızca fotoğraf çekimi için', 'for taking photographs only'], 'study-only': ['nur für die Studie', 'yalnızca çalışma için', 'for the study only'], none: ['kein Satz gefunden', 'cümle bulunamadı', 'no statement found'],
   'partial-face': ['Teilgesicht', 'kısmi yüz', 'partial face'], mouth: ['Mund', 'ağız', 'mouth'], 'sensitive-site': ['sensible Region', 'hassas bölge', 'sensitive site'], minor: ['minderjährig', 'reşit değil', 'minor'], bystander: ['weitere Person', 'başka kişi', 'other person'], 'author-marks': ['eingedruckte Pfeile', 'basılı oklar', 'printed arrows'], 'panel-letters': ['Bildbuchstabe', 'panel harfi', 'panel letter'], background: ['Hintergrund', 'arka plan', 'background'], 'joined-photographs': ['zwei Fotos verbunden', 'iki fotoğraf birleşik', 'two photographs joined'],
   observed: ['Befunde und Angaben', 'Bulgular', 'Findings'], sourceInterpretations: ['Deutung der Autoren', 'Yazarların yorumu', 'Authors’ interpretation'], differentials: ['Differenzialdiagnosen', 'Ayırıcı tanılar', 'Differential diagnoses'], management: ['Vorgehen in der Publikation', 'Yayındaki yaklaşım', 'Published management'], timepoints: ['Verlauf', 'Seyir', 'Course'], limitations: ['Grenzen', 'Kısıtlar', 'Limitations'], educationalPossibilities: ['Lehrideen der KI', 'Yapay zekâ eğitim önerileri', 'AI teaching ideas'],
-  'all-checks': ['Erst alle Punkte mit „In Ordnung“ prüfen.', 'Önce tüm maddeleri “Uygun” olarak işaretleyin.', 'Mark every check as fine first.'], 'open-correction': ['Es sind noch Korrekturen eingetragen.', 'Hâlâ yazılı düzeltme var.', 'Corrections are still entered.'], 'correction-text': ['Bitte die Korrektur beschreiben.', 'Lütfen düzeltmeyi yazın.', 'Please describe the correction.'], note: ['Bitte eine Notiz eintragen.', 'Lütfen bir not yazın.', 'Please add a note.'], date: ['Bitte das Prüfdatum eintragen.', 'Lütfen inceleme tarihini girin.', 'Please enter the review date.'], blocked: ['Solange das Bild gesperrt ist, ist keine Zustimmung möglich.', 'Görsel kilitliyken onay verilemez.', 'No approval while the image is blocked.'],
+  'all-checks': ['Erst alle Punkte mit „In Ordnung“ prüfen.', 'Önce tüm maddeleri “Uygun” olarak işaretleyin.', 'Mark every check as fine first.'], 'open-correction': ['Es sind noch Korrekturen eingetragen.', 'Hâlâ yazılı düzeltme var.', 'Corrections are still entered.'], 'correction-text': ['Bitte die Korrektur beschreiben.', 'Lütfen düzeltmeyi yazın.', 'Please describe the correction.'], note: ['Bitte eine Notiz eintragen.', 'Lütfen bir not yazın.', 'Please add a note.'], date: ['Bitte das Prüfdatum eintragen.', 'Lütfen inceleme tarihini girin.', 'Please enter the review date.'], blocked: ['Freigabe gesperrt. Bitte zuerst den Prüfbedarf klären.', 'Onay kilitli. Önce açık inceleme gerekçesini giderin.', 'Approval is locked until the review issue is resolved.'],
   'acne-rosacea': ['Akne und Rosazea', 'Akne ve rozase', 'Acne and rosacea'], 'eczema-contact': ['Ekzem', 'Egzama', 'Eczema'], infections: ['Infektionen', 'Enfeksiyonlar', 'Infections'], 'psoriasis-inflammatory': ['Entzündlich', 'İnflamatuvar', 'Inflammatory'], hair: ['Haare', 'Saç', 'Hair'], nail: ['Nägel', 'Tırnak', 'Nails'], 'urticaria-allergy': ['Urtikaria und Allergie', 'Ürtiker ve alerji', 'Urticaria and allergy'], emergency: ['Notfälle', 'Acil', 'Emergencies'], 'dermato-oncology': ['Onkologie', 'Onkoloji', 'Oncology'], pediatric: ['Kinder', 'Çocuk', 'Paediatric']
 }
 const parts = { complaint: ['Beschwerde', 'Yakınma', 'Complaint'], question: ['Frage', 'Soru', 'Question'], answer: ['Antwort', 'Yanıt', 'Answer'], exam: ['Befund bei Untersuchung', 'Muayene', 'Examination'], actions: ['Handlung', 'Eylem', 'Action'], reasons: ['Begründung', 'Gerekçe', 'Reason'], feedback: ['Denkfrage vor der Auflösung', 'Sonuç öncesi düşünme sorusu', 'Reflection before the reveal'], result: ['Auflösung', 'Sonuç', 'Result'], oberarzt: ['Frage des Oberarztes', 'Kıdemli hekim sorusu', 'Senior question'], speaker: ['Kennzeichnung', 'Etiket', 'Label'], flawedInference: ['Fehlerhafte Aussage', 'Hatalı ifade', 'Flawed statement'], prompt: ['Aufgabe', 'Görev', 'Task'], hypothetical: ['Was wäre wenn', 'Ya şöyle olsaydı', 'What if'], discussion: ['Besprechung', 'Tartışma', 'Discussion'], befund: ['Befundtext', 'Bulgu metni', 'Documentation'], therapy: ['Therapiefragen', 'Tedavi soruları', 'Treatment questions'] }
@@ -78,14 +81,14 @@ const fold = (title, open, ...kids) => h('details', { open }, h('summary', {}, t
 function start() {
   const p = progress(state, data.items.filter(i => i.kind !== 'blocked-case'), data.decisions), tally = {}
   for (const i of data.items) tally[i.state] = (tally[i.state] ?? 0) + 1
-  const next = data.items.find(i => i.kind !== 'blocked-case' && status(state, i) !== 'done')
+  const next = data.items.find(i => i.state === 'READY_FOR_PHYSICIAN_REVIEW' && status(state, i) !== 'done')
   return [
     h('p', { class: 'lead' }, h('strong', {}, String(p.medical - p.medicalAnswered)), ' ', w('openMedical')),
     h('p', { class: 'row' }, h('button', { class: 'primary', onclick: () => go('decide') }, w('begin')), next && h('button', { onclick: () => go('item', next.id) }, w('next'))),
     h('p', { class: 'muted' }, `${p.done} / ${p.items} ${w('reviewed')}`, p.outdated ? ` · ${p.outdated} ${name('outdated')}` : ''),
     h('ul', { class: 'tiles' }, data.states.filter(s => tally[s]).map(s => h('li', {}, h('button', { onclick: () => { view.filters = { readiness: s }; go('content') } }, h('strong', {}, String(tally[s])), h('span', {}, name(s)))))),
     h('h2', {}, w('expiring')),
-    h('ul', { class: 'plain' }, data.expiry.map(x => h('li', {}, link(sourceOf(x.id).url, x.title), ` · ${w('validTo')} ${x.validTo}`))),
+    h('ul', { class: 'plain' }, data.expiry.map(x => h('li', {}, link(sourceOf(x.id).url, x.title), ` · ${w(x.status === 'expired' ? 'expired' : 'validTo')} ${x.validTo}`))),
     h('p', { class: 'muted small keys' }, w('help'))
   ]
 }
@@ -99,7 +102,7 @@ function decisions() {
       h('p', { class: 'question' }, L(d.question)), h('p', {}, L(d.why)),
       h('fieldset', {}, h('legend', { class: 'sr' }, L(d.question)), d.options.map(o => h('label', { class: 'option' },
         h('input', { type: 'radio', name: d.id, checked: saved?.option === o.id, onchange: () => { save(decide(state, d, o.id)); draw(false, `input[name="${d.id}"]:checked`) } }), h('span', {}, L(o.label))))),
-      area(w('notes'), state.decisions[d.id]?.note ?? '', v => save(decide(state, d, saved?.option ?? state.decisions[d.id]?.option ?? null, v))),
+      area(w('notes'), state.decisions[d.id]?.note ?? '', v => save(decide(state, d, saved?.option ?? null, v))),
       saved && h('button', { class: 'quiet', onclick: () => { save(decide(state, d, null, '')); draw(false) } }, w('clear')),
       (d.items.length > 0 || d.sources.length > 0) && h('p', { class: 'small' }, d.items.length > 0 && [w('concerns'), ': ', d.items.map((i, n) => [n ? ', ' : '', h('button', { class: 'linkish', onclick: () => go('item', i) }, i.replace('case-', ''))])],
         d.sources.map(s => [' · ', link(sourceOf(s).url, sourceOf(s).title)])))
@@ -149,7 +152,7 @@ const facts = item => fold(w('facts'), true, h('p', { class: 'small muted' }, w(
   Object.entries(item.facts).filter(([, rows]) => rows.length).map(([k, rows]) => [h('h3', {}, name(k)), h('ul', { class: 'plain', lang: 'en' }, rows.map(r => h('li', {}, typeof r === 'string' ? r : [r.when && h('b', {}, r.when, ': '), r.text, r.locator && h('span', { class: 'small muted block' }, r.locator)])))]))
 
 const media = item => item.media && fold(w('images'), true, item.media.map(i => h('figure', {},
-  item.kind === 'blocked-case' ? h('p', { class: 'warn' }, w('held')) : h('img', { src: i.src, alt: i.alt, loading: 'lazy', onerror: e => e.target.replaceWith(h('p', { class: 'warn' }, w('noImage'))) }),
+  !i.src || item.state.startsWith('BLOCKED_') ? h('p', { class: 'warn' }, w('held')) : h('img', { src: i.src, alt: i.alt, loading: 'lazy', onerror: e => e.target.replaceWith(h('p', { class: 'warn' }, w('noImage'))) }),
   h('figcaption', { class: 'small' }, h('dl', { class: 'rights' }, h('dt', {}, w('licence')), h('dd', {}, i.licence), h('dt', {}, w('consent')), h('dd', {}, name(item.consent)), h('dt', {}, w('privacy')), h('dd', {}, i.flags.length ? i.flags.map(name).join(', ') : '–')), h('p', { lang: 'en' }, i.attribution, ' ', link(item.source.url, w('source')))))))
 
 function form(item) {
@@ -185,11 +188,10 @@ function around(item) {
 }
 
 const course = () => [h('p', { class: 'muted' }, w('proposal')), h('ol', { class: 'cards' }, data.shortlist.map(s => h('li', { class: 'card' }, h('h2', {}, `${s.rank}. ${L(s.condition)}`), h('p', { class: 'meta' }, h('span', { class: 'chip' }, w(s.use === 'text-only' ? 'textOnly' : 'imagesPossible')), link(s.url, s.id)), h('p', {}, L(s.course)), h('p', {}, L(s.why)), h('p', { class: 'doubt' }, L(s.risk)))))]
-const sources = () => [h('ul', { class: 'cards' }, data.sources.map(s => h('li', { class: 'card' }, h('p', {}, link(s.url, s.title)), h('p', { class: 'small' }, s.version, ' · ', s.validTo ? `${w('validTo')} ${s.validTo}` : w('noDate'), s.access !== 'full text' && h('b', {}, ' · ', w('abstract'))), s.limits && h('p', { class: 'small muted', lang: 'en' }, s.limits)))),
+const sources = () => [h('ul', { class: 'cards' }, data.sources.map(s => h('li', { class: 'card' }, h('p', {}, link(s.url, s.title)), h('p', { class: 'small' }, s.version, ' · ', s.validTo ? `${w(s.validTo < today() ? 'expired' : 'validTo')} ${s.validTo}` : w('noDate'), s.access !== 'full text' && h('b', {}, ' · ', w('abstract'))), s.limits && h('p', { class: 'small muted', lang: 'en' }, s.limits)))),
   h('h2', {}, w('notCited')), h('ul', { class: 'plain small', lang: 'en' }, data.notCited.map(s => h('li', {}, h('b', {}, s.title), ` · ${s.version}. ${s.note}`)))]
 
 function share() {
-  const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-') }
   const say = text => { document.getElementById('shared').textContent = text }
   const packet = () => { try { return JSON.stringify(exportPacket(state, data, today()), null, 1) } catch { say(w('needName')); return null } }
   const box = h('textarea', { rows: 4, 'aria-label': w('importTitle') })

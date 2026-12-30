@@ -4,8 +4,8 @@
  "notice": "AI audit. No entry is a clinical approval.",
  "counts": {
   "visits": 12,
-  "realCases": 31,
-  "blockedCases": 14,
+  "realCases": 30,
+  "blockedCases": 15,
   "openLeads": 87,
   "blockedLeads": 7,
   "shortlist": 16,
@@ -54,7 +54,7 @@
    "missingInformation": [
     "sim-001-c05"
    ],
-   "contentVersion": "sha256-v1:856ba16c4f5714e48283360b17949fb4db1ae7f54c8110e86809effa82f9dc18",
+   "contentVersion": "sha256-v1:c4d1ea571915ad7a88192c7ddce97db4c09e4a4419495a0f1295beb0d65c5608",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -87,7 +87,7 @@
    "missingInformation": [
     "sim-002-c05"
    ],
-   "contentVersion": "sha256-v1:f33a6b8d784492959936a443e089100832be4c74ed865baad5b936b7352a79c3",
+   "contentVersion": "sha256-v1:319367ffaecd3f6c56bc324c236eefdf27e5f1b1f6d1911333310b68d4ea7c29",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -123,7 +123,7 @@
    "missingInformation": [
     "sim-003-c05"
    ],
-   "contentVersion": "sha256-v1:d265e5d7c5f4e08d6783c5e5fa8d1519ccdf6334b3db6385a3219ec478807eb3",
+   "contentVersion": "sha256-v1:4fb3401b548ec65a2b008e1293ce8c02496b020267aa10b05f196a88d507e3f7",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -159,7 +159,7 @@
    "missingInformation": [
     "sim-004-c04"
    ],
-   "contentVersion": "sha256-v1:25e2f7fa06be022330a2191a59dfeee45320013eac64d28726fc17d70c089199",
+   "contentVersion": "sha256-v1:c4859553280cb20a45b9c0fb268f9568fd3ab36a5f157f09341601045413d977",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -195,7 +195,7 @@
    "missingInformation": [
     "sim-005-c05"
    ],
-   "contentVersion": "sha256-v1:0168b25788dd04b7a610b46b8941f83df12513ac6bd929d47ad0b9ac65699575",
+   "contentVersion": "sha256-v1:440e4df082a7417fe8505168e9c3dfec68589df431412d1d2923edd897f6a5f3",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -229,7 +229,7 @@
    "missingInformation": [
     "sim-006-c05"
    ],
-   "contentVersion": "sha256-v1:313027e608752c9802dc39260d5e4f900b45b10b81f94ca8dd94081dfdec2612",
+   "contentVersion": "sha256-v1:5bb12bdef113992848f942cd1222e00559997be84bd46994143cc07f09d2343f",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -266,7 +266,7 @@
    "missingInformation": [
     "sim-007-c04"
    ],
-   "contentVersion": "sha256-v1:bf39c4af2fde4196568bbd534af02125e4ef95f091ade5374faf3b11c8aa16f1",
+   "contentVersion": "sha256-v1:a0e0db3e2b2532d99a0ffa6944cb420f2111579ce06151355a8f5cf0db313f17",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "urgency": "high",
    "decisions": [
@@ -309,7 +309,7 @@
    "missingInformation": [
     "sim-008-c05"
    ],
-   "contentVersion": "sha256-v1:c684a7232efae87d77a95e02dfc90c7c271e2cab5c1787d83fa4cf8d5f70d0de",
+   "contentVersion": "sha256-v1:058e22e2b3f8f1e2db5b91d257f2bd89daa8c9649dd295456fcff83fde41b627",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -341,7 +341,7 @@
    },
    "safetyConcerns": [],
    "missingInformation": [],
-   "contentVersion": "sha256-v1:0d20e06dd85076951b71f8a80468d788c65cb4dbe1de58d7c41b214e9270bbac",
+   "contentVersion": "sha256-v1:4ed17a6111e35ec620787cecad3e69bfe1ceefc56d5af898847240c58c06ef10",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -377,7 +377,7 @@
    "missingInformation": [
     "sim-010-c05"
    ],
-   "contentVersion": "sha256-v1:31fe48eaa929c101f7c86c116c16afe703bf733e6dd26ba3c269fd6def457172",
+   "contentVersion": "sha256-v1:605db4f0ff2aa99596f9135817d41816fc02a95e6d9e52e70dbd9aa8e14c9d1d",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "high",
    "decisions": [
@@ -416,7 +416,7 @@
    "missingInformation": [
     "sim-011-c05"
    ],
-   "contentVersion": "sha256-v1:9310fe9c0696b0db64b29f81c651c2148bdc1e9cedb95e6d131a51d06bbdcadb",
+   "contentVersion": "sha256-v1:dc21ab3660421f6a2438555309119764b0d82c98c368fdb8093d2719a92e3c43",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -454,7 +454,7 @@
    "missingInformation": [
     "sim-012-c06"
    ],
-   "contentVersion": "sha256-v1:51d0358087f9d8d33db326d3236ea4a41371b34efe8fab1ab42363849040f47e",
+   "contentVersion": "sha256-v1:7097d05d99062e049b1cbdee2deecfe3a2fa56c7c61dd5234bfb20f2ef7af5cc",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "high",
    "decisions": [
@@ -491,7 +491,7 @@
     "No follow-up beyond week 16 to 18"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:9b903d43d5596a1f840e1b4e1c4367f3c4c4b233819dc35c73845901b90bdd94",
+   "contentVersion": "sha256-v1:157e7d8c5a34dea918b03fbb2ab4c270c1b07c59916f659019b7143495c09261",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -528,7 +528,7 @@
     "No long-term follow-up"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:10e3164dedcfa365b84841535db7e41cbf023bf08dadec3cee546c96abbf9929",
+   "contentVersion": "sha256-v1:a8bc0b27e71343cdbd1a242af8201074b7506e18a36af8ec6a9b1b7f2c702cb4",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -565,7 +565,7 @@
     "No earlier images of the lesion"
    ],
    "followUp": "none",
-   "contentVersion": "sha256-v1:6982de2e0a44223d1013ede2c3300084da7701ca43da01167b5d08fc78d9d18b",
+   "contentVersion": "sha256-v1:022c739aa5bba728614dea29f2487d9b49795988794e6786c41ad3606cb25851",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [
@@ -601,7 +601,7 @@
     "No named differential diagnoses for this patient beyond a benign pattern"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:e5920d026f206dc85bec79e70ed9314004a16e4db94d082ef3edae14b0b92833",
+   "contentVersion": "sha256-v1:2fe766ecc19d80686d43b9b4de57b05072bc35a7ccddb5d496977bd87e48fd72",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -639,7 +639,7 @@
     "No dermoscopy"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:c2e3fad1e8398e67d548153f080598437c75f32ac7c54dcbc60efcbd4eda7ba2",
+   "contentVersion": "sha256-v1:780a2ee1cf22c8a2e14232642b81947662fb3955ffa2f3b0d6eccad028eaf030",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -675,7 +675,7 @@
     "No genetic analysis"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:a365e184551dedc0c1931a20702299c666ffdb00939a6ff9dc2386cb3908633a",
+   "contentVersion": "sha256-v1:27b0b6842fb4d25c414dfbd26412b5425dc396f546781c88f61bc9bd2381ccde",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -709,7 +709,7 @@
     "No mite density count"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:3cfb9f10b682f8f997b77148b2a90ece6273fe4d822428890e72fb88c41884a8",
+   "contentVersion": "sha256-v1:36f38b64258b7e81caa1633a170ff7b97782b16548d284bb9ca974d11fe9c764",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -746,7 +746,7 @@
     "No explicit list of differential diagnoses"
    ],
    "followUp": "outcome-only",
-   "contentVersion": "sha256-v1:66e09be5b22eedc64f33bfaa2e4843e933d6010ea89492c8cf07f3d1a2352750",
+   "contentVersion": "sha256-v1:a947c0aea4adf60045af2fdab5569fa20df59209ebf05e547dde110c937a1253",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -782,7 +782,7 @@
     "No follow-up beyond 2 weeks"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:71d7286a3eb1a989d2732942350d056e222ecd093733e1a847c18a8a0c4093e8",
+   "contentVersion": "sha256-v1:899bd56a3c6301a0dec3ad50fe33b83a07a524329c510765f04051544f90dde6",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [
@@ -819,7 +819,7 @@
     "Names of the topical steroids"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:e83eabffe0f80e2dad5016b02fb0288b317c9bcff45038d813c55a2b81918f12",
+   "contentVersion": "sha256-v1:b2d5361008fc3690ddb3d4d9398424b028b0c20156dbf052a96fe1cd6190650a",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -857,7 +857,7 @@
     "No fungal culture reported"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:5ccfbe2e13d086d9ac08248295b4d64b491820e865414ef27ce9351f49451414",
+   "contentVersion": "sha256-v1:e4eed35ded70c1471cfc00220f7afe2db24fe487c5ff26690da78efbed4a809e",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -893,7 +893,7 @@
     "No image of the genital findings"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:b16238f66aa13b99bd2ebc6cc548d8a93246d33783ae96621b98ec841f9cc67e",
+   "contentVersion": "sha256-v1:b5e0637b58844ea98c29f6d7923ea5eba19542c74a0621c63f1db3bb9f39b71c",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -932,7 +932,7 @@
     "No explicit differential list for patient 2"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:fa3f07e4f13375c302312de04d824d783c53fe472290b14ee2d56ea0d0748455",
+   "contentVersion": "sha256-v1:85c4c7029c8eefd0bac9b2e82f288e6a19820db537d1a73db4fb40fdd585749a",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -966,7 +966,7 @@
     "Dates of relapse and final follow-up"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:65d46f32d16be4e42285e34e553c39d282b293cd6febc48a7d9bc9c38b4249da",
+   "contentVersion": "sha256-v1:2a21c6ec5907cd5a9380bf25d85586185af9f483fffa271cb89cc0470bccd395",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1000,7 +1000,7 @@
     "Exact dates between admissions"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:dcd5c9710eb518d76302298de1c44188d18ebab175d021abe7cd695d583f15a0",
+   "contentVersion": "sha256-v1:fdfd599e90a7441d7a6aab572436f5128410b7d22d3bd0bbcc0da8f33fe97a65",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -1039,7 +1039,7 @@
     "No follow-up photographs"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:1d57b2936758e100138e977e13bacc8c4fe3e1326fae11485874379c31eb505b",
+   "contentVersion": "sha256-v1:5a297d978b58b32ea1b2e6af271d7f68b1c76e189e23b32d37fd0c73398d7884",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "low",
    "decisions": [
@@ -1075,7 +1075,7 @@
     "No follow-up after treatment ended"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:a26bd584df33520363d52afa83eb56b6d317e2821828842af197636e0a592502",
+   "contentVersion": "sha256-v1:f4c55893fded225fe18c90c75a11e7f4b1d0ec80aa36595fffc19255aa6fba48",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -1109,7 +1109,7 @@
    "safetyConcerns": [],
    "missingInformation": [],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:d743fa24ba97d154929f6259456fe1ff9c8545687c82857da20b8749ebb27098",
+   "contentVersion": "sha256-v1:b9e34ca743b394918cf0b64cdc3a73690a3bd10f25fb882b658ec1b7b54d91e3",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -1145,7 +1145,7 @@
     "No healing photographs"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:870c44dd1a1962dbc4fb2177d718c21e17c35542c03bc22138d0a69c75532df9",
+   "contentVersion": "sha256-v1:8d06d3252ea1c1726c74b1399ab2454edb76841d654fd4846e4135a23a937d8f",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -1182,7 +1182,7 @@
     "No follow-up photographs"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:c05dfefe354314b466137fe2430501a2707b0a6e9e7dcd71009348a0a11d836a",
+   "contentVersion": "sha256-v1:63ac2da54d4decc989381725b2baeecf4c87913955eb5445c220ad37dd118ec2",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1190,7 +1190,7 @@
   },
   {
    "id": "case-i20261224-03",
-   "kind": "real-case",
+   "kind": "blocked-case",
    "topic": "hair",
    "evidenceType": "published case report, confirmation: laboratory_test",
    "sources": [
@@ -1213,17 +1213,27 @@
    },
    "safetyConcerns": [],
    "missingInformation": [
-    "Duration of griseofulvin"
+    "Minor. The consent statement mentions case details but does not name a guardian or cover images explicitly",
+    "Clinician review outstanding",
+    "Duration of griseofulvin",
+    "Hair regrowth is dated week 8 in the text and week 12 in the Figure 3 legend",
+    "Species unknown because culture was negative"
    ],
-   "followUp": "serial-images",
-   "contentVersion": "sha256-v1:49904b579c8677ddc2931993ad614576bba549d7d33f59b81103b032ba8a718d",
+   "followUp": null,
+   "contentVersion": "sha256-v1:832d28c055cb472a6da19c98cf4294a67c118c0891b03d90bac2df2a822c01c1",
    "state": "BLOCKED_MEDIA",
    "urgency": "high",
    "decisions": [
     "D09",
     "D12"
    ],
-   "reasons": []
+   "reasons": [
+    "Minor. The consent statement mentions case details but does not name a guardian or cover images explicitly",
+    "Clinician review outstanding",
+    "Duration of griseofulvin",
+    "Hair regrowth is dated week 8 in the text and week 12 in the Figure 3 legend",
+    "Species unknown because culture was negative"
+   ]
   },
   {
    "id": "case-p20261225-09",
@@ -1255,7 +1265,7 @@
     "A corrected dose from the authors"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:d2c0491cca9dccfcaa817c07816372f0f4b6bc207f84b577febd663caa490b20",
+   "contentVersion": "sha256-v1:5c661151d2723bd793f006e2b8d97b0dc9851ed16c0c3ba6192443f3455200b7",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1290,7 +1300,7 @@
     "Dermoscopic description in the text"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:ec212dcf5dc4de7ff69682b1f1706d876d1bf72a5d682b3741cd320614962902",
+   "contentVersion": "sha256-v1:95ea8d4698c7544441835a249100b5948ecc4895de2f4861e8a8a2916ffc87c7",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1324,7 +1334,7 @@
     "Image of the recurrent band"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:18776684c0538b0557bf594f7e6976070d9536731c265879f3a43bdf89622fc5",
+   "contentVersion": "sha256-v1:1d4e5b48007d9efdd1ecf7eb47a45a8c4da647849ef0c948482a5ec687713fbf",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1359,7 +1369,7 @@
     "No later images"
    ],
    "followUp": "none",
-   "contentVersion": "sha256-v1:5699dd1f4982e98891929042527cf52f86f626d25a6858098aba6a60cddeb47f",
+   "contentVersion": "sha256-v1:b3bce8b0982b7c19b52489ab41b9070ab9f6c419d62b3dd1059f870f8a0b5f5c",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1396,7 +1406,7 @@
     "Differential diagnosis for this child"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:012d8233cb2fb2d1e993657c8cf105996c87313b3fb7f0d3de49ff1e7b1ab483",
+   "contentVersion": "sha256-v1:1f33987cad558bf0caa07b4b81630c53fb0aad3468e1f5217f11cf4e4a9b9d90",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1431,7 +1441,7 @@
     "No explicit differential list"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:da105d3103bd4eca70631c49154666c29dc0a7053429ceef58df95a4892cee08",
+   "contentVersion": "sha256-v1:9203526ea28d152e43ab77cd0061599ef95ee32a398918e32f0d807bd5cbac11",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1467,7 +1477,7 @@
     "No follow-up photograph"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:fb5a7941cc6e41e40d71a44c310cf184ec697cd357366af514548c16becebcc2",
+   "contentVersion": "sha256-v1:f94093f18915d228c2d31990d3093a0c1ee41f0130ffad18907f95519d6098a1",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1502,7 +1512,7 @@
     "Explicit differential diagnosis"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:94463e35388c93825713d346884619ed4cc830158237c1c1676c1330ba2ebb5d",
+   "contentVersion": "sha256-v1:e226dc8c3777f7d464ac0272c59df1a0aec4a874d203d46bec30e2659aadb2c1",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1536,7 +1546,7 @@
     "No image of the healed graft"
    ],
    "followUp": "serial-images",
-   "contentVersion": "sha256-v1:6de2f53378d82112ca3052580ff919206824a70dc7cd900a955a457cd564b625",
+   "contentVersion": "sha256-v1:cc8ea98997c2a53793cefe2165195a2ac1530799788fe021fdfa125380e21bd0",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "medium",
    "decisions": [
@@ -1573,7 +1583,7 @@
     "Differential diagnosis"
    ],
    "followUp": "documented-follow-up",
-   "contentVersion": "sha256-v1:9fbd68de82be9387673720318affc34aeaff7a1179102a64ed62ed5d3cbb201d",
+   "contentVersion": "sha256-v1:959aa69c8909d7b59a284e3ab724f12d87d4dea651f0e3f2be6c3995bf126a84",
    "state": "READY_FOR_PHYSICIAN_REVIEW",
    "urgency": "low",
    "decisions": [],
@@ -1609,7 +1619,7 @@
     "Three-year course with progression would make this valuable if the authors confirm consent"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:105d73e1e7ee9e0e677b5decfd17c389f78e8e3717c64202b54656a24107176e",
+   "contentVersion": "sha256-v1:1a0f0dd858e01ef35b69e4455738103172615630039fee8ef75b80895455830b",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1647,7 +1657,7 @@
     "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:13f926f71cd280606323589370690b8ca5346180783099ce1184e461a122e5db",
+   "contentVersion": "sha256-v1:a566ac0c43c9e321a8648d4fc042ac6641bdd42875f2c55ba339ca95fa21c9d2",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1684,7 +1694,7 @@
     "The source reports no completed follow-up"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:762da3b6700a66278c0b3bb5e38f084dd6e96130aa6920bb212b382abd8faa66",
+   "contentVersion": "sha256-v1:fb96993fe906ec25e7584ae6cd36db0b78068849979ec4c74caac0be4e82156f",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1721,7 +1731,7 @@
     "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:e7779803e017ac2a47d21beb92ab03362ebd1bfb2743553554904f8f0a5ba38e",
+   "contentVersion": "sha256-v1:86916eb6d25346eab45209118bf6567ac2269a29657c0d1b4efa04d7994b817d",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1758,7 +1768,7 @@
     "The Docutis record says consent was obtained, which is stronger than the article"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:843592fea7924ba31fe18f0062f2e2a39c859d7f45573a54ab82a36b6cf08a60",
+   "contentVersion": "sha256-v1:b535ef11cd0c672d4fea771f9d482d15ac7352e1f83449d975a6265917dfcc52",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1795,7 +1805,7 @@
     "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:307b95276cd8a65e51556267b119f916c1c2162a5e4348e0f837449705f5e70a",
+   "contentVersion": "sha256-v1:deb5a6c71149716e9a91164718b51da6d909216f0cf0018da04ac999b9cb6d49",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1832,7 +1842,7 @@
     "The article text on PMC names CC BY 3.0, while the publisher PDF checked on 2026-11-30 and the Docutis record name CC BY 4.0: confirm the licence version with the publisher"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:d139920f7d6a0f32d7a1f02b95bced29c74fb11fe6b1826684e7c90b970f06d9",
+   "contentVersion": "sha256-v1:1bd6660344d0a9d1a181f7c71c27f4d86e946c2e3dc05add999a6ea25fc22d50",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1870,7 +1880,7 @@
     "Article reopened on 2026-12-30: the consent sentence is unchanged"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:8074537d2b80e4fd8302fbdce630f9d84b2b7c88ea36c2248266e49d3b36de33",
+   "contentVersion": "sha256-v1:9c6e37dd2b524f3725183ad57a38dad4060d39bc22698c6b02d3b15c0c1d640e",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1907,7 +1917,7 @@
     "No consent sentence is printed in the article"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:a865b45449a7d3a2b375860223e15cec3a96cc876ae1d4863ffb71f0d7d78bf7",
+   "contentVersion": "sha256-v1:6dfddd4220c918cddf64c5fa0f63e0e23bab893800c69af6ae3b47ca483249bc",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1944,7 +1954,7 @@
     "Published follow-up would make this valuable if consent can be confirmed with the authors"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:73a7579ec38e460b3aada24bbf765e26529ae9d7868000c960c50ae9653e228c",
+   "contentVersion": "sha256-v1:7b973eac12e7498b2470700fa502d1ab758e0dacb5ff4be46fef7653acebfe64",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1982,7 +1992,7 @@
     "Published follow-up would make this valuable if consent can be confirmed with the authors"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:dc743693056b5a56e2b4fee8ee08dd3eca5a6fbbdb263e5a2890dea85ff6b265",
+   "contentVersion": "sha256-v1:c04b48a2871b3cd863daefab32b4c321898f21215de61b63122026efb756f2d2",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2020,7 +2030,7 @@
     "Cross-sectional study: no individual history or follow-up is published for this patient"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:d7ec5dad8974bde1cdcb89fef7f4d92fb571b598122e5d68a3e30370ef1311ca",
+   "contentVersion": "sha256-v1:75b98c2e3ff8b1fecb6006a88fed60f734ab0121a302b3e1e064e139909a5f6e",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2058,7 +2068,7 @@
     "No individual history or follow-up is published for this patient"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:45de6c692c41f6ae56ac61253cd9081fb7d453eb57acd12b5bf48c014f79cba6",
+   "contentVersion": "sha256-v1:9357297043a11f85f388f4bb9a179a34f1abaf45568ce4b1128b2092a53f3fee",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2096,7 +2106,7 @@
     "No individual history or follow-up is published for this patient"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:fc4d6cf0921baeb1e4a48ab468d858223b8ddd6d2342ef055c7b86ebc29ae2be",
+   "contentVersion": "sha256-v1:6f9b2ab8f868d0460a8e996feb854f07a8deb7a9c014f6ff9bab532d5d46e5ec",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2714,7 +2724,7 @@
    "imageId": "img-i20261224-03-clinical",
    "caseId": "case-i20261224-03",
    "type": "clinical",
-   "blocked": false,
+   "blocked": true,
    "copyright": {
     "licence": "CC BY 4.0",
     "allowed": true,
@@ -2738,7 +2748,7 @@
    "imageId": "img-i20261224-03-dermoscopy",
    "caseId": "case-i20261224-03",
    "type": "dermoscopy",
-   "blocked": false,
+   "blocked": true,
    "copyright": {
     "licence": "CC BY 4.0",
     "allowed": true,

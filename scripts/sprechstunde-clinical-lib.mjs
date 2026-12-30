@@ -63,12 +63,18 @@ const beforeReveal = path => /^(complaint|exam|feedback|history|actions|reasons)
 
 export function contentVersion(m, id) {
   const visit = m.simulations.find(d => d.id === id)
+  const questions = m.decisions.decisions.filter(d => d.items.includes(id))
   if (visit) {
     const { checkedOn, ...proof } = m.evidence[id]
-    return fingerprint({ visit, companion: m.companions[id], proof })
+    const claims = m.claims.filter(c => c.simId === id)
+    const sources = m.sources.sources.filter(s => sourceIds(m, id).includes(s.id)).map(({ checkedOn, ...source }) => source)
+    return fingerprint({ visit, companion: m.companions[id], proof, claims, sources, questions })
   }
   const row = m.candidates.find(c => c.caseId === id), map = m.maps.find(x => x.caseId === id)
-  return fingerprint({ row, map: map ?? null, record: m.records[id].fingerprint })
+  const media = m.records[id].images.map(i => ({ id: i.id, note: m.media.images[i.id],
+    hidden: m.quarantine.hidden.includes(i.src), review: m.quarantine.review.includes(i.src) }))
+  return fingerprint({ row, map: map ?? null, record: m.records[id].fingerprint, questions, media,
+    note: m.cases.cases[id], consent: m.media.consentScope[id], guardian: m.media.guardianConsent[id] })
 }
 
 export const daysLeft = (until, today) => Math.round((Date.parse(until) - Date.parse(today)) / 864e5)
@@ -249,7 +255,7 @@ export function check(m, today, run = replay) {
       if (!allowedLicences.includes(i.license)) error('media-licence', c.caseId, `${i.id}: ${i.license}`)
       if (!i.attribution?.trim() || !i.sourceUrl) error('media-licence', c.caseId, i.id + ' has no attribution or source')
     }
-    if (map.priority.minor && !m.media.guardianConsent[c.caseId]) error('media-consent', c.caseId, 'guardian consent is not recorded for a minor')
+    if (map.priority.minor && !['named', 'generic sentence'].includes(m.media.guardianConsent[c.caseId])) error('media-consent', c.caseId, 'guardian consent is not recorded for a minor')
     const note = m.cases.cases[c.caseId]
     if (!note) error('missing-language', c.caseId, 'no summary in three languages')
     else { label(note.diagnosis, c.caseId, 'diagnosis'); label(note.check, c.caseId, 'check'); if (note.contradiction) label(note.contradiction, c.caseId, 'contradiction') }
@@ -345,12 +351,13 @@ export function build(m, today) {
     }, { evidence: 'AUTOMATED_CHECKS_PASSED', image }, blocked ? c.gaps : []))
   }
   const tally = (rows, f) => rows.reduce((o, r) => ({ ...o, [f(r)]: (o[f(r)] ?? 0) + 1 }), {})
+  const held = new Set(items.filter(i => i.state.startsWith('BLOCKED_')).map(i => i.id))
   const media = m.candidates.flatMap(c => m.records[c.caseId].images.map(i => ({
-    imageId: i.id, caseId: c.caseId, type: i.type, blocked: c.disposition === 'blocked',
+    imageId: i.id, caseId: c.caseId, type: i.type, blocked: held.has(c.caseId),
     copyright: { licence: i.license, allowed: allowedLicences.includes(i.license), attribution: Boolean(i.attribution?.trim()), modifications: i.modificationStatus },
     consent: { scope: m.media.consentScope[c.caseId], guardian: m.media.guardianConsent[c.caseId] ?? null },
     privacy: { quarantine: m.quarantine.hidden.includes(i.src) ? 'hidden' : m.quarantine.review.includes(i.src) ? 'review' : 'none', flags: m.media.images[i.id]?.flags ?? [], note: m.media.images[i.id]?.note ?? '' },
-    visual: c.disposition === 'blocked' ? 'not inspected' : 'inspected by AI on ' + m.media.inspectedOn
+    visual: c.disposition === 'blocked' && !m.media.images[i.id] ? 'not inspected' : 'inspected by AI on ' + m.media.inspectedOn
   })))
   const inventory = {
     schemaVersion: 1, asOf: today, notice: 'AI audit. No entry is a clinical approval.',

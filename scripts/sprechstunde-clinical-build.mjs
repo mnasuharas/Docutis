@@ -4,7 +4,7 @@
 // Without --write it compares the stored files with the content and changes nothing.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { build, fingerprint, labels, load, reviewDir, states } from './sprechstunde-clinical-lib.mjs'
+import { build, fingerprint, labels, load, reviewDir, states, expiryBlocks, expiryWarns } from './sprechstunde-clinical-lib.mjs'
 
 const part = name => readFileSync(new URL(name, reviewDir), 'utf8')
 const L = (de, tr, en) => ({ de, tr, en })
@@ -17,12 +17,13 @@ export function workbenchData(m, { items, manifest, inventory }) {
     if (i.kind === 'simulation') {
       const d = m.simulations.find(x => x.id === i.id), places = new Map()
       for (const r of Object.values(m.evidence[i.id].fields).flat()) places.set(r.url + r.locator, { id: key.get(r.url), locator: r.locator })
-      return { ...base(i), title: strip(d.complaint), content: Object.entries(labels(d, m.companions[i.id])), places: [...places.values()],
+      return { ...base(i), nextExpiry: i.guidelineCurrency.nextExpiry, title: strip(d.complaint), content: Object.entries(labels(d, m.companions[i.id])), places: [...places.values()],
         claims: m.claims.filter(c => c.simId === i.id).map(({ id, class: c, text, strength, sources }) => ({ id, class: c, text, strength, sources })),
         changes: m.original?.visits[i.id] ? { reason: m.changes.visits[i.id].reason, main: m.changes.visits[i.id].main, fields: m.original.visits[i.id] } : null }
     }
     const row = m.candidates.find(c => c.caseId === i.id), record = m.records[i.id], map = m.maps.find(x => x.caseId === i.id), note = m.cases.cases[i.id]
-    const images = record.images.map(x => ({ id: x.id, src: map ? '../../' + x.src : null, alt: map ? x.alt : '', licence: x.license, attribution: x.attribution, flags: media.get(x.id).privacy.flags }))
+    const visible = map && !i.state.startsWith('BLOCKED_') && record.images.every(x => media.get(x.id)?.blocked === false)
+    const images = record.images.map(x => ({ id: x.id, src: visible ? '../../' + x.src : null, alt: visible ? x.alt : '', licence: x.license, attribution: x.attribution, flags: media.get(x.id).privacy.flags }))
     const shared = { ...base(i), consent: m.media.consentScope[i.id], media: images }
     if (!map) return { ...shared, title: L(record.title, record.title, record.title), source: { title: record.images[0].source, url: row.sourceUrl, licence: record.images[0].license }, facts: { limitations: row.gaps } }
     const facts = Object.fromEntries(['observed', 'sourceInterpretations', 'differentials', 'management'].map(k => [k, map[k].map(({ text, locator }) => ({ text, locator }))]))
@@ -30,8 +31,12 @@ export function workbenchData(m, { items, manifest, inventory }) {
       facts: { ...facts, timepoints: map.followUp.timepoints.map(({ when, text, locator }) => ({ when, text, locator })), limitations: map.limitations.map(({ text, locator }) => ({ text, locator })), educationalPossibilities: map.educationalPossibilities } }
   })
   const lead = new Map(m.leads.map(l => [l.id, l.url])), order = { high: 0, medium: 1, low: 2 }, kinds = { clinical: 0, rights: 1, teaching: 2 }
-  return { asOf: manifest.asOf, states, expiry: manifest.guidelineExpiry, items: list,
-    decisions: m.decisions.decisions.map(d => ({ ...d, version: fingerprint(d) })).sort((a, b) => kinds[a.kind] - kinds[b.kind] || order[a.urgency] - order[b.urgency]),
+  return { asOf: manifest.asOf, states, expiryBlocks, expiryWarns, expiry: manifest.guidelineExpiry, items: list,
+    decisions: m.decisions.decisions.map(d => ({ ...d, version: fingerprint({
+      question: d, versions: d.items.map(id => extra.get(id).contentVersion),
+      sources: d.sources.map(id => m.sources.sources.find(s => s.id === id)),
+      shortlist: d.id === 'D13' ? m.shortlist : undefined
+    }) })).sort((a, b) => kinds[a.kind] - kinds[b.kind] || order[a.urgency] - order[b.urgency]),
     sources: m.sources.sources.map(({ id, title, version, url, validTo, access, limits }) => ({ id, title, version: version.replace(/, valid to .*/, ''), url, validTo, access, limits })), notCited: m.sources.notCited,
     shortlist: m.shortlist.entries.map(s => ({ ...s, url: lead.get(s.id) ?? m.candidates.find(c => c.caseId === s.id).sourceUrl })) }
 }

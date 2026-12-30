@@ -284,10 +284,11 @@
   "caseId": "case-i20261224-03",
   "method": "laboratory_test",
   "status": "clinician review required",
-  "disposition": "candidate",
+  "disposition": "blocked",
   "sourceUrl": "https://doi.org/10.1002/ccr3.72827",
   "locator": "Figure 1; Figure 2 A; Case History/ Examination ¶1; Differential Diagnosis, Investigations, and Treatment ¶1; Conclusion and Results (Outcome and Follow‐Up) ¶1",
   "gaps": [
+   "Minor. The consent statement mentions case details but does not name a guardian or cover images explicitly",
    "Clinician review outstanding",
    "Duration of griseofulvin",
    "Hair regrowth is dated week 8 in the text and week 12 in the Figure 3 legend",

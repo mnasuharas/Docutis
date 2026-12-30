@@ -142,3 +142,68 @@ test('the page is self-contained and does not show an image while consent is ope
   assert.ok(data.sources.every(s => s.url.startsWith('https://')) && data.shortlist.every(s => s.url.startsWith('https://')))
   assert.ok(data.decisions.every(d => !d.options.some(o => 'selected' in o || 'recommended' in o)))
 })
+
+test('blocked images have no address even when a map exists or a safety check fails', async () => {
+  const { load, build } = await import('../scripts/sprechstunde-clinical-lib.mjs')
+  const { workbenchData } = await import('../scripts/sprechstunde-clinical-build.mjs')
+  const m = load(), id = 'case-g27-01'
+  const held = find('case-i20261224-03')
+  assert.equal(held.kind, 'blocked-case')
+  assert.equal(held.state, 'BLOCKED_MEDIA')
+  assert.equal(data.items.filter(i => i.state === 'BLOCKED_MEDIA').length, 15)
+  assert.ok(!m.maps.some(row => row.caseId === held.id))
+  assert.ok(m.candidates.find(row => row.caseId === held.id).disposition === 'blocked')
+  m.quarantine.hidden.push(m.records[id].images[0].src)
+  const result = build(m, data.asOf)
+  const item = workbenchData(m, result).items.find(i => i.id === id)
+  assert.equal(item.state, 'BLOCKED_SAFETY')
+  assert.ok(item.media.every(x => x.src === null && !x.alt))
+  assert.ok(result.inventory.media.filter(row => row.caseId === id).every(x => x.blocked))
+})
+
+test('only ready items accept a positive verdict, including on import', async () => {
+  const M = await model
+  for (const id of ['sim-007', 'sim-010', 'case-i20261224-03']) {
+    const item = find(id)
+    const r = { ...M.blank(item), checks: allOk(M, item), reviewDate: day }
+    for (const verdict of ['approved', 'approved_with_minor_corrections']) {
+      const entry = { ...r, verdict, notes: 'Test only' }
+      assert.throws(() => M.edit(M.empty(), item, entry), /blocked/)
+      const packet = M.exportPacket(signed(M.empty()), data, day)
+      packet.items.push({ id, kind: item.kind, ...entry })
+      assert.deepEqual(M.verifyPacket(packet, data).invalid, [id])
+    }
+    assert.deepEqual(M.blockers(item, { ...r, corrections: 'Test only' }, 'changes_requested'), [])
+  }
+})
+
+test('offline reviews age with the source and cannot silently renew an older verdict', async () => {
+  const M = await model, copy = structuredClone(data), item = copy.items.find(i => i.id === 'sim-008')
+  const review = complete(M, signed(M.empty()), item.id)
+  M.refreshCurrency(copy, '2027-01-01')
+  assert.equal(copy.expiry.find(s => s.id === 'ro').status, 'expired')
+  assert.equal(M.status(review, item), 'done')
+  M.refreshCurrency(copy, '2027-03-01')
+  assert.equal(item.state, 'NEEDS_SOURCE_VERIFICATION')
+  assert.equal(M.status(review, item), 'outdated')
+  assert.deepEqual(M.exportPacket(review, copy, day).items, [])
+  M.refreshCurrency(copy, '2026-11-01')
+  assert.equal(item.state, 'NEEDS_SOURCE_VERIFICATION')
+})
+
+test('a changed claim or consent note invalidates associated reviews and decisions', async () => {
+  const { load, build } = await import('../scripts/sprechstunde-clinical-lib.mjs')
+  const { workbenchData } = await import('../scripts/sprechstunde-clinical-build.mjs')
+  const M = await model, m = load()
+  m.claims.find(c => c.simId === 'sim-010').text.de += ' Test'
+  m.media.consentScope['case-b20261202-02'] = 'images-named'
+  const changed = workbenchData(m, build(m, data.asOf))
+  for (const id of ['sim-010', 'case-b20261202-02'])
+    assert.notEqual(changed.items.find(i => i.id === id).contentVersion, find(id).contentVersion)
+  for (const id of ['D02', 'D10']) {
+    const previous = data.decisions.find(d => d.id === id), next = changed.decisions.find(d => d.id === id)
+    const state = M.decide(M.empty(), previous, 'o1', 'Old')
+    assert.equal(M.answered(state, next), null)
+    assert.equal(M.decide(state, next, 'o2').decisions[id].note, '')
+  }
+})

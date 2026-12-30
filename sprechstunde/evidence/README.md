@@ -5,7 +5,8 @@ Published patient evidence for editorial review. Everything here is an unreviewe
 | File | Content |
 | --- | --- |
 | `REVIEW-QUEUE.md` | Start here. Coverage matrix, sorted candidates, blocked cases and best external leads |
-| `candidates.json` | Contract file: 31 candidates and 14 blocked library cases |
+| `candidates.json` | Contract file: 30 candidates and 15 blocked library cases |
+| `held-case-i20261224-03.json` | Archived evidence only. Image and guardian consent unresolved. Excluded from candidates. |
 | `maps/` | One evidence map per candidate |
 | `library-audit.json` | One row for each of the 223 library records |
 | `external-leads.json` | 94 publications outside the library: 87 open leads, 7 blocked |
@@ -24,7 +25,7 @@ Published patient evidence for editorial review. Everything here is an unreviewe
 
 ## What was read
 
-- Full article text for all 31 candidates, for all 14 blocked cases and for 28 further library cases marked `reserve` or `no-history`.
+- Full article text for all 30 candidates, for all 15 blocked cases and for 28 further library cases marked `reserve` or `no-history`.
 - For external leads, the case text of most articles, and only the course sentences and legends of those marked `case text screened`. Licence, consent and figure credits were searched in the full text of all 94.
 - Not reopened: 24 library records from articles (`not-reopened`).
 - 119 library records are archive or repository images without a published patient course.
