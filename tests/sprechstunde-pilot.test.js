@@ -46,3 +46,16 @@ test('pilot: changing the reason changes the next patient, unread results surviv
     assert.throws(() => restore(JSON.stringify({ ...pending, ...broken })))
   }
 })
+
+test('physician handout stays separate and includes each simulation and editorial record', t => {
+  const fs = require('node:fs')
+  const path = require('node:path')
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'docutis-review-'))
+  t.after(() => fs.rmSync(dir, { recursive:true, force:true }))
+  const target = path.join(dir, 'review.html')
+  require('node:child_process').execFileSync(process.execPath, [require.resolve('../sprechstunde/pilot/review.mjs'), target])
+  const html = fs.readFileSync(target, 'utf8')
+  for (const d of simulations) assert.ok(html.includes(d.id))
+  for (const c of require('../sprechstunde/evidence/candidates.json')) assert.ok(html.includes(c.caseId))
+  assert.doesNotMatch(html, /<script|<form|<img|\[object Object\]|\bundefined\b/i)
+})

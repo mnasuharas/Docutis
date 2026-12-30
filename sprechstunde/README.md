@@ -2,6 +2,18 @@
 
 Mixed dermatology visits, including inflammatory, infectious, hair and nail presentations. The learner sees the complaint, asks questions, examines, commits to a next action and reason, receives a reflection prompt, then opens the result now or later. This is an isolated editorial sandbox. The 30-visit target is a planning goal. No patient or simulation is enrolled for public use by this branch.
 
+## Integrated preview
+
+All four workstreams now live on this branch. With a local static server at the repository root, open /sprechstunde/pilot/index.html. This preview uses only the twelve text simulations. No public navigation or real-case enrolment. Tab storage contains visit IDs, events, simulated days and receipts. Leaving a visit before submitting discards unchecked draft selections. Reset in the waiting room. Advance the simulated day there to receive pending results.
+
+The independent physician handout contains spoilers and source notes. Generate outside the checkout with a fresh output name. It cannot approve content.
+
+~~~sh
+node sprechstunde/pilot/review.mjs ../review.html
+node sprechstunde/shared/verify.mjs
+node --test tests/sprechstunde-*.test.js
+~~~
+
 ## Parallel work
 
 Branch from the common foundation on integration/sprechstunde-v1. Open one draft PR **against integration/sprechstunde-v1**. Work only inside the assigned directory, including tests, optional notes and examples. Keep the root and shared files read-only. Use Node 24, browser ES modules and no dependencies. Follow root AGENTS.md and MEDICAL_GOVERNANCE.md. No production wiring, registration, service worker changes, deployment, merge or human approval claims. Report contract issues in the PR.
