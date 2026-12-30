@@ -21,8 +21,8 @@ test("v33 covers registered dermoscopic sources without upgrading case descripti
 const {independent}=require("../scripts/pattern-learning-v33/proposals");
 const {select,modes}=require("../pattern-learning-v33/select");
 test("v33 source independence and review-only trilingual contrasts",()=>{
-  assert.equal(data.contrasts.length,30);
-  assert.equal(data.transferReview.length,10);
+  assert.equal(data.contrasts.length,36);
+  assert.equal(data.transferReview.length,12);
   const keys=new Set();
   for (const p of [...data.contrasts,...data.transferReview]) {
     const rows=(p.images||p.steps).map(i=>data.rows.find(r=>r.assetId===i.assetId));
@@ -33,7 +33,7 @@ test("v33 source independence and review-only trilingual contrasts",()=>{
       for (const l of ["en","tr","de"]) assert.ok(Object.values(p.copy[l]).every(Boolean));
     }
   }
-  assert.equal(keys.size,30);
+  assert.equal(keys.size,36);
   const [a,b]=data.rows;
   for (const key of ["lesion","revision","source"]) assert.ok(!independent([a,{...b,[key]:a[key]}]));
 });
@@ -48,4 +48,36 @@ test("v33 never exposes source metadata or subjective scoring before reveal",()=
   const changed=structuredClone(data);
   changed.contrasts[0].images[0].revision="stale";
   assert.equal(select(changed,"compare",id,pair.id).reason,"stale-or-unrelated");
+});
+const valid=require("../pattern-learning-v33/draft");
+const viewer=require("../image-viewer");
+test("v33 rejects stale, invalid and production-labelled draft imports",()=>{
+  // Geometry unit values belong to a fictitious coordinate system, never a photo.
+  const base={schema:33,caseId:"test",imageId:"test-frame",source:"unit",revision:"f".repeat(64),width:10,height:10};
+  const mark={imageId:base.imageId,caseId:"test",coordinateSpace:"natural-pixels",source:"unit",
+    imageDimensions:{width:10,height:10},sourceFingerprint:"sha256:"+base.revision,type:"point",x:5,y:5,
+    version:1,id:"m",note:"",label:"test",reviewStatus:"clinician review required",decision:"draft"};
+  const ok=(m,d={})=>valid({...base,marks:[{...mark,...m}],state:"pending",...d},base,["test"],viewer);
+  assert.ok(ok({}));
+  assert.ok(ok({type:"circle",r:3}));
+  assert.ok(ok({type:"polygon",points:[[1,1],[3,1],[1,3]]}));
+  for(const invalid of [{x:11},{imageId:"other"},{decision:"approved"},{label:"unknown"},{type:"circle",r:6},
+    {sourceFingerprint:"sha256:"+"e".repeat(64)},{type:"polygon",points:[[0,0],[1,1],[2,2]]}])
+    assert.ok(!ok(invalid));
+  for(const change of [{revision:"old"},{schema:32},{width:20},{state:"published"},{marks:[mark,mark]}])
+    assert.ok(!ok({},change));
+  assert.equal(viewer.validateAnnotationRecord(mark,base.imageId),false);
+});
+test("v33 all 27 terms are localised, study observations retain source scope and aliases",()=>{
+  const labels=require("../pattern-learning-v33/terms");
+  for(const c of data.coverage) assert.equal(labels[c.pattern].split("|").filter(Boolean).length,3);
+  const source=data.rows.find(r=>r.caseId==="study-20261202-11");
+  assert.equal(source.evidence[0].level,"B");
+  assert.ok(source.evidence[0].patterns.includes("milia-like-cysts"));
+  assert.ok(data.rows.some(r=>r.byteAliases.includes("DCA-0228")));
+  assert.ok(data.rows.every(r=>r.evidence.every(e=>!e.patterns.length||e.ref)));
+  for (const pair of data.contrasts) for (const i of pair.images) {
+    const row=data.rows.find(r=>r.assetId===i.assetId);
+    assert.ok(row.evidence.some(e=>e.ref===i.observation));
+  }
 });

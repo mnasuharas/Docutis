@@ -13,13 +13,13 @@ function proposals(rows) {
   for (const block of blocks) {
     const [header,...lines]=block.split("\n");
     const [skill,...ids]=header.split(" ");
-    const group=ids.map(id=>rows.find(r=>r.caseId==="case-"+id));
+    const group=ids.map(id=>rows.find(r=>r.caseId==="case-"+id || r.caseId===id));
     if (!independent(group)) { blocked.push(skill); continue; }
     const text=lines.map(line=>line.split("|"));
     const id="v33-"+skill;
     const steps=group.map((r,i)=>({
       role:roles[i],caseId:r.caseId,imageId:r.imageId,assetId:r.assetId,lesion:r.lesion,
-      revision:r.revision,source:r.source,observation:r.evidence.find(e=>e.certainty==="description").ref
+      revision:r.revision,source:r.source,observation:(r.evidence.find(e=>e.certainty==="description" || e.ref.includes("/regression/")) || r.evidence[0]).ref
     }));
     const common={review:"pending",scored:false,reference:"https://dermnetnz.org/cme/dermoscopy-course/pattern-analysis"};
     const pairs=[];

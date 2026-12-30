@@ -2,6 +2,24 @@
 // Each block contains a skill, question, pitfall, boundary and four case-specific cues.
 // All language columns are authored together. Nothing here is a scored key.
 const blocks = [
+`globules DCA-0393 study-20261202-14 DCA-0395 study-20261202-12
+Compare peripheral globules|Periferik globülleri karşılaştır|Periphere Globuli vergleichen
+How evenly are the globules spaced along the rim?|Globüller kenar boyunca ne kadar düzenli dağılıyor?|Wie gleichmäßig verteilen sich die Globuli am Rand?
+Inspect the entire circumference before judging regularity.|Düzeni değerlendirmeden önce tüm çevreyi incele.|Vor der Beurteilung der Regelmäßigkeit den gesamten Rand prüfen.
+One sector cannot establish a growth pattern.|Tek bir kesim büyüme paternini göstermez.|Ein einzelner Abschnitt belegt kein Wachstumsmuster.
+Relatively regular globules along much of the rim|Kenarın büyük kısmında görece düzenli globüller|Über weite Randabschnitte relativ regelmäßige Globuli
+Eccentric peripheral globules beside an atypical network in the report|Kaynakta atipik ağ ile birlikte eksantrik periferik globüller|Im Bericht exzentrische periphere Globuli und atypisches Netz
+Asymmetric globules clustered towards the upper left|Sol üstte kümelenen asimetrik globüller|Links oben gehäufte asymmetrische Globuli
+Subtle globules and a reported post-biopsy crust|Silik globüller ve kaynakta biyopsi sonrası oluştuğu belirtilen krut|Dezente Globuli und laut Bericht eine Kruste nach Biopsie`,
+`veil pink-03 ISIC_8790782 g30-02 d20261224-09
+Separate veils from fine granularity|Tül görünümünü ince granülariteden ayır|Schleier von feiner Granularität unterscheiden
+Is the blue-white colour continuous or resolved into small dots?|Mavi-beyaz renk kesintisiz mi, küçük noktalara ayrılıyor mu?|Ist die blauweiße Farbe flächig oder in kleine Punkte aufgelöst?
+Inspect white scale separately from deeper colours.|Beyaz skuamı alttaki renklerden ayrı değerlendir.|Weiße Schuppen getrennt von den darunter sichtbaren Farben beurteilen.
+A pale zone alone cannot prove regression.|Açık bir alan tek başına regresyonu kanıtlamaz.|Ein helles Areal allein beweist keine Regression.
+Source-reported blue-white veil with focal dark pigment|Kaynakta fokal koyu pigmentle birlikte mavi-beyaz tül|Laut Quelle blauweißer Schleier mit fokalem dunklem Pigment
+Central grey-blue granularity in the draft caption|Taslak açıklamada merkezî gri-mavi granülarite|Im Bildtextentwurf zentrale graublaue Granularität
+White scale and shiny white structures on pink|Pembe zeminde beyaz skuam ve parlak beyaz yapılar|Weiße Schuppung und glänzend weiße Strukturen auf Rosa
+Whitish streaks over a blue-black nodule with red areas|Kırmızı alanlar içeren mavi-siyah nodülde beyazımsı çizgiler|Weißliche Streifen auf einem blauschwarzen Knoten mit roten Arealen`,
 `acral g27-03 g27-01 g26-03 g26-04
 Trace pigment along skin markings|Pigmenti deri çizgileri boyunca izle|Pigment entlang der Hautleisten verfolgen
 Which bands carry pigment and how wide are the pale intervals?|Hangi bantlar pigmentli, açık renkli aralıklar ne kadar geniş?|Welche Bänder tragen Pigment und wie breit sind die hellen Zwischenräume?
@@ -29,13 +47,13 @@ Brown network thicker centrally|Merkezde kalınlaşan kahverengi ağ|Zentral ver
 Thin interrupted black lines|İnce kesintili siyah çizgiler|Dünne unterbrochene schwarze Linien
 Peripheral brown mesh around a pink centre|Pembe merkez çevresinde kahverengi ağ|Peripheres braunes Netz um ein rosa Zentrum
 Small brown dots around a darker centre|Koyu merkez çevresinde küçük kahverengi noktalar|Kleine braune Punkte um ein dunkleres Zentrum`,
-`openings t20261203-04 b20261130-05 b20261203-20 t20261203-05
+`openings t20261203-04 study-20261202-11 b20261203-20 t20261203-05
 Separate openings from dots|Açıklıkları noktalardan ayır|Öffnungen von Punkten unterscheiden
 What surrounds the small dark elements?|Küçük koyu öğelerin çevresinde ne var?|Was umgibt die kleinen dunklen Elemente?
 A round dark mark need not be a keratin plug.|Yuvarlak koyu bir odak her zaman keratin tıkacı değildir.|Ein runder dunkler Fleck ist nicht zwingend ein Keratinpfropf.
 Surface detail alone cannot determine lesion origin.|Yüzey ayrıntısı tek başına lezyonun kökenini göstermez.|Oberflächendetails allein klären den Ursprung nicht.
 Dark openings in a lobulated tan area|Lobüle açık kahverengi alanda koyu açıklıklar|Dunkle Öffnungen in einem gelappten hellbraunen Areal
-Dark openings beside adherent flakes|Yapışık skuamların yanında koyu açıklıklar|Dunkle Öffnungen neben haftenden Schuppen
+Reported comedo-like openings and milia-like cysts|Kaynakta bildirilen komedon benzeri açıklıklar ve milia benzeri kistler|Beschriebene komedoartige Öffnungen und milienartige Zysten
 Brown recesses and tan crust|Kahverengi çukurluklar ve açık kahverengi krut|Braune Vertiefungen und hellbraune Kruste
 Small dots around central pigment|Merkezî pigment çevresinde küçük noktalar|Kleine Punkte um zentrales Pigment`,
 `blue b20261203-07 b20261203-09 b20261202-08 d20261224-18
@@ -74,12 +92,12 @@ Round pale centre with an even brown halo|Düzenli kahverengi halolu yuvarlak a�
 Paler centre with scale and a soft edge|Skuamlı açık merkez ve silik kenar|Helleres Zentrum mit Schuppen und unscharfem Rand
 Several pale areas within a darker rim|Koyu kenar içinde birkaç açık alan|Mehrere helle Areale innerhalb eines dunkleren Saums
 Even brown centre fading at the edge|Kenara doğru solan homojen kahverengi merkez|Gleichmäßig braunes Zentrum mit weichem Rand`,
-`chambers d20261224-04 d20261224-10 d20261224-12 d20261224-09
+`chambers study-20261202-22 d20261224-10 d20261224-12 d20261224-09
 Inspect rounded compartments|Yuvarlak bölmeleri incele|Rundliche Kompartimente prüfen
 Are pale partitions visible between dark areas?|Koyu alanların arasında açık bölmeler seçiliyor mu?|Sind helle Trennlinien zwischen dunklen Arealen erkennbar?
 A dark clod is not necessarily a vascular space.|Koyu bir globül her zaman damar boşluğu değildir.|Eine dunkle Scholle ist nicht zwingend ein Gefäßraum.
 Dark colour alone does not identify the contents.|Koyu renk tek başına içeriği belirlemez.|Die dunkle Farbe allein verrät den Inhalt nicht.
-Red chambers separated by pale lines|Açık çizgilerle ayrılan kırmızı bölmeler|Durch helle Linien getrennte rote Kammern
+Reported clusters of red to violet lacunae|Kaynakta kümelenmiş kırmızı-mor lakünler|Beschriebene Gruppen roter bis violetter Lakunen
 Sharply bounded black circles on violet|Mor zeminde keskin sınırlı siyah yuvarlak alanlar|Scharf begrenzte schwarze Kreise auf Violett
 Even dark red lobulated field|Homojen koyu kırmızı lobüle alan|Gleichmäßig dunkelrotes gelapptes Feld
 Blue-black nodule with crusted edge and bleeding|Krutlu kenarı ve kanaması olan mavi-siyah nodül|Blauschwarzer Knoten mit verkrustetem Rand und Blutung`,

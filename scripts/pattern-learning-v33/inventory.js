@@ -12,7 +12,7 @@ const read = file => fs.readFileSync(file+".js","utf8");
 const exercise = read("pattern-exercise"), transfer = read("transfer-practice");
 const terms = {
   "typical-network": /\b(typical|regular) pigment network/,
-  "atypical-pigment-network": /atypical (pigment )?network/,
+  "atypical-pigment-network": /atypical (pigment |thickened )?network/,
   "abrupt-cutoff": /abrupt (network )?cutoff/,
   "negative-network": /negative network/,
   "dots-globules": /\b(dots?|globules?)\b/,
@@ -90,6 +90,10 @@ function inventory() {
         r.evidence.push({level:"B",ref:o.id,text:o.text,certainty:"description"});
     }
   }
+  for (const c of w.DOCUTIS_SOURCE_STUDIES) for (const i of c.images||[]) if (i.type==="dermoscopy") {
+    const r=add(i.src,c.id,i.id,c.diagnosis.en,c.evidence.en,"source-study");
+    r.evidence.push({level:"B",ref:c.id+"/observations",text:c.observations.en,certainty:"source description"});
+  }
   for (const i of w.DOCUTIS_INSITU_IMAGES) add(i.file,i.id,i.id,i.diagnosis.en,i.confirmType,"insitu");
   for (const p of w.DOCUTIS_CONTRAST_LAB) for (const side of p.sides) {
     const r=add(side.image.src,side.id,side.image.id,side.label.en,side.confirmationMethod,"contrast");
@@ -119,6 +123,7 @@ function inventory() {
     r.evidence.push({level:"A",ref:c.id+"/"+i.role,text:i.caption.en,certainty:"draft"});
   }
   for (const r of rows.values()) {
+    r.byteAliases=records.filter(a=>a.SHA256===r.revision&&a.assetId!==r.assetId).map(a=>a.assetId);
     if (verifiedAnnotations[r.imageId]?.length) throw Error("Re-audit new annotations before counting");
     for (const e of r.evidence) {
       e.source=r.source;
