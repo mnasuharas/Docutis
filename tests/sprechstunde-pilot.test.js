@@ -1,0 +1,48 @@
+'use strict'
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { simulations } = require('../sprechstunde/simulations/index.mjs')
+const { fresh, restore, model, queue, record, nextId, acknowledge } = require('../sprechstunde/pilot/session.mjs')
+const { languages } = require('../sprechstunde/shared/contract.mjs')
+const commit = reason => ({ type:'commit', action:'a01', reason, confidence:'medium' })
+
+test('pilot: every visit supports immediate reveal and a validated journal, with no premature result', () => {
+  let state = fresh()
+  for (const d of simulations) {
+    const id = d.id
+    state = record(state, id, { type:'ask', id:'q01' })
+    state = record(state, id, { type:'examine' })
+    for (const lang of languages) {
+      const v = model(state, id, lang)
+      assert.equal(v.history[0].answer, d.history[0].answer[lang])
+      assert.ok(!v.history[1].answer && !v.result && !v.sources && !v.feedback)
+    }
+    state = record(state, id, commit('r01'))
+    if (d.delayDays) {
+      assert.equal(model(state, id, 'de').stage, 'pending')
+      assert.equal(acknowledge(state, id), state)
+      state = record(state, id, { type:'reveal' })
+    }
+    assert.equal(model(state, id, 'tr').result, d.result.tr)
+    state = restore(JSON.stringify(acknowledge(state, id)))
+    assert.ok(!JSON.stringify(state).includes(d.result.tr))
+  }
+  assert.ok(queue(state,'tr').every(row => row.group === 'read'))
+  assert.equal(nextId(state, simulations.at(-1).id), null)
+})
+
+test('pilot: changing the reason changes the next patient, unread results survive reload', () => {
+  const id = 'sim-001'
+  const exam = record(fresh(), id, { type:'examine' })
+  const pending = record(exam, id, commit('r01'))
+  assert.equal(nextId(pending,id), 'sim-002')
+  assert.equal(nextId(record(exam,id,commit('r02')),id), 'sim-010')
+  assert.equal(queue(pending,'en')[0].group, 'waiting')
+  const tomorrow = restore(JSON.stringify({ ...pending, day:1 }))
+  assert.equal(queue(tomorrow,'en')[0].group, 'ready')
+  assert.equal(queue(acknowledge(tomorrow,id),'en')[0].group, 'read')
+  for (const broken of [{ seen:[id] }, { visits: pending.visits.concat(pending.visits) },
+    { day:-1 }, { visits:[{ ...pending.visits[0], version:99 }] }, { rawState:'revealed' }]) {
+    assert.throws(() => restore(JSON.stringify({ ...pending, ...broken })))
+  }
+})
