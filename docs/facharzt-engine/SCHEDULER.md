@@ -25,6 +25,8 @@ Urgency is `upcoming`, `due`, `overdue` (late by half the interval) or `correcti
 
 ## Session planning
 
+Daily practice uses the adaptive planner in [ADAPTIVE_V4.md](ADAPTIVE_V4.md), which builds on these scores. The rules below apply to the review, topic, competency and short exam buttons.
+
 `plan(topics, limit, filter, options)` applies the filter first and never relaxes it. The same input gives the same session.
 
 1. Questions fall into four groups: **review** (due or open errors), **new**, **consolidation** (at least half the interval has passed) and **early** (everything else, including the last 24 hours).
