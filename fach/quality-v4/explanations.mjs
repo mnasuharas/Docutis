@@ -60,8 +60,8 @@ export const explanations = {
     originalRevision: "6garoj",
     byOption: [
       ["Kreuzreaktionen zwischen aromatischen Antiepileptika sind häufig.","Aromatik antiepileptikler arasında çapraz reaksiyon sıktır.","Cross-reactions between aromatic antiseizure drugs are common."],
-      ["Levetiracetam hat keine aromatische Ringstruktur dieser Gruppe und gilt als Ausweichoption.","Levetirasetam bu aromatik gruptan değildir, seçenek olarak kabul edilir.","Levetiracetam is not part of this aromatic group and is regarded as an alternative."],
-      ["Gabapentin gehört ebenfalls nicht zu den aromatischen Antiepileptika.","Gabapentin de aromatik antiepileptiklerden değildir.","Gabapentin is not an aromatic antiseizure drug either."],
+      ["Levetiracetam gehört nicht zur aromatischen Gruppe. Es kann aber selbst DRESS auslösen und wird nur unter Kontrolle begonnen.","Levetirasetam aromatik gruptan değildir. Ancak kendisi de DRESS yapabilir, bu yüzden izlemle başlanır.","Levetiracetam is not part of the aromatic group. It can cause DRESS itself, though, and is started only with monitoring."],
+      ["Gabapentin ist nicht aromatisch, eine Kreuzreaktion ist hier nicht das Problem. Einzelne DRESS-Fälle sind beschrieben.","Gabapentin aromatik değildir, burada sorun çapraz reaksiyon olmaz. Tek tük DRESS olguları bildirilmiştir.","Gabapentin is not aromatic, so cross-reaction is not the issue here. Single cases of DRESS have been described."],
     ],
     learningPoint: ["Carbamazepin, Phenytoin, Phenobarbital und Lamotrigin gemeinsam im Allergiepass bedenken.","Alerji kartında karbamazepin, fenitoin, fenobarbital ve lamotrijin birlikte düşünülmelidir.","Consider carbamazepine, phenytoin, phenobarbital and lamotrigine together in the allergy record."],
   },
@@ -321,7 +321,7 @@ export const explanations = {
     originalRevision: "xmjjas",
     byOption: [
       ["Frühes IgM kann unter der Nachweisgrenze liegen.","Erken dönemde IgM saptama sınırının altında kalabilir.","Early IgM can fall below detection."],
-      ["In den ersten drei Tagen des Exanthems ist IgM oft noch negativ. Ein Ausschluss gelingt so nicht.","Döküntünün ilk üç gününde IgM sıklıkla negatiftir; bu sonuçla dışlanamaz.","IgM is often still negative in the first three days of rash. This does not exclude measles."],
+      ["In den ersten drei Tagen des Exanthems kann IgM noch negativ sein. Ein Ausschluss gelingt so nicht.","Döküntünün ilk üç gününde IgM henüz negatif olabilir; bu sonuçla dışlanamaz.","IgM may still be negative in the first three days of rash. This does not exclude measles."],
       ["Immunität zeigt sich durch IgG, nicht durch ein negatives IgM.","Bağışıklığı negatif IgM değil IgG gösterir.","Immunity is shown by IgG, not by a negative IgM."],
     ],
     learningPoint: ["Früh im Verlauf eine PCR aus Rachenabstrich oder Urin ergänzen und den Verdacht sofort melden.","Erken dönemde boğaz sürüntüsü veya idrardan PCR eklenir, şüphe hemen bildirilir.","Early on, add PCR from throat swab or urine and report the suspicion at once."],
@@ -331,7 +331,7 @@ export const explanations = {
     byOption: [
       ["Bei hoher Wahrscheinlichkeit wird direkt bildgebend untersucht.","Olasılık yüksekse doğrudan görüntüleme yapılır.","With high probability, imaging comes directly."],
       ["Bei hoher Wahrscheinlichkeit schließt ein normales D-Dimer eine Thrombose nicht sicher aus. Der Test verzögert nur.","Olasılık yüksekken normal D-dimer trombozu güvenle dışlamaz, test yalnız zaman kaybettirir.","With high probability, a normal D-dimer does not safely exclude thrombosis. The test only causes delay."],
-      ["Die CT-Phlebographie ist für unklare Befunde oder Beckenvenen reserviert.","BT venografi belirsiz bulgulara veya pelvik venlere saklanır.","CT venography is reserved for unclear findings or pelvic veins."],
+      ["Die CT-Phlebographie ist nicht der erste Test. Sie kommt infrage, wenn der Ultraschall die Frage nicht klärt.","BT venografi ilk test değildir. Ultrason soruyu çözmezse düşünülür.","CT venography is not the first test. It is considered when ultrasound does not settle the question."],
     ],
     learningPoint: ["Zuerst die klinische Wahrscheinlichkeit bestimmen, dann den passenden Test wählen.","Önce klinik olasılık belirlenir, sonra uygun test seçilir.","First determine clinical probability, then choose the matching test."],
   },
@@ -493,7 +493,7 @@ export const explanations = {
     byOption: [
       ["Die gleichzeitige Immunsuppression erhöht das Hautkrebsrisiko deutlich.","Eş zamanlı immünsüpresyon deri kanseri riskini belirgin artırır.","Concurrent immunosuppression clearly raises skin cancer risk."],
       ["Acitretin kann mit PUVA kombiniert werden und spart Strahlendosis ein.","Asitretin PUVA ile birleştirilebilir ve ışın dozunu azaltır.","Acitretin can be combined with PUVA and reduces the radiation dose."],
-      ["Calcipotriol topisch ist kein Ausschlussgrund. Es wird erst nach der Bestrahlung aufgetragen.","Topikal kalsipotriol engel değildir, ışınlamadan sonra sürülür.","Topical calcipotriol is no reason for exclusion. It is applied after irradiation."],
+      ["Calcipotriol topisch ist kein Ausschlussgrund. Externa werden aber nicht kurz vor der Bestrahlung aufgetragen.","Topikal kalsipotriol engel değildir. Ancak topikal ürünler ışınlamadan hemen önce sürülmez.","Topical calcipotriol is no reason for exclusion. Topical products are not applied shortly before irradiation, however."],
     ],
     learningPoint: ["Vor PUVA nach Immunsuppression, Hautkrebs und kumulativer UV-Dosis fragen.","PUVA öncesinde immünsüpresyon, deri kanseri ve toplam UV dozu sorgulanmalıdır.","Before PUVA, ask about immunosuppression, skin cancer and cumulative UV dose."],
   },
