@@ -1,0 +1,3677 @@
+{
+ "schemaVersion": 1,
+ "asOf": "2026-12-30",
+ "notice": "AI audit. No entry is a clinical approval.",
+ "counts": {
+  "visits": 12,
+  "realCases": 31,
+  "blockedCases": 14,
+  "openLeads": 87,
+  "blockedLeads": 7,
+  "shortlist": 16,
+  "sources": 26,
+  "claims": {
+   "established": 28,
+   "conditional": 11,
+   "insufficient-information": 11,
+   "insufficient-evidence": 4,
+   "unsafe": 5
+  },
+  "decisions": {
+   "clinical": 8,
+   "rights": 3,
+   "teaching": 2
+  },
+  "images": 69,
+  "sourceFields": 240
+ },
+ "items": [
+  {
+   "id": "sim-001",
+   "kind": "simulation",
+   "topic": "acne-rosacea",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "ac",
+    "acn"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 2,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2031-07-31",
+    "status": "current"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "sim-001-c05"
+   ],
+   "contentVersion": "sha256-v1:856ba16c4f5714e48283360b17949fb4db1ae7f54c8110e86809effa82f9dc18",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-002",
+   "kind": "simulation",
+   "topic": "eczema-contact",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "ha"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2028-02-22",
+    "status": "current"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "sim-002-c05"
+   ],
+   "contentVersion": "sha256-v1:f33a6b8d784492959936a443e089100832be4c74ed865baad5b936b7352a79c3",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-003",
+   "kind": "simulation",
+   "topic": "infections",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "ti",
+    "ts",
+    "na",
+    "cap"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 4,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2030-12-15",
+    "status": "current"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "sim-003-c05"
+   ],
+   "contentVersion": "sha256-v1:d265e5d7c5f4e08d6783c5e5fa8d1519ccdf6334b3db6385a3219ec478807eb3",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-004",
+   "kind": "simulation",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "psde",
+    "ps",
+    "psl",
+    "ha"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 4,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2028-02-22",
+    "status": "current"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "sim-004-c04"
+   ],
+   "contentVersion": "sha256-v1:25e2f7fa06be022330a2191a59dfeee45320013eac64d28726fc17d70c089199",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-005",
+   "kind": "simulation",
+   "topic": "hair",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "hair",
+    "hair2",
+    "tricho",
+    "scar"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 4,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "undated"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "sim-005-c05"
+   ],
+   "contentVersion": "sha256-v1:0168b25788dd04b7a610b46b8941f83df12513ac6bd929d47ad0b9ac65699575",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-006",
+   "kind": "simulation",
+   "topic": "infections",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "sc2",
+    "sc"
+   ],
+   "sourceQuality": {
+    "best": "international-consensus",
+    "fullText": 2,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "undated"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "sim-006-c05"
+   ],
+   "contentVersion": "sha256-v1:313027e608752c9802dc39260d5e4f900b45b10b81f94ca8dd94081dfdec2612",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D04"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-007",
+   "kind": "simulation",
+   "topic": "acne-rosacea",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "ro"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2026-12-31",
+    "status": "expiring"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [
+    "sim-007-c03"
+   ],
+   "missingInformation": [
+    "sim-007-c04"
+   ],
+   "contentVersion": "sha256-v1:bf39c4af2fde4196568bbd534af02125e4ef95f091ade5374faf3b11c8aa16f1",
+   "state": "NEEDS_SOURCE_VERIFICATION",
+   "urgency": "high",
+   "decisions": [
+    "D01",
+    "D06"
+   ],
+   "reasons": [
+    "DDG S2k · Rosazea · AWMF 013-065 is valid until 2026-12-31"
+   ]
+  },
+  {
+   "id": "sim-008",
+   "kind": "simulation",
+   "topic": "nail",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "ger",
+    "na",
+    "ti",
+    "ns"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 3,
+    "abstractOnly": 1
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2027-04-30",
+    "status": "expiring"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [
+    "sim-008-c04"
+   ],
+   "missingInformation": [
+    "sim-008-c05"
+   ],
+   "contentVersion": "sha256-v1:c684a7232efae87d77a95e02dfc90c7c271e2cab5c1787d83fa4cf8d5f70d0de",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-009",
+   "kind": "simulation",
+   "topic": "urticaria-allergy",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "ur",
+    "uv"
+   ],
+   "sourceQuality": {
+    "best": "international-guideline",
+    "fullText": 1,
+    "abstractOnly": 1
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "undated"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [],
+   "missingInformation": [],
+   "contentVersion": "sha256-v1:0d20e06dd85076951b71f8a80468d788c65cb4dbe1de58d7c41b214e9270bbac",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-010",
+   "kind": "simulation",
+   "topic": "emergency",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "en",
+    "dr"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 2,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2027-12-31",
+    "status": "current"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [
+    "sim-010-c04"
+   ],
+   "missingInformation": [
+    "sim-010-c05"
+   ],
+   "contentVersion": "sha256-v1:31fe48eaa929c101f7c86c116c16afe703bf733e6dd26ba3c269fd6def457172",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "high",
+   "decisions": [
+    "D02"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-011",
+   "kind": "simulation",
+   "topic": "dermato-oncology",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "pv",
+    "mel",
+    "me"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 2,
+    "abstractOnly": 1
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2031-10-31",
+    "status": "current"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [
+    "sim-011-c04"
+   ],
+   "missingInformation": [
+    "sim-011-c05"
+   ],
+   "contentVersion": "sha256-v1:9310fe9c0696b0db64b29f81c651c2148bdc1e9cedb95e6d131a51d06bbdcadb",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D05"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-012",
+   "kind": "simulation",
+   "topic": "pediatric",
+   "evidenceType": "editorial simulation, cited concepts only",
+   "sources": [
+    "cap",
+    "ti"
+   ],
+   "sourceQuality": {
+    "best": "awmf-ddg",
+    "fullText": 2,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": "2030-12-15",
+    "status": "current"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": 26,
+    "tr": 26,
+    "en": 26
+   },
+   "safetyConcerns": [
+    "sim-012-c03"
+   ],
+   "missingInformation": [
+    "sim-012-c06"
+   ],
+   "contentVersion": "sha256-v1:51d0358087f9d8d33db326d3236ea4a41371b34efe8fab1ab42363849040f47e",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "high",
+   "decisions": [
+    "D03"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-02",
+   "kind": "real-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.3390/life16050863"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: Last visit: week 16 in the text, week 18 in the legend. Size in 2017: under 10 mm in the text, 25 × 27 mm in the legend.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No differential diagnosis is listed for this patient",
+    "No follow-up beyond week 16 to 18"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:9b903d43d5596a1f840e1b4e1c4367f3c4c4b233819dc35c73845901b90bdd94",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-05",
+   "kind": "real-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.3389/fmed.2026.1941725"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Postoperative photographs are mentioned but not published",
+    "No long-term follow-up"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:10e3164dedcfa365b84841535db7e41cbf023bf08dadec3cee546c96abbf9929",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-g27-04",
+   "kind": "real-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2024.09.025"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Treatment and follow-up are not published",
+    "No earlier images of the lesion"
+   ],
+   "followUp": "none",
+   "contentVersion": "sha256-v1:6982de2e0a44223d1013ede2c3300084da7701ca43da01167b5d08fc78d9d18b",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [
+    "D12"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-03",
+   "kind": "real-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.3390/diagnostics16152485"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: Seen 12 months after delivery and also about 12 months after onset in the third trimester.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No named differential diagnoses for this patient beyond a benign pattern"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:e5920d026f206dc85bec79e70ed9314004a16e4db94d082ef3edae14b0b92833",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D07",
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-14",
+   "kind": "real-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1155/crid/4381566"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No differential diagnosis for oral pigmentation in the case text",
+    "No dermoscopy"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:c2e3fad1e8398e67d548153f080598437c75f32ac7c54dcbc60efcbd4eda7ba2",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-g27-01",
+   "kind": "real-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2026.05.048"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No genetic analysis"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:a365e184551dedc0c1931a20702299c666ffdb00939a6ff9dc2386cb3908633a",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-05",
+   "kind": "real-case",
+   "topic": "acne-rosacea",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1093/skinhd/vzaf054"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No mite density count"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:3cfb9f10b682f8f997b77148b2a90ece6273fe4d822428890e72fb88c41884a8",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-10",
+   "kind": "real-case",
+   "topic": "eczema-contact",
+   "evidenceType": "published case report, confirmation: laboratory_test",
+   "sources": [
+    "https://doi.org/10.1111/cod.14058"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Duration of follow-up after avoidance",
+    "No explicit list of differential diagnoses"
+   ],
+   "followUp": "outcome-only",
+   "contentVersion": "sha256-v1:66e09be5b22eedc64f33bfaa2e4843e933d6010ea89492c8cf07f3d1a2352750",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-17",
+   "kind": "real-case",
+   "topic": "eczema-contact",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.3389/fmed.2026.1919356"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No follow-up beyond 2 weeks"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:71d7286a3eb1a989d2732942350d056e222ecd093733e1a847c18a8a0c4093e8",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [
+    "D12"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-16",
+   "kind": "real-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.1002/ccr3.9209"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: The age of 11 months appears at referral and again for a plaque that arose about 9 months later.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No post-treatment image",
+    "Names of the topical steroids"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:e83eabffe0f80e2dad5016b02fb0288b317c9bcff45038d813c55a2b81918f12",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-14",
+   "kind": "real-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2026.05.052"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [
+    "Off-label single-patient treatment result; not a recommendation"
+   ],
+   "missingInformation": [
+    "No fungal culture reported"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:5ccfbe2e13d086d9ac08248295b4d64b491820e865414ef27ce9351f49451414",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-08",
+   "kind": "real-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2026.03.012"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [
+    "Off-label single-patient treatment result; not a recommendation"
+   ],
+   "missingInformation": [
+    "No image of the genital findings"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:b16238f66aa13b99bd2ebc6cc548d8a93246d33783ae96621b98ec841f9cc67e",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-04",
+   "kind": "real-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2025.12.018"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: Resolution: 4 weeks in the legend, 4 months in the text.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [
+    "Off-label treatment result; not a recommendation"
+   ],
+   "missingInformation": [
+    "Biopsy details of patient 2 are not described separately",
+    "No explicit differential list for patient 2"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:fa3f07e4f13375c302312de04d824d783c53fe472290b14ee2d56ea0d0748455",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-06",
+   "kind": "real-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2026.04.048"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Dates of relapse and final follow-up"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:65d46f32d16be4e42285e34e553c39d282b293cd6febc48a7d9bc9c38b4249da",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-20",
+   "kind": "real-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.3390/reports9010004"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Exact dates between admissions"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:dcd5c9710eb518d76302298de1c44188d18ebab175d021abe7cd695d583f15a0",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D10",
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-12",
+   "kind": "real-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.3390/dermatopathology13040052"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [
+    "Must not be taught as evidence that vaccination causes pemphigoid"
+   ],
+   "missingInformation": [
+    "No follow-up photographs"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:1d57b2936758e100138e977e13bacc8c4fe3e1326fae11485874379c31eb505b",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "low",
+   "decisions": [
+    "D08"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-01",
+   "kind": "real-case",
+   "topic": "infections",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.3390/jof9111122"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: The text mentions stopped antifungals, but only an antibiotic ointment is described.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No follow-up after treatment ended"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:a26bd584df33520363d52afa83eb56b6d317e2821828842af197636e0a592502",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-03",
+   "kind": "real-case",
+   "topic": "infections",
+   "evidenceType": "published case report, confirmation: laboratory_test",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2024.08.006"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:d743fa24ba97d154929f6259456fe1ff9c8545687c82857da20b8749ebb27098",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-11",
+   "kind": "real-case",
+   "topic": "infections",
+   "evidenceType": "published case report, confirmation: laboratory_test",
+   "sources": [
+    "https://doi.org/10.3389/fmed.2026.1907721"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No healing photographs"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:870c44dd1a1962dbc4fb2177d718c21e17c35542c03bc22138d0a69c75532df9",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-09",
+   "kind": "real-case",
+   "topic": "infections",
+   "evidenceType": "published case report, confirmation: laboratory_test",
+   "sources": [
+    "https://doi.org/10.1186/s13256-019-2171-z"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No skin biopsy",
+    "No follow-up photographs"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:c05dfefe354314b466137fe2430501a2707b0a6e9e7dcd71009348a0a11d836a",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-03",
+   "kind": "real-case",
+   "topic": "hair",
+   "evidenceType": "published case report, confirmation: laboratory_test",
+   "sources": [
+    "https://doi.org/10.1002/ccr3.72827"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: Hair regrowth: week 8 in the text, week 12 in the legend.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Duration of griseofulvin"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:49904b579c8677ddc2931993ad614576bba549d7d33f59b81103b032ba8a718d",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "high",
+   "decisions": [
+    "D09",
+    "D12"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-09",
+   "kind": "real-case",
+   "topic": "hair",
+   "evidenceType": "published case report, confirmation: laboratory_test",
+   "sources": [
+    "https://doi.org/10.1097/MD.0000000000028936"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: Sex changes within the text. The legend gives follow-up as both 6 and 4 months.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [
+    "The itraconazole dose is printed implausibly and must not be copied into teaching material"
+   ],
+   "missingInformation": [
+    "A corrected dose from the authors"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:d2c0491cca9dccfcaa817c07816372f0f4b6bc207f84b577febd663caa490b20",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-18",
+   "kind": "real-case",
+   "topic": "nail",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1186/s13256-020-02612-5"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Outcome after biopsy",
+    "Dermoscopic description in the text"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:ec212dcf5dc4de7ff69682b1f1706d876d1bf72a5d682b3741cd320614962902",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-17",
+   "kind": "real-case",
+   "topic": "nail",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1159/cde/abvag017"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: Lines are regular in the text and irregular in the Figure 2 legend.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Image of the recurrent band"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:18776684c0538b0557bf594f7e6976070d9536731c265879f3a43bdf89622fc5",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-10",
+   "kind": "real-case",
+   "topic": "pediatric",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2025.09.022"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No follow-up or outcome",
+    "No later images"
+   ],
+   "followUp": "none",
+   "contentVersion": "sha256-v1:5699dd1f4982e98891929042527cf52f86f626d25a6858098aba6a60cddeb47f",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-11",
+   "kind": "real-case",
+   "topic": "pediatric",
+   "evidenceType": "published case report, confirmation: laboratory_test",
+   "sources": [
+    "https://doi.org/10.1097/MD.0000000000051853"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [
+    "Uncontrolled new drug combination in a child; not a recommendation. Interaction of colchicine with fluconazole needs expert comment"
+   ],
+   "missingInformation": [
+    "Travel or residence history of the child",
+    "Differential diagnosis for this child"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:012d8233cb2fb2d1e993657c8cf105996c87313b3fb7f0d3de49ff1e7b1ab483",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-14",
+   "kind": "real-case",
+   "topic": "urticaria-allergy",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1186/s12876-020-01452-3"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No follow-up photograph",
+    "No explicit differential list"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:da105d3103bd4eca70631c49154666c29dc0a7053429ceef58df95a4892cee08",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-10",
+   "kind": "real-case",
+   "topic": "urticaria-allergy",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2025.03.002"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [
+    "Off-label single-patient treatment result; not a recommendation"
+   ],
+   "missingInformation": [
+    "No follow-up photograph"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:fb5a7941cc6e41e40d71a44c310cf184ec697cd357366af514548c16becebcc2",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-17",
+   "kind": "real-case",
+   "topic": "emergency",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.3389/fimmu.2025.1707956"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "both versions kept: Latency 86 days in the case, up to 87 days in the conclusion.",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Percentage of body surface detached",
+    "Explicit differential diagnosis"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:94463e35388c93825713d346884619ed4cc830158237c1c1676c1330ba2ebb5d",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-19",
+   "kind": "real-case",
+   "topic": "emergency",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1002/ccr3.7718"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No image of the healed graft"
+   ],
+   "followUp": "serial-images",
+   "contentVersion": "sha256-v1:6de2f53378d82112ca3052580ff919206824a70dc7cd900a955a457cd564b625",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "urgency": "medium",
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-07",
+   "kind": "real-case",
+   "topic": "emergency",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.1186/s12245-022-00425-5"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Viral PCR or Tzanck result",
+    "Differential diagnosis"
+   ],
+   "followUp": "documented-follow-up",
+   "contentVersion": "sha256-v1:9fbd68de82be9387673720318affc34aeaff7a1179102a64ed62ed5d3cbb201d",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-11",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.jdcr.2023.12.017"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article says only that the photographs were taken with patient consent; consent to publication is not stated",
+    "The Docutis record says the article states consent to publish, which is stronger than the article",
+    "Three-year course with progression would make this valuable if the authors confirm consent"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:105d73e1e7ee9e0e677b5decfd17c389f78e8e3717c64202b54656a24107176e",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article says only that the photographs were taken with patient consent; consent to publication is not stated",
+    "The Docutis record says the article states consent to publish, which is stronger than the article",
+    "Three-year course with progression would make this valuable if the authors confirm consent"
+   ]
+  },
+  {
+   "id": "case-b20261202-01",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.7759/cureus.94304"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:13f926f71cd280606323589370690b8ca5346180783099ce1184e461a122e5db",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ]
+  },
+  {
+   "id": "case-b20261202-04",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.7759/cureus.52678"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The source reports no completed follow-up"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:762da3b6700a66278c0b3bb5e38f084dd6e96130aa6920bb212b382abd8faa66",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The source reports no completed follow-up"
+   ]
+  },
+  {
+   "id": "case-b20261202-08",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.7759/cureus.65428"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:e7779803e017ac2a47d21beb92ab03362ebd1bfb2743553554904f8f0a5ba38e",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ]
+  },
+  {
+   "id": "case-g26-04",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.7759/cureus.109272"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The Docutis record says consent was obtained, which is stronger than the article"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:843592fea7924ba31fe18f0062f2e2a39c859d7f45573a54ab82a36b6cf08a60",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The Docutis record says consent was obtained, which is stronger than the article"
+   ]
+  },
+  {
+   "id": "case-g30-02",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.7759/cureus.83630"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:307b95276cd8a65e51556267b119f916c1c2162a5e4348e0f837449705f5e70a",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ]
+  },
+  {
+   "id": "case-b20261130-04",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://assets.cureus.com/uploads/case_report/pdf/133094/20230123-7981-430ozk.pdf"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The article text on PMC names CC BY 3.0, while the publisher PDF checked on 2026-11-30 and the Docutis record name CC BY 4.0: confirm the licence version with the publisher"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:d139920f7d6a0f32d7a1f02b95bced29c74fb11fe6b1826684e7c90b970f06d9",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The article text on PMC names CC BY 3.0, while the publisher PDF checked on 2026-11-30 and the Docutis record name CC BY 4.0: confirm the licence version with the publisher"
+   ]
+  },
+  {
+   "id": "case-b20261130-05",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://assets.cureus.com/uploads/case_report/pdf/449681/20260108-86840-ifowjq.pdf"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "Article reopened on 2026-12-30: the consent sentence is unchanged"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:8074537d2b80e4fd8302fbdce630f9d84b2b7c88ea36c2248266e49d3b36de33",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "Article reopened on 2026-12-30: the consent sentence is unchanged"
+   ]
+  },
+  {
+   "id": "case-g31-01",
+   "kind": "blocked-case",
+   "topic": "dermato-oncology",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.abd.2019.01.002"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No consent sentence is printed in the article"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:a865b45449a7d3a2b375860223e15cec3a96cc876ae1d4863ffb71f0d7d78bf7",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "No consent sentence is printed in the article"
+   ]
+  },
+  {
+   "id": "case-g26-05",
+   "kind": "blocked-case",
+   "topic": "nail",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.abd.2021.02.012"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No consent sentence is printed in the article, and the patient was a child",
+    "Published follow-up would make this valuable if consent can be confirmed with the authors"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:73a7579ec38e460b3aada24bbf765e26529ae9d7868000c960c50ae9653e228c",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "No consent sentence is printed in the article, and the patient was a child",
+    "Published follow-up would make this valuable if consent can be confirmed with the authors"
+   ]
+  },
+  {
+   "id": "case-g26-06",
+   "kind": "blocked-case",
+   "topic": "nail",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1016/j.abd.2021.02.012"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "No consent sentence is printed in the article, and the patient was a child",
+    "Published follow-up would make this valuable if consent can be confirmed with the authors"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:dc743693056b5a56e2b4fee8ee08dd3eca5a6fbbdb263e5a2890dea85ff6b265",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "No consent sentence is printed in the article, and the patient was a child",
+    "Published follow-up would make this valuable if consent can be confirmed with the authors"
+   ]
+  },
+  {
+   "id": "case-i20261224-04",
+   "kind": "blocked-case",
+   "topic": "hair",
+   "evidenceType": "published case report, confirmation: clinical_diagnosis",
+   "sources": [
+    "https://doi.org/10.3390/jcm14196894"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "The inventory flags the image for media review",
+    "Cross-sectional study: no individual history or follow-up is published for this patient"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:d7ec5dad8974bde1cdcb89fef7f4d92fb571b598122e5d68a3e30370ef1311ca",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "The inventory flags the image for media review",
+    "Cross-sectional study: no individual history or follow-up is published for this patient"
+   ]
+  },
+  {
+   "id": "case-i20261224-08",
+   "kind": "blocked-case",
+   "topic": "eczema-contact",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1080/07853890.2026.2749195"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Consent is stated for study participation, not for image publication",
+    "No individual history or follow-up is published for this patient"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:45de6c692c41f6ae56ac61253cd9081fb7d453eb57acd12b5bf48c014f79cba6",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "Consent is stated for study participation, not for image publication",
+    "No individual history or follow-up is published for this patient"
+   ]
+  },
+  {
+   "id": "case-i20261224-18",
+   "kind": "blocked-case",
+   "topic": "psoriasis-inflammatory",
+   "evidenceType": "published case report, confirmation: histopathology",
+   "sources": [
+    "https://doi.org/10.1080/07853890.2026.2749195"
+   ],
+   "sourceQuality": {
+    "best": "case report",
+    "fullText": 1,
+    "abstractOnly": 0
+   },
+   "guidelineCurrency": {
+    "nextExpiry": null,
+    "status": "not applicable"
+   },
+   "clinicalConsistency": "no open contradiction",
+   "translation": {
+    "de": "summary",
+    "tr": "summary",
+    "en": "summary and source facts"
+   },
+   "safetyConcerns": [],
+   "missingInformation": [
+    "Consent is stated for study participation, not for image publication",
+    "No individual history or follow-up is published for this patient"
+   ],
+   "followUp": null,
+   "contentVersion": "sha256-v1:fc4d6cf0921baeb1e4a48ab468d858223b8ddd6d2342ef055c7b86ebc29ae2be",
+   "state": "BLOCKED_MEDIA",
+   "urgency": "low",
+   "decisions": [],
+   "reasons": [
+    "Consent is stated for study participation, not for image publication",
+    "No individual history or follow-up is published for this patient"
+   ]
+  }
+ ],
+ "media": [
+  {
+   "imageId": "img-b20261202-02a",
+   "caseId": "case-b20261202-02",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-02b",
+   "caseId": "case-b20261202-02",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-05a",
+   "caseId": "case-b20261202-05",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "partial-face"
+    ],
+    "note": "Nose and cheek, no eyes"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-05b",
+   "caseId": "case-b20261202-05",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-g27-04a",
+   "caseId": "case-g27-04",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "panel-letters",
+     "background"
+    ],
+    "note": "Panel letter and patterned clothing in the background"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-g27-04b",
+   "caseId": "case-g27-04",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "author-marks",
+     "panel-letters"
+    ],
+    "note": "Printed arrows point to the diagnostic area"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-03a",
+   "caseId": "case-b20261202-03",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-03b",
+   "caseId": "case-b20261202-03",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-14-clinical",
+   "caseId": "case-p20261225-14",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "mouth"
+    ],
+    "note": "Palate and teeth"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-g27-01a",
+   "caseId": "case-g27-01",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "panel-letters"
+    ],
+    "note": "Panel letter"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-g27-01b",
+   "caseId": "case-g27-01",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "panel-letters"
+    ],
+    "note": "Panel letter"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-05-dermoscopy",
+   "caseId": "case-p20261225-05",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-10-clinical",
+   "caseId": "case-i20261224-10",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "sensitive-site",
+     "joined-photographs"
+    ],
+    "note": "Buttocks partly covered by clothing, two photographs joined"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-17-clinical",
+   "caseId": "case-i20261224-17",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": "named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor",
+     "bystander"
+    ],
+    "note": "Feet of a child and an adult’s hands"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-17-dermoscopy",
+   "caseId": "case-i20261224-17",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": "named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor",
+     "author-marks"
+    ],
+    "note": "Printed arrows point to the diagnostic structure"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-16-dermoscopy",
+   "caseId": "case-p20261225-16",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": "named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor"
+    ],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-14-clinical",
+   "caseId": "case-i20261224-14",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-08-clinical",
+   "caseId": "case-p20261225-08",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "mouth"
+    ],
+    "note": "Mouth"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-04-clinical",
+   "caseId": "case-e20261225-04",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-06-clinical",
+   "caseId": "case-e20261225-06",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-20-clinical",
+   "caseId": "case-i20261224-20",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "partial-face"
+    ],
+    "note": "Forehead and hairline"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-12-clinical",
+   "caseId": "case-i20261224-12",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-01-clinical",
+   "caseId": "case-i20261224-01",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-03-clinical",
+   "caseId": "case-e20261225-03",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-11-clinical",
+   "caseId": "case-i20261224-11",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "sensitive-site"
+    ],
+    "note": "Thigh near the buttock"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-09-clinical",
+   "caseId": "case-e20261225-09",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-03-clinical",
+   "caseId": "case-i20261224-03",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": "not named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor"
+    ],
+    "note": "Scalp only"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-i20261224-03-dermoscopy",
+   "caseId": "case-i20261224-03",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": "not named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor",
+     "author-marks"
+    ],
+    "note": "Printed arrows on hairs"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-09-clinical",
+   "caseId": "case-p20261225-09",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": "named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor"
+    ],
+    "note": "Scalp only"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-18a",
+   "caseId": "case-b20261202-18",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-18b",
+   "caseId": "case-b20261202-18",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-17a",
+   "caseId": "case-b20261202-17",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-17b",
+   "caseId": "case-b20261202-17",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-10-clinical",
+   "caseId": "case-p20261225-10",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": "generic sentence"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor"
+    ],
+    "note": "Scalp only"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-10-dermoscopy",
+   "caseId": "case-p20261225-10",
+   "type": "dermoscopy",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": "generic sentence"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor"
+    ],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-p20261225-11-clinical",
+   "caseId": "case-p20261225-11",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": "named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor"
+    ],
+    "note": "Hand only"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-14-clinical",
+   "caseId": "case-e20261225-14",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "background"
+    ],
+    "note": "Rug in the background"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-10-clinical",
+   "caseId": "case-e20261225-10",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-17-clinical",
+   "caseId": "case-e20261225-17",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-19-clinical",
+   "caseId": "case-e20261225-19",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-not-named",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-e20261225-07-clinical",
+   "caseId": "case-e20261225-07",
+   "type": "clinical",
+   "blocked": false,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "images-named",
+    "guardian": "named"
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [
+     "minor"
+    ],
+    "note": "Back only"
+   },
+   "visual": "inspected by AI on 2026-12-30"
+  },
+  {
+   "imageId": "img-b20261202-11a",
+   "caseId": "case-b20261202-11",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "photographs-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261202-11b",
+   "caseId": "case-b20261202-11",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "photographs-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261202-01a",
+   "caseId": "case-b20261202-01",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261202-01b",
+   "caseId": "case-b20261202-01",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261202-04a",
+   "caseId": "case-b20261202-04",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261202-04b",
+   "caseId": "case-b20261202-04",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261202-08a",
+   "caseId": "case-b20261202-08",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261202-08b",
+   "caseId": "case-b20261202-08",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g26-04a",
+   "caseId": "case-g26-04",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g26-04b",
+   "caseId": "case-g26-04",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g30-02a",
+   "caseId": "case-g30-02",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g30-02b",
+   "caseId": "case-g30-02",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261130-4-dermoscopy",
+   "caseId": "case-b20261130-04",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "unmodified"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261130-4-histopathology",
+   "caseId": "case-b20261130-04",
+   "type": "histopathology",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "unmodified"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261130-5-dermoscopy",
+   "caseId": "case-b20261130-05",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-b20261130-5-histopathology",
+   "caseId": "case-b20261130-05",
+   "type": "histopathology",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "other-described"
+   },
+   "consent": {
+    "scope": "obtained-or-waived",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g31-01a",
+   "caseId": "case-g31-01",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "none",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g31-01b",
+   "caseId": "case-g31-01",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "none",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g26-05a",
+   "caseId": "case-g26-05",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "none",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g26-05b",
+   "caseId": "case-g26-05",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "none",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g26-06a",
+   "caseId": "case-g26-06",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "none",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-g26-06b",
+   "caseId": "case-g26-06",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "none",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-i20261224-04-clinical",
+   "caseId": "case-i20261224-04",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "study-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "review",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-i20261224-04-dermoscopy",
+   "caseId": "case-i20261224-04",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "study-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-i20261224-08-clinical",
+   "caseId": "case-i20261224-08",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "study-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-i20261224-08-dermoscopy",
+   "caseId": "case-i20261224-08",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "study-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-i20261224-18-clinical",
+   "caseId": "case-i20261224-18",
+   "type": "clinical",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "study-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  },
+  {
+   "imageId": "img-i20261224-18-dermoscopy",
+   "caseId": "case-i20261224-18",
+   "type": "dermoscopy",
+   "blocked": true,
+   "copyright": {
+    "licence": "CC BY 4.0",
+    "allowed": true,
+    "attribution": true,
+    "modifications": "cropped"
+   },
+   "consent": {
+    "scope": "study-only",
+    "guardian": null
+   },
+   "privacy": {
+    "quarantine": "none",
+    "flags": [],
+    "note": ""
+   },
+   "visual": "not inspected"
+  }
+ ]
+}

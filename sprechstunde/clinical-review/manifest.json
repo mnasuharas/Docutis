@@ -1,0 +1,978 @@
+{
+ "schemaVersion": 1,
+ "asOf": "2026-12-30",
+ "notice": "Automated status only. Human publication approval is never set here.",
+ "states": {
+  "READY_FOR_PHYSICIAN_REVIEW": 23,
+  "NEEDS_CLINICAL_DECISION": 18,
+  "NEEDS_SOURCE_VERIFICATION": 1,
+  "BLOCKED_MEDIA": 15
+ },
+ "validation": {
+  "errors": 0,
+  "warnings": [
+   "DDG S2k · Rosazea · AWMF 013-065: valid until 2026-12-31, used by sim-007",
+   "DDG S1 · Onychomykose · AWMF 013-003, short version: valid until 2027-04-30, used by sim-008"
+  ]
+ },
+ "guidelineExpiry": [
+  {
+   "id": "ro",
+   "title": "DDG S2k · Rosazea · AWMF 013-065",
+   "validTo": "2026-12-31",
+   "status": "expiring"
+  },
+  {
+   "id": "ger",
+   "title": "DDG S1 · Onychomykose · AWMF 013-003, short version",
+   "validTo": "2027-04-30",
+   "status": "expiring"
+  }
+ ],
+ "items": [
+  {
+   "id": "sim-001",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:856ba16c4f5714e48283360b17949fb4db1ae7f54c8110e86809effa82f9dc18",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-002",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:f33a6b8d784492959936a443e089100832be4c74ed865baad5b936b7352a79c3",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-003",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:d265e5d7c5f4e08d6783c5e5fa8d1519ccdf6334b3db6385a3219ec478807eb3",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-004",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:25e2f7fa06be022330a2191a59dfeee45320013eac64d28726fc17d70c089199",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-005",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:0168b25788dd04b7a610b46b8941f83df12513ac6bd929d47ad0b9ac65699575",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-006",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:313027e608752c9802dc39260d5e4f900b45b10b81f94ca8dd94081dfdec2612",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D04"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-007",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:bf39c4af2fde4196568bbd534af02125e4ef95f091ade5374faf3b11c8aa16f1",
+   "state": "NEEDS_SOURCE_VERIFICATION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "NEEDS_SOURCE_VERIFICATION",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D01",
+    "D06"
+   ],
+   "reasons": [
+    "DDG S2k · Rosazea · AWMF 013-065 is valid until 2026-12-31"
+   ]
+  },
+  {
+   "id": "sim-008",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:c684a7232efae87d77a95e02dfc90c7c271e2cab5c1787d83fa4cf8d5f70d0de",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-009",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:0d20e06dd85076951b71f8a80468d788c65cb4dbe1de58d7c41b214e9270bbac",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "sim-010",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:31fe48eaa929c101f7c86c116c16afe703bf733e6dd26ba3c269fd6def457172",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D02"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-011",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:9310fe9c0696b0db64b29f81c651c2148bdc1e9cedb95e6d131a51d06bbdcadb",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D05"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-012",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:51d0358087f9d8d33db326d3236ea4a41371b34efe8fab1ab42363849040f47e",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D03"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-02",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:9b903d43d5596a1f840e1b4e1c4367f3c4c4b233819dc35c73845901b90bdd94",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-05",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:10e3164dedcfa365b84841535db7e41cbf023bf08dadec3cee546c96abbf9929",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-g27-04",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:6982de2e0a44223d1013ede2c3300084da7701ca43da01167b5d08fc78d9d18b",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D12"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-03",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:e5920d026f206dc85bec79e70ed9314004a16e4db94d082ef3edae14b0b92833",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D07",
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-14",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:c2e3fad1e8398e67d548153f080598437c75f32ac7c54dcbc60efcbd4eda7ba2",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-g27-01",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:a365e184551dedc0c1931a20702299c666ffdb00939a6ff9dc2386cb3908633a",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-05",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:3cfb9f10b682f8f997b77148b2a90ece6273fe4d822428890e72fb88c41884a8",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-10",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:66e09be5b22eedc64f33bfaa2e4843e933d6010ea89492c8cf07f3d1a2352750",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-17",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:71d7286a3eb1a989d2732942350d056e222ecd093733e1a847c18a8a0c4093e8",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D12"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-16",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:e83eabffe0f80e2dad5016b02fb0288b317c9bcff45038d813c55a2b81918f12",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-14",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:5ccfbe2e13d086d9ac08248295b4d64b491820e865414ef27ce9351f49451414",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-08",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:b16238f66aa13b99bd2ebc6cc548d8a93246d33783ae96621b98ec841f9cc67e",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-04",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:fa3f07e4f13375c302312de04d824d783c53fe472290b14ee2d56ea0d0748455",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-06",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:65d46f32d16be4e42285e34e553c39d282b293cd6febc48a7d9bc9c38b4249da",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-20",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:dcd5c9710eb518d76302298de1c44188d18ebab175d021abe7cd695d583f15a0",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D10",
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-12",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:1d57b2936758e100138e977e13bacc8c4fe3e1326fae11485874379c31eb505b",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D08"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-01",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:a26bd584df33520363d52afa83eb56b6d317e2821828842af197636e0a592502",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-03",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:d743fa24ba97d154929f6259456fe1ff9c8545687c82857da20b8749ebb27098",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-11",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:870c44dd1a1962dbc4fb2177d718c21e17c35542c03bc22138d0a69c75532df9",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D11"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-09",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:c05dfefe354314b466137fe2430501a2707b0a6e9e7dcd71009348a0a11d836a",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-i20261224-03",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:49904b579c8677ddc2931993ad614576bba549d7d33f59b81103b032ba8a718d",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D09",
+    "D12"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-09",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:d2c0491cca9dccfcaa817c07816372f0f4b6bc207f84b577febd663caa490b20",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-18",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:ec212dcf5dc4de7ff69682b1f1706d876d1bf72a5d682b3741cd320614962902",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-17",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:18776684c0538b0557bf594f7e6976070d9536731c265879f3a43bdf89622fc5",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-10",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:5699dd1f4982e98891929042527cf52f86f626d25a6858098aba6a60cddeb47f",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-p20261225-11",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:012d8233cb2fb2d1e993657c8cf105996c87313b3fb7f0d3de49ff1e7b1ab483",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-14",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:da105d3103bd4eca70631c49154666c29dc0a7053429ceef58df95a4892cee08",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-10",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:fb5a7941cc6e41e40d71a44c310cf184ec697cd357366af514548c16becebcc2",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-17",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:94463e35388c93825713d346884619ed4cc830158237c1c1676c1330ba2ebb5d",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-19",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:6de2f53378d82112ca3052580ff919206824a70dc7cd900a955a457cd564b625",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "NEEDS_CLINICAL_DECISION",
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D10"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "case-e20261225-07",
+   "kind": "real-case",
+   "contentVersion": "sha256-v1:9fbd68de82be9387673720318affc34aeaff7a1179102a64ed62ed5d3cbb201d",
+   "state": "READY_FOR_PHYSICIAN_REVIEW",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "READY_FOR_PHYSICIAN_REVIEW",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": []
+  },
+  {
+   "id": "case-b20261202-11",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:105d73e1e7ee9e0e677b5decfd17c389f78e8e3717c64202b54656a24107176e",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article says only that the photographs were taken with patient consent; consent to publication is not stated",
+    "The Docutis record says the article states consent to publish, which is stronger than the article",
+    "Three-year course with progression would make this valuable if the authors confirm consent"
+   ]
+  },
+  {
+   "id": "case-b20261202-01",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:13f926f71cd280606323589370690b8ca5346180783099ce1184e461a122e5db",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ]
+  },
+  {
+   "id": "case-b20261202-04",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:762da3b6700a66278c0b3bb5e38f084dd6e96130aa6920bb212b382abd8faa66",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The source reports no completed follow-up"
+   ]
+  },
+  {
+   "id": "case-b20261202-08",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:e7779803e017ac2a47d21beb92ab03362ebd1bfb2743553554904f8f0a5ba38e",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ]
+  },
+  {
+   "id": "case-g26-04",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:843592fea7924ba31fe18f0062f2e2a39c859d7f45573a54ab82a36b6cf08a60",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The Docutis record says consent was obtained, which is stronger than the article"
+   ]
+  },
+  {
+   "id": "case-g30-02",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:307b95276cd8a65e51556267b119f916c1c2162a5e4348e0f837449705f5e70a",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
+   ]
+  },
+  {
+   "id": "case-b20261130-04",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:d139920f7d6a0f32d7a1f02b95bced29c74fb11fe6b1826684e7c90b970f06d9",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "The article text on PMC names CC BY 3.0, while the publisher PDF checked on 2026-11-30 and the Docutis record name CC BY 4.0: confirm the licence version with the publisher"
+   ]
+  },
+  {
+   "id": "case-b20261130-05",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:8074537d2b80e4fd8302fbdce630f9d84b2b7c88ea36c2248266e49d3b36de33",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved",
+    "Article reopened on 2026-12-30: the consent sentence is unchanged"
+   ]
+  },
+  {
+   "id": "case-g31-01",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:a865b45449a7d3a2b375860223e15cec3a96cc876ae1d4863ffb71f0d7d78bf7",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "No consent sentence is printed in the article"
+   ]
+  },
+  {
+   "id": "case-g26-05",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:73a7579ec38e460b3aada24bbf765e26529ae9d7868000c960c50ae9653e228c",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "No consent sentence is printed in the article, and the patient was a child",
+    "Published follow-up would make this valuable if consent can be confirmed with the authors"
+   ]
+  },
+  {
+   "id": "case-g26-06",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:dc743693056b5a56e2b4fee8ee08dd3eca5a6fbbdb263e5a2890dea85ff6b265",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "No consent sentence is printed in the article, and the patient was a child",
+    "Published follow-up would make this valuable if consent can be confirmed with the authors"
+   ]
+  },
+  {
+   "id": "case-i20261224-04",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:d7ec5dad8974bde1cdcb89fef7f4d92fb571b598122e5d68a3e30370ef1311ca",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "The inventory flags the image for media review",
+    "Cross-sectional study: no individual history or follow-up is published for this patient"
+   ]
+  },
+  {
+   "id": "case-i20261224-08",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:45de6c692c41f6ae56ac61253cd9081fb7d453eb57acd12b5bf48c014f79cba6",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "Consent is stated for study participation, not for image publication",
+    "No individual history or follow-up is published for this patient"
+   ]
+  },
+  {
+   "id": "case-i20261224-18",
+   "kind": "blocked-case",
+   "contentVersion": "sha256-v1:fc4d6cf0921baeb1e4a48ab468d858223b8ddd6d2342ef055c7b86ebc29ae2be",
+   "state": "BLOCKED_MEDIA",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
+    "imageRights": "BLOCKED_MEDIA",
+    "humanPublicationApproval": null
+   },
+   "decisions": [],
+   "reasons": [
+    "Consent is stated for study participation, not for image publication",
+    "No individual history or follow-up is published for this patient"
+   ]
+  }
+ ]
+}
