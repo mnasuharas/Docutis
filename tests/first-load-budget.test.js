@@ -21,6 +21,12 @@ const sum = files => files.reduce((total, file) => total + gzip(file), 0);
 const caseEntries = [...page.match(/<template id="caseScripts">([\s\S]+?)<\/template>/)[1].matchAll(/<script src="([^"]+)" data-group="(\w+)"><\/script>/g)].map(match => ({ file: bare(match[1]), group: match[2] }));
 const KB = 1024;
 
+test("daily practice follows the home shortcuts without a standalone case viewer", () => {
+  assert.doesNotMatch(page, /studio-home-showcase|studio-art-pair|studio-feature/);
+  assert.match(page, /<\/nav>\s*<section class="studio-daily"/);
+  assert.match(page, /class="home-credits"[\s\S]*?10\.3390\/cancers18142183[\s\S]*?creativecommons\.org\/licenses\/by\/4\.0/);
+});
+
 test("the home page downloads at most 300 KB of HTML, scripts and styles, plus its two photographs, before it is usable", () => {
   const html = zlib.gzipSync(Buffer.from(eagerPage), { level: 9 }).length;
   const code = html + sum(eagerScripts) + sum(eagerStyles);
@@ -95,7 +101,7 @@ test("each case chunk stays small, is named by the page once and carries the unc
 test("the home page touch targets are at least 44px tall", () => {
   const css = fs.readFileSync(path.join(root, "studio.css"), "utf8");
   assert.match(css, /\.brand \{ min-height: 44px; \}/);
-  assert.match(css, /\.studio-art figcaption a \{[^}]*min-height: 44px;/);
+  assert.match(css, /\.home-credits summary \{[^}]*min-height: 44px;/);
   assert.match(css, /\.studio-home-bottom a \{[^}]*min-height: 44px;/);
   assert.match(css, /\.studio-study-actions a \{[^}]*min-height: 44px;/);
 });
