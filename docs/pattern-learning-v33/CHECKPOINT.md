@@ -1,0 +1,3 @@
+# Pattern learning 3.3
+Stacked on #368 at 06f4fc7aaa72d9bfc82ad473c254300f8f078770. No production registration.
+1. Live inventory, lexical review index and prioritized queue. Run node scripts/pattern-learning-v33/build.js from the root. No clinical record snapshots.
