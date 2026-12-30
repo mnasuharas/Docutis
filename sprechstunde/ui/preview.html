@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Docutis Sprechstunde · UI Preview</title>
+  <link rel="stylesheet" href="./sprechstunde.css">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --pv-paper: #faf7f4;
+      --pv-panel: #ffffff;
+      --pv-ink: #141517;
+      --pv-muted: #57514e;
+      --pv-line: #e7e1db;
+      --pv-action: #a80d16;
+      --pv-tint: #fbecee;
+      --pv-focus: #a80d16;
+    }
+
+    html {
+      background: var(--pv-paper);
+      color: var(--pv-ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    html[data-theme="dark"],
+    html.ac-dark {
+      color-scheme: dark;
+      --pv-paper: #101215;
+      --pv-panel: #1b1e23;
+      --pv-ink: #f4f5f6;
+      --pv-muted: #c5c9d1;
+      --pv-line: #363b44;
+      --pv-action: #ffb3b8;
+      --pv-tint: #411f26;
+      --pv-focus: #ffb3b8;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--pv-paper);
+      color: var(--pv-ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pv-topbar {
+      background: var(--pv-paper);
+      border-bottom: 1px solid var(--pv-line);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .pv-topbar-inner {
+      width: 100%;
+      max-width: 44rem;
+      margin-inline: auto;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 8px;
+      padding: 6px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px));
+    }
+
+    .pv-brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 4px 2px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--pv-ink);
+      font: 600 0.875rem/1.2 inherit;
+      cursor: pointer;
+    }
+
+    .pv-brand-btn:focus-visible,
+    .pv-ctrl-btn:focus-visible,
+    .pv-lang-btn:focus-visible,
+    .pv-tools summary:focus-visible {
+      outline: 3px solid var(--pv-focus);
+      outline-offset: 2px;
+    }
+
+    .pv-brand-mark {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+
+    .pv-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pv-lang-group {
+      display: inline-flex;
+      border: 1px solid var(--pv-line);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--pv-panel);
+    }
+
+    .pv-lang-btn {
+      min-width: 34px;
+      min-height: 40px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--pv-muted);
+      font: 600 0.75rem/1 inherit;
+      cursor: pointer;
+    }
+
+    .pv-lang-btn[aria-pressed="true"] {
+      background: #c8101a;
+      color: #ffffff;
+    }
+
+    .pv-ctrl-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 11px;
+      border: 1px solid var(--pv-line);
+      border-radius: 999px;
+      background: var(--pv-panel);
+      color: var(--pv-ink);
+      font: 600 0.75rem/1.2 inherit;
+      cursor: pointer;
+    }
+
+    @media (max-width: 400px) {
+      #pvModuleName {
+        display: none;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .pv-topbar-inner {
+        padding-inline: 24px;
+      }
+    }
+
+    .pv-ctrl-btn[aria-pressed="true"] {
+      border-color: #c8101a;
+      background: var(--pv-tint);
+      color: var(--pv-action);
+    }
+
+    .pv-main {
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Compact collapsible UI-only preview controls */
+    .pv-tools {
+      width: 100%;
+      max-width: 44rem;
+      margin: 12px auto 24px;
+      padding: 0 16px;
+      box-sizing: border-box;
+    }
+
+    .pv-tools > details {
+      border: 1px solid var(--pv-line);
+      border-radius: 12px;
+      background: var(--pv-panel);
+    }
+
+    .pv-tools summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--pv-muted);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .pv-tools summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pv-tools-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--pv-line);
+    }
+
+    .pv-stage-jumps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pv-log {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--pv-paper);
+      border: 1px solid var(--pv-line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--pv-muted);
+      max-height: 120px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 360px) {
+      .pv-tools {
+        padding: 0 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="pv-topbar">
+    <div class="pv-topbar-inner">
+      <button type="button" class="pv-brand-btn" id="pvWaitingRoomBtn" aria-label="Wartezimmer">
+        <img class="pv-brand-mark" id="pvBrandLogo" src="../../assets/brand/academy.svg" alt="Docutis Academy">
+        <span id="pvModuleName">Sprechstunde</span>
+      </button>
+
+      <div class="pv-controls">
+        <div class="pv-lang-group" role="group" aria-label="Language">
+          <button type="button" class="pv-lang-btn" data-lang="de" aria-pressed="true">DE</button>
+          <button type="button" class="pv-lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+          <button type="button" class="pv-lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="pv-ctrl-btn" id="pvThemeBtn" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pv-main" id="pvRoot"></main>
+
+  <aside class="pv-tools" aria-label="UI preview controls">
+    <details id="pvToolsDetails">
+      <summary>
+        <span id="pvToolsSummary">Preview controls (UI-only fixtures)</span>
+        <span id="pvEventCount">0 events</span>
+      </summary>
+      <div class="pv-tools-body">
+        <div class="pv-stage-jumps" role="group" aria-label="Jump to fixture stage">
+          <button type="button" class="pv-ctrl-btn" data-jump="waiting">Waiting room</button>
+          <button type="button" class="pv-ctrl-btn" data-jump="history">preview: history</button>
+          <button type="button" class="pv-ctrl-btn" data-jump="exam">preview: exam</button>
+          <button type="button" class="pv-ctrl-btn" data-jump="pending">preview: pending</button>
+          <button type="button" class="pv-ctrl-btn" data-jump="revealed">preview: revealed</button>
+          <button type="button" class="pv-ctrl-btn" id="pvResetBtn">Reset</button>
+        </div>
+        <pre class="pv-log" id="pvEventLog" aria-live="polite">No events emitted yet.</pre>
+      </div>
+    </details>
+  </aside>
+
+  <script type="module" src="./preview.mjs"></script>
+</body>
+</html>
