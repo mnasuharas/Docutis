@@ -194,6 +194,10 @@
   window.DOCUTIS_LOAD_CONTRASTIVE = makeAcademyLoader("contrastiveScripts", ["index", "patterndata"], true);
   window.DOCUTIS_LOAD_DERM_ATLAS = makeAcademyLoader("dermoscopyAtlasScripts", ["index", "patterndata"], true);
 
+  // The Lab entry needs neither photographs nor case records. Its app asks for both when a round starts.
+  const labPaths = sources(document.getElementById("patternLabScripts"));
+  window.DOCUTIS_LOAD_PATTERN_LAB = async function () { for (const path of labPaths) await once(path); };
+
   function turkish() {
     try { return localStorage.getItem("docutis-language") === "tr"; } catch (error) { return false; }
   }

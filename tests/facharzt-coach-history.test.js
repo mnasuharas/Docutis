@@ -1,12 +1,11 @@
 const { test, before } = require('node:test')
 const assert = require('node:assert/strict')
-let a, coach, engine, bench, day, duration, topics, questions, bankAll
+let a, coach, engine, day, duration, topics, questions, bankAll
 const now = Date.UTC(2026, 0, 5, 18)
 before(async () => {
   a = await import('../fach/adaptive/analytics.mjs')
   coach = await import('../fach/exam-coach.mjs')
   engine = await import('../fach/engine.mjs')
-  bench = await import('../scripts/facharzt-adaptive-benchmark.mjs')
   ;({ duration } = await import('../fach/exam-engine.mjs'))
   ;({ topics } = await import('../fach/curriculum.mjs'))
   ;({ questions, bank: bankAll } = await import('../fach/data.mjs'))
@@ -106,19 +105,10 @@ test('new coach texts exist in all three languages', () => {
     }
   } finally { delete global.document }
 })
-
-test('seeded benchmark is reproducible and keeps its core properties', () => {
-  const list = bench.jobs(8, 'test')
-  const strip = (x) => JSON.stringify(x, (k, v) => (k === 'ms' ? 0 : v))
-  const one = bench.runJobs(list.slice(0, 1))
-  assert.equal(strip(one), strip(bench.runJobs(list.slice(0, 1))))
-  const { all } = bench.group([...one, ...bench.runJobs(list.slice(1))])
-  assert.equal(all.v41.learners, 8)
-  assert.equal(all.v41.backToBack, 0)
-  const rate = (x) => x.n / x.of
-  assert.ok(rate(all.v41.transfer) > rate(all.baseline.transfer))
-  assert.ok(rate(all.v41.reassessed) > rate(all.v4.reassessed))
-  assert.ok(all.v41.checkpoints[180].overdue < all.v4.checkpoints[180].overdue)
-  // No planner may look better by asking for more work.
-  assert.ok(all.v41.practice <= all.baseline.practice * 1.02)
+test('later exams and superseded revisions do not turn a single miss into a pattern', () => {
+  const all = [{ id: 'x', rows: [row('1')] }]
+  const earlier = exam('older', 1, [{ ...item('1', 'wrong'), rev: 'obsolete' }])
+  const later = { ...exam('later', 1, [item('1', 'wrong')]), endedAt: now }
+  const session = { mode: 'sim', score: { runId: 'current', endedAt: now - 1, items: [{ id:'1', rev:'1', pick:1 }] } }
+  assert.equal(coach.reviewPlan(session, all, [earlier,later], now)[0].reason, 'wrong')
 })

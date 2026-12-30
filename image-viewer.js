@@ -29,6 +29,22 @@
     dermoscopy: ["Dermoscopy", "Dermoskopi", "Dermatoskopie"],
     histopathology: ["Histopathology", "Histopatoloji", "Histopathologie"],
     compare: ["Compare", "Karşılaştır", "Vergleichen"],
+    syncZoom: ["Zoom both together", "Birlikte yakınlaştır", "Gemeinsam zoomen"],
+    syncNote: [
+      "Same zoom level; real sizes may differ.",
+      "Yakınlaştırma düzeyi aynı; gerçek boyutlar farklı olabilir.",
+      "Gleiche Zoomstufe; reale Größen können abweichen."
+    ],
+    kinds: {
+      point: ["Point", "Nokta", "Punkt"], arrow: ["Arrow", "Ok", "Pfeil"], circle: ["Circle", "Daire", "Kreis"],
+      marker: ["Marker", "İşaret", "Marker"], polyline: ["Line", "Çizgi", "Linie"], polygon: ["Area", "Alan", "Fläche"],
+      path: ["Outline", "Kontur", "Kontur"]
+    },
+    zones: [
+      ["upper left", "sol üst", "oben links"], ["upper centre", "üst orta", "oben Mitte"], ["upper right", "sağ üst", "oben rechts"],
+      ["middle left", "sol orta", "Mitte links"], ["centre", "merkez", "Zentrum"], ["middle right", "sağ orta", "Mitte rechts"],
+      ["lower left", "sol alt", "unten links"], ["lower centre", "alt orta", "unten Mitte"], ["lower right", "sağ alt", "unten rechts"]
+    ],
     controls: ["Image controls", "Görsel araçları", "Bildwerkzeuge"],
     zoomIn: ["Zoom in", "Yakınlaştır", "Vergrößern"],
     zoomOut: ["Zoom out", "Uzaklaştır", "Verkleinern"],
@@ -65,11 +81,14 @@
     return raw === "tr" || raw === "de" ? raw : "en";
   }
 
-  function t(key, lang) {
-    const entry = WORDS[key];
-    if (!entry) return key;
+  function pickWord(entry, lang) {
     const code = langCode(lang);
     return code === "tr" ? entry[1] : code === "de" ? entry[2] : entry[0];
+  }
+
+  function t(key, lang) {
+    const entry = WORDS[key];
+    return entry ? pickWord(entry, lang) : key;
   }
 
   function glyph(name) {
@@ -106,6 +125,9 @@
       (!d || (x <= d.width && y <= d.height));
     const kind = item.type || (typeof item.path === "string" ? "path" : "");
     if (kind === "point") return inside(item.x, item.y);
+    if (kind === "circle") return inside(item.x, item.y) && Number.isFinite(item.r) && item.r > 0 &&
+      (!d || item.r * 2 <= Math.max(d.width, d.height));
+    if (kind === "marker") return inside(item.x, item.y) && Number.isSafeInteger(item.number) && item.number >= 1 && item.number <= 99;
     if (kind === "arrow") return inside(item.x1, item.y1) && inside(item.x2, item.y2) && (item.x1 !== item.x2 || item.y1 !== item.y2);
     if (kind === "path") {
       if (typeof item.path !== "string" || !/^\s*[Mm][\s,0-9.eE+\-]+[LlHhVvQqTtSsCcAa][MmLlHhVvQqTtSsCcAaZz\s,0-9.eE+\-]+$/.test(item.path)) return false;
@@ -149,6 +171,8 @@
       if (item.reviewStatus !== "clinician reviewed") return false;
       const present = value => typeof value === "string" && value.trim();
       if (!present(item.source) || !present(item.reviewId)) return false;
+      // A bare circle or number means nothing without its text, so these need a label a screen reader can speak.
+      if ((item.type === "circle" || item.type === "marker") && !annotationLabel(item, "en").trim()) return false;
       if (item.decision && item.decision !== "approved") return false;
       // Legacy source + reviewId records are still accepted. Versioned exports need explicit provenance.
       if (item.sourceFingerprint && (!present(item.reviewerId) || !present(item.reviewerRole) || !item.reviewedAt ||
@@ -167,6 +191,34 @@
     return source.filter(item => validateAnnotationRecord(item, imageId, options));
   }
 
+  function localText(value, lang) {
+    const text = typeof value === "string" ? value : (value?.[langCode(lang)] || value?.en);
+    return typeof text === "string" ? text : "";
+  }
+
+  function annotationLabel(item, lang) {
+    return localText(item.label, lang);
+  }
+
+  // The place an annotation points at, in natural pixels.
+  function annotationAnchor(item) {
+    if (item.type === "arrow") return [item.x2, item.y2];
+    if (Number.isFinite(item.x)) return [item.x, item.y];
+    const points = item.points || [(item.path.match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g) || [0, 0]).slice(0, 2).map(Number)];
+    return [0, 1].map(axis => points.reduce((sum, pt) => sum + pt[axis], 0) / points.length);
+  }
+
+  // Text equivalent of a mark: number or shape, label, optional description, and where it sits in the full image.
+  function describeAnnotation(item, naturalWidth, naturalHeight, lang) {
+    const kind = item.type || "path";
+    const [x, y] = annotationAnchor(item);
+    const third = (value, size) => clamp(Math.floor(value / size * 3), 0, 2);
+    const zone = pickWord(WORDS.zones[third(y, naturalHeight) * 3 + third(x, naturalWidth)], lang);
+    const name = pickWord(WORDS.kinds[kind], lang) + (kind === "marker" ? " " + item.number : "");
+    const text = [annotationLabel(item, lang), localText(item.description, lang)].filter(Boolean).join(". ");
+    return `${name} (${zone})${text ? ": " + text : ""}`;
+  }
+
   function buildAnnotationSvg(regions, naturalWidth, naturalHeight, options = {}) {
     const ns = "http://www.w3.org/2000/svg";
     const lang = langCode(options.lang);
@@ -178,12 +230,14 @@
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", t(options.allowDraft ? "draft" : "annotation", lang));
     const unit = Math.max(2, Math.round(Math.min(naturalWidth, naturalHeight) * 0.008));
+    // Natural pixels per CSS pixel on screen. Circles and numbers keep a readable size at every width and zoom.
+    const px = options.pixelScale > 0 ? options.pixelScale : unit / 2.5;
 
     for (const r of regions) {
       const g = document.createElementNS(ns, "g");
       g.classList.add("dv-roi-item");
       if (r.id) g.dataset.annotationId = r.id;
-      const labelText = typeof r.label === "string" ? r.label : (r.label?.[lang] || r.label?.en || "");
+      const labelText = annotationLabel(r, lang);
       const kind = r.type || (typeof r.path === "string" ? "path" : "");
       let lx = 0;
       let ly = 0;
@@ -202,6 +256,38 @@
         g.append(outer, dot);
         lx = r.x + unit * 4;
         ly = r.y - unit * 2;
+      } else if (kind === "circle") {
+        // Dark casing under a light ring stays visible on pale and dark skin without covering the structure.
+        for (const [width, colour] of [[5, "#101215"], [2.5, "#ffffff"]]) {
+          const ring = document.createElementNS(ns, "circle");
+          ring.setAttribute("cx", String(r.x));
+          ring.setAttribute("cy", String(r.y));
+          ring.setAttribute("r", String(r.r));
+          ring.setAttribute("stroke", colour);
+          ring.setAttribute("stroke-width", String(width * px));
+          g.appendChild(ring);
+        }
+        lx = r.x;
+        ly = r.y - r.r - unit * 2;
+      } else if (kind === "marker") {
+        const disc = document.createElementNS(ns, "circle");
+        disc.setAttribute("cx", String(r.x));
+        disc.setAttribute("cy", String(r.y));
+        disc.setAttribute("r", String(11 * px));
+        disc.setAttribute("fill", "#101215");
+        disc.setAttribute("stroke", "#ffffff");
+        disc.setAttribute("stroke-width", String(2 * px));
+        const digit = document.createElementNS(ns, "text");
+        digit.setAttribute("x", String(r.x));
+        digit.setAttribute("y", String(r.y));
+        digit.setAttribute("dy", "0.35em");
+        digit.setAttribute("text-anchor", "middle");
+        digit.setAttribute("font-size", String(13 * px));
+        digit.setAttribute("font-weight", "700");
+        digit.setAttribute("fill", "#ffffff");
+        digit.setAttribute("stroke", "none");
+        digit.textContent = String(r.number);
+        g.append(disc, digit);
       } else if (kind === "arrow") {
         const line = document.createElementNS(ns, "line");
         line.setAttribute("x1", String(r.x1));
@@ -238,7 +324,8 @@
         if (start) [lx, ly] = start.slice(0, 2).map(Number);
       }
 
-      if (showLabels && labelText) {
+      // A numbered marker's text belongs to the list below the image.
+      if (showLabels && labelText && kind !== "marker") {
         const txt = document.createElementNS(ns, "text");
         txt.setAttribute("x", String(Math.max(unit * 2, Math.min(naturalWidth - unit * 4, lx))));
         txt.setAttribute("y", String(Math.max(unit * 5, Math.min(naturalHeight - unit * 2, ly))));
@@ -374,7 +461,11 @@
       bar.appendChild(makeToolButton("fullscreen", "full", t("fullscreen", lang)));
     }
 
-    rootEl.append(stage, bar);
+    const marksText = document.createElement("ul");
+    marksText.className = "dv-marks";
+    marksText.setAttribute("aria-label", t("annotation", lang));
+    marksText.hidden = true;
+    rootEl.append(stage, bar, marksText);
 
     const check = { allowDraft, sourceFingerprint: image.sourceFingerprint };
     let regions = disclosed ? filterVerifiedAnnotations(imgId, image.annotations, check) : [];
@@ -389,6 +480,7 @@
     let ly;
     let lastTap = 0;
     let dragged = false;
+    let onZoom = null;
     let origin = [0, 0];
     const pointers = new Map();
 
@@ -419,8 +511,20 @@
       roiStatus.hidden = !!draw || !disclosed || !v.marks || visible.length > 0 || !photo.naturalWidth;
       plane.querySelectorAll("svg.dv-roi-svg").forEach(node => node.remove());
       if (visible.length) {
-        plane.appendChild(buildAnnotationSvg(visible, photo.naturalWidth, photo.naturalHeight, { lang, showLabels, allowDraft }));
+        plane.appendChild(buildAnnotationSvg(visible, photo.naturalWidth, photo.naturalHeight, {
+          lang, showLabels, allowDraft, pixelScale: photo.naturalWidth / (iw * v.z)
+        }));
       }
+      // The draft workbench keeps its own list, so the text list is for reviewed marks only.
+      const lines = allowDraft ? [] : visible.map(r => describeAnnotation(r, photo.naturalWidth, photo.naturalHeight, lang));
+      if (marksText.childElementCount !== lines.length) {
+        marksText.replaceChildren(...lines.map(line => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          return li;
+        }));
+      }
+      marksText.hidden = !lines.length;
       glass.hidden = !v.lens || !photo.naturalWidth || photo.hidden;
       if (!glass.hidden) {
         const x = clamp(lx ?? w / 2, 0, w);
@@ -440,10 +544,12 @@
     function zoom(nextZoom, cx = 0, cy = 0) {
       const z = clamp(nextZoom, 1, 6);
       const k = z / v.z;
+      const changed = z !== v.z;
       v.x = cx + (v.x - cx) * k;
       v.y = cy + (v.y - cy) * k;
       v.z = z;
       paint();
+      if (changed) onZoom?.(z);
     }
 
     let observer = null;
@@ -636,7 +742,83 @@
       if (observer) observer.disconnect();
     };
     rootEl.getState = () => ({ ...v });
+    // Used by linkZoom. The follower keeps its own centre and does not report back.
+    rootEl.setZoom = z => {
+      const report = onZoom;
+      onZoom = null;
+      zoom(z);
+      onZoom = report;
+    };
+    rootEl.setZoomListener = fn => { onZoom = fn; };
     return rootEl;
+  }
+
+  /* Optional shared zoom level for viewers shown side by side. Off by default. Panning always stays independent,
+     because two photographs of different lesions have no common coordinates. */
+  function linkZoom(viewers, options = {}) {
+    const lang = langCode(options.lang);
+    let on = Boolean(options.on);
+    const box = document.createElement("div");
+    box.className = "dv-sync";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dv-btn dv-sync-btn";
+    btn.textContent = t("syncZoom", lang);
+    const note = document.createElement("span");
+    note.className = "dv-sync-note";
+    note.setAttribute("role", "status");
+    box.append(btn, note);
+    const align = source => viewers.forEach(v => { if (v !== source) v.setZoom(source.getState().z); });
+    function show() {
+      btn.setAttribute("aria-pressed", String(on));
+      note.textContent = on ? t("syncNote", lang) : "";
+    }
+    viewers.forEach(v => v.setZoomListener(() => { if (on) align(v); }));
+    btn.addEventListener("click", () => {
+      on = !on;
+      show();
+      if (on) align(viewers.reduce((a, b) => (b.getState().z > a.getState().z ? b : a)));
+      options.onChange?.(on);
+    });
+    show();
+    return box;
+  }
+
+  function creditLine(image) {
+    return [image.creator || image.author || image.credit, image.license].filter(Boolean).join(" · ");
+  }
+
+  /* Two images side by side (stacked on phones). Each image carries its own `disclosed` flag, so an unrevealed image
+     keeps a neutral description, shows no annotations and names no source. */
+  function createPair(images, options = {}) {
+    const lang = langCode(options.lang);
+    const pair = document.createElement("div");
+    pair.className = "dv-pair";
+    pair.dataset.noTranslate = "";
+    const grid = document.createElement("div");
+    grid.className = "dv-pair-grid";
+    let sync = Boolean(options.syncZoom);
+    const viewers = images.map((image, index) => {
+      const cell = document.createElement("div");
+      cell.className = "dv-pair-cell";
+      const caption = document.createElement("p");
+      caption.className = "dv-pair-caption";
+      caption.textContent = image.label || modalityLabel(image.type, lang);
+      const viewer = create(image, {
+        lang,
+        disclosed: Boolean(image.disclosed),
+        label: caption.textContent,
+        eager: true,
+        onFullscreen: () => openModal(images, { lang, initialIndex: index, title: options.title || t("compare", lang), credits: true, syncZoom: sync })
+      });
+      cell.append(caption, viewer, imageCredit(image, { blind: !image.disclosed }));
+      grid.appendChild(cell);
+      return viewer;
+    });
+    pair.append(linkZoom(viewers, { lang, on: sync, onChange: on => { sync = on; options.onSync?.(on); } }), grid);
+    pair.viewers = viewers;
+    pair.dispose = () => viewers.forEach(v => v.dispose());
+    return pair;
   }
 
   let modalDialog = null;
@@ -676,6 +858,7 @@
     activeViewers = [];
 
     let mode = options.initialIndex != null ? options.initialIndex : 0;
+    let sync = Boolean(options.syncZoom);
     const isPair = list.length === 2;
 
     const head = document.createElement("div");
@@ -702,6 +885,7 @@
       activeViewers.forEach(v => v.dispose?.());
       activeViewers = [];
       body.replaceChildren();
+      tabs.querySelector(".dv-sync")?.remove();
       const targets = nextMode === "compare" ? list : [list[nextMode] || list[0]];
       body.classList.toggle("is-duo", targets.length === 2);
       for (const item of targets) {
@@ -715,7 +899,8 @@
         }
         const instance = create(item, {
           lang,
-          disclosed,
+          disclosed: item.disclosed ?? disclosed,
+          label: item.label,
           full: true,
           allowDraftAnnotations: options.allowDraftAnnotations,
           showAnnotationLabels: options.showAnnotationLabels,
@@ -724,9 +909,16 @@
         });
         activeViewers.push(instance);
         cell.appendChild(instance);
+        if (options.credits && creditLine(item)) {
+          const credit = document.createElement("span");
+          credit.className = "dv-dialog-credit";
+          credit.textContent = creditLine(item);
+          cell.appendChild(credit);
+        }
         body.appendChild(cell);
       }
-      tabs.querySelectorAll("button").forEach(btn => {
+      if (targets.length === 2) tabs.appendChild(linkZoom(activeViewers, { lang, on: sync, onChange: on => { sync = on; } }));
+      tabs.querySelectorAll(".dv-tab").forEach(btn => {
         btn.setAttribute("aria-pressed", String(btn.dataset.mode === String(nextMode)));
       });
       requestAnimationFrame(() => {
@@ -806,6 +998,9 @@
   return Object.freeze({
     imageCredit,
     create,
+    createPair,
+    linkZoom,
+    describeAnnotation,
     openModal,
     stateFor,
     resetAll,

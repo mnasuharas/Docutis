@@ -1,8 +1,9 @@
+// The published site already has older copies of config and transfer. The query keeps caches from mixing them.
 import { backlog, day, topicShare, weights as w } from '../engine/config.mjs'
 import { score } from '../engine/recommendations.mjs'
-import { enoughAttempts, lanes, policy as defaults } from './config.mjs'
+import { enoughAttempts, lanes, policy as defaults } from './config.mjs?v=41'
 import { confidenceSignals } from './signals.mjs'
-import { namedTopicSpoils } from './transfer.mjs'
+import { namedTopicSpoils } from './transfer.mjs?v=41'
 
 const repeatedErrors = (skill) => skill?.weakness === 'repeated_errors'
 const weak = (skill) => repeatedErrors(skill) && skill.independentAttempts >= enoughAttempts

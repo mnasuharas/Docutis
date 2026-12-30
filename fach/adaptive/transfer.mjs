@@ -1,5 +1,5 @@
 import { backlog } from '../engine/config.mjs'
-import { policy as defaults, repeatGap } from './config.mjs'
+import { policy as defaults, repeatGap } from './config.mjs?v=41'
 // Questions belong together only through topic and competency. The bank records no finer relation.
 // Practice shows the topic, which gives a differential question away, so those stay in the mixed test.
 export const namedTopicSpoils = (q) => q.skill === 'dd'

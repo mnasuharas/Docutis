@@ -100,7 +100,7 @@
     [["Clinic","Klinik","Klinik"],["searchPanel","diagnosisPages","atlasModule","praxis","scores","biopsyExcisionModule","nachsorgeModule"]],
     [["Clinical Guides","Klinik Rehberler","Klinische Leitfäden"],["clinicalGuidesModule","nailChangesModule","scalpHairModule","topicalGuideModule","decisionTreesModule"]],
     [["Case practice","Vaka pratiği","Fallpraxis"],["facharzt","learn","blick","guided","focusModule","trainingModule","generalPracticeModule","caseModule","hairnailCasesModule","inflammatoryCaseModule","quizModule"]],
-    [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","dermoscopyAtlasModule","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
+    [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","patternLabModule","dermoscopyAtlasModule","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
     [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["inSituModule","contrastLabModule","contrastiveModule","mimicModule","pinkCaseModule"]],
     [["More","Diğer","Weitere"],[]],
     [["Docutis","Docutis","Docutis"],["about"]]

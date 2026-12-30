@@ -21,13 +21,15 @@
     labels: ["Show labels", "Etiketleri göster", "Beschriftungen anzeigen"],
     point: ["Point", "Nokta", "Punkt"],
     arrow: ["Arrow", "Ok", "Pfeil"],
+    circle: ["Circle", "Daire", "Kreis"],
+    marker: ["Numbered marker", "Numaralı işaret", "Nummerierter Marker"],
     polyline: ["Polyline", "Kırık çizgi", "Linienzug"],
     polygon: ["Polygon", "Çokgen", "Polygon"],
     path: ["Path", "Çizim yolu", "Pfad"],
     instructions: [
-      "Tap the image or enter original pixel coordinates. Points and arrows save after one and two taps. For other shapes choose Finish. Drag to pan when zoomed in.",
-      "Görüntüye dokunun veya özgün piksel koordinatlarını girin. Nokta tek dokunuşla, ok iki dokunuşla kaydedilir. Diğer şekiller için Bitir’i seçin. Yakınlaştırdıktan sonra kaydırmak için sürükleyin.",
-      "Bild antippen oder Originalkoordinaten in Pixeln eingeben. Punkte werden nach einem Tippen gespeichert, Pfeile nach zweimaligem Tippen. Bei anderen Formen „Fertig“ wählen. Zum Verschieben das vergrößerte Bild ziehen."
+      "Tap the image or enter original pixel coordinates. Points and numbered markers save after one tap, arrows after two. For a circle tap the centre, then the edge. For other shapes choose Finish. Drag to pan when zoomed in.",
+      "Görüntüye dokunun veya özgün piksel koordinatlarını girin. Nokta ve numaralı işaret tek dokunuşla, ok iki dokunuşla kaydedilir. Daire için önce merkeze, sonra kenara dokunun. Diğer şekiller için Bitir’i seçin. Yakınlaştırdıktan sonra kaydırmak için sürükleyin.",
+      "Bild antippen oder Originalkoordinaten in Pixeln eingeben. Punkte und nummerierte Marker werden nach einem Tippen gespeichert, Pfeile nach zweimaligem Tippen. Für einen Kreis zuerst die Mitte, dann den Rand antippen. Bei anderen Formen „Fertig“ wählen. Zum Verschieben das vergrößerte Bild ziehen."
     ],
     add: ["Add vertex", "Nokta ekle", "Punkt setzen"],
     finish: ["Finish", "Bitir", "Fertig"],
@@ -123,8 +125,13 @@
     notice();
   }
 
+  const taps = { point: 1, marker: 1, arrow: 2, circle: 2 };
   function geometry() {
     const type = $("Tool").value;
+    if (type === "marker") return { type, x: points[0]?.[0], y: points[0]?.[1],
+      number: editing?.number || 1 + Math.max(0, ...drafts.map(item => item.type === "marker" ? item.number : 0)) };
+    if (type === "circle") return { type, x: points[0]?.[0], y: points[0]?.[1],
+      r: points[1] ? Math.round(Math.hypot(points[1][0] - points[0][0], points[1][1] - points[0][1])) : 0 };
     if (type === "point") return { type, x: points[0]?.[0], y: points[0]?.[1] };
     if (type === "arrow") return { type, x1: points[0]?.[0], y1: points[0]?.[1], x2: points[1]?.[0], y2: points[1]?.[1] };
     if (type === "path") return { type, points, path: viewer.pathFromPoints(points) };
@@ -147,17 +154,17 @@
 
   function addPoint(pair) {
     if (!instance) return;
-    if (points.length === 1 && points[0][0] === pair[0] && points[0][1] === pair[1] && $("Tool").value === "arrow") {
+    if (points.length === 1 && points[0][0] === pair[0] && points[0][1] === pair[1] && taps[$("Tool").value] === 2) {
       notice("invalid");
       return;
     }
     if (!instance.getState().marks) instance.querySelector('[data-tool="annotation"]').click();
     const type = $("Tool").value;
-    if (type === "point" || (type === "arrow" && points.length === 2)) points = [];
+    if (points.length >= taps[type]) points = [];
     points.push(pair);
     notice();
     render();
-    if (!editing && (type === "point" || (type === "arrow" && points.length === 2))) commit();
+    if (!editing && points.length === taps[type]) commit();
   }
 
   function render() {
@@ -178,7 +185,7 @@
       const row = document.createElement("div");
       row.className = "wb-row";
       const info = document.createElement("span");
-      info.textContent = [t(item.type), item.label, "v" + item.version].filter(Boolean).join(" · ");
+      info.textContent = [t(item.type) + (item.number ? " " + item.number : ""), item.label, "v" + item.version].filter(Boolean).join(" · ");
       row.append(info);
       for (const action of ["edit", "remove"]) {
         const button = document.createElement("button");

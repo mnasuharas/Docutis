@@ -28,7 +28,7 @@ export function reviewPlan(session, all, history = [], now = Date.now()) {
   const seen = new Set()
   // The outcome of the same question, same revision, in earlier exams.
   const missedBefore = new Set(usable(history, now)
-    .filter(x => x.runId !== session.score?.runId)
+    .filter(x => x.runId !== session.score?.runId && (!Number.isFinite(session.score?.endedAt) || x.endedAt < session.score.endedAt))
     .flatMap(x => x.items.filter(i => i?.status === 'wrong').map(i => i.id + ' ' + i.rev)))
   const candidates = []
   for (const e of entries) {
