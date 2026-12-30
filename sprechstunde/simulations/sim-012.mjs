@@ -19,13 +19,13 @@ export default visit({
   ],
   reasons: [
     ['morphology', t("Haarbruch grenzt die Ursachen ein.", "Saç kırılması olasılıkları daraltıyor.", "Breakage narrows the possibilities.")],
-    ['history', t("Die Infektionsquelle ist unklar.", "Bulaş kaynağı belirsiz.", "The source of exposure is uncertain.")],
-    ['followup', t("Der Erreger könnte die weitere Planung ändern.", "Etken sonraki planı değiştirebilir.", "Organism identification could alter planning.")]
+    ['history', t("Mögliche Kontakte sind noch unklar.", "Olası temaslar henüz net değil.", "Possible contacts are still unclear.")],
+    ['followup', t("Ein Laborbefund könnte die weitere Planung ändern.", "Laboratuvar sonucu sonraki planı değiştirebilir.", "A laboratory result could change the plan.")]
   ],
   feedback: t("Welcher Teil des Befunds würde bei einer reinen Beschreibung der Schuppen fehlen?", "Yalnızca kepeği tarif etmek hangi bulguyu eksik bırakır?", "What would be missed by describing the scale alone?"),
-  result: t("Haarbruch und fokale Ausdünnung sprechen für eine mögliche Tinea capitis. Seborrhoisches Ekzem und Psoriasis können ebenfalls schuppen. Tierkontakt belegt keine Übertragung. Mikroskopie sowie Kultur oder PCR können den Verdacht klären.", "Saç kırılması ve sınırlı seyrelme tinea kapitisi düşündürür. Seboreik dermatit ve psoriazis de skuam yapabilir. Hayvan teması bulaşı kanıtlamaz. Mikroskopiyle birlikte kültür veya PCR ayrımı destekler.", "Focal thinning and broken hairs raise suspicion for tinea capitis. Seborrhoeic dermatitis and psoriasis can also cause scale. Animal contact does not prove transmission. Microscopy with culture or PCR can clarify the cause."),
+  result: t("Haarbruch und fokale Ausdünnung mit Schuppung sprechen für eine mögliche Tinea capitis. Seborrhoisches Ekzem und Psoriasis können ebenfalls schuppen. Eine Alopecia areata schuppt meist nicht. Tierkontakt belegt keine Übertragung. Mikroskopie sowie Kultur oder PCR klären den Verdacht, der Erreger bestimmt die Wahl des Mittels.", "Saç kırılması ve skuamla birlikte sınırlı seyrelme tinea kapitisi düşündürür. Seboreik dermatit ve psoriazis de skuam yapabilir. Alopesi areata genellikle skuam yapmaz. Hayvan teması bulaşı kanıtlamaz. Mikroskopi ile kültür veya PCR şüpheyi netleştirir, ilaç seçimini etken belirler.", "Broken hairs and focal thinning with scale raise suspicion of tinea capitis. Seborrhoeic dermatitis and psoriasis can also scale. Alopecia areata usually does not. Animal contact does not prove transmission. Microscopy with culture or PCR clarifies the suspicion, and the organism determines the choice of drug."),
   sources: [
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13636113/",
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-033l_S1_Tinea_capitis_2026-01-komprimiert.pdf",
     "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html"
   ]
 })

@@ -4,8 +4,9 @@ import { review } from '../shared/contract.mjs'
 export default {
   id: 'sim-001', status: review, kind: 'simulation',
   oberarzt: [
-    t("Wie fragen Sie nach Pausen ohne Vorwurf?", "Ara vermeyi yargılamadan nasıl sorarsınız?", "How would you ask about missed applications without blame?"),
-    t("Was würde Ihre Schwelle zur Überweisung senken?", "Hangi bulgu sevki öne çeker?", "What would lower your threshold for referral?")
+    t("Wie fragen Sie nach Pausen ohne Vorwurf?", "Aksayan uygulamaları suçlamadan nasıl sorarsınız?", "How would you ask about missed applications without blame?"),
+    t("Welche Befunde sprächen für eine frühere Anpassung der Therapie?", "Hangi bulgular tedaviyi daha erken değiştirmeyi düşündürür?", "Which findings would support changing treatment earlier?"),
+    t("Welche Befunde würden eher zu Rosazea oder perioraler Dermatitis passen?", "Hangi bulgular rozase veya perioral dermatitle daha uyumlu olurdu?", "Which findings would fit rosacea or perioral dermatitis better?")
   ],
   teachBack: {
     prompt: t("Wie würden Sie der Kollegin den Unterschied zwischen Abholung und Anwendung erklären?", "Asistana jeli almakla düzenli kullanmak arasındaki farkı nasıl açıklarsınız?", "How would you explain the gap between collecting the gel and using it to a junior colleague?"),
@@ -13,8 +14,8 @@ export default {
   },
   whatIf: {
     hypothetical: t("Angenommen, es entstehen erste Narben.", "İlk izlerin oluştuğunu varsayın.", "Suppose early scarring appears."),
-    discussion: t("Dann gewinnt die fachärztliche Mitbeurteilung an Gewicht, auch bei wenigen Papeln.", "Az papül olsa bile dermatoloji değerlendirmesi daha önemli hale gelir.", "Scarring strengthens the case for specialist review even with few papules.")
+    discussion: t("Narben zu verhindern ist ein eigenes Therapieziel. Auch bei wenigen Papeln spricht das für eine frühere Überprüfung der Therapie.", "İz oluşumunu önlemek başlı başına bir tedavi hedefidir. Papül sayısı az olsa da tedavinin daha erken gözden geçirilmesini destekler.", "Preventing scars is a treatment goal in its own right. Even with few papules it supports an earlier review of treatment.")
   },
-  befund: t("Gesicht mit Komedonen und Papeln. Punktuelle Gelanwendung, Brennen, psychosoziale Belastung.", "Yüzde komedon ve papüller. Bölgesel jel kullanımı, yanma ve psikososyal etkilenme mevcut.", "Facial comedones and papules. Intermittent spot application, stinging and social distress."),
-  therapy: t("Welcher Wirkstoff? Bei topischen Retinoiden Schwangerschaft oder Kinderwunsch klären. Welche Routine wäre verträglich und wie besprechen Sie Anwendung und Wirkung nach zwölf Wochen?", "Etken madde nedir? Topikal retinoid söz konusuysa gebelik ve gebelik planını sorgulayın. Hangi uygulama sürdürülebilir? On ikinci haftada kullanımı ve etkiyi nasıl değerlendirirsiniz?", "What is the ingredient? Check pregnancy and plans for pregnancy if topical retinoids are under consideration. What routine is tolerable and how will use and response be reviewed at twelve weeks?")
+  befund: t("Gesicht: offene und geschlossene Komedonen, einzelne entzündliche Papeln, trockene Wangen. Narben nicht dokumentiert. Anamnestisch Gel nur punktuell angewendet, Brennen, Vermeiden von Fotos.", "Yüz: açık ve kapalı komedonlar, birkaç inflamatuvar papül, yanaklarda kuruluk. İz varlığı kaydedilmemiş. Öyküde jelin yalnızca lezyonlara sürülmesi, yanma ve fotoğraftan kaçınma.", "Face: open and closed comedones, scattered inflammatory papules, dry cheeks. Scarring not recorded. By history, gel applied to spots only, stinging, avoids photos."),
+  therapy: t("Welcher Wirkstoff ist es? Klären Sie bei Retinoiden Schwangerschaft, Kinderwunsch und Stillzeit. Welche Routine ist verträglich? Wie beurteilen Sie nach zwölf Wochen Anwendung, Wirkung und Lebensqualität?", "Etken madde hangisi? Retinoid söz konusuysa gebelik, gebelik planı ve emzirmeyi sorgulayın. Hangi uygulama düzeni tolere edilir? On ikinci haftada kullanımı, yanıtı ve yaşam kalitesini nasıl değerlendirirsiniz?", "Which ingredient is it? For retinoids, ask about pregnancy, plans for pregnancy and breastfeeding. Which routine is tolerable? How will you judge use, response and quality of life at twelve weeks?")
 }

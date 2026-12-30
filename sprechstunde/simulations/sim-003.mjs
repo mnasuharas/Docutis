@@ -23,11 +23,11 @@ export default visit({
     ['followup', t("Die Ausbreitung ist bisher unklar.", "Yaygınlık henüz bilinmiyor.", "The extent is still unclear.")]
   ],
   feedback: t("Welche Beobachtung ist unabhängig von der Creme?", "Hangi gözlem kremden bağımsız?", "Which observation is independent of the cream?"),
-  result: t("Eine Tinea corporis ist möglich, ein nummuläres Ekzem bleibt denkbar. Steroide können die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Eine mykologische Probe kann die Einordnung ändern.", "Tinea korporis ve nümmüler egzama düşünülebilir. Steroidler tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Mikolojik örnek ayrımda yardımcı olabilir.", "Both tinea corporis and discoid eczema could explain the plaque. Steroids can obscure typical scaling. Contact does not prove transmission. Mycological sampling could clarify the distinction."),
+  result: t("Randständige Schuppung und Ausbreitung lenken den Verdacht auf eine Tinea corporis. Ein nummuläres Ekzem bleibt möglich. Das Kortison kann die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Die mykologische Untersuchung klärt, ob eine antimykotische Behandlung begründet ist.", "Kenardaki skuam ve lezyonun genişlemesi tinea korporis şüphesini öne çıkarır. Nümmüler egzama yine de olasıdır. Kortizon tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Antifungal tedavinin gerekli olup olmadığını mikolojik inceleme gösterir.", "Peripheral scale and spread raise suspicion of tinea corporis. Discoid eczema remains possible. The steroid can mask the typical scale. Contact does not prove transmission. Mycology shows whether antifungal treatment is justified."),
   sources: [
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13636113/",
     "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
     "https://www.cdc.gov/ringworm/treatment/index.html",
-    "https://pubmed.ncbi.nlm.nih.gov/32655844/"
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7341072/",
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-033l_S1_Tinea_capitis_2026-01-komprimiert.pdf"
   ]
 })

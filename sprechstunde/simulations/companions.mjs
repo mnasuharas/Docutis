@@ -13,9 +13,9 @@ import v9 from './sim-010.companion.mjs'
 import v10 from './sim-011.companion.mjs'
 import v11 from './sim-012.companion.mjs'
 
-const speaker = t('Fiktive Aussage eines Assistenzarztes zur Kritik',
-  'Eleştirmeniz için kurgulanmış bir asistan hekim yorumu',
-  'A hypothetical junior doctor’s inference to critique')
+const speaker = t('Fiktive, bewusst fehlerhafte Aussage eines Assistenzarztes',
+  'Kurgusal ve bilerek hatalı bir asistan hekim yorumu',
+  'Hypothetical, deliberately flawed statement by a junior doctor')
 
 export const companions = Object.fromEntries(
   [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11].map(entry => [entry.id, {

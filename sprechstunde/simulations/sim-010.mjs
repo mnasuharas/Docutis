@@ -15,7 +15,7 @@ export default visit({
   actions: [
     t("Sofortige Klinikeinweisung organisieren", "Acil hastane sevkini düzenle", "Arrange emergency hospital transfer"),
     t("Parallel zur Einweisung Vitalfunktionen prüfen", "Sevkle eş zamanlı yaşamsal bulguları değerlendir", "Check vital signs while arranging transfer"),
-    t("Bei der Notfallübergabe Einnahmefolge sichern", "Acil devirde ilaç sırasını belgele", "Reconstruct drug timing at emergency handover")
+    t("Alle verdächtigen Mittel stoppen und Einnahmefolge sichern", "Şüpheli tüm ilaçları kes, kullanım sırasını belgele", "Stop all suspect medicines and record drug timing")
   ],
   reasons: [
     ['history', t("Die Latenz unterscheidet sich je nach Präparat.", "Her ilacın başlangıç zamanı farklı.", "Exposure intervals differ between drugs.")],
@@ -23,9 +23,9 @@ export default visit({
     ['communication', t("Verdacht und Auslöser müssen getrennt dokumentiert werden.", "Şüphe ile kesin neden ayrı kaydedilmeli.", "The suspected reaction and attribution need separate records.")]
   ],
   feedback: t("Was darf bei der Notfallübergabe nicht auf die vollständige Anamnese warten?", "Acil devirde neyi tüm öykü tamamlanana kadar bekletemezsiniz?", "What cannot wait for a complete history during emergency handover?"),
-  result: t("Hautschmerz und Erosionen lassen eine schwere Arzneimittelreaktion einschließlich Stevens-Johnson-Syndrom befürchten. Ein unkompliziertes Exanthem erklärt die Schleimhautbefunde schlecht. Sofortige klinische Notfallversorgung hat Vorrang. Weder Diagnose noch Auslöser sind gesichert. Präparate und Einnahmezeiten parallel klären.", "Deri ağrısı ve erozyonlar Stevens-Johnson sendromu dahil ciddi ilaç reaksiyonu kuşkusu doğurur. Basit ekzantem mukoza bulgularını yeterince açıklamaz. Hastanede acil değerlendirme önceliklidir. Tanı ve sorumlu ilaç kesin değil. İlaçlar ve zamanlama eş zamanlı netleştirilir.", "Skin pain and erosions raise concern for a severe drug reaction including Stevens–Johnson syndrome. An uncomplicated exanthem poorly explains mucosal injury. Emergency hospital care takes priority. Neither diagnosis nor culprit is established. Clarify medicines and timing in parallel."),
+  result: t("Hautschmerz und Schleimhauterosionen lassen eine schwere Arzneimittelreaktion bis hin zum Stevens-Johnson-Syndrom befürchten. Notfallversorgung in der Klinik hat Vorrang. Jedes potenziell auslösende Mittel wird sofort abgesetzt, auch das Schmerzmittel. Vom zeitlichen Ablauf her ist das Antibiotikum verdächtiger. Diagnose und Auslöser sind noch nicht gesichert.", "Deri ağrısı ve mukoza erozyonları, Stevens-Johnson sendromuna kadar uzanan ciddi bir ilaç reaksiyonunu düşündürür. Öncelik hastanede acil bakımdır. Olası sorumlu her ilaç hemen kesilir, ağrı kesici de. Zamanlamaya göre antibiyotik daha şüphelidir. Tanı ve sorumlu ilaç henüz kesin değildir.", "Skin pain and mucosal erosions raise concern for a severe drug reaction up to Stevens–Johnson syndrome. Emergency hospital care comes first. Every potentially causative medicine is stopped at once, including the painkiller. By timing, the antibiotic is the stronger suspect. Neither diagnosis nor culprit is established yet."),
   sources: [
-    "https://onlinelibrary.wiley.com/doi/full/10.1111/ddg.15515_g",
-    "https://www.nice.org.uk/guidance/cg183/chapter/1-Recommendations"
+    "https://innovationsfonds.g-ba.de/downloads/beschluss-dokumente/739/2024-11-21_SJS-TEN_Ergebnisbericht.pdf",
+    "https://www.nice.org.uk/guidance/cg183/chapter/Recommendations"
   ]
 })

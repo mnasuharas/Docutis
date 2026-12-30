@@ -18,13 +18,14 @@ export default visit({
     t("Belastung und Behandlungsziel klären", "Günlük etkisini ve hedefi konuş", "Explore distress and treatment goals")
   ],
   reasons: [
-    ['history', t("Die tatsächliche Anwendung ist entscheidend.", "Ürünün nasıl kullanıldığı önemli.", "Actual use matters here.")],
+    ['history', t("Die tatsächliche Anwendung ist wichtig.", "Ürünün nasıl kullanıldığı önemli.", "Actual use matters here.")],
     ['safety', t("Reizung kann die Anwendung begrenzen.", "Tahriş kullanımı kısıtlayabilir.", "Irritation may limit use.")],
     ['followup', t("Ich brauche einen Maßstab für den Verlauf.", "İzlem için bir ölçüte ihtiyacım var.", "I need a benchmark for review.")]
   ],
   feedback: t("Welche Annahme steckt in „trotz Gel“?", "“Jele rağmen” derken neyi varsayıyoruz?", "What does “despite the gel” assume?"),
-  result: t("Komedonen sprechen für Akne. Brennen kann zusätzlich auf eine Reizung hinweisen. Ohne Wirkstoff und verlässliche Anwendungsdauer bleibt Therapieversagen offen. Wirkung zeigt sich oft erst nach sechs bis acht Wochen.", "Komedonlar akneyi destekliyor. Yanma eşlik eden tahrişten kaynaklanabilir. Etken madde ve düzenli kullanım süresi bilinmeden tedavi başarısız denemez. Etki çoğu zaman altı ila sekiz haftada fark edilir.", "Comedones favour acne. Irritation may coexist. Without the ingredient and duration of consistent use, failure is hard to judge. Improvement often takes six to eight weeks to become noticeable."),
+  result: t("Komedonen sprechen für Akne. Das Brennen kann zusätzlich auf eine Reizung hinweisen. Zwei Abende pro Woche nur auf einzelnen Stellen belegen noch kein Therapieversagen. Topika gehören auf das gesamte zu Akne neigende Areal, der Erfolg wird nach etwa zwölf Wochen beurteilt. Der Wirkstoff ist noch unbekannt.", "Komedonlar akneyi destekler. Yanma, eşlik eden tahrişe bağlı olabilir. Haftada iki akşam yalnızca birkaç noktaya sürmek tedavinin başarısız olduğunu göstermez. Topikal ilaç akneye yatkın bölgenin tamamına uygulanır, yanıt yaklaşık on iki haftada değerlendirilir. Etken madde henüz bilinmiyor.", "Comedones favour acne. The stinging may point to additional irritation. Two evenings a week on single spots do not show that treatment has failed. Topicals belong on the whole acne-prone area and response is judged at about twelve weeks. The ingredient is still unknown."),
   sources: [
+    "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf",
     "https://www.nice.org.uk/guidance/ng198/chapter/Recommendations"
   ]
 })
