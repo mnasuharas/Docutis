@@ -1,6 +1,6 @@
 import { differentialRound } from './learning-view.mjs'
 import { questions, cases, bank, refs } from './data.mjs'
-import { coach } from './exam-coach.mjs'
+import { coach } from './exam-coach.mjs?v=coach-20261230'
 import { renderExamHistory, renderExamResults, mountExamResults } from './exam-results.mjs?v=30-exam-20261229'
 import { topics, groups } from './curriculum.mjs'
 import { overview, plan, repository } from './engine.mjs'
@@ -66,7 +66,7 @@ function examResults(session) {
   const history = getExamHistory(storage)
   const explanations = Object.fromEntries(session.score.items.map(({id}) => [id, bank.get(id)]))
   const context = { bank, refs, topics, groups, history, explanations, locale: lang(), showHistory: false }
-  return renderExamResults(session.score, context) + coach(session, all)
+  return renderExamResults(session.score, context) + coach(session, all, history)
 }
 
 mountExamResults(main, (action, payload) => {
