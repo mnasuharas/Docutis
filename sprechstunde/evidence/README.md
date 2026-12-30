@@ -8,7 +8,7 @@ Published patient evidence for editorial review. Everything here is an unreviewe
 | `candidates.json` | Contract file: 31 candidates and 14 blocked library cases |
 | `maps/` | One evidence map per candidate |
 | `library-audit.json` | One row for each of the 223 library records |
-| `external-leads.json` | 94 publications outside the library: 88 open leads, 6 blocked |
+| `external-leads.json` | 94 publications outside the library: 87 open leads, 7 blocked |
 
 ## How to read a map
 
@@ -24,11 +24,11 @@ Published patient evidence for editorial review. Everything here is an unreviewe
 
 ## What was read
 
-- Full article text for all 31 candidates, for 12 of the 14 blocked cases and for 28 further library cases marked `reserve` or `no-history`.
+- Full article text for all 31 candidates, for all 14 blocked cases and for 28 further library cases marked `reserve` or `no-history`.
 - For external leads, the case text of most articles, and only the course sentences and legends of those marked `case text screened`. Licence, consent and figure credits were searched in the full text of all 94.
-- Not reopened: 24 library records from articles (`not-reopened`), and two blocked Cureus reports whose consent wording is taken from the Docutis record.
+- Not reopened: 24 library records from articles (`not-reopened`).
 - 119 library records are archive or repository images without a published patient course.
-- No figure file was opened or downloaded. Whether a person is recognisable is judged from legends only.
+- Figures of ten leads were opened on 2026-12-30 and are described in `missingChecks`. For all other leads recognisability is judged from legends only. No figure was stored.
 - New leads were compared with every DOI and PMC number in this repository. The separate comparative dermoscopy registry was only partly compared.
 
 ## Rights rules applied

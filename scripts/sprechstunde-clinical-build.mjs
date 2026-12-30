@@ -32,7 +32,7 @@ export function workbenchData(m, { items, manifest, inventory }) {
   const lead = new Map(m.leads.map(l => [l.id, l.url])), order = { high: 0, medium: 1, low: 2 }, kinds = { clinical: 0, rights: 1, teaching: 2 }
   return { asOf: manifest.asOf, states, expiry: manifest.guidelineExpiry, items: list,
     decisions: m.decisions.decisions.map(d => ({ ...d, version: fingerprint(d) })).sort((a, b) => kinds[a.kind] - kinds[b.kind] || order[a.urgency] - order[b.urgency]),
-    sources: m.sources.sources.map(({ id, title, version, url, validTo, access, limits }) => ({ id, title, version, url, validTo, access, limits })), notCited: m.sources.notCited,
+    sources: m.sources.sources.map(({ id, title, version, url, validTo, access, limits }) => ({ id, title, version: version.replace(/, valid to .*/, ''), url, validTo, access, limits })), notCited: m.sources.notCited,
     shortlist: m.shortlist.entries.map(s => ({ ...s, url: lead.get(s.id) ?? m.candidates.find(c => c.caseId === s.id).sourceUrl })) }
 }
 

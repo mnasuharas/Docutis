@@ -639,7 +639,7 @@
   ],
   "strength": "Fließtext",
   "text": {
-   "de": "Eine neue Visusminderung ohne Augenuntersuchung der Haut zuzuschreiben ist unsicher. Unbehandelte Infiltrate können ulzerieren.",
+   "de": "Eine neue Visusminderung ohne Augenuntersuchung der Haut zuzuschreiben ist ein Sicherheitsrisiko. Unbehandelte Infiltrate können ulzerieren.",
    "tr": "Yeni görme azalmasını göz muayenesi olmadan deriye bağlamak güvenli değildir. Tedavi edilmeyen infiltratlar ülserleşebilir.",
    "en": "Attributing new visual loss to the skin without an eye examination is unsafe. Untreated infiltrates can ulcerate."
   }
@@ -737,7 +737,7 @@
   ],
   "strength": "ein Muss",
   "text": {
-   "de": "Eine systemische Therapie allein wegen Fußschuppung und Nagelbild ist unsicher.",
+   "de": "Eine systemische Therapie allein wegen Fußschuppung und Nagelbild ist ein Sicherheitsrisiko.",
    "tr": "Yalnızca ayaktaki skuam ve tırnak görünümüne dayanarak sistemik tedavi güvenli değildir.",
    "en": "Systemic treatment based only on foot scale and nail appearance is unsafe."
   }
@@ -942,7 +942,7 @@
   ],
   "strength": "soll",
   "text": {
-   "de": "Die Einweisung bis zur vollständigen Arzneimittelanamnese aufzuschieben ist unsicher.",
+   "de": "Die Einweisung bis zur vollständigen Arzneimittelanamnese aufzuschieben ist ein Sicherheitsrisiko.",
    "tr": "Sevki ilaç öyküsü tamamlanana kadar geciktirmek güvenli değildir.",
    "en": "Delaying transfer until the drug history is complete is unsafe."
   }
