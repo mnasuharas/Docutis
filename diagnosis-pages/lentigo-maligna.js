@@ -46,70 +46,6 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
     "Birçok yuvarlak soluk açıklık ve daha koyu nokta içeren düzensiz kahverengi pigment; yanında basılı bir ölçek.",
     "Ungleichmäßiges braunes Pigment mit vielen runden blassen Öffnungen und dunkleren Punkten, neben einer gedruckten Skala."
    ]
-  },
-  "case-b20261202-01": {
-   "caseId": "case-b20261202-01",
-   "diseaseId": "lentigo-maligna",
-   "clinical": "assets/media/cases/case-59-clinical.jpg",
-   "dermoscopy": "assets/media/cases/case-59-dermoscopy.jpg",
-   "credits": {
-    "clinical": {
-     "credit": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 1",
-     "url": "https://doi.org/10.7759/cureus.94304",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-     "change": "reencoded"
-    },
-    "dermoscopy": {
-     "credit": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 2",
-     "url": "https://doi.org/10.7759/cureus.94304",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-     "change": "reencoded"
-    }
-   },
-   "label": [
-    "Lentigo maligna (melanoma in situ)",
-    "Lentigo maligna (in situ melanom)",
-    "Lentigo maligna (Melanoma in situ)"
-   ],
-   "look": [
-    "A light-brown speckled patch in a round field, with purple ink marks and a printed millimetre scale.",
-    "Yuvarlak alanda açık kahverengi benekli bir yama; mor mürekkep izleri ve basılı milimetre ölçeği var.",
-    "Ein hellbrauner gesprenkelter Fleck in einem runden Feld, mit violetten Tintenmarkierungen und einer gedruckten Millimeterskala."
-   ]
-  },
-  "case-d20261224-14": {
-   "caseId": "case-d20261224-14",
-   "diseaseId": "seborrheic-keratosis",
-   "clinical": "assets/media/cases/batch-20261224-diversity/14-clinical.jpg",
-   "dermoscopy": "assets/media/cases/batch-20261224-diversity/14-dermoscopy.jpg",
-   "credits": {
-    "clinical": {
-     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_5959220, ISIC Archive",
-     "url": "https://api.isic-archive.com/images/ISIC_5959220/",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-     "change": "reencoded"
-    },
-    "dermoscopy": {
-     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_3750476, ISIC Archive",
-     "url": "https://api.isic-archive.com/images/ISIC_3750476/",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-     "change": "reencoded"
-    }
-   },
-   "label": [
-    "Seborrheic keratosis",
-    "Seboreik keratoz",
-    "Seborrhoische Keratose"
-   ],
-   "look": [
-    "Dermoscopy shows several adjoining even brown areas with a sharp edge and small pale scales; no blue-gray area is visible.",
-    "Dermoskopide keskin kenarlı, yan yana birkaç eşit kahverengi alan ve küçük soluk skuamlar görülüyor; mavi-gri alan görülmüyor.",
-    "Die Dermatoskopie zeigt mehrere aneinandergrenzende gleichmäßig braune Areale mit scharfem Rand und kleinen blassen Schuppen; ein blaugraues Areal ist nicht sichtbar."
-   ]
   }
  },
  "lead": [
@@ -129,19 +65,6 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
     "Uneven brown pigment with many round pale openings and darker dots, beside a printed scale.",
     "Birçok yuvarlak soluk açıklık ve daha koyu nokta içeren düzensiz kahverengi pigment; yanında basılı bir ölçek.",
     "Ungleichmäßiges braunes Pigment mit vielen runden blassen Öffnungen und dunkleren Punkten, neben einer gedruckten Skala."
-   ]
-  },
-  {
-   "image": "case-b20261202-01",
-   "title": [
-    "Right cheek",
-    "Sağ yanak",
-    "Rechte Wange"
-   ],
-   "look": [
-    "A light-brown speckled patch in a round field, with purple ink marks and a printed millimetre scale.",
-    "Yuvarlak alanda açık kahverengi benekli bir yama; mor mürekkep izleri ve basılı milimetre ölçeği var.",
-    "Ein hellbrauner gesprenkelter Fleck in einem runden Feld, mit violetten Tintenmarkierungen und einer gedruckten Millimeterskala."
    ]
   }
  ],
@@ -364,69 +287,6 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
      3
     ]
    }
-  },
-  {
-   "tab": [
-    "Seborrheic keratosis",
-    "Seboreik keratoz",
-    "Seborrhoische Keratose"
-   ],
-   "left": "case-b20261202-01",
-   "right": "case-d20261224-14",
-   "leftName": [
-    "Lentigo maligna",
-    "Lentigo maligna",
-    "Lentigo maligna"
-   ],
-   "rightName": [
-    "Seborrheic keratosis",
-    "Seboreik keratoz",
-    "Seborrhoische Keratose"
-   ],
-   "forLeft": [
-    {
-     "text": [
-      "Pattern of circles, the highest risk of facial melanoma",
-      "Halka paterni, yüzde melanom riski en yüksek olan",
-      "Kreismuster, das höchste Risiko für ein Melanom im Gesicht"
-     ],
-     "cite": [
-      2
-     ]
-    },
-    {
-     "text": [
-      "Gray color",
-      "Gri renk",
-      "Graue Farbe"
-     ],
-     "cite": [
-      2
-     ]
-    }
-   ],
-   "forRight": [
-    {
-     "text": [
-      "Milia-like cysts or pseudofollicular openings",
-      "Milia benzeri kistler veya psödofoliküler açıklıklar",
-      "Milienartige Zysten oder pseudofollikuläre Öffnungen"
-     ],
-     "cite": [
-      4
-     ]
-    }
-   ],
-   "unsure": {
-    "text": [
-     "Other patterns do not exclude melanoma on the face. Look at the follicles one by one.",
-     "Diğer paternler yüzde melanomu dışlamaz. Foliküllere tek tek bak.",
-     "Andere Muster schließen ein Melanom im Gesicht nicht aus. Die Follikel einzeln ansehen."
-    ],
-    "cite": [
-     2
-    ]
-   }
   }
  ],
  "differential": [
@@ -481,10 +341,6 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
   {
    "title": "Garbe C et al. European guideline for melanoma, part 1: diagnostics, update 2024. Eur J Cancer 2025",
    "url": "https://doi.org/10.1016/j.ejca.2024.115152"
-  },
-  {
-   "title": "Sahin MT et al. Dermoscopy of pigmented facial lesions. J Dermatol 2004",
-   "url": "https://doi.org/10.1111/j.1346-8138.2004.tb00621.x"
   }
  ],
  "recordSources": [

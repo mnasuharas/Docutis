@@ -102,12 +102,12 @@
     {
       id: "starter-plaques", title: ["Pink lesions and their surface", "Pembe lezyonlar ve yüzey özellikleri"],
       goal: ["Compare scale, crust, surface breaks and contour. Identify what the images leave unresolved.", "Skuamı, krutu, yüzey kaybını ve kabarıklığı karşılaştır. Görüntülerin hangi soruları yanıtlayamadığını belirt."],
-      cases: ["case-g30-02", "case-g32-01", "case-g33-01"]
+      cases: ["case-x20261203-01", "case-g32-01", "case-g33-01"]
     },
     {
       id: "starter-nails", title: ["Nail bands in context", "Bağlamıyla tırnak bantları"],
       goal: ["Describe band width, line regularity and plate integrity, then add the recorded age and source evidence.", "Bant genişliğini, çizgilerin düzenini ve tırnak plağının bütünlüğünü tarif et; ardından kayıtlı yaşı ve kaynak kanıtını değerlendir."],
-      cases: ["case-g27-05", "case-g26-06"]
+      cases: ["case-g27-05", "case-b20261203-01"]
     }
   ]);
   const starterTitle = ["Start here: 12 cases in five lessons", "Buradan başla: Beş derste 12 vaka"];
@@ -122,7 +122,7 @@
       cases: ["case-g32-01", "case-g33-01", "case-g30-01"],
       nextPrompt: "What do the images leave uncertain about invasion, and what evidence would resolve it?"
     },
-    { id: "squamous-cell-carcinoma-in-situ", title: "Bowen disease and scaly plaque mimics", cases: ["case-g30-02", "case-g32-01", "case-scc-ak-paraspinal"] }
+    { id: "squamous-cell-carcinoma-in-situ", title: "Bowen disease and scaly plaque mimics", cases: ["case-b20261203-18", "case-g32-01", "case-scc-ak-paraspinal"] }
   ]);
   const guidedPrompts = Object.freeze([
     ["leading", "Working diagnosis (or uncertain)"],

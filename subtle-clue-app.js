@@ -32,7 +32,7 @@
       clinical: record.images.find(image => image.type === "clinical")
     };
   });
-  const available = lessons.filter(lesson => pairImages(lesson).every(item => item && (item.dermoscopy || item.clinical) && item.record.diagnosticGroundTruth));
+  const available = lessons.filter(lesson => pairImages(lesson).every(item => item && window.DOCUTIS_QUARANTINE?.available?.(item.record) !== false && (item.dermoscopy || item.clinical) && item.record.diagnosticGroundTruth));
   if (!available.length) return;
   const language = () => {
     const value = document.documentElement.lang;

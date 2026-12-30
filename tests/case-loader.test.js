@@ -348,3 +348,21 @@ test("switching DE -> EN -> TR loads the lazy Turkish locale scripts only upon s
   // wait for the large case dictionaries. No key shared by these dictionaries has conflicting values.
   assert.deepEqual(extended, [["a"], ["b"]], "registers DOCUTIS_CLINICAL_LOCALE as soon as it arrives, then DOCUTIS_CODING_LOCALE");
 });
+
+test("an entirely held pair is removed from the index and cannot reopen through cached details", async () => {
+  const w = {};
+  vm.runInNewContext(read("image-quarantine.js"), { window: w });
+  vm.runInNewContext(read("case-index.js"), { window: w });
+  const original = w.DOCUTIS_CASE_INDEX.cases;
+  const held = original.filter(item => !w.DOCUTIS_QUARANTINE.available(item));
+  assert.equal(held.length, 15);
+  w.DOCUTIS_CASE_DETAILS = Object.fromEntries(held.map(item => [item.id, item]));
+  const { window, requested } = boot({ caseScripts: [{ src: "case-index.js?v=1", group: "index" }] }, { window: w });
+  await finish(requested, window.DOCUTIS_LOAD_CASES("index"));
+  assert.equal(window.DOCUTIS_CASE_INDEX.cases.length, original.length - held.length);
+  for (const item of held) {
+    assert.ok(!window.DOCUTIS_CASE_INDEX.cases.includes(item));
+    assert.equal(window.DOCUTIS_CASE_RECORD(item.id), null);
+    await assert.rejects(window.DOCUTIS_LOAD_CASE_RECORD(item.id), /No case record/);
+  }
+});

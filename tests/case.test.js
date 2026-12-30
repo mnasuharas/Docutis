@@ -854,7 +854,7 @@ test("guided Bowen cases require reasoning and the paired view before revealing"
   assert.equal(window.DOCUTIS_CASE_APP.openPathway("missing"), false);
   button(buttons[2]).dispatch("click");
   assert.match(caseText(root), /Case 1 of 3/);
-  assert.doesNotMatch(caseText(root), /Recorded diagnosis:|Histopathology confirmed lichen planus-like keratosis/);
+  assert.doesNotMatch(caseText(root), /Recorded diagnosis:|Histopathology confirmed lichen planus-like keratosis|Actinic keratosis/);
   assert.equal(button("Show dermoscopy"), undefined);
   const revealTab = find(node => node.getAttribute?.("aria-label") === "4. Reveal, step 4 of 5");
   assert.equal(revealTab.disabled, true);
@@ -1089,7 +1089,7 @@ test("starter route completes twelve unique paired cases without revealing the n
   const find = predicate => caseFind(root, predicate)[0];
   const button = label => find(node => node.tagName === "BUTTON" && node.textContent === label);
   const before = window.DOCUTIS_CASES.cases.map(item => caseFingerprint(item));
-  const expected = ["case-g25-02", "case-g25-01", "case-g25-06", "case-g25-05", "case-g30-01", "case-g26-02", "case-g26-01", "case-g30-02", "case-g32-01", "case-g33-01", "case-g27-05", "case-g26-06"];
+  const expected = ["case-g25-02", "case-g25-01", "case-g25-06", "case-g25-05", "case-g30-01", "case-g26-02", "case-g26-01", "case-x20261203-01", "case-g32-01", "case-g33-01", "case-g27-05", "case-b20261203-01"];
   assert.equal(new Set(expected).size, 12);
   assert.equal(window.DOCUTIS_CASE_APP.pathwayFor("starter-foundations").count, 12);
   assert.equal(caseFind(root, node => node.id?.startsWith("guided-path-starter-")).length, 6);
@@ -1128,7 +1128,7 @@ test("starter route completes twelve unique paired cases without revealing the n
     assert.ok(full);
     assert.equal(full.open, false);
     const comparison = find(node => node.className === "case-starter-comparison");
-    if ([1, 3, 4, 6, 8, 9, 11].includes(index)) {
+    if ([1, 3, 4, 6, 9, 11].includes(index)) {
       assert.ok(comparison, `comparison at case ${index + 1}`);
       assert.equal(caseFind(comparison, node => node.tagName === "IMG").length, 2);
       const allowedImages = new Set(expected.slice(0, index + 1).flatMap(caseId => window.DOCUTIS_CASES.cases.find(entry => entry.id === caseId).images.map(image => image.src)));

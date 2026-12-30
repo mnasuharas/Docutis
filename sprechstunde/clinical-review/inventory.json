@@ -1220,7 +1220,7 @@
     "Species unknown because culture was negative"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:832d28c055cb472a6da19c98cf4294a67c118c0891b03d90bac2df2a822c01c1",
+   "contentVersion": "sha256-v1:1493ffaa8678ecc860dd00f64c35c099f826dc4e9145752389e3031a3b728623",
    "state": "BLOCKED_MEDIA",
    "urgency": "high",
    "decisions": [
@@ -1619,7 +1619,7 @@
     "Three-year course with progression would make this valuable if the authors confirm consent"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:1a0f0dd858e01ef35b69e4455738103172615630039fee8ef75b80895455830b",
+   "contentVersion": "sha256-v1:c16cc707340e04747c01ba2446e8883caa3e0be24a89195cb977c5d2f02ee9dd",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1657,7 +1657,7 @@
     "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:a566ac0c43c9e321a8648d4fc042ac6641bdd42875f2c55ba339ca95fa21c9d2",
+   "contentVersion": "sha256-v1:3f8ba84374ae21f71cd8b4bcb4aa1cac26fb9b76c49ccefae5e3a0c24ff42923",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1694,7 +1694,7 @@
     "The source reports no completed follow-up"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:fb96993fe906ec25e7584ae6cd36db0b78068849979ec4c74caac0be4e82156f",
+   "contentVersion": "sha256-v1:864f396d87472693ea6939ae29ed39ec613973fb97fe5f840a82569dceb81ee9",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1731,7 +1731,7 @@
     "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:86916eb6d25346eab45209118bf6567ac2269a29657c0d1b4efa04d7994b817d",
+   "contentVersion": "sha256-v1:40e291d51f6dc5d4eea87c72e3c230f3162f4b6b4019736dd97043eb64631e7a",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1768,7 +1768,7 @@
     "The Docutis record says consent was obtained, which is stronger than the article"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:b535ef11cd0c672d4fea771f9d482d15ac7352e1f83449d975a6265917dfcc52",
+   "contentVersion": "sha256-v1:6ea976689516a8e39e7d33b72f1f016145497f4fc3db953b6e1071a7d69ec8e1",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1805,7 +1805,7 @@
     "The article states only that consent was obtained or waived by all participants, so publication consent for this patient is unresolved"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:deb5a6c71149716e9a91164718b51da6d909216f0cf0018da04ac999b9cb6d49",
+   "contentVersion": "sha256-v1:0e0387ddf5bf03fdeb759a33f2de8faf40148af374ee26239fe6ad4ff8012333",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1842,7 +1842,7 @@
     "The article text on PMC names CC BY 3.0, while the publisher PDF checked on 2026-11-30 and the Docutis record name CC BY 4.0: confirm the licence version with the publisher"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:1bd6660344d0a9d1a181f7c71c27f4d86e946c2e3dc05add999a6ea25fc22d50",
+   "contentVersion": "sha256-v1:f7811d4eddb951e2e23883c0ab1b38b466855b3be5060b78a2703c3109630514",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1880,7 +1880,7 @@
     "Article reopened on 2026-12-30: the consent sentence is unchanged"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:9c6e37dd2b524f3725183ad57a38dad4060d39bc22698c6b02d3b15c0c1d640e",
+   "contentVersion": "sha256-v1:4315f7b01249c22c00620499d666a17eab8a6e1ec1cfd4934ffe68d8f31acf75",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1917,7 +1917,7 @@
     "No consent sentence is printed in the article"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:6dfddd4220c918cddf64c5fa0f63e0e23bab893800c69af6ae3b47ca483249bc",
+   "contentVersion": "sha256-v1:dbe78309faae0f51f2ffaeb1f7211b461aa5fbac64adc50070ed5656edd77738",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1954,7 +1954,7 @@
     "Published follow-up would make this valuable if consent can be confirmed with the authors"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:7b973eac12e7498b2470700fa502d1ab758e0dacb5ff4be46fef7653acebfe64",
+   "contentVersion": "sha256-v1:b2a334d0d9694dd023ee44f7759e204f579cebca1f7399417ce9145d21fedf12",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -1992,7 +1992,7 @@
     "Published follow-up would make this valuable if consent can be confirmed with the authors"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:c04b48a2871b3cd863daefab32b4c321898f21215de61b63122026efb756f2d2",
+   "contentVersion": "sha256-v1:2823ea398c5cc73131ae1bdf00b2472d6518abe2deb83121f37aaec980a8c406",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2030,7 +2030,7 @@
     "Cross-sectional study: no individual history or follow-up is published for this patient"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:75b98c2e3ff8b1fecb6006a88fed60f734ab0121a302b3e1e064e139909a5f6e",
+   "contentVersion": "sha256-v1:523372769c382436cacb01f80f3a4261f2447de3d06fda44dbc655141fa3a8b9",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2068,7 +2068,7 @@
     "No individual history or follow-up is published for this patient"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:9357297043a11f85f388f4bb9a179a34f1abaf45568ce4b1128b2092a53f3fee",
+   "contentVersion": "sha256-v1:2f6c8ac9680c6cb49f4a623edc91dca68fbd9465a89f5e2d611a278334c1b639",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2106,7 +2106,7 @@
     "No individual history or follow-up is published for this patient"
    ],
    "followUp": null,
-   "contentVersion": "sha256-v1:6f9b2ab8f868d0460a8e996feb854f07a8deb7a9c014f6ff9bab532d5d46e5ec",
+   "contentVersion": "sha256-v1:eb231aed71d6633480c8c97bde850864d4d15a5528dff2d5e93004d74286f324",
    "state": "BLOCKED_MEDIA",
    "urgency": "low",
    "decisions": [],
@@ -2736,7 +2736,7 @@
     "guardian": "not named"
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [
      "minor"
     ],
@@ -2760,7 +2760,7 @@
     "guardian": "not named"
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [
      "minor",
      "author-marks"
@@ -3083,7 +3083,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3105,7 +3105,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3127,7 +3127,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3149,7 +3149,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3171,7 +3171,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3193,7 +3193,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3215,7 +3215,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3237,7 +3237,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3259,7 +3259,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3281,7 +3281,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3303,7 +3303,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3325,7 +3325,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3347,7 +3347,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3369,7 +3369,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3391,7 +3391,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3413,7 +3413,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3435,7 +3435,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3457,7 +3457,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3479,7 +3479,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3501,7 +3501,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3523,7 +3523,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3545,7 +3545,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3567,7 +3567,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "review",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3589,7 +3589,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3611,7 +3611,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3633,7 +3633,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3655,7 +3655,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },
@@ -3677,7 +3677,7 @@
     "guardian": null
    },
    "privacy": {
-    "quarantine": "none",
+    "quarantine": "hidden",
     "flags": [],
     "note": ""
    },

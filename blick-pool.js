@@ -23,12 +23,6 @@ window.BLICK_POOL = [
     ["case-i20261224-15"],
     ["case-i20261224-14"],
     ["case-i20261224-06"]
-  ],
-  [
-    ["case-i20261224-08"],
-    ["case-i20261224-18"],
-    ["case-e20261225-16"],
-    ["case-i20261224-10"]
   ]
 ];
 // Existing disease reference entries (some case diagnoses have no article).
