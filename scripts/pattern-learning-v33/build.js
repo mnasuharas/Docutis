@@ -1,6 +1,6 @@
 "use strict";
 const { inventory,terms } = require("./inventory");
-function build(enrich=()=>({})) {
+function build(enrich=require("./proposals").proposals) {
   const rows=inventory(), exercises=enrich(rows);
   const eligible=rows.filter(r=>r.eligible);
   const coverage=Object.keys(terms).map(pattern=>{
