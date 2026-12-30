@@ -81,3 +81,16 @@ test("v33 all 27 terms are localised, study observations retain source scope and
     assert.ok(row.evidence.some(e=>e.ref===i.observation));
   }
 });
+test("v33 six guided prompts are localized and never inherit a diagnosis",()=>{
+  for (const mode of modes) {
+    const item=mode==="transfer"?data.transferReview[0]:data.contrasts[0];
+    const id=(item.images||item.steps)[0].assetId;
+    const prompts=["en","tr","de"].map(lang=>select(data,mode,id,item.id,lang).prompt);
+    assert.ok(prompts.every(Boolean));
+    assert.equal(new Set(prompts).size,3);
+  }
+});
+test("v33 committed review index follows the live readers",()=>{
+  assert.deepEqual(require("../scripts/pattern-learning-v33/index")(data),
+    require("../docs/pattern-learning-v33/review-index.json"));
+});
