@@ -22,7 +22,7 @@ export default visit({
     ['communication', t("Schutz muss im Salon praktikabel sein.", "Korunma salonda uygulanabilir olmalı.", "Protection must work in the salon.")],
     ['safety', t("Auch Handschuhinhaltsstoffe kommen infrage.", "Eldiven bileşenleri de etkili olabilir.", "Glove ingredients may matter too.")]
   ],
-  feedback: t("Was fehlt noch zwischen Tätigkeit und Ursache?", "İş ile neden arasında hangi bilgi eksik?", "What would connect the task to the cause?"),
+  feedback: t("Welche Angaben fehlen, um den Zusammenhang mit der Arbeit zu beurteilen?", "Yakınmaları işe bağlayabilmek için hangi bilgi eksik?", "What else would you need to link these symptoms to work?"),
   result: t("Chronisches Handekzem passt. Feuchtarbeit kann irritieren, eine Kontaktallergie kann hinzukommen. Nach fünf Monaten ist die Epikutantestung angezeigt. Erst der Abgleich mit den Produkten klärt die Relevanz einer Sensibilisierung.", "Kronik el egzaması olası. Islak iş tahrişe yol açabilir, temas alerjisi eşlik edebilir. Beş aylık seyir yama testi endikasyonudur. Duyarlanmanın klinik önemi kullanılan ürünlerle karşılaştırılarak değerlendirilir.", "Chronic hand eczema fits. Wet work can irritate and contact allergy may coexist. Five months of disease warrants patch testing. Sensitisation needs to be matched to actual product exposure."),
   sources: [
     "https://register.awmf.org/assets/guidelines/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf"

@@ -8,6 +8,7 @@ export default {
     t("Wie prüfen Sie die berufliche Relevanz einer Sensibilisierung?", "Duyarlanmanın işle ilişkisini nasıl araştırırsınız?", "How would you assess occupational relevance?")
   ],
   teachBack: {
+    prompt: t("Welchen längeren Vergleichszeitraum würden Sie vorschlagen?", "Hangi daha uzun süreyi karşılaştırmayı önerirsiniz?", "What longer period away from work would you ask about before drawing that conclusion?"),
     flawedInference: t("Am Wochenende unverändert, also nicht arbeitsbedingt.", "Hafta sonu değişmiyorsa işle ilgisi yoktur.", "No weekend improvement rules out a work contribution.")
   },
   whatIf: {

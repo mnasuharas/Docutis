@@ -4,10 +4,11 @@ import { review } from '../shared/contract.mjs'
 export default {
   id: 'sim-008', status: review, kind: 'simulation',
   oberarzt: [
-    t("Welches Material beantwortet die Nagelfrage?", "Tırnakla ilgili soruyu hangi örnek yanıtlar?", "Which specimen addresses the nail question?"),
+    t("Wo würden Sie bei diesem Nagel Material entnehmen?", "Bu tırnakta örneği nereden alırdınız?", "Where would you sample this nail?"),
     t("Wie beeinflusst die Testmethode Ihre Sicherheit?", "Test yöntemi güveninizi nasıl etkiler?", "How does test selection affect confidence?")
   ],
   teachBack: {
+    prompt: t("Welcher Befund gehört zu welcher Entnahmestelle?", "Hangi bulgu hangi örnekleme bölgesine ait?", "Which finding belongs to which sampling site?"),
     flawedInference: t("Die Schuppung zwischen den Zehen beweist Nagelpilz.", "Parmak arası skuam tırnak mantarını kanıtlar.", "Interdigital scale proves fungal nail disease.")
   },
   whatIf: {

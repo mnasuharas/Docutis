@@ -25,6 +25,7 @@ export default visit({
   feedback: t("Was darf bei der Notfallübergabe nicht auf die vollständige Anamnese warten?", "Acil devirde neyi tüm öykü tamamlanana kadar bekletemezsiniz?", "What cannot wait for a complete history during emergency handover?"),
   result: t("Hautschmerz und Erosionen lassen eine schwere Arzneimittelreaktion einschließlich Stevens-Johnson-Syndrom befürchten. Ein unkompliziertes Exanthem erklärt die Schleimhautbefunde schlecht. Sofortige klinische Notfallversorgung hat Vorrang. Weder Diagnose noch Auslöser sind gesichert. Präparate und Einnahmezeiten parallel klären.", "Deri ağrısı ve erozyonlar Stevens-Johnson sendromu dahil ciddi ilaç reaksiyonu kuşkusu doğurur. Basit ekzantem mukoza bulgularını yeterince açıklamaz. Hastanede acil değerlendirme önceliklidir. Tanı ve sorumlu ilaç kesin değil. İlaçlar ve zamanlama eş zamanlı netleştirilir.", "Skin pain and erosions raise concern for a severe drug reaction including Stevens–Johnson syndrome. An uncomplicated exanthem poorly explains mucosal injury. Emergency hospital care takes priority. Neither diagnosis nor culprit is established. Clarify medicines and timing in parallel."),
   sources: [
+    "https://onlinelibrary.wiley.com/doi/full/10.1111/ddg.15515_g",
     "https://www.nice.org.uk/guidance/cg183/chapter/1-Recommendations"
   ]
 })

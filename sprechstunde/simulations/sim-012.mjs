@@ -9,7 +9,7 @@ export default visit({
     [t("Tut die Stelle weh oder nässt sie?", "O bölgede ağrı ya da akıntı var mı?", "Is the patch sore or weeping?"),
      t("Sie kratzt sich, Schmerzen hat sie keine. Es ist trocken.", "Kaşıyor ama ağrısı yok. Kuru.", "She scratches but it doesn’t hurt. It’s dry.")],
     [t("Gibt es Tierkontakte oder ähnliche Fälle?", "Hayvan teması ya da benzer yakınması olan biri var mı?", "Any animal contact or similar cases?"),
-     t("Sie spielt oft mit Nachbars Katze. Sonst kenne ich niemanden.", "Komşunun kedisiyle sık oynuyor. Çevrede benzer şikâyet duymadım.", "She often plays with the neighbour’s cat. No similar cases that I know of.")]
+     t("Sie spielt oft mit Nachbars Katze. Ähnliche Fälle kenne ich nicht.", "Komşunun kedisiyle sık oynuyor. Çevrede benzer şikâyet duymadım.", "She often plays with the neighbour’s cat. No similar cases that I know of.")]
   ],
   exam: t("Parietal schuppendes Erythem mit umschriebener Ausdünnung und kurz abgebrochenen Haaren. Keine druckdolente Schwellung.", "Parietal bölgede skuamlı eritem, sınırlı seyrelme ve kısa kırık saçlar. Hassas şişlik yok.", "Scaly parietal erythema with focal thinning and short broken hairs. No tender swelling."),
   actions: [

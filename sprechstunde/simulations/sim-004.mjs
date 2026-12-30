@@ -25,6 +25,7 @@ export default visit({
   feedback: t("Welche Einschränkung würde eine reine Flächenangabe übersehen?", "Sadece alanı ölçmek hangi kısıtlılığı gözden kaçırır?", "What limitation would a surface estimate miss?"),
   result: t("Ellenbogen und Nägel passen zu Psoriasis. An den Fingern ist auch ein Handekzem möglich. Vor der Einstufung fehlen Gesamtausdehnung und Lebensqualität. Funktionell wichtige Areale können trotz kleiner Fläche schwer wiegen.", "Dirsek ve tırnak bulguları psoriazisi destekler. Parmaklarda el egzaması da olabilir. Toplam alan ve yaşam kalitesi değerlendirilmeden şiddet belirlenemez. Küçük bir tutulum işlevi ciddi etkileyebilir.", "Elbows and nails suggest psoriasis. Hand eczema could contribute to the fissures. Overall extent and quality of life still need assessment. A small area can carry a high functional burden."),
   sources: [
+    "https://register.awmf.org/assets/guidelines/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800869/",
     "https://www.nice.org.uk/guidance/cg153/chapter/recommendations"
   ]

@@ -1,4 +1,5 @@
 // Editorial material for discussion after reveal. Never send to blind views.
+import { t } from './format.mjs'
 import v0 from './sim-001.companion.mjs'
 import v1 from './sim-002.companion.mjs'
 import v2 from './sim-003.companion.mjs'
@@ -12,6 +13,12 @@ import v9 from './sim-010.companion.mjs'
 import v10 from './sim-011.companion.mjs'
 import v11 from './sim-012.companion.mjs'
 
+const speaker = t('Fiktive Aussage eines Assistenzarztes zur Kritik',
+  'Eleştirmeniz için kurgulanmış bir asistan hekim yorumu',
+  'A hypothetical junior doctor’s inference to critique')
+
 export const companions = Object.fromEntries(
-  [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11].map(entry => [entry.id, entry])
+  [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11].map(entry => [entry.id, {
+    ...entry, teachBack: { speaker, ...entry.teachBack }
+  }])
 )

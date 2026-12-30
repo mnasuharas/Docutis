@@ -8,6 +8,7 @@ export default {
     t("Wie prüfen Sie, ob die Fissuren dazugehören?", "Fissürlerin aynı tabloya ait olduğunu nasıl araştırırsınız?", "How would you link the fissures to the plaques?")
   ],
   teachBack: {
+    prompt: t("Wie würden Sie die Folgen für das Klavierspiel einbeziehen?", "Piyano çalmadaki güçlüğü bu değerlendirmeye nasıl katarsınız?", "Where does difficulty playing the piano fit in that assessment?"),
     flawedInference: t("Wenig Fläche bedeutet leichte Erkrankung.", "Alan küçükse hastalık hafiftir.", "Limited area means mild disease.")
   },
   whatIf: {

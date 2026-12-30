@@ -8,6 +8,7 @@ export default {
     t("Wie beraten Sie die Familie bei unklarer Quelle?", "Kaynak belirsizken aileye nasıl bilgi verirsiniz?", "How would you counsel the family while the source is uncertain?")
   ],
   teachBack: {
+    prompt: t("Was können Sie der Familie über die mögliche Quelle wirklich sagen?", "Olası kaynak hakkında aileye hangi bilgiyi güvenle verebilirsiniz?", "What can you reliably tell the family about the possible source?"),
     flawedInference: t("Die Katze legt den Erreger bereits fest.", "Kediyle temas etkeni belirlemeye yeter.", "The cat contact identifies the organism.")
   },
   whatIf: {

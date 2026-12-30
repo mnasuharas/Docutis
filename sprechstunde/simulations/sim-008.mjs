@@ -25,6 +25,7 @@ export default visit({
   feedback: t("Was wissen Sie über den Nagel selbst und was nur über seine Umgebung?", "Tırnağın kendisiyle ilgili ne biliyorsunuz, çevresiyle ilgili ne biliyorsunuz?", "Which clues concern the nail itself and which concern surrounding skin?"),
   result: t("Eine Onychomykose ist möglich. Druckschäden können ähnlich aussehen. Schuppung am Fuß stützt den Verdacht, belegt aber keinen Nagelbefall. Vor einer antimykotischen Therapie fehlt die Bestätigung am Nagel.", "Onikomikoz olasıdır. Basıya bağlı hasar benzer görünebilir. Ayaktaki skuam şüpheyi artırsa da tırnak tutulumunu kanıtlamaz. Antifungal tedavi öncesi tırnakta doğrulama eksiktir.", "Onychomycosis is possible. Pressure injury can look similar. Foot scale adds suspicion but cannot prove nail infection. Confirmation from the nail is missing before antifungal treatment."),
   sources: [
+    "https://register.awmf.org/assets/guidelines/013-003l_S1_Onychomykose_2022-09_1.pdf",
     "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
     "https://www.cdc.gov/ringworm/treatment/index.html",
     "https://pubmed.ncbi.nlm.nih.gov/26667504/"

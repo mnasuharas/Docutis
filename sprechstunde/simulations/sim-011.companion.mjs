@@ -8,6 +8,7 @@ export default {
     t("Wie erklären Sie die Abklärung ohne Krebsdiagnose vorwegzunehmen?", "Kanser tanısı koymadan inceleme gereğini nasıl anlatırsınız?", "How would you explain investigation without presuming cancer?")
   ],
   teachBack: {
+    prompt: t("Wie erklären Sie dem Kollegen das Gewicht von Verlauf und Randbefund?", "Asistana lezyonun seyri ile kenar bulgusunun önemini nasıl anlatırsınız?", "How would you explain the significance of change and the border finding to your colleague?"),
     flawedInference: t("Bei 5 mm ist eine bösartige Läsion ausgeschlossen.", "5 mm ise malign olamaz.", "At 5 mm malignancy is excluded.")
   },
   whatIf: {

@@ -8,6 +8,7 @@ export default {
     t("Wie trennen Sie Haarverlust und Dichte im Verlauf?", "İzlemde dökülme ile yoğunluğu nasıl ayırırsınız?", "How would you track shedding separately from density?")
   ],
   teachBack: {
+    prompt: t("Welche Beobachtung passt zeitlich nicht zur Erklärung der Kollegin?", "Asistanın açıklamasıyla hangi gözlemin zamanlaması uyuşmuyor?", "Which observation conflicts with your colleague’s timeline?"),
     flawedInference: t("Das Fieber erklärt auch den seit Jahren breiteren Scheitel.", "Ateş yıllardır genişleyen ayrım çizgisini de açıklar.", "The fever explains years of widening too.")
   },
   whatIf: {

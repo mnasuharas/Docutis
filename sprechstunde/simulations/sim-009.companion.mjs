@@ -8,6 +8,7 @@ export default {
     t("Was würde ein Aktivitätsprotokoll zur Anamnese beitragen?", "Aktivite günlüğü öyküye ne katar?", "What would an activity diary add?")
   ],
   teachBack: {
+    prompt: t("Welches Gegenbeispiel aus der Anamnese würden Sie anführen?", "Öyküden hangi karşı örneği verirsiniz?", "What counterexample can you give from the history?"),
     flawedInference: t("Das Abendessen muss der Auslöser sein.", "Tetikleyici kesin akşam yemeği.", "Dinner must be the trigger.")
   },
   whatIf: {

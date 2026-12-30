@@ -8,6 +8,7 @@ export default {
     t("Welche Augenbeschwerden ändern die Dringlichkeit?", "Hangi göz yakınmaları aciliyeti değiştirir?", "Which eye symptoms change urgency?")
   ],
   teachBack: {
+    prompt: t("Welche Zeitangaben sollte der Kollege noch einmal vergleichen?", "Asistan hangi iki olayın zamanını yeniden karşılaştırmalı?", "Which two events should your colleague put back in chronological order?"),
     flawedInference: t("Das Peeling erklärt auch die früheren Schübe.", "Önceki ataklar da peeling yüzündendir.", "The exfoliant accounts for the earlier episodes too.")
   },
   whatIf: {

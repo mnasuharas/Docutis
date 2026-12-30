@@ -22,9 +22,10 @@ export default visit({
     ['differential', t("Ringform allein trennt die Ursachen schlecht.", "Halka şekli tek başına ayırt ettirmez.", "Shape alone discriminates poorly.")],
     ['followup', t("Die Ausbreitung ist bisher unklar.", "Yaygınlık henüz bilinmiyor.", "The extent is still unclear.")]
   ],
-  feedback: t("Welche Beobachtung ist unabhängig von der Creme?", "Hangi gözlem kremden bağımsız?", "Which observation predates the cream?"),
-  result: t("Eine Tinea corporis ist möglich, ein nummuläres Ekzem bleibt denkbar. Steroide können die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Eine mykologische Probe kann die Einordnung ändern.", "Tinea korporis ve nümmüler egzama düşünülebilir. Steroidler tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Mikolojik örnek ayrımda yardımcı olabilir.", "Tinea corporis and discoid eczema can overlap. Steroids can obscure typical scaling. Contact does not prove transmission. Mycological sampling could clarify the distinction."),
+  feedback: t("Welche Beobachtung ist unabhängig von der Creme?", "Hangi gözlem kremden bağımsız?", "Which observation is independent of the cream?"),
+  result: t("Eine Tinea corporis ist möglich, ein nummuläres Ekzem bleibt denkbar. Steroide können die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Eine mykologische Probe kann die Einordnung ändern.", "Tinea korporis ve nümmüler egzama düşünülebilir. Steroidler tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Mikolojik örnek ayrımda yardımcı olabilir.", "Both tinea corporis and discoid eczema could explain the plaque. Steroids can obscure typical scaling. Contact does not prove transmission. Mycological sampling could clarify the distinction."),
   sources: [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13636113/",
     "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
     "https://www.cdc.gov/ringworm/treatment/index.html",
     "https://pubmed.ncbi.nlm.nih.gov/32655844/"

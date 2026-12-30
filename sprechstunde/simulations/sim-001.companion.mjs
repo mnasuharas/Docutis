@@ -8,6 +8,7 @@ export default {
     t("Was würde Ihre Schwelle zur Überweisung senken?", "Hangi bulgu sevki öne çeker?", "What would lower your threshold for referral?")
   ],
   teachBack: {
+    prompt: t("Wie würden Sie der Kollegin den Unterschied zwischen Abholung und Anwendung erklären?", "Asistana jeli almakla düzenli kullanmak arasındaki farkı nasıl açıklarsınız?", "How would you explain the gap between collecting the gel and using it to a junior colleague?"),
     flawedInference: t("Drei Wochen seit Abholung zählen als drei Wochen Therapie.", "Üç hafta önce almış, demek ki üç haftadır tedavi görüyor.", "Three weeks since collection means three weeks of treatment.")
   },
   whatIf: {

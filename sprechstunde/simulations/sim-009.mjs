@@ -19,12 +19,13 @@ export default visit({
   ],
   reasons: [
     ['history', t("Der zeitliche Zusammenhang schwankt.", "Zaman ilişkisi değişken.", "The timing varies.")],
-    ['differential', t("Einzelläsion und Gesamtdauer unterscheiden sich.", "Tek lezyonun süresiyle toplam süre farklı.", "Individual lesions and episodes have different timelines.")],
-    ['communication', t("Die Belastung im Alltag fehlt noch.", "Günlük yaşam yükü henüz bilinmiyor.", "Daily impact remains unclear.")]
+    ['differential', t("Einzelläsion und Gesamtdauer unterscheiden sich.", "Tek lezyonun süresiyle toplam süre farklı.", "A single wheal lasts far less than the overall illness.")],
+    ['communication', t("Die Alltagsbelastung wurde noch nicht erfasst.", "Günlük yaşam yükü henüz bilinmiyor.", "Daily impact remains unclear.")]
   ],
   feedback: t("Welche zwei Zeitspannen würden Sie getrennt dokumentieren?", "Hangi iki süreyi ayrı kaydedersiniz?", "Which two time intervals would you record separately?"),
-  result: t("Kurze Quaddeldauer bei Schüben über sechs Wochen passt zu chronischer Urtikaria. Eine spontane Form ist möglich, induzierbare Formen sind noch zu prüfen. Wechselnde Essenszeiten belegen keine Nahrungsmittelallergie. Weitere Tests richten sich nach konkreten Hinweisen.", "Altı haftayı aşan ataklarda tek tek kabarıklıkların kısa sürmesi kronik ürtikerle uyumludur. Spontan tip olası, uyarılabilir tipler araştırılmalı. Öğünlerle değişken ilişki besin alerjisini kanıtlamaz. Ek testleri öykü yönlendirir.", "Short-lived wheals recurring beyond six weeks fit chronic urticaria. Spontaneous disease is possible but inducible forms need assessment. Inconsistent timing around meals does not establish food allergy. Specific clues should guide further tests."),
+  result: t("Kurze Quaddeldauer bei Schüben über sechs Wochen passt zu chronischer Urtikaria. Eine spontane Form ist möglich, induzierbare Formen sind noch zu prüfen. Der wechselnde zeitliche Bezug zum Essen belegt keine Nahrungsmittelallergie. Weitere Tests richten sich nach konkreten Hinweisen.", "Altı haftayı aşan ataklarda tek tek kabarıklıkların kısa sürmesi kronik ürtikerle uyumludur. Spontan tip olası, uyarılabilir tipler araştırılmalı. Öğünlerle değişken ilişki besin alerjisini kanıtlamaz. Ek testleri öykü yönlendirir.", "Short-lived wheals recurring beyond six weeks fit chronic urticaria. Spontaneous disease is possible but inducible forms need assessment. Inconsistent timing around meals does not establish food allergy. Specific clues should guide further tests."),
   sources: [
+    "https://pubmed.ncbi.nlm.nih.gov/37364667/",
     "https://onlinelibrary.wiley.com/doi/10.1111/all.70210"
   ]
 })

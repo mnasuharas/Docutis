@@ -8,6 +8,7 @@ export default {
     t("Wie erklären Sie die Kontaktabklärung ohne Schuldzuweisung?", "Temaslı değerlendirmesini suçlamadan nasıl anlatırsınız?", "How would you explain contact assessment without blame?")
   ],
   teachBack: {
+    prompt: t("Wie erklären Sie den Unterschied zwischen fehlendem Nachweis und Ausschluss?", "Kanıt bulunmamasıyla tanının dışlanması arasındaki farkı nasıl anlatırsınız?", "How would you explain the difference between failing to see a sign and ruling out a disease?"),
     flawedInference: t("Ohne sichtbaren Gang scheidet Skabies aus.", "Tünel görünmüyorsa uyuz olamaz.", "No visible burrow rules out scabies.")
   },
   whatIf: {

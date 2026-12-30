@@ -8,6 +8,7 @@ export default {
     t("Wie kennzeichnen Sie den Verdacht ohne vorschnelle Allergiefestlegung?", "Alerjiyi kesinleştirmeden şüpheyi nasıl kaydedersiniz?", "How would you document suspicion without a definitive allergy label?")
   ],
   teachBack: {
+    prompt: t("Wie korrigieren Sie diese Zuordnung, ohne die Einweisung aufzuhalten?", "Sevki geciktirmeden bu nedensellik yorumunu nasıl düzeltirsiniz?", "How would you challenge that attribution without delaying transfer?"),
     flawedInference: t("Das zuletzt eingenommene Mittel ist der Auslöser.", "Sorumlu olan son alınan ilaçtır.", "The last medicine taken must be responsible.")
   },
   whatIf: {
