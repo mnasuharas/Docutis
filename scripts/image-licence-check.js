@@ -17,7 +17,7 @@ const USES = new Set(["free-academy", "paid-academy", "premium-library", "mobile
 // What the public site does today. Add "paid-academy" here on the day a paid area opens.
 const CURRENT_USES = ["free-academy"];
 const DATA_FILES = ["media-data.js", "mimic-data.js", "early-clue-data.js", "contrast-lab-media.js", "pink-media.js", "insitu-images.js",
-  "insitu-clue-media.js", "pattern-context-data.js", "source-study-data.js", "nail-data.js", "hair-data.js", "hairnail-case-data.js", "biopsy-data.js"];
+  "insitu-clue-media.js", "pattern-context-data.js", "source-study-data.js", "nail-data.js", "hair-data.js", "hairnail-case-data.js", "biopsy-data.js", "vergleich-media.js"];
 const MESSAGES = {
   NO_RECORD: "file without a registry record, or the file changed after its record was written",
   NO_LICENCE: "no licence recorded",

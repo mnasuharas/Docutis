@@ -1,0 +1,79 @@
+/* Fine Distinctions. Colours, buttons and cards come from blick.css. Photographs are never filtered or cut by the layout. */
+.vg main{max-width:980px;margin:auto}
+.vg h1{font:normal clamp(30px,5vw,46px)/1.12 Instrument,Georgia,serif;letter-spacing:-.015em;margin:0 0 12px}
+.vg h2{margin:26px 0 10px;font-size:clamp(19px,2.6vw,24px)}
+.vg h3{margin:18px 0 4px;font-size:16px}
+.vg h1:focus{outline:none}
+.vg [hidden]{display:none!important}
+.vg-intro{max-width:680px}
+.vg-lead{font-size:clamp(18px,2.4vw,21px);line-height:1.4}
+.vg-intro .row{margin-top:18px}
+.vg-list{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+.vg-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vg-list li>div:first-child{flex:1 1 260px;display:grid}
+.vg-list .row{flex:0 0 auto}
+.vg-quiet{background:none;border-color:transparent;color:var(--red);padding:8px 10px}
+.vg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--sub);font-weight:600}
+.vg-bar p{margin:0}
+.vg progress{margin:4px 0 18px}
+.vg .vg-question{font-size:clamp(23px,3.6vw,34px);line-height:1.2}
+.vg-question strong{font-weight:inherit;color:var(--red)}
+.vg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);align-items:start}
+.vg-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.vg-photo{margin:0;display:grid;gap:8px;min-width:0}
+.vg-frame{position:relative;padding:0;display:block;width:100%;background:#1c191b;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.vg-frame:hover{background:#1c191b}
+.vg-frame img{display:block;width:100%;height:clamp(190px,50vw,430px);object-fit:contain}
+.vg-zoom{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:50px;background:#151315cf;color:#fff;font-size:13px;font-weight:500}
+.vg-choice{width:100%;text-align:center}
+.vg-choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--red)}
+.vg-others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.vg-steps{border-top:1px solid var(--line);margin-top:18px;scroll-margin-bottom:16px}
+.vg-steps .vg-choice{text-align:left;margin-bottom:8px}
+.vg-sub{color:var(--sub)}
+.vg-commit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.vg-commit button{text-align:center}
+.vg-result{border-left:4px solid var(--line);padding-left:14px;margin-bottom:16px}
+.vg-result h1{font-size:clamp(22px,3.4vw,31px)}
+.vg-result p{margin:0 0 6px}
+.vg-result.vg-right{border-color:var(--green)}
+.vg-result.vg-wrong,.vg-result.vg-bold{border-color:var(--red)}
+.vg-photo figcaption{display:grid;gap:3px;font-size:15px;line-height:1.45}
+.vg-photo details{margin:0}
+.vg-photo .dv-credit p,.vg-credits p{margin:4px 0 0;font-size:13px}
+.vg-photo .dv-credit summary,.vg-credits summary{font-size:13px;font-weight:500;color:var(--sub)}
+.vg-credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.vg-cue{margin:20px 0 14px}
+.vg-cue h2{margin:4px 0 8px}
+.vg-cue p:last-child{margin-bottom:0}
+.vg-own{border-top:1px solid var(--line);padding-top:12px}
+.vg-more{font-size:inherit}
+.vg-more>summary{font-size:16px;padding:8px 0}
+.vg-table{width:100%;border-collapse:collapse;margin:10px 0}
+.vg-table th,.vg-table td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-weight:400}
+.vg-table thead th{font-weight:700}
+.vg-table tbody th{color:var(--sub);width:26%}
+.vg-table th small{display:block}
+.vg-same td{color:var(--sub)}
+.vg-next{position:sticky;bottom:0;padding:12px 0;background:var(--paper)}
+.vg-next button{width:100%}
+.vg-results{list-style:none;padding:0;display:grid;gap:12px}
+.vg-results h2{margin:0 0 8px}
+.vg-path{color:var(--sub)}
+.vg-mark{font-weight:600}
+.vg-mark.vg-right{color:var(--green)}
+.vg-mark.vg-wrong,.vg-mark.vg-bold{color:var(--red)}
+@media(max-width:600px){
+.vg-table thead{display:none}
+.vg-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vg-table th,.vg-table td{border:0;padding:0;width:auto}
+.vg-table tbody th{grid-column:1/-1;width:auto;font-weight:600}
+.vg-table th small{display:inline;margin-left:8px;font-weight:400}
+.vg-table td::before{content:attr(data-side);display:block;color:var(--sub);font-size:13px}
+.vg-list .row{width:100%}
+}
+@media(max-width:350px){
+.vg-others,.vg-commit{grid-template-columns:100%}
+}
+/* The shared viewer has its own dark surface, so the page's pressed-button colour must not reach it. */
+.vg .dv-dialog button[aria-pressed=true]{color:#fff}
