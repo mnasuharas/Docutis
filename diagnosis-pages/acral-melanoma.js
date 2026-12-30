@@ -208,38 +208,6 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
     "Ein unscharfes braunes Areal, zur Mitte hin dunkler."
    ]
   },
-  "case-b20261202-11": {
-   "caseId": "case-b20261202-11",
-   "diseaseId": "acral-melanoma",
-   "clinical": "assets/media/cases/case-69-clinical.jpg",
-   "dermoscopy": "assets/media/cases/case-69-dermoscopy.jpg",
-   "credits": {
-    "clinical": {
-     "credit": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 1",
-     "url": "https://doi.org/10.1016/j.jdcr.2023.12.017",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-     "change": "reencoded"
-    },
-    "dermoscopy": {
-     "credit": "Ingrassia, Greenwald, Meehan, Stein and Liebman, JAAD Case Reports 2024, Figure 2",
-     "url": "https://doi.org/10.1016/j.jdcr.2023.12.017",
-     "license": "CC BY 4.0",
-     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-     "change": "reencoded"
-    }
-   },
-   "label": [
-    "Acral melanoma in situ",
-    "Akral melanom in situ",
-    "Akrales Melanoma in situ"
-   ],
-   "look": [
-    "Small dark brown dots on ridged sole skin.",
-    "Sırtlı taban derisinde küçük koyu kahverengi noktalar.",
-    "Kleine dunkelbraune Punkte auf gefurchter Fußsohlenhaut."
-   ]
-  },
   "case-b20261202-13": {
    "caseId": "case-b20261202-13",
    "diseaseId": "melanocytic-nevus",
@@ -452,19 +420,6 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
     "A soft brown area, darker toward the middle.",
     "Ortaya doğru daha koyu, yumuşak kahverengi bir alan.",
     "Ein unscharfes braunes Areal, zur Mitte hin dunkler."
-   ]
-  },
-  {
-   "image": "case-b20261202-11",
-   "title": [
-    "Right plantar foot",
-    "Sağ plantar ayak",
-    "Rechter plantarer Fuß"
-   ],
-   "look": [
-    "Small dark brown dots on ridged sole skin.",
-    "Sırtlı taban derisinde küçük koyu kahverengi noktalar.",
-    "Kleine dunkelbraune Punkte auf gefurchter Fußsohlenhaut."
    ]
   }
  ],

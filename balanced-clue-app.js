@@ -32,11 +32,17 @@
     }
     return copy;
   }
-  function start() { queue = shuffle(cases); index = 0; selected = {}; revealed = false; render(); }
+  const usable = items => items.filter(item => window.DOCUTIS_QUARANTINE?.available?.(item) !== false);
+  const controls = usable(cases.slice(0, benign.length)), targets = usable(cases.slice(benign.length));
+  const count = Math.min(controls.length, targets.length);
+  function start() { queue = shuffle([...shuffle(controls).slice(0, count), ...shuffle(targets).slice(0, count)]); index = 0; selected = {}; revealed = false; render(); }
   function render() {
     root.replaceChildren();
     const title = node("h3", say("Mixed practice: describe before diagnosis", "Karma Çalışma: Tanıdan Önce Tarif Edin"), root); title.tabIndex = -1;
-    node("p", say("Eight benign counterexamples and eight melanoma cases from the existing library, shuffled. Histopathology is reported by the sources with different verification scopes. This curated mix does not represent screening prevalence. Teaching remains clinician review required.", "Mevcut arşivden sekiz benign karşı örnek ve sekiz melanom olgusu, karışık sırayla. Kaynaklar histopatolojiyi farklı doğrulama düzeylerinde bildiriyor. Bu seçilmiş karışım taramadaki sıklıkları temsil etmez. Eğitim hekim incelemesi gerektirir."), root);
+    if (count < benign.length) node("p", lang() === "de" ? `${count} gutartige Befunde und ${count} Melanome. Lehrentwurf zur ärztlichen Prüfung. Die Auswahl bildet keine Prävalenz ab.` :
+      say(`${count} benign examples and ${count} melanomas. Educational draft awaiting clinician review. The mix does not reflect prevalence.`, `${count} benign örnek ve ${count} melanom. Bu eğitim taslağı hekim incelemesi bekliyor. Dağılım gerçek sıklığı yansıtmaz.`), root);
+    else node("p", say("Eight benign counterexamples and eight melanoma cases from the existing library, shuffled. Histopathology is reported by the sources with different verification scopes. This curated mix does not represent screening prevalence. Teaching remains clinician review required.", "Mevcut arşivden sekiz benign karşı örnek ve sekiz melanom olgusu, karışık sırayla. Kaynaklar histopatolojiyi farklı doğrulama düzeylerinde bildiriyor. Bu seçilmiş karışım taramadaki sıklıkları temsil etmez. Eğitim hekim incelemesi gerektirir."), root);
+    if (!count) return;
     if (!queue.length) { button(say("Start mixed practice", "Karma çalışmaya başla"), root, start); return; }
     if (index === queue.length) {
       node("p", say("You have reviewed this set. Revisit the clues you found uncertain; completing a set does not establish competence.", "Bu diziyi tamamladınız. Emin olmadığınız ipuçlarını yeniden çalışın; diziyi tamamlamak yetkinliği göstermez."), root);

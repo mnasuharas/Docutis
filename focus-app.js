@@ -769,7 +769,8 @@
       continuity.writeSession(session);
     }
     // Sessions saved before duplicates were linked, and queues opened from the Atlas, may still hold both records.
-    const singles = onePerLesion(session.queue, [session.currentCaseId, ...session.queue.filter(id => session.answers[id]?.revealed)]);
+    const allowed = new Set(index.cases.map(c => c.id));
+    const singles = onePerLesion(session.queue.filter(id => allowed.has(id)), [session.currentCaseId, ...session.queue.filter(id => session.answers[id]?.revealed)]);
     if (singles.length !== session.queue.length) {
       session.queue = singles;
       continuity.writeSession(session);

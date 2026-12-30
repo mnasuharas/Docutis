@@ -43,13 +43,19 @@ test("exercises that need a hidden image are left out, others stay", () => {
   assert.equal(api.playable([]), true);
 });
 
-test("every listed file still exists, is listed once, and no structured case would lose its only image", () => {
+test("every listed file still exists, is listed once, and fully held structured cases leave the learner pool", () => {
   const { api } = load();
   const all = [...api.list.hidden, ...api.list.review];
   assert.equal(new Set(all).size, all.length);
   for (const file of all) assert.ok(fs.existsSync(path.join(root, file)), file);
   const { loadCaseData } = require("../scripts/case");
-  for (const item of loadCaseData().cases) assert.ok(item.images.some(image => !api.isHidden(image.src)), item.id);
+  const cases = loadCaseData().cases;
+  const holds = cases.filter(item => item.images.every(image => api.isHidden(image.src)));
+  assert.equal(holds.length, 15);
+  assert.equal(holds.flatMap(item => item.images).length, 30);
+  for (const item of cases) assert.equal(api.available(item), !holds.includes(item), item.id);
+  assert.ok(holds.some(item => item.id === "case-i20261224-03"));
+  assert.match(fs.readFileSync(path.join(root, "_config.yml"), "utf8"), /^  - "sprechstunde"$/m);
 });
 
 test("the quarantine loads before every other page script that can show an image", () => {
