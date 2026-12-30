@@ -143,10 +143,16 @@
   },
   {
    "text": "No serial images of the lesion are published"
+  },
+  {
+   "text": "The source dates the assessment in two ways: 12 months after delivery, and about 12 months after onset in the third trimester. Both versions are kept",
+   "locator": "Case Presentation ¶1",
+   "anchor": "12 months postpartum"
   }
  ],
  "reviewRequired": [
   "Diagnosis, wording and teaching use need a dermatologist",
+  "The consent sentence covers publication but does not mention images: decide on image use",
   "Any source figure not already in Docutis needs its own rights and privacy check"
  ]
 }

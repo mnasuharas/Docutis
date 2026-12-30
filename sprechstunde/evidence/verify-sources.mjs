@@ -7,6 +7,8 @@ import { check, facts, parse } from './sources.mjs'
 const here = new URL('.', import.meta.url)
 const json = name => JSON.parse(readFileSync(new URL(name, here), 'utf8'))
 const maps = readdirSync(new URL('maps/', here)).map(f => json('maps/' + f))
+// Retain source verification for archived evidence without putting it back in the candidate list.
+for (const name of readdirSync(here).filter(f => /^held-case-.*\.json$/.test(f))) maps.push(json(name))
 const leads = json('external-leads.json')
 const jobs = [
   ...maps.map(m => ({ id: m.caseId, pmcid: m.source.pmcid, doi: m.source.doi, facts: facts(m), figures: m.record.sourceFigures.map(f => f.replace(/ ?[A-Fa-f]$/, '')) })),

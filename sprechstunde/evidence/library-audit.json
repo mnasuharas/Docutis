@@ -1231,7 +1231,7 @@
 "lesionId": "case-i20261224-03",
 "batch": "i20261224",
 "screening": "context_only",
-"result": "candidate",
+"result": "blocked",
 "category": "hair",
 "note": "See candidates.json"
 },

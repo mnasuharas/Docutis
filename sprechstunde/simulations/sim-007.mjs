@@ -14,7 +14,7 @@ export default visit({
   exam: t("Persistierendes zentrofaziales Erythem mit Teleangiektasien und wenigen Papeln. Keine Komedonen.", "Kalıcı sentrofasiyal eritem, telenjiektaziler ve az sayıda papül. Komedon yok.", "Persistent central facial erythema with telangiectasia and sparse papules. No comedones."),
   actions: [
     t("Pflegeprodukte und zeitlichen Zusammenhang prüfen", "Bakım ürünleriyle zaman ilişkisini araştır", "Relate skincare changes to symptom onset"),
-    t("Lidränder und Augenbeschwerden beurteilen", "Kapak kenarlarını ve göz yakınmalarını değerlendir", "Assess lid margins and ocular symptoms"),
+    t("Lidränder und Augenbeschwerden beurteilen", "Göz kapağı kenarlarını ve göz yakınmalarını değerlendir", "Assess lid margins and ocular symptoms"),
     t("Dauerrötung und Flush getrennt erfassen", "Kalıcı kızarıklıkla atakları ayrı kaydet", "Separate background redness from flushing")
   ],
   reasons: [
@@ -23,9 +23,8 @@ export default visit({
     ['safety', t("Die Augen könnten die Priorität ändern.", "Göz bulguları önceliği değiştirebilir.", "Eye symptoms could change priorities.")]
   ],
   feedback: t("Welches Symptom passt am wenigsten zu Ihrer ersten Erklärung?", "İlk açıklamanıza en az uyan belirti hangisi?", "Which symptom fits your first explanation least well?"),
-  result: t("Dauerrötung und Flush sprechen für Rosazea. Das Peeling könnte zusätzlich reizen, erklärt aber den Beginn schlecht. Sandgefühl ist unspezifisch. Ohne Augenbefund bleibt eine okuläre Beteiligung offen.", "Kalıcı eritem ve kızarma atakları rozaseyi düşündürür. Peeling tahrişi artırabilir ancak başlangıcı açıklamıyor. Batma özgül değildir. Göz muayenesi olmadan oküler tutulum belirsizdir.", "Persistent redness and flushing suggest rosacea. The exfoliant might irritate but fits the onset poorly. Grittiness is nonspecific. Ocular involvement remains uncertain without examination."),
+  result: t("Das bleibende Erythem im Gesichtszentrum, das sich durch Hitze verstärkt, spricht für Rosazea. Das Peeling kann zusätzlich reizen, das Brennen bestand aber schon vorher. Sandgefühl ist unspezifisch. Bei okulärer Rosazea beginnt es oft früh am Tag, eine Zunahme am Abend passt auch zu einem trockenen Auge anderer Ursache. Ohne Augenbefund bleibt das offen.", "Yüz ortasında ısıyla artan kalıcı eritem rozaseyi destekler. Peeling ek tahriş yapabilir ama yanma daha önce başlamıştı. Batma hissi özgül değildir. Oküler rozasede yakınmalar çoğu kez günün erken saatlerinde başlar, akşama doğru artış başka nedenli göz kuruluğuna da uyar. Göz muayenesi olmadan bu soru açık kalır.", "Persistent central facial erythema that worsens with heat favours rosacea. The exfoliant may add irritation, but the burning came first. Grittiness is nonspecific. In ocular rosacea it often starts early in the day, and worsening towards evening also fits dry eye of another cause. Without an eye examination this stays open."),
   sources: [
-    "https://register.awmf.org/assets/guidelines/013-065l_S2k_Rosazea_2022-02.pdf",
-    "https://academic.oup.com/bjd/article/185/4/725/6599936"
+    "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf"
   ]
 })

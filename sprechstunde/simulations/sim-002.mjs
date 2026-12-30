@@ -11,7 +11,7 @@ export default visit({
     [t("Welche Handschuhe tragen Sie?", "Nasıl eldiven kullanıyorsunuz?", "What gloves do you use?"),
      t("Einmalhandschuhe, innen oft feucht. Die Packung habe ich nicht dabei.", "Tek kullanımlık, içi sık sık nemleniyor. Kutusu yanımda değil.", "Disposable ones. They get damp inside. I don’t have the box.")]
   ],
-  exam: t("Beidseits schuppende Fingerrücken, Rhagaden an den Fingerkuppen, diskretes Erythem der Handgelenke.", "Her iki el parmak sırtında skuam, parmak uçlarında ragad, el bileklerinde hafif eritem.", "Scaly dorsal fingers bilaterally, fingertip fissures and faint wrist erythema."),
+  exam: t("Beidseits Schuppung der Fingerrücken, Rhagaden an den Fingerkuppen, diskretes Erythem der Handgelenke.", "Her iki elde parmak sırtlarında skuam, parmak uçlarında ragadlar, el bileklerinde hafif eritem.", "Bilateral scaling of the dorsal fingers, fingertip fissures and faint wrist erythema."),
   actions: [
     t("Feuchtarbeit pro Schicht aufschlüsseln", "Vardiyadaki ıslak işleri ayrıntılandır", "Map wet tasks across a shift"),
     t("Epikutantest mit Berufsbezug planen", "Mesleki maruziyete göre yama testi planla", "Plan occupational patch testing"),
@@ -23,8 +23,8 @@ export default visit({
     ['safety', t("Auch Handschuhinhaltsstoffe kommen infrage.", "Eldiven bileşenleri de etkili olabilir.", "Glove ingredients may matter too.")]
   ],
   feedback: t("Welche Angaben fehlen, um den Zusammenhang mit der Arbeit zu beurteilen?", "Yakınmaları işe bağlayabilmek için hangi bilgi eksik?", "What else would you need to link these symptoms to work?"),
-  result: t("Chronisches Handekzem passt. Feuchtarbeit kann irritieren, eine Kontaktallergie kann hinzukommen. Nach fünf Monaten ist die Epikutantestung angezeigt. Erst der Abgleich mit den Produkten klärt die Relevanz einer Sensibilisierung.", "Kronik el egzaması olası. Islak iş tahrişe yol açabilir, temas alerjisi eşlik edebilir. Beş aylık seyir yama testi endikasyonudur. Duyarlanmanın klinik önemi kullanılan ürünlerle karşılaştırılarak değerlendirilir.", "Chronic hand eczema fits. Wet work can irritate and contact allergy may coexist. Five months of disease warrants patch testing. Sensitisation needs to be matched to actual product exposure."),
+  result: t("Der Befund passt zu einem chronischen Handekzem. Feuchtarbeit kann irritieren, eine Kontaktallergie kann hinzukommen. Bei einem Verlauf über drei Monate soll epikutan getestet werden. Ob eine Sensibilisierung relevant ist, zeigt erst der Abgleich mit den verwendeten Produkten.", "Bulgular kronik el egzaması ile uyumlu. Islak iş tahriş edebilir, temas alerjisi eşlik edebilir. Yakınmalar üç aydan uzun sürüyorsa yama testi yapılmalıdır. Saptanan duyarlanmanın önemi ancak kullanılan ürünlerle karşılaştırılınca anlaşılır.", "The findings fit chronic hand eczema. Wet work can irritate and contact allergy may coexist. When the course exceeds three months, patch testing should be done. Whether a sensitisation is relevant only becomes clear when it is matched to the products in use."),
   sources: [
-    "https://register.awmf.org/assets/guidelines/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf"
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf"
   ]
 })

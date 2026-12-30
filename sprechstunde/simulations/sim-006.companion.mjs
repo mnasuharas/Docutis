@@ -5,7 +5,8 @@ export default {
   id: 'sim-006', status: review, kind: 'simulation',
   oberarzt: [
     t("Was wäre ein direkter Nachweis?", "Doğrudan kanıt ne olurdu?", "What would constitute direct evidence?"),
-    t("Wie erklären Sie die Kontaktabklärung ohne Schuldzuweisung?", "Temaslı değerlendirmesini suçlamadan nasıl anlatırsınız?", "How would you explain contact assessment without blame?")
+    t("Wie erklären Sie die Kontaktabklärung ohne Schuldzuweisung?", "Temaslı değerlendirmesini suçlamadan nasıl anlatırsınız?", "How would you explain contact assessment without blame?"),
+    t("Woran würden Sie eine bakterielle Superinfektion erkennen?", "Bakteriyel süperenfeksiyonu nasıl anlarsınız?", "How would you recognise bacterial superinfection?")
   ],
   teachBack: {
     prompt: t("Wie erklären Sie den Unterschied zwischen fehlendem Nachweis und Ausschluss?", "Kanıt bulunmamasıyla tanının dışlanması arasındaki farkı nasıl anlatırsınız?", "How would you explain the difference between failing to see a sign and ruling out a disease?"),
@@ -13,8 +14,8 @@ export default {
   },
   whatIf: {
     hypothetical: t("Was wäre bei einer beschwerdefreien Schwester?", "Ablasında hiç yakınma olmasaydı?", "What if his sister had no symptoms?"),
-    discussion: t("Fehlender Juckreiz schließt eine frühe Infestation nicht aus. Die Art des Kontakts bleibt wichtig.", "Erken dönemde kaşıntı olmayabilir. Temasın niteliği hâlâ önemlidir.", "Early infestation can be asymptomatic. The nature of contact still matters.")
+    discussion: t("Bei einer Erstinfestation beginnen Symptome erst nach 2 bis 5 Wochen. Das gemeinsame Bett bleibt deshalb wichtig, auch für die gleichzeitige Behandlung.", "İlk bulaşta belirtiler ancak 2 ila 5 hafta sonra başlar. Aynı yatakta uyumak bu nedenle önemini korur, eş zamanlı tedavi açısından da.", "In a first infestation, symptoms only start after 2 to 5 weeks. Sharing a bed therefore still matters, including for simultaneous treatment.")
   },
-  befund: t("Nächtlicher Pruritus, interdigitale und periumbilikale Kratzpapeln. Schwester ebenfalls symptomatisch. Keine sicheren Gänge.", "Gece kaşıntısı, interdigital ve periumbilikal ekskoriye papüller. Ablada da yakınma var. Tünel net değil.", "Nocturnal itch with excoriated interdigital and periumbilical papules. Symptomatic sibling. No definite burrows."),
-  therapy: t("Welche Altersgrenzen gelten? Wie ließe sich bei gesicherter Diagnose die gleichzeitige Versorgung enger Kontakte organisieren? Was wird bei der Kontrolle erfragt?", "Yaş sınırları neler? Tanı kesinleşirse yakın temaslıların eş zamanlı tedavisi nasıl düzenlenebilir? Kontrolde neler sorulur?", "Which age restrictions apply? If confirmed, how could the family coordinate simultaneous treatment of close contacts? What would you ask at review?")
+  befund: t("Interdigital, volar an den Handgelenken und periumbilikal exkoriierte Papeln. Ellenbeugen trocken. Keine sicheren Milbengänge. Dermatoskopie ausstehend. Anamnestisch nächtlicher Juckreiz, Schwester ebenfalls betroffen.", "Parmak araları, el bileklerinin iç yüzü ve göbek çevresinde ekskoriye papüller. Dirsek içleri kuru. Belirgin tünel yok. Dermoskopi yapılmadı. Öyküde gece kaşıntısı, ablasında da benzer yakınma.", "Excoriated papules in the finger webs, on the flexor wrists and around the umbilicus. Dry elbow creases. No definite burrows. Dermoscopy outstanding. By history, night-time itch, sister also affected."),
+  therapy: t("Welche Altersgrenzen gelten für die Präparate? Wie behandeln Sie enge Kontakte gleichzeitig, auch ohne Symptome? Wie unterscheiden Sie bei der Kontrolle Anwendungsfehler, Reinfestation, vermindertes Ansprechen auf Permethrin und postskabiöses Ekzem?", "İlaçların yaş sınırları neler? Yakın temaslıları belirtileri olmasa da nasıl aynı anda tedavi edersiniz? Kontrolde uygulama hatasını, yeniden bulaşı, permetrine azalmış yanıtı ve uyuz sonrası egzamayı nasıl ayırırsınız?", "Which age limits apply to the products? How would you treat close contacts at the same time, even without symptoms? At review, how do you separate application errors, reinfestation, reduced response to permethrin and post-scabietic eczema?")
 }

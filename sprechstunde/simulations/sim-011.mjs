@@ -14,7 +14,7 @@ export default visit({
   exam: t("5 mm große flache pigmentierte Läsion, überwiegend gleichmäßig hellbraun, an einem Pol dunkler und unregelmäßig begrenzt.", "5 mm çapında yassı pigmentli lezyon. Çoğu homojen açık kahverengi, bir kutbunda daha koyu ve sınırı düzensiz.", "Flat 5 mm pigmented lesion, mostly uniform light brown with a darker irregular margin at one pole."),
   actions: [
     t("Zeitnahe fachärztliche Dermatoskopie sichern", "Gecikmeden uzman dermoskopisi planla", "Arrange prompt specialist dermoscopy"),
-    t("Dringliche Abklärung mit Verlaufshinweisen anbahnen", "Değişim öyküsüyle öncelikli değerlendirme iste", "Flag the evolution for expedited assessment"),
+    t("Dringliche Abklärung mit Hinweis auf die Veränderung veranlassen", "Değişim öyküsüyle öncelikli değerlendirme iste", "Flag the evolution for expedited assessment"),
     t("Größe und Rand für die rasche Vorstellung dokumentieren", "Hızlı sevk için çapı ve kenarı kaydet", "Record size and border for prompt referral")
   ],
   reasons: [
@@ -23,9 +23,10 @@ export default visit({
     ['history', t("Erinnerte und gemessene Größe sind zu trennen.", "Hatırlanan boyut ile ölçümü ayırmak gerekir.", "Recalled and measured size differ in evidential value.")]
   ],
   feedback: t("Was wurde gemessen, was nur berichtet?", "Hangi bilgi ölçüme, hangisi anlatıma dayanıyor?", "What was measured and what was reported?"),
-  result: t("Ein Nävus bleibt möglich. Berichtetes Wachstum und unregelmäßige Pigmentierung begründen trotz geringer Größe eine dringliche Abklärung auf Melanom. Eine verwertbare Voraufnahme fehlt. Dermatoskopie präzisiert den Verdacht, bei Melanomverdacht ist Histopathologie erforderlich.", "Nevüs olasılığı sürüyor. Küçük çapa rağmen tarif edilen büyüme ve düzensiz pigmentasyon melanom açısından öncelikli inceleme gerektirir. Karşılaştırılabilir eski görüntü yok. Dermoskopi şüpheyi netleştirir, melanom şüphesinde histopatoloji gerekir.", "A naevus remains possible. Reported growth and uneven pigmentation warrant urgent melanoma assessment despite small size. There is no usable baseline image. Dermoscopy refines suspicion and suspected melanoma requires histopathology."),
+  result: t("Ein Nävus bleibt möglich. Berichtetes Wachstum und unregelmäßige Pigmentierung begründen trotz geringer Größe eine dringliche Abklärung auf Melanom. Eine verwertbare Voraufnahme fehlt. Bleibt der Verdacht nach der Dermatoskopie bestehen, wird die Läsion vollständig mit kleinem Sicherheitsabstand exzidiert und histologisch untersucht.", "Nevüs olasılığı sürüyor. Küçük çapa rağmen tarif edilen büyüme ve düzensiz pigmentasyon melanom açısından öncelikli inceleme gerektirir. Karşılaştırılabilir eski görüntü yok. Dermoskopiden sonra şüphe sürüyorsa lezyon küçük bir güvenlik sınırıyla tamamen çıkarılır ve histolojik olarak incelenir.", "A naevus remains possible. Reported growth and uneven pigmentation warrant urgent melanoma assessment despite small size. There is no usable baseline image. If suspicion persists after dermoscopy, the lesion is excised completely with a small margin and examined histologically."),
   sources: [
-    "https://pubmed.ncbi.nlm.nih.gov/39700658/",
-    "https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer"
+    "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/032-052OLl_S3_Praevention-Hautkrebs_2026-11_kl.pdf",
+    "https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer",
+    "https://pubmed.ncbi.nlm.nih.gov/39700658/"
   ]
 })
