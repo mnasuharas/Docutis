@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docutis · 3.3</title><link rel="stylesheet" href="/academy.css"><link rel="stylesheet" href="/style.css">
+<script defer src="/image-quarantine.js"></script><script defer src="/image-viewer.js"></script>
+<script defer src="/terms.js"></script><script defer src="/draft.js"></script><script defer src="/app.js"></script></head>
+<body><main>
+<header><b>DOCUTIS &nbsp; / &nbsp; ACADEMY &nbsp; 3.3</b>
+<select id="lang" aria-label="Language"><option>EN</option><option>TR</option><option>DE</option></select></header>
+<h1 data-t="title"></h1><p data-t="warning"></p>
+<nav><select id="cases"></select><button id="next" data-t="next"></button></nav>
+<div role="status" id="status"></div>
+<div class="layout">
+<section><div id="stage"></div><p id="meta"></p><div id="credit"></div>
+<details><summary data-t="pairs"></summary><div id="pairs"></div></details></section>
+<section><fieldset id="controls" disabled>
+<legend data-t="mark"></legend>
+<label data-t="structure" for="term"></label><select id="term"></select>
+<label data-t="shape" for="shape"></label><select id="shape"><option value="point" data-t="point"></option><option value="circle" data-t="circle"></option><option value="polygon" data-t="polygon"></option></select>
+<p data-t="hint"></p><output id="points"></output>
+<div class="row"><input id="x" type="number" min="0" placeholder="X" aria-label="X"><input id="y" type="number" min="0" placeholder="Y" aria-label="Y"><button id="add" data-t="add"></button></div>
+<label data-t="note" for="note"></label><textarea maxlength="500" id="note"></textarea>
+<div class="row"><button id="save" class="primary" data-t="save"></button><button id="cancel" data-t="cancel"></button><button id="undo" data-t="undo"></button></div>
+<div id="list"></div>
+<label data-t="decision" for="state"></label><select id="state"></select>
+<div class="row"><button id="export" data-t="export"></button><button id="import" data-t="import"></button></div>
+<input hidden id="file" type="file" accept=".json">
+</fieldset></section></div></main></body></html>
