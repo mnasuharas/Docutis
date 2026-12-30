@@ -4,6 +4,11 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 
 ## [Unreleased]
 
+### Pattern Recognition Lab (Phase 3.2, draft, clinician review required)
+
+- Add one entry point for Guided Dermoscopy, the pattern exercises, Pattern and Context, the Contrast Lab, pink lesions and the transfer round, plus a five-step round on the stored contrast pairs, in English, Turkish and German. There is no score. Case records and images load when a round starts.
+- The shared viewer accepts circles and numbered markers, repeats visible annotations as text and shows two images side by side with an optional shared zoom level. No annotation is published for any clinical image.
+
 ### Exam simulation in Facharzttraining (draft questions, clinician review required)
 
 - Add a timed mock exam with 10, 20 or 40 questions, the key after each answer, early submission and results by field, in German, Turkish and English.
