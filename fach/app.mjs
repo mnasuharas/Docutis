@@ -7,7 +7,7 @@ import { overview, plan, repository } from './engine.mjs'
 import { l, t, lang, btn, esc } from './ui.mjs'
 import { dashboard, detail, explorer, list, scope, filters, priorities, matches } from './explore.mjs'
 import { clock, expired, remaining, result, simulation, submitQuestion } from './simulation.mjs'
-import { adaptivePlan, dueCount, pressure } from './adaptive/planner.mjs'
+import { adaptivePlan } from './adaptive/planner.mjs'
 import { followUp } from './adaptive/transfer.mjs'
 import { buildExam, createSession, examStep, setConfidence, track } from './exam-engine.mjs'
 import { clearExamHistory, getExamHistory, recentIds, saveExam } from './exam-history.mjs'
@@ -233,6 +233,7 @@ function begin(mode, rows) {
   if (db.data.session && !confirmReplace()) return
   const run = window.DOCUTIS_HISTORY.token()
   db.data.session = { mode, run, index: 0, queue: rows.map(({ id, rev }) => ({ id, rev })) }
+  if (mode === 'daily') db.data.session.planned = rows.length
   db.save()
   navigate('run')
 }
@@ -368,10 +369,9 @@ function answer(action, arg, s) {
         !q.oral &&
         !['exam', 'sim'].includes(s.mode)
       ) {
-        // An unseen related question if there is one, otherwise the same question after some others.
-        const { question } = followUp(q, all.find((x) => x.id === q.topic).rows, s.queue, s.index, {
-          paused: s.mode === 'daily' && pressure(dueCount(all), s.queue.length) !== 'none',
-        })
+        // See fach/adaptive/transfer.mjs. Only mixed daily sessions have a planned length.
+        const { question, swap } = followUp(q, all, s.queue, s.index, { planned: s.planned })
+        if (swap) s.queue[swap.index] = { id: swap.question.id, rev: swap.question.rev }
         if (question) s.queue.push({ id: question.id, rev: question.rev })
       }
       if (s.mode === 'exam') return answer('next', '', s)

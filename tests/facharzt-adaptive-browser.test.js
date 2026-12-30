@@ -60,12 +60,19 @@ test('daily practice uses the adaptive plan and follows an error with an unseen 
   await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 800, deviceScaleFactor: 1, mobile: true })
   await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/facharzt.html` })
   await until('!!document.querySelector("[data-act=daily]")')
+  // Every topic was met three days ago, so unseen questions may give way to a related one.
+  const met = new Map(questions.filter((q) => q.options).map((q) => [q.topic, q]))
+  const events = [...met.values()].map((q, i) => ({ id: q.id, rev: q.rev, run: 'old' + i, at: Date.now() - 3 * 86400000, result: 'right' }))
+  await run(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify({ version: 2, events, session: null }))})`)
+  await send('Page.reload')
+  await until('!!document.querySelector("[data-act=daily]") && document.readyState === "complete"')
   await run('document.querySelector("[data-act=daily]").click()')
   await until('location.hash === "#run"')
 
   const before = await stored()
-  const expected = adaptivePlan(overview(topics, questions, []), 7).questions.map((q) => q.id)
+  const expected = adaptivePlan(overview(topics, questions, events), 7).questions.map((q) => q.id)
   assert.deepEqual(before.session.queue.map((x) => x.id), expected)
+  assert.equal(before.session.planned, expected.length)
 
   // Miss the first question with options that is not a differential.
   for (let i = 0; ; i++) {
@@ -82,10 +89,18 @@ test('daily practice uses the adaptive plan and follows an error with an unseen 
     }
     if (target) {
       const queue = (await stored()).session.queue
-      const added = bank.get(queue.at(-1).id)
-      assert.equal(queue.length, session.queue.length + 1)
-      assert.notEqual(added.id, q.id)
-      assert.deepEqual([added.topic, added.skill, !!added.options], [q.topic, q.skill, true])
+      const old = session.queue.map((x) => x.id)
+      // One later unseen question gives way to the related one, and the missed question returns at the end.
+      const changed = queue.slice(0, old.length).filter((x, k) => x.id !== old[k])
+      assert.equal(changed.length, 1)
+      const related = bank.get(changed[0].id)
+      assert.deepEqual([related.topic, related.skill, !!related.options], [q.topic, q.skill, true])
+      assert.notEqual(related.id, q.id)
+      assert.deepEqual(queue.slice(old.length).map((x) => x.id), [q.id])
+      // The planned length survives a reload.
+      await send('Page.reload')
+      await until('!!document.querySelector("[data-act=next]")')
+      assert.equal((await stored()).session.planned, expected.length)
       break
     }
     assert.ok(i < 6)

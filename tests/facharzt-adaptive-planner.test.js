@@ -1,12 +1,12 @@
 const { test, before } = require('node:test')
 const assert = require('node:assert/strict')
 
-let engine, day, adaptivePlan, places, pressure, confidenceSignals, alternative, followUp, buildExam, topics, questions
+let engine, day, adaptivePlan, intake, rhythm, confidenceSignals, alternative, followUp, buildExam, topics, questions
 const now = Date.UTC(2026, 0, 5, 18)
 before(async () => {
   engine = await import('../fach/engine.mjs')
   day = engine.day
-  ;({ adaptivePlan, places, pressure } = await import('../fach/adaptive/planner.mjs'))
+  ;({ adaptivePlan, intake, rhythm } = await import('../fach/adaptive/planner.mjs'))
   ;({ confidenceSignals } = await import('../fach/adaptive/signals.mjs'))
   ;({ alternative, followUp } = await import('../fach/adaptive/transfer.mjs'))
   ;({ buildExam } = await import('../fach/exam-engine.mjs'))
@@ -52,10 +52,35 @@ test('a new learner meets a different topic with every question', () => {
   assert.equal(new Set(r.questions.map((x) => x.topic)).size, 15)
   assert.ok(r.questions.every((x) => x.lane === 'exploration' && x.reasons.includes('unseen_topic') && x.basis.limited))
 })
-test('places add up to the session length for every mix', () => {
-  for (let n = 0; n < 41; n++)
-    for (const mix of [{ remediation: 0.25, retention: 0.35, transfer: 0.15, exploration: 0.25 }, { remediation: 0.7, retention: 0.3 }])
-      assert.equal(Object.values(places(n, mix)).reduce((a, b) => a + b, 0), n)
+test('intake falls smoothly as reviews fill the coming days, and is zero when they are full', () => {
+  const items = Array.from({ length: 120 }, (_, i) => q('i' + i, 'i' + i))
+  // The last question of each day keeps a daily rhythm. It is not due within eight days.
+  const daily = Array.from({ length: 14 }, (_, i) => q('d' + i, 'd' + i))
+  const log = daily.flatMap((x, i) => [e(x, 'right', now - (60 + i) * day), e(x, 'right', now - (i + 0.5) * day)])
+  const all = [...items, ...daily]
+  const places = (n) => intake(view(all.map((x) => x.topic), all, [...log, ...items.slice(0, n).map((x) => e(x, 'right', now - 8 * day))]), 10, now).places
+  const list = [0, 20, 40, 60, 80, 120].map(places)
+  assert.deepEqual(list.map((x) => Math.round(x * 10) / 10), list.map((x, i) => Math.round((list[0] - [0, 20, 40, 60, 80, 120][i] / 8) * 10) / 10).map((x) => Math.max(0, x)))
+  assert.equal(list.at(-1), 0)
+})
+test('v4.1: learners who study less often get fewer new questions for the same queue', () => {
+  const items = Array.from({ length: 40 }, (_, i) => q('m' + i, 'm' + i))
+  const plan = (gap) => {
+    const log = items.map((x, i) => e(x, 'right', now - (0.5 + (i % (14 / gap)) * gap) * day))
+    const all = view(items.map((x) => x.topic), items, log)
+    return [rhythm(all, now), intake(all, 10, now)]
+  }
+  const [[often, a], [rarely, b]] = [plan(1), plan(7)]
+  assert.equal(often, 1)
+  assert.ok(rarely <= 0.25)
+  assert.ok(b.places < a.places)
+  assert.equal(rhythm(view(['m0'], [items[0]], []), now), 1)
+  assert.equal(rhythm(view(['m0'], [items[0]], [e(items[0], 'right', now - 200 * day)]), now), 1)
+})
+test('v4.1: first contact with a topic never gives way to a related question', () => {
+  const [a, b, y] = [q('a', 't', 'tx'), q('b', 't', 'tx'), q('y', 'y')]
+  const r = followUp(a, view(['t', 'y'], [a, b, y], []), [{ id: 'a' }, { id: 'y' }], 0, { planned: 2 })
+  assert.equal(r.swap, null)
 })
 test('one error is no weak competency, three unaided answers with repeated errors are', () => {
   const [a, b, c] = [q('a', 't'), q('b', 't'), q('c', 'u')]
@@ -133,13 +158,13 @@ test('alternatives share topic and competency, and their absence is explained', 
 test('a missed question never returns at once and at most once per session', () => {
   const a = q('a', 't', 'tx')
   const queue = (...list) => list.map((id) => ({ id }))
-  assert.equal(followUp(a, [a], queue('a'), 0).reason, 'delayed_only')
-  assert.equal(followUp(a, [a], queue('a', 'x'), 0).question, null)
-  assert.equal(followUp(a, [a], queue('a', 'x', 'y'), 0).question.id, 'a')
-  assert.equal(followUp(a, [a], queue('a', 'x', 'y', 'a', 'z', 'z2'), 0).reason, 'already_repeated')
+  const t = (...rows) => [{ id: 't', rows }]
+  assert.equal(followUp(a, t(a), queue('a'), 0).reason, 'delayed_only')
+  assert.equal(followUp(a, t(a), queue('a', 'x'), 0).question, null)
+  assert.equal(followUp(a, t(a), queue('a', 'x', 'y'), 0).question.id, 'a')
+  assert.equal(followUp(a, t(a), queue('a', 'x', 'y', 'a', 'z', 'z2'), 0).reason, 'already_repeated')
   const b = q('b', 't', 'tx')
-  assert.equal(followUp(a, [a, b], queue('a'), 0).question.id, 'b')
-  assert.equal(followUp(a, [a, b], queue('a', 'x', 'y'), 0, { paused: true }).question.id, 'a')
+  assert.equal(followUp(a, t(a, b), queue('a'), 0).question.id, 'b')
 })
 test('rehearsal after an error earns nothing, only the delayed answer clears it', () => {
   const [a, b] = [q('a', 't'), q('b', 't')]
@@ -148,14 +173,13 @@ test('rehearsal after an error earns nothing, only the delayed answer clears it'
   assert.equal(engine.evidence(a, [...log, e(a, 'right', now + 2 * day)], now + 2 * day).unresolvedError, false)
 })
 test('a long queue keeps the longest waiting reviews and still meets unmet topics', () => {
-  const old = Array.from({ length: 80 }, (_, i) => q('o' + i, 'o' + i))
+  const old = Array.from({ length: 130 }, (_, i) => q('o' + i, 'o' + i))
   const fresh = Array.from({ length: 10 }, (_, i) => q('n' + i, 'n' + i))
   const log = old.map((x, i) => e(x, 'right', now - (100 + i) * day))
   const r = adaptivePlan(view([...old, ...fresh].map((x) => x.topic), [...old, ...fresh], log), 15, { now })
-  assert.equal(r.diagnostics.load, 'heavy')
-  assert.ok(ids(r).includes('o79'))
+  assert.ok(r.diagnostics.load > 1)
+  assert.ok(ids(r).includes('o129'))
   assert.ok(r.diagnostics.taken.exploration >= 1 && r.diagnostics.taken.exploration <= 3)
-  assert.deepEqual([pressure(10, 10), pressure(11, 10), pressure(31, 10)], ['none', 'crowded', 'heavy'])
 })
 test('one topic and one lesion cannot fill a session', () => {
   const big = Array.from({ length: 30 }, (_, i) => q('b' + i, 'big', 's' + i))
@@ -179,4 +203,101 @@ test('progress saved before this version is planned without migration', () => {
   const r = adaptivePlan(engine.overview(topics, questions, db.data.events, now), 7, { now })
   assert.equal(r.questions[0].id, questions[0].id)
   assert.equal(store.get(engine.key), saved)
+})
+
+test('v4.1: every waiting error gets its turn in one-question sessions', () => {
+  const items = Array.from({ length: 12 }, (_, i) => q('s' + i, 's' + i))
+  const names = items.map((x) => x.topic)
+  // Repeated failure on some, one old error on the others.
+  const log = items.flatMap((x, i) => (i < 6 ? [e(x, 'wrong', now - 30 * day), e(x, 'wrong', now - 3 * day)] : [e(x, 'wrong', now - 25 * day)]))
+  const met = new Set()
+  for (let d = 0; d < 40; d++) {
+    const at = now + d * day
+    const [x] = adaptivePlan(view(names, items, log, at), 1, { now: at }).questions
+    met.add(x.id)
+    log.push(e(items.find((y) => y.id === x.id), 'wrong', at))
+  }
+  assert.equal(met.size, 12)
+})
+test('v4.1: many confident errors cannot push out the longest waiting review', () => {
+  const items = Array.from({ length: 60 }, (_, i) => q('c' + i, 'c' + i))
+  const log = items.map((x, i) => (i === 59 ? e(x, 'right', now - 200 * day) : e(x, 'wrong', now - 3 * day)))
+  const history = [exam(items.slice(0, 50).map((x) => [x, 'wrong', 'high']), now - 3 * day)]
+  const r = adaptivePlan(view(items.map((x) => x.topic), items, log), 15, { history, now })
+  assert.ok(ids(r).includes('c59'))
+  assert.ok(r.questions.filter((x) => x.reasons.includes('confident_error')).length >= 9)
+})
+test('v4.1: with full days, later new questions come one at a time after a pause', () => {
+  const items = Array.from({ length: 100 }, (_, i) => q('p' + i, 'p' + (i >> 1), i % 2 ? 'tx' : 'dx'))
+  const names = [...new Set(items.map((x) => x.topic))]
+  const plan = (last) => {
+    const log = items.filter((_, i) => i % 2 === 0).map((x, i) => e(x, 'right', now - (i ? 40 : last) * day))
+    return adaptivePlan(view(names, items, log), 7, { now })
+  }
+  assert.equal(plan(1).diagnostics.target.exploration, 0)
+  assert.equal(plan(4).diagnostics.target.exploration, 1)
+})
+test('v4.1: a competency never met comes before a second question on a known one', () => {
+  const [a, b, c] = [q('a', 't', 'dd'), q('b', 't', 'dd'), q('c', 't', 'tx', { level: 3 })]
+  const r = adaptivePlan(view(['t'], [a, b, c], [e(a, 'right', now - 2 * day)]), 1, { now })
+  assert.equal(r.questions[0].id, 'c')
+})
+test('v4.1: in a daily session the related question replaces a later unseen one', () => {
+  const [a, b, x, y] = [q('a', 't', 'tx'), q('b', 't', 'tx'), q('x', 'x'), q('y', 'y')]
+  const y2 = q('y2', 'y', 'tx')
+  const all = view(['t', 'x', 'y'], [a, b, x, y, y2], [e(x, 'right', now - 9 * day), e(y2, 'right', now - 9 * day)])
+  const queue = freeze(['a', 'y', 'x'].map((id) => ({ id })))
+  const r = followUp(a, all, queue, 0, { planned: 3 })
+  assert.deepEqual([r.swap.index, r.swap.question.id, r.question.id], [1, 'b', 'a'])
+  // Neither a review nor the pending repeat of a missed question gives way.
+  assert.equal(followUp(a, all, [{ id: 'a' }, { id: 'x' }, { id: 'x' }], 0, { planned: 3 }).swap, null)
+  assert.equal(followUp(a, all, ['y', 'a', 'x', 'x', 'y'].map((id) => ({ id })), 1, { planned: 3 }).swap, null)
+})
+test('v4.1: errors cannot stretch a session without end', () => {
+  const items = Array.from({ length: 80 }, (_, i) => q('w' + i, 'w' + i))
+  const all = view(items.map((x) => x.topic), items, items.map((x) => e(x, 'wrong', now - 3 * day)))
+  const queue = adaptivePlan(all, 7, { now }).questions.map(({ id }) => ({ id }))
+  const reasons = []
+  for (let i = 0; i < queue.length; i++) {
+    const r = followUp(items.find((x) => x.id === queue[i].id), all, queue, i, { planned: 7 })
+    reasons.push(r.reason)
+    if (r.question) queue.push({ id: r.question.id })
+    assert.notEqual(queue[i].id, queue[i + 1]?.id)
+  }
+  assert.ok(queue.length <= 14)
+  assert.equal(reasons.filter((x) => x === 'repeat_after_others').length, 2)
+  assert.ok(reasons.includes('waiting_review') && reasons.includes('extra_question'))
+})
+test('v4.1: without a long queue every missed question is still repeated', () => {
+  const items = Array.from({ length: 7 }, (_, i) => q('k' + i, 'k' + i))
+  const all = view(items.map((x) => x.topic), items, [])
+  const queue = items.map(({ id }) => ({ id }))
+  for (let i = 0; i < 7; i++) queue.push({ id: followUp(items[i], all, queue, i, { planned: 7 }).question.id })
+  assert.deepEqual(queue.slice(7).map((x) => x.id), items.map((x) => x.id))
+})
+test('v4.1: long inactivity and a large backlog keep plans valid', () => {
+  const log = questions.map((x, i) => e(x, i % 4 ? (x.options ? 'right' : 'self') : 'wrong', now - 400 * day))
+  const all = engine.overview(topics, questions, log, now)
+  for (const size of [1, 2, 3, 7, 30]) {
+    const r = adaptivePlan(all, size, { now })
+    assert.equal(new Set(ids(r)).size, size)
+    assert.ok(r.questions.every((x) => ['remediation', 'retention'].includes(x.lane)))
+  }
+})
+test('v4.1: the planned length survives a reload and nonsense is dropped', () => {
+  const bank = new Map(questions.map((x) => [x.id, x]))
+  const queue = questions.slice(0, 3).map(({ id, rev }) => ({ id, rev }))
+  const load = (session) => engine.parse(JSON.stringify({ version: 2, events: [], session: { run: 'r', index: 0, queue, ...session } }), bank).session
+  assert.equal(load({ mode: 'daily', planned: 2 }).planned, 2)
+  for (const planned of [undefined, 0, 9, 1.5, '2']) assert.ok(!('planned' in load({ mode: 'daily', planned })))
+  assert.ok(!('planned' in load({ mode: 'topic', planned: 2 })))
+})
+test('v4.1: unseen related questions are not left behind when nothing else is unseen', () => {
+  const pairs = Array.from({ length: 60 }, (_, i) => [q('g' + i, 'g' + i, 'tx'), q('h' + i, 'g' + i, 'tx')])
+  const items = pairs.flat()
+  const names = pairs.map(([x]) => x.topic)
+  const log = pairs.map(([x]) => e(x, 'wrong', now - 5 * day))
+  const r = adaptivePlan(view(names, items, log), 7, { now })
+  assert.equal(r.diagnostics.available.exploration, 0)
+  assert.equal(r.questions.filter((x) => x.lane === 'transfer').length, 1)
 })

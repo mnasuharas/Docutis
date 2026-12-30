@@ -1,6 +1,6 @@
-import { backlog, topicShare, weights as w } from '../engine/config.mjs'
+import { backlog, day, topicShare, weights as w } from '../engine/config.mjs'
 import { score } from '../engine/recommendations.mjs'
-import { bonus, crowded, enoughAttempts, heavy, heavyFirst, lanes, shares } from './config.mjs'
+import { enoughAttempts, lanes, policy as defaults } from './config.mjs'
 import { confidenceSignals } from './signals.mjs'
 import { namedTopicSpoils } from './transfer.mjs'
 
@@ -22,12 +22,13 @@ function transferTrigger(r, scope, signals) {
   if (others.some((o) => o.unresolvedError)) return 'unresolved_error'
   return others.some((o) => signals.get(o.id) === 'fragile') ? 'fragile_correct' : null
 }
-function points(r, topic, skill, signal, trigger) {
+function points(r, topic, skill, signal, trigger, bonus) {
   let n = score(r, topic, skill)
-  if (signal === 'confident_error') n += bonus.confidentError
   if (signal === 'fragile') n += bonus.fragile
   if (trigger && repeatedErrors(skill)) n += bonus.transferRepeated
   if (trigger === 'confident_error') n += bonus.transferConfident
+  // A competency nobody has touched comes before the second question on a known one.
+  if (!r.count && !skill?.used) n += bonus.unmetCompetency
   return n
 }
 function codes(c) {
@@ -48,22 +49,34 @@ function codes(c) {
   return out
 }
 
-/** How much due work is waiting, measured in sessions of `size` questions: 'none', 'crowded' or 'heavy'. */
-export function pressure(due, size) {
-  if (due > backlog.severeSessions * size) return 'heavy'
-  return due > backlog.sessions * size ? 'crowded' : 'none'
+/** Share of recent days with practice. Uses the latest answer to each question, so it is an estimate. */
+export function rhythm(topics, now, { rhythmDays, leastRhythm } = defaults) {
+  const days = new Set()
+  let span = 0
+  for (const t of topics)
+    for (const r of t.rows || []) {
+      if (!r.count) continue
+      const ago = Math.floor((now - r.last) / day)
+      if (ago >= 0 && ago < rhythmDays) days.add(ago)
+      span = Math.max(span, Math.min(rhythmDays, Math.ceil(r.daysSinceFirstAttempt || 0)))
+    }
+  return days.size && span ? Math.max(leastRhythm, Math.min(1, days.size / span)) : 1
 }
-export const dueCount = (topics) => topics.reduce((n, t) => n + (t.rows || []).filter((r) => r.ready).length, 0)
 
-/** Whole places that add up to `size`. Largest remainders win, ties follow the order of `lanes`. */
-export function places(size, mix) {
-  const total = Object.values(mix).reduce((a, b) => a + b, 0) || 1
-  const list = lanes.filter((k) => mix[k]).map((k) => ({ k, exact: (size * mix[k]) / total }))
-  const out = Object.fromEntries(lanes.map((k) => [k, 0]))
-  for (const x of list) out[x.k] = Math.floor(x.exact)
-  let rest = size - list.reduce((n, x) => n + out[x.k], 0)
-  for (const x of [...list].sort((a, b) => (b.exact % 1) - (a.exact % 1))) if (rest-- > 0) out[x.k]++
-  return out
+/**
+ * Unseen questions one session can take on. Counts the reviews due now and within `horizon` days
+ * against the places in that time, so intake falls before a backlog builds up.
+ */
+export function intake(topics, size, now, policy = defaults) {
+  const until = now + policy.horizon * day
+  let due = 0,
+    soon = 0
+  for (const t of topics)
+    for (const r of t.rows || [])
+      if (r.count && r.due <= until) r.ready ? due++ : soon++
+  const load = (due + soon) / Math.max(1, size * policy.horizon * rhythm(topics, now, policy))
+  const share = Math.max(0, 1 - load)
+  return { due, soon, load, places: size * share }
 }
 
 /**
@@ -71,7 +84,7 @@ export function places(size, mix) {
  * `history` holds completed exams and is optional.
  * Returns { questions, diagnostics }. Each question carries `lane`, `reasons`, `points` and `basis`.
  */
-export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now() } = {}) {
+export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now(), policy = defaults } = {}) {
   const signals = confidenceSignals(topics, history, now)
   const pools = Object.fromEntries(lanes.map((k) => [k, []]))
   const known = new Set()
@@ -86,29 +99,33 @@ export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now(
       const signal = signals.get(r.id)
       const trigger = transferTrigger(r, scope.get(r.skill), signals)
       const lane = laneOf(r, trigger)
-      pools[lane].push({ r, topic, skill, signal, trigger, lane, base: points(r, topic, skill, signal, trigger) })
+      pools[lane].push({ r, topic, skill, signal, trigger, lane, base: points(r, topic, skill, signal, trigger, policy.bonus) })
     }
   }
   const available = Object.fromEntries(lanes.map((k) => [k, pools[k].length]))
-  for (const pool of Object.values(pools))
-    pool.sort((a, b) => b.base - a.base || a.r.due - b.r.due || a.r.last - b.r.last || (a.r.level || 0) - (b.r.level || 0))
-  const waiting = Object.fromEntries(['remediation', 'retention'].map((k) => [k, [...pools[k]].sort((a, b) => a.r.due - b.r.due)]))
+  const byPoints = (a, b) => b.base - a.base || a.r.due - b.r.due || a.r.last - b.r.last || (a.r.level || 0) - (b.r.level || 0)
+  for (const pool of Object.values(pools)) pool.sort(byPoints)
+  // Errors and other reviews share one queue. Separate shares let old reviews wait behind errors.
+  const reviews = [...pools.remediation, ...pools.retention].sort(byPoints)
+  const waiting = [...reviews].sort((a, b) => a.r.due - b.r.due)
   const size = Math.max(0, Math.min(Math.floor(limit) || 0, known.size))
-  const due = available.remediation + available.retention
-  const load = pressure(due, size)
+  const plan = intake(topics, size, now, policy)
+  const unseen = available.transfer + available.exploration
   const unmet = pools.exploration.some((c) => !c.topic.used)
-  const target = places(size, { none: shares, crowded, heavy: unmet ? heavyFirst : heavy }[load])
-  // Reviews may slow new questions down but never stop them. Under a heavy backlog one new question
-  // every few days is enough, once every topic has been met.
   const recent = Object.values(pools).some((pool) =>
     pool.some(({ r }) => r.daysSinceFirstAttempt != null && r.daysSinceFirstAttempt < backlog.recoveryDays))
-  const wait = load === 'heavy' && recent && !unmet
-  if (size > 1 && available.exploration && !target.exploration && !wait) {
-    target.exploration++
-    target[target.retention ? 'retention' : 'remediation']--
+  // Unseen questions never stop for good. Topics never met keep a small share, later one every few days is enough.
+  const floor = unmet ? size * policy.unmetShare : recent ? 0 : 1
+  const fresh = size > 1 || !plan.due ? Math.min(unseen, size, Math.round(Math.max(floor, plan.places))) : 0
+  const target = {
+    review: Math.min(reviews.length, size - Math.min(fresh, Math.ceil(size * policy.newShare))),
+    // Related questions also fill in when no other unseen question is left.
+    transfer: Math.min(available.transfer, Math.max(Math.round(plan.places * policy.transferShare), fresh - available.exploration)),
   }
+  target.exploration = Math.min(available.exploration, fresh - target.transfer)
+  const pool = { review: reviews, ...pools }
 
-  const taken = Object.fromEntries(lanes.map((k) => [k, 0]))
+  const taken = Object.fromEntries(Object.keys(pool).map((k) => [k, 0]))
   const picked = [],
     ids = new Set(),
     lesions = new Set(),
@@ -126,14 +143,19 @@ export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now(
       const first = pools.exploration.find((c) => !c.topic.used && !perTopic.has(c.r.topic) && fits(c))
       if (first) return first
     }
-    // Every second review is the one that has waited longest, so none is left behind.
-    if (waiting[lane] && taken[lane] % (lane === 'remediation' ? 3 : 2) === 1) {
-      const next = waiting[lane].find(fits)
+    if (lane === 'review') {
+      // At fixed intervals the longest waiting question gets its turn. The day shifts the turn, so
+      // it also comes round when a session has room for only one or two reviews.
+      const turn = (taken.review + Math.floor(now / day)) % policy.oldestEvery === 0
+      const next = turn && waiting.find(fits)
       if (next) return next
+      // Few in number, and the learner does not expect them.
+      const sure = reviews.find((c) => c.signal === 'confident_error' && fits(c))
+      if (sure) return sure
     }
     let pick = null,
       top = -Infinity
-    for (const c of pools[lane]) {
+    for (const c of pool[lane]) {
       if (c.base <= top) break // sorted, and penalties only subtract
       if (!fits(c)) continue
       const value = c.base - (perTopic.get(c.r.topic) || 0) * w.sameTopic - (perSkill.get(c.r.skill) || 0) * w.sameSkill
@@ -144,17 +166,19 @@ export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now(
     }
     return pick
   }
+  const spare = ['review', 'consolidation', 'exploration', 'transfer', 'early', 'rehearsal']
   let relaxed = 0
   while (picked.length < size) {
-    const open = lanes
+    const open = Object.keys(target)
       .filter((k) => taken[k] < target[k])
-      .sort((a, b) => taken[a] / target[a] - taken[b] / target[b] || lanes.indexOf(a) - lanes.indexOf(b))
-    const order = [...open, ...lanes.filter((k) => !open.includes(k))]
+      .sort((a, b) => taken[a] / target[a] - taken[b] / target[b])
+    const order = [...open, ...spare.filter((k) => !open.includes(k))]
     // Variety is worth another lane, but not a question answered within the last day.
     const steps = [...order.filter((k) => k !== 'rehearsal').map((k) => [k, true]), ...order.map((k) => [k, false])]
-    let pick, varied
+    let pick, lane, varied
     for (const [k, v] of steps)
       if ((pick = best(k, v))) {
+        lane = k
         varied = v
         break
       }
@@ -162,7 +186,7 @@ export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now(
     if (!varied) relaxed++
     const { r } = pick
     picked.push(pick)
-    taken[pick.lane]++
+    taken[lane]++
     ids.add(r.id)
     scopes.add(scopeKey(r))
     if (r.lesion) lesions.add(r.lesion)
@@ -172,7 +196,7 @@ export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now(
   const shortages = []
   if (picked.length < Math.floor(limit)) shortages.push('questions')
   if (taken.rehearsal) shortages.push('questions_outside_24_hours')
-  for (const k of Object.keys(shares)) if (taken[k] < target[k]) shortages.push(k)
+  for (const k of Object.keys(target)) if (taken[k] < target[k]) shortages.push(k)
   return {
     questions: picked.map((c) => ({
       ...c.r,
@@ -187,6 +211,17 @@ export function adaptivePlan(topics, limit = 20, { history = [], now = Date.now(
         limited: (c.skill?.independentAttempts || 0) < enoughAttempts,
       },
     })),
-    diagnostics: { requested: Math.max(0, Math.floor(limit) || 0), delivered: picked.length, due, load, available, target, taken, relaxed, shortages },
+    diagnostics: {
+      requested: Math.max(0, Math.floor(limit) || 0),
+      delivered: picked.length,
+      due: plan.due,
+      soon: plan.soon,
+      load: Math.round(plan.load * 100) / 100,
+      available,
+      target,
+      taken: Object.fromEntries(lanes.map((k) => [k, picked.filter((c) => c.lane === k).length])),
+      relaxed,
+      shortages,
+    },
   }
 }
