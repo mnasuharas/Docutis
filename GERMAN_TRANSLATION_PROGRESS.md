@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Pink lesion practice question checkpoint (2026-12-29)
+
+- Localized ten question labels specific to Pink Lesion Practice across the observation, first impression, clinical history and reflection forms. Existing answer values, readiness gates, case evidence, source and media records, and EN/TR wording remain unchanged. This checkpoint covers exercise question labels only.
+
 ## Atlas case-caption checkpoint (2026-12-28)
 
 - German Atlas gallery and hero captions localize the case title separately from its unchanged case ID, including the fullscreen control label. The current six flagship models identify 32 case-gallery candidates with translated titles. Source data, captions of other media, case IDs, and EN/TR display remain unchanged. This covers the title-plus-ID wrapper only.

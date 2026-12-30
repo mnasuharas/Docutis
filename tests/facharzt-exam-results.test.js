@@ -493,3 +493,72 @@ test('history renders engine snapshots and excludes other blueprint versions fro
   runs[0].blueprint=2
   assert.doesNotMatch(renderExamHistory(runs),/ft-history-v3-line/)
 })
+
+test('separates wrong answers from unanswered items in insights, field sorting, and status labels (DE/TR/EN)', async () => {
+  const deps = await loadModules()
+  const qs = sampleQuestions(deps.bank, 6)
+
+  // 1) All questions in a field are unanswered (blank): must NOT show repeated-field error
+  const allOpenItems = qs.slice(0, 3).map((q) => buildItem(q, deps.topics, { group: 'onc', status: 'open' }))
+  for (const [locale, noRepeatedRe, unansweredRe, timeUpNoteRe] of [
+    ['de', /Wiederholte Fehler in einem Fachgebiet/, /3 Fragen.*offen/, /Nicht mehr erreicht \(Zeitablauf\)/],
+    ['tr', /Bir alanda yinelenen hatalar/, /3 soru.*boş/, /Süre nedeniyle yanıtlanmadı/],
+    ['en', /Repeated errors in one field/, /3 questions.*unanswered/, /Not reached \(time expired\)/],
+  ]) {
+    const html = deps.renderExamResults(
+      { right: 0, total: 3, open: 3, used: 270000, timeUp: true, runId: `open-${locale}`, mode: 'sim', items: allOpenItems },
+      makeFixtureContext(deps, { locale }),
+    )
+    assert.doesNotMatch(html, noRepeatedRe, `${locale}: all-blank field must not trigger repeated error`)
+    assert.match(html, unansweredRe, `${locale}: unanswered count must appear in separate note`)
+    assert.match(html, timeUpNoteRe, `${locale}: time-expired unanswered field must explain time pressure`)
+    assert.doesNotMatch(html, /ft-result-v3-bar-bad/, `${locale}: all-blank field must not be marked bad`)
+  }
+
+  // 2) Two actual wrong answers in one field: MUST trigger repeated-field error
+  const twoWrongItems = [
+    buildItem(qs[0], deps.topics, { group: 'onc', status: 'wrong' }),
+    buildItem(qs[1], deps.topics, { group: 'onc', status: 'wrong' }),
+    buildItem(qs[2], deps.topics, { group: 'onc', status: 'right' }),
+  ]
+  for (const [locale, repeatedRe, wrongCountRe] of [
+    ['de', /Wiederholte Fehler in einem Fachgebiet/, /2 falsch/],
+    ['tr', /Bir alanda yinelenen hatalar/, /2 yanlış/],
+    ['en', /Repeated errors in one field/, /2 incorrect/],
+  ]) {
+    const html = deps.renderExamResults(
+      { right: 1, total: 3, open: 0, used: 180000, timeUp: false, runId: `wrong-${locale}`, mode: 'sim', items: twoWrongItems },
+      makeFixtureContext(deps, { locale }),
+    )
+    assert.match(html, repeatedRe, `${locale}: two actual wrong answers must trigger repeated error`)
+    assert.match(html, wrongCountRe, `${locale}: wrong count must be shown explicitly`)
+  }
+
+  // 3) Mixed case (right + wrong + open in one field, plus another all-blank field):
+  // wrong and open counts appear separately, and field with wrong answers ranks ahead of all-blank field
+  const mixedItems = [
+    buildItem(qs[0], deps.topics, { group: 'onc', status: 'right' }),
+    buildItem(qs[1], deps.topics, { group: 'onc', status: 'wrong' }),
+    buildItem(qs[2], deps.topics, { group: 'onc', status: 'wrong' }),
+    buildItem(qs[3], deps.topics, { group: 'onc', status: 'open' }),
+    buildItem(qs[4], deps.topics, { group: 'derm', status: 'open' }),
+    buildItem(qs[5], deps.topics, { group: 'derm', status: 'open' }),
+  ]
+  for (const [locale, oncName, dermName, pairRe, rowRe] of [
+    ['de', 'Dermatoonkologie', 'Dermatoskopie', /2 falsch, 1 offen/, /1\/3 · 2 falsch · 1 offen/],
+    ['tr', 'Dermatoonkoloji', 'Dermoskopi', /2 yanlış, 1 boş/, /1\/3 · 2 yanlış · 1 boş/],
+    ['en', 'Cutaneous oncology', 'Dermoscopy', /2 incorrect, 1 unanswered/, /1\/3 · 2 incorrect · 1 unanswered/],
+  ]) {
+    const html = deps.renderExamResults(
+      { right: 1, total: 6, open: 3, used: 360000, timeUp: false, runId: `mix-${locale}`, mode: 'sim', items: mixedItems },
+      makeFixtureContext(deps, { locale }),
+    )
+    assert.match(html, pairRe, `${locale}: repeated-field insight must separate wrong and open counts`)
+    assert.match(html, rowRe, `${locale}: field score label must show wrong and open counts separately`)
+    const fieldsSection = html.slice(html.indexOf('ft-result-v3-field-list'))
+    assert.ok(
+      fieldsSection.indexOf(oncName) < fieldsSection.indexOf(dermName),
+      `${locale}: field with actual wrong answers must rank ahead of all-blank field`,
+    )
+  }
+})

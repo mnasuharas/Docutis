@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/06-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/06-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4732712, ISIC_1609875",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4732712, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4732712/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1609875, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1609875/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma",
     "Skuamöz hücreli karsinom",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/case-91-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-91-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5784016, ISIC_6824249",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5784016, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5784016/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6824249, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6824249/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous squamous cell carcinoma, subtype not specified",
     "Kutanöz skuamöz hücreli karsinom, alt tip belirtilmemiş",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261204-screening/06-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261204-screening/06-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0765095, ISIC_0437776",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0765095, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0765095/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0437776, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0437776/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma",
     "Skuamöz hücreli karsinom",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/case-92-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-92-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3804099, ISIC_2134696",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3804099, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3804099/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2134696, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2134696/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous squamous cell carcinoma, subtype not specified",
     "Kutanöz skuamöz hücreli karsinom, alt tip belirtilmemiş",
@@ -92,8 +148,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261203-trilingual/03-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-trilingual/03-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3289563, ISIC_0342851",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3289563, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3289563/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0342851, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0342851/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma",
     "Skuamöz hücreli karsinom",
@@ -110,8 +180,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/07-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/07-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3424187, ISIC_6119111",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3424187, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3424187/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6119111, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6119111/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma",
     "Skuamöz hücreli karsinom",
@@ -128,8 +212,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "actinic-keratosis",
    "clinical": "assets/media/cases/case-94-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-94-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3114203, ISIC_5290918",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3114203, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3114203/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5290918, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5290918/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Actinic keratosis",
     "Aktinik keratoz",
@@ -146,8 +244,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-84-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-84-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5280241, ISIC_7952844",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5280241, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5280241/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_7952844, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7952844/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -164,8 +276,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/case-96-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-96-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_1733229, ISIC_3249490",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1733229, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1733229/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3249490, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3249490/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -182,8 +308,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/case-93-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-93-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_8053508, ISIC_9476229",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_8053508, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8053508/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_9476229, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_9476229/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous squamous cell carcinoma, subtype not specified",
     "Kutanöz skuamöz hücreli karsinom, alt tip belirtilmemiş",
@@ -200,8 +340,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "actinic-keratosis",
    "clinical": "assets/media/cases/case-95-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-95-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4999508, ISIC_8941944",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4999508, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4999508/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_8941944, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8941944/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Actinic keratosis",
     "Aktinik keratoz",

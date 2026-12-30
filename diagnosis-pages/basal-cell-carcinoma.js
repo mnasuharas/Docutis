@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-83-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-83-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_2845345, ISIC_7709870",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2845345, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2845345/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_7709870, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7709870/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-84-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-84-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5280241, ISIC_7952844",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5280241, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5280241/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_7952844, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7952844/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261224-diversity/17-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/17-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_7796132, ISIC_6240035",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_7796132, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7796132/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_6240035, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6240035/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261204-screening/05-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261204-screening/05-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0133773, ISIC_5794546",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0133773, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0133773/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5794546, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5794546/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -92,8 +148,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-63-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-63-dermoscopy.jpg",
-   "credit": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 1 and Figure 2",
-   "creditUrl": "https://doi.org/10.3389/fmed.2026.1941725",
+   "credits": {
+    "clinical": {
+     "credit": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 1",
+     "url": "https://doi.org/10.3389/fmed.2026.1941725",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Ai, Chen, Wu, Guan and Hu, Frontiers in Medicine 2026, Figure 2",
+     "url": "https://doi.org/10.3389/fmed.2026.1941725",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Infiltrative granular cell basal cell carcinoma",
     "İnfiltratif granüler hücreli bazal hücreli karsinom",
@@ -110,8 +180,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-82-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-82-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4706882, ISIC_4331030",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4706882, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4706882/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4331030, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4331030/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -128,8 +212,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261203-trilingual/02-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-trilingual/02-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0119854, ISIC_8102884",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0119854, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0119854/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_8102884, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8102884/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -146,8 +244,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261224-diversity/27-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/27-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3311204, ISIC_7465137",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_3311204, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3311204/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_7465137, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7465137/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -164,8 +276,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-squamous-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/06-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/06-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4732712, ISIC_1609875",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4732712, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4732712/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1609875, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1609875/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma",
     "Skuamöz hücreli karsinom",
@@ -182,8 +308,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "squamous-cell-carcinoma-in-situ",
    "clinical": "assets/media/cases/case-56-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-56-dermoscopy.jpg",
-   "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel a and Figure 1 panel b",
-   "creditUrl": "https://doi.org/10.3390/diagnostics14161799",
+   "credits": {
+    "clinical": {
+     "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel a",
+     "url": "https://doi.org/10.3390/diagnostics14161799",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Scurtu, Dumitrescu and Simionescu, Diagnostics 2024, Figure 1 panel b",
+     "url": "https://doi.org/10.3390/diagnostics14161799",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Squamous cell carcinoma in situ (Bowen disease)",
     "Skuamöz hücreli karsinom in situ (Bowen hastalığı)",
@@ -200,8 +340,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/09-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/09-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_9107240, ISIC_2113665",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_9107240, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_9107240/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2113665, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2113665/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -218,8 +372,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/batch-20261224-diversity/14-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/14-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5959220, ISIC_3750476",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_5959220, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5959220/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_3750476, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3750476/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",

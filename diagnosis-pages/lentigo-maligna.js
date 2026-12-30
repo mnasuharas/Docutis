@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "lentigo-maligna",
    "clinical": "assets/media/cases/case-60-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-60-dermoscopy.jpg",
-   "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1 and Figure 2 left panel",
-   "creditUrl": "https://doi.org/10.3390/life16050863",
+   "credits": {
+    "clinical": {
+     "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1",
+     "url": "https://doi.org/10.3390/life16050863",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2 left panel",
+     "url": "https://doi.org/10.3390/life16050863",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Lentigo maligna (melanoma in situ)",
     "Lentigo maligna (in situ melanom)",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "lentigo-maligna",
    "clinical": "assets/media/cases/case-59-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-59-dermoscopy.jpg",
-   "credit": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 1 and Figure 2",
-   "creditUrl": "https://doi.org/10.7759/cureus.94304",
+   "credits": {
+    "clinical": {
+     "credit": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 1",
+     "url": "https://doi.org/10.7759/cureus.94304",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Tchack, Javaid, Rafiq, Musolff and Rao, Cureus 2025, Figure 2",
+     "url": "https://doi.org/10.7759/cureus.94304",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Lentigo maligna (melanoma in situ)",
     "Lentigo maligna (in situ melanom)",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/batch-20261224-diversity/14-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/14-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5959220, ISIC_3750476",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_5959220, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5959220/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_3750476, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3750476/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",

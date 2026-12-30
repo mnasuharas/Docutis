@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-fach-v3-20261229";
+const VERSION = "docutis-sw-consolidation-20261229";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -75,9 +75,9 @@ async function precache() {
     "blick-pool.js","assets/brand/academy.svg","annotation-workbench.html","clinician-review-workbench.html",
     "scores.html","scores.css?v=scores-mobile-20261226","scores-engine.js?v=scores-20261226","scores-app.js?v=scores-mobile-20261226",
     "scores-words.js?v=scores-20261226","scores-art.js?v=scores-20261226",
-    "diagnosis.html","melanoma-page.html","diagnosis-page.css?v=histology-20261229","diagnosis-page-words.js?v=histology-20261229","diagnosis-page.js?v=histology-20261229",
+    "diagnosis.html","melanoma-page.html","diagnosis-page.css?v=credits-20261229","diagnosis-page-words.js?v=credits-20261229","diagnosis-page.js?v=credits-20261229",
     ...["index","cutaneous-melanoma","basal-cell-carcinoma","acral-melanoma","seborrheic-keratosis","cutaneous-squamous-cell-carcinoma","dermatofibroma",
-      "actinic-keratosis","squamous-cell-carcinoma-in-situ","lentigo-maligna"].map(name => `diagnosis-pages/${name}.js?v=histology-20261229`)]) lazy.add(path);
+      "actinic-keratosis","squamous-cell-carcinoma-in-situ","lentigo-maligna"].map(name => `diagnosis-pages/${name}.js?v=credits-20261229`)]) lazy.add(path);
   eager.forEach(url => lazy.delete(url));
   // Avoid even fetching the optional shell to discover its dependencies on slow links.
   const constrained = constrainedConnection();

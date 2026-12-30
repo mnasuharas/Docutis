@@ -49,6 +49,19 @@ function build() {
   // A sentence ends at . ! ? or ; before a capital letter, but not after a short form such as "z. B." or "e.g.".
   const sentences = text => text.replace(/([.!?;])\s+(?=[A-ZÇĞİÖŞÜÄ"(])/g, (match, mark, at) => /(?:\b(?:z|B|d|h|u|a|e\.g|i\.e|bzw|ca|vs|Dr|Nr|Abb|Std)|\b\d)$/.test(text.slice(0, at)) ? match : `${mark}\n`).split("\n").map(part => part.trim().replace(/;$/, ".")).filter(Boolean);
 
+  const registry = new Map((JSON.parse(fs.readFileSync(path.join(ROOT, "image-registry.json"), "utf8")).records || []).map(item => [item.path, item]));
+  const classifyModification = mod => {
+    const m = (mod || "").trim();
+    if (!m) return "adapted";
+    if (/^no crop, annotation, color change, resizing or recompression\./i.test(m) || /^none$/i.test(m)) return "unchanged";
+    const cropped = /\b(?:cropped|crop\b|box left [1-9]|box left 0, top [1-9])/i.test(m) && !/\bfull frame\b/i.test(m);
+    const reencoded = /\b(?:jpeg quality|re-encod|recompress|resized|long edge|orientation normalized|metadata stripped|metadata omitted)\b/i.test(m);
+    if (cropped && reencoded) return "croppedReencoded";
+    if (cropped) return "cropped";
+    if (reencoded) return "reencoded";
+    return "adapted";
+  };
+
   function image(caseId) {
     const record = cases.get(caseId);
     if (!record) throw new Error(`Unknown case ${caseId}`);
@@ -59,15 +72,23 @@ function build() {
       if (w.DOCUTIS_QUARANTINE.isHidden(item.src) || review.has(item.src)) throw new Error(`${caseId}: image on hold`);
       if (item.license !== "CC BY 4.0") throw new Error(`${caseId}: licence ${item.license}`);
     }
-    const isic = [clinical, dermoscopy].map(item => (item.attribution.match(/ISIC_\d+/) || [])[0]);
-    const doi = clinical.attribution.match(/10\.\d{4,}\/[^\s,;]+[^\s,;.]/);
-    // One article, two panels: name the article once.
-    const joined = (a, b) => { const [base, panel] = [a.replace(/, Figure.*$/, ""), b.match(/Figure.*$/)?.[0]]; return a === b ? a : b.startsWith(base) && panel ? `${a} and ${panel}` : `${a}; ${b}`; };
-    const own = item => item.attribution.split(/,? (?:https?:|doi:)|\. CC BY/)[0].trim();
+    const own = item => item.attribution.split(/,? (?:https?:|doi:)|\. CC BY/)[0].trim().replace(/\.$/, "");
+    const creditOf = item => {
+      const reg = registry.get(item.src);
+      const isic = (item.attribution.match(/ISIC_\d+/) || [])[0];
+      const fig = !isic && item.attribution.match(/\bFigure\s+\d+[^.,;]*/i)?.[0];
+      let text = own(item);
+      if (fig && !text.includes(fig)) text = `${text}, ${fig}`;
+      const doi = item.attribution.match(/10\.\d{4,}\/[^\s,;]+[^\s,;.]/);
+      const url = reg?.sourceUrl || (doi ? `https://doi.org/${doi[0]}` : "");
+      if (!url) throw new Error(`${caseId}: no recorded source URL for ${item.src}`);
+      const licenseUrl = reg?.licenseUrl || "https://creativecommons.org/licenses/by/4.0/";
+      const change = classifyModification(reg?.modifications);
+      return { credit: text, url, license: item.license, licenseUrl, change };
+    };
     return {
       caseId, diseaseId: record.diseaseId, clinical: clinical.src, dermoscopy: dermoscopy.src,
-      credit: isic[0] ? `Hospital Italiano de Buenos Aires, ISIC Archive, ${isic.join(", ")}` : joined(own(clinical), own(dermoscopy)),
-      creditUrl: isic[0] ? "https://doi.org/10.34970/587329" : `https://doi.org/${doi[0]}`,
+      credits: { clinical: creditOf(clinical), dermoscopy: creditOf(dermoscopy) },
       ...(record.diagnosticGroundTruth.confirmationMethod === "histopathology" ? {} : { unconfirmed: true }),
       label: three(record.diagnosisLabel, caseId), look: three(dermoscopy.alt, caseId).map(tidy)
     };

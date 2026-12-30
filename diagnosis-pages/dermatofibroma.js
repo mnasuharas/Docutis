@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "dermatofibroma",
    "clinical": "assets/media/cases/case-58-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-58-dermoscopy.jpg",
-   "credit": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh. Atrophic Dermatofibroma: A Case Report With Dermoscopic and Histopathological Correlation. 2025.",
-   "creditUrl": "https://doi.org/10.7759/cureus.81342",
+   "credits": {
+    "clinical": {
+     "credit": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh. Atrophic Dermatofibroma: A Case Report With Dermoscopic and Histopathological Correlation. 2025, Figure 1",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12034090",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "unchanged"
+    },
+    "dermoscopy": {
+     "credit": "Oday A. Alzaidieen Sr., Ebrahim M. Ebrahim, Waad Kadori, Muna Abuhejleh. Atrophic Dermatofibroma: A Case Report With Dermoscopic and Histopathological Correlation. 2025, Figure 2",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12034090",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "unchanged"
+    }
+   },
    "label": [
     "Atrophic dermatofibroma",
     "Atrofik dermatofibrom",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "dermatofibroma",
    "clinical": "assets/media/cases/batch-20261203-contrast/02-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/02-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0962020, ISIC_9351344",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0962020, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0962020/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_9351344, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_9351344/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Dermatofibroma",
     "Dermatofibrom",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "dermatofibroma",
    "clinical": "assets/media/cases/batch-20261224-diversity/08-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/08-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_8969985, ISIC_2700225",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_8969985, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8969985/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_2700225, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2700225/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Dermatofibroma",
     "Dermatofibrom",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "dermatofibroma",
    "clinical": "assets/media/cases/batch-20261224-diversity/28-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/28-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_7901155, ISIC_8470466",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_7901155, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7901155/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_8470466, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_8470466/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Dermatofibroma",
     "Dermatofibrom",
@@ -92,8 +148,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "dermatofibroma",
    "clinical": "assets/media/cases/case-68-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-68-dermoscopy.jpg",
-   "credit": "Tommasino and coauthors, JAAD Case Reports 2025, Figure 1 and Figure 2",
-   "creditUrl": "https://doi.org/10.1016/j.jdcr.2025.02.030",
+   "credits": {
+    "clinical": {
+     "credit": "Tommasino and coauthors, JAAD Case Reports 2025, Figure 1",
+     "url": "https://doi.org/10.1016/j.jdcr.2025.02.030",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Tommasino and coauthors, JAAD Case Reports 2025, Figure 2",
+     "url": "https://doi.org/10.1016/j.jdcr.2025.02.030",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Dermatofibroma with a cutaneous horn",
     "Kutanöz boynuzlu dermatofibrom",
@@ -110,8 +180,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/04-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/04-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_1112864, ISIC_2505335",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1112864, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1112864/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2505335, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2505335/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -128,8 +212,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-84-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-84-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_5280241, ISIC_7952844",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5280241, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5280241/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_7952844, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7952844/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -146,8 +244,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "dermatofibroma",
    "clinical": "assets/media/cases/case-98-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-98-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4825485, ISIC_1613057",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4825485, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4825485/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1613057, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1613057/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Dermatofibroma",
     "Dermatofibrom",
@@ -164,8 +276,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "melanocytic-nevus",
    "clinical": "assets/media/cases/case-90-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-90-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_9701230, ISIC_0234964",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_9701230, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_9701230/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0234964, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0234964/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Melanocytic nevus",
     "Melanositik nevüs",

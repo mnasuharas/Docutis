@@ -20,8 +20,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261203-trilingual/01-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-trilingual/01-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0094098, ISIC_1452632",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0094098, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0094098/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1452632, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1452632/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -38,8 +52,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261224-diversity/27-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/27-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_3311204, ISIC_7465137",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_3311204, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3311204/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_7465137, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7465137/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -56,8 +84,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/case-85-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-85-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4237289, ISIC_5363974",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4237289, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4237289/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5363974, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5363974/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Melanoma, subtype not specified",
     "Melanom, alt tip belirtilmemiş",
@@ -74,8 +116,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/05-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/05-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4079825, ISIC_3176105",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_4079825, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4079825/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3176105, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3176105/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -92,8 +148,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261203-contrast/04-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/04-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_1112864, ISIC_2505335",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1112864, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1112864/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2505335, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2505335/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -110,8 +180,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/case-33-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-33-dermoscopy.jpg",
-   "credit": "De Giorgi and coauthors, Cancers 2026, Figure 2 panel A and Figure 2 panel B",
-   "creditUrl": "https://doi.org/10.3390/cancers18142183",
+   "credits": {
+    "clinical": {
+     "credit": "De Giorgi and coauthors, Cancers 2026, Figure 2 panel A",
+     "url": "https://doi.org/10.3390/cancers18142183",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "De Giorgi and coauthors, Cancers 2026, Figure 2 panel B",
+     "url": "https://doi.org/10.3390/cancers18142183",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Melanoma in situ",
     "İn situ melanom",
@@ -128,8 +212,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "lentigo-maligna",
    "clinical": "assets/media/cases/case-60-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-60-dermoscopy.jpg",
-   "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1 and Figure 2 left panel",
-   "creditUrl": "https://doi.org/10.3390/life16050863",
+   "credits": {
+    "clinical": {
+     "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 1",
+     "url": "https://doi.org/10.3390/life16050863",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hosseini, Kravvas and Jerkovic Gulin, Life 2026, Figure 2 left panel",
+     "url": "https://doi.org/10.3390/life16050863",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Lentigo maligna (melanoma in situ)",
     "Lentigo maligna (in situ melanom)",
@@ -146,8 +244,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "acral-melanoma",
    "clinical": "assets/media/cases/case-49-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-49-dermoscopy.jpg",
-   "credit": "Money and coauthors, JAAD Case Reports 2024, Figure 1 panel B and Figure 2 panel A",
-   "creditUrl": "https://doi.org/10.1016/j.jdcr.2024.09.025",
+   "credits": {
+    "clinical": {
+     "credit": "Money and coauthors, JAAD Case Reports 2024, Figure 1 panel B",
+     "url": "https://doi.org/10.1016/j.jdcr.2024.09.025",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    },
+    "dermoscopy": {
+     "credit": "Money and coauthors, JAAD Case Reports 2024, Figure 2 panel A",
+     "url": "https://doi.org/10.1016/j.jdcr.2024.09.025",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "croppedReencoded"
+    }
+   },
    "label": [
     "Acral lentiginous melanoma in situ",
     "Akral lentijinöz melanom in situ",
@@ -164,8 +276,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261224-diversity/15-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261224-diversity/15-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_4661821, ISIC_4719387",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_4661821, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4661821/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, HIBA Skin Lesions, ISIC_4719387, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_4719387/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
@@ -182,8 +308,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "melanocytic-nevus",
    "clinical": "assets/media/cases/case-89-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-89-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_6038442, ISIC_3566586",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6038442, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6038442/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_3566586, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_3566586/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Melanocytic nevus",
     "Melanositik nevüs",
@@ -200,8 +340,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/case-97-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-97-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_2436138, ISIC_6284148",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2436138, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2436138/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6284148, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6284148/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -218,8 +372,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "basal-cell-carcinoma",
    "clinical": "assets/media/cases/case-83-clinical.jpg",
    "dermoscopy": "assets/media/cases/case-83-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_2845345, ISIC_7709870",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_2845345, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_2845345/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_7709870, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_7709870/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Basal cell carcinoma",
     "Bazal hücreli karsinom",
@@ -236,8 +404,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "seborrheic-keratosis",
    "clinical": "assets/media/cases/batch-20261203-contrast/03-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261203-contrast/03-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_0799918, ISIC_6486288",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_0799918, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_0799918/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_6486288, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_6486288/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Seborrheic keratosis",
     "Seboreik keratoz",
@@ -254,8 +436,22 @@ window.DOCUTIS_DIAGNOSIS_PAGE = {
    "diseaseId": "cutaneous-melanoma",
    "clinical": "assets/media/cases/batch-20261204-screening/03-clinical.jpg",
    "dermoscopy": "assets/media/cases/batch-20261204-screening/03-dermoscopy.jpg",
-   "credit": "Hospital Italiano de Buenos Aires, ISIC Archive, ISIC_1135829, ISIC_5033005",
-   "creditUrl": "https://doi.org/10.34970/587329",
+   "credits": {
+    "clinical": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_1135829, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_1135829/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    },
+    "dermoscopy": {
+     "credit": "Hospital Italiano de Buenos Aires, ISIC_5033005, ISIC Archive",
+     "url": "https://api.isic-archive.com/images/ISIC_5033005/",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "change": "reencoded"
+    }
+   },
    "label": [
     "Cutaneous melanoma",
     "Kutanöz melanom",
