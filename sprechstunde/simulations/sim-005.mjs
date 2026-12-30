@@ -1,0 +1,31 @@
+import { t, visit } from './format.mjs'
+
+export default visit({
+  id: 'sim-005', skill: 'history', delayDays: 2,
+  complaint: t("Beim Waschen verliere ich büschelweise Haare.", "Yıkarken saçım tutam tutam dökülüyor.", "My hair comes out in handfuls in the shower."),
+  history: [
+    [t("Seit wann und an welchen Stellen?", "Ne zamandır, hangi bölgelerde?", "When did it start and where?"),
+     t("Seit sechs Wochen am ganzen Kopf.", "Altı haftadır başımın her yerinde.", "All over for six weeks.")],
+    [t("Was war in den Monaten vor Beginn anders?", "Başlamadan önceki aylarda neler değişti?", "What changed in the months before it started?"),
+     t("Etwa drei Monate davor hatte ich hohes Fieber.", "Dökülme başlamadan yaklaşık üç ay önce yüksek ateşim vardı.", "I had a high fever about three months before the shedding.")],
+    [t("Wie war der Scheitel vorher?", "Öncesinde saç ayrım çizginiz nasıldı?", "What was your parting like before this?"),
+     t("Er wird schon seit zwei Jahren breiter.", "İki yıldır genişliyor.", "It’s been widening for two years.")]
+  ],
+  exam: t("Diffus verminderte Dichte, mittig betont. Follikelöffnungen erhalten, keine umschriebenen kahlen Herde.", "Orta hatta belirgin diffüz seyrelme. Folikül ağızları korunmuş, sınırlı alopesik alan yok.", "Diffuse thinning accentuated centrally. Follicular openings preserved, no discrete bald patches."),
+  actions: [
+    t("Auslöser und Medikamente zeitlich ordnen", "Tetikleyici ve ilaçların zamanını belirle", "Build a timeline of triggers and medicines"),
+    t("Scheitel und Hinterkopf trichoskopisch vergleichen", "Orta hat ile oksipital bölgeyi trikoskopide karşılaştır", "Compare central and occipital scalp by trichoscopy"),
+    t("Hinweise auf Eisenmangel oder Schilddrüsenstörung erfragen", "Demir eksikliği ve tiroit belirtilerini sorgula", "Ask about iron deficiency and thyroid symptoms")
+  ],
+  reasons: [
+    ['differential', t("Zwei Prozesse könnten überlappen.", "İki süreç örtüşebilir.", "Two processes might overlap.")],
+    ['morphology', t("Die Verteilung liefert einen eigenen Hinweis.", "Dağılım ayrı bir ipucu sunuyor.", "Distribution offers an independent clue.")],
+    ['communication', t("Die Sorge gilt dem sichtbaren Dichteverlust.", "Görünür seyrelme kaygı yaratabilir.", "Visible thinning may be the main concern.")]
+  ],
+  feedback: t("Welche Zeitangabe passt nicht in eine einzige Geschichte?", "Hangi süre tek bir açıklamaya sığmıyor?", "Which timeline resists a single explanation?"),
+  result: t("Der Abstand zum Fieber passt zu einem telogenen Effluvium, beweist es aber nicht. Die frühere Scheitelverbreiterung spricht für eine mögliche zusätzliche anlagebedingte Ausdünnung. Trichoskopie und gezielte Abklärung möglicher Mangelzustände fehlen.", "Ateş ile dökülme arasındaki süre telogen effluviumla uyumlu ancak nedensellik kesin değil. Daha eski orta hat seyrelmesi eşlik eden tipik dağılımlı saç kaybını düşündürüyor. Trikoskopi ve olası eksikliklere yönelik değerlendirme eksik.", "The delay after fever fits telogen effluvium without proving causality. Earlier widening of the part suggests possible coexisting pattern hair loss. Trichoscopy and a targeted assessment for deficiencies are missing."),
+  sources: [
+    "https://cdn.bad.org.uk/uploads/2021/12/14161411/Telogen-effluvium-PIL-Oct-2025.pdf",
+    "https://pubmed.ncbi.nlm.nih.gov/26436027/"
+  ]
+})
