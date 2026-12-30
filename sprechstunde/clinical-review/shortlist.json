@@ -1,0 +1,461 @@
+{
+ "schemaVersion": 1,
+ "rankedBy": "AI proposal. Order: frequency in outpatient practice, documented course, privacy, licence. Not an approval",
+ "method": "Case text read for every entry. Figures of ten publications were opened on 2026-12-30, others are marked",
+ "excluded": [
+  {
+   "id": "PMC9361802",
+   "reason": "Hair loss began one week after the infection, no test, patient is 17"
+  },
+  {
+   "id": "PMC13288607",
+   "reason": "Genital images of a 17-year-old. Blocked"
+  },
+  {
+   "id": "PMC11888931",
+   "reason": "Inner thigh of a 14-year-old"
+  },
+  {
+   "id": "PMC10831532",
+   "reason": "Gluteal lesion and a treatment result in a single patient"
+  },
+  {
+   "id": "PMC13574591",
+   "reason": "Good nail series, but a 14-year-old on off-label upadacitinib. Reserve"
+  }
+ ],
+ "entries": [
+  {
+   "rank": 1,
+   "id": "PMC13108199",
+   "kind": "lead",
+   "setting": "common",
+   "use": "text-only",
+   "condition": {
+    "de": "Angioödem durch ACE-Hemmer",
+    "tr": "ACE inhibitörüne bağlı anjiyoödem",
+    "en": "ACE-inhibitor angioedema"
+   },
+   "course": {
+    "de": "Schwellungen über sechs Jahre, nach Absetzen von Perindopril nur noch wenige mildere Episoden",
+    "tr": "Altı yıl süren şişlikler, perindopril kesilince yalnızca birkaç hafif atak",
+    "en": "Six years of swellings, only a few milder episodes after perindopril was stopped"
+   },
+   "why": {
+    "de": "Alltägliche Frage nach Medikamenten mit später Auflösung",
+    "tr": "Günlük bir ilaç sorusu, yanıtı geç geliyor",
+    "en": "Everyday drug question with a delayed answer"
+   },
+   "risk": {
+    "de": "Gesicht trotz Augenbalken erkennbar, nur Text verwenden",
+    "tr": "Göz bandına rağmen yüz tanınıyor, yalnızca metin kullanılmalı",
+    "en": "Face recognisable despite eye bars, use text only"
+   }
+  },
+  {
+   "rank": 2,
+   "id": "PMC11965538",
+   "kind": "lead",
+   "setting": "common",
+   "use": "images-possible",
+   "condition": {
+    "de": "Kontaktallergie auf Haarfarbe bei atopischem Ekzem",
+    "tr": "Atopik egzamada saç boyası alerjisi",
+    "en": "Contact allergy to hair dye in atopic eczema"
+   },
+   "course": {
+    "de": "Abheilung in 14 Tagen, beschwerdefrei bis Woche 44 unter Meidung",
+    "tr": "14 günde iyileşme, kaçınmayla 44. haftaya kadar remisyon",
+    "en": "Cleared in 14 days, in remission to week 44 with avoidance"
+   },
+   "why": {
+    "de": "Besserung, Rückfall, dann Epikutantest: passt zum verzögerten Befund",
+    "tr": "İyileşme, nüks, ardından yama testi: gecikmeli sonuca uygun",
+    "en": "Improvement, relapse, then patch test: fits a delayed result"
+   },
+   "risk": {
+    "de": "Bild zeigt nur die Testreaktionen",
+    "tr": "Görsel yalnızca test reaksiyonlarını gösteriyor",
+    "en": "The image shows test reactions only"
+   }
+  },
+  {
+   "rank": 3,
+   "id": "PMC9452826",
+   "kind": "lead",
+   "setting": "common",
+   "use": "images-possible",
+   "condition": {
+    "de": "Grüner Nagel durch Pseudomonas",
+    "tr": "Pseudomonasa bağlı yeşil tırnak",
+    "en": "Green nail syndrome"
+   },
+   "course": {
+    "de": "Drei Erwachsene mit Bildpaaren nach 3, 6 und 2 Monaten und Kultur",
+    "tr": "Üç erişkin, 3, 6 ve 2. ayda eş görseller ve kültür",
+    "en": "Three adults with paired images at 3, 6 and 2 months and cultures"
+   },
+   "why": {
+    "de": "Häufige Verwechslung mit Nagelpilz",
+    "tr": "Tırnak mantarıyla sık karışır",
+    "en": "Often mistaken for nail fungus"
+   },
+   "risk": {
+    "de": "Chemische Nagelentfernung braucht fachlichen Kommentar",
+    "tr": "Kimyasal tırnak çıkarma uzman yorumu gerektirir",
+    "en": "Chemical nail avulsion needs an expert comment"
+   }
+  },
+  {
+   "rank": 4,
+   "id": "PMC12804606",
+   "kind": "lead",
+   "setting": "occasional",
+   "use": "images-possible",
+   "condition": {
+    "de": "Kerion bei älterer Patientin",
+    "tr": "Yaşlı hastada kerion",
+    "en": "Kerion in an older adult"
+   },
+   "course": {
+    "de": "Unter Antibiotikum schlechter, nach 8 Wochen fast abgeheilt, Haarwuchs nach 5 Monaten",
+    "tr": "Antibiyotikle kötüleşme, 8 haftada neredeyse tam iyileşme, 5 ayda saç çıkışı",
+    "en": "Worse on antibiotics, nearly clear by 8 weeks, regrowth after 5 months"
+   },
+   "why": {
+    "de": "Fünf Bilder im Verlauf, Verwechslung mit bakterieller Infektion",
+    "tr": "İzlemde beş görsel, bakteriyel enfeksiyonla karışma",
+    "en": "Five images over time, mistaken for bacterial infection"
+   },
+   "risk": {
+    "de": "Rahmen und Pfeile in Abbildung 1 eingedruckt",
+    "tr": "Şekil 1 üzerinde çerçeve ve oklar var",
+    "en": "Frames and arrows are printed on Figure 1"
+   }
+  },
+  {
+   "rank": 5,
+   "id": "PMC9347329",
+   "kind": "lead",
+   "setting": "common",
+   "use": "images-possible",
+   "condition": {
+    "de": "Berufliche Kontaktallergie der Hände",
+    "tr": "Ellerde mesleki temas alerjisi",
+    "en": "Occupational contact allergy of the hands"
+   },
+   "course": {
+    "de": "Chronisch rezidivierend, bis das Allergen am Arbeitsplatz gefunden wurde",
+    "tr": "İş yerindeki alerjen bulunana kadar tekrarlayan kronik seyir",
+    "en": "Chronic relapsing until the workplace allergen was found"
+   },
+   "why": {
+    "de": "Passt zum Hautarztverfahren",
+    "tr": "Hautarztverfahren konusuna uygun",
+    "en": "Fits the German occupational skin disease procedure"
+   },
+   "risk": {
+    "de": "Nur ein Bildzeitpunkt, Verlauf nach Meidung kaum beschrieben",
+    "tr": "Tek zamanlı görseller, kaçınma sonrası seyir çok kısa",
+    "en": "Images from one time point, little on the course after avoidance"
+   }
+  },
+  {
+   "rank": 6,
+   "id": "PMC13521815",
+   "kind": "lead",
+   "setting": "common",
+   "use": "text-only",
+   "condition": {
+    "de": "Nummuläres Ekzem der Unterschenkel",
+    "tr": "Bacaklarda nümmüler egzama",
+    "en": "Nummular eczema of the lower legs"
+   },
+   "course": {
+    "de": "Sechs datierte Besuche, Juckreiz von 8 auf 0",
+    "tr": "Altı tarihli kontrol, kaşıntı 8’den 0’a",
+    "en": "Six dated visits, itch from 8 to 0"
+   },
+   "why": {
+    "de": "Häufige Erkrankung mit datierten Messwerten",
+    "tr": "Sık hastalık, tarihli ölçümler",
+    "en": "Common disease with dated scores"
+   },
+   "risk": {
+    "de": "Akupunktur ohne Vergleich, nie als Therapiebeleg nutzen. Abbildungen nicht geöffnet",
+    "tr": "Karşılaştırmasız akupunktur, tedavi kanıtı olarak kullanılmamalı. Görseller açılmadı",
+    "en": "Uncontrolled acupuncture, never use as treatment evidence. Figures not opened"
+   }
+  },
+  {
+   "rank": 7,
+   "id": "PMC8063482",
+   "kind": "lead",
+   "setting": "occasional",
+   "use": "images-possible",
+   "condition": {
+    "de": "Dermatitis mit Pityriasis versicolor",
+    "tr": "Pityriasis versikolorlu dermatit",
+    "en": "Dermatitis with pityriasis versicolor"
+   },
+   "course": {
+    "de": "Verlauf über Monate, Rückgang wenige Tage nach Fluconazol",
+    "tr": "Aylar süren seyir, flukonazolden günler sonra düzelme",
+    "en": "Months of rash, resolved within days of fluconazole"
+   },
+   "why": {
+    "de": "Zeigt, warum ein Ausschlag ohne Ansprechen neu beurteilt wird",
+    "tr": "Yanıtsız döküntünün neden yeniden değerlendirildiğini gösterir",
+    "en": "Shows why an unresponsive rash needs a second look"
+   },
+   "risk": {
+    "de": "Tumortherapie als Hintergrund, Wirkung nur bei einem Patienten",
+    "tr": "Kanser tedavisi bağlamı, tek hastada yanıt",
+    "en": "Cancer therapy context, response in one patient"
+   }
+  },
+  {
+   "rank": 8,
+   "id": "PMC13553499",
+   "kind": "lead",
+   "setting": "occasional",
+   "use": "text-only",
+   "condition": {
+    "de": "Sekundäre Syphilis wie Granuloma anulare",
+    "tr": "Granüloma anülareye benzeyen ikincil sifiliz",
+    "en": "Secondary syphilis resembling granuloma annulare"
+   },
+   "course": {
+    "de": "Titer 1:32, nach 3 Wochen 1:2, nach 7 Monaten negativ",
+    "tr": "Titre 1:32, 3 hafta sonra 1:2, 7 ay sonra negatif",
+    "en": "Titre 1:32, then 1:2 after 3 weeks, negative after 7 months"
+   },
+   "why": {
+    "de": "Klarer Laborverlauf für verzögerte Befunde",
+    "tr": "Gecikmeli sonuç için net laboratuvar seyri",
+    "en": "Clear laboratory course for delayed results"
+   },
+   "risk": {
+    "de": "Penicillinschema in der Quelle widersprüchlich. Abbildungen nicht geöffnet",
+    "tr": "Kaynakta penisilin şeması çelişkili. Görseller açılmadı",
+    "en": "Penicillin schedule inconsistent in the source. Figures not opened"
+   }
+  },
+  {
+   "rank": 9,
+   "id": "PMC13073832",
+   "kind": "lead",
+   "setting": "occasional",
+   "use": "images-possible",
+   "condition": {
+    "de": "Tinea incognita wie Psoriasis pustulosa",
+    "tr": "Püstüler psoriazise benzeyen tinea inkognito",
+    "en": "Tinea incognito resembling pustular psoriasis"
+   },
+   "course": {
+    "de": "Kontrollen nach 1 und 3 Monaten antimykotischer Therapie",
+    "tr": "Antifungal tedavinin 1. ve 3. ayında kontrol",
+    "en": "Reviews at 1 and 3 months of antifungal treatment"
+   },
+   "why": {
+    "de": "Zeigt das Risiko einer Immunsuppression ohne Mykologie",
+    "tr": "Mikoloji yapılmadan immünsüpresyonun riskini gösterir",
+    "en": "Shows the risk of immunosuppression without mycology"
+   },
+   "risk": {
+    "de": "Stationärer Fall, Armbänder und Unterwäsche im Bild",
+    "tr": "Yatan hasta, görselde bileklik ve iç çamaşırı var",
+    "en": "Inpatient case, wristbands and underwear visible"
+   }
+  },
+  {
+   "rank": 10,
+   "id": "PMC10687541",
+   "kind": "lead",
+   "setting": "occasional",
+   "use": "images-possible",
+   "condition": {
+    "de": "Lichen planus der Nägel",
+    "tr": "Tırnak liken planusu",
+    "en": "Nail lichen planus"
+   },
+   "course": {
+    "de": "Bildpaar nach 6 Monaten, histologisch gesichert",
+    "tr": "6. ayda eş görseller, biyopsiyle kanıtlı",
+    "en": "Paired images at 6 months, biopsy proven"
+   },
+   "why": {
+    "de": "Klassische Differenzialdiagnose zum Nagelpilz",
+    "tr": "Tırnak mantarının klasik ayırıcı tanısı",
+    "en": "Classic differential of nail fungus"
+   },
+   "risk": {
+    "de": "Tofacitinib off-label, darf nicht wie eine Empfehlung wirken",
+    "tr": "Endikasyon dışı tofasitinib öneri gibi görünmemeli",
+    "en": "Off-label tofacitinib must not read as a recommendation"
+   }
+  },
+  {
+   "rank": 11,
+   "id": "PMC12068471",
+   "kind": "lead",
+   "setting": "common",
+   "use": "images-possible",
+   "condition": {
+    "de": "Alopecia areata der gesamten Kopfhaut",
+    "tr": "Tüm saçlı deride alopesi areata",
+    "en": "Alopecia areata of the whole scalp"
+   },
+   "course": {
+    "de": "Haarwuchs nach einem Jahr, zwei Jahre ohne Rückfall",
+    "tr": "Bir yılda saç çıkışı, iki yıl nüks yok",
+    "en": "Regrowth at one year, no relapse for two years"
+   },
+   "why": {
+    "de": "Langer Verlauf einer häufigen Erkrankung",
+    "tr": "Sık bir hastalığın uzun izlemi",
+    "en": "Long course of a common disease"
+   },
+   "risk": {
+    "de": "Nur zwei Aufnahmen ohne Gesicht nutzbar, Off-Label-Kombination",
+    "tr": "Yüz içermeyen yalnızca iki görsel uygun, endikasyon dışı kombinasyon",
+    "en": "Only two views without a face are usable, off-label combination"
+   }
+  },
+  {
+   "rank": 12,
+   "id": "PMC8223884",
+   "kind": "lead",
+   "setting": "rare",
+   "use": "images-possible",
+   "condition": {
+    "de": "Urtikarielle Vaskulitis in der Schwangerschaft",
+    "tr": "Gebelikte ürtikeryal vaskülit",
+    "en": "Urticarial vasculitis in pregnancy"
+   },
+   "course": {
+    "de": "Bilder an Tag 2, 7 und später, abgeheilt bis Tag 10",
+    "tr": "2, 7 ve sonraki günlerde görseller, 10. güne kadar iyileşme",
+    "en": "Images on days 2, 7 and later, resolved by day 10"
+   },
+   "why": {
+    "de": "Zeigt, wann Quaddeln biopsiert werden",
+    "tr": "Ürtikerde ne zaman biyopsi gerektiğini gösterir",
+    "en": "Shows when wheals need a biopsy"
+   },
+   "risk": {
+    "de": "Zusammenhang mit der Infektion nur zeitlich",
+    "tr": "Enfeksiyonla ilişki yalnızca zamansal",
+    "en": "Link to the infection is only temporal"
+   }
+  },
+  {
+   "rank": 13,
+   "id": "case-i20261224-11",
+   "kind": "library",
+   "setting": "common",
+   "use": "images-possible",
+   "condition": {
+    "de": "Disseminierter Zoster",
+    "tr": "Yaygın zona",
+    "en": "Disseminated zoster"
+   },
+   "course": {
+    "de": "Fünf dokumentierte Zeitpunkte, abgeheilt nach 4 Wochen",
+    "tr": "Beş belgelenmiş zaman noktası, 4 haftada iyileşme",
+    "en": "Five documented time points, healed at 4 weeks"
+   },
+   "why": {
+    "de": "Häufige Erkrankung mit Warnzeichen",
+    "tr": "Uyarı bulgusu olan sık hastalık",
+    "en": "Common disease with a warning sign"
+   },
+   "risk": {
+    "de": "Sensible Region im gespeicherten Bild",
+    "tr": "Kayıtlı görselde hassas bölge",
+    "en": "Sensitive site in the stored image"
+   }
+  },
+  {
+   "rank": 14,
+   "id": "case-i20261224-17",
+   "kind": "library",
+   "setting": "common",
+   "use": "images-possible",
+   "condition": {
+    "de": "Skabies als Ekzem verkannt",
+    "tr": "Egzama sanılan uyuz",
+    "en": "Scabies mistaken for eczema"
+   },
+   "course": {
+    "de": "Baseline, Woche 1 und Woche 2",
+    "tr": "Başlangıç, 1. ve 2. hafta",
+    "en": "Baseline, week 1 and week 2"
+   },
+   "why": {
+    "de": "Ergänzt den Simulationsfall sim-006",
+    "tr": "sim-006 simülasyonunu tamamlar",
+    "en": "Complements simulation sim-006"
+   },
+   "risk": {
+    "de": "Kind, Dermatoskopie mit eingedruckten Pfeilen",
+    "tr": "Çocuk hasta, dermoskopide basılı oklar",
+    "en": "Child, dermoscopy with printed arrows"
+   }
+  },
+  {
+   "rank": 15,
+   "id": "case-e20261225-14",
+   "kind": "library",
+   "setting": "occasional",
+   "use": "images-possible",
+   "condition": {
+    "de": "Lichenoide Arzneimittelreaktion",
+    "tr": "Likenoid ilaç reaksiyonu",
+    "en": "Lichenoid drug eruption"
+   },
+   "course": {
+    "de": "Beginn in Woche 4, deutliche Besserung zwei Wochen nach Absetzen",
+    "tr": "4. haftada başlangıç, kesildikten iki hafta sonra belirgin düzelme",
+    "en": "Onset in week 4, marked improvement two weeks after stopping"
+   },
+   "why": {
+    "de": "Zeitliche Zuordnung eines Medikaments",
+    "tr": "İlaçla zaman ilişkisi",
+    "en": "Timing of a drug reaction"
+   },
+   "risk": {
+    "de": "Keine Reexposition, keine Testung",
+    "tr": "Yeniden maruziyet ve test yok",
+    "en": "No rechallenge and no testing"
+   }
+  },
+  {
+   "rank": 16,
+   "id": "case-i20261224-20",
+   "kind": "library",
+   "setting": "occasional",
+   "use": "images-possible",
+   "condition": {
+    "de": "Diskoider Lupus im Gesicht",
+    "tr": "Yüzde diskoid lupus",
+    "en": "Discoid lupus of the face"
+   },
+   "course": {
+    "de": "Fünf Zeitpunkte über zwei Jahre",
+    "tr": "İki yılda beş zaman noktası",
+    "en": "Five time points over two years"
+   },
+   "why": {
+    "de": "Erste Biopsie als Pilz gedeutet, später korrigiert",
+    "tr": "İlk biyopsi mantar sanıldı, sonra düzeltildi",
+    "en": "First biopsy read as fungal, corrected later"
+   },
+   "risk": {
+    "de": "Teilgesicht im gespeicherten Bild",
+    "tr": "Kayıtlı görselde kısmi yüz",
+    "en": "Partial face in the stored image"
+   }
+  }
+ ]
+}

@@ -11,7 +11,7 @@ export default visit({
     [t("Ist Ihnen schon vorher etwas am Scheitel aufgefallen?", "Öncesinde saç ayrım çizginiz nasıldı?", "What was your parting like before this?"),
      t("Er wird schon seit zwei Jahren breiter.", "İki yıldır genişliyor.", "It’s been widening for two years.")]
   ],
-  exam: t("Diffus verminderte Dichte, mittig betont. Follikelöffnungen erhalten, keine umschriebenen kahlen Herde.", "Orta hatta belirgin diffüz seyrelme. Folikül ağızları korunmuş, sınırlı alopesik alan yok.", "Diffuse thinning accentuated centrally. Follicular openings preserved, no discrete bald patches."),
+  exam: t("Diffus verminderte Dichte, mittig betont. Follikelöffnungen erhalten, keine umschriebenen kahlen Herde.", "Orta hatta belirgin diffüz seyrelme. Folikül ağızları korunmuş, sınırlı saçsız alan yok.", "Diffuse thinning accentuated centrally. Follicular openings preserved, no discrete bald patches."),
   actions: [
     t("Auslöser und Medikamente zeitlich ordnen", "Tetikleyici ve ilaçların zamanını belirle", "Build a timeline of triggers and medicines"),
     t("Scheitel und Hinterkopf trichoskopisch vergleichen", "Orta hat ile oksipital bölgeyi trikoskopide karşılaştır", "Compare central and occipital scalp by trichoscopy"),
