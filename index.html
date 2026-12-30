@@ -28,15 +28,15 @@
   <template id="studyStyle"><link rel="stylesheet" href="source-study.css?v=20261202-1"></template>
   <template id="academyModulesStyle"><link rel="stylesheet" href="academy-modules.css?v=phase21-20261226"></template>
   <link rel="stylesheet" href="contrast-lab.css?v=brand-b2-20261208">
-  <link rel="stylesheet" href="studio.css?v=home-20261230">
+  <link rel="stylesheet" href="studio.css?v=home-credits-20261230">
   <link rel="stylesheet" href="mimic.css?v=blind-transfer-1">
   <link rel="stylesheet" href="insitu.css?v=phase251-20261226">
   <link rel="stylesheet" href="praxis-pilot.css?v=brand-b2-20261208">
 
-  <link rel="stylesheet" href="academy.css?v=phase25-20261226">
+  <link rel="stylesheet" href="academy.css?v=home-credits-20261230">
   <script src="lesion-identity.js?v=lesion-identity-20261226b" defer></script>
   <script src="learning-history.js?v=lesion-identity-20261226b" defer></script>
-  <script src="academy.js?v=fach-20261229" defer></script>
+  <script src="academy.js?v=home-credits-20261230" defer></script>
 </head>
 
 <body>
@@ -86,7 +86,10 @@
         <p class="studio-lead" data-en="Practise recognising dermoscopic patterns and work through clinical cases with links to the original publications." data-tr="Dermoskopik paternleri tanımayı çalış ve klinik vakaları özgün yayınlarıyla birlikte incele.">Practise recognising dermoscopic patterns and work through clinical cases with links to the original publications.</p>
         <a class="ac-start" href="#trainingModule" data-en="Start mixed-case training" data-tr="Vaka turuna başla" data-de="Training mit gemischten Fällen starten">Start mixed-case training</a>
       </div>
-      <div class="studio-hero-mark" aria-hidden="true"></div>
+      <div class="studio-hero-mark" aria-hidden="true">
+        <img src="assets/media/cases/case-33-clinical.jpg" alt="" decoding="async">
+        <img src="assets/media/cases/case-33-dermoscopy.jpg" alt="" decoding="async">
+      </div>
     </div>
     <div class="studio-section-title">
       <h2 data-en="What Would You Like to Study?" data-tr="Bugün Ne Çalışmak İstersin?">What Would You Like to Study?</h2>
@@ -178,37 +181,24 @@
         </a>
       </div>
     </nav>
-    <div class="studio-home-showcase">
-      <figure class="studio-art studio-feature">
-        <div class="studio-art-pair">
-          <div>
-            <img src="assets/media/cases/case-33-clinical.jpg" width="361" height="268" loading="lazy" decoding="async" alt="Clinical photograph of a pigmented lesion" data-en-alt="Clinical photograph of a pigmented lesion" data-tr-alt="Pigmente lezyonun klinik fotoğrafı">
-            <span data-en="Clinical photograph" data-tr="Klinik fotoğraf">Clinical photograph</span>
-          </div>
-          <div>
-            <img src="assets/media/cases/case-33-dermoscopy.jpg" width="360" height="268" loading="lazy" decoding="async" alt="Dermoscopic view of the same lesion" data-en-alt="Dermoscopic view of the same lesion" data-tr-alt="Aynı lezyonun dermoskopik görüntüsü">
-            <span data-en="Dermoscopy" data-tr="Dermoskopi">Dermoscopy</span>
-          </div>
-        </div>
-        <figcaption>
-          <a href="https://doi.org/10.3390/cancers18142183" target="_blank" rel="noopener noreferrer">De Giorgi et al. · Fig. 2A–B</a>
-          <span aria-hidden="true"> · </span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-          <span data-en=" · Panels cropped by Docutis" data-tr=" · Paneller Docutis tarafından kırpıldı"> · Panels cropped by Docutis</span>
-        </figcaption>
-      </figure>
-      <section class="studio-daily" aria-labelledby="dailyStudyTitle" data-no-translate>
-        <h2 id="dailyStudyTitle" data-en="Your Daily Practice" data-tr="Günlük Çalışman">Your Daily Practice</h2>
-        <a id="studyStrip" class="studio-strip js-only" href="?insitu=daily#inSituModule" data-study-view="daily" hidden></a>
-        <div class="studio-study-actions">
-          <a href="?insitu=weak#inSituModule" data-study-view="weak" data-en="Study My Mistakes" data-tr="Yanlışlarımı Çalış">Study My Mistakes</a>
-          <a href="?insitu=exam#inSituModule" data-study-view="exam" data-en="Timed Exam" data-tr="Süreli Sınav">Timed Exam</a>
-          <a href="?insitu=backup#inSituModule" data-study-view="backup" data-en="Backup and Offline Use" data-tr="Yedekleme ve Çevrimdışı Kullanım">Backup and Offline Use</a>
-        </div>
-        <p class="studio-study-note" data-en="Progress stays in this browser. Use a backup to move it to another device." data-tr="İlerlemen bu tarayıcıda saklanır. Başka cihaza aktarmak için yedek al.">Progress stays in this browser. Use a backup to move it to another device.</p>
-      </section>
-    </div>
+    <section class="studio-daily" aria-labelledby="dailyStudyTitle" data-no-translate>
+      <h2 id="dailyStudyTitle" data-en="Your Daily Practice" data-tr="Günlük Çalışman">Your Daily Practice</h2>
+      <a id="studyStrip" class="studio-strip js-only" href="?insitu=daily#inSituModule" data-study-view="daily" hidden></a>
+      <div class="studio-study-actions">
+        <a href="?insitu=weak#inSituModule" data-study-view="weak" data-en="Study My Mistakes" data-tr="Yanlışlarımı Çalış">Study My Mistakes</a>
+        <a href="?insitu=exam#inSituModule" data-study-view="exam" data-en="Timed Exam" data-tr="Süreli Sınav">Timed Exam</a>
+        <a href="?insitu=backup#inSituModule" data-study-view="backup" data-en="Backup and Offline Use" data-tr="Yedekleme ve Çevrimdışı Kullanım">Backup and Offline Use</a>
+      </div>
+      <p class="studio-study-note" data-en="Progress stays in this browser. Use a backup to move it to another device." data-tr="İlerlemen bu tarayıcıda saklanır. Başka cihaza aktarmak için yedek al.">Progress stays in this browser. Use a backup to move it to another device.</p>
+    </section>
     <div class="studio-home-bottom">
       <div id="libraryStats" class="library-stats js-only" aria-label="Current reference coverage"></div>
+      <details class="home-credits">
+        <summary data-en="Header image credits" data-tr="Kapak görsellerinin kaynağı" data-de="Bildnachweis zum Titelbild">Header image credits</summary>
+        <a href="https://doi.org/10.3390/cancers18142183" target="_blank" rel="noopener noreferrer">De Giorgi et al. · Fig. 2A–B</a>
+        · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        <span data-en=" · Panels cropped by Docutis" data-tr=" · Paneller Docutis tarafından kırpıldı" data-de=" · Bildausschnitte von Docutis"> · Panels cropped by Docutis</span>
+      </details>
       <a href="#evidenceStatus"><span data-en="Clinical Review &amp; Evidence" data-tr="Klinik İnceleme ve Kanıt">Clinical Review &amp; Evidence</span></a>
     </div>
   </section>

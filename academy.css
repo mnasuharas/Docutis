@@ -99,7 +99,6 @@ body:has(.ac-dialog[open]) {overflow:hidden}
 #studioHome .studio-path:hover,.studio-course:hover {border-color:var(--ac-red);box-shadow:0 6px 20px #76182212}
 #studioHome .studio-section-title {margin-block:28px 16px}
 #studioHome .studio-section-title h2 {font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.04em}
-#studioHome .studio-home-showcase {gap:18px}
 .studio-toolbar {border-radius:18px;padding:12px 16px;background:var(--ac-panel);box-shadow:var(--ac-shadow)}
 .studio-toolbar a,.studio-course-tag {color:var(--ac-action)}
 body .studio-course-section.is-featured .studio-course {background:linear-gradient(115deg,#a80d16,#c8101a)}

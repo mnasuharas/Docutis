@@ -184,15 +184,6 @@
   apply();
   new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:["lang"]});
   all(".studio-path").forEach((a,i)=>a.prepend(glyph(["grid","search","book","guides"][i] || "book")));
-  const hero = $(".studio-hero-mark");
-  if (hero) {
-    for (const img of all(".studio-art-pair img")) {
-      const copy = make("img","");
-      copy.alt = "";
-      copy.src = img.getAttribute("src");
-      hero.append(copy);
-    }
-  }
   const papers = $("#sourceStudyDisclosure");
   const studyStyle = $("#studyStyle");
   if (papers && studyStyle) {
@@ -212,8 +203,8 @@
   function inspect(img) {
     if (!visible(img)) return;
     // Only already disclosed images from the same stage. Never query a case registry.
-    const scope = img.closest(".case-pair-stage, .training-case, .studio-art-pair");
-    let photos = scope ? all(".case-figure img, .training-figure img, .studio-art-pair img",scope).filter(visible) : [img];
+    const scope = img.closest(".case-pair-stage, .training-case");
+    let photos = scope ? all(".case-figure img, .training-figure img",scope).filter(visible) : [img];
     if (img.closest(".media-gallery") && /case-33-(clinical|dermoscopy)\.jpg/.test(img.src)) {
       photos = all('img[src*="case-33-"]',img.closest(".media-gallery")).filter(visible);
     }
@@ -254,7 +245,7 @@
     for (const img of images) {
       const figure = img.closest("figure");
       if (!figure || figure.closest("button,a,dialog") || $(".ac-view",figure) || img.hasAttribute("data-schematic-src")) continue;
-      if (!img.closest(".studio-art, .media-item, .case-figure, .training-figure, .nail-figure, .nail-detail-figure, .contrast-photo, .pink-figure, .mimic-photo, .quiz-media, .gp-row, #sourceStudyApp")) continue;
+      if (!img.closest(".media-item, .case-figure, .training-figure, .nail-figure, .nail-detail-figure, .contrast-photo, .pink-figure, .mimic-photo, .quiz-media, .gp-row, #sourceStudyApp")) continue;
       const b = button("Pro",()=>inspect(img),"ac-btn ac-view");
       b.dataset.noTranslate = "";
       b.prepend(glyph("full"));
