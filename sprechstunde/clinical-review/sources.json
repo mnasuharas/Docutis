@@ -340,6 +340,19 @@
    "checkedOn": "2026-12-30",
    "successorFound": false,
    "limits": "S1 level, expert consensus"
+  },
+  {
+   "id": "eye",
+   "title": "NHS · Eye pain",
+   "version": "accessed 2026-12-30",
+   "url": "https://www.nhs.uk/symptoms/eye-pain/",
+   "type": "patient-information",
+   "access": "full text",
+   "validTo": null,
+   "germanApplicability": "indirect",
+   "checkedOn": "2026-12-30",
+   "successorFound": false,
+   "limits": "Urgency categories only. Same-day assessment is the editorial triage rule for this simulation."
   }
  ],
  "notCited": [

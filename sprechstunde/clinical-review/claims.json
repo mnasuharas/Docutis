@@ -635,13 +635,17 @@
    {
     "id": "ro",
     "locator": "§12, pp. 46–47"
+   },
+   {
+    "id": "eye",
+    "locator": "Urgent advice and immediate action. Same-day timing is an editorial precaution."
    }
   ],
   "strength": "Fließtext",
   "text": {
-   "de": "Eine neue Visusminderung ohne Augenuntersuchung der Haut zuzuschreiben ist ein Sicherheitsrisiko. Unbehandelte Infiltrate können ulzerieren.",
-   "tr": "Yeni görme azalmasını göz muayenesi olmadan deriye bağlamak güvenli değildir. Tedavi edilmeyen infiltratlar ülserleşebilir.",
-   "en": "Attributing new visual loss to the skin without an eye examination is unsafe. Untreated infiltrates can ulcerate."
+   "de": "Bei neuer Sehverschlechterung, Augenschmerz oder Lichtscheu noch am selben Tag augenärztlich abklären. Bei plötzlichem Sehverlust sofort in die Notaufnahme.",
+   "tr": "Yeni görme azalması, göz ağrısı veya fotofobide aynı gün göz hekimi değerlendirmesi gerekir. Ani görme kaybında hemen acile başvurulmalıdır.",
+   "en": "New visual impairment, eye pain or photophobia warrants same-day ophthalmic assessment. Sudden vision loss requires immediate emergency care."
   }
  },
  {
@@ -871,7 +875,7 @@
   "sources": [
    {
     "id": "en",
-    "locator": "Chapter 3, p. 29"
+    "locator": "Recommendation 3.3 and Chapter 3, p. 29"
    }
   ],
   "strength": "muss",
@@ -886,7 +890,8 @@
   "simId": "sim-010",
   "class": "established",
   "fields": [
-   "oberarzt"
+   "oberarzt",
+   "result"
   ],
   "sources": [
    {
@@ -917,9 +922,9 @@
   ],
   "strength": "Fließtext",
   "text": {
-   "de": "Die Latenz beträgt meist 4 bis 28 Tage. Mittel aus den letzten 4 Tagen sind sehr unwahrscheinliche Auslöser.",
-   "tr": "Süre genellikle 4 ila 28 gündür. Son 4 günde alınan ilaçlar çok olası değildir.",
-   "en": "Latency is usually 4 to 28 days. Medicines from the last 4 days are very unlikely culprits."
+   "de": "Meist 4 bis 28 Tage. Bei sehr kurzem Abstand auch an die Behandlung erster Symptome denken.",
+   "tr": "Tipik süre 4–28 gündür. Çok kısa aralıkta ilacın ilk belirtiler için alınmış olabileceğini düşünün.",
+   "en": "Latency is usually 4–28 days. With very recent starts, consider treatment of early symptoms."
   }
  },
  {
@@ -1130,14 +1135,14 @@
   "sources": [
    {
     "id": "cap",
-    "locator": "§3.2.3, p. 20"
+    "locator": "First-line Therapie, pp. 1–2 and §3.2.3, p. 20"
    }
   ],
   "strength": "Zulassungslage in Deutschland",
   "text": {
-   "de": "Für Kinder ist nur Griseofulvin zugelassen und in Deutschland nicht mehr im Handel. Alternativen sind Off-Label-Entscheidungen.",
-   "tr": "Çocuklarda yalnızca griseofulvin ruhsatlıdır ve Almanya’da artık bulunmaz. Diğer seçenekler endikasyon dışı kararlardır.",
-   "en": "Only griseofulvin is licensed for children and it is no longer sold in Germany. Alternatives are off-label decisions."
+   "de": "Bei Kindern mit Tinea capitis wird bei Trichophyton meist Terbinafin bevorzugt, bei Microsporum oder Nannizzia Itraconazol oder Griseofulvin. Terbinafin und Itraconazol sind hierfür in Deutschland off-label, Griseofulvin ist dort laut Leitlinie nicht im Handel.",
+   "tr": "Çocuklarda tinea kapitiste Trichophyton için genellikle terbinafin, Microsporum veya Nannizzia için itrakonazol ya da griseofulvin tercih edilir. Almanya’da bu endikasyonda terbinafin ve itrakonazol kullanımı ruhsat dışıdır. Kılavuza göre griseofulvin Almanya’da piyasada yoktur.",
+   "en": "In childhood tinea capitis, terbinafine is generally preferred for Trichophyton, and itraconazole or griseofulvin for Microsporum or Nannizzia. For this indication in children in Germany, terbinafine and itraconazole are off-label and the guideline reports griseofulvin is off the market."
   }
  },
  {

@@ -138,7 +138,12 @@ test('the page is self-contained and does not show an image while consent is ope
   assert.match(html, /<meta name="robots" content="noindex">/)
   const blocked = data.items.filter(i => i.kind === 'blocked-case')
   assert.ok(blocked.length && blocked.every(i => i.media.every(x => x.src === null && x.alt === '')))
-  for (const i of data.items.filter(i => i.kind === 'real-case')) for (const x of i.media) assert.match(x.src, /^\.\.\/\.\.\/assets\/media\//)
+  const real = data.items.filter(i => i.kind === 'real-case')
+  assert.equal(real.filter(i => i.consent === 'images-not-named').length, 8)
+  for (const i of real) for (const x of i.media) {
+    if (i.consent === 'images-named') assert.match(x.src, /^\.\.\/\.\.\/assets\/media\//)
+    else { assert.equal(x.src, null); assert.equal(x.alt, '') }
+  }
   assert.ok(data.sources.every(s => s.url.startsWith('https://')) && data.shortlist.every(s => s.url.startsWith('https://')))
   assert.ok(data.decisions.every(d => !d.options.some(o => 'selected' in o || 'recommended' in o)))
 })

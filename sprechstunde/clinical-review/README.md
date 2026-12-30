@@ -13,8 +13,8 @@ Order that saves time: the eight medical decisions, then the rights questions, t
 | File | Content |
 | --- | --- |
 | `claims.json` | 59 clinical statements in three languages with class, wording strength, source and place |
-| `sources.json` | 26 cited sources with version, end of validity and how much was read, and sources left out |
-| `decisions.json` | 13 open questions for the physician. No option is preferred or preselected |
+| `sources.json` | 27 cited sources with version, end of validity and how much was read, and sources left out |
+| `decisions.json` | 13 questions. See editorial-decisions.md for the agreed changes. No verdicts are preselected |
 | `case-notes.json` | Short label, first point to check and contradictions for each published case |
 | `media-notes.json` | Consent wording, privacy flags and the AI look at the stored images |
 | `shortlist.json` | Ranked follow-up cases and publications left out on purpose |

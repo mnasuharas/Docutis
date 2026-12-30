@@ -435,7 +435,7 @@
    "id": "case-i20261224-20",
    "kind": "library",
    "setting": "occasional",
-   "use": "images-possible",
+   "use": "text-only",
    "condition": {
     "de": "Diskoider Lupus im Gesicht",
     "tr": "Yüzde diskoid lupus",

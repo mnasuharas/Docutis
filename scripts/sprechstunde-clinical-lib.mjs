@@ -353,7 +353,7 @@ export function build(m, today) {
   const tally = (rows, f) => rows.reduce((o, r) => ({ ...o, [f(r)]: (o[f(r)] ?? 0) + 1 }), {})
   const held = new Set(items.filter(i => i.state.startsWith('BLOCKED_')).map(i => i.id))
   const media = m.candidates.flatMap(c => m.records[c.caseId].images.map(i => ({
-    imageId: i.id, caseId: c.caseId, type: i.type, blocked: held.has(c.caseId),
+    imageId: i.id, caseId: c.caseId, type: i.type, blocked: held.has(c.caseId) || m.media.consentScope[c.caseId] !== 'images-named',
     copyright: { licence: i.license, allowed: allowedLicences.includes(i.license), attribution: Boolean(i.attribution?.trim()), modifications: i.modificationStatus },
     consent: { scope: m.media.consentScope[c.caseId], guardian: m.media.guardianConsent[c.caseId] ?? null },
     privacy: { quarantine: m.quarantine.hidden.includes(i.src) ? 'hidden' : m.quarantine.review.includes(i.src) ? 'review' : 'none', flags: m.media.images[i.id]?.flags ?? [], note: m.media.images[i.id]?.note ?? '' },

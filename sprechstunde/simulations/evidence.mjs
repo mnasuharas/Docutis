@@ -5,6 +5,7 @@ import { review } from '../shared/contract.mjs'
 // References support clinical concepts, never an individual history, a decision
 // key or the junior colleague’s deliberately flawed statement.
 const publications = {
+  eye: { title: 'NHS · Eye pain', version: 'accessed 2026-12-30', url: 'https://www.nhs.uk/symptoms/eye-pain/' },
   ac: {
     title: 'DDG S2k · Therapie der Akne · AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31',
     url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf'
@@ -193,9 +194,10 @@ export const evidence = {
       'history.q02 actions.a02 reasons.r02 oberarzt whatIf.hypothetical whatIf.discussion therapy']
   ),
   'sim-007': map(
-    ['The German guideline is valid only until 2026-12-31 and no successor was found on 2026-12-30. A physician must decide on further use. The lids and eyes were not examined.'],
+    ['The German guideline is valid only until 2026-12-31 and no successor was found on 2026-12-30. Keep the dated teaching scenario per editorial decision D01. Recheck current guidance before clinical use. The lids and eyes were not examined.'],
     ['ro', '§4.2 Einteilung nach Phänotypen, p. 17, persistent centrofacial erythema, and §17 skin care, pp. 57–58',
       'complaint history.q01 history.q02 exam actions.a01 actions.a03 reasons.r01 feedback result oberarzt teachBack.prompt teachBack.flawedInference befund therapy'],
+    ['eye', 'Urgent advice and immediate action. Same-day timing is the local teaching rule.', 'whatIf.discussion'],
     ['ro', '§16 Differentialdiagnosen, p. 55', 'reasons.r02 oberarzt'],
     ['ro', '§12 Okuläre Rosazea Klinik, pp. 46–47, time of day, corneal infiltrates, blurred vision and light sensitivity',
       'history.q03 actions.a02 reasons.r03 result oberarzt whatIf.hypothetical whatIf.discussion befund therapy']
@@ -226,10 +228,10 @@ export const evidence = {
   ),
   'sim-010': map(
     ['Nikolsky sign, affected body surface and genital mucosa are not documented. The emergency handover needs checking against the local protocol. No culprit is recorded.'],
-    ['en', 'Chapter 3, Hinweise zur Identifikation/Eingrenzung des auslösenden Agens, p. 29, stop every potential culprit at once, latency 4–28 days',
+    ['en', 'Recommendation 3.3 and Chapter 3, Hinweise zur Identifikation/Eingrenzung des auslösenden Agens, p. 29, stop every potential culprit at once, latency 4–28 days',
       'history.q02 actions.a03 reasons.r01 result teachBack.prompt teachBack.flawedInference whatIf.hypothetical whatIf.discussion befund'],
     ['en', 'Recommendation 3.4, p. 32, dermatology and ophthalmology review within 24 hours',
-      'history.q03 exam reasons.r02 oberarzt'],
+      'history.q03 exam reasons.r02 oberarzt result'],
     ['dr', '1.1.1, tables 2 and 3, uncomplicated exanthem versus painful eruption with mucosal erosions',
       'complaint history.q01 history.q03 exam reasons.r02 result oberarzt befund'],
     ['dr', '1.2.3, structured documentation of suspected drug allergy',
@@ -255,7 +257,7 @@ export const evidence = {
       'history.q03 actions.a02 reasons.r02 result teachBack.prompt teachBack.flawedInference'],
     ['cap', '§3.1 Diagnostik, p. 11, Wood light, trichoscopy, microscopy, culture and molecular detection',
       'actions.a01 actions.a03 reasons.r03 result oberarzt teachBack.prompt teachBack.flawedInference'],
-    ['cap', '§3.2 Therapie, p. 17, start before culture in kerion, no surgery before mycology, and §3.2.3, p. 20, off-label use in children',
+    ['cap', 'First-line Therapie, pp. 1–2, and §3.2 Therapie, p. 17, start before culture in kerion, no surgery before mycology, and §3.2.3, p. 20, off-label use in children',
       'reasons.r03 whatIf.hypothetical whatIf.discussion therapy'],
     ['cap', '§3.3.1 and §3.3.3, pp. 33–34, school attendance and family screening', 'actions.a02 oberarzt']
   )
