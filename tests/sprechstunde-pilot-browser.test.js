@@ -40,7 +40,11 @@ async function journey() {
       click('.sp-ask-btn')
       click('.sp-primary-btn')
       const photo = el('.visit-photo img')
-      await photo.decode()
+      if (!photo.complete) await new Promise((resolve, reject) => {
+        photo.onload = resolve
+        photo.onerror = () => reject(Error(photo.src))
+      })
+      check('loaded image', photo.naturalWidth > 0)
       check('photo ' + lang, photo.src.endsWith('w' + (781+i) + '.png') && !el('a[href*="doi.org"]'))
       document.querySelectorAll('fieldset').forEach(f => f.querySelector('input').click())
       click('.sp-primary-btn')
@@ -91,6 +95,6 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
       '--window-size=' + width + ',844','--virtual-time-budget=4000','--dump-dom',
       'http://127.0.0.1:' + server.address().port + entry]
     const { stdout } = await run(bin,args,{timeout:17000})
-    assert.ok(stdout.includes('<body>PILOT_PASS</body>'), width + ': ' + stdout.slice(0,900))
+    assert.ok(stdout.includes('<body>PILOT_PASS</body>'), width + ': ' + stdout.split('<body>').pop().slice(0,2400))
   }
 })
