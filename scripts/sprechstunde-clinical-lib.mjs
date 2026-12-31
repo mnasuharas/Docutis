@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm'
 import caseModule from './case.js'
 import lesions from '../lesion-identity.js'
 import { languages, review, validatePack } from '../sprechstunde/shared/contract.mjs'
+import { contentProblems, course, paths, statements } from '../sprechstunde/simulations/checks.mjs'
 import { simulations } from '../sprechstunde/simulations/index.mjs'
-import { companions } from '../sprechstunde/simulations/companions.mjs'
 import { evidence } from '../sprechstunde/simulations/evidence.mjs'
 import { replay } from '../sprechstunde/engine/index.mjs'
 
@@ -19,7 +19,7 @@ const plain = value => JSON.parse(JSON.stringify(value))
 
 export const states = ['BLOCKED_SAFETY', 'BLOCKED_MEDIA', 'NEEDS_SOURCE_VERIFICATION', 'NEEDS_CLINICAL_DECISION', 'READY_FOR_PHYSICIAN_REVIEW', 'AUTOMATED_CHECKS_PASSED']
 export const claimClasses = ['established', 'alternative', 'conditional', 'insufficient-evidence', 'unsafe', 'insufficient-information']
-export const sourceTypes = ['awmf-ddg', 'european-guideline', 'international-guideline', 'international-consensus', 'national-guideline', 'public-health-agency', 'observational-study', 'case-series', 'patient-information']
+export const sourceTypes = ['awmf-ddg', 'european-guideline', 'international-guideline', 'international-consensus', 'national-guideline', 'product-information', 'law', 'public-health-agency', 'observational-study', 'case-series', 'patient-information']
 const consentScopes = ['images-named', 'images-not-named', 'obtained-or-waived', 'photographs-only', 'study-only', 'none']
 const allowedLicences = ['Public domain', 'CC0 1.0', 'CC BY 4.0', 'CC BY-SA 4.0']
 export const flags = ['partial-face', 'mouth', 'sensitive-site', 'minor', 'bystander', 'author-marks', 'panel-letters', 'background', 'joined-photographs']
@@ -32,7 +32,7 @@ export function load() {
   const candidates = json(dir + 'candidates.json'), ids = new Set(candidates.map(c => c.caseId))
   const records = caseModule.loadCaseData().cases.filter(c => ids.has(c.id))
   return plain({
-    simulations, companions, evidence, candidates,
+    simulations, evidence, candidates,
     maps: readdirSync(new URL(dir + 'maps/', root)).sort().map(f => json(dir + 'maps/' + f)),
     audit: json(dir + 'library-audit.json'), leads: json(dir + 'external-leads.json'),
     records: Object.fromEntries(records.map(c => [c.id, { title: c.title, images: c.images, fingerprint: caseModule.caseFingerprint(c), lesionId: lesions.idOf(c.id) }])),
@@ -46,20 +46,8 @@ const sorted = value => Array.isArray(value) ? value.map(sorted)
   : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k => [k, sorted(value[k])])) : value
 export const fingerprint = value => 'sha256-v1:' + createHash('sha256').update(JSON.stringify(sorted(value)), 'utf8').digest('hex')
 
-// Every learner-facing label of a visit, before and after the reveal.
-export function labels(visit, companion) {
-  const out = {}
-  for (const k of ['complaint', 'exam', 'feedback', 'result']) out[k] = visit[k]
-  for (const r of visit.history) { out[`history.${r.id}.question`] = r.question; out[`history.${r.id}.answer`] = r.answer }
-  for (const k of ['actions', 'reasons']) for (const r of visit[k]) out[`${k}.${r.id}`] = r.label
-  companion.oberarzt.forEach((q, i) => { out['oberarzt.' + (i + 1)] = q })
-  for (const k of ['speaker', 'flawedInference', 'prompt']) out['teachBack.' + k] = companion.teachBack[k]
-  for (const k of ['hypothetical', 'discussion']) out['whatIf.' + k] = companion.whatIf[k]
-  out.befund = companion.befund
-  out.therapy = companion.therapy
-  return out
-}
-const beforeReveal = path => /^(complaint|exam|feedback|history|actions|reasons)/.test(path)
+// Every learner-facing label of a visit, by its place in the file.
+export const labels = visit => paths(visit)
 
 export function contentVersion(m, id) {
   const visit = m.simulations.find(d => d.id === id)
@@ -68,7 +56,7 @@ export function contentVersion(m, id) {
     const { checkedOn, ...proof } = m.evidence[id]
     const claims = m.claims.filter(c => c.simId === id)
     const sources = m.sources.sources.filter(s => sourceIds(m, id).includes(s.id)).map(({ checkedOn, ...source }) => source)
-    return fingerprint({ visit, companion: m.companions[id], proof, claims, sources, questions })
+    return fingerprint({ visit, proof, claims, sources, questions })
   }
   const row = m.candidates.find(c => c.caseId === id), map = m.maps.find(x => x.caseId === id)
   const media = m.records[id].images.map(i => ({ id: i.id, note: m.media.images[i.id],
@@ -89,28 +77,7 @@ const sourceIds = (m, id) => {
   return [...new Set(Object.values(m.evidence[id].fields).flat().map(r => byKey.get(r.url)))]
 }
 
-// Diagnostic wording that would give a visit away before the reveal. Each list also covers its own mimics by name.
-export const spoilers = {
-  'sim-001': /akne|acne|komedon-?akne|rosaz|rozase|rosace/i,
-  'sim-002': /ekzem|egzama|eczema|dermatit/i,
-  'sim-003': /tinea|mykose|mantar|fung|pilz|ringworm/i,
-  'sim-004': /psoria|sedef|arthrit|artrit/i,
-  'sim-005': /telogen|effluvi|alopez|alopesi|alopeci/i,
-  'sim-006': /skabies|scabies|uyuz|milbe|\bakar\b|mite\b|parasit/i,
-  'sim-007': /rosaz|rozase|rosace|blephar|blefar/i,
-  'sim-008': /mykose|mikoz|mycosis|mantar enfeksiyonu|nagelpilz|fungal/i,
-  'sim-009': /urtikar|ürtiker|urticar|allerg|alerji|nesselsucht/i,
-  'sim-010': /stevens|nekrol|necrol|\bSJS\b|\bTEN\b/i,
-  'sim-011': /melanom|krebs|kanser|cancer|bösartig|malign/i,
-  'sim-012': /tinea|kerion|mykose|mantar|pilz|fung|ringworm|infektion|enfeksiyon|infection|erreger|etken|organism/i
-}
-// A visit may name the test it asks for, so these words are allowed in action labels only.
-const testWords = /mykologi\w*|mikoloji\w*|mycolog\w*/gi
-const certain = {
-  de: /\b(bewiesen|gesichert|sicher diagnostiziert|eindeutig)\b/i, tr: /(kesinleşmiş|kanıtlanmış|kesindir|kesin tanı)/i,
-  en: /\b(confirmed|proven|definite|established)\b/i
-}
-const denied = { de: /\b(nicht|kein\w*|noch|weder|ohne)\b/i, tr: /(değil|yok|henüz)/i, en: /\b(not|no|neither|nor|without|never)\b/i }
+const denied = /\b(not|no|neither|nor|without|never)\b/i
 const proof = /\b(histolog\w*|biops\w*|cultur\w*|pcr|microscop\w*|laborator\w*)[- ](proven|confirmed)\b|\bproven (by|on)\b/i
 const forbiddenKeys = /^(approved|approval|approvedBy|approvedAt|verdict|reviewedAt|reviewDate|reviewerId|reviewer|signature|attestation|attestationText|selected|preselected|default|recommended)$/i
 
@@ -120,16 +87,24 @@ function walk(value, visit, path = '') {
 }
 
 export function checkSequences(run, visit) {
-  const ask = { type: 'ask', id: visit.history[0].id }, exam = { type: 'examine' }
-  const commit = { type: 'commit', action: visit.actions[0].id, reason: visit.reasons[0].id, confidence: 'low', day: 2 }
-  const bad = { 'answer after examination': [exam, ask], 'commit before examination': [commit], 'second commit': [exam, commit, commit],
-    'reveal before commit': [exam, { type: 'reveal' }], 'unknown question': [{ type: 'ask', id: 'q99' }], 'unknown reason': [exam, { ...commit, reason: 'r99' }],
-    'unknown event': [{ type: 'approve' }], 'extra field': [{ ...ask, note: 'x' }] }
-  const problems = []
+  const ask = { type: 'ask', id: visit.history[0].id }, exam = { type: 'examine', id: visit.exam[0].id }, problems = []
+  let all
   try {
-    const waiting = run(visit, [ask, exam, commit], 2).stage, due = run(visit, [ask, exam, commit], 2 + visit.delayDays).stage
-    if (due !== 'revealed' || (visit.delayDays && waiting !== 'pending')) problems.push('regular course ends in ' + due)
-  } catch (error) { problems.push('regular course rejected: ' + error.message) }
+    all = course(run, visit)
+    if (run(visit, all, 0).stage !== 'done') problems.push('regular course does not finish')
+    const first = visit.steps.filter(s => s.visit === 1).length, commits = all.filter(e => e.type === 'commit')
+    if (commits.length !== visit.steps.length) problems.push('regular course skips a decision')
+    if (visit.followup?.delayDays) {
+      const seen = all.filter(e => e.type !== 'resume').slice(0, all.findIndex(e => e === commits[first - 1]) + 1)
+      if (run(visit, seen, visit.followup.delayDays - 1).stage !== 'waiting' || run(visit, seen, visit.followup.delayDays).stage !== 'return') problems.push('review visit opens on the wrong day')
+    }
+  } catch (error) { return ['regular course rejected: ' + error.message] }
+  const commit = all.find(e => e.type === 'commit'), gather = [exam]
+  const bad = { 'question after the end': [...all, ask], 'second commit': [...all, commit], 'same question twice': [ask, ask], 'same examination twice': [exam, exam],
+    'unknown question': [{ type: 'ask', id: 'q99' }], 'unknown choice': [...gather, { ...commit, picks: ['a99'] }], 'no choice': [...gather, { ...commit, picks: [] }], 'review before decisions': [...gather, { type: 'resume' }],
+    'unknown event': [{ type: 'approve' }], 'extra field': [{ ...ask, note: 'x' }] }
+  if (!visit.urgent) bad['decision before examination'] = [commit]
+  if (visit.tests.length) bad['test before examination'] = [{ type: 'test', id: visit.tests[0].id }]
   for (const [name, events] of Object.entries(bad)) {
     let accepted = true
     try { run(visit, events, 5) } catch { accepted = false }
@@ -170,35 +145,28 @@ export function check(m, today, run = replay) {
 
   // Visits: evidence, mapping, leakage, certainty and status
   for (const d of m.simulations) {
-    const c = m.companions[d.id], e = m.evidence[d.id]
-    if (!c || !e) { error('missing-evidence', d.id, 'companion or evidence entry is missing'); continue }
-    const all = labels(d, c)
-    for (const [path, value] of Object.entries(all)) label(value, d.id, path)
-    if (d.status !== review || c.status !== review || e.status !== review) error('unauthorized-status', d.id, 'visit must stay ' + review)
-    for (const path of Object.keys(all)) {
-      const key = path.replace(/\.(question|answer)$/, '').replace(/^(oberarzt)\..*/, '$1')
-      if (key !== 'teachBack.speaker' && !e.fields[key]?.length) error('missing-evidence', d.id, key + ' has no source')
-    }
+    const e = m.evidence[d.id]
+    if (!e) { error('missing-evidence', d.id, 'evidence entry is missing'); continue }
+    if (d.status !== review || e.status !== review) error('unauthorized-status', d.id, 'visit must stay ' + review)
+    try {
+      for (const p of contentProblems(d, Object.fromEntries(register))) error(p.code, d.id, p.message)
+      // The evidence map is derived from the visit. Both must name the same places.
+      const own = statements(d)
+      for (const path of new Set([...Object.keys(own), ...Object.keys(e.fields)])) {
+        const a = own[path]?.refs.map(([id, place]) => register.get(id)?.url + ' ' + place).join('|'), b = e.fields[path]?.map(r => r.url + ' ' + r.locator).join('|')
+        if (a !== b) error(b ? 'source-mapping' : 'missing-evidence', d.id, path + ' differs between visit and evidence map')
+      }
+    } catch (problem) { error('schema', d.id, problem.message) }
     for (const [field, refs] of Object.entries(e.fields)) for (const r of refs) {
       const s = byUrl.get(r.url)
       if (!s) error('source-mapping', d.id, `${field}: source is not in the register: ${r.url}`)
       else if (s.title !== r.title || s.version !== r.version) error('source-mapping', d.id, `${field}: title or version differs from the register`)
       if (!r.locator?.trim()) error('source-mapping', d.id, field + ' has no locator')
     }
-    if (!e.gaps?.some(g => g.trim())) error('missing-uncertainty', d.id, 'no evidence gap is stated')
+    if (!d.gaps?.length) error('missing-uncertainty', d.id, 'no evidence gap is stated')
     const own = m.claims.filter(x => x.simId === d.id)
     if (!own.length) error('missing-evidence', d.id, 'no claim is recorded')
     if (!own.some(x => x.class.startsWith('insufficient'))) error('missing-uncertainty', d.id, 'no open or insufficient point is labelled')
-    for (const [path, value] of Object.entries(all)) for (const lang of languages) {
-      const s = value?.[lang] ?? ''
-      if (beforeReveal(path)) {
-        const hit = (path.startsWith('actions') ? s.replace(testWords, '') : s).match(spoilers[d.id])
-        if (hit) error('leakage', d.id, `${path}.${lang} shows "${hit[0]}" before the reveal`)
-      }
-      if (path === 'result' || path === 'befund') for (const sentence of s.split(/(?<=[.?!])\s+/))
-        if (certain[lang].test(sentence) && !denied[lang].test(sentence)) error('unsupported-confirmation', d.id, `${path}.${lang}: ${sentence}`)
-    }
-    if (!/fiktiv/i.test(c.teachBack.speaker.de) || !/fehler/i.test(c.teachBack.speaker.de)) error('teach-back', d.id, 'the statement must be marked as fictional and flawed')
     for (const p of checkSequences(run, d)) error('event-sequence', d.id, p)
   }
 
@@ -245,7 +213,7 @@ export function check(m, today, run = replay) {
     if (map.status !== review || map.reviewed !== false) error('unauthorized-status', c.caseId, 'map must stay unreviewed')
     if (!map.limitations.length) error('missing-uncertainty', c.caseId, 'no limitation is stated')
     if (!['images-named', 'images-not-named'].includes(scope)) error('media-consent', c.caseId, 'consent does not cover publication, the case must be blocked')
-    if (c.method !== 'histopathology') for (const f of [...map.observed, ...map.sourceInterpretations]) if (proof.test(f.text) && !denied.en.test(f.text)) {
+    if (c.method !== 'histopathology') for (const f of [...map.observed, ...map.sourceInterpretations]) if (proof.test(f.text) && !denied.test(f.text)) {
       if (!/laboratory|culture|pcr/i.test(c.method + f.topic)) error('unsupported-confirmation', c.caseId, f.text)
     }
     if (map.followUp.level !== 'none' && !map.followUp.timepoints.length) error('follow-up-provenance', c.caseId, 'follow-up level without time points')
@@ -283,7 +251,7 @@ export function check(m, today, run = replay) {
   for (const [id, fields] of Object.entries(m.original?.visits ?? {})) {
     const d = m.simulations.find(x => x.id === id)
     if (!d) { error('broken-reference', id, 'original wording of an unknown visit'); continue }
-    const now = labels(d, m.companions[id])
+    const now = labels(d)
     for (const [path, old] of Object.entries(fields)) if (now[path] && languages.every(l => now[path][l] === old[l])) error('original-wording', id, path + ' did not change')
     if (!m.changes.visits[id]) error('original-wording', id, 'change has no stated reason')
     else label(m.changes.visits[id].reason, id, 'reason')
@@ -332,7 +300,7 @@ export function build(m, today) {
       sourceQuality: { best: used.map(s => s.type).sort((a, b) => sourceTypes.indexOf(a) - sourceTypes.indexOf(b))[0], fullText: used.filter(s => s.access === 'full text').length, abstractOnly: used.filter(s => s.access !== 'full text').length },
       guidelineCurrency: { nextExpiry: near[0]?.validTo ?? null, status: near[0]?.status ?? 'undated' },
       clinicalConsistency: 'no open contradiction',
-      translation: Object.fromEntries(languages.map(l => [l, Object.values(labels(d, m.companions[d.id])).filter(v => v[l]?.trim()).length])),
+      translation: Object.fromEntries(languages.map(l => [l, Object.values(labels(d)).filter(v => v[l]?.trim()).length])),
       safetyConcerns: claims.filter(c => c.class === 'unsafe').map(c => c.id),
       missingInformation: claims.filter(c => c.class === 'insufficient-information').map(c => c.id)
     }, { evidence: late.length ? 'NEEDS_SOURCE_VERIFICATION' : 'AUTOMATED_CHECKS_PASSED', image: null }, late.map(x => `${x.title} is valid until ${x.validTo}`)))

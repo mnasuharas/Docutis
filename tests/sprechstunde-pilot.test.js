@@ -2,49 +2,59 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { simulations } = require('../sprechstunde/simulations/index.mjs')
-const { fresh, restore, model, queue, record, nextId, acknowledge } = require('../sprechstunde/pilot/session.mjs')
+const { course } = require('../sprechstunde/simulations/checks.mjs')
+const { replay } = require('../sprechstunde/engine/index.mjs')
+const { acknowledge, again, fresh, migrate, model, nextId, queue, record, restore } = require('../sprechstunde/pilot/session.mjs')
 const { languages } = require('../sprechstunde/shared/contract.mjs')
-const commit = reason => ({ type:'commit', action:'a01', reason, confidence:'medium' })
 
-test('pilot: every visit supports immediate reveal and a validated journal, with no premature result', () => {
+const undated = ({ day, ...e }) => e
+const play = (state, d, stop) => course(replay, d, { stop }).reduce((s, e) => record(s, d.id, undated(e)), state)
+
+test('pilot: every visit runs to its end, survives reload and stores no clinical text', () => {
   let state = fresh()
   for (const d of simulations) {
-    const id = d.id
-    state = record(state, id, { type:'ask', id:'q01' })
-    state = record(state, id, { type:'examine' })
-    for (const lang of languages) {
-      const v = model(state, id, lang)
-      assert.equal(v.history[0].answer, d.history[0].answer[lang])
-      assert.ok(!v.history[1].answer && !v.result && !v.sources && !v.feedback)
+    for (const e of course(replay, d)) {
+      state = record(state, d.id, undated(e))
+      if (model(state, d.id, 'de').stage !== 'done') assert.ok(!model(state, d.id, 'de').report)
     }
-    state = record(state, id, commit('r01'))
-    if (d.delayDays) {
-      assert.equal(model(state, id, 'de').stage, 'pending')
-      assert.equal(acknowledge(state, id), state)
-      state = record(state, id, { type:'reveal' })
-    }
-    assert.equal(model(state, id, 'tr').result, d.result.tr)
-    state = restore(JSON.stringify(acknowledge(state, id)))
-    assert.ok(!JSON.stringify(state).includes(d.result.tr))
+    for (const lang of languages) assert.equal(model(state, d.id, lang).report.summary.text, d.report.summary.text[lang])
+    const raw = JSON.stringify(acknowledge(state, d.id))
+    state = restore(raw)
+    assert.ok(!raw.includes(d.opening.de) && !raw.includes(d.steps[0].options[0].label.de))
   }
-  assert.ok(queue(state,'tr').every(row => row.group === 'read'))
+  assert.ok(queue(state, 'tr').every(row => row.group === 'read'))
   assert.equal(nextId(state, simulations.at(-1).id), null)
 })
 
-test('pilot: changing the reason changes the next patient, unread results survive reload', () => {
-  const id = 'sim-001'
-  const exam = record(fresh(), id, { type:'examine' })
-  const pending = record(exam, id, commit('r01'))
-  assert.equal(nextId(pending,id), 'sim-002')
-  assert.equal(nextId(record(exam,id,commit('r02')),id), 'sim-010')
-  assert.equal(queue(pending,'en')[0].group, 'waiting')
-  const tomorrow = restore(JSON.stringify({ ...pending, day:1 }))
-  assert.equal(queue(tomorrow,'en')[0].group, 'ready')
-  assert.equal(queue(acknowledge(tomorrow,id),'en')[0].group, 'read')
-  for (const broken of [{ seen:[id] }, { visits: pending.visits.concat(pending.visits) },
-    { day:-1 }, { visits:[{ ...pending.visits[0], version:99 }] }, { rawState:'revealed' }]) {
-    assert.throws(() => restore(JSON.stringify({ ...pending, ...broken })))
-  }
+test('pilot: a review visit waits, opens by date or on request, and unread results survive reload', () => {
+  const d = simulations.find(x => x.followup?.delayDays), of = s => queue(s, 'en').find(r => r.id === d.id)
+  assert.equal(of(fresh()).group, 'new')
+  assert.equal(of(record(fresh(), d.id, { type: 'ask', id: 'q01' })).group, 'resume')
+  const waiting = play(fresh(), d, 'waiting')
+  assert.equal(of(waiting).group, 'waiting')
+  assert.equal(of(waiting).dueOn, d.followup.delayDays)
+  assert.equal(acknowledge(waiting, d.id), waiting)
+  const later = restore(JSON.stringify({ ...waiting, day: d.followup.delayDays }))
+  assert.equal(of(later).group, 'ready')
+  assert.throws(() => record(later, d.id, { type: 'resume' }))
+  assert.equal(model(record(waiting, d.id, { type: 'resume' }), d.id, 'de').stage, 'return')
+  const done = play(fresh(), d)
+  assert.equal(of(done).group, 'ready')
+  assert.equal(of(acknowledge(done, d.id)).group, 'read')
+  assert.equal(of(again(acknowledge(done, d.id), d.id)).group, 'new')
+  const v = waiting.visits[0]
+  for (const broken of [{ seen: [d.id] }, { former: ['sim-999'] }, { visits: [v, v] }, { day: -1 }, { format: 1 }, { visits: [{ ...v, version: 99 }] }, { visits: [{ ...v, events: v.events.slice(1).reverse() }] }, { rawState: 'done' }])
+    assert.throws(() => restore(JSON.stringify({ ...waiting, ...broken })), TypeError, JSON.stringify(broken).slice(0, 60))
+})
+
+test('pilot: sessions of the first version keep only what was finished', () => {
+  const visit = (id, events) => ({ id, version: 1, openedOn: 0, events })
+  const old = { day: 3, seen: ['sim-002'], visits: [visit('sim-002', [{ type: 'examine' }, { type: 'commit', action: 'a01', reason: 'r01', confidence: 'low', day: 0 }]), visit('sim-004', [{ type: 'ask', id: 'q01' }]), visit('sim-999', [{ type: 'commit' }])] }
+  const moved = migrate(JSON.stringify(old))
+  assert.deepEqual(moved, { ...fresh(), former: ['sim-002'] })
+  assert.deepEqual(restore(JSON.stringify(moved)), moved)
+  assert.deepEqual(queue(moved, 'de').filter(r => r.former).map(r => [r.id, r.group]), [['sim-002', 'new']])
+  for (const raw of ['', '{', 'null', '[]', '{"visits":[null]}']) assert.deepEqual(migrate(raw), fresh())
 })
 
 test('physician handout stays separate and includes each simulation and editorial record', t => {
@@ -55,7 +65,7 @@ test('physician handout stays separate and includes each simulation and editoria
   const target = path.join(dir, 'review.html')
   require('node:child_process').execFileSync(process.execPath, [require.resolve('../sprechstunde/pilot/review.mjs'), target])
   const html = fs.readFileSync(target, 'utf8')
-  for (const d of simulations) assert.ok(html.includes(d.id))
+  for (const d of simulations) assert.ok(html.includes(d.id) && html.includes(d.report.takeaway.text.de))
   for (const c of require('../sprechstunde/evidence/candidates.json')) assert.ok(html.includes(c.caseId))
   assert.doesNotMatch(html, /<script|<form|<img|\[object Object\]|\bundefined\b/i)
 })
