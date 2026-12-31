@@ -21,6 +21,17 @@
     "Educational next-step reasoning": "Überlegungen zum nächsten Schritt (Lernübung)",
     "What could mislead you in this case?": "Was könnte dich in diesem Fall in die Irre führen?"
   };
+  // Translate only the recorded figure description; keep the citation verbatim.
+  const germanFigure = {
+    "Figure 3a–b": "Abb. 3a–b",
+    "Figure 1a–b": "Abb. 1a–b",
+    "Figure 2a–b": "Abb. 2a–b",
+    "Figure 1 main view and clinical inset; foot lesion": "Abb. 1 Hauptabbildung und klinisches Teilbild; Läsion am Fuß",
+    "Figure 5A–B": "Abb. 5A–B",
+    "Figure 7A–D; same lower-eyelid lesion": "Abb. 7A–D; dieselbe Läsion am Unterlid",
+    "Case text and paired figures": "Falltext und zusammengehörige Abbildungen",
+    "Figure 3a, b, d": "Abb. 3a, b, d"
+  };
   const german = en => en === "Clear" ? "Deutlich sichtbar" : (germanQuestions[en] || window.DOCUTIS_LOCALE?.translate(en) || en);
   const say = (en, turkish) => tr() ? turkish : de() ? german(en) : en;
   const text = value => tr() ? value.tr : de() ? (value.de || german(value.en)) : value.en;
@@ -179,7 +190,7 @@
       if (answers.nextStep === "reassure") node("p", say("Reassurance from these images alone is not supported by this exercise. Published tissue evidence established the source diagnosis, including the benign examples.", "Bu egzersiz yalnızca bu görüntülerle güven vermeyi desteklemez. Benign örnekler dahil kaynak tanısını yayımlanmış doku kanıtı belirlemiştir."), panel);
       node("p", say("Teaching trap to examine: ", "İncelenecek düşünme tuzağı: ") + say(...traps.find(option => option[0] === item.trap).slice(1)), panel);
       node("p", say("Histopathology is reported by the source; this is not Docutis physician review. A photograph does not establish Breslow, TNM stage or an individual management plan.", "Histopatoloji kaynak tarafından bildirilmiştir; Docutis hekim incelemesi değildir. Fotoğraf Breslow, TNM evresi veya kişiye özel yönetim planını belirlemez."), panel);
-      node("p", item.reference + " · " + item.pairingEvidence, panel);
+      node("p", item.reference + " · " + (de() ? (germanFigure[item.pairingEvidence] || item.pairingEvidence) : item.pairingEvidence), panel);
       link(say("Open original article and evidence", "Özgün makaleyi ve kanıtı aç"), item.source, panel);
       let next;
       pick("reflection", "What could mislead you in this case?", "Bu vakada sizi ne yanıltabilir?", traps, panel, () => { next.disabled = !answers.reflection; });
