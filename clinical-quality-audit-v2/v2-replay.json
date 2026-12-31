@@ -1,0 +1,262 @@
+{
+  "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+  "warnings": [
+    {
+      "id": "sim-001",
+      "code": "review-blind-indication",
+      "field": "m01",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-001",
+      "code": "review-selection-cap",
+      "field": "d03",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-001",
+      "code": "review-safety-path",
+      "field": "d05",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-001",
+      "code": "numeral-difference",
+      "field": "record.tests.2.result.text",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-001",
+      "code": "numeral-difference",
+      "field": "record.steps.1.options.5.label",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-001",
+      "code": "numeral-difference",
+      "field": "record.report.summary.text",
+      "type": "heuristic"
+    }
+  ],
+  "pack": [
+    "sim-001"
+  ],
+  "rows": [
+    {
+      "lang": "de",
+      "choice": "a01",
+      "stage": "done",
+      "asked": 0,
+      "without": "supported",
+      "before": "supported",
+      "late": "supported",
+      "scene": "2533b58575e3c5f2981d77b21f55767c94495fc773beaf58fb5e3359a639d56e",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Akne mit Komedonen, Papeln und Pusteln"
+    },
+    {
+      "lang": "de",
+      "choice": "a02",
+      "stage": "done",
+      "asked": 0,
+      "without": "alternative",
+      "before": "alternative",
+      "late": "alternative",
+      "scene": "2533b58575e3c5f2981d77b21f55767c94495fc773beaf58fb5e3359a639d56e",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Akne mit Komedonen, Papeln und Pusteln"
+    },
+    {
+      "lang": "de",
+      "choice": "a03",
+      "stage": "done",
+      "asked": 0,
+      "without": "incomplete",
+      "before": "incomplete",
+      "late": "incomplete",
+      "scene": "2533b58575e3c5f2981d77b21f55767c94495fc773beaf58fb5e3359a639d56e",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Akne mit Komedonen, Papeln und Pusteln"
+    },
+    {
+      "lang": "de",
+      "choice": "a04",
+      "stage": "done",
+      "asked": 0,
+      "without": "unsafe",
+      "before": "conditional",
+      "late": "conditional",
+      "scene": "a7622e23646f83dcd728b6354daaff65b1cc29f0a97070b22cde1c95f13a86a2",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Akne mit Komedonen, Papeln und Pusteln"
+    },
+    {
+      "lang": "de",
+      "choice": "a05",
+      "stage": "done",
+      "asked": 0,
+      "without": "alternative",
+      "before": "alternative",
+      "late": "alternative",
+      "scene": "2533b58575e3c5f2981d77b21f55767c94495fc773beaf58fb5e3359a639d56e",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Akne mit Komedonen, Papeln und Pusteln"
+    },
+    {
+      "lang": "de",
+      "choice": "a06",
+      "stage": "done",
+      "asked": 0,
+      "without": "incomplete",
+      "before": "incomplete",
+      "late": "incomplete",
+      "scene": "2533b58575e3c5f2981d77b21f55767c94495fc773beaf58fb5e3359a639d56e",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Akne mit Komedonen, Papeln und Pusteln"
+    },
+    {
+      "lang": "tr",
+      "choice": "a01",
+      "stage": "done",
+      "asked": 0,
+      "without": "supported",
+      "before": "supported",
+      "late": "supported",
+      "scene": "fbdd886ec9dbbbae4690ba56dd1c39af86c634abe6e339418487617ab915056f",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Komedon, papül ve püstüllü akne"
+    },
+    {
+      "lang": "tr",
+      "choice": "a02",
+      "stage": "done",
+      "asked": 0,
+      "without": "alternative",
+      "before": "alternative",
+      "late": "alternative",
+      "scene": "fbdd886ec9dbbbae4690ba56dd1c39af86c634abe6e339418487617ab915056f",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Komedon, papül ve püstüllü akne"
+    },
+    {
+      "lang": "tr",
+      "choice": "a03",
+      "stage": "done",
+      "asked": 0,
+      "without": "incomplete",
+      "before": "incomplete",
+      "late": "incomplete",
+      "scene": "fbdd886ec9dbbbae4690ba56dd1c39af86c634abe6e339418487617ab915056f",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Komedon, papül ve püstüllü akne"
+    },
+    {
+      "lang": "tr",
+      "choice": "a04",
+      "stage": "done",
+      "asked": 0,
+      "without": "unsafe",
+      "before": "conditional",
+      "late": "conditional",
+      "scene": "ed14069bcedfa845ddc9fb1028839ceda448d8637c29497e9bbc01f5c85ed249",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Komedon, papül ve püstüllü akne"
+    },
+    {
+      "lang": "tr",
+      "choice": "a05",
+      "stage": "done",
+      "asked": 0,
+      "without": "alternative",
+      "before": "alternative",
+      "late": "alternative",
+      "scene": "fbdd886ec9dbbbae4690ba56dd1c39af86c634abe6e339418487617ab915056f",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Komedon, papül ve püstüllü akne"
+    },
+    {
+      "lang": "tr",
+      "choice": "a06",
+      "stage": "done",
+      "asked": 0,
+      "without": "incomplete",
+      "before": "incomplete",
+      "late": "incomplete",
+      "scene": "fbdd886ec9dbbbae4690ba56dd1c39af86c634abe6e339418487617ab915056f",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Komedon, papül ve püstüllü akne"
+    },
+    {
+      "lang": "en",
+      "choice": "a01",
+      "stage": "done",
+      "asked": 0,
+      "without": "supported",
+      "before": "supported",
+      "late": "supported",
+      "scene": "2498b65d21de47d90104868fbe6ce5b97ee4a602926db758edbf14e3a23c8dc6",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Acne with comedones, papules and pustules"
+    },
+    {
+      "lang": "en",
+      "choice": "a02",
+      "stage": "done",
+      "asked": 0,
+      "without": "alternative",
+      "before": "alternative",
+      "late": "alternative",
+      "scene": "2498b65d21de47d90104868fbe6ce5b97ee4a602926db758edbf14e3a23c8dc6",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Acne with comedones, papules and pustules"
+    },
+    {
+      "lang": "en",
+      "choice": "a03",
+      "stage": "done",
+      "asked": 0,
+      "without": "incomplete",
+      "before": "incomplete",
+      "late": "incomplete",
+      "scene": "2498b65d21de47d90104868fbe6ce5b97ee4a602926db758edbf14e3a23c8dc6",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Acne with comedones, papules and pustules"
+    },
+    {
+      "lang": "en",
+      "choice": "a04",
+      "stage": "done",
+      "asked": 0,
+      "without": "unsafe",
+      "before": "conditional",
+      "late": "conditional",
+      "scene": "8d7842830f35cd21415ff7037e77a3f2fb2407a87b89856a95b43d19a164873b",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Acne with comedones, papules and pustules"
+    },
+    {
+      "lang": "en",
+      "choice": "a05",
+      "stage": "done",
+      "asked": 0,
+      "without": "alternative",
+      "before": "alternative",
+      "late": "alternative",
+      "scene": "2498b65d21de47d90104868fbe6ce5b97ee4a602926db758edbf14e3a23c8dc6",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Acne with comedones, papules and pustules"
+    },
+    {
+      "lang": "en",
+      "choice": "a06",
+      "stage": "done",
+      "asked": 0,
+      "without": "incomplete",
+      "before": "incomplete",
+      "late": "incomplete",
+      "scene": "2498b65d21de47d90104868fbe6ce5b97ee4a602926db758edbf14e3a23c8dc6",
+      "returnGrade": "alternative",
+      "indicationAfterQ03": "Acne with comedones, papules and pustules"
+    }
+  ]
+}

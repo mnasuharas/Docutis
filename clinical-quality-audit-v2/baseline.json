@@ -1,0 +1,67 @@
+{
+  "count": 12,
+  "hashes": {
+    "sim-001": "d13a4d70f635e58cf88cabd6c23af650367d13bcee8cf7b0cce9dc0def45525c",
+    "sim-002": "6fab564031bf54ab4d1b8b8229a970c5b91751349524f23a3c917d58043993f7",
+    "sim-003": "85ccb12b2d07d11a5f00df123ae09ad0d8279e5a862eb36f17c70523323e6571",
+    "sim-004": "4abd55db30cfbb32195b11815736f736f4fde160271c5039bac5ee51ca233ad8",
+    "sim-005": "6af3498b946c52292b43b9013ededeee419c249314a435298af9e31ee92550cc",
+    "sim-006": "ae4833bee7768b5b09107791509a5153839795ab94b8e14761637c31bd8b93ee",
+    "sim-007": "acb39d9c9f1b0f10bac57a95182ad2ae4d0172f067019dabc78c291fc347bfa3",
+    "sim-008": "03e05ff11eafc40beeb378557a05fab9d1c426f1ba4bd309ad0beb39406091a1",
+    "sim-009": "3fd9bb01c4e4296deb2d07226bdaa6de37e18fcdb75b184647b48176979bfacc",
+    "sim-010": "8f8dc12ef6ab5b29fb556dc52628e5c224aad2d9c15ec07f2fdeb12fe216783f",
+    "sim-011": "ea8434fc6c2788511f0bb050b2d602cfaf46c3872b18d77addd6fbad9ec4e3f4",
+    "sim-012": "2f22d14f3b55c576e6f800f3e1463b8d1f0f03adc8c4c85158744a8bde4a34c1"
+  },
+  "rows": [
+    {
+      "id": "sim-001",
+      "code": "unstructured-product",
+      "field": "history",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-001",
+      "code": "exposure-not-structured",
+      "field": "result",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-001",
+      "code": "check-elicitation",
+      "field": "result",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-003",
+      "code": "unstructured-product",
+      "field": "history",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-008",
+      "code": "unstructured-product",
+      "field": "history",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-008",
+      "code": "check-elicitation",
+      "field": "result",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-010",
+      "code": "review-safety-path",
+      "field": "actions",
+      "type": "heuristic"
+    },
+    {
+      "id": "sim-011",
+      "code": "review-safety-path",
+      "field": "actions",
+      "type": "heuristic"
+    }
+  ]
+}

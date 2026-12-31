@@ -1,0 +1,1737 @@
+{
+  "status": "clinician review required",
+  "reviewedOn": "2026-12-31",
+  "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+  "comparison": {
+    "integration": "e7c490f353e91995a200d5e54637a95919ef4820",
+    "clinicalRelease": "4e63ab187ca2cf9243198af8eb6e8a2871cd0cac",
+    "staged": "6112210cbe72359fc5dc363728e3d5850313d9d2"
+  },
+  "dimensions": [
+    "Accuracy",
+    "Depth",
+    "History",
+    "Examination",
+    "Differential",
+    "Treatment",
+    "Safety",
+    "Feedback",
+    "Language"
+  ],
+  "max": [
+    20,
+    15,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    5
+  ],
+  "cases": [
+    {
+      "id": "sim-001",
+      "topic": "Acne · treatment exposure",
+      "score": 60,
+      "band": "Rebuild recommended",
+      "points": [
+        17,
+        8,
+        5,
+        7,
+        6,
+        3,
+        6,
+        4,
+        4
+      ],
+      "followUp": "Compare inflammatory burden, photos avoided and tolerability at an agreed review. New scarring prompts earlier review."
+    },
+    {
+      "id": "sim-002",
+      "topic": "Hand eczema · occupational exposure",
+      "score": 73,
+      "band": "Substantial revision",
+      "points": [
+        19,
+        10,
+        7,
+        8,
+        7,
+        4,
+        8,
+        5,
+        5
+      ],
+      "followUp": "Compare new fissures per shift and task tolerance after changing protection. Recheck exposure before escalation."
+    },
+    {
+      "id": "sim-003",
+      "topic": "Annular plaque · modified morphology",
+      "score": 68,
+      "band": "Substantial revision",
+      "points": [
+        17,
+        9,
+        7,
+        8,
+        7,
+        4,
+        7,
+        5,
+        4
+      ],
+      "followUp": "Record margin spread and new sites. Broken hairs prompt scalp workup."
+    },
+    {
+      "id": "sim-004",
+      "topic": "Psoriasis · burden",
+      "score": 69,
+      "band": "Substantial revision",
+      "points": [
+        16,
+        10,
+        7,
+        8,
+        7,
+        4,
+        8,
+        5,
+        4
+      ],
+      "followUp": "Compare rehearsal duration, cracks and validated impact. New inflammatory joint symptoms require prompt reassessment."
+    },
+    {
+      "id": "sim-005",
+      "topic": "Diffuse shedding · two timelines",
+      "score": 71,
+      "band": "Substantial revision",
+      "points": [
+        18,
+        10,
+        7,
+        8,
+        8,
+        4,
+        7,
+        5,
+        4
+      ],
+      "followUp": "Track shedding and central density independently. Focal inflammatory change reopens diagnosis."
+    },
+    {
+      "id": "sim-006",
+      "topic": "Childhood itch · contact network",
+      "score": 69,
+      "band": "Substantial revision",
+      "points": [
+        16,
+        10,
+        7,
+        8,
+        7,
+        5,
+        7,
+        5,
+        4
+      ],
+      "followUp": "Review new lesions, contact timing and actual application before labelling resistance."
+    },
+    {
+      "id": "sim-007",
+      "topic": "Facial erythema · ocular safety",
+      "score": 70,
+      "band": "Substantial revision",
+      "points": [
+        18,
+        10,
+        7,
+        7,
+        7,
+        4,
+        8,
+        5,
+        4
+      ],
+      "followUp": "Review eye symptoms independently of flushing. New visual symptoms override routine review."
+    },
+    {
+      "id": "sim-008",
+      "topic": "Nail dystrophy · sampling",
+      "score": 70,
+      "band": "Substantial revision",
+      "points": [
+        18,
+        10,
+        6,
+        8,
+        8,
+        5,
+        7,
+        4,
+        4
+      ],
+      "followUp": "Track proximal clear growth and pressure. Reassess persistent dystrophy before repeating systemic therapy."
+    },
+    {
+      "id": "sim-009",
+      "topic": "Recurrent wheals · phenotype",
+      "score": 69,
+      "band": "Substantial revision",
+      "points": [
+        18,
+        10,
+        6,
+        8,
+        7,
+        4,
+        7,
+        5,
+        4
+      ],
+      "followUp": "Review a weekly wheal and itch diary. Fixed painful lesions trigger reassessment."
+    },
+    {
+      "id": "sim-010",
+      "topic": "Suspected epidermal necrolysis",
+      "score": 70,
+      "band": "Substantial revision",
+      "points": [
+        18,
+        11,
+        6,
+        8,
+        6,
+        6,
+        7,
+        4,
+        4
+      ],
+      "followUp": "Track receipt by emergency team and specialist review. Subsequent allergy assessment must retain uncertainty."
+    },
+    {
+      "id": "sim-011",
+      "topic": "Changing pigmented lesion",
+      "score": 73,
+      "band": "Substantial revision",
+      "points": [
+        19,
+        10,
+        7,
+        8,
+        7,
+        5,
+        9,
+        4,
+        4
+      ],
+      "followUp": "Name an owner for appointment and pathology tracking. Missed appointment triggers active contact."
+    },
+    {
+      "id": "sim-012",
+      "topic": "Inflammatory scalp · child",
+      "score": 75,
+      "band": "Substantial revision",
+      "points": [
+        18,
+        11,
+        7,
+        8,
+        8,
+        6,
+        8,
+        5,
+        4
+      ],
+      "followUp": "Reassess pain, spread and mycological response. Worsening swelling needs prompt review."
+    }
+  ],
+  "findings": [
+    {
+      "simulation": "sim-001",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Acne · treatment exposure",
+      "evidence": [
+        "AC",
+        "NG",
+        "AD",
+        "BW",
+        "DU"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Select German label and reproductive safety wording.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C001",
+      "severity": "P1",
+      "location": "sprechstunde/simulations/sim-001.mjs:26",
+      "current": {
+        "de": "Komedonen sprechen für Akne. Das Brennen kann zusätzlich auf eine Reizung hinweisen. Zwei Abende pro Woche nur auf einzelnen Stellen belegen noch kein Therapieversagen. Topika gehören auf das gesamte zu Akne neigende Areal, der Erfolg wird nach etwa zwölf Wochen beurteilt. Der Wirkstoff ist noch unbekannt.",
+        "tr": "Komedonlar akneyi destekler. Yanma, eşlik eden tahrişe bağlı olabilir. Haftada iki akşam yalnızca birkaç noktaya sürmek tedavinin başarısız olduğunu göstermez. Topikal ilaç akneye yatkın bölgenin tamamına uygulanır, yanıt yaklaşık on iki haftada değerlendirilir. Etken madde henüz bilinmiyor.",
+        "en": "Comedones favour acne. The stinging may point to additional irritation. Two evenings a week on single spots do not show that treatment has failed. Topicals belong on the whole acne-prone area and response is judged at about twelve weeks. The ingredient is still unknown."
+      },
+      "problem": "No demonstrated failure is sound. A weekly pattern is inferred from one week. Cannot distinguish a wash, leave-on or non-drug. A product review choice never returns the pack.",
+      "consequence": "A wash could be treated as a leave-on.",
+      "correction": "Expose a pack check and unresolved fallback. Compare instructions with actual exposure before field advice.",
+      "acceptance": "With an unknown bottle, omit product instructions. With AD plus pregnancy planning, interrupt routine use."
+    },
+    {
+      "simulation": "sim-001",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Acne · treatment exposure",
+      "evidence": [
+        "AC",
+        "NG",
+        "AD",
+        "BW",
+        "DU"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L001",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-001.mjs:8",
+      "current": {
+        "de": "Zweimal abends, nur auf die roten Stellen.",
+        "tr": "İki akşam, sadece kızaran yerlere sürdüm.",
+        "en": "Twice at night, just on the red spots."
+      },
+      "problem": "EN ambiguous count. DE storage is not dispensing in q02.",
+      "consequence": "Frequency may be doubled",
+      "correction": {
+        "de": "Letzte Woche an zwei Abenden, nur auf die roten Stellen. Die Tube habe ich seit drei Wochen.",
+        "tr": "Geçen hafta iki ayrı akşam sadece kızaran yerlere sürdüm. Tüp üç haftadır bende.",
+        "en": "On two evenings last week, just on the red spots. I’ve had the tube for three weeks."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — EN ambiguous count. DE storage is not dispensing in q02."
+    },
+    {
+      "simulation": "sim-002",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Hand eczema · occupational exposure",
+      "evidence": [
+        "HE"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Choose occupation-specific patch series and workplace pathway.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C002",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-002.mjs:17",
+      "current": {
+        "de": "Epikutantest mit Berufsbezug planen",
+        "tr": "Mesleki maruziyete göre yama testi planla",
+        "en": "Plan occupational patch testing"
+      },
+      "problem": "Occupational link remains a hypothesis. Patch testing is an endpoint rather than an interpretation task.",
+      "consequence": "Learner could assign causality from a test or a weekend.",
+      "correction": "Return a shift log and product list. Ask how to interpret a positive test without matching exposure.",
+      "acceptance": "Positive unrelated allergen never becomes occupational cause. Request longer absence and exposure mapping."
+    },
+    {
+      "simulation": "sim-002",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Hand eczema · occupational exposure",
+      "evidence": [
+        "HE"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L002",
+      "severity": "P3",
+      "location": "sprechstunde/simulations/sim-002.mjs:10",
+      "current": {
+        "de": "Seit fünf Monaten. Am Wochenende kaum anders.",
+        "tr": "Beş aydır var. Hafta sonu pek değişmiyor.",
+        "en": "Five months ago. Weekends make little difference."
+      },
+      "problem": "Agreement, but elapsed duration and work-free comparison are compressed.",
+      "consequence": "Duration is harder to elicit",
+      "correction": {
+        "de": "Seit fünf Monaten. Auch am Wochenende wird es kaum besser.",
+        "tr": "Beş aydır böyle. Hafta sonları da pek düzelmiyor.",
+        "en": "It’s been five months. It barely improves at weekends."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Agreement, but elapsed duration and work-free comparison are compressed."
+    },
+    {
+      "simulation": "sim-003",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Annular plaque · modified morphology",
+      "evidence": [
+        "TI",
+        "TX",
+        "IN",
+        "TC"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Validate sampling protocol and escalation cues.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C003",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-003.mjs:26",
+      "current": {
+        "de": "Randständige Schuppung und Ausbreitung lenken den Verdacht auf eine Tinea corporis. Ein nummuläres Ekzem bleibt möglich. Das Kortison kann die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Die mykologische Untersuchung klärt, ob eine antimykotische Behandlung begründet ist.",
+        "tr": "Kenardaki skuam ve lezyonun genişlemesi tinea korporis şüphesini öne çıkarır. Nümmüler egzama yine de olasıdır. Kortizon tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Antifungal tedavinin gerekli olup olmadığını mikolojik inceleme gösterir.",
+        "en": "Peripheral scale and spread raise suspicion of tinea corporis. Discoid eczema remains possible. The steroid can mask the typical scale. Contact does not prove transmission. Mycology shows whether antifungal treatment is justified."
+      },
+      "problem": "Fungal suspicion justified. Mycology framed as binary arbiter. No specimen quality or discordance branch. No explanation of why timing of sampling matters.",
+      "consequence": "A nondiagnostic sample could be mistaken for exclusion.",
+      "correction": "Add an inadequate specimen option and ask what can still be inferred.",
+      "acceptance": "Inadequate scale prompts review of sampling and extent, without declaring eczema."
+    },
+    {
+      "simulation": "sim-003",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Annular plaque · modified morphology",
+      "evidence": [
+        "TI",
+        "TX",
+        "IN",
+        "TC"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L003",
+      "severity": "P3",
+      "location": "sprechstunde/simulations/sim-003.mjs:10",
+      "current": {
+        "de": "Eine alte Kortisoncreme, die Stärke weiß ich nicht.",
+        "tr": "Eski bir kortizonlu krem, gücünü bilmiyorum.",
+        "en": "An old steroid cream of unknown strength."
+      },
+      "problem": "Patient sounds like a pharmacology report in English.",
+      "consequence": "Patient voice sounds rehearsed",
+      "correction": {
+        "de": "Eine alte Kortisoncreme. Wie stark sie ist, weiß ich nicht.",
+        "tr": "Eski bir kortizonlu krem. Ne kadar güçlü olduğunu bilmiyorum.",
+        "en": "An old steroid cream. I don’t know how strong it is."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Patient sounds like a pharmacology report in English."
+    },
+    {
+      "simulation": "sim-004",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Psoriasis · burden",
+      "evidence": [
+        "PS",
+        "PA",
+        "HE"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Confirm special-site criteria and arthritis pathway.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C004",
+      "severity": "P1",
+      "location": "sprechstunde/simulations/sim-004.mjs:26",
+      "current": {
+        "de": "Ellenbogen und Nägel passen zu Psoriasis. An den Fingern kann zusätzlich ein Handekzem bestehen. Für die Einstufung fehlen Gesamtausdehnung und Lebensqualität. Auch eine kleine Fläche kann als mittelschwer bis schwer gelten, wenn sichtbare Areale, Handflächen oder mehrere Fingernägel ausgeprägt betroffen sind. Nagelbefall ist mit einem höheren Risiko für Psoriasisarthritis verbunden.",
+        "tr": "Dirsek ve tırnak bulguları psoriazisle uyumlu. Parmaklarda ayrıca el egzaması bulunabilir. Şiddeti belirlemek için toplam alan ve yaşam kalitesi eksik. Görünür bölgeler, avuç içleri veya birden fazla el tırnağı belirgin tutulmuşsa küçük bir alan da orta-ağır sayılabilir. Tırnak tutulumu daha yüksek psoriatik artrit riskiyle ilişkilidir.",
+        "en": "Elbows and nails fit psoriasis. Hand eczema may also be present on the fingers. Overall extent and quality of life are missing for grading. A small area can still count as moderate to severe when visible sites, palms or several fingernails are markedly affected. Nail involvement is associated with a higher risk of psoriatic arthritis."
+      },
+      "problem": "Upgrade wording loses the nail phenotype criterion. No measured involvement or functional grading returned. DLQI option never elicits an answer.",
+      "consequence": "Isolated pits could trigger unjustified upgrading.",
+      "correction": "Name onycholysis or onychodystrophy of at least two fingernails. Assess visible areas and palms separately.",
+      "acceptance": "Pits alone do not satisfy the cited nail rule. Record functional burden separately."
+    },
+    {
+      "simulation": "sim-004",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Psoriasis · burden",
+      "evidence": [
+        "PS",
+        "PA",
+        "HE"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L004",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-004.mjs:26",
+      "current": {
+        "de": "Ellenbogen und Nägel passen zu Psoriasis. An den Fingern kann zusätzlich ein Handekzem bestehen. Für die Einstufung fehlen Gesamtausdehnung und Lebensqualität. Auch eine kleine Fläche kann als mittelschwer bis schwer gelten, wenn sichtbare Areale, Handflächen oder mehrere Fingernägel ausgeprägt betroffen sind. Nagelbefall ist mit einem höheren Risiko für Psoriasisarthritis verbunden.",
+        "tr": "Dirsek ve tırnak bulguları psoriazisle uyumlu. Parmaklarda ayrıca el egzaması bulunabilir. Şiddeti belirlemek için toplam alan ve yaşam kalitesi eksik. Görünür bölgeler, avuç içleri veya birden fazla el tırnağı belirgin tutulmuşsa küçük bir alan da orta-ağır sayılabilir. Tırnak tutulumu daha yüksek psoriatik artrit riskiyle ilişkilidir.",
+        "en": "Elbows and nails fit psoriasis. Hand eczema may also be present on the fingers. Overall extent and quality of life are missing for grading. A small area can still count as moderate to severe when visible sites, palms or several fingernails are markedly affected. Nail involvement is associated with a higher risk of psoriatic arthritis."
+      },
+      "problem": "Several can be read as three or more. The Turkish count alone omits morphology.",
+      "consequence": "Threshold may drift by language",
+      "correction": {
+        "de": "Das Nagelkriterium betrifft Onycholyse oder Onychodystrophie an mindestens zwei Fingernägeln.",
+        "tr": "Tırnak ölçütü en az iki el tırnağında onikoliz veya onikodistrofi olmasıdır.",
+        "en": "The nail criterion is onycholysis or onychodystrophy of at least two fingernails."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Several can be read as three or more. The Turkish count alone omits morphology."
+    },
+    {
+      "simulation": "sim-005",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Diffuse shedding · two timelines",
+      "evidence": [
+        "TE",
+        "TR",
+        "DH"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Choose thresholds for specialist review and an appropriate population for trichoscopy.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C005",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-005.mjs:18",
+      "current": {
+        "de": "Hinweise auf Eisenmangel oder Schilddrüsenstörung erfragen",
+        "tr": "Demir eksikliği ve tiroit belirtilerini sorgula",
+        "en": "Ask about iron deficiency and thyroid symptoms"
+      },
+      "problem": "No route for conflicting examination or history. Tests offered without indications returning from history.",
+      "consequence": "Testing may become a reflex panel.",
+      "correction": "Offer dietary and medication history before selecting focused iron or thyroid assessment. Allow deferral with justification.",
+      "acceptance": "A negative targeted history does not manufacture a deficiency. Compare two separate outcome measures."
+    },
+    {
+      "simulation": "sim-005",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Diffuse shedding · two timelines",
+      "evidence": [
+        "TE",
+        "TR",
+        "DH"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L005",
+      "severity": "P3",
+      "location": "sprechstunde/simulations/sim-005.mjs:12",
+      "current": {
+        "de": "Er wird schon seit zwei Jahren breiter.",
+        "tr": "İki yıldır genişliyor.",
+        "en": "It’s been widening for two years."
+      },
+      "problem": "Clarify what has widened rather than relying on the previous sentence.",
+      "consequence": "Anatomical reference unclear in isolation",
+      "correction": {
+        "de": "Mein Scheitel wird seit zwei Jahren breiter.",
+        "tr": "Saçımı ayırdığım çizgi iki yıldır genişliyor.",
+        "en": "My parting has been getting wider for two years."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Clarify what has widened rather than relying on the previous sentence."
+    },
+    {
+      "simulation": "sim-006",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Childhood itch · contact network",
+      "evidence": [
+        "IA",
+        "RK"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Confirm local contact rules and paediatric product selection.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C006",
+      "severity": "P1",
+      "location": "sprechstunde/simulations/sim-006.mjs:26",
+      "current": {
+        "de": "Juckreiz, typische Verteilung und die juckende Schwester machen eine Skabies wahrscheinlich. Nach den IACS-Kriterien wäre das eine klinische, keine gesicherte Diagnose. Trockene Beugen passen auch zu einem atopischen Ekzem, beides kann zusammen vorkommen. Nächtlicher Juckreiz allein trennt sie nicht.",
+        "tr": "Kaşıntı, tipik dağılım ve ablasının da kaşınması uyuzu olası kılar. IACS ölçütlerine göre bu, kesinleşmiş değil klinik bir tanı olurdu. Kıvrımlardaki kuruluk atopik egzama ile de uyumludur, ikisi birlikte bulunabilir. Gece kaşıntısı tek başına ayırt ettirmez.",
+        "en": "Itch, a typical distribution and an itchy sister make scabies likely. Under the IACS criteria this would be a clinical, not a confirmed, diagnosis. Dry creases also fit atopic eczema, and the two can coexist. Night itch alone does not separate them."
+      },
+      "problem": "B3 is conditional on alternatives being less likely. Missing a branch for inaccessible contact history. Skipping the sister still yields a B3 narrative.",
+      "consequence": "A skipped question becomes apparent diagnostic evidence.",
+      "correction": "Make H1 and H2 explicit and compare competing eczema. Separate clinical B3 from confirmed A3.",
+      "acceptance": "Suppress B3 from learner assessment without H2. State what new information the full case supplies."
+    },
+    {
+      "simulation": "sim-006",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Childhood itch · contact network",
+      "evidence": [
+        "IA",
+        "RK"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L006",
+      "severity": "P3",
+      "location": "sprechstunde/simulations/sim-006.mjs:10",
+      "current": {
+        "de": "Seine Schwester schläft oft bei ihm. Sie kratzt sich jetzt auch.",
+        "tr": "Ablası sık sık yanında uyuyor. O da kaşınmaya başladı.",
+        "en": "His sister often shares his bed. She’s itchy too."
+      },
+      "problem": "Turkish specifies an older sibling. German leaves bed sharing less explicit.",
+      "consequence": "Sibling age enters the record without a source",
+      "correction": {
+        "de": "Seine Schwester schläft oft mit ihm im selben Bett. Sie hat jetzt auch Juckreiz.",
+        "tr": "Kız kardeşiyle sık sık aynı yatakta uyuyorlar. O da kaşınmaya başladı.",
+        "en": "His sister often shares his bed. She’s itchy now too."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Turkish specifies an older sibling. German leaves bed sharing less explicit."
+    },
+    {
+      "simulation": "sim-007",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Facial erythema · ocular safety",
+      "evidence": [
+        "RO",
+        "REG",
+        "EY"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Renew guideline and approve local acute eye pathway.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C007",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-007.mjs:12",
+      "current": {
+        "de": "Abends sandig. Keine Schmerzen, ich sehe normal.",
+        "tr": "Akşamları kum kaçmış gibi. Ağrı yok, normal görüyorum.",
+        "en": "Gritty by evening. No pain or change in vision."
+      },
+      "problem": "Declining vision exists only as an optional hypothetical. No new route for a red eye.",
+      "consequence": "Learner cannot demonstrate triage competence.",
+      "correction": "Ask separately about sudden visual loss, pain and photophobia. Allow emergency exit before skin care.",
+      "acceptance": "Sudden vision loss routes immediately. Grittiness alone does not imply keratitis."
+    },
+    {
+      "simulation": "sim-007",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Facial erythema · ocular safety",
+      "evidence": [
+        "RO",
+        "REG",
+        "EY"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L007",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-007.mjs:12",
+      "current": {
+        "de": "Abends sandig. Keine Schmerzen, ich sehe normal.",
+        "tr": "Akşamları kum kaçmış gibi. Ağrı yok, normal görüyorum.",
+        "en": "Gritty by evening. No pain or change in vision."
+      },
+      "problem": "By evening can imply worsening. The history establishes occurrence only.",
+      "consequence": "Progression could be inferred",
+      "correction": {
+        "de": "Abends habe ich ein Sandgefühl. Keine Schmerzen, ich sehe wie sonst.",
+        "tr": "Akşamları gözüme kum kaçmış gibi oluyor. Ağrı yok, her zamanki gibi görüyorum.",
+        "en": "My eyes feel gritty in the evening. No pain and my vision is unchanged."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — By evening can imply worsening. The history establishes occurrence only."
+    },
+    {
+      "simulation": "sim-008",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Nail dystrophy · sampling",
+      "evidence": [
+        "ON",
+        "TB",
+        "TI"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve local lab sampling and product-specific monitoring.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C008",
+      "severity": "P1",
+      "location": "sprechstunde/simulations/sim-008.mjs:26",
+      "current": {
+        "de": "Eine Onychomykose ist möglich. Druckschäden und Nagelpsoriasis können ähnlich aussehen. Schuppung am Fuß stützt den Verdacht, belegt aber keinen Nagelbefall. Vor einer antimykotischen Therapie sollte der Erreger am Nagel nachgewiesen werden, vor Tabletten ist das zwingend. Eine antimykotische Vorbehandlung kann die Kultur falsch negativ machen, danach wurde noch nicht gefragt.",
+        "tr": "Onikomikoz olasıdır. Basıya bağlı hasar ve tırnak psoriazisi benzer görünebilir. Ayaktaki skuam şüpheyi artırır ama tırnak tutulumunu kanıtlamaz. Antifungal tedaviden önce etkenin tırnakta gösterilmesi önerilir, tablet tedavisinden önce ise zorunludur. Önceden kullanılan antifungal kültürü yanlış negatif yapabilir, bu henüz sorulmadı.",
+        "en": "Onychomycosis is possible. Pressure damage and nail psoriasis can look similar. Foot scale adds suspicion but does not prove nail infection. The organism should be demonstrated in the nail before antifungal treatment, and must be before tablets. Previous antifungal use can make culture falsely negative and has not been asked about yet."
+      },
+      "problem": "Cannot explore pretreatment despite explicit conclusion. Learner cannot correct the stated omission.",
+      "consequence": "A negative after pretreatment could falsely settle the case.",
+      "correction": "Add lacquer name, application dates and sampling site before interpreting culture. Document liver risk only if systemic therapy considered.",
+      "acceptance": "Prior lacquer opens specimen caveat. No systemic suggestion from foot scale alone."
+    },
+    {
+      "simulation": "sim-008",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Nail dystrophy · sampling",
+      "evidence": [
+        "ON",
+        "TB",
+        "TI"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L008",
+      "severity": "P3",
+      "location": "sprechstunde/simulations/sim-008.mjs:8",
+      "current": {
+        "de": "Seit einem Jahr Sicherheitsschuhe. Rechts drücken sie.",
+        "tr": "Bir yıldır iş ayakkabısı giyiyorum. Sağ taraf sıkıyor.",
+        "en": "Safety boots for a year. The right one pinches."
+      },
+      "problem": "Turkish omits protective footwear specificity.",
+      "consequence": "Exposure histories lose detail",
+      "correction": {
+        "de": "Seit einem Jahr trage ich Sicherheitsschuhe. Der rechte drückt.",
+        "tr": "Bir yıldır koruyucu iş ayakkabısı giyiyorum. Sağ teki sıkıyor.",
+        "en": "I’ve worn safety shoes for a year. The right one pinches."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Turkish omits protective footwear specificity."
+    },
+    {
+      "simulation": "sim-009",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Recurrent wheals · phenotype",
+      "evidence": [
+        "UR",
+        "UV",
+        "URF"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Confirm angioedema triage and limits of baseline workup.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C009",
+      "severity": "P1",
+      "location": "sprechstunde/simulations/sim-009.mjs:11",
+      "current": {
+        "de": "Gibt es feste Auslöser oder Schwellungen im Mund?",
+        "tr": "Belirli bir tetikleyici veya ağız içinde şişme oldu mu?",
+        "en": "Any consistent triggers or swelling inside your mouth?"
+      },
+      "problem": "Two durations distinguished correctly. Baseline workup lacks phenotype-specific choices. Diary never distinguishes activity from attribution.",
+      "consequence": "Other angioedema may go unexplored in handover.",
+      "correction": "Separate location and duration of swelling from reproducibility. Document only the specific oral negative.",
+      "acceptance": "Denying oral swelling leaves eyelid and lip history unknown. Isolated swelling exits wheal score route."
+    },
+    {
+      "simulation": "sim-009",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Recurrent wheals · phenotype",
+      "evidence": [
+        "UR",
+        "UV",
+        "URF"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L009",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-009.companion.mjs:19",
+      "current": {
+        "de": "Rumpf: blassrote, erhabene Plaques ohne Schuppung, keine Purpura. Angioödem nicht berichtet. Anamnestisch seit neun Wochen fast täglich, Einzelläsion etwa zwei Stunden, rückstandslos. Auslöser offen.",
+        "tr": "Gövde: soluk kırmızı, kabarık, skuamsız plaklar, purpura yok. Anjiyoödem tarif edilmiyor. Öyküde dokuz haftadır neredeyse her gün, tek lezyon yaklaşık iki saatte iz bırakmadan kayboluyor. Tetikleyici belirsiz.",
+        "en": "Trunk: pale red raised plaques without scale, no purpura. No angioedema reported. By history, almost daily for nine weeks, individual lesions lasting about two hours and leaving no trace. Trigger unclear."
+      },
+      "problem": "All documentation broadens a mouth-only question. EN q03 also narrows meals to dinner.",
+      "consequence": "Unknown sites become apparent negatives",
+      "correction": {
+        "de": "Keine Schwellung im Mund berichtet. Andere Lokalisationen nicht erfragt.",
+        "tr": "Ağız içinde şişlik tarif edilmiyor. Diğer bölgeler sorgulanmadı.",
+        "en": "No swelling inside the mouth reported. Other sites were not explored."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — All documentation broadens a mouth-only question. EN q03 also narrows meals to dinner."
+    },
+    {
+      "simulation": "sim-010",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Suspected epidermal necrolysis",
+      "evidence": [
+        "EN",
+        "DA",
+        "GB"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Agree emergency routing and essential medication handover.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C010",
+      "severity": "P1",
+      "location": "sprechstunde/simulations/sim-010.mjs:18",
+      "current": {
+        "de": "Alle verdächtigen Mittel stoppen und Einnahmefolge sichern",
+        "tr": "Şüpheli tüm ilaçları kes, kullanım sırasını belgele",
+        "en": "Stop all suspect medicines and record drug timing"
+      },
+      "problem": "No rehearsal of simultaneous tasks. Same response after isolated medication task or emergency action.",
+      "consequence": "Selecting only medication review appears complete until debrief.",
+      "correction": "Make transfer invariant before selecting parallel work. Ask what cannot wait and which drug timings remain unclear.",
+      "acceptance": "Choosing a03 alone prompts a transfer omission without delaying care. No culprit is automatically labelled."
+    },
+    {
+      "simulation": "sim-010",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Suspected epidermal necrolysis",
+      "evidence": [
+        "EN",
+        "DA",
+        "GB"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L010",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-010.companion.mjs:19",
+      "current": {
+        "de": "Stamm: druckschmerzhafte livide Makulae, rasche Ausbreitung berichtet. Mundschleimhaut: Erosionen. Konjunktiven gerötet. Nikolski-Zeichen, betroffene Körperoberfläche und Genitalschleimhaut nicht dokumentiert. Anamnestisch Antibiotikum seit neun Tagen, Schmerzmittel seit gestern.",
+        "tr": "Gövde: dokunmakla ağrılı morumsu maküller, hızlı yayılım tarif ediliyor. Ağız mukozası: erozyonlar. Konjonktival hiperemi. Nikolsky belirtisi, tutulan vücut yüzeyi ve genital mukoza kaydedilmemiş. Öyküde dokuz gündür antibiyotik, dünden beri ağrı kesici.",
+        "en": "Trunk: tender dusky macules, rapid spread reported. Oral mucosa: erosions. Conjunctival injection. Nikolsky sign, body surface area and genital mucosa not recorded. By history, antibiotic for nine days, painkiller since yesterday."
+      },
+      "problem": "Since implies continuation. A start date is not a last dose.",
+      "consequence": "Continued dosing could be inferred",
+      "correction": {
+        "de": "Antibiotikabeginn vor neun Tagen, Analgetikum gestern begonnen. Letzte Einnahmen offen.",
+        "tr": "Antibiyotiğe dokuz gün önce, ağrı kesiciye dün başlanmış. Son dozlar bilinmiyor.",
+        "en": "Antibiotic started nine days ago, analgesic yesterday. Last doses unknown."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Since implies continuation. A start date is not a last dose."
+    },
+    {
+      "simulation": "sim-011",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Changing pigmented lesion",
+      "evidence": [
+        "MM",
+        "NC"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Confirm local referral process and exceptions to complete excision.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C011",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-011.mjs:17",
+      "current": {
+        "de": "Dringliche Abklärung mit Hinweis auf die Veränderung veranlassen",
+        "tr": "Değişim öyküsüyle öncelikli değerlendirme iste",
+        "en": "Flag the evolution for expedited assessment"
+      },
+      "problem": "No branch for conflicting dermoscopy or lost referral. Three versions of referral rarely discriminate judgement.",
+      "consequence": "Learner can recognise referral vocabulary without explaining the procedure.",
+      "correction": "Fix urgency, then choose the key handover discriminator or biopsy purpose. Keep diagnosis unknown.",
+      "acceptance": "Require justification despite small size. No staging interval before pathology."
+    },
+    {
+      "simulation": "sim-011",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Changing pigmented lesion",
+      "evidence": [
+        "MM",
+        "NC"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L011",
+      "severity": "P3",
+      "location": "sprechstunde/simulations/sim-011.companion.mjs:19",
+      "current": {
+        "de": "Wade, Seite nicht dokumentiert: flache pigmentierte Läsion, 5 mm, überwiegend homogen hellbraun, an einem Pol dunkler und unregelmäßig begrenzt. Dermatoskopie ausstehend. Anamnestisch Größenzunahme seit dem Frühjahr, keine Blutung, kein Juckreiz, kein verwertbares Vorbild.",
+        "tr": "Baldır, taraf kaydedilmemiş: yassı pigmentli lezyon, 5 mm, çoğu homojen açık kahverengi, bir kutbunda daha koyu ve düzensiz sınırlı. Dermoskopi yapılmadı. Öyküde ilkbahardan beri büyüme, kanama ve kaşıntı yok, karşılaştırmaya uygun eski görüntü yok.",
+        "en": "Calf, side not recorded: flat pigmented lesion, 5 mm, mostly uniform light brown, darker and irregularly bordered at one pole. Dermoscopy outstanding. By history, enlarging since spring, no bleeding, no itch, no usable earlier image."
+      },
+      "problem": "Vorbild is not a prior photograph. Keep the same uncertainty.",
+      "consequence": "Prior comparison sounds like a role model",
+      "correction": {
+        "de": "Keine verwertbare Voraufnahme zum Größenvergleich.",
+        "tr": "Boyut karşılaştırmasına uygun eski fotoğraf yok.",
+        "en": "No usable prior photograph for size comparison."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — Vorbild is not a prior photograph. Keep the same uncertainty."
+    },
+    {
+      "simulation": "sim-012",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Inflammatory scalp · child",
+      "evidence": [
+        "TC",
+        "TI"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Verify current paediatric access, monitoring and consent.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "C012",
+      "severity": "P1",
+      "location": "sprechstunde/simulations/sim-012.mjs:26",
+      "current": {
+        "de": "Haarbruch und fokale Ausdünnung mit Schuppung sprechen für eine mögliche Tinea capitis. Seborrhoisches Ekzem und Psoriasis können ebenfalls schuppen. Eine Alopecia areata schuppt meist nicht. Tierkontakt belegt keine Übertragung. Mikroskopie sowie Kultur oder PCR klären den Verdacht, der Erreger bestimmt die Wahl des Mittels.",
+        "tr": "Saç kırılması ve skuamla birlikte sınırlı seyrelme tinea kapitisi düşündürür. Seboreik dermatit ve psoriazis de skuam yapabilir. Alopesi areata genellikle skuam yapmaz. Hayvan teması bulaşı kanıtlamaz. Mikroskopi ile kültür veya PCR şüpheyi netleştirir, ilaç seçimini etken belirler.",
+        "en": "Broken hairs and focal thinning with scale raise suspicion of tinea capitis. Seborrhoeic dermatitis and psoriasis can also scale. Alopecia areata usually does not. Animal contact does not prove transmission. Microscopy with culture or PCR clarifies the suspicion, and the organism determines the choice of drug."
+      },
+      "problem": "Organism guides selection but is not its sole determinant. No path to severe inflammatory presentation. Does not test sampling versus waiting for culture.",
+      "consequence": "Learner could wait for a culture in severe inflammation.",
+      "correction": "Separate specimen collection from permission to start. Add severity, licence and medication review before organism-based choice.",
+      "acceptance": "Boggy painful swelling triggers prompt sampling and early treatment discussion without requiring species first."
+    },
+    {
+      "simulation": "sim-012",
+      "module": "Sprechstunde",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "topic": "Inflammatory scalp · child",
+      "evidence": [
+        "TC",
+        "TI"
+      ],
+      "confidence": "High for observed text, moderate for predicted learner effect",
+      "decision": "Approve equivalent patient or clinical register and uncertainty.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "id": "L012",
+      "severity": "P2",
+      "location": "sprechstunde/simulations/sim-012.mjs:26",
+      "current": {
+        "de": "Haarbruch und fokale Ausdünnung mit Schuppung sprechen für eine mögliche Tinea capitis. Seborrhoisches Ekzem und Psoriasis können ebenfalls schuppen. Eine Alopecia areata schuppt meist nicht. Tierkontakt belegt keine Übertragung. Mikroskopie sowie Kultur oder PCR klären den Verdacht, der Erreger bestimmt die Wahl des Mittels.",
+        "tr": "Saç kırılması ve skuamla birlikte sınırlı seyrelme tinea kapitisi düşündürür. Seboreik dermatit ve psoriazis de skuam yapabilir. Alopesi areata genellikle skuam yapmaz. Hayvan teması bulaşı kanıtlamaz. Mikroskopi ile kültür veya PCR şüpheyi netleştirir, ilaç seçimini etken belirler.",
+        "en": "Broken hairs and focal thinning with scale raise suspicion of tinea capitis. Seborrhoeic dermatitis and psoriasis can also scale. Alopecia areata usually does not. Animal contact does not prove transmission. Microscopy with culture or PCR clarifies the suspicion, and the organism determines the choice of drug."
+      },
+      "problem": "All versions make species sound sufficient to select treatment.",
+      "consequence": "Other safety checks appear secondary",
+      "correction": {
+        "de": "Die Erregerart lenkt die Auswahl. Alter, Zulassung und Wechselwirkungen sind mitentscheidend.",
+        "tr": "Etken seçime yön verir. Yaş, ruhsat durumu ve etkileşimler de değerlendirilir.",
+        "en": "Species guides selection alongside age, authorisation and interactions."
+      },
+      "acceptance": "Back-translate all three versions. Preserve this distinction — All versions make species sound sufficient to select treatment."
+    },
+    {
+      "module": "Sprechstunde",
+      "simulation": "all",
+      "topic": "Decision feedback",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "confidence": "High",
+      "evidence": [
+        "REPLAY"
+      ],
+      "decision": "Define minimum observable reasoning, separately for emergency cases.",
+      "id": "E01",
+      "severity": "P1",
+      "location": "sprechstunde/shared/contract.mjs:105",
+      "current": "model.feedback = d.feedback[lang]",
+      "problem": "No action, reason or omission changes the reflection or discussion.",
+      "consequence": "Dangerous omissions and careful reasoning receive identical teaching.",
+      "correction": "Return an omission, a reason-specific challenge and an alternative trade-off without a correctness key.",
+      "acceptance": "Compare a01/r01 and a03/r03 with high confidence. Demand a different specific challenge."
+    },
+    {
+      "module": "Sprechstunde",
+      "simulation": "all",
+      "topic": "Decision feedback",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "confidence": "High",
+      "evidence": [
+        "REPLAY"
+      ],
+      "decision": "Define minimum observable reasoning, separately for emergency cases.",
+      "id": "E02",
+      "severity": "P2",
+      "location": "sprechstunde/engine/encounter.mjs:29",
+      "current": "check(stage === 'history', at + ' stage')",
+      "problem": "All twelve visits can be read without history.",
+      "consequence": "A fully populated model note can be mistaken for elicited history.",
+      "correction": "Mark full-case facts separately from what was asked. Invite a targeted revisit after examination.",
+      "acceptance": "Skip q02 and show it as unasked, including in documentation. Do not block emergency transfer."
+    },
+    {
+      "module": "Sprechstunde",
+      "simulation": "all",
+      "topic": "Decision feedback",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "confidence": "High",
+      "evidence": [
+        "REPLAY"
+      ],
+      "decision": "Define minimum observable reasoning, separately for emergency cases.",
+      "id": "E03",
+      "severity": "P2",
+      "location": "sprechstunde/ui/index.mjs:257",
+      "current": "buildRadioFieldset(doc, t.actionLegend",
+      "problem": "Exclusive action cannot express parallel care.",
+      "consequence": "Complementary tasks look mutually exclusive.",
+      "correction": "Ask which task takes priority and which proceeds concurrently.",
+      "acceptance": "For sim-010 accept transfer plus parallel vitals and medicine reconciliation."
+    },
+    {
+      "module": "Praxis · treatment reference",
+      "simulation": "sim-010",
+      "topic": "Emergency destination",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "confidence": "High",
+      "evidence": [
+        "EN"
+      ],
+      "decision": "Approve local escalation criteria and receiving contacts.",
+      "id": "X01",
+      "severity": "P1",
+      "location": "praxis-treatments-b3.js:73",
+      "current": "SJS/TEN ein lebensbedrohlicher Notfall mit sofortiger Behandlung auf Intensiv-/Verbrennungsstation.",
+      "problem": "Universal destination collapses emergency admission and conditional transfer.",
+      "consequence": "A learner might wait for a specialised bed.",
+      "correction": "Initiate emergency care immediately. Involve intensive care or a burn centre early to determine transfer need and timing.",
+      "acceptance": "Two suspected cases both get immediate assessment. Specialist destination depends on severity and team discussion."
+    },
+    {
+      "module": "Praxis · treatment reference",
+      "simulation": "sim-008",
+      "topic": "Nail dystrophy · sampling",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "confidence": "High",
+      "evidence": [
+        "TB",
+        "CR"
+      ],
+      "decision": "Confirm oral product edition and renal, hepatic and drug checks.",
+      "id": "X02",
+      "severity": "P1",
+      "location": "praxis-treatments-b2.js:19",
+      "current": "Fachinformation · Terbinafin 250 mg",
+      "problem": "The reference key terbinafin_tab resolves to a 10 mg/g cream in the source list at line 180.",
+      "consequence": "The reader checking oral monitoring receives a different dosage form.",
+      "correction": "Bind the tablet citation to the actual oral product information and check hepatic monitoring there.",
+      "acceptance": "Source title, active ingredient, route, strength and formulation must match TB. Reject CR for oral use."
+    },
+    {
+      "module": "Praxis · treatment reference",
+      "simulation": "sim-012",
+      "topic": "Inflammatory scalp · child",
+      "sha": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ],
+      "confidence": "High",
+      "evidence": [
+        "TC"
+      ],
+      "decision": "Verify current German products and import status with pharmacy.",
+      "id": "X03",
+      "severity": "P2",
+      "location": "praxis-treatments-b4.js:344",
+      "current": "bei Kindern je nach Präparat ggf. off-label",
+      "problem": "Generic licence caveat is less precise than the German paediatric indication discussion in sim-012.",
+      "consequence": "A learner may transfer an adult product assumption to a child.",
+      "correction": "State jurisdiction, age, indication and label date before the weight table. Require a separate licence and consent check.",
+      "acceptance": "German child branch distinguishes guideline preference from product approval before dose content."
+    },
+    {
+      "id": "V2-1",
+      "simulation": "sim-001",
+      "module": "Staged Sprechstunde WIP",
+      "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+      "topic": "Staged acne · visit two",
+      "location": "sprechstunde/simulations/sim-001.mjs:182",
+      "severity": "P0",
+      "current": "The obvious choice if isotretinoin is not wanted or reliable contraception is lacking.",
+      "problem": "The return visit favours doxycycline plus continued adapalene/BPO specifically when contraception is unreliable. Pregnancy status is unresolved at follow-up.",
+      "consequence": "A learner can infer that avoiding oral isotretinoin makes this combination safe during possible pregnancy.",
+      "correction": "Remove the shortcut. Establish current status and plans again before either drug. Review concurrent drugs and prior antibiotic exposure.",
+      "acceptance": "With q09 skipped or only a visit-one history, do not label the combination an unconditional alternative. Test pregnancy, planning and unknown separately.",
+      "evidence": [
+        "AB",
+        "DX",
+        "IS"
+      ],
+      "confidence": "High for text or replay, clinical prioritisation provisional",
+      "decision": "Define the return-visit safety gate. Unreliable contraception alone does not establish pregnancy.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ]
+    },
+    {
+      "id": "V2-2",
+      "simulation": "sim-001",
+      "module": "Staged Sprechstunde WIP",
+      "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+      "topic": "Staged acne · visit two",
+      "location": "sprechstunde/simulations/sim-001.mjs:190",
+      "severity": "P1",
+      "current": "die Tuben sind leer",
+      "problem": "Five first-visit regimens collapse into one exposure history, including oral doxycycline alone.",
+      "consequence": "An oral-only history acquires empty tubes. Doxycycline can be added to itself or a stopped topical described as continuing.",
+      "correction": "Carry the actual regimen, duration, interruptions and last doses into the second visit. Reassess before extending antibiotics.",
+      "acceptance": "Compare d02.a02, a03 and a05. No identical continuation text. No implicit tetracycline overlap with isotretinoin.",
+      "evidence": [
+        "AC",
+        "DX",
+        "IS"
+      ],
+      "confidence": "High for text or replay, clinical prioritisation provisional",
+      "decision": "Specify antibiotic exposure ceilings and switching rules.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ]
+    },
+    {
+      "id": "V2-3",
+      "simulation": "sim-001",
+      "module": "Staged Sprechstunde WIP",
+      "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+      "topic": "Staged acne · visit two",
+      "location": "sprechstunde/simulations/sim-001.mjs:55",
+      "severity": "P1",
+      "current": "kein Kinderwunsch",
+      "problem": "q09 denies present pregnancy but does not explicitly answer the planning question. The structured note asserts no plans.",
+      "consequence": "An unanswered contraindication check becomes a negative.",
+      "correction": "Split pregnancy, intent and contraception. Record unanswered fields as unknown.",
+      "acceptance": "Answer present pregnancy only. Plans must remain unknown in all three notes.",
+      "evidence": [
+        "AB",
+        "IS"
+      ],
+      "confidence": "High for text or replay, clinical prioritisation provisional",
+      "decision": "Confirm how to elicit and document reproductive plans.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ]
+    },
+    {
+      "id": "V2-4",
+      "simulation": "sim-001",
+      "module": "Staged Sprechstunde WIP",
+      "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+      "topic": "Staged acne · visit two",
+      "location": "sprechstunde/simulations/sim-001.mjs:160",
+      "severity": "P1",
+      "current": "not: { asked: ['q09'] }",
+      "problem": "The isotretinoin grade uses the final history. Asking q09 after the decision upgrades unsafe to conditional.",
+      "consequence": "The grade credits information unavailable when the choice was made.",
+      "correction": "Snapshot prerequisites at commitment and show later recovery separately.",
+      "acceptance": "Commit d02.a04, then ask q09. Keep original unsafe judgement alongside a late correction.",
+      "evidence": [
+        "IS"
+      ],
+      "confidence": "High for text or replay, clinical prioritisation provisional",
+      "decision": "Distinguish discussing eligibility from initiating a medicine.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ]
+    },
+    {
+      "id": "V2-5",
+      "simulation": "sim-001",
+      "module": "Staged Sprechstunde WIP",
+      "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+      "topic": "Staged acne · visit two",
+      "location": "sprechstunde/simulations/sim-001.mjs:208",
+      "severity": "P1",
+      "current": "Schwangerschaftstests vor und während der Behandlung",
+      "problem": "The dedicated safety statement stops at treatment. It omits post-treatment prevention and testing.",
+      "consequence": "A trainee may end precautions with the last dose.",
+      "correction": "Complete the product-specific prevention programme including the month after treatment and check for tetracyclines.",
+      "acceptance": "Ask the learner about precautions and testing after discontinuation. Require explicit handling of the one-month window.",
+      "evidence": [
+        "IS",
+        "DX"
+      ],
+      "confidence": "High for text or replay, clinical prioritisation provisional",
+      "decision": "Approve full programme text against the selected German product.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ]
+    },
+    {
+      "id": "V2-6",
+      "simulation": "sim-001",
+      "module": "Staged Sprechstunde WIP",
+      "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+      "topic": "Staged acne · visit two",
+      "location": "sprechstunde/simulations/sim-001.mjs:83",
+      "severity": "P2",
+      "current": "Akne mit Komedonen, Papeln und Pusteln",
+      "problem": "q03 alone shows the named diagnosis in a medication indication before examination.",
+      "consequence": "The explicit indication anchors the differential task.",
+      "correction": "Reveal ingredients and strength, reserving unneeded indication wording for the debrief or declare this a known-diagnosis task.",
+      "acceptance": "Inspect q03 before examination in each locale. Do not hide the actual product information needed for safety.",
+      "evidence": [
+        "AB"
+      ],
+      "confidence": "High for text or replay, clinical prioritisation provisional",
+      "decision": "Decide whether the task is blind diagnosis or management of known acne.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ]
+    },
+    {
+      "id": "V2-7",
+      "simulation": "sim-001",
+      "module": "Staged Sprechstunde WIP",
+      "sha": "6112210cbe72359fc5dc363728e3d5850313d9d2",
+      "topic": "Staged acne · visit two",
+      "location": "sprechstunde/simulations/sim-001.mjs:166",
+      "severity": "P2",
+      "current": "[2, 3]",
+      "problem": "Four counselling items carry supported labels but only three may be selected. One clearly implausible option advises thicker application for burning.",
+      "consequence": "A full safe bundle cannot be expressed. Rejecting absurd options needs little reasoning.",
+      "correction": "Separate mandatory safety advice from two prioritised counselling items and replace caricatures with credible alternatives.",
+      "acceptance": "Check attainable coverage of all safety essentials without counting unselected valid extras as mistakes.",
+      "evidence": [
+        "AB",
+        "AC"
+      ],
+      "confidence": "High for text or replay, clinical prioritisation provisional",
+      "decision": "Determine which messages are mandatory and which are prioritised.",
+      "languages": [
+        "de",
+        "tr",
+        "en"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "AC",
+      "title": "DDG 013-017 v3.0",
+      "date": "2026-08-01",
+      "status": "F",
+      "locator": "pp13,15–16,24–27 targets, field application and antibiotic duration",
+      "region": "DE",
+      "limits": "Applies to an acne regimen, not every cosmetic. Review burden and scars alongside counts.",
+      "url": "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf"
+    },
+    {
+      "id": "NG",
+      "title": "NICE NG198",
+      "date": "2021-06-25 updated 2026-08-03",
+      "status": "F",
+      "locator": "1.4.3, 1.5.7–8, 1.5.12",
+      "region": "UK",
+      "limits": "Irritation precautions and first-line review, not German authorisation.",
+      "url": "https://www.nice.org.uk/guidance/ng198/chapter/Recommendations"
+    },
+    {
+      "id": "HE",
+      "title": "DDG 013-053 S2k",
+      "date": "2023-02-23",
+      "status": "F",
+      "locator": "§3.2 pp14–19, Table 2 and p23 gloves",
+      "region": "DE",
+      "limits": "Patch testing after three months or earlier by indication. Relevance still requires exposure.",
+      "url": "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf"
+    },
+    {
+      "id": "TI",
+      "title": "CDC clinical overview",
+      "date": "2026-10-20",
+      "status": "F",
+      "locator": "Clinical features, spread, testing",
+      "region": "US",
+      "limits": "Recognition and sampling principle, not local prescribing.",
+      "url": "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html"
+    },
+    {
+      "id": "TX",
+      "title": "CDC treatment",
+      "date": "2026-10-21",
+      "status": "F",
+      "locator": "Steroid warning, scalp and fungal nails",
+      "region": "US",
+      "limits": "Site matters. Patient resource only.",
+      "url": "https://www.cdc.gov/ringworm/treatment/index.html"
+    },
+    {
+      "id": "IN",
+      "title": "Tinea incognito, PMID 32655844",
+      "date": "2020",
+      "status": "F",
+      "locator": "Results, prior treatment and eczema misclassification",
+      "region": "observational",
+      "limits": "Selected series cannot supply individual probability.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7341072/"
+    },
+    {
+      "id": "TC",
+      "title": "DDG 013-033 S1 v4.0",
+      "date": "2025-12-16",
+      "status": "F",
+      "locator": "PDF pp9–11,15,19,35. Diagnostics and Behandlungsbeginn",
+      "region": "DE",
+      "limits": "Prompt sampling and early treatment threshold verified. The absolute incision wording needs a separate exact locator. Verify current supply and paediatric consent.",
+      "url": "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-033l_S1_Tinea_capitis_2026-01-komprimiert.pdf"
+    },
+    {
+      "id": "PSJ",
+      "title": "Psoriasis adapted S3, part 1",
+      "date": "2026",
+      "status": "I",
+      "locator": "Indexed nail severity discussion",
+      "region": "DE",
+      "limits": "Used only as lead. Verify exact upgrade criterion in PS.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800869/"
+    },
+    {
+      "id": "PS",
+      "title": "DDG 013-001 S3 v8.1",
+      "date": "2026-01-27",
+      "status": "F",
+      "locator": "pp22–23 grade, p196 PsA risk",
+      "region": "DE",
+      "limits": "Onycholysis or dystrophy of at least two fingernails, not just an unspecified nail count.",
+      "url": "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-001l_S3_Therapie-Psoriasis-vulgaris_2025-08-komprimiert.pdf"
+    },
+    {
+      "id": "PA",
+      "title": "NICE CG153",
+      "date": "2012-10-24 updated 2017-09-01",
+      "status": "F",
+      "locator": "1.2.1.8 and 1.2.2.1–3",
+      "region": "UK",
+      "limits": "Functional assessment and prompt referral for suspected arthritis. No UK score gate imposed.",
+      "url": "https://www.nice.org.uk/guidance/cg153/chapter/recommendations"
+    },
+    {
+      "id": "TE",
+      "title": "BAD telogen effluvium leaflet",
+      "date": "2025-10",
+      "status": "F",
+      "locator": "pp1–2 causes and diagnosis",
+      "region": "UK",
+      "limits": "Supportive patient information on febrile triggers, diet, iron and thyroid. No automatic lab bundle.",
+      "url": "https://cdn.bad.org.uk/uploads/2021/12/14161411/Telogen-effluvium-PIL-Oct-2025.pdf"
+    },
+    {
+      "id": "DH",
+      "title": "Malkud diffuse loss",
+      "date": "2015",
+      "status": "F",
+      "locator": "Table/Fig 2, history-based triggers",
+      "region": "observational",
+      "limits": "Female hospital sample. Co-occurrence is not causation.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4576621/"
+    },
+    {
+      "id": "TR",
+      "title": "Rakowska trichoscopy",
+      "date": "2009",
+      "status": "F",
+      "locator": "Results, frontal versus occipital hair diameter",
+      "region": "observational",
+      "limits": "Female patterned vs chronic telogen shedding. Extrapolation to acute loss is indirect.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2938574/"
+    },
+    {
+      "id": "AA",
+      "title": "Alopecia areata JDDG, listed by app",
+      "date": "2026 reported",
+      "status": "U",
+      "locator": "Follicular ostia claim, exact passage unresolved",
+      "region": "DE",
+      "limits": "Do not teach an absolute exclusion.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13340995/"
+    },
+    {
+      "id": "RK",
+      "title": "RKI Skabies",
+      "date": "2009-05-11 updated 2025-05-27",
+      "status": "F",
+      "locator": "Inkubationszeit, Therapie, Umgang mit Kontaktpersonen",
+      "region": "DE",
+      "limits": "First infestation 2–5 weeks, topical permethrin first choice. Assess contact intensity and repeat exposure.",
+      "url": "https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Skabies.html?nn=16777278"
+    },
+    {
+      "id": "IA",
+      "title": "IACS consensus",
+      "date": "2020",
+      "status": "F",
+      "locator": "Table 1, A3, B3, H1/H2 and footnote",
+      "region": "international",
+      "limits": "Alternatives must be less likely. Clinical criteria do not prove a mite.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7687112/"
+    },
+    {
+      "id": "EY",
+      "title": "NHS eye pain",
+      "date": "reviewed 2025-10-21",
+      "status": "F",
+      "locator": "Urgent advice and Immediate action",
+      "region": "UK",
+      "limits": "Triage comparator only. No German service number or locally verified clock.",
+      "url": "https://www.nhs.uk/symptoms/eye-pain/"
+    },
+    {
+      "id": "RO",
+      "title": "DDG 013-065 S2k v3",
+      "date": "2022-01-28 through 2026-12-31",
+      "status": "F",
+      "locator": "§4, §7, pp46–47 ocular manifestations",
+      "region": "DE",
+      "limits": "Last listed valid day at audit. Timing is a clue only.",
+      "url": "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf"
+    },
+    {
+      "id": "ON",
+      "title": "DDG 013-003 S1 short",
+      "date": "2022-05-12 through 2027-04-30",
+      "status": "F",
+      "locator": "§2.4 and §3.1 pp18–19, §3.8 interactions",
+      "region": "DE",
+      "limits": "Sample nail, consider pretreatment effects on culture. Check individual label before systemic discussion.",
+      "url": "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-003k_S1_Onychomykose_2022-09_1.pdf"
+    },
+    {
+      "id": "NP",
+      "title": "Nail diagnostics PMID 26667504",
+      "date": "2015-11",
+      "status": "I",
+      "locator": "Background only",
+      "region": "observational",
+      "limits": "No comparative accuracy estimate accepted.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26667504/"
+    },
+    {
+      "id": "UV",
+      "title": "UCARE PMID 37364667",
+      "date": "2023",
+      "status": "A",
+      "locator": "Abstract Results, duration, pain and pigmentation",
+      "region": "multicentre",
+      "limits": "Associations raise suspicion, not diagnostic criteria.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37364667/"
+    },
+    {
+      "id": "UR",
+      "title": "International urticaria guideline, Allergy 10.1111/all.70210",
+      "date": "2026",
+      "status": "F",
+      "locator": "§3, §4 Tables 6,8,11, sedating antihistamines",
+      "region": "international",
+      "limits": "CSU workup and UAS7 are phenotype specific. Check German drug labels separately.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13466004/"
+    },
+    {
+      "id": "GB",
+      "title": "G-BA EN project report",
+      "date": "2024-11-21 dossier",
+      "status": "F",
+      "locator": "PDF pp51,57 medication and review timing",
+      "region": "DE",
+      "limits": "Report contains guideline text. Prefer EN for the actual recommendations.",
+      "url": "https://innovationsfonds.g-ba.de/downloads/beschluss-dokumente/739/2024-11-21_SJS-TEN_Ergebnisbericht.pdf"
+    },
+    {
+      "id": "DA",
+      "title": "NICE CG183",
+      "date": "2014-09-03",
+      "status": "F",
+      "locator": "1.1.1 tables 2–3, 1.2.3, 1.4.1–2",
+      "region": "UK",
+      "limits": "Severe reaction transfer and suspected allergy documentation, DE pathway takes precedence.",
+      "url": "https://www.nice.org.uk/guidance/cg183/chapter/Recommendations"
+    },
+    {
+      "id": "MM",
+      "title": "Oncology programme 032-052OL S3 v3.0",
+      "date": "2026-10 cover",
+      "status": "F",
+      "locator": "§8.3.3.2.1 p292 rec 8.33, statement 8.34",
+      "region": "DE",
+      "limits": "Diagnostic excision, not staging surgery. October cover and validity from 2026-11-01 (p28) are consistent.",
+      "url": "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/032-052OLl_S3_Praevention-Hautkrebs_2026-11_kl.pdf"
+    },
+    {
+      "id": "NC",
+      "title": "NICE NG12",
+      "date": "2015-06-23 updated 2026-04-15",
+      "status": "F",
+      "locator": "1.7.1 weighted seven-point checklist",
+      "region": "UK",
+      "limits": "Evolution matters below diameter threshold. Referral logistics not imported.",
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer"
+    },
+    {
+      "id": "EU",
+      "title": "European melanoma guideline update 2024",
+      "date": "online 2024-11-28",
+      "status": "I",
+      "locator": "PMID 39700658 metadata",
+      "region": "European",
+      "limits": "No full text confirmation here, use MM for procedure.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39700658/"
+    },
+    {
+      "id": "AD",
+      "title": "Differin 0.1% Gel FI 007325",
+      "date": "2025-02",
+      "status": "F",
+      "locator": "§§2, 4.1–4.4, 4.6",
+      "region": "DE",
+      "limits": "Adapalene, evening thin application. Pregnancy and planning contraindicated. Irritation and barrier status matter.",
+      "url": "https://www.fachinfo.de/fi/pdf/007325/differin-r-0-1-gel"
+    },
+    {
+      "id": "DU",
+      "title": "Duac Akne Gel FI 012374",
+      "date": "2025-12",
+      "status": "F",
+      "locator": "§§1–2,4.2",
+      "region": "DE",
+      "limits": "Clindamycin 10 mg/g and benzoyl peroxide 50 mg/g. Continuous use ceiling 12 weeks.",
+      "url": "https://www.fachinfo.de/fi/pdf/012374"
+    },
+    {
+      "id": "BW",
+      "title": "Benzaknen Wash 5% FI 013625",
+      "date": "2018-06",
+      "status": "F",
+      "locator": "§§1–2,4.2–3",
+      "region": "DE",
+      "limits": "Rinse after 1–5 minutes. Edition verified. Current market status and absence of newer editions unverified.",
+      "url": "https://www.fachinfo.de/fi/pdf/013625"
+    },
+    {
+      "id": "TB",
+      "title": "Terbinafin AbZ 250 mg FI 009155",
+      "date": "2026-09",
+      "status": "F",
+      "locator": "§§4.2,4.4,4.5",
+      "region": "DE",
+      "limits": "Liver tests before and after 4–6 weeks per this product. Check comedication. No paediatric extrapolation.",
+      "url": "https://www.fachinfo.de/fi/pdf/009155/terbinafin-abz-250-mg-tabletten"
+    },
+    {
+      "id": "REG",
+      "title": "AWMF register 013-065 v3.0",
+      "date": "published 2022-02-03",
+      "status": "F",
+      "locator": "Stand and gültig bis",
+      "region": "DE",
+      "limits": "Register and PDF agree through 2026-12-31. Re-query on 2027-01-01.",
+      "url": "https://www.awmf.org/aktuelles/awmf-aktuell/rosazea"
+    },
+    {
+      "id": "EN",
+      "title": "DDG 013-103 S3 v1.1",
+      "date": "2024-09-16",
+      "status": "F",
+      "locator": "p26 causality, rec 3.4 p32, §3.5.3 pp37–38 rec 3.7",
+      "region": "DE",
+      "limits": "Immediate emergency assessment. Contact ICU/burn service early, transfer decision depends on findings.",
+      "url": "https://register.awmf.org/assets/guidelines/013-103l_S3_Diagnostik-Therapie-epidermale-Nekrolyse-Stevens-Johnson-Syndrom-toxisch-epidermale-Nekrolyse-SJS-TEN_2024-11.pdf"
+    },
+    {
+      "id": "URF",
+      "title": "International guideline, institutional copy",
+      "date": "2026",
+      "status": "F",
+      "locator": "Table 8 p25 and §4",
+      "region": "international",
+      "limits": "Same publication as UR, separate URL, not independent corroboration.",
+      "url": "https://pure.eur.nl/ws/files/231332559/The_International_Guideline_for_the_Definition_Classification_Diagnosis_and_Management_of_Urticaria.pdf"
+    },
+    {
+      "id": "CR",
+      "title": "Terbinafin AbZ 10 mg/g Creme · reproduced product information",
+      "date": "2020-08",
+      "locator": "Title, §§1–3 and §10",
+      "region": "DE mirror",
+      "status": "F",
+      "limits": "Verified for formulation mismatch only, no tablet prescribing evidence.",
+      "url": "https://info-patient.de/terbinafin-abz-10-mg-g-creme-189003/zusammenfassende-informationen"
+    },
+    {
+      "id": "AB",
+      "title": "Benzopalen 1 mg/g + 25 mg/g gel FI 025943",
+      "date": "2026-06",
+      "locator": "§§4.1–4.3,4.6",
+      "url": "https://www.fachinfo.de/fi/pdf/025943",
+      "limits": "Pregnancy and planned pregnancy contraindicated. Contraception history alone is not proof of pregnancy.",
+      "status": "F",
+      "region": "DE"
+    },
+    {
+      "id": "DX",
+      "title": "Doxyderma 50 mg FI 006090",
+      "date": "2025-12",
+      "locator": "§§4.3–4.5",
+      "url": "https://www.fachinfo.de/fi/pdf/006090/doxyderma-r-50-mg",
+      "limits": "Pregnancy exclusion for this acne context and no simultaneous isotretinoin. Product comparator only.",
+      "status": "F",
+      "region": "DE"
+    },
+    {
+      "id": "IS",
+      "title": "Isotretinoin-ratiopharm FI 007560",
+      "date": "2026-02",
+      "locator": "§§4.1,4.3–4.4 pregnancy prevention programme",
+      "url": "https://www.fachinfo.de/fi/pdf/007560",
+      "limits": "Verify licensed indication, contraindications, contraception and testing through one month after treatment.",
+      "status": "F",
+      "region": "DE"
+    }
+  ],
+  "REPLAY": "validators/replay.mjs and replay.json at audited baseline",
+  "oralQuestions": 120,
+  "counterfactuals": 36,
+  "stagedCase": {
+    "id": "sim-001",
+    "score": 72,
+    "points": [
+      14,
+      14,
+      8,
+      9,
+      9,
+      9,
+      3,
+      3,
+      3
+    ],
+    "band": "Hold · unresolved P0 overrides score"
+  }
+}
