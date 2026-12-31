@@ -1,0 +1,422 @@
+{
+ "note": "Proposed picture places for sim-751 to sim-762. The V2 contract has no picture field. No picture is approved. The pictures show real published patients, the consultations are invented: a picture never illustrates the invented patient and always needs the label below.",
+ "label": {
+  "de": "Foto eines anderen, echten Patienten aus einer Fachveröffentlichung. Die Sprechstunde ist erfunden.",
+  "tr": "Bilimsel yayından, başka ve gerçek bir hastanın fotoğrafı. Bu görüşme kurgudur.",
+  "en": "Photo of a different, real patient from a scientific publication. This consultation is invented."
+ },
+ "rule": "Show only after a physician and a privacy reviewer have released the picture, before the discussion, without disease name, file name, legend or attribution that gives the diagnosis away. Show the attribution with the discussion.",
+ "slots": [
+  {
+   "simulation": "sim-751",
+   "disease": "Sweet syndrome",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-001",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "dorsal hand and fingers",
+     "patient": "P001"
+    },
+    {
+     "id": "WZR-002",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "back",
+     "patient": "P002"
+    },
+    {
+     "id": "WZR-003",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "abdomen",
+     "patient": "P003"
+    },
+    {
+     "id": "WZR-004",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "arm",
+     "patient": "P004"
+    },
+    {
+     "id": "WZR-005",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "dorsal hand",
+     "patient": "P005"
+    },
+    {
+     "id": "WZR-006",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "knee",
+     "patient": "P006"
+    }
+   ],
+   "unresolved": [],
+   "gap": ""
+  },
+  {
+   "simulation": "sim-752",
+   "disease": "Necrobiosis lipoidica",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-009",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "shin",
+     "patient": "P008"
+    }
+   ],
+   "unresolved": [
+    "WZR-010",
+    "WZR-011"
+   ],
+   "gap": "Second independent strong patient is missing"
+  },
+  {
+   "simulation": "sim-753",
+   "disease": "Morphea",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-015",
+     "group": "B",
+     "imageClass": "Classic representative image",
+     "site": "leg",
+     "patient": "P014"
+    },
+    {
+     "id": "WZR-016",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "trunk",
+     "patient": "P015"
+    },
+    {
+     "id": "WZR-017",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "thigh",
+     "patient": "P016"
+    },
+    {
+     "id": "WZR-018",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "arm",
+     "patient": "P017"
+    }
+   ],
+   "unresolved": [],
+   "gap": "No classic plaque type with lilac ring in an adult that is large enough."
+  },
+  {
+   "simulation": "sim-754",
+   "disease": "Cutaneous sarcoidosis",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-019",
+     "group": "B",
+     "imageClass": "Classic representative image",
+     "site": "lower leg",
+     "patient": "P018"
+    },
+    {
+     "id": "WZR-020",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "lower leg",
+     "patient": "P019"
+    },
+    {
+     "id": "WZR-021",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "eyebrow",
+     "patient": "P020"
+    },
+    {
+     "id": "WZR-022",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "chin",
+     "patient": "P021"
+    }
+   ],
+   "unresolved": [],
+   "gap": "No lupus pernio (face)."
+  },
+  {
+   "simulation": "sim-755",
+   "disease": "Pityriasis rubra pilaris",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-024",
+     "group": "B",
+     "imageClass": "Classic representative image",
+     "site": "back",
+     "patient": "P023"
+    },
+    {
+     "id": "WZR-025",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "chest and abdomen",
+     "patient": "P024"
+    },
+    {
+     "id": "WZR-026",
+     "group": "B",
+     "imageClass": "Classic representative image",
+     "site": "palms",
+     "patient": "P025"
+    }
+   ],
+   "unresolved": [
+    "WZR-023"
+   ],
+   "gap": "Second independent strong patient is missing"
+  },
+  {
+   "simulation": "sim-756",
+   "disease": "Dermatitis herpetiformis",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-027",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "ankle",
+     "patient": "P026"
+    },
+    {
+     "id": "WZR-028",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "elbow",
+     "patient": "P027"
+    }
+   ],
+   "unresolved": [],
+   "gap": "Two discreet pictures. No classic grouped lesions on elbows, knees or buttocks."
+  },
+  {
+   "simulation": "sim-757",
+   "disease": "Porphyria cutanea tarda",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-029",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "dorsal hand and fingers",
+     "patient": "P028"
+    },
+    {
+     "id": "WZR-030",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "dorsal hands",
+     "patient": "P029"
+    },
+    {
+     "id": "WZR-031",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "dorsal hands",
+     "patient": "P030"
+    }
+   ],
+   "unresolved": [],
+   "gap": ""
+  },
+  {
+   "simulation": "sim-758",
+   "disease": "Hailey-Hailey disease",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-032",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "neck and shoulder",
+     "patient": "P031"
+    },
+    {
+     "id": "WZR-034",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "axilla",
+     "patient": "P033"
+    },
+    {
+     "id": "WZR-035",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "axilla",
+     "patient": "P034"
+    },
+    {
+     "id": "WZR-033",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "lower back",
+     "patient": "P032"
+    },
+    {
+     "id": "WZR-036",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "back",
+     "patient": "P035"
+    }
+   ],
+   "unresolved": [],
+   "gap": ""
+  },
+  {
+   "simulation": "sim-759",
+   "disease": "Darier disease",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-037",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "back",
+     "patient": "P036"
+    },
+    {
+     "id": "WZR-038",
+     "group": "B",
+     "imageClass": "Classic representative image",
+     "site": "chest",
+     "patient": "P037"
+    },
+    {
+     "id": "WZR-039",
+     "group": "B",
+     "imageClass": "Classic representative image",
+     "site": "fingernails",
+     "patient": "P037"
+    },
+    {
+     "id": "WZR-040",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "flank",
+     "patient": "P038"
+    },
+    {
+     "id": "WZR-041",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "abdomen",
+     "patient": "P039"
+    },
+    {
+     "id": "WZR-042",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "back",
+     "patient": "P040"
+    }
+   ],
+   "unresolved": [],
+   "gap": "Second independent strong patient is missing"
+  },
+  {
+   "simulation": "sim-760",
+   "disease": "Erythema elevatum diutinum",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [],
+   "unresolved": [],
+   "gap": "No article with licence CC BY 4.0, explicit written picture consent and a usable photograph."
+  },
+  {
+   "simulation": "sim-761",
+   "disease": "Eosinophilic fasciitis",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-012",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "forearms",
+     "patient": "P011"
+    },
+    {
+     "id": "WZR-013",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "forearm",
+     "patient": "P012"
+    },
+    {
+     "id": "WZR-014",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "leg",
+     "patient": "P013"
+    }
+   ],
+   "unresolved": [],
+   "gap": ""
+  },
+  {
+   "simulation": "sim-762",
+   "disease": "Subacute cutaneous lupus erythematosus",
+   "place": "examination, first finding",
+   "approved": [],
+   "candidates": [
+    {
+     "id": "WZR-043",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "chest",
+     "patient": "P041"
+    },
+    {
+     "id": "WZR-044",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "back",
+     "patient": "P041"
+    },
+    {
+     "id": "WZR-045",
+     "group": "A",
+     "imageClass": "Classic representative image",
+     "site": "back",
+     "patient": "P042"
+    },
+    {
+     "id": "WZR-046",
+     "group": "B",
+     "imageClass": "Atypical variant",
+     "site": "back and shoulders",
+     "patient": "P043"
+    }
+   ],
+   "unresolved": [],
+   "gap": ""
+  }
+ ]
+}

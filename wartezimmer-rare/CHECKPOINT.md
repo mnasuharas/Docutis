@@ -1,11 +1,13 @@
-# Checkpoint
+# Checkpoint, 31 December 2026
 
 | Part | State |
 |---|---|
-| Image research database (`images/`) | written, no picture cleared |
-| Simulations sim-751 to sim-762 | in work |
-| Review PDF, reports, tests | in work |
+| Picture research database (`images/`) | done, no picture cleared |
+| Consultations sim-751 to sim-762 | written, content rules and visit tests pass, not reviewed |
+| Reports, checks, tests | done |
+| Review PDF | built outside the repository, handed over in the chat |
+| Physician review, privacy review | open, see `docs/physician-review-queue.md` |
 
-Continue with: clinical sources for the 12 consultations, then `simulations/`.
-Compatibility target: Sprechstunde V2, branch `cc/sprechstunde-v2`, commit `0a1385afe5fcaedf801c1ea9afc1cbd8625c142e` (PR #388).
-Base: main `725cfbd`.
+Compatibility target: `cc/sprechstunde-v2` at `0a1385afe5fcaedf801c1ea9afc1cbd8625c142e` (PR #388). Base: main `725cfbd`.
+
+If work continues here: 1. enter the physician's decisions, 2. close the open sources K7 in the review queue, 3. look for pictures of the gap diseases, 4. follow the V2 branch if it moves.
