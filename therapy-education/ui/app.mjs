@@ -23,7 +23,8 @@ export function mount(api, doc, { storageKey = "docutis-therapy-v1" } = {}) {
   const tag = (cls, label) => `<span class="tag t-${cls}">${esc(label)}</span>`;
   const row = (href, label, meta = "") => `<li><a class="row" href="#${href}"><span>${label}</span>${meta ? `<span class="meta">${meta}</span>` : ""}</a></li>`;
   const back = (href, k) => `<a class="back" href="#${href}">← ${esc(t(k))}</a>`;
-  const foot = x => `<p class="small muted">${esc(t("status"))}. ${esc(t("verified"))} ${esc(x.verified)}. ${esc(t("generalNote"))}</p>`;
+  const cap = v => v.charAt(0).toLocaleUpperCase(lang) + v.slice(1);
+  const foot = x => `<p class="small muted">${esc(cap(t("status")))}. ${esc(t("verified"))} ${esc(x.verified)}. ${esc(t("generalNote"))}</p>`;
   const notice = () => `<p class="notice">${esc(t("notice"))}</p>`;
   const exMeta = id => done[id] ? esc(t("doneMark")) : "";
   const titleOf = id => { const k = id.slice(0, 2); return k === "tf" ? api.getTreatmentFailureExercise(id)?.title : k === "td" ? api.getDecisionExercise(id)?.title : api.getComparison(id)?.title; };
@@ -56,7 +57,7 @@ export function mount(api, doc, { storageKey = "docutis-therapy-v1" } = {}) {
     const opts = x.options.map(o => `<div class="opt"><div><h3><a href="#m-${o.med}">${tx(o.name)}</a></h3><div class="meta"><b>${esc(t("role_" + o.role))}</b><span>${esc(t(o.route))}, ${esc(t(o.supply))}</span>${tag(o.licence, t("st_" + o.licence))}</div></div><label class="pick"><input type="checkbox" data-pick="${o.med}"${picks.includes(o.med) ? " checked" : ""} aria-label="${esc(t("compareSel"))}: ${tx(o.name)}"></label><p class="why">${cl(o.why)}</p></div>`).join("");
     const d = x.doc, docu = `<p class="small muted">${esc(t("docuNote"))}</p><dl class="fields docu">${["befund", "beurteilung", "therapie", "aufklaerung", "procedere"].map(k => `<div><dt>${esc(t(k))}</dt><dd lang="de">${esc(d[k])}</dd></div>`).join("")}</dl>`;
     return `${back("therapy", "navTherapy")}<h1>${tx(x.name)}</h1><p><b>${esc(t("goal"))}:</b> ${cl(x.goal)}</p>
-      ${sec("therapy", `<p class="small muted">${esc(t("compareHint"))} ${esc(t("statusHelp"))}: ${esc(t("st_approved"))}, ${esc(t("st_offlabel"))}, ${esc(t("st_limited"))}.</p>${opts}<div class="actions"><button type="button" class="btn" data-compare="${id}">${esc(t("compareNow"))}</button></div><p class="msg" id="msg" role="status"></p>`)}
+      ${sec("therapy", `<p class="small muted">${esc(t("compareHint"))} ${esc(t("statusHelp"))}</p>${opts}<div class="actions"><button type="button" class="btn" data-compare="${id}">${esc(t("compareNow"))}</button></div><p class="msg" id="msg" role="status"></p>`)}
       ${fold("assess", list(x.assess), true)}${fold("avoid", list(x.avoid, "avoid"), true)}${x.nonDrug ? fold("nonDrug", list(x.nonDrug)) : ""}${fold("monitor", list([...x.monitor, x.followUp]))}${fold("fail", list(x.fail))}${fold("reconsider", list(x.reconsider))}${x.differences ? fold("differences", list(x.differences)) : ""}${fold("practice", list(x.practice))}${fold("docu", docu)}${x.gaps ? fold("gaps", `<p>${tx(x.gaps)}</p>`) : ""}${fold("sources", evidence(id))}
       ${ex.length ? sec("relatedEx", exRows(ex)) : ""}${foot(x)}`;
   }
@@ -67,7 +68,7 @@ export function mount(api, doc, { storageKey = "docutis-therapy-v1" } = {}) {
     const dl = ks => { const b = ks.map(field).join(""); return b ? `<dl class="fields">${b}</dl>` : ""; };
     const uses = `<dl class="fields">${m.uses.map(u => `<div><dt><a href="#c-${u.condition}">${tx(api.getConditionTherapy(u.condition).name)}</a></dt><dd>${tag(u.status, t("st_" + u.status))}<br>${cl(u.note)}</dd></div>`).join("")}</dl>`;
     const rel = api.getRelated(id), ex = [...rel.failures, ...rel.decisions, ...rel.comparisons];
-    return `${back("meds", "navMeds")}<h1>${tx(m.inn)}</h1><p class="muted">${tx(m.cls)}. ${esc(t(m.route))}, ${esc(t(m.supply))}${m.potency ? `, ${esc(t("potency"))} ${esc(m.potency)}` : ""}</p>${m.partial ? `<div class="key"><p>${esc(t("partial"))}</p></div>` : ""}
+    return `${back("meds", "navMeds")}<h1>${tx(m.inn)}</h1><p class="muted">${tx(m.cls)}, ${esc(t(m.route))}, ${esc(t(m.supply))}${m.potency ? `, ${esc(t("potency"))} ${esc(m.potency)}` : ""}</p>${m.partial ? `<div class="key"><p>${esc(t("partial"))}</p></div>` : ""}
       ${sec("safety", dl(["contra", "caution", "interactions", "preg", "lact", "renal", "hepatic", "baseline", "monitoring", "aeCommon", "aeSerious", "stop"]))}${sec("f_uses", uses)}${sec("use", dl(["forms", "dose", "apply", "duration", "response", "paed", "escalate", "counsel"]))}${sec("background", dl(["mech", "regulatory"]))}
       <p class="small muted">${esc(t("notStated"))}</p>${fold("sources", evidence(id))}${ex.length ? sec("relatedEx", exRows(ex)) : ""}${foot(m)}`;
   }
@@ -85,7 +86,7 @@ export function mount(api, doc, { storageKey = "docutis-therapy-v1" } = {}) {
   const start = id => { if (sessionId !== id) { sessionId = id; view = {}; session = id.startsWith("tf") ? api.startFailureSession(id) : id.startsWith("td") ? api.startDecisionSession(id) : null; } };
   const asks = (items, asked) => `<h2>${esc(t("ask"))}</h2><p class="small muted">${esc(t("askHint"))}</p><div class="asks">${items.map(a => `<div><button type="button" class="btn" data-ask="${a.id}" aria-expanded="${!!asked[a.id]}">${tx(a.q)}</button>${asked[a.id] ? `<p class="ans">${tx(asked[a.id])}</p>` : ""}</div>`).join("")}</div>`;
   const feedback = (options, mine) => options.map(o => `<div class="fb${o.id === mine ? " mine" : ""}"><div class="head">${tag(o.verdict, t("v_" + o.verdict))}<b>${tx(o.label)}</b>${o.id === mine ? `<span class="small muted">${esc(t("yours"))}</span>` : ""}</div><p>${cl(o.why)}</p></div>`).join("");
-  const ending = (id, kind) => { const ids = api.list(kind), n = ids[(ids.indexOf(id) + 1) % ids.length], home = { failure: "failure", decision: "decide", comparison: "master" }[kind]; return `<div class="actions"><a class="btn primary" href="#${n}">${esc(t("next"))}</a><button type="button" class="btn" data-again>${esc(t("again"))}</button><a class="btn" href="#${home}">${esc(t("toList"))}</a></div><p class="small muted" style="margin-top:1rem">${esc(t("status"))}. ${esc(t("generalNote"))}</p>`; };
+  const ending = (id, kind) => { const ids = api.list(kind), n = ids[(ids.indexOf(id) + 1) % ids.length], home = { failure: "failure", decision: "decide", comparison: "master" }[kind]; return `<div class="actions"><a class="btn primary" href="#${n}">${esc(t("next"))}</a><button type="button" class="btn" data-again>${esc(t("again"))}</button><a class="btn" href="#${home}">${esc(t("toList"))}</a></div><p class="small muted" style="margin-top:1rem">${esc(cap(t("status")))}. ${esc(t("generalNote"))}</p>`; };
   const complete = (id, v) => { done[id] = { v }; persist(); };
 
   function failure(id) {
