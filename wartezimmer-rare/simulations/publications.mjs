@@ -24,6 +24,7 @@ export const publications = {
   ddc: { title: 'Consensus recommendations for Darier disease · Dermatol Ther (Heidelb) · PMID 42455252', version: '2026', url: pmc(13558519) },
   eed: { title: 'Erythema elevatum diutinum · Clin Dermatol · PMID 42521049, abstract only', version: '2026', url: pm(42521049) },
   eec: { title: 'Erythema elevatum diutinum, case report and review of 133 cases · Int J Dermatol · PMID 30074624, abstract only', version: '2018', url: pm(30074624) },
+  eeg: { title: 'Rare presentation of erythema elevatum diutinum · JAAD Case Rep · DOI 10.1016/j.jdcr.2018.05.025', version: '2018', url: pmc(6143691) },
   eea: { title: 'Cutaneous AL amyloidosis and erythema elevatum diutinum with IgA gammopathy, review of cases · Ann Hematol · PMID 41114814', version: '2025', url: pmc(12672674) },
   efr: { title: 'Eosinophilic fasciitis, current and remaining challenges · Int J Mol Sci · PMID 36768300', version: '2023', url: pmc(9916848) },
   dil: { title: 'Drug-induced lupus erythematosus, update on drugs and mechanisms · Curr Opin Rheumatol · PMID 29870500', version: '2018', url: pmc(7299070) },

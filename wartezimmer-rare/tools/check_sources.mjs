@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { publications } from '../simulations/publications.mjs'
 const heads = JSON.parse(readFileSync(new URL('../simulations/source-sections.json', import.meta.url)))
 const norm = x => x.toLowerCase().replace(/[‐‑–—’']/g, '-').trim()
-const formal = /^(?:S\. ?\d|Kap\. ?\d|Tab\. ?\d|Table ?\d|\d\.\d|Questions? \d|PICO \d|Abstract$|§)/
+const formal = /^(?:S\. ?\d|Kap\. ?\d|Tab\. ?\d|Table ?\d|\d\.\d|Questions? \d|PICO \d|Abstract$|\d{1,2}$|§)/
 export const sourceProblems = list => {
   const out = [], walk = (v, path, id) => {
     if (!v || typeof v !== 'object') return
