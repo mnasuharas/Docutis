@@ -2,6 +2,9 @@
 # GitHub Pages leaves these files out of the published site. They stay in the repository.
 exclude:
   - "sprechstunde"
+  - "scripts"
+  - "tests"
+  - "drafts"
   - "assets/media/cases/batch-20261130-b/04-dermoscopy.jpg"
   - "assets/media/cases/batch-20261130-b/04-histopathology.jpg"
   - "assets/media/cases/batch-20261130-b/05-dermoscopy.jpg"

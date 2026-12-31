@@ -12,7 +12,10 @@ Docutis helps physicians, medical trainees and other healthcare professionals pr
 
 ## What is on the site
 
-- **Cases:** 223 cases, including 115 true clinical-dermoscopic pairs (23 pattern-rich) and 29 histopathology-confirmed true paired melanoma cases. The diagnosis stays hidden until you reveal it. A separate set of 25 published case studies links to the original papers.
+- **Facharzttraining:** [607 questions and 35 oral scenarios](facharzt.html), including timed practice and a local review history.
+- **Wartezimmer:** [15 simulated outpatient visits](consultations.html), including three illustrated visits.
+- **Fine Distinctions:** [13 comparison pairs](vergleich.html) using 60 photographs.
+- **Cases:** 223 cases in the registry (15 fully on hold), including 115 true clinical-dermoscopic pairs (23 pattern-rich) and 29 histopathology-confirmed true paired melanoma cases. The diagnosis stays hidden until you reveal it. A separate set of 25 published case studies links to the original papers.
 - **Mixed-case training:** unknown lesions one at a time, with staged dermoscopy and a qualitative debrief. No score and no pass mark.
 - **Patterns:** 45 reusable pattern objects with comparisons, mimics and short exercises.
 - **In Situ Hunter:** image practice for early melanoma and its look-alikes, with daily review, a timed exam and offline preparation.
@@ -44,7 +47,7 @@ A histopathology statement in a source article verifies the source diagnosis. It
 - Each reference has a `metadataCheckedAt` date. It means only that the bibliographic details and link were checked that day. It is not a publication date, clinical review date or endorsement.
 - ICD-10 WHO and ICD-O codes are educational metadata, not billing guidance. Unresolved mappings say `not established`.
 - Eight representative records use the profile format with section-level evidence maps; see [CLINICAL_SCHEMA.md](CLINICAL_SCHEMA.md).
-- Every image keeps its own license and attribution. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), [MEDIA_GOVERNANCE.md](MEDIA_GOVERNANCE.md) and [CASE_LICENSING.md](CASE_LICENSING.md).
+- The [image registry](IMAGE_REGISTRY.md) tracks credits, licence evidence, unresolved entries and permissions separately. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md), [MEDIA_GOVERNANCE.md](MEDIA_GOVERNANCE.md) and [CASE_LICENSING.md](CASE_LICENSING.md).
 
 ## Run it locally
 
@@ -65,6 +68,9 @@ node scripts/clinical-review.js --validate
 node scripts/review-governance.js
 node scripts/case.js
 node scripts/project-docs.js --check
+node scripts/image-registry.js
+node scripts/image-licence-check.js
+node scripts/pages-exclude.js
 node --test tests/*.test.js
 git diff --check
 ```

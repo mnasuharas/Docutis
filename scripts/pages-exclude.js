@@ -1,7 +1,7 @@
 "use strict";
-/* Keeps hidden images out of the published site.
+/* Keeps hidden images and development files out of the published site.
    GitHub Pages builds this repository with Jekyll, and Jekyll leaves out every path under "exclude" in _config.yml.
-   That list is generated from the "hidden" list in image-quarantine.js, which stays the only list to edit.
+   The image list is generated from the "hidden" list in image-quarantine.js, which stays the only list to edit.
    The Sprechstunde editorial sandbox must stay outside Pages, even on integration builds.
    node scripts/pages-exclude.js          checks that both agree
    node scripts/pages-exclude.js --write  rewrites _config.yml */
@@ -24,6 +24,9 @@ function render(files) {
 # GitHub Pages leaves these files out of the published site. They stay in the repository.
 exclude:
   - "sprechstunde"
+  - "scripts"
+  - "tests"
+  - "drafts"
 ${files.map(file => `  - "${file}"`).join("\n")}
 `;
 }
@@ -32,7 +35,7 @@ if (require.main === module) {
   const expected = render(hiddenImages());
   if (process.argv.includes("--write")) {
     fs.writeFileSync(target, expected);
-    console.log(`_config.yml leaves out ${hiddenImages().length} files.`);
+    console.log(`_config.yml leaves out ${hiddenImages().length} hidden images and development directories.`);
   } else if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== expected) {
     console.error("_config.yml does not match image-quarantine.js. Run node scripts/pages-exclude.js --write");
     process.exitCode = 1;
