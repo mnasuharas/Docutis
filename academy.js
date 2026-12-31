@@ -129,7 +129,7 @@
           if ((saved && !pins.has(id)) || !label.toLocaleLowerCase(root.lang).includes(filter.value.toLocaleLowerCase(root.lang))) continue;
           const row = make("div","ac-row");
           const a = make("a","",label);
-          a.href = id === "consultation" ? "sprechstunde.html" : id === "facharzt" ? "facharzt.html" : id === "guided" ? "guided.html" : id === "blick" ? "blickdiagnosen.html" : id === "praxis" ? "praxis.html" : id === "scores" ? "scores.html" : id === "diagnosisPages" ? "diagnosis.html" : base + "#" + id;
+          a.href = id === "consultation" ? "consultations.html" : id === "facharzt" ? "facharzt.html" : id === "guided" ? "guided.html" : id === "blick" ? "blickdiagnosen.html" : id === "praxis" ? "praxis.html" : id === "scores" ? "scores.html" : id === "diagnosisPages" ? "diagnosis.html" : base + "#" + id;
           const pin = button("", () => {
             if (pins.has(id)) pins.delete(id); else pins.add(id);
             write("pins",[...pins].join(","));
