@@ -1,4 +1,4 @@
-// Package the text-only learner entry. Keep all editorial data outside Pages.
+// Package the learner entry, keeping editorial data outside Pages.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { posix } from 'node:path'
 const source = p => readFileSync(new URL('../sprechstunde/' + p, import.meta.url), 'utf8').trimEnd()
@@ -27,7 +27,7 @@ function include(path) {
 }
 include('pilot/app.mjs')
 const script = Array.from(modules, ([path, {id,body}]) => '// ' + path + '\nconst ' + id + ' = (() => {\n' + body + '\n})()').join('\n\n')
-if (/<\/script|case-[a-z0-9]+-\d+|clinical-review\/|assets\/media\//i.test(script)) throw Error('Unexpected content')
+if (/<\/script|case-[a-z0-9]+-\d+|clinical-review\/|assets\/media\/(?!consultations\/)/i.test(script)) throw Error('Unexpected content')
 const css = source('ui/sprechstunde.css').replaceAll('../../assets/', 'assets/') + '\n' + source('pilot/pilot.css')
 const page = source('pilot/index.html')
   .replace(/<link rel="stylesheet".*\n<link rel="stylesheet".*/, () => '<style>\n'+css+'\n</style>')

@@ -13,7 +13,7 @@ The table below is built from [`image-registry.json`](image-registry.json). To a
 
 <!-- image-table:start - built by scripts/image-registry.js, do not edit by hand -->
 
-Total third-party raster media files catalogued: **758**.
+Total third-party raster media files catalogued: **761**.
 
 | File | Module | Author / Attribution | License | Source | Changes |
 | --- | --- | --- | --- | --- | --- |
@@ -401,6 +401,9 @@ Total third-party raster media files catalogued: **758**.
 | `assets/media/cases/context-04.jpg` | Pattern and Context | Gündüz et al. · Ankara University | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://data.mendeley.com/datasets/hp9mfwck7k/1) | cropped and re-encoded |
 | `assets/media/cases/context-05.jpg` | Pattern and Context | Miruna Ioana Cristescu, Liliana Gabriela Popa, Elena Codruta Cozma, Ana Maria Celarel, Valentin Tudor Popa, Mihai Lupu et al | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.3390/life14050574) | resized or re-encoded |
 | `assets/media/cases/scc-ak-paraspinal-clinical.jpg` | Case Review, Focus, Atlas, Mixed-Case Training, General Practice (random pool) | Dermanonymous | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Source](https://commons.wikimedia.org/wiki/File:Squamous_Cell_Carcinoma_well_differentiated_Left_upper_paraspinal_back_with_adjacent_actinic_keratosis.jpg) | none |
+| `assets/media/consultations/w781.png` | Wartezimmer | Christiane Salgado Sette, Patrick Alexander Wachholz, Paula Yoshiko Masuda, Renata Borges Fortes da Costa Figueira, Fernanda Rodrigues de Oliveira Mattar, Deise Godoy Ura | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.1186/s40409-015-0008-9) | re-encoded as PNG |
+| `assets/media/consultations/w782.png` | Wartezimmer | Victor Desmond Mandel, Barbara Ferrari, Marco Manfredini, Francesca Giusti, Giovanni Pellacani | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.1186/s13256-015-0718-1) | re-encoded as PNG |
+| `assets/media/consultations/w783.png` | Wartezimmer | Jared Tesch, Nada Alrifai, Beth Hon, Siddharth Singhal | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.1093/omcr/omag121) | re-encoded as PNG |
 | `assets/media/contrast-lab/contrast-new-01.jpg` | Contrast Lab | Caroline Colmant, Deborah Franck, Liliane Marot, Gert Matthijs, Yves Sznajer, Sandrine Blomme et al | CC BY (version not stated at the source) | [Source](https://doi.org/10.5826/dpc.0801a14) | cropped and re-encoded |
 | `assets/media/contrast-lab/contrast-new-02.jpg` | Contrast Lab | Caroline Colmant, Deborah Franck, Liliane Marot, Gert Matthijs, Yves Sznajer, Sandrine Blomme et al | CC BY (version not stated at the source) | [Source](https://doi.org/10.5826/dpc.0801a14) | cropped and re-encoded |
 | `assets/media/early-clues/jcm.jpg` | Subtle Clues | Gianluca Nazzaro, Emanuela Passoni, Fabio Pozzessere, Carlo Alberto Maronese, Angelo Valerio Marzano | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Source](https://doi.org/10.3390/jcm11164912) | cropped and re-encoded |

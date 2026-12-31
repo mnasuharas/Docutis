@@ -1,3 +1,4 @@
+import { illustrated } from './illustrated.mjs'
 // One visit per hypothetical case. Persist identifiers and events only, scoped to this tab.
 import { simulations } from '../simulations/index.mjs'
 import { validatePack, viewFor } from '../shared/contract.mjs'
@@ -5,7 +6,7 @@ import { append, trace } from '../engine/encounter.mjs'
 import { decisionHistory } from '../engine/journal.mjs'
 import { suggest } from '../engine/second-look.mjs'
 
-const pack = validatePack(simulations)
+const pack = validatePack([...simulations, ...illustrated])
 const drafts = new Map(pack.map(d => [d.id, d]))
 if (pack.some(d => d.kind !== 'simulation')) throw new TypeError('Unexpected draft kind')
 

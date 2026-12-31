@@ -1,6 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
+const { illustrated } = require('../sprechstunde/pilot/illustrated.mjs')
 const { simulations } = require('../sprechstunde/simulations/index.mjs')
 const { fresh, restore, model, queue, record, nextId, acknowledge } = require('../sprechstunde/pilot/session.mjs')
 const { languages } = require('../sprechstunde/shared/contract.mjs')
@@ -8,7 +9,7 @@ const commit = reason => ({ type:'commit', action:'a01', reason, confidence:'med
 
 test('pilot: every visit supports immediate reveal and a validated journal, with no premature result', () => {
   let state = fresh()
-  for (const d of simulations) {
+  for (const d of [...simulations, ...illustrated]) {
     const id = d.id
     state = record(state, id, { type:'ask', id:'q01' })
     state = record(state, id, { type:'examine' })
@@ -28,7 +29,7 @@ test('pilot: every visit supports immediate reveal and a validated journal, with
     assert.ok(!JSON.stringify(state).includes(d.result.tr))
   }
   assert.ok(queue(state,'tr').every(row => row.group === 'read'))
-  assert.equal(nextId(state, simulations.at(-1).id), null)
+  assert.equal(nextId(state, illustrated.at(-1).id), null)
 })
 
 test('pilot: changing the reason changes the next patient, unread results survive reload', () => {

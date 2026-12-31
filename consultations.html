@@ -892,6 +892,10 @@ button,select { cursor:pointer; font:inherit; min-height:44px }
 .reading blockquote { border-inline-start:3px solid var(--sp-action); margin:.5rem; padding:.5rem 1rem; background:var(--sp-paper) }
 .sp-root .reading .quiet { width:100%; margin:.5rem 0 }
 .sp-root :focus-visible { outline:3px solid var(--sp-focus); outline-offset:3px }
+.visit-photo { margin:0 auto 1rem; width:100%; max-width:36rem }
+.visit-photo img { display:block; max-width:100%; height:auto; margin:auto; border-radius:.75rem }
+.visit-photo figcaption { margin-top:.5rem; color:var(--sp-muted); font-size:.85rem; line-height:1.5; overflow-wrap:anywhere }
+.visit-photo a { color:var(--sp-action) }
 </style>
 <body>
 <header class="bar sp-root">
@@ -1042,8 +1046,103 @@ function visit({ complaint, history, actions, reasons, ...rest }) {
 return { t, visit }
 })()
 
-// simulations/sim-001.mjs
+// pilot/illustrated.mjs
 const unit2 = (() => {
+// Fictional encounters. Each figure illustrates morphology only.
+const { visit, t } = unit1
+
+const illustrated = [
+  visit({
+    id: 'sim-781', skill: 'history', delayDays: 1,
+    complaint: t('Die Stelle am kleinen Finger heilt einfach nicht.', 'Serçe parmağımdaki yara bir türlü geçmiyor.', 'The patch on my little finger just won’t heal.'),
+    history: [
+      [t('Seit wann besteht die Stelle?', 'Ne zamandır var?', 'When did this start?'),
+       t('Seit Jahren. Sie wächst langsam.', 'Yıllardır var. Yavaş büyüyor.', 'Years ago. It grows slowly.')],
+      [t('Was machen Sie in Ihrer Freizeit?', 'Boş zamanlarınızda neler yaparsınız?', 'What do you do in your spare time?'),
+       t('Ich reinige mein Aquarium ohne Handschuhe.', 'Akvaryumumu eldivensiz temizlerim.', 'I clean my fish tank without gloves.')],
+      [t('Was haben Sie schon versucht?', 'Şimdiye kadar ne denediniz?', 'What have you tried?'),
+       t('Mehrere Kortisoncremes haben kaum geholfen.', 'Birkaç kortizonlu krem denedim, pek faydası olmadı.', 'Several steroid creams made little difference.')]
+    ],
+    exam: t('Einzelne rötlich-livide Plaque am rechten Kleinfinger. Die Beweglichkeit ist erhalten.', 'Sağ serçe parmakta tek, kırmızı mor plak. Eklem hareketleri korunmuş.', 'Solitary reddish-purple plaque on the right little finger. Range of motion is preserved.'),
+    actions: [
+      t('Biopsie für Histologie und gezielte Mikrobiologie planen', 'Histoloji ve hedefli mikrobiyolojik inceleme için biyopsi planla', 'Plan biopsy for histology and targeted microbiology'),
+      t('Zunächst nur einen Epikutantest planen', 'Öncelikle yalnız yama testi planla', 'Start with patch testing alone'),
+      t('Die bisherige Creme unverändert fortsetzen', 'Aynı kremleri sürdür', 'Continue the same creams')
+    ],
+    reasons: [
+      ['history', t('Wasserkontakt und Verlauf passen zusammen.', 'Su teması ve kronik seyir birbiriyle uyumlu.', 'The aquatic exposure fits the time course.')],
+      ['differential', t('Die Lokalisation allein spricht für ein Ekzem.', 'Yerleşim tek başına egzamayı düşündürüyor.', 'Location alone suggests eczema.')]
+    ],
+    feedback: t('Welche Information braucht das Labor?', 'Laboratuvara hangi bilgiyi iletirsin?', 'What should the laboratory know?'),
+    result: t('Mycobacterium marinum. Im publizierten Fall waren keine säurefesten Stäbchen sichtbar. Kultur und molekulare Identifizierung sicherten die Diagnose. Den Verdacht mit dem Labor besprechen. Ein Epikutantest allein klärt die Infektion nicht.',
+      'Mycobacterium marinum. Yayınlanan olguda aside dirençli basil görülmedi. Tanı kültür ve moleküler incelemeyle doğrulandı. Şüpheyi laboratuvara bildir. Yama testi tek başına enfeksiyonu açıklamaz.',
+      'Mycobacterium marinum. No acid-fast bacilli were seen in the published case. Culture and molecular testing confirmed the diagnosis. Alert the laboratory to the suspicion. Patch testing alone cannot establish this infection.'),
+    sources: ['https://doi.org/10.1186/s40409-015-0008-9']
+  }),
+  visit({
+    id: 'sim-782', skill: 'differential', delayDays: 0,
+    complaint: t('Die roten Ringe sind wieder da.', 'Kırmızı halkalar yine çıktı.', 'The red rings are back.'),
+    history: [
+      [t('Wann treten die Flecken auf?', 'Ne zaman çıkıyor?', 'When do they appear?'),
+       t('Jeden Sommer. Im Herbst verschwinden sie.', 'Her yaz çıkıp sonbaharda kayboluyor.', 'Every summer. They clear in autumn.')],
+      [t('Wie verändert sich ein einzelner Ring?', 'Tek bir halka nasıl değişiyor?', 'How does each ring change?'),
+       t('Er wird langsam größer und juckt.', 'Yavaşça genişliyor ve kaşınıyor.', 'It expands slowly and itches.')],
+      [t('Wie geht es Ihnen sonst?', 'Başka bir yakınmanız var mı?', 'How do you otherwise feel?'),
+       t('Gut, kein Fieber, keine Gelenkschmerzen.', 'İyiyim, ateşim veya eklem ağrım yok.', 'Well, no fever or joint pain.')]
+    ],
+    exam: t('An Armen und Beinen mehrere anuläre Plaques, zum Teil mit feiner Schuppung am Rand.', 'Kol ve bacaklarda bazıları kenardan ince skuamlı anüler plaklar.', 'Multiple annular plaques on the arms and legs, some with fine peripheral scale.'),
+    actions: [
+      t('Allein nach der Ringform eine Tinea diagnostizieren', 'Sadece halka şekline bakarak tinea tanısı koy', 'Diagnose tinea from the ring shape alone'),
+      t('Schuppen mykologisch untersuchen, bei Unklarheit biopsieren', 'Skuamdan mantar incelemesi yap, belirsizlik sürerse biyopsi al', 'Examine scale for fungi and biopsy if uncertainty persists')
+    ],
+    reasons: [
+      ['morphology', t('Die Ringform ist spezifisch.', 'Halka şekli özgüldür.', 'The ring shape is specific.')],
+      ['history', t('Verlauf und Schuppung müssen zusammenpassen.', 'Seyir ve skuam birlikte değerlendirilmeli.', 'Both the course and scale matter.')]
+    ],
+    feedback: t('Was spricht gegen einen vorschnellen Schluss?', 'Hangi bilgi erken tanı koymanı engeller?', 'What argues against jumping to a diagnosis?'),
+    result: t('Jährlich rezidivierendes Erythema anulare centrifugum (EAC). Im Bericht stützten der saisonale Verlauf und die Histologie die Diagnose. Die KOH-Mikroskopie war negativ. Weder dieser Befund noch die Ringform allein beweist ein EAC.',
+      'Her yıl tekrarlayan eritema anülare santrifüj (EAC). Yayında mevsimsel seyir ve histoloji tanıyı destekliyordu. KOH incelemesi negatifti. Tek başına negatif KOH ya da halka şekli EAC tanısı koydurmaz.',
+      'Annually recurring erythema annulare centrifugum (EAC). The seasonal course and histology supported the diagnosis in the report. KOH microscopy was negative. Neither this finding nor the ring shape alone establishes EAC.'),
+    sources: ['https://doi.org/10.1186/s13256-015-0718-1']
+  }),
+  visit({
+    id: 'sim-783', skill: 'safety', delayDays: 1,
+    complaint: t('Jetzt schmerzen neben dem Ausschlag auch die Gelenke.', 'Döküntüye bir de eklem ağrısı eklendi.', 'Now my joints hurt as well as having this rash.'),
+    history: [
+      [t('Wann fing der Ausschlag an?', 'Döküntü ne zaman başladı?', 'When did the rash begin?'),
+       t('Erst nach meinem 65. Geburtstag.', '65 yaşından sonra başladı.', 'Only after I turned 65.')],
+      [t('Gibt es frühere Hautbefunde?', 'Önceki deri incelemelerinde ne söylendi?', 'Any previous skin reports?'),
+       t('Die erste Biopsie wurde als tiefes EAC gedeutet.', 'İlk biyopsi derin EAC olarak yorumlandı.', 'The first biopsy was interpreted as deep EAC.')],
+      [t('Was fiel im Blut auf?', 'Kan tetkiklerinde ne çıktı?', 'Were any blood tests abnormal?'),
+       t('Die Entzündungswerte bleiben hoch, ich habe eine Anämie.', 'İltihap değerlerim yüksek seyrediyor, kansızlığım var.', 'My inflammatory markers remain high and I have anaemia.')]
+    ],
+    exam: t('Älterer Mann mit ausgedehnten, palpabel derben anulären Plaques und geschwollenen Gelenken.', 'İleri yaşta erkek. Yaygın, palpasyonla sert anüler plaklar ve eklem şişliği var.', 'Older man with widespread indurated annular plaques and swollen joints.'),
+    actions: [
+      t('Systemisch abklären, Hämatologie und Rheumatologie einbeziehen', 'Hematoloji ve romatoloji ile sistemik değerlendirme yap', 'Investigate systemic disease with haematology and rheumatology'),
+      t('Nur die Haut im Verlauf kontrollieren', 'Yalnız deri bulgularını izle', 'Follow up the skin lesions alone')
+    ],
+    reasons: [
+      ['safety', t('Arthritis und Anämie erfordern eine neue Einordnung.', 'Artrit ve anemi yeniden değerlendirmeyi gerektirir.', 'Arthritis and anaemia warrant reassessment.')],
+      ['morphology', t('Der alte Befund erklärt alle Symptome.', 'Eski biyopsi tüm belirtileri açıklıyor.', 'The previous biopsy explains every symptom.')]
+    ],
+    feedback: t('Welche Befunde erklärt die erste Biopsie nicht?', 'İlk biyopsi hangi bulguları açıklamıyor?', 'Which findings does the first biopsy leave unexplained?'),
+    result: t('VEXAS-Syndrom. Bei später Manifestation, systemischer Entzündung und auffälligem Blutbild die Diagnose neu prüfen. Im publizierten Fall bestätigte eine somatische pathogene UBA1-Variante den Verdacht. Ein Hautfoto kann das Syndrom nicht sichern.',
+      'VEXAS sendromu. Geç başlangıç, sistemik inflamasyon ve kan sayımı bozukluğu tanıyı yeniden sorgulatmalı. Yayınlanan olguda somatik patojenik UBA1 varyantı şüpheyi doğruladı. Deri fotoğrafı tek başına tanı koydurmaz.',
+      'VEXAS syndrome. Late onset, systemic inflammation and an abnormal blood count should prompt reassessment. A pathogenic somatic UBA1 variant confirmed the suspicion in the published case. A skin photograph alone cannot establish this syndrome.'),
+    sources: ['https://doi.org/10.1093/omcr/omag121']
+  })
+]
+
+const figures = {
+  'sim-781': ['w781', 'Sette et al. (2015)', t('Plaque am Kleinfinger', 'Serçe parmakta plak', 'Plaque on the little finger')],
+  'sim-782': ['w782', 'Mandel et al. (2015)', t('Anuläre Plaques an Armen und Beinen', 'Kol ve bacaklarda anüler plaklar', 'Annular plaques on arms and legs')],
+  'sim-783': ['w783', 'Tesch et al. (2026)', t('Ausgedehnte rötliche Plaques in vier Ansichten', 'Yaygın kırmızı plakların dört görünümü', 'Four views of widespread red plaques')]
+}
+return { illustrated, figures }
+})()
+
+// simulations/sim-001.mjs
+const unit3 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1079,7 +1178,7 @@ return { default: exported }
 })()
 
 // simulations/sim-002.mjs
-const unit3 = (() => {
+const unit4 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1114,7 +1213,7 @@ return { default: exported }
 })()
 
 // simulations/sim-003.mjs
-const unit4 = (() => {
+const unit5 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1152,7 +1251,7 @@ return { default: exported }
 })()
 
 // simulations/sim-004.mjs
-const unit5 = (() => {
+const unit6 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1190,7 +1289,7 @@ return { default: exported }
 })()
 
 // simulations/sim-005.mjs
-const unit6 = (() => {
+const unit7 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1228,7 +1327,7 @@ return { default: exported }
 })()
 
 // simulations/sim-006.mjs
-const unit7 = (() => {
+const unit8 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1264,7 +1363,7 @@ return { default: exported }
 })()
 
 // simulations/sim-007.mjs
-const unit8 = (() => {
+const unit9 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1300,7 +1399,7 @@ return { default: exported }
 })()
 
 // simulations/sim-008.mjs
-const unit9 = (() => {
+const unit10 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1338,7 +1437,7 @@ return { default: exported }
 })()
 
 // simulations/sim-009.mjs
-const unit10 = (() => {
+const unit11 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1374,7 +1473,7 @@ return { default: exported }
 })()
 
 // simulations/sim-010.mjs
-const unit11 = (() => {
+const unit12 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1410,7 +1509,7 @@ return { default: exported }
 })()
 
 // simulations/sim-011.mjs
-const unit12 = (() => {
+const unit13 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1447,7 +1546,7 @@ return { default: exported }
 })()
 
 // simulations/sim-012.mjs
-const unit13 = (() => {
+const unit14 = (() => {
 const { t, visit } = unit1
 
 const exported = visit({
@@ -1483,27 +1582,27 @@ return { default: exported }
 })()
 
 // simulations/index.mjs
-const unit14 = (() => {
+const unit15 = (() => {
 const { validatePack } = unit0
-const v0 = unit2.default
-const v1 = unit3.default
-const v2 = unit4.default
-const v3 = unit5.default
-const v4 = unit6.default
-const v5 = unit7.default
-const v6 = unit8.default
-const v7 = unit9.default
-const v8 = unit10.default
-const v9 = unit11.default
-const v10 = unit12.default
-const v11 = unit13.default
+const v0 = unit3.default
+const v1 = unit4.default
+const v2 = unit5.default
+const v3 = unit6.default
+const v4 = unit7.default
+const v5 = unit8.default
+const v6 = unit9.default
+const v7 = unit10.default
+const v8 = unit11.default
+const v9 = unit12.default
+const v10 = unit13.default
+const v11 = unit14.default
 
 const simulations = validatePack([v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11])
 return { simulations }
 })()
 
 // engine/strict.mjs
-const unit15 = (() => {
+const unit16 = (() => {
 // Shared input guards. Messages name a position, never learner input or draft text.
 function check(ok, path) {
   if (!ok) throw new TypeError('Invalid Sprechstunde engine input: ' + path)
@@ -1560,9 +1659,9 @@ return { check, isDay, own, take, options, list, ids, freeze }
 })()
 
 // engine/encounter.mjs
-const unit16 = (() => {
+const unit17 = (() => {
 const { confidence, validateDraft } = unit0
-const { check, freeze, isDay, list, own, take } = unit15
+const { check, freeze, isDay, list, own, take } = unit16
 
 const fields = new Map([
   ['ask', ['type', 'id']],
@@ -1633,10 +1732,10 @@ return { trace, replay, append }
 })()
 
 // engine/journal.mjs
-const unit17 = (() => {
+const unit18 = (() => {
 const { validatePack } = unit0
-const { trace } = unit16
-const { check, freeze, isDay, list, options, take } = unit15
+const { trace } = unit17
+const { check, freeze, isDay, list, options, take } = unit16
 
 const finished = row => row.state.stage === 'revealed'
 
@@ -1721,9 +1820,9 @@ return { finished, readLinks, readJournal, open, decisionHistory, inbox }
 })()
 
 // engine/second-look.mjs
-const unit18 = (() => {
+const unit19 = (() => {
 const { languages, validatePack, viewFor } = unit0
-const { check, ids } = unit15
+const { check, ids } = unit16
 
 // The next visit follows the stated reason, not the chosen action. Pack order settles ties.
 function suggest(pack, state, excludedIds) {
@@ -1742,15 +1841,16 @@ return { suggest }
 })()
 
 // pilot/session.mjs
-const unit19 = (() => {
+const unit20 = (() => {
+const { illustrated } = unit2
 // One visit per hypothetical case. Persist identifiers and events only, scoped to this tab.
-const { simulations } = unit14
+const { simulations } = unit15
 const { validatePack, viewFor } = unit0
-const { append, trace } = unit16
-const { decisionHistory } = unit17
-const { suggest } = unit18
+const { append, trace } = unit17
+const { decisionHistory } = unit18
+const { suggest } = unit19
 
-const pack = validatePack(simulations)
+const pack = validatePack([...simulations, ...illustrated])
 const drafts = new Map(pack.map(d => [d.id, d]))
 if (pack.some(d => d.kind !== 'simulation')) throw new TypeError('Unexpected draft kind')
 
@@ -1814,7 +1914,7 @@ return { fresh, restore, model, record, acknowledge, nextId, queue }
 })()
 
 // ui/labels.mjs
-const unit20 = (() => {
+const unit21 = (() => {
 // Natural DE / TR / EN UI labels for Docutis Sprechstunde.
 // Node-safe module: no top-level browser globals.
 
@@ -2021,12 +2121,12 @@ return { STAGES, CONFIDENCE_CODES, getLabels }
 })()
 
 // ui/index.mjs
-const unit21 = (() => {
+const unit22 = (() => {
 // Docutis Sprechstunde UI component.
 // Node-safe ES module: zero top-level browser globals or storage access.
 // Renders strictly projected model fields from shared/contract.mjs viewFor().
 
-const { CONFIDENCE_CODES, STAGES, getLabels } = unit20
+const { CONFIDENCE_CODES, STAGES, getLabels } = unit21
 
 const activeCleanups = new WeakMap()
 
@@ -2607,7 +2707,7 @@ return { mount, mountWaitingRoom }
 })()
 
 // simulations/sim-001.companion.mjs
-const unit22 = (() => {
+const unit23 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2633,7 +2733,7 @@ return { default: exported }
 })()
 
 // simulations/sim-002.companion.mjs
-const unit23 = (() => {
+const unit24 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2659,7 +2759,7 @@ return { default: exported }
 })()
 
 // simulations/sim-003.companion.mjs
-const unit24 = (() => {
+const unit25 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2685,7 +2785,7 @@ return { default: exported }
 })()
 
 // simulations/sim-004.companion.mjs
-const unit25 = (() => {
+const unit26 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2711,7 +2811,7 @@ return { default: exported }
 })()
 
 // simulations/sim-005.companion.mjs
-const unit26 = (() => {
+const unit27 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2737,7 +2837,7 @@ return { default: exported }
 })()
 
 // simulations/sim-006.companion.mjs
-const unit27 = (() => {
+const unit28 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2763,7 +2863,7 @@ return { default: exported }
 })()
 
 // simulations/sim-007.companion.mjs
-const unit28 = (() => {
+const unit29 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2789,7 +2889,7 @@ return { default: exported }
 })()
 
 // simulations/sim-008.companion.mjs
-const unit29 = (() => {
+const unit30 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2815,7 +2915,7 @@ return { default: exported }
 })()
 
 // simulations/sim-009.companion.mjs
-const unit30 = (() => {
+const unit31 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2841,7 +2941,7 @@ return { default: exported }
 })()
 
 // simulations/sim-010.companion.mjs
-const unit31 = (() => {
+const unit32 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2867,7 +2967,7 @@ return { default: exported }
 })()
 
 // simulations/sim-011.companion.mjs
-const unit32 = (() => {
+const unit33 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2893,7 +2993,7 @@ return { default: exported }
 })()
 
 // simulations/sim-012.companion.mjs
-const unit33 = (() => {
+const unit34 = (() => {
 const { t } = unit1
 const { review } = unit0
 
@@ -2919,21 +3019,21 @@ return { default: exported }
 })()
 
 // simulations/companions.mjs
-const unit34 = (() => {
+const unit35 = (() => {
 // Editorial material for discussion after reveal. Never send to blind views.
 const { t } = unit1
-const v0 = unit22.default
-const v1 = unit23.default
-const v2 = unit24.default
-const v3 = unit25.default
-const v4 = unit26.default
-const v5 = unit27.default
-const v6 = unit28.default
-const v7 = unit29.default
-const v8 = unit30.default
-const v9 = unit31.default
-const v10 = unit32.default
-const v11 = unit33.default
+const v0 = unit23.default
+const v1 = unit24.default
+const v2 = unit25.default
+const v3 = unit26.default
+const v4 = unit27.default
+const v5 = unit28.default
+const v6 = unit29.default
+const v7 = unit30.default
+const v8 = unit31.default
+const v9 = unit32.default
+const v10 = unit33.default
+const v11 = unit34.default
 
 const speaker = t('Fiktive, bewusst fehlerhafte Aussage eines Assistenzarztes',
   'Kurgusal ve bilerek hatalı bir asistan hekim yorumu',
@@ -2948,7 +3048,7 @@ return { companions }
 })()
 
 // simulations/evidence.mjs
-const unit35 = (() => {
+const unit36 = (() => {
 const { review } = unit0
 
 // Editorial references only. All patient statements, findings, examples of
@@ -3217,11 +3317,12 @@ return { evidence }
 })()
 
 // pilot/app.mjs
-const unit36 = (() => {
-const { fresh, restore, model, queue, record, nextId, acknowledge } = unit19
-const { mount } = unit21
-const { companions } = unit34
-const { evidence } = unit35
+const unit37 = (() => {
+const { figures } = unit2
+const { fresh, restore, model, queue, record, nextId, acknowledge } = unit20
+const { mount } = unit22
+const { companions } = unit35
+const { evidence } = unit36
 
 const app = document.querySelector('#app')
 const language = document.querySelector('#language')
@@ -3285,6 +3386,7 @@ function waiting() {
     add(section, 'h2', title + ' · ' + entries.length)
     for (const item of entries) {
       const row = button(section, '', () => show(item.id), 'sp-wr-row')
+      row.dataset.visit = item.id
       add(row, 'span', item.complaint)
       add(row, 'span', item.dueOn !== null ? day(item.dueOn) : '→')
     }
@@ -3295,6 +3397,32 @@ function waiting() {
     persist()
     show(null)
   })
+}
+
+function illustration(body, v) {
+  const [file, credit, alt] = figures[v.id]
+  const figure = document.createElement('figure')
+  figure.className = 'visit-photo'
+  const img = add(figure, 'img')
+  img.alt = alt[v.lang]
+  const base = location.pathname.endsWith('/consultations.html') ? '' : '../../'
+  img.src = base + 'assets/media/consultations/' + file + '.png'
+  const caption = add(figure, 'figcaption', t(
+    'Yayından örnek görsel. Hasta öyküsü kurgusaldır.',
+    'Beispielbild aus einer Publikation. Die Anamnese ist fiktiv.',
+    'Published example. The patient history is fictional.'))
+  add(caption, 'span', ' · ' + credit + ' · Fig. 1 · ')
+  const license = add(caption, 'a', 'CC BY 4.0')
+  license.href = 'https://creativecommons.org/licenses/by/4.0/'
+  license.target = '_blank'
+  license.rel = 'noopener noreferrer'
+  if (v.stage === 'revealed') {
+    const article = add(caption, 'a', ' · ' + t('Makale', 'Artikel', 'Article'))
+    article.href = v.sources[0]
+    article.target = '_blank'
+    article.rel = 'noopener noreferrer'
+  }
+  body.prepend(figure)
 }
 
 function discuss(parent, v) {
@@ -3350,8 +3478,9 @@ function show(id, question) {
       show(id, event.id)
     })
     const body = app.querySelector('.sp-body')
+    if (figures[id] && ['exam', 'revealed'].includes(v.stage)) illustration(body, v)
     if (v.stage === 'revealed') {
-      discuss(body, v)
+      if (!figures[id]) discuss(body, v)
       session = acknowledge(session, id)
       persist()
       if (!next) app.querySelector('.sp-primary-btn').textContent = room()
