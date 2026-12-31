@@ -1,189 +1,131 @@
-import { figures } from './illustrated.mjs'
-import { fresh, restore, model, queue, record, nextId, acknowledge } from './session.mjs'
-import { mount } from '../ui/index.mjs'
-import { companions } from '../simulations/companions.mjs'
-import { evidence } from '../simulations/evidence.mjs'
+import { acknowledge, again, fresh, migrate, model, nextId, number, queue, record, recover } from './session.mjs'
+import { blankView, mount, mountRoom } from '../ui/index.mjs'
+import { words } from '../ui/labels.mjs'
+import { references } from './catalogue.mjs'
+import { mountShort } from '../ui/compact.mjs'
 
-const app = document.querySelector('#app')
-const language = document.querySelector('#language')
-const home = document.querySelector('#home')
-const status = document.querySelector('#status')
-const key = 'docutis.sprechstunde.pilot.tab.v1'
-let session = fresh(), active = null, dispose, warning = false
-try {
-  const preferred = sessionStorage.getItem(key + '.language') || localStorage.getItem('docutis-language')
+const $ = id => document.getElementById(id)
+const app = $('app'), language = $('language'), home = $('home'), status = $('status'), restart = $('restart'), theme = $('theme'), caseNo = $('case')
+const key = 'docutis.sprechstunde.pilot.tab', stored = key + '.v2', older = key + '.v1', here = key + '.place', desk = key + '.view'
+const read = (store, name) => { try { return store().getItem(name) } catch { return null } }
+const session_ = () => sessionStorage, local = () => localStorage
+let expanded = false
+let session = fresh(), active = null, view = blankView(), dispose, warning = false, legacy = false, damaged = false, tab = null
+{
+  const preferred = read(session_, key + '.language') ?? read(session_, older + '.language') ?? read(local, 'docutis-language')
   if (['de', 'tr', 'en'].includes(preferred)) language.value = preferred
-  const saved = sessionStorage.getItem(key)
-  if (saved) session = restore(saved)
-} catch { warning = true }
-
-const t = (tr, de, en) => ({ tr, de, en })[language.value]
-const room = () => t('Bekleme odası', 'Wartezimmer', 'Waiting room')
-const day = n => t('Gün ', 'Tag ', 'Day ') + (n + 1)
+  try {
+    const saved = sessionStorage.getItem(stored), old = sessionStorage.getItem(older)
+    if (saved) { const found = recover(saved); session = found.session; damaged = found.lost }
+    else if (old) { session = migrate(old); legacy = JSON.parse(old)?.visits?.length > 0; sessionStorage.setItem(key + '.language', language.value) }
+  } catch { warning = true }
+}
 function persist() {
-  try { sessionStorage.setItem(key, JSON.stringify(session)) }
-  catch { warning = true }
+  try {
+    sessionStorage.setItem(stored, JSON.stringify(session))
+    if (active) {
+      sessionStorage.setItem(here, active)
+      const { tab, picks, confidence, action, reason, open } = view
+      sessionStorage.setItem(desk + '.' + active, JSON.stringify({ tab, picks, confidence, action, reason, open }))
+    } else sessionStorage.removeItem(here)
+    warning = false
+  } catch { warning = true }
 }
-function add(parent, tag, text, cls) {
-  const el = document.createElement(tag)
-  if (text) el.textContent = text
-  if (cls) el.className = cls
-  parent.append(el)
-  return el
-}
-function button(parent, text, handler, cls = 'quiet') {
-  const el = add(parent, 'button', text, cls)
-  el.type = 'button'
-  el.onclick = handler
-  return el
-}
-function waiting() {
-  const desk = add(app, 'div', '', 'sp-root desk')
-  const list = queue(session, language.value)
-  add(desk, 'small', 'DOCUTIS   /   ' + t('EĞİTİM TASLAĞI', 'LERNENTWURF', 'TRAINING DRAFT'))
-  add(desk, 'h1', room())
-  add(desk, 'p', t('Kurgusal vakalar hekim incelemesi bekliyor. İlerleme bu sekmede tutulur. Günler simülasyona aittir.',
-    'Fiktive Fälle vor ärztlicher Prüfung. Fortschritt nur in diesem Tab. Die Tage sind simuliert.',
-    'Fictional cases awaiting clinical review. Progress stays in this tab. Days are simulated.'))
-  add(desk, 'strong', day(session.day))
-  button(desk, t('Sonraki gün →', 'Nächster Tag →', 'Next day →'), () => {
-    session = { ...session, day: session.day + 1 }
-    persist()
-    show(null)
-  }).id = 'advance'
-  const groups = {
-    ready: t('Yeni sonuçlar', 'Neue Rückmeldungen', 'New results'),
-    resume: t('Yarım kalanlar', 'Fortsetzen', 'Resume'),
-    waiting: t('Bekleyen sonuçlar', 'Ausstehende Rückmeldungen', 'Pending results'),
-    new: t('Yeni başvurular', 'Neue Vorstellungen', 'New visits'),
-    read: t('Geçmiş görüşmeler', 'Bisherige Gespräche', 'Past visits')
-  }
-  for (const [group, title] of Object.entries(groups)) {
-    const entries = list.filter(x => x.group === group)
-    if (!entries.length) continue
-    const section = add(desk, 'section')
-    section.dataset.group = group
-    add(section, 'h2', title + ' · ' + entries.length)
-    for (const item of entries) {
-      const row = button(section, '', () => show(item.id), 'sp-wr-row')
-      row.dataset.visit = item.id
-      add(row, 'span', item.complaint)
-      add(row, 'span', item.dueOn !== null ? day(item.dueOn) : '→')
+function resumeView(id) {
+  view = blankView()
+  if (!id) return
+  try {
+    const saved = JSON.parse(read(session_, desk + '.' + id) ?? (read(session_, here) === id ? read(session_, desk) : null))
+    if (!saved) return
+    const v = model(session, id, 'de')
+    const step = v.steps?.find(s => !s.picks)
+    view.stage = v.stage
+    if (Array.isArray(saved.open)) view.open = saved.open.filter(k => typeof k === 'string')
+    if (v.stage === 'exam') {
+      if (v.actions.some(x => x.id === saved.action)) view.action = saved.action
+      if (v.reasons.some(x => x.id === saved.reason)) view.reason = saved.reason
     }
-  }
-  if (session.visits.length || session.day) button(desk, t('Oturumu sıfırla','Sitzung zurücksetzen','Reset session'), () => {
-    if (!confirm(t('Bu sekmedeki alıştırmalar silinsin mi?', 'Übungen in diesem Tab löschen?', 'Clear practice in this tab?'))) return
-    session = fresh()
-    persist()
-    show(null)
-  })
+    if (['history', 'exam', 'tests', 'decide'].includes(saved.tab)) view.tab = saved.tab
+    if (step && Array.isArray(saved.picks) && saved.picks.length <= step.pick[1] && saved.picks.every(id => step.options.some(o => o.id === id))) view.picks = [...new Set(saved.picks)]
+    if ((step?.ranked || v.stage === 'exam') && ['low', 'medium', 'high'].includes(saved.confidence)) view.confidence = saved.confidence
+  } catch { /* Invalid UI preferences never affect clinical events. */ }
 }
-
-function illustration(body, v) {
-  const [file, credit, alt] = figures[v.id]
-  const figure = document.createElement('figure')
-  figure.className = 'visit-photo'
-  const img = add(figure, 'img')
-  img.alt = alt[v.lang]
-  const base = location.pathname.endsWith('/consultations.html') ? '' : '../../'
-  img.src = base + 'assets/media/consultations/' + file + '.png'
-  const caption = add(figure, 'figcaption', t(
-    'Yayından örnek görsel. Hasta öyküsü kurgusaldır.',
-    'Beispielbild aus einer Publikation. Die Anamnese ist fiktiv.',
-    'Published example. The patient history is fictional.'))
-  add(caption, 'span', ' · ' + credit + ' · Fig. 1 · ')
-  const license = add(caption, 'a', 'CC BY 4.0')
-  license.href = 'https://creativecommons.org/licenses/by/4.0/'
-  license.target = '_blank'
-  license.rel = 'noopener noreferrer'
-  if (v.stage === 'revealed') {
-    const article = add(caption, 'a', ' · ' + t('Makale', 'Artikel', 'Article'))
-    article.href = v.sources[0]
-    article.target = '_blank'
-    article.rel = 'noopener noreferrer'
-  }
-  body.prepend(figure)
+// The browser's own Back leads from a visit to the waiting room.
+function open(id) {
+  // A sandboxed frame may refuse history entries. The visit opens anyway.
+  try { history[active ? 'replaceState' : 'pushState']({ visit: id }, '') } catch { /* Only the browser's Back is lost. */ }
+  expanded = false; active = id; resumeView(id); show(true)
 }
+window.onpopstate = e => { const id = e.state?.visit; if (!id && !active) return; active = queue(session, 'de').some(x => x.id === id) ? id : null; resumeView(active); show(true) }
 
-function discuss(parent, v) {
-  const c = companions[v.id], lang = v.lang
-  const host = add(parent, 'section', '', 'sp-section reading')
-  const section = (title, ...lines) => {
-    const details = add(host, 'details')
-    add(details, 'summary', title)
-    for (const line of lines) add(details, 'p', line)
-    return details
-  }
-  section(t('Kıdemli hekim viziti','Oberarztvisite','Senior review'), ...c.oberarzt.map(q => q[lang]))
-  const critique = section(t('Asistanın yorumunu değerlendir','Aussage hinterfragen','Critique the inference'), c.teachBack.speaker[lang])
-  add(critique, 'blockquote', c.teachBack.flawedInference[lang])
-  add(critique, 'p', c.teachBack.prompt[lang])
-  const what = section(t('Bir bilgi değişseydi','Was wäre, wenn …','What if…'), c.whatIf.hypothetical[lang])
-  const explanation = add(what, 'details')
-  add(explanation, 'summary', t('Açıklamayı aç','Einordnung anzeigen','Show discussion'))
-  add(explanation, 'p', c.whatIf.discussion[lang])
-  const note = section(t('Almanca bulgu örneği','Beispielbefund','German clinical note'))
-  add(note, 'p', c.befund.de).lang = 'de'
-  if (lang !== 'de') add(note, 'p', c.befund[lang])
-  section(t('Tedaviyi tartış','Therapie besprechen','Discuss treatment'), c.therapy[lang])
-  const refs = evidence[v.id]
-  const sources = section(t('Kaynaklar ve inceleme notları (EN)','Quellen und Prüfhinweise (EN)','Sources and review notes'), ...refs.gaps)
-  sources.lang = 'en'
-  const used = new Set()
-  for (const r of Object.values(refs.fields).flat()) {
-    if (used.has(r.url + r.locator)) continue
-    used.add(r.url + r.locator)
-    const a = add(sources, 'a', r.title + ' · ' + r.version)
-    a.href = r.url
-    a.target = '_blank'
-    a.rel = 'noopener noreferrer'
-    add(sources, 'p', r.locator)
-  }
-}
-
-function show(id, question) {
+function show(top = false) {
+  const w = words(language.value), y = window.scrollY
+  let moved = false
   dispose?.()
-  app.replaceChildren()
-  active = id
   document.documentElement.lang = language.value
-  home.textContent = id ? '← ' + room() : '← Docutis'
-  if (!id) waiting()
-  else {
-    const v = model(session, id, language.value)
-    const next = v.decision ? nextId(session, id) : null
-    dispose = mount(app, v, event => {
-      if (event.type === 'next') return show(next)
-      session = record(session, id, event)
-      persist()
-      show(id, event.id)
+  $('home-label').textContent = active ? w('back') : 'Docutis'; home.setAttribute('aria-label', active ? w('back') + ': ' + w('room') : 'Docutis')
+  language.setAttribute('aria-label', w('language')); theme.setAttribute('aria-label', w('theme')); restart.setAttribute('aria-label', w('again')); restart.title = w('again')
+  caseNo.textContent = active ? w('caseNo') + ' ' + String(number(active)).padStart(2, '0') : 'Sprechstunde'
+  document.title = 'Docutis · Sprechstunde' + (active ? ' · ' + w('caseNo') + ' ' + number(active) : '')
+  $('tag').textContent = w('simulation')
+  restart.hidden = !active || !session.visits.some(v => v.id === active)
+  document.body.dataset.place = active ? 'visit' : 'room'
+  const steps = $('progress')
+  steps.hidden = !active
+  if (!active) {
+    dispose = mountRoom(app, { lang: language.value, day: session.day, list: queue(session, language.value), legacy, expanded }, {
+      open,
+      expand(id) { expanded = true; show(); app.querySelector('[data-case="' + id + '"]').focus() },
+      advance() { expanded = false; session = { ...session, day: session.day + 1 }; show(true) },
+      jump() { expanded = false; const due = queue(session, 'de').filter(x => x.dueOn !== null).map(x => x.dueOn); session = { ...session, day: Math.min(...due) }; persist(); show(true) },
+      reset() { if (confirm(w('resetAsk'))) { try {
+        for (const row of queue(session, 'de')) sessionStorage.removeItem(desk + '.' + row.id)
+        sessionStorage.removeItem(older)
+        sessionStorage.removeItem(desk)
+      } catch { warning = true }
+      expanded = false; session = fresh(); legacy = false; damaged = false; show(true) } }
     })
-    const body = app.querySelector('.sp-body')
-    if (figures[id] && ['exam', 'revealed'].includes(v.stage)) illustration(body, v)
-    if (v.stage === 'revealed') {
-      if (!figures[id]) discuss(body, v)
-      session = acknowledge(session, id)
-      persist()
-      if (!next) app.querySelector('.sp-primary-btn').textContent = room()
-    } else if (v.stage === 'pending') {
-      const choices = add(body, 'div', '', 'reading')
-      button(choices, next ? t('Sonucu beklet ve sonraki vakaya geç', 'Später lesen und weiter', 'Read later and continue') : room(), () => show(next))
+  } else {
+    const v = model(session, active, language.value), done = ['done', 'revealed'].includes(v.stage)
+    const next = done ? nextId(session, active) : null
+    if (done) session = acknowledge(session, active)
+    const dispatch = event => {
+      if (event.type === 'view') return show()
+      if (event.type === 'room' || (event.type === 'next' && !next)) return home.click()
+      if (event.type === 'next') return open(next)
+      session = record(session, active, event)
+      show(['commit', 'resume', 'reveal', 'examine'].includes(event.type) && !view.focus)
     }
-    if (question) {
-      const pos = v.history.findIndex(q => q.id === question)
-      app.querySelectorAll('.sp-question-item')[pos]?.querySelector('summary')?.focus()
+    if (v.compact) {
+      steps.hidden = true
+      dispose = mountShort(app, v, dispatch, view, done && model(session, active, 'de'), !next)
+    } else {
+      if (v.stage !== 'open' && view.stage === undefined) view.tab = 'decide'
+      view.stage = v.stage
+      if (tab !== view.tab && !top) moved = true
+      tab = view.tab
+      const total = v.progress.steps + 2, at = Number(v.history.some(q => q.answer)) + Number(v.exam.some(e => e.findings)) + v.progress.decided
+      steps.style.setProperty('--at', String(at / total)); steps.setAttribute('aria-valuenow', String(Math.round(at / total * 100))); steps.setAttribute('aria-valuetext', w('step', { a: v.progress.decided, b: v.progress.steps }))
+      dispose = mount(app, v, dispatch, view, { last: done && !next, sources: done ? references(active, new Date().toISOString().slice(0, 10)) : null })
     }
   }
-  status.textContent = warning ? t('Sekme kaydı okunamadı veya yazılamadı.', 'Tab-Speicher nicht verfügbar oder ungültig.', 'Tab storage unavailable or invalid.') : ''
-  if (!question) {
-    app.focus({ preventScroll: true })
-    window.scrollTo(0, 0)
-  }
+  status.textContent = warning ? w('storage') : damaged ? w('damaged') : ''
+  persist()
+  window.scrollTo(0, top ? 0 : y)
+  // Another tab starts at its first item, never at the old scroll position.
+  if (moved) { const start = app.querySelector('.sp-panel').getBoundingClientRect().top + window.scrollY - 116; if (y > start) window.scrollTo(0, Math.max(0, start)) }
+  const target = view.focus && active ? app.querySelector('[data-key="' + view.focus + '"]') : null
+  if (target) { target.focus({ preventScroll: true }); if (!top) target.scrollIntoView({ block: 'nearest' }) }
+  else if (top) app.focus({ preventScroll: true })
+  view.focus = null
 }
-home.onclick = () => active ? show(null) : location.assign(location.pathname.endsWith('/consultations.html') ? 'index.html' : '../../index.html')
-language.onchange = () => {
-  try { sessionStorage.setItem(key + '.language', language.value) } catch { warning = true }
-  const picks = [...app.querySelectorAll('input:checked')].map(input => input.value)
-  show(active)
-  for (const input of app.querySelectorAll('input')) if (picks.includes(input.value)) input.click()
+home.onclick = () => { if (active) { active = null; show(true); if (history.state?.visit) history.back() } else location.assign(location.pathname.endsWith('/consultations.html') ? 'index.html' : '../../index.html') }
+language.onchange = () => { try { sessionStorage.setItem(key + '.language', language.value) } catch { warning = true } show() }
+restart.onclick = () => { if (confirm(words(language.value)('again') + '?')) { session = again(session, active); view = blankView(); show(true) } }
+theme.onclick = () => { const dark = document.documentElement.classList.toggle('ac-dark'); document.documentElement.classList.toggle('ac-light', !dark); try { localStorage.setItem('docutis-ac-mode', dark ? 'dark' : 'light') } catch { /* The choice then lasts for this page only. */ } }
+const place = read(session_, here)
+if (place && queue(session, 'de').some(x => x.id === place)) {
+  active = place
+  resumeView(active)
 }
-show(null)
+show(true)

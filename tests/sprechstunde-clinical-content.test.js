@@ -26,30 +26,36 @@ const map = (m, id) => m.maps.find(x => x.caseId === id)
 const image = (m, id) => m.records[id].images[0]
 const everyRef = (m, id, f) => { for (const refs of Object.values(m.evidence[id].fields)) refs.forEach(f) }
 const faults = [
-  ['a wrong visit structure', 'schema', m => { delete visit(m, 1).delayDays }],
-  ['a missing Turkish result', 'missing-language', m => { m.companions['sim-002'].befund.tr = ' ' }],
+  ['a wrong visit structure', 'schema', m => { delete visit(m, 1).steps }],
+  ['a missing Turkish result', 'missing-language', m => { visit(m, 2).report.summary.text.tr = ' ' }],
   ['a missing German claim', 'missing-language', m => { claim(m, 'sim-010-c01').text.de = '' }],
   ['a duplicate visit', 'duplicate-id', m => { m.simulations.push(visit(m, 1)) }],
   ['a duplicate decision', 'duplicate-id', m => { m.decisions.decisions.push(m.decisions.decisions[0]) }],
   ['a claim for an unknown field', 'broken-reference', m => { claim(m, 'sim-001-c01').fields.push('prognosis') }],
   ['a decision about an unknown case', 'broken-reference', m => { m.decisions.decisions[0].items.push('case-unknown') }],
-  ['a field without a source', 'missing-evidence', m => { m.evidence['sim-004'].fields.result = [] }],
+  ['a field without a source', 'missing-evidence', m => { visit(m, 4).report.safety[0].basis = 'guideline'; visit(m, 4).report.safety[0].refs = [] }],
+  ['a place that only the evidence map has', 'source-mapping', m => { m.evidence['sim-004'].fields['report.extra'] = m.evidence['sim-004'].fields['report.diagnosis'] }],
   ['a recommendation without a source', 'missing-evidence', m => { claim(m, 'sim-010-c01').sources = [] }],
-  ['an address outside the source register', 'source-mapping', m => { m.evidence['sim-005'].fields.exam[0].url = 'https://example.org/' }],
-  ['a different guideline version in one field', 'source-mapping', m => { m.evidence['sim-007'].fields.result[0].version = '2.0, 2013' }],
+  ['an address outside the source register', 'source-mapping', m => { Object.values(m.evidence['sim-005'].fields).find(f => f.length)[0].url = 'https://example.org/' }],
+  ['a different guideline version in one field', 'source-mapping', m => { Object.values(m.evidence['sim-007'].fields).find(f => f.length)[0].version = '2.0, 2013' }],
+  ['a statement citing an unknown source', 'source-mapping', m => { visit(m, 5).steps[0].options[0].why.refs = [['blog', 'S. 1']] }],
   ['a source without a place', 'source-mapping', m => { everyRef(m, 'sim-008', r => { r.locator = ' ' }) }],
   ['a claim citing a source its visit does not use', 'source-mapping', m => { claim(m, 'sim-001-c01').sources[0].id = 'cap' }],
   ['a strong claim resting on an abstract', 'unsupported-confirmation', m => { claim(m, 'sim-009-c05').class = 'established' }],
-  ['a suspected diagnosis turned into a confirmed one', 'unsupported-confirmation', m => { visit(m, 6).result.en = 'This is confirmed scabies.' }],
-  ['the same upgrade in Turkish', 'unsupported-confirmation', m => { visit(m, 6).result.tr = 'Uyuz kanıtlanmış durumda.' }],
+  ['a suspected diagnosis turned into a confirmed one', 'unsupported-confirmation', m => { visit(m, 6).report.diagnosis.text.en = 'This is confirmed scabies.' }],
+  ['the same upgrade in Turkish', 'unsupported-confirmation', m => { visit(m, 6).report.summary.text.tr = 'Uyuz kanıtlanmış durumda.' }],
   ['a clinical case called biopsy proven', 'unsupported-confirmation', m => { const c = m.candidates.find(x => x.disposition === 'candidate' && x.method === 'clinical_diagnosis') ?? m.candidates.find(x => x.disposition === 'candidate' && x.method !== 'histopathology'); const f = map(m, c.caseId).observed[0]; f.topic = 'history'; f.text = 'Biopsy-proven disease' }],
   ['a visit without an open point', 'missing-uncertainty', m => { m.claims = m.claims.filter(c => !(c.simId === 'sim-003' && c.class.startsWith('insufficient'))) }],
   ['a case without limitations', 'missing-uncertainty', m => { map(m, 'case-e20261225-06').limitations = [] }],
   ['a hint in the answers', 'leakage', m => { visit(m, 11).history[0].answer.de = 'Man sagte mir, es sei ein Melanom.' }],
-  ['a hint in a Turkish reason', 'leakage', m => { visit(m, 12).reasons[1].label.tr = 'Bulaş etkeni belirsiz.' }],
-  ['a hint in the reflection question', 'leakage', m => { visit(m, 9).feedback.en = 'Is this an allergy?' }],
-  ['a teach-back without its warning', 'teach-back', m => { m.companions['sim-001'].teachBack.speaker.de = 'Aussage eines Assistenzarztes' }],
-  ['a visit marked as reviewed', 'unauthorized-status', m => { m.companions['sim-001'].status = 'clinician reviewed' }],
+  ['a hint in a Turkish finding', 'leakage', m => { visit(m, 12).exam[0].findings[0].text.tr = 'Bulaş etkeni belirsiz.' }],
+  ['a hint in the first question to the learner', 'leakage', m => { visit(m, 9).steps[0].prompt.en = 'Is this an allergy?' }],
+  ['a hint in the name of a test', 'leakage', m => { visit(m, 4).tests[0].label.en = 'Psoriasis panel' }],
+  ['a hint in a medicine', 'leakage', m => { visit(m, 1).meds[0].rows[0].value.de = 'Aknegel' }],
+  ['a dose that differs between languages', 'numbers', m => { visit(m, 1).meds[0].rows[1].value.tr = '%0,3 / %2,5' }],
+  ['a best choice that stands out by its length', 'length-hint', m => { const s = visit(m, 1).steps[1]; for (const l of ['de', 'tr', 'en']) s.options.find(o => o.grade === 'supported').label[l] += ' und alles weitere sorgfältig gemeinsam besprechen, dokumentieren und kontrollieren' }],
+  ['unfinished text', 'wording', m => { visit(m, 3).report.changes.text.en = 'TODO' }],
+  ['a visit marked as reviewed', 'unauthorized-status', m => { visit(m, 1).status = 'clinician reviewed' }],
   ['a case map marked as reviewed', 'unauthorized-status', m => { map(m, 'case-g27-01').reviewed = true }],
   ['a decision answered in advance', 'unauthorized-approval', m => { m.decisions.decisions[1].options[0].selected = true }],
   ['a verdict inside a data file', 'unauthorized-approval', m => { m.claims[0].verdict = 'approved' }],
@@ -68,7 +74,7 @@ const faults = [
   ['an open image question that nobody is asked', 'media-decision', m => { m.decisions.decisions = m.decisions.decisions.filter(d => d.kind !== 'rights') }],
   ['images proposed without having been opened', 'media-visual', m => { m.shortlist.entries.find(s => s.id === 'PMC13521815').use = 'images-possible' }],
   ['a blocked publication on the shortlist', 'broken-reference', m => { m.leads.find(l => l.id === 'PMC9452826').disposition = 'blocked' }],
-  ['a correction that changed nothing', 'original-wording', m => { m.original.visits['sim-010'].result = visit(m, 10).result }]
+  ['a correction that changed nothing', 'original-wording', m => { m.original.visits['sim-010']['report.summary.text'] = visit(m, 10).report.summary.text }]
 ]
 for (const [what, code, damage] of faults) test('reports ' + what, async () => {
   const { load, check } = await library, m = load()
@@ -90,13 +96,15 @@ test('guideline validity follows the calendar and needs an open decision', async
   assert.equal(build(m, '2026-12-30').items.find(i => i.id === 'sim-007').state, 'NEEDS_SOURCE_VERIFICATION')
   m.decisions.decisions = m.decisions.decisions.filter(d => !d.sources.includes('ro'))
   assert.deepEqual(late('2027-01-01'), ['ro'])
+  // A question about something else in the same source does not silence the warning.
+  assert.ok(m.decisions.decisions.every(d => !d.sources.includes('ger') || !d.validity))
 })
 
 test('a broken engine that accepts impossible event orders is reported', async () => {
   const { load, check, checkSequences } = await library, m = load()
   const { replay } = await import('../sprechstunde/engine/index.mjs')
   for (const d of m.simulations) assert.deepEqual(checkSequences(replay, d), [])
-  const careless = (d, events, day) => { try { return replay(d, events, day) } catch { return { stage: 'revealed' } } }
+  const careless = (d, events, day) => { try { return replay(d, events, day) } catch { return { stage: 'done' } } }
   assert.ok(checkSequences(careless, m.simulations[0]).length >= 8)
   assert.ok(errors(check(m, asOf, careless)).some(p => p.code === 'event-sequence'))
 })
@@ -107,9 +115,9 @@ test('the content version follows wording, evidence, map and library record, not
   const after = (id, change) => { const m = load(); change(m); return contentVersion(m, id) }
   assert.match(sim, /^sha256-v1:[0-9a-f]{64}$/)
   assert.equal(after('sim-001', m => { m.evidence['sim-001'].checkedOn = '2030-01-01' }), sim)
-  assert.notEqual(after('sim-001', m => { m.companions['sim-001'].therapy.tr += ' ' }), sim)
-  assert.notEqual(after('sim-001', m => { m.evidence['sim-001'].fields.exam[0].locator += '.' }), sim)
-  assert.equal(after('sim-001', m => { m.companions['sim-002'].therapy.tr += ' ' }), sim)
+  assert.notEqual(after('sim-001', m => { visit(m, 1).report.medication.text.tr += ' ' }), sim)
+  assert.notEqual(after('sim-001', m => { visit(m, 1).report.medication.refs[0][1] += '.' }), sim)
+  assert.equal(after('sim-001', m => { visit(m, 2).report.medication.text.tr += ' ' }), sim)
   assert.notEqual(after('case-g27-01', m => { map(m, 'case-g27-01').limitations[0].text += '.' }), real)
   assert.notEqual(after('case-g27-01', m => { m.records['case-g27-01'].fingerprint = 'sha256-v1:' + '0'.repeat(64) }), real)
 })
@@ -129,6 +137,6 @@ test('the manifest separates its dimensions, takes the worst one and never appro
   assert.equal(state('case-i20261224-03'), 'BLOCKED_MEDIA', 'a minor without a named guardian stays blocked')
   const counted = Object.values(inventory.counts.claims).reduce((a, b) => a + b, 0)
   assert.equal(counted, m.claims.length)
-  m.companions['sim-001'].status = 'approved'
+  visit(m, 1).status = 'approved'
   assert.equal(build(m, asOf).items.find(i => i.id === 'sim-001').state, 'BLOCKED_SAFETY')
 })

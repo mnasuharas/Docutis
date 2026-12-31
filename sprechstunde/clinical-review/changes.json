@@ -4,97 +4,97 @@
   "sim-001": {
    "main": "evidence",
    "reason": {
-    "de": "Deutsche S2k-Leitlinie 2026 ergänzt: ganzes Areal, Beurteilung nach zwölf Wochen, Narbenprävention als Ziel. Stillzeit ergänzt.",
-    "tr": "2026 Alman S2k kılavuzu eklendi: tüm bölge, on iki haftada değerlendirme, izi önleme hedefi. Emzirme eklendi.",
-    "en": "Added the 2026 German S2k guideline: whole area, review at twelve weeks, scar prevention as a goal. Breastfeeding added."
+    "de": "Wirkstoffe, tatsächliche Anwendung, Verhütung und ein echtes Nichtansprechen nach zwölf Wochen ergänzt.",
+    "tr": "Etken maddeler, gerçek kullanım, korunma ve on iki hafta sonra gerçek yanıtsızlık eklendi.",
+    "en": "Added ingredients, actual use, contraception and a true non-response after twelve weeks."
    }
   },
   "sim-002": {
    "main": "evidence",
    "reason": {
-    "de": "Indikation zum Epikutantest und Hautarztverfahren ergänzt. Fußbefall schließt ein Handekzem nicht aus.",
-    "tr": "Yama testi endikasyonu ve Hautarztverfahren eklendi. Ayak tutulumu el egzamasını dışlamaz.",
-    "en": "Added patch test indication and Hautarztverfahren. Foot involvement does not exclude hand eczema."
+    "de": "Privates Färben, Handschuhgebrauch und der richtige Zeitpunkt der Testung ergänzt. Relevanz jeder Reaktion wird jetzt bewertet.",
+    "tr": "Evde boyama, eldiven kullanımı ve testin doğru zamanı eklendi. Artık her tepkimenin klinik anlamı değerlendiriliyor.",
+    "en": "Added private dyeing, glove use and correct test timing. The relevance of each reaction is now assessed."
    }
   },
   "sim-003": {
-   "main": "wording",
+   "main": "evidence",
    "reason": {
-    "de": "Sicherheitsgrad in allen Sprachen angeglichen. Hinweis auf systemische Therapie bei Kopfhautbefall ergänzt.",
-    "tr": "Kesinlik düzeyi üç dilde eşitlendi. Saçlı deride sistemik tedavi bilgisi eklendi.",
-    "en": "Aligned the level of certainty across languages. Added systemic treatment for scalp infection."
+    "de": "Geliehene Creme bestimmt, Tiefe der Infektion und Umfeld ergänzt. Der Wechsel auf Tabletten folgt dem Befund.",
+    "tr": "Ödünç alınan krem belirlendi, enfeksiyonun derinliği ve çevre eklendi. Tablete geçiş bulguya dayanıyor.",
+    "en": "Identified the borrowed cream, added depth of infection and contacts. The change to tablets follows the findings."
    }
   },
   "sim-004": {
    "main": "evidence",
    "reason": {
-    "de": "Upgrade-Kriterien, Nagelbefall als Risiko und Gelenkscreening ergänzt.",
-    "tr": "Şiddet yükseltme ölçütleri, tırnak tutulumu riski ve eklem taraması eklendi.",
-    "en": "Added upgrade criteria, nail disease as a risk and joint screening."
+    "de": "Schweregrad nach Upgrade-Kriterien, versteckte Gelenkbeteiligung und Auswahl der Systemtherapie ergänzt.",
+    "tr": "Yükseltme ölçütleriyle şiddet, gizli eklem tutulumu ve sistemik tedavi seçimi eklendi.",
+    "en": "Added severity by upgrade criteria, hidden joint disease and choice of systemic treatment."
    }
   },
   "sim-005": {
    "main": "evidence",
    "reason": {
-    "de": "Weitere Auslöser und Zeichen einer vernarbenden Alopezie ergänzt. Türkische Grammatik korrigiert.",
-    "tr": "Başka tetikleyiciler ve skarlı alopesi bulguları eklendi. Türkçe dil hatası düzeltildi.",
-    "en": "Added further triggers and signs of scarring alopecia. Corrected Turkish grammar."
+    "de": "Zwei Ursachen getrennt, Biotin als Störfaktor und Gegenanzeigen von Minoxidil ergänzt.",
+    "tr": "İki neden ayrıldı, testi bozan biotin ve minoksidil kontrendikasyonları eklendi.",
+    "en": "Separated two causes, added biotin interference and contraindications of minoxidil."
    }
   },
   "sim-006": {
    "main": "evidence",
    "reason": {
-    "de": "Diagnosestufe nach IACS präzisiert. Inkubationszeit, gleichzeitige Behandlung und Therapieversagen ergänzt.",
-    "tr": "IACS tanı düzeyi netleştirildi. Kuluçka süresi, eş zamanlı tedavi ve yanıtsızlık eklendi.",
-    "en": "Clarified the IACS diagnostic level. Added incubation, simultaneous treatment and treatment failure."
+    "de": "Anwendungsfehler, Behandlung der ganzen Familie, Schulregeln und Juckreiz nach Heilung ergänzt.",
+    "tr": "Uygulama hataları, tüm ailenin tedavisi, okul kuralları ve iyileşme sonrası kaşıntı eklendi.",
+    "en": "Added application errors, treatment of the whole family, school rules and itch after cure."
    }
   },
   "sim-007": {
-   "main": "evidence",
+   "main": "safety",
    "reason": {
-    "de": "Tageszeit der Augenbeschwerden richtig eingeordnet. Nicht prüfbare Quelle entfernt. Leitlinienablauf markiert.",
-    "tr": "Göz yakınmalarının saati doğru yorumlandı. Doğrulanamayan kaynak çıkarıldı. Kılavuz süresi işaretlendi.",
-    "en": "Corrected the meaning of the time of day for eye symptoms. Removed an unverifiable source. Flagged guideline expiry."
+    "de": "Freiverkäufliches Kortison und die Gegenanzeige von Brimonidin unter Mirtazapin ergänzt. Augenzeichen klarer gestaffelt.",
+    "tr": "Reçetesiz kortizon ve mirtazapin kullanırken brimonidin kontrendikasyonu eklendi. Göz bulguları daha net sıralandı.",
+    "en": "Added over-the-counter steroid and the contraindication of brimonidine with mirtazapine. Eye signs are graded more clearly."
    }
   },
   "sim-008": {
-   "main": "evidence",
+   "main": "safety",
    "reason": {
-    "de": "Falsch negative Kultur nach Vorbehandlung, Nagelpsoriasis trotz Pilznachweis und subungualer Tumor ergänzt.",
-    "tr": "Önceki tedaviye bağlı yanlış negatif kültür, mantar pozitifken tırnak psoriazisi ve subungual tümör eklendi.",
-    "en": "Added false-negative culture after treatment, nail psoriasis despite a positive test, and subungual tumour."
+    "de": "Drei Nagelbefunde getrennt, Zeitpunkt der Probe und Wechselwirkungen der Tabletten ergänzt.",
+    "tr": "Üç tırnak bulgusu ayrıldı, örnek zamanı ve tablet etkileşimleri eklendi.",
+    "en": "Separated three nail findings, added sample timing and drug interactions."
    }
   },
   "sim-009": {
    "main": "evidence",
    "reason": {
-    "de": "Begrenzte Basisdiagnostik, NSAR, ACE-Hemmer und Notfallzeichen ergänzt.",
-    "tr": "Sınırlı temel inceleme, NSAİİ, ACE inhibitörü ve acil belirtiler eklendi.",
-    "en": "Added limited baseline tests, NSAIDs, ACE inhibitors and emergency signs."
+    "de": "Bedarfseinnahme, Messwerte und Fahrtüchtigkeit ergänzt. Therapiestufen folgen jetzt gemessener Kontrolle.",
+    "tr": "Gerektikçe kullanım, ölçüm puanları ve araç kullanma eklendi. Tedavi basamakları artık ölçülen kontrole dayanıyor.",
+    "en": "Added on-demand use, scores and fitness to drive. Treatment steps now follow measured control."
    }
   },
   "sim-010": {
    "main": "safety",
    "reason": {
-    "de": "Das sofortige Absetzen aller verdächtigen Mittel fehlte und wurde ergänzt, ebenso Latenz und frühe Fachkonsile.",
-    "tr": "Şüpheli tüm ilaçların hemen kesilmesi eksikti, eklendi. Süre ve erken konsültasyonlar da eklendi.",
-    "en": "Stopping every suspect medicine at once was missing and has been added, with latency and early specialist review."
+    "de": "Vier datierte Arzneimittel, laufendes Allopurinol, abgelöste Fläche und Anruf der Station ergänzt. Rückmeldung kommt sofort.",
+    "tr": "Dört tarihli ilaç, süren allopurinol, soyulan alan ve servisin araması eklendi. Geri bildirim hemen geliyor.",
+    "en": "Added four dated drugs, ongoing allopurinol, detached area and the call from the ward. Feedback comes at once."
    }
   },
   "sim-011": {
    "main": "safety",
    "reason": {
-    "de": "Gewebeprobe durch vollständige Exzision ersetzt, wie es die Leitlinie 2026 bei Melanomverdacht verlangt.",
-    "tr": "Doku örneği yerine tam eksizyon yazıldı. 2026 kılavuzu melanom şüphesinde bunu istiyor.",
-    "en": "Replaced tissue sampling with complete excision, as the 2026 guideline requires for suspected melanoma."
+    "de": "Technik der Gewebeentnahme, Blutverdünnung, Befundsicherung und Vorgehen nach der Histologie ergänzt.",
+    "tr": "Doku alma tekniği, kan sulandırıcı, sonuç takibi ve histoloji sonrası adımlar eklendi.",
+    "en": "Added biopsy technique, anticoagulation, result tracking and steps after histology."
    }
   },
   "sim-012": {
-   "main": "leakage",
+   "main": "safety",
    "reason": {
-    "de": "Infektionsquelle und Erreger verrieten die Lösung vor der Auflösung. Kerion ohne Inzision, Wood-Licht und Off-Label ergänzt.",
-    "tr": "Bulaş kaynağı ve etken sözcükleri yanıtı önceden veriyordu. Kerionda insizyon uyarısı, Wood ışığı ve endikasyon dışı kullanım eklendi.",
-    "en": "Source of infection and organism gave the answer away early. Added kerion without incision, Wood’s light and off-label use."
+    "de": "Verlauf bis zum Kerion, Absage eines Schnitts, Bruder, Katze und Schule ergänzt. Dosen bleiben bewusst weg.",
+    "tr": "Kerion’a uzanan seyir, kesinin iptali, kardeş, kedi ve okul eklendi. Dozlar bilerek verilmedi.",
+    "en": "Added the course to kerion, cancelling an incision, brother, cat and school. Doses are left out on purpose."
    }
   }
  }
