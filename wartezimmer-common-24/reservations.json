@@ -7,9 +7,13 @@
       {
         "doi": "10.3389/fmed.2026.1953586",
         "pmcid": "PMC13642846",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "whole",
+        "sha256": "d69ae0ea6a0f27021ca8e06f954870383087431ff6ba679e6c3eb911214ad20b"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-722",
@@ -19,9 +23,13 @@
       {
         "doi": "10.1016/j.jdcr.2025.04.020",
         "pmcid": "PMC12176665",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "89beedc1af8f0ccc0833e95a6d98edaaea188a670345d693bee6525062ab0a14"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-723",
@@ -31,8 +39,14 @@
       {
         "doi": "10.1016/j.jdcr.2025.11.036",
         "pmcid": "PMC12809481",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "whole",
+        "sha256": "87388b320738fe07668e7b04426dd4091a5b9b28a4b349bf326884f57d3764ab"
       }
+    ],
+    "rejected": [
+      "PMC13355798"
     ]
   },
   {
@@ -43,27 +57,50 @@
       {
         "doi": "10.1002/ccr3.71176",
         "pmcid": "PMC12500517",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "15fcd69cf6837e2b065bf0f1ab5f3a1943ab8d50a3fb5d0655c96f71142e2b52"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-725",
     "topic": "candidal intertrigo",
-    "status": "searching",
-    "reservations": []
+    "status": "missing",
+    "reservations": [],
+    "rejected": [
+      "PMC7726855"
+    ]
   },
   {
     "id": "sim-726",
     "topic": "impetigo",
-    "status": "searching",
-    "reservations": []
+    "status": "missing",
+    "reservations": [],
+    "rejected": [
+      "PMC13823445",
+      "PMC12192573"
+    ]
   },
   {
     "id": "sim-727",
     "topic": "bacterial folliculitis",
-    "status": "searching",
-    "reservations": []
+    "status": "consent conflict hold, do not use",
+    "reservations": [
+      {
+        "doi": "10.7759/cureus.90835",
+        "pmcid": "PMC12453617",
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "whole",
+        "sha256": "f69ccefed32159b84f8110dcf57a69fd35fea1bbc06069946b21d05e017f639e"
+      }
+    ],
+    "rejected": [
+      "PMC11730259"
+    ]
   },
   {
     "id": "sim-728",
@@ -73,21 +110,31 @@
       {
         "doi": "10.1097/MD.0000000000051921",
         "pmcid": "PMC13919635",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "35be0a37202769b0a30068950feeb8eed1a1091240ed4294db03d3ae87bb14cb"
       }
+    ],
+    "rejected": [
+      "PMC13162472"
     ]
   },
   {
     "id": "sim-729",
-    "topic": "herpes labialis",
+    "topic": "recurrent herpes simplex (herpetic whitlow)",
     "status": "provisional hold, not cleared",
     "reservations": [
       {
         "doi": "10.1186/s13256-015-0589-5",
         "pmcid": "PMC4469579",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "whole",
+        "sha256": "9f6a52932493dc2548e5cdc104ed937cfb0a5b5abeea7785932f93177c5ce9c9"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-730",
@@ -97,15 +144,26 @@
       {
         "doi": "10.1097/MD.0000000000039355",
         "pmcid": "PMC11346875",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 2,
+        "panel": "A",
+        "sha256": "73527a1a20ebe30638fb46f63f9bec7035017b7094ec28ddd2979286d6ea3b3b"
       }
+    ],
+    "rejected": [
+      "PMC12531979"
     ]
   },
   {
     "id": "sim-731",
     "topic": "molluscum contagiosum",
-    "status": "searching",
-    "reservations": []
+    "status": "missing",
+    "reservations": [],
+    "rejected": [
+      "PMC11567095",
+      "PMC11170342",
+      "PMC13107410"
+    ]
   },
   {
     "id": "sim-732",
@@ -115,9 +173,13 @@
       {
         "doi": "10.3389/fmed.2026.2023535",
         "pmcid": "PMC13830200",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "42e2663fa2fbcf3a40453e31104f8b83c321eb4b275bfbc3b2d20cbc403463cd"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-733",
@@ -127,8 +189,14 @@
       {
         "doi": "10.3389/fonc.2026.1945673",
         "pmcid": "PMC13682990",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 2,
+        "panel": "A",
+        "sha256": "6433a731122753adf4b1a386985314edfe07ec5b13833bdb789550f943779021"
       }
+    ],
+    "rejected": [
+      "PMC13811322"
     ]
   },
   {
@@ -139,9 +207,13 @@
       {
         "doi": "10.3389/fonc.2026.1989509",
         "pmcid": "PMC13823567",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "53bde212c42723cb827996bbd05b5a6640a0af85471f6130d0c524605799451f"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-735",
@@ -151,9 +223,13 @@
       {
         "doi": "10.1016/j.jdcr.2026.09.035",
         "pmcid": "PMC13841328",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "c72f83003155edbbedea3e3f30dd72cc38ca2d8a125bc9e9af950b02c1ad1eed"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-736",
@@ -163,15 +239,23 @@
       {
         "doi": "10.1016/j.jdcr.2024.12.030",
         "pmcid": "PMC11993177",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "whole",
+        "sha256": "5a41989327727631245d96ee76064c6c89a5af9dd44b5802f5e6e3fe051cce40"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-737",
     "topic": "nummular eczema",
-    "status": "searching",
-    "reservations": []
+    "status": "missing",
+    "reservations": [],
+    "rejected": [
+      "PMC13521815",
+      "PMC13487559"
+    ]
   },
   {
     "id": "sim-738",
@@ -181,15 +265,23 @@
       {
         "doi": "10.3389/fsurg.2023.1189568",
         "pmcid": "PMC10248144",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "8902adeb552ee07ba93d7c997cd8aff9ef6df20e594a983c1b0dab52c3713fdd"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-739",
     "topic": "stasis dermatitis",
-    "status": "searching",
-    "reservations": []
+    "status": "missing",
+    "reservations": [],
+    "rejected": [
+      "PMC6003071",
+      "PMC13242862"
+    ]
   },
   {
     "id": "sim-740",
@@ -199,9 +291,13 @@
       {
         "doi": "10.1016/j.jdcr.2025.09.002",
         "pmcid": "PMC12597037",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 2,
+        "panel": "A",
+        "sha256": "8be54a3e5dc112abe1926fe11ed080045e5ded7b39d7c5e9e7eb22639455e292"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-741",
@@ -211,9 +307,13 @@
       {
         "doi": "10.1097/MD.0000000000025352",
         "pmcid": "PMC8036126",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "upper right",
+        "sha256": "541adcabe83349cd91d39c68fd7c023d447e8ef0b7633524a8ebe2948e93895d"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-742",
@@ -223,8 +323,14 @@
       {
         "doi": "10.1111/jocd.70659",
         "pmcid": "PMC12766258",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "lower left",
+        "sha256": "5bfb7c5bf0de20ec7c6713eec9f353f043ece82feb2acd8ba5873ed589e498be"
       }
+    ],
+    "rejected": [
+      "PMC11992372"
     ]
   },
   {
@@ -235,9 +341,13 @@
       {
         "doi": "10.1016/j.jdcr.2024.10.012",
         "pmcid": "PMC11750519",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "whole",
+        "sha256": "68e84a9af1787e69fa9fefd8a4da9f557f44fe21f255b9886821146a6cadbd24"
       }
-    ]
+    ],
+    "rejected": []
   },
   {
     "id": "sim-744",
@@ -247,8 +357,12 @@
       {
         "doi": "10.1002/ccr3.72274",
         "pmcid": "PMC12968886",
-        "scope": "whole publication incl. other angles, patients and panels"
+        "scope": "whole publication incl. other angles, patients and panels",
+        "figure": 1,
+        "panel": "A",
+        "sha256": "4cf87686a9ad3bebc4a62ed74bb3b172cb0520b4acfd78319fa5e7f035606e9a"
       }
-    ]
+    ],
+    "rejected": []
   }
 ]

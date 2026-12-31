@@ -1,0 +1,962 @@
+[
+  {
+    "id": "sim-721",
+    "sha256": "ac88355c4064ec991c17ec97666c12980addfaaf24e569f5a7f72843f716f384",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Atopische Dermatitis",
+      "tr": "Atopik dermatit",
+      "en": "Atopic dermatitis"
+    },
+    "objective": {
+      "de": "Vor Eskalation die tatsächliche Anwendung rekonstruieren.",
+      "tr": "Tedaviyi artırmadan gerçek kullanımı netleştirin.",
+      "en": "Reconstruct actual use before escalating."
+    },
+    "second": {
+      "de": "Neu schmerzhafte gleichförmige Erosionen",
+      "tr": "Yeni ağrılı tek tip erozyonlar",
+      "en": "New painful monomorphic erosions"
+    },
+    "question": {
+      "de": "Wirkstärke nahe der Beuge prüfen.",
+      "tr": "Kıvrıma yakın alanda potensi gözden geçirin.",
+      "en": "Check potency near the crease."
+    },
+    "photo": "PMC13642846",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 31 Jahre. Ich kratze mich nachts blutig. Selbst die neue Creme hilft nicht.\nAnamnese laut Patientenaussage. Seit der Schulzeit in Schüben, seit 5 Wochen schlafe ich schlecht. Mometasonfuroat 1 mg/g Fettcreme Täglich verordnet, in 3 Wochen zweimal punktuell, kurz besser. Heuschnupfen, bei Bedarf Cetirizin.\nHautbefund. Beidseits trockene, exkoriierte, lichenifizierte Plaques an den Unterarmen bis zur Ellenbeuge. Keine Pusteln, ausgestanzten Erosionen oder Schmerzen.\nBeurteilung. Atopische Dermatitis. DD Pflanzenkontaktallergie, Skabies.\nProcedere. Unterarmplaques dünn mit Mometasonfuroat 1 mg/g Fettcreme einmal täglich bis zur Kontrolle nach 7 Tagen behandeln. Zusätzlich Basispflege. Infekt und Unverträglichkeit ausschließen.\nKontrolle nach 7 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Menge, Infekt und Kontaktallergie prüfen."
+  },
+  {
+    "id": "sim-722",
+    "sha256": "79ba76f6e98b5d05b601e322b0b2a8d157fb6bfa5cf854abe24c44ad9cf9d54f",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Seborrhoisches Ekzem",
+      "tr": "Seboreik dermatit",
+      "en": "Seborrhoeic dermatitis"
+    },
+    "objective": {
+      "de": "Kontaktzeit gehört zur Dosis des Shampoos.",
+      "tr": "Bekleme süresi de tedavinin parçasıdır.",
+      "en": "Contact time matters for shampoo efficacy."
+    },
+    "second": {
+      "de": "Neu umschriebener Haarbruch",
+      "tr": "Yeni bölgesel saç kırılması",
+      "en": "New focal hair breakage"
+    },
+    "question": {
+      "de": "Intervall der Rezidivprophylaxe prüfen.",
+      "tr": "Koruyucu uygulama aralığını doğrulayın.",
+      "en": "Review maintenance interval."
+    },
+    "photo": "PMC12176665",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 43 Jahre. Kaum trage ich etwas Dunkles, sind die Schultern wieder weiß.\nAnamnese laut Patientenaussage. Seit 2 Wintern, manchmal juckt es hinter den Ohren. Ketoconazol 2 % Shampoo In einem Monat zweimal statt zweimal pro Woche. Keine Änderung. Bluthochdruck, Ramipril.\nHautbefund. Feine gelblich fettige Schuppen auf unscharfem Erythem der Kopfhaut, retroaurikulär und im Bartbereich. Keine Haarstümpfe oder Nagelgrübchen.\nBeurteilung. Seborrhoisches Ekzem. DD Kopfhautpsoriasis, Tinea capitis.\nProcedere. Bei Verträglichkeit Ketoconazol 2 % Shampoo auf der Kopfhaut 2-mal pro Woche für 2 bis 4 Wochen. Nach 3 bis 5 Minuten ausspülen. Augen aussparen.\nKontrolle nach 28 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Verteilung, Produkte und Psoriasiszeichen prüfen."
+  },
+  {
+    "id": "sim-723",
+    "sha256": "a1028505bf9dc05d90b521e05325c38d802dac32b0c7ce1bb0a272b3f739b8f5",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Periorale Dermatitis",
+      "tr": "Perioral dermatit",
+      "en": "Perioral dermatitis"
+    },
+    "objective": {
+      "de": "Rebound vor dem Absetzen besprechen.",
+      "tr": "Bırakmadan önce alevlenme olasılığını konuşun.",
+      "en": "Explain withdrawal flare before stopping."
+    },
+    "second": {
+      "de": "Nun Kinderwunsch",
+      "tr": "Artık gebelik planlıyor",
+      "en": "Now planning pregnancy"
+    },
+    "question": {
+      "de": "Zulassungsstatus möglicher Folgetherapie klären.",
+      "tr": "İkinci basamak tedavinin ruhsat durumunu kontrol edin.",
+      "en": "Check licensing of second-line treatment."
+    },
+    "photo": "PMC12809481",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 28 Jahre. Seit Wochen brennt die Haut um meinen Mund, vor allem nach dem Schminken.\nAnamnese laut Patientenaussage. Seit 7 Wochen, neuerdings auch neben der Nase. Hydrocortison 0,5 % Creme Selbst gekauft, 4 Wochen fast jeden Abend unter reichhaltiger Pflege. Kurz besser. Migräne, gelegentlich Ibuprofen.\nHautbefund. Monomorphe kleine rote Papeln um Mund und Nase, schmaler freier Saum am Lippenrot. Keine Komedonen, Teleangiektasien oder Augenbeschwerden.\nBeurteilung. Periorale Dermatitis. DD Acne vulgaris, Rosazea.\nProcedere. Bei mildem Befund zunächst Nulltherapie mit lauwarmem Wasser. Rebound erklären und keine erneute Selbstmedikation.\nKontrolle nach 21 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Verdeckte Steroide prüfen, Lokaltherapie besprechen."
+  },
+  {
+    "id": "sim-724",
+    "sha256": "eacc15c1ee10b7a01739fd8576abc125061f251fa96296f5c088af09f266ae27",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Hidradenitis suppurativa",
+      "tr": "Hidradenitis süpürativa",
+      "en": "Hidradenitis suppurativa"
+    },
+    "objective": {
+      "de": "Aktivität und bleibenden Gewebeschaden getrennt erfassen.",
+      "tr": "Aktivite ile kalıcı doku hasarını ayrı değerlendirin.",
+      "en": "Separate active inflammation from structural damage."
+    },
+    "second": {
+      "de": "Jetzt fluktuierender Abszess",
+      "tr": "Artık fluktuasyon veren apse var",
+      "en": "Now a fluctuant abscess"
+    },
+    "question": {
+      "de": "Systemische Sequenz und OP-Eignung prüfen.",
+      "tr": "Sistemik tedavi sırasını ve cerrahi uygunluğu değerlendirin.",
+      "en": "Review systemic sequencing and surgical eligibility."
+    },
+    "photo": "PMC12500517",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 37 Jahre. Unter den Armen platzt immer wieder etwas auf. Das Hemd ist dann nass.\nAnamnese laut Patientenaussage. 4 Schübe in 6 Monaten, beim Heben schmerzhaft. Antiseptische Waschlotion Seit der zweiten Spaltung täglich, seit 5 Wochen keine Ruhe. Adipositas, Raucher, keine Dauermedikamente.\nHautbefund. Axillär 2 entzündliche Knoten, Brückennarben und 1 drainierender Tunnel. Kein fluktuierender Abszess, keine flächige Überwärmung.\nBeurteilung. Hidradenitis suppurativa. DD Rezidivierende Furunkulose, Entzündete Epidermoidzyste.\nProcedere. Atraumatische Saugeinlage, Schmerzplan und zeitnahe Spezialsprechstunde für systemische Entzündungshemmung und Deroofing. Vor Systemtherapie Infekte prüfen.\nKontrolle nach 14 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Tunnelverlauf prüfen und OP-Abklärung vorziehen."
+  },
+  {
+    "id": "sim-725",
+    "sha256": "99193714b9549cd1f55705b3ccc41544c3c15942e16f5a74b50103b35daf6fb0",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Candida-Intertrigo",
+      "tr": "Kandidal intertrigo",
+      "en": "Candidal intertrigo"
+    },
+    "objective": {
+      "de": "Mikroskopie im Kontext der Randmorphologie werten.",
+      "tr": "Mikroskopiyi kenar bulgularıyla yorumlayın.",
+      "en": "Interpret microscopy alongside edge morphology."
+    },
+    "second": {
+      "de": "Jetzt rasch zunehmender tiefer Schmerz",
+      "tr": "Şimdi derin ağrı hızla artıyor",
+      "en": "Rapidly increasing deep pain"
+    },
+    "question": {
+      "de": "Präparateverträglichkeit in Falten prüfen.",
+      "tr": "Kıvrımda ürün toleransını kontrol edin.",
+      "en": "Check fold tolerability."
+    },
+    "photo": null,
+    "imageState": "missing",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 55 Jahre. Unter der Bauchfalte brennt es nach jeder Schicht.\nAnamnese laut Patientenaussage. Seit 12 Tagen zunehmend wund. Zinkpaste Seit 6 Tagen dick über Nacht, morgens feuchter. Diabetes, Metformin, zuletzt hohe Zuckerwerte.\nHautbefund. Mazeriertes rotes Areal in der Bauchfalte mit randständigen kleinen Pusteln. Keine Nekrose, kein tiefer Druckschmerz.\nBeurteilung. Candida-Intertrigo. DD Inverse Psoriasis, Erythrasma.\nProcedere. Clotrimazol 10 mg/g Creme dünn 2- bis 3-mal täglich für mindestens 4 Wochen bei Verträglichkeit. Feuchte Textilien wechseln, Glukosekontrolle koordinieren.\nKontrolle nach 14 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Kultur, Mischinfektion und Anwendung prüfen."
+  },
+  {
+    "id": "sim-726",
+    "sha256": "ea2433364f05ee3fb4cfdbbab621aafc69c098fc3fa35d9f1f28804183bd79a3",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Nichtbullöse Impetigo",
+      "tr": "Bülsüz impetigo",
+      "en": "Non-bullous impetigo"
+    },
+    "objective": {
+      "de": "Klinische Heilung und Rückkehrkriterien unterscheiden.",
+      "tr": "Klinik iyileşme ile işe dönüş ölçütlerini ayırın.",
+      "en": "Distinguish healing from return criteria."
+    },
+    "second": {
+      "de": "Jetzt Fieber",
+      "tr": "Artık ateş var",
+      "en": "New fever"
+    },
+    "question": {
+      "de": "Lokale Resistenz und Häufungsmeldung prüfen.",
+      "tr": "Yerel direnci ve kümelenme bildirimini kontrol edin.",
+      "en": "Review local resistance and cluster reporting."
+    },
+    "photo": null,
+    "imageState": "missing",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 26 Jahre. Die wunden Stellen am Arm kleben am Ärmel. Darf ich morgen in die Kita?\nAnamnese laut Patientenaussage. Seit 3 Tagen, aus Bläschen wurden Krusten. Wundsalbe Seit gestern zweimal selbst aufgetragen, weiter nässend. Keine Vorerkrankungen, keine Medikamente.\nHautbefund. 3 flache Erosionen mit honiggelben Krusten am Unterarm. Keine großen Blasen, Lymphangitis oder Allgemeinsymptome.\nBeurteilung. Nichtbullöse Impetigo. DD Herpes simplex, Kontaktekzem.\nProcedere. Bei ungeeigneter Antiseptik, begrenztem Befall und geeigneter Resistenzlage Fusidinsäure 20 mg/g Creme offen dünn 3-mal täglich, zunächst 5 Tage. Allergie prüfen, keine Serienrezepte.\nKontrolle nach 2 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Weiter ausschließen, Ausdehnung und Systemtherapie prüfen."
+  },
+  {
+    "id": "sim-727",
+    "sha256": "57d96f9c6c5762bd91f21b500bdb2953a61d48ed00f8dd4de2f89d11769b99d2",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Oberflächliche bakterielle Follikulitis",
+      "tr": "Yüzeyel bakteriyel folikülit",
+      "en": "Superficial bacterial folliculitis"
+    },
+    "objective": {
+      "de": "Follikelbezug und Tiefe bestimmen das Vorgehen.",
+      "tr": "Kıl ilişkisi ve derinlik yaklaşımı belirler.",
+      "en": "Follicular origin and depth guide care."
+    },
+    "second": {
+      "de": "Neu fluktuierender Knoten",
+      "tr": "Yeni fluktuasyonlu nodül",
+      "en": "New fluctuant nodule"
+    },
+    "question": {
+      "de": "Schwelle für Erregerdiagnostik prüfen.",
+      "tr": "Kültür eşiğini gözden geçirin.",
+      "en": "Check culture threshold."
+    },
+    "photo": "PMC12453617",
+    "imageState": "conflict hold",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 33 Jahre. An den Oberschenkeln kommen immer mehr kleine Eiterpickel.\nAnamnese laut Patientenaussage. Seit einer Woche, nach langen Touren empfindlich. Fettsalbe Vor jeder Fahrt seit 4 Tagen, danach mehr Pickel. Gesund, keine Immunsuppression oder Medikamente.\nHautbefund. Diskrete haarzentrierte Pusteln mit rotem Hof an beiden Oberschenkeln und lumbal. Keine tiefen Knoten, Fluktuation oder Ausbreitung ins Umfeld.\nBeurteilung. Oberflächliche bakterielle Follikulitis. DD Pseudofollikulitis, Furunkel.\nProcedere. Okklusion reduzieren, saubere Kleidung und warme Umschläge. Bei begrenztem Befund zunächst kein systemisches Antibiotikum.\nKontrolle nach 5 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Auf Abszess prüfen, Kultur berücksichtigen."
+  },
+  {
+    "id": "sim-728",
+    "sha256": "2092517167f90be6e9895d82ad779d7d8fd25f86c69d9389551c9825923a530e",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Lokalisierter Herpes zoster",
+      "tr": "Lokalize zona",
+      "en": "Localised herpes zoster"
+    },
+    "objective": {
+      "de": "Clearance vor der ersten Dosis kennen.",
+      "tr": "İlk doz öncesi klirensi öğrenin.",
+      "en": "Know clearance before the first dose."
+    },
+    "second": {
+      "de": "Neu Verwirrtheit",
+      "tr": "Yeni bilinç bulanıklığı",
+      "en": "New confusion"
+    },
+    "question": {
+      "de": "Analgesie bei Niereninsuffizienz individualisieren.",
+      "tr": "Analjeziyi böbrek işlevine uyarlayın.",
+      "en": "Individualise analgesia for renal impairment."
+    },
+    "photo": "PMC13919635",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 69 Jahre. Der Stoff tut schon weh. Jetzt kommen da auch Bläschen.\nAnamnese laut Patientenaussage. Seit 3 Tagen Brennen, Ausschlag seit gestern. Paracetamol 500 mg Tabletten Gestern selbst eine Tablette genommen, kaum besser. Chronische Nierenkrankheit, Amlodipin, keine Immunsuppression.\nHautbefund. Gruppierte klare Vesikel auf Erythem einseitig von der rechten Flanke zum Bauch. Mittellinie frei, keine Fernläsionen, Augen-, Ohr- oder neurologischen Zeichen.\nBeurteilung. Lokalisierter Herpes zoster. DD Zosteriformer Herpes simplex, Kontaktdermatitis.\nProcedere. Valaciclovir oral 1000 mg 2-mal täglich für 7 Tage bei stabiler Clearance von 42 ml/min. Aciclovirallergie ausschließen, Hydratation, Nierenfunktion, Vigilanz und Analgesie prüfen.\nKontrolle nach 2 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Analgesie und Nierenwerte heute prüfen."
+  },
+  {
+    "id": "sim-729",
+    "sha256": "cc7f81de57d1711c0da4105fe686c9cb11b27ee661e383579bc3ff2a883ecdef",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Herpetisches Panaritium",
+      "tr": "Herpetik dolama",
+      "en": "Herpetic whitlow"
+    },
+    "objective": {
+      "de": "Vesikel von drainierbarem Eiter unterscheiden.",
+      "tr": "Vezikülü drene edilecek irinden ayırın.",
+      "en": "Distinguish vesicles from drainable pus."
+    },
+    "second": {
+      "de": "Jetzt Schmerz bei passiver Streckung",
+      "tr": "Pasif ekstansiyon artık ağrılı",
+      "en": "New pain on passive extension"
+    },
+    "question": {
+      "de": "Zulassung antiviraler Rezidivtherapie am Finger klären.",
+      "tr": "Parmak nüksünde antiviral ruhsatını doğrulayın.",
+      "en": "Check antiviral licensing for digital recurrence."
+    },
+    "photo": "PMC4469579",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 35 Jahre. Am Finger pocht es wieder. Muss das aufgeschnitten werden?\nAnamnese laut Patientenaussage. Dritter Schub im Jahr, diesmal seit gestern. Jodsalbe Seit gestern zweimal ohne Linderung. Keine Immunschwäche, keine Dauermedikamente.\nHautbefund. Gruppierte gespannte Vesikel lateral am distalen Kleinfinger. Fingerbeere weich, keine Eiterstraße oder Streckschmerzen.\nBeurteilung. Herpetisches Panaritium. DD Bakterielles Panaritium, Vesikuläres Handekzem.\nProcedere. Sauber und abgedeckt halten. Direkten Patientenkontakt bis zur arbeitsmedizinischen Klärung aussetzen. Bei Rezidiven frühe antivirale Option individuell prüfen. Keine Freigabe eines Schemas für diesen Ort.\nKontrolle nach 3 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Pulpa und Sehnenscheide erneut untersuchen."
+  },
+  {
+    "id": "sim-730",
+    "sha256": "78cefce7ce8189574eba815edb9be0ca7f617aa3ce290ded24b6a1d5b51a12b8",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Verrucae plantares",
+      "tr": "Plantar siğiller",
+      "en": "Plantar warts"
+    },
+    "objective": {
+      "de": "Hautlinien vor Destruktion prüfen.",
+      "tr": "Destrüksiyondan önce deri çizgilerini inceleyin.",
+      "en": "Assess skin lines before destruction."
+    },
+    "second": {
+      "de": "Neu unregelmäßige Pigmentierung",
+      "tr": "Yeni düzensiz pigmentasyon",
+      "en": "New irregular pigmentation"
+    },
+    "question": {
+      "de": "Salicylsäurestärke und Dauer produktbezogen prüfen.",
+      "tr": "Salisilik asit gücü ve süresini ürüne göre kontrol edin.",
+      "en": "Verify product strength and duration."
+    },
+    "photo": "PMC11346875",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 46 Jahre. Beim Stehen fühlt es sich an wie ein Stein im Schuh.\nAnamnese laut Patientenaussage. Seit 4 Monaten, eine zweite Stelle kam dazu. Hornhautpflaster An 2 Tagen benutzt und wegen Brennen entfernt. Kein Diabetes, keine Durchblutungsstörung, keine Medikamente.\nHautbefund. Zwei raue hyperkeratotische Papeln am Vorfuß, seitlicher Druck schmerzt. Sensibilität und Pulse erhalten, keine Ulzeration.\nBeurteilung. Verrucae plantares. DD Clavus, Akrales Melanom.\nProcedere. Reizung abheilen lassen. Danach lokale Salicylsäure nach Präparateprüfung nur auf intakter Zielhaut, Umgebung schützen. Kein Selbstschneiden.\nKontrolle nach 42 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Anwendung und dermoskopisches Muster nachprüfen."
+  },
+  {
+    "id": "sim-731",
+    "sha256": "59e9329ef86ff07be8c68cf1505dd3cdbeb71b3450841cb424ba0b8c50076ea9",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Molluscum contagiosum",
+      "tr": "Molluskum kontagiozum",
+      "en": "Molluscum contagiosum"
+    },
+    "objective": {
+      "de": "Persistenz allein verlangt keine Destruktion.",
+      "tr": "Tek başına kalıcılık destrüksiyon gerektirmez.",
+      "en": "Persistence alone does not mandate destruction."
+    },
+    "second": {
+      "de": "Jetzt zahlreiche große Gesichtspapeln",
+      "tr": "Şimdi yüzde çok sayıda iri papül var",
+      "en": "Numerous large facial papules now"
+    },
+    "question": {
+      "de": "Hygienevorgaben des Bades prüfen.",
+      "tr": "Havuzun hijyen kurallarını doğrulayın.",
+      "en": "Check pool hygiene policy."
+    },
+    "photo": null,
+    "imageState": "missing",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 24 Jahre. Die Knubbel in der Armbeuge werden mehr. Muss ich das Training absagen?\nAnamnese laut Patientenaussage. Seit 2 Monaten langsam mehr, die Umgebung juckt. Pflegelotion Seit 2 Wochen täglich, weniger Juckreiz, Knubbel bleiben. Trockene Haut seit Kindheit, keine Immunsuppression oder Medikamente.\nHautbefund. Kleine perlige Papeln mit zentraler Delle in der Ellenbeuge und schuppendem Hof. Keine großflächige Aussaat oder Eiterung.\nBeurteilung. Molluscum contagiosum. DD Flachwarzen, Follikulitis.\nProcedere. Bei Immunkompetenz spontane Rückbildung abwarten. Begleitekzem pflegen, Kratzen und gemeinsame Handtücher vermeiden.\nKontrolle nach 42 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Ausmaß und Belastung neu beurteilen."
+  },
+  {
+    "id": "sim-732",
+    "sha256": "df7ace9d7d2e0fde60e3f912b1d749ffa9ddccf90f41cd8899cf3d227f61c67a",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Aktinische Keratosen bei Feldkanzerisierung",
+      "tr": "Alan kanserizasyonunda aktinik keratozlar",
+      "en": "Actinic keratoses with field cancerisation"
+    },
+    "objective": {
+      "de": "Ein Feld kann einen invasiven Einzelherd verbergen.",
+      "tr": "Alan içinde ayrı bir invaziv odak olabilir.",
+      "en": "Field change may conceal focal invasion."
+    },
+    "second": {
+      "de": "Histologie zeigt jetzt Invasion",
+      "tr": "Artık histolojide invazyon var",
+      "en": "Histology now shows invasion"
+    },
+    "question": {
+      "de": "Zulassung der Feldtherapie am Handrücken prüfen.",
+      "tr": "El sırtında alan tedavisinin ruhsatını doğrulayın.",
+      "en": "Check field therapy licensing on dorsal hands."
+    },
+    "photo": "PMC13830200",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 74 Jahre. An beiden Händen kratzt es wie Sandpapier. Eine Stelle tut jetzt weh.\nAnamnese laut Patientenaussage. Seit Jahren rau, seit 6 Wochen eine dickere Stelle. Harnstoffcreme Seit 3 Wochen abends, Schuppen weicher, Druckschmerz bleibt. Vorhofflimmern, Apixaban.\nHautbefund. Multiple raue erythematöse Makulae im lichtgeschädigten Handrückenfeld. Eine dicke druckdolente Plaque. Keine Fixierung oder tastbaren regionalen Lymphknoten.\nBeurteilung. Aktinische Keratosen bei Feldkanzerisierung. DD Invasives Plattenepithelkarzinom, Handekzem.\nProcedere. Blutungsrisiko individuell prüfen. Nach Ausschluss von Invasion Feldtherapie wie photodynamische Therapie nach Prüfung von Eignung und Zulassung besprechen, UV-Schutz und Hautkontrollen.\nKontrolle nach 14 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Probenweg heute klären und Rückruf sichern."
+  },
+  {
+    "id": "sim-733",
+    "sha256": "4841e961841e545a8b7d41a2fe56f686446c3a695f269c5929353054e05287f1",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Verdacht auf pigmentiertes Basalzellkarzinom",
+      "tr": "Pigmente bazal hücreli karsinom şüphesi",
+      "en": "Suspected pigmented basal cell carcinoma"
+    },
+    "objective": {
+      "de": "Rekonstruktion erst mit onkologisch sicherem Plan.",
+      "tr": "Onarım öncesi onkolojik güvenliği planlayın.",
+      "en": "Plan oncological clearance before reconstruction."
+    },
+    "second": {
+      "de": "Neu Taubheitsgefühl",
+      "tr": "Yeni uyuşukluk",
+      "en": "New numbness"
+    },
+    "question": {
+      "de": "Biopsieverfahren bei Melanomverdacht prüfen.",
+      "tr": "Melanom şüphesinde örnekleme tekniğini gözden geçirin.",
+      "en": "Review sampling method if melanoma suspected."
+    },
+    "photo": "PMC13682990",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 61 Jahre. Am Nasenflügel geht immer dieselbe Kruste ab.\nAnamnese laut Patientenaussage. Seit 9 Monaten langsam größer. Dexpanthenolsalbe Täglich seit 2 Monaten, Kruste kommt wieder. Hypothyreose, Levothyroxin, keine Blutverdünner.\nHautbefund. Am Nasenflügel 7 mm große glänzende pigmentierte Papel mit Erosion und verzweigten Gefäßen. Keine tastbare Fixierung, keine Sensibilitätsstörung.\nBeurteilung. Verdacht auf pigmentiertes Basalzellkarzinom. DD Melanom, Fibröse Nasenpapel.\nProcedere. Nasenlage und Größe erhöhen das Rezidivrisiko. Dermatochirurgisch vorstellen, bei Bestätigung vollständige Entfernung mit kontrollierten Rändern und Rekonstruktionsplanung.\nKontrolle nach 10 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Blutung versorgen, Befund und Termin aktiv sichern."
+  },
+  {
+    "id": "sim-734",
+    "sha256": "56c6cd0a75bfe6a9427c8328e69c5f76df9b5f12fbc216d50eda912fab58d566",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Verdacht auf kutanes Plattenepithelkarzinom",
+      "tr": "Kutanöz skuamöz hücreli karsinom şüphesi",
+      "en": "Suspected cutaneous squamous cell carcinoma"
+    },
+    "objective": {
+      "de": "Immunsuppression verändert die Dringlichkeit einer wachsenden Wunde.",
+      "tr": "İmmün baskı büyüyen yaranın aciliyetini değiştirir.",
+      "en": "Immunosuppression changes urgency for an enlarging wound."
+    },
+    "second": {
+      "de": "Jetzt harter axillärer Lymphknoten",
+      "tr": "Artık aksillada sert lenf nodu var",
+      "en": "New hard axillary node"
+    },
+    "question": {
+      "de": "Lokalen Hochrisiko-Stagingpfad bestätigen.",
+      "tr": "Yüksek risk evreleme protokolünü doğrulayın.",
+      "en": "Confirm local high-risk staging pathway."
+    },
+    "photo": "PMC13823567",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 68 Jahre. Die Wunde am Handgelenk wächst trotz Verband.\nAnamnese laut Patientenaussage. Vor 7 Wochen ein Knubbel, jetzt offen und schmerzhaft. Hydrokolloidverband Seit 10 Tagen regelmäßig gewechselt, Rand wächst. Nierentransplantat, Tacrolimus und Mycophenolat.\nHautbefund. Ulzerierter derber 23 mm Knoten mit keratotischem Rand am Handgelenk. Regionäre Lymphknoten nicht vergrößert, keine Eiterung.\nBeurteilung. Verdacht auf kutanes Plattenepithelkarzinom. DD Keratoakanthom, Tiefe Infektion.\nProcedere. Zeitnah Gewebe sichern, regionale Sonographie risikoadaptiert planen. Vollständige Exzision mit Randkontrolle anstreben. Transplantationszentrum einbeziehen.\nKontrolle nach 5 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Heute Zentrum kontaktieren und Probe nachverfolgen."
+  },
+  {
+    "id": "sim-735",
+    "sha256": "bc2dd792f9b01512e66384401c2b13dc0ee29e562bbcce4f18270a05f4dcc576",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Verdacht auf allergisches Kontaktekzem",
+      "tr": "Alerjik kontakt dermatit şüphesi",
+      "en": "Suspected allergic contact dermatitis"
+    },
+    "objective": {
+      "de": "Epikutantest und Expositionsnachweis zusammenführen.",
+      "tr": "Yama testini gerçek temasla ilişkilendirin.",
+      "en": "Link patch testing to actual exposure."
+    },
+    "second": {
+      "de": "Jetzt sofortige Atemnot nach Anziehen",
+      "tr": "Takınca aniden nefes darlığı başladı",
+      "en": "Immediate breathlessness on donning"
+    },
+    "question": {
+      "de": "Betriebliche Schutzwirkung und Meldeweg prüfen.",
+      "tr": "Koruyuculuğu ve bildirim yolunu doğrulayın.",
+      "en": "Review protection and reporting route."
+    },
+    "photo": "PMC13841328",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 39 Jahre. Am Unterarm bekomme ich nach der Arbeit immer wieder Bläschen.\nAnamnese laut Patientenaussage. Seit 2 Monaten, im Urlaub fast abgeheilt. Rückfettende Creme Seit 2 Wochen nach Feierabend, nur kurz besser. Heuschnupfen, bei Bedarf Loratadin.\nHautbefund. Beidseitige papulovesikulöse Erytheme an den distalen Unterarmen entlang der Stulpen. Keine Quaddeln, Atemnot oder Eiterung.\nBeurteilung. Verdacht auf allergisches Kontaktekzem. DD Irritatives Kontaktekzem, Kontakturtikaria.\nProcedere. Mit Betriebsarzt geeignete beschleunigerfreie Schutzhandschuhe prüfen. Pflege und bei fehlendem Infekt kurzzeitig topisches Kortikoid nach Präparatewahl. Hautarztverfahren prüfen.\nKontrolle nach 14 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Inhaltsstoffe und zusätzliche Reize prüfen."
+  },
+  {
+    "id": "sim-736",
+    "sha256": "db2f99a043f79d94c7366c4d0997b9d96d8edf2a60afb53f61f25d4279c4c333",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Dyshidrotisches Ekzem",
+      "tr": "Dishidrotik egzama",
+      "en": "Dyshidrotic eczema"
+    },
+    "objective": {
+      "de": "Eine Fernreaktion bleibt eine Arbeitshypothese.",
+      "tr": "Uzak reaksiyon bir ön tanıdır.",
+      "en": "A distant reaction remains a hypothesis."
+    },
+    "second": {
+      "de": "Nun Hyphen auch an der Hand",
+      "tr": "Artık elde de hif var",
+      "en": "Hand hyphae now detected"
+    },
+    "question": {
+      "de": "Handpräparat und mykologische Kontrolle festlegen.",
+      "tr": "El preparatı ve mikoloji kontrolünü belirleyin.",
+      "en": "Confirm hand preparation and mycology review."
+    },
+    "photo": "PMC11993177",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 29 Jahre. Die winzigen Bläschen jucken so, dass ich kaum üben kann.\nAnamnese laut Patientenaussage. Dritter Schub seit Mai, danach schält sich die Haut. Handdesinfektionsgel Seit 5 Tagen nach jeder Probe, brennt. Starkes Schwitzen, keine Medikamente.\nHautbefund. Symmetrische tief sitzende klare Vesikel an Handflächen und Fingerseiten. Interdigitale Fußschuppung. Keine Pusteln, Gänge oder Nagelfalzschmerzen.\nBeurteilung. Dyshidrotisches Ekzem. DD Tinea manuum, Palmoplantare Pustulose.\nProcedere. Bei fehlender Handinfektion kurzzeitig potentes topisches Kortikoid nach Präparateprüfung und Basispflege. Fuß bei positivem Befund separat antimykotisch behandeln.\nKontrolle nach 7 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Kultur und Kontaktfaktoren nachprüfen."
+  },
+  {
+    "id": "sim-737",
+    "sha256": "7a333d8fc92cfc26a516b53c65f53d1f1cf502c3482211e20feb1b48b06692c2",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Nummuläres Ekzem",
+      "tr": "Nummüler egzama",
+      "en": "Nummular eczema"
+    },
+    "objective": {
+      "de": "Münzform beschreibt die Form, die Ursache bleibt zu klären.",
+      "tr": "Madeni para görünümü şekli tarif eder, nedeni araştırın.",
+      "en": "Coin shape describes form, the cause still needs assessment."
+    },
+    "second": {
+      "de": "Neue eitrige Krusten",
+      "tr": "Yeni irinli kabuklar",
+      "en": "New purulent crusts"
+    },
+    "question": {
+      "de": "Biopsieschwelle bei Einzelherd diskutieren.",
+      "tr": "Tek odakta biyopsi eşiğini görüşün.",
+      "en": "Review biopsy threshold for persistent solitary plaque."
+    },
+    "photo": null,
+    "imageState": "missing",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 63 Jahre. Die runden Flecken an den Beinen jucken nach dem Duschen besonders.\nAnamnese laut Patientenaussage. Seit Heizbeginn vor 6 Wochen, langsam mehr. Duftende Körpermilch Seit einer Woche sporadisch, brennt kurz. Hyperlipidämie, Atorvastatin.\nHautbefund. Mehrere münzgroße scharf begrenzte schuppende Plaques an trockenen Schienbeinen mit punktförmigen Krusten. Keine zentrale Abblassung, Ödeme oder Varizen.\nBeurteilung. Nummuläres Ekzem. DD Tinea corporis, Plaque-Psoriasis.\nProcedere. Parfümfreie Fettsalbe nach kurzer lauwarmer Dusche. Bei geringer Infektionswahrscheinlichkeit kurzzeitig topisches Kortikoid auf Plaques, Verlauf fotografisch dokumentieren mit Einwilligung.\nKontrolle nach 14 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Rand erneut beproben, bei Persistenz biopsieren."
+  },
+  {
+    "id": "sim-738",
+    "sha256": "45e15bbcd8a5425f06f41e4adf0f7019f46847dfc3cf53da48425b2055a9da6a",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Chronische venöse Insuffizienz mit Ödem",
+      "tr": "Ödemli kronik venöz yetmezlik",
+      "en": "Chronic venous insufficiency with oedema"
+    },
+    "objective": {
+      "de": "Kompressionsdruck an Perfusion und Alltag anpassen.",
+      "tr": "Kompresyon basıncını dolaşım ve günlük yaşama uyarlayın.",
+      "en": "Match compression to perfusion and daily function."
+    },
+    "second": {
+      "de": "ABI jetzt 0,5",
+      "tr": "ABI artık 0,5",
+      "en": "ABI now 0.5"
+    },
+    "question": {
+      "de": "Interventionsindikation bei Reflux prüfen.",
+      "tr": "Reflüde girişim gereğini doğrulayın.",
+      "en": "Review indications for reflux intervention."
+    },
+    "photo": "PMC10248144",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 57 Jahre. Abends passen die Schuhe kaum noch.\nAnamnese laut Patientenaussage. Seit 8 Monaten schwere Beine, morgens besser. Stützstrümpfe Seit einem Monat nur abends, sie rollen sich ein. Schilddrüse eingestellt mit Levothyroxin, keine Herzschwäche.\nHautbefund. Beidseits eindrückbare Knöchelödeme und geschlängelte Varizen medial am Unterschenkel. Pulse tastbar, keine Ulzera, akute Seitendifferenz oder Dyspnoe.\nBeurteilung. Chronische venöse Insuffizienz mit Ödem. DD Tiefe Venenthrombose, Herzinsuffizienz.\nProcedere. Nach Gefäßprüfung knielange Kompression mit 20 bis 40 mmHg am Knöchel tagsüber, morgens anlegen. Haut und Druckstellen prüfen, Gehpausen einbauen.\nKontrolle nach 28 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Sitz, Haut und Perfusion kontrollieren, neu anmessen."
+  },
+  {
+    "id": "sim-739",
+    "sha256": "ee2f980aa0047ba6a7fc0688b631b5530a270a0678a32e1cf091dc8856b9f747",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Stauungsdermatitis",
+      "tr": "Staz dermatiti",
+      "en": "Stasis dermatitis"
+    },
+    "objective": {
+      "de": "Stauung, Kontaktreaktion und Infekt getrennt bewerten.",
+      "tr": "Staz, temas reaksiyonu ve enfeksiyonu ayrı değerlendirin.",
+      "en": "Distinguish stasis, contact reaction and infection."
+    },
+    "second": {
+      "de": "Neu einseitig rasch schmerzhafte Ausbreitung",
+      "tr": "Yeni tek taraflı hızlı ağrılı yayılım",
+      "en": "New rapid unilateral painful spread"
+    },
+    "question": {
+      "de": "Kompressionsmaterial und Steroidgrundlage prüfen.",
+      "tr": "Kompresyon malzemesi ve steroid bazını kontrol edin.",
+      "en": "Review compression material and steroid vehicle."
+    },
+    "photo": null,
+    "imageState": "missing",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 73 Jahre. Beide Unterschenkel nässen. Brauche ich wieder Antibiotika?\nAnamnese laut Patientenaussage. Seit Wochen beidseits Juckreiz, seit 4 Tagen nässend. Duftsalbe Eine Woche täglich, am Verbandrand röter. Varikosis, Hypertonie mit Ramipril.\nHautbefund. Beidseits medial perimalleolär schuppende nässende Plaques auf brauner Pigmentierung mit Ödem. Afebril, kein rascher Randvorschub, kein ausgeprägter Druckschmerz.\nBeurteilung. Stauungsdermatitis. DD Erysipel, Allergisches Kontaktekzem.\nProcedere. Duftsalbe stoppen, feuchte Umschläge und kurzzeitig topisches Steroid auf nicht infizierter intakter Haut erwägen. Kompression nach Sicherheitsprüfung, Beine hochlagern.\nKontrolle nach 7 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Verband wechseln und Kontaktallergie abklären."
+  },
+  {
+    "id": "sim-740",
+    "sha256": "b18df84c047dcdb828b05f19468bcd2bfeaa7bdf55d3b0479039980678a9b3f5",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Kutaner Lichen planus",
+      "tr": "Kutanöz liken planus",
+      "en": "Cutaneous lichen planus"
+    },
+    "objective": {
+      "de": "Aktivität nicht an der Restfarbe messen.",
+      "tr": "Aktiviteyi kalan renkle ölçmeyin.",
+      "en": "Do not infer activity from residual colour."
+    },
+    "second": {
+      "de": "Neue schmerzhafte Munderosionen",
+      "tr": "Yeni ağrılı ağız erozyonları",
+      "en": "New painful oral erosions"
+    },
+    "question": {
+      "de": "Kontrollintervall bei Schleimhautbefall abstimmen.",
+      "tr": "Mukozal tutulumda izlem aralığını doğrulayın.",
+      "en": "Confirm mucosal follow-up interval."
+    },
+    "photo": "PMC12597037",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 51 Jahre. Die kleinen dunklen Knötchen an den Knöcheln jucken vor allem abends.\nAnamnese laut Patientenaussage. Seit 2 Monaten, inzwischen auch an den Handgelenken. Kühlgel Seit 10 Tagen abends, hilft nur minutenlang. Schilddrüsenunterfunktion, Levothyroxin seit Jahren unverändert.\nHautbefund. Polygonale livide flache Papeln mit weißlicher Netzzeichnung an Fußrücken, Knöcheln und volaren Handgelenken. Mundschleimhaut, Nägel und Kopfhaut unauffällig.\nBeurteilung. Kutaner Lichen planus. DD Lichenoides Arzneiexanthem, Skabies.\nProcedere. Bei begrenztem Hautbefall potentes topisches Kortikoid nach Präparateprüfung befristet einsetzen. Schleimhautbeschwerden aktiv erfragen, Nägel und Haare kontrollieren.\nKontrolle nach 21 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Restpigment von aktiven Papeln unterscheiden."
+  },
+  {
+    "id": "sim-741",
+    "sha256": "c1153f647617977e185f263fedc627b422cf9f9b5caa5409daaf66ccc862109e",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Pityriasis rosea",
+      "tr": "Pitriyazis rozea",
+      "en": "Pityriasis rosea"
+    },
+    "objective": {
+      "de": "Typische Reihenfolge ersetzt keine Risikoanamnese.",
+      "tr": "Tipik sıralama risk öyküsünün yerini tutmaz.",
+      "en": "Typical chronology cannot replace risk assessment."
+    },
+    "second": {
+      "de": "Jetzt positiver Schwangerschaftstest",
+      "tr": "Gebelik testi artık pozitif",
+      "en": "Now a positive pregnancy test"
+    },
+    "question": {
+      "de": "Testfenster und Schwangerschaftsberatung überprüfen.",
+      "tr": "Test penceresini ve gebelik danışmanlığını doğrulayın.",
+      "en": "Check testing window and pregnancy advice."
+    },
+    "photo": "PMC8036126",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 26 Jahre. Erst war da ein großer Fleck, jetzt ist der ganze Rücken voll.\nAnamnese laut Patientenaussage. Erster Fleck vor 3 Wochen, kleinere 8 Tage später. Pflegeöl Seit 5 Tagen nach dem Duschen, Juckreiz leichter. Gesund, Kupferspirale, keine Dauermedikation.\nHautbefund. Ovale rosige Plaques am Rücken entlang der Spaltlinien, innen gerichtete Randschuppung, größere Flankenplaque. Handflächen, Sohlen und Mund frei. Keine Lymphadenopathie.\nBeurteilung. Pityriasis rosea. DD Sekundäre Syphilis, Tinea corporis.\nProcedere. Rückbildung über Wochen erklären. Parfümfreie Pflege und lauwarme Duschen. Serologie nachverfolgen und Schwangerschaft klären.\nKontrolle nach 21 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Verlauf, Serologie und letzte Exposition prüfen."
+  },
+  {
+    "id": "sim-742",
+    "sha256": "8730e8103f6dd38053c9eb653abe94aa78b4fd8185dab78a93afb8f7be0138b2",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Androgenetische Alopezie",
+      "tr": "Androgenetik alopesi",
+      "en": "Androgenetic alopecia"
+    },
+    "objective": {
+      "de": "Dauer und applizierte Menge vor Therapiewechsel erfragen.",
+      "tr": "Tedavi değişiminden önce süre ve miktarı öğrenin.",
+      "en": "Check duration and volume before switching."
+    },
+    "second": {
+      "de": "Neu fehlende Follikelöffnungen",
+      "tr": "Yeni folikül ağzı kaybı",
+      "en": "New loss of follicular openings"
+    },
+    "question": {
+      "de": "Präparatespezifische Abbruchregel bestätigen.",
+      "tr": "Ürüne özgü bırakma kuralını doğrulayın.",
+      "en": "Verify product-specific stopping rule."
+    },
+    "photo": "PMC12766258",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patient, 34 Jahre. Auf Fotos sehe ich am Hinterkopf immer mehr Haut.\nAnamnese laut Patientenaussage. Schleichend seit 3 Jahren, kein plötzlicher Ausfall. Minoxidil 50 mg/ml Lösung Vor 2 Monaten gekauft, am Wochenende einige Tropfen, kein Effekt. Keine Herzkrankheit, normale Blutdruckwerte, keine Medikamente.\nHautbefund. Tonsurbetonte Ausdünnung über 6 cm mit erhaltenen Follikelöffnungen und dichtem Hinterhaupt. Keine Entzündung, Narben oder umschriebenen kahlen Areale.\nBeurteilung. Androgenetische Alopezie. DD Telogenes Effluvium, Vernarbende Alopezie.\nProcedere. Keine Okklusion oder weiteren Arzneimittel auf der Kopfhaut. Nach Ausschluss von Unverträglichkeit Minoxidil 50 mg/ml Lösung je 1 ml morgens und abends auf die trockene gesunde Tonsur, maximal 2 ml täglich. Nach 4 Monaten ohne Wirkung beenden. Bei Brustschmerz absetzen und akut abklären.\nKontrolle nach 120 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Stabilisierung, Adhärenz und Abbruchkriterium prüfen."
+  },
+  {
+    "id": "sim-743",
+    "sha256": "2052a3bd749aa841cd9ef1faeba8d4396628ce0e211ae53b6683ebc86c1a8b95",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Verdacht auf fixes Arzneiexanthem",
+      "tr": "Fiks ilaç erüpsiyonu şüphesi",
+      "en": "Suspected fixed drug eruption"
+    },
+    "objective": {
+      "de": "Bedarfsmedikation in die Zeitachse aufnehmen.",
+      "tr": "Gerektiğinde alınan ilaçları zaman çizelgesine ekleyin.",
+      "en": "Include as-needed medicines in the timeline."
+    },
+    "second": {
+      "de": "Neu ausgedehnte Blasenbildung",
+      "tr": "Yeni yaygın büller",
+      "en": "New widespread blistering"
+    },
+    "question": {
+      "de": "Sichere Analgetikaalternative fachärztlich prüfen.",
+      "tr": "Güvenli analjezik alternatifini uzmanla doğrulayın.",
+      "en": "Verify safe alternative analgesia with specialist."
+    },
+    "photo": "PMC11750519",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 45 Jahre. Genau derselbe Fleck am Rücken brennt wieder.\nAnamnese laut Patientenaussage. Dreimal in einem Jahr, dazwischen bleibt ein Schatten. Ibuprofen 400 mg Tablette Gestern einmal, nach 3 Stunden Brennen. Auch zuvor dieselbe Packung. Dysmenorrhö, keine Dauermedikation.\nHautbefund. Einzelne scharf begrenzte ovale lividbraune Plaque lumbal mit dunklem Zentrum. Keine Schleimhauterosionen, Blasen, diffuse Hautschmerzen oder Fieber.\nBeurteilung. Verdacht auf fixes Arzneiexanthem. DD Herpes simplex, Erythema multiforme.\nProcedere. Ibuprofen meiden, Verdacht mit Wirkstoff und Reaktion eintragen. Alternative Analgesie und allergologische Abklärung vereinbaren, keine eigenständige Provokation.\nKontrolle nach 7 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Restpigment erklären, Ausweichmedikation sichern."
+  },
+  {
+    "id": "sim-744",
+    "sha256": "30b7e8501b7758521001ef8c74fba87ee0b0e480ef3507cc4d0b0c8b4d956734",
+    "status": "clinician review required",
+    "fictional": true,
+    "eligible": false,
+    "diagnosis": {
+      "de": "Mögliche seborrhoische Keratose",
+      "tr": "Olası seboreik keratoz",
+      "en": "Possible seborrhoeic keratosis"
+    },
+    "objective": {
+      "de": "Eine vertraute Oberfläche schließt Malignität nicht aus.",
+      "tr": "Tanıdık yüzey maligniteyi dışlamaz.",
+      "en": "A familiar surface does not exclude malignancy."
+    },
+    "second": {
+      "de": "Histologie und Klinik widersprechen sich",
+      "tr": "Histoloji ve klinik uyumsuz",
+      "en": "Histology and clinical impression diverge"
+    },
+    "question": {
+      "de": "Lokalen Exzisionspfad und Befundfrist prüfen.",
+      "tr": "Eksizyon süreci ve sonuç süresini doğrulayın.",
+      "en": "Verify excision pathway and reporting deadline."
+    },
+    "photo": "PMC12968886",
+    "imageState": "review only",
+    "required": [
+      "physician",
+      "pharmacotherapy",
+      "language DE/TR/EN",
+      "patient independence",
+      "rights and consent",
+      "privacy",
+      "panel and morphology",
+      "final integration"
+    ],
+    "documentationDE": "Fiktiver Lehrfall. Patientin, 72 Jahre. Der braune Fleck am Schienbein sieht plötzlich anders aus.\nAnamnese laut Patientenaussage. Seit Jahren vorhanden, seit 2 Monaten dunkler und erhaben. Fettcreme Seit 3 Wochen täglich, rauer Rand bleibt. Osteoporose, Alendronat, kein früherer Hauttumor.\nHautbefund. Aufgesetzt wirkende braune verruköse Plaque am Schienbein mit asymmetrisch dunklem Anteil. Keine Ulzeration oder tastbaren regionären Lymphknoten.\nBeurteilung. Mögliche seborrhoische Keratose. DD Melanom, Pigmentiertes Basalzellkarzinom.\nProcedere. Bei Melanomverdacht wenn technisch möglich komplett mit schmalem Rand exzidieren, Histologie und Befundmitteilung sichern. Vor Klärung keine Destruktion.\nKontrolle nach 10 Tagen Früher bei Verschlechterung oder neuen Warnzeichen. Befund heute verfolgen und Gespräch vereinbaren."
+  }
+]

@@ -4,7 +4,7 @@ export default consult({
   id: 'sim-739', age: 73, sex: 'M', days: 7, skill: 'differential',
   timing: 'now', grade: 'supported', level: 'resident',
   job: t("Rentner, früher Bäcker", "Emekli fırıncıyım", "Retired baker"),
-  opening: t("Beide Beine nässen. Brauche ich wieder Antibiotika?", "İki bacağım da sulanıyor. Yine antibiyotik gerekir mi?", "Both legs are weeping. Do I need antibiotics again?"),
+  opening: t("Beide Unterschenkel nässen. Brauche ich wieder Antibiotika?", "İki bacağım da sulanıyor. Yine antibiyotik gerekir mi?", "Both legs are weeping. Do I need antibiotics again?"),
   course: t("Seit Wochen beidseits Juckreiz, seit 4 Tagen nässend.", "Haftalardır iki taraflı kaşıntı, 4 gündür sulanma.", "Weeks of bilateral itch, weeping for 4 days."),
   question: t("Was ist unter dem Verband auf der Haut?", "Pansuman altına ne sürüyorsunuz?", "What goes under the dressing?"),
   clue: t("Eine neue Salbe mit Duftstoffen. Danach brennt es.", "Yeni kokulu merhem, sonrasında yanıyor.", "A new scented ointment that stings."),

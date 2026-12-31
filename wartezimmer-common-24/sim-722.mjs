@@ -11,7 +11,7 @@ export default consult({
   background: t("Bluthochdruck, Ramipril.", "Tansiyon için ramipril alıyorum.", "Hypertension on ramipril."),
   product: t("Ketoconazol 2 % Shampoo", "Ketokonazol %2 şampuan", "Ketoconazole 2% shampoo"),
   exposure: t("In einem Monat zweimal statt zweimal pro Woche. Keine Änderung.", "Haftada iki yerine ayda iki defa kullandım. Değişmedi.", "Twice in a month instead of twice weekly. No change."),
-  finding: t("Feine gelblich fettige Schuppen auf unscharfem Erythem der Kopfhaut und retroaurikulär.", "Saçlı deri ve kulak arkasında sınırları belirsiz eritem üzerinde ince yağlı sarı skuam.", "Fine greasy yellow scale over ill-defined scalp and retroauricular erythema."),
+  finding: t("Feine gelblich fettige Schuppen auf unscharfem Erythem der Kopfhaut, retroaurikulär und im Bartbereich.", "Saçlı deri, kulak arkası ve sakal bölgesinde sınırları belirsiz eritem üzerinde ince yağlı sarı skuam.", "Fine greasy yellow scale over ill-defined scalp, beard and retroauricular erythema."),
   negative: t("Keine Haarstümpfe oder Nagelgrübchen.", "Kırık saç veya tırnakta çukurcuk yok.", "No broken hairs or nail pits."),
   test: t("Auflicht am Haaransatz", "Saç çizgisine dermoskopi", "Hairline dermoscopy"),
   result: t("Gelbliche Schuppen, erhaltene Haarschäfte.", "Sarı skuam, saç telleri sağlam.", "Yellow scale, intact shafts."),

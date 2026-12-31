@@ -1,0 +1,152 @@
+{
+  "provider": "Europe PMC REST fullTextXML",
+  "date": "2026-12-31",
+  "stage": "Discovery only, not individual image proposals. Counts include articles also retrieved under other topics.",
+  "uniquePMCID": 953,
+  "topics": [
+    {
+      "id": "sim-721",
+      "titleAndAbstractTerms": "atopic dermatitis",
+      "fullTexts": 26,
+      "automatedCandidates": 15
+    },
+    {
+      "id": "sim-722",
+      "titleAndAbstractTerms": "seborrheic dermatitis",
+      "fullTexts": 72,
+      "automatedCandidates": 12
+    },
+    {
+      "id": "sim-723",
+      "titleAndAbstractTerms": "perioral dermatitis",
+      "fullTexts": 12,
+      "automatedCandidates": 4
+    },
+    {
+      "id": "sim-724",
+      "titleAndAbstractTerms": "hidradenitis suppurativa",
+      "fullTexts": 47,
+      "automatedCandidates": 25
+    },
+    {
+      "id": "sim-725",
+      "titleAndAbstractTerms": "candidal intertrigo",
+      "fullTexts": 39,
+      "automatedCandidates": 8
+    },
+    {
+      "id": "sim-726",
+      "titleAndAbstractTerms": "impetigo",
+      "fullTexts": 59,
+      "automatedCandidates": 5
+    },
+    {
+      "id": "sim-727",
+      "titleAndAbstractTerms": "bacterial folliculitis",
+      "fullTexts": 73,
+      "automatedCandidates": 21
+    },
+    {
+      "id": "sim-728",
+      "titleAndAbstractTerms": "herpes zoster",
+      "fullTexts": 64,
+      "automatedCandidates": 28
+    },
+    {
+      "id": "sim-729",
+      "titleAndAbstractTerms": "herpes labialis",
+      "fullTexts": 44,
+      "automatedCandidates": 5
+    },
+    {
+      "id": "sim-730",
+      "titleAndAbstractTerms": "plantar wart",
+      "fullTexts": 12,
+      "automatedCandidates": 3
+    },
+    {
+      "id": "sim-731",
+      "titleAndAbstractTerms": "molluscum contagiosum",
+      "fullTexts": 64,
+      "automatedCandidates": 10
+    },
+    {
+      "id": "sim-732",
+      "titleAndAbstractTerms": "actinic keratosis",
+      "fullTexts": 25,
+      "automatedCandidates": 6
+    },
+    {
+      "id": "sim-733",
+      "titleAndAbstractTerms": "basal cell carcinoma",
+      "fullTexts": 24,
+      "automatedCandidates": 9
+    },
+    {
+      "id": "sim-734",
+      "titleAndAbstractTerms": "cutaneous squamous cell carcinoma",
+      "fullTexts": 24,
+      "automatedCandidates": 9
+    },
+    {
+      "id": "sim-735",
+      "titleAndAbstractTerms": "allergic contact dermatitis",
+      "fullTexts": 48,
+      "automatedCandidates": 11
+    },
+    {
+      "id": "sim-736",
+      "titleAndAbstractTerms": "dyshidrotic eczema",
+      "fullTexts": 5,
+      "automatedCandidates": 2
+    },
+    {
+      "id": "sim-737",
+      "titleAndAbstractTerms": "nummular eczema",
+      "fullTexts": 30,
+      "automatedCandidates": 5
+    },
+    {
+      "id": "sim-738",
+      "titleAndAbstractTerms": "chronic venous insufficiency",
+      "fullTexts": 26,
+      "automatedCandidates": 8
+    },
+    {
+      "id": "sim-739",
+      "titleAndAbstractTerms": "stasis dermatitis",
+      "fullTexts": 40,
+      "automatedCandidates": 6
+    },
+    {
+      "id": "sim-740",
+      "titleAndAbstractTerms": "cutaneous lichen planus",
+      "fullTexts": 44,
+      "automatedCandidates": 19
+    },
+    {
+      "id": "sim-741",
+      "titleAndAbstractTerms": "pityriasis rosea",
+      "fullTexts": 35,
+      "automatedCandidates": 7
+    },
+    {
+      "id": "sim-742",
+      "titleAndAbstractTerms": "androgenetic alopecia",
+      "fullTexts": 76,
+      "automatedCandidates": 8
+    },
+    {
+      "id": "sim-743",
+      "titleAndAbstractTerms": "fixed drug eruption",
+      "fullTexts": 37,
+      "automatedCandidates": 7
+    },
+    {
+      "id": "sim-744",
+      "titleAndAbstractTerms": "seborrheic keratosis",
+      "fullTexts": 39,
+      "automatedCandidates": 4
+    }
+  ]
+}

@@ -11,7 +11,7 @@ export default consult({
   background: t("Gesund, keine Immunsuppression oder Medikamente.", "Sağlıklıyım, bağışıklığı baskılayan tedavi veya ilaç yok.", "Well, no immunosuppression or medication."),
   product: t("Fettsalbe", "Yağlı merhem", "Greasy ointment"),
   exposure: t("Vor jeder Fahrt seit 4 Tagen, danach mehr Pickel.", "4 gündür her sürüşten önce sürüyorum, sivilceler arttı.", "Before every ride for 4 days, more spots since."),
-  finding: t("Diskrete haarzentrierte Pusteln mit rotem Hof an beiden Oberschenkeln.", "İki uylukta eritemli halolu, kıl merkezli dağınık püstüller.", "Scattered hair-centred pustules with red halos on both thighs."),
+  finding: t("Diskrete haarzentrierte Pusteln mit rotem Hof an beiden Oberschenkeln und lumbal.", "İki uylukta ve belde eritemli halolu, kıl merkezli dağınık püstüller.", "Scattered hair-centred pustules with red halos on both thighs and lower back."),
   negative: t("Keine tiefen Knoten, Fluktuation oder Ausbreitung ins Umfeld.", "Derin nodül, fluktuasyon veya çevreye yayılım yok.", "No deep nodules, fluctuance or surrounding spread."),
   test: t("Pustelinhalt zur Kultur", "Püstül içeriğinden kültür", "Pustule culture"),
   result: t("S. aureus nachgewiesen.", "S. aureus üredi.", "S. aureus isolated."),

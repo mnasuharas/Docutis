@@ -1,4 +1,5 @@
 // Standalone authoring adapter. The V2 projection, never this object, belongs in a learner UI.
+import { probes } from './history.mjs'
 import evidence from './evidence.json' with { type: 'json' }
 export const t = (de, tr, en) => ({ de, tr, en })
 const join = (...xs) => t(...['de','tr','en'].map(l => xs.map(x => x[l]).join(' ')))
@@ -50,6 +51,7 @@ export function consult(c) {
   const onTime = t('Früher bei Verschlechterung oder neuen Warnzeichen.',
     'Kötüleşme veya yeni alarm bulgularında daha erken başvurun.',
     'Return sooner for deterioration or new warning signs.')
+  const [qd,ad,qt,at,qe,ae] = probes[Number(id.slice(4))-721]
   const history = [
     q('q01','onset',t('Seit wann und in welcher Reihenfolge?','Ne zaman ve nasıl başladı?','When did it start and how did it evolve?'),c.course),
     q('q02','occupation',t('Was machen Sie beruflich?','Mesleğiniz nedir?','What do you do for work?'),c.job),
@@ -61,6 +63,7 @@ export function consult(c) {
     q('q07','allergy',t('Welche Arzneimittel haben Sie nicht vertragen?','Hangi ilaçlar size dokundu?','Which medicines have caused problems?'),
       id==='sim-743'?t('Bisher kein Eintrag im Allergiepass.','Şimdiye dek alerji kartıma kayıt yapılmadı.','Nothing recorded on my allergy card so far.'):allergy,safety),
     ...(pregnancy?[q('q08','reproductive',t('Wie ist es mit Schwangerschaft, Stillen oder Kinderwunsch?','Gebelik, emzirme veya gebelik planınız var mı?','Any pregnancy, breastfeeding or plans to conceive?'),reproductive,safety)]:[]),
+    q('q12','symptoms',t(qd,qt,qe),t(ad,at,ae),{after:asked('q05'),...key(c.teaching)}),
     q('q09','adherence',t('Was ist Ihnen bei einem neuen Plan wichtig?','Yeni bir planda sizin için ne önemli?','What matters to you in a new plan?'),
       t('Ich möchte wissen, wann ich mich wieder melden muss.','Hangi durumda tekrar başvurmam gerektiğini bilmek istiyorum.','I want to know when I should get back in touch.'),{after:asked('q04')}),
     q('q10','medication',t('Was nehmen Sie zusätzlich ohne Rezept ein?','Bunlar dışında reçetesiz ne alıyorsunuz?','Any other non-prescription medicines?'),
@@ -92,6 +95,11 @@ export function consult(c) {
   const delay = t('Nur den bisherigen Versuch verlängern und auf spontane Besserung warten',
     'Yalnızca önceki uygulamayı uzatıp kendiliğinden düzelmesini bekle',
     'Continue the previous approach alone while awaiting spontaneous improvement')
+  const biopsy = ['sim-732','sim-733','sim-734','sim-744'].includes(id)
+  const discussion = ['sim-721','sim-722','sim-723','sim-726','sim-729','sim-731','sim-735','sim-742','sim-743'].includes(id)
+  const safetyNet = biopsy
+    ? t('Verantwortung für den Befundeingang festlegen','Sonuç takibi için sorumlu belirle','Assign responsibility for results')
+    : t('Rückmeldung vereinbaren und bei Verschlechterung früher sehen','Geri bildirim planla, kötüleşirse erken gör','Arrange contact and earlier assessment if worse')
   const steps = [
     step('d01','differential',1,t('Welche Arbeitshypothese führt?','Ön tanınız nedir?','Which working diagnosis leads?'),[
       choice('a01','supported',c.diagnosis,st(join(c.finding,c.teaching)),{adjust:[{when:{not:{examined:['e01']}},grade:'incomplete',why:st(uncertainty)}]}),
@@ -103,11 +111,21 @@ export function consult(c) {
       choice('a02','alternative',c.alternative,st(join(c.teaching,c.regimen)),{adjust}),
       choice('a03','unsafe',c.mistake,st(c.harm)),choice('a04','incomplete',delay,st(reassess))
     ]),
-    step('d03','followup',1,t('Was vereinbaren Sie zum Abschluss?','Görüşmeyi nasıl tamamlarsınız?','What do you agree before discharge?'),[
-      choice('a01','supported',join(review,onTime),st(c.counsel)),
-      choice('a02','incomplete',t('Kontrolle erst auf telefonische Nachfrage der betroffenen Person','Kontrolü yalnız hasta telefonla talep ederse planla','Arrange review only if the patient specifically phones to request it'),st(c.teaching)),
-      choice('a03','incomplete',t('Befunde per Brief senden, nächste Schritte beim Routinetermin klären','Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak','Mail results and defer further decisions to the next routine appointment'),st(reassess)),
-      choice('a04','incomplete',t('Heute Merkblatt mitgeben und weitere Betreuung offenlassen','Bugün bilgilendirme formu verip izlem planını açık bırak','Give written information today and leave follow-up arrangements open'),st(onTime))
+    step('d03',discussion?'counselling':'followup',1,
+      discussion?t('Wie besprechen Sie die nächsten Schritte?','Sonraki adımları nasıl anlatırsınız?','How will you explain the next steps?'):
+        t('Was vereinbaren Sie zum Abschluss?','Görüşmeyi nasıl tamamlarsınız?','What do you agree before discharge?'),[
+      choice('a01','supported',discussion?c.counsel:join(review,onTime),st(join(c.counsel,onTime))),
+      choice('a02','alternative',join(review,safetyNet),st(join(c.counsel,onTime))),
+      choice('a03','incomplete',discussion?
+        t('Die bisherige Anwendung reicht als Erklärung. Wir entscheiden über weitere Maßnahmen beim nächsten Termin.',
+          'Önceki uygulama durumu açıklıyor. Bundan sonraki adımları bir sonraki görüşmede kararlaştıralım.',
+          'Your previous treatment explains the situation. We can decide on further measures at your next appointment.'):
+        t('Befunde per Brief senden, nächste Schritte beim Routinetermin klären','Sonuçları postayla gönder, sonraki adımları rutin görüşmeye bırak','Mail results and defer further decisions to the next routine appointment'),st(reassess)),
+      choice('a04','incomplete',discussion?
+        t('Beobachten Sie die Stelle und bringen Sie beim nächsten Termin Bilder vom Verlauf auf dem Handy mit.',
+          'Bölgeyi izleyin ve bir sonraki kontrole gelirken telefonunuzda değişimi gösteren fotoğrafları getirin.',
+          'Keep an eye on the area and bring photos of how it has changed on your phone to your next appointment.'):
+        t('Heute Merkblatt mitgeben und weitere Betreuung offenlassen','Bugün bilgilendirme formu verip izlem planını açık bırak','Give written information today and leave follow-up arrangements open'),st(onTime))
     ]),
     step('d04','followup',2,t('Was ist bei der Wiedervorstellung entscheidend?','Kontrolde önceliğiniz nedir?','What matters most at review?'),[
       choice('a01','supported',c.next,st(join(c.meaning,c.teaching))),
@@ -119,12 +137,16 @@ export function consult(c) {
   const delayed=t('Der erste Plan muss überprüft werden.','İlk plan yeniden değerlendirilmeli.','The original plan needs reassessment.')
   const followup = {delayDays:days,when:review,scenes:[
     {id:'s01',when:picked('a03'),text:join(delayed,c.failure),findings:[{kind:'neutral',text:c.harm}]},
-    {id:'s02',when:{any:[picked('a04'),{not:{picked:['d03.a01']}}]},text:join(t('Ungeplante Rückmeldung.','Plansız geri başvuru.','Unscheduled contact.'),c.failure),findings:[]},
+    {id:'s02',when:{any:[picked('a04'),{not:{picked:['d03.a01','d03.a02']}}]},text:join(t('Ungeplante Rückmeldung.','Plansız geri başvuru.','Unscheduled contact.'),c.failure),findings:[]},
     {id:'s03',text:c.failure,findings:[]}
   ]}
+  const medicationRows = [{aspect:'form',value:c.product,from:null},
+    {aspect:'use',value:c.exposure,from:'q04'}]
+  if (['sim-721','sim-742'].includes(id))
+    medicationRows.push({aspect:'site',value:t(ad,at,ae),from:'q12'})
   const report = {
     objective:c.teaching,second:c.second,takeaway:st(c.teaching),diagnosis:st(c.diagnosis),
-    summary:st(join(c.finding,c.negative,c.diagnosis,t('Vorgehen','Plan','Plan'),c.action)),
+    summary:st(join(c.finding,c.negative,c.diagnosis,t('Empfohlenes Vorgehen.','Önerilen yaklaşım.','Suggested approach.'),c.action)),
     differentials:[{name:c.mimic,note:st(c.against)},{name:c.other,note:st(c.distinguish)}],
     exam:st(join(c.finding,c.negative)),medication:st(c.regimen),safety:[st(c.harm),st(c.counsel)],
     followup:st(join(review,onTime,c.next)),changes:st(c.change),
@@ -132,7 +154,5 @@ export function consult(c) {
   }
   return freeze({version:2,id,kind:'simulation',status:'clinician review required',skill,level,urgent:false,speaker:'patient',
     patient:{who,visit:consultType},opening,history,exam,tests,steps,followup,report,gaps:[c.gap],
-    meds:[{id:'m01',name:c.product,basis:'interpretation',refs:[],rows:[
-      {aspect:'form',value:c.product,from:null},{aspect:'use',value:c.exposure,from:'q04'}
-    ]}]})
+    meds:[{id:'m01',name:c.product,basis:'interpretation',refs:[],rows:medicationRows}]})
 }
