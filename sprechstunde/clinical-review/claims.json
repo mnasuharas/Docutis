@@ -1,0 +1,1183 @@
+[
+ {
+  "id": "sim-001-c01",
+  "simId": "sim-001",
+  "class": "established",
+  "fields": [
+   "result",
+   "teachBack.flawedInference"
+  ],
+  "sources": [
+   {
+    "id": "ac",
+    "locator": "§2, pp. 15–16"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Topika gehören auf das gesamte zu Akne neigende Areal.",
+   "tr": "Topikal ilaç akneye yatkın bölgenin tamamına uygulanır.",
+   "en": "Topicals belong on the whole acne-prone area."
+  }
+ },
+ {
+  "id": "sim-001-c02",
+  "simId": "sim-001",
+  "class": "established",
+  "fields": [
+   "result",
+   "therapy"
+  ],
+  "sources": [
+   {
+    "id": "ac",
+    "locator": "§1.4, p. 13"
+   }
+  ],
+  "strength": "sollte (Ziel), soll (Anpassung anbieten)",
+  "text": {
+   "de": "Das Ansprechen wird nach 12 Wochen beurteilt. Wird das Ziel verfehlt, soll eine Anpassung angeboten werden.",
+   "tr": "Yanıt 12. haftada değerlendirilir. Hedefe ulaşılmadıysa tedavi değişikliği önerilir.",
+   "en": "Response is judged at 12 weeks. If the goal is missed, a change should be offered."
+  }
+ },
+ {
+  "id": "sim-001-c03",
+  "simId": "sim-001",
+  "class": "established",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "ac",
+    "locator": "§1.4, p. 13"
+   },
+   {
+    "id": "acn",
+    "locator": "1.4.3"
+   }
+  ],
+  "strength": "soll",
+  "text": {
+   "de": "Narben zu verhindern ist ein eigenes Therapieziel.",
+   "tr": "İz oluşumunu önlemek başlı başına bir tedavi hedefidir.",
+   "en": "Preventing scars is a treatment goal in its own right."
+  }
+ },
+ {
+  "id": "sim-001-c04",
+  "simId": "sim-001",
+  "class": "conditional",
+  "fields": [
+   "therapy"
+  ],
+  "sources": [
+   {
+    "id": "ac",
+    "locator": "§3.12.1, p. 37"
+   }
+  ],
+  "strength": "soll",
+  "text": {
+   "de": "In der Schwangerschaft soll statt topischer Retinoide eine andere topische Therapie gewählt werden.",
+   "tr": "Gebelikte topikal retinoid yerine başka bir topikal tedavi seçilmelidir.",
+   "en": "In pregnancy another topical treatment should replace topical retinoids."
+  }
+ },
+ {
+  "id": "sim-001-c05",
+  "simId": "sim-001",
+  "class": "insufficient-information",
+  "fields": [
+   "result",
+   "therapy",
+   "befund"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Wirkstoff, Narben und Belastung sind im Fall nicht dokumentiert.",
+   "tr": "Etken madde, iz varlığı ve ruhsal yük olguda belirtilmemiş.",
+   "en": "The ingredient, scarring and distress are not documented in the case."
+  }
+ },
+ {
+  "id": "sim-002-c01",
+  "simId": "sim-002",
+  "class": "established",
+  "fields": [
+   "result",
+   "actions.a02"
+  ],
+  "sources": [
+   {
+    "id": "ha",
+    "locator": "§3.2, pp. 14–17"
+   }
+  ],
+  "strength": "soll",
+  "text": {
+   "de": "Bei einem Handekzem über drei Monate soll epikutan getestet werden.",
+   "tr": "Üç aydan uzun süren el egzamasında yama testi yapılmalıdır.",
+   "en": "Hand eczema lasting over three months should be patch tested."
+  }
+ },
+ {
+  "id": "sim-002-c02",
+  "simId": "sim-002",
+  "class": "established",
+  "fields": [
+   "result",
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "ha",
+    "locator": "§3.2, pp. 15–17"
+   }
+  ],
+  "strength": "soll",
+  "text": {
+   "de": "Jede positive Reaktion soll auf ihre klinische Relevanz geprüft werden.",
+   "tr": "Her pozitif reaksiyonun klinik önemi araştırılmalıdır.",
+   "en": "Every positive reaction should be checked for clinical relevance."
+  }
+ },
+ {
+  "id": "sim-002-c03",
+  "simId": "sim-002",
+  "class": "conditional",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "ha",
+    "locator": "§3.2, pp. 16–19"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Eine Mykose ist vor allem bei einseitigem Handekzem auszuschließen.",
+   "tr": "Özellikle tek taraflı el egzamasında mantar enfeksiyonu dışlanmalıdır.",
+   "en": "Fungal infection needs excluding above all in one-sided hand eczema."
+  }
+ },
+ {
+  "id": "sim-002-c04",
+  "simId": "sim-002",
+  "class": "conditional",
+  "fields": [
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "ha",
+    "locator": "§3.4, p. 32"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Das Hautarztverfahren beginnt mit dem Bericht F6050 und braucht das Einverständnis der Patientin.",
+   "tr": "Hautarztverfahren, F6050 raporuyla ve hastanın onayıyla başlar.",
+   "en": "The Hautarztverfahren starts with report F6050 and needs the patient’s consent."
+  }
+ },
+ {
+  "id": "sim-002-c05",
+  "simId": "sim-002",
+  "class": "insufficient-information",
+  "fields": [
+   "befund",
+   "result"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Produkte, Handschuhmaterial und Fußbefund fehlen.",
+   "tr": "Ürünler, eldiven malzemesi ve ayak muayenesi eksik.",
+   "en": "Products, glove material and foot examination are missing."
+  }
+ },
+ {
+  "id": "sim-003-c01",
+  "simId": "sim-003",
+  "class": "established",
+  "fields": [
+   "result",
+   "actions.a01"
+  ],
+  "sources": [
+   {
+    "id": "ti",
+    "locator": "Testing and diagnosis"
+   }
+  ],
+  "strength": "Fachinformation der CDC",
+  "text": {
+   "de": "Bei Tinea-Verdacht wird vor der Behandlung mykologisch untersucht.",
+   "tr": "Tinea şüphesinde tedaviden önce mikolojik inceleme yapılır.",
+   "en": "Suspected tinea is tested before treatment."
+  }
+ },
+ {
+  "id": "sim-003-c02",
+  "simId": "sim-003",
+  "class": "established",
+  "fields": [
+   "result",
+   "history.q02"
+  ],
+  "sources": [
+   {
+    "id": "ts",
+    "locator": "Introduction and Results"
+   },
+   {
+    "id": "na",
+    "locator": "Treatment types, steroid warning"
+   }
+  ],
+  "strength": "Fallserie und Fachinformation",
+  "text": {
+   "de": "Topische Kortikosteroide können das Bild verändern und eine Tinea verschlechtern.",
+   "tr": "Topikal kortikosteroidler görünümü değiştirebilir ve tineayı kötüleştirebilir.",
+   "en": "Topical corticosteroids can alter the picture and worsen tinea."
+  }
+ },
+ {
+  "id": "sim-003-c03",
+  "simId": "sim-003",
+  "class": "established",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.2, p. 17"
+   }
+  ],
+  "strength": "sollte immer",
+  "text": {
+   "de": "Eine Tinea capitis wird systemisch und zusätzlich topisch behandelt.",
+   "tr": "Tinea kapitis sistemik ve ek olarak topikal tedavi edilir.",
+   "en": "Tinea capitis is treated systemically plus topically."
+  }
+ },
+ {
+  "id": "sim-003-c04",
+  "simId": "sim-003",
+  "class": "insufficient-evidence",
+  "fields": [
+   "result",
+   "teachBack.flawedInference"
+  ],
+  "sources": [
+   {
+    "id": "ti",
+    "locator": "How it spreads"
+   }
+  ],
+  "strength": null,
+  "text": {
+   "de": "Ein Kontakt macht die Übertragung möglich, belegt sie aber nicht.",
+   "tr": "Temas bulaşı mümkün kılar ama kanıtlamaz.",
+   "en": "Contact makes transmission possible but does not prove it."
+  }
+ },
+ {
+  "id": "sim-003-c05",
+  "simId": "sim-003",
+  "class": "insufficient-information",
+  "fields": [
+   "befund",
+   "oberarzt"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Wirkstärke der Creme und übrige Haut sind nicht dokumentiert.",
+   "tr": "Kremin gücü ve diğer deri alanları kaydedilmemiş.",
+   "en": "Steroid potency and remaining skin are not documented."
+  }
+ },
+ {
+  "id": "sim-004-c01",
+  "simId": "sim-004",
+  "class": "established",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "psde",
+    "locator": "Upgrade-Kriterien"
+   }
+  ],
+  "strength": "internationaler Konsens",
+  "text": {
+   "de": "Auch eine kleine Fläche kann bei ausgeprägtem Befall sichtbarer Areale, der Handflächen oder von mindestens zwei Fingernägeln als mittelschwer bis schwer gelten.",
+   "tr": "Görünür bölgeler, avuç içleri veya en az iki el tırnağı belirgin tutulmuşsa küçük bir alan da orta-ağır sayılabilir.",
+   "en": "A small area can count as moderate to severe with marked involvement of visible sites, palms or at least two fingernails."
+  }
+ },
+ {
+  "id": "sim-004-c02",
+  "simId": "sim-004",
+  "class": "established",
+  "fields": [
+   "result",
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "psl",
+    "locator": "§3.12, p. 196"
+   },
+   {
+    "id": "ps",
+    "locator": "1.2.2.1–3"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Nagelbefall ist mit einem höheren Risiko für Psoriasisarthritis verbunden, regelmäßiges Screening gehört dazu.",
+   "tr": "Tırnak tutulumu daha yüksek psoriatik artrit riskiyle ilişkilidir, düzenli tarama gerekir.",
+   "en": "Nail disease is associated with a higher risk of psoriatic arthritis and calls for regular screening."
+  }
+ },
+ {
+  "id": "sim-004-c03",
+  "simId": "sim-004",
+  "class": "conditional",
+  "fields": [
+   "result",
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "ha",
+    "locator": "§3.2, pp. 14–19"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Die Fissuren können zu einem zusätzlichen Handekzem gehören und brauchen eine eigene Abklärung.",
+   "tr": "Fissürler eşlik eden bir el egzamasına ait olabilir, ayrıca değerlendirilmelidir.",
+   "en": "The fissures may belong to coexisting hand eczema and need their own work-up."
+  }
+ },
+ {
+  "id": "sim-004-c04",
+  "simId": "sim-004",
+  "class": "insufficient-information",
+  "fields": [
+   "result",
+   "befund"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Gesamtausdehnung und DLQI fehlen, deshalb ist kein Schweregrad vergeben.",
+   "tr": "Toplam alan ve DLQI yok, bu nedenle şiddet derecesi verilmedi.",
+   "en": "Overall extent and DLQI are missing, so no severity grade is given."
+  }
+ },
+ {
+  "id": "sim-005-c01",
+  "simId": "sim-005",
+  "class": "established",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "hair",
+    "locator": "pp. 1–2"
+   },
+   {
+    "id": "hair2",
+    "locator": "Results"
+   }
+  ],
+  "strength": "Patienteninformation und Beobachtungsstudie",
+  "text": {
+   "de": "Diffuser Haarausfall etwa drei Monate nach Fieber passt zu einem telogenen Effluvium.",
+   "tr": "Ateşten yaklaşık üç ay sonra başlayan yaygın dökülme telogen effluvium ile uyumludur.",
+   "en": "Diffuse shedding about three months after a fever fits telogen effluvium."
+  }
+ },
+ {
+  "id": "sim-005-c02",
+  "simId": "sim-005",
+  "class": "established",
+  "fields": [
+   "result",
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "scar",
+    "locator": "Dermatoskopie"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Erhaltene Follikelöffnungen sprechen gegen eine vernarbende Alopezie.",
+   "tr": "Korunmuş folikül ağızları skarlı alopesi aleyhinedir.",
+   "en": "Preserved follicular openings argue against scarring alopecia."
+  }
+ },
+ {
+  "id": "sim-005-c03",
+  "simId": "sim-005",
+  "class": "insufficient-evidence",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "tricho",
+    "locator": "Abstract, Results"
+   }
+  ],
+  "strength": null,
+  "text": {
+   "de": "Die Trichoskopie-Studie verglich androgenetische Alopezie mit chronischem Effluvium. Für einen akuten Verlauf ist sie nur eingeschränkt übertragbar.",
+   "tr": "Trikoskopi çalışması androgenetik alopesiyi kronik effluvium ile karşılaştırdı. Akut seyre uyarlanması sınırlıdır.",
+   "en": "The trichoscopy study compared pattern loss with chronic shedding. It transfers only partly to an acute course."
+  }
+ },
+ {
+  "id": "sim-005-c04",
+  "simId": "sim-005",
+  "class": "insufficient-evidence",
+  "fields": [
+   "teachBack.flawedInference",
+   "therapy"
+  ],
+  "sources": [
+   {
+    "id": "hair2",
+    "locator": "Results"
+   }
+  ],
+  "strength": null,
+  "text": {
+   "de": "Eine Diät belegt keinen Mangel. Laborwerte richten sich nach Anamnese und Befund.",
+   "tr": "Diyet eksiklik olduğunu kanıtlamaz. Tetkikleri öykü ve muayene yönlendirir.",
+   "en": "A diet does not prove a deficiency. History and findings guide the tests."
+  }
+ },
+ {
+  "id": "sim-005-c05",
+  "simId": "sim-005",
+  "class": "insufficient-information",
+  "fields": [
+   "befund"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Trichoskopie und Laborwerte stehen aus.",
+   "tr": "Trikoskopi ve laboratuvar tetkikleri yapılmadı.",
+   "en": "Trichoscopy and laboratory tests are outstanding."
+  }
+ },
+ {
+  "id": "sim-006-c01",
+  "simId": "sim-006",
+  "class": "established",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "sc2",
+    "locator": "Table 1, B3"
+   }
+  ],
+  "strength": "internationaler Konsens",
+  "text": {
+   "de": "Typische Läsionen in typischer Verteilung mit Juckreiz und Kontakt erfüllen die Stufe klinische Skabies, nicht gesicherte Skabies.",
+   "tr": "Tipik dağılımda tipik lezyonlar, kaşıntı ve temas klinik uyuz düzeyini karşılar, kesin uyuzu değil.",
+   "en": "Typical lesions in a typical distribution with itch and contact meet clinical scabies, not confirmed scabies."
+  }
+ },
+ {
+  "id": "sim-006-c02",
+  "simId": "sim-006",
+  "class": "established",
+  "fields": [
+   "therapy",
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "sc",
+    "locator": "Umgang mit Kontaktpersonen"
+   }
+  ],
+  "strength": "grundsätzlich",
+  "text": {
+   "de": "Betroffene und enge Kontaktpersonen werden gleichzeitig behandelt, auch ohne Symptome.",
+   "tr": "Hasta ve yakın temaslılar belirti olmasa da aynı anda tedavi edilir.",
+   "en": "Patients and close contacts are treated at the same time, even without symptoms."
+  }
+ },
+ {
+  "id": "sim-006-c03",
+  "simId": "sim-006",
+  "class": "established",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "sc",
+    "locator": "Inkubationszeit"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Bei einer Erstinfestation beginnen Symptome nach 2 bis 5 Wochen.",
+   "tr": "İlk bulaşta belirtiler 2 ila 5 hafta sonra başlar.",
+   "en": "In a first infestation symptoms start after 2 to 5 weeks."
+  }
+ },
+ {
+  "id": "sim-006-c04",
+  "simId": "sim-006",
+  "class": "conditional",
+  "fields": [
+   "therapy"
+  ],
+  "sources": [
+   {
+    "id": "sc",
+    "locator": "Therapie"
+   }
+  ],
+  "strength": "Mittel der ersten Wahl laut RKI",
+  "text": {
+   "de": "Das RKI nennt Permethrin als erste Wahl und berichtet zugleich über Milben mit geringerer Empfindlichkeit.",
+   "tr": "RKI permetrini ilk seçenek sayar, aynı zamanda duyarlılığı azalmış akarlar bildirir.",
+   "en": "The RKI lists permethrin as first choice and also reports mites with reduced susceptibility."
+  }
+ },
+ {
+  "id": "sim-006-c05",
+  "simId": "sim-006",
+  "class": "insufficient-information",
+  "fields": [
+   "result",
+   "befund"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Milbe, Gang und Dermatoskopie sind nicht dokumentiert.",
+   "tr": "Akar, tünel ve dermoskopi bulgusu yok.",
+   "en": "No mite, burrow or dermoscopy is documented."
+  }
+ },
+ {
+  "id": "sim-007-c01",
+  "simId": "sim-007",
+  "class": "established",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "ro",
+    "locator": "§4.2, p. 17"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Ein persistierendes zentrofaziales Erythem, das sich durch Trigger verstärkt, ist für Rosazea diagnostisch.",
+   "tr": "Tetikleyicilerle artan kalıcı sentrofasiyal eritem rozase için tanısaldır.",
+   "en": "Persistent centrofacial erythema that worsens with triggers is diagnostic of rosacea."
+  }
+ },
+ {
+  "id": "sim-007-c02",
+  "simId": "sim-007",
+  "class": "conditional",
+  "fields": [
+   "result",
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "ro",
+    "locator": "§12, p. 47"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Beschwerden der okulären Rosazea beginnen oft früh am Tag. Eine Zunahme am Abend passt eher zu einem hypovolämischen trockenen Auge.",
+   "tr": "Oküler rozase yakınmaları çoğu kez erken saatlerde başlar. Akşama doğru artış daha çok gözyaşı eksikliğine bağlı kuru göze uyar.",
+   "en": "Ocular rosacea often starts early in the day. Worsening towards evening fits aqueous-deficient dry eye better."
+  }
+ },
+ {
+  "id": "sim-007-c03",
+  "simId": "sim-007",
+  "class": "unsafe",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "ro",
+    "locator": "§12, pp. 46–47"
+   },
+   {
+    "id": "eye",
+    "locator": "Urgent advice and immediate action. Same-day timing is an editorial precaution."
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Bei neuer Sehverschlechterung, Augenschmerz oder Lichtscheu noch am selben Tag augenärztlich abklären. Bei plötzlichem Sehverlust sofort in die Notaufnahme.",
+   "tr": "Yeni görme azalması, göz ağrısı veya fotofobide aynı gün göz hekimi değerlendirmesi gerekir. Ani görme kaybında hemen acile başvurulmalıdır.",
+   "en": "New visual impairment, eye pain or photophobia warrants same-day ophthalmic assessment. Sudden vision loss requires immediate emergency care."
+  }
+ },
+ {
+  "id": "sim-007-c04",
+  "simId": "sim-007",
+  "class": "insufficient-information",
+  "fields": [
+   "befund",
+   "result"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Lidränder und Augen wurden nicht untersucht.",
+   "tr": "Göz kapağı kenarları ve gözler muayene edilmedi.",
+   "en": "The lid margins and eyes were not examined."
+  }
+ },
+ {
+  "id": "sim-008-c01",
+  "simId": "sim-008",
+  "class": "established",
+  "fields": [
+   "result",
+   "actions.a02"
+  ],
+  "sources": [
+   {
+    "id": "ger",
+    "locator": "§3.2, p. 14"
+   }
+  ],
+  "strength": "sollte immer, vor Systemtherapie ein Muss",
+  "text": {
+   "de": "Vor der Therapie sollte der Erreger nachgewiesen werden, vor systemischen Mitteln ist das zwingend.",
+   "tr": "Tedaviden önce etkenin gösterilmesi önerilir, sistemik ilaçtan önce zorunludur.",
+   "en": "The organism should be demonstrated before treatment, and must be before systemic drugs."
+  }
+ },
+ {
+  "id": "sim-008-c02",
+  "simId": "sim-008",
+  "class": "established",
+  "fields": [
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "ger",
+    "locator": "§2.4, p. 13"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Ein positiver Pilznachweis schließt eine Nagelpsoriasis nicht aus.",
+   "tr": "Pozitif mantar sonucu tırnak psoriazisini dışlamaz.",
+   "en": "A positive fungal test does not exclude nail psoriasis."
+  }
+ },
+ {
+  "id": "sim-008-c03",
+  "simId": "sim-008",
+  "class": "conditional",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "ger",
+    "locator": "§3.2, pp. 14–15"
+   }
+  ],
+  "strength": "mindestens 4, besser 8 Wochen",
+  "text": {
+   "de": "Nach antimykotischer Vorbehandlung sollte vor der Kultur pausiert werden.",
+   "tr": "Önceden antifungal kullanıldıysa kültürden önce ara verilmelidir.",
+   "en": "After previous antifungal treatment a pause is needed before culture."
+  }
+ },
+ {
+  "id": "sim-008-c04",
+  "simId": "sim-008",
+  "class": "unsafe",
+  "fields": [
+   "therapy",
+   "teachBack.flawedInference"
+  ],
+  "sources": [
+   {
+    "id": "ger",
+    "locator": "§3.2, p. 14"
+   }
+  ],
+  "strength": "ein Muss",
+  "text": {
+   "de": "Eine systemische Therapie allein wegen Fußschuppung und Nagelbild ist ein Sicherheitsrisiko.",
+   "tr": "Yalnızca ayaktaki skuam ve tırnak görünümüne dayanarak sistemik tedavi güvenli değildir.",
+   "en": "Systemic treatment based only on foot scale and nail appearance is unsafe."
+  }
+ },
+ {
+  "id": "sim-008-c05",
+  "simId": "sim-008",
+  "class": "insufficient-information",
+  "fields": [
+   "befund",
+   "therapy"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Vorbehandlung, Leber- und Nierenerkrankungen und übrige Nägel fehlen.",
+   "tr": "Önceki tedavi, karaciğer ve böbrek hastalığı ile diğer tırnaklar belirtilmemiş.",
+   "en": "Previous treatment, liver and kidney disease and the other nails are missing."
+  }
+ },
+ {
+  "id": "sim-009-c01",
+  "simId": "sim-009",
+  "class": "established",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "ur",
+    "locator": "§3 and Table 6"
+   }
+  ],
+  "strength": "Definition",
+  "text": {
+   "de": "Wiederkehrende Quaddeln über sechs Wochen gelten als chronische Urtikaria.",
+   "tr": "Altı haftayı aşan tekrarlayan kabarıklıklar kronik ürtiker sayılır.",
+   "en": "Recurrent wheals beyond six weeks count as chronic urticaria."
+  }
+ },
+ {
+  "id": "sim-009-c02",
+  "simId": "sim-009",
+  "class": "established",
+  "fields": [
+   "result",
+   "actions.a03"
+  ],
+  "sources": [
+   {
+    "id": "ur",
+    "locator": "§4 and Table 8"
+   }
+  ],
+  "strength": "recommend",
+  "text": {
+   "de": "Empfohlen ist eine begrenzte Basisdiagnostik mit Differenzialblutbild und CRP oder BSG.",
+   "tr": "Diferansiyel kan sayımı ve CRP veya sedimantasyondan oluşan sınırlı temel inceleme önerilir.",
+   "en": "A limited baseline workup with differential blood count and CRP or ESR is recommended."
+  }
+ },
+ {
+  "id": "sim-009-c03",
+  "simId": "sim-009",
+  "class": "established",
+  "fields": [
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "ur",
+    "locator": "§5.2.1 Drugs"
+   }
+  ],
+  "strength": "recommend",
+  "text": {
+   "de": "NSAR können eine chronische spontane Urtikaria verstärken und sollten bei Verdacht gemieden werden.",
+   "tr": "NSAİİ kronik spontan ürtikeri artırabilir, şüphe varsa kaçınılmalıdır.",
+   "en": "NSAIDs can aggravate chronic spontaneous urticaria and should be avoided when suspected."
+  }
+ },
+ {
+  "id": "sim-009-c04",
+  "simId": "sim-009",
+  "class": "insufficient-evidence",
+  "fields": [
+   "result",
+   "teachBack.flawedInference"
+  ],
+  "sources": [
+   {
+    "id": "ur",
+    "locator": "§4"
+   }
+  ],
+  "strength": null,
+  "text": {
+   "de": "Der wechselnde Bezug zum Essen belegt keine Nahrungsmittelallergie.",
+   "tr": "Öğünlerle değişken ilişki besin alerjisini kanıtlamaz.",
+   "en": "An inconsistent link to meals does not establish food allergy."
+  }
+ },
+ {
+  "id": "sim-009-c05",
+  "simId": "sim-009",
+  "class": "conditional",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "uv",
+    "locator": "Abstract, Results"
+   }
+  ],
+  "strength": "Beobachtungsstudie",
+  "text": {
+   "de": "Lange, schmerzhafte Läsionen mit bleibender Verfärbung lassen an eine urtikarielle Vaskulitis denken.",
+   "tr": "Uzun süren, ağrılı ve iz bırakan lezyonlar ürtikeryal vasküliti düşündürür.",
+   "en": "Long-lasting painful lesions with residual discolouration suggest urticarial vasculitis."
+  }
+ },
+ {
+  "id": "sim-010-c01",
+  "simId": "sim-010",
+  "class": "established",
+  "fields": [
+   "result",
+   "actions.a03"
+  ],
+  "sources": [
+   {
+    "id": "en",
+    "locator": "Recommendation 3.3 and Chapter 3, p. 29"
+   }
+  ],
+  "strength": "muss",
+  "text": {
+   "de": "Bei Verdacht wird jedes potenziell auslösende Arzneimittel sofort abgesetzt.",
+   "tr": "Şüphede olası sorumlu her ilaç hemen kesilir.",
+   "en": "On suspicion every potentially causative medicine is stopped at once."
+  }
+ },
+ {
+  "id": "sim-010-c02",
+  "simId": "sim-010",
+  "class": "established",
+  "fields": [
+   "oberarzt",
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "en",
+    "locator": "Recommendation 3.4, p. 32"
+   }
+  ],
+  "strength": "soll, Expertenkonsens",
+  "text": {
+   "de": "Dermatologische Untersuchung innerhalb von 24 Stunden, bei klinisch wahrscheinlicher Diagnose auch augenärztlich.",
+   "tr": "24 saat içinde dermatoloji muayenesi, tanı klinik olarak olasıysa göz muayenesi de yapılmalıdır.",
+   "en": "Dermatology review within 24 hours, and ophthalmology too when the diagnosis is clinically probable."
+  }
+ },
+ {
+  "id": "sim-010-c03",
+  "simId": "sim-010",
+  "class": "established",
+  "fields": [
+   "result",
+   "teachBack.flawedInference"
+  ],
+  "sources": [
+   {
+    "id": "en",
+    "locator": "Chapter 3, p. 29"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Meist 4 bis 28 Tage. Bei sehr kurzem Abstand auch an die Behandlung erster Symptome denken.",
+   "tr": "Tipik süre 4–28 gündür. Çok kısa aralıkta ilacın ilk belirtiler için alınmış olabileceğini düşünün.",
+   "en": "Latency is usually 4–28 days. With very recent starts, consider treatment of early symptoms."
+  }
+ },
+ {
+  "id": "sim-010-c04",
+  "simId": "sim-010",
+  "class": "unsafe",
+  "fields": [
+   "feedback",
+   "teachBack.prompt"
+  ],
+  "sources": [
+   {
+    "id": "dr",
+    "locator": "1.4.1"
+   },
+   {
+    "id": "en",
+    "locator": "Recommendation 3.4, p. 32"
+   }
+  ],
+  "strength": "soll",
+  "text": {
+   "de": "Die Einweisung bis zur vollständigen Arzneimittelanamnese aufzuschieben ist ein Sicherheitsrisiko.",
+   "tr": "Sevki ilaç öyküsü tamamlanana kadar geciktirmek güvenli değildir.",
+   "en": "Delaying transfer until the drug history is complete is unsafe."
+  }
+ },
+ {
+  "id": "sim-010-c05",
+  "simId": "sim-010",
+  "class": "insufficient-information",
+  "fields": [
+   "befund"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Nikolski-Zeichen, betroffene Körperoberfläche und Genitalschleimhaut fehlen.",
+   "tr": "Nikolsky belirtisi, tutulan vücut yüzeyi ve genital mukoza belirtilmemiş.",
+   "en": "Nikolsky sign, body surface area and genital mucosa are missing."
+  }
+ },
+ {
+  "id": "sim-011-c01",
+  "simId": "sim-011",
+  "class": "established",
+  "fields": [
+   "actions.a01",
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "pv",
+    "locator": "8.21"
+   }
+  ],
+  "strength": "soll, Grad A",
+  "text": {
+   "de": "Bei pigmentierten Läsionen soll die Dermatoskopie angeboten werden.",
+   "tr": "Pigmentli lezyonlarda dermoskopi önerilmelidir.",
+   "en": "Dermoscopy should be offered for pigmented lesions."
+  }
+ },
+ {
+  "id": "sim-011-c02",
+  "simId": "sim-011",
+  "class": "established",
+  "fields": [
+   "result",
+   "therapy"
+  ],
+  "sources": [
+   {
+    "id": "pv",
+    "locator": "8.33 and 8.34"
+   }
+  ],
+  "strength": "soll, Expertenkonsens",
+  "text": {
+   "de": "Bei Melanomverdacht soll die Läsion vollständig mit kleinem Sicherheitsabstand exzidiert werden.",
+   "tr": "Melanom şüphesinde lezyon küçük bir güvenlik sınırıyla tamamen çıkarılmalıdır.",
+   "en": "A lesion suspicious for melanoma should be excised completely with a small margin."
+  }
+ },
+ {
+  "id": "sim-011-c03",
+  "simId": "sim-011",
+  "class": "conditional",
+  "fields": [
+   "therapy"
+  ],
+  "sources": [
+   {
+    "id": "pv",
+    "locator": "8.35"
+   }
+  ],
+  "strength": "kann, Expertenkonsens",
+  "text": {
+   "de": "Eine Teilbiopsie kommt nur bei großen flächigen Läsionen im Gesicht oder an akraler Haut in Betracht.",
+   "tr": "Kısmi biyopsi yalnızca yüzde veya akral deride geniş yassı lezyonlarda düşünülebilir.",
+   "en": "A partial biopsy is an option only for large flat lesions of the face or acral skin."
+  }
+ },
+ {
+  "id": "sim-011-c04",
+  "simId": "sim-011",
+  "class": "unsafe",
+  "fields": [
+   "teachBack.flawedInference"
+  ],
+  "sources": [
+   {
+    "id": "me",
+    "locator": "1.7.1"
+   }
+  ],
+  "strength": "gewichtete Checkliste",
+  "text": {
+   "de": "Ein Durchmesser von 5 mm schließt ein Melanom nicht aus. Veränderung und Unregelmäßigkeit zählen mit.",
+   "tr": "5 mm çap melanomu dışlamaz. Değişim ve düzensizlik de önemlidir.",
+   "en": "A diameter of 5 mm does not exclude melanoma. Change and irregularity count too."
+  }
+ },
+ {
+  "id": "sim-011-c05",
+  "simId": "sim-011",
+  "class": "insufficient-information",
+  "fields": [
+   "befund",
+   "feedback"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Das Wachstum ist nur berichtet, die Dermatoskopie steht aus.",
+   "tr": "Büyüme yalnızca anlatıma dayanıyor, dermoskopi yapılmadı.",
+   "en": "Growth is only reported and dermoscopy is outstanding."
+  }
+ },
+ {
+  "id": "sim-012-c01",
+  "simId": "sim-012",
+  "class": "established",
+  "fields": [
+   "result"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.1, p. 11"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Der Erregernachweis bestimmt die Wahl des Antimykotikums.",
+   "tr": "Antifungal seçimini etkenin gösterilmesi belirler.",
+   "en": "Identifying the organism determines the choice of antifungal."
+  }
+ },
+ {
+  "id": "sim-012-c02",
+  "simId": "sim-012",
+  "class": "conditional",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.2.1, p. 17"
+   }
+  ],
+  "strength": "Ausnahme bei schwerem Verlauf",
+  "text": {
+   "de": "Bei begründetem Verdacht und schwerem Verlauf kann vor dem Erregernachweis behandelt werden.",
+   "tr": "Güçlü şüphe ve ağır tabloda etken gösterilmeden tedaviye başlanabilir.",
+   "en": "With well-founded suspicion and a severe course, treatment may start before identification."
+  }
+ },
+ {
+  "id": "sim-012-c03",
+  "simId": "sim-012",
+  "class": "unsafe",
+  "fields": [
+   "whatIf.discussion"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.2, p. 17"
+   }
+  ],
+  "strength": "kontraindiziert",
+  "text": {
+   "de": "Eine Inzision ohne abgeschlossene Pilzdiagnostik ist kontraindiziert.",
+   "tr": "Mantar incelemesi tamamlanmadan insizyon kontrendikedir.",
+   "en": "Incision without completed fungal diagnostics is contraindicated."
+  }
+ },
+ {
+  "id": "sim-012-c04",
+  "simId": "sim-012",
+  "class": "conditional",
+  "fields": [
+   "therapy"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "First-line Therapie, pp. 1–2 and §3.2.3, p. 20"
+   }
+  ],
+  "strength": "Zulassungslage in Deutschland",
+  "text": {
+   "de": "Bei Kindern mit Tinea capitis wird bei Trichophyton meist Terbinafin bevorzugt, bei Microsporum oder Nannizzia Itraconazol oder Griseofulvin. Terbinafin und Itraconazol sind hierfür in Deutschland off-label, Griseofulvin ist dort laut Leitlinie nicht im Handel.",
+   "tr": "Çocuklarda tinea kapitiste Trichophyton için genellikle terbinafin, Microsporum veya Nannizzia için itrakonazol ya da griseofulvin tercih edilir. Almanya’da bu endikasyonda terbinafin ve itrakonazol kullanımı ruhsat dışıdır. Kılavuza göre griseofulvin Almanya’da piyasada yoktur.",
+   "en": "In childhood tinea capitis, terbinafine is generally preferred for Trichophyton, and itraconazole or griseofulvin for Microsporum or Nannizzia. For this indication in children in Germany, terbinafine and itraconazole are off-label and the guideline reports griseofulvin is off the market."
+  }
+ },
+ {
+  "id": "sim-012-c05",
+  "simId": "sim-012",
+  "class": "established",
+  "fields": [
+   "oberarzt"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.1, p. 11"
+   }
+  ],
+  "strength": "Fließtext",
+  "text": {
+   "de": "Gelbgrüne Fluoreszenz im Wood-Licht spricht für Microsporum. Ein negatives Ergebnis schließt nichts aus.",
+   "tr": "Wood ışığında sarı-yeşil floresan Microsporum lehinedir. Negatif sonuç dışlamaz.",
+   "en": "Yellow-green fluorescence under Wood’s light indicates Microsporum. A negative result excludes nothing."
+  }
+ },
+ {
+  "id": "sim-012-c06",
+  "simId": "sim-012",
+  "class": "insufficient-information",
+  "fields": [
+   "befund"
+  ],
+  "sources": [],
+  "strength": null,
+  "text": {
+   "de": "Lymphknoten, übrige Haut und Mykologie fehlen.",
+   "tr": "Lenf nodları, diğer deri alanları ve mikoloji eksik.",
+   "en": "Lymph nodes, remaining skin and mycology are missing."
+  }
+ }
+]

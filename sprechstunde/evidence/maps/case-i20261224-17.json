@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-17",
+ "lesionId": "case-i20261224-17",
+ "category": "eczema-contact",
+ "fit": "adjacent",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-17-clinical",
+   "img-i20261224-17-dermoscopy"
+  ],
+  "sourceFigures": [
+   "Figure 1 A",
+   "Figure 2 A"
+  ]
+ },
+ "source": {
+  "title": "Infantile scabies mimicking refractory eczema: a case report and review of the literature",
+  "doi": "10.3389/fmed.2026.1919356",
+  "url": "https://doi.org/10.3389/fmed.2026.1919356",
+  "pmcid": "PMC13506457",
+  "textVersion": "PMC13506457.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the minor(s)’ legal guardian/next of kin for the publication of any potentially identifiable images or data"
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": true,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "Infant of nearly 12 months; 2 months of itchy papules and papulovesicles including palms and soles",
+   "locator": "Case report ¶1",
+   "anchor": "a 2-month history of generalized pruritic erythematous papules"
+  },
+  {
+   "topic": "history",
+   "text": "Repeatedly treated as eczema with desonide and pimecrolimus, without improvement",
+   "locator": "Case report ¶1",
+   "anchor": "repeatedly diagnosed with eczema in external hospitals"
+  },
+  {
+   "topic": "history",
+   "text": "All household contacts were itching; the mother, a nurse, had contact with a scabies patient",
+   "locator": "Case report ¶2",
+   "anchor": "had developed unexplained persistent pruritus concurrently"
+  },
+  {
+   "topic": "examination",
+   "text": "Papules, papulovesicles and pustules with crusted lesions in the finger webs",
+   "locator": "Case report ¶2",
+   "anchor": "crusted lesions were noted in the finger webs"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Burrow with a dark triangular structure at its end",
+   "locator": "Case report ¶3",
+   "anchor": "tortuous burrows, with a dark equilateral triangular structure"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors state that dermoscopy confirmed the clinical diagnosis",
+   "locator": "Case report ¶3",
+   "anchor": "which confirmed the clinical diagnosis of scabies"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Eczema, the earlier working diagnosis",
+   "locator": "Case report ¶1",
+   "anchor": "repeatedly diagnosed with eczema"
+  }
+ ],
+ "management": [
+  {
+   "text": "Sulfur ointment 5% for three days, repeated after one week; household treated with 10%",
+   "locator": "Case report ¶3",
+   "anchor": "treated with 5% sulfur ointment applied to the entire body"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Untreated scabies",
+    "locator": "Case report ¶2",
+    "anchor": "Multiple pustules were observed on the hands and plantar surfaces",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 2"
+    ]
+   },
+   {
+    "when": "Week 1",
+    "text": "Second treatment cycle",
+    "locator": "Case report ¶3",
+    "anchor": "A repeated therapeutic cycle was conducted 1 week later"
+   },
+   {
+    "when": "Week 2",
+    "text": "Itch relieved, lesions dry; no mites or burrows on dermoscopy",
+    "locator": "Case report ¶4",
+    "anchor": "A 2-week follow-up demonstrated significant clinical improvement",
+    "sourceFigures": [
+     "Figure 2"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Reconsidering eczema when topical treatment fails and relatives itch"
+ ],
+ "missing": [
+  "No follow-up beyond 2 weeks"
+ ],
+ "limitations": [
+  {
+   "text": "The diagnosis is scabies. The case is listed for the eczema category only as a mimic"
+  },
+  {
+   "text": "No microscopy of a mite is reported"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Infant patient: confirm guardian consent covers this educational reuse",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

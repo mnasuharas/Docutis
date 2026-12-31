@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-03",
+ "lesionId": "case-e20261225-03",
+ "category": "infections",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-03-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1 F"
+  ]
+ },
+ "source": {
+  "title": "Cutaneous leishmaniasis mimicking pyoderma gangrenosum after traveling to Costa Rica",
+  "doi": "10.1016/j.jdcr.2024.08.006",
+  "url": "https://doi.org/10.1016/j.jdcr.2024.08.006",
+  "pmcid": "PMC11564052",
+  "textVersion": "PMC11564052.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "The patient has provided informed consent to publish this case."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "47-year-old man with a month-long leg ulcer first thought to be a spider bite",
+   "locator": "Case report ¶1",
+   "anchor": "a month-long left lower extremity nonhealing ulcer"
+  },
+  {
+   "topic": "history",
+   "text": "Travel to Costa Rica a few weeks before onset, mentioned only later",
+   "locator": "Case report ¶3",
+   "anchor": "he had traveled to Costa Rica earlier that year"
+  },
+  {
+   "topic": "examination",
+   "text": "Ulcer with raised violaceous border; later nodules along the leg",
+   "locator": "Case report ¶3",
+   "anchor": "worsening nodules along his leg in a sporotrichoid pattern"
+  },
+  {
+   "topic": "histology",
+   "text": "Four early biopsies nonspecific; later biopsy with rare intracellular organisms",
+   "locator": "Case report ¶3",
+   "anchor": "with rare intracellular organisms"
+  },
+  {
+   "topic": "laboratory",
+   "text": "PCR confirmed Leishmania panamensis",
+   "locator": "Case report ¶3",
+   "anchor": "confirmed cutaneous Leishmania panamensis"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors credit miltefosine rather than natural healing",
+   "locator": "Case report ¶3",
+   "anchor": "likely treatment success from miltefosine versus natural resolution"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Pyoderma gangrenosum, vasculitis and deep fungal infection",
+   "locator": "Case report ¶2",
+   "anchor": "presumed diagnosis of pyoderma gangrenosum versus vasculitis"
+  }
+ ],
+ "management": [
+  {
+   "text": "High-dose steroid and ciclosporin before the diagnosis",
+   "locator": "Case report ¶2",
+   "anchor": "dermatology started him on cyclosporine"
+  },
+  {
+   "text": "Miltefosine 50 mg three times daily for 2 months",
+   "locator": "Case report ¶3",
+   "anchor": "he was started on miltefosine 50 mg 3 times daily"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Onset",
+    "text": "Papule progressing to ulcer",
+    "locator": "Case report ¶1",
+    "anchor": "The lesion began as a small red papule",
+    "sourceFigures": [
+     "Fig 1"
+    ]
+   },
+   {
+    "when": "Next months",
+    "text": "Worsening under steroid and ciclosporin",
+    "locator": "Case report ¶2",
+    "anchor": "the lesion continued to worsen",
+    "sourceFigures": [
+     "Fig 1"
+    ]
+   },
+   {
+    "when": "After PCR",
+    "text": "Miltefosine for 2 months",
+    "locator": "Case report ¶4",
+    "anchor": "His treatment course with miltefosine was a total of 2 months",
+    "sourceFigures": [
+     "Fig 3"
+    ]
+   },
+   {
+    "when": "6 months after starting miltefosine",
+    "text": "Near-complete resolution",
+    "locator": "Case report ¶4",
+    "anchor": "His visit 6 months after initiating miltefosine",
+    "sourceFigures": [
+     "Fig 3"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Travel history before immunosuppression for a supposed pyoderma gangrenosum"
+ ],
+ "missing": [],
+ "limitations": [
+  {
+   "text": "The consent sentence is brief and does not mention images",
+   "locator": "Back matter",
+   "anchor": "provided informed consent to publish this case"
+  },
+  {
+   "text": "Exact dates of the immunosuppressed phase are not given"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "The consent sentence covers publication but does not mention images: decide on image use",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

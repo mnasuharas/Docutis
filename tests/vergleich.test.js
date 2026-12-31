@@ -280,3 +280,19 @@ test("browser: no leak before the answer, reload keeps the round, library cases 
   }
   assert.deepEqual(errors, []);
 });
+
+test("no oral-family-consent image, and the new zoster comparison uses two documented cases", () => {
+  assert.ok(!byId.has("v42"));
+  const t = data.stations.find(s => s.id === "vesicle").trials[1];
+  assert.deepEqual(t.photos, ["c06", "c10"]);
+  assert.equal(t.kind, "twins");
+  assert.notEqual(byId.get("c06").caseId, byId.get("c10").caseId);
+});
+
+test("a correct guess with a non-discriminating cue gets another review tomorrow", () => {
+  const s = data.stations[0];
+  const run = {items:[{s:s.id, cue:s.cues.findIndex(c => c.role === "shared"), outcome:"right", sure:true}]};
+  const r = engine.finish(run, {[s.id]:{box:3}}, 0, data.stations);
+  assert.equal(r[s.id].due, 86400000);
+  assert.equal(r[s.id].box, 0);
+});

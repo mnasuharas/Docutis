@@ -7,19 +7,19 @@
   "use strict";
   const DOCUTIS_VERGLEICH = {
    reviewStatus:"clinician review required",
-   checkedAt:"2026-12-30",
+   checkedAt:"2026-12-31",
    stations:[
     {id:"ring", title:["Ringe auf der Haut","Halka şeklinde lezyonlar","Rings on the skin"],
      a:["Granuloma anulare","Granüloma anülare","Granuloma annulare"], b:["Tinea corporis","Tinea korporis","Tinea corporis"],
      cues:[
        {role:"key", text:["Schuppung am Rand","Kenarda kepeklenme","Scale at the edge"],
-        why:["Dermatophyten wachsen in der Hornschicht, deshalb schuppt der aktive Rand. Das Granuloma anulare liegt in der Dermis und bleibt an der Oberfläche glatt.","Dermatofitler stratum korneumda çoğalır, bu yüzden aktif kenar kepeklenir. Granüloma anülare dermistedir, yüzeyi düz kalır.","Dermatophytes grow in the stratum corneum, so the active edge scales. Granuloma annulare sits in the dermis and its surface stays smooth."]},
+        why:["Dermatophyten wachsen in der Hornschicht, deshalb schuppt der aktive Rand. Das Granuloma anulare liegt in der Dermis und bleibt an der Oberfläche glatt.","Dermatofitler stratum korneumda çoğalır, bu yüzden aktif kenar kepeklenir. Granüloma anülarede kenar kabarık olabilir, genellikle skuam yoktur.","Dermatophytes grow in the stratum corneum, so the active edge scales. Granuloma annulare sits in the dermis and its surface stays smooth."]},
        {role:"shared", text:["Ringform mit hellerer Mitte","Ortası açık renkli halka şekli","Ring shape with a paler centre"],
         why:["Beide bilden Ringe. Die Form allein trennt nicht.","İkisi de halka yapar. Şekil tek başına ayırt ettirmez.","Both form rings. Shape alone does not separate them."]},
        {role:"weak", text:["Stärke der Rötung","Kızarıklığın şiddeti","Intensity of the redness"],
         why:["Der Farbton hängt von Hauttyp, Licht und Alter der Läsion ab.","Renk tonu deri tipine, ışığa ve lezyonun yaşına bağlıdır.","Colour depends on skin type, light and the age of the lesion."]}],
      rows:[
-       {name:["Rand","Kenar","Edge"], a:["glatt, ohne Schuppen","düz, kepeksiz","smooth, no scale"], b:["erhaben, schuppend","kabarık, kepekli","raised, scaly"]},
+       {name:["Rand","Kenar","Edge"], a:["papulös, ohne Schuppen","papüler, kepeksiz","papular, no scale"], b:["erhaben, schuppend","kabarık, kepekli","raised, scaly"]},
        {name:["Ringform","Halka şekli","Ring shape"], a:["ja","var","yes"], b:["ja","var","yes"], same:true},
        {name:["Typische Stelle","Tipik yer","Typical site"], a:["Hand- und Fußrücken","el ve ayak sırtı","backs of hands and feet"], b:["Rumpf und Extremitäten","gövde ve ekstremiteler","trunk and limbs"]},
        {name:["Sicherung","Doğrulama","Confirmation"], a:["Biopsie bei Zweifel","şüphede biyopsi","biopsy if in doubt"], b:["KOH-Präparat, Kultur oder PCR","KOH, kültür veya PCR","KOH mount, culture or PCR"]}],
@@ -36,7 +36,7 @@
        {role:"key", text:["Pralle Blasen oder nur Erosionen","Gergin bül mü, yalnızca erozyon mu","Tense blisters or erosions only"],
         why:["Beim Pemphigoid liegt der Spalt unter der Epidermis: Das Dach ist dick, die Blase bleibt prall. Beim Pemphigus liegt er in der Epidermis: Das Dach reißt früh, übrig bleiben Erosionen.","Pemfigoidde ayrışma epidermisin altındadır: tavan kalındır, bül gergin kalır. Pemfigusta epidermisin içindedir: tavan erken yırtılır, geriye erozyon kalır.","In pemphigoid the split lies below the epidermis: the roof is thick and the blister stays tense. In pemphigus it lies within the epidermis: the roof tears early and erosions remain."]},
        {role:"shared", text:["Krusten","Krutlar","Crusts"],
-        why:["Jede geplatzte Blase hinterlässt Krusten.","Patlayan her bül krut bırakır.","Every ruptured blister leaves crusts."]},
+        why:["Geplatzte Blasen können verkrusten.","Açılan büller krut bırakabilir.","Ruptured blisters can crust."]},
        {role:"weak", text:["Anzahl der Läsionen","Lezyon sayısı","Number of lesions"],
         why:["Die Anzahl zeigt die Ausdehnung, nicht die Ursache.","Sayı yaygınlığı gösterir, nedeni değil.","The number shows extent, not cause."]}],
      rows:[
@@ -88,7 +88,7 @@
        {name:["Schmerz und Wärme","Ağrı ve ısı artışı","Pain and warmth"], a:["ja","var","yes"], b:["ja","var","yes"], same:true},
        {name:["Suche nach","Araştır","Look for"], a:["Auslöser: Infekt, Sarkoidose, Darmerkrankung, Medikament","tetikleyici: enfeksiyon, sarkoidoz, bağırsak hastalığı, ilaç","trigger: infection, sarcoidosis, bowel disease, drug"], b:["Eintrittspforte, zum Beispiel Interdigitalmykose","giriş kapısı, örneğin parmak arası mantarı","entry point, for example toe-web tinea"]}],
      trap:["Unter Immunsuppression kann eine Infektion wie ein Erythema nodosum aussehen, sogar im ersten Biopsat.","İmmünsüpresyonda bir enfeksiyon eritema nodozum gibi görünebilir, ilk biyopside bile.","Under immunosuppression an infection can look like erythema nodosum, even in the first biopsy."],
-     next:["Bei untypischem Verlauf oder Immunsuppression: tiefe Biopsie, auch für Kultur und PCR auf Mykobakterien.","Seyir atipikse veya immünsüpresyon varsa derin biyopsi yap, örneği mikobakteri kültürü ve PCR için de gönder.","If the course is atypical or the patient is immunosuppressed: deep biopsy, also for culture and mycobacterial PCR."],
+     next:["Bei Verdacht auf Erysipel umgehend klinisch beurteilen. Bei atypischen Knoten je nach Verdacht tief biopsieren und gezielt mikrobiologisch untersuchen.","Erizipel şüphesinde gecikmeden klinik değerlendirme yap. Atipik nodüllerde ön tanıya göre derin biyopsi ve hedefli mikrobiyoloji planla.","Assess suspected erysipelas promptly. For atypical nodules, consider a deep biopsy and targeted microbiology based on the differential."],
      refs:["en-review","cellulitis-bilateral","red-leg"],
      trials:[
        {kind:"find", ask:"a", photos:["v05","v20"]},
@@ -110,7 +110,7 @@
        {name:["Medikament als Auslöser","İlaç tetikleyebilir mi","Drug as a trigger"], a:["möglich","olabilir","possible"], b:["ja","evet","yes"], same:true},
        {name:["Sicherung","Doğrulama","Confirmation"], a:["Biopsie und direkte Immunfluoreszenz aus frischer Läsion","taze lezyondan biyopsi ve direkt immünofloresan","biopsy and direct immunofluorescence from a fresh lesion"], b:["Medikamente mit Datum, Verlauf nach Absetzen","tarihleriyle ilaçlar, kesince seyir","drugs with dates, course after stopping"]}],
      trap:["Fieber, Gesichtsödem, Lymphknoten, Blasen oder Schleimhautläsionen gehören nicht zum einfachen Exanthem. Dann an DRESS und SJS/TEN denken.","Ateş, yüz ödemi, lenf nodu, bül veya mukoza lezyonu basit ekzanteme uymaz. DRESS ve SJS/TEN düşün.","Fever, facial oedema, lymph nodes, blisters or mucosal lesions do not fit a simple exanthem. Think of DRESS and SJS/TEN."],
-     next:["Glasspatel auflegen. Bei Purpura: Urinstatus und Kreatinin, dann Biopsie.","Lamla bastır. Purpura varsa idrar tetkiki ve kreatinin, ardından biyopsi.","Press with a glass slide. If purpura: urinalysis and creatinine, then biopsy."],
+     next:["Bei Fieber und rasch fortschreitender Purpura sofortige Notfallabklärung. Bei Vaskulitisverdacht Organbeteiligung prüfen, einschließlich Urinstatus und Kreatinin. Frische Läsion biopsieren.","Ateşle birlikte hızla ilerleyen purpura acil değerlendirme gerektirir. Vaskülit şüphesinde idrar ve kreatinin dahil sistemik tutulumu araştır. Yeni lezyondan biyopsi al.","Fever with rapidly spreading purpura requires emergency assessment. In suspected vasculitis check for systemic involvement including urinalysis and creatinine. Biopsy a fresh lesion."],
      refs:["csvv-eadv","vasculitis-review","mde"],
      trials:[
        {kind:"find", ask:"a", photos:["v39","v26"]},
@@ -121,7 +121,7 @@
        {role:"key", text:["Rand und umgebende Haut","Kenar ve çevre deri","Border and surrounding skin"],
         why:["Ein livider, unterminierter Rand spricht für Pyoderma gangraenosum. Braune, verhärtete Haut am Knöchel spricht für eine venöse Ursache.","Mor ve altı oyulmuş kenar piyoderma gangrenozumu düşündürür. Ayak bileğinde kahverengi, sertleşmiş deri venöz nedeni düşündürür.","A violet, undermined border suggests pyoderma gangrenosum. Brown, indurated skin at the ankle suggests a venous cause."]},
        {role:"shared", text:["Gelblicher Belag","Sarımsı eksüda","Yellowish slough"],
-        why:["Belag gibt es bei fast jedem chronischen Ulkus.","Hemen her kronik ülserde bulunur.","Almost every chronic ulcer has it."]},
+        why:["Belag gibt es bei fast jedem chronischen Ulkus.","Her iki ülser tipinde de görülebilir.","Almost every chronic ulcer has it."]},
        {role:"weak", text:["Größe des Ulkus","Ülserin büyüklüğü","Size of the ulcer"],
         why:["Beide können klein oder sehr groß sein. Das Tempo zählt mehr als die Größe.","İkisi de küçük ya da çok büyük olabilir. Büyüklük değil hız önemlidir.","Both can be small or very large. Speed matters more than size."]}],
      rows:[
@@ -130,7 +130,7 @@
        {name:["Belag","Eksüda","Slough"], a:["ja","var","yes"], b:["ja","var","yes"], same:true},
        {name:["Tempo und Schmerz","Hız ve ağrı","Speed and pain"], a:["rasch größer, sehr schmerzhaft","hızla büyür, çok ağrılı","grows fast, very painful"], b:["langsam, Schmerz wechselnd","yavaş, ağrı değişken","slow, variable pain"]}],
      trap:["Pyoderma gangraenosum bleibt eine Ausschlussdiagnose. Ein Trauma, auch ein Débridement, kann es verschlimmern (Pathergie).","Piyoderma gangrenozum bir dışlama tanısıdır. Travma, debridman da dahil, kötüleştirebilir (paterji).","Pyoderma gangrenosum remains a diagnosis of exclusion. Trauma, including debridement, can make it worse (pathergy)."],
-     next:["Nach Tempo, Schmerz und Trauma fragen. Vor einer Kompression arterielle Durchblutung prüfen (Pulse, Knöchel-Arm-Index), dann Duplex und Randbiopsie.","Hızı, ağrıyı ve travmayı sor. Kompresyondan önce arteriyel dolaşımı kontrol et (nabız, ayak bileği-kol indeksi), sonra dupleks ve kenardan biyopsi.","Ask about speed, pain and trauma. Check arterial supply before compression (pulses, ankle-brachial index), then duplex and an edge biopsy."],
+     next:["Vor Kompression arterielle Perfusion prüfen. Bei atypischem Verlauf Infektion und andere Ursachen abklären. Bei Verdacht auf Pyoderma gangraenosum Pathergie bei der Biopsieplanung beachten.","Kompresyondan önce arteriyel dolaşımı değerlendir. Atipik seyirde enfeksiyon ve diğer nedenleri araştır. Piyoderma gangrenozum şüphesinde biyopsi planlarken paterji riskini gözet.","Check arterial perfusion before compression. Investigate infection and other causes in atypical ulcers. Consider pathergy when planning biopsy for suspected pyoderma gangrenosum."],
      refs:["paracelsus","vlu-guideline","vlu-review"],
      trials:[
        {kind:"find", ask:"a", photos:["v24","v38"]},
@@ -183,7 +183,7 @@
      a:["Herpes zoster","Herpes zoster","Herpes zoster"], b:["Phytophotodermatitis","Fitofotodermatit","Phytophotodermatitis"],
      cues:[
        {role:"key", text:["Verteilung: ein Dermatom oder eine Kontaktspur","Dağılım: tek dermatom mu, temas izi mi","Distribution: one dermatome or a contact track"],
-        why:["Zoster hält sich an ein Dermatom auf einer Seite. Die Phytophotodermatitis folgt der Stelle, an der Pflanzensaft und Sonne zusammentrafen, oft in Streifen.","Zoster tek taraftaki bir dermatoma uyar. Fitofotodermatit bitki özsuyu ile güneşin buluştuğu yeri izler, sıklıkla çizgi şeklindedir.","Zoster keeps to one dermatome on one side. Phytophotodermatitis follows where plant sap met sunlight, often in streaks."]},
+        why:["Zoster ist meist einseitig und dermatomal, kann sich aber ausbreiten. Phytophotodermatitis folgt der Kontaktfläche mit Pflanzensaft und UV-Licht.","Zona genellikle tek taraflı ve dermatomaldir, ancak yayılabilir. Fitofotodermatit bitki özsuyu ve UV ışığının birlikte etkilediği alana uyar.","Zoster is usually unilateral and dermatomal but can disseminate. Phytophotodermatitis follows the area exposed to plant sap and UV light."]},
        {role:"shared", text:["Bläschen auf Rötung","Eritem üzerinde vezikül","Vesicles on red skin"],
         why:["Beide beginnen mit Rötung und Bläschen.","İkisi de eritem ve vezikülle başlar.","Both start with redness and vesicles."]},
        {role:"weak", text:["Dunkle Krusten","Koyu krutlar","Dark crusts"],
@@ -194,12 +194,12 @@
        {name:["Gefühl","His","Sensation"], a:["Schmerz, oft vor dem Ausschlag","ağrı, sıklıkla döküntüden önce","pain, often before the rash"], b:["Brennen oder Juckreiz","yanma veya kaşıntı","burning or itch"]},
        {name:["Sicherung","Doğrulama","Confirmation"], a:["PCR aus Bläscheninhalt","vezikül içeriğinden PCR","PCR from vesicle fluid"], b:["Pflanzenkontakt und Sonne 1 bis 2 Tage zuvor","1-2 gün önce bitki teması ve güneş","plant contact and sun 1 to 2 days before"]}],
      trap:["Unter Immunsuppression kann eine bakterielle Infektion wie ein Zoster aussehen.","İmmünsüpresyonda bakteriyel bir enfeksiyon zoster gibi görünebilir.","Under immunosuppression a bacterial infection can look like zoster."],
-     next:["Abstrich für die VZV-PCR. Bei Pusteln, Knoten oder Immunsuppression zusätzlich Bakterienkultur, auch auf Nokardien.","VZV-PCR için sürüntü al. Püstül, nodül veya immünsüpresyon varsa bakteri kültürü de iste, Nocardia dahil.","Swab for VZV PCR. With pustules, nodules or immunosuppression add bacterial culture, including Nocardia."],
+     next:["Bei atypischem Zoster VZV-PCR aus Läsionsmaterial. Bei Immunsuppression oder Ausbreitung dringlich beurteilen. Eine indizierte Therapie nicht für die PCR aufschieben.","Atipik zonada lezyondan VZV PCR iste. İmmünsüpresyon veya yayılım varsa acilen değerlendir. Gerekli tedaviyi PCR için geciktirme.","Obtain lesion material for VZV PCR in atypical cases. Assess urgently if immunosuppressed or disseminated. Do not delay indicated treatment for PCR."],
      refs:["zoster-guideline","ppd","hzo"],
      trials:[
        {kind:"find", ask:"b", photos:["v23","v43"]},
-       {kind:"find", ask:"a", photos:["c06","v42"],
-        note:["Das andere Foto ist eine Nokardiose der Haut nach Lungentransplantation. Pusteln und einzelne Knoten passen nicht gut zu gruppierten Bläschen.","Diğer fotoğraf akciğer nakli sonrası deri nokardiyozudur. Püstüller ve ayrı nodüller gruplu veziküle pek uymaz.","The other photo is cutaneous nocardiosis after lung transplantation. Pustules and separate nodules do not fit grouped vesicles well."]}]},
+       {kind:"twins", ask:"a", photos:["c06","c10"],
+        note:["Beide Publikationen beschreiben Zoster. Der Ausschnitt am Oberschenkel zeigt die im Bericht dokumentierte Ausbreitung nicht.","Her iki yayında da zona bildirilmiş. Uyluk fotoğrafı tek başına yayındaki yaygın tutulumu göstermez.","Both reports describe zoster. The thigh image alone cannot establish the extent of dissemination described in the report."]}]},
     {id:"white", title:["Helle Flecken","Açık renkli lekeler","Pale patches"],
      a:["Vitiligo","Vitiligo","Vitiligo"], b:["Pityriasis versicolor","Pitriyazis versikolor","Pityriasis versicolor"],
      cues:[
@@ -235,7 +235,7 @@
        {name:["Zahl der Nägel","Tırnak sayısı","Number of nails"], a:["meist einer","genellikle bir","mostly one"], b:["meist einer","genellikle bir","mostly one"], same:true},
        {name:["Sicherung","Doğrulama","Confirmation"], a:["Exzisionsbiopsie der Matrix","matriksten eksizyonel biyopsi","excisional biopsy of the matrix"], b:["Kultur, Abheilung unter Behandlung","kültür, tedaviyle düzelme","culture, clearing with treatment"]}],
      trap:["Bis zu ein Viertel der Nagelmelanome ist amelanotisch. Ein roter Knoten unter dem Nagel braucht ebenfalls eine Biopsie.","Tırnak melanomlarının dörtte bire kadarı amelanotiktir. Tırnak altındaki kırmızı nodül de biyopsi gerektirir.","Up to a quarter of nail melanomas are amelanotic. A red nodule under the nail needs a biopsy too."],
-     next:["Onychoskopie. Neues, breites oder sich veränderndes Band bei Erwachsenen: Matrix biopsieren.","Onikoskopi. Erişkinde yeni, geniş veya değişen bant: matriksten biyopsi.","Onychoscopy. New, wide or changing band in an adult: biopsy the matrix."],
+     next:["Neue oder veränderte Längsbänder bei Erwachsenen zeitnah onychoskopisch abklären. Bei Melanomverdacht fachgerecht geplante Biopsie des Ursprungsortes.","Erişkinde yeni veya değişen boyuna bantları gecikmeden onikoskopiyle değerlendir. Melanom şüphesinde lezyonun kökenine göre uzman tarafından biyopsi planlanır.","Promptly assess new or changing longitudinal bands in adults with onychoscopy. If melanoma is suspected, arrange specialist biopsy directed at the lesion origin."],
      refs:["num-review","lm-review","green-nail"],
      trials:[
        {kind:"find", ask:"a", photos:["c08","v35"]},
@@ -279,13 +279,13 @@
        {name:["Gefühl","His","Sensation"], a:["Juckreiz","kaşıntı","itch"], b:["oft Brennen oder Schmerz","sıklıkla yanma veya ağrı","often burning or pain"]},
        {name:["Danach","Sonrasında","Afterwards"], a:["normale Haut","normal deri","normal skin"], b:["bräunliche oder bläuliche Reste möglich","kahverengi veya mavimsi iz kalabilir","brown or bluish residue possible"]}],
      trap:["Auch bei der Urtikariavaskulitis kommen zusätzlich kurzlebige Quaddeln vor.","Ürtikeryal vaskülitte de ayrıca kısa süreli plaklar görülebilir.","Short-lived wheals can occur in urticarial vasculitis as well."],
-     next:["Eine Quaddel umranden und nach 24 Stunden nachsehen. Steht sie noch: Biopsie, Komplement C3 und C4.","Bir plağın çevresini kalemle çiz ve 24 saat sonra bak. Hâlâ duruyorsa biyopsi, kompleman C3 ve C4.","Draw around one wheal and check after 24 hours. If it is still there: biopsy, complement C3 and C4."],
+     next:["Bei länger als 24 Stunden bestehenden, schmerzhaften oder nachdunkelnden Quaddeln an Vaskulitis denken. Je nach Befund Biopsie und Komplementdiagnostik erwägen.","24 saati aşan, ağrılı veya iz bırakan plaklarda vaskülit düşün. Klinik bulgulara göre biyopsi ve kompleman incelemesini değerlendir.","Consider vasculitis if wheals last over 24 hours, hurt or leave discoloration. Consider biopsy and complement testing as indicated."],
      refs:["uv-review","uv-ddx"],
      trials:[
        {kind:"open", ask:"b", photos:["v36","v37"],
         note:["Wie lange die Quaddeln bestehen und ob sie schmerzen, ist nicht zu sehen.","Plakların ne kadar sürdüğü ve ağrıyıp ağrımadığı görünmüyor.","How long the wheals last and whether they hurt cannot be seen."]},
        {kind:"open", ask:"b", photos:["v13","v47"],
-        note:["Auch hier fehlt die Dauer. Danach fragen oder die Quaddel markieren.","Burada da süre bilinmiyor. Sor ya da plağı işaretle.","Duration is missing here too. Ask, or mark the wheal."]}]}
+        note:["Die Dauer fehlt. Das zweite Urtikariabild stammt von derselben Person wie im ersten Durchgang. Kein unabhängiger Fall.","Lezyon süresi bilinmiyor. İki turdaki ürtiker fotoğrafları aynı kişiye ait. Bu tekrar bağımsız bir vaka sayılmaz.","Duration is missing. Both urticaria photographs show the same person. This repeat is not an independent case."]}]}
    ],
    // dx: side of the station, or a key of "other". basis: how the source established the diagnosis.
    photos:{
@@ -339,7 +339,7 @@
     v39:{dx:"a", basis:"histo", note:["Sattrote, scharf begrenzte Papeln am Bein, stellenweise zusammenfließend.","Bacakta koyu kırmızı, keskin sınırlı papüller, yer yer birleşiyor.","Deep-red, sharply bordered papules on the leg, merging in places."]},
     v40:{dx:"a", basis:"histo", note:["Livide Rötung über den Knöcheln und streifig entlang der Fingerrücken.","Eklemler üzerinde ve parmak sırtları boyunca çizgi şeklinde morumsu eritem.","Violaceous redness over the knuckles and in streaks along the backs of the fingers."]},
     v41:{dx:"a", basis:"histo", note:["Bogige, rotbraune Plaques am Handrücken, Oberfläche glatt.","El sırtında yay şeklinde kırmızı-kahverengi plaklar, yüzey düz.","Arc-shaped red-brown plaques on the back of the hand, smooth surface."]},
-    v42:{dx:"noc", basis:"cult", note:["Einzelne violette Knoten mit Pusteln und zentraler Nekrose, einseitig am Rumpf.","Gövdenin tek yanında püstüllü, ortası nekrotik, ayrı duran mor nodüller.","Separate violet nodules with pustules and central necrosis, on one side of the trunk."]},
+    c10:{dx:"a", basis:"clin", note:["Gruppierte rote Herde bandförmig an einem Arm.","Bir kolda bant şeklinde sıralanan gruplu kırmızı lezyonlar.","Grouped red lesions in a band on one arm."]},
     v43:{dx:"a", basis:"doc", note:["Breites Band dunkler, verkrusteter Läsionen auf einer Rückenseite. Hier waren mehrere Dermatome betroffen, der Patient hatte ein Lymphom.","Sırtın tek yanında koyu, krutlu lezyonlardan oluşan geniş bant. Burada birden çok dermatom tutulmuştu, hastada lenfoma öyküsü vardı.","Broad band of dark, crusted lesions on one side of the back. Several dermatomes were involved here; the patient had a history of lymphoma."]},
     v44:{dx:"a", basis:"histo", note:["Dicke, silbrig weiße Schuppung auf roten Plaques entlang einer alten Kratzspur (Köbner-Phänomen).","Eski bir çizik boyunca kırmızı plaklar üzerinde kalın gümüşi-beyaz kepek (Köbner fenomeni).","Thick silvery-white scale on red plaques along an old scratch (Koebner phenomenon)."]},
     v45:{dx:"a", basis:"clin", note:["Scharf begrenzte, landkartenartige rote Plaques am unteren Rücken.","Belde keskin sınırlı, harita görünümünde kırmızı plaklar.","Sharply bordered, map-like red plaques on the lower back."]},
@@ -350,7 +350,7 @@
     v50:{dx:"b", basis:"cult", note:["Grüngraue Verfärbung an der seitlichen Ecke, der Nagel ist dort abgelöst.","Yan köşede yeşil-gri renk, tırnak orada ayrılmış.","Green-grey discolouration at the lateral corner, where the nail has lifted."]},
     v51:{dx:"a", basis:"histo", note:["Einzelner Ring am Fußrücken mit glattem, leicht erhabenem Rand.","Ayak sırtında tek halka, kenarı düz ve hafif kabarık.","Single ring on the back of the foot with a smooth, slightly raised edge."]}
    },
-   other:{"mh":["Hautinfektion mit Mycobacterium haemophilum","Mycobacterium haemophilum deri enfeksiyonu","Mycobacterium haemophilum skin infection"],"noc":["Nokardiose der Haut","Deri nokardiyozu","Cutaneous nocardiosis"],"mel":["Subunguale Melanose (gutartig)","Subungual melanoz (iyi huylu)","Subungual melanosis (benign)"]},
+   other:{"mh":["Hautinfektion mit Mycobacterium haemophilum","Mycobacterium haemophilum deri enfeksiyonu","Mycobacterium haemophilum skin infection"],"mel":["Subunguale Melanose (gutartig)","Subungual melanoz (iyi huylu)","Subungual melanosis (benign)"]},
    refs:{
     "ga-review":["Foroohar et al., J Am Acad Dermatol 2026","10.1016/j.jaad.2026.06.070"],
     "ga-nonscaly":["Shin et al., JAAD Case Rep 2026","10.1016/j.jdcr.2025.10.057"],

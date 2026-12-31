@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-g27-04",
+ "lesionId": "case-g27-04",
+ "category": "dermato-oncology",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-g27-04a",
+   "img-g27-04b"
+  ],
+  "sourceFigures": [
+   "Figure 1B",
+   "Figure 2A"
+  ]
+ },
+ "source": {
+  "title": "Acral lentiginous melanoma in situ on the palm with a diffuse parallel furrow pattern",
+  "doi": "10.1016/j.jdcr.2024.09.025",
+  "url": "https://doi.org/10.1016/j.jdcr.2024.09.025",
+  "pmcid": "PMC11626072",
+  "textVersion": "PMC11626072.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "47-year-old woman; pigment on the left palm for several years, recently larger and darker",
+   "locator": "Clinical presentation ¶1",
+   "anchor": "present for several years with recent enlargement and darkening"
+  },
+  {
+   "topic": "examination",
+   "text": "Oval patch of 1.4 × 0.7 cm with several browns and an eccentric blotch at the crease of the fifth digit",
+   "locator": "Fig 1 legend",
+   "anchor": "A 1.4 cm × 0.7 cm ovoid patch"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Parallel furrow pattern in more than 90% of the lesion, with focal lattice-like and fibrillar areas",
+   "locator": "Dermoscopic appearance ¶1",
+   "anchor": "a diffuse (>90%) parallel furrow pattern"
+  },
+  {
+   "topic": "histology",
+   "text": "More single atypical melanocytes with dendritic processes and mitoses",
+   "locator": "Histologic diagnosis ¶1",
+   "anchor": "increased single unit atypical melanocytes"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed acral lentiginous melanoma in situ",
+   "locator": "Histologic diagnosis ¶1",
+   "anchor": "confirming the diagnosis of acral lentiginous melanoma in situ"
+  },
+  {
+   "text": "Authors regard a fibrillar pattern on the palm as a warning sign",
+   "locator": "Histologic diagnosis ¶1",
+   "anchor": "any fibrillar pattern on the palms should be viewed with caution"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Acral naevus, the usual meaning of a parallel furrow pattern",
+   "locator": "Histologic diagnosis ¶1",
+   "anchor": "the major benign dermoscopic pattern seen in acral nevi"
+  }
+ ],
+ "management": [],
+ "followUp": {
+  "level": "none",
+  "timepoints": []
+ },
+ "educationalPossibilities": [
+  "When history and one discordant area outweigh a benign-looking pattern"
+ ],
+ "missing": [
+  "Treatment and follow-up are not published",
+  "No earlier images of the lesion"
+ ],
+ "limitations": [
+  {
+   "text": "Single case that departs from the usual pattern rule; the rule itself should be taught first"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

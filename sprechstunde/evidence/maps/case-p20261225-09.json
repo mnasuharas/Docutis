@@ -1,0 +1,160 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-p20261225-09",
+ "lesionId": "case-p20261225-09",
+ "category": "hair",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-p20261225-09-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "Kerion Celsi caused by Microsporum gypseum in a Chinese child, a case report",
+  "doi": "10.1097/MD.0000000000028936",
+  "url": "https://doi.org/10.1097/MD.0000000000028936",
+  "pmcid": "PMC9276258",
+  "textVersion": "PMC9276258.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Informed written consent was obtained from the patient s parents for publication of this report and any accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": true,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "6-year-old child; one month of pustules, swollen plaques and hair loss, fever for 4 days",
+   "locator": "Case presentation ¶1",
+   "anchor": "with hair loss for 1 month"
+  },
+  {
+   "topic": "history",
+   "text": "Guinea pig as a pet for 6 months",
+   "locator": "Case presentation ¶1",
+   "anchor": "having a guinea pig as a pet for 6 months"
+  },
+  {
+   "topic": "examination",
+   "text": "7 × 8 cm swollen occipital plaque with pustules and alopecia",
+   "locator": "Case presentation ¶2",
+   "anchor": "a round edematous plaque (7 × 8 cm)"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Leukocytosis, CRP 55.5 mg/L, bacterial culture negative",
+   "locator": "Case presentation ¶3",
+   "anchor": "did not reveal any bacilli or bacterial infection"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Spores outside the hair; Microsporum gypseum by culture and sequencing",
+   "locator": "Case presentation ¶4",
+   "anchor": "demonstrated spores outside the hair"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed kerion Celsi caused by M. gypseum",
+   "locator": "Case presentation ¶6",
+   "anchor": "was diagnosed with kerion Celsi caused by M gypseum"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Bacterial folliculitis, the first diagnosis",
+   "locator": "Case presentation ¶1",
+   "anchor": "initially, he had been diagnosed with bacterial folliculitis"
+  }
+ ],
+ "management": [
+  {
+   "text": "Oral itraconazole 8 weeks, prednisolone 2 weeks, topical terbinafine",
+   "locator": "Case presentation ¶7",
+   "anchor": "for 8 weeks and prednisolone (oral, 30 mg daily)"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Inflamed plaque",
+    "locator": "Case presentation ¶2",
+    "anchor": "On physical examination, a round edematous plaque",
+    "sourceFigures": [
+     "Figure 1"
+    ]
+   },
+   {
+    "when": "Week 2",
+    "text": "Pain and pustules reduced",
+    "locator": "Case presentation ¶8",
+    "anchor": "After 2 weeks of the treatment"
+   },
+   {
+    "when": "Week 4",
+    "text": "Flat, no discharge",
+    "locator": "Case presentation ¶8",
+    "anchor": "After 4 weeks of treatment"
+   },
+   {
+    "when": "Month 2",
+    "text": "Alopecia only, microscopy negative",
+    "locator": "Case presentation ¶8",
+    "anchor": "After 2 months of the treatment",
+    "sourceFigures": [
+     "Figure 5"
+    ]
+   },
+   {
+    "when": "Later follow-up",
+    "text": "No recurrence, hair growth",
+    "locator": "Case presentation ¶8",
+    "anchor": "there was no recurrence during follow-up",
+    "sourceFigures": [
+     "Figure 6"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Kerion as a reversible cause of childhood hair loss"
+ ],
+ "missing": [
+  "A corrected dose from the authors"
+ ],
+ "limitations": [
+  {
+   "text": "The itraconazole dose is printed implausibly and must not be copied into teaching material",
+   "locator": "Case presentation ¶7",
+   "anchor": "150 mg/kg/ day–5 mg/kg/day"
+  },
+  {
+   "text": "The text uses both female and male terms for the same child",
+   "locator": "Case presentation ¶1",
+   "anchor": "previously healthy 6-year-old girl"
+  },
+  {
+   "text": "Figure 6 legend gives both 6 months and 4 months of follow-up",
+   "locator": "Figure 6 legend",
+   "anchor": "After 6 months of follow-up"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Child patient: confirm guardian consent covers this educational reuse",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

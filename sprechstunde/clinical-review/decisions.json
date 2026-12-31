@@ -1,0 +1,587 @@
+{
+ "schemaVersion": 1,
+ "decidedBy": null,
+ "decisions": [
+  {
+   "id": "D01",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-007"
+   ],
+   "sources": [
+    "ro"
+   ],
+   "title": {
+    "de": "Rosazea-Leitlinie läuft ab",
+    "tr": "Rozase kılavuzunun süresi doluyor",
+    "en": "Rosacea guideline expires"
+   },
+   "question": {
+    "de": "Darf der Fall nach dem 31.12.2026 auf Grundlage der abgelaufenen Leitlinie verwendet werden?",
+    "tr": "Vaka 31.12.2026’dan sonra süresi dolmuş kılavuza dayanarak kullanılabilir mi?",
+    "en": "May the case be used after 31.12.2026 on the basis of the expired guideline?"
+   },
+   "why": {
+    "de": "Die S2k-Leitlinie 013-065 gilt bis 31.12.2026. Eine Nachfolgeversion wurde nicht gefunden.",
+    "tr": "S2k 013-065 kılavuzu 31.12.2026’ya kadar geçerli. Yeni sürüm bulunamadı.",
+    "en": "S2k guideline 013-065 is valid until 31.12.2026. No successor was found."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Verwenden, Ablaufdatum anzeigen",
+      "tr": "Kullan, geçerlilik tarihini göster",
+      "en": "Use it and show the expiry date"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Bis zur Nachfolgeversion zurückhalten",
+      "tr": "Yeni sürüme kadar beklet",
+      "en": "Hold until a successor exists"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-010"
+   ],
+   "sources": [
+    "en",
+    "dr"
+   ],
+   "title": {
+    "de": "Notfallablauf bei Verdacht auf epidermale Nekrolyse",
+    "tr": "Epidermal nekroliz şüphesinde acil akış",
+    "en": "Emergency steps for suspected epidermal necrolysis"
+   },
+   "question": {
+    "de": "Entspricht die Reihenfolge Klinikeinweisung, sofortiges Absetzen aller verdächtigen Mittel und frühe Augenuntersuchung Ihrem Standard?",
+    "tr": "Hastaneye sevk, şüpheli tüm ilaçları hemen kesme ve erken göz muayenesi sıralaması standardınıza uyuyor mu?",
+    "en": "Does the sequence of hospital transfer, stopping all suspect medicines at once and early eye review match your standard?"
+   },
+   "why": {
+    "de": "Das sofortige Absetzen fehlte bisher im Text und wurde nach der S3-Leitlinie ergänzt.",
+    "tr": "Hemen kesme önerisi metinde yoktu, S3 kılavuzuna göre eklendi.",
+    "en": "Stopping at once was missing from the text and was added according to the S3 guideline."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Ablauf so übernehmen",
+      "tr": "Akışı böyle kullan",
+      "en": "Use the sequence as written"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Ablauf ändern, siehe Notiz",
+      "tr": "Akışı değiştir, nota bak",
+      "en": "Change the sequence, see note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-012"
+   ],
+   "sources": [
+    "cap"
+   ],
+   "title": {
+    "de": "Off-Label-Therapie beim Kind",
+    "tr": "Çocukta endikasyon dışı tedavi",
+    "en": "Off-label treatment in a child"
+   },
+   "question": {
+    "de": "Soll der Fall Wirkstoffe nennen oder nur auf die Off-Label-Entscheidung hinweisen?",
+    "tr": "Vaka etken maddeleri adıyla vermeli mi, yoksa yalnızca endikasyon dışı karara mı değinmeli?",
+    "en": "Should the case name drugs or only point to the off-label decision?"
+   },
+   "why": {
+    "de": "In Deutschland ist für Kinder nur Griseofulvin zugelassen und nicht mehr im Handel.",
+    "tr": "Almanya’da çocuklar için yalnızca griseofulvin ruhsatlıdır ve artık piyasada yoktur.",
+    "en": "In Germany only griseofulvin is licensed for children and it is no longer sold."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Nur auf die Off-Label-Entscheidung hinweisen",
+      "tr": "Yalnızca endikasyon dışı karara değin",
+      "en": "Point to the off-label decision only"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Wirkstoffe nach Erreger nennen, ohne Dosis",
+      "tr": "Etkene göre ilaçları doz vermeden adıyla ver",
+      "en": "Name drugs by organism, without doses"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-006"
+   ],
+   "sources": [
+    "sc",
+    "sc2"
+   ],
+   "title": {
+    "de": "Skabies: Sicherheit und erste Wahl",
+    "tr": "Uyuz: tanı düzeyi ve ilk seçenek",
+    "en": "Scabies: certainty and first choice"
+   },
+   "question": {
+    "de": "Wie soll Permethrin beim vermuteten Skabiesfall dargestellt werden?",
+    "tr": "Uyuz şüphesinde permetrin nasıl sunulmalı?",
+    "en": "How should permethrin be presented in the suspected scabies case?"
+   },
+   "why": {
+    "de": "Das RKI nennt Permethrin als erste Wahl. Berichte aus 2026 stellen das wegen nachlassender Wirkung infrage. Der Text nennt die Diagnose klinisch, nicht gesichert.",
+    "tr": "RKI permetrini ilk seçenek sayıyor. 2026 yayınları azalan etki nedeniyle bunu sorguluyor. Metin tanıyı kesin değil klinik olarak veriyor.",
+    "en": "The RKI lists permethrin as first choice. Reports from 2026 question this because of falling response. The text calls the diagnosis clinical, not confirmed."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Als erste Wahl mit Hinweis auf vermindertes Ansprechen",
+      "tr": "İlk seçenek olarak, azalmış yanıt uyarısıyla",
+      "en": "As first choice with a note on reduced response"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Als eine von mehreren Optionen",
+      "tr": "Seçeneklerden biri olarak",
+      "en": "As one of several options"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-011"
+   ],
+   "sources": [
+    "pv",
+    "me"
+   ],
+   "title": {
+    "de": "Zeitrahmen bei Melanomverdacht",
+    "tr": "Melanom şüphesinde süre",
+    "en": "Timeframe for suspected melanoma"
+   },
+   "question": {
+    "de": "Soll für die Abklärung eine konkrete Frist genannt werden?",
+    "tr": "Değerlendirme için somut bir süre verilsin mi?",
+    "en": "Should a concrete timeframe be given for the assessment?"
+   },
+   "why": {
+    "de": "Der Text sagt nur dringlich. Die geprüften Empfehlungen 8.33 bis 8.35 nennen keine Frist.",
+    "tr": "Metin yalnızca öncelikli diyor. İncelenen 8.33–8.35 önerileri süre belirtmiyor.",
+    "en": "The text only says urgent. The checked recommendations 8.33 to 8.35 give no timeframe."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Keine Frist nennen",
+      "tr": "Süre verme",
+      "en": "Give no timeframe"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Frist nennen, siehe Notiz",
+      "tr": "Süre ver, nota bak",
+      "en": "Give a timeframe, see note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D06",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-007"
+   ],
+   "sources": [
+    "ro"
+   ],
+   "title": {
+    "de": "Augenbeschwerden: Dringlichkeit",
+    "tr": "Göz yakınmaları: aciliyet",
+    "en": "Eye symptoms: urgency"
+   },
+   "question": {
+    "de": "Ist die Formulierung rasche augenärztliche Abklärung bei Visusminderung, Schmerz oder Lichtempfindlichkeit ausreichend?",
+    "tr": "Görme azalması, ağrı veya ışığa duyarlılıkta hızla göz hekimi değerlendirmesi ifadesi yeterli mi?",
+    "en": "Is prompt ophthalmic assessment for visual loss, pain or light sensitivity worded strongly enough?"
+   },
+   "why": {
+    "de": "Die Leitlinie beschreibt Ulzeration und Perforation, nennt aber keine Frist.",
+    "tr": "Kılavuz ülserasyon ve perforasyonu tanımlıyor ama süre vermiyor.",
+    "en": "The guideline describes ulceration and perforation but gives no timeframe."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Formulierung ausreichend",
+      "tr": "İfade yeterli",
+      "en": "Wording is sufficient"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Am selben Tag verlangen",
+      "tr": "Aynı gün değerlendirme iste",
+      "en": "Require same-day review"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D07",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "case-b20261202-03"
+   ],
+   "sources": [],
+   "title": {
+    "de": "Widersprüchlicher Zeitverlauf",
+    "tr": "Çelişkili zaman bilgisi",
+    "en": "Conflicting timeline"
+   },
+   "question": {
+    "de": "Wie soll mit zwei unvereinbaren Zeitangaben der Publikation gelehrt werden?",
+    "tr": "Yayındaki birbiriyle uyuşmayan iki tarih bilgisi eğitimde nasıl ele alınsın?",
+    "en": "How should two incompatible dates in the publication be taught?"
+   },
+   "why": {
+    "de": "Die Publikation nennt 12 Monate nach der Geburt und zugleich etwa 12 Monate nach Beginn im dritten Trimenon.",
+    "tr": "Yayın hem doğumdan 12 ay sonrasını hem de üçüncü trimesterdeki başlangıçtan yaklaşık 12 ay sonrasını veriyor.",
+    "en": "The publication gives 12 months after delivery and also about 12 months after onset in the third trimester."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Beide Angaben zeigen",
+      "tr": "İki bilgiyi de göster",
+      "en": "Show both versions"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Zeitverlauf weglassen",
+      "tr": "Zaman bilgisini çıkar",
+      "en": "Leave out the timeline"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D08",
+   "kind": "clinical",
+   "urgency": "low",
+   "items": [
+    "case-i20261224-12"
+   ],
+   "sources": [],
+   "title": {
+    "de": "Pemphigoid nach Impfung",
+    "tr": "Aşı sonrası pemfigoid",
+    "en": "Pemphigoid after vaccination"
+   },
+   "question": {
+    "de": "Ist dieser Fall als Lehrfall geeignet, obwohl ein Impfzusammenhang nur als möglich gilt?",
+    "tr": "Aşı ilişkisi yalnızca olası kabul edildiği hâlde bu vaka eğitim için uygun mu?",
+    "en": "Is this case suitable for teaching although the vaccine link is rated only as possible?"
+   },
+   "why": {
+    "de": "Naranjo-Wert vier. Die Autoren nennen den Zusammenhang möglich, nicht belegt.",
+    "tr": "Naranjo puanı dört. Yazarlar ilişkiyi kanıtlanmış değil, olası sayıyor.",
+    "en": "Naranjo score of four. The authors call the link possible, not proven."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Verwenden, Unsicherheit betonen",
+      "tr": "Belirsizliği vurgulayarak kullan",
+      "en": "Use it and stress the uncertainty"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Nicht verwenden",
+      "tr": "Kullanma",
+      "en": "Do not use"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D09",
+   "kind": "rights",
+   "urgency": "high",
+   "items": [
+    "case-i20261224-03"
+   ],
+   "sources": [],
+   "title": {
+    "de": "Einwilligung eines 17-Jährigen",
+    "tr": "17 yaşındaki hastanın onamı",
+    "en": "Consent of a 17-year-old"
+   },
+   "question": {
+    "de": "Dürfen die Bilder dieses Falls verwendet werden?",
+    "tr": "Bu vakanın görselleri kullanılabilir mi?",
+    "en": "May the images of this case be used?"
+   },
+   "why": {
+    "de": "Die Publikation nennt nur die Einwilligung des Patienten zu Falldetails. Sorgeberechtigte und Bilder sind nicht erwähnt.",
+    "tr": "Yayın yalnızca hastanın vaka ayrıntılarına onamını belirtiyor. Veli ve görseller anılmıyor.",
+    "en": "The publication names only the patient’s consent to case details. Guardians and images are not mentioned."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Nur Text verwenden",
+      "tr": "Yalnızca metni kullan",
+      "en": "Use text only"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Bilder nach Rückfrage bei den Autoren",
+      "tr": "Yazarlara sorulduktan sonra görseller",
+      "en": "Images after asking the authors"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D10",
+   "kind": "rights",
+   "urgency": "medium",
+   "items": [
+    "case-b20261202-02",
+    "case-b20261202-03",
+    "case-e20261225-03",
+    "case-e20261225-19",
+    "case-i20261224-01",
+    "case-i20261224-20",
+    "case-p20261225-05",
+    "case-p20261225-16"
+   ],
+   "sources": [],
+   "title": {
+    "de": "Einwilligung nennt keine Bilder",
+    "tr": "Onam görselleri belirtmiyor",
+    "en": "Consent does not mention images"
+   },
+   "question": {
+    "de": "Genügt die allgemeine Einwilligung zur Publikation für die Nutzung der Bilder?",
+    "tr": "Yayın için verilen genel onam görsellerin kullanımı için yeterli mi?",
+    "en": "Is general consent to publication enough to use the images?"
+   },
+   "why": {
+    "de": "In acht Publikationen deckt der Satz die Veröffentlichung ab, erwähnt Bilder aber nicht ausdrücklich.",
+    "tr": "Sekiz yayında cümle yayını kapsıyor ama görselleri açıkça belirtmiyor.",
+    "en": "In eight publications the sentence covers publication but does not mention images explicitly."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Genügt für alle acht",
+      "tr": "Sekizi için de yeterli",
+      "en": "Sufficient for all eight"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Nur Text, bis geklärt",
+      "tr": "Netleşene kadar yalnızca metin",
+      "en": "Text only until clarified"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Einzeln entscheiden, siehe Notiz",
+      "tr": "Tek tek karar ver, nota bak",
+      "en": "Decide one by one, see note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D11",
+   "kind": "rights",
+   "urgency": "medium",
+   "items": [
+    "case-b20261202-05",
+    "case-i20261224-20",
+    "case-p20261225-08",
+    "case-p20261225-14",
+    "case-i20261224-10",
+    "case-i20261224-11"
+   ],
+   "sources": [],
+   "title": {
+    "de": "Teilgesicht und sensible Regionen",
+    "tr": "Kısmi yüz ve hassas bölgeler",
+    "en": "Partial face and sensitive sites"
+   },
+   "question": {
+    "de": "Sind diese Ausschnitte für Lehrzwecke vertretbar?",
+    "tr": "Bu kesitler eğitim için uygun mu?",
+    "en": "Are these crops acceptable for teaching?"
+   },
+   "why": {
+    "de": "Sichtbar sind Nase und Wange, Stirn, Mund oder Gesäß in Kleidung. Eine Person war nicht erkennbar.",
+    "tr": "Burun ve yanak, alın, ağız veya giysili kalça görülüyor. Kişi tanınmıyordu.",
+    "en": "Nose and cheek, forehead, mouth or clothed buttocks are visible. No person was recognisable."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Alle vertretbar",
+      "tr": "Hepsi uygun",
+      "en": "All acceptable"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Einzeln entscheiden, siehe Notiz",
+      "tr": "Tek tek karar ver, nota bak",
+      "en": "Decide one by one, see note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D12",
+   "kind": "teaching",
+   "urgency": "low",
+   "items": [
+    "case-g27-04",
+    "case-i20261224-17",
+    "case-i20261224-03"
+   ],
+   "sources": [],
+   "title": {
+    "de": "Pfeile der Autoren im Bild",
+    "tr": "Görselde yazar okları",
+    "en": "Author arrows in the image"
+   },
+   "question": {
+    "de": "Wann sollen Bilder mit eingedruckten Pfeilen gezeigt werden?",
+    "tr": "Üzerinde ok bulunan görseller ne zaman gösterilsin?",
+    "en": "When should images with printed arrows be shown?"
+   },
+   "why": {
+    "de": "Die Pfeile können die Lösung vor der Entscheidung verraten.",
+    "tr": "Oklar yanıtı karardan önce ele verebilir.",
+    "en": "The arrows can give the answer away before the decision."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Erst nach der Auflösung",
+      "tr": "Yalnızca sonuçtan sonra",
+      "en": "Only after the reveal"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Von Anfang an",
+      "tr": "Baştan itibaren",
+      "en": "From the start"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D13",
+   "kind": "teaching",
+   "urgency": "low",
+   "items": [],
+   "sources": [],
+   "title": {
+    "de": "Erste Verlaufsfälle auswählen",
+    "tr": "İlk izlem vakalarını seç",
+    "en": "Choose the first follow-up cases"
+   },
+   "question": {
+    "de": "Welche Fälle der Verlaufsliste sollen zuerst ausgearbeitet werden?",
+    "tr": "İzlem listesindeki hangi vakalar önce hazırlansın?",
+    "en": "Which cases on the follow-up shortlist should be developed first?"
+   },
+   "why": {
+    "de": "Die Reihenfolge ist ein Vorschlag nach Häufigkeit in der Praxis, Verlauf und Privatsphäre.",
+    "tr": "Sıralama, poliklinikteki sıklık, izlem ve mahremiyete göre bir öneridir.",
+    "en": "The order is a proposal based on frequency in practice, follow-up and privacy."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Vorgeschlagene Reihenfolge",
+      "tr": "Önerilen sıra",
+      "en": "Proposed order"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Andere Auswahl, siehe Notiz",
+      "tr": "Başka seçim, nota bak",
+      "en": "Other choice, see note"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -62,9 +62,15 @@
     return { box: next, due: now + DAYS[next] * DAY, last: last.outcome };
   }
 
-  function finish(run, progress, now) {
+  function finish(run, progress, now, stations = []) {
     const result = { ...progress };
-    for (const id of new Set(run.items.map(i => i.s))) result[id] = update(progress[id], run.items.filter(i => i.s === id), now);
+    for (const id of new Set(run.items.map(i => i.s))) {
+      const station = stations.find(s => s.id === id);
+      const items = run.items.filter(i => i.s === id);
+      const needsReview = station && items.some(i => station.cues[i.cue]?.role !== "key");
+      result[id] = update(progress[id], items, now);
+      if (needsReview) result[id] = { ...result[id], box: 0, due: now + DAY };
+    }
     return result;
   }
 

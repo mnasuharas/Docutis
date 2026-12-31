@@ -7,7 +7,7 @@ All notable project changes are documented here. Docutis is in active pre-1.0 de
 ### Fine Distinctions (draft, clinician review required)
 
 - Add `vergleich.html` (DE Trennschärfe, TR İnce Ayrım): 13 pairs of look-alike diagnoses in clinical photographs. The learner names photo A, photo B, both or "the photo alone cannot settle it", then the separating feature and how sure they are. Each pair returns later in the round with photos not shown before. There are no points.
-- 51 new photographs from CC BY 4.0 articles whose text states consent to publish the images, and nine photographs from the library. Source, crop, checksum and consent sentence: `SOURCE_AUDIT_20261230_VERGLEICH.md`.
+- 50 new photographs from CC BY 4.0 articles whose text states consent to publish the images, and ten photographs from the library. Source, crop, checksum and consent sentence: `SOURCE_AUDIT_20261230_VERGLEICH.md`.
 - The new photographs have no privacy decision by a person yet, so `scripts/image-licence-check.js` reports them and stops a merge until the owner has decided.
 - Library cases shown in the exercise no longer count as blind elsewhere.
 

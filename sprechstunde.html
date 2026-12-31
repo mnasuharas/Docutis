@@ -1,0 +1,3385 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Docutis · Sprechstunde</title>
+<style>
+/* Docutis Sprechstunde — Scoped mobile-first clinical styles.
+   Preserves Docutis Academy palette, typography, and photographic integrity. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/fonts/instrument-serif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Scoped design tokens matching DESIGN_SYSTEM.md */
+.sp-root {
+  --sp-red: var(--ac-red, #c8101a);
+  --sp-action: var(--ac-action, #a80d16);
+  --sp-paper: var(--ac-paper, #faf7f4);
+  --sp-panel: var(--ac-panel, #ffffff);
+  --sp-ink: var(--ac-ink, #141517);
+  --sp-muted: var(--ac-muted, #57514e);
+  --sp-line: var(--ac-line, #e7e1db);
+  --sp-tint: var(--ac-tint, #fbecee);
+  --sp-well: var(--dv-well, #ede7e1);
+  --sp-ok: #1f6a45;
+  --sp-ok-bg: #edf7f1;
+  --sp-focus: #a80d16;
+  --sp-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --sp-font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  color: var(--sp-ink);
+  font-family: var(--sp-font-ui);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Dark theme via host class, preview attribute, or system preference */
+html.ac-dark .sp-root,
+[data-theme="dark"] .sp-root,
+.sp-root[data-theme="dark"] {
+  --sp-red: var(--ac-red, #c8101a);
+  --sp-action: var(--ac-action, #ffb3b8);
+  --sp-paper: var(--ac-paper, #101215);
+  --sp-panel: var(--ac-panel, #1b1e23);
+  --sp-ink: var(--ac-ink, #f4f5f6);
+  --sp-muted: var(--ac-muted, #c5c9d1);
+  --sp-line: var(--ac-line, #363b44);
+  --sp-tint: var(--ac-tint, #411f26);
+  --sp-well: var(--dv-well, #292c32);
+  --sp-ok: #91d6ac;
+  --sp-ok-bg: #172b20;
+  --sp-focus: #ffb3b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not(.ac-light) .sp-root {
+    --sp-red: var(--ac-red, #c8101a);
+    --sp-action: var(--ac-action, #ffb3b8);
+    --sp-paper: var(--ac-paper, #101215);
+    --sp-panel: var(--ac-panel, #1b1e23);
+    --sp-ink: var(--ac-ink, #f4f5f6);
+    --sp-muted: var(--ac-muted, #c5c9d1);
+    --sp-line: var(--ac-line, #363b44);
+    --sp-tint: var(--ac-tint, #411f26);
+    --sp-well: var(--dv-well, #292c32);
+    --sp-ok: #91d6ac;
+    --sp-ok-bg: #172b20;
+    --sp-focus: #ffb3b8;
+  }
+}
+
+.sp-root *,
+.sp-root *::before,
+.sp-root *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Mandatory photographic integrity rule */
+.sp-root img {
+  filter: none !important;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Visible high-contrast focus ring */
+.sp-root :focus-visible {
+  outline: 3px solid var(--sp-focus);
+  outline-offset: 2px;
+}
+
+/* Encounter shell */
+.sp-root.sp-encounter,
+.sp-root.sp-waiting-room {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--sp-paper);
+}
+
+/* Header & stage bar */
+.sp-root .sp-header,
+.sp-root .sp-wr-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border-bottom: 1px solid var(--sp-line);
+}
+
+.sp-root .sp-notice {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--sp-muted);
+}
+
+.sp-root .sp-stages {
+  margin: 0;
+}
+
+.sp-root .sp-stage-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sp-root .sp-stage-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--sp-muted);
+}
+
+.sp-root .sp-stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sp-line);
+  background: transparent;
+  flex: none;
+}
+
+.sp-root .sp-stage-done .sp-stage-dot {
+  border-color: var(--sp-ink);
+  background: var(--sp-ink);
+}
+
+.sp-root .sp-stage-current {
+  color: var(--sp-ink);
+  font-weight: 600;
+}
+
+.sp-root .sp-stage-current .sp-stage-dot {
+  border-color: var(--sp-red);
+  background: var(--sp-red);
+}
+
+.sp-root .sp-complaint {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-root .sp-eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--sp-muted);
+}
+
+.sp-root .sp-title {
+  margin: 0;
+  font-family: var(--sp-font-serif);
+  font-weight: 400;
+  font-size: clamp(1.625rem, 4.5vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--sp-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* Main encounter body */
+.sp-root .sp-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sp-root .sp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 18px 16px 24px;
+}
+
+.sp-root .sp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sp-root .sp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.sp-root .sp-section-heading {
+  margin: 0;
+  font-family: var(--sp-font-ui);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--sp-ink);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.sp-root .sp-meta {
+  font-size: 0.8125rem;
+  color: var(--sp-muted);
+}
+
+.sp-root .sp-prose {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--sp-ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.sp-root .sp-muted {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sp-muted);
+  overflow-wrap: break-word;
+}
+
+/* Active anamnesis list */
+.sp-root .sp-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sp-root .sp-question-item {
+  margin: 0;
+}
+
+.sp-root .sp-ask-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--sp-line);
+  border-radius: 12px;
+  background: var(--sp-panel);
+  color: var(--sp-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-root .sp-ask-btn:hover {
+  border-color: var(--sp-action);
+  background: var(--sp-tint);
+}
+
+.sp-root .sp-question-text {
+  flex: 1 1 auto;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.sp-root .sp-ask-cue {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sp-action);
+}
+
+/* Native details disclosure (answered questions & collapsible recaps) */
+.sp-root .sp-disclosure {
+  border: 1px solid var(--sp-line);
+  border-radius: 12px;
+  background: var(--sp-panel);
+}
+
+.sp-root .sp-disclosure-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 11px 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--sp-ink);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.sp-root .sp-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sp-root .sp-disclosure-summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-right: 1.75px solid var(--sp-muted);
+  border-bottom: 1.75px solid var(--sp-muted);
+  transform: rotate(-45deg);
+  margin-inline-end: 2px;
+}
+
+.sp-root .sp-disclosure[open] > .sp-disclosure-summary::before {
+  transform: rotate(45deg);
+}
+
+.sp-root .sp-state-text {
+  margin-inline-start: auto;
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sp-ok);
+}
+
+.sp-root .sp-answer-body {
+  padding: 0 14px 13px 32px;
+}
+
+.sp-root .sp-answer-body p {
+  margin: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--sp-line);
+  color: var(--sp-ink);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.sp-root .sp-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--sp-line);
+  padding-top: 12px;
+}
+
+.sp-root .sp-qa-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.sp-root .sp-qa-summary dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sp-muted);
+  overflow-wrap: anywhere;
+}
+
+.sp-root .sp-qa-summary dd {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  color: var(--sp-ink);
+  overflow-wrap: break-word;
+}
+
+/* Future shared-viewer integration point */
+.sp-root .sp-viewer-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px dashed var(--sp-line);
+  border-radius: 12px;
+  background: var(--sp-well);
+}
+
+.sp-root .sp-viewer-slot-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--sp-ink);
+}
+
+.sp-root .sp-viewer-slot-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--sp-muted);
+}
+
+/* Decision radio fieldsets */
+.sp-root .sp-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-root .sp-fieldset + .sp-fieldset {
+  margin-top: 8px;
+}
+
+.sp-root .sp-legend {
+  padding: 0;
+  margin-bottom: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sp-muted);
+  overflow-wrap: anywhere;
+}
+
+.sp-root .sp-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-root .sp-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--sp-line);
+  border-radius: 12px;
+  background: var(--sp-panel);
+  color: var(--sp-ink);
+  cursor: pointer;
+}
+
+.sp-root .sp-option:hover {
+  border-color: var(--sp-action);
+}
+
+.sp-root .sp-option:has(.sp-radio-input:checked) {
+  border-color: var(--sp-red);
+  background: var(--sp-tint);
+}
+
+.sp-root .sp-radio-input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--sp-red);
+}
+
+.sp-root .sp-option-label {
+  flex: 1 1 auto;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* Three-level confidence segmented control */
+.sp-root .sp-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sp-root .sp-segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 1px solid var(--sp-line);
+  border-radius: 12px;
+  background: var(--sp-panel);
+  color: var(--sp-ink);
+  font-size: 0.875rem;
+  font-weight: 550;
+  text-align: center;
+  cursor: pointer;
+}
+
+.sp-root .sp-segment:hover {
+  border-color: var(--sp-action);
+}
+
+.sp-root .sp-segment .sp-radio-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.sp-root .sp-segment:has(.sp-radio-input:focus-visible) {
+  outline: 3px solid var(--sp-focus);
+  outline-offset: 2px;
+}
+
+.sp-root .sp-segment:has(.sp-radio-input:checked) {
+  border-color: var(--sp-red);
+  background: var(--sp-tint);
+  color: var(--sp-action);
+  font-weight: 650;
+}
+
+.sp-root .sp-hint {
+  margin: 0;
+  min-height: 1.25em;
+  font-size: 0.875rem;
+  color: var(--sp-action);
+}
+
+/* Pending reflection & delay */
+.sp-root .sp-reflection {
+  padding: 16px;
+  border: 1px solid var(--sp-line);
+  border-radius: 14px;
+  background: var(--sp-panel);
+}
+
+.sp-root .sp-reflection-prompt {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--sp-ink);
+  text-wrap: pretty;
+}
+
+.sp-root .sp-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 14px;
+  border-top: 1px solid var(--sp-line);
+  border-bottom: 1px solid var(--sp-line);
+}
+
+.sp-root .sp-recap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.sp-root .sp-recap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+.sp-root .sp-recap-row dt {
+  font-size: 0.8125rem;
+  color: var(--sp-muted);
+  overflow-wrap: anywhere;
+}
+
+.sp-root .sp-recap-row dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sp-ink);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.sp-root .sp-delay-panel {
+  gap: 6px;
+}
+
+.sp-root .sp-delay-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.sp-root .sp-delay-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sp-ink);
+}
+
+/* Revealed result & visit completion */
+.sp-root .sp-complete-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--sp-ok-bg);
+  color: var(--sp-ok);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sp-root .sp-complete-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sp-ok);
+  flex: none;
+}
+
+.sp-root .sp-result-panel {
+  padding: 16px;
+  border: 1px solid var(--sp-line);
+  border-radius: 14px;
+  background: var(--sp-panel);
+}
+
+.sp-root .sp-reflection-compact {
+  gap: 4px;
+}
+
+.sp-root .sp-source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sp-root .sp-source-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--sp-action);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+}
+
+/* Single sticky bottom primary action bar */
+.sp-root .sp-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom, 0px));
+  background: var(--sp-paper);
+  border-top: 1px solid var(--sp-line);
+  box-shadow: 0 -6px 18px rgba(20, 21, 23, 0.05);
+}
+
+.sp-root .sp-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid var(--sp-red);
+  border-radius: 24px;
+  background: var(--sp-red);
+  color: #ffffff;
+  font-family: var(--sp-font-ui);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.sp-root .sp-primary-btn:hover:not(:disabled) {
+  background: #a80d16;
+  border-color: #a80d16;
+}
+
+.sp-root .sp-primary-btn:disabled {
+  background: var(--sp-well);
+  border-color: var(--sp-line);
+  color: var(--sp-muted);
+  cursor: not-allowed;
+}
+
+/* Waiting room */
+.sp-root .sp-wr-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid var(--sp-line);
+}
+
+.sp-root .sp-wr-group:last-child {
+  border-bottom: 0;
+}
+
+.sp-root .sp-wr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sp-root .sp-wr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--sp-line);
+  border-radius: 12px;
+  background: var(--sp-panel);
+  color: var(--sp-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-root .sp-wr-row:hover {
+  border-color: var(--sp-action);
+  background: var(--sp-tint);
+}
+
+.sp-root .sp-wr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+}
+
+.sp-root .sp-wr-complaint {
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.sp-root .sp-wr-meta {
+  font-size: 0.8125rem;
+  color: var(--sp-muted);
+}
+
+.sp-root .sp-wr-action {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sp-action);
+}
+
+.sp-root .sp-wr-empty {
+  padding: 4px 0;
+}
+
+/* Responsive polish for narrow phones (320px) */
+@media (max-width: 360px) {
+  .sp-root .sp-header,
+  .sp-root .sp-wr-header,
+  .sp-root .sp-body,
+  .sp-root .sp-wr-group,
+  .sp-root .sp-action-bar {
+    padding-inline: 12px;
+  }
+
+  .sp-root .sp-recap-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .sp-root .sp-segmented {
+    gap: 6px;
+  }
+
+  .sp-root .sp-segment {
+    padding-inline: 4px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Tablet & desktop breathing room */
+@media (min-width: 720px) {
+  .sp-root .sp-header,
+  .sp-root .sp-wr-header {
+    padding: 20px 24px 18px;
+  }
+
+  .sp-root .sp-body,
+  .sp-root .sp-wr-group {
+    padding: 22px 24px;
+  }
+
+  .sp-root .sp-action-bar {
+    padding: 14px 24px max(14px, env(safe-area-inset-bottom, 0px));
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .sp-root .sp-primary-btn {
+    width: auto;
+    min-width: 14rem;
+  }
+}
+
+/* Transitions only when reduced motion is not preferred */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-root .sp-ask-btn,
+  .sp-root .sp-option,
+  .sp-root .sp-segment,
+  .sp-root .sp-wr-row,
+  .sp-root .sp-primary-btn,
+  .sp-root .sp-disclosure-summary::before {
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-root *,
+  .sp-root *::before,
+  .sp-root *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+:root { color-scheme: light dark; background: #faf7f4; color:#141517; font: 100% system-ui,sans-serif; scroll-padding-block: 1rem 6rem }
+@media (prefers-color-scheme:dark) { :root { background:#101215; color:#f4f5f6 } }
+body { margin:0; padding-bottom:env(safe-area-inset-bottom) }
+.bar,.desk { padding: .8rem 1rem; display:flex; gap:.7rem; flex-wrap:wrap; align-items:center; justify-content:space-between }
+.bar { border-bottom:1px solid var(--sp-line) }
+button,select { cursor:pointer; font:inherit; min-height:44px }
+.bar button,.bar select,.quiet { padding:.5rem .72rem; background:var(--sp-panel); border:1px solid var(--sp-line); border-radius:.7rem; color:var(--sp-ink) }
+.bar button { border:0; background:none; padding-left:0; color:var(--sp-action); font-weight:700 }
+#app:focus { outline:none }
+#status:not(:empty) { padding:1rem; color:var(--sp-action) }
+.desk h1 { width:100%; font: 400 clamp(2.25rem,7vw,3.25rem)/1.08 var(--sp-font-serif); margin:0 }
+.desk p,.reading p { margin:.4rem 0; overflow-wrap:anywhere }
+.desk>p,.desk section,.desk .sp-wr-row { width:100%; box-sizing:border-box }
+.desk small,.desk p { color:var(--sp-muted); font-size:.9rem }
+.desk h2 { font-size:1rem; margin:1.2rem 0 .55rem }
+.desk .sp-wr-row { margin-top:.45rem; gap:.8rem }
+.desk .sp-wr-row span:first-child { min-width:0; overflow-wrap:anywhere }
+.desk .sp-wr-row span:last-child { color:var(--sp-action); flex:none }
+.desk small { font-weight:600; color:var(--sp-action) }
+.reading details { border-block-start:1px solid var(--sp-line); padding:.55rem 0 }
+.reading summary { cursor:pointer; padding:.7rem 0; font-weight:650 }
+.reading a { color:var(--sp-action); overflow-wrap:anywhere }
+.reading blockquote { border-inline-start:3px solid var(--sp-action); margin:.5rem; padding:.5rem 1rem; background:var(--sp-paper) }
+.sp-root .reading .quiet { width:100%; margin:.5rem 0 }
+.sp-root :focus-visible { outline:3px solid var(--sp-focus); outline-offset:3px }
+</style>
+<body>
+<header class="bar sp-root">
+  <button id="home" type="button">Docutis</button>
+  <select id="language" aria-label="Dil / Sprache / Language">
+    <option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="en">English</option>
+  </select>
+</header>
+<p id="status" role="status" class="sp-root"></p>
+<main id="app" tabindex="-1"></main>
+<script type="module">
+// shared/contract.mjs
+const unit0 = (() => {
+// Draft sandbox only. No production enrolment or clinical correctness key.
+const review = 'clinician review required'
+const languages = Object.freeze(['de', 'tr', 'en'])
+const confidence = Object.freeze(['low', 'medium', 'high'])
+const skills = Object.freeze(['history', 'morphology', 'differential', 'safety', 'followup', 'communication'])
+
+function check(ok, path) {
+  if (!ok) throw new TypeError('Invalid Sprechstunde draft: ' + path)
+}
+
+function exact(value, keys, path) {
+  check(value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.keys(value).length === keys.length && keys.every(k => Object.hasOwn(value, k)), path)
+}
+
+function label(value, path) {
+  exact(value, languages, path)
+  for (const lang of languages) {
+    const s = value[lang]
+    check(typeof s === 'string' && s.trim() && !/[<>]/.test(s), path + '.' + lang)
+  }
+}
+
+function rows(value, prefix, min, keys, path, visit) {
+  check(Array.isArray(value) && value.length >= min && value.length <= 30, path)
+  const ids = new Set()
+  for (const row of value) {
+    exact(row, ['id', ...keys], path)
+    check(typeof row.id === 'string' && new RegExp('^' + prefix + '[0-9]{2}$').test(row.id)
+      && !ids.has(row.id), path + '.id')
+    ids.add(row.id)
+    visit(row, path + '.' + row.id)
+  }
+}
+
+function validateDraft(d) {
+  exact(d, ['version', 'id', 'kind', 'status', 'skill', 'complaint', 'history', 'exam',
+    'actions', 'reasons', 'feedback', 'result', 'delayDays', 'sources'], 'fields')
+  const fixture = d.kind === 'fixture'
+  check(d.version === 1 && d.status === review && (fixture || d.kind === 'simulation'), 'version/status')
+  check(typeof d.id === 'string' && (fixture ? /^fx-[0-9]{3}$/ : /^sim-[0-9]{3}$/).test(d.id), 'id')
+  check(skills.includes(d.skill), 'skill')
+  for (const k of ['complaint', 'exam', 'feedback', 'result']) label(d[k], k)
+  rows(d.history, 'q', 1, ['question', 'answer'], 'history', (r, p) => {
+    label(r.question, p + '.question')
+    label(r.answer, p + '.answer')
+  })
+  rows(d.actions, 'a', 2, ['label'], 'actions', (r, p) => label(r.label, p))
+  rows(d.reasons, 'r', 2, ['label', 'nextSkill'], 'reasons', (r, p) => {
+    label(r.label, p)
+    check(skills.includes(r.nextSkill), p + '.nextSkill')
+  })
+  check(Number.isInteger(d.delayDays) && d.delayDays >= 0 && d.delayDays <= 90, 'delayDays')
+  check(Array.isArray(d.sources) && (fixture ? !d.sources.length : d.sources.length > 0), 'sources')
+  for (const source of d.sources) {
+    check(typeof source === 'string' && URL.canParse(source) && source.startsWith('https://'), 'source')
+    const url = new URL(source)
+    check(url.hostname && !url.username && !url.password, 'source')
+  }
+  return d
+}
+
+function validatePack(pack) {
+  check(Array.isArray(pack) && pack.length, 'empty pack')
+  const seen = new Set()
+  for (const d of pack) {
+    validateDraft(d)
+    check(!seen.has(d.id), 'duplicate ' + d.id)
+    seen.add(d.id)
+  }
+  return pack
+}
+
+// Only the engine supplies state after replaying validated events. Never pass raw storage here.
+// Project fields explicitly so answers, routing hints and source titles stay out of the blind UI.
+function viewFor(d, state, lang) {
+  validateDraft(d)
+  check(languages.includes(lang), 'language')
+  exact(state, ['id', 'stage', 'asked', 'decision'], 'state')
+  const { stage, asked, decision } = state
+  check(state.id === d.id && ['history', 'exam', 'pending', 'revealed'].includes(stage), 'stage')
+  check(Array.isArray(asked) && new Set(asked).size === asked.length &&
+    asked.every(id => d.history.some(q => q.id === id)), 'asked')
+  const committed = stage === 'pending' || stage === 'revealed'
+  if (committed) {
+    exact(decision, ['action', 'reason', 'confidence'], 'decision')
+    check(d.actions.some(a => a.id === decision.action) && d.reasons.some(r => r.id === decision.reason)
+      && confidence.includes(decision.confidence), 'selection')
+  } else check(decision === null, 'early decision')
+
+  const model = {
+    id: d.id, kind: d.kind, lang, stage, complaint: d.complaint[lang],
+    history: d.history.map(q => ({
+      id: q.id, question: q.question[lang], ...(asked.includes(q.id) ? { answer: q.answer[lang] } : {})
+    }))
+  }
+  if (stage !== 'history') {
+    model.exam = d.exam[lang]
+    const option = ({ id, label }) => ({ id, label: label[lang] })
+    model.actions = d.actions.map(option)
+    model.reasons = d.reasons.map(option)
+  }
+  if (committed) {
+    model.decision = { ...decision }
+    model.feedback = d.feedback[lang]
+    model.delayDays = d.delayDays
+  }
+  if (stage === 'revealed') {
+    model.result = d.result[lang]
+    model.sources = [...d.sources]
+  }
+  return model
+}
+return { review, languages, confidence, skills, validateDraft, validatePack, viewFor }
+})()
+
+// simulations/format.mjs
+const unit1 = (() => {
+const { review, languages } = unit0
+
+const t = (de, tr, en) => ({ de, tr, en })
+const notice = t('Fiktiver Lehrfall', 'Kurgusal eğitim vakası', 'Hypothetical teaching case')
+const numbered = (items, prefix, fields) => items.map((item, i) =>
+  ({ id: prefix + String(i + 1).padStart(2, '0'), ...fields(item) }))
+
+function visit({ complaint, history, actions, reasons, ...rest }) {
+  return {
+    version: 1, kind: 'simulation', status: review, ...rest,
+    complaint: Object.fromEntries(languages.map(lang => [lang, notice[lang] + ' · ' + complaint[lang]])),
+    history: numbered(history, 'q', ([question, answer]) => ({ question, answer })),
+    actions: numbered(actions, 'a', label => ({ label })),
+    reasons: numbered(reasons, 'r', ([nextSkill, label]) => ({ nextSkill, label }))
+  }
+}
+return { t, visit }
+})()
+
+// simulations/sim-001.mjs
+const unit2 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-001', skill: 'communication', delayDays: 1,
+  complaint: t("Mit 19 immer noch Pickel, trotz Gel.", "19 yaşındayım, jel kullanıyorum ama hâlâ sivilcelerim var.", "I’m 19 and still breaking out despite using a gel."),
+  history: [
+    [t("Wie lief das letzte Woche mit dem Gel?", "Geçen hafta jeli nasıl kullandınız?", "Talk me through last week with the gel."),
+     t("Zweimal abends, nur auf die roten Stellen.", "İki akşam, sadece kızaran yerlere sürdüm.", "Twice at night, just on the red spots.")],
+    [t("Was erschwert die Anwendung?", "Uygulamayı zorlaştıran ne?", "What gets in the way?"),
+     t("Es brennt. Seit drei Wochen steht die Tube im Bad.", "Yakıyor. Tüpü alalı üç hafta oldu.", "It stings. I got the tube three weeks ago.")],
+    [t("Was belastet Sie am meisten?", "En çok ne rahatsız ediyor?", "What bothers you most?"),
+     t("Vor Fotos drücke ich mich inzwischen.", "Artık fotoğraf çektirmekten kaçınıyorum.", "I’ve started avoiding photos.")]
+  ],
+  exam: t("Offene und geschlossene Komedonen, einzelne entzündliche Papeln, trockene Wangen.", "Açık ve kapalı komedonlar, birkaç inflamatuvar papül ve yanaklarda kuruluk.", "Open and closed comedones, scattered inflammatory papules and dry cheeks."),
+  actions: [
+    t("Anwendung am Präparat durchgehen", "Ürün üzerinden uygulamayı gözden geçir", "Review application using the actual product"),
+    t("Narbenrisiko und Ausdehnung erfassen", "Yaygınlığı ve iz riskini değerlendir", "Assess extent and risk of scarring"),
+    t("Belastung und Behandlungsziel klären", "Günlük etkisini ve hedefi konuş", "Explore distress and treatment goals")
+  ],
+  reasons: [
+    ['history', t("Die tatsächliche Anwendung ist wichtig.", "Ürünün nasıl kullanıldığı önemli.", "Actual use matters here.")],
+    ['safety', t("Reizung kann die Anwendung begrenzen.", "Tahriş kullanımı kısıtlayabilir.", "Irritation may limit use.")],
+    ['followup', t("Ich brauche einen Maßstab für den Verlauf.", "İzlem için bir ölçüte ihtiyacım var.", "I need a benchmark for review.")]
+  ],
+  feedback: t("Welche Annahme steckt in „trotz Gel“?", "“Jele rağmen” derken neyi varsayıyoruz?", "What does “despite the gel” assume?"),
+  result: t("Komedonen sprechen für Akne. Das Brennen kann zusätzlich auf eine Reizung hinweisen. Zwei Abende pro Woche nur auf einzelnen Stellen belegen noch kein Therapieversagen. Topika gehören auf das gesamte zu Akne neigende Areal, der Erfolg wird nach etwa zwölf Wochen beurteilt. Der Wirkstoff ist noch unbekannt.", "Komedonlar akneyi destekler. Yanma, eşlik eden tahrişe bağlı olabilir. Haftada iki akşam yalnızca birkaç noktaya sürmek tedavinin başarısız olduğunu göstermez. Topikal ilaç akneye yatkın bölgenin tamamına uygulanır, yanıt yaklaşık on iki haftada değerlendirilir. Etken madde henüz bilinmiyor.", "Comedones favour acne. The stinging may point to additional irritation. Two evenings a week on single spots do not show that treatment has failed. Topicals belong on the whole acne-prone area and response is judged at about twelve weeks. The ingredient is still unknown."),
+  sources: [
+    "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf",
+    "https://www.nice.org.uk/guidance/ng198/chapter/Recommendations"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-002.mjs
+const unit3 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-002', skill: 'history', delayDays: 2,
+  complaint: t("Beim Greifen reißen mir die Finger auf.", "Bir şey tutarken parmaklarım çatlıyor.", "My fingers split when I grip things."),
+  history: [
+    [t("Was machen Sie während einer Schicht?", "Vardiyada hangi işleri yapıyorsunuz?", "What does a shift involve?"),
+     t("Im Salon wasche ich Haare und spüle Farbschalen aus.", "Kuaförde saç yıkayıp boya kaplarını duruluyorum.", "I shampoo clients and rinse dye bowls at the salon.")],
+    [t("Seit wann und wie ist es an freien Tagen?", "Ne zamandır var, izin günlerinde nasıl?", "When did it start and what happens on days off?"),
+     t("Seit fünf Monaten. Am Wochenende kaum anders.", "Beş aydır var. Hafta sonu pek değişmiyor.", "Five months ago. Weekends make little difference.")],
+    [t("Welche Handschuhe tragen Sie?", "Nasıl eldiven kullanıyorsunuz?", "What gloves do you use?"),
+     t("Einmalhandschuhe, innen oft feucht. Die Packung habe ich nicht dabei.", "Tek kullanımlık, içi sık sık nemleniyor. Kutusu yanımda değil.", "Disposable ones. They get damp inside. I don’t have the box.")]
+  ],
+  exam: t("Beidseits Schuppung der Fingerrücken, Rhagaden an den Fingerkuppen, diskretes Erythem der Handgelenke.", "Her iki elde parmak sırtlarında skuam, parmak uçlarında ragadlar, el bileklerinde hafif eritem.", "Bilateral scaling of the dorsal fingers, fingertip fissures and faint wrist erythema."),
+  actions: [
+    t("Feuchtarbeit pro Schicht aufschlüsseln", "Vardiyadaki ıslak işleri ayrıntılandır", "Map wet tasks across a shift"),
+    t("Epikutantest mit Berufsbezug planen", "Mesleki maruziyete göre yama testi planla", "Plan occupational patch testing"),
+    t("Schutzablauf am Arbeitsplatz prüfen", "İş yerindeki korunma adımlarını incele", "Review workplace protection practices")
+  ],
+  reasons: [
+    ['differential', t("Mehrere Auslöser können zusammenwirken.", "Birkaç etken birlikte rol oynayabilir.", "Several exposures may interact.")],
+    ['communication', t("Schutz muss im Salon praktikabel sein.", "Korunma salonda uygulanabilir olmalı.", "Protection must work in the salon.")],
+    ['safety', t("Auch Handschuhinhaltsstoffe kommen infrage.", "Eldiven bileşenleri de etkili olabilir.", "Glove ingredients may matter too.")]
+  ],
+  feedback: t("Welche Angaben fehlen, um den Zusammenhang mit der Arbeit zu beurteilen?", "Yakınmaları işe bağlayabilmek için hangi bilgi eksik?", "What else would you need to link these symptoms to work?"),
+  result: t("Der Befund passt zu einem chronischen Handekzem. Feuchtarbeit kann irritieren, eine Kontaktallergie kann hinzukommen. Bei einem Verlauf über drei Monate soll epikutan getestet werden. Ob eine Sensibilisierung relevant ist, zeigt erst der Abgleich mit den verwendeten Produkten.", "Bulgular kronik el egzaması ile uyumlu. Islak iş tahriş edebilir, temas alerjisi eşlik edebilir. Yakınmalar üç aydan uzun sürüyorsa yama testi yapılmalıdır. Saptanan duyarlanmanın önemi ancak kullanılan ürünlerle karşılaştırılınca anlaşılır.", "The findings fit chronic hand eczema. Wet work can irritate and contact allergy may coexist. When the course exceeds three months, patch testing should be done. Whether a sensitisation is relevant only becomes clear when it is matched to the products in use."),
+  sources: [
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-003.mjs
+const unit4 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-003', skill: 'morphology', delayDays: 1,
+  complaint: t("Der Fleck am Unterarm wird breiter.", "Ön kolumdaki leke genişliyor.", "The patch on my forearm is spreading."),
+  history: [
+    [t("Wie fing es an?", "Nasıl başladı?", "How did it start?"),
+     t("Vor drei Wochen als juckende kleine Stelle.", "Üç hafta önce kaşıntılı küçük bir lekeydi.", "A small itchy spot three weeks ago.")],
+    [t("Was haben Sie aufgetragen?", "Ne sürdünüz?", "What have you applied?"),
+     t("Eine alte Kortisoncreme, die Stärke weiß ich nicht.", "Eski bir kortizonlu krem, gücünü bilmiyorum.", "An old steroid cream of unknown strength.")],
+    [t("Gibt es ähnliche Stellen bei anderen?", "Yakınlarınızda benzer lekeler var mı?", "Anyone close to you with similar patches?"),
+     t("Mein Trainingspartner hat etwas am Hals.", "Antrenman arkadaşımın boynunda bir şey var.", "My training partner has a patch on his neck.")]
+  ],
+  exam: t("Einseitige ringförmige Plaque mit randbetonter Schuppung und blasserem Zentrum.", "Tek taraflı, kenarı daha skuamlı, ortası soluk anüler plak.", "Unilateral annular plaque with peripheral scale and a paler centre."),
+  actions: [
+    t("Weitere Hautareale untersuchen", "Diğer deri bölgelerini incele", "Examine other skin sites"),
+    t("Schuppen mykologisch untersuchen lassen", "Skuamdan mikolojik inceleme iste", "Arrange mycology on skin scales"),
+    t("Vorbehandlung und Kontaktwege klären", "Önceki kremi ve temasları netleştir", "Clarify cream use and close contacts")
+  ],
+  reasons: [
+    ['history', t("Vorbehandlung kann das Bild verändern.", "Önceki uygulama görünümü değiştirebilir.", "Prior topical use can alter appearances.")],
+    ['differential', t("Ringform allein trennt die Ursachen schlecht.", "Halka şekli tek başına ayırt ettirmez.", "Shape alone discriminates poorly.")],
+    ['followup', t("Die Ausbreitung ist bisher unklar.", "Yaygınlık henüz bilinmiyor.", "The extent is still unclear.")]
+  ],
+  feedback: t("Welche Beobachtung ist unabhängig von der Creme?", "Hangi gözlem kremden bağımsız?", "Which observation is independent of the cream?"),
+  result: t("Randständige Schuppung und Ausbreitung lenken den Verdacht auf eine Tinea corporis. Ein nummuläres Ekzem bleibt möglich. Das Kortison kann die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Die mykologische Untersuchung klärt, ob eine antimykotische Behandlung begründet ist.", "Kenardaki skuam ve lezyonun genişlemesi tinea korporis şüphesini öne çıkarır. Nümmüler egzama yine de olasıdır. Kortizon tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Antifungal tedavinin gerekli olup olmadığını mikolojik inceleme gösterir.", "Peripheral scale and spread raise suspicion of tinea corporis. Discoid eczema remains possible. The steroid can mask the typical scale. Contact does not prove transmission. Mycology shows whether antifungal treatment is justified."),
+  sources: [
+    "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
+    "https://www.cdc.gov/ringworm/treatment/index.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7341072/",
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-033l_S1_Tinea_capitis_2026-01-komprimiert.pdf"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-004.mjs
+const unit5 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-004', skill: 'followup', delayDays: 2,
+  complaint: t("Die kleinen Stellen stören mich bei der Arbeit.", "Derimdeki bu küçük yerler işimi zorlaştırıyor.", "These small patches interfere with work."),
+  history: [
+    [t("Was fällt Ihnen konkret schwer?", "Özellikle hangi iş zor geliyor?", "Which task is difficult?"),
+     t("Beim Klavierspielen platzen die Fingerkuppen auf.", "Piyano çalarken parmak uçlarım yarılıyor.", "My fingertips split when I play piano.")],
+    [t("Wie geht es den Gelenken morgens?", "Sabahları eklemleriniz nasıl?", "How do your joints feel in the morning?"),
+     t("Keine Steifigkeit, nur die Haut schmerzt.", "Tutukluk yok, sadece derim acıyor.", "No stiffness, just sore skin.")],
+    [t("Gibt es noch andere Stellen?", "Başka nerede var?", "Where else have you noticed it?"),
+     t("Hinter den Ohren und an den Ellenbogen.", "Kulak arkasında ve dirseklerde.", "Behind my ears and on my elbows.")]
+  ],
+  exam: t("Scharf begrenzte, silbrig schuppende Plaques an beiden Ellenbogen. Fissuren der Fingerbeeren, einzelne Nagelgrübchen.", "Her iki dirsekte keskin sınırlı, gümüşi skuamlı plaklar. Parmak uçlarında fissürler, tırnaklarda birkaç çukurcuk.", "Well-demarcated plaques with silvery scale on both elbows. Fissured finger pads and a few nail pits."),
+  actions: [
+    t("Hautbefall und Nägel systematisch erfassen", "Deri ve tırnak tutulumunu kaydet", "Map skin and nail involvement"),
+    t("Gelenksymptome strukturiert erfragen", "Eklem belirtilerini sistemli sorgula", "Screen for joint symptoms"),
+    t("Alltagsbelastung mit dem DLQI erfassen", "DLQI ile günlük yaşam yükünü ölç", "Assess daily impact with the DLQI")
+  ],
+  reasons: [
+    ['communication', t("Die Berufsausübung könnte gefährdet sein.", "Mesleğini sürdürmesi zorlaşabilir.", "The ability to work may be at risk.")],
+    ['safety', t("Gelenkbeteiligung hätte eigene Konsequenzen.", "Eklem tutulumu yaklaşımı değiştirir.", "Joint disease would change the plan.")],
+    ['morphology', t("Nicht alle Areale müssen dieselbe Ursache haben.", "Her bölgenin nedeni aynı olmayabilir.", "Different sites may have different causes.")]
+  ],
+  feedback: t("Welche Einschränkung würde eine reine Flächenangabe übersehen?", "Sadece alanı ölçmek hangi kısıtlılığı gözden kaçırır?", "What limitation would a surface estimate miss?"),
+  result: t("Ellenbogen und Nägel passen zu Psoriasis. An den Fingern kann zusätzlich ein Handekzem bestehen. Für die Einstufung fehlen Gesamtausdehnung und Lebensqualität. Auch eine kleine Fläche kann als mittelschwer bis schwer gelten, wenn sichtbare Areale, Handflächen oder mehrere Fingernägel ausgeprägt betroffen sind. Nagelbefall ist mit einem höheren Risiko für Psoriasisarthritis verbunden.", "Dirsek ve tırnak bulguları psoriazisle uyumlu. Parmaklarda ayrıca el egzaması bulunabilir. Şiddeti belirlemek için toplam alan ve yaşam kalitesi eksik. Görünür bölgeler, avuç içleri veya birden fazla el tırnağı belirgin tutulmuşsa küçük bir alan da orta-ağır sayılabilir. Tırnak tutulumu daha yüksek psoriatik artrit riskiyle ilişkilidir.", "Elbows and nails fit psoriasis. Hand eczema may also be present on the fingers. Overall extent and quality of life are missing for grading. A small area can still count as moderate to severe when visible sites, palms or several fingernails are markedly affected. Nail involvement is associated with a higher risk of psoriatic arthritis."),
+  sources: [
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800869/",
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-001l_S3_Therapie-Psoriasis-vulgaris_2025-08-komprimiert.pdf",
+    "https://www.nice.org.uk/guidance/cg153/chapter/recommendations"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-005.mjs
+const unit6 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-005', skill: 'history', delayDays: 2,
+  complaint: t("Ich bin 34 und verliere beim Waschen büschelweise Haare.", "34 yaşındayım, yıkarken saçım tutam tutam dökülüyor.", "I’m 34 and my hair comes out in handfuls in the shower."),
+  history: [
+    [t("Seit wann und an welchen Stellen?", "Ne zamandır, hangi bölgelerde?", "When did it start and where?"),
+     t("Seit sechs Wochen am ganzen Kopf.", "Altı haftadır başımın her yerinde.", "All over for six weeks.")],
+    [t("Was war in den Monaten vor Beginn anders?", "Başlamadan önceki aylarda neler değişti?", "What changed in the months before it started?"),
+     t("Etwa drei Monate davor hatte ich hohes Fieber.", "Dökülme başlamadan yaklaşık üç ay önce yüksek ateşim vardı.", "I had a high fever about three months before the shedding.")],
+    [t("Ist Ihnen schon vorher etwas am Scheitel aufgefallen?", "Öncesinde saç ayrım çizginiz nasıldı?", "What was your parting like before this?"),
+     t("Er wird schon seit zwei Jahren breiter.", "İki yıldır genişliyor.", "It’s been widening for two years.")]
+  ],
+  exam: t("Diffus verminderte Dichte, mittig betont. Follikelöffnungen erhalten, keine umschriebenen kahlen Herde.", "Orta hatta belirgin diffüz seyrelme. Folikül ağızları korunmuş, sınırlı saçsız alan yok.", "Diffuse thinning accentuated centrally. Follicular openings preserved, no discrete bald patches."),
+  actions: [
+    t("Auslöser und Medikamente zeitlich ordnen", "Tetikleyici ve ilaçların zamanını belirle", "Build a timeline of triggers and medicines"),
+    t("Scheitel und Hinterkopf trichoskopisch vergleichen", "Orta hat ile oksipital bölgeyi trikoskopide karşılaştır", "Compare central and occipital scalp by trichoscopy"),
+    t("Hinweise auf Eisenmangel oder Schilddrüsenstörung erfragen", "Demir eksikliği ve tiroit belirtilerini sorgula", "Ask about iron deficiency and thyroid symptoms")
+  ],
+  reasons: [
+    ['differential', t("Zwei Prozesse könnten überlappen.", "İki süreç örtüşebilir.", "Two processes might overlap.")],
+    ['morphology', t("Die Verteilung liefert einen eigenen Hinweis.", "Dağılım ayrı bir ipucu sunuyor.", "Distribution offers an independent clue.")],
+    ['communication', t("Die sichtbare Ausdünnung könnte besonders belasten.", "Görünür seyrelme kaygı yaratabilir.", "Visible thinning may be the main concern.")]
+  ],
+  feedback: t("Welche Zeitangabe spricht gegen eine gemeinsame Ursache?", "Hangi süre tek bir açıklamaya sığmıyor?", "Which detail in the timeline argues against a single cause?"),
+  result: t("Der Abstand von etwa drei Monaten zum Fieber passt zu einem telogenen Effluvium, beweist es aber nicht. Der schon früher breitere Scheitel spricht für eine mögliche zusätzliche androgenetische Alopezie. Erhaltene Follikelöffnungen sprechen gegen eine vernarbende Alopezie. Trichoskopie und gezielte Laborwerte stehen noch aus.", "Ateşle dökülme arasındaki yaklaşık üç aylık süre telogen effluvium ile uyumludur ama kanıt değildir. Daha önce genişlemiş saç ayrımı, eşlik eden bir androgenetik alopesi olasılığını düşündürür. Folikül ağızlarının korunmuş olması skarlı alopesi aleyhinedir. Trikoskopi ve hedefe yönelik laboratuvar tetkikleri henüz yapılmadı.", "The gap of about three months after the fever fits telogen effluvium but does not prove it. The parting that widened earlier suggests possible coexisting androgenetic alopecia. Preserved follicular openings argue against scarring alopecia. Trichoscopy and targeted laboratory tests are still outstanding."),
+  sources: [
+    "https://cdn.bad.org.uk/uploads/2021/12/14161411/Telogen-effluvium-PIL-Oct-2025.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4576621/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2938574/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13340995/"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-006.mjs
+const unit7 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-006', skill: 'differential', delayDays: 1,
+  complaint: t("Unser Sechsjähriger kratzt sich nachts wach.", "Altı yaşındaki oğlumuz geceleri kaşınarak uyanıyor.", "Our six-year-old wakes up scratching."),
+  history: [
+    [t("Wo hat es angefangen?", "Nerede başladı?", "Where did it start?"),
+     t("Vor zwei Wochen an den Handgelenken, jetzt auch am Bauch.", "İki hafta önce bileklerde, şimdi karnında da var.", "At the wrists two weeks ago, now on his tummy too.")],
+    [t("Wer hat engen Hautkontakt mit ihm?", "Kimlerle yakın ten teması oluyor?", "Who has close skin contact with him?"),
+     t("Seine Schwester schläft oft bei ihm. Sie kratzt sich jetzt auch.", "Ablası sık sık yanında uyuyor. O da kaşınmaya başladı.", "His sister often shares his bed. She’s itchy too.")],
+    [t("Gab es früher ähnliche Beschwerden?", "Daha önce benzeri oldu mu?", "Anything like this before?"),
+     t("Im Winter sind die Armbeugen oft trocken.", "Kışın dirsek içleri sık kurur.", "His elbow creases often get dry in winter.")]
+  ],
+  exam: t("Exkoriierte Papeln interdigital, volar an den Handgelenken und periumbilikal. Trockene Ellenbeugen. Keine sicheren Gänge.", "Parmak aralarında, el bileklerinin iç yüzünde ve göbek çevresinde ekskoriye papüller. Dirsek içleri kuru. Belirgin tünel seçilmiyor.", "Excoriated papules in finger webs, on flexor wrists and around the umbilicus. Dry elbow creases. No clear burrows."),
+  actions: [
+    t("Verdächtige Stellen dermatoskopisch prüfen", "Şüpheli alanlara dermoskopi uygula", "Examine suspicious sites with dermoscopy"),
+    t("Enge Kontakte zeitlich zuordnen", "Yakın temasların zamanını belirle", "Establish timing of close contacts"),
+    t("Weitere Hautregionen mit Einverständnis ansehen", "İzin alarak diğer bölgeleri incele", "Examine other sites with permission")
+  ],
+  reasons: [
+    ['history', t("Die Beschwerden häufen sich im Haushalt.", "Ev içinde benzer yakınmalar var.", "Symptoms cluster at home.")],
+    ['communication', t("Die Familie braucht einen gemeinsamen Plan.", "Aile için ortak bir plan gerekiyor.", "The family needs a coordinated plan.")],
+    ['morphology', t("Kratzspuren verdecken die Primäreffloreszenz.", "Kaşıma izleri ilk lezyonu gizleyebilir.", "Scratching can obscure the primary lesion.")]
+  ],
+  feedback: t("Welche Beobachtung gehört zum Kind, welche zum Umfeld?", "Hangi bilgi çocuğa, hangisi çevresine ait?", "Which clues come from the child and which from the household?"),
+  result: t("Juckreiz, typische Verteilung und die juckende Schwester machen eine Skabies wahrscheinlich. Nach den IACS-Kriterien wäre das eine klinische, keine gesicherte Diagnose. Trockene Beugen passen auch zu einem atopischen Ekzem, beides kann zusammen vorkommen. Nächtlicher Juckreiz allein trennt sie nicht.", "Kaşıntı, tipik dağılım ve ablasının da kaşınması uyuzu olası kılar. IACS ölçütlerine göre bu, kesinleşmiş değil klinik bir tanı olurdu. Kıvrımlardaki kuruluk atopik egzama ile de uyumludur, ikisi birlikte bulunabilir. Gece kaşıntısı tek başına ayırt ettirmez.", "Itch, a typical distribution and an itchy sister make scabies likely. Under the IACS criteria this would be a clinical, not a confirmed, diagnosis. Dry creases also fit atopic eczema, and the two can coexist. Night itch alone does not separate them."),
+  sources: [
+    "https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Skabies.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7687112/"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-007.mjs
+const unit8 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-007', skill: 'communication', delayDays: 1,
+  complaint: t("Meine Wangen glühen, auch ohne Sport.", "Spor yapmasam da yanaklarım alev gibi oluyor.", "My cheeks burn even when I’m not exercising."),
+  history: [
+    [t("Wann verstärkt sich die Rötung?", "Kızarıklık ne zaman artıyor?", "When does the redness flare?"),
+     t("Bei heißen Getränken. Etwas Rot bleibt inzwischen immer.", "Sıcak içeceklerle. Artık hafif kızarıklık hep kalıyor.", "After hot drinks. A little redness now stays all day.")],
+    [t("Was benutzen Sie im Gesicht?", "Yüzünüze ne sürüyorsunuz?", "What do you use on your face?"),
+     t("Ein neues Peeling, aber das Brennen kenne ich schon länger.", "Yeni bir peeling ürünüm var ama yanma daha eski.", "A new exfoliant, though the burning started earlier.")],
+    [t("Wie fühlen sich die Augen an?", "Gözlerinizde yakınma var mı?", "How do your eyes feel?"),
+     t("Abends sandig. Keine Schmerzen, ich sehe normal.", "Akşamları kum kaçmış gibi. Ağrı yok, normal görüyorum.", "Gritty by evening. No pain or change in vision.")]
+  ],
+  exam: t("Persistierendes zentrofaziales Erythem mit Teleangiektasien und wenigen Papeln. Keine Komedonen.", "Kalıcı sentrofasiyal eritem, telenjiektaziler ve az sayıda papül. Komedon yok.", "Persistent central facial erythema with telangiectasia and sparse papules. No comedones."),
+  actions: [
+    t("Pflegeprodukte und zeitlichen Zusammenhang prüfen", "Bakım ürünleriyle zaman ilişkisini araştır", "Relate skincare changes to symptom onset"),
+    t("Lidränder und Augenbeschwerden beurteilen", "Göz kapağı kenarlarını ve göz yakınmalarını değerlendir", "Assess lid margins and ocular symptoms"),
+    t("Dauerrötung und Flush getrennt erfassen", "Kalıcı kızarıklıkla atakları ayrı kaydet", "Separate background redness from flushing")
+  ],
+  reasons: [
+    ['history', t("Die Reihenfolge hilft bei der Ursachensuche.", "Zaman sırası nedeni aydınlatabilir.", "Timing may clarify causality.")],
+    ['differential', t("Mehrere Hautprozesse sind denkbar.", "Birden fazla deri sorunu olabilir.", "Skin conditions can overlap.")],
+    ['safety', t("Die Augen könnten die Priorität ändern.", "Göz bulguları önceliği değiştirebilir.", "Eye symptoms could change priorities.")]
+  ],
+  feedback: t("Welches Symptom passt am wenigsten zu Ihrer ersten Erklärung?", "İlk açıklamanıza en az uyan belirti hangisi?", "Which symptom fits your first explanation least well?"),
+  result: t("Das bleibende Erythem im Gesichtszentrum, das sich durch Hitze verstärkt, spricht für Rosazea. Das Peeling kann zusätzlich reizen, das Brennen bestand aber schon vorher. Sandgefühl ist unspezifisch. Bei okulärer Rosazea beginnt es oft früh am Tag, eine Zunahme am Abend passt auch zu einem trockenen Auge anderer Ursache. Ohne Augenbefund bleibt das offen. Leitlinienstand AWMF 013-065, gültig bis 31.12.2026.", "Yüz ortasında ısıyla artan kalıcı eritem rozaseyi destekler. Peeling ek tahriş yapabilir ama yanma daha önce başlamıştı. Batma hissi özgül değildir. Oküler rozasede yakınmalar çoğu kez günün erken saatlerinde başlar, akşama doğru artış başka nedenli göz kuruluğuna da uyar. Göz muayenesi olmadan bu soru açık kalır. AWMF 013-065 kılavuzunun geçerlilik sonu 31.12.2026.", "Persistent central facial erythema that worsens with heat favours rosacea. The exfoliant may add irritation, but the burning came first. Grittiness is nonspecific. In ocular rosacea it often starts early in the day, and worsening towards evening also fits dry eye of another cause. Without an eye examination this stays open. AWMF 013-065 guideline valid through 31.12.2026."),
+  sources: [
+    "https://www.nhs.uk/symptoms/eye-pain/",
+    "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-008.mjs
+const unit9 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-008', skill: 'morphology', delayDays: 2,
+  complaint: t("Mein großer Zehennagel wird immer dicker.", "Ayak başparmağımdaki tırnak giderek kalınlaşıyor.", "My big toenail keeps getting thicker."),
+  history: [
+    [t("Welche Schuhe tragen Sie beruflich?", "İşte nasıl ayakkabı giyiyorsunuz?", "What footwear do you use at work?"),
+     t("Seit einem Jahr Sicherheitsschuhe. Rechts drücken sie.", "Bir yıldır iş ayakkabısı giyiyorum. Sağ taraf sıkıyor.", "Safety boots for a year. The right one pinches.")],
+    [t("Was fiel Ihnen zuerst auf?", "İlk neyi fark ettiniz?", "What did you first notice?"),
+     t("Vor einem halben Jahr wurde eine Ecke gelb.", "Altı ay önce bir köşesi sarardı.", "One corner turned yellow six months ago.")],
+    [t("Gibt es Beschwerden zwischen den Zehen?", "Parmak aralarında yakınma var mı?", "Any symptoms between the toes?"),
+     t("Manchmal juckt es nach der Schicht.", "Vardiya sonrası bazen kaşınıyor.", "Sometimes it itches after work.")]
+  ],
+  exam: t("Rechts distal-laterale Onycholyse der Großzehe mit gelblicher subungualer Hyperkeratose. Interdigital feine Schuppung.", "Sağ ayak başparmağında distal lateral onikoliz ve sarımsı subungual hiperkeratoz. Parmak aralarında ince skuam.", "Distal lateral onycholysis and yellowish subungual hyperkeratosis of the right great toenail. Fine interdigital scale."),
+  actions: [
+    t("Druckstellen und Schuhpassform prüfen", "Bası noktalarını ve ayakkabı uyumunu incele", "Check pressure points and boot fit"),
+    t("Material vom Nagel zur Mykologie gewinnen", "Mikoloji için tırnaktan örnek al", "Collect a nail sample for mycology"),
+    t("Übrige Nägel und Fußhaut untersuchen", "Diğer tırnakları ve ayak derisini incele", "Examine remaining nails and foot skin")
+  ],
+  reasons: [
+    ['history', t("Dauernder Druck könnte mitwirken.", "Sürekli bası katkıda bulunabilir.", "Repeated pressure could contribute.")],
+    ['differential', t("Ähnliche Nagelbilder haben verschiedene Ursachen.", "Benzer tırnak görünümlerinin farklı nedenleri var.", "Different causes produce similar nail changes.")],
+    ['followup', t("Die Ausdehnung ist für die Kontrolle wichtig.", "Tutulum düzeyi izlem açısından önemli.", "Extent matters for later comparison.")]
+  ],
+  feedback: t("Was wissen Sie über den Nagel selbst und was nur über seine Umgebung?", "Tırnağın kendisiyle ilgili ne biliyorsunuz, çevresiyle ilgili ne biliyorsunuz?", "Which clues concern the nail itself and which concern surrounding skin?"),
+  result: t("Eine Onychomykose ist möglich. Druckschäden und Nagelpsoriasis können ähnlich aussehen. Schuppung am Fuß stützt den Verdacht, belegt aber keinen Nagelbefall. Vor einer antimykotischen Therapie sollte der Erreger am Nagel nachgewiesen werden, vor Tabletten ist das zwingend. Eine antimykotische Vorbehandlung kann die Kultur falsch negativ machen, danach wurde noch nicht gefragt.", "Onikomikoz olasıdır. Basıya bağlı hasar ve tırnak psoriazisi benzer görünebilir. Ayaktaki skuam şüpheyi artırır ama tırnak tutulumunu kanıtlamaz. Antifungal tedaviden önce etkenin tırnakta gösterilmesi önerilir, tablet tedavisinden önce ise zorunludur. Önceden kullanılan antifungal kültürü yanlış negatif yapabilir, bu henüz sorulmadı.", "Onychomycosis is possible. Pressure damage and nail psoriasis can look similar. Foot scale adds suspicion but does not prove nail infection. The organism should be demonstrated in the nail before antifungal treatment, and must be before tablets. Previous antifungal use can make culture falsely negative and has not been asked about yet."),
+  sources: [
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-003k_S1_Onychomykose_2022-09_1.pdf",
+    "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
+    "https://www.cdc.gov/ringworm/treatment/index.html",
+    "https://pubmed.ncbi.nlm.nih.gov/26667504/"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-009.mjs
+const unit10 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-009', skill: 'followup', delayDays: 1,
+  complaint: t("Abends habe ich oft juckende Schwellungen.", "Akşamları sık sık kaşıntılı kabarıklıklarım oluyor.", "I often get itchy raised patches in the evenings."),
+  history: [
+    [t("Seit wann kommen die Schübe?", "Ataklar ne zamandır oluyor?", "How long have you had these episodes?"),
+     t("Seit neun Wochen fast täglich.", "Dokuz haftadır neredeyse her gün.", "Almost daily for nine weeks.")],
+    [t("Wie lange bleibt dieselbe Stelle?", "Tek bir kabarıklık ne kadar kalıyor?", "How long does one individual patch last?"),
+     t("Zwei Stunden, dann ist die Haut wieder normal.", "İki saat sonra deri normale dönüyor.", "Two hours, then the skin looks normal again.")],
+    [t("Gibt es feste Auslöser oder Schwellungen im Mund?", "Belirli bir tetikleyici veya ağız içinde şişme oldu mu?", "Any consistent triggers or swelling inside your mouth?"),
+     t("Mal nach dem Essen, mal davor. Im Mund nie.", "Bazen yemekten önce, bazen sonra. Ağzımda hiç olmadı.", "Sometimes before dinner, sometimes after. Never in my mouth.")]
+  ],
+  exam: t("Blassrote, erhabene, nicht schuppende Plaques am Rumpf. Keine Purpura.", "Gövdede soluk kırmızı, kabarık, skuamsız plaklar. Purpura yok.", "Pale red raised plaques on the trunk without scale or purpura."),
+  actions: [
+    t("Reproduzierbare physikalische Reize erfragen", "Tekrarlanabilir fiziksel tetikleyicileri sorgula", "Ask about reproducible physical triggers"),
+    t("Aktivität über eine Woche dokumentieren", "Bir haftalık hastalık aktivitesini kaydet", "Record activity over a week"),
+    t("Gezielte Basisdiagnostik besprechen", "Sınırlı bir temel inceleme planını konuş", "Discuss a focused baseline workup")
+  ],
+  reasons: [
+    ['history', t("Der zeitliche Zusammenhang schwankt.", "Zaman ilişkisi değişken.", "The timing varies.")],
+    ['differential', t("Einzelläsion und Gesamtdauer unterscheiden sich.", "Tek lezyonun süresiyle toplam süre farklı.", "A single wheal lasts far less than the overall illness.")],
+    ['communication', t("Die Alltagsbelastung wurde noch nicht erfasst.", "Günlük yaşam yükü henüz bilinmiyor.", "Daily impact remains unclear.")]
+  ],
+  feedback: t("Welche zwei Zeitspannen würden Sie getrennt dokumentieren?", "Hangi iki süreyi ayrı kaydedersiniz?", "Which two time intervals would you record separately?"),
+  result: t("Kurze Quaddeldauer bei Schüben über sechs Wochen passt zu chronischer Urtikaria. Eine spontane Form ist möglich, induzierbare Formen sind noch zu prüfen. Der wechselnde Bezug zum Essen belegt keine Nahrungsmittelallergie. Empfohlen ist nur eine begrenzte Basisdiagnostik, weitere Tests richten sich nach konkreten Hinweisen.", "Altı haftayı aşan ataklarda tek tek kabarıklıkların kısa sürmesi kronik ürtikerle uyumludur. Spontan tip olasıdır, uyarılabilir tipler araştırılmalıdır. Öğünlerle değişken ilişki besin alerjisini kanıtlamaz. Yalnızca sınırlı bir temel inceleme önerilir, ek testleri öykü yönlendirir.", "Short-lived wheals recurring beyond six weeks fit chronic urticaria. Spontaneous disease is possible, but inducible forms need assessment. Inconsistent timing around meals does not establish food allergy. Only a limited baseline workup is recommended, and specific clues should guide further tests."),
+  sources: [
+    "https://pubmed.ncbi.nlm.nih.gov/37364667/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13466004/"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-010.mjs
+const unit11 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-010', skill: 'safety', delayDays: 0,
+  complaint: t("Seit gestern schmerzt meine Haut und der Mund brennt.", "Dünden beri derim ağrıyor, ağzım yanıyor.", "My skin has been painful since yesterday and my mouth burns."),
+  history: [
+    [t("Wie rasch breitet sich der Ausschlag aus?", "Döküntü ne hızla yayılıyor?", "How fast is the rash spreading?"),
+     t("Heute Morgen nur am Brustkorb, jetzt auch am Rücken.", "Sabah sadece göğsümdeydi, şimdi sırtımda da var.", "Just my chest this morning, now my back too.")],
+    [t("Was haben Sie in letzter Zeit neu eingenommen?", "Son günlerde hangi ilaçlara başladınız?", "Which medicines have you started recently?"),
+     t("Vor neun Tagen ein Antibiotikum, gestern ein Schmerzmittel.", "Dokuz gün önce antibiyotik, dün ağrı kesici.", "An antibiotic nine days ago and a painkiller yesterday.")],
+    [t("Haben Sie Fieber oder Beschwerden an den Augen?", "Ateş veya göz yakınması var mı?", "Any fever or eye symptoms?"),
+     t("Mir ist fiebrig und die Augen brennen.", "Ateşim var gibi, gözlerim yanıyor.", "I feel feverish and my eyes sting.")]
+  ],
+  exam: t("Akutsituation. Druckschmerzhafte livide Makulae am Stamm, Erosionen der Mundschleimhaut, gerötete Konjunktiven.", "Acil tablo. Gövdede dokunmakla ağrılı morumsu maküller, ağız mukozasında erozyonlar ve konjonktival hiperemi.", "Acute presentation. Tender dusky macules on the trunk, oral erosions and conjunctival injection."),
+  actions: [
+    t("Sofortige Klinikeinweisung organisieren", "Acil hastane sevkini düzenle", "Arrange emergency hospital transfer"),
+    t("Parallel zur Einweisung Vitalfunktionen prüfen", "Sevkle eş zamanlı yaşamsal bulguları değerlendir", "Check vital signs while arranging transfer"),
+    t("Alle verdächtigen Mittel stoppen und Einnahmefolge sichern", "Şüpheli tüm ilaçları kes, kullanım sırasını belgele", "Stop all suspect medicines and record drug timing")
+  ],
+  reasons: [
+    ['history', t("Die Latenz unterscheidet sich je nach Präparat.", "Her ilacın başlangıç zamanı farklı.", "Exposure intervals differ between drugs.")],
+    ['morphology', t("Schmerz und Schleimhautbefall verändern das Risiko.", "Ağrı ve mukoza tutulumu riski değiştiriyor.", "Pain and mucosal involvement change risk.")],
+    ['communication', t("Verdacht und Auslöser müssen getrennt dokumentiert werden.", "Şüphe ile kesin neden ayrı kaydedilmeli.", "The suspected reaction and attribution need separate records.")]
+  ],
+  feedback: t("Was darf bei der Notfallübergabe nicht auf die vollständige Anamnese warten?", "Acil devirde neyi tüm öykü tamamlanana kadar bekletemezsiniz?", "What cannot wait for a complete history during emergency handover?"),
+  result: t("Verdacht auf epidermale Nekrolyse (SJS/TEN). Sofort Klinikeinweisung organisieren, parallel Vitalfunktionen prüfen und mögliche Auslöser sofort absetzen. Bei unklarem Auslöser nicht zwingend notwendige Medikamente pausieren. Das Antibiotikum passt zeitlich eher. Wurde das Analgetikum erst wegen der ersten Symptome genommen? Kein Auslöser ist gesichert. Innerhalb von 24 Stunden dermatologisch und bei klinisch wahrscheinlicher Diagnose auch augenärztlich untersuchen.", "Epidermal nekroliz (SJS/TEN) şüphesi var. Acil hastane sevkini başlatırken yaşamsal bulguları değerlendir ve olası sorumlu ilaçları hemen kes. Etken belirsizse zorunlu olmayan ilaçlara ara ver. Zamanlama antibiyotiği daha şüpheli kılıyor. Ağrı kesici ilk belirtiler için alınmış olabilir mi? Sorumlu ilaç kesinleşmedi. İlk 24 saatte dermatoloji, tanı klinik olarak olasıysa göz hastalıkları değerlendirmesi de gerekir.", "Suspect epidermal necrolysis (SJS/TEN). Arrange emergency transfer, check vital signs and stop potential culprits immediately in parallel. If the cause is unclear, withhold nonessential medicines. Timing favours the antibiotic. Was the analgesic taken for the first symptoms? No culprit is established. Arrange dermatology review within 24 hours and ophthalmology review within that period if the diagnosis is clinically probable."),
+  sources: [
+    "https://innovationsfonds.g-ba.de/downloads/beschluss-dokumente/739/2024-11-21_SJS-TEN_Ergebnisbericht.pdf",
+    "https://www.nice.org.uk/guidance/cg183/chapter/Recommendations"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-011.mjs
+const unit12 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-011', skill: 'differential', delayDays: 0,
+  complaint: t("Eine kleine Stelle an der Wade sieht anders aus.", "Baldırımdaki küçük bir lekenin görünümü değişti.", "A small mark on my calf looks different."),
+  history: [
+    [t("Was hat sich verändert?", "Nesi değişti?", "What has changed?"),
+     t("Seit dem Frühjahr ist sie breiter geworden.", "İlkbahardan beri genişledi.", "It’s wider than it was in spring.")],
+    [t("Gibt es ältere Aufnahmen mit Größenvergleich?", "Boyutu karşılaştırabileceğimiz eski bir fotoğraf var mı?", "Any older photos that show the size?"),
+     t("Nur ein unscharfes Urlaubsbild.", "Sadece net olmayan bir tatil fotoğrafı var.", "Just a blurry holiday photo.")],
+    [t("Blutet oder juckt die Stelle?", "Kanama veya kaşıntı var mı?", "Has it bled or itched?"),
+     t("Nein, ich spüre nichts.", "Hayır, hiçbir şey hissetmiyorum.", "No, I can’t feel it at all.")]
+  ],
+  exam: t("5 mm große flache pigmentierte Läsion, überwiegend gleichmäßig hellbraun, an einem Pol dunkler und unregelmäßig begrenzt.", "5 mm çapında yassı pigmentli lezyon. Çoğu homojen açık kahverengi, bir kutbunda daha koyu ve sınırı düzensiz.", "Flat 5 mm pigmented lesion, mostly uniform light brown with a darker irregular margin at one pole."),
+  actions: [
+    t("Zeitnahe fachärztliche Dermatoskopie sichern", "Gecikmeden uzman dermoskopisi planla", "Arrange prompt specialist dermoscopy"),
+    t("Dringliche Abklärung mit Hinweis auf die Veränderung veranlassen", "Değişim öyküsüyle öncelikli değerlendirme iste", "Flag the evolution for expedited assessment"),
+    t("Größe und Rand für die rasche Vorstellung dokumentieren", "Hızlı sevk için çapı ve kenarı kaydet", "Record size and border for prompt referral")
+  ],
+  reasons: [
+    ['morphology', t("Ein Randabschnitt weicht vom Gesamtbild ab.", "Bir kenar bölümü genel görünümden farklı.", "One margin differs from the rest.")],
+    ['safety', t("Ein kleiner Durchmesser kann trügerisch beruhigen.", "Küçük çap yanıltıcı biçimde güven verebilir.", "Small size can be falsely reassuring.")],
+    ['history', t("Erinnerte und gemessene Größe sind zu trennen.", "Hatırlanan boyut ile ölçümü ayırmak gerekir.", "Recalled and measured size differ in evidential value.")]
+  ],
+  feedback: t("Was wurde gemessen, was nur berichtet?", "Hangi bilgi ölçüme, hangisi anlatıma dayanıyor?", "What was measured and what was reported?"),
+  result: t("Ein Nävus bleibt möglich. Berichtetes Wachstum und unregelmäßige Pigmentierung begründen trotz geringer Größe eine dringliche Abklärung auf Melanom. Eine verwertbare Voraufnahme fehlt. Bleibt der Verdacht nach der Dermatoskopie bestehen, wird die Läsion vollständig mit kleinem Sicherheitsabstand exzidiert und histologisch untersucht.", "Nevüs olasılığı sürüyor. Küçük çapa rağmen tarif edilen büyüme ve düzensiz pigmentasyon melanom açısından öncelikli inceleme gerektirir. Karşılaştırılabilir eski görüntü yok. Dermoskopiden sonra şüphe sürüyorsa lezyon küçük bir güvenlik sınırıyla tamamen çıkarılır ve histolojik olarak incelenir.", "A naevus remains possible. Reported growth and uneven pigmentation warrant urgent melanoma assessment despite small size. There is no usable baseline image. If suspicion persists after dermoscopy, the lesion is excised completely with a small margin and examined histologically."),
+  sources: [
+    "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/032-052OLl_S3_Praevention-Hautkrebs_2026-11_kl.pdf",
+    "https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer",
+    "https://pubmed.ncbi.nlm.nih.gov/39700658/"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/sim-012.mjs
+const unit13 = (() => {
+const { t, visit } = unit1
+
+const exported = visit({
+  id: 'sim-012', skill: 'safety', delayDays: 1,
+  complaint: t("Unsere Tochter hat Schuppen und an einer Stelle kürzere Haare.", "Kızımızın başı kepekleniyor, bir yerde saçları kısaldı.", "Our daughter has flakes and a patch of shorter hair."),
+  history: [
+    [t("Wie alt ist sie und seit wann fällt das auf?", "Kaç yaşında, ne zamandır fark ediyorsunuz?", "How old is she and when did you notice it?"),
+     t("Acht. Die Stelle wird seit vier Wochen größer.", "Sekiz yaşında. Alan dört haftadır büyüyor.", "Eight. The patch has spread over four weeks.")],
+    [t("Tut die Stelle weh oder nässt sie?", "O bölgede ağrı ya da akıntı var mı?", "Is the patch sore or weeping?"),
+     t("Sie kratzt sich, Schmerzen hat sie keine. Es ist trocken.", "Kaşıyor ama ağrısı yok. Kuru.", "She scratches but it doesn’t hurt. It’s dry.")],
+    [t("Gibt es Tierkontakte oder ähnliche Fälle?", "Hayvan teması ya da benzer yakınması olan biri var mı?", "Any animal contact or similar cases?"),
+     t("Sie spielt oft mit Nachbars Katze. Ähnliche Fälle kenne ich nicht.", "Komşunun kedisiyle sık oynuyor. Çevrede benzer şikâyet duymadım.", "She often plays with the neighbour’s cat. No similar cases that I know of.")]
+  ],
+  exam: t("Parietal schuppendes Erythem mit umschriebener Ausdünnung und kurz abgebrochenen Haaren. Keine druckdolente Schwellung.", "Parietal bölgede skuamlı eritem, sınırlı seyrelme ve kısa kırık saçlar. Hassas şişlik yok.", "Scaly parietal erythema with focal thinning and short broken hairs. No tender swelling."),
+  actions: [
+    t("Haarschäfte trichoskopisch beurteilen", "Saç tellerini trikoskopiyle incele", "Inspect hair shafts with trichoscopy"),
+    t("Weitere Befallsstellen und Kontakte erfassen", "Diğer tutulum alanlarını ve temasları araştır", "Check other sites and relevant contacts"),
+    t("Haare und Schuppen mykologisch untersuchen", "Saç ve skuamdan mikolojik inceleme iste", "Arrange mycology of hairs and scales")
+  ],
+  reasons: [
+    ['morphology', t("Haarbruch grenzt die Ursachen ein.", "Saç kırılması olasılıkları daraltıyor.", "Breakage narrows the possibilities.")],
+    ['history', t("Mögliche Kontakte sind noch unklar.", "Olası temaslar henüz net değil.", "Possible contacts are still unclear.")],
+    ['followup', t("Ein Laborbefund könnte die weitere Planung ändern.", "Laboratuvar sonucu sonraki planı değiştirebilir.", "A laboratory result could change the plan.")]
+  ],
+  feedback: t("Welcher Teil des Befunds würde bei einer reinen Beschreibung der Schuppen fehlen?", "Yalnızca kepeği tarif etmek hangi bulguyu eksik bırakır?", "What would be missed by describing the scale alone?"),
+  result: t("Haarbruch und fokale Ausdünnung mit Schuppung sprechen für eine mögliche Tinea capitis. Seborrhoisches Ekzem und Psoriasis können ebenfalls schuppen. Eine Alopecia areata schuppt meist nicht. Tierkontakt belegt keine Übertragung. Mikroskopie sowie Kultur oder PCR klären den Verdacht, der Erreger bestimmt die Wahl des Mittels.", "Saç kırılması ve skuamla birlikte sınırlı seyrelme tinea kapitisi düşündürür. Seboreik dermatit ve psoriazis de skuam yapabilir. Alopesi areata genellikle skuam yapmaz. Hayvan teması bulaşı kanıtlamaz. Mikroskopi ile kültür veya PCR şüpheyi netleştirir, ilaç seçimini etken belirler.", "Broken hairs and focal thinning with scale raise suspicion of tinea capitis. Seborrhoeic dermatitis and psoriasis can also scale. Alopecia areata usually does not. Animal contact does not prove transmission. Microscopy with culture or PCR clarifies the suspicion, and the organism determines the choice of drug."),
+  sources: [
+    "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-033l_S1_Tinea_capitis_2026-01-komprimiert.pdf",
+    "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html"
+  ]
+})
+return { default: exported }
+})()
+
+// simulations/index.mjs
+const unit14 = (() => {
+const { validatePack } = unit0
+const v0 = unit2.default
+const v1 = unit3.default
+const v2 = unit4.default
+const v3 = unit5.default
+const v4 = unit6.default
+const v5 = unit7.default
+const v6 = unit8.default
+const v7 = unit9.default
+const v8 = unit10.default
+const v9 = unit11.default
+const v10 = unit12.default
+const v11 = unit13.default
+
+const simulations = validatePack([v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11])
+return { simulations }
+})()
+
+// engine/strict.mjs
+const unit15 = (() => {
+// Shared input guards. Messages name a position, never learner input or draft text.
+function check(ok, path) {
+  if (!ok) throw new TypeError('Invalid Sprechstunde engine input: ' + path)
+}
+
+const isDay = value => Number.isSafeInteger(value) && value >= 0
+
+const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value)
+
+// Reads one own data property without running a getter.
+const own = (value, key) =>
+  isRecord(value) ? Object.getOwnPropertyDescriptor(value, key)?.value : undefined
+
+// Copies exactly the named own fields. Extra, inherited, hidden, symbol and accessor keys fail.
+function take(value, keys, path) {
+  check(isRecord(value) && Reflect.ownKeys(value).length === keys.length, path)
+  const copy = {}
+  for (const key of keys) {
+    const field = Object.getOwnPropertyDescriptor(value, key)
+    check(field?.enumerable && 'value' in field, path)
+    copy[key] = field.value
+  }
+  return copy
+}
+
+// Named options with defaults. A misspelled option fails instead of being ignored.
+function options(value, required, defaults = {}) {
+  const known = [...required, ...Object.keys(defaults)]
+  check(isRecord(value) && Reflect.ownKeys(value).every(key => known.includes(key)) &&
+    required.every(key => Object.hasOwn(value, key)), 'options')
+  return { ...defaults, ...value }
+}
+
+// Rejects gaps and extra array properties, then returns a plain copy.
+function list(value, path) {
+  check(Array.isArray(value) && Object.keys(value).length === value.length, path)
+  return Array.from(value)
+}
+
+function ids(value, path) {
+  const copy = list(value, path)
+  check(copy.every(id => typeof id === 'string' && id.trim()), path)
+  return copy
+}
+
+function freeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.values(value).forEach(freeze)
+    Object.freeze(value)
+  }
+  return value
+}
+return { check, isDay, own, take, options, list, ids, freeze }
+})()
+
+// engine/encounter.mjs
+const unit16 = (() => {
+const { confidence, validateDraft } = unit0
+const { check, freeze, isDay, list, own, take } = unit15
+
+const fields = new Map([
+  ['ask', ['type', 'id']],
+  ['examine', ['type']],
+  ['commit', ['type', 'action', 'reason', 'confidence', 'day']],
+  ['reveal', ['type']]
+])
+
+// The public state plus the calendar facts that the journal and planner need.
+function trace(draft, events, day) {
+  validateDraft(draft)
+  check(isDay(day), 'day')
+  const known = (rows, id) => rows.some(row => row.id === id)
+  const asked = []
+  let stage = 'history', decision = null, committedOn = null, early = false
+
+  for (const [i, raw] of list(events, 'events').entries()) {
+    const at = 'events[' + i + ']'
+    const type = own(raw, 'type')
+    check(fields.has(type), at + ' type')
+    const event = take(raw, fields.get(type), at + ' fields')
+    if (type === 'ask') {
+      check(stage === 'history', at + ' stage')
+      check(known(draft.history, event.id) && !asked.includes(event.id), at + ' question')
+      asked.push(event.id)
+    } else if (type === 'examine') {
+      check(stage === 'history', at + ' stage')
+      stage = 'exam'
+    } else if (type === 'commit') {
+      check(stage === 'exam', at + ' stage')
+      check(known(draft.actions, event.action) && known(draft.reasons, event.reason) &&
+        confidence.includes(event.confidence), at + ' selection')
+      check(isDay(event.day) && event.day <= day, at + ' day')
+      decision = { action: event.action, reason: event.reason, confidence: event.confidence }
+      committedOn = event.day
+      // Without a delay the visit is never pending, so no reveal event can follow.
+      stage = draft.delayDays ? 'pending' : 'revealed'
+    } else {
+      check(stage === 'pending', at + ' stage')
+      stage = 'revealed'
+      early = true
+    }
+  }
+  if (stage === 'pending' && day - committedOn >= draft.delayDays) stage = 'revealed'
+
+  return freeze({
+    state: { id: draft.id, stage, asked, decision },
+    committedOn, early, dueOn: decision && committedOn + draft.delayDays
+  })
+}
+
+const replay = (draft, events, day) => trace(draft, events, day).state
+
+// Adds one learner event as emitted by the UI and returns a new log. The commit day is stamped here.
+// Reveal events carry no day, so only this step can tell that a result was already due.
+function append(draft, events, event, day) {
+  const { stage } = replay(draft, events, day)
+  const type = own(event, 'type')
+  check(type !== 'reveal' || stage === 'pending', 'event stage')
+  const next = type === 'commit'
+    ? { ...take(event, fields.get(type).slice(0, -1), 'event fields'), day }
+    : event
+  const log = [...events, next]
+  replay(draft, log, day)
+  return freeze(log.map(row => ({ ...row })))
+}
+return { trace, replay, append }
+})()
+
+// engine/journal.mjs
+const unit17 = (() => {
+const { validatePack } = unit0
+const { trace } = unit16
+const { check, freeze, isDay, list, options, take } = unit15
+
+const finished = row => row.state.stage === 'revealed'
+
+// Optional caller knowledge: which drafts show the same lesion, and a neutral subject code for mixing.
+function readLinks(pack, links) {
+  const known = new Map()
+  for (const [i, raw] of list(links, 'links').entries()) {
+    const row = take(raw, ['id', 'lesion', 'subject'], 'links[' + i + ']')
+    const text = value => typeof value === 'string' && value.trim() !== ''
+    check(pack.some(d => d.id === row.id) && !known.has(row.id) && text(row.lesion) &&
+      (row.subject === null || text(row.subject)), 'links[' + i + ']')
+    known.set(row.id, row)
+  }
+  return {
+    lesionOf: id => known.get(id)?.lesion ?? id,
+    subjectOf: id => known.get(id)?.subject ?? null
+  }
+}
+
+// Replays every visit from raw events. Internal: rows hold drafts and must not reach a learner view.
+function readJournal(pack, visits, day, { lesionOf }) {
+  check(isDay(day), 'day')
+  const rows = []
+  for (const [visit, raw] of list(visits, 'visits').entries()) {
+    const at = 'visits[' + visit + ']'
+    const { id, version, openedOn, events } = take(raw, ['id', 'version', 'openedOn', 'events'], at)
+    const draft = pack.find(d => d.id === id)
+    check(draft && draft.version === version, at + ' draft')
+    check(isDay(openedOn) && openedOn <= day && openedOn >= (rows.at(-1)?.openedOn ?? 0), at + ' day')
+    const row = { visit, draft, openedOn, lesion: lesionOf(id), ...trace(draft, events, day) }
+    check(row.committedOn === null || row.committedOn >= openedOn, at + ' commit day')
+    // A lesion returns only after its previous result could have been open.
+    const before = rows.filter(r => r.lesion === row.lesion)
+    check(before.every(r => r.state.decision && (r.early ? r.committedOn : r.dueOn) <= openedOn),
+      at + ' overlaps an open visit')
+    rows.push({ ...row, exposure: before.length ? 'repeat' : 'first' })
+  }
+  return rows
+}
+
+function open(input, defaults = {}) {
+  const o = options(input, ['pack', 'visits', 'day'], { links: [], ...defaults })
+  validatePack(o.pack)
+  const links = readLinks(o.pack, o.links)
+  return { ...o, ...links, rows: readJournal(o.pack, o.visits, o.day, links) }
+}
+
+const byDay = key => (a, b) => a[key] - b[key] || a.visit - b.visit
+
+// Committed decisions in calendar order, as ids. Texts come from viewFor, which guards the stage.
+function decisionHistory(input) {
+  return freeze(open(input).rows.filter(r => r.state.decision).sort(byDay('committedOn')).map(r => ({
+    visit: r.visit, id: r.draft.id, version: r.draft.version, exposure: r.exposure,
+    openedOn: r.openedOn, decidedOn: r.committedOn,
+    // What the learner opened. Events do not record what was noticed.
+    observation: { asked: r.state.asked, examined: true },
+    // Contract v1 has no event for a differential or working diagnosis, so none is inferred.
+    interpretation: null,
+    action: r.state.decision.action,
+    rationale: r.state.decision.reason,
+    confidence: r.state.decision.confidence,
+    // An early reveal has no day of its own in contract v1.
+    result: {
+      status: finished(r) ? 'available' : 'waiting', dueOn: r.dueOn,
+      opened: r.early ? 'early' : finished(r) ? 'scheduled' : null
+    }
+  })))
+}
+
+// Results still under way, and those that arrived on schedule after the day of the last look.
+function inbox(input) {
+  const { rows, day, since } = open(input, { since: null })
+  check(since === null || (isDay(since) && since <= day), 'since')
+  const item = r => ({ visit: r.visit, id: r.draft.id, decidedOn: r.committedOn, dueOn: r.dueOn })
+  const committed = rows.filter(r => r.state.decision && !r.early).sort(byDay('dueOn'))
+  return freeze({
+    waiting: committed.filter(r => !finished(r)).map(item),
+    arrived: committed.filter(r => finished(r) && (since === null || r.dueOn > since)).map(item)
+  })
+}
+return { finished, readLinks, readJournal, open, decisionHistory, inbox }
+})()
+
+// engine/second-look.mjs
+const unit18 = (() => {
+const { languages, validatePack, viewFor } = unit0
+const { check, ids } = unit15
+
+// The next visit follows the stated reason, not the chosen action. Pack order settles ties.
+function suggest(pack, state, excludedIds) {
+  validatePack(pack)
+  const excluded = new Set(ids(excludedIds, 'excludedIds'))
+  const current = pack.find(d => d.id === state?.id)
+  check(current, 'state id')
+  // The shared projection validates the state and returns a clean copy of the decision.
+  const { decision } = viewFor(current, state, languages[0])
+  if (!decision) return null
+  const { nextSkill } = current.reasons.find(r => r.id === decision.reason)
+  const open = pack.filter(d => d.id !== current.id && !excluded.has(d.id))
+  return (open.find(d => d.skill === nextSkill) ?? open[0])?.id ?? null
+}
+return { suggest }
+})()
+
+// pilot/session.mjs
+const unit19 = (() => {
+// One visit per hypothetical case. Persist identifiers and events only, scoped to this tab.
+const { simulations } = unit14
+const { validatePack, viewFor } = unit0
+const { append, trace } = unit16
+const { decisionHistory } = unit17
+const { suggest } = unit18
+
+const pack = validatePack(simulations)
+const drafts = new Map(pack.map(d => [d.id, d]))
+if (pack.some(d => d.kind !== 'simulation')) throw new TypeError('Unexpected draft kind')
+
+const fresh = () => ({ day: 0, visits: [], seen: [] })
+
+function restore(raw) {
+  const data = JSON.parse(raw)
+  if (!data || Object.keys(data).sort().join() !== 'day,seen,visits' ||
+      !Array.isArray(data.visits) || data.visits.length > pack.length ||
+      new Set(data.visits.map(v => v.id)).size !== data.visits.length ||
+      !Array.isArray(data.seen) || new Set(data.seen).size !== data.seen.length ||
+      data.day > Number.MAX_SAFE_INTEGER - 91) throw new TypeError('Invalid session')
+  const available = decisionHistory({ pack, day: data.day, visits: data.visits })
+    .filter(d => d.result.status === 'available')
+  if (!data.seen.every(id => available.some(d => d.id === id))) throw new TypeError('Invalid receipt')
+  return data
+}
+
+function inspect(session, id) {
+  const d = drafts.get(id)
+  const visit = session.visits.find(v => v.id === id)
+  return trace(d, visit?.events ?? [], session.day)
+}
+
+function model(session, id, lang) {
+  return viewFor(drafts.get(id), inspect(session, id).state, lang)
+}
+
+function record(session, id, event) {
+  const draft = drafts.get(id)
+  const visits = session.visits.slice()
+  let index = visits.findIndex(v => v.id === id)
+  if (index === -1) {
+    index = visits.length
+    visits.push({ id, version: draft.version, openedOn: session.day, events: [] })
+  }
+  const previous = visits[index]
+  visits[index] = { ...previous, events: append(draft, previous.events, event, session.day) }
+  return { ...session, visits }
+}
+
+function acknowledge(session, id) {
+  if (inspect(session, id).state.stage !== 'revealed' || session.seen.includes(id)) return session
+  return { ...session, seen: [...session.seen, id] }
+}
+
+function nextId(session, id) {
+  return suggest(pack, inspect(session, id).state, session.visits.map(v => v.id))
+}
+
+function queue(session, lang) {
+  return pack.map(d => {
+    const { state, dueOn } = inspect(session, d.id)
+    const group = state.stage === 'revealed' ? (session.seen.includes(d.id) ? 'read' : 'ready')
+      : state.stage === 'pending' ? 'waiting' : state.asked.length || state.stage === 'exam' ? 'resume' : 'new'
+    return { id: d.id, complaint: d.complaint[lang].split(' · ').slice(1).join(' · ') || d.complaint[lang],
+      group, dueOn: group === 'waiting' ? dueOn : null }
+  })
+}
+return { fresh, restore, model, record, acknowledge, nextId, queue }
+})()
+
+// ui/labels.mjs
+const unit20 = (() => {
+// Natural DE / TR / EN UI labels for Docutis Sprechstunde.
+// Node-safe module: no top-level browser globals.
+
+const STAGES = Object.freeze(['history', 'exam', 'pending', 'revealed'])
+const CONFIDENCE_CODES = Object.freeze(['low', 'medium', 'high'])
+
+const LABELS = Object.freeze({
+  de: {
+    moduleTitle: 'Sprechstunde',
+    stages: {
+      history: 'Anamnese',
+      exam: 'Untersuchung',
+      pending: 'Rückmeldung',
+      revealed: 'Auflösung'
+    },
+    stageAria: 'Besuchsphase',
+    noticeFixture: 'Übungsentwurf · Kein echter Patientenfall · Ärztliche Prüfung ausstehend',
+    noticeSimulation: 'Simulationsentwurf · Nur zu Fortbildungszwecken · Ärztliche Prüfung ausstehend',
+    complaintLabel: 'Anlass des Besuchs',
+    historyHeading: 'Gezielte Anamnese',
+    historyCount: (asked, total) => `${asked} von ${total} Fragen gestellt`,
+    askAction: 'Fragen',
+    askedState: 'Beantwortet',
+    proceedToExam: 'Zur Untersuchung',
+    examHeading: 'Klinischer Befund',
+    anamnesisReview: (count) => count > 0 ? `Bisherige Anamnese (${count})` : 'Anamnese (keine Fragen gestellt)',
+    noQuestionsAsked: 'In der Anamnese wurden keine Fragen gestellt.',
+    viewerSlotLabel: 'Bildansicht (vorbereitet)',
+    viewerSlotNote: 'In diesem Textentwurf ist kein klinisches Foto hinterlegt. Geprüfte Aufnahmen werden später über den gemeinsamen Docutis-Viewer eingebunden.',
+    decisionHeading: 'Klinische Einschätzung',
+    actionLegend: 'Nächster Schritt',
+    reasonLegend: 'Wichtigste Begründung',
+    confidenceLegend: 'Sicherheit der Einschätzung',
+    confidence: {
+      low: 'Unsicher',
+      medium: 'Mittel',
+      high: 'Sicher'
+    },
+    commitHint: 'Bitte Schritt, Begründung und Sicherheit wählen.',
+    commitAction: 'Einschätzung festlegen',
+    pendingHeading: 'Einschätzung festgehalten',
+    reflectionHeading: 'Kurze Reflexion',
+    delayLabel: 'Vorgesehene Rückmeldezeit im Fall',
+    formatDelay: (days) => days === 0
+      ? 'Sofort verfügbar'
+      : days === 1
+        ? '1 Tag (ursprünglicher Abstand)'
+        : `${days} Tage (ursprünglicher Abstand)`,
+    delayNote: 'Das Ergebnis ist Teil des Fallszenarios und folgt nicht zwingend aus dem gewählten Schritt.',
+    revealAction: 'Ergebnis jetzt öffnen',
+    revealedHeading: 'Fallbesprechung',
+    yourDecisionHeading: 'Ihre vorherige Einschätzung',
+    chosenActionLabel: 'Vorgehen',
+    chosenReasonLabel: 'Begründung',
+    chosenConfidenceLabel: 'Sicherheit',
+    resultHeading: 'Einordnung',
+    scenarioNote: 'Diese Einordnung gehört zum Fallszenario und hängt nicht von Ihrer vorherigen Auswahl ab.',
+    sourcesHeading: 'Quellen',
+    notesReview: 'Anamnese und Befund nachlesen',
+    completedBadge: 'Besuch abgeschlossen',
+    nextPatientAction: 'Nächster Besuch',
+    waitingRoom: {
+      heading: 'Wartezimmer',
+      subtitle: 'Vorschau mit Übungsfällen · Keine Terminplanung oder Speicherung',
+      newVisits: 'Neue Vorstellungen',
+      pendingResults: 'Offene Rückmeldungen',
+      followUps: 'Kontrolltermine',
+      openVisit: 'Aufrufen',
+      emptyGroup: 'Keine Einträge'
+    }
+  },
+  tr: {
+    moduleTitle: 'Poliklinik',
+    stages: {
+      history: 'Anamnez',
+      exam: 'Muayene',
+      pending: 'Değerlendirme',
+      revealed: 'Sonuç'
+    },
+    stageAria: 'Görüşme aşaması',
+    noticeFixture: 'Alıştırma taslağı · Gerçek hasta kaydı değildir · Hekim incelemesi bekleniyor',
+    noticeSimulation: 'Simülasyon taslağı · Yalnızca eğitim amaçlıdır · Hekim incelemesi bekleniyor',
+    complaintLabel: 'Başvuru nedeni',
+    historyHeading: 'Hedefe yönelik anamnez',
+    historyCount: (asked, total) => `${total} sorudan ${asked} tanesi soruldu`,
+    askAction: 'Sor',
+    askedState: 'Yanıtlandı',
+    proceedToExam: 'Muayeneye geç',
+    examHeading: 'Klinik muayene',
+    anamnesisReview: (count) => count > 0 ? `Anamnez notları (${count})` : 'Anamnez (soru sorulmadı)',
+    noQuestionsAsked: 'Anamnez aşamasında soru sorulmadı.',
+    viewerSlotLabel: 'Görüntü alanı (hazır)',
+    viewerSlotNote: 'Bu metin taslağında klinik fotoğraf yer almaz. Onaylı görseller ileride ortak Docutis görüntüleyicisi ile açılacaktır.',
+    decisionHeading: 'Klinik karar',
+    actionLegend: 'Sonraki adım',
+    reasonLegend: 'Temel gerekçe',
+    confidenceLegend: 'Karar güven düzeyi',
+    confidence: {
+      low: 'Düşük',
+      medium: 'Orta',
+      high: 'Yüksek'
+    },
+    commitHint: 'Devam etmek için adım, gerekçe ve güven düzeyini seçin.',
+    commitAction: 'Kararı onayla',
+    pendingHeading: 'Karar kaydedildi',
+    reflectionHeading: 'Kısa değerlendirme',
+    delayLabel: 'Senaryoda öngörülen bekleme süresi',
+    formatDelay: (days) => days === 0
+      ? 'Hemen açılabilir'
+      : `${days} gün (başlangıç süresi)`,
+    delayNote: 'Sonuç, senaryonun kendisine aittir ve seçtiğiniz adımdan doğrudan kaynaklanmak zorunda değildir.',
+    revealAction: 'Sonucu şimdi aç',
+    revealedHeading: 'Vaka değerlendirmesi',
+    yourDecisionHeading: 'Önceki kararınız',
+    chosenActionLabel: 'Seçilen adım',
+    chosenReasonLabel: 'Gerekçe',
+    chosenConfidenceLabel: 'Güven düzeyi',
+    resultHeading: 'Klinik yorum',
+    scenarioNote: 'Bu değerlendirme senaryoya aittir; önceki seçiminize göre değişmez.',
+    sourcesHeading: 'Kaynaklar',
+    notesReview: 'Anamnez ve muayene notları',
+    completedBadge: 'Görüşme tamamlandı',
+    nextPatientAction: 'Sonraki görüşme',
+    waitingRoom: {
+      heading: 'Bekleme odası',
+      subtitle: 'Alıştırma önizlemesi · Randevu planlaması veya kalıcı kayıt yoktur',
+      newVisits: 'Yeni başvurular',
+      pendingResults: 'Bekleyen sonuçlar',
+      followUps: 'Kontrol randevuları',
+      openVisit: 'Görüşmeye al',
+      emptyGroup: 'Kayıt yok'
+    }
+  },
+  en: {
+    moduleTitle: 'Clinic',
+    stages: {
+      history: 'History',
+      exam: 'Exam',
+      pending: 'Pending',
+      revealed: 'Result'
+    },
+    stageAria: 'Encounter stage',
+    noticeFixture: 'Practice draft · Not a real patient record · Clinician review required',
+    noticeSimulation: 'Simulation draft · Educational use only · Clinician review required',
+    complaintLabel: 'Presenting reason',
+    historyHeading: 'Focused history',
+    historyCount: (asked, total) => `${asked} of ${total} questions asked`,
+    askAction: 'Ask',
+    askedState: 'Answered',
+    proceedToExam: 'Proceed to examination',
+    examHeading: 'Clinical examination',
+    anamnesisReview: (count) => count > 0 ? `History notes (${count})` : 'History (no questions asked)',
+    noQuestionsAsked: 'No history questions were asked.',
+    viewerSlotLabel: 'Image viewer slot',
+    viewerSlotNote: 'No clinical photograph is attached to this text draft. Clinician-approved imagery will mount here via the shared Docutis viewer.',
+    decisionHeading: 'Clinical decision',
+    actionLegend: 'Next step',
+    reasonLegend: 'Primary rationale',
+    confidenceLegend: 'Confidence level',
+    confidence: {
+      low: 'Low',
+      medium: 'Moderate',
+      high: 'High'
+    },
+    commitHint: 'Select a next step, rationale, and confidence level.',
+    commitAction: 'Commit decision',
+    pendingHeading: 'Decision recorded',
+    reflectionHeading: 'Immediate reflection',
+    delayLabel: 'Scheduled scenario delay',
+    formatDelay: (days) => days === 0
+      ? 'Available immediately'
+      : days === 1
+        ? '1 day (original delay)'
+        : `${days} days (original delay)`,
+    delayNote: 'The result belongs to the scenario and does not necessarily follow from your chosen step.',
+    revealAction: 'Open result now',
+    revealedHeading: 'Case discussion',
+    yourDecisionHeading: 'Your previous decision',
+    chosenActionLabel: 'Next step',
+    chosenReasonLabel: 'Rationale',
+    chosenConfidenceLabel: 'Confidence',
+    resultHeading: 'Discussion',
+    scenarioNote: 'This discussion belongs to the scenario and is independent of your selected step.',
+    sourcesHeading: 'References',
+    notesReview: 'Review history and examination',
+    completedBadge: 'Visit complete',
+    nextPatientAction: 'Next patient',
+    waitingRoom: {
+      heading: 'Waiting room',
+      subtitle: 'Practice fixture preview · No scheduling engine or saved data',
+      newVisits: 'New visits',
+      pendingResults: 'Pending results',
+      followUps: 'Follow-up appointments',
+      openVisit: 'See patient',
+      emptyGroup: 'No visits'
+    }
+  }
+})
+
+function getLabels(lang) {
+  return LABELS[lang] || LABELS.de
+}
+return { STAGES, CONFIDENCE_CODES, getLabels }
+})()
+
+// ui/index.mjs
+const unit21 = (() => {
+// Docutis Sprechstunde UI component.
+// Node-safe ES module: zero top-level browser globals or storage access.
+// Renders strictly projected model fields from shared/contract.mjs viewFor().
+
+const { CONFIDENCE_CODES, STAGES, getLabels } = unit20
+
+const activeCleanups = new WeakMap()
+
+function el(doc, tag, attrs, text) {
+  const node = doc.createElement(tag)
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue
+      if (v === true) node.setAttribute(k, '')
+      else node.setAttribute(k, String(v))
+    }
+  }
+  if (typeof text === 'string') node.textContent = text
+  return node
+}
+
+function findLabel(list, id) {
+  if (!Array.isArray(list)) return ''
+  const item = list.find(entry => entry && entry.id === id)
+  return item && typeof item.label === 'string' ? item.label : ''
+}
+
+function isSafeHttpsUrl(value) {
+  if (typeof value !== 'string' || !value.startsWith('https://')) return false
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === 'https:' && Boolean(parsed.hostname) && !parsed.username && !parsed.password
+  } catch {
+    return false
+  }
+}
+
+function formatSourceLabel(url) {
+  try {
+    const parsed = new URL(url)
+    const path = parsed.pathname && parsed.pathname !== '/' ? parsed.pathname : ''
+    return parsed.hostname + path
+  } catch {
+    return url
+  }
+}
+
+function buildStageBar(doc, stage, t) {
+  const nav = el(doc, 'nav', { class: 'sp-stages', 'aria-label': t.stageAria })
+  const list = el(doc, 'ol', { class: 'sp-stage-list' })
+  const currentIndex = STAGES.indexOf(stage)
+
+  STAGES.forEach((key, index) => {
+    const state = index < currentIndex ? 'done' : index === currentIndex ? 'current' : 'upcoming'
+    const li = el(doc, 'li', {
+      class: `sp-stage-item sp-stage-${state}`,
+      'aria-current': index === currentIndex ? 'step' : null
+    })
+    li.appendChild(el(doc, 'span', { class: 'sp-stage-dot', 'aria-hidden': 'true' }))
+    li.appendChild(el(doc, 'span', { class: 'sp-stage-label' }, t.stages[key]))
+    list.appendChild(li)
+  })
+
+  nav.appendChild(list)
+  return nav
+}
+
+function buildHeader(doc, model, t) {
+  const header = el(doc, 'header', { class: 'sp-header' })
+  const noticeText = model.kind === 'simulation' ? t.noticeSimulation : t.noticeFixture
+  header.appendChild(el(doc, 'p', { class: 'sp-notice', role: 'note' }, noticeText))
+  header.appendChild(buildStageBar(doc, model.stage, t))
+
+  const complaintWrap = el(doc, 'div', { class: 'sp-complaint' })
+  complaintWrap.appendChild(el(doc, 'p', { class: 'sp-eyebrow' }, t.complaintLabel))
+  complaintWrap.appendChild(el(doc, 'h1', { class: 'sp-title' }, model.complaint))
+  header.appendChild(complaintWrap)
+  return header
+}
+
+function buildHistorySummaryDetails(doc, history, t, openByDefault = false) {
+  const answered = Array.isArray(history)
+    ? history.filter(q => q && typeof q.answer === 'string')
+    : []
+  const details = el(doc, 'details', { class: 'sp-disclosure sp-compact-review', open: openByDefault })
+  details.appendChild(el(doc, 'summary', { class: 'sp-disclosure-summary' }, t.anamnesisReview(answered.length)))
+
+  const body = el(doc, 'div', { class: 'sp-disclosure-body' })
+  if (!answered.length) {
+    body.appendChild(el(doc, 'p', { class: 'sp-muted' }, t.noQuestionsAsked))
+  } else {
+    const dl = el(doc, 'dl', { class: 'sp-qa-summary' })
+    for (const item of answered) {
+      dl.appendChild(el(doc, 'dt', null, item.question))
+      dl.appendChild(el(doc, 'dd', null, item.answer))
+    }
+    body.appendChild(dl)
+  }
+  details.appendChild(body)
+  return details
+}
+
+function buildDecisionRecap(doc, model, t) {
+  const section = el(doc, 'section', { class: 'sp-recap', 'aria-label': t.yourDecisionHeading })
+  section.appendChild(el(doc, 'h2', { class: 'sp-section-heading' }, t.yourDecisionHeading))
+
+  const dl = el(doc, 'dl', { class: 'sp-recap-list' })
+  const rows = [
+    [t.chosenActionLabel, findLabel(model.actions, model.decision?.action)],
+    [t.chosenReasonLabel, findLabel(model.reasons, model.decision?.reason)],
+    [t.chosenConfidenceLabel, t.confidence[model.decision?.confidence] || '']
+  ]
+  for (const [label, value] of rows) {
+    const row = el(doc, 'div', { class: 'sp-recap-row' })
+    row.appendChild(el(doc, 'dt', null, label))
+    row.appendChild(el(doc, 'dd', null, value))
+    dl.appendChild(row)
+  }
+  section.appendChild(dl)
+  return section
+}
+
+function buildStickyBar(doc, button) {
+  const bar = el(doc, 'div', { class: 'sp-action-bar' })
+  bar.appendChild(button)
+  return bar
+}
+
+function renderHistoryStage(doc, model, t, emit, listen) {
+  const frag = doc.createDocumentFragment()
+  const main = el(doc, 'div', { class: 'sp-body' })
+  const history = Array.isArray(model.history) ? model.history : []
+  const askedCount = history.filter(q => q && typeof q.answer === 'string').length
+
+  const section = el(doc, 'section', { class: 'sp-section', 'aria-labelledby': 'sp-history-heading' })
+  const head = el(doc, 'div', { class: 'sp-section-head' })
+  head.appendChild(el(doc, 'h2', { class: 'sp-section-heading', id: 'sp-history-heading' }, t.historyHeading))
+  head.appendChild(el(doc, 'span', { class: 'sp-meta', 'aria-live': 'polite' }, t.historyCount(askedCount, history.length)))
+  section.appendChild(head)
+
+  const list = el(doc, 'ul', { class: 'sp-question-list' })
+  for (const item of history) {
+    if (!item || typeof item.id !== 'string' || typeof item.question !== 'string') continue
+    const li = el(doc, 'li', { class: 'sp-question-item' })
+    const hasAnswer = typeof item.answer === 'string'
+
+    if (hasAnswer) {
+      const details = el(doc, 'details', { class: 'sp-disclosure sp-answered', open: true })
+      const summary = el(doc, 'summary', { class: 'sp-disclosure-summary' })
+      summary.appendChild(el(doc, 'span', { class: 'sp-question-text' }, item.question))
+      summary.appendChild(el(doc, 'span', { class: 'sp-state-text' }, t.askedState))
+      details.appendChild(summary)
+
+      const answerBox = el(doc, 'div', { class: 'sp-answer-body' })
+      answerBox.appendChild(el(doc, 'p', null, item.answer))
+      details.appendChild(answerBox)
+      li.appendChild(details)
+    } else {
+      const btn = el(doc, 'button', {
+        type: 'button',
+        class: 'sp-ask-btn'
+      })
+      btn.appendChild(el(doc, 'span', { class: 'sp-question-text' }, item.question))
+      btn.appendChild(el(doc, 'span', { class: 'sp-ask-cue', 'aria-hidden': 'true' }, t.askAction))
+      listen(btn, 'click', () => {
+        emit({ type: 'ask', id: item.id })
+      })
+      li.appendChild(btn)
+    }
+    list.appendChild(li)
+  }
+
+  section.appendChild(list)
+  main.appendChild(section)
+  frag.appendChild(main)
+
+  const primaryBtn = el(doc, 'button', { type: 'button', class: 'sp-primary-btn' }, t.proceedToExam)
+  listen(primaryBtn, 'click', () => {
+    emit({ type: 'examine' })
+  })
+  frag.appendChild(buildStickyBar(doc, primaryBtn))
+  return frag
+}
+
+function buildRadioFieldset(doc, legendText, groupName, options, onChange, listen, variant = 'list') {
+  const fieldset = el(doc, 'fieldset', { class: `sp-fieldset sp-fieldset-${variant}` })
+  fieldset.appendChild(el(doc, 'legend', { class: 'sp-legend' }, legendText))
+  const group = el(doc, 'div', { class: variant === 'segmented' ? 'sp-segmented' : 'sp-option-list' })
+
+  for (const opt of options) {
+    const label = el(doc, 'label', { class: variant === 'segmented' ? 'sp-segment' : 'sp-option' })
+    const input = el(doc, 'input', {
+      type: 'radio',
+      name: groupName,
+      value: opt.id,
+      class: 'sp-radio-input'
+    })
+    listen(input, 'change', () => {
+      if (input.checked) onChange(opt.id)
+    })
+    label.appendChild(input)
+    label.appendChild(el(doc, 'span', { class: 'sp-option-label' }, opt.label))
+    group.appendChild(label)
+  }
+
+  fieldset.appendChild(group)
+  return fieldset
+}
+
+function renderExamStage(doc, model, t, emit, listen) {
+  const frag = doc.createDocumentFragment()
+  const form = el(doc, 'form', { class: 'sp-form', novalidate: true })
+  const main = el(doc, 'div', { class: 'sp-body' })
+
+  // Collapsible history recap (closed by default to keep mobile focus on exam)
+  main.appendChild(buildHistorySummaryDetails(doc, model.history, t, false))
+
+  // Examination findings + future shared-viewer integration slot
+  const examSection = el(doc, 'section', { class: 'sp-section', 'aria-labelledby': 'sp-exam-heading' })
+  examSection.appendChild(el(doc, 'h2', { class: 'sp-section-heading', id: 'sp-exam-heading' }, t.examHeading))
+  examSection.appendChild(el(doc, 'p', { class: 'sp-prose' }, model.exam || ''))
+
+  const viewerSlot = el(doc, 'div', {
+    class: 'sp-viewer-slot',
+    'data-sp-viewer-slot': 'exam',
+    role: 'region',
+    'aria-label': t.viewerSlotLabel
+  })
+  viewerSlot.appendChild(el(doc, 'p', { class: 'sp-viewer-slot-title' }, t.viewerSlotLabel))
+  viewerSlot.appendChild(el(doc, 'p', { class: 'sp-viewer-slot-note' }, t.viewerSlotNote))
+  examSection.appendChild(viewerSlot)
+  main.appendChild(examSection)
+
+  // Decision form: action, rationale, three-level confidence
+  const decisionSection = el(doc, 'section', { class: 'sp-section', 'aria-labelledby': 'sp-decision-heading' })
+  decisionSection.appendChild(el(doc, 'h2', { class: 'sp-section-heading', id: 'sp-decision-heading' }, t.decisionHeading))
+
+  const selected = { action: null, reason: null, confidence: null }
+  const hint = el(doc, 'p', { class: 'sp-hint', role: 'status', 'aria-live': 'polite' }, '')
+  const submitBtn = el(doc, 'button', {
+    type: 'submit',
+    class: 'sp-primary-btn',
+    disabled: true
+  }, t.commitAction)
+
+  const syncSubmitState = () => {
+    const ready = Boolean(selected.action && selected.reason && selected.confidence)
+    submitBtn.disabled = !ready
+    if (ready) hint.textContent = ''
+  }
+
+  const radioPrefix = `sp-${model.id || 'visit'}`
+  const actions = Array.isArray(model.actions) ? model.actions : []
+  const reasons = Array.isArray(model.reasons) ? model.reasons : []
+  const confidenceOptions = CONFIDENCE_CODES.map(code => ({ id: code, label: t.confidence[code] }))
+
+  decisionSection.appendChild(buildRadioFieldset(doc, t.actionLegend, `${radioPrefix}-action`, actions, (val) => {
+    selected.action = val
+    syncSubmitState()
+  }, listen, 'list'))
+
+  decisionSection.appendChild(buildRadioFieldset(doc, t.reasonLegend, `${radioPrefix}-reason`, reasons, (val) => {
+    selected.reason = val
+    syncSubmitState()
+  }, listen, 'list'))
+
+  decisionSection.appendChild(buildRadioFieldset(doc, t.confidenceLegend, `${radioPrefix}-confidence`, confidenceOptions, (val) => {
+    selected.confidence = val
+    syncSubmitState()
+  }, listen, 'segmented'))
+
+  decisionSection.appendChild(hint)
+  main.appendChild(decisionSection)
+
+  listen(form, 'submit', (event) => {
+    event.preventDefault()
+    if (!selected.action || !selected.reason || !selected.confidence) {
+      hint.textContent = t.commitHint
+      return
+    }
+    // Contract: omit `day` from commit event; caller/engine owns calendar day.
+    emit({
+      type: 'commit',
+      action: selected.action,
+      reason: selected.reason,
+      confidence: selected.confidence
+    })
+  })
+
+  form.appendChild(main)
+  form.appendChild(buildStickyBar(doc, submitBtn))
+  frag.appendChild(form)
+  return frag
+}
+
+function renderPendingStage(doc, model, t, emit, listen) {
+  const frag = doc.createDocumentFragment()
+  const main = el(doc, 'div', { class: 'sp-body' })
+
+  const reflection = el(doc, 'section', { class: 'sp-section sp-reflection', 'aria-labelledby': 'sp-reflection-heading' })
+  reflection.appendChild(el(doc, 'h2', { class: 'sp-section-heading', id: 'sp-reflection-heading' }, t.reflectionHeading))
+  reflection.appendChild(el(doc, 'p', { class: 'sp-reflection-prompt' }, model.feedback || ''))
+  main.appendChild(reflection)
+
+  main.appendChild(buildDecisionRecap(doc, model, t))
+
+  const delaySection = el(doc, 'section', { class: 'sp-section sp-delay-panel', 'aria-label': t.delayLabel })
+  const delayRow = el(doc, 'div', { class: 'sp-delay-row' })
+  delayRow.appendChild(el(doc, 'span', { class: 'sp-eyebrow' }, t.delayLabel))
+  const delayVal = Number.isInteger(model.delayDays) ? t.formatDelay(model.delayDays) : ''
+  delayRow.appendChild(el(doc, 'strong', { class: 'sp-delay-value' }, delayVal))
+  delaySection.appendChild(delayRow)
+  delaySection.appendChild(el(doc, 'p', { class: 'sp-muted' }, t.delayNote))
+  main.appendChild(delaySection)
+
+  frag.appendChild(main)
+
+  const revealBtn = el(doc, 'button', { type: 'button', class: 'sp-primary-btn' }, t.revealAction)
+  listen(revealBtn, 'click', () => {
+    emit({ type: 'reveal' })
+  })
+  frag.appendChild(buildStickyBar(doc, revealBtn))
+  return frag
+}
+
+function renderRevealedStage(doc, model, t, emit, listen) {
+  const frag = doc.createDocumentFragment()
+  const main = el(doc, 'div', { class: 'sp-body' })
+
+  // Compact visit completion indicator
+  const statusLine = el(doc, 'p', { class: 'sp-complete-line', role: 'status' })
+  statusLine.appendChild(el(doc, 'span', { class: 'sp-complete-dot', 'aria-hidden': 'true' }))
+  statusLine.appendChild(el(doc, 'span', null, t.completedBadge))
+  main.appendChild(statusLine)
+
+  // Revealed result discussion
+  const resultSection = el(doc, 'section', { class: 'sp-section sp-result-panel', 'aria-labelledby': 'sp-result-heading' })
+  resultSection.appendChild(el(doc, 'h2', { class: 'sp-section-heading', id: 'sp-result-heading' }, t.resultHeading))
+  resultSection.appendChild(el(doc, 'p', { class: 'sp-prose' }, model.result || ''))
+  resultSection.appendChild(el(doc, 'p', { class: 'sp-muted' }, t.scenarioNote))
+  main.appendChild(resultSection)
+
+  // Learner's previous decision and rationale for comparison
+  main.appendChild(buildDecisionRecap(doc, model, t))
+
+  // Immediate reflection prompt reminder
+  if (typeof model.feedback === 'string' && model.feedback.trim()) {
+    const refl = el(doc, 'section', { class: 'sp-section sp-reflection-compact', 'aria-label': t.reflectionHeading })
+    refl.appendChild(el(doc, 'p', { class: 'sp-eyebrow' }, t.reflectionHeading))
+    refl.appendChild(el(doc, 'p', { class: 'sp-prose' }, model.feedback))
+    main.appendChild(refl)
+  }
+
+  // Sources: strictly available ONLY after reveal
+  const safeSources = Array.isArray(model.sources) ? model.sources.filter(isSafeHttpsUrl) : []
+  if (safeSources.length > 0) {
+    const sourcesSection = el(doc, 'section', { class: 'sp-section', 'aria-labelledby': 'sp-sources-heading' })
+    sourcesSection.appendChild(el(doc, 'h2', { class: 'sp-section-heading', id: 'sp-sources-heading' }, t.sourcesHeading))
+    const ul = el(doc, 'ul', { class: 'sp-source-list' })
+    for (const url of safeSources) {
+      const li = el(doc, 'li', null)
+      li.appendChild(el(doc, 'a', {
+        href: url,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        class: 'sp-source-link'
+      }, formatSourceLabel(url)))
+      ul.appendChild(li)
+    }
+    sourcesSection.appendChild(ul)
+    main.appendChild(sourcesSection)
+  }
+
+  // Compact collapsible notes review (anamnesis + exam)
+  const reviewDetails = el(doc, 'details', { class: 'sp-disclosure sp-compact-review' })
+  reviewDetails.appendChild(el(doc, 'summary', { class: 'sp-disclosure-summary' }, t.notesReview))
+  const reviewBody = el(doc, 'div', { class: 'sp-disclosure-body' })
+  if (typeof model.exam === 'string' && model.exam.trim()) {
+    reviewBody.appendChild(el(doc, 'p', { class: 'sp-eyebrow' }, t.examHeading))
+    reviewBody.appendChild(el(doc, 'p', { class: 'sp-prose' }, model.exam))
+  }
+  const answered = Array.isArray(model.history) ? model.history.filter(q => q && typeof q.answer === 'string') : []
+  if (answered.length) {
+    const dl = el(doc, 'dl', { class: 'sp-qa-summary' })
+    for (const item of answered) {
+      dl.appendChild(el(doc, 'dt', null, item.question))
+      dl.appendChild(el(doc, 'dd', null, item.answer))
+    }
+    reviewBody.appendChild(dl)
+  } else {
+    reviewBody.appendChild(el(doc, 'p', { class: 'sp-muted' }, t.noQuestionsAsked))
+  }
+  reviewDetails.appendChild(reviewBody)
+  main.appendChild(reviewDetails)
+
+  frag.appendChild(main)
+
+  const nextBtn = el(doc, 'button', { type: 'button', class: 'sp-primary-btn' }, t.nextPatientAction)
+  listen(nextBtn, 'click', () => {
+    emit({ type: 'next' })
+  })
+  frag.appendChild(buildStickyBar(doc, nextBtn))
+  return frag
+}
+
+/**
+ * Mounts a single projected Sprechstunde visit into `root`.
+ * Replaces any previous view and returns a cleanup function.
+ */
+function mount(root, model, emit) {
+  if (!root || typeof root.appendChild !== 'function') {
+    throw new TypeError('mount requires a valid DOM root element')
+  }
+  if (!model || typeof model !== 'object' || !STAGES.includes(model.stage)) {
+    throw new TypeError('mount requires a valid projected visit model')
+  }
+  if (typeof emit !== 'function') {
+    throw new TypeError('mount requires an emit callback function')
+  }
+
+  const previousCleanup = activeCleanups.get(root)
+  if (typeof previousCleanup === 'function') {
+    previousCleanup()
+  }
+
+  const doc = root.ownerDocument
+  const listeners = []
+  let active = true
+
+  const listen = (target, type, handler) => {
+    const wrapped = (event) => {
+      if (active) handler(event)
+    }
+    target.addEventListener(type, wrapped)
+    listeners.push([target, type, wrapped])
+  }
+
+  const safeEmit = (payload) => {
+    if (active) emit(payload)
+  }
+
+  const lang = typeof model.lang === 'string' ? model.lang : 'de'
+  const t = getLabels(lang)
+
+  root.textContent = ''
+
+  const article = el(doc, 'article', {
+    class: 'sp-root sp-encounter',
+    lang,
+    'data-sp-stage': model.stage
+  })
+
+  article.appendChild(buildHeader(doc, model, t))
+
+  if (model.stage === 'history') {
+    article.appendChild(renderHistoryStage(doc, model, t, safeEmit, listen))
+  } else if (model.stage === 'exam') {
+    article.appendChild(renderExamStage(doc, model, t, safeEmit, listen))
+  } else if (model.stage === 'pending') {
+    article.appendChild(renderPendingStage(doc, model, t, safeEmit, listen))
+  } else if (model.stage === 'revealed') {
+    article.appendChild(renderRevealedStage(doc, model, t, safeEmit, listen))
+  }
+
+  root.appendChild(article)
+
+  const cleanup = () => {
+    if (!active) return
+    active = false
+    for (const [target, type, wrapped] of listeners) {
+      target.removeEventListener(type, wrapped)
+    }
+    listeners.length = 0
+    if (article.parentNode === root) {
+      root.removeChild(article)
+    }
+    if (activeCleanups.get(root) === cleanup) {
+      activeCleanups.delete(root)
+    }
+  }
+
+  activeCleanups.set(root, cleanup)
+  return cleanup
+}
+
+/**
+ * Compact waiting-room view helper for preview / host composition.
+ * Receives only projected display items (no hidden answers or scheduling logic).
+ * Each entry: { id, bucket: 'new' | 'pending' | 'followup', complaint, stageLabel, meta? }
+ */
+function mountWaitingRoom(root, entries, lang, onSelect) {
+  if (!root || typeof root.appendChild !== 'function') {
+    throw new TypeError('mountWaitingRoom requires a valid DOM root element')
+  }
+  const previousCleanup = activeCleanups.get(root)
+  if (typeof previousCleanup === 'function') {
+    previousCleanup()
+  }
+
+  const doc = root.ownerDocument
+  const t = getLabels(lang)
+  const listeners = []
+  let active = true
+
+  root.textContent = ''
+
+  const wrapper = el(doc, 'section', {
+    class: 'sp-root sp-waiting-room',
+    lang,
+    'aria-labelledby': 'sp-wr-heading'
+  })
+
+  const header = el(doc, 'header', { class: 'sp-wr-header' })
+  header.appendChild(el(doc, 'p', { class: 'sp-notice', role: 'note' }, t.waitingRoom.subtitle))
+  header.appendChild(el(doc, 'h1', { class: 'sp-title', id: 'sp-wr-heading' }, t.waitingRoom.heading))
+  wrapper.appendChild(header)
+
+  const groups = [
+    { key: 'new', title: t.waitingRoom.newVisits },
+    { key: 'pending', title: t.waitingRoom.pendingResults },
+    { key: 'followup', title: t.waitingRoom.followUps }
+  ]
+
+  const safeEntries = Array.isArray(entries) ? entries : []
+
+  for (const group of groups) {
+    const items = safeEntries.filter(entry => entry && entry.bucket === group.key)
+    const section = el(doc, 'section', { class: 'sp-wr-group' })
+    const head = el(doc, 'div', { class: 'sp-section-head' })
+    head.appendChild(el(doc, 'h2', { class: 'sp-section-heading' }, group.title))
+    head.appendChild(el(doc, 'span', { class: 'sp-meta' }, String(items.length)))
+    section.appendChild(head)
+
+    if (!items.length) {
+      section.appendChild(el(doc, 'p', { class: 'sp-muted sp-wr-empty' }, t.waitingRoom.emptyGroup))
+    } else {
+      const list = el(doc, 'ul', { class: 'sp-wr-list' })
+      for (const item of items) {
+        const li = el(doc, 'li', null)
+        const btn = el(doc, 'button', { type: 'button', class: 'sp-wr-row' })
+        const copy = el(doc, 'span', { class: 'sp-wr-copy' })
+        copy.appendChild(el(doc, 'span', { class: 'sp-wr-complaint' }, item.complaint))
+        if (item.meta) {
+          copy.appendChild(el(doc, 'span', { class: 'sp-wr-meta' }, item.meta))
+        }
+        btn.appendChild(copy)
+        btn.appendChild(el(doc, 'span', { class: 'sp-wr-action', 'aria-hidden': 'true' }, t.waitingRoom.openVisit))
+
+        const handler = () => {
+          if (active && typeof onSelect === 'function') onSelect(item.id)
+        }
+        btn.addEventListener('click', handler)
+        listeners.push([btn, 'click', handler])
+        li.appendChild(btn)
+        list.appendChild(li)
+      }
+      section.appendChild(list)
+    }
+    wrapper.appendChild(section)
+  }
+
+  root.appendChild(wrapper)
+
+  const cleanup = () => {
+    if (!active) return
+    active = false
+    for (const [target, type, handler] of listeners) {
+      target.removeEventListener(type, handler)
+    }
+    listeners.length = 0
+    if (wrapper.parentNode === root) {
+      root.removeChild(wrapper)
+    }
+    if (activeCleanups.get(root) === cleanup) {
+      activeCleanups.delete(root)
+    }
+  }
+
+  activeCleanups.set(root, cleanup)
+  return cleanup
+}
+return { mount, mountWaitingRoom }
+})()
+
+// simulations/sim-001.companion.mjs
+const unit22 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-001', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Wie fragen Sie nach Pausen ohne Vorwurf?", "Aksayan uygulamaları suçlamadan nasıl sorarsınız?", "How would you ask about missed applications without blame?"),
+    t("Welche Befunde sprächen für eine frühere Anpassung der Therapie?", "Hangi bulgular tedaviyi daha erken değiştirmeyi düşündürür?", "Which findings would support changing treatment earlier?"),
+    t("Welche Befunde würden eher zu Rosazea oder perioraler Dermatitis passen?", "Hangi bulgular rozase veya perioral dermatitle daha uyumlu olurdu?", "Which findings would fit rosacea or perioral dermatitis better?")
+  ],
+  teachBack: {
+    prompt: t("Wie würden Sie der Kollegin den Unterschied zwischen Abholung und Anwendung erklären?", "Asistana jeli almakla düzenli kullanmak arasındaki farkı nasıl açıklarsınız?", "How would you explain the gap between collecting the gel and using it to a junior colleague?"),
+    flawedInference: t("Drei Wochen seit Abholung zählen als drei Wochen Therapie.", "Üç hafta önce almış, demek ki üç haftadır tedavi görüyor.", "Three weeks since collection means three weeks of treatment.")
+  },
+  whatIf: {
+    hypothetical: t("Angenommen, es entstehen erste Narben.", "İlk izlerin oluştuğunu varsayın.", "Suppose early scarring appears."),
+    discussion: t("Narben zu verhindern ist ein eigenes Therapieziel. Auch bei wenigen Papeln spricht das für eine frühere Überprüfung der Therapie.", "İz oluşumunu önlemek başlı başına bir tedavi hedefidir. Papül sayısı az olsa da tedavinin daha erken gözden geçirilmesini destekler.", "Preventing scars is a treatment goal in its own right. Even with few papules it supports an earlier review of treatment.")
+  },
+  befund: t("Gesicht: offene und geschlossene Komedonen, einzelne entzündliche Papeln, trockene Wangen. Narben nicht dokumentiert. Anamnestisch Gel nur punktuell angewendet, Brennen, Vermeiden von Fotos.", "Yüz: açık ve kapalı komedonlar, birkaç inflamatuvar papül, yanaklarda kuruluk. İz varlığı kaydedilmemiş. Öyküde jelin yalnızca lezyonlara sürülmesi, yanma ve fotoğraftan kaçınma.", "Face: open and closed comedones, scattered inflammatory papules, dry cheeks. Scarring not recorded. By history, gel applied to spots only, stinging, avoids photos."),
+  therapy: t("Welcher Wirkstoff ist es? Klären Sie bei Retinoiden Schwangerschaft, Kinderwunsch und Stillzeit. Welche Routine ist verträglich? Wie beurteilen Sie nach zwölf Wochen Anwendung, Wirkung und Lebensqualität?", "Etken madde hangisi? Retinoid söz konusuysa gebelik, gebelik planı ve emzirmeyi sorgulayın. Hangi uygulama düzeni tolere edilir? On ikinci haftada kullanımı, yanıtı ve yaşam kalitesini nasıl değerlendirirsiniz?", "Which ingredient is it? For retinoids, ask about pregnancy, plans for pregnancy and breastfeeding. Which routine is tolerable? How will you judge use, response and quality of life at twelve weeks?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-002.companion.mjs
+const unit23 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-002', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Welche Produktlisten und Sicherheitsdatenblätter brauchen Sie?", "Hangi ürün listelerini ve güvenlik bilgi formlarını istersiniz?", "Which product lists and safety data sheets would you request?"),
+    t("Wie prüfen Sie die berufliche Relevanz einer Sensibilisierung?", "Duyarlanmanın işle ilişkisini nasıl araştırırsınız?", "How would you assess the occupational relevance of a sensitisation?"),
+    t("Wann leiten Sie mit Einverständnis das Hautarztverfahren ein?", "Almanya’daki mesleki deri hastalığı bildirimini (Hautarztverfahren) hasta onayıyla ne zaman başlatırsınız?", "When would you start the German occupational skin disease procedure (Hautarztverfahren) with the patient’s consent?")
+  ],
+  teachBack: {
+    prompt: t("Welchen längeren Vergleichszeitraum würden Sie vorschlagen?", "Hangi daha uzun süreyi karşılaştırmayı önerirsiniz?", "What longer period away from work would you ask about before drawing that conclusion?"),
+    flawedInference: t("Am Wochenende unverändert, also nicht arbeitsbedingt.", "Hafta sonu değişmiyorsa işle ilgisi yoktur.", "No weekend improvement rules out a work contribution.")
+  },
+  whatIf: {
+    hypothetical: t("Was wäre bei zusätzlichem Fußbefall?", "Ayaklarda da lezyon olsaydı?", "What if the feet were involved too?"),
+    discussion: t("Fußbefall kommt auch beim Handekzem vor. Eine Mykose sollte trotzdem ausgeschlossen werden, besonders wenn nur eine Hand betroffen ist.", "El egzamasında ayak tutulumu da görülebilir. Yine de mantar enfeksiyonu dışlanmalıdır, özellikle tek el tutulmuşsa.", "Foot involvement also occurs in hand eczema. A fungal infection should still be excluded, especially when only one hand is affected.")
+  },
+  befund: t("Hände beidseits: Schuppung der Fingerrücken, Rhagaden der Fingerkuppen, diskretes Erythem der Handgelenke. Füße nicht dokumentiert. Anamnestisch seit fünf Monaten bei beruflicher Feuchtarbeit. Genese offen.", "Eller, iki taraflı: parmak sırtlarında skuam, parmak uçlarında ragadlar, el bileklerinde hafif eritem. Ayaklar kaydedilmemiş. Öyküde beş aydır süren yakınma ve mesleki ıslak iş. Etiyoloji belirsiz.", "Both hands: scaling of the dorsal fingers, fingertip fissures, faint wrist erythema. Feet not recorded. By history, five months’ duration with occupational wet work. Cause unresolved."),
+  therapy: t("Welches Handschuhmaterial passt zu den Stoffen im Salon und zu möglichen Allergien? Wann wird gewechselt und helfen Baumwollunterziehhandschuhe? Wie dokumentieren Sie neue Rhagaden bis zur Kontrolle?", "Hangi eldiven malzemesi salondaki maddelere ve olası alerjilere uygun? Ne zaman değiştirilmeli, altına pamuklu eldiven giymek yararlı olur mu? Kontrole kadar yeni ragadlar nasıl kaydedilir?", "Which glove material suits the salon products and possible allergies? When are gloves changed, and would cotton liners help? How will new fissures be recorded until review?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-003.companion.mjs
+const unit24 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-003', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Was spricht hier für eine Infektion?", "Enfeksiyonu hangi bulgular destekliyor?", "What favours infection here?"),
+    t("Wie wirkt sich die unbekannte Wirkstärke auf Ihre Einschätzung aus?", "Kremin gücünü bilmemek yorumunuzu nasıl etkiler?", "How does the unknown steroid potency affect your interpretation?"),
+    t("Wo entnehmen Sie Schuppen und warum dort?", "Skuam örneğini nereden alırsınız, neden?", "Where would you take the scale sample, and why there?")
+  ],
+  teachBack: {
+    prompt: t("Was müsste Ihr Kollege außer dem Juckreiz berücksichtigen?", "Asistan kaşıntı dışında hangi bulguları dikkate almalı?", "Which clues besides itch should your colleague weigh?"),
+    flawedInference: t("Juckreiz bedeutet hier Ekzem.", "Kaşındığına göre bu egzama.", "The itch makes this eczema.")
+  },
+  whatIf: {
+    hypothetical: t("Angenommen, zusätzlich brechen Kopfhaare ab.", "Saçlarda da kırılma başladığını varsayın.", "Suppose scalp hairs also begin to break."),
+    discussion: t("Kopfhautbefall braucht eine eigene Abklärung. Eine Tinea capitis wird systemisch und zusätzlich topisch behandelt.", "Saçlı deri ayrıca değerlendirilmelidir. Tinea kapitiste sistemik tedaviye topikal tedavi eklenir.", "Scalp involvement needs its own work-up. Tinea capitis is treated systemically with additional topical therapy.")
+  },
+  befund: t("Unterarm einseitig, Seite nicht dokumentiert: anuläre Plaque mit randständiger Schuppung und blasserem Zentrum. Übriges Integument nicht dokumentiert. Anamnestisch Kortisoncreme unbekannter Stärke. Mykologie ausstehend.", "Ön kol, tek taraflı, taraf kaydedilmemiş: kenarı skuamlı, ortası daha soluk anüler plak. Diğer deri alanları kaydedilmemiş. Öyküde gücü bilinmeyen kortizonlu krem. Mikoloji sonucu yok.", "Forearm, unilateral, side not recorded: annular plaque with peripheral scale and a paler centre. Remaining skin not recorded. By history, steroid cream of unknown strength. Mycology outstanding."),
+  therapy: t("Welche Kombinationscremes enthalten Steroide? Wie lassen sich Fehlanwendung und gemeinsame Nutzung von Handtüchern vermeiden? Wann kontrollieren Sie die Ausdehnung?", "Hangi kombine kremler steroid içeriyor? Yanlış kullanımı ve ortak havlu kullanımını nasıl önlersiniz? Yayılımı ne zaman kontrol edersiniz?", "Which combination creams contain steroids? How could misuse and shared towels be avoided? When would you reassess spread?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-004.companion.mjs
+const unit25 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-004', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Was erfasst der DLQI zusätzlich zur Fläche?", "DLQI alana ek olarak neyi ölçer?", "What does the DLQI add to surface area?"),
+    t("Wie prüfen Sie, ob die Fissuren zur selben Erkrankung gehören?", "Fissürlerin aynı hastalığa ait olup olmadığını nasıl araştırırsınız?", "How would you test whether the fissures belong to the same disease?"),
+    t("Welchen Fragebogen nutzen Sie zum Gelenkscreening?", "Eklem taramasında hangi anketi kullanırsınız?", "Which questionnaire would you use to screen the joints?")
+  ],
+  teachBack: {
+    prompt: t("Wie würden Sie die Folgen für das Klavierspiel einbeziehen?", "Piyano çalmadaki güçlüğü bu değerlendirmeye nasıl katarsınız?", "Where does difficulty playing the piano fit in that assessment?"),
+    flawedInference: t("Wenig Fläche bedeutet leichte Erkrankung.", "Alan küçükse hastalık hafiftir.", "Limited area means mild disease.")
+  },
+  whatIf: {
+    hypothetical: t("Neu käme ein geschwollener, morgens steifer Finger hinzu.", "Sabah tutukluğu olan şiş bir parmak eklenseydi?", "Suppose a finger became swollen and stiff in the morning."),
+    discussion: t("Bei Verdacht auf Psoriasisarthritis wird die zeitnahe rheumatologische Abklärung wichtig.", "Psoriatik artrit şüphesinde gecikmeden romatoloji değerlendirmesi önem kazanır.", "Suspected psoriatic arthritis warrants prompt rheumatology assessment.")
+  },
+  befund: t("Ellenbogen beidseits: scharf begrenzte, silbrig schuppende Plaques. Fingerbeeren: Fissuren. Nagelplatten: einzelne Grübchen. Befall hinter den Ohren nur anamnestisch. Keine Morgensteifigkeit angegeben, Einschränkung beim Klavierspielen.", "Dirsekler, iki taraflı: keskin sınırlı, gümüşi skuamlı plaklar. Parmak uçları: fissürler. Tırnak plakları: birkaç çukurcuk. Kulak arkası tutulumu yalnızca öyküde. Sabah tutukluğu tarif edilmiyor, piyano çalmada kısıtlanma var.", "Elbows, bilateral: well-demarcated plaques with silvery scale. Finger pads: fissures. Nail plates: a few pits. Involvement behind the ears by history only. No morning stiffness reported, piano playing limited."),
+  therapy: t("Welche Präparate eignen sich für welchen Ort? Ab wann besprechen Sie eine Systemtherapie? Wie passt die Behandlung zu den Proben und wann prüfen Sie die Spieldauer erneut?", "Hangi ürün hangi bölgeye uygun? Sistemik tedaviyi ne zaman konuşursunuz? Uygulama provalara nasıl uyar, çalma süresini ne zaman yeniden değerlendirirsiniz?", "Which preparation suits which site? When would you discuss systemic treatment? How does treatment fit around rehearsals, and when will you recheck playing time?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-005.companion.mjs
+const unit26 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-005', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Welche weiteren Auslöser erfragen Sie, etwa Geburt, Operation, Diät oder neue Medikamente?", "Doğum, ameliyat, diyet veya yeni ilaç gibi başka hangi tetikleyicileri sorarsınız?", "Which other triggers would you ask about, such as childbirth, surgery, dieting or new medicines?"),
+    t("Wie trennen Sie Haarverlust und Dichte im Verlauf?", "İzlemde dökülme ile yoğunluğu nasıl ayırırsınız?", "How would you track shedding separately from density?"),
+    t("Welche Befunde würden eine vernarbende Alopezie nahelegen?", "Hangi bulgular skarlı alopesiyi düşündürürdü?", "Which findings would suggest a scarring alopecia?")
+  ],
+  teachBack: {
+    prompt: t("Welche Beobachtung passt zeitlich nicht zur Erklärung der Kollegin?", "Asistanın açıklamasıyla hangi gözlemin zamanlaması uyuşmuyor?", "Which observation conflicts with your colleague’s timeline?"),
+    flawedInference: t("Das Fieber erklärt auch den seit Jahren breiteren Scheitel.", "Ateş yıllardır genişleyen ayrım çizgisini de açıklar.", "The fever explains years of widening too.")
+  },
+  whatIf: {
+    hypothetical: t("Angenommen, es gab zusätzlich eine strenge Diät.", "Ayrıca çok kısıtlı bir diyet uygulansaydı?", "Suppose there had also been a restrictive diet."),
+    discussion: t("Gewichtsverlauf und Nährstoffzufuhr verdienen dann gezielte Fragen. Ein Mangel ist damit nicht belegt.", "Kilo değişimi ve besin alımı ayrıntılı sorgulanır. Eksiklik henüz kanıtlanmış olmaz.", "Weight change and intake merit closer questioning. Deficiency remains unproven.")
+  },
+  befund: t("Kapillitium: diffus verminderte Haardichte, mittig betont. Follikelöffnungen erhalten, keine umschriebenen kahlen Herde. Trichoskopie ausstehend. Anamnestisch Effluvium seit sechs Wochen, breiterer Scheitel seit zwei Jahren.", "Saçlı deri: orta hatta belirgin yaygın seyrelme. Folikül ağızları korunmuş, sınırlı saçsız alan yok. Trikoskopi yapılmadı. Öyküde altı haftadır dökülme, iki yıldır saç ayrımında genişleme.", "Scalp: diffuse thinning accentuated centrally. Follicular openings preserved, no discrete bald patches. Trichoscopy outstanding. By history, shedding for six weeks and a wider parting for two years."),
+  therapy: t("Welche Präparate werden bereits eingenommen? Welche Risiken hätte eine ungezielte Ergänzung? Welche Verlaufsbeobachtung lässt sich zuverlässig fortführen?", "Hangi ürünleri kullanıyor? Gelişigüzel takviyenin riski ne? Kontrole kadar hangi gözlemi düzenli sürdürebilir?", "Which products are already in use? What risks would empirical supplementation pose? Which observations could be continued reliably until review?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-006.companion.mjs
+const unit27 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-006', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Was wäre ein direkter Nachweis?", "Doğrudan kanıt ne olurdu?", "What would constitute direct evidence?"),
+    t("Wie erklären Sie die Kontaktabklärung ohne Schuldzuweisung?", "Temaslı değerlendirmesini suçlamadan nasıl anlatırsınız?", "How would you explain contact assessment without blame?"),
+    t("Woran würden Sie eine bakterielle Superinfektion erkennen?", "Bakteriyel süperenfeksiyonu nasıl anlarsınız?", "How would you recognise bacterial superinfection?")
+  ],
+  teachBack: {
+    prompt: t("Wie erklären Sie den Unterschied zwischen fehlendem Nachweis und Ausschluss?", "Kanıt bulunmamasıyla tanının dışlanması arasındaki farkı nasıl anlatırsınız?", "How would you explain the difference between failing to see a sign and ruling out a disease?"),
+    flawedInference: t("Ohne sichtbaren Gang scheidet Skabies aus.", "Tünel görünmüyorsa uyuz olamaz.", "No visible burrow rules out scabies.")
+  },
+  whatIf: {
+    hypothetical: t("Was wäre bei einer beschwerdefreien Schwester?", "Ablasında hiç yakınma olmasaydı?", "What if his sister had no symptoms?"),
+    discussion: t("Bei einer Erstinfestation beginnen Symptome erst nach 2 bis 5 Wochen. Das gemeinsame Bett bleibt deshalb wichtig, auch für die gleichzeitige Behandlung.", "İlk bulaşta belirtiler ancak 2 ila 5 hafta sonra başlar. Aynı yatakta uyumak bu nedenle önemini korur, eş zamanlı tedavi açısından da.", "In a first infestation, symptoms only start after 2 to 5 weeks. Sharing a bed therefore still matters, including for simultaneous treatment.")
+  },
+  befund: t("Interdigital, volar an den Handgelenken und periumbilikal exkoriierte Papeln. Ellenbeugen trocken. Keine sicheren Milbengänge. Dermatoskopie ausstehend. Anamnestisch nächtlicher Juckreiz, Schwester ebenfalls betroffen.", "Parmak araları, el bileklerinin iç yüzü ve göbek çevresinde ekskoriye papüller. Dirsek içleri kuru. Belirgin tünel yok. Dermoskopi yapılmadı. Öyküde gece kaşıntısı, ablasında da benzer yakınma.", "Excoriated papules in the finger webs, on the flexor wrists and around the umbilicus. Dry elbow creases. No definite burrows. Dermoscopy outstanding. By history, night-time itch, sister also affected."),
+  therapy: t("Laut RKI ist topisches Permethrin erste Wahl. Ein vermindertes Ansprechen ist möglich. Welche Altersgrenzen gelten für die Präparate? Wie behandeln Sie enge Kontakte gleichzeitig, auch ohne Symptome? Wie unterscheiden Sie bei der Kontrolle Anwendungsfehler, Reinfestation, vermindertes Ansprechen auf Permethrin und postskabiöses Ekzem?", "RKI’ye göre ilk seçenek topikal permetrindir. Yanıt azalabilir. İlaçların yaş sınırları neler? Yakın temaslıları belirtileri olmasa da nasıl aynı anda tedavi edersiniz? Kontrolde uygulama hatasını, yeniden bulaşı, permetrine azalmış yanıtı ve uyuz sonrası egzamayı nasıl ayırırsınız?", "The RKI recommends topical permethrin first line. Reduced response is possible. Which age limits apply to the products? How would you treat close contacts at the same time, even without symptoms? At review, how do you separate application errors, reinfestation, reduced response to permethrin and post-scabietic eczema?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-007.companion.mjs
+const unit28 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-007', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Wie trennen Sie Auslöser und Ursache?", "Tetikleyici ile nedeni nasıl ayırırsınız?", "How would you distinguish trigger from cause?"),
+    t("Welche Augenbeschwerden ändern die Dringlichkeit?", "Hangi göz yakınmaları aciliyeti değiştirir?", "Which eye symptoms change urgency?"),
+    t("Welche Befunde würden eher zu Lupus erythematodes oder Kontaktekzem passen?", "Hangi bulgular lupus eritematozus veya kontakt dermatitle daha uyumlu olurdu?", "Which findings would fit lupus erythematosus or contact dermatitis better?")
+  ],
+  teachBack: {
+    prompt: t("Welche Zeitangaben sollte der Kollege noch einmal vergleichen?", "Asistan hangi iki olayın zamanını yeniden karşılaştırmalı?", "Which two events should your colleague put back in chronological order?"),
+    flawedInference: t("Das Peeling erklärt auch die früheren Schübe.", "Önceki ataklar da peeling yüzündendir.", "The exfoliant accounts for the earlier episodes too.")
+  },
+  whatIf: {
+    hypothetical: t("Was wäre bei neuer Visusminderung?", "Yeni görme azalması olsaydı?", "What if vision had newly declined?"),
+    discussion: t("Bei neuer Sehverschlechterung, Augenschmerz oder Lichtscheu noch am selben Tag augenärztlich abklären. Bei plötzlichem Sehverlust sofort in die Notaufnahme. Unbehandelte Hornhautinfiltrate können ulzerieren. Die Ursache bleibt offen.", "Yeni görme azalması, göz ağrısı veya fotofobide aynı gün göz hekimi değerlendirmesi gerekir. Ani görme kaybında hemen acile başvurulmalıdır. Tedavisiz kornea infiltratları ülserleşebilir. Neden henüz belirsizdir.", "New visual impairment, eye pain or photophobia warrants same-day ophthalmic assessment. Sudden vision loss requires immediate emergency care. Untreated corneal infiltrates can ulcerate. The cause remains uncertain.")
+  },
+  befund: t("Gesicht zentrofazial: persistierendes Erythem, Teleangiektasien, wenige Papeln, keine Komedonen. Lidränder und Augen nicht untersucht. Anamnestisch Zunahme bei heißen Getränken, abends Sandgefühl ohne Schmerzen oder Sehstörung.", "Yüz, sentrofasiyal: kalıcı eritem, telenjiektaziler, az sayıda papül, komedon yok. Göz kapağı kenarları ve gözler muayene edilmedi. Öyküde sıcak içecekle artış, akşamları ağrısız ve görme kaybı olmaksızın batma hissi.", "Central face: persistent erythema, telangiectasia, sparse papules, no comedones. Lid margins and eyes not examined. By history, worse with hot drinks, gritty eyes in the evening without pain or visual change."),
+  therapy: t("Welche Inhaltsstoffe werden nicht vertragen? Welche vereinfachte Pflege ist machbar? Wie kontrollieren Sie Haut und Augen getrennt?", "Hangi bileşenler tolere edilmiyor? Nasıl bir sade bakım sürdürülebilir? Deri ve göz yakınmaları ayrı ayrı nasıl izlenir?", "Which ingredients are poorly tolerated? What simpler routine is feasible? How will you review skin and eye symptoms separately?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-008.companion.mjs
+const unit29 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-008', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Wo würden Sie bei diesem Nagel Material entnehmen?", "Bu tırnakta örneği nereden alırdınız?", "Where would you sample this nail?"),
+    t("Was bedeutet ein positiver Pilznachweis, wenn zugleich eine Nagelpsoriasis möglich ist?", "Tırnak psoriazisi de olasıysa pozitif mantar sonucu ne anlama gelir?", "What does a positive fungal test mean when nail psoriasis is also possible?"),
+    t("Wann denken Sie bei nur einem betroffenen Nagel an einen subungualen Tumor?", "Tek tırnak tutulumunda subungual tümörü ne zaman düşünürsünüz?", "When would a single affected nail make you consider a subungual tumour?")
+  ],
+  teachBack: {
+    prompt: t("Welcher Befund gehört zu welcher Entnahmestelle?", "Hangi bulgu hangi örnekleme bölgesine ait?", "Which finding belongs to which sampling site?"),
+    flawedInference: t("Die Schuppung zwischen den Zehen beweist Nagelpilz.", "Parmak arası skuam tırnak mantarını kanıtlar.", "Interdigital scale proves fungal nail disease.")
+  },
+  whatIf: {
+    hypothetical: t("Angenommen, dem Befund ging ein Stoß gegen den Zeh voraus.", "Öncesinde parmak sert bir yere çarpmış olsaydı?", "Suppose the toe had been struck before the change."),
+    discussion: t("Ein Trauma wird plausibler. Eine gleichzeitige Infektion bleibt möglich.", "Travma olasılığı güçlenir. Eşlik eden enfeksiyon dışlanmaz.", "Trauma becomes more plausible. Coexisting infection remains possible.")
+  },
+  befund: t("Großzehennagel rechts: distal-laterale Onycholyse, gelbliche subunguale Hyperkeratose. Interdigital feine Schuppung. Übrige Nägel nicht dokumentiert. Mykologie ausstehend. Anamnestisch Druck durch Sicherheitsschuh, Beginn vor sechs Monaten.", "Sağ ayak başparmağı tırnağı: distal lateral onikoliz, sarımsı subungual hiperkeratoz. Parmak aralarında ince skuam. Diğer tırnaklar kaydedilmemiş. Mikoloji sonucu yok. Öyküde iş ayakkabısı basısı ve altı ay önce başlangıç.", "Right great toenail: distal lateral onycholysis, yellowish subungual hyperkeratosis. Fine interdigital scale. Other nails not recorded. Mycology outstanding. By history, pressure from the safety boot, onset six months ago."),
+  therapy: t("Welche Leber- und Nierenerkrankungen, Medikamente und Gegenanzeigen prüfen Sie vor einer systemischen Therapie? Wie verfolgen Sie das langsame Nachwachsen bei Schichtarbeit?", "Sistemik tedaviden önce hangi karaciğer ve böbrek hastalıklarını, ilaçları ve kontrendikasyonları sorgularsınız? Vardiyalı çalışan birinde yavaş tırnak uzamasını nasıl izlersiniz?", "Which liver and kidney conditions, medicines and contraindications would you check before systemic treatment? How would you track slow regrowth in a shift worker?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-009.companion.mjs
+const unit30 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-009', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Wie prüfen Sie einen vermuteten Druckauslöser anamnestisch?", "Basıyla ilişkiyi öyküde nasıl sorgularsınız?", "How would you explore a pressure trigger in the history?"),
+    t("Warum fragen Sie nach NSAR und ACE-Hemmern?", "NSAİİ ve ACE inhibitörü kullanımını neden sorarsınız?", "Why would you ask about NSAIDs and ACE inhibitors?"),
+    t("Welche Zeichen machen aus Quaddeln einen Notfall?", "Hangi belirtiler ürtikeri acil duruma dönüştürür?", "Which signs turn wheals into an emergency?")
+  ],
+  teachBack: {
+    prompt: t("Welches Gegenbeispiel aus der Anamnese würden Sie anführen?", "Öyküden hangi karşı örneği verirsiniz?", "What counterexample can you give from the history?"),
+    flawedInference: t("Das Abendessen muss der Auslöser sein.", "Tetikleyici kesin akşam yemeği.", "Dinner must be the trigger.")
+  },
+  whatIf: {
+    hypothetical: t("Eine Stelle bliebe zwei Tage schmerzhaft und hinterließe einen Bluterguss.", "Tek lezyon iki gün ağrılı kalsa ve morluk bıraksa?", "What if one lesion hurt for two days and left a bruise?"),
+    discussion: t("Das wäre für typische Quaddeln ungewöhnlich. Eine urtikarielle Vaskulitis müsste mitbedacht werden.", "Bu seyir tipik ürtiker plağı için olağan değildir. Ürtikeryal vaskülit de düşünülür.", "That course is atypical for ordinary wheals and raises the possibility of urticarial vasculitis.")
+  },
+  befund: t("Rumpf: blassrote, erhabene Plaques ohne Schuppung, keine Purpura. Angioödem nicht berichtet. Anamnestisch seit neun Wochen fast täglich, Einzelläsion etwa zwei Stunden, rückstandslos. Auslöser offen.", "Gövde: soluk kırmızı, kabarık, skuamsız plaklar, purpura yok. Anjiyoödem tarif edilmiyor. Öyküde dokuz haftadır neredeyse her gün, tek lezyon yaklaşık iki saatte iz bırakmadan kayboluyor. Tetikleyici belirsiz.", "Trunk: pale red raised plaques without scale, no purpura. No angioedema reported. By history, almost daily for nine weeks, individual lesions lasting about two hours and leaving no trace. Trigger unclear."),
+  therapy: t("Welche Mittel machen müde oder sind beruflich ungeeignet? Wie lassen sich Einnahme, Juckreiz und Quaddeln bei der Kontrolle abgleichen?", "Hangi ilaçlar uyku yapabilir veya iş açısından sakıncalıdır? Kontrolde kullanım, kaşıntı ve kabarıklık kayıtları nasıl karşılaştırılır?", "Which agents might cause drowsiness or be unsuitable at work? How would you compare actual use with itch and wheal records at review?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-010.companion.mjs
+const unit31 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-010', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Welche Befunde gehören an den Anfang der Übergabe?", "Devirde önce hangi bulguları aktarırsınız?", "Which findings should lead the handover?"),
+    t("Wie dokumentieren Sie den Verdacht ohne vorschnelle Allergiefestlegung?", "Alerjiyi kesinleştirmeden şüpheyi nasıl kaydedersiniz?", "How would you document suspicion without a definitive allergy label?"),
+    t("Welche Fachgebiete müssen den Patienten innerhalb des ersten Tages sehen?", "İlk gün içinde hastayı hangi branşlar görmelidir?", "Which specialties need to see the patient within the first day?")
+  ],
+  teachBack: {
+    prompt: t("Wie korrigieren Sie diese Zuordnung, ohne die Einweisung aufzuhalten?", "Sevki geciktirmeden bu nedensellik yorumunu nasıl düzeltirsiniz?", "How would you challenge that attribution without delaying transfer?"),
+    flawedInference: t("Das zuletzt eingenommene Mittel ist der Auslöser.", "Sorumlu olan son alınan ilaçtır.", "The last medicine taken must be responsible.")
+  },
+  whatIf: {
+    hypothetical: t("Beide Mittel wären erst nach Ausschlagbeginn eingenommen worden.", "İki ilaca da döküntüden sonra başlanmış olsaydı?", "What if both drugs were started after rash onset?"),
+    discussion: t("Dann erklären sie den Beginn nicht. Schmerzmittel werden oft gegen erste Beschwerden eingenommen. Die Warnzeichen bleiben ein Notfall. Erfragen Sie alle Mittel der letzten Wochen, auch rezeptfreie.", "Bu durumda ilaçlar başlangıcı açıklamaz. Ağrı kesiciler çoğu kez ilk yakınmalar için alınır. Uyarı bulguları yine acildir. Son haftalarda alınan her ilacı sorun, reçetesiz olanları da.", "Neither would then explain the onset. Painkillers are often taken for the first symptoms. The warning signs remain an emergency. Ask about every medicine from recent weeks, including over-the-counter products.")
+  },
+  befund: t("Stamm: druckschmerzhafte livide Makulae, rasche Ausbreitung berichtet. Mundschleimhaut: Erosionen. Konjunktiven gerötet. Nikolski-Zeichen, betroffene Körperoberfläche und Genitalschleimhaut nicht dokumentiert. Anamnestisch Antibiotikum seit neun Tagen, Schmerzmittel seit gestern.", "Gövde: dokunmakla ağrılı morumsu maküller, hızlı yayılım tarif ediliyor. Ağız mukozası: erozyonlar. Konjonktival hiperemi. Nikolsky belirtisi, tutulan vücut yüzeyi ve genital mukoza kaydedilmemiş. Öyküde dokuz gündür antibiyotik, dünden beri ağrı kesici.", "Trunk: tender dusky macules, rapid spread reported. Oral mucosa: erosions. Conjunctival injection. Nikolsky sign, body surface area and genital mucosa not recorded. By history, antibiotic for nine days, painkiller since yesterday."),
+  therapy: t("Wie verhindert das Team eine versehentliche Reexposition? Wie prüfen Sie das Verständnis der Warnhinweise und organisieren später die allergologische Abklärung?", "Ekip kazara yeniden maruziyeti nasıl önler? Uyarıların anlaşıldığını nasıl kontrol eder, sonrasında alerji değerlendirmesini nasıl düzenlersiniz?", "How would the team prevent inadvertent re-exposure, check understanding of warnings and arrange subsequent allergy assessment?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-011.companion.mjs
+const unit32 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-011', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Welche Angaben stützen die Dringlichkeit?", "Önceliği hangi bilgiler destekliyor?", "What supports urgency?"),
+    t("Wie erklären Sie die Abklärung, ohne eine Krebsdiagnose vorwegzunehmen?", "Kanser tanısı koymadan inceleme gereğini nasıl anlatırsınız?", "How would you explain investigation without presuming cancer?"),
+    t("Wie beurteilen Sie die Exzision, wenn die Histologie einen Nävus zeigt?", "Histoloji nevüs gösterirse eksizyon kararını nasıl değerlendirirsiniz?", "How would you judge the excision if histology shows a naevus?")
+  ],
+  teachBack: {
+    prompt: t("Wie erklären Sie dem Kollegen das Gewicht von Verlauf und Randbefund?", "Asistana lezyonun seyri ile kenar bulgusunun önemini nasıl anlatırsınız?", "How would you explain the significance of change and the border finding to your colleague?"),
+    flawedInference: t("Bei 5 mm ist eine bösartige Läsion ausgeschlossen.", "5 mm ise malign olamaz.", "At 5 mm malignancy is excluded.")
+  },
+  whatIf: {
+    hypothetical: t("Angenommen, das Wachstum wäre nicht erinnerlich.", "Büyüme öyküsü hatırlanmasaydı?", "What if growth could not be recalled?"),
+    discussion: t("Unbekannter Verlauf bedeutet keine Stabilität. Der auffällige Rand bleibt dermatoskopisch abklärungsbedürftig.", "Seyrin bilinmemesi stabilite göstermez. Şüpheli kenar yine dermoskopik değerlendirme gerektirir.", "Unknown evolution does not establish stability. The irregular margin still merits dermoscopic assessment.")
+  },
+  befund: t("Wade, Seite nicht dokumentiert: flache pigmentierte Läsion, 5 mm, überwiegend homogen hellbraun, an einem Pol dunkler und unregelmäßig begrenzt. Dermatoskopie ausstehend. Anamnestisch Größenzunahme seit dem Frühjahr, keine Blutung, kein Juckreiz, kein verwertbares Vorbild.", "Baldır, taraf kaydedilmemiş: yassı pigmentli lezyon, 5 mm, çoğu homojen açık kahverengi, bir kutbunda daha koyu ve düzensiz sınırlı. Dermoskopi yapılmadı. Öyküde ilkbahardan beri büyüme, kanama ve kaşıntı yok, karşılaştırmaya uygun eski görüntü yok.", "Calf, side not recorded: flat pigmented lesion, 5 mm, mostly uniform light brown, darker and irregularly bordered at one pole. Dermoscopy outstanding. By history, enlarging since spring, no bleeding, no itch, no usable earlier image."),
+  therapy: t("Warum wird bei Melanomverdacht vollständig exzidiert statt nur teilweise biopsiert? Welche Eingriffsrisiken klären Sie vorher? Wer verfolgt den Befundeingang und was erschwert den Termin?", "Melanom şüphesinde neden kısmi biyopsi yerine tam eksizyon yapılır? Önceden hangi işlem risklerini sorgularsınız? Sonucu kim takip eder, randevuya ne engel olabilir?", "Why is a suspected melanoma excised completely rather than partially biopsied? Which procedural risks would you check beforehand? Who will track the report, and what could prevent attendance?")
+}
+return { default: exported }
+})()
+
+// simulations/sim-012.companion.mjs
+const unit33 = (() => {
+const { t } = unit1
+const { review } = unit0
+
+const exported = {
+  id: 'sim-012', status: review, kind: 'simulation',
+  oberarzt: [
+    t("Was würden Sie für die Mykologie gewinnen?", "Mikoloji için hangi materyali alırsınız?", "What would you collect for mycology?"),
+    t("Was zeigt das Wood-Licht und was schließt es nicht aus?", "Wood ışığı neyi gösterir, neyi dışlamaz?", "What does Wood’s light show, and what does it not exclude?"),
+    t("Was raten Sie zu Schule, Geschwistern und engen Kontakten?", "Okul, kardeşler ve yakın temaslılar için ne önerirsiniz?", "What would you advise about school, siblings and close contacts?")
+  ],
+  teachBack: {
+    prompt: t("Was können Sie der Familie über die mögliche Quelle wirklich sagen?", "Olası kaynak hakkında aileye hangi bilgiyi güvenle verebilirsiniz?", "What can you reliably tell the family about the possible source?"),
+    flawedInference: t("Die Katze legt den Erreger bereits fest.", "Kediyle temas etkeni belirlemeye yeter.", "The cat contact identifies the organism.")
+  },
+  whatIf: {
+    hypothetical: t("Was wäre bei schmerzhafter, teigiger Schwellung mit Pusteln?", "Ağrılı, yumuşak, püstüllü şişlik gelişseydi?", "What if a painful boggy swelling with pustules appeared?"),
+    discussion: t("Ein Kerion wäre möglich. Es wird leicht mit einem bakteriellen Abszess verwechselt. Vor abgeschlossener Pilzdiagnostik wird deshalb nicht inzidiert. Material wird sofort gewonnen, die systemische Behandlung kann schon vor dem Erregernachweis beginnen.", "Kerion olabilir. Bakteriyel apse ile kolayca karışır. Bu nedenle mantar incelemesi tamamlanmadan insizyon yapılmaz. Örnek hemen alınır, sistemik tedavi etken gösterilmeden de başlayabilir.", "A kerion becomes possible. It is easily mistaken for a bacterial abscess, so it is not incised before fungal diagnostics are complete. Samples are taken at once, and systemic treatment may start before the organism is identified.")
+  },
+  befund: t("Kapillitium parietal, Seite nicht dokumentiert: schuppendes Erythem, umschriebene Ausdünnung, kurz abgebrochene Haare. Keine druckdolente Schwellung. Lymphknoten und übriges Integument nicht dokumentiert. Mykologie ausstehend. Anamnestisch seit vier Wochen größer, Juckreiz, Kontakt zu einer Katze.", "Saçlı deri, parietal, taraf kaydedilmemiş: skuamlı eritem, sınırlı seyrelme, kısa kırık saçlar. Hassas şişlik yok. Lenf nodları ve diğer deri alanları kaydedilmemiş. Mikoloji sonucu yok. Öyküde dört haftadır büyüme, kaşıntı, kedi teması.", "Parietal scalp, side not recorded: scaly erythema, focal thinning, short broken hairs. No tender swelling. Lymph nodes and remaining skin not recorded. Mycology outstanding. By history, enlarging for four weeks, itch, contact with a cat."),
+  therapy: t("Bei Kindern mit Tinea capitis wird bei Trichophyton meist Terbinafin bevorzugt, bei Microsporum oder Nannizzia Itraconazol oder Griseofulvin. Terbinafin und Itraconazol sind hierfür in Deutschland off-label, Griseofulvin ist dort laut Leitlinie nicht im Handel. Welche Zulassungen, Altersgrenzen und Wechselwirkungen prüfen Sie? Wie klären Sie die Eltern über einen Off-Label-Einsatz auf? Wer begleitet die Anwendung zu Hause und wie planen Sie die mykologische Kontrolle?", "Çocuklarda tinea kapitiste Trichophyton için genellikle terbinafin, Microsporum veya Nannizzia için itrakonazol ya da griseofulvin tercih edilir. Almanya’da bu endikasyonda terbinafin ve itrakonazol kullanımı ruhsat dışıdır. Kılavuza göre griseofulvin Almanya’da piyasada yoktur. Hangi ruhsat koşullarını, yaş sınırlarını ve etkileşimleri kontrol edersiniz? Endikasyon dışı kullanımı ebeveynlere nasıl anlatırsınız? Evde uygulamayı kim takip eder, mikolojik kontrolü nasıl planlarsınız?", "In childhood tinea capitis, terbinafine is generally preferred for Trichophyton, and itraconazole or griseofulvin for Microsporum or Nannizzia. For this indication in children in Germany, terbinafine and itraconazole are off-label and the guideline reports griseofulvin is off the market. Which licences, age limits and interactions would you check? How would you counsel the parents about off-label use? Who supports treatment at home, and how would you plan mycological follow-up?")
+}
+return { default: exported }
+})()
+
+// simulations/companions.mjs
+const unit34 = (() => {
+// Editorial material for discussion after reveal. Never send to blind views.
+const { t } = unit1
+const v0 = unit22.default
+const v1 = unit23.default
+const v2 = unit24.default
+const v3 = unit25.default
+const v4 = unit26.default
+const v5 = unit27.default
+const v6 = unit28.default
+const v7 = unit29.default
+const v8 = unit30.default
+const v9 = unit31.default
+const v10 = unit32.default
+const v11 = unit33.default
+
+const speaker = t('Fiktive, bewusst fehlerhafte Aussage eines Assistenzarztes',
+  'Kurgusal ve bilerek hatalı bir asistan hekim yorumu',
+  'Hypothetical, deliberately flawed statement by a junior doctor')
+
+const companions = Object.fromEntries(
+  [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11].map(entry => [entry.id, {
+    ...entry, teachBack: { speaker, ...entry.teachBack }
+  }])
+)
+return { companions }
+})()
+
+// simulations/evidence.mjs
+const unit35 = (() => {
+const { review } = unit0
+
+// Editorial references only. All patient statements, findings, examples of
+// documentation and hypothetical changes were written for these simulations.
+// References support clinical concepts, never an individual history, a decision
+// key or the junior colleague’s deliberately flawed statement.
+const publications = {
+  eye: { title: 'NHS · Eye pain', version: 'accessed 2026-12-30', url: 'https://www.nhs.uk/symptoms/eye-pain/' },
+  ac: {
+    title: 'DDG S2k · Therapie der Akne · AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31',
+    url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf'
+  },
+  acn: {
+    title: 'NICE NG198 · Acne vulgaris management', version: '2021, updated 2026-08-03',
+    url: 'https://www.nice.org.uk/guidance/ng198/chapter/Recommendations'
+  },
+  ha: {
+    title: 'DDG S2k · Handekzem · AWMF 013-053', version: '2.0, 2023-02-23, valid to 2028-02-22',
+    url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf'
+  },
+  ti: {
+    title: 'CDC · Clinical Overview of Ringworm', version: '2026-10-20',
+    url: 'https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html'
+  },
+  na: {
+    title: 'CDC · Treatment of Ringworm', version: '2026-10-21',
+    url: 'https://www.cdc.gov/ringworm/treatment/index.html'
+  },
+  ts: {
+    title: 'Tinea incognito · Clinical perspectives of a new imitator · PMID 32655844', version: '2020',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7341072/'
+  },
+  psde: {
+    title: 'S3 · Psoriasis vulgaris, adapted from EuroGuiDerm · AWMF 013-001, part 1', version: '2025 update, JDDG 2026',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12800869/'
+  },
+  psl: {
+    title: 'DDG S3 · Therapie der Psoriasis vulgaris · AWMF 013-001, full version', version: '8.1, 2026-01-27, valid to 2030-07-22',
+    url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-001l_S3_Therapie-Psoriasis-vulgaris_2025-08-komprimiert.pdf'
+  },
+  ps: {
+    title: 'NICE CG153 · Psoriasis assessment and management', version: '2012, updated 2017-09-01',
+    url: 'https://www.nice.org.uk/guidance/cg153/chapter/recommendations'
+  },
+  hair: {
+    title: 'BAD · Telogen effluvium (supplementary patient information)', version: '2025-10',
+    url: 'https://cdn.bad.org.uk/uploads/2021/12/14161411/Telogen-effluvium-PIL-Oct-2025.pdf'
+  },
+  hair2: {
+    title: 'Hospital study of diffuse hair loss in women · PMID 26436027', version: '2015',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4576621/'
+  },
+  tricho: {
+    title: 'Rakowska et al. · Trichoscopy in female androgenic alopecia · PMID 20927234', version: '2009',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2938574/'
+  },
+  scar: {
+    title: 'S3 · Alopecia areata, part 1, diagnostics · JDDG', version: '2026',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13340995/'
+  },
+  sc: {
+    title: 'RKI-Ratgeber · Skabies', version: '2025-05-27',
+    url: 'https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Skabies.html'
+  },
+  sc2: {
+    title: 'IACS consensus criteria for the diagnosis of scabies', version: '2020',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7687112/'
+  },
+  ro: {
+    title: 'DDG S2k · Rosazea · AWMF 013-065', version: '3.0, 2022-01-28, valid to 2026-12-31',
+    url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf'
+  },
+  ger: {
+    title: 'DDG S1 · Onychomykose · AWMF 013-003, short version', version: '5.1, 2022-05-12, valid to 2027-04-30',
+    url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-003k_S1_Onychomykose_2022-09_1.pdf'
+  },
+  ns: {
+    title: 'Diagnostic methods for onychomycosis · PMID 26667504', version: '2015',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26667504/'
+  },
+  ur: {
+    title: 'International urticaria guideline · Allergy · doi 10.1111/all.70210', version: '2026',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13466004/'
+  },
+  uv: {
+    title: 'UCARE prospective study of urticarial vasculitis and chronic spontaneous urticaria · PMID 37364667', version: '2023',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37364667/'
+  },
+  en: {
+    title: 'DDG S3 · Epidermale Nekrolyse · AWMF 013-103, full text in the G-BA report', version: '1.1, 2024-09-16, valid to 2027-12-31',
+    url: 'https://innovationsfonds.g-ba.de/downloads/beschluss-dokumente/739/2024-11-21_SJS-TEN_Ergebnisbericht.pdf'
+  },
+  dr: {
+    title: 'NICE CG183 · Drug allergy diagnosis and management', version: '2014-09-03',
+    url: 'https://www.nice.org.uk/guidance/cg183/chapter/Recommendations'
+  },
+  pv: {
+    title: 'S3 · Prävention von Hautkrebs · AWMF 032-052OL', version: '3.0, 2026-11-01, valid to 2031-10-31',
+    url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/032-052OLl_S3_Praevention-Hautkrebs_2026-11_kl.pdf'
+  },
+  mel: {
+    title: 'EADO/EDF/EORTC European melanoma guideline · Part 1, diagnostics · PMID 39700658', version: '2024 update, published 2025',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/39700658/'
+  },
+  me: {
+    title: 'NICE NG12 · Suspected cancer recognition and referral', version: '2015, updated 2026-04-15',
+    url: 'https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer'
+  },
+  cap: {
+    title: 'DDG S1 · Tinea capitis · AWMF 013-033', version: '4.0, 2025-12-16, valid to 2030-12-15',
+    url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-033l_S1_Tinea_capitis_2026-01-komprimiert.pdf'
+  }
+}
+
+// A row id covers both the active question and its hypothetical answer, or
+// the choice label. Routing, language and educational delays are editorial.
+function map(gaps, ...entries) {
+  const fields = {}
+  for (const [key, locator, paths] of entries) {
+    for (const path of paths.split(' ')) {
+      fields[path] ??= []
+      fields[path].push({ ...publications[key], locator })
+    }
+  }
+  return { status: review, checkedOn: '2026-12-30', gaps, fields }
+}
+
+const evidence = {
+  'sim-001': map(
+    ['The gel ingredient is unknown, so pregnancy and irritation precautions stay conditional. Scarring and distress were not recorded and need asking.'],
+    ['ac', '§1.4 Therapieziele, p. 13, response judged after 12 weeks and prevention of scars as a goal of its own',
+      'history.q01 actions.a02 reasons.r03 feedback result oberarzt teachBack.prompt teachBack.flawedInference whatIf.hypothetical whatIf.discussion therapy'],
+    ['ac', '§2, pp. 15–16, topical treatment of the whole acne-prone area',
+      'history.q01 actions.a01 reasons.r01 feedback result teachBack.prompt teachBack.flawedInference befund'],
+    ['ac', '§1.6 Differentialdiagnosen, Table 2, p. 15', 'exam oberarzt'],
+    ['ac', '§3.12.1, p. 37, and §3.14.1, p. 42, topical retinoids, pregnancy and breastfeeding', 'therapy'],
+    ['acn', '1.4.3 and 1.4.4, referral for scarring and distress, and 1.5, time to benefit and review at 12 weeks',
+      'complaint history.q02 history.q03 exam actions.a01 actions.a03 reasons.r02 reasons.r03 whatIf.hypothetical whatIf.discussion therapy']
+  ),
+  'sim-002': map(
+    ['Exposure and glove materials need matching to the real workplace. A positive patch test shows sensitisation, not relevance or cause.'],
+    ['ha', '§3.2 Anamnese, körperliche Untersuchung und Diagnostik, pp. 14–19, exposure history and patch testing beyond three months',
+      'complaint history.q01 history.q02 history.q03 exam actions.a01 actions.a02 reasons.r01 reasons.r03 feedback result teachBack.prompt teachBack.flawedInference befund'],
+    ['ha', '§3.3 Expositionsbewertung, pp. 20–24, product information and safety data sheets',
+      'history.q01 history.q03 actions.a03 reasons.r02 oberarzt'],
+    ['ha', '§3.4 Prävention, pp. 27–32, glove materials, cotton liners and Hautarztverfahren with report F6050',
+      'actions.a03 oberarzt therapy'],
+    ['ha', '§3.2, pp. 16–19, examination of the feet and exclusion of fungal disease, especially with one affected hand',
+      'whatIf.hypothetical whatIf.discussion']
+  ),
+  'sim-003': map(
+    ['No current German guideline on tinea corporis was found. The observational series illustrates mimicry and does not estimate this patient’s probability of infection.'],
+    ['ti', 'Clinical features, skin infections · How it spreads · Testing and diagnosis',
+      'complaint history.q01 history.q03 exam actions.a01 actions.a02 actions.a03 reasons.r02 reasons.r03 result oberarzt teachBack.prompt teachBack.flawedInference befund therapy'],
+    ['ts', 'Introduction and Results, tinea after topical steroids resembling eczema and other dermatoses',
+      'history.q02 reasons.r01 reasons.r02 feedback result oberarzt teachBack.prompt teachBack.flawedInference'],
+    ['na', 'Treatment types, ringworm on the scalp, and warning about steroid creams',
+      'history.q02 whatIf.hypothetical whatIf.discussion therapy'],
+    ['cap', '§3.2 Therapie, p. 17, systemic plus topical treatment of scalp infection',
+      'whatIf.hypothetical whatIf.discussion']
+  ),
+  'sim-004': map(
+    ['Joint symptoms, overall extent and DLQI are not documented. No severity category has been assigned and the fissures need separate assessment.'],
+    ['psde', 'Schweregrad and Upgrade-Kriterien, visible sites, palms and nail changes of at least two fingernails',
+      'complaint history.q01 actions.a01 reasons.r01 feedback result oberarzt teachBack.prompt teachBack.flawedInference befund'],
+    ['psl', '§3.12 Psoriasisarthritis, p. 196, nail disease as a risk factor and screening questionnaires',
+      'history.q02 actions.a02 reasons.r02 result oberarzt whatIf.hypothetical whatIf.discussion'],
+    ['ps', '1.2.1.1–8, extent, affected sites and impact on daily life',
+      'history.q01 history.q03 exam actions.a01 actions.a03 reasons.r01 result oberarzt'],
+    ['ps', '1.2.2.1–3, assessment for psoriatic arthritis and referral on suspicion',
+      'history.q02 actions.a02 reasons.r02 whatIf.hypothetical whatIf.discussion'],
+    ['ha', '§3.2, pp. 14–19, examination of the hands and differential diagnosis including psoriasis',
+      'exam reasons.r03 result oberarzt'],
+    ['ps', '1.3.1, topical treatment selection, practical support and review', 'therapy']
+  ),
+  'sim-005': map(
+    ['Trichoscopy evidence concerns women with patterned loss versus chronic shedding, not this acute course. No deficiency is inferred from diet.'],
+    ['hair', 'pp. 1–2, What causes telogen effluvium? and How is telogen effluvium diagnosed?',
+      'complaint history.q01 history.q02 actions.a01 actions.a03 reasons.r03 feedback result oberarzt teachBack.prompt teachBack.flawedInference whatIf.hypothetical whatIf.discussion therapy'],
+    ['tricho', 'Abstract, Methods and Results, regional trichoscopy in patterned loss versus chronic telogen effluvium',
+      'history.q03 exam actions.a02 reasons.r02 result befund'],
+    ['hair2', 'Materials and Methods and Results, fever, stress, childbirth, crash diet, surgery and drugs as triggers',
+      'history.q01 history.q02 history.q03 actions.a01 actions.a03 reasons.r01 feedback result oberarzt teachBack.prompt teachBack.flawedInference whatIf.discussion therapy'],
+    ['scar', 'Dermatoskopie, distinction between scarring and non-scarring hair loss',
+      'exam actions.a02 result oberarzt befund']
+  ),
+  'sim-006': map(
+    ['No mite, burrow or confirmed infestation is documented. Local permethrin response, age limits and outbreak rules need a physician decision.'],
+    ['sc2', 'Table 1, A3 direct visualisation, B3 clinical scabies, C1 suspected scabies and history features H1 and H2',
+      'complaint history.q01 history.q02 exam actions.a01 actions.a03 reasons.r01 reasons.r03 feedback result oberarzt teachBack.prompt teachBack.flawedInference befund'],
+    ['sc', 'Klinische Symptomatik and Diagnostik, 1. Differenzialdiagnostik, childhood eczema and clinical signs',
+      'history.q01 history.q03 exam reasons.r03 result oberarzt befund'],
+    ['sc', 'Inkubationszeit, Therapie, and Infektionsschutz und Hygienemaßnahmen, 3. Umgang mit Kontaktpersonen',
+      'history.q02 actions.a02 reasons.r02 oberarzt whatIf.hypothetical whatIf.discussion therapy']
+  ),
+  'sim-007': map(
+    ['The German guideline is valid only until 2026-12-31 and no successor was found on 2026-12-30. Keep the dated teaching scenario per editorial decision D01. Recheck current guidance before clinical use. The lids and eyes were not examined.'],
+    ['ro', '§4.2 Einteilung nach Phänotypen, p. 17, persistent centrofacial erythema, and §17 skin care, pp. 57–58',
+      'complaint history.q01 history.q02 exam actions.a01 actions.a03 reasons.r01 feedback result oberarzt teachBack.prompt teachBack.flawedInference befund therapy'],
+    ['eye', 'Urgent advice and immediate action. Same-day timing is the local teaching rule.', 'whatIf.discussion'],
+    ['ro', '§16 Differentialdiagnosen, p. 55', 'reasons.r02 oberarzt'],
+    ['ro', '§12 Okuläre Rosazea Klinik, pp. 46–47, time of day, corneal infiltrates, blurred vision and light sensitivity',
+      'history.q03 actions.a02 reasons.r03 result oberarzt whatIf.hypothetical whatIf.discussion befund therapy']
+  ),
+  'sim-008': map(
+    ['Previous antifungal use, liver and kidney disease and the other nails are not documented. Check comedication before any systemic option.'],
+    ['ger', '§2.4 Differenzialdiagnose, p. 13, pressure, nail psoriasis and subungual tumours',
+      'complaint history.q01 exam reasons.r01 reasons.r02 result oberarzt teachBack.prompt teachBack.flawedInference whatIf.discussion befund'],
+    ['ger', '§3.1 Diagnostik and §3.2 Materialgewinnung, pp. 14–15, sampling site, laboratory confirmation and interval after antifungals',
+      'history.q02 actions.a02 feedback result oberarzt teachBack.prompt teachBack.flawedInference befund'],
+    ['ti', 'Clinical features, nail infections and athlete’s foot · Testing and diagnosis',
+      'history.q03 exam actions.a03 reasons.r03 result teachBack.prompt teachBack.flawedInference'],
+    ['na', 'Treatment types, fungal nail infections, injury as a mimic and nail regrowth',
+      'history.q01 actions.a01 reasons.r01 whatIf.hypothetical whatIf.discussion therapy'],
+    ['ns', 'Abstract, Results, comparison of nail diagnostic methods', 'actions.a02 oberarzt'],
+    ['ger', '§3.8.1 Laborkontrollen, p. 24, liver and kidney disease before systemic treatment', 'therapy']
+  ),
+  'sim-009': map(
+    ['The German S3 guideline 013-028 expired on 2025-01-31, so the 2026 international guideline is used. NSAID and ACE inhibitor use were not asked.'],
+    ['ur', '§3 Definition and Table 6, wheal duration and classification of chronic disease',
+      'complaint history.q01 history.q02 exam reasons.r02 feedback result befund whatIf.hypothetical whatIf.discussion'],
+    ['ur', '§4 Diagnosis, Table 8, limited routine tests and tests guided by history',
+      'history.q03 actions.a01 actions.a03 reasons.r01 result oberarzt teachBack.prompt teachBack.flawedInference'],
+    ['ur', 'Table 11, UAS7, and treatment section on aggravating NSAIDs and sedating first-generation H1 antihistamines',
+      'actions.a02 reasons.r03 oberarzt therapy'],
+    ['uv', 'Abstract, Results and Conclusions, wheal duration, skin pain and residual discolouration',
+      'whatIf.hypothetical whatIf.discussion']
+  ),
+  'sim-010': map(
+    ['Nikolsky sign, affected body surface and genital mucosa are not documented. The emergency handover needs checking against the local protocol. No culprit is recorded.'],
+    ['en', 'Recommendation 3.3 and Chapter 3, Hinweise zur Identifikation/Eingrenzung des auslösenden Agens, p. 29, stop every potential culprit at once, latency 4–28 days',
+      'history.q02 actions.a03 reasons.r01 result teachBack.prompt teachBack.flawedInference whatIf.hypothetical whatIf.discussion befund'],
+    ['en', 'Recommendation 3.4, p. 32, dermatology and ophthalmology review within 24 hours',
+      'history.q03 exam reasons.r02 oberarzt result'],
+    ['dr', '1.1.1, tables 2 and 3, uncomplicated exanthem versus painful eruption with mucosal erosions',
+      'complaint history.q01 history.q03 exam reasons.r02 result oberarzt befund'],
+    ['dr', '1.2.3, structured documentation of suspected drug allergy',
+      'actions.a03 reasons.r03 oberarzt teachBack.prompt'],
+    ['dr', '1.4.1–2, immediate hospital care and specialist allergy referral, and 1.3, patient information',
+      'actions.a01 actions.a02 feedback result therapy']
+  ),
+  'sim-011': map(
+    ['Growth is reported, not measured, and dermoscopy is outstanding. No histology or malignancy is assumed. A local referral timeframe needs a physician decision.'],
+    ['pv', '§8.3.1.1, recommendation 8.21, dermoscopy for pigmented lesions', 'actions.a01 reasons.r01 result whatIf.discussion'],
+    ['pv', '§8.3.3.2, recommendations 8.33–8.35, complete excision with a small margin on suspicion of melanoma',
+      'actions.a02 result oberarzt therapy'],
+    ['me', '1.7.1, weighted seven-point checklist, change in size, irregular colour and shape, and diameter',
+      'complaint history.q01 history.q02 history.q03 exam actions.a02 actions.a03 reasons.r01 reasons.r02 reasons.r03 feedback result oberarzt teachBack.prompt teachBack.flawedInference whatIf.hypothetical whatIf.discussion befund'],
+    ['mel', 'Abstract, diagnostic recommendations on dermoscopy and histopathological confirmation of suspected melanoma',
+      'actions.a01 result oberarzt whatIf.discussion therapy']
+  ),
+  'sim-012': map(
+    ['In Germany only griseofulvin is licensed for children and has been off the market since 2018, so systemic treatment is an off-label decision for a physician. Lymph nodes were not recorded.'],
+    ['cap', '§2.3 Befallsmuster und Klinik, pp. 6–8, and §2.4 Differenzialdiagnose, p. 10, scaling, hair breakage, kerion and mimics',
+      'complaint history.q01 history.q02 exam reasons.r01 feedback result befund whatIf.hypothetical whatIf.discussion'],
+    ['ti', 'How it spreads and Clinical features, scalp infection and animal exposure',
+      'history.q03 actions.a02 reasons.r02 result teachBack.prompt teachBack.flawedInference'],
+    ['cap', '§3.1 Diagnostik, p. 11, Wood light, trichoscopy, microscopy, culture and molecular detection',
+      'actions.a01 actions.a03 reasons.r03 result oberarzt teachBack.prompt teachBack.flawedInference'],
+    ['cap', 'First-line Therapie, pp. 1–2, and §3.2 Therapie, p. 17, start before culture in kerion, no surgery before mycology, and §3.2.3, p. 20, off-label use in children',
+      'reasons.r03 whatIf.hypothetical whatIf.discussion therapy'],
+    ['cap', '§3.3.1 and §3.3.3, pp. 33–34, school attendance and family screening', 'actions.a02 oberarzt']
+  )
+}
+return { evidence }
+})()
+
+// pilot/app.mjs
+const unit36 = (() => {
+const { fresh, restore, model, queue, record, nextId, acknowledge } = unit19
+const { mount } = unit21
+const { companions } = unit34
+const { evidence } = unit35
+
+const app = document.querySelector('#app')
+const language = document.querySelector('#language')
+const home = document.querySelector('#home')
+const status = document.querySelector('#status')
+const key = 'docutis.sprechstunde.pilot.tab.v1'
+let session = fresh(), active = null, dispose, warning = false
+try {
+  const preferred = sessionStorage.getItem(key + '.language') || localStorage.getItem('docutis-language')
+  if (['de', 'tr', 'en'].includes(preferred)) language.value = preferred
+  const saved = sessionStorage.getItem(key)
+  if (saved) session = restore(saved)
+} catch { warning = true }
+
+const t = (tr, de, en) => ({ tr, de, en })[language.value]
+const room = () => t('Bekleme odası', 'Wartezimmer', 'Waiting room')
+const day = n => t('Gün ', 'Tag ', 'Day ') + (n + 1)
+function persist() {
+  try { sessionStorage.setItem(key, JSON.stringify(session)) }
+  catch { warning = true }
+}
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag)
+  if (text) el.textContent = text
+  if (cls) el.className = cls
+  parent.append(el)
+  return el
+}
+function button(parent, text, handler, cls = 'quiet') {
+  const el = add(parent, 'button', text, cls)
+  el.type = 'button'
+  el.onclick = handler
+  return el
+}
+function waiting() {
+  const desk = add(app, 'div', '', 'sp-root desk')
+  const list = queue(session, language.value)
+  add(desk, 'small', 'DOCUTIS   /   ' + t('EĞİTİM TASLAĞI', 'LERNENTWURF', 'TRAINING DRAFT'))
+  add(desk, 'h1', room())
+  add(desk, 'p', t('Kurgusal vakalar hekim incelemesi bekliyor. İlerleme bu sekmede tutulur. Günler simülasyona aittir.',
+    'Fiktive Fälle vor ärztlicher Prüfung. Fortschritt nur in diesem Tab. Die Tage sind simuliert.',
+    'Fictional cases awaiting clinical review. Progress stays in this tab. Days are simulated.'))
+  add(desk, 'strong', day(session.day))
+  button(desk, t('Sonraki gün →', 'Nächster Tag →', 'Next day →'), () => {
+    session = { ...session, day: session.day + 1 }
+    persist()
+    show(null)
+  }).id = 'advance'
+  const groups = {
+    ready: t('Yeni sonuçlar', 'Neue Rückmeldungen', 'New results'),
+    resume: t('Yarım kalanlar', 'Fortsetzen', 'Resume'),
+    waiting: t('Bekleyen sonuçlar', 'Ausstehende Rückmeldungen', 'Pending results'),
+    new: t('Yeni başvurular', 'Neue Vorstellungen', 'New visits'),
+    read: t('Geçmiş görüşmeler', 'Bisherige Gespräche', 'Past visits')
+  }
+  for (const [group, title] of Object.entries(groups)) {
+    const entries = list.filter(x => x.group === group)
+    if (!entries.length) continue
+    const section = add(desk, 'section')
+    section.dataset.group = group
+    add(section, 'h2', title + ' · ' + entries.length)
+    for (const item of entries) {
+      const row = button(section, '', () => show(item.id), 'sp-wr-row')
+      add(row, 'span', item.complaint)
+      add(row, 'span', item.dueOn !== null ? day(item.dueOn) : '→')
+    }
+  }
+  if (session.visits.length || session.day) button(desk, t('Oturumu sıfırla','Sitzung zurücksetzen','Reset session'), () => {
+    if (!confirm(t('Bu sekmedeki alıştırmalar silinsin mi?', 'Übungen in diesem Tab löschen?', 'Clear practice in this tab?'))) return
+    session = fresh()
+    persist()
+    show(null)
+  })
+}
+
+function discuss(parent, v) {
+  const c = companions[v.id], lang = v.lang
+  const host = add(parent, 'section', '', 'sp-section reading')
+  const section = (title, ...lines) => {
+    const details = add(host, 'details')
+    add(details, 'summary', title)
+    for (const line of lines) add(details, 'p', line)
+    return details
+  }
+  section(t('Kıdemli hekim viziti','Oberarztvisite','Senior review'), ...c.oberarzt.map(q => q[lang]))
+  const critique = section(t('Asistanın yorumunu değerlendir','Aussage hinterfragen','Critique the inference'), c.teachBack.speaker[lang])
+  add(critique, 'blockquote', c.teachBack.flawedInference[lang])
+  add(critique, 'p', c.teachBack.prompt[lang])
+  const what = section(t('Bir bilgi değişseydi','Was wäre, wenn …','What if…'), c.whatIf.hypothetical[lang])
+  const explanation = add(what, 'details')
+  add(explanation, 'summary', t('Açıklamayı aç','Einordnung anzeigen','Show discussion'))
+  add(explanation, 'p', c.whatIf.discussion[lang])
+  const note = section(t('Almanca bulgu örneği','Beispielbefund','German clinical note'))
+  add(note, 'p', c.befund.de).lang = 'de'
+  if (lang !== 'de') add(note, 'p', c.befund[lang])
+  section(t('Tedaviyi tartış','Therapie besprechen','Discuss treatment'), c.therapy[lang])
+  const refs = evidence[v.id]
+  const sources = section(t('Kaynaklar ve inceleme notları (EN)','Quellen und Prüfhinweise (EN)','Sources and review notes'), ...refs.gaps)
+  sources.lang = 'en'
+  const used = new Set()
+  for (const r of Object.values(refs.fields).flat()) {
+    if (used.has(r.url + r.locator)) continue
+    used.add(r.url + r.locator)
+    const a = add(sources, 'a', r.title + ' · ' + r.version)
+    a.href = r.url
+    a.target = '_blank'
+    a.rel = 'noopener noreferrer'
+    add(sources, 'p', r.locator)
+  }
+}
+
+function show(id, question) {
+  dispose?.()
+  app.replaceChildren()
+  active = id
+  document.documentElement.lang = language.value
+  home.textContent = id ? '← ' + room() : '← Docutis'
+  if (!id) waiting()
+  else {
+    const v = model(session, id, language.value)
+    const next = v.decision ? nextId(session, id) : null
+    dispose = mount(app, v, event => {
+      if (event.type === 'next') return show(next)
+      session = record(session, id, event)
+      persist()
+      show(id, event.id)
+    })
+    const body = app.querySelector('.sp-body')
+    if (v.stage === 'revealed') {
+      discuss(body, v)
+      session = acknowledge(session, id)
+      persist()
+      if (!next) app.querySelector('.sp-primary-btn').textContent = room()
+    } else if (v.stage === 'pending') {
+      const choices = add(body, 'div', '', 'reading')
+      button(choices, next ? t('Sonucu beklet ve sonraki vakaya geç', 'Später lesen und weiter', 'Read later and continue') : room(), () => show(next))
+    }
+    if (question) {
+      const pos = v.history.findIndex(q => q.id === question)
+      app.querySelectorAll('.sp-question-item')[pos]?.querySelector('summary')?.focus()
+    }
+  }
+  status.textContent = warning ? t('Sekme kaydı okunamadı veya yazılamadı.', 'Tab-Speicher nicht verfügbar oder ungültig.', 'Tab storage unavailable or invalid.') : ''
+  if (!question) {
+    app.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }
+}
+home.onclick = () => active ? show(null) : location.assign(location.pathname.endsWith('/sprechstunde.html') ? 'index.html' : '../../index.html')
+language.onchange = () => {
+  try { sessionStorage.setItem(key + '.language', language.value) } catch { warning = true }
+  const picks = [...app.querySelectorAll('input:checked')].map(input => input.value)
+  show(active)
+  for (const input of app.querySelectorAll('input')) if (picks.includes(input.value)) input.click()
+}
+show(null)
+return {  }
+})()
+</script>
+</body>
+</html>

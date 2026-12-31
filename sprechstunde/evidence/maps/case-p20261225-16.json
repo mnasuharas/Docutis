@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-p20261225-16",
+ "lesionId": "case-p20261225-16",
+ "category": "psoriasis-inflammatory",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-p20261225-16-dermoscopy"
+  ],
+  "sourceFigures": [
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "Psoriasis vulgaris arising on a vascular malformation in an 11‐month‐old female child",
+  "doi": "10.1002/ccr3.9209",
+  "url": "https://doi.org/10.1002/ccr3.9209",
+  "pmcid": "PMC11635392",
+  "textVersion": "PMC11635392.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "CONSENT ¶1",
+   "anchor": "Parents gave verbal and written informed consent to publication of case details."
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": true,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "11-month-old girl with a capillary malformation present since birth and rash of the diaper area, elbows and retroauricular skin",
+   "locator": "CASE HISTORY ¶1",
+   "anchor": "a large vascular malformation (maximum diameter of 6 × 4 cm)"
+  },
+  {
+   "topic": "examination",
+   "text": "Red scaly plaque on the right hemithorax over the malformation; Auspitz sign observed",
+   "locator": "CASE HISTORY ¶1",
+   "anchor": "an erythematous scaly plaque on the right hemithorax"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Regularly distributed red dots and globules with white scale",
+   "locator": "CASE HISTORY ¶1",
+   "anchor": "regularly distributed red dots and globules over a reddish background"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors made a clinical and dermoscopic diagnosis of plaque psoriasis on a vascular malformation",
+   "locator": "CASE HISTORY ¶1",
+   "anchor": "suggestive of plaque psoriasis occurring on a vascular malformation"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Eczema on a vascular malformation (Meyerson phenomenon)",
+   "locator": "METHODS ¶1",
+   "anchor": "The main differential diagnosis was eczema on vascular malformation"
+  }
+ ],
+ "management": [
+  {
+   "text": "Low-potency topical steroid, then pimecrolimus maintenance twice weekly",
+   "locator": "CONCLUSION AND RESULTS ¶1",
+   "anchor": "topical pimecrolimus twice weekly"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "First visit",
+    "text": "Psoriasis resolved within weeks of topical treatment",
+    "locator": "CASE HISTORY ¶1",
+    "anchor": "complete resolution of psoriatic lesions within a few weeks"
+   },
+   {
+    "when": "About 9 months later",
+    "text": "New plaque over the malformation",
+    "locator": "CASE HISTORY ¶1",
+    "anchor": "approximately 9 months after the initial diagnosis",
+    "sourceFigures": [
+     "FIGURE 1",
+     "FIGURE 2"
+    ]
+   },
+   {
+    "when": "1 year",
+    "text": "Complete remission on pimecrolimus twice weekly",
+    "locator": "CONCLUSION AND RESULTS ¶1",
+    "anchor": "At the 1-year follow-up"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Dermoscopic separation of psoriasis from eczema"
+ ],
+ "missing": [
+  "No post-treatment image",
+  "Names of the topical steroids"
+ ],
+ "limitations": [
+  {
+   "text": "No histology; diagnosis rests on clinical and dermoscopic signs",
+   "locator": "METHODS ¶1",
+   "anchor": "supports the clinical diagnosis of psoriasis vulgaris over dermatitis"
+  },
+  {
+   "text": "The stated age of 11 months appears both at referral and in the legend of a plaque that arose about 9 months later",
+   "locator": "FIGURE 1 legend",
+   "anchor": "in an 11‐month‐old girl"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "The consent sentence covers publication but does not mention images: decide on image use",
+  "Infant patient: confirm guardian consent covers this educational reuse",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

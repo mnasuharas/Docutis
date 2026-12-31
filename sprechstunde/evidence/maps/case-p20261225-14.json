@@ -1,0 +1,149 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-p20261225-14",
+ "lesionId": "case-p20261225-14",
+ "category": "dermato-oncology",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-p20261225-14-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "From Malaise to Oral Pain: A Case Report on Oral Mucosal Melanoma",
+  "doi": "10.1155/crid/4381566",
+  "url": "https://doi.org/10.1155/crid/4381566",
+  "pmcid": "PMC13633550",
+  "textVersion": "PMC13633550.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Consent ¶1",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report, as well as any accompanying clinical, radiographic, and"
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "61-year-old man with groin pain and unintentional loss of 20 pounds in a year",
+   "locator": "Clinical Case ¶2",
+   "anchor": "unintentionally lost 20 pounds over the past year"
+  },
+  {
+   "topic": "imaging",
+   "text": "Liver masses, retroperitoneal lymphadenopathy and pulmonary masses",
+   "locator": "Clinical Case ¶3",
+   "anchor": "CT imaging revealed masses in the liver"
+  },
+  {
+   "topic": "history",
+   "text": "Three weeks after treatment began, oral pain; gingival colour change noticed months earlier",
+   "locator": "Clinical Case ¶4",
+   "anchor": "the patient returned to the hospital with complaints of oral pain"
+  },
+  {
+   "topic": "examination",
+   "text": "Black discolouration of the upper labial vestibule and gingiva with a palatal exophytic mass",
+   "locator": "Clinical Case ¶5",
+   "anchor": "black discoloration of upper labial vestibule"
+  },
+  {
+   "topic": "histology",
+   "text": "Sheets of heavily pigmented atypical cells; SOX-10, HMB-45 and Melan-A positive",
+   "locator": "Clinical Case ¶6",
+   "anchor": "infiltrated by sheets of heavily pigmented cells with atypical nuclei"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Later palatal growth was read as likely another site of spread",
+   "locator": "Clinical Case ¶8",
+   "anchor": "likely representing another site of disease spread"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Ipilimumab and nivolumab, then pembrolizumab and lenvatinib after progression",
+   "locator": "Clinical Case ¶7",
+   "anchor": "subsequently changed to pembrolizumab and lenvatinib"
+  },
+  {
+   "text": "Palliative care for pain",
+   "locator": "Clinical Case ¶9",
+   "anchor": "He was referred to palliative care for pain management"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "First presentation",
+    "text": "Metastatic melanoma found in the liver; primary site unknown",
+    "locator": "Clinical Case ¶4",
+    "anchor": "the primary site of melanoma remained unclear"
+   },
+   {
+    "when": "Three weeks later",
+    "text": "Oral lesion recognised and biopsied",
+    "locator": "Clinical Case ¶4",
+    "anchor": "Three weeks later, the patient returned",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 4"
+    ]
+   },
+   {
+    "when": "After three cycles",
+    "text": "Progression on imaging, treatment changed",
+    "locator": "Clinical Case ¶7",
+    "anchor": "Following three cycles of ipilimumab and nivolumab"
+   },
+   {
+    "when": "Nearly a year later",
+    "text": "New 3 × 1 cm growth on the left hard palate",
+    "locator": "Clinical Case ¶7",
+    "anchor": "Nearly a year later, the patient was admitted",
+    "sourceFigures": [
+     "Figure 5",
+     "Figure 7"
+    ]
+   },
+   {
+    "when": "Outcome",
+    "text": "The patient died",
+    "locator": "Clinical Case ¶10",
+    "anchor": "unfortunately passed away"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Inspect the mouth when melanoma has no known primary site"
+ ],
+ "missing": [
+  "No differential diagnosis for oral pigmentation in the case text",
+  "No dermoscopy"
+ ],
+ "limitations": [
+  {
+   "text": "Dates are approximate in the source",
+   "locator": "Table 1",
+   "anchor": "Timeline of clinical presentation"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Fatal outcome; needs a decision on tone and disclosure",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

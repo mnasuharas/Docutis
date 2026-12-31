@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Docutis · Sprechstunde</title>
+<link rel="stylesheet" href="../ui/sprechstunde.css">
+<link rel="stylesheet" href="./pilot.css">
+<body>
+<header class="bar sp-root">
+  <button id="home" type="button">Docutis</button>
+  <select id="language" aria-label="Dil / Sprache / Language">
+    <option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="en">English</option>
+  </select>
+</header>
+<p id="status" role="status" class="sp-root"></p>
+<main id="app" tabindex="-1"></main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

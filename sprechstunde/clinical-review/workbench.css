@@ -1,0 +1,60 @@
+@font-face { font-family: "Instrument Serif"; src: url("../../assets/fonts/instrument-serif-latin.woff2") format("woff2"); font-display: swap }
+:root { color-scheme: light dark; --paper: light-dark(#faf7f4, #101215); --panel: light-dark(#fff, #1b1e23); --ink: light-dark(#141517, #f4f5f6); --muted: light-dark(#57514e, #c5c9d1); --line: light-dark(#e7e1db, #363b44); --tint: light-dark(#fbecee, #411f26); --red: #c8101a; --action: light-dark(#a80d16, #ffb3b8); --ok: light-dark(#1f6a45, #91d6ac); --ok-bg: light-dark(#edf7f1, #172b20); --warn: light-dark(#7a4a00, #f2c879); --warn-bg: light-dark(#fdf3e0, #33270f) }
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; padding-bottom: calc(4.2rem + env(safe-area-inset-bottom)) }
+header, main, .tabs > button { max-width: 60rem }
+header { margin: auto; padding: calc(.6rem + env(safe-area-inset-top)) 1rem 0 }
+.bar { display: flex; align-items: center; gap: .6rem }
+.brand, h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.15 }
+.brand { font-size: 1.5rem; color: var(--action) }
+.sub { flex: 1; color: var(--muted); font-size: .85rem; line-height: 1.2 }
+.notice { margin: .4rem 0 0; font-size: .8rem; color: var(--muted) }
+main { margin: auto; padding: .5rem 1rem 1rem; outline: 0 }
+h1 { font-size: 1.75rem; margin: .3rem 0 } h2 { font-size: 1.35rem; margin: 1rem 0 .4rem } h3 { font-size: 1rem; margin: .9rem 0 .3rem }
+p { margin: .4rem 0 } a { color: var(--action); text-underline-offset: .15em }
+button, input, select, textarea { font: inherit; color: inherit }
+button { min-height: 2.75rem; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); cursor: pointer }
+button.primary { background: var(--red); border-color: var(--red); color: #fff }
+button.quiet { border: 0; background: none; color: var(--action); padding-inline: 0 }
+button.linkish { border: 0; background: none; color: var(--action); padding: .3rem 0; min-height: 2rem; text-decoration: underline; text-underline-offset: .15em; text-align: start }
+button.icon { min-width: 2.75rem; padding: 0; font-size: 1.2rem }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px }
+.langs { display: flex } .langs button { min-height: 2.75rem; min-width: 2.75rem; padding: 0; font-size: .8rem; border-radius: 0; margin-inline-start: -1px } .langs button:first-child { border-radius: .6rem 0 0 .6rem } .langs button:last-child { border-radius: 0 .6rem .6rem 0 }
+[aria-pressed="true"], .tabs [aria-current] { background: var(--tint); border-color: var(--action); color: var(--action); font-weight: 600 }
+.toggle.ok[aria-pressed="true"] { background: var(--ok-bg); border-color: var(--ok); color: var(--ok) }
+.tabs { position: fixed; inset: auto 0 0; z-index: 2; display: flex; justify-content: center; background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom) }
+.tabs button { flex: 1; border: 0; border-radius: 0; padding: .3rem .1rem; min-height: 3.4rem; font-size: .8rem; background: none } .tabs [aria-current] { box-shadow: inset 0 3px var(--action) }
+.lead { font-size: 1.15rem } .lead strong { font: 400 2.6rem/1 "Instrument Serif", Georgia, serif; vertical-align: -.1em }
+.row { display: flex; flex-wrap: wrap; gap: .5rem }
+.muted { color: var(--muted) } .small { font-size: .85rem } .block { display: block }
+.tiles { list-style: none; padding: 0; margin: .6rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem }
+.tiles button { width: 100%; height: 100%; display: flex; gap: .6rem; align-items: center; text-align: start; line-height: 1.2 } .tiles strong { font: 400 1.7rem/1 "Instrument Serif", Georgia, serif; white-space: nowrap }
+.plain { list-style: none; padding: 0; margin: .3rem 0 } .plain li { padding: .25rem 0 }
+.list, .cards { list-style: none; padding: 0; margin: .6rem 0 } .list button { width: 100%; text-align: start; border-width: 1px 0 0; border-radius: 0; background: none; padding: .6rem .1rem } .list .name { display: block; font-weight: 600 }
+.meta { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center }
+.chip { display: inline-block; font-size: .75rem; line-height: 1.3; padding: .15rem .5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); color: var(--muted) }
+.s-READY_FOR_PHYSICIAN_REVIEW, .chip.ok, .chip.c-established { color: var(--ok); background: var(--ok-bg); border-color: transparent }
+.s-NEEDS_CLINICAL_DECISION, .s-NEEDS_SOURCE_VERIFICATION, .u-medium, .chip.c-conditional, .chip.c-insufficient-evidence, .chip.c-insufficient-information { color: var(--warn); background: var(--warn-bg); border-color: transparent }
+.s-BLOCKED_MEDIA, .s-BLOCKED_SAFETY, .u-high, .chip.c-unsafe { color: var(--action); background: var(--tint); border-color: transparent }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: .8rem 1rem; margin: .8rem 0 } .card h2 { margin-top: .4rem } .question { font-weight: 600 }
+fieldset { border: 0; padding: 0; margin: .6rem 0 } .option { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; padding: .3rem .1rem; border-top: 1px solid var(--line) } .option input, .tick input { width: 1.3rem; height: 1.3rem; accent-color: var(--red); flex: none }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.field { display: block; margin: .6rem 0; font-size: .9rem; color: var(--muted) } .field textarea, .field input, main > textarea, .filters select, .filters input[type=search] { display: block; width: 100%; margin-top: .2rem; padding: .5rem; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; min-height: 2.75rem }
+main > textarea { margin: .6rem 0 }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; font-size: .85rem; color: var(--muted) } .tick { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem }
+.doubts { border-inline-start: 4px solid var(--warn); background: var(--warn-bg); padding: .3rem 1rem .5rem; margin: .8rem 0; border-radius: 0 .6rem .6rem 0 } .doubts ul { padding-inline-start: 1.1rem; margin: .3rem 0 } .doubts li { margin: .3rem 0 }
+.warn, .doubt { color: var(--warn) } .warn:empty { display: none }
+details { border-top: 1px solid var(--line); padding: .2rem 0 } summary { min-height: 2.75rem; display: flex; align-items: center; font: 400 1.35rem/1.2 "Instrument Serif", Georgia, serif; cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none } summary::after { content: "+"; margin-inline-start: auto; padding: 0 .4rem } details[open] > summary::after { content: "–" }
+.compare { display: grid; gap: .2rem 1.2rem; border-bottom: 1px solid var(--line); padding: .3rem 0 .6rem } .compare h3 { margin-bottom: 0 } .compare b { font-size: .8rem; color: var(--muted) } .compare p { margin: 0 }
+del { color: var(--action); background: var(--tint); text-decoration-thickness: 1px } ins { color: var(--ok); background: var(--ok-bg); text-decoration: none; font-weight: 600 }
+dl { margin: .3rem 0 } dt { font-size: .85rem; color: var(--muted); margin-top: .7rem } dd { margin: 0 } .rights { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem } .rights dt { margin: 0 }
+.claims { list-style: none; padding: 0 } .claims li { padding: .5rem 0; border-bottom: 1px solid var(--line) }
+figure { margin: .6rem 0 } img { max-width: 100%; max-height: 24rem; display: block; border-radius: .4rem; filter: none !important }
+.check { display: grid; grid-template-columns: 1fr auto auto; gap: .4rem; align-items: center; border-top: 1px solid var(--line); padding: .35rem 0 } .toggle { font-size: .85rem; padding-inline: .7rem } .verdicts { display: grid; gap: .4rem }
+.pager { display: flex; gap: .5rem; justify-content: space-between } .pager .primary { margin-inline-start: auto }
+.live { position: fixed; bottom: calc(3.8rem + env(safe-area-inset-bottom)); inset-inline: 0; text-align: center; margin: 0; font-size: .75rem; color: var(--muted); pointer-events: none }
+.keys { display: none }
+@media (min-width: 48rem) { .compare { grid-template-columns: 1fr 1fr } .compare h3 { grid-column: 1 / -1 } .verdicts { grid-template-columns: repeat(3, 1fr) } .filters { grid-template-columns: repeat(4, 1fr) } .tabs button { max-width: 9rem; font-size: .9rem } .keys { display: block } }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color .12s } }

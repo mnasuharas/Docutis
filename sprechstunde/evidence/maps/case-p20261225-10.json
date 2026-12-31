@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-p20261225-10",
+ "lesionId": "case-p20261225-10",
+ "category": "pediatric",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-p20261225-10-clinical",
+   "img-p20261225-10-dermoscopy"
+  ],
+  "sourceFigures": [
+   "Figure 1",
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "Atrophic, translucent plaque on the scalp of a newborn",
+  "doi": "10.1016/j.jdcr.2025.09.022",
+  "url": "https://doi.org/10.1016/j.jdcr.2025.09.022",
+  "pmcid": "PMC12648715",
+  "textVersion": "PMC12648715.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs"
+  }
+ },
+ "priority": {
+  "educationalValue": 1,
+  "minor": true,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "2-month-old girl with a blue scalp plaque since birth",
+   "locator": "Case description ¶1",
+   "anchor": "A 2-month-old female was evaluated"
+  },
+  {
+   "topic": "examination",
+   "text": "Blue-grey, hairless, atrophic, translucent plaque on the midline vertex without hair collar",
+   "locator": "Case description ¶1",
+   "anchor": "alopecic, atrophic, translucent plaque without a hair collar sign"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Central blue-grey structureless area and peripheral follicles",
+   "locator": "Case description ¶1",
+   "anchor": "central blue-gray structureless areas and peripheral hair follicles"
+  },
+  {
+   "topic": "imaging",
+   "text": "Head ultrasound normal; no MRI",
+   "locator": "Case description ¶1",
+   "anchor": "A head ultrasound was within normal limits"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed membranous aplasia cutis congenita",
+   "locator": "Case description ¶3",
+   "anchor": "The correct diagnosis is membranous aplasia cutis congenita"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Naevus sebaceus, rapidly involuting congenital haemangioma, congenital naevus, epidermal naevus",
+   "locator": "Case description ¶2",
+   "anchor": "What is the most likely diagnosis"
+  }
+ ],
+ "management": [],
+ "followUp": {
+  "level": "none",
+  "timepoints": []
+ },
+ "educationalPossibilities": [
+  "Midline scalp lesion in a newborn: when to think of an underlying defect"
+ ],
+ "missing": [
+  "No follow-up or outcome",
+  "No later images"
+ ],
+ "limitations": [
+  {
+   "text": "Clinical diagnosis without histology"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Infant patient: confirm guardian consent covers this educational reuse",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

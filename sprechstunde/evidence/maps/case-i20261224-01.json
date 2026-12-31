@@ -1,0 +1,163 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-01",
+ "lesionId": "case-i20261224-01",
+ "category": "infections",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-01-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "A Case of Tinea Corporis Caused by Trichophyton benhamiae var. luteum from a Degu and Evolution of the Pathogen’s Taxonomy",
+  "doi": "10.3390/jof9111122",
+  "url": "https://doi.org/10.3390/jof9111122",
+  "pmcid": "PMC10672611",
+  "textVersion": "PMC10672611.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent has been obtained from the patient to publish this paper."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "40-year-old woman; papules on the nape enlarging for one month, treated with a tetracycline and hydrocortisone ointment",
+   "locator": "Case Presentation ¶1",
+   "anchor": "acne-like papules on the nape of her neck"
+  },
+  {
+   "topic": "history",
+   "text": "Three pet degus with hair loss",
+   "locator": "Case Presentation ¶3",
+   "anchor": "The patient had kept three pet degus"
+  },
+  {
+   "topic": "examination",
+   "text": "Circular scaly erythema, 25 × 30 mm",
+   "locator": "Case Presentation ¶2",
+   "anchor": "a well-circumscribed circular erythema with scales"
+  },
+  {
+   "topic": "laboratory",
+   "text": "KOH microscopy negative",
+   "locator": "Case Presentation ¶2",
+   "anchor": "did not reveal any fungal elements"
+  },
+  {
+   "topic": "histology",
+   "text": "PAS-positive hyphae in stratum corneum and follicles",
+   "locator": "Case Presentation ¶2",
+   "anchor": "revealed the presence of hyphae in the stratum corneum"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Trichophyton benhamiae by culture and ITS sequencing",
+   "locator": "Molecular Identification ¶1",
+   "anchor": "100% identical to that of the Trichophyton benhamiae type strain"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors classify the isolate as var. luteum",
+   "locator": "Mass Spectrometry by MALDI-TOF MS ¶4",
+   "anchor": "caused by T. benhamiae var. luteum"
+  },
+  {
+   "text": "A widespread rash on terbinafine was judged a trichophytid, not a drug eruption",
+   "locator": "Treatment ¶2",
+   "anchor": "it was determined to be a trichophytid reaction"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Drug eruption for the secondary rash",
+   "locator": "Treatment ¶2",
+   "anchor": "which were suggestive of a drug eruption"
+  }
+ ],
+ "management": [
+  {
+   "text": "Oral tetracycline and sodium fusidate without effect, then terbinafine 125 mg daily for two months",
+   "locator": "Treatment ¶1",
+   "anchor": "oral terbinafine hydrochloride tablets at a standard dose of 125 mg/day"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "First visit",
+    "text": "Annular plaque, KOH negative",
+    "locator": "Treatment ¶1",
+    "anchor": "At the initial consultation, the patient was prescribed",
+    "sourceFigures": [
+     "Figure 1"
+    ]
+   },
+   {
+    "when": "One week later",
+    "text": "Biopsy result, treatment changed",
+    "locator": "Treatment ¶1",
+    "anchor": "histopathological examination results one week later",
+    "sourceFigures": [
+     "Figure 2"
+    ]
+   },
+   {
+    "when": "After starting terbinafine",
+    "text": "Itchy papules on limbs and trunk",
+    "locator": "Treatment ¶2",
+    "anchor": "the patient developed multiple pruritic erythematous papules",
+    "sourceFigures": [
+     "Figure 10"
+    ]
+   },
+   {
+    "when": "Month 2",
+    "text": "Healed with hyperpigmentation, treatment stopped",
+    "locator": "Treatment ¶2",
+    "anchor": "discontinuation of oral terbinafine hydrochloride after two months",
+    "sourceFigures": [
+     "Figure 11"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Negative KOH does not exclude tinea after pretreatment"
+ ],
+ "missing": [
+  "No follow-up after treatment ended"
+ ],
+ "limitations": [
+  {
+   "text": "The text says topical antifungal agents were stopped, although an antibiotic ointment is the only recent topical treatment described",
+   "locator": "Treatment ¶1",
+   "anchor": "instructed to discontinue the use of topical antifungal agents"
+  },
+  {
+   "text": "Animal cultures were negative, so the animal source is an inference",
+   "locator": "Case Presentation ¶3",
+   "anchor": "fungal cultures of tail hairs did not yield any fungal colonies"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "The consent sentence covers publication but does not mention images: decide on image use",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

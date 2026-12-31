@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-06",
+ "lesionId": "case-e20261225-06",
+ "category": "psoriasis-inflammatory",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-06-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "Localized bullous pemphigoid masquerading as venous leg ulcers in a patient with chronic venous insufficiency",
+  "doi": "10.1016/j.jdcr.2026.04.048",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.04.048",
+  "pmcid": "PMC13241892",
+  "textVersion": "PMC13241892.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with"
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "76-year-old man with diabetes, kidney disease, chronic venous insufficiency and earlier venous ulcers",
+   "locator": "Case Synopsis ¶1",
+   "anchor": "long-standing CVI with history of venous leg ulcers"
+  },
+  {
+   "topic": "examination",
+   "text": "Shallow ulcers and tense bullae on the left lower leg only",
+   "locator": "Case Synopsis ¶2",
+   "anchor": "with scattered tense bullae overlying pink to hyperpigmented scaly plaques"
+  },
+  {
+   "topic": "histology",
+   "text": "Subepidermal split with many eosinophils",
+   "locator": "Case Synopsis ¶3",
+   "anchor": "a subepidermal split with abundant eosinophils"
+  },
+  {
+   "topic": "laboratory",
+   "text": "BP180 60.3 and BP230 107.9 U/mL (reference below 9)",
+   "locator": "Case Synopsis ¶3",
+   "anchor": "60.3 and 107.9 U/mL"
+  },
+  {
+   "topic": "imaging",
+   "text": "Chronic occlusion of the left small saphenous vein without deep reflux",
+   "locator": "Case Synopsis ¶2",
+   "anchor": "chronic occlusion of the left small saphenous vein"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors concluded localised bullous pemphigoid from clinic, histology and serology",
+   "locator": "Case Synopsis ¶3",
+   "anchor": "these findings were consistent with a diagnosis of BP"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Venous leg ulcers and oedema blisters",
+   "locator": "Conclusion ¶1",
+   "anchor": "mimicking edema blisters and venous leg ulcers"
+  }
+ ],
+ "management": [
+  {
+   "text": "Compression and clobetasol with limited effect, then dupilumab",
+   "locator": "Case Synopsis ¶4",
+   "anchor": "systemic therapy with dupilumab was initiated"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Bullae and ulcers despite compression",
+    "locator": "Case Synopsis ¶2",
+    "anchor": "the patient continued to develop new bullae and ulcers",
+    "sourceFigures": [
+     "Fig 1",
+     "Fig 2"
+    ]
+   },
+   {
+    "when": "Month 2 of dupilumab",
+    "text": "Wounds healed, no new blisters",
+    "locator": "Case Synopsis ¶4",
+    "anchor": "cessation of blister formation after 2 months",
+    "sourceFigures": [
+     "Fig 3"
+    ]
+   },
+   {
+    "when": "After a 6-week gap",
+    "text": "Localised relapse",
+    "locator": "Case Synopsis ¶4",
+    "anchor": "An unintended 6-week interruption in dupilumab"
+   },
+   {
+    "when": "After restart",
+    "text": "Complete resolution again",
+    "locator": "Case Synopsis ¶4",
+    "anchor": "complete resolution was achieved again"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "New blisters under adequate compression should prompt a biopsy"
+ ],
+ "missing": [
+  "Dates of relapse and final follow-up"
+ ],
+ "limitations": [
+  {
+   "text": "Direct immunofluorescence was nondiagnostic",
+   "locator": "Case Synopsis ¶3",
+   "anchor": "it was nondiagnostic due to loss of the dermo-epidermal junction"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

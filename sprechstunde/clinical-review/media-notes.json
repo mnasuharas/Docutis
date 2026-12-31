@@ -1,0 +1,196 @@
+{
+ "schemaVersion": 1,
+ "inspectedOn": "2026-12-30",
+ "inspectedBy": "AI, contact sheets of the stored files, not a human privacy decision",
+ "finding": "No full face, eyes, tattoo or patient identifier was seen in the 41 stored images of the 31 candidates. Images of the 14 blocked records were not inspected.",
+ "consentScope": {
+  "case-b20261202-02": "images-not-named",
+  "case-b20261202-05": "images-named",
+  "case-g27-04": "images-named",
+  "case-b20261202-03": "images-not-named",
+  "case-p20261225-14": "images-named",
+  "case-g27-01": "images-named",
+  "case-p20261225-05": "images-not-named",
+  "case-i20261224-10": "images-named",
+  "case-i20261224-17": "images-named",
+  "case-p20261225-16": "images-not-named",
+  "case-i20261224-14": "images-named",
+  "case-p20261225-08": "images-named",
+  "case-e20261225-04": "images-named",
+  "case-e20261225-06": "images-named",
+  "case-i20261224-20": "images-not-named",
+  "case-i20261224-12": "images-named",
+  "case-i20261224-01": "images-not-named",
+  "case-e20261225-03": "images-not-named",
+  "case-i20261224-11": "images-named",
+  "case-e20261225-09": "images-named",
+  "case-i20261224-03": "images-not-named",
+  "case-p20261225-09": "images-named",
+  "case-b20261202-18": "images-named",
+  "case-b20261202-17": "images-named",
+  "case-p20261225-10": "images-named",
+  "case-p20261225-11": "images-named",
+  "case-e20261225-14": "images-named",
+  "case-e20261225-10": "images-named",
+  "case-e20261225-17": "images-named",
+  "case-e20261225-19": "images-not-named",
+  "case-e20261225-07": "images-named",
+  "case-b20261202-11": "photographs-only",
+  "case-b20261202-01": "obtained-or-waived",
+  "case-b20261202-04": "obtained-or-waived",
+  "case-b20261202-08": "obtained-or-waived",
+  "case-g26-04": "obtained-or-waived",
+  "case-g30-02": "obtained-or-waived",
+  "case-b20261130-04": "obtained-or-waived",
+  "case-b20261130-05": "obtained-or-waived",
+  "case-g31-01": "none",
+  "case-g26-05": "none",
+  "case-g26-06": "none",
+  "case-i20261224-04": "study-only",
+  "case-i20261224-08": "study-only",
+  "case-i20261224-18": "study-only"
+ },
+ "guardianConsent": {
+  "case-i20261224-17": "named",
+  "case-p20261225-09": "named",
+  "case-p20261225-10": "generic sentence",
+  "case-p20261225-11": "named",
+  "case-p20261225-16": "named",
+  "case-e20261225-07": "named",
+  "case-i20261224-03": "not named"
+ },
+ "images": {
+  "img-b20261202-05a": {
+   "flags": [
+    "partial-face"
+   ],
+   "note": "Nose and cheek, no eyes"
+  },
+  "img-g27-04a": {
+   "flags": [
+    "panel-letters",
+    "background"
+   ],
+   "note": "Panel letter and patterned clothing in the background"
+  },
+  "img-g27-04b": {
+   "flags": [
+    "author-marks",
+    "panel-letters"
+   ],
+   "note": "Printed arrows point to the diagnostic area"
+  },
+  "img-g27-01a": {
+   "flags": [
+    "panel-letters"
+   ],
+   "note": "Panel letter"
+  },
+  "img-g27-01b": {
+   "flags": [
+    "panel-letters"
+   ],
+   "note": "Panel letter"
+  },
+  "img-p20261225-14-clinical": {
+   "flags": [
+    "mouth"
+   ],
+   "note": "Palate and teeth"
+  },
+  "img-p20261225-08-clinical": {
+   "flags": [
+    "mouth"
+   ],
+   "note": "Mouth"
+  },
+  "img-i20261224-10-clinical": {
+   "flags": [
+    "sensitive-site",
+    "joined-photographs"
+   ],
+   "note": "Buttocks partly covered by clothing, two photographs joined"
+  },
+  "img-i20261224-11-clinical": {
+   "flags": [
+    "sensitive-site"
+   ],
+   "note": "Thigh near the buttock"
+  },
+  "img-i20261224-17-clinical": {
+   "flags": [
+    "minor",
+    "bystander"
+   ],
+   "note": "Feet of a child and an adult’s hands"
+  },
+  "img-i20261224-17-dermoscopy": {
+   "flags": [
+    "minor",
+    "author-marks"
+   ],
+   "note": "Printed arrows point to the diagnostic structure"
+  },
+  "img-i20261224-03-clinical": {
+   "flags": [
+    "minor"
+   ],
+   "note": "Scalp only"
+  },
+  "img-i20261224-03-dermoscopy": {
+   "flags": [
+    "minor",
+    "author-marks"
+   ],
+   "note": "Printed arrows on hairs"
+  },
+  "img-i20261224-20-clinical": {
+   "flags": [
+    "partial-face"
+   ],
+   "note": "Forehead and hairline"
+  },
+  "img-p20261225-09-clinical": {
+   "flags": [
+    "minor"
+   ],
+   "note": "Scalp only"
+  },
+  "img-p20261225-10-clinical": {
+   "flags": [
+    "minor"
+   ],
+   "note": "Scalp only"
+  },
+  "img-p20261225-10-dermoscopy": {
+   "flags": [
+    "minor"
+   ],
+   "note": ""
+  },
+  "img-p20261225-11-clinical": {
+   "flags": [
+    "minor"
+   ],
+   "note": "Hand only"
+  },
+  "img-p20261225-16-dermoscopy": {
+   "flags": [
+    "minor"
+   ],
+   "note": ""
+  },
+  "img-e20261225-07-clinical": {
+   "flags": [
+    "minor"
+   ],
+   "note": "Back only"
+  },
+  "img-e20261225-14-clinical": {
+   "flags": [
+    "background"
+   ],
+   "note": "Rug in the background"
+  }
+ }
+}

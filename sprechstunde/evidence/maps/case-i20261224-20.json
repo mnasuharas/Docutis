@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-20",
+ "lesionId": "case-i20261224-20",
+ "category": "psoriasis-inflammatory",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-20-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "A Case Report of Discoid Lupus Erythematosus Mimicking Skin Infection",
+  "doi": "10.3390/reports9010004",
+  "url": "https://doi.org/10.3390/reports9010004",
+  "pmcid": "PMC12821393",
+  "textVersion": "PMC12821393.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patients to publish this paper."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": true
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "38-year-old woman; two forehead lesions two months earlier, spreading despite clindamycin",
+   "locator": "Case Presentation ¶2",
+   "anchor": "two “pustules” (as described and defined by the patient)"
+  },
+  {
+   "topic": "history",
+   "text": "Photosensitivity reported",
+   "locator": "Case Presentation ¶2",
+   "anchor": "the patient reported photosensitivity"
+  },
+  {
+   "topic": "examination",
+   "text": "Red plaques of the central face with indurated border, scale, pustules and crusts",
+   "locator": "Case Presentation ¶4",
+   "anchor": "a polymorphic rash involving the central facial area"
+  },
+  {
+   "topic": "histology",
+   "text": "Epidermal atrophy, basal vacuolisation, thick basement membrane and periadnexal infiltrate with mucin",
+   "locator": "Case Presentation ¶6",
+   "anchor": "basal layer vacuolization, focal apoptosis, and a thickened basement membrane"
+  },
+  {
+   "topic": "immunofluorescence",
+   "text": "C3 in vessel walls and discrete junctional IgM",
+   "locator": "Case Presentation ¶6",
+   "anchor": "demonstrated C3 deposition in vascular walls"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed discoid lupus erythematosus without evidence of systemic lupus",
+   "locator": "Case Presentation ¶8",
+   "anchor": "did not show evidence of SLE"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Cutaneous tuberculosis, fungal infection and Demodex infestation were pursued first",
+   "locator": "Case Presentation ¶3",
+   "anchor": "Given a clinical suspicion of cutaneous tuberculosis"
+  }
+ ],
+ "management": [
+  {
+   "text": "Methylprednisolone, topical steroid and photoprotection, later hydroxychloroquine",
+   "locator": "Case Presentation ¶7",
+   "anchor": "treatment was initiated with 40 mg of methylprednisolone intravenously"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Onset",
+    "text": "Two forehead lesions treated as infection",
+    "locator": "Case Presentation ¶2",
+    "anchor": "The first skin complaints noted by the patient",
+    "sourceFigures": [
+     "Figure 1"
+    ]
+   },
+   {
+    "when": "Admission",
+    "text": "Extensive facial plaques, biopsy",
+    "locator": "Case Presentation ¶4",
+    "anchor": "Upon admission to our department",
+    "sourceFigures": [
+     "Figure 2",
+     "Figure 3"
+    ]
+   },
+   {
+    "when": "During admission",
+    "text": "Marked improvement with hyperpigmentation",
+    "locator": "Case Presentation ¶7",
+    "anchor": "a marked improvement was observed",
+    "sourceFigures": [
+     "Figure 6"
+    ]
+   },
+   {
+    "when": "One month later",
+    "text": "New lesion near the left eye",
+    "locator": "Case Presentation ¶10",
+    "anchor": "One month later, the patient was readmitted"
+   },
+   {
+    "when": "Two years after onset",
+    "text": "Only residual hyperpigmentation; pulmonary tuberculosis had been diagnosed and treated",
+    "locator": "Case Presentation ¶11",
+    "anchor": "two years after the initial presentation"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Facial plaques that worsen under antibiotics: question the infection diagnosis"
+ ],
+ "missing": [
+  "Exact dates between admissions"
+ ],
+ "limitations": [
+  {
+   "text": "The first external biopsy was reported as fungal dermatitis without a pathogen",
+   "locator": "Case Presentation ¶3",
+   "anchor": "without identification of a specific pathogen"
+  },
+  {
+   "text": "Other figures show the full face and would need a separate privacy decision"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "The consent sentence covers publication but does not mention images: decide on image use",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

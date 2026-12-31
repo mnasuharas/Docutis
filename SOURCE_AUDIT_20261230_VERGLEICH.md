@@ -1,6 +1,6 @@
 # Source audit: Fine Distinctions (30 December 2026)
 
-Scope: `vergleich.html`, 13 pairs of look-alikes, 33 rounds, 60 photographs. 51 photographs are new, nine come from the library.
+Scope: `vergleich.html`, 13 pairs of look-alikes, 33 rounds, 60 photographs. 50 photographs are new, ten come from the library.
 Status: AI-assisted draft, **clinician review required**. No photograph has a privacy decision by a person yet.
 
 ## How the new photographs were chosen
@@ -13,17 +13,23 @@ Status: AI-assisted draft, **clinician review required**. No photograph has a pr
 
 ## Points for the owner to decide
 
-1. **Privacy of the 51 new photographs.** `image-registry.json` lists them as `pending` with an empty `permittedUses`. `scripts/image-licence-check.js` therefore reports each of them and stops a merge. Nobody but a person may change this.
-2. `v42` (nocardiosis): the article states **verbal** consent, given by the family.
+1. **Privacy of the 50 new photographs.** `image-registry.json` lists them as `pending` with an empty `permittedUses`. `scripts/image-licence-check.js` therefore reports each of them and stops a merge. Nobody but a person may change this.
+2. Excluded `v42` (nocardiosis): the article states **verbal** consent, given by the family.
 3. `v15` (pityriasis versicolor): the legend of Figure 1 states written consent for this image. The journal adds its standard sentence "obtained or waived by all participants".
 4. `v37` and `v47` show the same patient. These photographs have a short side of about 180 to 260 px, because the open-access file is no larger: `v51`, `v18`, `v20`, `v01`, `v24`, `v34`, `v40`, `v17`, `v22`, `v11`, `v16`, `v45`, `v37`, `v13`, `v47`.
 5. The 13 stations contain feature tables, traps and next steps in three languages. They need a dermatologist's review.
 
-## Independent reading
+## Second screening, 31 December 2026
+
+AI visual check of all 60 original crops, plus c10. No person-level approval entered. No obvious complete face, name or readable patient label. Check jewellery and surroundings, especially v07, v33, v41, v47 and v50. Check torso and clothing crops v08, v11, v15, v16, v26 and v49 individually. A crop cannot prove anonymity. The 15 small images above are for gross morphology only. Do not infer follicular ostia, palpability or blanching from these photographs.
+
+The current vesicle round 2 uses c06 and c10, both zoster. Removed v42 because only verbal family consent is reported. The two wheal trials include the same person on different body sites and are a reasoning exercise, not an independent transfer measure. A right choice with the wrong feature does not advance the repetition interval.
+
+## Independent reading of the original draft
 
 Two separate assistant sessions received the photo pairs without labels, file names or answers, with the same four choices as the learner. The first read 36 pairs; pairs that did not work were removed or changed and ten new pairs were read by the second. This is a plausibility check by a language model, not a clinical validation.
 
-For the 33 rounds in the final version that were read, 32 readings agree with the stored answer. Pairs were kept or changed because of the first reading, so this number describes the selection and is not an accuracy estimate.
+For the 33 rounds in the original version that were read, 32 readings agree with the stored answer. Pairs were kept or changed because of the first reading, so this number describes the selection and is not an accuracy estimate.
 
 | Round | Asked | Photos | Stored answer | Reading | Confidence | Agrees |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -136,6 +142,7 @@ Crop box: left, top, right, bottom in pixels of the source file. The checksum is
 | `c07` | Pityriasis versicolor | assets/media/cases/batch-20261224-inflammatory/15-clinical.jpg | case-i20261224-15 | Romero-Navarrete M and coauthors, Journal of Fungi 2026, Figure 3 A |
 | `c08` | Nail melanoma | assets/media/cases/batch-20261202/10-clinical.jpg | source study, no case record | Harouni et al., JAAD Case Reports 2026, Figure 3 |
 | `c09` | Subungual melanosis (benign) | assets/media/cases/case-75-clinical.jpg | case-b20261202-17 | Al Muqrrab, Alhumidi and Al-Haddab, Case Reports in Dermatology 2026, Figure 1 |
+| `c10` | Herpes zoster (clinical) | assets/media/cases/batch-20261225-emergency/15-clinical.webp | case-e20261225-15 | Kozu Y and coauthors, Journal of Medical Case Reports 2026, Figure 1 a |
 
 ## References for the feature tables
 

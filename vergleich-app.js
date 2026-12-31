@@ -201,7 +201,7 @@
 
   const VERDICT = {
     right: ["Correct.", "Doğru.", "Richtig."],
-    cautious: ["Careful, but here the photo is enough.", "Temkinli bir yanıt, ama burada fotoğraf yeterli.", "Vorsichtig, aber hier reicht das Foto."],
+    cautious: ["The images favour one response, without establishing the diagnosis.", "Görüntüler bir yanıtı destekliyor, kesin tanı koydurmuyor.", "Die Bilder sprechen für eine Antwort, ohne die Diagnose zu sichern."],
     bold: ["True, but the photo does not prove it.", "Doğru çıktı, ama fotoğraf bunu kanıtlamıyor.", "Das stimmt, aber das Foto beweist es nicht."],
     wrong: ["Not quite.", "Tam değil.", "Das passt nicht."]
   };
@@ -223,7 +223,8 @@
     title.tabIndex = -1;
     if (trial.note) el(head, "p", say(trial.note));
     if (item.outcome === "wrong" && item.sure) el(head, "p", t("You were sure. This pair will come back early.", "Emindin. Bu çift erken geri gelecek.", "Du warst dir sicher. Dieses Paar kommt früh wieder."));
-    if (item.outcome === "right" && !item.sure) el(head, "p", t("Right but unsure: the pair stays in short repetition.", "Doğru ama emin değildin: çift kısa aralıkla tekrarlanır.", "Richtig, aber unsicher: Das Paar bleibt in kurzer Wiederholung."));
+    if (item.outcome === "right" && s.cues[item.cue].role !== "key") el(head, "p", t("Right choice, but revisit the distinguishing feature.", "Seçim doğru. Ayırt edici özelliği tekrar gözden geçir.", "Richtig gewählt. Prüfe das entscheidende Merkmal erneut."));
+    else if (item.outcome === "right" && !item.sure) el(head, "p", t("Right but unsure: the pair stays in short repetition.", "Doğru ama emin değildin: çift kısa aralıkla tekrarlanır.", "Richtig, aber unsicher: Das Paar bleibt in kurzer Wiederholung."));
 
     const pair = el(main, "div", null, "vg-pair");
     ids.forEach((id, i) => caption(photo(pair, ids, i, true), s, id, "AB"[i]));
@@ -292,7 +293,7 @@
   };
   function results() {
     const run = state.run, rows = engine.summary(run);
-    state.progress = engine.finish(run, state.progress, Date.now());
+    state.progress = engine.finish(run, state.progress, Date.now(), stations);
     state.run = null;
     persist();
     clear("#vg-end");

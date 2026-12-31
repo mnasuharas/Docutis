@@ -1,0 +1,445 @@
+{
+ "schemaVersion": 1,
+ "note": "Short labels and the first point to check. Written from the evidence maps, unreviewed.",
+ "cases": {
+  "case-b20261202-02": {
+   "diagnosis": {
+    "de": "Lentigo maligna der Stirn, 93 Jahre",
+    "tr": "Alında lentigo maligna, 93 yaş",
+    "en": "Lentigo maligna of the forehead, age 93"
+   },
+   "check": {
+    "de": "Beobachtung endet wenige Wochen nach der Therapie, über Rezidive ist nichts bekannt.",
+    "tr": "İzlem tedaviden birkaç hafta sonra bitiyor, nüks hakkında bilgi yok.",
+    "en": "Follow-up ends weeks after treatment, nothing is known about recurrence."
+   },
+   "contradiction": {
+    "de": "Letzter Besuch: Woche 16 im Text, Woche 18 in der Legende. Größe 2017: unter 10 mm im Text, 25 × 27 mm in der Legende.",
+    "tr": "Son kontrol: metinde 16. hafta, şekil yazısında 18. hafta. 2017 boyutu: metinde 10 mm altı, şekil yazısında 25 × 27 mm.",
+    "en": "Last visit: week 16 in the text, week 18 in the legend. Size in 2017: under 10 mm in the text, 25 × 27 mm in the legend."
+   }
+  },
+  "case-b20261202-03": {
+   "diagnosis": {
+    "de": "Melanoma in situ nach Schwangerschaft",
+    "tr": "Gebelik sonrası in situ melanom",
+    "en": "Melanoma in situ after pregnancy"
+   },
+   "check": {
+    "de": "Der Verlauf vor der Vorstellung beruht auf Angaben der Patientin.",
+    "tr": "Başvuru öncesi seyir hastanın anlatımına dayanıyor.",
+    "en": "The course before presentation is reported by the patient."
+   },
+   "contradiction": {
+    "de": "Vorstellung 12 Monate nach der Geburt und zugleich etwa 12 Monate nach Beginn im dritten Trimenon.",
+    "tr": "Başvuru hem doğumdan 12 ay sonra hem de üçüncü trimesterdeki başlangıçtan yaklaşık 12 ay sonra.",
+    "en": "Seen 12 months after delivery and also about 12 months after onset in the third trimester."
+   }
+  },
+  "case-b20261202-05": {
+   "diagnosis": {
+    "de": "Granularzell-Basalzellkarzinom der Nase",
+    "tr": "Burunda granüler hücreli bazal hücreli karsinom",
+    "en": "Granular cell basal cell carcinoma of the nose"
+   },
+   "check": {
+    "de": "Seltene Variante, nicht als einziges Beispiel für ein Basalzellkarzinom geeignet.",
+    "tr": "Nadir varyant, bazal hücreli karsinomun tek örneği olamaz.",
+    "en": "Rare variant, unsuitable as the only example of basal cell carcinoma."
+   },
+   "contradiction": null
+  },
+  "case-b20261202-17": {
+   "diagnosis": {
+    "de": "Subunguale Melanose des Kleinfingers",
+    "tr": "Küçük parmakta subungual melanoz",
+    "en": "Subungual melanosis of the little finger"
+   },
+   "check": {
+    "de": "Das Rezidiv wird nicht erklärt und nicht erneut biopsiert.",
+    "tr": "Nüks açıklanmıyor ve yeniden biyopsi yapılmıyor.",
+    "en": "The recurrence is not explained or re-biopsied."
+   },
+   "contradiction": {
+    "de": "Linien im Text regelmäßig, in der Legende von Abbildung 2 unregelmäßig.",
+    "tr": "Çizgiler metinde düzenli, Şekil 2 yazısında düzensiz aralıklı.",
+    "en": "Lines are regular in the text and irregular in the Figure 2 legend."
+   }
+  },
+  "case-b20261202-18": {
+   "diagnosis": {
+    "de": "Melanonychie unter Chemotherapie",
+    "tr": "Kemoterapiye bağlı melanonişi",
+    "en": "Melanonychia under chemotherapy"
+   },
+   "check": {
+    "de": "Der Zusammenhang mit dem Medikament ist die Einschätzung der Autoren.",
+    "tr": "İlaçla ilişki yazarların yorumudur.",
+    "en": "The drug link is the authors’ judgement."
+   },
+   "contradiction": null
+  },
+  "case-e20261225-03": {
+   "diagnosis": {
+    "de": "Kutane Leishmaniose nach Reise",
+    "tr": "Seyahat sonrası kutanöz leyşmanyaz",
+    "en": "Cutaneous leishmaniasis after travel"
+   },
+   "check": {
+    "de": "Zeitraum der Immunsuppression ist nicht genau angegeben.",
+    "tr": "İmmünsüpresyon döneminin tarihleri net değil.",
+    "en": "Exact dates of the immunosuppressed phase are missing."
+   },
+   "contradiction": null
+  },
+  "case-e20261225-04": {
+   "diagnosis": {
+    "de": "Pyoderma gangraenosum",
+    "tr": "Piyoderma gangrenozum",
+    "en": "Pyoderma gangrenosum"
+   },
+   "check": {
+    "de": "Off-Label-Ergebnis bei einer Patientin, keine Empfehlung.",
+    "tr": "Tek hastada endikasyon dışı sonuç, öneri değildir.",
+    "en": "Off-label result in one patient, not a recommendation."
+   },
+   "contradiction": {
+    "de": "Abheilung: 4 Wochen in der Legende, 4 Monate im Text.",
+    "tr": "İyileşme: şekil yazısında 4 hafta, metinde 4 ay.",
+    "en": "Resolution: 4 weeks in the legend, 4 months in the text."
+   }
+  },
+  "case-e20261225-06": {
+   "diagnosis": {
+    "de": "Lokalisiertes bullöses Pemphigoid",
+    "tr": "Lokalize büllöz pemfigoid",
+    "en": "Localised bullous pemphigoid"
+   },
+   "check": {
+    "de": "Die direkte Immunfluoreszenz war nicht diagnostisch.",
+    "tr": "Direkt immünfloresan tanısal değildi.",
+    "en": "Direct immunofluorescence was nondiagnostic."
+   },
+   "contradiction": null
+  },
+  "case-e20261225-07": {
+   "diagnosis": {
+    "de": "Eczema herpeticatum, 2 Jahre",
+    "tr": "Egzama herpetikum, 2 yaş",
+    "en": "Eczema herpeticum, age 2"
+   },
+   "check": {
+    "de": "Kein virologischer Nachweis, die Diagnose bleibt klinisch.",
+    "tr": "Virolojik kanıt yok, tanı klinik düzeyde.",
+    "en": "No virological proof, the diagnosis stays clinical."
+   },
+   "contradiction": null
+  },
+  "case-e20261225-09": {
+   "diagnosis": {
+    "de": "Sekundäre Syphilis mit Gaumenulkus",
+    "tr": "Damak ülserli ikincil sifiliz",
+    "en": "Secondary syphilis with a palatal ulcer"
+   },
+   "check": {
+    "de": "Die Einordnung des Ulkus als Primäraffekt ist die Deutung der Autoren.",
+    "tr": "Ülserin birincil lezyon sayılması yazarların yorumudur.",
+    "en": "Calling the ulcer primary is the authors’ reading."
+   },
+   "contradiction": null
+  },
+  "case-e20261225-10": {
+   "diagnosis": {
+    "de": "Rezidivierendes Erythema multiforme",
+    "tr": "Tekrarlayan eritema multiforme",
+    "en": "Recurrent erythema multiforme"
+   },
+   "check": {
+    "de": "Keine Urtikaria, steht nur als benachbartes Krankheitsbild in dieser Gruppe.",
+    "tr": "Ürtiker değildir, bu grupta yalnızca komşu tablo olarak yer alır.",
+    "en": "Not urticaria, listed here only as a neighbouring condition."
+   },
+   "contradiction": null
+  },
+  "case-e20261225-14": {
+   "diagnosis": {
+    "de": "Lichenoide Arzneimittelreaktion auf Entecavir",
+    "tr": "Entekavire bağlı likenoid ilaç reaksiyonu",
+    "en": "Lichenoid drug eruption from entecavir"
+   },
+   "check": {
+    "de": "Keine Testung und keine Reexposition.",
+    "tr": "Test ve yeniden maruziyet yok.",
+    "en": "No testing and no rechallenge."
+   },
+   "contradiction": null
+  },
+  "case-e20261225-17": {
+   "diagnosis": {
+    "de": "Toxische epidermale Nekrolyse unter Tislelizumab",
+    "tr": "Tislelizumab altında toksik epidermal nekroliz",
+    "en": "Toxic epidermal necrolysis under tislelizumab"
+   },
+   "check": {
+    "de": "Keine Histologie. Ein zeitgleiches Antibiotikum bleibt als Auslöser möglich.",
+    "tr": "Histoloji yok. Aynı dönemde verilen antibiyotik de neden olabilir.",
+    "en": "No histology. An antibiotic given at the same time remains a possible cause."
+   },
+   "contradiction": {
+    "de": "Latenz 86 Tage im Fall, bis zu 87 Tage in der Schlussfolgerung.",
+    "tr": "Süre olguda 86 gün, sonuç bölümünde 87 güne kadar.",
+    "en": "Latency 86 days in the case, up to 87 days in the conclusion."
+   }
+  },
+  "case-e20261225-19": {
+   "diagnosis": {
+    "de": "Nekrotisierende Fasziitis unter Immunsuppression",
+    "tr": "İmmünsüpresyon altında nekrotizan fasiit",
+    "en": "Necrotising fasciitis under immunosuppression"
+   },
+   "check": {
+    "de": "Auch Bakterien wurden nachgewiesen, der Dermatophyt war nicht der einzige Keim.",
+    "tr": "Bakteri de üredi, dermatofit tek etken değildi.",
+    "en": "Bacteria grew as well, the dermatophyte was not the only organism."
+   },
+   "contradiction": null
+  },
+  "case-g27-01": {
+   "diagnosis": {
+    "de": "Agminierte melanozytäre Nävi der Fußsohle",
+    "tr": "Ayak tabanında kümelenmiş melanositik nevüsler",
+    "en": "Agminated melanocytic naevi of the sole"
+   },
+   "check": {
+    "de": "Seltenes Bild, neun Jahre Verlauf bei einer einzigen Patientin.",
+    "tr": "Nadir tablo, tek hastada dokuz yıllık izlem.",
+    "en": "Rare picture, nine years of follow-up in a single patient."
+   },
+   "contradiction": null
+  },
+  "case-g27-04": {
+   "diagnosis": {
+    "de": "Akrales Melanoma in situ der Handfläche",
+    "tr": "Avuç içinde akral in situ melanom",
+    "en": "Acral melanoma in situ of the palm"
+   },
+   "check": {
+    "de": "Weicht von der üblichen Musterregel ab. Die Regel sollte zuerst gelehrt werden.",
+    "tr": "Bilinen desen kuralından sapıyor. Önce kural öğretilmeli.",
+    "en": "Departs from the usual pattern rule, which should be taught first."
+   },
+   "contradiction": null
+  },
+  "case-i20261224-01": {
+   "diagnosis": {
+    "de": "Tinea corporis nach Kontakt mit Degus",
+    "tr": "Degu temasıyla tinea korporis",
+    "en": "Tinea corporis after contact with degus"
+   },
+   "check": {
+    "de": "Tierkulturen waren negativ, die tierische Quelle ist eine Annahme.",
+    "tr": "Hayvan kültürleri negatif, hayvan kaynağı bir varsayım.",
+    "en": "Animal cultures were negative, the animal source is an inference."
+   },
+   "contradiction": {
+    "de": "Der Text nennt abgesetzte Antimykotika, beschrieben ist nur eine Antibiotikasalbe.",
+    "tr": "Metin kesilen antifungalden söz ediyor, oysa yalnızca antibiyotikli merhem tarif edilmiş.",
+    "en": "The text mentions stopped antifungals, but only an antibiotic ointment is described."
+   }
+  },
+  "case-i20261224-03": {
+   "diagnosis": {
+    "de": "Kerion, 17 Jahre, zuvor inzidiert",
+    "tr": "Kerion, 17 yaş, önce insizyon yapılmış",
+    "en": "Kerion, age 17, incised beforehand"
+   },
+   "check": {
+    "de": "Kultur negativ, die Spezies bleibt unbekannt.",
+    "tr": "Kültür negatif, tür bilinmiyor.",
+    "en": "Culture negative, the species remains unknown."
+   },
+   "contradiction": {
+    "de": "Haarwuchs: Woche 8 im Text, Woche 12 in der Legende.",
+    "tr": "Saç çıkışı: metinde 8. hafta, şekil yazısında 12. hafta.",
+    "en": "Hair regrowth: week 8 in the text, week 12 in the legend."
+   }
+  },
+  "case-i20261224-10": {
+   "diagnosis": {
+    "de": "Photoallergisches Kontaktekzem durch Ketoprofen der Mutter",
+    "tr": "Annenin ketoprofeniyle fotoalerjik kontakt dermatit",
+    "en": "Photoallergic contact dermatitis from the mother’s ketoprofen"
+   },
+   "check": {
+    "de": "Beim Besuch in Remission, der Hautbefund stammt aus Fotos.",
+    "tr": "Başvuruda remisyonda, bulgular fotoğraflardan alınmış.",
+    "en": "In remission at the visit, findings come from photographs."
+   },
+   "contradiction": null
+  },
+  "case-i20261224-11": {
+   "diagnosis": {
+    "de": "Disseminierter Zoster",
+    "tr": "Yaygın zona",
+    "en": "Disseminated zoster"
+   },
+   "check": {
+    "de": "Die Immundiagnostik erfolgte während der akuten Infektion.",
+    "tr": "Bağışıklık testleri akut enfeksiyon sırasında yapıldı.",
+    "en": "Immune testing was done during the acute infection."
+   },
+   "contradiction": null
+  },
+  "case-i20261224-12": {
+   "diagnosis": {
+    "de": "Bullöses Pemphigoid nach Grippeimpfung",
+    "tr": "Grip aşısı sonrası büllöz pemfigoid",
+    "en": "Bullous pemphigoid after influenza vaccination"
+   },
+   "check": {
+    "de": "Darf nicht als Beleg für eine Verursachung durch die Impfung gelehrt werden.",
+    "tr": "Aşının neden olduğuna kanıt olarak öğretilemez.",
+    "en": "Must not be taught as evidence that vaccination causes pemphigoid."
+   },
+   "contradiction": null
+  },
+  "case-i20261224-14": {
+   "diagnosis": {
+    "de": "Erythema anulare centrifugum",
+    "tr": "Eritema anülare sentrifugum",
+    "en": "Erythema annulare centrifugum"
+   },
+   "check": {
+    "de": "Das typische Infiltrat fehlte weitgehend, die Diagnose stützt sich auf Klinik und Histologie gemeinsam.",
+    "tr": "Tipik infiltrat büyük ölçüde yok, tanı klinik ve histolojinin birlikteliğine dayanıyor.",
+    "en": "The classic infiltrate was largely absent, so the diagnosis rests on clinic and histology together."
+   },
+   "contradiction": null
+  },
+  "case-i20261224-17": {
+   "diagnosis": {
+    "de": "Skabies beim Säugling, als Ekzem behandelt",
+    "tr": "Bebekte egzama diye tedavi edilen uyuz",
+    "en": "Infant scabies treated as eczema"
+   },
+   "check": {
+    "de": "Kein mikroskopischer Milbennachweis berichtet.",
+    "tr": "Mikroskopide akar gösterildiği bildirilmemiş.",
+    "en": "No microscopy of a mite is reported."
+   },
+   "contradiction": null
+  },
+  "case-i20261224-20": {
+   "diagnosis": {
+    "de": "Diskoider Lupus erythematodes im Gesicht",
+    "tr": "Yüzde diskoid lupus eritematozus",
+    "en": "Discoid lupus erythematosus of the face"
+   },
+   "check": {
+    "de": "Die erste Biopsie wurde ohne Erregernachweis als Pilzdermatitis befundet.",
+    "tr": "İlk biyopsi etken gösterilmeden mantar dermatiti olarak raporlandı.",
+    "en": "The first biopsy was read as fungal dermatitis without a pathogen."
+   },
+   "contradiction": null
+  },
+  "case-p20261225-05": {
+   "diagnosis": {
+    "de": "Pigmentierte Demodikose der Wangen",
+    "tr": "Yanaklarda pigmente demodikoz",
+    "en": "Pigmented demodicosis of the cheeks"
+   },
+   "check": {
+    "de": "Keine Akne und keine Rosazea, steht nur als benachbartes Krankheitsbild in dieser Gruppe.",
+    "tr": "Akne veya rozase değildir, bu grupta yalnızca komşu tablo olarak yer alır.",
+    "en": "Neither acne nor rosacea, listed here only as a neighbouring condition."
+   },
+   "contradiction": null
+  },
+  "case-p20261225-08": {
+   "diagnosis": {
+    "de": "Erosiver oraler Lichen planus",
+    "tr": "Eroziv oral liken planus",
+    "en": "Erosive oral lichen planus"
+   },
+   "check": {
+    "de": "Nur die Haut wurde biopsiert, nicht die Schleimhaut. Off-Label-Therapie.",
+    "tr": "Yalnızca deriden biyopsi alındı, mukozadan alınmadı. Endikasyon dışı tedavi.",
+    "en": "Only skin was biopsied, not the mucosa. Off-label treatment."
+   },
+   "contradiction": null
+  },
+  "case-p20261225-09": {
+   "diagnosis": {
+    "de": "Kerion Celsi beim Kind mit Meerschweinchen",
+    "tr": "Kobay besleyen çocukta kerion",
+    "en": "Kerion in a child with a guinea pig"
+   },
+   "check": {
+    "de": "Die gedruckte Itraconazol-Dosis ist unplausibel und darf nicht übernommen werden.",
+    "tr": "Basılı itrakonazol dozu inandırıcı değil, eğitime alınmamalı.",
+    "en": "The printed itraconazole dose is implausible and must not be copied."
+   },
+   "contradiction": {
+    "de": "Geschlecht wechselt im Text. Nachbeobachtung in der Legende 6 und 4 Monate.",
+    "tr": "Metinde cinsiyet değişiyor. Şekil yazısında izlem hem 6 hem 4 ay.",
+    "en": "Sex changes within the text. The legend gives follow-up as both 6 and 4 months."
+   }
+  },
+  "case-p20261225-10": {
+   "diagnosis": {
+    "de": "Membranöse Aplasia cutis congenita",
+    "tr": "Membranöz aplazya kutis konjenita",
+    "en": "Membranous aplasia cutis congenita"
+   },
+   "check": {
+    "de": "Klinische Diagnose ohne Histologie.",
+    "tr": "Histolojisiz klinik tanı.",
+    "en": "Clinical diagnosis without histology."
+   },
+   "contradiction": null
+  },
+  "case-p20261225-11": {
+   "diagnosis": {
+    "de": "Kutane Leishmaniose, 10 Jahre",
+    "tr": "Kutanöz leyşmanyaz, 10 yaş",
+    "en": "Cutaneous leishmaniasis, age 10"
+   },
+   "check": {
+    "de": "Neue Kombination ohne Vergleich. Die Wechselwirkung von Colchicin mit Fluconazol braucht einen fachlichen Kommentar.",
+    "tr": "Karşılaştırmasız yeni kombinasyon. Kolşisin ile flukonazol etkileşimi uzman yorumu gerektirir.",
+    "en": "New uncontrolled combination. The interaction of colchicine with fluconazole needs an expert comment."
+   },
+   "contradiction": null
+  },
+  "case-p20261225-14": {
+   "diagnosis": {
+    "de": "Orales Schleimhautmelanom",
+    "tr": "Oral mukozal melanom",
+    "en": "Oral mucosal melanoma"
+   },
+   "check": {
+    "de": "Tödlicher Verlauf. Ton und Zeitpunkt der Offenlegung sind zu entscheiden.",
+    "tr": "Ölümle sonuçlanan seyir. Dil ve açıklama zamanı kararlaştırılmalı.",
+    "en": "Fatal outcome. Tone and timing of disclosure need a decision."
+   },
+   "contradiction": null
+  },
+  "case-p20261225-16": {
+   "diagnosis": {
+    "de": "Plaque-Psoriasis auf Feuermal, 11 Monate",
+    "tr": "Kapiller malformasyon üzerinde plak psoriazis, 11 ay",
+    "en": "Plaque psoriasis on a capillary malformation, 11 months"
+   },
+   "check": {
+    "de": "Keine Histologie, Diagnose klinisch und dermatoskopisch.",
+    "tr": "Histoloji yok, tanı klinik ve dermoskopik.",
+    "en": "No histology, clinical and dermoscopic diagnosis."
+   },
+   "contradiction": {
+    "de": "Das Alter von 11 Monaten steht bei der Überweisung und erneut bei einer etwa 9 Monate später entstandenen Plaque.",
+    "tr": "11 aylık yaş hem başvuruda hem de yaklaşık 9 ay sonra çıkan plakta yazıyor.",
+    "en": "The age of 11 months appears at referral and again for a plaque that arose about 9 months later."
+   }
+  }
+ }
+}
