@@ -48,6 +48,9 @@
   let id = "PASI";
   let bsaMode = "nines";
   const state = {};
+  const mobileQuery = window.matchMedia("(max-width: 720px)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let scoreBarObserver = null;
 
   const t = key => (W[lang] && W[lang][key] != null ? W[lang][key] : W.en[key]);
   const fmt = n => Number(n).toLocaleString(lang, { maximumFractionDigits: 4, useGrouping: false });
@@ -90,6 +93,74 @@
     document.querySelector('[data-nav="practice"]').textContent = t("practice");
     document.querySelector('[data-nav="scores"]').textContent = t("scores");
     $("#scoresFooter").textContent = t("footer");
+    syncScoreBarLabel();
+  }
+
+  function isMobileScores() {
+    return mobileQuery.matches;
+  }
+
+  function setScoreBarVisible(show) {
+    const bar = $("#scoreBar");
+    if (!bar) return;
+    const visible = Boolean(show && isMobileScores());
+    bar.hidden = !visible;
+    document.body.classList.toggle("score-bar-on", visible);
+  }
+
+  function watchScoreCard() {
+    if (scoreBarObserver) {
+      scoreBarObserver.disconnect();
+      scoreBarObserver = null;
+    }
+    setScoreBarVisible(false);
+    const card = $("#scoreCard");
+    if (!card || !isMobileScores() || typeof IntersectionObserver !== "function") return;
+    scoreBarObserver = new IntersectionObserver(entries => {
+      const entry = entries[0];
+      setScoreBarVisible(Boolean(entry && !entry.isIntersecting));
+    }, { threshold: 0 });
+    scoreBarObserver.observe(card);
+  }
+
+  function syncScoreBarLabel() {
+    const bar = $("#scoreBar");
+    if (!bar) return;
+    const value = $("#scoreBarValue") ? $("#scoreBarValue").textContent : "";
+    bar.setAttribute("aria-label", t("jumpToResult") + (value ? ": " + id + " " + value : ""));
+  }
+
+  function syncScoreBar(score, unit, band, result) {
+    const bar = $("#scoreBar");
+    if (!bar) return;
+    $("#scoreBarId").textContent = id;
+    const valueText = (score == null ? "—" : fmt(score)) + unit;
+    $("#scoreBarValue").textContent = valueText;
+    const bandEl = $("#scoreBarBand");
+    if (band) {
+      bandEl.hidden = false;
+      bandEl.className = "band " + bandClass(band, score);
+      bandEl.textContent = t(band);
+    } else {
+      bandEl.hidden = true;
+      bandEl.textContent = "";
+    }
+    const palm = $("#scoreBarPalm");
+    if (id === "BSA" && result) {
+      palm.hidden = false;
+      palm.textContent = fill(t("palmsShort"), fmt(result.score));
+    } else {
+      palm.hidden = true;
+      palm.textContent = "";
+    }
+    syncScoreBarLabel();
+  }
+
+  function jumpToScoreCard() {
+    const card = $("#scoreCard");
+    if (!card) return;
+    card.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    card.focus({ preventScroll: true });
   }
 
   function slider(i, label, min, max, step, value) {
@@ -212,7 +283,7 @@
       '<div class="picker" role="tablist" aria-label="' + t("calculators") + '">' + IDS.map(k =>
         '<button type="button" data-score="' + k + '" aria-pressed="' + (k === id) + '">' + ART.icon(k) + k + "</button>"
       ).join("") + "</div>" +
-      '<section class="score-card" id="scoreCard" aria-live="polite"><div class="kicker" id="scoreKicker"></div><div class="value" id="scoreValue">0</div><div class="band" id="scoreBand"></div><div class="range" id="scoreRange"></div><p class="palm-eq" id="palmEq" hidden></p><p class="disclaimer">' + ART.icon("info") + "<span>" + t("disclaimer") + "</span></p></section>" +
+      '<section class="score-card" id="scoreCard" aria-live="polite" tabindex="-1"><div class="kicker" id="scoreKicker"></div><div class="value" id="scoreValue">0</div><div class="band" id="scoreBand"></div><div class="range" id="scoreRange"></div><p class="palm-eq" id="palmEq" hidden></p><p class="disclaimer">' + ART.icon("info") + "<span>" + t("disclaimer") + "</span></p></section>" +
       '<section class="panel"><div class="region-head"><div><span class="pill">' + id + "</span><h2>" + t(id) + "</h2></div><div class=\"toolbar\"><button type=\"button\" id=\"loadExample\">" + ART.icon("example") + t("example") + '</button><button type="button" id="resetScore">' + ART.icon("reset") + t("reset") + "</button></div></div><p>" + t("h" + id) + "</p><p class=\"warn\" id=\"scoreError\" hidden></p>" +
       formHtml() +
       '<div class="map" id="scoreMap" hidden></div>' +
@@ -221,6 +292,7 @@
       licensedHtml();
     bind();
     update();
+    watchScoreCard();
   }
 
   function bind() {
@@ -300,6 +372,7 @@
       palm.hidden = false;
       palm.textContent = fill(t("palms"), fmt(result.score));
     } else palm.hidden = true;
+    syncScoreBar(score, unit, band, result);
     const err = $("#scoreError");
     err.hidden = !error;
     err.textContent = error;
@@ -356,6 +429,10 @@
     store.set("docutis-ac-mode", dark ? "dark" : "light");
     applyChrome();
   });
+  $("#scoreBar").addEventListener("click", jumpToScoreCard);
+  const onViewportChange = () => watchScoreCard();
+  if (typeof mobileQuery.addEventListener === "function") mobileQuery.addEventListener("change", onViewportChange);
+  else if (typeof mobileQuery.addListener === "function") mobileQuery.addListener(onViewportChange);
 
   render();
 })();
