@@ -440,7 +440,8 @@ export function mount(root, model, emit) {
   }
 
   const lang = typeof model.lang === 'string' ? model.lang : 'de'
-  const t = getLabels(lang)
+  const hypothesis = { de: 'Arbeitsdiagnose', tr: 'Ön tanı', en: 'Working diagnosis' }[lang]
+  const t = model.differential ? { ...getLabels(lang), actionLegend: hypothesis, chosenActionLabel: hypothesis } : getLabels(lang)
 
   root.textContent = ''
 

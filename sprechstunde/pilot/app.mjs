@@ -64,12 +64,26 @@ function waiting() {
     const section = add(desk, 'section')
     section.dataset.group = group
     add(section, 'h2', title + ' · ' + entries.length)
-    for (const item of entries) {
-      const row = button(section, '', () => show(item.id), 'sp-wr-row')
-      row.dataset.visit = item.id
-      add(row, 'span', item.complaint)
-      add(row, 'span', item.dueOn !== null ? day(item.dueOn) : '→')
+    const batch = group === 'new' || group === 'read' ? 8 : entries.length
+    let visible = 0
+    function appendRows() {
+      for (const item of entries.slice(visible, visible + batch)) {
+        const row = button(section, '', () => show(item.id), 'sp-wr-row')
+        row.dataset.visit = item.id
+        add(row, 'span', item.complaint)
+        add(row, 'span', item.dueOn !== null ? day(item.dueOn) : '→')
+      }
+      visible += batch
+      if (visible < entries.length) {
+        const more = button(section, t('Daha fazla göster', 'Weitere anzeigen', 'Show more') + ' (' + (entries.length-visible) + ')', () => {
+          const previous = more.previousElementSibling
+          more.remove()
+          appendRows()
+          previous.nextElementSibling.focus()
+        })
+      }
     }
+    appendRows()
   }
   if (session.visits.length || session.day) button(desk, t('Oturumu sıfırla','Sitzung zurücksetzen','Reset session'), () => {
     if (!confirm(t('Bu sekmedeki alıştırmalar silinsin mi?', 'Übungen in diesem Tab löschen?', 'Clear practice in this tab?'))) return
@@ -160,7 +174,7 @@ function show(id, question) {
     const body = app.querySelector('.sp-body')
     if (figures[id] && ['exam', 'revealed'].includes(v.stage)) illustration(body, v)
     if (v.stage === 'revealed') {
-      if (!figures[id]) discuss(body, v)
+      if (companions[id]) discuss(body, v)
       session = acknowledge(session, id)
       persist()
       if (!next) app.querySelector('.sp-primary-btn').textContent = room()

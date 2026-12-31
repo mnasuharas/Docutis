@@ -3,13 +3,13 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { illustrated } = require('../sprechstunde/pilot/illustrated.mjs')
 const { simulations } = require('../sprechstunde/simulations/index.mjs')
-const { fresh, restore, model, queue, record, nextId, acknowledge } = require('../sprechstunde/pilot/session.mjs')
+const { additional, fresh, restore, model, queue, record, nextId, acknowledge } = require('../sprechstunde/pilot/session.mjs')
 const { languages } = require('../sprechstunde/shared/contract.mjs')
 const commit = reason => ({ type:'commit', action:'a01', reason, confidence:'medium' })
 
 test('pilot: every visit supports immediate reveal and a validated journal, with no premature result', () => {
   let state = fresh()
-  for (const d of [...simulations, ...illustrated]) {
+  for (const d of [...simulations, ...illustrated, ...additional]) {
     const id = d.id
     state = record(state, id, { type:'ask', id:'q01' })
     state = record(state, id, { type:'examine' })
@@ -56,7 +56,35 @@ test('physician handout stays separate and includes each simulation and editoria
   const target = path.join(dir, 'review.html')
   require('node:child_process').execFileSync(process.execPath, [require.resolve('../sprechstunde/pilot/review.mjs'), target])
   const html = fs.readFileSync(target, 'utf8')
-  for (const d of simulations) assert.ok(html.includes(d.id))
+  for (const d of [...simulations, ...illustrated, ...additional]) assert.ok(html.includes(d.id))
   for (const c of require('../sprechstunde/evidence/candidates.json')) assert.ok(html.includes(c.caseId))
   assert.doesNotMatch(html, /<script|<form|<img|\[object Object\]|\bundefined\b/i)
+})
+
+test('mixed queue is stable across languages and varies on the next day', () => {
+  const { level } = require('../sprechstunde/pilot/rotation.mjs')
+  const ids = (day, lang) => queue({ ...fresh(), day }, lang).map(v=>v.id)
+  const all = ids(0, 'de')
+  assert.equal(new Set(all).size, 69)
+  assert.deepEqual(all, ids(0,'tr'))
+  assert.deepEqual(all, ids(0,'en'))
+  assert.notDeepEqual(all.slice(0,8), ids(1,'de').slice(0,8))
+  for (let day=0; day<8; day++) {
+    const rows = ids(day,'de')
+    assert.ok(rows.every((id,i)=>!i || level(id) || level(rows[i-1])))
+    assert.equal(new Set(rows.slice(0,8).map(level)).size,3)
+  }
+})
+
+test('automatic next visit never chains two foundation visits over a full round', () => {
+  const { level } = require('../sprechstunde/pilot/rotation.mjs')
+  let s=fresh(), id='sim-001'
+  while (id) {
+    s=record(s,id,{type:'examine'})
+    s=record(s,id,commit(s.visits.length % 2 ? 'r01':'r02'))
+    const next=nextId(s,id)
+    if (next) assert.ok(level(id) || level(next))
+    id=next
+  }
+  assert.equal(s.visits.length,69)
 })
