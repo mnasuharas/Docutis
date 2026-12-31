@@ -1,0 +1,143 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-17",
+ "lesionId": "case-e20261225-17",
+ "category": "emergency",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-17-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1 A"
+  ]
+ },
+ "source": {
+  "title": "Tislelizumab-associated toxic epidermal necrolysis in an esophageal cancer patient: a case report",
+  "doi": "10.3389/fimmu.2025.1707956",
+  "url": "https://doi.org/10.3389/fimmu.2025.1707956",
+  "pmcid": "PMC12626797",
+  "textVersion": "PMC12626797.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was secured from the individual(s) for the publication of any potentially identifiable images or data contained in this article."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "70-year-old man with oesophageal cancer; two cycles including tislelizumab, then surgery",
+   "locator": "Case report ¶1",
+   "anchor": "the patient received two cycles of chemotherapy combined with immunotherapy"
+  },
+  {
+   "topic": "history",
+   "text": "Cefoperazone-sulbactam given 26 March to 9 April 2025, overlapping with onset",
+   "locator": "Case report ¶1",
+   "anchor": "cefoperazone-sulbactam"
+  },
+  {
+   "topic": "examination",
+   "text": "Dusky erythema, vesicles, bullae, skin detachment, mucosal lesions, positive Nikolsky sign",
+   "locator": "Case report ¶2",
+   "anchor": "a positive Nikolsky sign was observed"
+  },
+  {
+   "topic": "score",
+   "text": "SCORTEN 3",
+   "locator": "Case report ¶3",
+   "anchor": "which yielded a score of 3"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors rate tislelizumab very probable (ALDEN 5) and cefoperazone-sulbactam 3",
+   "locator": "Case report ¶3",
+   "anchor": "resulting in a score of 5 for tislelizumab"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Methylprednisolone, immunoglobulin, wound care and nutrition",
+   "locator": "Case report ¶2",
+   "anchor": "intravenous methylprednisolone 40 mg once daily"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "8 April 2025",
+    "text": "Rash began",
+    "locator": "Case report ¶2",
+    "anchor": "On April 8, 2025, the patient began developing",
+    "sourceFigures": [
+     "Figure 1"
+    ]
+   },
+   {
+    "when": "16 to 20 April",
+    "text": "Intravenous immunoglobulin",
+    "locator": "Case report ¶2",
+    "anchor": "Between April 16 and 20"
+   },
+   {
+    "when": "22 April",
+    "text": "Transfer",
+    "locator": "Case report ¶1",
+    "anchor": "was admitted to our institution on April 22, 2025",
+    "sourceFigures": [
+     "Figure 2"
+    ]
+   },
+   {
+    "when": "Within a week of admission",
+    "text": "Marked improvement",
+    "locator": "Case report ¶3",
+    "anchor": "within one week of admission",
+    "sourceFigures": [
+     "Figure 3"
+    ]
+   },
+   {
+    "when": "Two months after onset",
+    "text": "Healed, mild hyperpigmentation",
+    "locator": "Case report ¶3",
+    "anchor": "complete clinical recovery two months after"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Recognising skin detachment with mucosal involvement as an emergency"
+ ],
+ "missing": [
+  "Percentage of body surface detached",
+  "Explicit differential diagnosis"
+ ],
+ "limitations": [
+  {
+   "text": "No histology is reported, and an antibiotic given at the same time remains a competing cause",
+   "locator": "Case report ¶3",
+   "anchor": "Cefoperazone-sulbactam had an ALDEN score of 3"
+  },
+  {
+   "text": "Latency is given as 86 days in the case and up to 87 days in the conclusion",
+   "locator": "Conclusion ¶1",
+   "anchor": "with an incubation period of up to 87 days"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

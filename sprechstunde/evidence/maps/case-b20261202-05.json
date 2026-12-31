@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-b20261202-05",
+ "lesionId": "case-b20261202-05",
+ "category": "dermato-oncology",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-b20261202-05a",
+   "img-b20261202-05b"
+  ],
+  "sourceFigures": [
+   "Figure 1",
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "Case Report: Infiltrative granular cell basal cell carcinoma of the nasal ala: a diagnostic pitfall associated with focal PRAME immunoreactivity in a small biopsy",
+  "doi": "10.3389/fmed.2026.1941725",
+  "url": "https://doi.org/10.3389/fmed.2026.1941725",
+  "pmcid": "PMC13811322",
+  "textVersion": "PMC13811322.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": false,
+  "faceInSource": true
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "57-year-old woman; lesion on the left nasal ala for more than 2 years",
+   "locator": "Case presentation ¶1",
+   "anchor": "had been present for more than 2 years"
+  },
+  {
+   "topic": "history",
+   "text": "Began as a red papule that did not heal, enlarged, ulcerated after scratching and bled easily",
+   "locator": "Case presentation ¶3",
+   "anchor": "the lesion began as a red papule that failed to heal"
+  },
+  {
+   "topic": "examination",
+   "text": "Ulcerated lesion of about 0.8 × 0.8 cm with a brown haemorrhagic crust; bleeding after crust removal",
+   "locator": "Case presentation ¶2",
+   "anchor": "measuring approximately 0.8 × 0.8 cm"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "First visit (×30): bright-red background, bleeding, pore-like and linear depressions, peripheral white scale and telangiectasia",
+   "locator": "Case presentation ¶3",
+   "anchor": "Dermoscopy showed a bright-red background"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Second visit (×55): polymorphous fine linear, looped and coiled vessels over more than half of the lesion",
+   "locator": "Case presentation ¶4",
+   "anchor": "a polymorphous vascular pattern composed of numerous fine linear, looped, and coiled vessels"
+  },
+  {
+   "topic": "histology",
+   "text": "Small biopsy suspicious for infiltrative granular cell basal cell carcinoma",
+   "locator": "Case presentation ¶5",
+   "anchor": "suspicious for infiltrative GCBCC"
+  },
+  {
+   "topic": "immunohistochemistry",
+   "text": "BerEP4, CD10, p40 and CK5/6 positive; focal PRAME; tumour cells S100 negative; Ki-67 about 25%",
+   "locator": "Case presentation ¶6",
+   "anchor": "immunoreactivity for BerEP4, CD10, p40, and CK5/6"
+  },
+  {
+   "topic": "final histology",
+   "text": "Mohs specimen supported BCC: about 6 mm wide, about 1.2 mm deep, no lymphovascular or perineural invasion",
+   "locator": "Case presentation ¶8",
+   "anchor": "The final pathology report supported BCC"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors regard the origin of the PRAME-positive cells as undetermined",
+   "locator": "Pathologic analysis ¶3",
+   "anchor": "could not be definitively assigned to the granular/basaloid carcinoma population"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Granular cell tumour, granular cell dermatofibroma, melanocytic neoplasm including granular cell melanoma, squamous or basosquamous carcinoma, adnexal neoplasm",
+   "locator": "Differential diagnosis ¶1",
+   "anchor": "The differential diagnosis included granular cell tumor"
+  }
+ ],
+ "management": [
+  {
+   "text": "Sonidegib was recommended elsewhere before surgery; dose, duration and response were not available",
+   "locator": "Treatment and prognosis ¶2",
+   "anchor": "sonidegib was recommended as preoperative tumor-control therapy"
+  },
+  {
+   "text": "Mohs surgery with four margins negative on frozen section",
+   "locator": "Case presentation ¶8",
+   "anchor": "all four submitted margins were negative"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "15 January 2026",
+    "text": "First visit; biopsy advised but not done",
+    "locator": "Case presentation ¶3",
+    "anchor": "the patient did not proceed with biopsy at that time",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 2"
+    ]
+   },
+   {
+    "when": "11 May 2026",
+    "text": "Lesion persisted and kept bleeding; repeat dermoscopy",
+    "locator": "Case presentation ¶4",
+    "anchor": "the patient returned because the lesion persisted",
+    "sourceFigures": [
+     "Figure 3"
+    ]
+   },
+   {
+    "when": "15 to 20 May 2026",
+    "text": "Biopsy and immunohistochemistry reported",
+    "locator": "Case presentation ¶6",
+    "anchor": "Immunohistochemical studies completed on May 20, 2026",
+    "sourceFigures": [
+     "Figure 4",
+     "Figure 5"
+    ]
+   },
+   {
+    "when": "5 August 2026",
+    "text": "Mohs micrographic surgery at another institution",
+    "locator": "Case presentation ¶8",
+    "anchor": "undergone Mohs micrographic surgery on August 5, 2026"
+   },
+   {
+    "when": "14 September 2026",
+    "text": "Outside photographs and pathology report obtained",
+    "locator": "Case presentation ¶8",
+    "anchor": "At follow-up on September 14, 2026"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "The cost of delay when a bleeding, non-healing nasal lesion is not biopsied",
+  "Limits of a single immunohistochemical marker in a small biopsy"
+ ],
+ "missing": [
+  "Postoperative photographs are mentioned but not published",
+  "No long-term follow-up"
+ ],
+ "limitations": [
+  {
+   "text": "Mohs slides were not independently reviewed",
+   "locator": "Case presentation ¶8",
+   "anchor": "slides were unavailable for independent review"
+  },
+  {
+   "text": "Rare variant; unsuitable as the only teaching example of basal cell carcinoma"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

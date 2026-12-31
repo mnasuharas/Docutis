@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-g27-01",
+ "lesionId": "case-g27-01",
+ "category": "dermato-oncology",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-g27-01a",
+   "img-g27-01b"
+  ],
+  "sourceFigures": [
+   "Figure 1B",
+   "Figure 2A"
+  ]
+ },
+ "source": {
+  "title": "Chronological changes of acquired agminated melanocytic nevi on the sole: A 9-year follow-up case report",
+  "doi": "10.1016/j.jdcr.2026.05.048",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.05.048",
+  "pmcid": "PMC13319713",
+  "textVersion": "PMC13319713.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "The authors obtained written consent from patients for their photographs and medical information to be published in print and online with the"
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "39-year-old woman; 12 spots on the right sole from age 12, increasing from age 36",
+   "locator": "Case report ¶1",
+   "anchor": "the initial 12 pigmented spots were not present at birth but appeared at age 12"
+  },
+  {
+   "topic": "examination",
+   "text": "Brown spots of 1 to 5 mm clustered in a 3 cm area without background macule",
+   "locator": "Case report ¶1",
+   "anchor": "confined to a limited 3-cm diameter area"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "Parallel furrow pattern in every spot",
+   "locator": "Case report ¶1",
+   "anchor": "each spot exhibited parallel furrow patterns"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "No parallel ridge or irregular fibrillar pattern during follow-up",
+   "locator": "Case report ¶2",
+   "anchor": "No parallel ridge patterns or irregular fibrillar patterns were observed"
+  },
+  {
+   "topic": "histology",
+   "text": "Round melanocytes near the junction without nuclear atypia; few PRAME-positive cells",
+   "locator": "Case report ¶3",
+   "anchor": "The melanocytes were round and exhibited no nuclear atypia"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors concluded acquired agminated melanocytic naevi, supported by sparse PRAME staining and no atypia",
+   "locator": "Case report ¶3",
+   "anchor": "support a diagnosis of benign nevi"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Acral melanoma; naevus spilus was considered absent",
+   "locator": "Case report ¶3",
+   "anchor": "to differentiate AAMN from melanoma"
+  }
+ ],
+ "management": [
+  {
+   "text": "Periodic follow-up; biopsy at 46 because the cluster did not meet a benign algorithm result",
+   "locator": "Case report ¶2",
+   "anchor": "did not fulfill the criteria for a benign pattern"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Age 39",
+    "text": "Baseline",
+    "locator": "Case report ¶1",
+    "anchor": "At 39 years of age, she became concerned",
+    "sourceFigures": [
+     "Fig 1",
+     "Fig 2"
+    ]
+   },
+   {
+    "when": "Age 46",
+    "text": "Skin biopsy",
+    "locator": "Case report ¶2",
+    "anchor": "when the patient was 46",
+    "sourceFigures": [
+     "Fig 1",
+     "Fig 3"
+    ]
+   },
+   {
+    "when": "Age 48",
+    "text": "New spots, mainly around the biopsy scar; no melanoma",
+    "locator": "Case report ¶3",
+    "anchor": "multiple pigmented spots developed predominantly around the biopsy scar",
+    "sourceFigures": [
+     "Fig 1",
+     "Fig 2"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Nine years of same-patient images for deciding between monitoring and biopsy on the sole"
+ ],
+ "missing": [
+  "No genetic analysis"
+ ],
+ "limitations": [
+  {
+   "text": "Rare entity; the 9-year course is a single patient"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

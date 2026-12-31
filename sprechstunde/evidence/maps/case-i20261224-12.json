@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-12",
+ "lesionId": "case-i20261224-12",
+ "category": "psoriasis-inflammatory",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-12-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1"
+  ]
+ },
+ "source": {
+  "title": "Bullous Pemphigoid Onset Associated with Influenza Vaccination: A Case Report and Systematic Review of the Literature",
+  "doi": "10.3390/dermatopathology13040052",
+  "url": "https://doi.org/10.3390/dermatopathology13040052",
+  "pmcid": "PMC13797600",
+  "textVersion": "PMC13797600.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for participation in the study and publication of this case report, including the accompanying"
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": true
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "88-year-old man; itching then bullae for seven days, one day after influenza vaccination",
+   "locator": "Case Presentation ¶1",
+   "anchor": "one day before the onset of pruritus"
+  },
+  {
+   "topic": "examination",
+   "text": "Tense bullae of 5 to 8 cm on a red base, symmetrical; no mucosal lesions; Nikolsky sign negative",
+   "locator": "Case Presentation ¶2",
+   "anchor": "Mucosal involvement was absent, and the Nikolsky sign was negative"
+  },
+  {
+   "topic": "histology",
+   "text": "Subepidermal blister with dermal inflammation",
+   "locator": "Case Presentation ¶3",
+   "anchor": "Biopsy findings showed a subepidermal blister"
+  },
+  {
+   "topic": "immunofluorescence",
+   "text": "Linear IgG and C3 along the basement membrane",
+   "locator": "Case Presentation ¶3",
+   "anchor": "linear IgG and C3 deposition along the basement membrane"
+  },
+  {
+   "topic": "laboratory",
+   "text": "BP180 antibodies raised",
+   "locator": "Case Presentation ¶3",
+   "anchor": "ELISA indicated increased serum BP180 titers"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Naranjo score of four: the authors call a vaccine reaction possible, not proven",
+   "locator": "Case Presentation ¶3",
+   "anchor": "suggesting a possible adverse drug reaction"
+  },
+  {
+   "text": "Authors stress temporal association without proof of causation",
+   "locator": "Conclusions ¶1",
+   "anchor": "does not establish a causal relationship"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Linear IgA bullous dermatosis and generalised bullous fixed drug eruption",
+   "locator": "Case Presentation ¶3",
+   "anchor": "The initial differential diagnosis included BP"
+  }
+ ],
+ "management": [
+  {
+   "text": "Prednisolone 0.5 mg/kg, topical clobetasol and topical antibiotics",
+   "locator": "Case Presentation ¶3",
+   "anchor": "prednisolone (0.5 mg/kg)"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "November 2023",
+    "text": "Admission with bullae",
+    "locator": "Case Presentation ¶1",
+    "anchor": "presented in November 2023",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 2",
+     "Figure 4"
+    ]
+   },
+   {
+    "when": "First week",
+    "text": "New bullae despite treatment",
+    "locator": "Case Presentation ¶3",
+    "anchor": "new tense bullae on erythematous bases on the upper arms within the first week"
+   },
+   {
+    "when": "In hospital",
+    "text": "Staphylococcal bacteraemia, treated",
+    "locator": "Case Presentation ¶3",
+    "anchor": "complicated by bacteremia"
+   },
+   {
+    "when": "Day 21",
+    "text": "Lesions crusted, discharge",
+    "locator": "Case Presentation ¶3",
+    "anchor": "After 21 days, the patient's skin lesions were completely crusted"
+   },
+   {
+    "when": "Month 10",
+    "text": "Complete remission, steroid stopped",
+    "locator": "Case Presentation ¶3",
+    "anchor": "At the ten-month follow-up"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Order of tests when an older patient has tense blisters"
+ ],
+ "missing": [
+  "No follow-up photographs"
+ ],
+ "limitations": [
+  {
+   "text": "Must not be taught as evidence that vaccination causes pemphigoid"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

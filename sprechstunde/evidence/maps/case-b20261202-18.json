@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-b20261202-18",
+ "lesionId": "case-b20261202-18",
+ "category": "nail",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-b20261202-18a",
+   "img-b20261202-18b"
+  ],
+  "sourceFigures": [
+   "Figure 1a",
+   "Figure 1b"
+  ]
+ },
+ "source": {
+  "title": "Chemotherapy-related striate melanonychia: a case report",
+  "doi": "10.1186/s13256-020-02612-5",
+  "url": "https://doi.org/10.1186/s13256-020-02612-5",
+  "pmcid": "PMC7847596",
+  "textVersion": "PMC7847596.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "36-year-old woman; dark line of the left thumbnail a few days after the second chemotherapy cycle",
+   "locator": "Case presentation ¶3",
+   "anchor": "a few days after the second cycle of chemotherapy"
+  },
+  {
+   "topic": "history",
+   "text": "Breast cancer treated with FEC-D and goserelin",
+   "locator": "Case presentation ¶1",
+   "anchor": "Neoadjuvant FEC-D chemotherapy was commenced"
+  },
+  {
+   "topic": "examination",
+   "text": "Uniform, well-demarcated longitudinal band; Hutchinson sign negative; one nail only",
+   "locator": "Case presentation ¶4",
+   "anchor": "Hutchinson's sign was negative"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Blood tests in the normal range",
+   "locator": "Case presentation ¶4",
+   "anchor": "were all in the normal range"
+  },
+  {
+   "topic": "histology",
+   "text": "Nail matrix biopsy: melanosis, no significant atypia",
+   "locator": "Case presentation ¶5",
+   "anchor": "Biopsy reassuringly was reported as melanosis"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors attribute the band to chemotherapy together with pigmentary predisposition",
+   "locator": "Case presentation ¶6",
+   "anchor": "due to the synergistic effect of chemotherapy drugs"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Acral melanoma, raised by the patient",
+   "locator": "Case presentation ¶5",
+   "anchor": "whether this might be a presentation of acral melanoma"
+  }
+ ],
+ "management": [
+  {
+   "text": "Observation, then nail matrix biopsy",
+   "locator": "Case presentation ¶5",
+   "anchor": "was referred to the plastic surgeons for a nail matrix biopsy"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "After cycle 2",
+    "text": "Band first noticed",
+    "locator": "Case presentation ¶3",
+    "anchor": "The patient noticed dark pigmentation of her left thumb nail"
+   },
+   {
+    "when": "Presentation",
+    "text": "Single uniform band",
+    "locator": "Case presentation ¶4",
+    "anchor": "On presentation to the dermatology department",
+    "sourceFigures": [
+     "Fig. 1"
+    ]
+   },
+   {
+    "when": "Month 12",
+    "text": "Stable",
+    "locator": "Case presentation ¶5",
+    "anchor": "At 12-month follow-up after initial review"
+   },
+   {
+    "when": "Month 24",
+    "text": "Stable; biopsy arranged",
+    "locator": "Case presentation ¶5",
+    "anchor": "At 24 months follow-up, the changes remained stable",
+    "sourceFigures": [
+     "Fig. 2",
+     "Fig. 3",
+     "Fig. 4"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Two years of observation of a single pigmented band and the threshold for biopsy"
+ ],
+ "missing": [
+  "Outcome after biopsy",
+  "Dermoscopic description in the text"
+ ],
+ "limitations": [
+  {
+   "text": "The drug link is the authors' judgement; no rechallenge or withdrawal data",
+   "locator": "Case presentation ¶6",
+   "anchor": "was felt most likely due to"
+  },
+  {
+   "text": "No serial nail photographs are published"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-14",
+ "lesionId": "case-i20261224-14",
+ "category": "psoriasis-inflammatory",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-14-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1 A"
+  ]
+ },
+ "source": {
+  "title": "Tapinarof cream 1% for corticosteroid-refractory erythema annulare centrifugum: A first reported case",
+  "doi": "10.1016/j.jdcr.2026.05.052",
+  "url": "https://doi.org/10.1016/j.jdcr.2026.05.052",
+  "pmcid": "PMC13316669",
+  "textVersion": "PMC13316669.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Written informed consent was obtained from the patient for publication of this case report and accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "61-year-old woman with a 4-year itchy eruption of both arms and the left leg",
+   "locator": "Case report ¶1",
+   "anchor": "a 4-year history of a pruritic erythematous eruption"
+  },
+  {
+   "topic": "history",
+   "text": "Began after a switch to extended-release metformin",
+   "locator": "Case report ¶1",
+   "anchor": "switched from immediate-release to extended-release metformin"
+  },
+  {
+   "topic": "examination",
+   "text": "Annular red plaque with scale at the inner advancing edge on the right upper arm",
+   "locator": "Case report ¶2",
+   "anchor": "a clearly defined annular erythematous plaque with scale at the inner advancing edge"
+  },
+  {
+   "topic": "histology",
+   "text": "Sparse superficial perivascular lymphocytes and focal parakeratosis; PAS without hyphae",
+   "locator": "Case report ¶3",
+   "anchor": "a sparse superficial perivascular lymphocytic infiltration"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors read biopsy and clinic together as superficial erythema annulare centrifugum",
+   "locator": "Case report ¶3",
+   "anchor": "most compatible with the superficial variety of EAC"
+  },
+  {
+   "text": "Metformin was raised only as a possible trigger and was continued",
+   "locator": "Case report ¶1",
+   "anchor": "raised the possibility of a medication trigger"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Tinea, excluded by periodic acid-Schiff staining",
+   "locator": "Case report ¶3",
+   "anchor": "ruling out tinea as a possible alternative diagnosis"
+  }
+ ],
+ "management": [
+  {
+   "text": "Mometasone had failed; tapinarof 1% cream once daily",
+   "locator": "Case report ¶4",
+   "anchor": "tapinarof cream 1% once daily was initiated"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Annular plaque and biopsy site",
+    "locator": "Case report ¶2",
+    "anchor": "Upon physical examination, the right proximal upper arm",
+    "sourceFigures": [
+     "Fig 1"
+    ]
+   },
+   {
+    "when": "Week 1",
+    "text": "Partial regression",
+    "locator": "Case report ¶4",
+    "anchor": "significant partial regression with decreased scale and erythema at 1 week",
+    "sourceFigures": [
+     "Fig 1"
+    ]
+   },
+   {
+    "when": "Week 4",
+    "text": "Cleared, biopsy scar only",
+    "locator": "Case report ¶4",
+    "anchor": "At 4-week follow-up, the eruption had entirely subsided",
+    "sourceFigures": [
+     "Fig 1"
+    ]
+   },
+   {
+    "when": "2 months after stopping",
+    "text": "No recurrence",
+    "locator": "Case report ¶4",
+    "anchor": "Two months after stopping treatment"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Annular scaly plaque: trailing scale versus tinea"
+ ],
+ "missing": [
+  "No fungal culture reported"
+ ],
+ "limitations": [
+  {
+   "text": "Classic coat-sleeve infiltrate was largely absent, so clinicopathological correlation carries the diagnosis",
+   "locator": "Case report ¶3",
+   "anchor": "there was little evidence of classic extensive perivascular"
+  },
+  {
+   "text": "Off-label single-patient treatment result; not a recommendation"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

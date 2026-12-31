@@ -1,0 +1,136 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-04",
+ "lesionId": "case-e20261225-04",
+ "category": "psoriasis-inflammatory",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-04-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 2 A"
+  ]
+ },
+ "source": {
+  "title": "Bimekizumab for recalcitrant pyoderma gangrenosum",
+  "doi": "10.1016/j.jdcr.2025.12.018",
+  "url": "https://doi.org/10.1016/j.jdcr.2025.12.018",
+  "pmcid": "PMC12963896",
+  "textVersion": "PMC12963896.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "All patients in this manuscript have given written informed consent for participation in the study and the use of their deidentified, anonymized,"
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "Patient 2: 64-year-old woman with an 18-month history of pyoderma gangrenosum",
+   "locator": "Report of cases ¶3",
+   "anchor": "with an 18-month history of PG"
+  },
+  {
+   "topic": "examination",
+   "text": "Extensive ulcer of the right shin with crust, exudate and violaceous border",
+   "locator": "Fig 2 legend",
+   "anchor": "shows an extensive ulcer with crusting, exudate, and violaceous borders"
+  },
+  {
+   "topic": "histology",
+   "text": "Biopsy consistent with pyoderma gangrenosum",
+   "locator": "Report of cases ¶3",
+   "anchor": "punch biopsy results were again consistent with PG"
+  },
+  {
+   "topic": "imaging",
+   "text": "CT angiography without arterial insufficiency",
+   "locator": "Report of cases ¶3",
+   "anchor": "did not show arterial insufficiency"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Work-up for infection, vasculitis, autoimmune disease, Crohn disease and malignancy is described as analogous to patient 1",
+   "locator": "Report of cases ¶3",
+   "anchor": "An analogous work-up as per above was performed"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Failed: high-dose prednisone, ciclosporin, adalimumab and anakinra",
+   "locator": "Report of cases ¶3",
+   "anchor": "The patient failed high dose prednisone, cyclosporine, adalimumab, and anakinra"
+  },
+  {
+   "text": "Bimekizumab 320 mg every 2 weeks, later every 4 weeks; prednisone stopped",
+   "locator": "Report of cases ¶3",
+   "anchor": "and by week 8, pain improved"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Ulcer after 18 months of disease",
+    "locator": "Report of cases ¶3",
+    "anchor": "A 64-year-old female with a history",
+    "sourceFigures": [
+     "Fig 2"
+    ]
+   },
+   {
+    "when": "Week 8",
+    "text": "Pain improved",
+    "locator": "Report of cases ¶3",
+    "anchor": "by week 8, pain improved"
+   },
+   {
+    "when": "Month 4",
+    "text": "Complete resolution",
+    "locator": "Report of cases ¶3",
+    "anchor": "at 4 months, complete resolution was achieved",
+    "sourceFigures": [
+     "Fig 2"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "A leg ulcer that worsens needs exclusion of mimics before the label is used"
+ ],
+ "missing": [
+  "Biopsy details of patient 2 are not described separately",
+  "No explicit differential list for patient 2"
+ ],
+ "limitations": [
+  {
+   "text": "The after-image is dated 4 weeks in the Figure 2 legend but resolution is dated 4 months in the text",
+   "locator": "Fig 2 legend",
+   "anchor": "After 4 weeks of bimekizumab treatment"
+  },
+  {
+   "text": "The article reports two patients. Only Figure 2 belongs to this record",
+   "locator": "Fig 2 legend",
+   "anchor": "Clinical improvement of patient 2"
+  },
+  {
+   "text": "Off-label treatment result; not a recommendation"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

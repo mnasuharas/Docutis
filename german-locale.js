@@ -3,6 +3,8 @@
   "use strict";
   // Strings shown only by the case exercises live in german-case-locale.js, which loads with those screens.
   window.DOCUTIS_GERMAN_LOCALE = Object.freeze(Object.assign({
+  "Sprechstunde": "Sprechstunde",
+  "12 simulated consultations · Training preview": "12 simulierte Fälle · Lernvorschau",
   "Lichen planus": "Lichen ruber planus",
   "Pemphigus vulgaris": "Pemphigus vulgaris",
   "Laboratory test": "Labortest",

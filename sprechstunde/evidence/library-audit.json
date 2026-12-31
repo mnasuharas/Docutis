@@ -1,0 +1,1831 @@
+[
+{
+"caseId": "case-acral-melanoma-plantar",
+"lesionId": "case-acral-melanoma-plantar",
+"batch": "pilot",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-bcc-nodular-dermoscopy",
+"lesionId": "case-bcc-nodular-dermoscopy",
+"batch": "pilot",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-bcc-pigmented-dermoscopy",
+"lesionId": "case-bcc-pigmented-dermoscopy",
+"batch": "pilot",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-ak-field-hand",
+"lesionId": "case-ak-field-hand",
+"batch": "pilot",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-scc-ak-paraspinal",
+"lesionId": "case-scc-ak-paraspinal",
+"batch": "pilot",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-01",
+"lesionId": "case-g18-01",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-02",
+"lesionId": "case-g18-02",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-03",
+"lesionId": "case-g18-03",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-04",
+"lesionId": "case-g18-04",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-05",
+"lesionId": "case-g18-05",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-06",
+"lesionId": "case-g18-06",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-07",
+"lesionId": "case-g18-07",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-08",
+"lesionId": "case-g18-08",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-09",
+"lesionId": "case-g18-09",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "flagged",
+"note": "Inventory flag: media-review. Not researched further"
+},
+{
+"caseId": "case-g18-10",
+"lesionId": "case-g18-10",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-11",
+"lesionId": "case-g18-11",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-12",
+"lesionId": "case-g18-12",
+"batch": "goal-18",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-13",
+"lesionId": "case-g18-13",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-14",
+"lesionId": "case-g18-14",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "flagged",
+"note": "Inventory flag: media-review. Not researched further"
+},
+{
+"caseId": "case-g18-15",
+"lesionId": "case-g18-15",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g18-16",
+"lesionId": "case-g18-16",
+"batch": "goal-18",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-01",
+"lesionId": "case-g21-01",
+"batch": "goal-21-24",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-02",
+"lesionId": "case-g21-02",
+"batch": "goal-21-24",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-03",
+"lesionId": "case-g21-03",
+"batch": "goal-21-24",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-04",
+"lesionId": "case-g21-04",
+"batch": "goal-21-24",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-05",
+"lesionId": "case-g21-05",
+"batch": "goal-21-24",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-06",
+"lesionId": "case-g21-06",
+"batch": "goal-21-24",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-07",
+"lesionId": "case-g21-07",
+"batch": "goal-21-24",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g21-08",
+"lesionId": "case-g21-08",
+"batch": "goal-21-24",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g22-01",
+"lesionId": "case-g22-01",
+"batch": "goal-21-24",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g24-01",
+"lesionId": "case-g24-01",
+"batch": "goal-21-24",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g24-02",
+"lesionId": "case-g24-02",
+"batch": "goal-21-24",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g25-01",
+"lesionId": "case-g25-01",
+"batch": "goal-25",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g25-02",
+"lesionId": "case-g25-02",
+"batch": "goal-25",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g25-03",
+"lesionId": "case-g25-03",
+"batch": "goal-25",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g25-04",
+"lesionId": "case-g25-04",
+"batch": "goal-25",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g25-05",
+"lesionId": "case-g25-05",
+"batch": "goal-25",
+"screening": "core_training",
+"result": "flagged",
+"note": "Inventory flag: media-review. Not researched further"
+},
+{
+"caseId": "case-g25-06",
+"lesionId": "case-g25-06",
+"batch": "goal-25",
+"screening": "core_training",
+"result": "flagged",
+"note": "Inventory flag: hidden. Not researched further"
+},
+{
+"caseId": "case-g26-01",
+"lesionId": "case-g26-01",
+"batch": "goal-26",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g26-02",
+"lesionId": "case-g26-02",
+"batch": "goal-26",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g26-03",
+"lesionId": "case-g26-03",
+"batch": "goal-26",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g26-04",
+"lesionId": "case-g26-04",
+"batch": "goal-26",
+"screening": "core_training",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-g26-05",
+"lesionId": "case-g26-05",
+"batch": "goal-26",
+"screening": "core_training",
+"result": "blocked",
+"category": "nail",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-g26-06",
+"lesionId": "case-g26-06",
+"batch": "goal-26",
+"screening": "core_training",
+"result": "blocked",
+"category": "nail",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-g26-07",
+"lesionId": "case-g26-07",
+"batch": "goal-26",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g27-01",
+"lesionId": "case-g27-01",
+"batch": "goal-27",
+"screening": "core_training",
+"result": "candidate",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-g27-02",
+"lesionId": "case-g27-02",
+"batch": "goal-27",
+"screening": "core_training",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g27-03",
+"lesionId": "case-g27-03",
+"batch": "goal-27",
+"screening": "core_training",
+"result": "no-history",
+"note": "Review article; no individual patient history"
+},
+{
+"caseId": "case-g27-04",
+"lesionId": "case-g27-04",
+"batch": "goal-27",
+"screening": "core_training",
+"result": "candidate",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-g27-05",
+"lesionId": "case-g27-05",
+"batch": "goal-27",
+"screening": "core_training",
+"result": "no-history",
+"note": "Review article; no individual patient history"
+},
+{
+"caseId": "case-g27-06",
+"lesionId": "case-g27-06",
+"batch": "goal-27",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g29-01",
+"lesionId": "case-g29-01",
+"batch": "goal-29-33",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Media repository file without a published patient course"
+},
+{
+"caseId": "case-g30-01",
+"lesionId": "case-g30-01",
+"batch": "goal-29-33",
+"screening": "core_training",
+"result": "flagged",
+"note": "Inventory flag: hidden. Not researched further"
+},
+{
+"caseId": "case-g30-02",
+"lesionId": "case-g30-02",
+"batch": "goal-29-33",
+"screening": "core_training",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-g31-01",
+"lesionId": "case-g31-01",
+"batch": "goal-29-33",
+"screening": "core_training",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-g32-01",
+"lesionId": "case-g32-01",
+"batch": "goal-29-33",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-g33-01",
+"lesionId": "case-g33-01",
+"batch": "goal-29-33",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261130-01",
+"lesionId": "case-b20261130-01",
+"batch": "b20261130",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261130-04",
+"lesionId": "case-b20261130-04",
+"batch": "b20261130",
+"screening": "context_only",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261130-05",
+"lesionId": "case-b20261130-05",
+"batch": "b20261130",
+"screening": "context_only",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-01",
+"lesionId": "case-b20261202-01",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-02",
+"lesionId": "case-b20261202-02",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "candidate",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-03",
+"lesionId": "case-b20261202-03",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "candidate",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-04",
+"lesionId": "case-b20261202-04",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-05",
+"lesionId": "case-b20261202-05",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "candidate",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-06",
+"lesionId": "case-b20261202-06",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261202-07",
+"lesionId": "case-b20261202-07",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261202-08",
+"lesionId": "case-b20261202-08",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-09",
+"lesionId": "case-b20261202-09",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "reserve",
+"note": "Further naevus or tumour case. Source read in full"
+},
+{
+"caseId": "case-b20261202-10",
+"lesionId": "case-b20261202-10",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "reserve",
+"note": "Further naevus or tumour case. Source read in full"
+},
+{
+"caseId": "case-b20261202-11",
+"lesionId": "case-b20261202-11",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "blocked",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-12",
+"lesionId": "case-g26-01",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261202-13",
+"lesionId": "case-g26-02",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261202-14",
+"lesionId": "case-b20261202-14",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261202-15",
+"lesionId": "case-b20261202-15",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261202-16",
+"lesionId": "case-b20261202-16",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "reserve",
+"note": "In situ squamous cell carcinoma of the nail. Source read in full"
+},
+{
+"caseId": "case-b20261202-17",
+"lesionId": "case-b20261202-17",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "candidate",
+"category": "nail",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261202-18",
+"lesionId": "case-b20261202-18",
+"batch": "b20261202",
+"screening": "context_only",
+"result": "candidate",
+"category": "nail",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-b20261203-01",
+"lesionId": "case-b20261203-01",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261203-02",
+"lesionId": "case-b20261203-02",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261203-03",
+"lesionId": "case-b20261203-03",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261203-04",
+"lesionId": "case-b20261203-04",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261203-05",
+"lesionId": "case-b20261203-05",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "not-reopened",
+"note": "Article source not reopened for patient history in this pass"
+},
+{
+"caseId": "case-b20261203-06",
+"lesionId": "case-b20261203-06",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-07",
+"lesionId": "case-b20261203-07",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-08",
+"lesionId": "case-b20261203-08",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-09",
+"lesionId": "case-b20261203-09",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-10",
+"lesionId": "case-b20261203-10",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-11",
+"lesionId": "case-b20261203-11",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-12",
+"lesionId": "case-b20261203-12",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-13",
+"lesionId": "case-b20261203-13",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-14",
+"lesionId": "case-b20261203-14",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-15",
+"lesionId": "case-b20261203-15",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-16",
+"lesionId": "case-b20261203-16",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-17",
+"lesionId": "case-b20261203-17",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-18",
+"lesionId": "case-b20261203-18",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-19",
+"lesionId": "case-b20261203-19",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-20",
+"lesionId": "case-b20261203-20",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-21",
+"lesionId": "case-b20261203-21",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-b20261203-22",
+"lesionId": "case-b20261203-22",
+"batch": "b20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-t20261203-01",
+"lesionId": "case-t20261203-01",
+"batch": "t20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-t20261203-02",
+"lesionId": "case-t20261203-02",
+"batch": "t20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-t20261203-03",
+"lesionId": "case-t20261203-03",
+"batch": "t20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-t20261203-04",
+"lesionId": "case-t20261203-04",
+"batch": "t20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-t20261203-05",
+"lesionId": "case-t20261203-05",
+"batch": "t20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-01",
+"lesionId": "case-x20261203-01",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-02",
+"lesionId": "case-x20261203-02",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-03",
+"lesionId": "case-x20261203-03",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-04",
+"lesionId": "case-x20261203-04",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-05",
+"lesionId": "case-x20261203-05",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-06",
+"lesionId": "case-x20261203-06",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-07",
+"lesionId": "case-x20261203-07",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-08",
+"lesionId": "case-x20261203-08",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "flagged",
+"note": "Inventory flag: media-review. Not researched further"
+},
+{
+"caseId": "case-x20261203-09",
+"lesionId": "case-x20261203-09",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-x20261203-10",
+"lesionId": "case-x20261203-10",
+"batch": "x20261203",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-s20261204-01",
+"lesionId": "case-s20261204-01",
+"batch": "s20261204",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-s20261204-02",
+"lesionId": "case-s20261204-02",
+"batch": "s20261204",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-s20261204-03",
+"lesionId": "case-s20261204-03",
+"batch": "s20261204",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-s20261204-04",
+"lesionId": "case-s20261204-04",
+"batch": "s20261204",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-s20261204-05",
+"lesionId": "case-s20261204-05",
+"batch": "s20261204",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-s20261204-06",
+"lesionId": "case-s20261204-06",
+"batch": "s20261204",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-01",
+"lesionId": "case-d20261224-01",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-02",
+"lesionId": "case-d20261224-02",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-03",
+"lesionId": "case-d20261224-03",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-04",
+"lesionId": "case-d20261224-04",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-05",
+"lesionId": "case-d20261224-05",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-06",
+"lesionId": "case-d20261224-06",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-07",
+"lesionId": "case-d20261224-07",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-08",
+"lesionId": "case-d20261224-08",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-09",
+"lesionId": "case-d20261224-09",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-10",
+"lesionId": "case-d20261224-10",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-11",
+"lesionId": "case-d20261224-11",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-12",
+"lesionId": "case-d20261224-12",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-13",
+"lesionId": "case-d20261224-13",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-14",
+"lesionId": "case-d20261224-14",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-15",
+"lesionId": "case-d20261224-15",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-16",
+"lesionId": "case-d20261224-16",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-17",
+"lesionId": "case-d20261224-17",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-18",
+"lesionId": "case-d20261224-18",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-19",
+"lesionId": "case-d20261224-19",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-20",
+"lesionId": "case-d20261224-20",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-21",
+"lesionId": "case-d20261224-21",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-22",
+"lesionId": "case-d20261224-22",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-23",
+"lesionId": "case-d20261224-23",
+"batch": "d20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-24",
+"lesionId": "case-d20261224-24",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-25",
+"lesionId": "case-d20261224-25",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "flagged",
+"note": "Inventory flag: media-review. Not researched further"
+},
+{
+"caseId": "case-d20261224-26",
+"lesionId": "case-d20261224-26",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-27",
+"lesionId": "case-d20261224-27",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-d20261224-28",
+"lesionId": "case-d20261224-28",
+"batch": "d20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-i20261224-01",
+"lesionId": "case-i20261224-01",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "candidate",
+"category": "infections",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-02",
+"lesionId": "case-i20261224-02",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "no-history",
+"note": "Review article; no individual patient history"
+},
+{
+"caseId": "case-i20261224-03",
+"lesionId": "case-i20261224-03",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "blocked",
+"category": "hair",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-04",
+"lesionId": "case-i20261224-04",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "blocked",
+"category": "hair",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-05",
+"lesionId": "case-i20261224-05",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "reserve",
+"note": "Syphilis; further infection case. Source read in full"
+},
+{
+"caseId": "case-i20261224-06",
+"lesionId": "case-i20261224-06",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "reserve",
+"note": "Pityriasis rosea-like eruption. Source read in full"
+},
+{
+"caseId": "case-i20261224-07",
+"lesionId": "case-i20261224-07",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "reserve",
+"note": "Larva migrans; very short case text. Source read in full"
+},
+{
+"caseId": "case-i20261224-08",
+"lesionId": "case-i20261224-08",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "blocked",
+"category": "eczema-contact",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-09",
+"lesionId": "case-i20261224-09",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "reserve",
+"note": "Scar after herpes simplex. Source read in full"
+},
+{
+"caseId": "case-i20261224-10",
+"lesionId": "case-i20261224-10",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "candidate",
+"category": "eczema-contact",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-11",
+"lesionId": "case-i20261224-11",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "candidate",
+"category": "infections",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-12",
+"lesionId": "case-i20261224-12",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "candidate",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-13",
+"lesionId": "case-i20261224-13",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "reserve",
+"note": "Erythema multiforme from a cohort; images early and after 8 days. Source read in full"
+},
+{
+"caseId": "case-i20261224-14",
+"lesionId": "case-i20261224-14",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "candidate",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-15",
+"lesionId": "case-i20261224-15",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "no-history",
+"note": "Cohort study; no individual patient history"
+},
+{
+"caseId": "case-i20261224-16",
+"lesionId": "case-i20261224-16",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "no-history",
+"note": "Cross-sectional study; no individual patient history"
+},
+{
+"caseId": "case-i20261224-17",
+"lesionId": "case-i20261224-17",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "candidate",
+"category": "eczema-contact",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-18",
+"lesionId": "case-i20261224-18",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "blocked",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-i20261224-19",
+"lesionId": "case-i20261224-19",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "reserve",
+"note": "Leishmaniasis of the nose; recurrence-free interval printed as both 4 and 3 months. Source read in full"
+},
+{
+"caseId": "case-i20261224-20",
+"lesionId": "case-i20261224-20",
+"batch": "i20261224",
+"screening": "context_only",
+"result": "candidate",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-m20261224-01",
+"lesionId": "case-m20261224-01",
+"batch": "m20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-02",
+"lesionId": "case-m20261224-02",
+"batch": "m20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-03",
+"lesionId": "case-m20261224-03",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-04",
+"lesionId": "case-m20261224-04",
+"batch": "m20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-05",
+"lesionId": "case-m20261224-05",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-06",
+"lesionId": "case-m20261224-06",
+"batch": "m20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-07",
+"lesionId": "case-m20261224-07",
+"batch": "m20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-08",
+"lesionId": "case-m20261224-08",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-09",
+"lesionId": "case-m20261224-09",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-10",
+"lesionId": "case-m20261224-10",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-11",
+"lesionId": "case-m20261224-11",
+"batch": "m20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-12",
+"lesionId": "case-m20261224-12",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-13",
+"lesionId": "case-m20261224-13",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-14",
+"lesionId": "case-m20261224-14",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-15",
+"lesionId": "case-m20261224-15",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-16",
+"lesionId": "case-m20261224-16",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-17",
+"lesionId": "case-m20261224-17",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-18",
+"lesionId": "case-m20261224-18",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-19",
+"lesionId": "case-m20261224-19",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-20",
+"lesionId": "case-m20261224-20",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-21",
+"lesionId": "case-m20261224-21",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-22",
+"lesionId": "case-m20261224-22",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-23",
+"lesionId": "case-m20261224-23",
+"batch": "m20261224",
+"screening": "context_only",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-m20261224-24",
+"lesionId": "case-m20261224-24",
+"batch": "m20261224",
+"screening": "core_training",
+"result": "archive-image",
+"note": "Image archive entry without a published patient course"
+},
+{
+"caseId": "case-e20261225-01",
+"lesionId": "case-e20261225-01",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Mycobacterial cellulitis; the patient died. Source read in full"
+},
+{
+"caseId": "case-e20261225-02",
+"lesionId": "case-e20261225-02",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Leukocytoclastic vasculitis with Crohn disease. Source read in full"
+},
+{
+"caseId": "case-e20261225-03",
+"lesionId": "case-e20261225-03",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "infections",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-04",
+"lesionId": "case-e20261225-04",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-05",
+"lesionId": "case-e20261225-05",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Bullous erysipelas; blister size printed in two versions. Source read in full"
+},
+{
+"caseId": "case-e20261225-06",
+"lesionId": "case-e20261225-06",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-07",
+"lesionId": "case-e20261225-07",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "emergency",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-08",
+"lesionId": "case-e20261225-08",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Pemphigus vulgaris, 12-month remission. Source read in full"
+},
+{
+"caseId": "case-e20261225-09",
+"lesionId": "case-e20261225-09",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "infections",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-10",
+"lesionId": "case-e20261225-10",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "urticaria-allergy",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-14",
+"lesionId": "case-e20261225-14",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "urticaria-allergy",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-15",
+"lesionId": "case-e20261225-15",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Zoster with paresis. Source read in full"
+},
+{
+"caseId": "case-e20261225-16",
+"lesionId": "case-e20261225-16",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Lichen planus after radiotherapy. Source read in full"
+},
+{
+"caseId": "case-e20261225-17",
+"lesionId": "case-e20261225-17",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "emergency",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-18",
+"lesionId": "case-e20261225-18",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "DRESS after allopurinol; specific written consent plus the generic obtained-or-waived sentence. Source read in full"
+},
+{
+"caseId": "case-e20261225-19",
+"lesionId": "case-e20261225-19",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "emergency",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-e20261225-20",
+"lesionId": "case-e20261225-20",
+"batch": "e20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Venous ulcer. Source read in full"
+},
+{
+"caseId": "case-p20261225-02",
+"lesionId": "case-p20261225-02",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Pigmented basal cell carcinoma. Source read in full"
+},
+{
+"caseId": "case-p20261225-03",
+"lesionId": "case-p20261225-03",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Congenital palmar naevus. Source read in full"
+},
+{
+"caseId": "case-p20261225-05",
+"lesionId": "case-p20261225-05",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "acne-rosacea",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-p20261225-06",
+"lesionId": "case-p20261225-06",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Darier disease. Source read in full"
+},
+{
+"caseId": "case-p20261225-07",
+"lesionId": "case-p20261225-07",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Oral papilloma; follow-up image dated differently in text and legend. Source read in full"
+},
+{
+"caseId": "case-p20261225-08",
+"lesionId": "case-p20261225-08",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-p20261225-09",
+"lesionId": "case-p20261225-09",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "hair",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-p20261225-10",
+"lesionId": "case-p20261225-10",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "pediatric",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-p20261225-11",
+"lesionId": "case-p20261225-11",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "pediatric",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-p20261225-12",
+"lesionId": "case-p20261225-12",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Rosai-Dorfman disease. Source read in full"
+},
+{
+"caseId": "case-p20261225-13",
+"lesionId": "case-p20261225-13",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "reserve",
+"note": "Spitz naevus of the lip, 7 years. Source read in full"
+},
+{
+"caseId": "case-p20261225-14",
+"lesionId": "case-p20261225-14",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "dermato-oncology",
+"note": "See candidates.json"
+},
+{
+"caseId": "case-p20261225-16",
+"lesionId": "case-p20261225-16",
+"batch": "p20261225",
+"screening": "context_only",
+"result": "candidate",
+"category": "psoriasis-inflammatory",
+"note": "See candidates.json"
+}
+]

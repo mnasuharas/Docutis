@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-i20261224-11",
+ "lesionId": "case-i20261224-11",
+ "category": "infections",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-i20261224-11-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 1 C"
+  ]
+ },
+ "source": {
+  "title": "PCR-confirmed disseminated herpes zoster initially mimicking lumbar radiculopathy in an apparently immunocompetent adult: a case report and literature review",
+  "doi": "10.3389/fmed.2026.1907721",
+  "url": "https://doi.org/10.3389/fmed.2026.1907721",
+  "pmcid": "PMC13470252",
+  "textVersion": "PMC13470252.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Ethics statement ¶1",
+   "anchor": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": false,
+  "faceInSource": false
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "59-year-old woman; six days of left thigh pain treated as lumbar disc herniation",
+   "locator": "Case description ¶1",
+   "anchor": "had been experiencing left thigh pain for 6 days"
+  },
+  {
+   "topic": "history",
+   "text": "Vesicles appeared two days before admission and spread within 24 hours",
+   "locator": "Case description ¶2",
+   "anchor": "observed vesicular eruptions and erythematous macules on her left thigh 2 days prior"
+  },
+  {
+   "topic": "examination",
+   "text": "Clustered vesicles on left thigh, buttock and perineum plus scattered lesions beyond the dermatome",
+   "locator": "Case description ¶2",
+   "anchor": "with numerous lesions outside the primary and adjacent dermatomes"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Vesicle fluid and blood PCR positive for VZV; HSV negative",
+   "locator": "Case description ¶11",
+   "anchor": "both of which tested positive for VZV DNA"
+  },
+  {
+   "topic": "laboratory",
+   "text": "HIV negative, preserved T-cell counts",
+   "locator": "Case description ¶10",
+   "anchor": "preserved absolute CD3+, CD4+, and CD8+ T-cell counts"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors diagnosed disseminated zoster in an apparently immunocompetent adult",
+   "locator": "Case description ¶12",
+   "anchor": "a diagnosis of disseminated herpes zoster in an apparently immunocompetent patient was established"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Herpes simplex, varicella, contact dermatitis, arthropod reaction, drug eruption, autoimmune blistering disease",
+   "locator": "Case description ¶12",
+   "anchor": "Differential diagnoses included herpes simplex virus infection"
+  }
+ ],
+ "management": [
+  {
+   "text": "Intravenous aciclovir 500 mg every 8 hours for 2 days, then oral 800 mg five times daily for 7 days",
+   "locator": "Case description ¶14",
+   "anchor": "a total antiviral-treatment duration of 9 days"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "Six days before the visit",
+    "text": "Thigh pain without rash",
+    "locator": "Case description ¶1",
+    "anchor": "had been experiencing left thigh pain for 6 days"
+   },
+   {
+    "when": "Admission",
+    "text": "Disseminated vesicles, PCR",
+    "locator": "Case description ¶13",
+    "anchor": "Intravenous acyclovir was initiated promptly",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 2",
+     "Figure 3"
+    ]
+   },
+   {
+    "when": "48 hours",
+    "text": "No new lesions",
+    "locator": "Case description ¶14",
+    "anchor": "Within 48 h of antiviral treatment"
+   },
+   {
+    "when": "Day 4",
+    "text": "Crusted; pain 9/10 to 3/10",
+    "locator": "Case description ¶14",
+    "anchor": "By hospital day 4, the lesions had crusted"
+   },
+   {
+    "when": "4 weeks",
+    "text": "Skin healed, no postherpetic neuralgia",
+    "locator": "Case description ¶14",
+    "anchor": "At follow-up 4 weeks later"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Dermatomal pain before the rash; when to look for dissemination"
+ ],
+ "missing": [
+  "No healing photographs"
+ ],
+ "limitations": [
+  {
+   "text": "Immune testing was done during acute infection",
+   "locator": "Case description ¶10",
+   "anchor": "transient functional immune dysregulation cannot be excluded"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

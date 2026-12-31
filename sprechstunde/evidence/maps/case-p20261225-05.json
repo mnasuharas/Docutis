@@ -1,0 +1,147 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-p20261225-05",
+ "lesionId": "case-p20261225-05",
+ "category": "acne-rosacea",
+ "fit": "adjacent",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-p20261225-05-dermoscopy"
+  ],
+  "sourceFigures": [
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "A striking case of pigmented demodicosis",
+  "doi": "10.1093/skinhd/vzaf054",
+  "url": "https://doi.org/10.1093/skinhd/vzaf054",
+  "pmcid": "PMC12480740",
+  "textVersion": "PMC12480740.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Patient consent ¶1",
+   "anchor": "Written patient consent for publication was obtained."
+  }
+ },
+ "priority": {
+  "educationalValue": 2,
+  "minor": false,
+  "faceInSource": true
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "59-year-old woman; 6-month history of an itchy red rash on the cheeks that became pigmented",
+   "locator": "Case report ¶2",
+   "anchor": "with a 6-month history of an intermittently pruritic"
+  },
+  {
+   "topic": "history",
+   "text": "Type 2 diabetes and end-stage renal failure on haemodialysis",
+   "locator": "Case report ¶2",
+   "anchor": "end-stage renal failure on haemodialysis"
+  },
+  {
+   "topic": "examination",
+   "text": "Well-demarcated, slightly greasy brown-red plaques with fine follicular scale; nasolabial folds and nose spared",
+   "locator": "Case report ¶2",
+   "anchor": "sparing the nasolabial folds and nose"
+  },
+  {
+   "topic": "dermoscopy",
+   "text": "White conical filaments protruding from follicles",
+   "locator": "Case report ¶2",
+   "anchor": "white conical-shaped filaments protruding from follicular openings"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Fungal microscopy and culture negative",
+   "locator": "Case report ¶2",
+   "anchor": "Fungal scrape for microscopy and culture were negative"
+  },
+  {
+   "topic": "histology",
+   "text": "Demodex in hair follicles, mild acanthosis and spongiosis",
+   "locator": "Case report ¶3",
+   "anchor": "Demodex organisms were identified in the hair follicle structures"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Authors call the follicular filaments a specific finding for demodicosis",
+   "locator": "Case report ¶2",
+   "anchor": "a finding specific for demodicosis"
+  }
+ ],
+ "differentials": [
+  {
+   "text": "Seborrhoeic dermatitis, contact dermatitis, pemphigus foliaceus or erythematosus",
+   "locator": "Case report ¶2",
+   "anchor": "Differential diagnoses included seborrhoeic dermatitis"
+  }
+ ],
+ "management": [
+  {
+   "text": "Ivermectin 1% cream once daily, then maintenance",
+   "locator": "Case report ¶3",
+   "anchor": "topical ivermectin 1% cream once daily was initiated"
+  }
+ ],
+ "followUp": {
+  "level": "serial-images",
+  "timepoints": [
+   {
+    "when": "Baseline",
+    "text": "Pigmented facial plaques",
+    "locator": "Case report ¶2",
+    "anchor": "A clinical diagnosis of pigmented demodicosis was made",
+    "sourceFigures": [
+     "Figure 1",
+     "Figure 2",
+     "Figure 3"
+    ]
+   },
+   {
+    "when": "Month 1",
+    "text": "Pigmentation improved",
+    "locator": "Case report ¶3",
+    "anchor": "within 1 month of follow-up"
+   },
+   {
+    "when": "Month 7",
+    "text": "Further improvement; greasy look and scale resolved",
+    "locator": "Case report ¶3",
+    "anchor": "Seven months after initiation of treatment",
+    "sourceFigures": [
+     "Figure 1"
+    ]
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Dermoscopic search for follicular mites when a facial rash does not respond as expected"
+ ],
+ "missing": [
+  "No mite density count"
+ ],
+ "limitations": [
+  {
+   "text": "This is not acne or rosacea. It is listed only as a neighbouring facial follicular disease"
+  },
+  {
+   "text": "The before and after photographs show the face (Figure 1), so only the dermoscopic image is used in Docutis",
+   "locator": "Figure 1 legend",
+   "anchor": "before and after treatment"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "The consent sentence covers publication but does not mention images: decide on image use",
+  "Decide whether an adjacent case may stand in this category at all",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}

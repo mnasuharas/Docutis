@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "caseId": "case-e20261225-07",
+ "lesionId": "case-e20261225-07",
+ "category": "emergency",
+ "fit": "direct",
+ "status": "clinician review required",
+ "reviewed": false,
+ "record": {
+  "imageIds": [
+   "img-e20261225-07-clinical"
+  ],
+  "sourceFigures": [
+   "Figure 2"
+  ]
+ },
+ "source": {
+  "title": "Extensive eczema herpeticum in a previously well child",
+  "doi": "10.1186/s12245-022-00425-5",
+  "url": "https://doi.org/10.1186/s12245-022-00425-5",
+  "pmcid": "PMC9123798",
+  "textVersion": "PMC9123798.1",
+  "licence": "CC BY 4.0",
+  "access": "full text read",
+  "consent": {
+   "locator": "Back matter",
+   "anchor": "Consent for publicationInformed consent was obtained from the patient’s next of kin for the publication of this paper and the accompanying images."
+  }
+ },
+ "priority": {
+  "educationalValue": 3,
+  "minor": true,
+  "faceInSource": true
+ },
+ "observed": [
+  {
+   "topic": "history",
+   "text": "2-year-old boy; fever up to 39.6 °C, then painful vesiculopustules of the lips spreading to face and trunk",
+   "locator": "Case presentation ¶1",
+   "anchor": "its maximum measurement was 39.6°C"
+  },
+  {
+   "topic": "history",
+   "text": "No known earlier skin disease",
+   "locator": "Case presentation ¶1",
+   "anchor": "previously healthy with unremarkable past medical history"
+  },
+  {
+   "topic": "examination",
+   "text": "Cracked oozing lips and disseminated non-blanching maculopapular rash",
+   "locator": "Case presentation ¶2",
+   "anchor": "disseminated non-blanching maculopapular rash"
+  },
+  {
+   "topic": "laboratory",
+   "text": "Leukocytes 8000/μL, CRP 37.8 nmol/L, bacterial swab negative",
+   "locator": "Case presentation ¶2",
+   "anchor": "A swab culture of the lesions revealed no bacterial growth"
+  }
+ ],
+ "sourceInterpretations": [
+  {
+   "text": "Dermatology team diagnosed eczema herpeticum clinically",
+   "locator": "Case presentation ¶3",
+   "anchor": "diagnosed the child as having eczema herpeticum"
+  }
+ ],
+ "differentials": [],
+ "management": [
+  {
+   "text": "Intravenous aciclovir, cefalexin, topical fusidic acid and panthenol",
+   "locator": "Case presentation ¶3",
+   "anchor": "intravenous acyclovir and cephalexin"
+  }
+ ],
+ "followUp": {
+  "level": "documented-follow-up",
+  "timepoints": [
+   {
+    "when": "Two days before",
+    "text": "Fever",
+    "locator": "Case presentation ¶1",
+    "anchor": "The fever started 2 days before his presentation"
+   },
+   {
+    "when": "Admission",
+    "text": "Rash, unable to drink",
+    "locator": "Case presentation ¶3",
+    "anchor": "the patient was admitted for further evaluation",
+    "sourceFigures": [
+     "Fig. 1",
+     "Fig. 2"
+    ]
+   },
+   {
+    "when": "Two days of treatment",
+    "text": "Fever gone, rash improving",
+    "locator": "Case presentation ¶3",
+    "anchor": "partial involution of the rash 2 days following"
+   },
+   {
+    "when": "Day 6",
+    "text": "Discharge",
+    "locator": "Case presentation ¶3",
+    "anchor": "discharged after 6 days of admission"
+   },
+   {
+    "when": "Two weeks",
+    "text": "Complete resolution",
+    "locator": "Case presentation ¶3",
+    "anchor": "In the follow-up visit after 2 weeks"
+   }
+  ]
+ },
+ "educationalPossibilities": [
+  "Painful vesicles with fever in a child: how urgency and confirmation are weighed"
+ ],
+ "missing": [
+  "Viral PCR or Tzanck result",
+  "Differential diagnosis"
+ ],
+ "limitations": [
+  {
+   "text": "No virological test is reported and no underlying eczema was known, so this stays a clinical diagnosis",
+   "locator": "Case presentation ¶3",
+   "anchor": "who diagnosed the child as having eczema herpeticum"
+  },
+  {
+   "text": "Figure 1 shows the child's mouth and lower face and needs a separate privacy decision"
+  },
+  {
+   "text": "A published erratum (PMC9158192) corrects the spelling of one author name only; the clinical content is unchanged"
+  }
+ ],
+ "reviewRequired": [
+  "Diagnosis, wording and teaching use need a dermatologist",
+  "Child patient: confirm guardian consent covers this educational reuse",
+  "Any source figure not already in Docutis needs its own rights and privacy check"
+ ]
+}
