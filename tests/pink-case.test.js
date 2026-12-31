@@ -148,3 +148,46 @@ test("German Pink Lesion Practice questions render at each phase, preserving Eng
   h.choose("reflection", "quality"); lang("en"); h.click("Save reflection");
   assert.ok(h.app.textContent.includes("2 / 9"));
 });
+
+test("German Pink Lesion Practice figure descriptions preserve the citation, panel designations and source link across languages", () => {
+  const h = harness();
+  const expected = {
+    "pink-01": "Abb. 3a–b",
+    "pink-03": "Abb. 1a–b",
+    "pink-04": "Abb. 2a–b",
+    "pink-05": "Abb. 1 Hauptabbildung und klinisches Teilbild; Läsion am Fuß",
+    "pink-06": "Abb. 5A–B",
+    "pink-09": "Abb. 7A–D; dieselbe Läsion am Unterlid",
+    "pink-10": "Falltext und zusammengehörige Abbildungen",
+    "pink-11": "Abb. 1a–b",
+    "pink-12": "Abb. 3a, b, d"
+  };
+  const lang = value => { h.context.document.documentElement.lang = value; h.language.dispatch("change"); };
+  const cases = h.context.window.DOCUTIS_PINK_CASES;
+  assert.equal(cases.length, Object.keys(expected).length);
+  const seen = new Set();
+  h.click("Start shuffled");
+  // The existing unit harness covers every registered record, including the held
+  // case as static test material. Production image quarantine is not changed.
+  for (const _ of cases) {
+    for (const item of cases) assert.ok(!h.app.textContent.includes(item.reference + " · " + item.pairingEvidence));
+    for (const key of ["vessels", "white", "pink", "pigment", "visibility"]) h.choose(key, "unassessable");
+    h.click("Save observations");
+    h.choose("before", "other"); h.choose("confidenceBefore", "low"); h.click("open history");
+    h.choose("after", "other"); h.choose("confidenceAfter", "low"); h.choose("effect", "missing"); h.choose("nextStep", "uncertain");
+    h.click("Reveal source");
+    const item = cases.find(record => h.app.textContent.includes(record.reference + " · " + record.pairingEvidence));
+    assert.ok(item); assert.ok(!seen.has(item.id)); seen.add(item.id);
+    const original = item.reference + " · " + item.pairingEvidence;
+    const german = item.reference + " · " + expected[item.id];
+    for (const [language, label] of [["de", german], ["tr", original], ["de", german], ["en", original]]) {
+      lang(language);
+      assert.ok(h.app.querySelectorAll("p").some(p => p.textContent === label), item.id + " " + language);
+      assert.ok(h.app.querySelectorAll("a").some(a => a.href === item.source), item.id + " source");
+      if (language === "de") assert.ok(!h.app.querySelectorAll("p").some(p => p.textContent === original));
+      assert.equal(h.app.querySelectorAll("select").find(s => s.dataset.answer === "reflection").value, "");
+    }
+    h.choose("reflection", "quality"); h.click("Save reflection");
+  }
+  assert.equal(seen.size, cases.length);
+});

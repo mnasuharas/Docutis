@@ -4,6 +4,10 @@ Published preview baseline: PR #165. Run the coverage and rendered-language chec
 
 Status: partial translation preview; educational drafts requiring clinician review. Publication is performed after passing local and GitHub checks; consult GitHub deployment status. English fallback is intentional for untranslated sections. Publication authorized by the user on 2026-12-03. See the current pull request and deployment status for publication confirmation.
 
+## Pink lesion practice source figure checkpoint (2026-12-31)
+
+- Localized eight distinct figure-description strings in the Pink Lesion Practice post-reveal source line (nine stored case records; only eight currently playable under the image quarantine). Citation author, journal, year, panel designation, source URL and all original source/media data remain unchanged. English and Turkish display, reveal gating and quarantine are unchanged. This checkpoint covers only the displayed figure-description suffix.
+
 ## Pink lesion practice question checkpoint (2026-12-29)
 
 - Localized ten question labels specific to Pink Lesion Practice across the observation, first impression, clinical history and reflection forms. Existing answer values, readiness gates, case evidence, source and media records, and EN/TR wording remain unchanged. This checkpoint covers exercise question labels only.
