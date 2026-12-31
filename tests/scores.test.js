@@ -190,6 +190,39 @@ test("scores.html stays off the home first-load budget and exposes the required 
   assert.match(read("academy.js"), /scores\.html/);
 });
 
+test("mobile compact result bar stays slim, observer-driven and trilingual", () => {
+  const html = read("scores.html");
+  const app = read("scores-app.js");
+  const css = read("scores.css");
+  assert.match(html, /id="scoreBar"/);
+  assert.match(html, /viewport-fit=cover/);
+  assert.match(html, /scores\.css\?v=scores-compact-20261231/);
+  assert.match(html, /scores-app\.js\?v=scores-compact-20261231/);
+  assert.match(html, /scores-words\.js\?v=scores-compact-20261231/);
+  assert.match(app, /IntersectionObserver/);
+  assert.doesNotMatch(app, /addEventListener\(\s*["']scroll["']/);
+  assert.match(app, /jumpToScoreCard/);
+  assert.match(app, /aria-live="polite"/);
+  assert.doesNotMatch(app, /scoreBar[^;]*aria-live/);
+  assert.match(css, /@media\(max-width:720px\)/);
+  assert.match(css, /header\.site-header\{position:static/);
+  assert.match(css, /\.score-card\{position:static/);
+  assert.match(css, /\.score-bar\{/);
+  assert.match(css, /safe-area-inset-top/);
+  assert.match(css, /safe-area-inset-bottom/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /body\.score-bar-on\{padding-bottom:/);
+  assert.match(css, /position:fixed;top:auto;bottom:0/);
+  assert.match(read("sw.js"), /scores-compact-20261231/);
+  for (const lang of ["en", "tr", "de"]) {
+    assert.equal(typeof WORDS[lang].jumpToResult, "string");
+    assert.ok(WORDS[lang].jumpToResult.trim());
+    assert.match(WORDS[lang].palmsShort, /\{n\}/);
+  }
+  assert.equal(WORDS.de.jumpToResult, "Vollständige Score-Karte anzeigen");
+  assert.equal(WORDS.tr.jumpToResult, "Tam skor kartını göster");
+});
+
 test("score modules load in a browser-like window without throwing", () => {
   const context = { window: {}, module: { exports: {} } };
   vm.createContext(context);
