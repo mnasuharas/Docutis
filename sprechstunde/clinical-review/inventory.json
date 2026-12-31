@@ -24,7 +24,7 @@
    "teaching": 2
   },
   "images": 69,
-  "sourceFields": 897
+  "sourceFields": 899
  },
  "items": [
   {
@@ -34,11 +34,12 @@
    "evidenceType": "editorial simulation, cited concepts only",
    "sources": [
     "fiab",
-    "ac"
+    "ac",
+    "fidoxy"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 2,
+    "fullText": 3,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
@@ -47,16 +48,16 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 196,
-    "tr": 196,
-    "en": 196
+    "de": 199,
+    "tr": 199,
+    "en": 199
    },
    "safetyConcerns": [],
    "missingInformation": [
     "sim-001-c08",
     "sim-001-c09"
    ],
-   "contentVersion": "sha256-v1:83dd85c574f2de175b455f64d1c52a127ff2aefaf8feaca4773fd235d2517547",
+   "contentVersion": "sha256-v1:2147cc40f0274321141e65e776af115a6e049491c2172570fdd58b66af01b1be",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "high",
    "decisions": [

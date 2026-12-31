@@ -54,7 +54,7 @@
   {
    "id": "sim-001",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:83dd85c574f2de175b455f64d1c52a127ff2aefaf8feaca4773fd235d2517547",
+   "contentVersion": "sha256-v1:2147cc40f0274321141e65e776af115a6e049491c2172570fdd58b66af01b1be",
    "state": "NEEDS_CLINICAL_DECISION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",

@@ -145,3 +145,24 @@ test('Turkish decision labels cannot be misread as a prohibition', () => {
   for (const d of simulations) for (const s of d.steps) for (const o of s.options)
     assert.doesNotMatch(o.label.tr, /(?:kes|sil|başla|ver|bırak|değiştir|iste|al|geç|düşür|söyle|ara|gönder|kapat)m[ea](?:[,.]|$)/, `${d.id} ${s.id}.${o.id}`)
 })
+
+test('a question asked after the decision does not improve that decision', () => {
+  const d = by('sim-001'), d01 = { type: 'commit', step: 'd01', picks: ['a01', 'a02'], confidence: 'medium', day: 0 }
+  const at = (id, picks, day = 0) => ({ type: 'commit', step: id, picks, confidence: null, day })
+  const run = late => {
+    const log = [{ type: 'examine', id: 'e01' }, d01, at('d02', ['a04'])], q = { type: 'ask', id: 'q09' }
+    log.splice(late ? 3 : 1, 0, q)
+    log.push(at('d03', ['a01', 'a02']), at('d04', ['a01']), { type: 'resume' }, at('d05', ['a02']))
+    return viewFor(d, replay(d, log, 0), 'en').steps
+  }
+  const grade = (steps, id, o) => steps.find(s => s.id === id).options.find(x => x.id === o).grade
+  assert.equal(grade(run(true), 'd02', 'a04'), 'unsafe')
+  assert.equal(grade(run(false), 'd02', 'a04'), 'conditional')
+})
+
+test('sim-001 never presents missing contraception as a reason for doxycycline with adapalene', () => {
+  const o = by('sim-001').steps.find(s => s.id === 'd05').options
+  assert.equal(judge(o.find(x => x.id === 'a02'), picked({ d02: 'a01' })).grade, 'conditional', 'pregnancy never asked about')
+  assert.match(judge(o.find(x => x.id === 'a02'), picked({ d02: 'a01' }, ['q09'])).why.text.en, /does not make this combination safe/)
+  assert.match(judge(o.find(x => x.id === 'a01'), picked({ d02: 'a02' }, ['q09'])).why.text.en, /Stop doxycycline first/)
+})

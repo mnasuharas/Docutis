@@ -177,6 +177,11 @@ export const stages = Object.freeze(['open', 'waiting', 'return', 'done'])
 const stateKeys = ['id', 'stage', 'asked', 'examined', 'ordered', 'decisions', 'late']
 export const available = (row, state) => !row.after || holds(row.after, state)
 export const judge = (o, state) => o.adjust?.find(a => holds(a.when, state)) ?? o
+// A decision is graded on what was known when it was taken. Lists are in event order, so a length is enough.
+const asOf = (state, step) => {
+  const k = state.decisions[step]?.known
+  return k ? { ...state, asked: state.asked.slice(0, k[0]), examined: state.examined.slice(0, k[1]), ordered: state.ordered.slice(0, k[2]) } : state
+}
 export const nextStep = (d, state) => d.steps.find(s => !state.decisions[s.id]) ?? null
 export const sceneOf = (d, state) => d.followup?.scenes.find(s => !s.when || holds(s.when, state)) ?? null
 // Investigations and assessment open once something was examined. In an emergency the first decision is open from the start.
@@ -196,7 +201,8 @@ export function validateState(d, state) {
   check(done.every((id, i) => d.steps[i]?.id === id), 'decisions order')
   for (const s of d.steps.slice(0, done.length)) {
     const c = state.decisions[s.id]
-    exact(c, ['picks', 'confidence'], 'decision')
+    exact(c, 'known' in c ? ['picks', 'confidence', 'known'] : ['picks', 'confidence'], 'decision')
+    check(!c.known || (c.known.length === 3 && [state.asked, state.examined, state.ordered].every((l, i) => Number.isInteger(c.known[i]) && c.known[i] >= 0 && c.known[i] <= l.length)), 'known')
     check(Array.isArray(c.picks) && c.picks.length >= s.pick[0] && c.picks.length <= s.pick[1] && new Set(c.picks).size === c.picks.length &&
       c.picks.every(id => s.options.some(o => o.id === id)), 'selection')
     check(s.ranked ? confidence.includes(c.confidence) : c.confidence === null, 'confidence')
@@ -240,12 +246,12 @@ export function viewFor(d, state, lang) {
     ...(has.i(i.id) ? { status: i.timing === 'later' && !later ? 'pending' : i.timing === 'none' ? 'unavailable' : 'result' } : {}),
     ...(has.i(i.id) && !(i.timing === 'later' && !later) ? { result: note(i.result) } : {}) }))
   const current = stepOpen(d, state)
-  const grade = o => { const g = judge(o, state); return { grade: g.grade, why: tell(g.why) } }
+  const grade = (o, step) => { const g = judge(o, asOf(state, step)); return { grade: g.grade, why: tell(g.why) } }
   model.steps = d.steps.filter(s => state.decisions[s.id] || s === current).map(s => {
     const c = state.decisions[s.id], list = shuffled(d, s).filter(o => c?.picks.includes(o.id) || (available(o, state) && !(c && !done && !d.urgent)))
     const now = c && d.urgent // Safety feedback in an emergency never waits for the end of the visit.
     return { id: s.id, kind: s.kind, visit: s.visit, prompt: say(s.prompt), pick: [...s.pick], ranked: s.ranked,
-      options: list.map(o => ({ id: o.id, label: say(o.label), ...(done || now ? grade(o) : {}) })),
+      options: list.map(o => ({ id: o.id, label: say(o.label), ...(done || now ? grade(o, s.id) : {}) })),
       ...(c ? { picks: [...c.picks], confidence: c.confidence } : {}) }
   })
   if (state.stage === 'waiting') model.appointment = { when: say(d.followup.when), delayDays: d.followup.delayDays }
@@ -298,8 +304,8 @@ export function focusOf(d, state) {
   if (state.stage !== 'done') return null
   const missed = (list, got) => list.filter(r => !got.includes(r.id))
   const all = [...missed(d.history, state.asked), ...missed(d.exam, state.examined)]
-  const poor = kinds => d.steps.some(s => kinds.includes(s.kind) && state.decisions[s.id].picks.some(id => ['incomplete', 'unnecessary', 'unsafe'].includes(judge(s.options.find(o => o.id === id), state).grade)))
-  const unsafe = d.steps.some(s => state.decisions[s.id].picks.some(id => judge(s.options.find(o => o.id === id), state).grade === 'unsafe'))
+  const poor = kinds => d.steps.some(s => kinds.includes(s.kind) && state.decisions[s.id].picks.some(id => ['incomplete', 'unnecessary', 'unsafe'].includes(judge(s.options.find(o => o.id === id), asOf(state, s.id)).grade)))
+  const unsafe = d.steps.some(s => state.decisions[s.id].picks.some(id => judge(s.options.find(o => o.id === id), asOf(state, s.id)).grade === 'unsafe'))
   if (unsafe || all.some(r => r.weight === 'safety')) return 'safety'
   if (poor(['differential'])) return 'differential'
   if (missed(d.history, state.asked).some(r => r.weight === 'key')) return 'history'

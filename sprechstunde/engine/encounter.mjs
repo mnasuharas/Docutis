@@ -45,7 +45,8 @@ export function trace(draft, events, day) {
       check(picks.length >= step.pick[0] && picks.length <= step.pick[1] && new Set(picks).size === picks.length &&
         picks.every(id => step.options.some(o => o.id === id && available(o, state))), at + ' selection')
       check(step.ranked ? confidence.includes(event.confidence) : event.confidence === null, at + ' confidence')
-      state.decisions[step.id] = { picks, confidence: event.confidence }
+      // What was known at this moment. A question asked later never improves an earlier decision.
+      state.decisions[step.id] = { picks, confidence: event.confidence, known: [state.asked.length, state.examined.length, state.ordered.length] }
       last = committedOn = event.day
       const before = state.stage
       settle()

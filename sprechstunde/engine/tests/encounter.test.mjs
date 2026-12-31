@@ -25,7 +25,8 @@ test('a visit moves from open to waiting, review and end, with history optional'
   assert.equal(trace(d, log, 3).dueOn, 5)
   const all = [...log, commit('d03', ['a02'], 5)]
   assert.equal(replay(d, all, 5).stage, 'done')
-  assert.deepEqual(replay(d, all, 5).decisions, { d01: { picks: ['a01'], confidence: 'medium' }, d02: { picks: ['a02'], confidence: null }, d03: { picks: ['a02'], confidence: null } })
+  const known = [0, 1, 0]
+  assert.deepEqual(replay(d, all, 5).decisions, { d01: { picks: ['a01'], confidence: 'medium', known }, d02: { picks: ['a02'], confidence: null, known }, d03: { picks: ['a02'], confidence: null, known } })
 })
 
 test('every sequence up to five events matches the documented grammar', () => {
