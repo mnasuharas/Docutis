@@ -1,13 +1,39 @@
-.gd-regions { display:grid; min-width:0; gap:.7rem; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
-.gd-regions [hidden],.gd-regions output:empty { display:none!important }
-.gd-regions > strong { font-size:.93rem; line-height:1.45 }
-.gd-regions > p,.gd-regions output,.gd-regions details { color:var(--ac-muted); font-size:.87rem; line-height:1.45; margin:0 }
-.gd-regions summary { cursor:pointer; padding:.4rem 0 }
-.gd-region-controls,.gd-regions form { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem }
-.gd-regions label { display:flex; gap:.35rem; align-items:center }
-.gd-regions input { width:5.5rem }
-.gd-region-controls select { flex:1 1 11rem; width:100%; min-width:0; max-width:100% }
-.gd-region-controls :is(button,select),.gd-regions form :is(button,input) { box-sizing:border-box; min-height:44px; border:1px solid var(--ac-line); border-radius:12px; color:inherit; background:var(--ac-panel); font:inherit; padding:.5rem .65rem }
-.gd-region-controls button,.gd-regions form button { cursor:pointer; color:var(--ac-action); font-weight:600 }
-.gd-regions .gd-pin { position:absolute; width:15px; height:15px; border-radius:50%; border:2px solid white; box-shadow:0 0 0 2px #064d61, inset 0 0 0 1px #064d61; transform:translate(-50%,-50%); pointer-events:none }
-.gd-regions .gd-reference { position:absolute; inset:0; width:100%; height:100%; stroke:#1ae7c9; fill:none; pointer-events:none }
+.gd-regions { display:grid; min-width:0; gap:.5rem; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+.gd-regions [hidden],.gd-regions output:empty,.gd-marker-quiz:empty { display:none!important }
+.gd-region-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem }
+.gd-region-bar button {
+  min-height:44px; padding:.45rem .75rem; border-radius:11px; font-size:.84rem; font-weight:600;
+  border:1px solid var(--ac-line); background:var(--ac-panel); color:var(--ac-ink);
+}
+.gd-region-bar button[aria-pressed="true"] { background:var(--ac-tint); border-color:var(--ac-action); color:var(--ac-action) }
+.gd-region-status { color:var(--ac-muted); font-size:.82rem; line-height:1.4; margin:0 }
+
+.gd-regions .gd-pin {
+  position:absolute; width:16px; height:16px; border-radius:50%;
+  border:2px solid #fff; box-shadow:0 0 0 2px var(--ac-red), inset 0 0 0 1px var(--ac-red);
+  transform:translate(-50%,-50%); pointer-events:none;
+}
+.gd-regions .gd-reference { position:absolute; inset:0; width:100%; height:100%; stroke:#e63946; stroke-width:2.5; fill:none; pointer-events:none }
+.gd-regions .gd-marker-badge {
+  position:absolute; transform:translate(-50%,-50%);
+  width:28px; height:28px; min-height:28px; padding:0; border-radius:50%;
+  border:2px solid #fff; background:var(--ac-red); color:#fff; font-weight:800; font-size:.8rem;
+  display:grid; place-items:center; box-shadow:0 2px 8px #00000055; cursor:pointer;
+}
+.gd-regions .gd-marker-badge.is-active { background:#141517; box-shadow:0 0 0 3px var(--ac-red) }
+
+.gd-marker-prompt { font-weight:650; font-size:.92rem; margin:.2rem 0 .45rem }
+.gd-marker-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:.45rem }
+.gd-marker-opt {
+  display:flex; align-items:center; gap:.55rem; padding:.55rem .65rem; min-height:48px; text-align:left;
+  border:1px solid var(--ac-line); border-radius:11px; background:var(--ac-paper); font-size:.86rem; font-weight:600;
+  min-width:0; overflow-wrap:anywhere;
+}
+.gd-marker-opt.is-chosen { border-color:var(--ac-action); border-width:2px }
+.gd-marker-opt.is-correct { border-color:#1f6a45; border-width:2px; background:#e8f6ee; color:#113b26 }
+.ac-dark .gd-marker-opt.is-correct { background:#193527; color:#b8f0d0; border-color:#74d1a0 }
+
+.gd-marker-feedback { margin-top:.55rem; padding:.7rem; border-radius:12px; background:var(--ac-paper); border:1px solid var(--ac-line) }
+.gd-marker-exp-row { display:flex; align-items:flex-start; gap:.7rem; margin-top:.45rem; min-width:0 }
+.gd-marker-exp-row p { margin:.25rem 0; color:var(--ac-muted); font-size:.86rem }
+.gd-marker-exp-row summary { color:var(--ac-action); font-size:.86rem; font-weight:620; padding:.25rem 0 }

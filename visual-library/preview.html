@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Docutis • Dermoscopy visual library</title>
+<link rel="stylesheet" href="preview.css">
+<main>
+<header><strong>Docutis　/　Academy</strong><button id="theme" aria-pressed="false">Dark mode</button></header>
+<p class="label">Dermoscopy　 /　 Visual library　 01</p>
+<h1>Structure atlas</h1>
+<p>AI-drawn educational schematics · Clinical review pending<br>For recognition practice only. No diagnostic use. No photographs cleared.</p>
+<nav><button id="all" aria-pressed="true">Illustrations</button><button id="pairs" aria-pressed="false">Compare</button>
+<a href="previews/contact.svg">Contact sheet</a><a href="previews/mobile.svg">Mobile cards</a></nav>
+<section>
+<input type="search" id="search" placeholder="Search EN / TR / DE" aria-label="Structure in English, Turkish or German">
+<select id="family" aria-label="Family"><option value="">All families</option></select>
+<select id="size" aria-label="Thumbnail size"><option>48</option><option>64</option><option selected>96</option><option>128</option></select>
+<label><input type="checkbox" id="cues" checked> Show cues</label>
+</section>
+<p id="count" aria-live="polite"></p>
+<div id="grid"></div>
+</main>
+<script src="visual-library.js"></script>
+<script src="preview.js"></script>
+</html>
