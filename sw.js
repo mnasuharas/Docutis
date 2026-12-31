@@ -12,7 +12,7 @@
 importScripts("image-quarantine.js");
 const onHold = url => self.DOCUTIS_QUARANTINE.isHidden(url);
 
-const VERSION = "docutis-sw-scores-header-20261231";
+const VERSION = "docutis-sw-clinic-offline-20261231";
 const SHELL_CACHE = VERSION + "-shell";
 // Photographs have stable URLs: a UI release must not discard the image library.
 const IMAGE_CACHE = "docutis-sw-media-v1-images";
@@ -62,6 +62,7 @@ async function precache() {
   const lazy = new Set(assetsFromHtml(html));
   // The review note and core brand icons must be available offline even when data saver skips optional modules.
   eager.add("how-to-think-data.js?v=bvl-20261226");
+  eager.add("offline.html");
   eager.add("assets/brand/icon-32.png");
   eager.add("assets/brand/icon-180.png");
   eager.add("assets/brand/docutis-logo-header.webp");
@@ -122,7 +123,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     await dropHeld();
-    const keep = new Set([SHELL_CACHE, IMAGE_CACHE]);
+    const keep = new Set([SHELL_CACHE, IMAGE_CACHE, CLINIC_CACHE]);
     const images = await caches.open(IMAGE_CACHE);
     for (const key of await caches.keys()) {
       if (!key.startsWith("docutis-sw-") || keep.has(key)) continue;
@@ -181,6 +182,48 @@ async function staleWhileRevalidate(event, cacheName, limit = SHELL_LIMIT, onlyS
   return refresh;
 }
 
+// Explicit, all-or-nothing download. Keep it separate from the rolling photo cache.
+const CLINIC_CACHE = "docutis-sw-clinic-v1";
+const clinicFiles = ["offline.html", "consultations.html", "assets/fonts/instrument-serif-latin.woff2",
+  "assets/media/consultations/w781.png", "assets/media/consultations/w782.png", "assets/media/consultations/w783.png"];
+const localPath = path => new URL(path, self.location.href).href;
+async function clinicStatus(cache) {
+  const files = await Promise.all(clinicFiles.map(path => cache.match(localPath(path))));
+  if (clinicFiles.some(onHold) || files.some(r => !r || !r.ok)) return null;
+  const html = await files[1].text();
+  const count = new Set(Array.from(html.matchAll(/\bid:\s*["'](sim-\d{3})["']/g), m => m[1])).size;
+  if (!count || !html.includes("docutis.sprechstunde") || !html.includes("</html>")) return null;
+  const figures = [...html.matchAll(/['"]sim-\d{3}['"]:\s*\[['"](w\d+)['"]/g)].map(m => m[1]);
+  if (figures.length !== clinicFiles.length - 3 || figures.some(f => !clinicFiles.includes("assets/media/consultations/" + f + ".png"))) return null;
+  if (!files[0].headers.get("content-type")?.includes("text/html") ||
+      files.slice(2).some(r => r.headers.get("content-type")?.includes("text/html"))) return null;
+  return { count, photos: figures.length, date: files[1].headers.get("date") };
+}
+let clinicQueue = Promise.resolve();
+async function clinicCommand(action) {
+  if (action === "remove") {
+    await caches.delete(CLINIC_CACHE);
+    return null;
+  }
+  const cache = await caches.open(CLINIC_CACHE);
+  if (action === "save") {
+    if (clinicFiles.some(onHold)) throw Error("Unavailable");
+    // Cache.addAll is atomic if the connection drops mid-download.
+    await cache.addAll(clinicFiles.map(p => new Request(localPath(p), { cache: "reload", redirect: "error" })));
+  }
+  const result = await clinicStatus(cache);
+  if (!result && action === "save") throw Error("Incomplete package");
+  return result;
+}
+self.addEventListener("message", event => {
+  const { type, action } = event.data || {};
+  if (type !== "clinic-pack" || !event.ports[0] || !["save", "check", "remove"].includes(action)) return;
+  const port = event.ports[0];
+  clinicQueue = clinicQueue.then(() => clinicCommand(action)).then(
+    pack => port.postMessage({ pack }), () => port.postMessage({ error: true }));
+  event.waitUntil(clinicQueue);
+});
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -188,6 +231,31 @@ self.addEventListener("fetch", event => {
   if (!sameOrigin(url)) return;
   if (onHold(url.pathname)) { event.respondWith(new Response("", { status: 404, statusText: "Not Found" })); return; }
   if (request.headers.has("range")) return;
+  if (request.mode === "navigate" && url.href === localPath("consultations.html?offline=1")) {
+    event.respondWith(caches.open(CLINIC_CACHE).then(async cache => {
+      if (await clinicStatus(cache)) return cache.match(localPath("consultations.html"));
+      return Response.redirect(localPath("offline.html"));
+    }));
+    return;
+  }
+  if (request.mode === "navigate" && url.href === localPath("offline.html")) {
+    event.respondWith(fetch(request).catch(async () =>
+      await caches.match(request, { cacheName: CLINIC_CACHE }) ||
+      await caches.match(request, { cacheName: SHELL_CACHE }) || Response.error()));
+    return;
+  }
+  if (clinicFiles.slice(2).some(p => url.href === localPath(p))) {
+    event.respondWith((async () => {
+      const client = event.clientId && await self.clients.get(event.clientId);
+      if (client?.url === localPath("consultations.html?offline=1")) {
+        const saved = await caches.match(request, { cacheName: CLINIC_CACHE });
+        if (saved) return saved;
+      }
+      const cache = await caches.open(IMAGE_PATTERN.test(url.pathname) ? IMAGE_CACHE : SHELL_CACHE);
+      return networkFirst(request, cache, request, NAVIGATION_TIMEOUT_MS, false);
+    })());
+    return;
+  }
   if (request.mode === "navigate") {
     // Deep links such as ?insitu=daily share one cached shell; other pages (praxis.html) keep their own copy.
     const home = /\/(?:index\.html)?$/.test(url.pathname);
