@@ -1,0 +1,36 @@
+// Publications cited by sim-751 to sim-762. Same shape as `publications` in sprechstunde/simulations/evidence.mjs.
+// "abstract only" means that the full text could not be opened and nothing beyond the abstract is cited.
+const pmc = n => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${n}/`, pm = n => `https://pubmed.ncbi.nlm.nih.gov/${n}/`
+export const publications = {
+  swr: { title: 'Cohen · Sweet’s syndrome, comprehensive review · Orphanet J Rare Dis · PMID 17655751', version: '2007', url: pmc(1963326) },
+  swp: { title: 'New practical aspects of Sweet syndrome · Am J Clin Dermatol · PMID 35157247', version: '2022', url: pmc(8853033) },
+  vex: { title: 'Kobak · VEXAS syndrome, current approaches · Intractable Rare Dis Res', version: '2023', url: pmc(10468411) },
+  nlg: { title: 'DDG S1 · Diagnosis and therapy of necrobiosis lipoidica · JDDG · PMID 41420334', version: '2025-12-19', url: pmc(12968943) },
+  zs: { title: 'S2k · Zirkumskripte Sklerodermie · AWMF 013-066', version: '2023-10-12, valid to 2028-10-11', url: 'https://register.awmf.org/assets/guidelines/013-066l_S2k_zirkumskripte_Sklerodermie_2023-11_1.pdf' },
+  cle: { title: 'S2k · Kutaner Lupus erythematodes · AWMF 013-060', version: '2020-03-25, extended, valid to 2025-03-24', url: 'https://register.awmf.org/assets/guideline_bkp/013-060l_S2k_Kutaner_Lupus_erythematodes_2020-06-verlaengert.pdf' },
+  ats: { title: 'ATS · Diagnosis and detection of sarcoidosis · PMID 32293205', version: '2020', url: pmc(7159433) },
+  ers: { title: 'ERS · Treatment of sarcoidosis · Eur Respir J · PMID 34140301', version: '2021', url: 'https://lirias.kuleuven.be/retrieve/624683' },
+  was: { title: 'WASOG · Corticosteroid therapy for sarcoidosis, position paper · PMID 41207318', version: '2025', url: pmc(13397509) },
+  tat: { title: 'Tattoos, risks and complications · An Bras Dermatol · PMID 38521707', version: '2024', url: pmc(11221160) },
+  prk: { title: 'Kahlert et al. · Pityriasis rubra pilaris · Akt Dermatol · DOI 10.1055/a-0806-9034', version: '2019', url: 'https://thieme-connect.de/products/ejournals/pdf/10.1055/a-0806-9034.pdf' },
+  prs: { title: 'Updates on pityriasis rubra pilaris, scoping review · J Cutan Med Surg · PMID 38174859', version: '2024', url: pmc(11015718) },
+  prb: { title: 'Biologics for pityriasis rubra pilaris, literature review · PMID 38549359, abstract only', version: '2024', url: pm(38549359) },
+  prg: { title: 'Guselkumab for pityriasis rubra pilaris, nonrandomized trial · PMID 38598229, abstract only', version: '2024', url: pm(38598229) },
+  dhu: { title: 'Dermatitis herpetiformis, update on diagnosis and management · Am J Clin Dermatol · PMID 33432477', version: '2021', url: pmc(8068693) },
+  dhk: { title: 'EADV S2k · Autoimmune blistering diseases in children and adolescents · PMID 41678328', version: '2026', url: pmc(13308672) },
+  pch: { title: 'Porphyrias, clinical management recommendations for hepatologists · Hepatol Commun · PMID 41236019', version: '2025', url: pmc(12614702) },
+  pcl: { title: 'Biochemical and genetic diagnosis of the porphyrias, practical recommendations · Liver Int · PMID 38940544', version: '2024', url: pmc(11815605) },
+  hhd: { title: 'Hailey-Hailey disease, clinical, diagnostic and therapeutic update · An Bras Dermatol · PMID 38789364', version: '2024', url: pmc(11343000) },
+  ddc: { title: 'Consensus recommendations for Darier disease · Dermatol Ther (Heidelb) · PMID 42455252', version: '2026', url: pmc(13558519) },
+  eed: { title: 'Erythema elevatum diutinum · Clin Dermatol · PMID 42521049, abstract only', version: '2026', url: pm(42521049) },
+  eec: { title: 'Erythema elevatum diutinum, case report and review of 133 cases · Int J Dermatol · PMID 30074624, abstract only', version: '2018', url: pm(30074624) },
+  eea: { title: 'Cutaneous AL amyloidosis and erythema elevatum diutinum with IgA gammopathy, review of cases · Ann Hematol · PMID 41114814', version: '2025', url: pmc(12672674) },
+  efr: { title: 'Eosinophilic fasciitis, current and remaining challenges · Int J Mol Sci · PMID 36768300', version: '2023', url: pmc(9916848) },
+  dil: { title: 'Drug-induced lupus erythematosus, update on drugs and mechanisms · Curr Opin Rheumatol · PMID 29870500', version: '2018', url: pmc(7299070) },
+  psc: { title: 'Paraneoplastischer subakut-kutaner Lupus erythematodes · Z Rheumatol · PMID 33236165', version: '2020', url: pmc(7929939) },
+  fipred: { title: 'Fachinformation · Prednisolon 5 mg Tabletten', version: '2026-01', url: 'https://www.fachinfo.de/fi/pdf/013291' },
+  fimtx: { title: 'Fachinformation · Methotrexate 2.5 mg tablets', version: '2026-08', url: 'https://www.fachinfo.de/fi/pdf/008780' },
+  fidap: { title: 'Fachinformation · Dapson 50 mg Tabletten', version: '2023-12', url: 'https://www.fachinfo.de/fi/pdf/000505' },
+  fihcq: { title: 'Fachinformation · Hydroxychloroquin 200 mg Filmtabletten', version: '2025-03', url: 'https://fachinfo.de/pdf/004933' },
+  fiaci: { title: 'Fachinformation · Acitretin 10 mg und 25 mg Hartkapseln', version: '2025-10', url: 'https://www.fachinfo.de/pdf/014128' }
+}
