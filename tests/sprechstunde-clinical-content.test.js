@@ -34,7 +34,7 @@ const faults = [
   ['a claim for an unknown field', 'broken-reference', m => { claim(m, 'sim-001-c01').fields.push('prognosis') }],
   ['a decision about an unknown case', 'broken-reference', m => { m.decisions.decisions[0].items.push('case-unknown') }],
   ['a field without a source', 'missing-evidence', m => { visit(m, 4).report.safety[0].basis = 'guideline'; visit(m, 4).report.safety[0].refs = [] }],
-  ['a place that only the evidence map has', 'source-mapping', m => { m.evidence['sim-004'].fields['report.followup'] = [] }],
+  ['a place that only the evidence map has', 'source-mapping', m => { m.evidence['sim-004'].fields['report.extra'] = m.evidence['sim-004'].fields['report.diagnosis'] }],
   ['a recommendation without a source', 'missing-evidence', m => { claim(m, 'sim-010-c01').sources = [] }],
   ['an address outside the source register', 'source-mapping', m => { Object.values(m.evidence['sim-005'].fields).find(f => f.length)[0].url = 'https://example.org/' }],
   ['a different guideline version in one field', 'source-mapping', m => { Object.values(m.evidence['sim-007'].fields).find(f => f.length)[0].version = '2.0, 2013' }],
@@ -96,6 +96,8 @@ test('guideline validity follows the calendar and needs an open decision', async
   assert.equal(build(m, '2026-12-30').items.find(i => i.id === 'sim-007').state, 'NEEDS_SOURCE_VERIFICATION')
   m.decisions.decisions = m.decisions.decisions.filter(d => !d.sources.includes('ro'))
   assert.deepEqual(late('2027-01-01'), ['ro'])
+  // A question about something else in the same source does not silence the warning.
+  assert.ok(m.decisions.decisions.every(d => !d.sources.includes('ger') || !d.validity))
 })
 
 test('a broken engine that accepts impossible event orders is reported', async () => {

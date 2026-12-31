@@ -19,7 +19,7 @@ const plain = value => JSON.parse(JSON.stringify(value))
 
 export const states = ['BLOCKED_SAFETY', 'BLOCKED_MEDIA', 'NEEDS_SOURCE_VERIFICATION', 'NEEDS_CLINICAL_DECISION', 'READY_FOR_PHYSICIAN_REVIEW', 'AUTOMATED_CHECKS_PASSED']
 export const claimClasses = ['established', 'alternative', 'conditional', 'insufficient-evidence', 'unsafe', 'insufficient-information']
-export const sourceTypes = ['awmf-ddg', 'european-guideline', 'international-guideline', 'international-consensus', 'national-guideline', 'product-information', 'law', 'public-health-agency', 'observational-study', 'case-series', 'patient-information']
+export const sourceTypes = ['awmf-ddg', 'european-guideline', 'international-guideline', 'international-consensus', 'national-guideline', 'product-information', 'law', 'public-health-agency', 'review', 'observational-study', 'case-series', 'patient-information']
 const consentScopes = ['images-named', 'images-not-named', 'obtained-or-waived', 'photographs-only', 'study-only', 'none']
 const allowedLicences = ['Public domain', 'CC0 1.0', 'CC BY 4.0', 'CC BY-SA 4.0']
 export const flags = ['partial-face', 'mouth', 'sensitive-site', 'minor', 'bystander', 'author-marks', 'panel-letters', 'background', 'joined-photographs']
@@ -261,7 +261,7 @@ export function check(m, today, run = replay) {
   for (const x of expiry(m, today)) {
     const users = m.simulations.filter(d => m.evidence[d.id] && sourceIds(m, d.id).includes(x.id)).map(d => d.id)
     if (x.status === 'current' || !users.length) continue
-    const asked = users.every(u => m.decisions.decisions.some(d => d.items.includes(u) && d.sources.includes(x.id)))
+    const asked = users.every(u => m.decisions.decisions.some(d => d.validity === true && d.items.includes(u) && d.sources.includes(x.id)))
     const message = `${x.title}: ${x.status === 'expired' ? 'expired on' : 'valid until'} ${x.validTo}, used by ${users.join(', ')}`
     if (x.days <= expiryBlocks && !asked) add(x.status === 'expired' ? 'error' : 'warning', 'guideline-expiry', x.id, message + ', no open decision')
     else warn('guideline-expiry', x.id, message)

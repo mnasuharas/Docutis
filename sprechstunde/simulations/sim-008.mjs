@@ -98,7 +98,8 @@ export default visit({
     med('m02', t('Metoprolol', 'Metoprolol', 'Metoprolol'), 'interpretation', 'fitet: 4.5', [
       ['ingredient', t('Metoprolol, ein Betablocker', 'Metoprolol, bir beta bloker', 'Metoprolol, a beta blocker')],
       ['strength', t('95 mg laut Medikationsplan', 'İlaç listesinde 95 mg', '95 mg according to the medication plan')],
-      ['form', t('Retardtablette, einmal morgens', 'Uzatılmış salımlı tablet, sabah bir kez', 'Prolonged-release tablet, once in the morning')],
+      ['form', t('Retardtablette', 'Uzatılmış salımlı tablet', 'Prolonged-release tablet')],
+      ['regimen', t('Einmal täglich morgens', 'Günde bir kez sabah', 'Once daily in the morning')],
       ['indication', t('Hypertonie', 'Hipertansiyon', 'Hypertension')],
       ['interaction', t('Abbau über CYP2D6, dieses Enzym hemmen auch manche Mittel für Nägel', 'CYP2D6 ile yıkılır, tırnak için verilen bazı ilaçlar bu enzimi baskılar', 'Broken down by CYP2D6, an enzyme that some nail treatments inhibit')]
     ]),

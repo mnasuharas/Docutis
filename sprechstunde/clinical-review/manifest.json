@@ -1,24 +1,45 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-30",
+ "asOf": "2026-12-31",
  "notice": "Automated status only. Human publication approval is never set here.",
  "states": {
-  "READY_FOR_PHYSICIAN_REVIEW": 23,
-  "NEEDS_CLINICAL_DECISION": 18,
-  "NEEDS_SOURCE_VERIFICATION": 1,
+  "NEEDS_CLINICAL_DECISION": 24,
+  "NEEDS_SOURCE_VERIFICATION": 2,
+  "READY_FOR_PHYSICIAN_REVIEW": 16,
   "BLOCKED_MEDIA": 15
  },
  "validation": {
   "errors": 0,
   "warnings": [
+   "S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085: expired on 2019-10-31, used by sim-011",
+   "S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL: expired on 2024-10-31, used by sim-011",
    "DDG S2k · Rosazea · AWMF 013-065: valid until 2026-12-31, used by sim-007",
+   "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737: valid until 2026-12-31, used by sim-011",
    "DDG S1 · Onychomykose · AWMF 013-003, short version: valid until 2027-04-30, used by sim-008"
   ]
  },
  "guidelineExpiry": [
   {
+   "id": "akag",
+   "title": "S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085",
+   "validTo": "2019-10-31",
+   "status": "expired"
+  },
+  {
+   "id": "melde",
+   "title": "S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL",
+   "validTo": "2024-10-31",
+   "status": "expired"
+  },
+  {
    "id": "ro",
    "title": "DDG S2k · Rosazea · AWMF 013-065",
+   "validTo": "2026-12-31",
+   "status": "expiring"
+  },
+  {
+   "id": "meltx",
+   "title": "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737",
    "validTo": "2026-12-31",
    "status": "expiring"
   },
@@ -33,82 +54,7 @@
   {
    "id": "sim-001",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:c4d1ea571915ad7a88192c7ddce97db4c09e4a4419495a0f1295beb0d65c5608",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "dimensions": {
-    "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
-    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
-    "imageRights": null,
-    "humanPublicationApproval": null
-   },
-   "decisions": [],
-   "reasons": []
-  },
-  {
-   "id": "sim-002",
-   "kind": "simulation",
-   "contentVersion": "sha256-v1:319367ffaecd3f6c56bc324c236eefdf27e5f1b1f6d1911333310b68d4ea7c29",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "dimensions": {
-    "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
-    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
-    "imageRights": null,
-    "humanPublicationApproval": null
-   },
-   "decisions": [],
-   "reasons": []
-  },
-  {
-   "id": "sim-003",
-   "kind": "simulation",
-   "contentVersion": "sha256-v1:4fb3401b548ec65a2b008e1293ce8c02496b020267aa10b05f196a88d507e3f7",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "dimensions": {
-    "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
-    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
-    "imageRights": null,
-    "humanPublicationApproval": null
-   },
-   "decisions": [],
-   "reasons": []
-  },
-  {
-   "id": "sim-004",
-   "kind": "simulation",
-   "contentVersion": "sha256-v1:c4859553280cb20a45b9c0fb268f9568fd3ab36a5f157f09341601045413d977",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "dimensions": {
-    "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
-    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
-    "imageRights": null,
-    "humanPublicationApproval": null
-   },
-   "decisions": [],
-   "reasons": []
-  },
-  {
-   "id": "sim-005",
-   "kind": "simulation",
-   "contentVersion": "sha256-v1:440e4df082a7417fe8505168e9c3dfec68589df431412d1d2923edd897f6a5f3",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "dimensions": {
-    "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
-    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
-    "imageRights": null,
-    "humanPublicationApproval": null
-   },
-   "decisions": [],
-   "reasons": []
-  },
-  {
-   "id": "sim-006",
-   "kind": "simulation",
-   "contentVersion": "sha256-v1:4d43fb3bd13864b7cce6d33c28deda52e6a5850d930943b4365f6cea3ec09a97",
+   "contentVersion": "sha256-v1:41785c42273a8659701219223bc32c7500ee85061f253b8ea2e2aa07ea025555",
    "state": "NEEDS_CLINICAL_DECISION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",
@@ -118,14 +64,102 @@
     "humanPublicationApproval": null
    },
    "decisions": [
-    "D04"
+    "D14"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-002",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:ee993805c4e632090f7c46b979897ea1e529167355b09e0892423ade02d9ee8a",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D15",
+    "D16"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-003",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:6db8fc043bc0cf7a73f298308daab85bda40701e2d9a0949bdf450db77eaf8f7",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D30"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-004",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:a6c4bc04b030af39958e96c41dbc8eb45c23ff323057de71e036e93152f4414b",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D17"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-005",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:a89c4c083021ec3de3182a8f4f80d2ae618f09db538777ce9c6275caeefc1a38",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D18"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-006",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:59fd7d3fe950bf60e86eb531e15ba81093328c308b9f3c45027b5ce955935820",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D04",
+    "D19",
+    "D20"
    ],
    "reasons": []
   },
   {
    "id": "sim-007",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:63f4f16151e949e357610af0fb9d90a4454241218ff6ed159ee748d983d53e70",
+   "contentVersion": "sha256-v1:edd83e23db14abc0cd99389eaafcc71486db185b48ee12a3a743ed951e10583d",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",
@@ -136,7 +170,8 @@
    },
    "decisions": [
     "D01",
-    "D06"
+    "D06",
+    "D21"
    ],
    "reasons": [
     "DDG S2k · Rosazea · AWMF 013-065 is valid until 2026-12-31"
@@ -145,37 +180,7 @@
   {
    "id": "sim-008",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:058e22e2b3f8f1e2db5b91d257f2bd89daa8c9649dd295456fcff83fde41b627",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "dimensions": {
-    "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
-    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
-    "imageRights": null,
-    "humanPublicationApproval": null
-   },
-   "decisions": [],
-   "reasons": []
-  },
-  {
-   "id": "sim-009",
-   "kind": "simulation",
-   "contentVersion": "sha256-v1:4ed17a6111e35ec620787cecad3e69bfe1ceefc56d5af898847240c58c06ef10",
-   "state": "READY_FOR_PHYSICIAN_REVIEW",
-   "dimensions": {
-    "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
-    "clinicalReview": "READY_FOR_PHYSICIAN_REVIEW",
-    "imageRights": null,
-    "humanPublicationApproval": null
-   },
-   "decisions": [],
-   "reasons": []
-  },
-  {
-   "id": "sim-010",
-   "kind": "simulation",
-   "contentVersion": "sha256-v1:7e9b96e2f543d923d179b1c3eccf49343221e14756789a0bc73c9ef1a5b3a9f5",
+   "contentVersion": "sha256-v1:00b347ecc30c1e46996a9e65c0060e61215a1677861096b674d9e0c526e5152c",
    "state": "NEEDS_CLINICAL_DECISION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",
@@ -185,31 +190,75 @@
     "humanPublicationApproval": null
    },
    "decisions": [
-    "D02"
+    "D22"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-009",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:8c10ec6e925761a09f231d2bb24d41ff5d5cc44776c378777b82a58750569685",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D23",
+    "D24"
+   ],
+   "reasons": []
+  },
+  {
+   "id": "sim-010",
+   "kind": "simulation",
+   "contentVersion": "sha256-v1:9588ca71966a3fae3e5280e7fff1017d22828de5c8f0e4b2b70ab8f260ab0434",
+   "state": "NEEDS_CLINICAL_DECISION",
+   "dimensions": {
+    "technical": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "clinicalReview": "NEEDS_CLINICAL_DECISION",
+    "imageRights": null,
+    "humanPublicationApproval": null
+   },
+   "decisions": [
+    "D02",
+    "D25",
+    "D26"
    ],
    "reasons": []
   },
   {
    "id": "sim-011",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:dc21ab3660421f6a2438555309119764b0d82c98c368fdb8093d2719a92e3c43",
-   "state": "NEEDS_CLINICAL_DECISION",
+   "contentVersion": "sha256-v1:76ca9a3c1717cbc90bad686808713a6d8775d822745fc59fa42ffef8a253a49b",
+   "state": "NEEDS_SOURCE_VERIFICATION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",
-    "scientificEvidence": "AUTOMATED_CHECKS_PASSED",
+    "scientificEvidence": "NEEDS_SOURCE_VERIFICATION",
     "clinicalReview": "NEEDS_CLINICAL_DECISION",
     "imageRights": null,
     "humanPublicationApproval": null
    },
    "decisions": [
-    "D05"
+    "D05",
+    "D27",
+    "D28",
+    "D29"
    ],
-   "reasons": []
+   "reasons": [
+    "S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085 is valid until 2019-10-31",
+    "S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL is valid until 2024-10-31",
+    "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737 is valid until 2026-12-31"
+   ]
   },
   {
    "id": "sim-012",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:03020b6a8c8bb674cdd04910b949167be08aeb635f370ac8baf62983b9315d83",
+   "contentVersion": "sha256-v1:cf92c13b6aed8bc38a1dad7e583cce3548f239a6310a6afdd8c1af37c411f69e",
    "state": "NEEDS_CLINICAL_DECISION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",
@@ -219,7 +268,8 @@
     "humanPublicationApproval": null
    },
    "decisions": [
-    "D03"
+    "D03",
+    "D31"
    ],
    "reasons": []
   },

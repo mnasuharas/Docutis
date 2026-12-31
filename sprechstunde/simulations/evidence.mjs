@@ -11,10 +11,6 @@ export const publications = {
     title: 'DDG S2k · Therapie der Akne · AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31',
     url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf'
   },
-  acn: {
-    title: 'NICE NG198 · Acne vulgaris management', version: '2021, updated 2026-08-03',
-    url: 'https://www.nice.org.uk/guidance/ng198/chapter/Recommendations'
-  },
   ha: {
     title: 'DDG S2k · Handekzem · AWMF 013-053', version: '2.0, 2023-02-23, valid to 2028-02-22',
     url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf'
@@ -30,10 +26,6 @@ export const publications = {
   ts: {
     title: 'Tinea incognito · Clinical perspectives of a new imitator · PMID 32655844', version: '2020',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7341072/'
-  },
-  psde: {
-    title: 'S3 · Psoriasis vulgaris, adapted from EuroGuiDerm · AWMF 013-001, part 1', version: '2025 update, JDDG 2026',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12800869/'
   },
   psl: {
     title: 'DDG S3 · Therapie der Psoriasis vulgaris · AWMF 013-001, full version', version: '8.1, 2026-01-27, valid to 2030-07-22',
@@ -75,10 +67,6 @@ export const publications = {
     title: 'DDG S1 · Onychomykose · AWMF 013-003, short version', version: '5.1, 2022-05-12, valid to 2027-04-30',
     url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-003k_S1_Onychomykose_2022-09_1.pdf'
   },
-  ns: {
-    title: 'Diagnostic methods for onychomycosis · PMID 26667504', version: '2015',
-    url: 'https://pubmed.ncbi.nlm.nih.gov/26667504/'
-  },
   ur: {
     title: 'International urticaria guideline · Allergy · doi 10.1111/all.70210', version: '2026',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13466004/'
@@ -114,6 +102,198 @@ export const publications = {
   fiab: {
     title: 'Fachinformation · Adapalen 1 mg/g + Benzoylperoxid 25 mg/g Gel', version: '2026-06',
     url: 'https://www.fachinfo.de/fi/pdf/025943'
+  },
+  fitet: {
+    title: 'Fachinformation · Terbinafin 250 mg Tabletten', version: '2026-09',
+    url: 'https://www.fachinfo.de/fi/pdf/009155'
+  },
+  fitec: {
+    title: 'Fachinformation · Terbinafinhydrochlorid 10 mg/g Creme', version: '2025-04',
+    url: 'https://www.fachinfo.de/fi/pdf/013626'
+  },
+  fimom: {
+    title: 'Fachinformation · Mometasonfuroat 1 mg/g Fettcreme', version: '2020-09',
+    url: 'https://www.fachinfo.de/fi/pdf/020057'
+  },
+  fiamo: {
+    title: 'Fachinformation · Amorolfin 5 % wirkstoffhaltiger Nagellack', version: '2023-08',
+    url: 'https://www.fachinfo.de/fi/pdf/020303'
+  },
+  fiitr: {
+    title: 'Fachinformation · Itraconazol 100 mg Hartkapseln', version: '2026-06',
+    url: 'https://www.fachinfo.de/fi/pdf/022426'
+  },
+  fiket: {
+    title: 'Fachinformation · Ketoconazol 20 mg/g Shampoo', version: '2022-12',
+    url: 'https://www.fachinfo.de/fi/pdf/023408'
+  },
+  tcr: {
+    title: 'Leung et al. · Tinea corporis, an updated review · PMID 32742295', version: '2020',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7375854/'
+  },
+  indo: {
+    title: 'Trichophyton mentagrophytes ITS-Genotyp VIII / T. indotineae in Deutschland · PMID 40796670', version: '2025',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/40796670/'
+  },
+  tons: {
+    title: 'Trichophyton tonsurans im Ringkampfsport in Deutschland · PMID 33835190', version: '2021',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/33835190/'
+  },
+  onysc: {
+    title: 'Piraccini et al. · Dermoscopy in the diagnosis of onychomycosis · PMID 22040510', version: '2013',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/22040510/'
+  },
+  submel: {
+    title: 'Mun et al. · Dermoscopy of subungual haemorrhage and nail-unit melanoma · PMID 23302009', version: '2013',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/23302009/'
+  },
+  escd: {
+    title: 'ESCD · Guideline for diagnostic patch testing, update 2026 · PMID 42324086', version: '2026',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13441402/'
+  },
+  hdres: {
+    title: 'Uter et al. · Diagnostics and prevention of occupational allergy in hairdressers · PMID 37043158', version: '2023',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10209293/'
+  },
+  ivdk: {
+    title: 'IVDK · Contact allergy to ingredients of hair cosmetics, 1995 to 2020 · PMID 41472370', version: '2026',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12956424/'
+  },
+  fimos: {
+    title: 'Fachinformation · Mometasone furoate 1 mg/g ointment', version: '2020-09',
+    url: 'https://www.fachinfo.de/fi/pdf/020060'
+  },
+  fialit: {
+    title: 'Fachinformation · Alitretinoin 30 mg soft capsules', version: '2025-10',
+    url: 'https://www.fachinfo.de/fi/pdf/022651'
+  },
+  fidelgo: {
+    title: 'Fachinformation · Delgocitinib 20 mg/g cream', version: '2026-10',
+    url: 'https://www.fachinfo.de/fi/pdf/025090'
+  },
+  ficalbet: {
+    title: 'Fachinformation · Calcipotriol 50 µg/g and betamethasone 0.5 mg/g ointment', version: '2019-12',
+    url: 'https://www.fachinfo.de/fi/pdf/022919'
+  },
+  fiprop: {
+    title: 'Fachinformation · Propranolol 10, 40 and 80 mg film-coated tablets', version: '2019-08',
+    url: 'https://www.fachinfo.de/fi/pdf/000629'
+  },
+  fimtx: {
+    title: 'Fachinformation · Methotrexate 2.5 mg tablets', version: '2026-08',
+    url: 'https://www.fachinfo.de/fi/pdf/008780'
+  },
+  fimetro: {
+    title: 'Fachinformation · Metronidazole 7.5 mg/g cream', version: '2026-06',
+    url: 'https://www.fachinfo.de/fi/pdf/005237'
+  },
+  fiiver: {
+    title: 'Fachinformation · Ivermectin 10 mg/g cream', version: '2025-03',
+    url: 'https://www.fachinfo.de/fi/pdf/020649'
+  },
+  fibrimo: {
+    title: 'Fachinformation · Brimonidine 3 mg/g gel', version: '2026-09',
+    url: 'https://www.fachinfo.de/fi/pdf/020119'
+  },
+  fiaze: {
+    title: 'Fachinformation · Azelaic acid 150 mg/g gel', version: '2021-03',
+    url: 'https://www.fachinfo.de/fi/pdf/002902'
+  },
+  fidoxy: {
+    title: 'Fachinformation · Doxycycline 40 mg modified-release capsules', version: '2026-10',
+    url: 'https://www.fachinfo.de/fi/pdf/011791'
+  },
+  te: {
+    title: 'Malkud · Telogen effluvium: a review · PMC4606321', version: '2015-09',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4606321/'
+  },
+  fimw5: {
+    title: 'Fachinformation · Minoxidil 5 % Schaum für Frauen', version: '2026-06',
+    url: 'https://www.fachinfo.de/fi/pdf/025626'
+  },
+  fimw2: {
+    title: 'Fachinformation · Minoxidil 2 % Lösung für Frauen', version: '2024-06',
+    url: 'https://www.fachinfo.de/fi/pdf/021523'
+  },
+  fibio: {
+    title: 'Fachinformation · Biotin 5 mg Tabletten', version: '2023-03',
+    url: 'https://www.fachinfo.de/fi/pdf/014641'
+  },
+  ficoc: {
+    title: 'Fachinformation · Ethinylestradiol 0,03 mg / Dienogest 2 mg Tabletten', version: '2025-10',
+    url: 'https://www.fachinfo.de/fi/pdf/009733'
+  },
+  sda: {
+    title: 'Sunderkötter et al. · Scabies: epidemiology, diagnosis, and treatment · Dtsch Arztebl Int · PMC8743988', version: '2021-10',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8743988/'
+  },
+  sdr: {
+    title: 'Review · Therapieresistente Skabies · PMC8858656', version: '2022',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8858656/'
+  },
+  fihc: {
+    title: 'Fachinformation · Hydrocortison 0,5 % Creme', version: '2021-03',
+    url: 'https://www.fachinfo.de/fi/pdf/014306'
+  },
+  fiiv: {
+    title: 'Fachinformation · Ivermectin 3 mg Tabletten', version: '2026-07',
+    url: 'https://www.fachinfo.de/fi/pdf/023856'
+  },
+  fibb: {
+    title: 'Fachinformation · Benzylbenzoat 10 % Emulsion', version: '2024-10',
+    url: 'https://www.fachinfo.de/fi/pdf/001503'
+  },
+  ficet: {
+    title: 'Fachinformation · Cetirizin 10 mg Filmtabletten', version: '2024-03',
+    url: 'https://www.fachinfo.de/fi/pdf/011621'
+  },
+  fidim: {
+    title: 'Fachinformation · Dimetinden 1 mg überzogene Tabletten', version: '2024-01',
+    url: 'https://www.fachinfo.de/fi/pdf/022130'
+  },
+  fiibu: {
+    title: 'Fachinformation · Ibuprofen 400 mg Filmtabletten', version: '2025-08',
+    url: 'https://www.fachinfo.de/fi/pdf/021868'
+  },
+  fiomz: {
+    title: 'Fachinformation · Omalizumab 150/300 mg Injektionslösung', version: '2026-06',
+    url: 'https://www.fachinfo.de/fi/pdf/011781'
+  },
+  firem: {
+    title: 'Fachinformation · Remibrutinib 25 mg Filmtabletten', version: '2026-04',
+    url: 'https://www.fachinfo.de/fi/pdf/025761'
+  },
+  fidup: {
+    title: 'Fachinformation · Dupilumab 300 mg Injektionslösung', version: '2026-07',
+    url: 'https://www.fachinfo.de/fi/pdf/021745'
+  },
+  fiallo: {
+    title: 'Fachinformation · Allopurinol 100 mg/300 mg Tabletten', version: '2026-05',
+    url: 'https://www.fachinfo.de/fi/pdf/000073'
+  },
+  fiamox: {
+    title: 'Fachinformation · Amoxicillin 500 mg/750 mg/1000 mg Filmtabletten', version: '2026-05',
+    url: 'https://www.fachinfo.de/fi/pdf/000113'
+  },
+  fiapix: {
+    title: 'Fachinformation · Apixaban 5 mg Filmtabletten', version: '2026-05',
+    url: 'https://www.fachinfo.de/fi/pdf/026101'
+  },
+  melde: {
+    title: 'S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL', version: '3.2, 2019-10, valid to 2024-10-31',
+    url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Aerzte/Leitlinien/LL_Melanom_Langversion_3.2.pdf'
+  },
+  meltx: {
+    title: 'EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737', version: '2024 update, published 2025, valid to 2026-12-31',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/39709737/'
+  },
+  tiny: {
+    title: 'Melanomas up to 5 mm in diameter, retrospective single-centre series · PMID 34997617', version: '2022',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9546163/'
+  },
+  akag: {
+    title: 'S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085', version: '2014-11-25, extended, valid to 2019-10-31',
+    url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Aerzte/Leitlinien/013-085l_S3_Antikoagulation_Operationen_Haut_2014-11-1_verlaengert.pdf'
   }
 }
 

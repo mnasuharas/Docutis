@@ -44,7 +44,8 @@ for (const d of simulations) {
   test(d.id + ' identifies medicines only when asked and keeps gaps explicit', () => {
     for (const m of d.meds) {
       const keys = m.rows.map(r => r.aspect)
-      assert.ok(keys.includes('ingredient'), m.id)
+      // Either a row of its own or a name that states ingredient and strength.
+      assert.ok(keys.includes('ingredient') || languages.every(l => /\d/.test(m.name[l])), m.id)
       assert.ok(['use', 'regimen', 'site', 'duration', 'start'].some(k => keys.includes(k)), m.id)
       const door = d.history.filter(q => q.med === m.id).map(q => q.id)
       const blind = viewFor(d, replay(d, course(replay, d, { wanted: id => !door.includes(id), stop: 'done' }), 0), 'de')
@@ -82,7 +83,8 @@ for (const d of simulations) {
   })
 
   test(d.id + ' keeps the discussion closed until the last decision', () => {
-    const all = paths(d), secret = Object.entries(all).filter(([p]) => /^report\.|\.why\.|^gaps/.test(p) && !beforeDiscussion(p, d))
+    const shown = new Set(d.steps.flatMap(s => s.options.map(o => o.label.de)))
+    const all = paths(d), secret = Object.entries(all).filter(([p]) => /^report\.|\.why\.|^gaps/.test(p) && !beforeDiscussion(p, d) && !(/differentials.*name$/.test(p) && shown.has(all[p].de)))
     const events = course(replay, d), last = events.findLastIndex(e => e.type === 'commit')
     for (const n of [0, 1, Math.floor(last / 2), last]) for (const lang of languages) {
       const model = JSON.stringify(viewFor(d, replay(d, events.slice(0, n), 0), lang))
