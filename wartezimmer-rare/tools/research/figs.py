@@ -19,7 +19,7 @@ for r in db.values():
 def dl(x):
     f=x['file']='img/'+x['id']+'.'+x['key'].rsplit('.',1)[1]
     if not os.path.exists(f):
-        d=get(x['key']); 
+        d=get(x['key']);
         if d: open(f,'wb').write(d)
     try: x['size']=Image.open(f).size
     except Exception as e: x['err']=str(e)
