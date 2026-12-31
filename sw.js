@@ -186,7 +186,7 @@ async function staleWhileRevalidate(event, cacheName, limit = SHELL_LIMIT, onlyS
 const CLINIC_CACHE = "docutis-sw-clinic-v1";
 const clinicFiles = ["offline.html", "consultations.html", "assets/fonts/instrument-serif-latin.woff2",
   "assets/media/consultations/w781.png", "assets/media/consultations/w782.png", "assets/media/consultations/w783.png"];
-const localPath = path => new URL(path, self.location.href).href;
+const localPath = path => new URL(path, self.location.href || self.location.origin).href;
 async function clinicStatus(cache) {
   const files = await Promise.all(clinicFiles.map(path => cache.match(localPath(path))));
   if (clinicFiles.some(onHold) || files.some(r => !r || !r.ok)) return null;
