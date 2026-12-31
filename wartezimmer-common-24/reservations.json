@@ -14,20 +14,38 @@
   {
     "id": "sim-722",
     "topic": "seborrheic dermatitis",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1016/j.jdcr.2025.04.020",
+        "pmcid": "PMC12176665",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-723",
     "topic": "perioral dermatitis",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1016/j.jdcr.2025.11.036",
+        "pmcid": "PMC12809481",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-724",
     "topic": "hidradenitis suppurativa",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1002/ccr3.71176",
+        "pmcid": "PMC12500517",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-725",
@@ -50,14 +68,26 @@
   {
     "id": "sim-728",
     "topic": "herpes zoster",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1097/MD.0000000000051921",
+        "pmcid": "PMC13919635",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-729",
     "topic": "herpes labialis",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1186/s13256-015-0589-5",
+        "pmcid": "PMC4469579",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-730",
@@ -116,8 +146,14 @@
   {
     "id": "sim-735",
     "topic": "allergic contact dermatitis",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1016/j.jdcr.2026.09.035",
+        "pmcid": "PMC13841328",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-736",
@@ -158,26 +194,50 @@
   {
     "id": "sim-740",
     "topic": "cutaneous lichen planus",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1016/j.jdcr.2025.09.002",
+        "pmcid": "PMC12597037",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-741",
     "topic": "pityriasis rosea",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1097/MD.0000000000025352",
+        "pmcid": "PMC8036126",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-742",
     "topic": "androgenetic alopecia",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1111/jocd.70659",
+        "pmcid": "PMC12766258",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-743",
     "topic": "fixed drug eruption",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1016/j.jdcr.2024.10.012",
+        "pmcid": "PMC11750519",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-744",
