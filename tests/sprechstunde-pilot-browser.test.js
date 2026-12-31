@@ -61,7 +61,7 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
       const mime = {'.mjs':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.woff2':'font/woff2'}[extname(path)]
       if (!mime) throw Error('missing')
       let data = await readFile(path)
-      if (path.endsWith('/pilot/index.html') || path.endsWith('/sprechstunde.html')) {
+      if (path.endsWith('/pilot/index.html') || path.endsWith('/consultations.html')) {
         data = data.toString().replace('</body>', '<script type="module">(' + journey.toString() + ')()</script></body>')
       }
       res.writeHead(200, {'Content-Type': mime})
@@ -70,7 +70,7 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
   })
   await new Promise(done => server.listen(0, '127.0.0.1', done))
   t.after(() => server.close())
-  for (const entry of ['/sprechstunde/pilot/index.html', '/sprechstunde.html']) for (const width of [320,390,1280]) {
+  for (const entry of ['/sprechstunde/pilot/index.html', '/consultations.html']) for (const width of [320,390,1280]) {
     const args = ['--headless=new','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',
       '--window-size=' + width + ',844','--virtual-time-budget=4000','--dump-dom',
       'http://127.0.0.1:' + server.address().port + entry]

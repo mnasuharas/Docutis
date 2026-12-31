@@ -32,6 +32,6 @@ const css = source('ui/sprechstunde.css').replaceAll('../../assets/', 'assets/')
 const page = source('pilot/index.html')
   .replace(/<link rel="stylesheet".*\n<link rel="stylesheet".*/, () => '<style>\n'+css+'\n</style>')
   .replace('<script type="module" src="./app.mjs"></script>', () => '<script type="module">\n'+script+'\n</script>') + '\n'
-const output = new URL('../sprechstunde.html', import.meta.url)
+const output = new URL('../consultations.html', import.meta.url)
 if (process.argv.includes('--write')) writeFileSync(output, page)
 else if (readFileSync(output,'utf8') !== page) throw Error('Run node scripts/sprechstunde-public.mjs --write')
