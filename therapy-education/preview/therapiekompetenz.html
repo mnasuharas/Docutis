@@ -54,6 +54,7 @@ textarea { min-height: 5.5rem; resize: vertical; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .5rem 1.125rem; border-radius: 8px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; text-decoration: none; font-weight: 600; text-align: center; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn[aria-disabled="true"] { opacity: .6; }
+.actions + p { margin-top: 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1rem; }
 .ref { border: 0; background: none; padding: .75rem .375rem; margin: -.75rem 0; min-width: 44px; font-size: .75rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; white-space: nowrap; }
 .points > li { padding: .5rem 0 .5rem 1rem; border-bottom: 1px solid var(--line); position: relative; max-width: 78ch; }
@@ -71,7 +72,7 @@ textarea { min-height: 5.5rem; resize: vertical; }
 details { border-bottom: 1px solid var(--line); } summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; list-style: none; gap: .5rem; } summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-left: auto; margin-right: .375rem; flex: none; } details[open] > summary::after { transform: rotate(-135deg); }
 details > .in { padding-bottom: 1rem; }
-.cmp { overflow-x: auto; } .cmp table { border-collapse: collapse; width: 100%; font-size: .9375rem; } .cmp th, .cmp td { text-align: left; vertical-align: top; padding: .625rem .75rem .625rem 0; border-bottom: 1px solid var(--line); } .cmp thead th { font-size: 1rem; }
+.cmp { overflow-x: auto; } .cmp table { border-collapse: collapse; width: 100%; font-size: .9375rem; } .cmp th, .cmp td { text-align: left; vertical-align: top; padding: .625rem .75rem .625rem 0; border-bottom: 1px solid var(--line); } .cmp thead th { font-size: 1rem; } .cmp tbody th { width: 11rem; overflow-wrap: normal; }
 .case { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
 .case h3:not(:first-child) { margin-top: .875rem; } .case p { margin-bottom: 0; }
 .time li { display: grid; grid-template-columns: 4.25rem 1fr; padding: .25rem 0; } .time b { font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -97,7 +98,7 @@ dialog .src { border-bottom: 1px solid var(--line); padding-bottom: .75rem; marg
   .cols { grid-template-columns: 1fr 1fr; } .fields > div { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; } .fields dt { padding-top: .125rem; }
 }
 @media (min-width: 64rem) { .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; } .split > .case { position: sticky; top: 4.75rem; } .split h2:first-child, fieldset.first { margin-top: 0; } }
-@media (max-width: 47.99rem) { .cmp table, .cmp tbody, .cmp tr, .cmp td { display: block; } .cmp thead { display: none; } .cmp tr { border-bottom: 1px solid var(--rule); padding: .625rem 0; } .cmp tbody th { display: block; border: 0; padding: 0 0 .25rem; } .cmp td { border: 0; padding: .125rem 0 .375rem; } .cmp td::before { content: attr(data-name); display: block; font-weight: 650; font-size: .8125rem; } }
+@media (max-width: 47.99rem) { .cmp table, .cmp tbody, .cmp tr, .cmp td { display: block; } .cmp thead { display: none; } .cmp tr { border-bottom: 1px solid var(--rule); padding: .625rem 0; } .cmp tbody th { display: block; width: auto; border: 0; padding: 0 0 .25rem; } .cmp td { border: 0; padding: .125rem 0 .375rem; } .cmp td::before { content: attr(data-name); display: block; font-weight: 650; font-size: .8125rem; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (max-width: 22.4rem) { .brand small { display: none; } }
 @media print { header.top, nav.main, .actions { display: none; } }

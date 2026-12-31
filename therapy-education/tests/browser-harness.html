@@ -13,6 +13,7 @@
      #view=320,390&l=tr,de&t=dark&p=tf-01,meds&h=844   shows frames for screenshots, one value per frame -->
 <pre id="out">loading</pre><div id="stage"></div>
 <script>
+addEventListener("hashchange", () => location.reload());
 (async () => {
   const out = document.getElementById("out"), stage = document.getElementById("stage");
   const param = new URLSearchParams(location.hash.slice(1));
