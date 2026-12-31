@@ -4,7 +4,7 @@ import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 // The second visit is about a swelling that looks like an abscess and an operation booked for the next morning.
 // No doses for the child are given anywhere (editorial decision D03).
 export default visit({
-  id: 'sim-012', skill: 'safety', level: 'resident', speaker: 'parent',
+  id: 'sim-012', skill: 'safety', level: 'advanced', speaker: 'parent',
   patient: { who: t('Kind, 8 Jahre, mit der Mutter', '8 yaşında kız çocuğu, annesiyle', 'Girl, 8, with her mother'), visit: t('Erstvorstellung, der kleine Bruder ist mitgekommen', 'İlk başvuru, küçük kardeşi de gelmiş', 'First visit, her little brother has come along') },
   opening: t('Meine Tochter hat eine Stelle am Kopf, da sind die Haare ganz kurz. Geschnitten hat da keiner. Wachsen die wieder?',
     'Kızımın başında saçları kısacık kalmış bir yer var. Orayı kimse kesmedi. Saçı yeniden çıkar mı?',

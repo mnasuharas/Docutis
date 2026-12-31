@@ -2,7 +2,7 @@ import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
 // A changing pigmented lesion of 5 mm on the calf. Size reassures everyone, the sampling method decides what histology can answer.
 export default visit({
-  id: 'sim-011', skill: 'differential', level: 'resident',
+  id: 'sim-011', skill: 'differential', level: 'advanced',
   patient: { who: t('Patientin, 67 Jahre', 'Kadın hasta, 67 yaşında', 'Woman, 67'), visit: t('Hautarztpraxis, erste Vorstellung', 'Dermatoloji muayenehanesi, ilk başvuru', 'Dermatology practice, first visit') },
   opening: t('Ein kleiner Fleck an meiner Wade sieht anders aus als früher. Meine Nachbarin sagt, unter 6 Millimetern ist so etwas harmlos.',
     'Baldırımdaki küçük leke eskisi gibi görünmüyor. Komşum 6 milimetrenin altındaysa zararsızdır diyor.',

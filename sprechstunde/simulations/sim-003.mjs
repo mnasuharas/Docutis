@@ -3,7 +3,7 @@ import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 // Tinea corporis whose border was blurred by a borrowed corticosteroid. Relief of itch is mistaken for a diagnosis,
 // then the infection turns out to sit in the follicles.
 export default visit({
-  id: 'sim-003', skill: 'morphology', level: 'resident',
+  id: 'sim-003', skill: 'morphology', level: 'foundation',
   patient: { who: t('Patient, 34 Jahre', 'Erkek hasta, 34 yaşında', 'Man, 34'), visit: t('Erstvorstellung, möchte ein Rezept', 'İlk başvuru, reçete istiyor', 'First visit, wants a prescription') },
   opening: t('Der Fleck am Unterarm wird breiter. Mit der Creme war er schon fast weg. Eigentlich brauche ich nur eine neue Tube.',
     'Ön kolumdaki leke genişliyor. Kremle neredeyse geçmişti. Aslında bana yeni bir tüp lazım, o kadar.',

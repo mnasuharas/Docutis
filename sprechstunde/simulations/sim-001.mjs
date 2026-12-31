@@ -2,7 +2,7 @@ import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
 // Reference case. Acne with too little treatment exposure and added irritation, followed by a real non-response.
 export default visit({
-  id: 'sim-001', skill: 'communication', level: 'resident',
+  id: 'sim-001', skill: 'communication', level: 'foundation',
   patient: { who: t('Patientin, 19 Jahre', 'Kadın hasta, 19 yaşında', 'Woman, 19'), visit: t('Kontrolle, hausärztlich vorbehandelt', 'Kontrol, aile hekiminde tedavi başlanmış', 'Review, treatment started by GP') },
   opening: t('Seit einigen Monaten werde ich wegen meiner Haut behandelt. Inzwischen brennt es fast jeden Abend, und trotzdem kommen neue Pickel. Ich möchte etwas Stärkeres.',
     'Birkaç aydır cildim için tedavi görüyorum. Artık neredeyse her akşam yanıyor ama yine de yeni sivilceler çıkıyor. Daha güçlü bir şey istiyorum.',

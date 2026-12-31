@@ -3,7 +3,7 @@ import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 // One great toenail with three stories at once: tight boots, a dark spot after an injury and a slow yellow change.
 // A lacquer used now and then spoils the first sample, and two everyday medicines decide what is possible later.
 export default visit({
-  id: 'sim-008', skill: 'morphology', level: 'resident',
+  id: 'sim-008', skill: 'morphology', level: 'advanced',
   patient: { who: t('Patient, 57 Jahre', 'Erkek hasta, 57 yaşında', 'Man, 57'), visit: t('Erstvorstellung nach der Frühschicht', 'Sabah vardiyasından sonra ilk başvuru', 'First visit, straight from the early shift') },
   opening: t('Mein großer Zehennagel wird immer dicker und gelber. Das sind die Sicherheitsschuhe, der rechte drückt. Geben Sie mir was, damit das bis zum Sommer weg ist.',
     'Ayak başparmağımın tırnağı gittikçe kalınlaşıp sararıyor. İş ayakkabısından oldu, sağ teki sıkıyor. Bana bir şey verin de yaza kadar geçsin.',

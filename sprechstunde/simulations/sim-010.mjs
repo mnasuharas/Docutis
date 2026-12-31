@@ -2,7 +2,7 @@ import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
 // Emergency. Painful rash with mucosal erosions. The patient blames the antibiotic, the medicine he still takes is mentioned late.
 export default visit({
-  id: 'sim-010', skill: 'safety', level: 'resident', urgent: true,
+  id: 'sim-010', skill: 'safety', level: 'advanced', urgent: true,
   patient: { who: t('Patient, 52 Jahre', 'Erkek hasta, 52 yaşında', 'Man, 52'), visit: t('Hautarztpraxis, ohne Termin', 'Dermatoloji muayenehanesi, randevusuz', 'Dermatology practice, walk-in') },
   opening: t('Seit gestern schmerzt meine Haut wie nach einem schlimmen Sonnenbrand, und der Mund brennt. Ich hatte ein Antibiotikum, das war es bestimmt.',
     'Dünden beri cildim çok kötü güneş yanığı olmuş gibi ağrıyor, ağzım da yanıyor. Antibiyotik kullanmıştım, kesin ondan oldu.',

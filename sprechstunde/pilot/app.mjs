@@ -23,7 +23,11 @@ function persist() {
   catch { warning = true }
 }
 // The browser's own Back leads from a visit to the waiting room.
-function open(id) { history[active ? 'replaceState' : 'pushState']({ visit: id }, ''); active = id; view = blankView(); show(true) }
+function open(id) {
+  // A sandboxed frame may refuse history entries. The visit opens anyway.
+  try { history[active ? 'replaceState' : 'pushState']({ visit: id }, '') } catch { /* Only the browser's Back is lost. */ }
+  active = id; view = blankView(); show(true)
+}
 window.onpopstate = e => { const id = e.state?.visit; if (!id && !active) return; active = queue(session, 'de').some(x => x.id === id) ? id : null; view = blankView(); show(true) }
 
 function show(top = false) {

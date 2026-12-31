@@ -19,7 +19,8 @@ test('twelve separate visits with their own texts, objectives and structure', ()
   const shape = d => [d.history.map(q => q.topic), d.steps.map(s => s.kind + s.visit), d.exam.length, d.tests.length].join('|')
   assert.equal(new Set(simulations.map(shape)).size, ids.length)
   assert.deepEqual(simulations.filter(d => d.urgent).map(d => d.id), ['sim-010'])
-  assert.ok(simulations.filter(d => d.level === 'resident').length >= 6, 'most visits address residents in training')
+  // Foundation: one clear question. Advanced: failure, contraindications or competing priorities decide the visit.
+  assert.deepEqual(['foundation', 'resident', 'advanced'].map(l => simulations.filter(d => d.level === l).length), [2, 6, 4])
 })
 
 for (const d of simulations) {

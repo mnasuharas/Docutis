@@ -39,7 +39,7 @@ For work on the page, start a static server at the repository root and open `/sp
 
 Stages are `open`, `waiting`, `return` and `done`. Decisions need at least one examination first. In a visit marked `urgent` the first decision is open from the start, each decision is answered at once, and nothing waits.
 
-Questions and examinations after the first decision are allowed and marked as late in the discussion.
+Questions and examinations stay possible until the last decision of the visit. Once a diagnosis has been named they are marked as late in the discussion. Deciding on urgency first is not a fault.
 
 ## Rules that protect the learner
 
