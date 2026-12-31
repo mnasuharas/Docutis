@@ -70,6 +70,7 @@
   const extras = {
     blick:["Blickdiagnosen","Klinikten Tanıya","Blickdiagnosen"],
     consultation:["Sprechstunde · Clinic simulation","Sprechstunde · Poliklinik","Sprechstunde"],
+    vergleich:["Fine Distinctions","İnce Ayrım","Trennschärfe"],
     guided:["Guided dermoscopy","Rehberli Dermatoskopi","Geführte Dermatoskopie"],
     scores:["Dermatology Scores","Dermatoloji Skorları","Dermatologische Scores"],
     facharzt:["Specialist Exam Training","Uzmanlık Sınavına Hazırlık","Facharzttraining"],
@@ -102,7 +103,7 @@
     [["Clinical Guides","Klinik Rehberler","Klinische Leitfäden"],["clinicalGuidesModule","nailChangesModule","scalpHairModule","topicalGuideModule","decisionTreesModule"]],
     [["Case practice","Vaka pratiği","Fallpraxis"],["facharzt","learn","consultation","blick","guided","focusModule","trainingModule","generalPracticeModule","caseModule","hairnailCasesModule","inflammatoryCaseModule","quizModule"]],
     [["Pattern training","Patern eğitimi","Mustertraining"],["patterns","patternLabModule","dermoscopyAtlasModule","guidedPatternModule","patternExercise","patternContextModule","subtleClueModule"]],
-    [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["inSituModule","contrastLabModule","contrastiveModule","mimicModule","pinkCaseModule"]],
+    [["Difficult distinctions","Zor ayrımlar","Schwierige Abgrenzungen"],["vergleich","inSituModule","contrastLabModule","contrastiveModule","mimicModule","pinkCaseModule"]],
     [["More","Diğer","Weitere"],[]],
     [["Docutis","Docutis","Docutis"],["about"]]
   ];
@@ -129,7 +130,7 @@
           if ((saved && !pins.has(id)) || !label.toLocaleLowerCase(root.lang).includes(filter.value.toLocaleLowerCase(root.lang))) continue;
           const row = make("div","ac-row");
           const a = make("a","",label);
-          a.href = id === "consultation" ? "consultations.html" : id === "facharzt" ? "facharzt.html" : id === "guided" ? "guided.html" : id === "blick" ? "blickdiagnosen.html" : id === "praxis" ? "praxis.html" : id === "scores" ? "scores.html" : id === "diagnosisPages" ? "diagnosis.html" : base + "#" + id;
+          a.href = id === "consultation" ? "consultations.html" : id === "facharzt" ? "facharzt.html" : id === "guided" ? "guided.html" : id === "blick" ? "blickdiagnosen.html" : id === "vergleich" ? "vergleich.html" : id === "praxis" ? "praxis.html" : id === "scores" ? "scores.html" : id === "diagnosisPages" ? "diagnosis.html" : base + "#" + id;
           const pin = button("", () => {
             if (pins.has(id)) pins.delete(id); else pins.add(id);
             write("pins",[...pins].join(","));

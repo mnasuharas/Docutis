@@ -596,6 +596,8 @@
   "Work through a case in four steps": "Einen Fall in vier Schritten lösen",
   "Blickdiagnosen": "Blickdiagnosen",
   "Try five clinical photos": "Fünf klinische Bilder beurteilen",
+  "Fine Distinctions": "Trennschärfe",
+  "Two similar photos, one separating feature": "Zwei ähnliche Fotos, ein trennendes Merkmal",
   "Spot subtle clues": "Feine Hinweise erkennen",
   "Resources and tools": "Nachschlagen und berechnen",
   "Diagnoses in pictures": "Diagnosen in Bildern",
