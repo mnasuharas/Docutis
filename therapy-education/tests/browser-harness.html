@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Therapiekompetenz browser checks</title>
+<style>body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#ddd;color:#111}pre{margin:0;padding:8px;white-space:pre-wrap;background:#fff}iframe{border:0;display:block;background:#fff}#stage.view{display:flex;gap:16px;padding:0}#stage.view iframe{flex:none}</style>
+</head>
+<body>
+<!-- Real browser checks of the built preview. Every width is an iframe with that viewport, so media queries apply.
+     #run            all widths x languages x themes, results as text
+     #view=320,390&l=tr&t=dark&p=tf-01&h=844   shows frames for screenshots -->
+<pre id="out">loading</pre><div id="stage"></div>
+<script>
+(async () => {
+  const out = document.getElementById("out"), stage = document.getElementById("stage");
+  const param = new URLSearchParams(location.hash.slice(1));
+  const RAW = "https://raw.githubusercontent.com/mnasuharas/Docutis/" + (param.get("ref") || "cc/therapiekompetenz-v1") + "/therapy-education/preview/therapiekompetenz.html";
+  const get = async () => { if (location.hostname.endsWith("htmlpreview.github.io")) return (await fetch(RAW)).text(); return (await fetch("../preview/therapiekompetenz.html")).text(); };
+  const html = await get();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const frame = (w, h) => new Promise(r => { const f = document.createElement("iframe"); f.width = w; f.height = h; f.onload = () => r(f); f.srcdoc = html; stage.append(f); });
+  const setup = async (f, l, t) => { const d = f.contentDocument; d.querySelector(`[data-lang=${l}]`).click(); const dark = () => f.contentWindow.getComputedStyle(d.body).backgroundColor === "rgb(16, 18, 21)"; if (dark() !== (t === "dark")) d.querySelector("[data-theme-toggle]").click(); if (dark() !== (t === "dark")) d.querySelector("[data-theme-toggle]").click(); return dark() === (t === "dark"); };
+  const go = async (f, h) => { f.contentWindow.location.hash = h; await wait(25); };
+  if (param.has("view")) {
+    out.remove(); stage.className = "view";
+    for (const w of param.get("view").split(",")) { const f = await frame(Number(w), Number(param.get("h") || 860)); await setup(f, param.get("l") || "de", param.get("t") || "light"); await go(f, param.get("p") || "therapy"); const d = f.contentDocument; for (const s of (param.get("c") || "").split("|").filter(Boolean)) { d.querySelector(s)?.click(); await wait(30); } if (param.has("y")) f.contentWindow.scrollTo({ top: Number(param.get("y")), behavior: "instant" }); }
+    return;
+  }
+  const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const bg = (w, e) => { for (; e; e = e.parentElement) { const c = w.getComputedStyle(e).backgroundColor; if (!/, 0\)|transparent/.test(c)) return c; } return "rgb(255,255,255)"; };
+  const PAGES = ["therapy", "meds", "failure", "decide", "master", "progress", "c-acne", "c-atopic-dermatitis", "c-plaque-psoriasis", "c-tinea-capitis", "c-chronic-spontaneous-urticaria", "m-isotretinoin", "m-methotrexate", "m-permethrin", "t-fingertip-units", "tf-01", "tf-10", "td-01", "td-12", "tv-01", "tv-05"];
+  const lines = []; let fails = 0, checks = 0; const ok = (c, m) => { checks++; if (!c) { fails++; if (lines.length < 60) lines.push("FAIL " + m); } };
+  const errors = []; const widths = [320, 390, 402, 430, 768, 1440];
+  for (const w of widths) for (const l of ["de", "tr", "en"]) for (const t of ["light", "dark"]) {
+    const f = await frame(w, 860), W = f.contentWindow, d = f.contentDocument, at = `${w} ${l} ${t}`; W.addEventListener("error", e => errors.push(`${at}: ${e.message}`));
+    ok(await setup(f, l, t), `${at} theme`); ok(W.innerWidth === w, `${at} viewport ${W.innerWidth}`);
+    const page = where => {
+      ok(d.documentElement.scrollWidth <= w, `${at} ${where} horizontal overflow ${d.documentElement.scrollWidth}`);
+      for (const e of d.querySelectorAll("main *")) { const r = e.getBoundingClientRect(); if (r.width && r.right > w + 1 && !e.closest(".cmp")) { ok(false, `${at} ${where} clipped ${e.tagName}.${e.className}`); break; } }
+      for (const e of d.querySelectorAll("button:not(.ref), .btn, a.row, nav a, input[type=search], .choice")) { const r = e.getBoundingClientRect(); if (r.width && r.height < 43.5) { ok(false, `${at} ${where} target ${Math.round(r.height)}px ${e.textContent.slice(0, 20)}`); break; } }
+      for (const e of d.querySelectorAll("p, li > span, .tag, .ref, .btn, dt, dd, legend, .choice, nav a, h1, h2, h3, small")) { const cs = W.getComputedStyle(e); if (!e.getBoundingClientRect().width || cs.opacity < 1) continue; const c = contrast(cs.color, bg(W, e)); if (c < 4.5) { ok(false, `${at} ${where} contrast ${c.toFixed(2)} ${e.className || e.tagName}`); break; } }
+      ok(!/undefined|\[object/.test(d.querySelector("main").textContent), `${at} ${where} broken text`); ok(d.documentElement.lang === l, `${at} lang`); checks += 3;
+    };
+    for (const p of PAGES) { await go(f, p); d.querySelectorAll("details").forEach(x => { x.open = true; }); page(p); }
+    /* full run through one failure and one decision exercise */
+    await go(f, "tf-07"); d.querySelector("#commit button").click(); ok(d.querySelector("#msg").textContent, `${at} commit without question is refused`);
+    d.querySelectorAll("[data-ask]").forEach(b => d.querySelector(`[data-ask="${b.dataset.ask}"]`).click()); d.querySelector("[name=hyp]").click(); d.querySelector("[name=proc]").click(); d.querySelector("#commit button").click(); ok(d.querySelector("#res"), `${at} resolution`); page("tf-07 resolution"); d.querySelector("[data-decide]").click(); ok(d.querySelector("#end"), `${at} end`); page("tf-07 end");
+    await go(f, "td-04"); d.querySelector("[data-choose]").click(); ok(/3/.test(d.querySelector("#msg").textContent), `${at} missing information is refused`); d.querySelectorAll("[data-ask]").forEach(b => d.querySelector(`[data-ask="${b.dataset.ask}"]`).click());
+    for (let i = 0; i < 12; i++) { const b = d.querySelector("[data-choose]:not([disabled])"); if (!b) break; b.click(); } ok(d.querySelector("[data-again]"), `${at} decision completed`); page("td-04 end");
+    await go(f, "c-rosacea"); [...d.querySelectorAll("[data-pick]")].slice(0, 3).forEach(b => b.click()); d.querySelector("[data-compare]").click(); await wait(25); ok(d.querySelector(".cmp"), `${at} comparison`); page("compare");
+    d.querySelector(".ref").click(); const dlg = d.querySelector("dialog"); ok(dlg.open && dlg.querySelector("a[href^=https]"), `${at} source dialog`); ok(dlg.getBoundingClientRect().right <= w, `${at} dialog width`); dlg.close();
+    await go(f, "therapy"); const q = d.querySelector("#q"); q.value = "tacro"; q.dispatchEvent(new W.Event("input", { bubbles: true })); ok(d.querySelector('#hits a[href="#m-tacrolimus"]'), `${at} search`); await go(f, "progress"); ok(d.querySelector('a[href="#tf-07"]'), `${at} completed list`);
+    f.remove(); out.textContent = `running ${at}\n${lines.join("\n")}`;
+  }
+  errors.forEach(e => lines.push("ERROR " + e));
+  out.textContent = `RESULT ${fails + errors.length ? "FAILED" : "PASSED"}: ${checks} checks, ${fails} failed, ${errors.length} script errors\nwidths ${widths.join(", ")} x de, tr, en x light, dark = 36 combinations, ${PAGES.length + 5} views each\n${navigator.userAgent}\n${lines.join("\n")}`;
+})().catch(e => { document.getElementById("out").textContent = "HARNESS ERROR " + e.stack; });
+</script>
+</body>
+</html>
