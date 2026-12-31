@@ -75,7 +75,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
     const pack = m.rows.filter(r => !r.reported), told = m.rows.filter(r => r.reported)
     return h('section', { class: 'sp-med', 'aria-label': w('medCard') + ': ' + m.name },
       h('header', null, icon('tube'), h('strong', null, m.name)),
-      h('p', { class: 'sp-label' }, w('medLabel')), h('dl', null, pack.map(row)),
+      pack.length ? [h('p', { class: 'sp-label' }, w('medLabel')), h('dl', null, pack.map(row))] : null,
       told.length ? [h('p', { class: 'sp-label' }, w('medUse')), h('dl', null, told.map(row))] : null)
   }
 
@@ -96,7 +96,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
   // ---- Workspace tabs
   function historyTab() {
     const groups = Object.entries(themes).map(([key, { topics }]) => [key, model.history.filter(q => topics.includes(q.topic)).sort((a, b) => topics.indexOf(a.topic) - topics.indexOf(b.topic))]).filter(([, list]) => list.length)
-    return [model.stage === 'open' ? h('p', { class: 'sp-hint' }, w('historyHint')) : null, groups.length ? null : h('p', { class: 'sp-muted' }, w('nothingAsked')), groups.map(([key, list], i) =>
+    return [h('h2', { class: 'sp-sr' }, w('tabHistory')), model.stage === 'open' ? h('p', { class: 'sp-hint' }, w('historyHint') + (model.urgent && !model.progress.decided ? ' ' + w('urgentHint') : '')) : null, groups.length ? null : h('p', { class: 'sp-muted' }, w('nothingAsked')), groups.map(([key, list], i) =>
       fold('t-' + key, w.theme(key), list.map(q => 'answer' in q
         ? h('div', { class: 'sp-turn', 'data-key': q.id, tabindex: '-1' }, h('p', { class: 'sp-q' }, q.question), h('p', { class: 'sp-a' }, quoted(q.answer)),
           q.note.conflict ? h('p', { class: 'sp-conflict' }, icon('alert'), h('span', null, w('conflict'))) : null, q.med ? medCard(model.meds.find(m => m.id === q.med)) : null)
@@ -123,6 +123,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
     view.picks = max === 1 ? [id] : has ? view.picks.filter(x => x !== id) : view.picks.length < max ? [...view.picks, id] : view.picks
     update({ focus: 'opt-' + id })
   }
+  const rate = c => update({ confidence: c, focus: 'sure-' + c })
   function stepForm(s) {
     const [a, b] = s.pick, how = b === 1 ? w('pickOne') : a === b ? w('pickExact', { b }) : w('pickRange', { a, b })
     return h('form', { class: 'sp-step', novalidate: true, on: { submit: e => { e.preventDefault(); commit() } } },
@@ -138,8 +139,11 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
           } } },
         h('span', { class: 'sp-mark' + (b === 1 ? ' is-radio' : '') }, on ? (s.ranked && b > 1 ? h('b', null, String(place + 1)) : b === 1 ? null : icon('check')) : null), h('span', null, o.label, on && s.ranked && b > 1 && place === 0 ? h('small', null, w('leading')) : null))
       })),
-      s.ranked ? h('div', { class: 'sp-sure' }, h('p', { id: 'sp-sure' }, w('sure')), h('div', { class: 'sp-segments', role: 'radiogroup', 'aria-labelledby': 'sp-sure' }, confidence.map(c =>
-        h('button', { type: 'button', role: 'radio', 'aria-checked': String(view.confidence === c), 'data-key': 'sure-' + c, on: { click: () => update({ confidence: c, focus: 'sure-' + c }) } }, w(c))))) : null,
+      s.ranked ? h('div', { class: 'sp-sure' }, h('p', { id: 'sp-sure' }, w('sure')), h('div', { class: 'sp-segments', role: 'radiogroup', 'aria-labelledby': 'sp-sure' }, confidence.map((c, i) =>
+        h('button', { type: 'button', role: 'radio', 'aria-checked': String(view.confidence === c), 'data-key': 'sure-' + c, tabindex: view.confidence === c || (!view.confidence && i === 0) ? '0' : '-1', on: { click: () => rate(c), keydown: e => {
+          const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: 2, ArrowLeft: 2 }[e.key]
+          if (step) { e.preventDefault(); rate(confidence[(i + step) % 3]) }
+        } } }, w(c))))) : null,
       model.stage === 'open' && model.progress.last ? h('p', { class: 'sp-hint' }, w('closing')) : null)
   }
   const verdicts = (s, chosen) => h('ul', { class: 'sp-verdicts' }, s.options.filter(o => s.picks.includes(o.id) === chosen).sort((a, b) => s.picks.indexOf(a.id) - s.picks.indexOf(b.id))
@@ -149,16 +153,17 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
     const past = model.steps.filter(s => s.picks), out = []
     if (model.scene) out.push(h('section', { class: 'sp-scene' }, h('p', { class: 'sp-eyebrow' }, model.scene.when), h('p', { class: 'sp-scene-text' }, model.scene.text), model.scene.findings.length ? h('ul', null, model.scene.findings.map(f => item(f))) : null, h('p', { class: 'sp-foot' }, w('sceneNote'))))
     const latest = past.at(-1)
-    if (model.urgent && latest?.options[0].grade) out.push(h('section', { class: 'sp-now', role: 'status' }, h('p', { class: 'sp-eyebrow' }, w('nowTitle')), verdicts(latest, true)))
+    if (model.urgent && latest?.options[0].grade) out.push(h('section', { class: 'sp-now' + (latest.options.some(o => latest.picks.includes(o.id) && o.grade === 'unsafe') ? ' is-risk' : ''), 'data-key': 'now', tabindex: '-1', 'aria-label': w('nowTitle') }, h('p', { class: 'sp-eyebrow' }, w('nowTitle')), verdicts(latest, true)))
     if (current) out.push(stepForm(current))
+    if (!current && model.stage === 'open') out.push(gate())
     if (model.stage === 'waiting') out.push(h('section', { class: 'sp-scene' }, icon('clock', 'sp-big'), h('h2', { 'data-key': 'step', tabindex: '-1' }, w('waitingTitle') + ': ' + model.appointment.when), h('p', null, w('waitingText'))))
     if (past.length) out.push(fold('past', w('committed'), past.map(s => h('div', { class: 'sp-past' }, h('p', { class: 'sp-label' }, s.prompt), h('ul', null, s.picks.map(id => h('li', null, s.options.find(o => o.id === id).label))))), { meta: h('span', { class: 'sp-count' }, past.length + '/' + model.progress.steps) }))
     return out
   }
   function commit() {
-    if (!ready()) { notice.textContent = w('select'); return }
+    if (!ready()) { notice.textContent = w(current && view.picks.length >= current.pick[0] ? 'selectSure' : 'select'); return }
     const event = { type: 'commit', step: current.id, picks: [...view.picks], confidence: current.ranked ? view.confidence : null }
-    Object.assign(view, { picks: [], confidence: null, focus: 'step' })
+    Object.assign(view, { picks: [], confidence: null, focus: model.urgent ? 'now' : 'step' })
     emit(event)
   }
 
@@ -170,7 +175,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
       return [risk.length ? [h('h3', { class: 'is-safety' }, w('missedSafety')), lines(risk)] : null, rest.length ? [h('h3', null, w('missed')), lines(rest)] : null, part.missed.length ? null : h('p', { class: 'sp-muted' }, w('nothingMissed')), part.used.length ? [h('h3', null, w(done)), lines(part.used)] : null] }
     const gapCount = part => part.missed.length ? h('span', { class: 'sp-count' + (part.missed.some(x => x.safety) ? ' is-safety' : '') }, part.missed.length + ' ' + w('missed').toLocaleLowerCase(model.lang)) : h('span', { class: 'sp-count' }, icon('check'))
     const paper = (l, own) => { const d = r.documentation[l]; return h('div', { class: 'sp-paper', lang: l }, own ? h('p', { class: 'sp-label' }, w('docOwn')) : null,
-      ['history', 'medication', 'exam', 'tests', 'assessment', 'plan', 'followup', 'review', 'unasked', 'unexamined'].filter(k => d[k].length || ['history', 'exam'].includes(k)).map(k => h('div', { class: k.startsWith('un') ? 'sp-paper-gap' : null }, h('h4', null, w.doc(k, l)), h('p', null, d[k].length ? (k === 'unasked' ? d[k].map(x => tables.topic[x][{ de: 0, tr: 1, en: 2 }[l]]).join(', ') : d[k].map(s => s.replace(/[.]$/, '')).join('. ')) + '.' : '–')))) }
+      ['history', 'medication', 'exam', 'tests', 'assessment', 'plan', 'followup', 'review', 'unasked', 'unexamined'].filter(k => d[k].length || ['history', 'exam'].includes(k)).map(k => h('div', { class: k.startsWith('un') ? 'sp-paper-gap' : null }, h('h4', null, w.doc(k, l)), k === 'medication' ? d[k].map(x => h('p', null, x)) : h('p', null, d[k].length ? (k === 'unasked' ? d[k].map(x => tables.topic[x][{ de: 0, tr: 1, en: 2 }[l]]).join(', ') : d[k].map(s => s.replace(/[.]$/, '')).join('. ')) + '.' : '–')))) }
     const poor = model.steps.flatMap(s => s.options.filter(o => s.picks.includes(o.id) && o.grade === 'unsafe'))
     return h('div', { class: 'sp-report' },
       h('header', null, h('p', { class: 'sp-eyebrow' }, w('report')), h('h1', { 'data-key': 'step', tabindex: '-1' }, r.takeaway.text), h('p', { class: 'sp-foot' }, w('objective') + ': ' + r.objective + ' ' + r.second)),

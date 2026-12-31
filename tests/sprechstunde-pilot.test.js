@@ -4,7 +4,7 @@ const assert = require('node:assert/strict')
 const { simulations } = require('../sprechstunde/simulations/index.mjs')
 const { course } = require('../sprechstunde/simulations/checks.mjs')
 const { replay } = require('../sprechstunde/engine/index.mjs')
-const { acknowledge, again, fresh, migrate, model, nextId, queue, record, restore } = require('../sprechstunde/pilot/session.mjs')
+const { acknowledge, again, fresh, migrate, model, nextId, queue, record, recover, restore } = require('../sprechstunde/pilot/session.mjs')
 const { languages } = require('../sprechstunde/shared/contract.mjs')
 
 const undated = ({ day, ...e }) => e
@@ -68,4 +68,16 @@ test('physician handout stays separate and includes each simulation and editoria
   for (const d of simulations) assert.ok(html.includes(d.id) && html.includes(d.report.takeaway.text.de))
   for (const c of require('../sprechstunde/evidence/candidates.json')) assert.ok(html.includes(c.caseId))
   assert.doesNotMatch(html, /<script|<form|<img|\[object Object\]|\bundefined\b/i)
+})
+
+test('one damaged visit does not cost the others, and nothing unchecked is kept', () => {
+  let state = record(fresh(), 'sim-001', { type: 'ask', id: 'q01' })
+  state = record(state, 'sim-002', { type: 'ask', id: 'q01' })
+  assert.deepEqual(recover(JSON.stringify(state)), { session: state, lost: false })
+  const broken = structuredClone(state)
+  broken.visits[0].events[0].id = 'q99'
+  const found = recover(JSON.stringify(broken))
+  assert.equal(found.lost, true)
+  assert.deepEqual(found.session.visits, [state.visits[1]])
+  for (const raw of ['{', 'null', '[]', '{"day":-1}', '{"visits":{}}']) assert.deepEqual(recover(raw), { session: fresh(), lost: true }, raw)
 })

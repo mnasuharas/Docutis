@@ -306,9 +306,9 @@
   ],
   "strength": "Quellenaussage",
   "text": {
-   "de": "Als Kurzzeittherapie möglich. Außerhalb des atopischen Handekzems ist der Einsatz off-label, das gehört ins Gespräch. Brennen oder Jucken zu Beginn ankündigen.",
-   "tr": "Kısa süreli tedavi olarak mümkündür. Atopik el egzaması dışında endikasyon dışıdır, bu konuşulmalıdır. Başlangıçtaki yanma veya kaşıntı önceden söylenmelidir.",
-   "en": "Possible as short-term treatment. Outside atopic hand eczema it is off-label, which must be discussed. Warn about burning or itching at first."
+   "de": "Als Kurzzeittherapie möglich. Außerhalb des atopischen Handekzems ist der Einsatz off-label, das gehört ins Gespräch. Brennen oder Jucken zu Beginn ankündigen. Wegen des Kinderwunsches vorher die Fachinformation prüfen.",
+   "tr": "Kısa süreli tedavi olarak mümkündür. Atopik el egzaması dışında endikasyon dışıdır, bu konuşulmalıdır. Başlangıçtaki yanma veya kaşıntı önceden söylenmelidir. Gebelik planı olduğu için önce ürün bilgisine bakılmalıdır.",
+   "en": "Possible as short-term treatment. Outside atopic hand eczema it is off-label, which must be discussed. Warn about burning or itching at first. As she wants to conceive, check the product information beforehand."
   }
  },
  {
@@ -1025,9 +1025,9 @@
   ],
   "strength": "Quellenaussage",
   "text": {
-   "de": "Nach § 34 Abs. 1 IfSG dürfen Erkrankte und Verdächtige die Schule nicht besuchen. Rückkehr nach der ersten ordnungsgemäßen topischen Behandlung, nach Ivermectin 24 Stunden später. Das ärztliche Urteil darf mündlich sein. Die Schulleitung benachrichtigt das Gesundheitsamt nach § 34 Abs. 6.",
-   "tr": "IfSG § 34 fıkra 1’e göre hastalar ve şüpheliler okula gidemez. İlk doğru topikal tedaviden sonra, ivermektinden ise 24 saat sonra dönülebilir. Hekim görüşü sözlü olabilir. Sağlık dairesine § 34 fıkra 6 uyarınca okul yönetimi haber verir.",
-   "en": "Under section 34 (1) IfSG, people with the disease or suspected of having it may not attend school. Return is possible after the first proper topical treatment, or 24 hours after ivermectin. The medical judgement may be given orally. The head of the school notifies the health authority under section 34 (6)."
+   "de": "Nach § 34 Abs. 1 Infektionsschutzgesetz (IfSG) dürfen Erkrankte und Verdächtige die Schule nicht besuchen. Rückkehr nach der ersten ordnungsgemäßen topischen Behandlung, nach Ivermectin 24 Stunden später. Das ärztliche Urteil darf mündlich sein. Die Schulleitung benachrichtigt das Gesundheitsamt nach § 34 Abs. 6.",
+   "tr": "Alman Enfeksiyondan Korunma Yasası (IfSG) § 34 fıkra 1’e göre hastalar ve şüpheliler okula gidemez. İlk doğru topikal tedaviden sonra, ivermektinden ise 24 saat sonra dönülebilir. Hekim görüşü sözlü olabilir. Sağlık dairesine § 34 fıkra 6 uyarınca okul yönetimi haber verir.",
+   "en": "Under section 34 (1) of the German Infection Protection Act (IfSG), people with the disease or suspected of having it may not attend school. Return is possible after the first proper topical treatment, or 24 hours after ivermectin. The medical judgement may be given orally. The head of the school notifies the health authority under section 34 (6)."
   }
  },
  {
@@ -2167,9 +2167,9 @@
   ],
   "strength": "Quellenaussage",
   "text": {
-   "de": "Das Attest vom ersten Besuch gilt nicht mehr. Bei eitriger Tinea capitis sollen Kinder zu Hause bleiben, bis die Wunde abgeheilt ist. Erklären Sie der Schule, warum sich die Regel geändert hat.",
-   "tr": "İlk görüşmede verilen rapor artık geçerli değil. İrinli tinea kapitiste çocuk yara kapanana kadar evde kalmalıdır. Kuralın neden değiştiğini okula açıklayın.",
-   "en": "The certificate from the first visit no longer applies. With purulent tinea capitis, children should stay at home until the wound has healed. Explain to the school why the rule has changed."
+   "de": "Ein Attest vom ersten Besuch gilt damit nicht mehr. Bei eitriger Tinea capitis sollen Kinder zu Hause bleiben, bis die Wunde abgeheilt ist. Erklären Sie der Schule, warum sich die Regel geändert hat.",
+   "tr": "İlk görüşmede rapor verildiyse artık geçerli değildir. İrinli tinea kapitiste çocuk yara kapanana kadar evde kalmalıdır. Kuralın neden değiştiğini okula açıklayın.",
+   "en": "Any certificate from the first visit no longer applies. With purulent tinea capitis, children should stay at home until the wound has healed. Explain to the school why the rule has changed."
   }
  },
  {

@@ -33,7 +33,8 @@ export function trace(draft, events, day) {
       check(state.stage === 'open', at + ' stage')
       check(row && !got.includes(event.id) && available(row, state) && (type !== 'test' || state.examined.length), at + ' ' + type)
       got.push(event.id)
-      if (Object.keys(state.decisions).length) state.late.push(event.id)
+      // Deciding on urgency before the history is not a fault. Late means after a diagnosis was named.
+      if (draft.steps.some(s => s.kind === 'differential' && state.decisions[s.id])) state.late.push(event.id)
     } else if (type === 'commit') {
       check(isDay(event.day) && event.day <= day && event.day >= last, at + ' day')
       // A second visit opens by itself once its day has come.

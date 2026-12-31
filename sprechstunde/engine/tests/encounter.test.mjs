@@ -72,7 +72,7 @@ test('the review scene depends on the earlier plan and replays identically', () 
   assert.equal(scene('a01'), scene('a01'))
 })
 
-test('questions after the first decision are accepted and recorded as late', () => {
+test('questions after the first diagnosis are accepted and recorded as late', () => {
   const s = replay(d, [examine(), commit('d01'), ask('q01'), examine('e02')], 0)
   assert.deepEqual(s.late, ['q01', 'e02'])
   invalid([...first(), ask('q01')], 0)

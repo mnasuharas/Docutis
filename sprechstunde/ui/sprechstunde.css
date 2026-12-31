@@ -169,8 +169,10 @@ html.ac-dark { background: #101215; }
 .sp-scene > * + * { margin-top: 8px !important; }
 .sp-scene-text { font-size: 1rem; line-height: 1.55; }
 .sp-big { width: 28px; height: 28px; color: var(--accent); }
-.sp-now { border-color: var(--risk); background: var(--risk-bg); }
-.sp-now .sp-eyebrow { color: var(--risk); }
+.sp-now.is-risk { border-color: var(--risk); background: var(--risk-bg); }
+.sp-now.is-risk .sp-eyebrow { color: var(--risk); }
+/* Room for the sticky header and the action bar when an item is brought into view. */
+.sp-turn, .sp-result, .sp-ask, .sp-option, .sp-now, .sp-segments button, .sp-panel { scroll-margin: 116px 0 104px; }
 
 /* Senior review */
 .sp-report { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }

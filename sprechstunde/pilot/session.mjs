@@ -33,6 +33,22 @@ export function restore(raw) {
   return data
 }
 
+// One unreadable visit must not cost the others. Every visit kept has passed the full check.
+export function recover(raw) {
+  try { return { session: restore(raw), lost: false } } catch { /* Try visit by visit. */ }
+  let session = fresh()
+  try {
+    const data = JSON.parse(raw)
+    if (isDay(data.day)) session.day = data.day
+    for (const v of Array.isArray(data.visits) ? data.visits : []) {
+      const next = { ...session, visits: [...session.visits, v] }
+      try { session = restore(JSON.stringify(next)) } catch { /* This visit is dropped. */ }
+    }
+    restore(JSON.stringify(session))
+    return { session, lost: true }
+  } catch { return { session: fresh(), lost: true } }
+}
+
 // Version 1 stored three-question visits. Their ids mean something else now, so answers are not carried over.
 // Only the fact that a visit was finished earlier is kept, and nothing of an unreadable record.
 export function migrate(raw) {

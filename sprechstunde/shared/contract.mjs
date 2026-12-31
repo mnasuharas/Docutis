@@ -273,7 +273,7 @@ function reportFor(d, state, lang) {
     history: d.history.filter(q => state.asked.includes(q.id)).map(q => q.note.text[l]),
     // Pack data once the pack was shown, reported use only if it was asked.
     medication: d.meds.filter(m => d.history.some(q => q.med === m.id && state.asked.includes(q.id))).map(m => m.name[l] + ': ' + m.rows
-      .filter(r => !['ingredient', 'indication', 'contra'].includes(r.aspect) && (!r.from || state.asked.includes(r.from) || state.examined.includes(r.from))).map(r => r.value[l]).join(', ')),
+      .filter(r => !['ingredient', 'indication', 'contra'].includes(r.aspect) && (!r.from || state.asked.includes(r.from) || state.examined.includes(r.from))).map(r => r.value[l].replace(/[.]$/, '')).join(' · ')),
     exam: d.exam.filter(e => state.examined.includes(e.id)).flatMap(e => e.findings.map(f => f.text[l])),
     tests: d.tests.filter(i => state.ordered.includes(i.id)).map(i => i.label[l] + ': ' + i.result.text[l]),
     assessment: picked(['differential'], 1).map(x => x[l]), plan: picked(['urgency', 'management', 'counselling'], 1).map(x => x[l]), followup: picked(['followup'], 1).map(x => x[l]),

@@ -43,7 +43,8 @@ function journey() {
       for (const lang of ['de', 'tr', 'en']) { speak(lang); all('.sp-report details').forEach(d => { d.open = true }); check('discussion ' + lang, el('.sp-report')) }
       click('#home')
       check('room lists the finished visit', el('[data-group=read] button'))
-      parent.document.body.textContent = 'PILOT_PASS ' + innerWidth
+      // Leaving a visit also steps back in the browser history. Let that finish before the frame goes away.
+      setTimeout(() => { parent.document.body.textContent = el('.sp-room') && !history.state ? 'PILOT_PASS ' + innerWidth : 'PILOT_ERROR history' }, 300)
       return
     }
     for (const lang of ['de','en','tr']) { speak(lang); check('room ' + lang, document.documentElement.lang === lang && all('[data-case]').length === 12) }

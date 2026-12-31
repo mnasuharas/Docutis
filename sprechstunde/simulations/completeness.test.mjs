@@ -108,3 +108,39 @@ test('an expired guideline is marked from the day after its validity', () => {
   assert.deepEqual(of('2026-12-31'), { until: '2026-12-31', expired: false })
   assert.equal(of('2027-01-01').expired, true)
 })
+
+// ---- Second visits and early feedback must fit what this learner did
+const by = id => simulations.find(d => d.id === id)
+const picked = (steps, asked = [], examined = [], ordered = []) => ({ asked, examined, ordered, late: [], decisions: Object.fromEntries(Object.entries(steps).map(([k, v]) => [k, { picks: [v], confidence: null }])) })
+const graded = (id, step, option, state) => judge(by(id).steps.find(s => s.id === step).options.find(o => o.id === option), state)
+
+test('a plan that did harm at the first visit is not recommended again', () => {
+  assert.equal(graded('sim-008', 'd05', 'a01', picked({ d03: 'a03' }, ['q09', 'q11'], [], ['i05'])).grade, 'conditional', 'slow pulse on terbinafine with metoprolol')
+  assert.equal(graded('sim-009', 'd05', 'a01', picked({ d03: 'a02' }, ['q09'])).grade, 'conditional', 'too drowsy to drive')
+  assert.equal(graded('sim-011', 'd05', 'a01', picked({ d02: 'a05' })).grade, 'unnecessary', 'the margin was already 1 cm')
+  assert.match(graded('sim-004', 'd06', 'a03', picked({ d03: 'a01' })).why.text.en, /Pause methotrexate/)
+  for (const o of ['a04', 'a05']) assert.match(graded('sim-007', 'd05', 'a01', picked({ d03: o })).why.text.en, /Hydrocortisone has to go first/)
+  assert.equal(graded('sim-001', 'd05', 'a02', picked({ d02: 'a02' })).grade, 'incomplete', 'doxycycline was already given for the full time')
+})
+
+test('a missing safety check changes the grade of a drug, and a verbal all-clear does not replace it', () => {
+  for (const o of ['a01', 'a02']) assert.equal(graded('sim-005', 'd05', o, picked({}, [], ['e06'])).grade, 'unsafe', o + ' without asking about pregnancy')
+  assert.equal(graded('sim-008', 'd05', 'a01', picked({}, ['q09', 'q11'])).grade, 'conditional')
+  assert.equal(graded('sim-008', 'd05', 'a01', picked({}, ['q09', 'q11'], [], ['i05'])).grade, 'supported')
+})
+
+test('immediate feedback in the emergency names nothing the learner has not obtained', () => {
+  const d = by('sim-010'), step = (id, o) => [{ type: 'commit', step: id, picks: [o], confidence: d.steps.find(s => s.id === id).ranked ? 'low' : null, day: 0 }]
+  const secret = { de: /Allopurinol|23 Tag|Nikolski|4 %/, tr: /[Aa]llopurinol|23 gün|Nikolsky|%4/, en: /[Aa]llopurinol|23 days|Nikolsky|4%/ }
+  for (const plan of d.steps[1].options) for (const name of d.steps[2].options) for (const lang of languages) {
+    const events = [...step('d01', 'a01'), { type: 'examine', id: 'e01' }, ...step('d02', plan.id), ...step('d03', name.id)]
+    const v = viewFor(d, replay(d, events, 0), lang)
+    for (const s of v.steps) for (const o of s.options) if (o.why) assert.doesNotMatch(JSON.stringify(o.why), secret[lang], s.id + '.' + o.id)
+  }
+})
+
+test('Turkish decision labels cannot be misread as a prohibition', () => {
+  // "silme" can mean "deletion" or "do not delete". The infinitive "silmek" cannot be misread.
+  for (const d of simulations) for (const s of d.steps) for (const o of s.options)
+    assert.doesNotMatch(o.label.tr, /(?:kes|sil|başla|ver|bırak|değiştir|iste|al|geç|düşür|söyle|ara|gönder|kapat)m[ea](?:[,.]|$)/, `${d.id} ${s.id}.${o.id}`)
+})
