@@ -10,7 +10,7 @@ const status = document.querySelector('#status')
 const key = 'docutis.sprechstunde.pilot.tab.v1'
 let session = fresh(), active = null, dispose, warning = false
 try {
-  const preferred = sessionStorage.getItem(key + '.language')
+  const preferred = sessionStorage.getItem(key + '.language') || localStorage.getItem('docutis-language')
   if (['de', 'tr', 'en'].includes(preferred)) language.value = preferred
   const saved = sessionStorage.getItem(key)
   if (saved) session = restore(saved)
@@ -118,8 +118,7 @@ function show(id, question) {
   app.replaceChildren()
   active = id
   document.documentElement.lang = language.value
-  home.textContent = id ? '← ' + room() : 'Docutis  /  Sprechstunde'
-  home.disabled = !id
+  home.textContent = id ? '← ' + room() : '← Docutis'
   if (!id) waiting()
   else {
     const v = model(session, id, language.value)
@@ -151,7 +150,7 @@ function show(id, question) {
     window.scrollTo(0, 0)
   }
 }
-home.onclick = () => show(null)
+home.onclick = () => active ? show(null) : location.assign(location.pathname.endsWith('/sprechstunde.html') ? 'index.html' : '../../index.html')
 language.onchange = () => {
   try { sessionStorage.setItem(key + '.language', language.value) } catch { warning = true }
   const picks = [...app.querySelectorAll('input:checked')].map(input => input.value)
