@@ -1016,7 +1016,7 @@ Anlass: Vorstellung wegen Pilz, der trotz Tabletten zunimmt. „Je mehr ich gege
 - Terbinafin stoppen, den Blutdruckwirkstoff heute klären
 - Mittelstarkes bis starkes Glucocorticoid lokal und strenger Lichtschutz
 
-**Zweiter Termin (5 Wochen später, braun gebrannt aus Kreta)**
+**Zweiter Termin (5 Wochen später)**
 
 - Sieben neue Ringe an Armen und Dekolleté
 - Schachtel: Ramipril mit Hydrochlorothiazid
