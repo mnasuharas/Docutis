@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sim-721",
+    "topic": "atopic dermatitis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-722",
+    "topic": "seborrheic dermatitis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-723",
+    "topic": "perioral dermatitis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-724",
+    "topic": "hidradenitis suppurativa",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-725",
+    "topic": "candidal intertrigo",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-726",
+    "topic": "impetigo",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-727",
+    "topic": "bacterial folliculitis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-728",
+    "topic": "herpes zoster",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-729",
+    "topic": "herpes labialis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-730",
+    "topic": "plantar wart",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-731",
+    "topic": "molluscum contagiosum",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-732",
+    "topic": "actinic keratosis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-733",
+    "topic": "basal cell carcinoma",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-734",
+    "topic": "cutaneous squamous cell carcinoma",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-735",
+    "topic": "allergic contact dermatitis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-736",
+    "topic": "dyshidrotic eczema",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-737",
+    "topic": "nummular eczema",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-738",
+    "topic": "chronic venous insufficiency",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-739",
+    "topic": "stasis dermatitis",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-740",
+    "topic": "cutaneous lichen planus",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-741",
+    "topic": "pityriasis rosea",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-742",
+    "topic": "androgenetic alopecia",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-743",
+    "topic": "fixed drug eruption",
+    "status": "searching",
+    "reservations": []
+  },
+  {
+    "id": "sim-744",
+    "topic": "seborrheic keratosis",
+    "status": "searching",
+    "reservations": []
+  }
+]
