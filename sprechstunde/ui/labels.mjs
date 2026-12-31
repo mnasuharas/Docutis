@@ -1,202 +1,80 @@
-// Natural DE / TR / EN UI labels for Docutis Sprechstunde.
-// Node-safe module: no top-level browser globals.
+// Interface wording. Order in every row: de, tr, en.
+const table = {
+  back: ['Zurück', 'Geri', 'Back'], room: ['Wartezimmer', 'Bekleme odası', 'Waiting room'],
+  roomLead: ['Dermatologische Sprechstunde', 'Dermatoloji polikliniği', 'Dermatology outpatient clinic'],
+  aboutShort: ['Fiktive Fälle · Entwurf, ärztlich nicht geprüft', 'Kurgusal vakalar · taslak, hekim onayı yok', 'Fictional cases · draft, not clinically reviewed'],
+  about: ['Alle Personen, Verläufe und Befunde sind erfunden. Die Bewertungen sind ein redaktioneller Entwurf und noch nicht ärztlich geprüft. Sie ersetzen weder Leitlinien noch die eigene klinische Entscheidung. Ihr Fortschritt bleibt in diesem Browser-Tab. Bitte keine echten Patientendaten eingeben.',
+    'Tüm kişiler, öyküler ve bulgular kurgusaldır. Değerlendirmeler editör taslağıdır, henüz hekim onayından geçmemiştir. Kılavuzların ve kendi klinik kararınızın yerini tutmaz. İlerlemeniz yalnızca bu tarayıcı sekmesinde kalır. Gerçek hasta bilgisi girmeyin.',
+    'All people, histories and findings are invented. The assessments are an editorial draft and have not been clinically reviewed. They do not replace guidelines or your own clinical judgement. Your progress stays in this browser tab. Do not enter real patient data.'],
+  simulation: ['Simulation · Entwurf', 'Simülasyon · taslak', 'Simulation · draft'],
+  exit: ['Docutis', 'Docutis', 'Docutis'], language: ['Sprache', 'Dil', 'Language'], theme: ['Dunkle Darstellung umschalten', 'Koyu görünümü değiştir', 'Toggle dark appearance'],
+  caseNo: ['Fall', 'Vaka', 'Case'], day: ['Tag', 'Gün', 'Day'],
+  groupReady: ['Zur Kontrolle da', 'Kontrole gelenler', 'Back for review'], groupResume: ['Begonnen', 'Devam eden', 'In progress'], groupNew: ['Neu heute', 'Bugünkü hastalar', 'New today'],
+  groupWaiting: ['Termin vereinbart', 'Randevu verildi', 'Appointment booked'], groupRead: ['Abgeschlossen', 'Tamamlanan', 'Completed'],
+  former: ['Frühere Fassung bearbeitet', 'Önceki sürümü çözülmüş', 'Earlier version completed'],
+  migrated: ['Die Fälle wurden neu aufgebaut. Antworten aus der früheren Fassung lassen sich nicht übertragen.', 'Vakalar yeniden hazırlandı. Önceki sürümdeki yanıtlar aktarılamıyor.', 'The cases have been rebuilt. Answers from the earlier version cannot be carried over.'],
+  storage: ['Der Fortschritt kann in diesem Tab nicht gespeichert werden.', 'İlerleme bu sekmede kaydedilemiyor.', 'Progress cannot be saved in this tab.'],
+  damaged: ['Ein Teil des gespeicherten Fortschritts war nicht lesbar und wurde entfernt.', 'Kayıtlı ilerlemenin bir bölümü okunamadı ve silindi.', 'Part of the saved progress could not be read and was removed.'],
+  urgentHint: ['Dieser Fall ist akut. Entscheiden können Sie jederzeit, auch vor der Anamnese.', 'Bu olgu acil. Öyküden önce de istediğiniz an karar verebilirsiniz.', 'This case is acute. You can decide at any time, even before the history.'],
+  reset: ['Alle Fälle zurücksetzen', 'Tüm vakaları sıfırla', 'Reset all cases'], resetAsk: ['Fortschritt in diesem Tab löschen?', 'Bu sekmedeki ilerleme silinsin mi?', 'Clear progress in this tab?'],
+  again: ['Fall neu beginnen', 'Vakaya yeniden başla', 'Restart this case'], advance: ['Zum nächsten Termin springen', 'Sıradaki randevuya geç', 'Jump to the next appointment'],
+  foundation: ['Grundlagen', 'Temel', 'Foundation'], resident: ['Weiterbildung', 'Asistan', 'Resident'], advanced: ['Facharzt', 'Uzmanlık', 'Advanced'],
+  urgentTag: ['Akut', 'Acil', 'Acute'],
+  tabHistory: ['Anamnese', 'Öykü', 'History'], tabExam: ['Befund', 'Muayene', 'Exam'], tabTests: ['Diagnostik', 'Tetkik', 'Tests'], tabDecide: ['Entscheidung', 'Karar', 'Decision'], tabs: ['Bereiche der Konsultation', 'Görüşme bölümleri', 'Parts of the consultation'],
+  patient: ['Patientenaussage', 'Hastanın ifadesi', 'Patient statement'], parent: ['Aussage des Elternteils', 'Ebeveynin ifadesi', 'Parent statement'],
+  asked: ['gefragt', 'soruldu', 'asked'], ask: ['Fragen', 'Sor', 'Ask'], further: ['Nachfrage', 'Ek soru', 'Follow-up'], historyHint: ['Wählen Sie gezielt. Nachfragen erscheinen, sobald eine Antwort sie nahelegt.', 'Soruları seçerek sorun. Yanıtlar yeni sorular açabilir.', 'Choose deliberately. Answers may open further questions.'],
+  unaskedOnly: ['Nicht erfragt', 'Sorulmadı', 'Not asked'], nothingAsked: ['Keine Fragen gestellt.', 'Soru sorulmadı.', 'No questions asked.'],
+  medCard: ['Medikationsangaben', 'İlaç bilgileri', 'Medication record'], medLabel: ['Packung oder Verordnung', 'Kutu veya reçete', 'Pack or prescription'], medUse: ['Angabe im Gespräch', 'Görüşmede bildirilen', 'Reported in conversation'], notYet: ['noch nicht geklärt', 'henüz netleşmedi', 'not yet clarified'],
+  examHint: ['Jede Untersuchung wird einzeln ausgeführt und dokumentiert.', 'Her muayene ayrı yapılır ve kaydedilir.', 'Each examination is performed and recorded separately.'], perform: ['Untersuchen', 'Muayene et', 'Examine'], notExamined: ['Nicht untersucht', 'Muayene edilmedi', 'Not examined'],
+  testsHint: ['Nur anordnen, was die Entscheidung verändert. Keine weitere Diagnostik ist ebenfalls eine Entscheidung.', 'Yalnızca kararı değiştirecek tetkiki isteyin. Tetkik istememek de bir karardır.', 'Order only what would change the decision. Ordering nothing is a decision too.'], order: ['Anordnen', 'İste', 'Order'],
+  noTests: ['Noch nichts angeordnet', 'Henüz tetkik istenmedi', 'Nothing ordered yet'], pending: ['Ergebnis steht aus', 'Sonuç bekleniyor', 'Result pending'], unavailable: ['Nicht verfügbar', 'Yapılamıyor', 'Not available'], gate: ['Vor Diagnostik und Entscheidung steht die Untersuchung.', 'Tetkik ve karardan önce muayene gelir.', 'Examination comes before tests and decisions.'], toExam: ['Zum Befund', 'Muayeneye geç', 'Go to examination'],
+  urgency: ['Dringlichkeit', 'Aciliyet', 'Urgency'], differential: ['Beurteilung', 'Değerlendirme', 'Assessment'], management: ['Therapie und Vorgehen', 'Tedavi ve yaklaşım', 'Management'], counselling: ['Aufklärung', 'Bilgilendirme', 'Counselling'], followup: ['Verlauf', 'İzlem', 'Follow-up'],
+  pickOne: ['Eine Auswahl', 'Bir seçim', 'Choose one'], pickRange: ['{a} bis {b} auswählen', '{a}–{b} seçin', 'Choose {a} to {b}'], pickExact: ['{b} auswählen', '{b} seçin', 'Choose {b}'], rankHint: ['Reihenfolge des Antippens = Priorität', 'Dokunma sırası = öncelik', 'Tap order = priority'],
+  leading: ['Führend', 'Öncelikli', 'Leading'], sure: ['Wie sicher sind Sie?', 'Ne kadar eminsiniz?', 'How certain are you?'], low: ['Unsicher', 'Emin değilim', 'Unsure'], medium: ['Mittel', 'Orta', 'Moderate'], high: ['Sicher', 'Eminim', 'Sure'],
+  commit: ['Festlegen', 'Kararı kaydet', 'Commit'], committed: ['Festgelegt', 'Kaydedildi', 'Committed'], select: ['Bitte zuerst auswählen.', 'Önce seçim yapın.', 'Please choose first.'], selectSure: ['Wie sicher sind Sie? Bitte noch angeben.', 'Ne kadar emin olduğunuzu da belirtin.', 'Please also say how certain you are.'], step: ['Entscheidung {a} von {b}', 'Karar {a}/{b}', 'Decision {a} of {b}'],
+  closing: ['Mit dieser Entscheidung endet der heutige Besuch. Fragen und Untersuchungen sind danach nicht mehr möglich.', 'Bu kararla bugünkü görüşme biter. Sonrasında soru sorulamaz, muayene yapılamaz.', 'This decision ends today’s visit. No more questions or examinations after that.'],
+  toExamNext: ['Weiter zum Befund', 'Muayeneye geç', 'Continue to exam'], toTests: ['Weiter zur Diagnostik', 'Tetkiklere geç', 'Continue to tests'], toDecide: ['Zur Entscheidung', 'Karara geç', 'Go to decision'],
+  record: ['Akte', 'Dosya', 'Record'], recordTitle: ['Patientenakte', 'Hasta dosyası', 'Patient record'], close: ['Schließen', 'Kapat', 'Close'], recordEmpty: ['Noch nichts dokumentiert.', 'Henüz kayıt yok.', 'Nothing recorded yet.'], recordNote: ['Enthält nur, was Sie erhoben haben. Nicht Erfragtes ist kein Negativbefund.', 'Yalnızca sizin elde ettiklerinizi içerir. Sorulmayan bilgi negatif bulgu sayılmaz.', 'Contains only what you obtained. Something not asked is not a negative finding.'],
+  positive: ['vorhanden', 'var', 'present'], negative: ['verneint oder nicht vorhanden', 'yok', 'absent'], unknown: ['unbekannt', 'bilinmiyor', 'unknown'], neutral: ['Angabe', 'bilgi', 'note'], conflict: ['Widerspruch in den Angaben', 'Çelişkili bilgi', 'Conflicting information'],
+  waitingTitle: ['Wiedervorstellung', 'Kontrol randevusu', 'Review appointment'], waitingText: ['Der Termin ist simuliert. Sie können sofort fortfahren oder zuerst einen anderen Fall bearbeiten.', 'Randevu simülasyona aittir. Hemen devam edebilir veya önce başka bir vakaya geçebilirsiniz.', 'The appointment is simulated. Continue now or see another patient first.'], resume: ['Kontrolltermin öffnen', 'Kontrol görüşmesini aç', 'Open review visit'],
+  sceneTitle: ['Heute', 'Bugün', 'Today'], sceneNote: ['Erfundener Verlauf. Er folgt nicht zwingend aus Ihrer Entscheidung.', 'Kurgusal seyir. Kararınızın zorunlu sonucu değildir.', 'Invented course. It does not necessarily follow from your decision.'],
+  nowTitle: ['Sofortige Rückmeldung', 'Anında geri bildirim', 'Immediate feedback'],
+  report: ['Oberarztbesprechung', 'Uzman değerlendirmesi', 'Senior review'], takeaway: ['Kernaussage', 'Ana mesaj', 'Key message'], objective: ['Lernziel', 'Öğrenme hedefi', 'Learning objective'], summary: ['Klinische Zusammenfassung', 'Klinik özet', 'Clinical summary'], diagnosis: ['Arbeitsdiagnose', 'Çalışma tanısı', 'Working diagnosis'], ddx: ['Differenzialdiagnosen', 'Ayırıcı tanılar', 'Differential diagnoses'],
+  decisions: ['Ihre Entscheidungen', 'Kararlarınız', 'Your decisions'], more: ['Weitere Optionen einordnen', 'Diğer seçenekleri değerlendir', 'Other options explained'], gradeNote: ['Einordnung im Entwurf, ärztliche Prüfung steht aus.', 'Taslak değerlendirme, hekim incelemesi bekliyor.', 'Draft assessment, awaiting clinical review.'],
+  hx: ['Anamnese: was zählte', 'Öykü: belirleyici sorular', 'History: what mattered'], used: ['Erfragt', 'Soruldu', 'Asked'], usedExam: ['Untersucht', 'Muayene edildi', 'Examined'], missed: ['Übersehen', 'Atlanan', 'Missed'], missedSafety: ['Sicherheitsrelevant, nicht geklärt', 'Güvenlik açısından önemli, netleşmedi', 'Safety relevant, not clarified'], late: ['erst nach der Beurteilung', 'değerlendirmeden sonra', 'only after the assessment'], nothingMissed: ['Keine wesentliche Lücke.', 'Önemli bir eksik yok.', 'No major gap.'],
+  examReview: ['Befund einordnen', 'Muayene bulgularının yorumu', 'Interpreting the examination'], testsReview: ['Diagnostik einordnen', 'Tetkiklerin değerlendirilmesi', 'Assessing the investigations'], notOrdered: ['nicht angeordnet', 'istenmedi', 'not ordered'], med: ['Medikation', 'İlaç tedavisi', 'Medication'], medOpen: ['Im Gespräch nicht vollständig geklärt. Diese Angaben stehen in der Fallakte.', 'Görüşmede tam netleşmedi. Bu bilgiler vaka dosyasından.', 'Not fully clarified in your visit. These details come from the case file.'], safety: ['Sicherheit und Warnzeichen', 'Güvenlik ve alarm bulguları', 'Safety and red flags'], fu: ['Verlaufskontrolle', 'İzlem', 'Follow-up'], changes: ['Was die Entscheidung ändern würde', 'Kararı ne değiştirirdi', 'What would change the decision'], reconsider: ['Was Erfahrene überdenken würden', 'Deneyimli hekim neyi yeniden düşünür', 'What an experienced dermatologist would reconsider'], detail: ['Vertiefung auf Facharztniveau', 'Uzmanlık düzeyinde tartışma', 'Specialist-level discussion'],
+  doc: ['Dokumentation (Deutsch)', 'Almanca hasta kaydı', 'German documentation'], docNote: ['Aus Ihren Angaben zusammengestellt. Lücken bleiben sichtbar.', 'Elde ettiğiniz bilgilerden oluşturuldu. Eksikler görünür kalır.', 'Compiled from what you obtained. Gaps stay visible.'], docOwn: ['Übersetzung', 'Türkçe karşılığı', 'Translation'],
+  refs: ['Quellen und Grenzen der Evidenz', 'Kaynaklar ve kanıt sınırları', 'References and evidence limits'], gaps: ['Offene Punkte', 'Açık noktalar', 'Open points'], next: ['Nächster Fall', 'Sıradaki vaka', 'Next case'], expired: ['Gültigkeit abgelaufen am {a}', 'Geçerliliği {a} tarihinde doldu', 'Validity ended on {a}'], expiring: ['Gültig bis {a}', '{a} tarihine kadar geçerli', 'Valid until {a}'],
+  all: ['Alles öffnen', 'Tümünü aç', 'Expand all'],
+  g_supported: ['Gut begründet', 'İyi gerekçelendirilmiş', 'Well supported'], g_alternative: ['Vertretbare Alternative', 'Makul seçenek', 'Reasonable alternative'], g_conditional: ['Nur mit weiteren Angaben', 'Ek bilgiyle uygun olabilir', 'Reasonable with more information'], g_incomplete: ['Unvollständig', 'Eksik', 'Incomplete'], g_partial: ['Erklärt den Fall nur teilweise', 'Olguyu kısmen açıklıyor', 'Explains the case only partly'], g_unnecessary: ['Nicht erforderlich', 'Gerekli değil', 'Unnecessary'], g_unsafe: ['Potenziell unsicher', 'Güvenli olmayabilir', 'Potentially unsafe'],
+  b_guideline: ['Quelle', 'Kaynak', 'Source'], b_consensus: ['Expertenkonsens', 'Uzman görüşü', 'Expert consensus'], b_conditional: ['Bedingte Aussage', 'Koşullu ifade', 'Conditional'], b_interpretation: ['Didaktische Einordnung', 'Eğitsel yorum', 'Teaching interpretation'], b_open: ['Ärztlich zu klären', 'Hekim kararı bekliyor', 'Awaiting a physician']
+}
+// Question groups on screen. Neutral headings, never a hint at what matters in this visit.
+export const themes = {
+  course: { topics: ['complaint', 'onset', 'symptoms'], name: ['Beschwerden und Verlauf', 'Yakınma ve seyir', 'Complaint and course'] },
+  treatment: { topics: ['previous', 'medication', 'application', 'adherence', 'adverse'], name: ['Behandlung und Anwendung', 'Tedavi ve kullanım', 'Treatment and use'] },
+  background: { topics: ['comorbid', 'allergy', 'family'], name: ['Vorgeschichte und Familie', 'Özgeçmiş ve aile', 'Medical and family history'] },
+  surroundings: { topics: ['occupation', 'environment', 'contacts'], name: ['Beruf und Umfeld', 'İş ve çevre', 'Work and surroundings'] },
+  person: { topics: ['reproductive', 'psychosocial', 'expectations'], name: ['Lebenssituation und Erwartungen', 'Yaşam durumu ve beklentiler', 'Life situation and expectations'] }
+}
+const topic = {
+  complaint: ['Aktuelle Beschwerden', 'Şu anki yakınma', 'Current complaint'], onset: ['Beginn und Verlauf', 'Başlangıç ve seyir', 'Onset and course'], symptoms: ['Symptome', 'Belirtiler', 'Symptoms'], previous: ['Vorbehandlung', 'Önceki tedaviler', 'Previous treatment'], medication: ['Aktuelle Präparate', 'Kullanılan ürün ve ilaçlar', 'Current medicines and products'],
+  application: ['Anwendung', 'Uygulama şekli', 'Application'], adherence: ['Regelmäßigkeit', 'Kullanım düzeni', 'Regularity of use'], adverse: ['Verträglichkeit', 'Yan etkiler', 'Tolerability'], comorbid: ['Begleiterkrankungen', 'Eşlik eden hastalıklar', 'Other conditions'], allergy: ['Allergien', 'Alerjiler', 'Allergies'], family: ['Familie', 'Aile öyküsü', 'Family'],
+  occupation: ['Beruf', 'Meslek', 'Work'], environment: ['Umfeld und Gewohnheiten', 'Çevre ve alışkanlıklar', 'Environment and habits'], contacts: ['Kontakte', 'Temaslar', 'Contacts'], reproductive: ['Schwangerschaft und Verhütung', 'Gebelik ve korunma', 'Pregnancy and contraception'], psychosocial: ['Belastung im Alltag', 'Günlük yaşama etkisi', 'Impact on daily life'], expectations: ['Erwartungen', 'Beklentiler', 'Expectations']
+}
+const aspect = {
+  general: ['Allgemein', 'Genel', 'General'], vitals: ['Vitalzeichen', 'Vital bulgular', 'Vital signs'], distribution: ['Verteilung', 'Dağılım', 'Distribution'], primary: ['Primäreffloreszenz', 'Primer lezyon', 'Primary lesion'], secondary: ['Sekundäreffloreszenz', 'Sekonder lezyon', 'Secondary change'], colour: ['Farbe', 'Renk', 'Colour'], shape: ['Form', 'Şekil', 'Shape'], surface: ['Oberfläche', 'Yüzey', 'Surface'], border: ['Begrenzung', 'Sınır', 'Border'], symmetry: ['Symmetrie', 'Simetri', 'Symmetry'], extent: ['Ausdehnung', 'Yaygınlık', 'Extent'], palpation: ['Palpation', 'Palpasyon', 'Palpation'], mucosa: ['Schleimhaut', 'Mukoza', 'Mucosa'], eyes: ['Augen', 'Gözler', 'Eyes'], hair: ['Haare', 'Saç', 'Hair'], nails: ['Nägel', 'Tırnaklar', 'Nails'], dermoscopy: ['Dermatoskopie', 'Dermoskopi', 'Dermoscopy'], nodes: ['Lymphknoten', 'Lenf düğümleri', 'Lymph nodes'], joints: ['Gelenke', 'Eklemler', 'Joints'], scars: ['Narben', 'İzler', 'Scars'], other: ['Weiteres', 'Diğer', 'Other']
+}
+const medAspect = {
+  ingredient: ['Wirkstoff', 'Etken madde', 'Active ingredient'], strength: ['Konzentration', 'Konsantrasyon', 'Strength'], form: ['Darreichung', 'Form', 'Formulation'], indication: ['Indikation', 'Endikasyon', 'Indication'], regimen: ['Verordnet', 'Reçete edilen', 'Prescribed'], use: ['Tatsächlich angewendet', 'Gerçek kullanım', 'Actual use'], start: ['Beginn', 'Başlangıç', 'Started'], duration: ['Dauer', 'Süre', 'Duration'], site: ['Anwendungsort', 'Uygulama yeri', 'Site'], quantity: ['Menge', 'Miktar', 'Quantity'], response: ['Ansprechen', 'Yanıt', 'Response'], interruptions: ['Unterbrechungen', 'Kesintiler', 'Interruptions'], adverse: ['Unerwünschte Wirkungen', 'Yan etkiler', 'Adverse effects'], interaction: ['Wechselwirkungen', 'Etkileşimler', 'Interactions'], contra: ['Gegenanzeigen', 'Kontrendikasyonlar', 'Contraindications'], monitoring: ['Kontrollen', 'Takip', 'Monitoring']
+}
+export const doc = { history: ['Anamnese', 'Öykü', 'History'], medication: ['Medikation', 'İlaçlar', 'Medication'], exam: ['Hautbefund', 'Deri bulguları', 'Skin findings'], tests: ['Diagnostik', 'Tetkik', 'Investigations'], assessment: ['Beurteilung', 'Değerlendirme', 'Assessment'], plan: ['Procedere', 'Plan', 'Plan'], followup: ['Verlaufskontrolle', 'İzlem', 'Follow-up'], review: ['Wiedervorstellung', 'Kontrol görüşmesi', 'Review visit'], unasked: ['Nicht erfragt', 'Sorulmadı', 'Not asked'], unexamined: ['Nicht untersucht', 'Muayene edilmedi', 'Not examined'] }
 
-export const STAGES = Object.freeze(['history', 'exam', 'pending', 'revealed'])
-export const CONFIDENCE_CODES = Object.freeze(['low', 'medium', 'high'])
-
-const LABELS = Object.freeze({
-  de: {
-    moduleTitle: 'Sprechstunde',
-    stages: {
-      history: 'Anamnese',
-      exam: 'Untersuchung',
-      pending: 'Rückmeldung',
-      revealed: 'Auflösung'
-    },
-    stageAria: 'Besuchsphase',
-    noticeFixture: 'Übungsentwurf · Kein echter Patientenfall · Ärztliche Prüfung ausstehend',
-    noticeSimulation: 'Simulationsentwurf · Nur zu Fortbildungszwecken · Ärztliche Prüfung ausstehend',
-    complaintLabel: 'Anlass des Besuchs',
-    historyHeading: 'Gezielte Anamnese',
-    historyCount: (asked, total) => `${asked} von ${total} Fragen gestellt`,
-    askAction: 'Fragen',
-    askedState: 'Beantwortet',
-    proceedToExam: 'Zur Untersuchung',
-    examHeading: 'Klinischer Befund',
-    anamnesisReview: (count) => count > 0 ? `Bisherige Anamnese (${count})` : 'Anamnese (keine Fragen gestellt)',
-    noQuestionsAsked: 'In der Anamnese wurden keine Fragen gestellt.',
-    viewerSlotLabel: 'Bildansicht (vorbereitet)',
-    viewerSlotNote: 'In diesem Textentwurf ist kein klinisches Foto hinterlegt. Geprüfte Aufnahmen werden später über den gemeinsamen Docutis-Viewer eingebunden.',
-    decisionHeading: 'Klinische Einschätzung',
-    actionLegend: 'Nächster Schritt',
-    reasonLegend: 'Wichtigste Begründung',
-    confidenceLegend: 'Sicherheit der Einschätzung',
-    confidence: {
-      low: 'Unsicher',
-      medium: 'Mittel',
-      high: 'Sicher'
-    },
-    commitHint: 'Bitte Schritt, Begründung und Sicherheit wählen.',
-    commitAction: 'Einschätzung festlegen',
-    pendingHeading: 'Einschätzung festgehalten',
-    reflectionHeading: 'Kurze Reflexion',
-    delayLabel: 'Vorgesehene Rückmeldezeit im Fall',
-    formatDelay: (days) => days === 0
-      ? 'Sofort verfügbar'
-      : days === 1
-        ? '1 Tag (ursprünglicher Abstand)'
-        : `${days} Tage (ursprünglicher Abstand)`,
-    delayNote: 'Das Ergebnis ist Teil des Fallszenarios und folgt nicht zwingend aus dem gewählten Schritt.',
-    revealAction: 'Ergebnis jetzt öffnen',
-    revealedHeading: 'Fallbesprechung',
-    yourDecisionHeading: 'Ihre vorherige Einschätzung',
-    chosenActionLabel: 'Vorgehen',
-    chosenReasonLabel: 'Begründung',
-    chosenConfidenceLabel: 'Sicherheit',
-    resultHeading: 'Einordnung',
-    scenarioNote: 'Diese Einordnung gehört zum Fallszenario und hängt nicht von Ihrer vorherigen Auswahl ab.',
-    sourcesHeading: 'Quellen',
-    notesReview: 'Anamnese und Befund nachlesen',
-    completedBadge: 'Besuch abgeschlossen',
-    nextPatientAction: 'Nächster Besuch',
-    waitingRoom: {
-      heading: 'Wartezimmer',
-      subtitle: 'Vorschau mit Übungsfällen · Keine Terminplanung oder Speicherung',
-      newVisits: 'Neue Vorstellungen',
-      pendingResults: 'Offene Rückmeldungen',
-      followUps: 'Kontrolltermine',
-      openVisit: 'Aufrufen',
-      emptyGroup: 'Keine Einträge'
-    }
-  },
-  tr: {
-    moduleTitle: 'Poliklinik',
-    stages: {
-      history: 'Anamnez',
-      exam: 'Muayene',
-      pending: 'Değerlendirme',
-      revealed: 'Sonuç'
-    },
-    stageAria: 'Görüşme aşaması',
-    noticeFixture: 'Alıştırma taslağı · Gerçek hasta kaydı değildir · Hekim incelemesi bekleniyor',
-    noticeSimulation: 'Simülasyon taslağı · Yalnızca eğitim amaçlıdır · Hekim incelemesi bekleniyor',
-    complaintLabel: 'Başvuru nedeni',
-    historyHeading: 'Hedefe yönelik anamnez',
-    historyCount: (asked, total) => `${total} sorudan ${asked} tanesi soruldu`,
-    askAction: 'Sor',
-    askedState: 'Yanıtlandı',
-    proceedToExam: 'Muayeneye geç',
-    examHeading: 'Klinik muayene',
-    anamnesisReview: (count) => count > 0 ? `Anamnez notları (${count})` : 'Anamnez (soru sorulmadı)',
-    noQuestionsAsked: 'Anamnez aşamasında soru sorulmadı.',
-    viewerSlotLabel: 'Görüntü alanı (hazır)',
-    viewerSlotNote: 'Bu metin taslağında klinik fotoğraf yer almaz. Onaylı görseller ileride ortak Docutis görüntüleyicisi ile açılacaktır.',
-    decisionHeading: 'Klinik karar',
-    actionLegend: 'Sonraki adım',
-    reasonLegend: 'Temel gerekçe',
-    confidenceLegend: 'Karar güven düzeyi',
-    confidence: {
-      low: 'Düşük',
-      medium: 'Orta',
-      high: 'Yüksek'
-    },
-    commitHint: 'Devam etmek için adım, gerekçe ve güven düzeyini seçin.',
-    commitAction: 'Kararı onayla',
-    pendingHeading: 'Karar kaydedildi',
-    reflectionHeading: 'Kısa değerlendirme',
-    delayLabel: 'Senaryoda öngörülen bekleme süresi',
-    formatDelay: (days) => days === 0
-      ? 'Hemen açılabilir'
-      : `${days} gün (başlangıç süresi)`,
-    delayNote: 'Sonuç, senaryonun kendisine aittir ve seçtiğiniz adımdan doğrudan kaynaklanmak zorunda değildir.',
-    revealAction: 'Sonucu şimdi aç',
-    revealedHeading: 'Vaka değerlendirmesi',
-    yourDecisionHeading: 'Önceki kararınız',
-    chosenActionLabel: 'Seçilen adım',
-    chosenReasonLabel: 'Gerekçe',
-    chosenConfidenceLabel: 'Güven düzeyi',
-    resultHeading: 'Klinik yorum',
-    scenarioNote: 'Bu değerlendirme senaryoya aittir; önceki seçiminize göre değişmez.',
-    sourcesHeading: 'Kaynaklar',
-    notesReview: 'Anamnez ve muayene notları',
-    completedBadge: 'Görüşme tamamlandı',
-    nextPatientAction: 'Sonraki görüşme',
-    waitingRoom: {
-      heading: 'Bekleme odası',
-      subtitle: 'Alıştırma önizlemesi · Randevu planlaması veya kalıcı kayıt yoktur',
-      newVisits: 'Yeni başvurular',
-      pendingResults: 'Bekleyen sonuçlar',
-      followUps: 'Kontrol randevuları',
-      openVisit: 'Görüşmeye al',
-      emptyGroup: 'Kayıt yok'
-    }
-  },
-  en: {
-    moduleTitle: 'Clinic',
-    stages: {
-      history: 'History',
-      exam: 'Exam',
-      pending: 'Pending',
-      revealed: 'Result'
-    },
-    stageAria: 'Encounter stage',
-    noticeFixture: 'Practice draft · Not a real patient record · Clinician review required',
-    noticeSimulation: 'Simulation draft · Educational use only · Clinician review required',
-    complaintLabel: 'Presenting reason',
-    historyHeading: 'Focused history',
-    historyCount: (asked, total) => `${asked} of ${total} questions asked`,
-    askAction: 'Ask',
-    askedState: 'Answered',
-    proceedToExam: 'Proceed to examination',
-    examHeading: 'Clinical examination',
-    anamnesisReview: (count) => count > 0 ? `History notes (${count})` : 'History (no questions asked)',
-    noQuestionsAsked: 'No history questions were asked.',
-    viewerSlotLabel: 'Image viewer slot',
-    viewerSlotNote: 'No clinical photograph is attached to this text draft. Clinician-approved imagery will mount here via the shared Docutis viewer.',
-    decisionHeading: 'Clinical decision',
-    actionLegend: 'Next step',
-    reasonLegend: 'Primary rationale',
-    confidenceLegend: 'Confidence level',
-    confidence: {
-      low: 'Low',
-      medium: 'Moderate',
-      high: 'High'
-    },
-    commitHint: 'Select a next step, rationale, and confidence level.',
-    commitAction: 'Commit decision',
-    pendingHeading: 'Decision recorded',
-    reflectionHeading: 'Immediate reflection',
-    delayLabel: 'Scheduled scenario delay',
-    formatDelay: (days) => days === 0
-      ? 'Available immediately'
-      : days === 1
-        ? '1 day (original delay)'
-        : `${days} days (original delay)`,
-    delayNote: 'The result belongs to the scenario and does not necessarily follow from your chosen step.',
-    revealAction: 'Open result now',
-    revealedHeading: 'Case discussion',
-    yourDecisionHeading: 'Your previous decision',
-    chosenActionLabel: 'Next step',
-    chosenReasonLabel: 'Rationale',
-    chosenConfidenceLabel: 'Confidence',
-    resultHeading: 'Discussion',
-    scenarioNote: 'This discussion belongs to the scenario and is independent of your selected step.',
-    sourcesHeading: 'References',
-    notesReview: 'Review history and examination',
-    completedBadge: 'Visit complete',
-    nextPatientAction: 'Next patient',
-    waitingRoom: {
-      heading: 'Waiting room',
-      subtitle: 'Practice fixture preview · No scheduling engine or saved data',
-      newVisits: 'New visits',
-      pendingResults: 'Pending results',
-      followUps: 'Follow-up appointments',
-      openVisit: 'See patient',
-      emptyGroup: 'No visits'
-    }
-  }
-})
-
-export function getLabels(lang) {
-  return LABELS[lang] || LABELS.de
+const at = { de: 0, tr: 1, en: 2 }
+export const tables = { table, topic, aspect, medAspect, doc, themes }
+export function words(lang) {
+  if (!Object.hasOwn(at, lang)) throw new TypeError('Unknown language')
+  const pick = (source, key) => { if (!source[key]) throw new TypeError('Unknown label ' + key); return source[key][at[lang]] }
+  const w = (key, fill = {}) => pick(table, key).replace(/\{(\w)\}/g, (_, k) => fill[k])
+  return Object.assign(w, { theme: k => themes[k].name[at[lang]], topic: k => pick(topic, k), aspect: k => pick(aspect, k), med: k => pick(medAspect, k), doc: (k, l = lang) => doc[k][at[l]] })
 }

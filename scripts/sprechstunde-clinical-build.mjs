@@ -4,11 +4,21 @@
 // Without --write it compares the stored files with the content and changes nothing.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { statements } from '../sprechstunde/simulations/checks.mjs'
 import { build, fingerprint, labels, load, reviewDir, states, expiryBlocks, expiryWarns } from './sprechstunde-clinical-lib.mjs'
 
 const part = name => readFileSync(new URL(name, reviewDir), 'utf8')
 const L = (de, tr, en) => ({ de, tr, en })
-const strip = label => Object.fromEntries(Object.entries(label).map(([k, v]) => [k, v.split(' · ').slice(1).join(' · ') || v]))
+
+// Every label with the draft grade of a choice, and every statement with its basis and places in the sources.
+function content(d) {
+  const all = Object.entries(labels(d)), said = statements(d), at = path => path.split('.').reduce((v, k) => Array.isArray(v) ? v.find((x, i) => (x?.id ?? String(i + 1)) === k) : v?.[k], d)
+  return all.map(([path, value]) => {
+    const parent = path.replace(/\.[^.]+$/, ''), row = at(parent)
+    if (path.endsWith('.text') && said[parent]) return [path, value, { basis: said[parent].basis, refs: said[parent].refs }]
+    return row?.grade && path.endsWith('.label') ? [path, value, { grade: row.grade }] : [path, value]
+  })
+}
 
 export function workbenchData(m, { items, manifest, inventory }) {
   const key = new Map(m.sources.sources.map(s => [s.url, s.id])), extra = new Map(inventory.items.map(i => [i.id, i])), media = new Map(inventory.media.map(i => [i.imageId, i]))
@@ -17,7 +27,7 @@ export function workbenchData(m, { items, manifest, inventory }) {
     if (i.kind === 'simulation') {
       const d = m.simulations.find(x => x.id === i.id), places = new Map()
       for (const r of Object.values(m.evidence[i.id].fields).flat()) places.set(r.url + r.locator, { id: key.get(r.url), locator: r.locator })
-      return { ...base(i), nextExpiry: i.guidelineCurrency.nextExpiry, title: strip(d.complaint), content: Object.entries(labels(d, m.companions[i.id])), places: [...places.values()],
+      return { ...base(i), nextExpiry: i.guidelineCurrency.nextExpiry, title: Object.fromEntries(Object.keys(d.opening).map(l => [l, d.patient.who[l] + ', ' + d.patient.visit[l]])), content: content(d), places: [...places.values()],
         claims: m.claims.filter(c => c.simId === i.id).map(({ id, class: c, text, strength, sources }) => ({ id, class: c, text, strength, sources })),
         changes: m.original?.visits[i.id] ? { reason: m.changes.visits[i.id].reason, main: m.changes.visits[i.id].main, fields: m.original.visits[i.id] } : null }
     }

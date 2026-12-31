@@ -1,8 +1,8 @@
 // Build a read-only physician handout. No decisions are written to review-data.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { simulations } from '../simulations/index.mjs'
-import { evidence } from '../simulations/evidence.mjs'
-import { companions } from '../simulations/companions.mjs'
+import { publications } from '../simulations/evidence.mjs'
+import { statements } from '../simulations/checks.mjs'
 import { review } from '../shared/contract.mjs'
 
 const read = path => JSON.parse(readFileSync(new URL('../evidence/' + path, import.meta.url)))
@@ -31,22 +31,15 @@ const cases = maps.map(({m, row}) => {
     lines('Yayındaki yaklaşım',m.management) + lines('Belgelenmiş seyir',m.followUp.timepoints) +
     lines('Kısıtlar',m.limitations) + block('Eğitim önerileri',m.educationalPossibilities))
 }).join('')
-const training = simulations.map(d => {
-  const c = companions[d.id], refs = evidence[d.id]
-  const fields = Object.entries(refs.fields).map(([key, sources]) =>
-    '<p><b>'+esc(key)+'</b><br>'+ sources.map(r => link(r.url,r.title) + ' · ' + esc(r.version+' · '+r.locator)).join('<br>')+'</p>').join('')
-  return fold(d.id + ' · ' + d.complaint.tr.split(' · ').pop(),
-    block('İnceleme notları', refs.gaps) +
-    ['tr','de','en'].map(l => fold(l.toUpperCase(), '<div lang="'+l+'">' +
-      list([d.complaint[l], ...d.history.map(q=>q.question[l]+' — '+q.answer[l]),d.exam[l]])+
-      block('Karar seçenekleri', d.actions.map(a=>a.label[l])) +
-      block('Gerekçeler ve sonraki beceri',d.reasons.map(r=>r.label[l]+' → '+r.nextSkill))+
-      block('Geri bildirim ve tartışma',[d.feedback[l],d.result[l],...c.oberarzt.map(q=>q[l])]) +
-      block('Eleştirilecek kurgusal çıkarım',[c.teachBack.flawedInference[l],c.teachBack.prompt[l]]) +
-      block('Varsayım',[c.whatIf.hypothetical[l],c.whatIf.discussion[l]])+
-      block('Befund ve tedavi sorusu',[c.befund[l],c.therapy[l]])+'</div>')).join('') +
-    fold('Alan bazında kaynaklar',fields))
-}).join('')
+const note = s => s.refs.length ? ' [' + s.refs.map(([id, place]) => publications[id].title + ', ' + place).join(' | ') + ']' : ''
+const training = simulations.map(d => fold(d.id + ' · ' + d.patient.who.tr + ', ' + d.patient.visit.tr,
+  block('Açık noktalar', d.gaps.map(g => g.tr)) + ['tr','de','en'].map(l => fold(l.toUpperCase(), '<div lang="'+l+'">' +
+    list([d.opening[l], ...d.history.map(q => q.question[l]+' — '+q.answer[l])]) +
+    block('İlaçlar', d.meds.map(m => m.name[l] + ': ' + m.rows.map(r => r.value[l]).join(' · '))) +
+    block('Muayene ve tetkik', [...d.exam.map(e => e.label[l] + ': ' + e.findings.map(f => f.text[l]).join(' · ')), ...d.tests.map(i => i.label[l] + ' → ' + i.result.text[l] + ' (' + i.grade + ') ' + i.why.text[l] + note(i.why))]) +
+    d.steps.map(s => block(s.prompt[l], s.options.flatMap(o => [o.label[l] + ' → ' + o.grade + '. ' + o.why.text[l] + note(o.why), ...(o.adjust ?? []).map(a => '↳ ' + a.grade + '. ' + a.why.text[l] + note(a.why))]))).join('') +
+    (d.followup ? block(d.followup.when[l], d.followup.scenes.map(s => s.text[l])) : '') +
+    block('Değerlendirme', Object.values(statements(d.report)).map(s => s.text[l] + note(s))) + '</div>')).join(''))).join('')
 
 const output = `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docutis · Hekim incelemesi</title><style>

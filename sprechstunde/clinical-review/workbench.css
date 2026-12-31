@@ -35,9 +35,9 @@ button.icon { min-width: 2.75rem; padding: 0; font-size: 1.2rem }
 .list, .cards { list-style: none; padding: 0; margin: .6rem 0 } .list button { width: 100%; text-align: start; border-width: 1px 0 0; border-radius: 0; background: none; padding: .6rem .1rem } .list .name { display: block; font-weight: 600 }
 .meta { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center }
 .chip { display: inline-block; font-size: .75rem; line-height: 1.3; padding: .15rem .5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); color: var(--muted) }
-.s-READY_FOR_PHYSICIAN_REVIEW, .chip.ok, .chip.c-established { color: var(--ok); background: var(--ok-bg); border-color: transparent }
-.s-NEEDS_CLINICAL_DECISION, .s-NEEDS_SOURCE_VERIFICATION, .u-medium, .chip.c-conditional, .chip.c-insufficient-evidence, .chip.c-insufficient-information { color: var(--warn); background: var(--warn-bg); border-color: transparent }
-.s-BLOCKED_MEDIA, .s-BLOCKED_SAFETY, .u-high, .chip.c-unsafe { color: var(--action); background: var(--tint); border-color: transparent }
+.s-READY_FOR_PHYSICIAN_REVIEW, .chip.ok, .chip.c-established, .chip.g-supported, .chip.g-alternative { color: var(--ok); background: var(--ok-bg); border-color: transparent }
+.s-NEEDS_CLINICAL_DECISION, .s-NEEDS_SOURCE_VERIFICATION, .u-medium, .chip.c-conditional, .chip.c-insufficient-evidence, .chip.c-insufficient-information, .chip.g-conditional, .chip.g-incomplete { color: var(--warn); background: var(--warn-bg); border-color: transparent }
+.s-BLOCKED_MEDIA, .s-BLOCKED_SAFETY, .u-high, .chip.c-unsafe, .chip.g-unsafe { color: var(--action); background: var(--tint); border-color: transparent }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: .8rem 1rem; margin: .8rem 0 } .card h2 { margin-top: .4rem } .question { font-weight: 600 }
 fieldset { border: 0; padding: 0; margin: .6rem 0 } .option { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; padding: .3rem .1rem; border-top: 1px solid var(--line) } .option input, .tick input { width: 1.3rem; height: 1.3rem; accent-color: var(--red); flex: none }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }

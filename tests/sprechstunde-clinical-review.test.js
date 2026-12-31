@@ -42,8 +42,14 @@ test('approval needs every separate check, a date, no open correction and no blo
   assert.throws(() => M.edit(M.empty(), item, { checks: { clinical: 'yes' } }), /unknown answer/)
 })
 
+test('no visit can be approved while a medical question about it is open', async () => {
+  const M = await model, visits = data.items.filter(i => i.kind === 'simulation')
+  assert.equal(visits.length, 12)
+  for (const item of visits.filter(i => i.decisions.length)) assert.deepEqual(M.blockers(item, { ...M.blank(item), checks: allOk(M, item), reviewDate: day }, 'approved'), ['blocked'], item.id)
+})
+
 test('a later correction withdraws the verdict', async () => {
-  const M = await model, item = find('sim-001')
+  const M = await model, item = find('case-g27-01')
   let state = complete(M, M.empty(), item.id)
   assert.equal(M.status(state, item), 'done')
   state = M.edit(state, item, { corrections: 'Wording' })
@@ -53,7 +59,7 @@ test('a later correction withdraws the verdict', async () => {
 })
 
 test('a review counts only for the content it was made on and stays in the history', async () => {
-  const M = await model, item = find('sim-002'), state = complete(M, M.empty(), item.id), next = { ...item, contentVersion: changed }
+  const M = await model, item = find('case-g27-01'), state = complete(M, M.empty(), item.id), next = { ...item, contentVersion: changed }
   assert.equal(M.status(state, next), 'outdated')
   assert.equal(M.progress(state, [next], []).done, 0)
   const again = M.edit(state, next, { notes: 'second look' })
@@ -69,27 +75,27 @@ test('a review counts only for the content it was made on and stays in the histo
 
 test('export and restore keep the state and only current entries are exported', async () => {
   const M = await model
-  let state = complete(M, signed(M.empty()), 'sim-003')
+  let state = complete(M, signed(M.empty()), 'case-g27-01')
   state = M.edit(state, find('case-g27-04'), { checks: { image: 'correction' }, corrections: 'Crop the arrows' })
   state = M.decide(state, data.decisions[1], 'o2', 'local wording')
   const packet = JSON.parse(JSON.stringify(M.exportPacket(state, data, day)))
   assert.deepEqual([packet.provenance, packet.localOnly], ['human-submitted', true])
-  assert.deepEqual(M.verifyPacket(packet, data), { valid: ['sim-003', 'case-g27-04', data.decisions[1].id], stale: [], invalid: [] })
+  assert.deepEqual(M.verifyPacket(packet, data), { valid: ['case-g27-04', 'case-g27-01', data.decisions[1].id], stale: [], invalid: [] })
   assert.deepEqual(M.restore(packet, data), state)
-  const moved = { ...data, items: data.items.map(i => i.id === 'sim-003' ? { ...i, contentVersion: changed } : i) }
-  assert.deepEqual(M.verifyPacket(packet, moved).stale, ['sim-003'])
-  assert.ok(!M.exportPacket(state, moved, day).items.some(i => i.id === 'sim-003'))
+  const moved = { ...data, items: data.items.map(i => i.id === 'case-g27-01' ? { ...i, contentVersion: changed } : i) }
+  assert.deepEqual(M.verifyPacket(packet, moved).stale, ['case-g27-01'])
+  assert.ok(!M.exportPacket(state, moved, day).items.some(i => i.id === 'case-g27-01'))
 })
 
 test('forged or damaged files are refused', async () => {
-  const M = await model, good = M.exportPacket(complete(M, signed(M.empty()), 'sim-003'), data, day)
+  const M = await model, good = M.exportPacket(complete(M, signed(M.empty()), 'case-g27-01'), data, day)
   const bend = change => { const p = JSON.parse(JSON.stringify(good)); change(p); return p }
   const invalid = change => M.verifyPacket(bend(change), data).invalid
-  assert.deepEqual(invalid(p => { p.items[0].checks = {} }), ['sim-003'], 'approval without checks')
-  assert.deepEqual(invalid(p => { delete p.items[0].reviewDate }), ['sim-003'], 'approval without a date')
-  assert.deepEqual(invalid(p => { p.items[0].verdict = 'published' }), ['sim-003'])
+  assert.deepEqual(invalid(p => { p.items[0].checks = {} }), ['case-g27-01'], 'approval without checks')
+  assert.deepEqual(invalid(p => { delete p.items[0].reviewDate }), ['case-g27-01'], 'approval without a date')
+  assert.deepEqual(invalid(p => { p.items[0].verdict = 'published' }), ['case-g27-01'])
   assert.deepEqual(invalid(p => { p.items[0].id = 'sim-999' }), ['sim-999'])
-  assert.deepEqual(invalid(p => { p.items.push(p.items[0]) }), ['sim-003'], 'duplicate')
+  assert.deepEqual(invalid(p => { p.items.push(p.items[0]) }), ['case-g27-01'], 'duplicate')
   assert.deepEqual(invalid(p => { p.decisions.push({ id: 'D01', option: 'o7', version: data.decisions[0].version }) }), ['D01'])
   for (const change of [p => { p.provenance = 'ai-generated' }, p => { p.reviewer.name = ' ' }, p => { p.format = 'v0' }, p => { p.localOnly = false }]) assert.throws(() => M.verifyPacket(bend(change), data))
   assert.throws(() => M.restore(bend(p => { p.items[0].checks = {} }), data), /invalid entries/)
@@ -110,11 +116,11 @@ test('the command line reports a file made on older content', () => {
 })
 
 test('filters combine and the overview counts match', async () => {
-  const M = await model, state = complete(M, M.empty(), 'sim-001')
+  const M = await model, state = complete(M, M.empty(), 'case-g27-01')
   const ids = f => M.select(data.items, state, f).map(i => i.id)
   assert.equal(ids({}).length, data.items.length)
   assert.deepEqual(ids({ query: 'SIM-01' }), ['sim-010', 'sim-011', 'sim-012'])
-  assert.ok(!ids({ open: true }).includes('sim-001'))
+  assert.ok(!ids({ open: true }).includes('case-g27-01'))
   assert.ok(M.select(data.items, state, { readiness: 'BLOCKED_MEDIA' }).every(i => i.state === 'BLOCKED_MEDIA'))
   assert.deepEqual(ids({ topic: 'hair', kind: 'simulation' }), ['sim-005'])
   assert.ok(M.select(data.items, state, { missing: true }).every(i => i.missing))
@@ -184,7 +190,9 @@ test('only ready items accept a positive verdict, including on import', async ()
 
 test('offline reviews age with the source and cannot silently renew an older verdict', async () => {
   const M = await model, copy = structuredClone(data), item = copy.items.find(i => i.id === 'sim-008')
-  const review = complete(M, signed(M.empty()), item.id)
+  // The visit has an open question today. Ageing is tested on the state it would have once that is settled.
+  item.state = 'READY_FOR_PHYSICIAN_REVIEW'
+  const seen = M.edit(signed(M.empty()), item, { checks: allOk(M, item) }), review = M.edit(seen, item, { verdict: 'approved', reviewDate: day })
   M.refreshCurrency(copy, '2027-01-01')
   assert.equal(copy.expiry.find(s => s.id === 'ro').status, 'expired')
   assert.equal(M.status(review, item), 'done')
