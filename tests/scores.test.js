@@ -196,7 +196,7 @@ test("mobile compact result bar stays slim, observer-driven and trilingual", () 
   const css = read("scores.css");
   assert.match(html, /id="scoreBar"/);
   assert.match(html, /viewport-fit=cover/);
-  assert.match(html, /scores\.css\?v=scores-compact-20261231/);
+  assert.match(html, /scores\.css\?v=scores-header-20261231/);
   assert.match(html, /scores-app\.js\?v=scores-compact-20261231/);
   assert.match(html, /scores-words\.js\?v=scores-compact-20261231/);
   assert.match(app, /IntersectionObserver/);
@@ -213,7 +213,11 @@ test("mobile compact result bar stays slim, observer-driven and trilingual", () 
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /body\.score-bar-on\{padding-bottom:/);
   assert.match(css, /position:fixed;top:auto;bottom:0/);
-  assert.match(read("sw.js"), /scores-compact-20261231/);
+  assert.match(css, /grid-template-areas:"brand lang theme" "links links links"/);
+  assert.match(css, /\.brand svg\{[^}]*flex-shrink:0/);
+  assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(read("sw.js"), /scores-header-20261231/);
+  assert.match(read("sw.js"), /scores\.css\?v=scores-header-20261231/);
   for (const lang of ["en", "tr", "de"]) {
     assert.equal(typeof WORDS[lang].jumpToResult, "string");
     assert.ok(WORDS[lang].jumpToResult.trim());
