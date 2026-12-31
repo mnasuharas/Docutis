@@ -150,7 +150,7 @@ function show(id, question) {
     window.scrollTo(0, 0)
   }
 }
-home.onclick = () => active ? show(null) : location.assign(location.pathname.endsWith('/sprechstunde.html') ? 'index.html' : '../../index.html')
+home.onclick = () => active ? show(null) : location.assign(location.pathname.endsWith('/consultations.html') ? 'index.html' : '../../index.html')
 language.onchange = () => {
   try { sessionStorage.setItem(key + '.language', language.value) } catch { warning = true }
   const picks = [...app.querySelectorAll('input:checked')].map(input => input.value)

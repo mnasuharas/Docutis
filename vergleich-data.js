@@ -99,7 +99,7 @@
      a:["Kutane Kleingefäßvaskulitis","Kutanöz küçük damar vasküliti","Cutaneous small-vessel vasculitis"], b:["Makulopapulöses Arzneiexanthem","Makülopapüler ilaç erüpsiyonu","Maculopapular drug eruption"],
      cues:[
        {role:"key", text:["Purpura statt Erythem","Eritem değil purpura","Purpura rather than erythema"],
-        why:["Ausgetretenes Blut lässt sich nicht wegdrücken, ein Erythem schon. Im Foto fällt der satte, scharf begrenzte Rotton auf. Sicher ist es erst nach Druck mit dem Glasspatel.","Damar dışına çıkan kan basmakla solmaz, eritem solar. Fotoğrafta koyu ve keskin sınırlı kırmızı dikkat çeker. Kesin yanıt ancak lamla bastırınca alınır.","Leaked blood does not blanch, erythema does. In a photo the deep, sharply bordered red stands out. Only pressure with a glass slide confirms it."]},
+        why:["Purpura ist nicht wegdrückbar. Die Diaskopie prüft das Abblassen, nicht die Ursache. Ein Foto zeigt diese Reaktion nicht.","Purpura basmakla solmaz. Diyaskopi solmayı değerlendirir, vaskülit tanısı koydurmaz. Bu yanıt fotoğraftan anlaşılamaz.","Purpura does not blanch. Diascopy tests blanching and cannot establish vasculitis. A still image cannot show this response."]},
        {role:"shared", text:["Kleine Flecken, die zusammenfließen","Birleşen küçük lekeler","Small spots that merge"],
         why:["Beide beginnen kleinfleckig und können konfluieren.","İkisi de küçük lekelerle başlar ve birleşebilir.","Both start with small spots and can merge."]},
        {role:"weak", text:["Lage am Bein","Bacakta yerleşim","Site on the leg"],
@@ -121,7 +121,7 @@
        {role:"key", text:["Rand und umgebende Haut","Kenar ve çevre deri","Border and surrounding skin"],
         why:["Ein livider, unterminierter Rand spricht für Pyoderma gangraenosum. Braune, verhärtete Haut am Knöchel spricht für eine venöse Ursache.","Mor ve altı oyulmuş kenar piyoderma gangrenozumu düşündürür. Ayak bileğinde kahverengi, sertleşmiş deri venöz nedeni düşündürür.","A violet, undermined border suggests pyoderma gangrenosum. Brown, indurated skin at the ankle suggests a venous cause."]},
        {role:"shared", text:["Gelblicher Belag","Sarımsı eksüda","Yellowish slough"],
-        why:["Belag gibt es bei fast jedem chronischen Ulkus.","Her iki ülser tipinde de görülebilir.","Almost every chronic ulcer has it."]},
+        why:["Belag kann bei beiden Ulkustypen vorkommen.","Her iki ülser tipinde de görülebilir.","It can occur in either type of ulcer."]},
        {role:"weak", text:["Größe des Ulkus","Ülserin büyüklüğü","Size of the ulcer"],
         why:["Beide können klein oder sehr groß sein. Das Tempo zählt mehr als die Größe.","İkisi de küçük ya da çok büyük olabilir. Büyüklük değil hız önemlidir.","Both can be small or very large. Speed matters more than size."]}],
      rows:[
@@ -234,7 +234,7 @@
        {name:["Umgebung","Çevre","Surroundings"], a:["Pigment auf dem Nagelfalz möglich (Hutchinson-Zeichen)","tırnak kıvrımında pigment olabilir (Hutchinson belirtisi)","pigment on the nail fold possible (Hutchinson sign)"], b:["abgelöster Nagel, Paronychie","ayrılmış tırnak, paronişi","lifted nail, paronychia"]},
        {name:["Zahl der Nägel","Tırnak sayısı","Number of nails"], a:["meist einer","genellikle bir","mostly one"], b:["meist einer","genellikle bir","mostly one"], same:true},
        {name:["Sicherung","Doğrulama","Confirmation"], a:["Exzisionsbiopsie der Matrix","matriksten eksizyonel biyopsi","excisional biopsy of the matrix"], b:["Kultur, Abheilung unter Behandlung","kültür, tedaviyle düzelme","culture, clearing with treatment"]}],
-     trap:["Bis zu ein Viertel der Nagelmelanome ist amelanotisch. Ein roter Knoten unter dem Nagel braucht ebenfalls eine Biopsie.","Tırnak melanomlarının dörtte bire kadarı amelanotiktir. Tırnak altındaki kırmızı nodül de biyopsi gerektirir.","Up to a quarter of nail melanomas are amelanotic. A red nodule under the nail needs a biopsy too."],
+     trap:["Auch ein amelanotisches Nagelmelanom ist möglich. Einen persistierenden oder wachsenden roten Knoten zeitnah abklären.","Tırnak melanomu pigmentsiz de olabilir. Kalıcı veya büyüyen kırmızı nodülü gecikmeden değerlendir.","Nail melanoma can lack pigment. Promptly evaluate persistent or enlarging red nodules."],
      next:["Neue oder veränderte Längsbänder bei Erwachsenen zeitnah onychoskopisch abklären. Bei Melanomverdacht fachgerecht geplante Biopsie des Ursprungsortes.","Erişkinde yeni veya değişen boyuna bantları gecikmeden onikoskopiyle değerlendir. Melanom şüphesinde lezyonun kökenine göre uzman tarafından biyopsi planlanır.","Promptly assess new or changing longitudinal bands in adults with onychoscopy. If melanoma is suspected, arrange specialist biopsy directed at the lesion origin."],
      refs:["num-review","lm-review","green-nail"],
      trials:[

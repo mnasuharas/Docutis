@@ -13,7 +13,7 @@ The table below is built from [`image-registry.json`](image-registry.json). To a
 
 <!-- image-table:start - built by scripts/image-registry.js, do not edit by hand -->
 
-Total third-party raster media files catalogued: **759**.
+Total third-party raster media files catalogued: **758**.
 
 | File | Module | Author / Attribution | License | Source | Changes |
 | --- | --- | --- | --- | --- | --- |
