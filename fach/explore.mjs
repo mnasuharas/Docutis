@@ -88,8 +88,7 @@ function topicRow(x, q) {
 </div>`
 }
 
-export function dailyPreview(all, minutes) {
-  const recommended = plan(all, Math.floor(minutes * 1.5))
+export function dailyPreview(all, minutes, recommended = plan(all, Math.floor(minutes * 1.5))) {
   const questionCount = recommended.length
   const topicIds = [...new Set(recommended.map((item) => item.topic))]
   const topicCount = topicIds.length
@@ -106,7 +105,7 @@ export function dailyPreview(all, minutes) {
   }
 }
 
-export function dashboard(all, minutes, resume) {
+export function dashboard(all, minutes, resume, recommendation) {
   const available = all.filter((x) => x.rows.length)
   const practiced = available.filter((x) => x.used)
   const skills = available.flatMap((x) => x.skills)
@@ -114,7 +113,7 @@ export function dashboard(all, minutes, resume) {
   const total = skills.length
   const pc = computeProgressPercent(n, total)
   const pcText = formatProgressPercent(n, total)
-  const preview = dailyPreview(all, minutes)
+  const preview = dailyPreview(all, minutes, recommendation)
   const { recommended, questionCount, topicIds, topicCount, isMixed, firstQuestion: q, firstTopic: qTopic } = preview
   const unique = topicIds.slice(0, 3)
   const dueCount = skills.reduce((sum, x) => sum + x.ready, 0)

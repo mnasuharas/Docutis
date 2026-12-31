@@ -7,6 +7,8 @@ import { overview, plan, repository } from './engine.mjs'
 import { l, t, lang, btn, esc } from './ui.mjs'
 import { dashboard, detail, explorer, list, scope, filters, priorities, matches } from './explore.mjs'
 import { clock, expired, remaining, result, simulation, submitQuestion } from './simulation.mjs'
+import { adaptivePlan } from './adaptive/planner.mjs?v=41'
+import { followUp } from './adaptive/transfer.mjs?v=41'
 import { buildExam, createSession, examStep, setConfidence, track } from './exam-engine.mjs'
 import { clearExamHistory, getExamHistory, recentIds, saveExam } from './exam-history.mjs'
 import { reviews, exams, exercise, summary, correct, order } from './session.mjs'
@@ -41,6 +43,8 @@ const confirmReplace = () =>
       'Pausierte Sitzung beenden? Eine unvollständige Kurzprüfung wird verworfen.|Ara verdiğin oturum kapatılsın mı? Yarım kalan kısa sınav silinir.|End the paused session? An incomplete short exam will be discarded.',
     ),
   )
+// The home card and the session use the same plan.
+const daily = () => adaptivePlan(all, Math.floor(minutes * 1.5), { history: getExamHistory(storage) }).questions
 function footer() {
   return `<footer class="ft-footer">
   <p class="ft-disclaimer">${esc(l('draft'))}</p>
@@ -105,7 +109,7 @@ function render() {
   }
   const dueBadge = all.flatMap((tItem) => tItem.skills).reduce((sum, sk) => sum + sk.ready, 0)
   const body = {
-    home: () => dashboard(all, minutes, s),
+    home: () => dashboard(all, minutes, s, daily()),
     topics: () => explorer(all),
     review: () => reviews(all),
     exam: () => exams(all, s) + (getExamHistory(storage).length ? `<a class="button ft-btn-secondary" href="#history">${esc(t('Prüfungsverlauf|Sınav geçmişi|Exam history'))}</a>` : ''),
@@ -229,6 +233,7 @@ function begin(mode, rows) {
   if (db.data.session && !confirmReplace()) return
   const run = window.DOCUTIS_HISTORY.token()
   db.data.session = { mode, run, index: 0, queue: rows.map(({ id, rev }) => ({ id, rev })) }
+  if (mode === 'daily') db.data.session.planned = rows.length
   db.save()
   navigate('run')
 }
@@ -362,10 +367,12 @@ function answer(action, arg, s) {
       if (
         arg === 'wrong' &&
         !q.oral &&
-        !['exam', 'sim'].includes(s.mode) &&
-        s.queue.filter((r) => r.id === q.id).length === 1
+        !['exam', 'sim'].includes(s.mode)
       ) {
-        s.queue.push({ id: q.id, rev: q.rev })
+        // See fach/adaptive/transfer.mjs. Only mixed daily sessions have a planned length.
+        const { question, swap } = followUp(q, all, s.queue, s.index, { planned: s.planned })
+        if (swap) s.queue[swap.index] = { id: swap.question.id, rev: swap.question.rev }
+        if (question) s.queue.push({ id: question.id, rev: question.rev })
       }
       if (s.mode === 'exam') return answer('next', '', s)
     }
@@ -478,7 +485,7 @@ main.onclick = (event) => {
       main.querySelector('[data-act="min:' + arg + '"]')?.focus()
       break
     case 'daily':
-      begin('daily', plan(all, Math.floor(minutes * 1.5)))
+      begin('daily', daily())
       break
     case 'resume':
       navigate('run')

@@ -42,6 +42,8 @@ function readSession(s, bank, now) {
     run: s.run,
     mode: s.mode,
     index: s.index,
+    // Sessions saved before adaptive practice v4.1 have no planned length.
+    ...(s.mode === 'daily' && Number.isInteger(s.planned) && s.planned > 0 && s.planned <= s.queue.length ? { planned: s.planned } : {}),
     queue: s.queue.map(({ id, rev, pick, revealed, rating }) => {
       const q = bank.get(id)
       // A committed choice decides, not a stored verdict.
