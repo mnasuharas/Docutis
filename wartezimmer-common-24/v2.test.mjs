@@ -73,3 +73,26 @@ for(const [index,d] of simulations.entries()){
     assert.equal(viewFor(d,state,'en').report.documentation.de.history.length,0)
   })
 }
+
+test('coexistence with all twelve V2 originals, reachable conditional facts and delayed decisions',async()=>{
+  const format=url(source('simulations/format').replace('../shared/contract.mjs',contract))
+  const original=await Promise.all(Array.from({length:12},async(_,i)=>{
+    const name='simulations/sim-'+String(i+1).padStart(3,'0')
+    return (await import(url(source(name).replace('./format.mjs',format)))).default
+  }))
+  assert.equal(validatePack([...original,...simulations]).length,36)
+  for(const d of simulations){
+    const opened=course(replay,d,{wanted:id=>id!=='q05',stop:'waiting'})
+    const state=replay(d,opened,0)
+    assert.ok(!state.asked.includes('q12'))
+    const seen=viewFor(d,state,'de')
+    assert.ok(!JSON.stringify(seen).includes(d.history.find(q=>q.id==='q12').answer.de))
+    const log=course(replay,d,{wanted:id=>id!=='q06',stop:'waiting'})
+    const commitIndex=log.findIndex(e=>e.step==='d02')
+    log.splice(commitIndex+1,0,{type:'ask',id:'q06'})
+    const final=[...log,{type:'resume'},{type:'commit',step:'d04',picks:['a01'],confidence:null,day:0}]
+    const after=viewFor(d,replay(d,final,0),'de')
+    assert.equal(after.steps[1].options.find(o=>o.id==='a01').grade,'incomplete')
+    assert.ok(after.report.history.used.find(q=>q.id==='q06').late)
+  }
+})

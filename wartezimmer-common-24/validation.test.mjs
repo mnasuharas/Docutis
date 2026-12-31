@@ -95,3 +95,12 @@ test('rejections cannot silently re-enter, scope pinned and sources mapped',()=>
   assert.ok(rejected.find(x=>x.pmcid==='PMC13811322').duplicateScreen.near.some(([name,d])=>name.includes('case-63')&&d===0))
   assert.equal(rejected.find(x=>x.pmcid==='PMC13162472').duplicateScreen.metadata['9e7b0a789a1721d96ba071fdda75f8e75d80739a4c837809e173f1f0f185dc23'],'acquisition-ledger.js')
 })
+
+test('panel windows have independent fingerprints and all hits explicitly held',()=>{
+  const panels=read('panel-checks').results
+  assert.deepEqual(Object.keys(panels),images.map(x=>x.id))
+  for(const x of images)assert.equal(panels[x.id].sourceDigest,x.sha256)
+  const hits=Object.entries(panels).filter(([,x])=>x.near.length)
+  assert.deepEqual(hits.map(([id])=>id),['sim-738'])
+  assert.match(hits[0][1].near[0][0],/PMC4230257_seq4/)
+})

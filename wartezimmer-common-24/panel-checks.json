@@ -1,0 +1,124 @@
+{
+  "method": "Reviewer-estimated panel layout windows, greyscale 64-bit horizontal dHash and mirror, Hamming distance <=9. Compared to repository and previous windows. These hashes cannot exclude other crops, visits or angles.",
+  "results": {
+    "sim-721": {
+      "dhash": "bffffeece9f1e2c4",
+      "mirror": "020080c86070b8dc",
+      "near": [],
+      "sourceDigest": "d69ae0ea6a0f27021ca8e06f954870383087431ff6ba679e6c3eb911214ad20b"
+    },
+    "sim-722": {
+      "dhash": "918081058786cb8f",
+      "mirror": "76fe7e1f1e9e2c0e",
+      "near": [],
+      "sourceDigest": "89beedc1af8f0ccc0833e95a6d98edaaea188a670345d693bee6525062ab0a14"
+    },
+    "sim-723": {
+      "dhash": "f0f0e8d48cd4b296",
+      "mirror": "f0f0e8d4ced4b296",
+      "near": [],
+      "sourceDigest": "87388b320738fe07668e7b04426dd4091a5b9b28a4b349bf326884f57d3764ab"
+    },
+    "sim-724": {
+      "dhash": "4363675f1e1c7961",
+      "mirror": "3d19190587c76179",
+      "near": [],
+      "sourceDigest": "15fcd69cf6837e2b065bf0f1ab5f3a1943ab8d50a3fb5d0655c96f71142e2b52"
+    },
+    "sim-727": {
+      "dhash": "00c0c07010121080",
+      "mirror": "fffcf8f1f7b7f7fe",
+      "near": [],
+      "sourceDigest": "f69ccefed32159b84f8110dcf57a69fd35fea1bbc06069946b21d05e017f639e"
+    },
+    "sim-728": {
+      "dhash": "7b79f07c5c78f1f5",
+      "mirror": "2161f0c1c5e17050",
+      "near": [],
+      "sourceDigest": "35be0a37202769b0a30068950feeb8eed1a1091240ed4294db03d3ae87bb14cb"
+    },
+    "sim-729": {
+      "dhash": "5fc4c4c49807ec58",
+      "mirror": "05dcdcdce61fc8e1",
+      "near": [],
+      "sourceDigest": "9f6a52932493dc2548e5cdc104ed937cfb0a5b5abeea7785932f93177c5ce9c9"
+    },
+    "sim-730": {
+      "dhash": "8080c0e0f0ccec31",
+      "mirror": "fefefcf8f0ccc873",
+      "near": [],
+      "sourceDigest": "73527a1a20ebe30638fb46f63f9bec7035017b7094ec28ddd2979286d6ea3b3b"
+    },
+    "sim-732": {
+      "dhash": "c1a1e1e0c1d1c161",
+      "mirror": "7c7a78f878747c79",
+      "near": [],
+      "sourceDigest": "42e2663fa2fbcf3a40453e31104f8b83c321eb4b275bfbc3b2d20cbc403463cd"
+    },
+    "sim-733": {
+      "dhash": "1333bb1f0f1d1d1d",
+      "mirror": "373322070f434747",
+      "near": [],
+      "sourceDigest": "6433a731122753adf4b1a386985314edfe07ec5b13833bdb789550f943779021"
+    },
+    "sim-734": {
+      "dhash": "6d6f6b6d7d737354",
+      "mirror": "49092949413131d5",
+      "near": [],
+      "sourceDigest": "53bde212c42723cb827996bbd05b5a6640a0af85471f6130d0c524605799451f"
+    },
+    "sim-735": {
+      "dhash": "0903051333134179",
+      "mirror": "6f3d1f3533372d61",
+      "near": [],
+      "sourceDigest": "c72f83003155edbbedea3e3f30dd72cc38ca2d8a125bc9e9af950b02c1ad1eed"
+    },
+    "sim-736": {
+      "dhash": "cbc8d0c9c9c96acc",
+      "mirror": "2cecf46c6c6ca9cc",
+      "near": [],
+      "sourceDigest": "5a41989327727631245d96ee76064c6c89a5af9dd44b5802f5e6e3fe051cce40"
+    },
+    "sim-738": {
+      "dhash": "31313133333333f3",
+      "mirror": "7373333333333030",
+      "near": [
+        [
+          "assets/media/insitu-clues/PMC4230257_seq4.jpg@a44a1e37",
+          9
+        ]
+      ],
+      "sourceDigest": "8902adeb552ee07ba93d7c997cd8aff9ef6df20e594a983c1b0dab52c3713fdd"
+    },
+    "sim-740": {
+      "dhash": "816fc6f1b92e2626",
+      "mirror": "7e099c70628b9b9b",
+      "near": [],
+      "sourceDigest": "8be54a3e5dc112abe1926fe11ed080045e5ded7b39d7c5e9e7eb22639455e292"
+    },
+    "sim-741": {
+      "dhash": "97f7b79f8b8fc4f4",
+      "mirror": "161012062e0edcd0",
+      "near": [],
+      "sourceDigest": "541adcabe83349cd91d39c68fd7c023d447e8ef0b7633524a8ebe2948e93895d"
+    },
+    "sim-742": {
+      "dhash": "a9cd173333338ee8",
+      "mirror": "2a4c073333338ee8",
+      "near": [],
+      "sourceDigest": "5bfb7c5bf0de20ec7c6713eec9f353f043ece82feb2acd8ba5873ed589e498be"
+    },
+    "sim-743": {
+      "dhash": "fa7aeeee64787c7c",
+      "mirror": "20a18888d9c1c1c1",
+      "near": [],
+      "sourceDigest": "68e84a9af1787e69fa9fefd8a4da9f557f44fe21f255b9886821146a6cadbd24"
+    },
+    "sim-744": {
+      "dhash": "c643434b4bcbc3e3",
+      "mirror": "9c3d3d2d242c3c38",
+      "near": [],
+      "sourceDigest": "4cf87686a9ad3bebc4a62ed74bb3b172cb0520b4acfd78319fa5e7f035606e9a"
+    }
+  }
+}
