@@ -1,7 +1,7 @@
 // Sprechstunde interface. Safe to import in Node: no page or storage access at the top level.
 // Renders only the projected model from shared/contract.mjs viewFor(). The caller owns events, storage and navigation.
 import { confidence } from '../shared/contract.mjs'
-import { themes, words } from './labels.mjs'
+import { tables, themes, words } from './labels.mjs'
 
 const paths = {
   back: 'M12.5 4 6.5 10l6 6', next: 'M7.5 4l6 6-6 6', down: 'M4 7.5l6 6 6-6', plus: 'M10 4v12M4 10h12', check: 'M4 10.5l4 4 8-9', minus: 'M5 10h10', cross: 'M5 5l10 10M15 5L5 15',
@@ -170,7 +170,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
       return [risk.length ? [h('h3', { class: 'is-safety' }, w('missedSafety')), lines(risk)] : null, rest.length ? [h('h3', null, w('missed')), lines(rest)] : null, part.missed.length ? null : h('p', { class: 'sp-muted' }, w('nothingMissed')), part.used.length ? [h('h3', null, w(done)), lines(part.used)] : null] }
     const gapCount = part => part.missed.length ? h('span', { class: 'sp-count' + (part.missed.some(x => x.safety) ? ' is-safety' : '') }, part.missed.length + ' ' + w('missed').toLocaleLowerCase(model.lang)) : h('span', { class: 'sp-count' }, icon('check'))
     const paper = (l, own) => { const d = r.documentation[l]; return h('div', { class: 'sp-paper', lang: l }, own ? h('p', { class: 'sp-label' }, w('docOwn')) : null,
-      ['history', 'exam', 'tests', 'assessment', 'plan', 'followup', 'unasked', 'unexamined'].filter(k => d[k].length || ['history', 'exam'].includes(k)).map(k => h('div', { class: k.startsWith('un') ? 'sp-paper-gap' : null }, h('h4', null, w.doc(k, l)), h('p', null, d[k].length ? d[k].map(s => s.replace(/[.]$/, '')).join(k === 'unasked' ? ' ' : '; ') + (k === 'unasked' ? '' : '.') : '—')))) }
+      ['history', 'medication', 'exam', 'tests', 'assessment', 'plan', 'followup', 'review', 'unasked', 'unexamined'].filter(k => d[k].length || ['history', 'exam'].includes(k)).map(k => h('div', { class: k.startsWith('un') ? 'sp-paper-gap' : null }, h('h4', null, w.doc(k, l)), h('p', null, d[k].length ? (k === 'unasked' ? d[k].map(x => tables.topic[x][{ de: 0, tr: 1, en: 2 }[l]]).join(', ') : d[k].map(s => s.replace(/[.]$/, '')).join('. ')) + '.' : '–')))) }
     const poor = model.steps.flatMap(s => s.options.filter(o => s.picks.includes(o.id) && o.grade === 'unsafe'))
     return h('div', { class: 'sp-report' },
       h('header', null, h('p', { class: 'sp-eyebrow' }, w('report')), h('h1', { 'data-key': 'step', tabindex: '-1' }, r.takeaway.text), h('p', { class: 'sp-foot' }, w('objective') + ': ' + r.objective + ' ' + r.second)),

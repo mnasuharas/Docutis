@@ -1,465 +1,390 @@
 {
- "schemaVersion": 1,
- "baseCommit": "c27fafb6f36014c73fd0a9171ed35650a3557227",
- "note": "Wording before this audit, changed fields only. An empty text means the field is new.",
+ "schemaVersion": 2,
+ "baseCommit": "a844092ed5e7f2939fd684cdb666647c63e105f0",
+ "note": "Wording of version 1 next to the closest passage of version 2. The visits were rebuilt, so this shows the change in substance and is not a line by line correction.",
  "visits": {
   "sim-001": {
-   "result": {
-    "de": "Komedonen sprechen für Akne. Brennen kann zusätzlich auf eine Reizung hinweisen. Ohne Wirkstoff und verlässliche Anwendungsdauer bleibt Therapieversagen offen. Wirkung zeigt sich oft erst nach sechs bis acht Wochen.",
-    "tr": "Komedonlar akneyi destekliyor. Yanma eşlik eden tahrişten kaynaklanabilir. Etken madde ve düzenli kullanım süresi bilinmeden tedavi başarısız denemez. Etki çoğu zaman altı ila sekiz haftada fark edilir.",
-    "en": "Comedones favour acne. Irritation may coexist. Without the ingredient and duration of consistent use, failure is hard to judge. Improvement often takes six to eight weeks to become noticeable."
+   "opening": {
+    "de": "Mit 19 immer noch Pickel, trotz Gel.",
+    "tr": "19 yaşındayım, jel kullanıyorum ama hâlâ sivilcelerim var.",
+    "en": "I’m 19 and still breaking out despite using a gel."
    },
-   "reasons.r01": {
-    "de": "Die tatsächliche Anwendung ist entscheidend.",
-    "tr": "Ürünün nasıl kullanıldığı önemli.",
-    "en": "Actual use matters here."
+   "report.summary.text": {
+    "de": "Komedonen sprechen für Akne. Das Brennen kann zusätzlich auf eine Reizung hinweisen. Zwei Abende pro Woche nur auf einzelnen Stellen belegen noch kein Therapieversagen. Topika gehören auf das gesamte zu Akne neigende Areal, der Erfolg wird nach etwa zwölf Wochen beurteilt. Der Wirkstoff ist noch unbekannt.",
+    "tr": "Komedonlar akneyi destekler. Yanma, eşlik eden tahrişe bağlı olabilir. Haftada iki akşam yalnızca birkaç noktaya sürmek tedavinin başarısız olduğunu göstermez. Topikal ilaç akneye yatkın bölgenin tamamına uygulanır, yanıt yaklaşık on iki haftada değerlendirilir. Etken madde henüz bilinmiyor.",
+    "en": "Comedones favour acne. The stinging may point to additional irritation. Two evenings a week on single spots do not show that treatment has failed. Topicals belong on the whole acne-prone area and response is judged at about twelve weeks. The ingredient is still unknown."
    },
-   "oberarzt.1": {
-    "de": "Wie fragen Sie nach Pausen ohne Vorwurf?",
-    "tr": "Ara vermeyi yargılamadan nasıl sorarsınız?",
-    "en": "How would you ask about missed applications without blame?"
+   "report.exam.text": {
+    "de": "Gesicht: offene und geschlossene Komedonen, einzelne entzündliche Papeln, trockene Wangen. Narben nicht dokumentiert. Anamnestisch Gel nur punktuell angewendet, Brennen, Vermeiden von Fotos.",
+    "tr": "Yüz: açık ve kapalı komedonlar, birkaç inflamatuvar papül, yanaklarda kuruluk. İz varlığı kaydedilmemiş. Öyküde jelin yalnızca lezyonlara sürülmesi, yanma ve fotoğraftan kaçınma.",
+    "en": "Face: open and closed comedones, scattered inflammatory papules, dry cheeks. Scarring not recorded. By history, gel applied to spots only, stinging, avoids photos."
    },
-   "oberarzt.2": {
-    "de": "Was würde Ihre Schwelle zur Überweisung senken?",
-    "tr": "Hangi bulgu sevki öne çeker?",
-    "en": "What would lower your threshold for referral?"
+   "report.medication.text": {
+    "de": "Welcher Wirkstoff ist es? Klären Sie bei Retinoiden Schwangerschaft, Kinderwunsch und Stillzeit. Welche Routine ist verträglich? Wie beurteilen Sie nach zwölf Wochen Anwendung, Wirkung und Lebensqualität?",
+    "tr": "Etken madde hangisi? Retinoid söz konusuysa gebelik, gebelik planı ve emzirmeyi sorgulayın. Hangi uygulama düzeni tolere edilir? On ikinci haftada kullanımı, yanıtı ve yaşam kalitesini nasıl değerlendirirsiniz?",
+    "en": "Which ingredient is it? For retinoids, ask about pregnancy, plans for pregnancy and breastfeeding. Which routine is tolerable? How will you judge use, response and quality of life at twelve weeks?"
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.changes.text": {
+    "de": "Narben zu verhindern ist ein eigenes Therapieziel. Auch bei wenigen Papeln spricht das für eine frühere Überprüfung der Therapie.",
+    "tr": "İz oluşumunu önlemek başlı başına bir tedavi hedefidir. Papül sayısı az olsa da tedavinin daha erken gözden geçirilmesini destekler.",
+    "en": "Preventing scars is a treatment goal in its own right. Even with few papules it supports an earlier review of treatment."
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
-   },
-   "whatIf.discussion": {
-    "de": "Dann gewinnt die fachärztliche Mitbeurteilung an Gewicht, auch bei wenigen Papeln.",
-    "tr": "Az papül olsa bile dermatoloji değerlendirmesi daha önemli hale gelir.",
-    "en": "Scarring strengthens the case for specialist review even with few papules."
-   },
-   "befund": {
-    "de": "Gesicht mit Komedonen und Papeln. Punktuelle Gelanwendung, Brennen, psychosoziale Belastung.",
-    "tr": "Yüzde komedon ve papüller. Bölgesel jel kullanımı, yanma ve psikososyal etkilenme mevcut.",
-    "en": "Facial comedones and papules. Intermittent spot application, stinging and social distress."
-   },
-   "therapy": {
-    "de": "Welcher Wirkstoff? Bei topischen Retinoiden Schwangerschaft oder Kinderwunsch klären. Welche Routine wäre verträglich und wie besprechen Sie Anwendung und Wirkung nach zwölf Wochen?",
-    "tr": "Etken madde nedir? Topikal retinoid söz konusuysa gebelik ve gebelik planını sorgulayın. Hangi uygulama sürdürülebilir? On ikinci haftada kullanımı ve etkiyi nasıl değerlendirirsiniz?",
-    "en": "What is the ingredient? Check pregnancy and plans for pregnancy if topical retinoids are under consideration. What routine is tolerable and how will use and response be reviewed at twelve weeks?"
+   "report.reconsider.text": {
+    "de": "Welche Befunde würden eher zu Rosazea oder perioraler Dermatitis passen?",
+    "tr": "Hangi bulgular rozase veya perioral dermatitle daha uyumlu olurdu?",
+    "en": "Which findings would fit rosacea or perioral dermatitis better?"
    }
   },
   "sim-002": {
-   "exam": {
-    "de": "Beidseits schuppende Fingerrücken, Rhagaden an den Fingerkuppen, diskretes Erythem der Handgelenke.",
-    "tr": "Her iki el parmak sırtında skuam, parmak uçlarında ragad, el bileklerinde hafif eritem.",
-    "en": "Scaly dorsal fingers bilaterally, fingertip fissures and faint wrist erythema."
+   "opening": {
+    "de": "Beim Greifen reißen mir die Finger auf.",
+    "tr": "Bir şey tutarken parmaklarım çatlıyor.",
+    "en": "My fingers split when I grip things."
    },
-   "result": {
-    "de": "Chronisches Handekzem passt. Feuchtarbeit kann irritieren, eine Kontaktallergie kann hinzukommen. Nach fünf Monaten ist die Epikutantestung angezeigt. Erst der Abgleich mit den Produkten klärt die Relevanz einer Sensibilisierung.",
-    "tr": "Kronik el egzaması olası. Islak iş tahrişe yol açabilir, temas alerjisi eşlik edebilir. Beş aylık seyir yama testi endikasyonudur. Duyarlanmanın klinik önemi kullanılan ürünlerle karşılaştırılarak değerlendirilir.",
-    "en": "Chronic hand eczema fits. Wet work can irritate and contact allergy may coexist. Five months of disease warrants patch testing. Sensitisation needs to be matched to actual product exposure."
+   "report.summary.text": {
+    "de": "Der Befund passt zu einem chronischen Handekzem. Feuchtarbeit kann irritieren, eine Kontaktallergie kann hinzukommen. Bei einem Verlauf über drei Monate soll epikutan getestet werden. Ob eine Sensibilisierung relevant ist, zeigt erst der Abgleich mit den verwendeten Produkten.",
+    "tr": "Bulgular kronik el egzaması ile uyumlu. Islak iş tahriş edebilir, temas alerjisi eşlik edebilir. Yakınmalar üç aydan uzun sürüyorsa yama testi yapılmalıdır. Saptanan duyarlanmanın önemi ancak kullanılan ürünlerle karşılaştırılınca anlaşılır.",
+    "en": "The findings fit chronic hand eczema. Wet work can irritate and contact allergy may coexist. When the course exceeds three months, patch testing should be done. Whether a sensitisation is relevant only becomes clear when it is matched to the products in use."
    },
-   "oberarzt.1": {
-    "de": "Welche Produktlisten brauchen Sie?",
-    "tr": "Hangi ürün listeleri gerekir?",
-    "en": "Which product lists would you request?"
+   "report.exam.text": {
+    "de": "Hände beidseits: Schuppung der Fingerrücken, Rhagaden der Fingerkuppen, diskretes Erythem der Handgelenke. Füße nicht dokumentiert. Anamnestisch seit fünf Monaten bei beruflicher Feuchtarbeit. Genese offen.",
+    "tr": "Eller, iki taraflı: parmak sırtlarında skuam, parmak uçlarında ragadlar, el bileklerinde hafif eritem. Ayaklar kaydedilmemiş. Öyküde beş aydır süren yakınma ve mesleki ıslak iş. Etiyoloji belirsiz.",
+    "en": "Both hands: scaling of the dorsal fingers, fingertip fissures, faint wrist erythema. Feet not recorded. By history, five months’ duration with occupational wet work. Cause unresolved."
    },
-   "oberarzt.2": {
-    "de": "Wie prüfen Sie die berufliche Relevanz einer Sensibilisierung?",
-    "tr": "Duyarlanmanın işle ilişkisini nasıl araştırırsınız?",
-    "en": "How would you assess occupational relevance?"
+   "report.medication.text": {
+    "de": "Welches Handschuhmaterial passt zu den Stoffen im Salon und zu möglichen Allergien? Wann wird gewechselt und helfen Baumwollunterziehhandschuhe? Wie dokumentieren Sie neue Rhagaden bis zur Kontrolle?",
+    "tr": "Hangi eldiven malzemesi salondaki maddelere ve olası alerjilere uygun? Ne zaman değiştirilmeli, altına pamuklu eldiven giymek yararlı olur mu? Kontrole kadar yeni ragadlar nasıl kaydedilir?",
+    "en": "Which glove material suits the salon products and possible allergies? When are gloves changed, and would cotton liners help? How will new fissures be recorded until review?"
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.changes.text": {
+    "de": "Fußbefall kommt auch beim Handekzem vor. Eine Mykose sollte trotzdem ausgeschlossen werden, besonders wenn nur eine Hand betroffen ist.",
+    "tr": "El egzamasında ayak tutulumu da görülebilir. Yine de mantar enfeksiyonu dışlanmalıdır, özellikle tek el tutulmuşsa.",
+    "en": "Foot involvement also occurs in hand eczema. A fungal infection should still be excluded, especially when only one hand is affected."
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
-   },
-   "whatIf.discussion": {
-    "de": "Eine Mykose rückt in die Differenzialdiagnose. Hände und Füße gemeinsam beurteilen.",
-    "tr": "Mantar enfeksiyonu ayırıcı tanıda öne çıkar. El ve ayaklar birlikte değerlendirilmeli.",
-    "en": "A fungal cause deserves consideration. Assess hands and feet together."
-   },
-   "befund": {
-    "de": "Seit fünf Monaten beidseitige Handdermatitis mit Rhagaden bei beruflicher Feuchtarbeit. Genese offen.",
-    "tr": "Mesleki ıslak iş öyküsüyle birlikte beş aydır iki elde ragadlı dermatit. Etiyoloji belirsiz.",
-    "en": "Bilateral fissured hand dermatitis for five months with occupational wet work. Cause unresolved."
-   },
-   "therapy": {
-    "de": "Welche Unverträglichkeiten schränken die Handschuhwahl ein? Wann ist ein Wechsel möglich und wie dokumentieren Sie neue Rhagaden bis zur Kontrolle?",
-    "tr": "Hangi intoleranslar eldiven seçimini kısıtlıyor? Vardiyada ne zaman değiştirilebilir? Kontrole kadar yeni çatlaklar nasıl kaydedilir?",
-    "en": "Which sensitivities limit glove choice? When can gloves be changed and how will new fissures be tracked until review?"
+   "report.reconsider.text": {
+    "de": "Wann leiten Sie mit Einverständnis das Hautarztverfahren ein?",
+    "tr": "Almanya’daki mesleki deri hastalığı bildirimini (Hautarztverfahren) hasta onayıyla ne zaman başlatırsınız?",
+    "en": "When would you start the German occupational skin disease procedure (Hautarztverfahren) with the patient’s consent?"
    }
   },
   "sim-003": {
-   "result": {
-    "de": "Eine Tinea corporis ist möglich, ein nummuläres Ekzem bleibt denkbar. Steroide können die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Eine mykologische Probe kann die Einordnung ändern.",
-    "tr": "Tinea korporis ve nümmüler egzama düşünülebilir. Steroidler tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Mikolojik örnek ayrımda yardımcı olabilir.",
-    "en": "Both tinea corporis and discoid eczema could explain the plaque. Steroids can obscure typical scaling. Contact does not prove transmission. Mycological sampling could clarify the distinction."
+   "opening": {
+    "de": "Der Fleck am Unterarm wird breiter.",
+    "tr": "Ön kolumdaki leke genişliyor.",
+    "en": "The patch on my forearm is spreading."
    },
-   "oberarzt.2": {
-    "de": "Wie wirkt sich die unbekannte Wirkstärke auf Ihre Einschätzung aus?",
-    "tr": "Kremin gücünü bilmemek yorumunuzu nasıl etkiler?",
-    "en": "How does uncertainty about steroid potency affect your interpretation?"
+   "report.summary.text": {
+    "de": "Randständige Schuppung und Ausbreitung lenken den Verdacht auf eine Tinea corporis. Ein nummuläres Ekzem bleibt möglich. Das Kortison kann die typische Schuppung verschleiern. Der Kontakt beweist keine Übertragung. Die mykologische Untersuchung klärt, ob eine antimykotische Behandlung begründet ist.",
+    "tr": "Kenardaki skuam ve lezyonun genişlemesi tinea korporis şüphesini öne çıkarır. Nümmüler egzama yine de olasıdır. Kortizon tipik skuamı maskeleyebilir. Temas bulaşı kanıtlamaz. Antifungal tedavinin gerekli olup olmadığını mikolojik inceleme gösterir.",
+    "en": "Peripheral scale and spread raise suspicion of tinea corporis. Discoid eczema remains possible. The steroid can mask the typical scale. Contact does not prove transmission. Mycology shows whether antifungal treatment is justified."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.exam.text": {
+    "de": "Unterarm einseitig, Seite nicht dokumentiert: anuläre Plaque mit randständiger Schuppung und blasserem Zentrum. Übriges Integument nicht dokumentiert. Anamnestisch Kortisoncreme unbekannter Stärke. Mykologie ausstehend.",
+    "tr": "Ön kol, tek taraflı, taraf kaydedilmemiş: kenarı skuamlı, ortası daha soluk anüler plak. Diğer deri alanları kaydedilmemiş. Öyküde gücü bilinmeyen kortizonlu krem. Mikoloji sonucu yok.",
+    "en": "Forearm, unilateral, side not recorded: annular plaque with peripheral scale and a paler centre. Remaining skin not recorded. By history, steroid cream of unknown strength. Mycology outstanding."
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.medication.text": {
+    "de": "Welche Kombinationscremes enthalten Steroide? Wie lassen sich Fehlanwendung und gemeinsame Nutzung von Handtüchern vermeiden? Wann kontrollieren Sie die Ausdehnung?",
+    "tr": "Hangi kombine kremler steroid içeriyor? Yanlış kullanımı ve ortak havlu kullanımını nasıl önlersiniz? Yayılımı ne zaman kontrol edersiniz?",
+    "en": "Which combination creams contain steroids? How could misuse and shared towels be avoided? When would you reassess spread?"
    },
-   "whatIf.discussion": {
-    "de": "Kopfhautbefall braucht eine eigene Abklärung. Die Behandlungsmöglichkeiten unterscheiden sich von denen am Arm.",
-    "tr": "Saçlı deri ayrıca değerlendirilmeli. Tedavi seçenekleri koldakinden farklıdır.",
-    "en": "Scalp involvement merits separate assessment because management differs from that of arm lesions."
+   "report.changes.text": {
+    "de": "Kopfhautbefall braucht eine eigene Abklärung. Eine Tinea capitis wird systemisch und zusätzlich topisch behandelt.",
+    "tr": "Saçlı deri ayrıca değerlendirilmelidir. Tinea kapitiste sistemik tedaviye topikal tedavi eklenir.",
+    "en": "Scalp involvement needs its own work-up. Tinea capitis is treated systemically with additional topical therapy."
    },
-   "befund": {
-    "de": "Anuläre Plaque am Unterarm, peripher schuppend. Topische Steroidexposition, Mykose ungeklärt.",
-    "tr": "Ön kolda periferik skuamlı anüler plak. Topikal steroid öyküsü var, mikoz henüz doğrulanmadı.",
-    "en": "Annular forearm plaque with peripheral scale. Prior topical steroid use. Fungal cause unconfirmed."
+   "report.reconsider.text": {
+    "de": "Wo entnehmen Sie Schuppen und warum dort?",
+    "tr": "Skuam örneğini nereden alırsınız, neden?",
+    "en": "Where would you take the scale sample, and why there?"
    }
   },
   "sim-004": {
-   "complaint": {
-    "de": "Fiktiver Lehrfall · Die kleinen Stellen stören mich bei der Arbeit.",
-    "tr": "Kurgusal eğitim vakası · Küçük lekeler işimi zorlaştırıyor.",
-    "en": "Hypothetical teaching case · These small patches interfere with work."
+   "opening": {
+    "de": "Die kleinen Stellen stören mich bei der Arbeit.",
+    "tr": "Derimdeki bu küçük yerler işimi zorlaştırıyor.",
+    "en": "These small patches interfere with work."
    },
-   "result": {
-    "de": "Ellenbogen und Nägel passen zu Psoriasis. An den Fingern ist auch ein Handekzem möglich. Vor der Einstufung fehlen Gesamtausdehnung und Lebensqualität. Funktionell wichtige Areale können trotz kleiner Fläche schwer wiegen.",
-    "tr": "Dirsek ve tırnak bulguları psoriazisi destekler. Parmaklarda el egzaması da olabilir. Toplam alan ve yaşam kalitesi değerlendirilmeden şiddet belirlenemez. Küçük bir tutulum işlevi ciddi etkileyebilir.",
-    "en": "Elbows and nails suggest psoriasis. Hand eczema could contribute to the fissures. Overall extent and quality of life still need assessment. A small area can carry a high functional burden."
+   "report.summary.text": {
+    "de": "Ellenbogen und Nägel passen zu Psoriasis. An den Fingern kann zusätzlich ein Handekzem bestehen. Für die Einstufung fehlen Gesamtausdehnung und Lebensqualität. Auch eine kleine Fläche kann als mittelschwer bis schwer gelten, wenn sichtbare Areale, Handflächen oder mehrere Fingernägel ausgeprägt betroffen sind. Nagelbefall ist mit einem höheren Risiko für Psoriasisarthritis verbunden.",
+    "tr": "Dirsek ve tırnak bulguları psoriazisle uyumlu. Parmaklarda ayrıca el egzaması bulunabilir. Şiddeti belirlemek için toplam alan ve yaşam kalitesi eksik. Görünür bölgeler, avuç içleri veya birden fazla el tırnağı belirgin tutulmuşsa küçük bir alan da orta-ağır sayılabilir. Tırnak tutulumu daha yüksek psoriatik artrit riskiyle ilişkilidir.",
+    "en": "Elbows and nails fit psoriasis. Hand eczema may also be present on the fingers. Overall extent and quality of life are missing for grading. A small area can still count as moderate to severe when visible sites, palms or several fingernails are markedly affected. Nail involvement is associated with a higher risk of psoriatic arthritis."
    },
-   "history.q03.answer": {
-    "de": "Hinter den Ohren und an den Ellbogen.",
-    "tr": "Kulak arkasında ve dirseklerde.",
-    "en": "Behind my ears and on my elbows."
+   "report.exam.text": {
+    "de": "Ellenbogen beidseits: scharf begrenzte, silbrig schuppende Plaques. Fingerbeeren: Fissuren. Nagelplatten: einzelne Grübchen. Befall hinter den Ohren nur anamnestisch. Keine Morgensteifigkeit angegeben, Einschränkung beim Klavierspielen.",
+    "tr": "Dirsekler, iki taraflı: keskin sınırlı, gümüşi skuamlı plaklar. Parmak uçları: fissürler. Tırnak plakları: birkaç çukurcuk. Kulak arkası tutulumu yalnızca öyküde. Sabah tutukluğu tarif edilmiyor, piyano çalmada kısıtlanma var.",
+    "en": "Elbows, bilateral: well-demarcated plaques with silvery scale. Finger pads: fissures. Nail plates: a few pits. Involvement behind the ears by history only. No morning stiffness reported, piano playing limited."
    },
-   "oberarzt.1": {
-    "de": "Was erfasst der DLQI zusätzlich zur Fläche?",
-    "tr": "DLQI alana ek olarak neyi ölçer?",
-    "en": "What does DLQI add to surface area?"
+   "report.medication.text": {
+    "de": "Welche Präparate eignen sich für welchen Ort? Ab wann besprechen Sie eine Systemtherapie? Wie passt die Behandlung zu den Proben und wann prüfen Sie die Spieldauer erneut?",
+    "tr": "Hangi ürün hangi bölgeye uygun? Sistemik tedaviyi ne zaman konuşursunuz? Uygulama provalara nasıl uyar, çalma süresini ne zaman yeniden değerlendirirsiniz?",
+    "en": "Which preparation suits which site? When would you discuss systemic treatment? How does treatment fit around rehearsals, and when will you recheck playing time?"
    },
-   "oberarzt.2": {
-    "de": "Wie prüfen Sie, ob die Fissuren dazugehören?",
-    "tr": "Fissürlerin aynı tabloya ait olduğunu nasıl araştırırsınız?",
-    "en": "How would you link the fissures to the plaques?"
+   "report.changes.text": {
+    "de": "Bei Verdacht auf Psoriasisarthritis wird die zeitnahe rheumatologische Abklärung wichtig.",
+    "tr": "Psoriatik artrit şüphesinde gecikmeden romatoloji değerlendirmesi önem kazanır.",
+    "en": "Suspected psoriatic arthritis warrants prompt rheumatology assessment."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
-   },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
-   },
-   "befund": {
-    "de": "Streckseitige Plaques, Nagelgrübchen, schmerzhafte Fingerkuppenrhagaden mit beruflicher Einschränkung.",
-    "tr": "Ekstansör plaklar, tırnak çukurcukları ve mesleki işlevi kısıtlayan ağrılı parmak ucu ragadları.",
-    "en": "Extensor plaques, nail pits and painful fingertip fissures limiting work."
-   },
-   "therapy": {
-    "de": "Welche Präparate eignen sich für welchen Ort? Welche Gegenanzeigen bestehen dort? Wie passen Anwendungen zu Proben und wann prüfen Sie die Spieldauer erneut?",
-    "tr": "Hangi ürün hangi bölgeye uygun, nerede sakıncalı? Uygulama provalara nasıl uyar? Çalma süresini ne zaman tekrar değerlendirirsiniz?",
-    "en": "Which preparations suit each site and which are contraindicated there? How would use fit rehearsals and when would you review playing time?"
+   "report.reconsider.text": {
+    "de": "Welchen Fragebogen nutzen Sie zum Gelenkscreening?",
+    "tr": "Eklem taramasında hangi anketi kullanırsınız?",
+    "en": "Which questionnaire would you use to screen the joints?"
    }
   },
   "sim-005": {
-   "exam": {
-    "de": "Diffus verminderte Dichte, mittig betont. Follikelöffnungen erhalten, keine umschriebenen kahlen Herde.",
-    "tr": "Orta hatta belirgin diffüz seyrelme. Folikül ağızları korunmuş, sınırlı alopesik alan yok.",
-    "en": "Diffuse thinning accentuated centrally. Follicular openings preserved, no discrete bald patches."
+   "opening": {
+    "de": "Ich bin 34 und verliere beim Waschen büschelweise Haare.",
+    "tr": "34 yaşındayım, yıkarken saçım tutam tutam dökülüyor.",
+    "en": "I’m 34 and my hair comes out in handfuls in the shower."
    },
-   "result": {
-    "de": "Der Abstand zum Fieber passt zu einem telogenen Effluvium, beweist es aber nicht. Die frühere Scheitelverbreiterung spricht für eine mögliche zusätzliche anlagebedingte Ausdünnung. Trichoskopie und gezielte Abklärung möglicher Mangelzustände fehlen.",
-    "tr": "Ateş ile dökülme arasındaki süre telogen effluviumla uyumlu ancak nedensellik kesin değil. Daha eski orta hat seyrelmesi eşlik eden androgenetik alopesiyi düşündürüyor. Trikoskopi ve olası eksikliklere yönelik değerlendirme eksik.",
-    "en": "The delay after fever fits telogen effluvium without proving causality. Earlier widening of the part suggests possible coexisting pattern hair loss. Trichoscopy and a targeted assessment for deficiencies are missing."
+   "report.summary.text": {
+    "de": "Der Abstand von etwa drei Monaten zum Fieber passt zu einem telogenen Effluvium, beweist es aber nicht. Der schon früher breitere Scheitel spricht für eine mögliche zusätzliche androgenetische Alopezie. Erhaltene Follikelöffnungen sprechen gegen eine vernarbende Alopezie. Trichoskopie und gezielte Laborwerte stehen noch aus.",
+    "tr": "Ateşle dökülme arasındaki yaklaşık üç aylık süre telogen effluvium ile uyumludur ama kanıt değildir. Daha önce genişlemiş saç ayrımı, eşlik eden bir androgenetik alopesi olasılığını düşündürür. Folikül ağızlarının korunmuş olması skarlı alopesi aleyhinedir. Trikoskopi ve hedefe yönelik laboratuvar tetkikleri henüz yapılmadı.",
+    "en": "The gap of about three months after the fever fits telogen effluvium but does not prove it. The parting that widened earlier suggests possible coexisting androgenetic alopecia. Preserved follicular openings argue against scarring alopecia. Trichoscopy and targeted laboratory tests are still outstanding."
    },
-   "oberarzt.1": {
-    "de": "Wann begann die Ausdünnung im Verhältnis zum Fieber?",
-    "tr": "Seyrelme ateşe göre ne zaman başladı?",
-    "en": "How did the thinning relate to the fever?"
+   "report.exam.text": {
+    "de": "Kapillitium: diffus verminderte Haardichte, mittig betont. Follikelöffnungen erhalten, keine umschriebenen kahlen Herde. Trichoskopie ausstehend. Anamnestisch Effluvium seit sechs Wochen, breiterer Scheitel seit zwei Jahren.",
+    "tr": "Saçlı deri: orta hatta belirgin yaygın seyrelme. Folikül ağızları korunmuş, sınırlı saçsız alan yok. Trikoskopi yapılmadı. Öyküde altı haftadır dökülme, iki yıldır saç ayrımında genişleme.",
+    "en": "Scalp: diffuse thinning accentuated centrally. Follicular openings preserved, no discrete bald patches. Trichoscopy outstanding. By history, shedding for six weeks and a wider parting for two years."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.medication.text": {
+    "de": "Welche Präparate werden bereits eingenommen? Welche Risiken hätte eine ungezielte Ergänzung? Welche Verlaufsbeobachtung lässt sich zuverlässig fortführen?",
+    "tr": "Hangi ürünleri kullanıyor? Gelişigüzel takviyenin riski ne? Kontrole kadar hangi gözlemi düzenli sürdürebilir?",
+    "en": "Which products are already in use? What risks would empirical supplementation pose? Which observations could be continued reliably until review?"
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.changes.text": {
+    "de": "Gewichtsverlauf und Nährstoffzufuhr verdienen dann gezielte Fragen. Ein Mangel ist damit nicht belegt.",
+    "tr": "Kilo değişimi ve besin alımı ayrıntılı sorgulanır. Eksiklik henüz kanıtlanmış olmaz.",
+    "en": "Weight change and intake merit closer questioning. Deficiency remains unproven."
    },
-   "befund": {
-    "de": "Seit sechs Wochen diffuses Effluvium bei vorbestehender Scheitellichtung, Follikelostien erhalten.",
-    "tr": "Önceden orta hatta seyrelme, altı haftadır diffüz dökülme. Folikül ağızları korunmuş.",
-    "en": "Six weeks of diffuse shedding on a background of central thinning, with preserved follicular openings."
+   "report.reconsider.text": {
+    "de": "Welche Befunde würden eine vernarbende Alopezie nahelegen?",
+    "tr": "Hangi bulgular skarlı alopesiyi düşündürürdü?",
+    "en": "Which findings would suggest a scarring alopecia?"
    }
   },
   "sim-006": {
-   "result": {
-    "de": "Skabies ist bei Verteilung und Kontaktanamnese plausibel. Trockene Beugen lassen auch an ein atopisches Ekzem denken. Nächtlicher Juckreiz allein trennt beides nicht. Ein sicherer Erregernachweis fehlt.",
-    "tr": "Dağılım ve temas öyküsü uyuzu düşündürüyor. Kıvrım kuruluğu atopik egzama ile de uyumlu. Gece kaşıntısı tek başına ayırt ettirmez. Etken gösterilmiş değil.",
-    "en": "Distribution and close contact support scabies. Flexural dryness also fits atopic eczema. Night itch alone cannot separate them. There is no direct evidence of mites yet."
+   "opening": {
+    "de": "Unser Sechsjähriger kratzt sich nachts wach.",
+    "tr": "Altı yaşındaki oğlumuz geceleri kaşınarak uyanıyor.",
+    "en": "Our six-year-old wakes up scratching."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.summary.text": {
+    "de": "Juckreiz, typische Verteilung und die juckende Schwester machen eine Skabies wahrscheinlich. Nach den IACS-Kriterien wäre das eine klinische, keine gesicherte Diagnose. Trockene Beugen passen auch zu einem atopischen Ekzem, beides kann zusammen vorkommen. Nächtlicher Juckreiz allein trennt sie nicht.",
+    "tr": "Kaşıntı, tipik dağılım ve ablasının da kaşınması uyuzu olası kılar. IACS ölçütlerine göre bu, kesinleşmiş değil klinik bir tanı olurdu. Kıvrımlardaki kuruluk atopik egzama ile de uyumludur, ikisi birlikte bulunabilir. Gece kaşıntısı tek başına ayırt ettirmez.",
+    "en": "Itch, a typical distribution and an itchy sister make scabies likely. Under the IACS criteria this would be a clinical, not a confirmed, diagnosis. Dry creases also fit atopic eczema, and the two can coexist. Night itch alone does not separate them."
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.exam.text": {
+    "de": "Interdigital, volar an den Handgelenken und periumbilikal exkoriierte Papeln. Ellenbeugen trocken. Keine sicheren Milbengänge. Dermatoskopie ausstehend. Anamnestisch nächtlicher Juckreiz, Schwester ebenfalls betroffen.",
+    "tr": "Parmak araları, el bileklerinin iç yüzü ve göbek çevresinde ekskoriye papüller. Dirsek içleri kuru. Belirgin tünel yok. Dermoskopi yapılmadı. Öyküde gece kaşıntısı, ablasında da benzer yakınma.",
+    "en": "Excoriated papules in the finger webs, on the flexor wrists and around the umbilicus. Dry elbow creases. No definite burrows. Dermoscopy outstanding. By history, night-time itch, sister also affected."
    },
-   "whatIf.discussion": {
-    "de": "Fehlender Juckreiz schließt eine frühe Infestation nicht aus. Die Art des Kontakts bleibt wichtig.",
-    "tr": "Erken dönemde kaşıntı olmayabilir. Temasın niteliği hâlâ önemlidir.",
-    "en": "Early infestation can be asymptomatic. The nature of contact still matters."
+   "report.medication.text": {
+    "de": "Laut RKI ist topisches Permethrin erste Wahl. Ein vermindertes Ansprechen ist möglich. Welche Altersgrenzen gelten für die Präparate? Wie behandeln Sie enge Kontakte gleichzeitig, auch ohne Symptome? Wie unterscheiden Sie bei der Kontrolle Anwendungsfehler, Reinfestation, vermindertes Ansprechen auf Permethrin und postskabiöses Ekzem?",
+    "tr": "RKI’ye göre ilk seçenek topikal permetrindir. Yanıt azalabilir. İlaçların yaş sınırları neler? Yakın temaslıları belirtileri olmasa da nasıl aynı anda tedavi edersiniz? Kontrolde uygulama hatasını, yeniden bulaşı, permetrine azalmış yanıtı ve uyuz sonrası egzamayı nasıl ayırırsınız?",
+    "en": "The RKI recommends topical permethrin first line. Reduced response is possible. Which age limits apply to the products? How would you treat close contacts at the same time, even without symptoms? At review, how do you separate application errors, reinfestation, reduced response to permethrin and post-scabietic eczema?"
    },
-   "befund": {
-    "de": "Nächtlicher Pruritus, interdigitale und periumbilikale Kratzpapeln. Schwester ebenfalls symptomatisch. Keine sicheren Gänge.",
-    "tr": "Gece kaşıntısı, interdigital ve periumbilikal ekskoriye papüller. Ablada da yakınma var. Tünel net değil.",
-    "en": "Nocturnal itch with excoriated interdigital and periumbilical papules. Symptomatic sibling. No definite burrows."
+   "report.changes.text": {
+    "de": "Bei einer Erstinfestation beginnen Symptome erst nach 2 bis 5 Wochen. Das gemeinsame Bett bleibt deshalb wichtig, auch für die gleichzeitige Behandlung.",
+    "tr": "İlk bulaşta belirtiler ancak 2 ila 5 hafta sonra başlar. Aynı yatakta uyumak bu nedenle önemini korur, eş zamanlı tedavi açısından da.",
+    "en": "In a first infestation, symptoms only start after 2 to 5 weeks. Sharing a bed therefore still matters, including for simultaneous treatment."
    },
-   "therapy": {
-    "de": "Welche Altersgrenzen gelten? Wie ließe sich bei gesicherter Diagnose die gleichzeitige Versorgung enger Kontakte organisieren? Was wird bei der Kontrolle erfragt?",
-    "tr": "Yaş sınırları neler? Tanı kesinleşirse yakın temaslıların eş zamanlı tedavisi nasıl düzenlenebilir? Kontrolde neler sorulur?",
-    "en": "Which age restrictions apply? If confirmed, how could the family coordinate simultaneous treatment of close contacts? What would you ask at review?"
+   "report.reconsider.text": {
+    "de": "Woran würden Sie eine bakterielle Superinfektion erkennen?",
+    "tr": "Bakteriyel süperenfeksiyonu nasıl anlarsınız?",
+    "en": "How would you recognise bacterial superinfection?"
    }
   },
   "sim-007": {
-   "result": {
-    "de": "Dauerrötung und Flush sprechen für Rosazea. Das Peeling könnte zusätzlich reizen, erklärt aber den Beginn schlecht. Sandgefühl ist unspezifisch. Ohne Augenbefund bleibt eine okuläre Beteiligung offen.",
-    "tr": "Kalıcı eritem ve kızarma atakları rozaseyi düşündürür. Peeling tahrişi artırabilir ancak başlangıcı açıklamıyor. Batma özgül değildir. Göz muayenesi olmadan oküler tutulum belirsizdir.",
-    "en": "Persistent redness and flushing suggest rosacea. The exfoliant might irritate but fits the onset poorly. Grittiness is nonspecific. Ocular involvement remains uncertain without examination."
+   "opening": {
+    "de": "Meine Wangen glühen, auch ohne Sport.",
+    "tr": "Spor yapmasam da yanaklarım alev gibi oluyor.",
+    "en": "My cheeks burn even when I’m not exercising."
    },
-   "actions.a02": {
-    "de": "Lidränder und Augenbeschwerden beurteilen",
-    "tr": "Kapak kenarlarını ve göz yakınmalarını değerlendir",
-    "en": "Assess lid margins and ocular symptoms"
+   "report.summary.text": {
+    "de": "Das bleibende Erythem im Gesichtszentrum, das sich durch Hitze verstärkt, spricht für Rosazea. Das Peeling kann zusätzlich reizen, das Brennen bestand aber schon vorher. Sandgefühl ist unspezifisch. Bei okulärer Rosazea beginnt es oft früh am Tag, eine Zunahme am Abend passt auch zu einem trockenen Auge anderer Ursache. Ohne Augenbefund bleibt das offen. Leitlinienstand AWMF 013-065, gültig bis 31.12.2026.",
+    "tr": "Yüz ortasında ısıyla artan kalıcı eritem rozaseyi destekler. Peeling ek tahriş yapabilir ama yanma daha önce başlamıştı. Batma hissi özgül değildir. Oküler rozasede yakınmalar çoğu kez günün erken saatlerinde başlar, akşama doğru artış başka nedenli göz kuruluğuna da uyar. Göz muayenesi olmadan bu soru açık kalır. AWMF 013-065 kılavuzunun geçerlilik sonu 31.12.2026.",
+    "en": "Persistent central facial erythema that worsens with heat favours rosacea. The exfoliant may add irritation, but the burning came first. Grittiness is nonspecific. In ocular rosacea it often starts early in the day, and worsening towards evening also fits dry eye of another cause. Without an eye examination this stays open. AWMF 013-065 guideline valid through 31.12.2026."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.exam.text": {
+    "de": "Gesicht zentrofazial: persistierendes Erythem, Teleangiektasien, wenige Papeln, keine Komedonen. Lidränder und Augen nicht untersucht. Anamnestisch Zunahme bei heißen Getränken, abends Sandgefühl ohne Schmerzen oder Sehstörung.",
+    "tr": "Yüz, sentrofasiyal: kalıcı eritem, telenjiektaziler, az sayıda papül, komedon yok. Göz kapağı kenarları ve gözler muayene edilmedi. Öyküde sıcak içecekle artış, akşamları ağrısız ve görme kaybı olmaksızın batma hissi.",
+    "en": "Central face: persistent erythema, telangiectasia, sparse papules, no comedones. Lid margins and eyes not examined. By history, worse with hot drinks, gritty eyes in the evening without pain or visual change."
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.medication.text": {
+    "de": "Welche Inhaltsstoffe werden nicht vertragen? Welche vereinfachte Pflege ist machbar? Wie kontrollieren Sie Haut und Augen getrennt?",
+    "tr": "Hangi bileşenler tolere edilmiyor? Nasıl bir sade bakım sürdürülebilir? Deri ve göz yakınmaları ayrı ayrı nasıl izlenir?",
+    "en": "Which ingredients are poorly tolerated? What simpler routine is feasible? How will you review skin and eye symptoms separately?"
    },
-   "whatIf.hypothetical": {
-    "de": "Was wäre bei neuer Visusminderung?",
-    "tr": "Yeni görme azalması olsaydı?",
-    "en": "What if vision declined?"
+   "report.changes.text": {
+    "de": "Bei neuer Sehverschlechterung, Augenschmerz oder Lichtscheu noch am selben Tag augenärztlich abklären. Bei plötzlichem Sehverlust sofort in die Notaufnahme. Unbehandelte Hornhautinfiltrate können ulzerieren. Die Ursache bleibt offen.",
+    "tr": "Yeni görme azalması, göz ağrısı veya fotofobide aynı gün göz hekimi değerlendirmesi gerekir. Ani görme kaybında hemen acile başvurulmalıdır. Tedavisiz kornea infiltratları ülserleşebilir. Neden henüz belirsizdir.",
+    "en": "New visual impairment, eye pain or photophobia warrants same-day ophthalmic assessment. Sudden vision loss requires immediate emergency care. Untreated corneal infiltrates can ulcerate. The cause remains uncertain."
    },
-   "whatIf.discussion": {
-    "de": "Eine Visusminderung erfordert rasche augenärztliche Abklärung. Die Ursache darf nicht vorschnell der Haut zugeschrieben werden.",
-    "tr": "Görme azalması hızla göz hekimince değerlendirilmelidir. Nedeni peşinen deri hastalığına bağlanamaz.",
-    "en": "Reduced vision calls for prompt ophthalmic assessment. Its cause should not be assumed to be cutaneous."
-   },
-   "befund": {
-    "de": "Zentrofaziales Erythem mit Flush und Teleangiektasien. Abends Fremdkörpergefühl ohne berichtete Visusminderung.",
-    "tr": "Sentrofasiyal eritem, kızarma atakları ve telenjiektaziler. Akşam gözde yabancı cisim hissi, tarif edilen görme kaybı yok.",
-    "en": "Central facial erythema, flushing and telangiectasia. Evening ocular grittiness without reported visual loss."
+   "report.reconsider.text": {
+    "de": "Welche Befunde würden eher zu Lupus erythematodes oder Kontaktekzem passen?",
+    "tr": "Hangi bulgular lupus eritematozus veya kontakt dermatitle daha uyumlu olurdu?",
+    "en": "Which findings would fit lupus erythematosus or contact dermatitis better?"
    }
   },
   "sim-008": {
-   "exam": {
-    "de": "Rechts distal-laterale Onycholyse der Großzehe mit gelblicher subungualer Hyperkeratose. Interdigital feine Schuppung.",
-    "tr": "Sağ ayak başparmağında distal lateral onikoliz ve sarımsı subungual hiperkeratoz. Parmak aralarında ince skuam.",
-    "en": "Distal lateral onycholysis and yellow subungual thickening of the right great toenail. Fine interdigital scale."
+   "opening": {
+    "de": "Mein großer Zehennagel wird immer dicker.",
+    "tr": "Ayak başparmağımdaki tırnak giderek kalınlaşıyor.",
+    "en": "My big toenail keeps getting thicker."
    },
-   "result": {
-    "de": "Eine Onychomykose ist möglich. Druckschäden können ähnlich aussehen. Schuppung am Fuß stützt den Verdacht, belegt aber keinen Nagelbefall. Vor einer antimykotischen Therapie fehlt die Bestätigung am Nagel.",
-    "tr": "Onikomikoz olasıdır. Basıya bağlı hasar benzer görünebilir. Ayaktaki skuam şüpheyi artırsa da tırnak tutulumunu kanıtlamaz. Antifungal tedavi öncesi tırnakta doğrulama eksiktir.",
-    "en": "Onychomycosis is possible. Pressure injury can look similar. Foot scale adds suspicion but cannot prove nail infection. Confirmation from the nail is missing before antifungal treatment."
+   "report.summary.text": {
+    "de": "Eine Onychomykose ist möglich. Druckschäden und Nagelpsoriasis können ähnlich aussehen. Schuppung am Fuß stützt den Verdacht, belegt aber keinen Nagelbefall. Vor einer antimykotischen Therapie sollte der Erreger am Nagel nachgewiesen werden, vor Tabletten ist das zwingend. Eine antimykotische Vorbehandlung kann die Kultur falsch negativ machen, danach wurde noch nicht gefragt.",
+    "tr": "Onikomikoz olasıdır. Basıya bağlı hasar ve tırnak psoriazisi benzer görünebilir. Ayaktaki skuam şüpheyi artırır ama tırnak tutulumunu kanıtlamaz. Antifungal tedaviden önce etkenin tırnakta gösterilmesi önerilir, tablet tedavisinden önce ise zorunludur. Önceden kullanılan antifungal kültürü yanlış negatif yapabilir, bu henüz sorulmadı.",
+    "en": "Onychomycosis is possible. Pressure damage and nail psoriasis can look similar. Foot scale adds suspicion but does not prove nail infection. The organism should be demonstrated in the nail before antifungal treatment, and must be before tablets. Previous antifungal use can make culture falsely negative and has not been asked about yet."
    },
-   "oberarzt.2": {
-    "de": "Wie beeinflusst die Testmethode Ihre Sicherheit?",
-    "tr": "Test yöntemi güveninizi nasıl etkiler?",
-    "en": "How does test selection affect confidence?"
+   "report.exam.text": {
+    "de": "Großzehennagel rechts: distal-laterale Onycholyse, gelbliche subunguale Hyperkeratose. Interdigital feine Schuppung. Übrige Nägel nicht dokumentiert. Mykologie ausstehend. Anamnestisch Druck durch Sicherheitsschuh, Beginn vor sechs Monaten.",
+    "tr": "Sağ ayak başparmağı tırnağı: distal lateral onikoliz, sarımsı subungual hiperkeratoz. Parmak aralarında ince skuam. Diğer tırnaklar kaydedilmemiş. Mikoloji sonucu yok. Öyküde iş ayakkabısı basısı ve altı ay önce başlangıç.",
+    "en": "Right great toenail: distal lateral onycholysis, yellowish subungual hyperkeratosis. Fine interdigital scale. Other nails not recorded. Mycology outstanding. By history, pressure from the safety boot, onset six months ago."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.medication.text": {
+    "de": "Welche Leber- und Nierenerkrankungen, Medikamente und Gegenanzeigen prüfen Sie vor einer systemischen Therapie? Wie verfolgen Sie das langsame Nachwachsen bei Schichtarbeit?",
+    "tr": "Sistemik tedaviden önce hangi karaciğer ve böbrek hastalıklarını, ilaçları ve kontrendikasyonları sorgularsınız? Vardiyalı çalışan birinde yavaş tırnak uzamasını nasıl izlersiniz?",
+    "en": "Which liver and kidney conditions, medicines and contraindications would you check before systemic treatment? How would you track slow regrowth in a shift worker?"
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.changes.text": {
+    "de": "Ein Trauma wird plausibler. Eine gleichzeitige Infektion bleibt möglich.",
+    "tr": "Travma olasılığı güçlenir. Eşlik eden enfeksiyon dışlanmaz.",
+    "en": "Trauma becomes more plausible. Coexisting infection remains possible."
    },
-   "befund": {
-    "de": "Einseitige Großzehennageldystrophie rechts bei Druckbelastung. Mykologische Sicherung ausstehend.",
-    "tr": "Sağ ayak başparmağında bası öyküsüyle birlikte tırnak distrofisi. Mikolojik doğrulama yok.",
-    "en": "Right great toenail dystrophy with pressure exposure. No mycological confirmation yet."
-   },
-   "therapy": {
-    "de": "Welche Begleitmedikation und Gegenanzeigen wären vor systemischer Therapie zu prüfen? Wie lässt sich langsames Nachwachsen bei Schichtarbeit verfolgen?",
-    "tr": "Sistemik tedavi öncesi hangi ilaçlar ve kontrendikasyonlar sorgulanır? Vardiyalı çalışırken yavaş tırnak uzaması nasıl izlenebilir?",
-    "en": "Which medicines and contraindications need review before systemic therapy? How could a shift worker track slow nail regrowth?"
+   "report.reconsider.text": {
+    "de": "Wann denken Sie bei nur einem betroffenen Nagel an einen subungualen Tumor?",
+    "tr": "Tek tırnak tutulumunda subungual tümörü ne zaman düşünürsünüz?",
+    "en": "When would a single affected nail make you consider a subungual tumour?"
    }
   },
   "sim-009": {
-   "result": {
-    "de": "Kurze Quaddeldauer bei Schüben über sechs Wochen passt zu chronischer Urtikaria. Eine spontane Form ist möglich, induzierbare Formen sind noch zu prüfen. Der wechselnde zeitliche Bezug zum Essen belegt keine Nahrungsmittelallergie. Weitere Tests richten sich nach konkreten Hinweisen.",
-    "tr": "Altı haftayı aşan ataklarda tek tek kabarıklıkların kısa sürmesi kronik ürtikerle uyumludur. Spontan tip olası, uyarılabilir tipler araştırılmalı. Öğünlerle değişken ilişki besin alerjisini kanıtlamaz. Ek testleri öykü yönlendirir.",
-    "en": "Short-lived wheals recurring beyond six weeks fit chronic urticaria. Spontaneous disease is possible but inducible forms need assessment. Inconsistent timing around meals does not establish food allergy. Specific clues should guide further tests."
+   "opening": {
+    "de": "Abends habe ich oft juckende Schwellungen.",
+    "tr": "Akşamları sık sık kaşıntılı kabarıklıklarım oluyor.",
+    "en": "I often get itchy raised patches in the evenings."
    },
-   "oberarzt.2": {
-    "de": "Was würde ein Aktivitätsprotokoll zur Anamnese beitragen?",
-    "tr": "Aktivite günlüğü öyküye ne katar?",
-    "en": "What would an activity diary add?"
+   "report.summary.text": {
+    "de": "Kurze Quaddeldauer bei Schüben über sechs Wochen passt zu chronischer Urtikaria. Eine spontane Form ist möglich, induzierbare Formen sind noch zu prüfen. Der wechselnde Bezug zum Essen belegt keine Nahrungsmittelallergie. Empfohlen ist nur eine begrenzte Basisdiagnostik, weitere Tests richten sich nach konkreten Hinweisen.",
+    "tr": "Altı haftayı aşan ataklarda tek tek kabarıklıkların kısa sürmesi kronik ürtikerle uyumludur. Spontan tip olasıdır, uyarılabilir tipler araştırılmalıdır. Öğünlerle değişken ilişki besin alerjisini kanıtlamaz. Yalnızca sınırlı bir temel inceleme önerilir, ek testleri öykü yönlendirir.",
+    "en": "Short-lived wheals recurring beyond six weeks fit chronic urticaria. Spontaneous disease is possible, but inducible forms need assessment. Inconsistent timing around meals does not establish food allergy. Only a limited baseline workup is recommended, and specific clues should guide further tests."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.exam.text": {
+    "de": "Rumpf: blassrote, erhabene Plaques ohne Schuppung, keine Purpura. Angioödem nicht berichtet. Anamnestisch seit neun Wochen fast täglich, Einzelläsion etwa zwei Stunden, rückstandslos. Auslöser offen.",
+    "tr": "Gövde: soluk kırmızı, kabarık, skuamsız plaklar, purpura yok. Anjiyoödem tarif edilmiyor. Öyküde dokuz haftadır neredeyse her gün, tek lezyon yaklaşık iki saatte iz bırakmadan kayboluyor. Tetikleyici belirsiz.",
+    "en": "Trunk: pale red raised plaques without scale, no purpura. No angioedema reported. By history, almost daily for nine weeks, individual lesions lasting about two hours and leaving no trace. Trigger unclear."
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.medication.text": {
+    "de": "Welche Mittel machen müde oder sind beruflich ungeeignet? Wie lassen sich Einnahme, Juckreiz und Quaddeln bei der Kontrolle abgleichen?",
+    "tr": "Hangi ilaçlar uyku yapabilir veya iş açısından sakıncalıdır? Kontrolde kullanım, kaşıntı ve kabarıklık kayıtları nasıl karşılaştırılır?",
+    "en": "Which agents might cause drowsiness or be unsuitable at work? How would you compare actual use with itch and wheal records at review?"
    },
-   "befund": {
-    "de": "Seit neun Wochen rezidivierende Quaddeln, einzeln etwa zwei Stunden, anamnestisch rückstandslos. Auslöser offen.",
-    "tr": "Dokuz haftadır tekrarlayan ürtikeryal plaklar yaklaşık iki saatte iz bırakmadan geriliyor. Tetikleyici belirsiz.",
-    "en": "Recurrent wheals for nine weeks, individually lasting around two hours without residual changes by history. Trigger unclear."
+   "report.changes.text": {
+    "de": "Das wäre für typische Quaddeln ungewöhnlich. Eine urtikarielle Vaskulitis müsste mitbedacht werden.",
+    "tr": "Bu seyir tipik ürtiker plağı için olağan değildir. Ürtikeryal vaskülit de düşünülür.",
+    "en": "That course is atypical for ordinary wheals and raises the possibility of urticarial vasculitis."
+   },
+   "report.reconsider.text": {
+    "de": "Welche Zeichen machen aus Quaddeln einen Notfall?",
+    "tr": "Hangi belirtiler ürtikeri acil duruma dönüştürür?",
+    "en": "Which signs turn wheals into an emergency?"
    }
   },
   "sim-010": {
-   "result": {
-    "de": "Hautschmerz und Erosionen lassen eine schwere Arzneimittelreaktion einschließlich Stevens-Johnson-Syndrom befürchten. Ein unkompliziertes Exanthem erklärt die Schleimhautbefunde schlecht. Sofortige klinische Notfallversorgung hat Vorrang. Weder Diagnose noch Auslöser sind gesichert. Präparate und Einnahmezeiten parallel klären.",
-    "tr": "Deri ağrısı ve erozyonlar Stevens-Johnson sendromu dahil ciddi ilaç reaksiyonu kuşkusu doğurur. Basit ekzantem mukoza bulgularını yeterince açıklamaz. Hastanede acil değerlendirme önceliklidir. Tanı ve sorumlu ilaç kesin değil. İlaçlar ve zamanlama eş zamanlı netleştirilir.",
-    "en": "Skin pain and erosions raise concern for a severe drug reaction including Stevens–Johnson syndrome. An uncomplicated exanthem poorly explains mucosal injury. Emergency hospital care takes priority. Neither diagnosis nor culprit is established. Clarify medicines and timing in parallel."
+   "opening": {
+    "de": "Seit gestern schmerzt meine Haut und der Mund brennt.",
+    "tr": "Dünden beri derim ağrıyor, ağzım yanıyor.",
+    "en": "My skin has been painful since yesterday and my mouth burns."
    },
-   "actions.a03": {
-    "de": "Bei der Notfallübergabe Einnahmefolge sichern",
-    "tr": "Acil devirde ilaç sırasını belgele",
-    "en": "Reconstruct drug timing at emergency handover"
+   "report.summary.text": {
+    "de": "Verdacht auf epidermale Nekrolyse (SJS/TEN). Sofort Klinikeinweisung organisieren, parallel Vitalfunktionen prüfen und mögliche Auslöser sofort absetzen. Bei unklarem Auslöser nicht zwingend notwendige Medikamente pausieren. Das Antibiotikum passt zeitlich eher. Wurde das Analgetikum erst wegen der ersten Symptome genommen? Kein Auslöser ist gesichert. Innerhalb von 24 Stunden dermatologisch und bei klinisch wahrscheinlicher Diagnose auch augenärztlich untersuchen.",
+    "tr": "Epidermal nekroliz (SJS/TEN) şüphesi var. Acil hastane sevkini başlatırken yaşamsal bulguları değerlendir ve olası sorumlu ilaçları hemen kes. Etken belirsizse zorunlu olmayan ilaçlara ara ver. Zamanlama antibiyotiği daha şüpheli kılıyor. Ağrı kesici ilk belirtiler için alınmış olabilir mi? Sorumlu ilaç kesinleşmedi. İlk 24 saatte dermatoloji, tanı klinik olarak olasıysa göz hastalıkları değerlendirmesi de gerekir.",
+    "en": "Suspect epidermal necrolysis (SJS/TEN). Arrange emergency transfer, check vital signs and stop potential culprits immediately in parallel. If the cause is unclear, withhold nonessential medicines. Timing favours the antibiotic. Was the analgesic taken for the first symptoms? No culprit is established. Arrange dermatology review within 24 hours and ophthalmology review within that period if the diagnosis is clinically probable."
    },
-   "oberarzt.2": {
-    "de": "Wie kennzeichnen Sie den Verdacht ohne vorschnelle Allergiefestlegung?",
-    "tr": "Alerjiyi kesinleştirmeden şüpheyi nasıl kaydedersiniz?",
-    "en": "How would you document suspicion without a definitive allergy label?"
+   "report.exam.text": {
+    "de": "Stamm: druckschmerzhafte livide Makulae, rasche Ausbreitung berichtet. Mundschleimhaut: Erosionen. Konjunktiven gerötet. Nikolski-Zeichen, betroffene Körperoberfläche und Genitalschleimhaut nicht dokumentiert. Anamnestisch Antibiotikum seit neun Tagen, Schmerzmittel seit gestern.",
+    "tr": "Gövde: dokunmakla ağrılı morumsu maküller, hızlı yayılım tarif ediliyor. Ağız mukozası: erozyonlar. Konjonktival hiperemi. Nikolsky belirtisi, tutulan vücut yüzeyi ve genital mukoza kaydedilmemiş. Öyküde dokuz gündür antibiyotik, dünden beri ağrı kesici.",
+    "en": "Trunk: tender dusky macules, rapid spread reported. Oral mucosa: erosions. Conjunctival injection. Nikolsky sign, body surface area and genital mucosa not recorded. By history, antibiotic for nine days, painkiller since yesterday."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.medication.text": {
+    "de": "Wie verhindert das Team eine versehentliche Reexposition? Wie prüfen Sie das Verständnis der Warnhinweise und organisieren später die allergologische Abklärung?",
+    "tr": "Ekip kazara yeniden maruziyeti nasıl önler? Uyarıların anlaşıldığını nasıl kontrol eder, sonrasında alerji değerlendirmesini nasıl düzenlersiniz?",
+    "en": "How would the team prevent inadvertent re-exposure, check understanding of warnings and arrange subsequent allergy assessment?"
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.changes.text": {
+    "de": "Dann erklären sie den Beginn nicht. Schmerzmittel werden oft gegen erste Beschwerden eingenommen. Die Warnzeichen bleiben ein Notfall. Erfragen Sie alle Mittel der letzten Wochen, auch rezeptfreie.",
+    "tr": "Bu durumda ilaçlar başlangıcı açıklamaz. Ağrı kesiciler çoğu kez ilk yakınmalar için alınır. Uyarı bulguları yine acildir. Son haftalarda alınan her ilacı sorun, reçetesiz olanları da.",
+    "en": "Neither would then explain the onset. Painkillers are often taken for the first symptoms. The warning signs remain an emergency. Ask about every medicine from recent weeks, including over-the-counter products."
    },
-   "whatIf.discussion": {
-    "de": "Dann erklären sie den Beginn nicht. Die Warnzeichen bleiben ein Notfall, frühere Expositionen sind zu erfragen.",
-    "tr": "Bu ilaçlar başlangıcı açıklamaz. Aciliyet sürer, önceki maruziyetler sorgulanır.",
-    "en": "Neither would explain onset. The red flags remain an emergency and earlier exposures matter."
-   },
-   "befund": {
-    "de": "Progredientes schmerzhaftes Exanthem mit oralen Erosionen und konjunktivaler Rötung. Verdacht auf schwere Arzneimittelreaktion, dringliche Klinikeinweisung indiziert.",
-    "tr": "İlerleyen ağrılı ekzantem, oral erozyonlar ve konjonktival hiperemi. Ciddi ilaç reaksiyonu şüphesiyle acil hastane sevki endike.",
-    "en": "Progressive painful eruption with oral erosions and conjunctival injection. Suspected severe drug reaction requiring emergency transfer."
+   "report.reconsider.text": {
+    "de": "Welche Fachgebiete müssen den Patienten innerhalb des ersten Tages sehen?",
+    "tr": "İlk gün içinde hastayı hangi branşlar görmelidir?",
+    "en": "Which specialties need to see the patient within the first day?"
    }
   },
   "sim-011": {
-   "result": {
-    "de": "Ein Nävus bleibt möglich. Berichtetes Wachstum und unregelmäßige Pigmentierung begründen trotz geringer Größe eine dringliche Abklärung auf Melanom. Eine verwertbare Voraufnahme fehlt. Dermatoskopie präzisiert den Verdacht, bei Melanomverdacht ist Histopathologie erforderlich.",
-    "tr": "Nevüs olasılığı sürüyor. Küçük çapa rağmen tarif edilen büyüme ve düzensiz pigmentasyon melanom açısından öncelikli inceleme gerektirir. Karşılaştırılabilir eski görüntü yok. Dermoskopi şüpheyi netleştirir, melanom şüphesinde histopatoloji gerekir.",
-    "en": "A naevus remains possible. Reported growth and uneven pigmentation warrant urgent melanoma assessment despite small size. There is no usable baseline image. Dermoscopy refines suspicion and suspected melanoma requires histopathology."
+   "opening": {
+    "de": "Eine kleine Stelle an der Wade sieht anders aus.",
+    "tr": "Baldırımdaki küçük bir lekenin görünümü değişti.",
+    "en": "A small mark on my calf looks different."
    },
-   "actions.a02": {
-    "de": "Dringliche Abklärung mit Verlaufshinweisen anbahnen",
-    "tr": "Değişim öyküsüyle öncelikli değerlendirme iste",
-    "en": "Flag the evolution for expedited assessment"
+   "report.summary.text": {
+    "de": "Ein Nävus bleibt möglich. Berichtetes Wachstum und unregelmäßige Pigmentierung begründen trotz geringer Größe eine dringliche Abklärung auf Melanom. Eine verwertbare Voraufnahme fehlt. Bleibt der Verdacht nach der Dermatoskopie bestehen, wird die Läsion vollständig mit kleinem Sicherheitsabstand exzidiert und histologisch untersucht.",
+    "tr": "Nevüs olasılığı sürüyor. Küçük çapa rağmen tarif edilen büyüme ve düzensiz pigmentasyon melanom açısından öncelikli inceleme gerektirir. Karşılaştırılabilir eski görüntü yok. Dermoskopiden sonra şüphe sürüyorsa lezyon küçük bir güvenlik sınırıyla tamamen çıkarılır ve histolojik olarak incelenir.",
+    "en": "A naevus remains possible. Reported growth and uneven pigmentation warrant urgent melanoma assessment despite small size. There is no usable baseline image. If suspicion persists after dermoscopy, the lesion is excised completely with a small margin and examined histologically."
    },
-   "oberarzt.2": {
-    "de": "Wie erklären Sie die Abklärung ohne Krebsdiagnose vorwegzunehmen?",
-    "tr": "Kanser tanısı koymadan inceleme gereğini nasıl anlatırsınız?",
-    "en": "How would you explain investigation without presuming cancer?"
+   "report.exam.text": {
+    "de": "Wade, Seite nicht dokumentiert: flache pigmentierte Läsion, 5 mm, überwiegend homogen hellbraun, an einem Pol dunkler und unregelmäßig begrenzt. Dermatoskopie ausstehend. Anamnestisch Größenzunahme seit dem Frühjahr, keine Blutung, kein Juckreiz, kein verwertbares Vorbild.",
+    "tr": "Baldır, taraf kaydedilmemiş: yassı pigmentli lezyon, 5 mm, çoğu homojen açık kahverengi, bir kutbunda daha koyu ve düzensiz sınırlı. Dermoskopi yapılmadı. Öyküde ilkbahardan beri büyüme, kanama ve kaşıntı yok, karşılaştırmaya uygun eski görüntü yok.",
+    "en": "Calf, side not recorded: flat pigmented lesion, 5 mm, mostly uniform light brown, darker and irregularly bordered at one pole. Dermoscopy outstanding. By history, enlarging since spring, no bleeding, no itch, no usable earlier image."
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.medication.text": {
+    "de": "Warum wird bei Melanomverdacht vollständig exzidiert statt nur teilweise biopsiert? Welche Eingriffsrisiken klären Sie vorher? Wer verfolgt den Befundeingang und was erschwert den Termin?",
+    "tr": "Melanom şüphesinde neden kısmi biyopsi yerine tam eksizyon yapılır? Önceden hangi işlem risklerini sorgularsınız? Sonucu kim takip eder, randevuya ne engel olabilir?",
+    "en": "Why is a suspected melanoma excised completely rather than partially biopsied? Which procedural risks would you check beforehand? Who will track the report, and what could prevent attendance?"
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
+   "report.changes.text": {
+    "de": "Unbekannter Verlauf bedeutet keine Stabilität. Der auffällige Rand bleibt dermatoskopisch abklärungsbedürftig.",
+    "tr": "Seyrin bilinmemesi stabilite göstermez. Şüpheli kenar yine dermoskopik değerlendirme gerektirir.",
+    "en": "Unknown evolution does not establish stability. The irregular margin still merits dermoscopic assessment."
    },
-   "befund": {
-    "de": "Wade, 5 mm große zweifarbige Makula mit fokal irregulärem Rand. Wachstum anamnestisch, Vorvergleich nicht verwertbar.",
-    "tr": "Baldırda 5 mm, iki renkli, kenarı yer yer düzensiz makül. Öyküde büyüme var, önceki görüntü karşılaştırmaya uygun değil.",
-    "en": "Calf, 5 mm two-tone macule with a focally irregular border. Reported growth without reliable baseline comparison."
-   },
-   "therapy": {
-    "de": "Welche Eingriffsrisiken sind vor einer Gewebeentnahme zu klären? Was erschwert den Termin und wer verfolgt den Befundeingang?",
-    "tr": "Doku örneklemesi öncesi hangi işlem riskleri sorgulanır? Randevuya engel ne olabilir, sonucu kim takip eder?",
-    "en": "Which procedural risks need checking before sampling? What could prevent attendance and who will track the report?"
+   "report.reconsider.text": {
+    "de": "Wie beurteilen Sie die Exzision, wenn die Histologie einen Nävus zeigt?",
+    "tr": "Histoloji nevüs gösterirse eksizyon kararını nasıl değerlendirirsiniz?",
+    "en": "How would you judge the excision if histology shows a naevus?"
    }
   },
   "sim-012": {
-   "result": {
-    "de": "Haarbruch und fokale Ausdünnung sprechen für eine mögliche Tinea capitis. Seborrhoisches Ekzem und Psoriasis können ebenfalls schuppen. Tierkontakt belegt keine Übertragung. Mikroskopie sowie Kultur oder PCR können den Verdacht klären.",
-    "tr": "Saç kırılması ve sınırlı seyrelme tinea kapitisi düşündürür. Seboreik dermatit ve psoriazis de skuam yapabilir. Hayvan teması bulaşı kanıtlamaz. Mikroskopiyle birlikte kültür veya PCR ayrımı destekler.",
-    "en": "Focal thinning and broken hairs raise suspicion for tinea capitis. Seborrhoeic dermatitis and psoriasis can also cause scale. Animal contact does not prove transmission. Microscopy with culture or PCR can clarify the cause."
+   "opening": {
+    "de": "Unsere Tochter hat Schuppen und an einer Stelle kürzere Haare.",
+    "tr": "Kızımızın başı kepekleniyor, bir yerde saçları kısaldı.",
+    "en": "Our daughter has flakes and a patch of shorter hair."
    },
-   "reasons.r02": {
-    "de": "Die Infektionsquelle ist unklar.",
-    "tr": "Bulaş kaynağı belirsiz.",
-    "en": "The source of exposure is uncertain."
+   "report.summary.text": {
+    "de": "Haarbruch und fokale Ausdünnung mit Schuppung sprechen für eine mögliche Tinea capitis. Seborrhoisches Ekzem und Psoriasis können ebenfalls schuppen. Eine Alopecia areata schuppt meist nicht. Tierkontakt belegt keine Übertragung. Mikroskopie sowie Kultur oder PCR klären den Verdacht, der Erreger bestimmt die Wahl des Mittels.",
+    "tr": "Saç kırılması ve skuamla birlikte sınırlı seyrelme tinea kapitisi düşündürür. Seboreik dermatit ve psoriazis de skuam yapabilir. Alopesi areata genellikle skuam yapmaz. Hayvan teması bulaşı kanıtlamaz. Mikroskopi ile kültür veya PCR şüpheyi netleştirir, ilaç seçimini etken belirler.",
+    "en": "Broken hairs and focal thinning with scale raise suspicion of tinea capitis. Seborrhoeic dermatitis and psoriasis can also scale. Alopecia areata usually does not. Animal contact does not prove transmission. Microscopy with culture or PCR clarifies the suspicion, and the organism determines the choice of drug."
    },
-   "reasons.r03": {
-    "de": "Der Erreger könnte die weitere Planung ändern.",
-    "tr": "Etken sonraki planı değiştirebilir.",
-    "en": "Organism identification could alter planning."
+   "report.exam.text": {
+    "de": "Kapillitium parietal, Seite nicht dokumentiert: schuppendes Erythem, umschriebene Ausdünnung, kurz abgebrochene Haare. Keine druckdolente Schwellung. Lymphknoten und übriges Integument nicht dokumentiert. Mykologie ausstehend. Anamnestisch seit vier Wochen größer, Juckreiz, Kontakt zu einer Katze.",
+    "tr": "Saçlı deri, parietal, taraf kaydedilmemiş: skuamlı eritem, sınırlı seyrelme, kısa kırık saçlar. Hassas şişlik yok. Lenf nodları ve diğer deri alanları kaydedilmemiş. Mikoloji sonucu yok. Öyküde dört haftadır büyüme, kaşıntı, kedi teması.",
+    "en": "Parietal scalp, side not recorded: scaly erythema, focal thinning, short broken hairs. No tender swelling. Lymph nodes and remaining skin not recorded. Mycology outstanding. By history, enlarging for four weeks, itch, contact with a cat."
    },
-   "oberarzt.2": {
-    "de": "Wie beraten Sie die Familie bei unklarer Quelle?",
-    "tr": "Kaynak belirsizken aileye nasıl bilgi verirsiniz?",
-    "en": "How would you counsel the family while the source is uncertain?"
+   "report.medication.text": {
+    "de": "Bei Kindern mit Tinea capitis wird bei Trichophyton meist Terbinafin bevorzugt, bei Microsporum oder Nannizzia Itraconazol oder Griseofulvin. Terbinafin und Itraconazol sind hierfür in Deutschland off-label, Griseofulvin ist dort laut Leitlinie nicht im Handel. Welche Zulassungen, Altersgrenzen und Wechselwirkungen prüfen Sie? Wie klären Sie die Eltern über einen Off-Label-Einsatz auf? Wer begleitet die Anwendung zu Hause und wie planen Sie die mykologische Kontrolle?",
+    "tr": "Çocuklarda tinea kapitiste Trichophyton için genellikle terbinafin, Microsporum veya Nannizzia için itrakonazol ya da griseofulvin tercih edilir. Almanya’da bu endikasyonda terbinafin ve itrakonazol kullanımı ruhsat dışıdır. Kılavuza göre griseofulvin Almanya’da piyasada yoktur. Hangi ruhsat koşullarını, yaş sınırlarını ve etkileşimleri kontrol edersiniz? Endikasyon dışı kullanımı ebeveynlere nasıl anlatırsınız? Evde uygulamayı kim takip eder, mikolojik kontrolü nasıl planlarsınız?",
+    "en": "In childhood tinea capitis, terbinafine is generally preferred for Trichophyton, and itraconazole or griseofulvin for Microsporum or Nannizzia. For this indication in children in Germany, terbinafine and itraconazole are off-label and the guideline reports griseofulvin is off the market. Which licences, age limits and interactions would you check? How would you counsel the parents about off-label use? Who supports treatment at home, and how would you plan mycological follow-up?"
    },
-   "oberarzt.3": {
-    "de": "",
-    "tr": "",
-    "en": ""
+   "report.changes.text": {
+    "de": "Ein Kerion wäre möglich. Es wird leicht mit einem bakteriellen Abszess verwechselt. Vor abgeschlossener Pilzdiagnostik wird deshalb nicht inzidiert. Material wird sofort gewonnen, die systemische Behandlung kann schon vor dem Erregernachweis beginnen.",
+    "tr": "Kerion olabilir. Bakteriyel apse ile kolayca karışır. Bu nedenle mantar incelemesi tamamlanmadan insizyon yapılmaz. Örnek hemen alınır, sistemik tedavi etken gösterilmeden de başlayabilir.",
+    "en": "A kerion becomes possible. It is easily mistaken for a bacterial abscess, so it is not incised before fungal diagnostics are complete. Samples are taken at once, and systemic treatment may start before the organism is identified."
    },
-   "teachBack.speaker": {
-    "de": "Fiktive Aussage eines Assistenzarztes zur Kritik",
-    "tr": "Eleştirmeniz için kurgulanmış bir asistan hekim yorumu",
-    "en": "A hypothetical junior doctor’s inference to critique"
-   },
-   "whatIf.discussion": {
-    "de": "Ein Kerion wäre möglich. Bei schwerem Verlauf ist eine rasche fachärztliche Entscheidung schon vor dem endgültigen Erregernachweis wichtig.",
-    "tr": "Kerion olasılığı doğar. Ağır tabloda kesin etken sonucu beklenmeden hızlı uzman değerlendirmesi önemlidir.",
-    "en": "A kerion becomes possible. Severe disease calls for prompt specialist assessment even before definitive identification."
-   },
-   "befund": {
-    "de": "Parietales schuppendes Erythem mit fokalem Haarbruch. Keine druckschmerzhafte Schwellung. Erreger ungeklärt.",
-    "tr": "Parietalde skuamlı eritem ve fokal saç kırılması. Basmakla ağrılı şişlik yok. Etken belirsiz.",
-    "en": "Scaly parietal erythema with focal hair breakage. No tender swelling. Organism unknown."
-   },
-   "therapy": {
-    "de": "Welche Altersgrenzen und Wechselwirkungen wären zu prüfen? Wer begleitet die Anwendung zu Hause und wie planen Sie die klinische und mykologische Kontrolle?",
-    "tr": "Hangi yaş sınırları ve etkileşimler kontrol edilmeli? Evde uygulamayı kim takip eder? Klinik ve mikolojik kontrol nasıl planlanır?",
-    "en": "Which age limits and interactions need checking? Who would support treatment at home and how would clinical and mycological follow-up be arranged?"
+   "report.reconsider.text": {
+    "de": "Was raten Sie zu Schule, Geschwistern und engen Kontakten?",
+    "tr": "Okul, kardeşler ve yakın temaslılar için ne önerirsiniz?",
+    "en": "What would you advise about school, siblings and close contacts?"
    }
   }
  }

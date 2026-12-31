@@ -129,11 +129,12 @@ export function sourcesFor(id, today) {
   const rows = new Map()
   for (const { refs } of Object.values(statements(simulations.find(d => d.id === id)))) for (const [key, place] of refs) {
     const row = rows.get(key) ?? { id: key, ...publications[key], places: [] }
-    if (!row.places.includes(place)) row.places.push(place)
+    for (const part of place.split(/;\s*/)) if (!row.places.includes(part)) row.places.push(part)
     rows.set(key, row)
   }
   return [...rows.values()].map(row => {
     const until = row.version.match(/valid to (\S+)/)?.[1]
+    row.places.sort((a, b) => a.localeCompare(b, 'de', { numeric: true }))
     return { ...row, version: row.version.replace(/, valid to .*/, ''), validity: until ? { until, expired: until < today } : null }
   })
 }

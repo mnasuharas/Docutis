@@ -46,7 +46,7 @@ test('Sprechstunde: unasked is never a negative, pending and unknown stay visibl
   assert.ok(!('result' in v.tests[0]))
   assert.equal(v.meds[0].rows.find(r => r.aspect === 'use').value, null, 'use was not asked')
   const end = viewFor(sample(), at('done', 'done'), 'de').report
-  assert.ok(end.documentation.de.unasked.includes('Wie oft genau?'))
+  assert.ok(end.documentation.de.unasked.includes('adherence'))
   assert.ok(!end.documentation.de.history.some(x => /Selten/.test(x)), 'nothing unasked reaches the documentation')
   assert.deepEqual(end.history.missed.map(x => [x.id, x.safety]), [['q01', false], ['q03', true]])
 })

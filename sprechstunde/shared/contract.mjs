@@ -267,13 +267,18 @@ function reportFor(d, state, lang) {
     missed: list.filter(r => heavy(r) && !got.includes(r.id)).map(r => row(r, text(r)))
   })
   const r = d.report
-  const picked = kind => d.steps.filter(s => kind.includes(s.kind) && state.decisions[s.id]).flatMap(s => state.decisions[s.id].picks.map(id => s.options.find(o => o.id === id).label))
+  const scene = sceneOf(d, state)
+  const picked = (kind, visit) => d.steps.filter(s => kind.includes(s.kind) && s.visit === visit).flatMap(s => state.decisions[s.id].picks.map(id => s.options.find(o => o.id === id).label))
   const notes = l => ({
     history: d.history.filter(q => state.asked.includes(q.id)).map(q => q.note.text[l]),
+    // Pack data once the pack was shown, reported use only if it was asked.
+    medication: d.meds.filter(m => d.history.some(q => q.med === m.id && state.asked.includes(q.id))).map(m => m.name[l] + ': ' + m.rows
+      .filter(r => !['ingredient', 'indication', 'contra'].includes(r.aspect) && (!r.from || state.asked.includes(r.from) || state.examined.includes(r.from))).map(r => r.value[l]).join(', ')),
     exam: d.exam.filter(e => state.examined.includes(e.id)).flatMap(e => e.findings.map(f => f.text[l])),
     tests: d.tests.filter(i => state.ordered.includes(i.id)).map(i => i.label[l] + ': ' + i.result.text[l]),
-    assessment: picked(['differential']).map(x => x[l]), plan: picked(['urgency', 'management', 'counselling']).map(x => x[l]), followup: picked(['followup']).map(x => x[l]),
-    unasked: d.history.filter(q => heavy(q) && !state.asked.includes(q.id)).map(q => q.question[l]),
+    assessment: picked(['differential'], 1).map(x => x[l]), plan: picked(['urgency', 'management', 'counselling'], 1).map(x => x[l]), followup: picked(['followup'], 1).map(x => x[l]),
+    review: scene ? [...scene.findings.map(n => n.text[l]), ...picked(['differential', 'urgency', 'management', 'counselling', 'followup'], 2).map(x => x[l])] : [],
+    unasked: [...new Set(d.history.filter(q => heavy(q) && !state.asked.includes(q.id)).map(q => q.topic))],
     unexamined: d.exam.filter(e => !state.examined.includes(e.id)).map(e => e.label[l])
   })
   return {

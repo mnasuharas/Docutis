@@ -181,7 +181,8 @@ html.ac-dark { background: #101215; }
 .sp-report h3:not(:first-child) { margin-top: 8px; }
 .sp-report h3.is-safety { color: var(--risk); }
 .sp-say { font-size: .9375rem; line-height: 1.55; }
-.sp-basis { margin-left: .5em; display: inline-block; font-size: .75rem; color: var(--muted); }
+.sp-say > span:first-child::after { content: ' '; }
+.sp-basis { display: inline-block; font-size: .75rem; color: var(--muted); }
 .sp-say.is-safety { padding-left: 11px !important; border-left: 3px solid var(--risk); }
 .sp-review-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .sp-review-step + .sp-review-step { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }

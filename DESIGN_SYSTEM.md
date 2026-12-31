@@ -53,6 +53,10 @@ Tokens are defined in `academy.css` (`:root` and `html.ac-dark`) and extended fo
   - Desktop (`> 960px`): Two-column image-first grid (`minmax(0, 1.55fr) minmax(320px, 1fr)`), with full-width structured 5-question reasoning below post-reveal.
   - Mobile (`<= 960px`): Single-column stack; post-reveal verdict displays recorded diagnosis, key clue, and an explicit jump cue to the diagnostic explanation before advancing to the next case.
   - Paired Compare Mode: Side-by-side (`repeat(2, minmax(0, 1fr))`) on desktop/tablet, stacked vertically on narrow screens (`<= 640px`), with independent zoom/pan state per image.
+- **Sprechstunde (`sprechstunde/ui/sprechstunde.css`):**
+  - Clinical tool, not editorial page: system or self-hosted sans-serif throughout, no display serif, warm neutral ground, burgundy only for the primary action, the current choice and safety.
+  - One column on phones with a sticky tab row, a bottom bar for record and next action (safe area respected) and the patient record as a sheet. From `1000px` the record stays beside the consultation.
+  - Meaning never rests on colour alone: findings and assessments carry an icon and a word. Not asked, unknown, unavailable and pending look different from a negative finding.
 - **Docutis Atlas:**
   - Editorial hero pairing disease overview, review stamp, and primary actions with the interactive multi-image gallery.
   - Desktop (`> 960px`): Sticky left table of contents (`210px–240px`) + readable prose column.

@@ -16,6 +16,7 @@
 | **Fine Distinctions** | `vergleich.html` | 13 pairs of look-alike diagnoses in 60 clinical photographs with a transfer check on new photos and local spaced repetition. 50 new photographs approved for free Academy use. Clinical content remains a teaching draft. |
 | **Docutis Focus** | `index.html` | Blind case-practice stream covering the 223-case library (`case-index.js`, `case-chunks/*.js`) with shared image viewer (`image-viewer.js`) and learning continuity (`academy-continuity.js`). |
 | **Docutis Atlas** | `index.html` | Flagship disease atlas pages and interactive dermoscopy pattern atlas (45 canonical patterns in `pattern-data.js`). |
+| **Sprechstunde** | `consultations.html` | 12 invented trilingual outpatient consultations with history, identifiable medicines, examination, investigations, several decisions, review visit and senior discussion. Clinical content is an unreviewed teaching draft. Version 2 pending owner review. |
 | **Praxis** | `praxis.html` | Practical dermatology reference tools including tumor follow-up (`followup-data.js`, 7 protocols), biopsy/excision guidance, and topical therapy/FTU guide (INN names only). |
 | **Scores** | `scores.html` | Interactive dermatology scoring calculators in EN/TR/DE. |
 
