@@ -1,25 +1,28 @@
 # Wartezimmer · 18 additional visits for editorial review
 
-Offline prototype pinned to the V1 learner page at ac3b2544. No production enrollment or clinical approval. All histories, findings, outcomes and decision alternatives are fictional. V1 prompts reflection without scoring or personalised treatment feedback.
-
-Run from repository root on Node 24
+Offline V1 preview pinned to ac3b2544. No clinical approval or enrollment. Histories, findings and outcomes are fictional. The earlier 18-photo handout is superseded. None of those images is used here. The V1 preview is text-only until independent illustrations are reviewed.
 
     node --test tests/wartezimmer-expansion.test.js
     node expansion/preview.mjs /tmp/wartezimmer-review.html
 
-Open that new file locally. The first 12 entries are the unchanged pilot. The next 18 use a separate tab session shared only with this preview. No new image files. Local review only, do not distribute the generated file or add it to Pages.
+Open the new file locally. The first 12 entries are unchanged. A dedicated tab session keeps the additional drafts separate from production. Do not add generated files to Pages.
 
-## Media and review
+## Independent photographs for new visits
 
-pack.mjs checks the 18 JPEG hashes and their free Academy status against image-registry.json. Credits and changes come from vergleich-media.js. Notes are from vergleich-data.js. The prior image publication consent evidence is in SOURCE_AUDIT_20261230_VERGLEICH.md. Retain all attributions. Do not use the images to imply a documented encounter or a confirmed outcome in the fictional patient. Each image is a different patient revealed after the learner commits. No independent photo transfer score because these crops also appear in Fine Distinctions.
+Each new visit needs a distinct patient and photograph not already encountered anywhere in Docutis. No recycled crops, mirrors, alternate panels of the same patient or retouched copies. No fallback to the existing library. Keep missing slots empty. Check parallel PRs before reserving a new source.
 
-Priority clinical checks before integration
+Run the source screen locally with a JSON array of candidate records (id, doi, figure, license, consent, fit). This screens publications, not pixels. It rejects even distinct patients from the same paper for this first batch. Its output cannot authorize publication.
 
-- 702, 703, 712–715 and 716 — check escalation timing, urgent mimics and follow-up.
-- 715 — v04 shows ankle erythema rather than clear nodules. 718 — v48 shows a nonpigmented nodule rather than the fictional band. Keep explicit contrast or replace after review.
-- 708 — consent is specific to Figure 1. Never substitute another panel.
-- Check all histories, distractors, sources, translations and debriefs. No text or image pairing is physician-attested.
+    node expansion/screen.mjs /tmp/candidates.json
+
+Before any use verify the original figure, diagnosis, adult status, specific publication consent, licence version and third-party credits. Compare actual files and near duplicates against all registered assets, including crops and pending imports. Require human privacy and clinical review. Never attribute fictional history to a real photograph.
 
 ## Integration with #388
 
-Do not merge as a V2 migration. The prototype deliberately refuses a changed bundle. Once V2 stabilises, port the case narratives and decisions into the new schema, add branch-specific consequences and clinical review records, wire the shared viewer, revise registry module references and replace the V1 preview test before enrolling any case. IDs 701–718 are reserved here. For separate follow-up packs use 721–744 for common outpatient cases and 751–762 for uncommon presentations.
+Port to V2 only after the contract stabilises. Replace the V1 preview test on migration. Check escalation in 702, 703, 712–716. Add branching consequences, debriefs and review records. Reserve IDs 701–718 here, 721–744 for common outpatient visits and 751–762 for rarer presentations.
+
+## Research queue
+
+leads.json is a list of publications, never a learner asset manifest. Resolve bare DOI values at https://doi.org/ and check the specified panel. Status is unapproved throughout. Coordinates, if present, refer only to a specific source rendering and are not validated annotations.
+
+Still open: 710 (paediatric example excluded), 711 (licence or consent), 712 (duplicate sources), 717 (10.3897/folmed.64.e64004 does not explicitly confirm image publication consent), 718 (10.1159/000545468 needs compatible licence evidence). Contrast-only leads do not fill a primary image slot.
