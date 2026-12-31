@@ -2,8 +2,14 @@
   {
     "id": "sim-721",
     "topic": "atopic dermatitis",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.3389/fmed.2026.1953586",
+        "pmcid": "PMC13642846",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-722",
@@ -56,8 +62,14 @@
   {
     "id": "sim-730",
     "topic": "plantar wart",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1097/MD.0000000000039355",
+        "pmcid": "PMC11346875",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-731",
@@ -68,20 +80,38 @@
   {
     "id": "sim-732",
     "topic": "actinic keratosis",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.3389/fmed.2026.2023535",
+        "pmcid": "PMC13830200",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-733",
     "topic": "basal cell carcinoma",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.3389/fonc.2026.1945673",
+        "pmcid": "PMC13682990",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-734",
     "topic": "cutaneous squamous cell carcinoma",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.3389/fonc.2026.1989509",
+        "pmcid": "PMC13823567",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-735",
@@ -92,8 +122,14 @@
   {
     "id": "sim-736",
     "topic": "dyshidrotic eczema",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1016/j.jdcr.2024.12.030",
+        "pmcid": "PMC11993177",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-737",
@@ -104,8 +140,14 @@
   {
     "id": "sim-738",
     "topic": "chronic venous insufficiency",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.3389/fsurg.2023.1189568",
+        "pmcid": "PMC10248144",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   },
   {
     "id": "sim-739",
@@ -140,7 +182,13 @@
   {
     "id": "sim-744",
     "topic": "seborrheic keratosis",
-    "status": "searching",
-    "reservations": []
+    "status": "provisional hold, not cleared",
+    "reservations": [
+      {
+        "doi": "10.1002/ccr3.72274",
+        "pmcid": "PMC12968886",
+        "scope": "whole publication incl. other angles, patients and panels"
+      }
+    ]
   }
 ]
