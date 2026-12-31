@@ -1,0 +1,650 @@
+[
+  {
+    "id": "sim-001",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-010",
+      "sim-004"
+    ],
+    "lengths": [
+      32,
+      36,
+      36
+    ]
+  },
+  {
+    "id": "sim-001",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-010",
+      "sim-004"
+    ],
+    "lengths": [
+      38,
+      36,
+      31
+    ]
+  },
+  {
+    "id": "sim-001",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-010",
+      "sim-004"
+    ],
+    "lengths": [
+      43,
+      34,
+      36
+    ]
+  },
+  {
+    "id": "sim-002",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-006",
+      "sim-001",
+      "sim-010"
+    ],
+    "lengths": [
+      38,
+      35,
+      35
+    ]
+  },
+  {
+    "id": "sim-002",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-006",
+      "sim-001",
+      "sim-010"
+    ],
+    "lengths": [
+      38,
+      41,
+      38
+    ]
+  },
+  {
+    "id": "sim-002",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-006",
+      "sim-001",
+      "sim-010"
+    ],
+    "lengths": [
+      28,
+      31,
+      37
+    ]
+  },
+  {
+    "id": "sim-003",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-004"
+    ],
+    "lengths": [
+      30,
+      39,
+      36
+    ]
+  },
+  {
+    "id": "sim-003",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-004"
+    ],
+    "lengths": [
+      29,
+      32,
+      35
+    ]
+  },
+  {
+    "id": "sim-003",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-004"
+    ],
+    "lengths": [
+      24,
+      31,
+      36
+    ]
+  },
+  {
+    "id": "sim-004",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-001",
+      "sim-010",
+      "sim-003"
+    ],
+    "lengths": [
+      42,
+      36,
+      38
+    ]
+  },
+  {
+    "id": "sim-004",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-001",
+      "sim-010",
+      "sim-003"
+    ],
+    "lengths": [
+      32,
+      36,
+      32
+    ]
+  },
+  {
+    "id": "sim-004",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-001",
+      "sim-010",
+      "sim-003"
+    ],
+    "lengths": [
+      29,
+      25,
+      33
+    ]
+  },
+  {
+    "id": "sim-005",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-006",
+      "sim-003",
+      "sim-001"
+    ],
+    "lengths": [
+      40,
+      50,
+      58
+    ]
+  },
+  {
+    "id": "sim-005",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-006",
+      "sim-003",
+      "sim-001"
+    ],
+    "lengths": [
+      41,
+      55,
+      47
+    ]
+  },
+  {
+    "id": "sim-005",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-006",
+      "sim-003",
+      "sim-001"
+    ],
+    "lengths": [
+      42,
+      50,
+      46
+    ]
+  },
+  {
+    "id": "sim-006",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-001",
+      "sim-003"
+    ],
+    "lengths": [
+      42,
+      31,
+      47
+    ]
+  },
+  {
+    "id": "sim-006",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-001",
+      "sim-003"
+    ],
+    "lengths": [
+      34,
+      33,
+      34
+    ]
+  },
+  {
+    "id": "sim-006",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-001",
+      "sim-003"
+    ],
+    "lengths": [
+      40,
+      34,
+      35
+    ]
+  },
+  {
+    "id": "sim-007",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-010"
+    ],
+    "lengths": [
+      49,
+      41,
+      39
+    ]
+  },
+  {
+    "id": "sim-007",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-010"
+    ],
+    "lengths": [
+      42,
+      55,
+      40
+    ]
+  },
+  {
+    "id": "sim-007",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-010"
+    ],
+    "lengths": [
+      40,
+      38,
+      41
+    ]
+  },
+  {
+    "id": "sim-008",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-004"
+    ],
+    "lengths": [
+      37,
+      41,
+      36
+    ]
+  },
+  {
+    "id": "sim-008",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-004"
+    ],
+    "lengths": [
+      43,
+      32,
+      40
+    ]
+  },
+  {
+    "id": "sim-008",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-004"
+    ],
+    "lengths": [
+      34,
+      34,
+      37
+    ]
+  },
+  {
+    "id": "sim-009",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-001"
+    ],
+    "lengths": [
+      44,
+      39,
+      35
+    ]
+  },
+  {
+    "id": "sim-009",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-001"
+    ],
+    "lengths": [
+      48,
+      41,
+      40
+    ]
+  },
+  {
+    "id": "sim-009",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-006",
+      "sim-001"
+    ],
+    "lengths": [
+      40,
+      27,
+      33
+    ]
+  },
+  {
+    "id": "sim-010",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-003",
+      "sim-001"
+    ],
+    "lengths": [
+      39,
+      46,
+      58
+    ]
+  },
+  {
+    "id": "sim-010",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-003",
+      "sim-001"
+    ],
+    "lengths": [
+      28,
+      48,
+      51
+    ]
+  },
+  {
+    "id": "sim-010",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-002",
+      "sim-003",
+      "sim-001"
+    ],
+    "lengths": [
+      35,
+      42,
+      49
+    ]
+  },
+  {
+    "id": "sim-011",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-003",
+      "sim-010",
+      "sim-002"
+    ],
+    "lengths": [
+      44,
+      64,
+      55
+    ]
+  },
+  {
+    "id": "sim-011",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-003",
+      "sim-010",
+      "sim-002"
+    ],
+    "lengths": [
+      36,
+      46,
+      37
+    ]
+  },
+  {
+    "id": "sim-011",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-003",
+      "sim-010",
+      "sim-002"
+    ],
+    "lengths": [
+      36,
+      43,
+      42
+    ]
+  },
+  {
+    "id": "sim-012",
+    "lang": "de",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-003",
+      "sim-002",
+      "sim-004"
+    ],
+    "lengths": [
+      37,
+      44,
+      42
+    ]
+  },
+  {
+    "id": "sim-012",
+    "lang": "tr",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-003",
+      "sim-002",
+      "sim-004"
+    ],
+    "lengths": [
+      34,
+      45,
+      39
+    ]
+  },
+  {
+    "id": "sim-012",
+    "lang": "en",
+    "paths": 216,
+    "zeroHistory": 27,
+    "feedback": 1,
+    "discussions": 1,
+    "next": [
+      "sim-003",
+      "sim-002",
+      "sim-004"
+    ],
+    "lengths": [
+      36,
+      39,
+      36
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docutis · Clinical quality review</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;margin:auto;color:#153046;background:#f1f5f5;max-width:1100px;padding:clamp(12px,3vw,32px)}
+header{background:#0b3045;color:#fff;padding:24px;border-radius:18px}h1,h2,p{margin:0 0 .6rem}h1{font-size:clamp(24px,4vw,38px);line-height:1.18}
+small{font-weight:650;letter-spacing:.06em}form,#rows{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:20px 0}
+input,button,select{display:block;width:100%;min-height:46px;font:inherit;border:1px solid #768f99;padding:8px;border-radius:10px;background:white;color:inherit}
+button{background:#00665b;color:white;cursor:pointer;align-self:end}label{font-size:14px;font-weight:600;min-width:0}input,select{font-size:16px;font-weight:400}
+#rows{grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));align-items:start}article{padding:18px;background:white;border:1px solid #d5dfe1;border-radius:15px;overflow-wrap:anywhere;border-top:5px solid #54738a}
+.P0{border-top-color:#a30b31;background:#fff6f7}.P1{border-top-color:#bf4327}.P2{border-top-color:#ad7507}h2{font-size:20px}summary{cursor:pointer;padding:.65rem 0;color:#075954;font-weight:650}
+mark{background:#def4ed;padding:2px 6px;color:#003c38}a{color:#035e6b}code{font-size:13px}blockquote{margin:8px 0 16px;border-left:3px solid #a5bfc6;padding-left:12px}
+:focus-visible{outline:3px solid #255fba;outline-offset:2px}output{font-weight:bold}
+</style></head><body>
+<header><small>DOCUTIS / AUDIT 02 · 31 DEC 2026</small><h1>Clinical reasoning review</h1><p>12 hypothetical consultations · physician review required</p><div id="stats"></div></header>
+<form id="filters"><label>Simulation<select id="sim"></select></label><label>Severity<select id="severity"></select></label>
+<label>Clinical topic<select id="topic"></select></label><label>Evidence status<select id="evidence"></select></label>
+<label>Language<select id="lang"><option value="">All languages</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+<label>Proposed correction<input type="search" id="fix"></label><label>Physician decision<input type="search" id="decision"></label><button type="reset">Clear filters</button></form>
+<output id="count" aria-live="polite"></output><main id="rows"></main>
+<script>
+const data=/*AUDIT*/
+const by=id=>document.getElementById(id),val=id=>by(id).value
+const sources=new Map(data.sources.map(x=>[x.id,x]))
+const status={F:'Full text · selected sections',I:'Indirect',U:'Unverified',A:'Abstract only',R:'Session replay'}
+const all=data.findings.sort((a,b)=>a.severity.localeCompare(b.severity))
+const evidence=x=>x.evidence.map(k=>sources.get(k)?.status||'R')
+const options=(id,arr)=>{by(id).add(new Option('All',''));for(const k of [...new Set(arr)].sort())by(id).add(new Option(status[k]||k,k))}
+options('sim',data.cases.map(x=>x.id));options('severity',all.map(x=>x.severity));options('topic',all.map(x=>x.topic));options('evidence',all.flatMap(evidence))
+by('stats').textContent=['P0','P1','P2','P3'].map(p=>p+' · '+all.filter(x=>x.severity===p).length).join('    /    ')
+function put(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+const local=x=>typeof x==='string'?x:Object.entries(x).filter(([k])=>!val('lang')||val('lang')===k).map(([k,v])=>k.toUpperCase()+' · '+v).join(' / ')
+function render(){
+ const rows=by('rows');rows.replaceChildren()
+ const matches=all.filter(x=>(!val('sim')||x.simulation==='all'||x.simulation===val('sim'))&&
+ (!val('severity')||val('severity')===x.severity)&&(!val('topic')||x.topic===val('topic'))&&
+ (!val('evidence')||evidence(x).includes(val('evidence')))&&(!val('lang')||x.languages.includes(val('lang'))&&typeof x.current!=='string')&&
+ local(x.correction).toLowerCase().includes(val('fix').toLowerCase())&&x.decision.toLowerCase().includes(val('decision').toLowerCase()))
+ by('count').textContent=matches.length+' findings · simulation filters include shared issues. Language selects localised passages.'
+ for(const x of matches){
+ const el=put(rows,'article','');el.className=x.severity
+ const score=x.sha===data.comparison.staged?data.stagedCase.score:data.cases.find(c=>c.id===x.simulation)?.score
+ put(el,'small',[x.severity,x.id,x.simulation,score?score+'/100':'Shared'].join(' · '))
+ put(el,'h2',x.topic);put(el,'small',x.module);put(el,'p',x.problem);put(el,'p',x.consequence)
+ put(el,'mark','Proposed correction');put(el,'p',local(x.correction))
+ const more=put(el,'details','');put(more,'summary','Evidence and acceptance test')
+ put(more,'code',x.module+' · '+x.location+' @ '+x.sha);put(more,'blockquote',local(x.current))
+ put(more,'p','Test — '+x.acceptance);put(more,'p','Confidence — '+x.confidence)
+ for(const k of x.evidence){const s=sources.get(k);if(!s){put(more,'p',data.REPLAY);continue}
+ const a=put(more,'a',s.title);a.href=s.url;put(more,'p',[s.date,status[s.status],s.locator,s.limits].join(' · '))}
+ put(el,'strong','Physician decision');put(el,'p',x.decision)
+ }
+}
+by('filters').oninput=render;by('filters').onreset=()=>setTimeout(render);by('filters').onsubmit=e=>e.preventDefault();render()
+</script></body></html>
