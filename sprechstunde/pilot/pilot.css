@@ -23,3 +23,7 @@ button,select { cursor:pointer; font:inherit; min-height:44px }
 .reading blockquote { border-inline-start:3px solid var(--sp-action); margin:.5rem; padding:.5rem 1rem; background:var(--sp-paper) }
 .sp-root .reading .quiet { width:100%; margin:.5rem 0 }
 .sp-root :focus-visible { outline:3px solid var(--sp-focus); outline-offset:3px }
+.visit-photo { margin:0 auto 1rem; width:100%; max-width:36rem }
+.visit-photo img { display:block; max-width:100%; height:auto; margin:auto; border-radius:.75rem }
+.visit-photo figcaption { margin-top:.5rem; color:var(--sp-muted); font-size:.85rem; line-height:1.5; overflow-wrap:anywhere }
+.visit-photo a { color:var(--sp-action) }

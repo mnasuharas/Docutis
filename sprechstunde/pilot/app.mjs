@@ -1,3 +1,4 @@
+import { figures } from './illustrated.mjs'
 import { fresh, restore, model, queue, record, nextId, acknowledge } from './session.mjs'
 import { mount } from '../ui/index.mjs'
 import { companions } from '../simulations/companions.mjs'
@@ -65,6 +66,7 @@ function waiting() {
     add(section, 'h2', title + ' · ' + entries.length)
     for (const item of entries) {
       const row = button(section, '', () => show(item.id), 'sp-wr-row')
+      row.dataset.visit = item.id
       add(row, 'span', item.complaint)
       add(row, 'span', item.dueOn !== null ? day(item.dueOn) : '→')
     }
@@ -75,6 +77,32 @@ function waiting() {
     persist()
     show(null)
   })
+}
+
+function illustration(body, v) {
+  const [file, credit, alt] = figures[v.id]
+  const figure = document.createElement('figure')
+  figure.className = 'visit-photo'
+  const img = add(figure, 'img')
+  img.alt = alt[v.lang]
+  const base = location.pathname.endsWith('/consultations.html') ? '' : '../../'
+  img.src = base + 'assets/media/consultations/' + file + '.png'
+  const caption = add(figure, 'figcaption', t(
+    'Yayından örnek görsel. Hasta öyküsü kurgusaldır.',
+    'Beispielbild aus einer Publikation. Die Anamnese ist fiktiv.',
+    'Published example. The patient history is fictional.'))
+  add(caption, 'span', ' · ' + credit + ' · Fig. 1 · ')
+  const license = add(caption, 'a', 'CC BY 4.0')
+  license.href = 'https://creativecommons.org/licenses/by/4.0/'
+  license.target = '_blank'
+  license.rel = 'noopener noreferrer'
+  if (v.stage === 'revealed') {
+    const article = add(caption, 'a', ' · ' + t('Makale', 'Artikel', 'Article'))
+    article.href = v.sources[0]
+    article.target = '_blank'
+    article.rel = 'noopener noreferrer'
+  }
+  body.prepend(figure)
 }
 
 function discuss(parent, v) {
@@ -130,8 +158,9 @@ function show(id, question) {
       show(id, event.id)
     })
     const body = app.querySelector('.sp-body')
+    if (figures[id] && ['exam', 'revealed'].includes(v.stage)) illustration(body, v)
     if (v.stage === 'revealed') {
-      discuss(body, v)
+      if (!figures[id]) discuss(body, v)
       session = acknowledge(session, id)
       persist()
       if (!next) app.querySelector('.sp-primary-btn').textContent = room()

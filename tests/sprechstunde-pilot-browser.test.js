@@ -8,7 +8,7 @@ const { execFile, spawnSync } = require('node:child_process')
 const run = require('node:util').promisify(execFile)
 
 // Use the real pilot DOM. The test handler is injected by the loopback server only.
-function journey() {
+async function journey() {
   const el = s => document.querySelector(s)
   const click = s => el(s).click()
   function check(name, ok) {
@@ -31,6 +31,26 @@ function journey() {
       el('#language').value = lang
       el('#language').dispatchEvent(new Event('change'))
       check('room ' + lang, document.documentElement.lang === lang)
+    }
+    for (const [i, lang] of ['de','en','tr'].entries()) {
+      el('#language').value = lang
+      el('#language').dispatchEvent(new Event('change'))
+      click('[data-visit="sim-' + (781+i) + '"]')
+      check('no early photo', !el('img'))
+      click('.sp-ask-btn')
+      click('.sp-primary-btn')
+      const photo = el('.visit-photo img')
+      if (!photo.complete) await new Promise((resolve, reject) => {
+        photo.onload = resolve
+        photo.onerror = () => reject(Error(photo.src))
+      })
+      check('loaded image', photo.naturalWidth > 0)
+      check('photo ' + lang, photo.src.endsWith('w' + (781+i) + '.png') && !el('a[href*="doi.org"]'))
+      document.querySelectorAll('fieldset').forEach(f => f.querySelector('input').click())
+      click('.sp-primary-btn')
+      if (el('[data-sp-stage=pending]')) click('.sp-primary-btn')
+      check('illustrated debrief', el('.sp-result-panel') && el('.visit-photo a[href*="doi.org"]'))
+      click('#home')
     }
     click('[data-group=new] button')
     check('blind', !el('a, .reading, .sp-answer-body'))
@@ -58,7 +78,7 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
     try {
       const path = resolve(base, '.' + new URL(req.url,'http://localhost').pathname)
       if (!path.startsWith(base + sep)) throw Error('outside root')
-      const mime = {'.mjs':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.woff2':'font/woff2'}[extname(path)]
+      const mime = {'.png':'image/png','.mjs':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.woff2':'font/woff2'}[extname(path)]
       if (!mime) throw Error('missing')
       let data = await readFile(path)
       if (path.endsWith('/pilot/index.html') || path.endsWith('/consultations.html')) {
@@ -75,6 +95,6 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
       '--window-size=' + width + ',844','--virtual-time-budget=4000','--dump-dom',
       'http://127.0.0.1:' + server.address().port + entry]
     const { stdout } = await run(bin,args,{timeout:17000})
-    assert.ok(stdout.includes('<body>PILOT_PASS</body>'), width + ': ' + stdout.slice(0,900))
+    assert.ok(stdout.includes('<body>PILOT_PASS</body>'), width + ': ' + stdout.split('<body>').pop().slice(0,2400))
   }
 })
