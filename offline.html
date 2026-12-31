@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docutis · Offline</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf7f4;--ink:#221e1e;--accent:#a30d1a;--line:#ded5cf}
+@media(prefers-color-scheme:dark){:root{--paper:#151517;--ink:#faf7f4;--accent:#ff9698;--line:#514949}}
+*{box-sizing:border-box}
+body{margin:auto;padding:1.2rem;max-width:34rem;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:3rem}
+a,small{color:var(--accent);font-weight:650;text-decoration:none}
+small{letter-spacing:.1em}
+h1{font:400 2.45rem/1.08 Georgia,serif;margin:.5rem 0 1.5rem}
+section{padding:1.3rem 0;border-block:1px solid var(--line);margin:1.3rem 0}
+button,select,#open{font:inherit;border:1px solid var(--line);background:transparent;color:inherit;padding:.7rem;border-radius:14px;cursor:pointer;min-height:44px}
+button,#open{display:block;width:100%;margin-top:.7rem;text-align:center;font-weight:600}
+#open,section:not(.saved) #save{background:#a30d1a;color:white}
+#remove{border:none;color:var(--accent)}
+[hidden]{display:none!important}
+:disabled{opacity:.55;cursor:wait}
+#status{margin-top:0;font-weight:600}
+#note{font-size:.92rem}
+</style>
+<header><a href="index.html">← Docutis</a>
+<select aria-label="Sprache / Dil / Language"><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="en">English</option></select></header>
+<main>
+<small>DOCUTIS / OFFLINE</small>
+<h1></h1>
+<p id="intro"></p>
+<section>
+<p id="status" role="status"></p>
+<a id="open" href="consultations.html?offline=1" hidden></a>
+<button id="save" disabled></button>
+<button id="remove" hidden></button>
+</section>
+<p id="note"></p>
+</main>
+<script>
+const $ = s => document.querySelector(s)
+const lang = $('select')
+try { lang.value = sessionStorage.getItem('docutis.sprechstunde.pilot.tab.v1.language') || localStorage.getItem('docutis-language') || 'de' } catch {}
+if (!lang.value) lang.value = 'de'
+const t = (de,tr,en) => ({de,tr,en})[lang.value]
+let saved = null, busy = true, failed = false
+function draw() {
+  document.documentElement.lang = lang.value
+  $('h1').textContent = t('Wartezimmer für unterwegs','Çevrimdışı bekleme odası','Waiting room on the go')
+  $('#intro').textContent = t('Speichere die Simulationen mit Fotos in diesem Browser. Öffne diese Seite vor der Reise und teste sie im Flugmodus.','Simülasyonları ve fotoğrafları bu tarayıcıya kaydet. Yolculuk öncesi bu sayfayı uçak modunda açıp dene.','Save the simulations and photos in this browser. Test this page in airplane mode before travelling.')
+  const ready = saved ? saved.count + t(' Fälle · ',' vaka · ',' visits · ') + saved.photos + t(' Fotos',' fotoğraf',' photos') : ''
+  $('#status').textContent = busy ? t('Bitte warten …','Lütfen bekle…','Please wait…') :
+    failed ? t('Paket konnte nicht bestätigt werden. Online erneut versuchen.','Paket doğrulanamadı. İnternete bağlanıp tekrar dene.','Could not verify the package. Retry online.') :
+    saved ? t('Offline verfügbar · ','Çevrimdışı hazır · ','Available offline · ') + ready : t('Noch nicht gespeichert','Henüz kaydedilmedi','Not saved yet')
+  $('section').classList.toggle('saved',!!saved)
+  $('#open').hidden = !saved || busy
+  $('#open').textContent = t('Offline starten →','Çevrimdışı aç →','Open offline →')
+  $('#save').textContent = saved ? t('Paket aktualisieren','Paketi güncelle','Refresh package') : t('Offline speichern','Çevrimdışı kaydet','Save offline')
+  $('#remove').textContent = t('Paket entfernen','Paketi kaldır','Remove package')
+  $('#remove').hidden = !saved
+  $('#save').disabled = $('#remove').disabled = busy
+  $('#note').textContent = t('Fortschritt nur in diesem Tab. Externe Quellen benötigen Internet. Der Browser kann gespeicherte Daten löschen.','İlerleme yalnızca bu sekmede tutulur. Dış kaynaklar internet gerektirir. Tarayıcı kaydedilen verileri silebilir.','Progress stays in this tab. External sources need internet. Your browser may clear saved data.')
+}
+lang.onchange = () => {
+  try { sessionStorage.setItem('docutis.sprechstunde.pilot.tab.v1.language',lang.value) } catch {}
+  draw()
+}
+async function run(action) {
+  busy = true
+  draw()
+  let timer, channel
+  try {
+    const limit = new Promise((_, reject) => { timer = setTimeout(reject, 30000) })
+    const task = async () => {
+      const sw = navigator.serviceWorker
+      if (!sw.controller) await sw.register('sw.js')
+      await sw.ready
+      if (!sw.controller) await new Promise(resolve => sw.addEventListener('controllerchange',resolve,{once:true}))
+      channel = new MessageChannel()
+      return new Promise((resolve,reject) => {
+        channel.port1.onmessage = ({ data }) => data.error ? reject() : resolve(data.pack)
+        sw.controller.postMessage({type:'clinic-pack',action},[channel.port2])
+      })
+    }
+    saved = await Promise.race([task(),limit])
+    failed = false
+  } catch { failed = true; saved = null }
+  finally { clearTimeout(timer); channel?.port1.close(); busy = false; draw() }
+}
+$('#save').onclick = () => run('save')
+$('#remove').onclick = () => run('remove')
+window.onpageshow = () => run('check')
+draw()
+</script>
+</html>
