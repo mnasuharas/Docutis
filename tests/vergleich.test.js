@@ -296,3 +296,12 @@ test("a correct guess with a non-discriminating cue gets another review tomorrow
   assert.equal(r[s.id].due, 86400000);
   assert.equal(r[s.id].box, 0);
 });
+
+test("v34 cannot establish hand eczema from its crop, even when the source reports eczema", () => {
+  const trial = data.stations.find(s => s.id === "hands").trials.find(t => t.photos.includes("v34"));
+  assert.equal(trial.kind, "open");
+  assert.equal(engine.judge(trial, "open", data.photos), "right");
+  assert.equal(engine.judge(trial, "v34", data.photos), "bold");
+  assert.equal(data.photos.v34.basis, "patch");
+  assert.match(trial.note[1], /eklemler/);
+});

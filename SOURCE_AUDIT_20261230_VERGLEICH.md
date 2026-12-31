@@ -1,7 +1,7 @@
 # Source audit: Fine Distinctions (30 December 2026)
 
 Scope: `vergleich.html`, 13 pairs of look-alikes, 33 rounds, 60 photographs. 50 photographs are new, ten come from the library.
-Status: AI-assisted draft, **clinician review required**. No photograph has a privacy decision by a person yet.
+Status: AI-assisted draft, **clinician review required**. Owner privacy review completed for the 50 new images.
 
 ## How the new photographs were chosen
 
@@ -11,9 +11,9 @@ Status: AI-assisted draft, **clinician review required**. No photograph has a pr
 - For every photograph used, licence, consent sentence, diagnosis, figure and panel were read in the PubMed Central full text, not taken from a search result.
 - Editing: one panel cut out, JPEG quality 90, metadata removed. No upscaling, no change of colour or contrast.
 
-## Points for the owner to decide
+## Scope of review
 
-1. **Privacy of the 50 new photographs.** `image-registry.json` lists them as `pending` with an empty `permittedUses`. `scripts/image-licence-check.js` therefore reports each of them and stops a merge. Nobody but a person may change this.
+1. **Owner decision, 31 December 2026.** The owner reviewed all 50 current photographs in the numbered PDF and approved free Academy use. The embedded JPEGs matched the registry hashes for v01–v51 excluding v42. No commercial or clinical approval is implied.
 2. Excluded `v42` (nocardiosis): the article states **verbal** consent, given by the family.
 3. `v15` (pityriasis versicolor): the legend of Figure 1 states written consent for this image. The journal adds its standard sentence "obtained or waived by all participants".
 4. `v37` and `v47` show the same patient. These photographs have a short side of about 180 to 260 px, because the open-access file is no larger: `v51`, `v18`, `v20`, `v01`, `v24`, `v34`, `v40`, `v17`, `v22`, `v11`, `v16`, `v45`, `v37`, `v13`, `v47`.
@@ -21,9 +21,11 @@ Status: AI-assisted draft, **clinician review required**. No photograph has a pr
 
 ## Second screening, 31 December 2026
 
-AI visual check of all 60 original crops, plus c10. No person-level approval entered. No obvious complete face, name or readable patient label. Check jewellery and surroundings, especially v07, v33, v41, v47 and v50. Check torso and clothing crops v08, v11, v15, v16, v26 and v49 individually. A crop cannot prove anonymity. The 15 small images above are for gross morphology only. Do not infer follicular ostia, palpability or blanching from these photographs.
+AI visual check of all 60 original crops, plus c10. The AI screening preceded owner review. No obvious complete face, name or readable patient label. Check jewellery and surroundings, especially v07, v33, v41, v47 and v50. Check torso and clothing crops v08, v11, v15, v16, v26 and v49 individually. A crop cannot prove anonymity. The 15 small images above are for gross morphology only. Do not infer follicular ostia, palpability or blanching from these photographs.
 
 The current vesicle round 2 uses c06 and c10, both zoster. Removed v42 because only verbal family consent is reported. The two wheal trials include the same person on different body sites and are a reasoning exercise, not an independent transfer measure. A right choice with the wrong feature does not advance the repetition interval.
+
+The second hands trial now accepts only the insufficient-evidence answer. The published diagnosis is retained in the reveal. The v34 panel omits the fingers and joint landmarks, so a learner cannot assess the distribution across the knuckles. Hamwi et al. report hand involvement, occupational wood dust exposure and a positive colophony patch test (doi:10.1111/cod.14211). The table below preserves the earlier blind reading.
 
 ## Independent reading of the original draft
 
