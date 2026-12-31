@@ -77,7 +77,7 @@ details > .in { padding-bottom: 1rem; }
 .asks { display: grid; gap: .5rem; } .asks button { width: 100%; text-align: left; justify-content: flex-start; font-weight: 500; }
 .asks button[aria-expanded="true"] { border-color: var(--line); background: transparent; color: var(--muted); }
 .ans { padding: .25rem 0 .5rem .875rem; border-left: 3px solid var(--line); margin: .375rem 0 0 .25rem; }
-fieldset { border: 0; padding: 0; margin: 1.5rem 0 0; } legend { font-weight: 650; padding: 0; margin-bottom: .5rem; }
+fieldset { border: 0; padding: 0; margin: 1.5rem 0 0; } fieldset.first { margin-top: 1.25rem; } legend { font-weight: 650; padding: 0; margin-bottom: .5rem; }
 .choice { display: flex; gap: .75rem; align-items: center; min-height: 48px; padding: .625rem .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin-bottom: .5rem; cursor: pointer; } .choice input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); margin: 0; } .choice:has(:checked) { border-color: var(--accent); background: var(--tint); }
 button.choice { width: 100%; text-align: left; } button.choice[disabled] { cursor: default; color: var(--muted); }
 .fb { border-top: 1px solid var(--line); padding: .75rem 0; } .fb p { margin: .25rem 0 0; } .fb .head { display: flex; flex-wrap: wrap; gap: .375rem .625rem; align-items: center; } .fb .head b { font-weight: 600; } .fb.mine { border-left: 3px solid var(--accent); padding-left: .75rem; }
@@ -95,7 +95,7 @@ dialog .src { border-bottom: 1px solid var(--line); padding-bottom: .75rem; marg
   nav.main a { min-height: 48px; font-size: .9375rem; padding-inline: 0; border-top: 0; border-bottom: 3px solid transparent; } nav.main a[aria-current="page"] { border-bottom-color: var(--brand); }
   .cols { grid-template-columns: 1fr 1fr; } .fields > div { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; } .fields dt { padding-top: .125rem; }
 }
-@media (min-width: 64rem) { .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; } .split > .case { position: sticky; top: 4.75rem; } }
+@media (min-width: 64rem) { .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; } .split > .case { position: sticky; top: 4.75rem; } .split h2:first-child, fieldset.first { margin-top: 0; } }
 @media (max-width: 47.99rem) { .cmp table, .cmp tbody, .cmp tr, .cmp td { display: block; } .cmp thead { display: none; } .cmp tr { border-bottom: 1px solid var(--rule); padding: .625rem 0; } .cmp tbody th { display: block; border: 0; padding: 0 0 .25rem; } .cmp td { border: 0; padding: .125rem 0 .375rem; } .cmp td::before { content: attr(data-name); display: block; font-weight: 650; font-size: .8125rem; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (max-width: 22.4rem) { .brand small { display: none; } }
@@ -431,7 +431,7 @@ function mount(api, doc, { storageKey = "docutis-therapy-v1" } = {}) {
   function comparison(id) {
     const x = api.getComparison(id); if (!x) return null; start(id);
     let h = `${back("master", "master")}<h1>${tx(x.title)}</h1><div class="split"><section class="case"><h3>${esc(t("scene"))}</h3><p>${tx(x.scene)}</p></section><div>`;
-    if (!view.mine) h += `<form id="cmpform"><fieldset style="margin-top:0"><legend>${esc(t("decideNow"))}</legend>${x.options.map(o => `<label class="choice"><input type="radio" name="opt" value="${o.id}"${view.opt === o.id ? " checked" : ""}><span>${tx(o.label)}</span></label>`).join("")}</fieldset><label class="search"><span>${esc(t("justify"))}</span><textarea name="why" maxlength="400">${esc(view.text || "")}</textarea><small class="muted">${esc(t("justifyHint"))}</small></label><button class="btn primary">${esc(t("reveal"))}</button><p class="msg" id="msg" role="status"></p></form>`;
+    if (!view.mine) h += `<form id="cmpform"><fieldset class="first"><legend>${esc(t("decideNow"))}</legend>${x.options.map(o => `<label class="choice"><input type="radio" name="opt" value="${o.id}"${view.opt === o.id ? " checked" : ""}><span>${tx(o.label)}</span></label>`).join("")}</fieldset><label class="search"><span>${esc(t("justify"))}</span><textarea name="why" maxlength="400">${esc(view.text || "")}</textarea><small class="muted">${esc(t("justifyHint"))}</small></label><button class="btn primary">${esc(t("reveal"))}</button><p class="msg" id="msg" role="status"></p></form>`;
     else h += `<section id="res" tabindex="-1">${view.text ? `<h3>${esc(t("justify"))}</h3><p class="ans">${esc(view.text)}</p>` : ""}<h2 style="margin-top:.5rem">${esc(t("allOptions"))}</h2><p class="small muted">${esc(t("multiOk"))}</p>${feedback(x.options, view.mine)}</section>${ending(id, "comparison")}`;
     return h + "</div></div>";
   }
