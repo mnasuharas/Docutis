@@ -1,0 +1,3449 @@
+{
+ "about": "What was read for each proposed text. Pages were read on 2026-12-30 through a text extraction service that returned quoted passages, not in the original layout, so page numbers are given only where the extract contained them. \"passage\" means that the claim behind the correct answer was compared with such a passage. Explanations of wrong options in these texts, learning points and pitfalls partly rest on general textbook knowledge. The explanation sets for unchanged questions are documented in explanation-verification.json.",
+ "statusMeaning": {
+  "passage": "claim behind the key compared with a source passage",
+  "partial": "abstract only, one element unsupported, or source not reachable"
+ },
+ "counts": {
+  "replacement passage": 140,
+  "replacement partial": 2,
+  "draft passage": 20,
+  "draft partial": 1
+ },
+ "sources": [
+  {
+   "key": "acne",
+   "title": "MSD Professional · Acne Vulgaris",
+   "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/acne-and-related-disorders/acne-vulgaris",
+   "section": "Pathophysiology, lesion types, endocrine testing, steroid acne",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "ad",
+   "title": "AFP · Atopic Dermatitis: Diagnosis and Treatment (2020)",
+   "url": "https://www.aafp.org/afp/2020/0515/p590",
+   "section": "Colonisation, proactive tacrolimus, differential diagnosis",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "afpHair",
+   "title": "Am Fam Physician · Hair Loss: Common Causes and Treatment",
+   "url": "https://www.aafp.org/pubs/afp/issues/2017/0915/p371.html",
+   "section": "Anagen effluvium",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "afpNail",
+   "title": "Am Fam Physician · Evaluation of Nail Abnormalities",
+   "url": "https://www.aafp.org/pubs/afp/issues/2012/0415/p779.html",
+   "section": "Koilonychia in infants, chronic paronychia",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "afpRash",
+   "title": "Am Fam Physician · The Generalized Rash: Part I. Differential Diagnosis",
+   "url": "https://www.aafp.org/pubs/afp/issues/2010/0315/p726.html",
+   "section": "Tables 1 to 4",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "afpTinea",
+   "title": "Am Fam Physician · Diagnosis and Management of Tinea Infections",
+   "url": "https://www.aafp.org/pubs/afp/issues/2014/1115/p702.html",
+   "section": "Steroid effect, one hand two feet, kerion, scrotum, Wood lamp",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline; does not state the active border as sampling site"
+  },
+  {
+   "key": "ag352AadBpo",
+   "title": "AAD • Acne guidelines, antibiotic stewardship",
+   "url": "https://www.aad.org/news/updated-guidelines-acne-management",
+   "section": null,
+   "read": "not_reread",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Not re-read; German S2k 2026 is the main source"
+  },
+  {
+   "key": "ag352AcneFulm",
+   "title": "StatPearls · Acne Fulminans (Saleh & Zito, updated 2025-01-19)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK459326/",
+   "section": null,
+   "read": "not_reread",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "German S2k 2026 is the main source"
+  },
+  {
+   "key": "ag352AdS3",
+   "title": "AWMF 013-027 · S3-Leitlinie Atopische Dermatitis (Update Systemtherapie & Schwangerschaft, Werfel et al., Allergol Select 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276969/",
+   "section": "Systemic therapy recommendations, pregnancy table, treat-to-target section",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Ciclosporin and the JAK/MTX statements in pregnancy describe off-label use"
+  },
+  {
+   "key": "ag352AfTable",
+   "title": "Eur J Dermatol • Management of acne fulminans, supplementary table 1",
+   "url": "https://stm.cairn.info/article/EJD_294_0438/pdf?lang=en#page=4",
+   "section": "Address failed on the access date",
+   "read": "not_reread",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "German S2k 2026 is the main source"
+  },
+  {
+   "key": "ag352BadRos",
+   "title": "BAD • Rosacea 2021, recommendation R9",
+   "url": "https://academic.oup.com/bjd/article/185/4/725/6599936",
+   "section": "Recommendations R9 and R10",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "UK guideline"
+  },
+  {
+   "key": "ag352Bim",
+   "title": "EMA • Bimzelx, infections (4.4 and 4.8)",
+   "url": "https://www.ema.europa.eu/en/documents/product-information/bimzelx-epar-product-information_en.pdf",
+   "section": "SmPC section 4.8, infections",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": "Final part of the document not read"
+  },
+  {
+   "key": "ag352Bk5101",
+   "title": "Der Hautarzt · Das Hautarztverfahren nach Aufhebung des Unterlassungszwangs im Berufskrankheitenrecht (Elsner, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8169502/",
+   "section": "Abolition of the job-cessation requirement",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "The article prints paragraph 8 for the duty to cooperate; the statute places it in paragraph 4"
+  },
+  {
+   "key": "ag352BpEadv",
+   "title": "EADV · Updated S2k guidelines for the management of bullous pemphigoid (Borradori et al., JEADV 2022)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35766904/",
+   "section": "Abstract",
+   "read": "abstract",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only"
+  },
+  {
+   "key": "ag352DhRev",
+   "title": "American Journal of Clinical Dermatology · Dermatitis Herpetiformis: An Update on Diagnosis and Management (Reunala et al., 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8068693/",
+   "section": "Biopsy site, serology, linear IgA",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352EbClass",
+   "title": "Anais Brasileiros de Dermatologia · Inherited epidermolysis bullosa: 2020 international consensus reclassification review (Mariath et al., 2020)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7563003/",
+   "section": "Major types by cleavage plane; severe RDEB",
+   "read": "passage",
+   "kind": "consensus",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352EmaRet",
+   "title": "EMA · Retinoid-containing medicinal products Article 31 referral (Pregnancy Prevention Programme & neuropsychiatric warning)",
+   "url": "https://www.ema.europa.eu/en/medicines/human/referrals/retinoid-containing-medicinal-products",
+   "section": "Pregnancy prevention measures for oral and topical retinoids",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352HandS2k",
+   "title": "AWMF 013-053 · S2k-Leitlinie Diagnostik, Prävention und Therapie des Handekzems (2023)",
+   "url": "https://register.awmf.org/de/leitlinien/detail/013-053",
+   "section": "Register entry",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352HsS2k",
+   "title": "AWMF 013-012 · S2k-Leitlinie Therapie der Hidradenitis suppurativa / Acne inversa, Version 6.0 (2024)",
+   "url": "https://www.awmf.org/aktuelles/awmf-aktuell/therapie-der-hidradenitis-suppurativa-/-acne-inversa",
+   "section": "Diagnosis, comorbidity and follow-up; IHS4 formula",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352IchGuide",
+   "title": "Clinical, Cosmetic and Investigational Dermatology · Congenital Ichthyosis: A Practical Clinical Guide (2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10503504/",
+   "section": "Table 1: newborn management",
+   "read": "passage",
+   "kind": "consensus",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352LpRev",
+   "title": "Frontiers in Medicine · Lichen Planus: clinical, nail, and European S1 guideline management review (Boch et al., 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8591129/",
+   "section": "Drug eruption, mucosa, nail disease and treatment",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "No nail-specific biopsy technique described"
+  },
+  {
+   "key": "ag352Melasma",
+   "title": "Journal of Cosmetic Dermatology · Melasma Management: A Comprehensive Review of Treatment Strategies (Kania et al., 2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845932/",
+   "section": "Visible light and iron oxides",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352MmpEadv",
+   "title": "EADV · European guidelines (S3) on diagnosis and management of mucous membrane pemphigoid, Part I (Rashid et al., JEADV 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457055/",
+   "section": "Risk groups and ocular, laryngeal disease",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352MmpRisk",
+   "title": "Brazilian Society of Dermatology • Mucous membrane pemphigoid risk classification",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6544032/",
+   "section": "Ocular, laryngeal and oesophageal involvement; high-risk sites",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Referral advice is general, not specific to the eye"
+  },
+  {
+   "key": "ag352Mtx",
+   "title": "EMA • Nordimet, pulmonary symptoms (4.4)",
+   "url": "https://www.ema.europa.eu/en/documents/product-information/nordimet-epar-product-information_en.pdf",
+   "section": "SmPC sections 4.4, 4.5 and 4.8",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": "Final part of the document not read"
+  },
+  {
+   "key": "ag352PatchDkg",
+   "title": "DKG / AWMF 013-018 · Durchführung des Epikutantests mit Kontaktallergenen (Arbeitsanweisung / S3-Leitlinie)",
+   "url": "https://dkg.ivdk.org/dok/Arbeitsanweisung_Epikutantestung_Allgemein_2019-02-25.pdf",
+   "section": "Reading times, scoring, late reading",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352PsoS3",
+   "title": "AWMF 013-001 · S3-Leitlinie Therapie der Psoriasis vulgaris (Update 2025/2026, Nast et al., JDDG)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800871/",
+   "section": "Treatment goals, upgrade criteria, methotrexate and folic acid, IL-17 safety",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352PvEadv",
+   "title": "EADV · Updated S2k guidelines on the management of pemphigus vulgaris and foliaceus (Joly et al., JEADV 2020)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32830877/",
+   "section": "Abstract",
+   "read": "abstract",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only"
+  },
+  {
+   "key": "ag352SpongEo",
+   "title": "Anais Brasileiros de Dermatologia · Diagnostic approach of eosinophilic spongiosis (Morais et al., 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6939072/",
+   "section": "Pre-bullous pemphigoid, pemphigus herpetiformis, immunofluorescence",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352Stiko",
+   "title": "STIKO • Epidemiologisches Bulletin 45/2025, Indikationsimpfung ab 18",
+   "url": "https://www.rki.de/DE/Aktuelles/Publikationen/Epidemiologisches-Bulletin/2025/45_25.pdf?__blob=publicationFile&v=3",
+   "section": "Only the landing page and title were reachable",
+   "read": "not_reread",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Age and timing taken from the S3 AD guideline 2026"
+  },
+  {
+   "key": "ag352VitS2k",
+   "title": "AWMF 013-093 · S2k-Leitlinie Diagnostik und Therapie der Vitiligo, Version 2.0 (2026)",
+   "url": "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-093l_S2k_Diagnostik-Therapie-Vitiligo_2026-08_kl.pdf",
+   "section": "Topical and phototherapy recommendations",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "ag352Xli",
+   "title": "StatPearls · X-Linked Ichthyosis (updated 2024-01-25)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448149/",
+   "section": "Blocked by a human check",
+   "read": "not_reread",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Not read; DermNet page used"
+  },
+  {
+   "key": "ak",
+   "title": "GGPO · Actinic keratosis and squamous cell carcinoma of the skin, S3 v2.0",
+   "url": "https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Aktinische_Keratosen_und_PEK/Version_2/GGPO_AK_and_SCC_Longversion_2.0.pdf",
+   "section": "S3 AK/SCC: PRO grading, histology of lip lesions, excision",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Read through the guideline hub"
+  },
+  {
+   "key": "ana",
+   "title": "Resuscitation Council UK · Emergency treatment of anaphylaxis (2021)",
+   "url": "https://www.resus.org.uk/media/337/download",
+   "section": "Discharge, auto-injectors, training",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "UK guidance"
+  },
+  {
+   "key": "bcc",
+   "title": "AWMF 032-021 · S2k Basalzellkarzinom der Haut, Version 9.0",
+   "url": "https://register.awmf.org/assets/guidelines/032-021l_S2k_Basalzellkarzinom-der-Haut_2024-07.pdf",
+   "section": "S2k 2024: p. 9 (PTCH, SMO), p. 15 (sclerosing type), p. 28 table 2 (risk), pp. 18, 20, 37",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "bp",
+   "title": "MSD Professional · Bullous Pemphigoid",
+   "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/bullous-diseases/bullous-pemphigoid",
+   "section": "Pathophysiology and associations",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline; does not discuss scarring"
+  },
+  {
+   "key": "cc352Cle",
+   "title": "Cutaneous lupus erythematosus review · An Bras Dermatol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10173173/",
+   "section": "Smoking and antimalarials",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "cc352ClePath",
+   "title": "Cutaneous lupus pathogenesis and therapy · Nat Rev Rheumatol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12616405/",
+   "section": "Histology by subtype, lupus band",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "cc352Jak",
+   "title": "EMA · Measures for JAK inhibitors in chronic inflammatory disorders",
+   "url": "https://www.ema.europa.eu/en/news/ema-confirms-measures-minimise-risk-serious-side-effects-janus-kinase-inhibitors-chronic-inflammatory-disorders",
+   "section": "Risk minimisation groups",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "cdcLyme",
+   "title": "CDC · Signs and Symptoms of Untreated Lyme Disease",
+   "url": "https://www.cdc.gov/lyme/signs-symptoms/index.html",
+   "section": "Erythema migrans",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "US public health source"
+  },
+  {
+   "key": "cdcMeasles",
+   "title": "CDC · Clinical Overview of Measles",
+   "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+   "section": "Prodrome, isolation and reporting",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "US source; German reporting duty taken from the Infektionsschutzgesetz"
+  },
+  {
+   "key": "cdcScarlet",
+   "title": "CDC · Clinical Guidance for Scarlet Fever",
+   "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/scarlet-fever.html",
+   "section": "Rash and features",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "US public health source"
+  },
+  {
+   "key": "cdcVaricella",
+   "title": "CDC · Clinical Features of Chickenpox",
+   "url": "https://www.cdc.gov/chickenpox/hcp/clinical-signs/index.html",
+   "section": "Complications",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "US public health source"
+  },
+  {
+   "key": "cdcZoster",
+   "title": "CDC · Clinical Features of Shingles",
+   "url": "https://www.cdc.gov/shingles/hcp/clinical-signs/index.html",
+   "section": "Prodrome",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "US public health source"
+  },
+  {
+   "key": "drugs",
+   "title": "Australian Prescriber · The assessment of severe cutaneous adverse drug reactions",
+   "url": "https://australianprescriber.tg.org.au/articles/the-assessment-of-severe-cutaneous-adverse-drug-reactions.html",
+   "section": "Warning signs, urgent referral",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "No DRESS latency given"
+  },
+  {
+   "key": "duet352DfspEu",
+   "title": "European interdisciplinary DFSP guideline, update 2024",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39904126/",
+   "section": "Recommendations 3, 7, 8, 11, 12 and 15",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Author copy in a university repository; margin differs from German S1 (1–2 cm)"
+  },
+  {
+   "key": "duet352EadoAk",
+   "title": "EADO/EDF/EADV/UEMS · Actinic keratoses and field cancerization guideline",
+   "url": "https://www.guidelines.edf.one/files/guideline-26.pdf",
+   "section": "Recommendations for immunosuppressed patients",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "duet352EadoMel1",
+   "title": "EADO/EDF/EORTC · Melanoma guideline, Part 1: Diagnostics (update 2024)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39700658/",
+   "section": "Section 6: node ultrasound from pT1b, no substitute for sentinel biopsy; cross-sectional imaging in high-risk stages (IIB and IIC)",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Author copy in a university repository"
+  },
+  {
+   "key": "duet352EadoMel2",
+   "title": "EADO/EDF/EORTC · Melanoma guideline, Part 2: Treatment (update 2024)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39709737/",
+   "section": "Recommendations 6 (sentinel biopsy) and 17 (neoadjuvant therapy)",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Author copy in a university repository"
+  },
+  {
+   "key": "duet352EadoScc1",
+   "title": "EADO/EDF · Invasive cutaneous SCC, Part 1: Diagnostics and prevention (update 2026)",
+   "url": "https://www.guidelines.edf.one/files/guideline-part-i-epidemiology-diagnostics-and-prevention.pdf",
+   "section": "Section 5: definition of perineural invasion",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "duet352EadoScc2",
+   "title": "EADO/EDF · Invasive cutaneous SCC, Part 2: Treatment (update 2026)",
+   "url": "https://guidelines.edf.one//uploads/attachments/cmqj4w2ot3eweqtjre6t416l8-stratigos-dessinioti-ejc-cscc-2026-part2.pdf",
+   "section": "Margins 4–6 mm and 6–10 mm, systemic therapy, adjuvant cemiplimab",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "duet352Mcc",
+   "title": "EADO · Merkel cell carcinoma guideline (update 2022)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35732101/",
+   "section": "Abstract: adjuvant radiotherapy",
+   "read": "abstract",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only; German S2k position read separately"
+  },
+  {
+   "key": "duet352Mcs",
+   "title": "JDDG · S1 guideline microscopically controlled surgery",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36448272/",
+   "section": "Abstract",
+   "read": "abstract",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only"
+  },
+  {
+   "key": "duet352MelS3",
+   "title": "GGPO · S3 Melanom, Version 3.3, Kapitel 4",
+   "url": "https://hub.leitlinienprogramm-onkologie.de/leitlinie/malignes-melanom/copy_of_diagnostik-und-therapie-in-der-primaerversorgung",
+   "section": "Chapter 4: margins, sentinel node, staging in stages up to IIB",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Hub page; no newer version found on the access date"
+  },
+  {
+   "key": "duet352SccS3Bowen",
+   "title": "GGPO · S3 Actinic keratosis and SCC, chapter 7: Bowen’s disease",
+   "url": "https://hub.leitlinienprogramm-onkologie.de/leitlinie/actinic-keratosis-and-squamous-cell-carcinoma-of-the-skin/test",
+   "section": "Chapter 7: biopsy before treatment, 5-FU, PDT, imiquimod off-label, surgery",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Read through the guideline hub"
+  },
+  {
+   "key": "duet352SccS3Dx",
+   "title": "GGPO · S3 Actinic keratosis and SCC, chapter 4: Diagnostics",
+   "url": "https://hub.leitlinienprogramm-onkologie.de/leitlinie/actinic-keratosis-and-squamous-cell-carcinoma-of-the-skin/diagnostik",
+   "section": "Chapter 4: imaging and staging",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "duet352SccS3Tx",
+   "title": "GGPO · S3 Actinic keratosis and SCC, chapter 8: Invasive SCC",
+   "url": "https://hub.leitlinienprogramm-onkologie.de/leitlinie/actinic-keratosis-and-squamous-cell-carcinoma-of-the-skin/therapie-des-pek",
+   "section": "Chapter 8: surgery, sentinel node",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "gpt352EczemaHerpeticum",
+   "title": "DermNet · Eczema herpeticum",
+   "url": "https://dermnetnz.org/topics/eczema-herpeticum",
+   "section": "Morphology and treatment",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "gpt352EczemaPCDS",
+   "title": "PCDS · Eczema herpeticum",
+   "url": "https://www.pcds.org.uk/clinical-guidance/eczema-eczema-herpeticum",
+   "section": "Morphology and immediate aciclovir",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "gpt352Erythrasma",
+   "title": "DermNet · Erythrasma",
+   "url": "https://dermnetnz.org/topics/erythrasma",
+   "section": "Fluorescence and topical treatment",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "hs",
+   "title": "Journal of Wound Care · Hidradenitis suppurativa consensus (2025)",
+   "url": "https://www.stjames.ie/media/Hidradenitis%20Supurativa%20-%20JWC%20Consensus%202025.pdf",
+   "section": "JWC consensus 2025: sites, diagnosis, wound care",
+   "read": "passage",
+   "kind": "consensus",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "le",
+   "title": "BAD · Guidelines for the management of people with cutaneous lupus erythematosus (2021)",
+   "url": "https://academic.oup.com/bjd/article/185/6/1112/6599926?login=false",
+   "section": "Acute cutaneous lupus, chilblain lupus, autoantibodies",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "UK guideline"
+  },
+  {
+   "key": "mel",
+   "title": "NCI · Melanoma Treatment (PDQ), health professional version",
+   "url": "https://www.cancer.gov/types/skin/hp/melanoma-treatment-pdq",
+   "section": "Pathology agreement; prognosis and late relapse",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "PDQ page truncated; second primaries not seen there"
+  },
+  {
+   "key": "msdVers",
+   "title": "MSD Manual Professional · Tinea Versicolor",
+   "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/fungal-skin-infections/tinea-versicolor",
+   "section": "Commensal flora, contagiousness, risk factors",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "onych",
+   "title": "AFP · Onychomycosis: Rapid Evidence Review (2021)",
+   "url": "https://www.aafp.org/afp/2021/1000/p359",
+   "section": "Table 1, nail psoriasis",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "oral-ad",
+   "title": "DermNet · Atopic dermatitis",
+   "url": "https://dermnetnz.org/topics/atopic-dermatitis",
+   "section": "Distribution by age",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "oral-bcc",
+   "title": "DermNet · Basal cell carcinoma",
+   "url": "https://dermnetnz.org/topics/basal-cell-carcinoma",
+   "section": "Subtypes and dermoscopy",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "oral-ddg",
+   "title": "DDG · S2k 013-071 · April 2026",
+   "url": "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-071l_S2k_Diagnostik-Therapie-Pemphigus-vulgaris-foliacea-komp.pdf",
+   "section": "S2k April 2026: PDAI cut-off, diagnostics, gliptins, first-line therapy",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "EADV uses other severity cut-offs"
+  },
+  {
+   "key": "oral-drug",
+   "title": "DermNet · Drug hypersensitivity syndrome",
+   "url": "https://dermnetnz.org/topics/drug-hypersensitivity-syndrome",
+   "section": "DRESS latency and features",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "oral-le",
+   "title": "DermNet · Cutaneous lupus erythematosus",
+   "url": "https://dermnetnz.org/topics/cutaneous-lupus-erythematosus",
+   "section": "Acute cutaneous lupus",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "oral-syph",
+   "title": "DermNet · Syphilis",
+   "url": "https://dermnetnz.org/topics/syphilis",
+   "section": "Secondary syphilis",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "pso",
+   "title": "AFP · Psoriasis: Recognition and Management Strategies (2023)",
+   "url": "https://www.aafp.org/afp/2023/1200/psoriasis",
+   "section": "Koebner, inverse, erythrodermic, comorbidity, triggers",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Final part not read"
+  },
+  {
+   "key": "pv",
+   "title": "MSD Professional · Pemphigus Vulgaris",
+   "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/bullous-diseases/pemphigus-vulgaris",
+   "section": "Pathophysiology and clinical picture",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline; says lower epidermis, not suprabasal"
+  },
+  {
+   "key": "qaV3Eczema",
+   "title": "DermNet · Eczema pathology",
+   "url": "https://dermnetnz.org/topics/eczema-pathology",
+   "section": "Acute and chronic histology",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qaV3Ten",
+   "title": "DermNet · Stevens Johnson Syndrome / Toxic Epidermal Necrolysis. SJS/TEN",
+   "url": "https://dermnetnz.org/topics/stevens-johnson-syndrome-toxic-epidermal-necrolysis",
+   "section": "SCORTEN criteria and mortality",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4AcneS2k",
+   "title": "AWMF 013-017 · S2k Therapie der Akne, Version 3.0 (1 August 2026)",
+   "url": "https://register.awmf.org/assets/guidelines/013-017l_S2k_Therapie-Akne_2026-08.pdf",
+   "section": "Antibiotics, isotretinoin, acne fulminans pp. 35–36, pregnancy pp. 37–38",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4Bk5103",
+   "title": "DGUV · Hautkrebserkrankungen, BK 5103",
+   "url": "https://publikationen.dguv.de/media/pdf/a1/d3/f5/12510_Hautkrebserkrankungen.pdf",
+   "section": "Definition: more than five AK a year or field above 4 cm²",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4BpHeal",
+   "title": "Ruggiero et al. 2022 · Bullous pemphigoid, doi 10.2147/CCID.S267573",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9014958/",
+   "section": "Blisters commonly heal without scars; milia possible",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4CacnesTlr",
+   "title": "Huang et al. 2023 · Cell Biosci, doi 10.1186/s13578-023-01072-w",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10283232/",
+   "section": "TLR2 signalling",
+   "read": "passage",
+   "kind": "primary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4Chilblain",
+   "title": "DermNet · Chilblain lupus erythematosus",
+   "url": "https://dermnetnz.org/topics/chilblain-lupus-erythematosus",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Collodion",
+   "title": "DermNet · Collodion baby",
+   "url": "https://dermnetnz.org/topics/collodion-baby",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Ctcl",
+   "title": "DermNet · Cutaneous T-cell lymphoma",
+   "url": "https://dermnetnz.org/topics/cutaneous-t-cell-lymphoma",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4DrugPso",
+   "title": "DermNet · Drug-induced psoriasis",
+   "url": "https://dermnetnz.org/topics/drug-induced-psoriasis",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4EmAfp",
+   "title": "Am Fam Physician 2019 · Erythema multiforme",
+   "url": "https://www.aafp.org/afp/2019/0715/p82.html",
+   "section": "Lesion duration of at least seven days",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4EmDn",
+   "title": "DermNet · Erythema multiforme",
+   "url": "https://dermnetnz.org/topics/erythema-multiforme",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4EnDn",
+   "title": "DermNet · Erythema nodosum",
+   "url": "https://dermnetnz.org/topics/erythema-nodosum",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4EryPso",
+   "title": "DermNet · Erythrodermic psoriasis",
+   "url": "https://dermnetnz.org/topics/erythrodermic-psoriasis",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4GcDstig",
+   "title": "DSTIG spezial 2025 · Therapie der Gonorrhoe (Buder, lecture slides)",
+   "url": "https://www.dstig.de/wp-content/uploads/2025/12/Therapie-der-Gonorrhoe_DSTIG_spezial-2025_Buder.pdf",
+   "section": "Therapy and test-of-cure slides",
+   "read": "passage",
+   "kind": "consensus",
+   "accessDate": "2026-12-30",
+   "limitation": "Lecture slides; German guideline under revision"
+  },
+  {
+   "key": "qv4HandS2k",
+   "title": "AWMF 013-053 · S2k Handekzem, full text (2023)",
+   "url": "https://register.awmf.org/assets/guidelines/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf",
+   "section": "Definition of chronic hand eczema, diagnostics",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4Ifsg",
+   "title": "IfSG § 6 Meldepflichtige Krankheiten",
+   "url": "https://www.gesetze-im-internet.de/ifsg/__6.html",
+   "section": "Section 6(1), first sentence, no. 1 letter i: suspected measles",
+   "read": "passage",
+   "kind": "law",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4IhAwmf",
+   "title": "AWMF 006-100 · S2k Infantile Hämangiome (2020, expired)",
+   "url": "https://register.awmf.org/assets/guidelines/006-100l_S2k_Infantile-Haemangiome-Saeuglinge-Kleinkinder_2020-12-abgelaufen.pdf",
+   "section": "Indications, propranolol dosing, five or more haemangiomas, PHACE",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Expired; review was due in October 2023"
+  },
+  {
+   "key": "qv4Ihs4",
+   "title": "Zouboulis et al. 2017 · IHS4 development and validation (abstract record)",
+   "url": "https://repub.eur.nl/pub/102810",
+   "section": "Abstract with formula and bands",
+   "read": "abstract",
+   "kind": "primary",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only; formula also seen in the German guideline"
+  },
+  {
+   "key": "qv4IraeDn",
+   "title": "DermNet · Cutaneous adverse effects of checkpoint inhibitors",
+   "url": "https://dermnetnz.org/topics/cutaneous-adverse-effects-of-checkpoint-inhibitors",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4IsoFI",
+   "title": "Fachinformation · Isotiorga 10 mg/20 mg Weichkapseln (March 2026)",
+   "url": "https://www.fachinfo.de/fi/detail/025080/isotiorga-10-mg-20-mg-weichkapseln",
+   "section": "Fachinformation 4.3, 4.4 and 4.6",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4ItchDn",
+   "title": "DermNet · Pruritus",
+   "url": "https://dermnetnz.org/topics/pruritus",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4KaDn",
+   "title": "DermNet · Keratoacanthoma",
+   "url": "https://dermnetnz.org/topics/keratoacanthoma",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Kawa",
+   "title": "CDC · Clinical overview of Kawasaki disease",
+   "url": "https://www.cdc.gov/kawasaki/hcp/clinical-overview/",
+   "section": "Case definition and treatment",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "US public health source; aspirin dose differs between protocols"
+  },
+  {
+   "key": "qv4Kerion",
+   "title": "DermNet · Kerion",
+   "url": "https://dermnetnz.org/topics/kerion",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4KeyInd",
+   "title": "EMA/CHMP · Keytruda, positive opinion with full indications (21 May 2026)",
+   "url": "https://www.ema.europa.eu/en/documents/smop/chmp-summary-post-authorisation-positive-opinion-keytruda-vr-0000316576_en.pdf",
+   "section": "Full list of indications",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": "No neoadjuvant melanoma indication listed"
+  },
+  {
+   "key": "qv4LgvCdc",
+   "title": "CDC · STI Treatment Guidelines, Lymphogranuloma venereum",
+   "url": "https://cdc.gov/std/treatment-guidelines/lgv.htm",
+   "section": "Recommended regimen, proctocolitis",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "US guideline"
+  },
+  {
+   "key": "qv4LiverTox",
+   "title": "LiverTox · Hydroxychloroquine",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK548738/",
+   "section": "Acute hepatic injury in porphyria cutanea tarda at higher doses",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4LsDn",
+   "title": "DermNet · Lichen sclerosus",
+   "url": "https://dermnetnz.org/topics/lichen-sclerosus",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4MccS2k",
+   "title": "Vordermark & Höller 2023 · Radiotherapy in the German S2k Merkel cell guideline, doi 10.1007/s00066-023-02068-8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10133063/",
+   "section": "Adjuvant radiotherapy after complete resection; omission not recommended",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Commentary on the German S2k guideline"
+  },
+  {
+   "key": "qv4Melasma",
+   "title": "DermNet · Melasma",
+   "url": "https://dermnetnz.org/topics/melasma",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Mf",
+   "title": "DermNet · Mycosis fungoides",
+   "url": "https://dermnetnz.org/topics/mycosis-fungoides",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4MtxTmp",
+   "title": "Medsafe Prescriber Update 2022 · Methotrexate with trimethoprim or co-trimoxazole",
+   "url": "https://www.medsafe.govt.nz/profs/PUArticles/March2022/Bone-marrow-suppression-methotrexate-and-trimethoprim-or-co-trimoxazole.html",
+   "section": "Interaction and case reports",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": "New Zealand regulator"
+  },
+  {
+   "key": "qv4NailPso",
+   "title": "DermNet · Nail psoriasis",
+   "url": "https://dermnetnz.org/topics/nail-psoriasis",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Nf1Crit",
+   "title": "Legius et al. 2021 · Revised NF1 criteria, doi 10.1038/s41436-021-01170-5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8354850/",
+   "section": "Revised criteria for NF1 and Legius syndrome",
+   "read": "passage",
+   "kind": "consensus",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4NlpCons",
+   "title": "Iorizzo et al. 2020 · Isolated nail lichen planus, expert consensus, doi 10.1016/j.jaad.2020.02.056",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32112995/",
+   "section": "Diagnosis, first-line triamcinolone, non-response of scarred nails",
+   "read": "passage",
+   "kind": "consensus",
+   "accessDate": "2026-12-30",
+   "limitation": "Read as an accepted manuscript in a university repository"
+  },
+  {
+   "key": "qv4OpdInd",
+   "title": "EMA · Opdivo EPAR, therapeutic indications",
+   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/opdivo",
+   "section": "Therapeutic indications",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": "No neoadjuvant melanoma indication listed"
+  },
+  {
+   "key": "qv4OpzDe",
+   "title": "EMA · Opzelura (ruxolitinib) product information, German",
+   "url": "https://www.ema.europa.eu/de/documents/product-information/opzelura-epar-product-information_de.pdf",
+   "section": "SmPC 4.1, 4.2, 4.3 and 4.6",
+   "read": "passage",
+   "kind": "regulatory",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4OralLp",
+   "title": "DermNet · Oral lichen planus",
+   "url": "https://dermnetnz.org/topics/oral-lichen-planus",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4OtrScc",
+   "title": "Review · Skin cancer in organ transplant recipients (PMC5711582)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711582/",
+   "section": "65 to 100-fold incidence of squamous cell carcinoma; follow-up intervals",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4Paronychia",
+   "title": "MSD Manual Professional · Chronic paronychia",
+   "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/nail-disorders/chronic-paronychia",
+   "section": "Aetiology and treatment",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Parvo",
+   "title": "Creswell et al. 2025 · Parvovirus in pregnancy, doi 10.1111/aogs.70055",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12575175/",
+   "section": "Abstract: serology, serial ultrasound",
+   "read": "abstract",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only"
+  },
+  {
+   "key": "qv4ParvoIe",
+   "title": "HSE/RCPI Guideline No. 31 · Parvovirus B19 in pregnancy (2014)",
+   "url": "https://www.hse.ie/eng/services/publications/clinical-strategy-and-programmes/parvovirus-b19-exposure-infection-during-pregnancy.pdf",
+   "section": "Recommendations 1 to 4 and section 6.3: IgG and IgM, serial ultrasound for 8 to 12 weeks",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Irish guideline, version of 2014, revision was due in 2017"
+  },
+  {
+   "key": "qv4PctAsh",
+   "title": "Leaf & Dickey 2024 · Porphyria cutanea tarda, doi 10.1182/hematology.2024000664",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11665602/",
+   "section": "Abstract",
+   "read": "abstract",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only; hepatotoxicity of standard-dose hydroxychloroquine not read at source"
+  },
+  {
+   "key": "qv4PctDn",
+   "title": "DermNet · Porphyria cutanea tarda",
+   "url": "https://dermnetnz.org/topics/porphyria-cutanea-tarda",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4PctTrial",
+   "title": "Randomised comparison of low-dose hydroxychloroquine and phlebotomy in PCT (PMID 22985607)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22985607/",
+   "section": "100 mg twice weekly against phlebotomy",
+   "read": "abstract",
+   "kind": "primary",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract; too small to prove non-inferiority"
+  },
+  {
+   "key": "qv4PgestDn",
+   "title": "DermNet · Pemphigoid gestationis",
+   "url": "https://dermnetnz.org/topics/pemphigoid-gestationis",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4PregTop",
+   "title": "Putra et al. 2022 · Topical treatments in pregnancy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884185/",
+   "section": "Azelaic acid, hydroquinone and retinoids in pregnancy",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4PrpDn",
+   "title": "DermNet · Pityriasis rubra pilaris",
+   "url": "https://dermnetnz.org/topics/pityriasis-rubra-pilaris",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4PvModels",
+   "title": "Review · Pemphigus models and desmogleins (PMC9205406)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9205406/",
+   "section": "Suprabasal split in pemphigus vulgaris, granular layer in pemphigus foliaceus",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4PvPath",
+   "title": "Lim et al. 2022 · Front Mol Biosci, doi 10.3389/fmolb.2021.808536",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855930/",
+   "section": "IgG4 and desmoglein",
+   "read": "passage",
+   "kind": "primary",
+   "accessDate": "2026-12-30",
+   "limitation": null
+  },
+  {
+   "key": "qv4RingelBund",
+   "title": "gesund.bund.de · Ringelröteln (13 June 2025)",
+   "url": "https://gesund.bund.de/ringelroeteln",
+   "section": "Adults, pregnancy, infectious period",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Patient information of the Federal Ministry of Health"
+  },
+  {
+   "key": "qv4RosS2k",
+   "title": "AWMF 013-065 · S2k Rosazea (2022, valid to 31 December 2026)",
+   "url": "https://register.awmf.org/assets/guidelines/013-065l_S2k_Rosazea_2022-02.pdf",
+   "section": "Topical therapy of erythema and papulopustular disease",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Valid to 31 December 2026; oxymetazoline is not licensed in Germany"
+  },
+  {
+   "key": "qv4ScalpPso",
+   "title": "Review · Scalp psoriasis and seborrhoeic dermatitis (PMC4969470)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4969470/",
+   "section": "Scale, sites and nail signs of both diseases",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Spread beyond the hairline is not stated"
+  },
+  {
+   "key": "qv4SebInf",
+   "title": "DermNet · Infantile seborrhoeic dermatitis (cradle cap)",
+   "url": "https://dermnetnz.org/topics/cradle-cap",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Sgb7",
+   "title": "SGB VII § 9 Berufskrankheit",
+   "url": "https://www.gesetze-im-internet.de/sgb_7/__9.html",
+   "section": "Section 9, paragraphs 4 and 8",
+   "read": "passage",
+   "kind": "law",
+   "accessDate": "2026-12-30",
+   "limitation": "Paragraph 8 governs research, paragraph 4 individual prevention"
+  },
+  {
+   "key": "qv4SweetDn",
+   "title": "DermNet · Acute febrile neutrophilic dermatosis",
+   "url": "https://dermnetnz.org/topics/acute-febrile-neutrophilic-dermatosis",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4TinInc",
+   "title": "DermNet · Tinea incognita",
+   "url": "https://dermnetnz.org/topics/tinea-incognita",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "qv4Tss",
+   "title": "MSD Manual Professional · Toxic shock syndrome",
+   "url": "https://www.msdmanuals.com/professional/infectious-diseases/gram-positive-cocci/toxic-shock-syndrome-tss",
+   "section": "Diagnosis and treatment",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline; gives 3–7 days for desquamation, other sources up to two weeks"
+  },
+  {
+   "key": "qv4UrtS3",
+   "title": "AWMF 013-028 · S3 Urtikaria (2022, validity expired 31 January 2025)",
+   "url": "https://register.awmf.org/assets/guidelines/013-028l_S3_Klassifikation-Diagnostik-Therapie-Urtikaria_2022-04.pdf",
+   "section": "pp. 27, 42 and 43–45",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "Validity expired on 31 January 2025; fourfold dose is off-label"
+  },
+  {
+   "key": "qv4XliCase",
+   "title": "Harnett et al. 2023 · Delayed diagnosis of a scaling genodermatosis, doi 10.1136/bcr-2022-253838",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193083/",
+   "section": "Flexures spared, palms not hyperlinear, corneal opacities, cryptorchidism",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "Case report with review"
+  },
+  {
+   "key": "qv4XliDn",
+   "title": "DermNet · Recessive X-linked ichthyosis",
+   "url": "https://dermnetnz.org/topics/recessive-x-linked-ichthyosis",
+   "section": "Topic page",
+   "read": "passage",
+   "kind": "secondary",
+   "accessDate": "2026-12-30",
+   "limitation": "secondary reference, not a guideline"
+  },
+  {
+   "key": "skin",
+   "title": "JAMA Dermatology · Assessment of Diagnostic Accuracy of Dermoscopic Structures and Patterns Used in Melanoma Detection (2021)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34347005/",
+   "section": "Abstract of the 2021 meta-analysis",
+   "read": "abstract",
+   "kind": "primary",
+   "accessDate": "2026-12-30",
+   "limitation": "Abstract only"
+  },
+  {
+   "key": "syph",
+   "title": "CDC · Syphilis, STI Treatment Guidelines (US)",
+   "url": "https://www.cdc.gov/std/treatment-guidelines/syphilis.htm",
+   "section": "Secondary syphilis, two-test requirement",
+   "read": "passage",
+   "kind": "guideline",
+   "accessDate": "2026-12-30",
+   "limitation": "US guideline"
+  }
+ ],
+ "claims": [
+  {
+   "id": "pso-check-tattoo",
+   "kind": "replacement",
+   "claim": "Koebner phenomenon. Lesions typical of the disease can appear at the site of skin injury about 10 to 20 days later.",
+   "basis": "secondary literature",
+   "sources": [
+    "pso"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-folds",
+   "kind": "replacement",
+   "claim": "Inverse psoriasis. In someone with nail psoriasis, sharply demarcated plaques with minimal scale in the folds fit the inverse form.",
+   "basis": "secondary literature",
+   "sources": [
+    "pso"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-upgrade-criteria",
+   "kind": "replacement",
+   "claim": "Offer systemic therapy. Palmoplantar disease, nail disease and high burden are upgrade criteria that allow classification as moderate to severe despite a low PASI.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352PsoS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-mtx-folic-route",
+   "kind": "replacement",
+   "claim": "5 mg on Tuesday evening. The recommendation is folic acid 5 mg once weekly, 24 hours after methotrexate.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352PsoS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "One guideline schedule. Other schedules are in use."
+  },
+  {
+   "id": "pso-check-ag-mtx-monitoring",
+   "kind": "replacement",
+   "claim": "Hold the drug and assess the lungs now. Dry cough and dyspnoea may signal rare but potentially life-threatening methotrexate pneumonitis or infection and need immediate assessment.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352PsoS3",
+    "ag352Mtx"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-biologic-goals",
+   "kind": "replacement",
+   "claim": "Minimum target PASI 75 missed. The PASI fell by 60%. PASI 75, the minimum target at the end of induction, was not reached and treatment should be adjusted.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352PsoS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Live text accepts PASI 50–75 with DLQI up to 5. The guideline text read names PASI 75 as minimum and PASI 90 or PASI below 2 as goal. Answer changed in scope."
+  },
+  {
+   "id": "pso-check-ag-cv-metabolic-comp",
+   "kind": "replacement",
+   "claim": "Blood pressure, glucose and lipids. Psoriasis is more often associated with metabolic syndrome, diabetes, hypertension and myocardial infarction. These risks are easy to detect and treat.",
+   "basis": "secondary literature",
+   "sources": [
+    "pso"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-erythroderma-comp",
+   "kind": "replacement",
+   "claim": "Psoriatic erythroderma. Generalised redness with scale after steroid withdrawal suggests erythroderma. Shivering, oedema and tachycardia show circulatory strain, so inpatient care is needed.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4EryPso",
+    "pso"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-drug-triggers-counsel",
+   "kind": "replacement",
+   "claim": "Metoprolol. Beta-blockers are recognised triggers, along with lithium, antimalarials, ACE inhibitors and NSAIDs. Onset may be months after starting.",
+   "basis": "secondary literature",
+   "sources": [
+    "pso",
+    "qv4DrugPso"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-bimekizumab-candida-counsel",
+   "kind": "replacement",
+   "claim": "Oral candidiasis. IL-17A and IL-17F protect mucosa against Candida. Dual blockade increases candidiasis, mainly in the mouth.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352PsoS3",
+    "ag352Bim"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-dd-sec-syphilis",
+   "kind": "replacement",
+   "claim": "Secondary syphilis. Non-itchy papules on palms and soles with generalised lymphadenopathy suggest secondary syphilis. Confirm it with treponemal and non-treponemal tests.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "syph",
+    "oral-syph"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pso-check-ag-dd-tinea-incognita",
+   "kind": "replacement",
+   "claim": "Scrapings for KOH and culture. A single plaque that spreads on a steroid raises suspicion of tinea incognita. Microscopy and culture clarify this.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4TinInc",
+    "afpTinea"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-infant",
+   "kind": "replacement",
+   "claim": "Cheeks and extensor surfaces. In infancy the face and the extensor surfaces of the limbs are mainly affected.",
+   "basis": "secondary literature",
+   "sources": [
+    "ad",
+    "oral-ad"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-colonisation",
+   "kind": "replacement",
+   "claim": "Treat as colonisation, continue basic care. Most patients are colonised with S. aureus. Without clinical signs of infection, antibiotics are not indicated.",
+   "basis": "secondary literature",
+   "sources": [
+    "ad"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-proactive-tci",
+   "kind": "replacement",
+   "claim": "Tacrolimus ointment twice weekly. Proactive treatment of relapse-prone sites twice weekly prolongs remission without the risk of steroid atrophy on the eyelids.",
+   "basis": "secondary literature",
+   "sources": [
+    "ad"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-pregnancy-systemic",
+   "kind": "replacement",
+   "claim": "Ciclosporin. The guideline recommends considering ciclosporin for severe uncontrolled disease. Use is off-label and requires a benefit-risk assessment with obstetrics.",
+   "basis": "off-label use recommended by guideline",
+   "sources": [
+    "ag352AdS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Correction candidate cleared. The S3 guideline 2026 still names ciclosporin first in pregnancy (off-label) and advises against dupilumab, JAK inhibitors and methotrexate. Answer unchanged."
+  },
+  {
+   "id": "ad-check-ag-dupilumab-ocular",
+   "kind": "replacement",
+   "claim": "Continue and give artificial tears. Mild conjunctivitis on dupilumab can usually be managed with artificial tears or anti-allergic drops without stopping treatment.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352AdS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-jaki-prac",
+   "kind": "replacement",
+   "claim": "Only without a suitable alternative. Age 65 or over, smoking and cardiovascular disease are risk features. Biologics are available as alternatives here.",
+   "basis": "regulatory restriction",
+   "sources": [
+    "cc352Jak",
+    "ag352AdS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-t2t-counsel",
+   "kind": "replacement",
+   "claim": "Discuss changing therapy. The EASI fell by only 40%. If EASI-50 is not reached after three to four months, a change should be discussed.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352AdS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-zoster-counsel",
+   "kind": "replacement",
+   "claim": "Start the inactivated vaccine now. Before oral JAK inhibitors, the inactivated vaccine is recommended from age 18, ideally completed two to four weeks before starting.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352AdS3",
+    "ag352Stiko"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-eczema-herpeticum",
+   "kind": "replacement",
+   "claim": "Eczema herpeticum. Monomorphic punched-out erosions with pain and fever suggest HSV infection. Start aciclovir at once without waiting for PCR.",
+   "basis": "secondary literature",
+   "sources": [
+    "gpt352EczemaHerpeticum",
+    "gpt352EczemaPCDS"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-dd-ctcl",
+   "kind": "replacement",
+   "claim": "Mycosis fungoides. Late onset, sun-protected sites, poikiloderma and poor response suggest mycosis fungoides. It needs histological assessment, often with several biopsies.",
+   "basis": "secondary literature",
+   "sources": [
+    "ad",
+    "qv4Ctcl"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ad-check-ag-dd-seborrheic-infant",
+   "kind": "replacement",
+   "claim": "Infantile seborrhoeic dermatitis. Early onset, greasy scale, fold involvement and absence of itch are typical.",
+   "basis": "secondary literature",
+   "sources": [
+    "ad",
+    "qv4SebInf"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-drug",
+   "kind": "replacement",
+   "claim": "Steroid acne. Uniform lesions at the same stage, without comedones, soon after starting a glucocorticoid suggest an acneiform drug eruption.",
+   "basis": "secondary literature",
+   "sources": [
+    "acne"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-endocrine",
+   "kind": "replacement",
+   "claim": "Hirsutism and oligomenorrhoea. Hirsutism with menstrual disturbance suggests androgen excess, such as PCOS or non-classic congenital adrenal hyperplasia.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "acne",
+    "qv4AcneS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-pigment",
+   "kind": "replacement",
+   "claim": "Post-inflammatory hyperpigmentation. Flat pigmented spots at sites of former papules, without tissue loss, follow inflammation and usually fade slowly.",
+   "basis": "secondary literature",
+   "sources": [
+    "acne"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-iso-ppp-monitor",
+   "kind": "replacement",
+   "claim": "Continue contraception for one month. Effective contraception is required one month before, during and one month after treatment. A final pregnancy test is also part of the programme.",
+   "basis": "regulatory requirement",
+   "sources": [
+    "qv4IsoFI",
+    "ag352EmaRet"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-iso-iih-monitor",
+   "kind": "replacement",
+   "claim": "Stop both, refer as an emergency. Isotretinoin and tetracyclines are contraindicated together because they can cause intracranial hypertension. Visual symptoms require fundus examination the same day.",
+   "basis": "regulatory text",
+   "sources": [
+    "qv4IsoFI"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-antibiotic-stewardship",
+   "kind": "replacement",
+   "claim": "With adapalene/BPO, three months at most. Systemic antibiotics are always combined with non-antibiotic topical therapy and kept as short as possible, usually three months at most.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4AcneS2k",
+    "ag352AadBpo"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-topical-retinoid-preg",
+   "kind": "replacement",
+   "claim": "Switch to azelaic acid now. In the EU, topical retinoids are contraindicated as a precaution even when pregnancy is planned. Azelaic acid is an alternative.",
+   "basis": "regulatory contraindication",
+   "sources": [
+    "ag352EmaRet",
+    "qv4AcneS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-four-pillars",
+   "kind": "replacement",
+   "claim": "Abnormal keratinisation in the infundibulum. Increased, cohesive keratinisation blocks the infundibulum. Together with sebum this forms the microcomedo.",
+   "basis": "secondary literature",
+   "sources": [
+    "acne"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-cacnes-inflammation",
+   "kind": "replacement",
+   "claim": "Activation of Toll-like receptor 2. C. acnes activates innate immunity through TLR2 and promotes release of inflammatory cytokines.",
+   "basis": "secondary literature",
+   "sources": [
+    "acne",
+    "qv4CacnesTlr"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-closed-comedo",
+   "kind": "replacement",
+   "claim": "Closed comedones. Closed comedones have a barely dilated follicular opening and appear as small pale papules.",
+   "basis": "secondary literature",
+   "sources": [
+    "acne"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-nodule-vs-papule",
+   "kind": "replacement",
+   "claim": "Tender nodules. Nodules over 5 mm arise from deep inflammation and destroy collagen. They are a reason for early effective systemic treatment.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "acne",
+    "qv4AcneS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-comedonica-vs-papulopust",
+   "kind": "replacement",
+   "claim": "Comedonal acne. Comedones dominate. A few papules do not change the class, and treatment starts with a topical retinoid.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4AcneS2k",
+    "acne"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "acne-check-ag-tarda-class",
+   "kind": "replacement",
+   "claim": "Adult-onset acne (acne tarda). Acne that begins or persists after age 25 is called acne tarda. In women it often affects the lower third of the face.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4AcneS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "af-check-ag-steroids-first-tx",
+   "kind": "replacement",
+   "claim": "Prednisolone first, isotretinoin later. Prednisolone 0.5 to 1 mg/kg first controls inflammation, for about four weeks if there are systemic signs. Isotretinoin is then added with overlap at about 0.1 mg/kg.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4AcneS2k",
+    "ag352AcneFulm"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "af-check-ag-iso-induced-tx",
+   "kind": "replacement",
+   "claim": "Pause isotretinoin, start prednisolone. In isotretinoin-induced acne fulminans the drug is stopped first and a systemic steroid given. A cautious low-dose restart is possible later.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4AcneS2k",
+    "ag352AfTable"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-sites",
+   "kind": "replacement",
+   "claim": "Groins and inframammary folds. In women the groin, axillae and inframammary region are mainly affected. The buttocks and perineum should be examined too.",
+   "basis": "expert consensus",
+   "sources": [
+    "hs"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-early",
+   "kind": "replacement",
+   "claim": "Double-ended comedones. Comedones in the folds, often with more than one opening, are an early clue alongside papules, pustules and nodules.",
+   "basis": "expert consensus",
+   "sources": [
+    "hs"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-recurrent",
+   "kind": "replacement",
+   "claim": "Four similar flares in six months. Recurrent lesions at typical sites within six months are part of the diagnostic criteria.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "hs",
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-tunnel",
+   "kind": "replacement",
+   "claim": "Draining tunnel. Simultaneous drainage shows a connection beneath the skin. In the IHS4 a draining tunnel counts four times.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "hs",
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-ihs4-monitor",
+   "kind": "replacement",
+   "claim": "13, severe. Nodules count once, abscesses twice and draining tunnels four times: 3 + 2 + 8 = 13. A score of 11 or more is severe.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4Ihs4",
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-metabolic-monitor",
+   "kind": "replacement",
+   "claim": "Blood pressure, HbA1c, lipids, depression questionnaire. Cardiovascular risk, metabolic status and psychological burden should be assessed at least once a year.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-scc-comp",
+   "kind": "replacement",
+   "claim": "Squamous cell carcinoma. Long disease duration, smoking and gluteal or perianal sites raise the risk of carcinoma. When suspected, it needs histology with sufficiently deep and multiple samples.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-ibd-comp",
+   "kind": "replacement",
+   "claim": "Crohn disease. Bowel symptoms or perianal tunnels should prompt gastroenterological assessment for inflammatory bowel disease. The result affects the choice of biologic.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-not-hygiene-counsel",
+   "kind": "replacement",
+   "claim": "The cause is inflammation, not hygiene. Hidradenitis suppurativa is neither contagious nor caused by poor hygiene. Mechanical irritation can further inflame the folds.",
+   "basis": "expert consensus",
+   "sources": [
+    "hs"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-wound-friction-counsel",
+   "kind": "replacement",
+   "claim": "Soft absorbent dressings, loose clothing. Atraumatic absorbent dressings hold exudate, and loose clothing reduces friction in the fold.",
+   "basis": "expert consensus",
+   "sources": [
+    "hs"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-dx-ultrasound",
+   "kind": "replacement",
+   "claim": "High-resolution ultrasound. Ultrasound shows subclinical tunnels and fluid collections and helps to define extent before surgery.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hs-check-ag-dx-no-routine-biopsy",
+   "kind": "replacement",
+   "claim": "New indurated ulcer in an old scar. Suspected squamous cell carcinoma needs histological assessment, especially in long-standing lesions.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "hs",
+    "ag352HsS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ros-check-ag-papulopustular-tx",
+   "kind": "replacement",
+   "claim": "Ivermectin 1%. Ivermectin is recommended for papulopustular rosacea, as are metronidazole and azelaic acid. The steroid is stopped.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4RosS2k",
+    "ag352BadRos"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ros-check-ag-erythema-vasoconstrictor-tx",
+   "kind": "replacement",
+   "claim": "Brimonidine 0.33%. Brimonidine gel is licensed for facial erythema of rosacea in adults and recommended by the guideline. It constricts vessels temporarily.",
+   "basis": "regulatory approval (brimonidine), off-label (oxymetazoline)",
+   "sources": [
+    "qv4RosS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Live answer lists oxymetazoline beside brimonidine. Oxymetazoline has no approval in Germany and is off-label there."
+  },
+  {
+   "id": "mls-check-ag-iron-oxide-tx",
+   "kind": "replacement",
+   "claim": "Tinted product with iron oxides. Visible light also promotes pigmentation, especially in darker skin. Iron oxides block it.",
+   "basis": "secondary literature",
+   "sources": [
+    "ag352Melasma",
+    "qv4Melasma"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "mls-check-ag-pregnancy-safe-tx",
+   "kind": "replacement",
+   "claim": "Azelaic acid. Azelaic acid on small areas is the preferred option in pregnancy. Consistent photoprotection remains the basis.",
+   "basis": "regulatory text",
+   "sources": [
+    "qv4PregTop",
+    "ag352EmaRet"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "vit-check-ag-ruxolitinib-tx",
+   "kind": "replacement",
+   "claim": "Ruxolitinib cream. Ruxolitinib cream is licensed from age 12 for non-segmental vitiligo with facial involvement and is first line in the guideline. No more than 10% of body surface may be treated at once.",
+   "basis": "regulatory approval and guideline recommendation",
+   "sources": [
+    "ag352VitS2k",
+    "qv4OpzDe"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "vit-check-ag-nbuvb-tx",
+   "kind": "replacement",
+   "claim": "Whole-body narrowband UVB. Extensive disease is treated with narrowband UVB two to three times a week. Response takes months, with a minimum of about 24 weeks.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352VitS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "mel-check-second-read",
+   "kind": "replacement",
+   "claim": "Second dermatopathology opinion. Even experienced pathologists differ on melanocytic lesions. An independent review of the same specimen is most likely to settle the diagnosis.",
+   "basis": "secondary literature",
+   "sources": [
+    "mel"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "mel-check-late-risk",
+   "kind": "replacement",
+   "claim": "Risk falls, but late relapse can occur. The risk of relapse falls substantially over the years, but late relapses are described. There is also the risk of a second melanoma.",
+   "basis": "secondary literature",
+   "sources": [
+    "mel"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "mel-check-duet-specific-structure",
+   "kind": "replacement",
+   "claim": "Highly specific but not sensitive. Peripheral pseudopods are uncommon but strongly suggest melanoma when present. The lesion should be excised.",
+   "basis": "secondary literature",
+   "sources": [
+    "skin"
+   ],
+   "status": "partial",
+   "limitation": "Abstract only (specificity 97.3%). Sensitivity of pseudopods not read at source",
+   "conflict": null
+  },
+  {
+   "id": "mel-check-duet-deep-margin",
+   "kind": "replacement",
+   "claim": "2 cm. For thickness above 2 mm the recommended margin is 2 cm.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352MelS3",
+    "duet352EadoMel2"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "mel-check-duet-node-first-immunotherapy",
+   "kind": "replacement",
+   "claim": "Neoadjuvant PD-1-based therapy, then surgery. For macroscopic resectable disease the guideline lists neoadjuvant immunotherapy before surgery. In the EU this use is off-label in melanoma (as of December 2026), so tumour board review, consent and funding are needed.",
+   "basis": "guideline recommendation without EU approval",
+   "sources": [
+    "duet352EadoMel2",
+    "qv4KeyInd",
+    "qv4OpdInd"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": "Guideline recommendation without a matching EU approval: neither Keytruda nor Opdivo lists neoadjuvant melanoma treatment."
+  },
+  {
+   "id": "mel-check-duet-clear-node-ultrasound",
+   "kind": "replacement",
+   "claim": "Sentinel lymph node biopsy. From 1.0 mm thickness without evidence of metastasis, sentinel biopsy should be done for staging.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352MelS3",
+    "duet352EadoMel2"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": "Sentinel node threshold differs: German 1.0 mm (0.75 mm with risk factors), European 0.8 mm with risk factors."
+  },
+  {
+   "id": "mel-check-duet-thin-tumour-imaging",
+   "kind": "replacement",
+   "claim": "None. In thin melanoma without symptoms the chance of metastasis is very low. Imaging then mainly yields false positives.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352EadoMel1",
+    "duet352MelS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "German S3 text: no cross-sectional imaging up to stage IIB without symptoms. European update recommends imaging in stages IIB and IIC."
+  },
+  {
+   "id": "bcc-scar",
+   "kind": "replacement",
+   "claim": "Morphoeic basal cell carcinoma. A scar-like, ill-defined induration on the face without trauma is suspicious. This subtype belongs to the high-risk group.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "bcc"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bcc-pathway",
+   "kind": "replacement",
+   "claim": "Hedgehog. Most basal cell carcinomas arise from activation of the Hedgehog pathway. Sonidegib inhibits Smoothened in this pathway.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "bcc"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bcc-check-rim",
+   "kind": "replacement",
+   "claim": "Arborising vessels. Sharply focused, tree-like branching vessels are typical of nodular basal cell carcinoma.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "bcc",
+    "oral-bcc"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "scc-plug",
+   "kind": "replacement",
+   "claim": "Excise completely and examine histology. Keratoacanthoma cannot be reliably separated from squamous cell carcinoma clinically. Complete excision allows the whole architecture to be assessed.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ak",
+    "qv4KaDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "scc-check-dermal",
+   "kind": "replacement",
+   "claim": "Invasive carcinoma with a risk factor. Tumour nests in the dermis prove invasion. Perineural spread is a risk factor and belongs in every report.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ak"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "scc-check-bowen",
+   "kind": "replacement",
+   "claim": "Bowen disease. Full-thickness epidermal atypia without invasion is squamous cell carcinoma in situ.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ak",
+    "duet352SccS3Bowen"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ak-lip",
+   "kind": "replacement",
+   "claim": "Biopsy of the indurated area. Suspected actinic cheilitis or lip carcinoma should be assessed histologically. Induration and failure to heal are warning signs.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ak",
+    "duet352SccS3Dx"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ak-work",
+   "kind": "replacement",
+   "claim": "Report of suspected BK 5103. With occupational UV exposure, multiple actinic keratoses, meaning more than five a year or field cancerisation above 4 cm², fall under BK 5103. Even a reasonable suspicion must be reported.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4Bk5103",
+    "ak"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ak-check-barrier",
+   "kind": "replacement",
+   "claim": "Downward basal proliferation. The PRO system grades how far basal cells crowd, bud or extend in papillary fashion into the dermis.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ak"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ak-check-transplant",
+   "kind": "replacement",
+   "claim": "Person with a kidney transplant twelve years ago. Long-term immunosuppression after organ transplantation greatly raises the risk of squamous cell carcinoma. The threshold for biopsy is also lower.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ak",
+    "duet352EadoAk",
+    "qv4OtrScc"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "scc-check-duet-low-risk-margin",
+   "kind": "replacement",
+   "claim": "5 mm. For low-risk tumours the European guideline gives 5 mm, with an accepted range of 4 to 6 mm.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352EadoScc2",
+    "duet352SccS3Tx"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "EADO 2026: 4–6 mm for low risk, 6–10 mm for high risk."
+  },
+  {
+   "id": "scc-check-duet-unresectable-temple",
+   "kind": "replacement",
+   "claim": "Cemiplimab. PD-1 antibodies are first-line systemic therapy. According to the 2026 guideline, cemiplimab is the only one licensed for this in Europe.",
+   "basis": "regulatory approval and guideline recommendation",
+   "sources": [
+    "duet352EadoScc2"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "scc-check-duet-no-risk-no-scan",
+   "kind": "replacement",
+   "claim": "Clinical examination of skin and nodes. At low risk with normal nodes, full skin inspection and palpation of the regional basins are enough.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352SccS3Dx",
+    "duet352EadoScc1"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ak-check-duet-transplant-field",
+   "kind": "replacement",
+   "claim": "5-Fluorouracil. For immunosuppressed patients 5-fluorouracil, red-light photodynamic therapy and diclofenac receive grade B.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352EadoAk"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "EDF: PDT, 5-FU and diclofenac grade B, imiquimod grade C in immunosuppressed patients."
+  },
+  {
+   "id": "dfsp-check-duet-undermining-growth",
+   "kind": "replacement",
+   "claim": "Micrographically controlled surgery. The tumour extends in finger-like projections beyond the palpable border. Complete margin control lowers the risk of recurrence.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352DfspEu",
+    "duet352Mcs"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": "Margins if micrographic surgery is not available: German S1 1–2 cm, European update 2–3 cm."
+  },
+  {
+   "id": "mcc-check-duet-after-clear-excision",
+   "kind": "replacement",
+   "claim": "Adjuvant radiotherapy. Merkel cell carcinoma is radiosensitive and often recurs locally. Size, head location and immunosuppression add to the case for radiotherapy.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "duet352Mcc",
+    "qv4MccS2k"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": "Omission in low-risk tumours is discussed abroad. The German S2k guideline currently advises against it. The stem names risk factors."
+  },
+  {
+   "id": "ctcl-check-poikiloderma",
+   "kind": "replacement",
+   "claim": "Repeat biopsies from several lesions. Poikiloderma on sun-protected skin raises suspicion of mycosis fungoides. Early disease often needs repeated biopsies, with immunohistochemistry and clonality.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4Mf",
+    "afpRash"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "sweet-check-distribution",
+   "kind": "replacement",
+   "claim": "Sweet syndrome. Fever, neutrophilia and tender oedematous plaques on the head, neck and upper limbs suggest Sweet syndrome. Biopsy shows a dense neutrophilic infiltrate.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpRash",
+    "qv4SweetDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "prp-check-hue",
+   "kind": "replacement",
+   "claim": "Pityriasis rubra pilaris. The orange tone, follicular papules, spared islands and yellowish palmoplantar keratoderma form the typical pattern.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpRash",
+    "qv4PrpDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pr-check-guttate",
+   "kind": "replacement",
+   "claim": "Guttate psoriasis. Small scaly papules one to two weeks after streptococcal pharyngitis are typical of guttate psoriasis.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpRash"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "em-check-targets",
+   "kind": "replacement",
+   "claim": "Single lesions fixed for days. In erythema multiforme, individual targets stay in the same place for at least about a week. Wheals usually vanish within 24 hours.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4EmDn",
+    "qv4EmAfp",
+    "afpRash"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Live text says evolution over about two days. One source confirms that targets form over 48 hours, another that each lesion stays for at least seven days. The proposal asks about the feature that separates them from wheals."
+  },
+  {
+   "id": "lp-check-ag-drug-lichenoid-dd",
+   "kind": "replacement",
+   "claim": "Lichenoid drug eruption. A photodistributed symmetrical pattern, a fitting drug and absent Wickham striae, with spared mucosa and nails, support this.",
+   "basis": "secondary literature",
+   "sources": [
+    "ag352LpRev"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "lp-check-ag-oral-reticular-morph",
+   "kind": "replacement",
+   "claim": "Oral lichen planus. Bilateral lace-like Wickham striae that cannot be wiped off are typical of the reticular form.",
+   "basis": "secondary literature",
+   "sources": [
+    "ag352LpRev",
+    "qv4OralLp"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "seb-check-scalp",
+   "kind": "replacement",
+   "claim": "Scalp psoriasis. A sharp border, silvery scale beyond the hairline and nail pitting support psoriasis.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpRash",
+    "pso",
+    "qv4ScalpPso"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "num-check-edge",
+   "kind": "replacement",
+   "claim": "KOH microscopy. An active edge, central clearing, animal contact and growth on a steroid suggest tinea. Fungal elements are found mainly at the edge.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpTinea"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hand-check-ag-chronic-def-dx",
+   "kind": "replacement",
+   "claim": "Chronic hand eczema. Hand eczema counts as chronic if it lasts longer than three months or occurs at least twice a year.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352HandS2k",
+    "qv4HandS2k"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "hand-check-ag-patch-mycology-dx",
+   "kind": "replacement",
+   "claim": "Mycology from hand and foot. Scaling of one hand and both soles is typical of tinea manuum et pedis.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4HandS2k",
+    "afpTinea"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "drug-check-oedema",
+   "kind": "replacement",
+   "claim": "DRESS. A latency of two to eight weeks, facial oedema, lymphadenopathy, eosinophilia and liver involvement are typical. Stop the drug at once and monitor in hospital.",
+   "basis": "secondary literature",
+   "sources": [
+    "drugs",
+    "oral-drug"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "drug-check-warning",
+   "kind": "replacement",
+   "claim": "Skin pain and lip erosions. Skin pain, mucosal erosions and early detachment are warning signs of SJS/TEN. Stop the drug at once.",
+   "basis": "secondary literature",
+   "sources": [
+    "drugs"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ana-check-training",
+   "kind": "replacement",
+   "claim": "Two auto-injectors with hands-on training. Patients should carry two auto-injectors at all times and practise with a trainer device. Referral to an allergy clinic is also needed.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ana"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "patch-check-ag-late-reading-dx",
+   "kind": "replacement",
+   "claim": "Late reading after about one week. Glucocorticoids and aminoglycosides often react only after more than 72 hours. The working instructions provide for a later reading.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352PatchDkg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "patch-check-ag-allergic-vs-irritant-dx",
+   "kind": "replacement",
+   "claim": "Allergic, two plus. An increase up to 72 hours with infiltration, papules and vesicles corresponds to an allergic ++ reaction.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352PatchDkg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Two plus requires papules and vesicles under the DKG scoring."
+  },
+  {
+   "id": "le-malar",
+   "kind": "replacement",
+   "claim": "Acute cutaneous lupus erythematosus. A transient butterfly rash sparing the nasolabial folds, with signs of renal involvement, suggests acute cutaneous lupus in SLE.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "le",
+    "oral-le"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "le-check-winter",
+   "kind": "replacement",
+   "claim": "Chilblain lupus. Cold-induced acral lesions that persist beyond the cold season, with positive autoantibodies, support chilblain lupus.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "le",
+    "qv4Chilblain"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "le-check-systemic",
+   "kind": "replacement",
+   "claim": "Anti-dsDNA and anti-Sm. Anti-dsDNA and anti-Sm are regarded as specific for SLE. If present, look specifically for organ involvement.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "le"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "le-check-cc-smoking",
+   "kind": "replacement",
+   "claim": "Stopping smoking. Smoking is linked to higher disease activity and poorer response to antimalarials.",
+   "basis": "secondary literature",
+   "sources": [
+    "cc352Cle",
+    "cc352ClePath"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bp-check-complement",
+   "kind": "replacement",
+   "claim": "Complement activation with inflammatory cells. Antibodies on the hemidesmosome activate complement and attract granulocytes whose proteases break the anchorage.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "bp",
+    "ag352BpEadv"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bp-check-ag-gliptin-clinical",
+   "kind": "replacement",
+   "claim": "Linagliptin. DPP-4 inhibitors, especially vildagliptin and linagliptin, raise the risk of bullous pemphigoid. The guideline advises switching to another agent.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "oral-ddg",
+    "ag352BpEadv"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bp-check-ag-neuro-clinical",
+   "kind": "replacement",
+   "claim": "Dementia. Neurological disorders such as dementia, Parkinson disease and stroke are significantly associated with bullous pemphigoid.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352BpEadv",
+    "bp"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bp-check-ag-healing-morph",
+   "kind": "replacement",
+   "claim": "Bullous pemphigoid. Bullous pemphigoid usually heals without scars because the split lies high in the junctional zone.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "bp",
+    "ag352MmpEadv",
+    "qv4BpHeal"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bp-check-ag-histo-prebullous",
+   "kind": "replacement",
+   "claim": "Perilesional direct immunofluorescence. Eosinophilic spongiosis fits the pre-bullous stage of bullous pemphigoid. Linear IgG or C3 at the basement membrane confirms it, with BP180 and BP230 antibodies as a supplement.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352SpongEo",
+    "oral-ddg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pv-check-plane",
+   "kind": "replacement",
+   "claim": "Suprabasal. In pemphigus vulgaris the split lies just above the basal layer. The basal cells remain attached to the basement membrane.",
+   "basis": "secondary literature",
+   "sources": [
+    "pv",
+    "qv4PvModels"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pv-check-ag-crust-healing-morph",
+   "kind": "replacement",
+   "claim": "Pemphigus vulgaris. Onset in the mouth, flaccid blisters and crusted erosions of scalp and trunk support mucocutaneous pemphigus vulgaris.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "pv",
+    "ag352PvEadv"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pv-check-ag-igg4-path",
+   "kind": "replacement",
+   "claim": "IgG4 against desmoglein 3. Pathogenic desmoglein antibodies are mostly IgG4. This subclass hardly activates complement and disrupts adhesion directly.",
+   "basis": "secondary literature",
+   "sources": [
+    "pv",
+    "qv4PvPath"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pv-check-ag-dd-pnp",
+   "kind": "replacement",
+   "claim": "Paraneoplastic pemphigus. Refractory stomatitis, polymorphic skin lesions and a lymphoproliferative disease form the typical combination. Test for antibodies to envoplakin and periplakin.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "oral-ddg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pv-check-ag-dd-oral-mmp-olp",
+   "kind": "replacement",
+   "claim": "Mucosal pemphigus vulgaris. Net-like intercellular IgG characterises the pemphigus group. In serum, expect mainly anti-desmoglein 3.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "oral-ddg",
+    "ag352MmpEadv"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pv-check-ag-mucosal-vs-mucocut-class",
+   "kind": "replacement",
+   "claim": "Anti-desmoglein 1 is added. Purely mucosal disease usually shows anti-Dsg3 alone. The mucocutaneous type shows both anti-Dsg1 and anti-Dsg3.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "oral-ddg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "pv-check-ag-pdai-severity-class",
+   "kind": "replacement",
+   "claim": "Moderate to severe. The guideline sets the cut-off at 15 points. Above that, pemphigus counts as moderate to severe, and rituximab with prednisolone is a first-line option.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "oral-ddg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "German S2k 2026 uses 15 as cut-off, EADV uses 15 and 45. The stem names the German guideline."
+  },
+  {
+   "id": "mmp-check-ag-ocular-scarring-comp",
+   "kind": "replacement",
+   "claim": "Refer urgently to ophthalmology. Ocular disease can cause symblepharon, corneal scarring and blindness. It counts as high-risk and usually needs systemic therapy.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352MmpEadv",
+    "ag352MmpRisk"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "mmp-check-ag-aerodigestive-comp",
+   "kind": "replacement",
+   "claim": "Immediate laryngoscopy. Stridor and hoarseness may indicate scarring laryngeal stenosis, which can become life-threatening. The oesophagus is assessed next.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "ag352MmpEadv"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "dh-check-ag-linear-iga-dd",
+   "kind": "replacement",
+   "claim": "Linear IgA disease. The linear IgA band is decisive. Clinical and histological findings can closely resemble dermatitis herpetiformis.",
+   "basis": "secondary literature",
+   "sources": [
+    "ag352DhRev"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "dh-check-ag-biopsy-serology-dx",
+   "kind": "replacement",
+   "claim": "Normal skin next to a lesion. Normal-looking skin right next to the lesion shows IgA deposits most reliably.",
+   "basis": "secondary literature",
+   "sources": [
+    "ag352DhRev"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "zoster-check-prodrome",
+   "kind": "replacement",
+   "claim": "Prodrome of herpes zoster. Pain, tingling or itch in the dermatome can precede the rash by days.",
+   "basis": "secondary literature",
+   "sources": [
+    "cdcZoster"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "lyme-check-expansion",
+   "kind": "replacement",
+   "claim": "Erythema migrans. A latency of several days and slow growth over days with little itch are typical. Diagnosis is clinical and antibiotics start without serology.",
+   "basis": "secondary literature",
+   "sources": [
+    "cdcLyme"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "onych-mimic",
+   "kind": "replacement",
+   "claim": "Nail psoriasis. Coarse pits, oil spots and onycholysis with a red border together are very typical of psoriasis.",
+   "basis": "secondary literature",
+   "sources": [
+    "onych",
+    "qv4NailPso"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "cap-check-kerion",
+   "kind": "replacement",
+   "claim": "Kerion. Kerion is the highly inflammatory form of tinea capitis. It is confirmed by mycology and treated with systemic antifungals for several weeks.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4Kerion",
+    "afpTinea"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "crur-check-mimic",
+   "kind": "replacement",
+   "claim": "Candidal intertrigo. Scrotal involvement, maceration and satellite pustules suggest Candida.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpTinea"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "cand-check-wood",
+   "kind": "replacement",
+   "claim": "Erythrasma: topical fusidic acid. Coral-red fluorescence comes from porphyrins of Corynebacterium minutissimum. Limited areas are treated with topical antibacterials.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpTinea",
+    "gpt352Erythrasma"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "vers-check-commensal",
+   "kind": "replacement",
+   "claim": "Her own skin flora, no partner treatment. Malassezia is part of the normal skin flora. Heat, humidity, sweating or immunosuppression favour the change to the hyphal form.",
+   "basis": "secondary literature",
+   "sources": [
+    "msdVers"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "var-check-lung",
+   "kind": "replacement",
+   "claim": "Varicella pneumonia. In adults, pneumonia is the most common severe complication. Hospital admission and intravenous aciclovir are urgent.",
+   "basis": "secondary literature",
+   "sources": [
+    "cdcVaricella"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "var-check-neuro",
+   "kind": "replacement",
+   "claim": "Acute cerebellar ataxia. Isolated gait unsteadiness in an alert child after chickenpox suggests cerebellar ataxia, which usually resolves completely.",
+   "basis": "secondary literature",
+   "sources": [
+    "cdcVaricella"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "fifth-check-adult",
+   "kind": "replacement",
+   "claim": "Test parvovirus B19 IgG and IgM. In adults, joint symptoms often dominate. In pregnancy, fetal anaemia and hydrops can follow, so serology and, if infected, ultrasound monitoring are needed.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "afpRash",
+    "qv4Parvo",
+    "qv4ParvoIe",
+    "qv4RingelBund"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "scar-check-spread",
+   "kind": "replacement",
+   "claim": "Scarlet fever. The rash starts on the trunk, feels rough and is accentuated in the flexures. Palms and soles are usually spared. A streptococcal test confirms it.",
+   "basis": "secondary literature",
+   "sources": [
+    "cdcScarlet"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "meas-check-prodrome",
+   "kind": "replacement",
+   "claim": "Isolate and report suspected measles. A prodrome of cough, coryza and conjunctivitis plus Koplik spots suggests measles. Even suspicion is notifiable, and PCR and IgM confirm it.",
+   "basis": "secondary literature",
+   "sources": [
+    "cdcMeasles",
+    "qv4Ifsg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "kp-check-comedones",
+   "kind": "replacement",
+   "claim": "Keratosis pilaris. Small rough keratotic papules on the outer upper arms without comedones are typical. Dry or atopic skin often coexists.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpRash"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ae-check-regrowth",
+   "kind": "replacement",
+   "claim": "Regrowth usually within one to three months. Anagen effluvium damages growing hair, but the follicle usually survives. Colour and texture may differ at first.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpHair"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "nlp-check-ag-pterygium-clinical",
+   "kind": "replacement",
+   "claim": "Prompt intralesional triamcinolone. Dorsal pterygium shows scarring of the matrix in lichen planus. Destroyed matrix does not regrow, so early treatment protects the other nails.",
+   "basis": "expert consensus",
+   "sources": [
+    "ag352LpRev",
+    "qv4NlpCons"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "nlp-check-ag-isolated-dd-clinical",
+   "kind": "replacement",
+   "claim": "Nail matrix biopsy. Nail lichen planus can occur in isolation. Thin, ridged plates point to the matrix, where the lichenoid infiltrate can be shown.",
+   "basis": "expert consensus",
+   "sources": [
+    "ag352LpRev",
+    "qv4NlpCons"
+   ],
+   "status": "partial",
+   "limitation": "Consensus supports biopsy at a site chosen by the clinical findings. That thin, ridged plates point to the matrix is textbook knowledge",
+   "conflict": null
+  },
+  {
+   "id": "par-check-barrier",
+   "kind": "replacement",
+   "claim": "Keeping dry and a topical steroid. Chronic paronychia is mainly irritant inflammation. Without a cuticle, water and irritants enter the nail fold.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpNail",
+    "qv4Paronychia"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "spoon-check-infant",
+   "kind": "replacement",
+   "claim": "Explain and observe. Koilonychia of the toenails in infancy is often a transient normal variant of the still thin nail plate.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpNail"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bk-check-ag-hav-early-counsel",
+   "kind": "replacement",
+   "claim": "The report aims to keep her in work. The dermatologist’s procedure focuses on prevention. It funds treatment, protective equipment and training before an occupational disease develops.",
+   "basis": "secondary literature",
+   "sources": [
+    "ag352Bk5101"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "bk-check-ag-unterlassungszwang-counsel",
+   "kind": "replacement",
+   "claim": "Recognition possible without leaving the job. The requirement to stop work has been abolished. In return, insured persons must take part in individual prevention measures, as set out in section 9(4) SGB VII.",
+   "basis": "law",
+   "sources": [
+    "qv4Sgb7",
+    "ag352Bk5101"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Live German explanation cites § 9 Abs. 8 SGB VII for the duty to take part in prevention. The statute places it in Abs. 4. Answer unchanged."
+  },
+  {
+   "id": "tss-check-peeling",
+   "kind": "replacement",
+   "claim": "Treat shock, remove the source, give antibiotics. This suggests toxic shock syndrome. Stabilise the circulation, remove the source and give antibiotics that include a toxin suppressor such as clindamycin.",
+   "basis": "secondary literature",
+   "sources": [
+    "afpRash",
+    "qv4Tss"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Sources give 3–7 days and one to two weeks for desquamation."
+  },
+  {
+   "id": "spong-check-ag-acute-vs-chronic-histo",
+   "kind": "replacement",
+   "claim": "Lichenified eczema plaque for months. In chronic eczema, spongiosis recedes. Acanthosis, hyperkeratosis and fibrosis result from constant rubbing.",
+   "basis": "secondary literature",
+   "sources": [
+    "qaV3Eczema"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "spong-check-ag-eosinophilic-spong-histo",
+   "kind": "replacement",
+   "claim": "Pemphigus herpetiformis. In pemphigus herpetiformis, eosinophilic spongiosis dominates and acantholysis may be absent. Immunofluorescence shows intercellular IgG.",
+   "basis": "secondary literature",
+   "sources": [
+    "ag352SpongEo"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ich-check-ag-collodion-dx",
+   "kind": "replacement",
+   "claim": "Humid incubator and fluid balance. The impaired barrier causes loss of water and heat. Monitoring, humidity and infection control make the first days safe.",
+   "basis": "expert consensus",
+   "sources": [
+    "ag352IchGuide",
+    "qv4Collodion"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "ich-check-ag-xli-vs-iv-dx",
+   "kind": "replacement",
+   "claim": "X-linked recessive ichthyosis. Affected males, inheritance through the mother, dark adherent scale and normal palmar creases suggest steroid sulfatase deficiency.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4XliDn",
+    "qv4XliCase",
+    "ag352Xli"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "eb-check-ag-four-planes-class",
+   "kind": "replacement",
+   "claim": "Junctional EB. Classification follows the level of cleavage. A split in the lamina lucida defines the junctional form.",
+   "basis": "expert consensus",
+   "sources": [
+    "ag352EbClass"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "eb-check-ag-deb-col7a1-class",
+   "kind": "replacement",
+   "claim": "Type VII collagen. Pseudosyndactyly, strictures and early carcinoma suggest severe recessive dystrophic EB. Functional anchoring fibrils are missing because of biallelic COL7A1 variants.",
+   "basis": "expert consensus",
+   "sources": [
+    "ag352EbClass"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-sjs-scorten",
+   "kind": "draft",
+   "claim": "4. Age over 40, heart rate over 120, detachment over 10% and urea over 10 mmol/l score one point each, giving four.",
+   "basis": "secondary literature",
+   "sources": [
+    "qaV3Ten"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-mtx-trimethoprim",
+   "kind": "draft",
+   "claim": "Trimethoprim. Both drugs inhibit folate metabolism. Severe and even fatal pancytopenia has been reported with trimethoprim and co-trimoxazole.",
+   "basis": "regulatory text",
+   "sources": [
+    "qv4MtxTmp",
+    "ag352Mtx"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-gc-test-of-cure",
+   "kind": "draft",
+   "claim": "Test of cure and partner treatment. Because of rising resistance a test of cure is needed. Partners are informed, tested and treated.",
+   "basis": "expert consensus",
+   "sources": [
+    "qv4GcDstig"
+   ],
+   "status": "partial",
+   "limitation": "Lecture slides of 2025 call the test of cure necessary. The revised German guideline was not available",
+   "conflict": "Dose and azithromycin combination under revision in Germany, therefore not asked."
+  },
+  {
+   "id": "qv4-ct-lgv",
+   "kind": "draft",
+   "claim": "Doxycycline for 21 days. Serovar L2 causes lymphogranuloma venereum. It is treated with doxycycline 100 mg twice daily for 21 days.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4LgvCdc"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-urt-updosing",
+   "kind": "draft",
+   "claim": "Increase to up to four times the dose. If the standard dose is not enough, a second-generation H1 antihistamine is increased up to fourfold. This is off-label and is discussed with the patient.",
+   "basis": "off-label use recommended by guideline",
+   "sources": [
+    "qv4UrtS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "Fourfold dose is off-label. Guideline validity expired in January 2025."
+  },
+  {
+   "id": "qv4-urt-limited-workup",
+   "kind": "draft",
+   "claim": "Blood count with CRP or ESR. Only a few tests are recommended. In specialist care, total IgE and anti-TPO IgG are added.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4UrtS3"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-ls-clobetasol",
+   "kind": "draft",
+   "claim": "Clobetasol propionate ointment. This is lichen sclerosus. An ultrapotent steroid is used daily at first and less often after one to three months.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4LsDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-ls-biopsy",
+   "kind": "draft",
+   "claim": "Biopsy of the area. Persistent induration or erosion is suspicious for squamous cell carcinoma or a precursor. Both are more frequent in anogenital lichen sclerosus.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4LsDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-ih-periocular",
+   "kind": "draft",
+   "claim": "Oral propranolol. When function is threatened, oral propranolol is the treatment of choice. Start early in the growth phase, with ophthalmology involved because of amblyopia.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4IhAwmf"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": "German guideline expired; propranolol remains the licensed first choice in the source read."
+  },
+  {
+   "id": "qv4-ih-multiple",
+   "kind": "draft",
+   "claim": "Ultrasound of liver and head. With five or more cutaneous haemangiomas, look for involvement beyond the skin, mainly in the liver. Ultrasound is a gentle way to do so.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4IhAwmf"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-pgest-dif",
+   "kind": "draft",
+   "claim": "Pemphigoid gestationis. Onset at the umbilicus, tense blisters and linear C3 confirm the diagnosis. The antibodies usually target BP180.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4PgestDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-pgest-newborn",
+   "kind": "draft",
+   "claim": "Preterm birth and transient blisters are possible. Preterm birth and low birth weight are more common. About 10% of newborns have transient blisters from maternal antibodies.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4PgestDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-en-workup",
+   "kind": "draft",
+   "claim": "Chest X-ray. Erythema nodosum with ankle arthritis and bilateral hilar lymphadenopathy is Löfgren syndrome, an acute sarcoidosis. Tuberculosis may also become visible.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4EnDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-en-histology",
+   "kind": "draft",
+   "claim": "Erythema nodosum. Erythema nodosum is the prototype of septal panniculitis without vasculitis.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4EnDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-irae-grade3",
+   "kind": "draft",
+   "claim": "Withhold and consider a systemic steroid. At grade 3, immunotherapy is withheld and treatment is shared by dermatology and oncology. It can restart after improvement once prednisone is below 10 mg.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4IraeDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-irae-pemphigoid",
+   "kind": "draft",
+   "claim": "Direct immunofluorescence and BP180 antibodies. Bullous pemphigoid is a known adverse effect of PD-1 blockade. The diagnosis guides steroid treatment and whether to continue.",
+   "basis": "guideline recommendation",
+   "sources": [
+    "qv4IraeDn",
+    "oral-ddg"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-pct-dx",
+   "kind": "draft",
+   "claim": "Porphyria cutanea tarda. Fragile sun-exposed skin, blisters, milia and hypertrichosis are typical. Porphyrin measurement in urine, stool and blood confirms the diagnosis.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4PctDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-pct-tx",
+   "kind": "draft",
+   "claim": "Regular venesection. Venesection lowers iron stores and thus porphyrin production. It continues until stores are normal.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4PctDn",
+    "qv4PctAsh",
+    "qv4LiverTox",
+    "qv4PctTrial"
+   ],
+   "status": "passage",
+   "completedIn": "v4.1",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-nf1-criteria",
+   "kind": "draft",
+   "claim": "Neurofibromatosis type 1. Six or more café-au-lait patches over 5 mm before puberty and axillary freckling are two criteria for NF1.",
+   "basis": "expert consensus",
+   "sources": [
+    "qv4Nf1Crit"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-kawasaki-tx",
+   "kind": "draft",
+   "claim": "Intravenous immunoglobulin and aspirin. Five days of fever with at least four principal signs meet the criteria for Kawasaki disease. Immunoglobulin 2 g/kg lowers the risk of coronary aneurysms.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4Kawa"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  },
+  {
+   "id": "qv4-itch-lymphoma",
+   "kind": "draft",
+   "claim": "Lymph node examination and chest X-ray. Itch on normal skin with B symptoms raises suspicion of Hodgkin lymphoma. Mediastinal nodes are often visible on X-ray.",
+   "basis": "secondary literature",
+   "sources": [
+    "qv4ItchDn"
+   ],
+   "status": "passage",
+   "limitation": null,
+   "conflict": null
+  }
+ ],
+ "explanationSets": "explanation-verification.json"
+}

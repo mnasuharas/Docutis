@@ -1,0 +1,5231 @@
+{
+ "about": "What supports each explanation. Accessed 2026-12-30. Read as extracted passages, not in the original layout. The 65 sets of round v4 were checked claim by claim: one claim for the answer and two for the wrong options. For the 227 sets of round v4.1 the explanation of the answer was compared with the cited sources; explanations of wrong options were compared only where the same source covers them and are therefore not counted as checked. None of this is a clinical approval.",
+ "meaning": {
+  "source": "found in a passage read in v4.1",
+  "abstract": "abstract only",
+  "partial": "partly found",
+  "clinical_knowledge": "general clinical knowledge, not found in the sources read",
+  "not_reopened": "cited source could not be opened again or was not opened again",
+  "not_checked_singly": "not checked claim by claim"
+ },
+ "counts": {
+  "v4": {
+   "sets": 65,
+   "answerClaims": {
+    "source": 61,
+    "not_reopened": 1,
+    "partial": 2,
+    "clinical_knowledge": 1
+   },
+   "wrongOptionClaims": {
+    "source": 48,
+    "partial": 9,
+    "clinical_knowledge": 73
+   }
+  },
+  "v4.1": {
+   "sets": 227,
+   "answerClaims": {
+    "source": 216,
+    "abstract": 7,
+    "not_reopened": 4
+   }
+  }
+ },
+ "sets": [
+  {
+   "id": "pattern-lp-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-pr-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-em-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-scab-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-contact-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-seb-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-dh-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-urt-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-ctcl-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-kp-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-fol-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-prp-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-fifth-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-sixth-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-sweet-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-ssss-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-tss-dd",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-num-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-tinea-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-crur-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-erythr-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-cand-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-cap-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-ttm-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-aa-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-aga-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpHair",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-te-dd",
+   "round": "v4.1",
+   "keyIndex": 2,
+   "byOption": [
+    "not_checked_singly",
+    "not_checked_singly",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "afpHair",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-ae-dd",
+   "round": "v4.1",
+   "keyIndex": 1,
+   "byOption": [
+    "not_checked_singly",
+    "source",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpHair",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-aa-class",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpHair",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-aga-clinical",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpHair",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-te-path",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpHair",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-tinea-dx",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-erythr-dx",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-ped-dd",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-lp-morph",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-dh-dx",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-scab-counsel",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cdcScabies",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-scab-clinical",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cdcScabies",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pattern-ped-class",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-patched",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "bcc",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bp-check-tense",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "bp",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pv-check-mucosa",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "pv",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-latent",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "syph",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-rising",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "syph",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-circulation",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ana",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-superficial",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-thinning",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-follicle",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "le",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "fol-check-contrast",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    },
+    {
+     "key": "drugs",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "sixth-check-fever",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpRash",
+     "read": "passage"
+    },
+    {
+     "key": "cdcMeasles",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ttm-check-nodes",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpTinea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "par-check-green",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpNail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "club-check-profile",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpNail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "spoon-check-iron",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpNail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "nbar-check-fever",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpNail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "nbar-check-contour",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpNail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "nmel-check-distribution",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "afpNail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "lyme-check-latency",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cdcLyme",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ad-check-ag-th2-cytokines",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ag352AdS3",
+     "read": "passage"
+    },
+    {
+     "key": "ad",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ad-check-ag-il31-pruritus",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ag352AdS3",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ad-check-ag-atopic-stigmata",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ad",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bp-check-ag-distribution-morph",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ag352BpEadv",
+     "read": "abstract"
+    },
+    {
+     "key": "bp",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bp-check-ag-histo-biopsy-site",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ag352BpEadv",
+     "read": "abstract"
+    },
+    {
+     "key": "bp",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pv-check-ag-oral-erosions-morph",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ag352PvEadv",
+     "read": "abstract"
+    },
+    {
+     "key": "pv",
+     "read": "passage"
+    },
+    {
+     "key": "oral-ddg",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pv-check-ag-dsg-compensation-path",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ag352PvEadv",
+     "read": "abstract"
+    },
+    {
+     "key": "pv",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "sjs-check-cc-stop-culprit",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "partial",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352En",
+     "read": "not_reread"
+    }
+   ],
+   "note": "Withdrawal was read again; the effect of each day of delay and the 8-week window rest on the S3 guideline as read in v4 and one review"
+  },
+  {
+   "id": "sjs-check-cc-eye-exam",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "not_reopened",
+    "partial",
+    "partial"
+   ],
+   "sources": [
+    {
+     "key": "cc352En",
+     "read": "not_reread"
+    },
+    {
+     "key": "cc352SjsUpdate",
+     "read": "passage"
+    }
+   ],
+   "note": "The 24-hour limit was read in the S3 guideline in v4. The document could not be opened again on this date"
+  },
+  {
+   "id": "drug-check-cc-myocarditis",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Dress",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-skin-pain",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352SjsUpdate",
+     "read": "passage"
+    },
+    {
+     "key": "cc352En",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "mtx-check-cc-daily-error",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352S3Pso1",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Mtx",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mtx-check-cc-dry-cough",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352S3Pso1",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "jak-check-cc-age-smoking",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Jak",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "jak-check-cc-vte-history",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Jak",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "angio-check-cc-laryngeal-attack",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "partial",
+    "partial"
+   ],
+   "sources": [
+    {
+     "key": "cc352Hae",
+     "read": "passage"
+    }
+   ],
+   "note": "The guideline mentions failure of antihistamines and steroids only as a diagnostic hint"
+  },
+  {
+   "id": "angio-check-cc-dental-prophylaxis",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Hae",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-aromatic-switch",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Dress",
+     "read": "passage"
+    },
+    {
+     "key": "cc352DressEaaci",
+     "read": "passage"
+    }
+   ],
+   "note": "Corrected: both alternatives can cause DRESS themselves"
+  },
+  {
+   "id": "drug-check-cc-pregnancy-provocation",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "partial"
+   ],
+   "sources": [
+    {
+     "key": "cc352DrugAllergy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-viral-flare",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Dress",
+     "read": "passage"
+    },
+    {
+     "key": "cc352DressEaaci",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-late-autoimmunity",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Dress",
+     "read": "passage"
+    },
+    {
+     "key": "cc352DressEaaci",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-hla-carbamazepine",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352SjsUpdate",
+     "read": "passage"
+    },
+    {
+     "key": "cc352DrugAllergy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-agep-il8",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Agep",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-agep-pustules",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Agep",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "drug-check-cc-ten-necrosis",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352SjsReview",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-hcq-macula",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Hcq",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ],
+   "note": "Higher retinal toxicity of chloroquine is not stated in the cited source"
+  },
+  {
+   "id": "le-check-cc-thalidomide-pregnancy",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-hcq-renal",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Hcq",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-thalidomide-nerve",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-fetal-block",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-panniculitis-atrophy",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    },
+    {
+     "key": "cc352CleClin",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-pregnancy-hcq",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-tumidus",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352CleClin",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-scle-no-atrophy",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-dermatomyositis",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-scc-in-dle",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "abstract",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352DleScc",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-uv-apoptosis",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "le-check-cc-type-one-ifn",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352ClePath",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bio-check-cc-positive-igra",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352S3Pso2",
+     "read": "passage"
+    }
+   ],
+   "note": "Guideline text: chest X-ray if necessary"
+  },
+  {
+   "id": "bio-check-cc-occult-hbv",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352S3Pso2",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "compression-check-cc-severe-pad",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "partial"
+   ],
+   "sources": [
+    {
+     "key": "cc352Compress",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Ulcus",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "compression-check-cc-heart-failure",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Compress",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Ulcus",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "dif-check-cc-transport",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Aibd",
+     "read": "passage"
+    }
+   ],
+   "note": "Storage time in days and the unsuitability of formalin are not stated in the source read"
+  },
+  {
+   "id": "dif-check-cc-u-serration",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Aibd",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "dm-check-cc-tif1-cancer",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352ImacsCancer",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "dm-check-cc-mda5-ild",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Mda5",
+     "read": "passage"
+    }
+   ],
+   "note": "Myocarditis is not mentioned in the cited source"
+  },
+  {
+   "id": "dvt-check-cc-high-probability",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "partial"
+   ],
+   "sources": [
+    {
+     "key": "cc352Vte",
+     "read": "passage"
+    }
+   ],
+   "note": "Corrected: CT venography is not the first test"
+  },
+  {
+   "id": "dvt-check-cc-low-probability",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Vte",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "lcv-check-cc-biopsy-age",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352VascBiopsy",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Vasc",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "lcv-check-cc-urinalysis",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Vasc",
+     "read": "passage"
+    }
+   ],
+   "note": "Learning point (repeat urinalysis) is clinical knowledge"
+  },
+  {
+   "id": "nb-check-cc-painful-erythema",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Uv",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "nb-check-cc-persistent-erythema",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Uv",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "np-check-cc-matrix-pits",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Nail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "np-check-cc-oil-drop",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Nail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pad-check-cc-calcified",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352AbiDm",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Ulcus",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Tbi",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pad-check-cc-post-exercise",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352AbiEx",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pressure-check-cc-stage-one",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Npuap",
+     "read": "passage"
+    },
+    {
+     "key": "cc352MsdPressure",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pressure-check-cc-unstageable",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Npuap",
+     "read": "passage"
+    },
+    {
+     "key": "cc352MsdPressure",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ssc-check-cc-renal-crisis",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Src",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ssc-check-cc-steroid-risk",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Src",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ulcer-check-cc-no-antibiotic",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "partial",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Ulcus",
+     "read": "passage"
+    }
+   ],
+   "note": "The section on systemic antibiotics was cut off in the extract"
+  },
+  {
+   "id": "ulcer-check-cc-reflux-ablation",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Ulcus",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "us-check-cc-peripheral-flow",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "abstract",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352UsVoit",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "us-check-cc-negative-node",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "abstract",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352UsUlrich",
+     "read": "abstract"
+    },
+    {
+     "key": "cc352UsVoit",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "debrid-check-cc-dry-heel",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Debrid",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "debrid-check-cc-pathergy",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cc352Pg",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "gran-check-cc-annulare-mucin",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Gran",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Nl",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "gran-check-cc-naked-granuloma",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Gran",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "iface-check-cc-lichenoid-drug",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Lde",
+     "read": "passage"
+    }
+   ],
+   "note": "Hypergranulosis of lichen planus taken from another registered source"
+  },
+  {
+   "id": "iface-check-cc-shared-pattern",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Cle",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "liv-check-cc-sneddon",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352LivMulti",
+     "read": "passage"
+    }
+   ],
+   "note": "Warming test for cutis marmorata is clinical knowledge"
+  },
+  {
+   "id": "liv-check-cc-vasculopathy",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Lv",
+     "read": "passage"
+    },
+    {
+     "key": "cc352LivMulti",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mast-check-cc-systemic-workup",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Mast",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mast-check-cc-darier",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Mast",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "morph-check-cc-coup-de-sabre",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Morphea",
+     "read": "passage"
+    },
+    {
+     "key": "cc352MorphPed",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "morph-check-cc-joint-crossing",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352MorphPed",
+     "read": "passage"
+    },
+    {
+     "key": "cc352Morphea",
+     "read": "passage"
+    }
+   ],
+   "note": "Statement on renal crisis is clinical knowledge"
+  },
+  {
+   "id": "para-check-cc-necrolytic",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Para",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "para-check-cc-tripe-palms",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Para",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "puva-check-cc-pregnancy",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Uv",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "puva-check-cc-ciclosporin",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cc352Uv",
+     "read": "passage"
+    },
+    {
+     "key": "cc352UvFrench",
+     "read": "abstract"
+    }
+   ],
+   "note": "Corrected: no topical products shortly before irradiation"
+  },
+  {
+   "id": "sarc-check-cc-lupus-pernio",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352SarcSkin",
+     "read": "passage"
+    }
+   ],
+   "note": "Statement on the adrenal cortex is clinical knowledge"
+  },
+  {
+   "id": "sarc-check-cc-cardiac-block",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352SarcHeart",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "cvi-check-cc-active-ulcer",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Ceap",
+     "read": "abstract"
+    },
+    {
+     "key": "cc352Cvi",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "cvi-check-cc-lipodermatosclerosis",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Ceap",
+     "read": "abstract"
+    },
+    {
+     "key": "cc352Cvi",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pg-check-cc-edge-biopsy",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Pg",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "pg-check-cc-not-specific",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cc352Pg",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mel-check-duet-unpigmented-nail",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Nail",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mel-check-duet-nodules-along-drainage",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "mel",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mel-check-duet-scar-like-plaque",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Desmo",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mel-check-duet-abcd-negative-nodule",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "derm",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mel-check-duet-grey-ovoid-nests",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352DermBcc",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Terms",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "mel-check-duet-sudden-dark-lagoons",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352DermOther",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "mel-check-duet-peppering-white-zone",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "abstract",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "skin",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-thick-scale-before-light",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-uvb-suppressor",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    },
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-new-lesions-beside-treated",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-indurated-ear-lesion",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-blurred-lip-border",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352SccS3Dx",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Cheil",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-moderate-thickness",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-spiky-downgrowth",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    },
+    {
+     "key": "duet352SccS3Dx",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-red-face-white-follicles",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    },
+    {
+     "key": "duet352DermScc",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ak-check-duet-coiled-vessels-circles",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoAk",
+     "read": "passage"
+    },
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scc-check-duet-painful-forehead",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scc-check-duet-firm-neck-node",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    },
+    {
+     "key": "duet352SccS3Dx",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scc-check-duet-small-but-deep",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    },
+    {
+     "key": "duet352SccS3Dx",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scc-check-duet-two-brigham-factors",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scc-check-duet-photosensitising-diuretic",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Hct",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scc-check-duet-blistering-genodermatosis",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scc-check-duet-size-before-punch",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352EadoScc1",
+     "read": "passage"
+    },
+    {
+     "key": "duet352SccS3Dx",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-teenager-jaw-cysts",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BccS2k",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-diplopia-medial-canthus",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BccS2k",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-steroid-resistant-plaque",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BccS2k",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-lumbosacral-pink-dome",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Pinkus",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-yellow-lobules-crown",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352DermOther",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Vessels",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-clustered-coiled-vessels",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352DermScc",
+     "read": "passage"
+    },
+    {
+     "key": "duet352DermBcc",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-large-trunk-tumour",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BccS2k",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-many-small-nests",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BccS2k",
+     "read": "passage"
+    },
+    {
+     "key": "duet352BccPath",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-cleft-and-mucin",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BccPath",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Tricho",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bcc-check-duet-epithelial-marker-pair",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BerEp4",
+     "read": "abstract"
+    },
+    {
+     "key": "duet352BccPath",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "acral-check-duet-pigment-on-ridges",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Acral",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Braaff",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "acral-check-duet-no-ridge-still-suspect",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "abstract",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Braaff",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "bowen-check-duet-licensed-topical",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "duet352SccS3Bowen",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bowen-check-duet-fingertip-recurrence",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352SccS3Bowen",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "nevus-check-duet-polygonal-globules",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "not_reopened",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Terms",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "nevus-check-duet-three-month-change",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352MelS3",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "lm-check-duet-several-mapped-biopsies",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Lm",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "lm-check-duet-pagetoid-partial-sample",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Lm",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "sk-check-duet-fissures-and-openings",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Sk",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Terms",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "sk-check-duet-veil-among-cysts",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352SkDd",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bx-check-duet-deep-tender-nodules",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Biopsy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "bx-check-duet-ulcerated-tumour-site",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Biopsy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "blue-check-duet-why-blue",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Blue",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "blue-check-duet-new-blue-near-scar",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352BlueDd",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "df-check-duet-white-centre-fine-net",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "not_reopened",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Df",
+     "read": "not_reread"
+    },
+    {
+     "key": "duet352Terms",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "df-check-duet-shiny-streaks-limits",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "not_reopened",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Terms",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "dfsp-check-duet-fusion-target",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352DfspEu",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Dfsp",
+     "read": "abstract"
+    },
+    {
+     "key": "duet352DfspRev",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "flap-check-duet-wait-for-margins",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "duet352SccS3Tx",
+     "read": "passage"
+    },
+    {
+     "key": "duet352EadoScc2",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "flap-check-duet-narrow-long-design",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Flap",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ka-check-duet-whole-architecture",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Ka",
+     "read": "passage"
+    },
+    {
+     "key": "duet352KaScc",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ka-check-duet-sebaceous-companion",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Ka",
+     "read": "passage"
+    },
+    {
+     "key": "duet352MuirTorre",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ks-check-duet-untreated-hiv",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Ks",
+     "read": "abstract"
+    },
+    {
+     "key": "duet352KsOnko",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ks-check-duet-graft-recipient",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "duet352Ks",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "mcc-check-duet-distant-spread",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "abstract",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Mcc",
+     "read": "abstract"
+    },
+    {
+     "key": "duet352MccS2k",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "solar-check-duet-scalloped-edge",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "not_reopened",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Terms",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "solar-check-duet-grey-around-follicles",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Lm",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "paget-check-duet-perianal-second-tumour",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Sweat",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "paget-check-duet-bright-cells-panel",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Sweat",
+     "read": "passage"
+    }
+   ],
+   "note": "SOX10 and Melan-A are not named in the source read"
+  },
+  {
+   "id": "xp-check-duet-excision-repair",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Xp",
+     "read": "passage"
+    },
+    {
+     "key": "duet352XpRev",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "xp-check-duet-variant-polymerase",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Xp",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "uv-check-duet-counting-lesions",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "duet352Bk",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Dguv",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "uv-check-duet-covered-diagnosis",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "duet352Bk",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Dguv",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "cryo-check-duet-unclear-pigment",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "duet352Cryo",
+     "read": "passage"
+    },
+    {
+     "key": "duet352Lm",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "cryo-check-duet-cold-precipitation",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "duet352Cryo",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "la-check-duet-metallic-taste",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "partial",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "duet352LastSafety",
+     "read": "not_reread"
+    },
+    {
+     "key": "duet352Last",
+     "read": "not_reread"
+    },
+    {
+     "key": "duet352LastRev",
+     "read": "passage"
+    }
+   ],
+   "note": "Tinnitus as an early sign is not in the source read"
+  },
+  {
+   "id": "la-check-duet-slate-blue-skin",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "duet352Prilo",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-diplopia",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "syph",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352PrimarySecondarySyphilis",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-stroke",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "syph",
+     "read": "passage"
+    },
+    {
+     "key": "oral-syph",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-rebound",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352PrimarySecondarySyphilis",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352SyphilisASHM",
+     "read": "passage"
+    },
+    {
+     "key": "syph",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-low-start",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352PrimarySecondarySyphilis",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352SyphilisFollowUp",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-aorta",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "oral-syph",
+     "read": "passage"
+    },
+    {
+     "key": "syph",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-gumma",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "oral-syph",
+     "read": "passage"
+    },
+    {
+     "key": "syph",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-folds",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "oral-syph",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Warts",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "syph-check-gpt-scalp",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "oral-syph",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Trichoscopy",
+     "read": "passage"
+    }
+   ],
+   "note": "The source says patchy hair loss; moth-eaten is the usual clinical term"
+  },
+  {
+   "id": "onych-check-gpt-confirm",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352OnychomycosisS1",
+     "read": "passage"
+    },
+    {
+     "key": "onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-reduction",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352OnychomycosisS1",
+     "read": "passage"
+    },
+    {
+     "key": "onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-pigment",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352NailMelanoma",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352OnychomycosisS1",
+     "read": "passage"
+    }
+   ],
+   "note": "That a haematoma grows out is not stated in the source read"
+  },
+  {
+   "id": "onych-check-gpt-nodule",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "gpt352NailMelanoma",
+     "read": "passage"
+    },
+    {
+     "key": "oral-onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-outgrowth",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "onych",
+     "read": "passage"
+    },
+    {
+     "key": "oral-onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-reservoir",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "onych",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352TineaPedis",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-invasion",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352NailPathology",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352FungalMicroscopy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-speciation",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352OnychomycosisS1",
+     "read": "passage"
+    },
+    {
+     "key": "oral-onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-endonyx",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "oral-onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "onych-check-gpt-candida",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "oral-onych",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scab-check-gpt-itch",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Scabies",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352ScabiesCDC",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scab-check-gpt-outbreak",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Scabies",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352ScabiesCDC",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scab-check-gpt-nodules",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Scabies",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "var-check-gpt-density",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cdcVaricella",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Varicella",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "var-check-gpt-enanthem",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Varicella",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "var-check-gpt-acral",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352HandFootMouth",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Varicella",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "var-check-gpt-reactivation",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Zoster",
+     "read": "passage"
+    },
+    {
+     "key": "cdcVaricella",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "tinea-check-gpt-follicular",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352TineaCorporis",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Majocchi",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "tinea-check-gpt-edge",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352TineaCorporis",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352FungalMicroscopy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ped-check-gpt-hyphae",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352TineaPedis",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Erythrasma",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ped-check-gpt-vesicles",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352TineaPedis",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "erythr-check-gpt-satellite",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Candida",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Erythrasma",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "erythr-check-gpt-rods",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Erythrasma",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "imp-check-gpt-scratching",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Impetigo",
+     "read": "passage"
+    },
+    {
+     "key": "cdcImpetigo",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "imp-check-gpt-carriage",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Impetigo",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "imp-check-gpt-adhesion",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Impetigo",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "imp-check-gpt-barrier",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Impetigo",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "meas-check-gpt-early-igm",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352MeaslesNaLI",
+     "read": "not_reread"
+    },
+    {
+     "key": "gpt352MeaslesLab",
+     "read": "passage"
+    }
+   ],
+   "note": "Corrected: IgM may be negative, not often"
+  },
+  {
+   "id": "meas-check-gpt-rna-window",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352MeaslesNaLI",
+     "read": "not_reread"
+    },
+    {
+     "key": "gpt352MeaslesLab",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scar-check-gpt-false-negative",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "cdcScarlet",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352ScarletFever",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "scar-check-gpt-site",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352ScarletFever",
+     "read": "passage"
+    },
+    {
+     "key": "cdcScarlet",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "zoster-check-gpt-ear",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352ZosterMSD",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Zoster",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "zoster-check-gpt-spread",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "cdcZoster",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352ZosterMSD",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "zoster-check-gpt-brain",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "source"
+   ],
+   "sources": [
+    {
+     "key": "cdcZoster",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Zoster",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "zoster-check-gpt-scar",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Zoster",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "lyme-check-gpt-effusion",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Lyme",
+     "read": "passage"
+    },
+    {
+     "key": "cdcLyme",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "lyme-check-gpt-roots",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Lyme",
+     "read": "passage"
+    },
+    {
+     "key": "cdcLyme",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "aa-check-gpt-comma",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352TineaCapitis",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352AlopeciaAreata",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "aa-check-gpt-band",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352AlopeciaAreata",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "aga-check-gpt-calibre",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Trichoscopy",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Telogen",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "aga-check-gpt-units",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Trichoscopy",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352FemalePattern",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "te-check-gpt-roots",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Telogen",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Trichoscopy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "te-check-gpt-shift",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Telogen",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-gpt-stridor",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352AnaphylaxisDE",
+     "read": "passage"
+    },
+    {
+     "key": "ana",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352AnaphylaxisMSD",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-gpt-fatigue",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "clinical_knowledge",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "ana",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352AnaphylaxisMSD",
+     "read": "passage"
+    }
+   ],
+   "note": "Clinical knowledge; no passage found in the sources read again"
+  },
+  {
+   "id": "ana-check-gpt-route",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352AnaphylaxisDE",
+     "read": "passage"
+    },
+    {
+     "key": "ana",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Resuscitation",
+     "read": "not_reread"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-gpt-h1",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352AnaphylaxisDE",
+     "read": "passage"
+    },
+    {
+     "key": "ana",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-gpt-baseline",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352VenomS2k",
+     "read": "abstract"
+    },
+    {
+     "key": "gpt352AnaphylaxisDE",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-gpt-components",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "abstract",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352VenomS2k",
+     "read": "abstract"
+    },
+    {
+     "key": "gpt352VenomComponents",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-gpt-faint",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "ana",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352AnaphylaxisMSD",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ana-check-gpt-local",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Stings",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352StingsMSD",
+     "read": "not_reread"
+    },
+    {
+     "key": "gpt352VenomS2k",
+     "read": "abstract"
+    }
+   ]
+  },
+  {
+   "id": "ct-check-gpt-self-swab",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Chlamydia",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ct-check-gpt-rectum",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Chlamydia",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ery-check-gpt-margin",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Erysipelas",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Cellulitis",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "ery-check-gpt-cheeks",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Erysipelas",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "gc-check-gpt-smear",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Gonorrhoea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "gc-check-gpt-susceptibility",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Gonorrhoea",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "hiv-check-gpt-tongue",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352HairyLeukoplakia",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352HIV",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "hiv-check-gpt-spindle",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Kaposi",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352HIV",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "hpv-check-gpt-inspection",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Warts",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352WartsCDC",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "hpv-check-gpt-atypia",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352WartsCDC",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Warts",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "hsv-check-gpt-vesicle",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352HerpesSimplex",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352HerpesCDC",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "hsv-check-gpt-igg",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352HerpesSimplex",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352HerpesCDC",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "eh-check-gpt-erosions",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352EczemaHerpeticum",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352EczemaPCDS",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "eh-check-gpt-eyelid",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352EczemaPCDS",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352EczemaHerpeticum",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "nf-check-gpt-pain",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "source",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352FasciitisCDC",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Fasciitis",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "nf-check-gpt-numb",
+   "round": "v4",
+   "keyIndex": 0,
+   "byOption": [
+    "partial",
+    "clinical_knowledge",
+    "clinical_knowledge"
+   ],
+   "sources": [
+    {
+     "key": "gpt352FasciitisCDC",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Fasciitis",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "koh-check-gpt-yeast",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352FungalMicroscopy",
+     "read": "passage"
+    },
+    {
+     "key": "gpt352Candida",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "koh-check-gpt-negative",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352FungalMicroscopy",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "moll-check-gpt-core",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Molluscum",
+     "read": "passage"
+    }
+   ]
+  },
+  {
+   "id": "moll-check-gpt-halo",
+   "round": "v4.1",
+   "keyIndex": 0,
+   "byOption": [
+    "source",
+    "not_checked_singly",
+    "not_checked_singly"
+   ],
+   "sources": [
+    {
+     "key": "gpt352Molluscum",
+     "read": "passage"
+    }
+   ]
+  }
+ ]
+}
