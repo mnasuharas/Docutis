@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f4">
   <meta name="description" content="Educational dermatology score calculators. Not a medical device and not a substitute for clinical judgement.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-180.png">
   <title>Dermatology Scores · Docutis Academy</title>
-  <link rel="stylesheet" href="scores.css?v=scores-mobile-20261226">
+  <link rel="stylesheet" href="scores.css?v=scores-compact-20261231">
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="brand" href="index.html#mainContent" aria-label="Docutis Academy">
         <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path fill="#c8101a" d="M2 2H17A16 16 0 0 1 17 34H2Z"/><path stroke="white" stroke-width="4" d="M16 10V26M8 18H24"/></svg>
-        Docutis <i>Academy</i>
+        <span class="brand-name">Docutis <i>Academy</i></span>
       </a>
       <div class="nav-links">
         <a href="index.html#mainContent" data-nav="home">Home</a>
@@ -42,11 +42,19 @@
       <button class="icon-btn" id="scoresTheme" type="button" aria-label="Toggle theme">◐</button>
     </nav>
   </header>
+  <button class="score-bar" id="scoreBar" type="button" hidden>
+    <span class="score-bar-main">
+      <span class="score-bar-id" id="scoreBarId"></span>
+      <strong class="score-bar-value" id="scoreBarValue"></strong>
+    </span>
+    <span class="band" id="scoreBarBand"></span>
+    <span class="score-bar-palm" id="scoreBarPalm" hidden></span>
+  </button>
   <main class="shell" id="scoresMain" tabindex="-1"></main>
   <footer class="shell" id="scoresFooter"></footer>
   <script src="scores-engine.js?v=scores-20261226"></script>
-  <script src="scores-words.js?v=scores-20261226"></script>
+  <script src="scores-words.js?v=scores-compact-20261231"></script>
   <script src="scores-art.js?v=scores-20261226"></script>
-  <script src="scores-app.js?v=scores-mobile-20261226"></script>
+  <script src="scores-app.js?v=scores-compact-20261231"></script>
 </body>
 </html>
