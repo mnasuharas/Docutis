@@ -244,7 +244,7 @@ test("browser: no leak before the answer, reload keeps the round, library cases 
   assert.ok(await click(".vg-commit .primary"));
   await js("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))");
   assert.equal(await js("document.activeElement.id"), "vg-result");
-  assert.match(await js("document.querySelector('.vg-result').textContent"), /here the photo is enough/);
+  assert.match(await js("document.querySelector('.vg-result').textContent"), /^The images favour one response, without establishing the diagnosis\. Pemphigus vulgaris: photo [AB]\./);
   assert.equal(await js("document.querySelectorAll('figcaption strong').length"), 2);
   assert.equal(await js("document.querySelectorAll('.vg-photo a[href^=\"https://doi.org/\"]').length"), 2);
   assert.ok((await js("DOCUTIS_HISTORY.read().seen")).includes("case-e20261225-08"), "a library case shown with its diagnosis is no longer blind");
@@ -264,6 +264,22 @@ test("browser: no leak before the answer, reload keeps the round, library cases 
   const stored = JSON.parse(await js('localStorage.getItem("docutis-vergleich-v1")'));
   assert.equal(stored.run, null);
   assert.equal(stored.progress.blister.last, "right");
+
+  // v34: the crop is insufficient. Show the exposure history only after the answer.
+  await go("?lang=tr");
+  const handsIndex = data.stations.findIndex(s => s.id === "hands");
+  assert.ok(await click(`.vg-list li:nth-child(${handsIndex + 1}) button`));
+  for (let n = 0; n < 2; n++) {
+    assert.ok(!(await js("document.querySelector('main').textContent")).includes("kolofonyum"));
+    assert.ok(await click(".vg-others button:last-child"));
+    assert.ok(await click(".vg-steps .vg-choice"));
+    assert.ok(await click(".vg-commit .primary"));
+    if (!n) assert.ok(await click(".vg-next button"));
+  }
+  const feedback = await js("document.querySelector('.vg-result').textContent");
+  assert.match(feedback, /^Doğru\. Fotoğraflar karar için yetmiyor\./);
+  assert.match(feedback, /kolofonyum/);
+  assert.ok(await wide() <= 0, "hands feedback on phone");
 
   // No sideways scrolling, also with long German words.
   for (const width of [320, 768, 1920]) {
