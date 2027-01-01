@@ -1,0 +1,168 @@
+// sim-851 to sim-890: every visit is played to the end in several ways, and the clinical corrections of 2027-01 stay in place.
+'use strict'
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const { readFileSync } = require('node:fs')
+const { join } = require('node:path')
+const root = join(__dirname, '../sprechstunde')
+const languages = ['de', 'tr', 'en']
+const loaded = Promise.all(['oncology20/index.mjs', 'oncology20/publications.mjs', 'systemic20/index.mjs', 'systemic20/publications.mjs', 'simulations/checks.mjs', 'engine/index.mjs', 'shared/contract.mjs'].map(f => import('../sprechstunde/' + f)))
+const pack = loaded.then(([o, op, s, sp, checks, engine, contract]) => ({
+  visits: [...o.oncologyVisits, ...s.systemicVisits], publications: { ...op.publications, ...sp.publications }, ...checks, replay: engine.replay, ...contract,
+}))
+const visit = async n => (await pack).visits.find(d => d.id === 'sim-' + n)
+const option = (d, step, id) => d.steps.find(s => s.id === step).options.find(o => o.id === id)
+const cites = (s, key) => s.refs.some(([k]) => k === key)
+const every = (statement, patterns) => languages.forEach(l => assert.match(statement.text?.[l] ?? statement[l], patterns[l] ?? patterns, l))
+
+test('the forty visits are present and none claims a review', async () => {
+  const { visits, review } = await pack
+  assert.deepEqual(visits.map(d => d.id), Array.from({ length: 40 }, (_, i) => 'sim-' + (851 + i)))
+  for (const d of visits) { assert.equal(d.status, review, d.id); assert.ok(d.gaps.length, d.id + ' names open points') }
+})
+
+const order = { supported: 0, alternative: 1, conditional: 2, incomplete: 3, unnecessary: 4, unsafe: 5 }
+const routes = {
+  careful: { rank: o => order[o.grade] },
+  'bare history': { rank: o => order[o.grade], bare: true },
+  unsafe: { rank: o => -order[o.grade] },
+  alternative: { rank: o => (['alternative', 'conditional'].includes(o.grade) ? -1 : order[o.grade]) },
+}
+for (const [name, { rank, bare }] of Object.entries(routes)) test('every visit reaches its discussion on the route: ' + name, async () => {
+  const { visits, course, replay, viewFor } = await pack
+  for (const d of visits) {
+    const choose = (step, open) => [...open].sort((a, b) => rank(a) - rank(b)).slice(0, step.pick[0]).map(o => o.id)
+    const state = replay(d, course(replay, d, { choose, ...(bare && { wanted: id => id === d.exam[0].id }) }), 0)
+    const views = languages.map(l => viewFor(d, state, l))
+    for (const v of views) { assert.equal(v.stage, 'done', d.id); assert.ok(v.report && v.scene.text, d.id) }
+    const grades = views.map(v => v.steps.flatMap(s => s.options.map(o => o.id + o.grade)).join())
+    assert.equal(new Set(grades).size, 1, d.id + ' grades alike in all languages')
+    if (name === 'unsafe') assert.ok(d.steps.some(s => s.options.some(o => o.grade === 'unsafe' && state.decisions[s.id].picks.includes(o.id))) || !d.steps.some(s => s.options.some(o => o.grade === 'unsafe')), d.id)
+    if (bare) assert.ok(views[0].report.history.missed.length, d.id + ' names what was not asked')
+  }
+})
+
+test('sources past their date keep it in the register', async () => {
+  const { publications: p } = await pack
+  assert.match(p.mlo.version, /valid to 2025-07-31/)
+  assert.match(p.aso.version, /valid to 2019-10-31/)
+  for (const k of ['mea', 'meb', 'scb', 'sle23', 'beu']) assert.equal(p[k], undefined, k + ' was read only as an abstract and is replaced')
+  assert.match(p.mhk.version, /valid to 2026-03-31/)
+  assert.match(p.cleg.version, /valid to 2025-03-24/)
+  for (const k of ['pgl', 'fab']) assert.match(p[k].version, /2025/)
+})
+
+test('852 shows both sentinel node thresholds instead of picking one', async () => {
+  const d = await visit(852), s = d.report.detail.find(x => cites(x, 'esm') && cites(x, 'mlo'))
+  every(s, { de: /0,8.*0,75|0,75.*0,8/, tr: /0,8.*0,75|0,75.*0,8/, en: /0\.8.*0\.75|0\.75.*0\.8/ })
+})
+
+test('854 respects a patient who declines the second operation', async () => {
+  const d = await visit(854), s = d.steps.find(x => x.id === 'd05')
+  assert.equal(s.kind, 'counselling')
+  assert.ok(s.options.some(o => o.grade === 'supported') && s.options.filter(o => o.grade !== 'supported').length >= 3)
+  assert.equal(option(d, 'd04', 'a05').grade, 'conditional')
+})
+
+test('860 does not offer imiquimod as an equal choice under azathioprine', async () => {
+  const d = await visit(860), o = d.steps.find(x => x.id === 'd03').options.find(x => /Imiquimod/.test(x.label.de))
+  assert.equal(o.grade, 'incomplete')
+  every(o.why, { de: /nur für Menschen mit intakter Abwehr.*zugelassen ist es dafür nicht/, tr: /yalnız bağışıklığı sağlam.*ruhsatı da yoktur/, en: /only in people with intact immunity.*not licensed/ })
+})
+
+test('863 quotes the two horn series as they were published', async () => {
+  const d = await visit(863)
+  every(d.report.exam, { de: /statistisch nicht gesichert/, tr: /istatistiksel olarak anlamlı değildi/, en: /not statistically significant/ })
+  every(d.report.detail.find(s => cites(s, 'hob')), { de: /Harmlos war dort keine/, tr: /hiçbir taban zararsız değildi/, en: /None of the bases there was harmless/ })
+})
+
+test('870 keeps dual antiplatelet therapy for 12 months after a heart attack', async () => {
+  const d = await visit(870)
+  every(d.report.medication, /12/)
+  assert.ok(cites(d.report.medication, 'dap'))
+  every(d.tests.find(x => x.id === 'i02').findings?.[0]?.text ?? d.tests.find(x => x.id === 'i02').result, /12/)
+  assert.ok(!languages.some(l => /im ersten halben Jahr|ilk altı ayda|first six months/.test(JSON.stringify(d))))
+  // no urgency: operating now and waiting with fixed reviews are both defensible, stopping the tablets is not
+  assert.equal(option(d, 'd03', 'a01').grade, 'supported')
+  assert.equal(option(d, 'd03', 'a02').grade, 'alternative')
+})
+
+test('863 and 870 say which version of the German guideline was read', async () => {
+  for (const n of [863, 870]) assert.ok((await visit(n)).gaps.some(g => languages.every(l => /2021/.test(g[l]) && /31.12.2025|31 December 2025/.test(g[l]))), String(n))
+})
+
+test('860 counts surgery as correct beside the other two routes', async () => {
+  const d = await visit(860)
+  for (const id of ['a01', 'a02']) assert.equal(option(d, 'd03', id).grade, 'supported')
+  assert.ok(cites(option(d, 'd03', 'a02').why, 'bma'))
+})
+
+test('853 and 854 keep licence and recommendation apart', async () => {
+  every((await visit(853)).report.detail.find(s => cites(s, 'ndm')), { de: /nicht zugelassen|außerhalb der Zulassung|keine Zulassung/, tr: /ruhsat/, en: /not licensed|off label|no licence/ })
+  every(option(await visit(854), 'd04', 'a05').why, { de: /Zulassung ist noch keine Empfehlung/, tr: /[Rr]uhsat/, en: /licen[cs]e/ })
+})
+
+test('drugs used outside their licence say so, with the product information as source', async () => {
+  const words = { de: /zugelassen|Zulassung/i, tr: /ruhsat|endikasyon dışı/i, en: /licen[cs]e|off label/i }
+  for (const [n, step, id, key] of [[861, 'd02', 'a02', 'mtx'], [871, 'd03', 'a03', 'fiMtx'], [874, 'd04', 'a01', 'fiIvig'], [875, 'd02', 'a03', 'fiCol'], [875, 'd04', 'a03', 'fidap'], [878, 'd03', 'a01', 'fiTac'], [878, 'd04', 'a02', 'fiCic'], [886, 'd04', 'a04', 'fiOma']]) {
+    const { why } = option(await visit(n), step, id)
+    every(why, words); assert.ok(cites(why, key), `${n} ${step}.${id}`)
+  }
+})
+
+test('879 separates what is licensed in Germany from what is recommended', async () => {
+  const s = (await visit(879)).report.detail.find(x => cites(x, 'fiAda'))
+  assert.ok(cites(s, 'fiCic') && cites(s, 'fiCol'))
+  every(s, { de: /Adalimumab ist .*zugelassen.*Colchicin.*nicht/, tr: /Adalimumab .*ruhsatlı.*Kolşisin.*değildir/, en: /adalimumab is licensed.*Colchicine.*not/ })
+})
+
+test('872 starts three drugs together and names the disagreement between guidelines', async () => {
+  const d = await visit(872), o = d.steps.find(x => x.id === 'd03').options[0]
+  assert.equal(o.grade, 'supported')
+  assert.ok(cites(o.why, 'bsri') && cites(o.why, 'acil'))
+  every(o.why, { de: /Cyclophosphamid.*Rituximab/, tr: /siklofosfamid.*rituksimab/, en: /cyclophosphamide.*rituximab/ })
+})
+
+test('873 raises the ACE inhibitor although creatinine rises', async () => {
+  const d = await visit(873)
+  assert.equal(option(d, 'd04', 'a01').grade, 'supported')
+  assert.equal(option(d, 'd04', 'a02').grade, 'unsafe')
+  assert.ok(cites(option(d, 'd04', 'a01').why, 'sscg'))
+})
+
+test('886 repeats adrenaline after 5 to 10 minutes and has two injectors', async () => {
+  const d = await visit(886)
+  every(d.report.safety[0], /5 (bis|ile|to) 10/)
+  assert.ok(!/15 (Minuten|dakika|minutes)/.test(JSON.stringify(d.report.safety)))
+  assert.ok(cites(d.steps.flatMap(s => s.options).find(o => /Zwei Adrenalin/.test(o.label.de)).why, 'anag'))
+})
+
+test('888 names the limits of rivaroxaban', async () => {
+  const d = await visit(888)
+  every(d.report.detail.find(s => cites(s, 'fiRiva')), { de: /15 ml\/min.*Antiphospholipid.*Schwangerschaft und Stillzeit.*kontraindiziert/, tr: /15 ml\/dk.*antifosfolipid.*Gebelik ve emzirmede kontrendike/, en: /15 ml\/min.*antiphospholipid.*pregnancy and breastfeeding.*contraindicated/ })
+})
+
+test('889 keeps rivaroxaban unsafe with three positive antibodies', async () => {
+  const d = await visit(889), o = option(d, 'd04', 'a02')
+  assert.match(o.label.de, /Rivaroxaban/)
+  assert.equal(o.grade, 'unsafe')
+  assert.ok(cites(o.why, 'sleg'))
+})
+
+test('both evidence records list access date, links and what stayed expired', () => {
+  for (const f of ['oncology20', 'systemic20']) {
+    const text = readFileSync(join(root, f, 'EVIDENCE-UPDATE.md'), 'utf8')
+    assert.match(text, /opened on 2027-01-01/); assert.match(text, /## Still expired/); assert.match(text, /not a clinical approval/)
+  }
+})
+
+test('the physician decision sheet names existing visits and approves none', async () => {
+  const text = readFileSync(join(root, 'oncology20', 'physician-decision-sheet.md'), 'utf8'), { visits } = await pack
+  const items = text.split(/^## (?=\d+\. )/m).slice(1)
+  assert.equal(items.length, 12)
+  for (const item of items) {
+    assert.ok(visits.some(d => d.id === item.match(/sim-\d+/)[0]), item.slice(0, 40))
+    for (const part of ['Hasta', 'Karar', 'Şimdiki hâl', 'Önerilen metin', 'Sizden istenen', 'Kaynak']) assert.ok(item.includes(`**${part}:**`), item.slice(0, 40) + part)
+  }
+  assert.match(text, /Hiçbir olgu onaylı değildir/)
+})
