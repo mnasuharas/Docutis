@@ -96,3 +96,42 @@ test('conditional history and examination gates survive sparse workups and separ
     assert.ok(!done.tests?.length && !done.report.documentation.de.tests.length && !done.report.documentation.de.history.length,id)
   }
 })
+
+test('every individual V2 option and compact action–rationale pair can reach a trilingual debrief', () => {
+  const { short } = require('../sprechstunde/pilot/catalogue.mjs')
+  const { viewFor } = require('../sprechstunde/shared/contract.mjs')
+  const { replay: replayShort } = require('../sprechstunde/compact/encounter.mjs')
+  const { viewFor: shortView } = require('../sprechstunde/compact/contract.mjs')
+  for (const d of full) {
+    const untried = new Set(d.steps.flatMap(s => s.options.map(o => s.id + '/' + o.id)))
+    // Rotate the leading option for both sparse and complete workups. The assertion
+    // below also catches newly added conditional options that neither course opens.
+    const width = Math.max(...d.steps.map(s => s.options.length))
+    for (let i=0; i<width; i++) for (const sparse of [true,false]) {
+      const log = course(replay,d,{
+        wanted: id => !sparse || id.startsWith('e'),
+        choose: (step,open) => Array.from({length:step.pick[0]},(_,j) => open[(i+j)%open.length].id)
+      })
+      const state = replay(d,log,0)
+      assert.equal(state.stage,'done',d.id)
+      for (const lang of ['de','tr','en']) {
+        const view = viewFor(d,state,lang)
+        assert.ok(view.report.documentation.de)
+        for (const s of view.steps) for (const pick of s.picks) {
+          const option = s.options.find(o => o.id === pick)
+          assert.ok(option.grade && option.why.text,d.id)
+          untried.delete(s.id + '/' + pick)
+        }
+      }
+    }
+    assert.deepEqual([...untried],[],d.id)
+  }
+  for (const d of short) for (const a of d.actions) for (const r of d.reasons) {
+    const log = [{type:'examine'},{type:'commit',day:0,action:a.id,reason:r.id,confidence:'medium'}]
+    const state = replayShort(d,log,d.delayDays)
+    for (const lang of ['de','tr','en']) {
+      const view = shortView(d,state,lang)
+      assert.ok(view.result && view.feedback,d.id)
+    }
+  }
+})
