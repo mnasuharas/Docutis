@@ -234,7 +234,7 @@ test('870 puts deferral under close checks first and never sets month 3 as a dat
 test('the formerly weak safety fields rest on a current source and old sources stay flagged', async () => {
   const { references } = await import('../sprechstunde/pilot/catalogue.mjs')
   const { statements } = await import('../sprechstunde/simulations/checks.mjs')
-  const fields = ['007 safety.3', '011 safety.3', '706 medication', '717 medication', '762 safety.1', '840 safety.2', '851 safety.2', '852 safety.1', '853 safety.2', '854 safety.2', '855 safety.2', '856 safety.2', '860 safety.1', '864 safety.1', '865 safety.1', '866 safety.1', '866 safety.2', '868 safety.2', '870 safety.3', '871 safety.1', '871 safety.3', '896 safety.1', '901 safety.1', '905 medication', '914 safety.1', '944 medication', '944 safety.1']
+  const fields = ['007 safety.3', '011 safety.3', '706 medication', '717 medication', '762 safety.1', '840 safety.2', '851 safety.2', '852 safety.1', '853 safety.2', '854 safety.2', '855 safety.2', '856 safety.2', '860 safety.1', '864 safety.1', '865 safety.1', '866 safety.1', '866 safety.2', '868 safety.2', '870 safety.3', '871 safety.1', '871 safety.3', '896 safety.1', '901 safety.1', '905 medication', '914 safety.1', '944 medication', '944 safety.1', '944 safety.2']
   const open = []
   for (const field of fields) {
     const [n, path] = field.split(' '), d = await anyVisit(n)
@@ -242,12 +242,26 @@ test('the formerly weak safety fields rest on a current source and old sources s
     const current = statements(d)[`report.${path}`].refs.filter(([k]) => source[k] && !source[k].validity?.expired && source[k].read !== 'abstract')
     if (!current.length) open.push(field)
   }
-  assert.deepEqual(open, ['944 safety.1'])
-  every((await anyVisit(944)).gaps.at(-1), { de: /keine geprüfte Leitlinie/, tr: /kılavuz bulunamadı/, en: /No checked guideline/ })
+  assert.deepEqual(open, [])
 })
 
 test('drug statements follow the German product information', async () => {
   every((await anyVisit(868)).report.safety[1], { de: /kleinerer Dosis.*letzten Drittel kontraindiziert/, tr: /düşük dozda.*son üç ayda kontrendike/, en: /lower dose.*contraindicated in the last trimester/ })
-  every((await anyVisit(944)).report.medication, { de: /2 bis 3 Anwendungen täglich über 5 bis 7 Tage/, tr: /5 ila 7 gün, günde 2 ila 3/, en: /2 to 3 applications daily for 5 to 7 days/ })
   every((await anyVisit(706)).report.medication, { de: /nicht als Nebenwirkung.*keinen Unterschied/, tr: /yan etki olarak saymaz.*fark bulmadı/, en: /does not list.*no difference/ })
+})
+
+test('944 keeps the 48-hour check, decolonisation and PVL within what the sources say', async () => {
+  const d = await anyVisit(944), { medication, safety, detail } = d.report
+  assert.equal(d.followup.delayDays, 2)
+  // the reference work is never presented as a guideline, and warning signs do not wait for the appointment
+  assert.equal(safety[0].basis, 'conditional')
+  every(safety[0], { de: /48 Stunden.*Nachschlagewerk, keine Leitlinie/, tr: /48 saat.*kılavuz değildir/, en: /48 hours.*not a guideline/ })
+  every(safety[1], { de: /Fieber, zunehmenden Schmerzen, sich ausbreitender Rötung.*Allgemeinzustand nicht 48 Stunden warten/, tr: /Ateş, artan ağrı, yayılan kızarıklık.*genel durum.*48 saat beklenmez/, en: /fever, increasing pain, spreading redness.*general condition do not wait 48 hours/ })
+  every(medication, { de: /keine Routine und keine Pflicht/, tr: /rutin de zorunlu da değildir/, en: /neither routine nor mandatory/ })
+  // American recommendation and German label stay apart, each with its own source
+  assert.deepEqual(detail.slice(1, 3).map(x => x.refs.map(r => r[0])), [['id'], ['fimup']])
+  every(detail[1], { de: /schwache Empfehlung, niedrige Evidenz/, tr: /zayıf öneri, düşük kanıt/, en: /weak recommendation, low evidence/ })
+  every(detail[2], { de: /2- bis 3-mal täglich über 5 bis 7 Tage/, tr: /5 ila 7 gün, günde 2 ila 3 kez/, en: /2 to 3 times daily for 5 to 7 days/ })
+  every(detail[3], { de: /PVL ist ein Toxin, kommt bei beiden vor.*nicht untersucht/, tr: /PVL ise bir toksindir, ikisinde de.*bakılmadı/, en: /PVL is a toxin, occurs in both.*not tested/ })
+  every(d.gaps[0], { de: /Sanierungsschema prüfen/, tr: /dekolonizasyon şemasını doğrulayın/, en: /decolonisation policy/ })
 })

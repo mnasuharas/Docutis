@@ -22,6 +22,7 @@ export const publications = {
   akn: {"title": "DermNet Folliculitis keloidalis", "version": "08/2024", "section": "Features, cultures, treatment", "url": "https://dermnetnz.org/topics/folliculitis-keloidalis"},
   inv: {"title": "DermNet Flexural psoriasis", "version": "2004", "section": "Clinical features and topical treatment", "url": "https://dermnetnz.org/topics/flexural-psoriasis"},
   fimup: { title: 'FI Mupirocin Nasensalbe 2 % (Turixin)', version: '08/2025', section: '4.1–4.3', url: 'https://www.fachinfo.de/fi/pdf/005238' },
+  msd: { title: 'MSD Manual, Ausgabe für medizinische Fachkreise, Inzision und Drainage eines Abszesses', version: 'reviewed 05/2025, updated 09/2025, clinical reference work, not a guideline', section: 'Nachsorge', url: 'https://www.msdmanuals.com/de/profi/verletzungen-vergiftungen/durchf%C3%BChrung-von-kleineren-chirurgischen-sowie-haut-und-weichteileingriffen/inzision-und-drainage-eines-abszesses' },
   dek: { title: 'Outpatient decolonisation after recurrent PVL S. aureus skin infection, Berlin cohort, PLoS One', version: '2020', section: 'Methods and Discussion', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7173765/' },
   id: {"title": "IDSA Skin and soft tissue infections", "version": "2014, historical US guidance", "section": "II–III, recommendations 3–4, recurrent abscess 1–4", "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"},
   cal: {"title": "FI Calcipotriol/Betamethason Salbe", "version": "09/2025", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/pdf/006889"},
@@ -66,7 +67,7 @@ export const matrix = Object.fromEntries(
       'sim-933': ["hair"], 'sim-934': ["tr"], 'sim-935': ["aa"],
       'sim-936': ["akn", "mo"], 'sim-937': ["onych", "ter"], 'sim-938': ["nail", "onych", "psl"],
       'sim-939': ["ace", "ram"], 'sim-940': ["pru"], 'sim-941': ["inv", "psl", "hc", "cl"],
-      'sim-942': ["psl", "cal", "sec"], 'sim-943': ["psl", "sec"], 'sim-944': ["id", "fimup", "dek"],
+      'sim-942': ["psl", "cal", "sec"], 'sim-943': ["psl", "sec"], 'sim-944': ["id", "fimup", "dek", "msd"],
       'sim-945': ["ls"], 'sim-946': ["mel"], 'sim-947': ["fidoxy", "photo"],
       'sim-948': ["post", "hc", "id"], 'sim-949': ["ak"], 'sim-950': ["ucv", "komp"]
     }

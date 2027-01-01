@@ -34,7 +34,7 @@ Check the entire trilingual visit, evidence, prescriptions and clinical safety. 
 | sim-941 | Faltenbefall erkennen | Off-label-Erhaltung bei Rückfall? |
 | sim-942 | Systemtherapie gemeinsam wählen | Wirkstoffwahl nach MTX-Unverträglichkeit? |
 | sim-943 | TB-Risiko vor Psoriasistherapie einordnen | Prävention und Startzeitpunkt mit TB-Ambulanz? |
-| sim-944 | Drainagebedarf erkennen | Aktuelles deutsches Antibiotika- und Sanierungsschema prüfen. |
+| sim-944 | Drainagebedarf erkennen | Aktuelles deutsches Antibiotika- und Sanierungsschema prüfen. 48 Stunden stammen aus einem Nachschlagewerk, nicht aus einer Leitlinie. |
 | sim-945 | Vernarbung früh erkennen | Konkretes Präparat, Off-label-Aufklärung und Erhaltung? |
 | sim-946 | Realistische Pigmentziele | Zulässige Alternativen bei Kinderwunsch? |
 | sim-947 | Lichtmuster und Arznei verknüpfen | Zeitpunkt der UV-exponierten Arbeitsrückkehr? |

@@ -28,7 +28,7 @@ Scope: the 38 medication and safety fields in 29 visits whose citations were all
 
 ## The 27 fields left open, second pass
 
-Every field was compared with a source that was opened in full or by page. 26 of 27 now rest on at least one current source of that kind. Expired and abstract-only sources stay listed next to it with their marking. This is source work, not a clinical approval.
+Every field was compared with a source that was opened in full or by page. All 27 now rest on at least one current source of that kind. For 944 safety this is a clinical reference work, not a guideline. Expired and abstract-only sources stay listed next to it with their marking. This is source work, not a clinical approval.
 
 | Visit | Field | Current source | Fit |
 |---|---|---|---|
@@ -53,9 +53,10 @@ Every field was compared with a source that was opened in full or by page. 26 of
 | 901 | safety | [NICE NG141](https://www.nice.org.uk/guidance/ng141/chapter/Recommendations) | Full match, British practice |
 | 905 | medication | [Review of tinea incognito](https://pmc.ncbi.nlm.nih.gov/articles/PMC11172699/) | Steroid before tinea incognito, full match |
 | 914 | safety | [Korean guideline 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10789539/), [position statement 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6593709/) | Hardened or ulcerated warts need a biopsy. Bleeding only when carcinoma is suspected. European guideline still under review |
-| 944 | medication | [FI mupirocin nasal](https://www.fachinfo.de/fi/pdf/005238) 4.2, [Berlin cohort 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7173765/) | **Text extended.** German label: 2 to 3 times daily for 5 to 7 days. A German guideline scheme is still missing, the gap stays |
+| 944 | medication, detail | [IDSA 2014](https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/) question III, [FI mupirocin nasal](https://www.fachinfo.de/fi/pdf/005238) 4.1, 4.2, [Berlin cohort 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7173765/) | **Rewritten, warning kept.** Not routine, not mandatory. IDSA (weak, low) and the German label are shown apart. MSSA, MRSA and PVL are explained separately, PVL was not tested in this visit |
+| 944 | safety, 2 fields | [MSD Manual, professional edition](https://www.msdmanuals.com/de/profi/verletzungen-vergiftungen/durchf%C3%BChrung-von-kleineren-chirurgischen-sowie-haut-und-weichteileingriffen/inzision-und-drainage-eines-abszesses), aftercare | Clinical reference work: 24 to 48 hours, less close for small boils. The 48 hours were confirmed by the product owner on 2027-01-01, not a formal approval. More pain and spreading redness are named there as reasons to be seen again. Fever, a worse general condition and "at once" are our reading |
 
-Still open: 944, safety. No checked guideline was found for the wound check after 2 days. The visit now says so.
+Still open: no German guideline on decolonisation could be read for 944. The RKI site resets the connection. The warning in the visit stays.
 
 Read only as an abstract and marked as such: European dermatofibrosarcoma guideline 2024, S1 atypical fibroxanthoma 2026, S2k laser therapy, German review on dermatologic surgery in pregnancy, `rnc`, `atp`, `dpb`, `uGaRev`, `uOnyDe`.
 
