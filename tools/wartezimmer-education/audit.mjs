@@ -436,7 +436,18 @@ export function writeReports(report, dir) {
   writeFileSync(resolve(dir, 'summary.md'), markdown(report))
   writeFileSync(resolve(dir, 'per-case.json'), JSON.stringify(perCase(report), null, 2))
   writeFileSync(resolve(dir, 'backlog.json'), JSON.stringify(report.backlog, null, 2))
-  const proposals = report.findings.filter(f => !f.owned && (f.proposed || f.severity === 'P0' || f.severity === 'P1' || f.code === 'dummy-padding' || f.code === 'length-hint'))
+  const proposals = report.findings.filter(f => !f.owned).map(f => ({
+    caseId: f.caseId,
+    language: f.language,
+    fieldPath: f.fieldPath,
+    severity: f.severity,
+    status: f.status,
+    code: f.code,
+    existing: f.existing,
+    proposed: f.proposed || null,
+    rationale: f.rationale,
+    clinicalReview: true
+  }))
   writeFileSync(resolve(dir, 'proposals-other-owners.json'), JSON.stringify(proposals, null, 2))
 }
 
