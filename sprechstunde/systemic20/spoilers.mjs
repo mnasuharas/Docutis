@@ -13,5 +13,7 @@ export const spoilers = {
   'sim-881': /glu[ck]agon|nekroly|necroly|nekrolit|pan[ck]reas/i,
   'sim-882': /a[ck]rodermatit|zinkmangel|çinko eksikl|zinc defici/i,
   'sim-883': /xanthom|ksantom|triglyc|trigliser/i,
-  'sim-884': /amyloid|amiloid/i
+  'sim-884': /amyloid|amiloid/i,
+  'sim-885': /fabry|galaktosid|galactosid|galaktozid/i,
+  'sim-886': /mastozyt|mastosit|mastocyt/i
 }

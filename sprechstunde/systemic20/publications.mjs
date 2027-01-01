@@ -42,5 +42,11 @@ export const publications = {
   xca: { title: 'Eruptive xanthoma, case report with review · PMID 27631252', version: '2017', url: pmc(5402595) },
   amy: { title: 'American Society of Hematology 2026 guidelines, diagnosis of light chain amyloidosis · PMID 41592868', version: '2026', url: pmc(13425172) },
   amb: { title: 'Light chain amyloidosis, Brazilian expert guidance on diagnosis and management · PMID 42229103', version: '2026', url: pmc(13251756) },
-  amr: { title: 'Systemic light chain amyloidosis, treatment review · PMID 34006856', version: '2021', url: pmc(8130794) }
+  amr: { title: 'Systemic light chain amyloidosis, treatment review · PMID 34006856', version: '2021', url: pmc(8130794) },
+  fab: { title: 'AWMF 030-134 · S1-Leitlinie Diagnostik und Therapie des Morbus Fabry', version: '2022, abgelaufen 2025-10', url: 'https://register.awmf.org/assets/guideline_bkp/030-134l_S1_Diagnostik-Therapie-Morbus-Fabry_2023-02.pdf' },
+  fad: { title: 'Dermatological manifestations in the diagnosis of Fabry disease, scoping review · PMID 42909177', version: '2026', url: pmc(13683945) },
+  fae: { title: 'Fabry disease in women, limits of enzyme activity and LysoGb3 · PMID 38791200', version: '2024', url: pmc(11121337) },
+  faf: { title: 'Females with Fabry disease, expert opinion on diagnosis and management · PMID 39773286', version: '2024', url: pmc(11707893) },
+  mas: { title: 'French guidelines for mastocytosis in adults · PMID 41039576', version: '2025', url: pmc(12492810) },
+  mau: { title: 'Mastocytosis, recommendations for diagnosis and treatment · An Bras Dermatol · PMID 35688791', version: '2022', url: pmc(9605912) }
 }
