@@ -777,9 +777,9 @@ export default {
           },
           why: {
             text: {
-              de: "Die Wiederzulassung und das Ende der Isolation richten sich nach dem Abheilen der Hautstellen und dem Urteil der zuständigen Stellen.",
-              tr: "Yeniden kabul ve izolasyonun bitişi deri lezyonlarının iyileşmesine ve yetkili birimlerin kararına bağlıdır.",
-              en: "Readmission and the end of isolation depend on healing of the skin lesions and the judgement of the responsible services."
+              de: "Nach dem RKI Ratgeber dauert die Isolation, bis Allgemeinsymptome abgeklungen sind und Schorf und Krusten abgeheilt oder abgefallen sind. Das Gesundheitsamt bleibt eingebunden.",
+              tr: "RKI rehberine göre izolasyon, genel belirtiler geçene ve kabuklar iyileşip dökülene dek sürer. Sağlık müdürlüğü işin içinde kalır.",
+              en: "According to the RKI guidance, isolation lasts until systemic symptoms have settled and scabs and crusts have healed or fallen off. The health office remains involved."
             },
             basis: "guideline",
             refs: [

@@ -144,9 +144,9 @@ export default visit({
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
       a('a01', 'supported', t('Abstrich nehmen, Ulkusdiagnostik ergänzen und orale Therapie prüfen', 'Sürüntü almak, ülser incelemesini eklemek ve oral tedaviyi değerlendirmek', 'Take a swab, add ulcer work-up and assess oral treatment'),
-        st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling | fiaci: 4.1–4.2 genital herpes treatment and prophylaxis', 'Nachweis und frühe orale Therapie gehören zusammen. Die deutsche Fachinformation nennt für Erwachsene 200 mg Aciclovir 5 mal täglich über 5 Tage.',
-          'Tanı ve erken oral tedavi birlikte gider. Alman ürün bilgisi erişkinde 5 gün boyunca günde 5 kez 200 mg asiklovir belirtir.',
-          'Detection and early oral treatment belong together. The German product information names 200 mg aciclovir 5 times daily for 5 days in adults.')),
+        st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling | fiaci: 4.1–4.2 genital herpes treatment and prophylaxis', 'Nachweis und frühe orale Therapie gehören zusammen. Dies ist ein Rezidiv, keine erste Episode. Die deutsche Fachinformation nennt 200 mg Aciclovir 5 mal täglich. Die europäische Leitlinie nennt beim Rezidiv auch 800 mg 3 mal täglich für 2 Tage.',
+          'Tanı ve erken oral tedavi birlikte gider. Bu bir nükstür, ilk atak değildir. Alman ürün bilgisi günde 5 kez 200 mg asiklovir belirtir. Avrupa kılavuzu nükste 2 gün boyunca günde 3 kez 800 mg da anar.',
+          'Detection and early oral treatment belong together. This is a recurrence, not a first episode. The German product information names 200 mg aciclovir 5 times daily. The European guideline also names 800 mg 3 times daily for 2 days in recurrence.')),
       a('a02', 'incomplete', t('Nur eine Pflegecreme geben und den Verlauf abwarten', 'Yalnızca bakım kremi verip seyri beklemek', 'Give only a care cream and wait for the course'),
         st('interpretation', '', 'Das lässt Nachweis und gezielte Therapie aus.',
           'Bu tanı ve hedefli tedaviyi dışarıda bırakır.',
@@ -288,15 +288,15 @@ export default visit({
       st('guideline', 'fiaci: 4.1–4.2 genital herpes treatment and prophylaxis', 'Aciclovir 200 mg Tabletten sind für Herpes genitalis zugelassen. Erwachsene erhalten 200 mg 5 mal täglich im Abstand von 4 Stunden. Die Behandlungsdauer beträgt 5 Tage.',
         'Asiklovir 200 mg tabletler genital herpes için ruhsatlıdır. Erişkinde 4 saat arayla günde 5 kez 200 mg verilir. Tedavi süresi 5 gündür.',
         'Aciclovir 200 mg tablets are licensed for genital herpes. Adults receive 200 mg 5 times daily at intervals of 4 hours. Treatment lasts 5 days.'),
-      st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Die europäische Leitlinie von 2024 nennt für die erste Episode auch 400 mg Aciclovir 3 mal täglich. Das weicht von der deutschen 200 mg Fachinformation ab und bleibt eine ärztliche Entscheidung.',
-        '2024 Avrupa kılavuzu ilk atakta günde 3 kez 400 mg asikloviri de anar. Bu, Alman 200 mg ürün bilgisinden ayrılır ve hekim kararı olarak kalır.',
-        'The 2024 European guideline also names 400 mg aciclovir 3 times daily for a first episode. This differs from the German 200 mg product information and remains a physician decision.')
+      st('guideline', 'hsv: Laboratory confirmation, recurrent disease, counselling', 'Die europäische Leitlinie von 2024 unterscheidet erste Episode und Rezidiv. Für das Rezidiv nennt sie kurze Schemata wie 800 mg Aciclovir 3 mal täglich für 2 Tage oder 5 Tage mit 200 mg 5 mal täglich. Die deutsche Fachinformation bleibt bei 200 mg 5 mal täglich. Die Wahl bleibt eine ärztliche Entscheidung.',
+        '2024 Avrupa kılavuzu ilk atak ile nüksü ayırır. Nüks için 2 gün günde 3 kez 800 mg veya 5 gün günde 5 kez 200 mg gibi kısa şemalar anar. Alman ürün bilgisi günde 5 kez 200 mg da kalır. Seçim hekim kararıdır.',
+        'The 2024 European guideline separates first episode and recurrence. For recurrence it names short schedules such as 800 mg aciclovir 3 times daily for 2 days or 5 days of 200 mg 5 times daily. The German product information stays with 200 mg 5 times daily. The choice remains a physician decision.')
     ]
   },
   gaps: [
-    t('Die europäische Leitlinie und die deutsche Fachinformation nennen unterschiedliche Aciclovir Schemata. Welche Dosis in dieser Praxis gelten soll, bleibt offen.',
-      'Avrupa kılavuzu ve Alman ürün bilgisi farklı asiklovir şemaları verir. Bu pratikte hangi dozun geçerli olacağı açık kalır.',
-      'The European guideline and the German product information name different aciclovir schedules. Which dose should apply in this practice remains open.'),
+    t('Für dieses Rezidiv weichen europäische Kurzschemata und die deutsche 200 mg Fachinformation voneinander ab. Welche Dosis in dieser Praxis gelten soll, bleibt offen.',
+      'Bu nüks için Avrupa kısa şemaları ile Alman 200 mg ürün bilgisi ayrılır. Bu pratikte hangi dozun geçerli olacağı açık kalır.',
+      'For this recurrence the European short schedules and the German 200 mg product information differ. Which dose should apply in this practice remains open.'),
     t('Ob und wie der Partner untersucht wird, hängt vom Gespräch und den örtlichen Wegen ab.',
       'Partnerin incelenip incelenmeyeceği ve nasıl inceleneceği görüşmeye ve yerel yollara bağlıdır.',
       'Whether and how the partner is examined depends on the conversation and local pathways.'),

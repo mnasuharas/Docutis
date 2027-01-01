@@ -123,7 +123,7 @@ export default visit({
         st('interpretation', 'eh: Urgent assessment', 'Das reicht nicht.',
           'Bu yetmez.',
           'This is not enough.')),
-      a('a04', 'incomplete', t('Erst den Abstrichbefund abwarten, dann entscheiden, ohne die übrigen Befunde mitzuwerten', 'Önce sürüntü sonucunu beklemek, sonra karar vermek, diğer bulguları birlikte değerlendirmeden', 'Wait for the swab result first, then decide, without weighing the other findings'),
+      a('a04', 'unsafe', t('Erst den Abstrichbefund abwarten, dann entscheiden, ohne die übrigen Befunde mitzuwerten', 'Önce sürüntü sonucunu beklemek, sonra karar vermek, diğer bulguları birlikte değerlendirmeden', 'Wait for the swab result first, then decide, without weighing the other findings'),
         st('interpretation', 'cox: Eczema coxsackium morphology', 'Die Versorgung wartet nicht auf den Befund.',
           'Bakım sonucu beklemez.',
           'Care does not wait for the result.'))

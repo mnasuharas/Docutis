@@ -142,9 +142,9 @@ export default visit({
           'Bu, püstülden gelişimi kaçırır.',
           'This misses the development from the pustule.')),
       a('a04', 'unsafe', t('Sofort Cefalexin geben, ohne die Penicillinreaktion zu klären', 'Penisilin tepkisini netleştirmeden hemen sefaleksin vermek', 'Give cefalexin at once without clarifying the penicillin reaction'),
-        st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Bei schwerer früherer Betalaktamreaktion ist Vorsicht geboten. Die unklare Kindheitsreaktion muss zuerst geklärt werden.',
-          'Önceki ağır beta laktam tepkisinde dikkat gerekir. Belirsiz çocukluk tepkisi önce netleşmelidir.',
-          'Caution is needed after a severe earlier beta-lactam reaction. The unclear childhood reaction must be clarified first.'))
+        st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Die Fachinformation unterscheidet schwere Sofortreaktionen von leichteren Penicillinreaktionen. Die unklare Kindheitsreaktion muss zuerst geklärt werden, bevor Cefalexin gegeben wird.',
+          'Ürün bilgisi ağır ani tepkileri daha hafif penisilin tepkilerinden ayırır. Belirsiz çocukluk tepkisi, sefaleksin verilmeden önce netleşmelidir.',
+          'The product information separates severe immediate reactions from milder penicillin reactions. The unclear childhood reaction must be clarified before cefalexin is given.'))
     ]),
     d('d03', 'counselling', 1, [2, 3], t('Was muss der Patient heute mitnehmen?', 'Hasta bugün neyi öğrenmiş olarak çıkmalı?', 'What must he take away today?'), [
       a('a01', 'supported', t('Wunde sauber verbinden und Hände waschen', 'Yarayı temiz pansuman yapmak ve elleri yıkamak', 'Dress the wound cleanly and wash hands'),
@@ -191,10 +191,10 @@ export default visit({
         st('interpretation', 'idsa: Impetigo and ecthyma, erysipeloid', 'Vertiefung verlangt eine neue Prüfung.',
           'Derinleşme yeni değerlendirme ister.',
           'Deepening requires a new assessment.')),
-      a('a03', 'unsafe', t('Trotz ungeklärter schwerer Allergie ein Betalaktam geben', 'Netleşmemiş ağır alerjiye rağmen beta laktam vermek', 'Give a beta-lactam despite an uncleared severe allergy'),
-        st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Das bleibt unsicher.',
-          'Bu güvensiz kalır.',
-          'This remains unsafe.')),
+      a('a03', 'unsafe', t('Trotz weiter unklarer Penicillinreaktion ein Betalaktam geben', 'Penisilin tepkisi hâlâ belirsizken beta laktam vermek', 'Give a beta-lactam while the penicillin reaction is still unclear'),
+        st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Ohne Klärung bleibt offen, ob eine schwere Sofortreaktion vorlag. Dann ist Cefalexin kontraindiziert.',
+          'Netleşmeden ağır ani tepki olup olmadığı açık kalır. O zaman sefaleksin kontrendikedir.',
+          'Without clarification it remains open whether a severe immediate reaction occurred. Cefalexin is then contraindicated.')),
       a('a04', 'conditional', t('Bei Streptokokkennachweis die Therapiedauer anpassen', 'Streptokok saptanırsa tedavi süresini uyarlamak', 'Adjust treatment duration if streptococci are found'),
         st('conditional', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Bei betahämolysierenden Streptokokken nennt die Fachinformation mindestens 10 Tage.',
           'Beta hemolitik streptokoklarda ürün bilgisi en az 10 gün belirtir.',
@@ -254,9 +254,9 @@ export default visit({
       st('interpretation', 'sau: Deep infection, culture and systemic treatment', 'Fieber, Lymphstreifen oder rasche Ausbreitung ändern die Dringlichkeit.',
         'Ateş, lenf çizgisi veya hızlı yayılma aciliyeti değiştirir.',
         'Fever, lymphatic streaks or rapid spread change urgency.'),
-      st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Eine unklare Penicillinreaktion muss vor einem Betalaktam geklärt werden.',
-        'Belirsiz penisilin tepkisi beta laktam öncesi netleşmelidir.',
-        'An unclear penicillin reaction must be clarified before a beta-lactam.')
+      st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Eine unklare Penicillinreaktion muss vor einem Betalaktam geklärt werden. Nachgewiesene schwere Sofortreaktionen auf Penicillin sind eine Gegenanzeige. Leichtere Reaktionen verlangen besondere Vorsicht, kein automatisches Verbot jedes Betalaktams.',
+        'Belirsiz penisilin tepkisi beta laktam öncesi netleşmelidir. Kanıtlanmış ağır ani penisilin tepkisi kontrendikasyondur. Daha hafif tepkiler özel dikkat ister, her beta laktamı otomatik yasaklamaz.',
+        'An unclear penicillin reaction must be clarified before a beta-lactam. Proven severe immediate penicillin reactions are a contraindication. Milder reactions require particular caution, not an automatic ban on every beta-lactam.')
     ],
     followup: st('interpretation', '', 'Kurze Kontrolle mit Probenbefund. Warnzeichen sofort.',
       'Örnek sonucuyla kısa kontrol. Uyarı işaretinde hemen.',
