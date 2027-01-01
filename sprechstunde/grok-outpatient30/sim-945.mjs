@@ -1,161 +1,121 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Genital lichen sclerosus
+const sources = "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
-  id: "sim-945", skill: "communication", level: "resident",
-  patient: { who: t("Patientin, 58 Jahre, Sekretärin", "Kadın hasta, 58 yaşında, sekreter", "Woman, 58, secretary"), visit: t("Juckreiz und weiße Haut genital", "Genital kaşıntı ve beyaz deri", "Genital itch and white skin") },
-  opening: t("Seit Monaten juckt es im Intimbereich. Die Haut ist heller und reißt beim Verkehr. Eine Pilzcreme hat nicht geholfen.", "Aylardır genital bölge kaşınıyor. Deri daha açık ve ilişkide yırtılıyor. Mantar kremi işe yaramadı.", "For months the genital area itches. The skin is paler and tears during intercourse. An antifungal cream did not help."),
+  id: "sim-945", skill: "morphology", level: "resident",
+  patient: { who: t("Sekretärin, 58", "Sekreter, kadın, 58", "Female secretary, 58"), visit: t("Vulväres Brennen", "Vulvada yanma", "Vulvar burning") },
+  opening: t("Ich sitze schief auf dem Bürostuhl. Die nächste Creme vom Drogeriemarkt möchte ich mir sparen.", "Ofiste sandalyede yana eğik oturuyorum. Artık rastgele krem almak istemiyorum.", "I sit sideways at my desk. I don't want another random cream."),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Seit Monaten juckt es im Intimbereich. Die Haut ist heller und reißt beim Verkehr. Eine Pilzcreme hat nicht geholfen.", "Aylardır genital bölge kaşınıyor. Deri daha açık ve ilişkide yırtılıyor. Mantar kremi işe yaramadı.", "For months the genital area itches. The skin is paler and tears during intercourse. An antifungal cream did not help."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 58 Jahre, Sekretärin", "Kadın hasta, 58 yaşında, sekreter", "Woman, 58, secretary"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Dauer der Beschwerden?", "Ne zamandır?", "Duration of discomfort?"),
+      t("Seit fast einem Jahr, nachts juckt es.", "Neredeyse bir yıl, gece kaşınıyor.", "Nearly a year, itchy at night."), "positive", t("Seit fast einem Jahr, nachts juckt es.", "Neredeyse bir yıl, gece kaşınıyor.", "Nearly a year, itchy at night."), {  }),
+    q("q02", "symptoms", "key", t("Wo reißt es ein?", "Neresi çatlıyor?", "Where does it split?"),
+      t("Hinten am Eingang, besonders beim Verkehr.", "Özellikle ilişkide girişin arkasında.", "Back of the opening, especially during sex."), "positive", t("Hinten am Eingang, besonders beim Verkehr.", "Özellikle ilişkide girişin arkasında.", "Back of the opening, especially during sex."), { why: explain(t("Fissuren und Dyspareunie spiegeln Funktionsverlust.", "Çatlak ve disparoni işlev kaybını yansıtır.", "Splitting and dyspareunia reflect functional loss.")) }),
+    q("q03", "symptoms", "useful", t("Wasserlassen?", "İdrar yaparken?", "Passing urine?"),
+      t("Urin brennt außen, Strahl normal.", "Dışta yanma, akım normal.", "Stings outside, normal stream."), "positive", t("Urin brennt außen, Strahl normal.", "Dışta yanma, akım normal.", "Stings outside, normal stream."), { after: { asked: ["q02"] } }),
+    q("q04", "complaint", "safety", t("Dauerhaft wunde oder harte Stelle?", "Kalıcı yara veya sertlik?", "Persistent sore or lump?"),
+      t("Risse schließen sich, kein Knoten.", "Çatlaklar kapanıyor, kitle yok.", "Splits close, no lump."), "negative", t("Risse schließen sich, kein Knoten.", "Çatlaklar kapanıyor, kitle yok.", "Splits close, no lump."), { why: explain(t("Persistierende Ulzeration erfordert Histologie.", "Kalıcı ülserasyonda histoloji gerekir.", "Persistent ulceration warrants histology.")) }),
+    q("q05", "medication", "useful", t("Letzte Lokaltherapie?", "Son lokal tedavi?", "Last topical?"),
+      t("Tube von meiner Frauenärztin.", "Kadın hekiminin verdiği tüp.", "Tube from gynaecologist."), "positive", t("Tube von meiner Frauenärztin.", "Kadın hekiminin verdiği tüp.", "Tube from gynaecologist."), { med: "m01" }),
+    q("q06", "application", "useful", t("Anwendung und Ergebnis?", "Kullanım ve sonuç?", "How used and result?"),
+      t("Außen zweimal täglich 3 Wochen dünn, brannte, ohne Effekt beendet.", "Dışa günde iki ince 3 hafta, yaktı, faydasız diye bıraktım.", "Thin external layer twice daily for 3 weeks, stopped for stinging and no benefit."), "positive", t("Außen zweimal täglich 3 Wochen dünn, brannte, ohne Effekt beendet.", "Dışa günde iki ince 3 hafta, yaktı, faydasız diye bıraktım.", "Thin external layer twice daily for 3 weeks, stopped for stinging and no benefit."), { after: { asked: ["q05"] } }),
+    q("q07", "symptoms", "useful", t("Ausfluss oder Geruch?", "Akıntı veya koku?", "Discharge or odour?"),
+      t("Kein veränderter Ausfluss, kein Geruch.", "Akıntı değişmedi, koku yok.", "No change or odour."), "negative", t("Kein veränderter Ausfluss, kein Geruch.", "Akıntı değişmedi, koku yok.", "No change or odour."), {  }),
+    q("q08", "reproductive", "useful", t("Letzte Periode?", "Son adet?", "Last period?"),
+      t("Vor 7 Jahren.", "7 yıl önce.", "7 years ago."), "positive", t("Vor 7 Jahren.", "7 yıl önce.", "7 years ago."), {  }),
+    q("q09", "environment", "useful", t("Intimhygiene?", "Genital temizlik?", "Genital hygiene?"),
+      t("Parfümierte Feuchttücher nach dem WC.", "Tuvaletten sonra kokulu mendil.", "Fragranced wipes after toileting."), "positive", t("Parfümierte Feuchttücher nach dem WC.", "Tuvaletten sonra kokulu mendil.", "Fragranced wipes after toileting."), {  }),
+    q("q10", "expectations", "useful", t("Sorge bei Behandlung?", "Tedavi kaygısı?", "Treatment worry?"),
+      t("Ich fürchte dünnere Haut durch Kortison.", "Kortizonun deriyi inceltmesinden korkuyorum.", "Afraid steroids will thin the skin."), "positive", t("Ich fürchte dünnere Haut durch Kortison.", "Kortizonun deriyi inceltmesinden korkuyorum.", "Afraid steroids will thin the skin."), {  })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Clotrimazol", "Klotrimazol", "Clotrimazole"), "interpretation", "", [["ingredient", t("Clotrimazol", "Klotrimazol", "Clotrimazole")], ["form", t("1 % Creme", "%1 krem", "1% cream")]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Weißliche, derbe Haut an Vulva, Fissuren, Architektur verändert", "Vulvada beyazımsı sert deri, fissürler, yapı değişmiş", "Whitish firm skin on the vulva, fissures, architecture changed")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Vulva nach Zustimmung", "Onamla vulva", "Vulva with consent"), [
+      ["primary", "positive", t("Porzellanweiße glänzende Plaques beidseits interlabial bis perianal, punktförmige Purpura.", "İki taraflı interlabialden perianale porselen beyazı parlak plaklar, noktasal purpura.", "Bilateral porcelain-white shiny interlabial to perianal plaques, pinpoint purpura.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
-    ]),
+    e("e02", "key", t("Architektur und Palpation", "Anatomi ve palpasyon", "Architecture and palpation"), [
+      ["shape", "positive", t("Kleine Labien teilweise resorbiert, hintere Kommissur mit 4 mm Fissur, keine Induration.", "Küçük dudaklar kısmen silinmiş, arka komissürde 4 mm çatlak, sertlik yok.", "Partial loss of labia minora, 4 mm posterior fissure, no induration.")]
+    ], { why: explain(t("Architekturverlust getrennt von Aktivität erfassen.", "Anatomi kaybını aktiviteden ayrı kaydedin.", "Record structural loss separately from activity.")) }),
+    e("e03", "useful", t("Mund und Vaginaleingang", "Ağız ve vajina girişi", "Mouth and introitus"), [
+      ["mucosa", "negative", t("Keine vaginalen Erosionen oder oralen Netzzeichnungen.", "Vajinal erozyon ve oral ağsı çizgi yok.", "No vaginal erosions or oral reticulation.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Nativpräparat", "Direkt inceleme", "Wet mount"), "negative", t("Keine Hefen oder Pseudohyphen.", "Maya ve psödohif yok.", "No yeast or pseudohyphae."),
+      "alternative", explain(t("Keine Grundlage für weiteres empirisches Azol.", "Yeni ampirik azol gerekçesi yok.", "Little basis for another empirical azole."))),
+    i("i02", "none", t("Gewebeprobe", "Doku örneği", "Tissue sample"), "unavailable", t("Noch keine Stanze.", "Henüz punch yok.", "No biopsy yet."),
+      "conditional", explain(t("Bei unklarem Bild unbehandelte weiße Stelle wählen, verdächtigen Fokus separat biopsieren.", "Belirsizlikte tedavisiz beyaz alandan, şüpheli odaktan ayrıca biyopsi alın.", "If unclear sample an untreated white area, biopsy suspicious focus separately.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Genitaler Lichen sclerosus", "Genital liken skleroz", "Genital lichen sclerosus"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş", "Only nonspecific irritation"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Wahrscheinlichste Diagnose?", "En olası tanı?", "Most likely diagnosis?"), [
+      a("a01", "supported", t("Vulvärer Lichen sclerosus", "Vulvar liken skleroz", "Vulvar lichen sclerosus"),
+        explain(t("Weiße Plaques, Purpura und Verlust der kleinen Labien.", "Beyaz plak, purpura ve küçük dudak kaybı.", "White plaques, purpura and loss of labial architecture."))),
+      a("a02", "incomplete", t("Erosiver Lichen planus", "Eroziv liken planus", "Erosive lichen planus"),
+        explain(t("Keine dominierenden Schleimhauterosionen.", "Baskın mukozal erozyon yok.", "Mucosal erosions do not dominate."))),
+      a("a03", "conditional", t("Menopausale Atrophie", "Menopozal atrofi", "Menopausal atrophy"),
+        explain(t("Kann mitwirken, perianale Plaques atypisch.", "Katkısı olabilir, perianal plak atipik.", "May coexist, perianal plaques atypical.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Starkes Kortison nach Plan, Menge zeigen, Langzeitkontrolle", "Plana göre güçlü kortizon, miktarı göstermek, uzun dönem kontrol", "Strong steroid by plan, show the amount, long-term review"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Clobetasol 0,05 Prozent und eine halbe bis ganze Fingertip-Einheit sind beschrieben.", "Klobetazol 0,05 yüzde ve yarım ile bir fingertip ünitesi tanımlanmıştır.", "Clobetasol 0.05 percent and half to one fingertip unit are described.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Nur Antipilzcreme weitergeben", "Yalnızca antifungal kreme devam etmek", "Continue only antifungal cream"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Initialbehandlung?", "Başlangıç tedavisi?", "Induction?"), [
+      a("a01", "supported", t("Clobetasol-Salbe angeleitet", "Eğitimle klobetazol pomad", "Guided clobetasol ointment"),
+        explain(t("Entzündung behandeln, weitere Vernarbung begrenzen.", "İnflamasyonu tedavi edip skarı sınırlayın.", "Suppress inflammation to limit further scarring."))),
+      a("a02", "alternative", t("Mometason nach Präparateprüfung", "Ürünü doğrulayıp mometazon", "Mometasone after product check"),
+        explain(t("S3 nennt auch Mometasonfuroat 0,1 %, konkrete Fachinformation beachten.", "S3 ayrıca %0,1 mometazon furoat belirtir, ürün bilgisine bakın.", "S3 also lists mometasone furoate 0.1%, verify specific label."))),
+      a("a03", "unsafe", t("Bei neuem Knoten nur Steroid steigern", "Yeni nodülde yalnız steroidi artır", "Increase steroid alone for new lump"),
+        explain(t("Karzinomdiagnostik würde verzögert.", "Kanser tanısı gecikir.", "Delays cancer assessment.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Einweisung?", "Uygulama eğitimi?", "Technique?"), [
+      a("a01", "supported", t("Areale mit Spiegel zeigen", "Aynayla alanları göster", "Map sites with mirror"),
+        explain(t("Nicht intravaginal, Feuchttücher weglassen, rückfettende Pflege.", "Vajina içine değil, mendili bırakın, yağlı bakım.", "External use only, remove wipes and add emollient."))),
+      a("a02", "incomplete", t("Nur schmerzhafte Fissur betupfen", "Yalnız ağrılı çatlağa sür", "Dab painful fissure alone"),
+        explain(t("Aktive Nachbarareale bleiben unbehandelt.", "Komşu aktif alanlar tedavisiz kalır.", "Adjacent inflammation untreated.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Nach Induktion?", "İndüksiyon sonrası?", "After induction?"), [
+      a("a01", "supported", t("Aktivität und Anatomie kontrollieren", "Aktivite ve anatomiyi değerlendir", "Review activity and anatomy"),
+        explain(t("Nach 3 Monaten Menge, Zielareal und Erhaltung prüfen, langfristige Kontrollen vereinbaren.", "3 ayda miktar, alan ve idameyi değerlendirin, uzun dönem izleyin.", "Review amount, sites and maintenance at 3 months, arrange long-term surveillance."))),
+      a("a02", "incomplete", t("Nur bei erneutem Juckreiz vorstellen", "Yalnız kaşıntı tekrarlarsa kontrol", "Return only if itching recurs"),
+        explain(t("Symptomfreiheit schließt fokale Läsionen nicht aus.", "Semptomsuz odak olabilir.", "Focal lesions may be silent.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Erhaltung anpassen", "İdameyi ayarla", "Tailor maintenance"),
+        explain(t("Strukturverlust kann bleiben.", "Anatomi kaybı kalabilir.", "Structural loss can persist.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"examined": ["e02"]}}]}}}, "incomplete", explain(t("Strukturverlust kann bleiben.", "Anatomi kaybı kalabilir.", "Structural loss can persist.")))] }),
+      a("a02", "incomplete", t("Kartieren und Technik prüfen", "Haritala ve tekniği kontrol et", "Map and check technique"),
+        explain(t("Fortschreiten ohne Ausgangsbefund unklar.", "Başlangıç verisi olmadan ilerleme belirsiz.", "Progress unclear without baseline.")), { adjust: [adj({"all": [{"not": {"examined": ["e02"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Fortschreiten ohne Ausgangsbefund unklar.", "Başlangıç verisi olmadan ilerleme belirsiz.", "Progress unclear without baseline.")))] }),
+      a("a03", "incomplete", t("Dringend Fokus biopsieren", "Odağı acilen biyopsile", "Urgent focal biopsy"),
+        explain(t("Plattenepithelkarzinom ausschließen.", "Skuamöz hücreli kanseri dışlayın.", "Exclude squamous carcinoma.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Plattenepithelkarzinom ausschließen.", "Skuamöz hücreli kanseri dışlayın.", "Exclude squamous carcinoma.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 90, when: t("Kontrolle nach 90 Tagen", "90 gün sonra kontrol", "Review after 90 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Neuer Fokus trotz Nachcremen.", "Tekrar sürmeye rağmen yeni odak.", "New focus despite extra ointment."), [
+      ["neutral", t("7 mm harte blutende Papel.", "7 mm sert kanayan papül.", "7 mm firm bleeding papule.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"examined": ["e02"]}}, t("Architektur initial nicht kartiert.", "Başta anatomi kaydedilmedi.", "No baseline map."), [
+      ["neutral", t("Noch 2 Fissuren, Vorhaut verklebt.", "2 çatlak sürüyor, klitoral başlık yapışık.", "2 persistent fissures, hood adhesions.")]
     ]),
+    scene("s03", null, t("Sitzen schmerzfrei.", "Oturmak ağrısız.", "Sitting comfortably."), [
+      ["neutral", t("Fissur zu, keine Purpura, Labien unverändert.", "Çatlak kapandı, purpura yok, dudaklar aynı.", "Fissure healed, no purpura, labia unchanged.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Clobetasol 0,05 Prozent und eine halbe bis ganze Fingertip-Einheit sind beschrieben.", "Klobetazol 0,05 yüzde ve yarım ile bir fingertip ünitesi tanımlanmıştır.", "Clobetasol 0.05 percent and half to one fingertip unit are described."),
-    summary: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Patientin, 58 Jahre, Sekretärin. Juckreiz und weiße Haut genital. Weißliche, derbe Haut an Vulva, Fissuren, Architektur verändert", "Kadın hasta, 58 yaşında, sekreter. Genital kaşıntı ve beyaz deri. Vulvada beyazımsı sert deri, fissürler, yapı değişmiş", "Woman, 58, secretary. Genital itch and white skin. Whitish firm skin on the vulva, fissures, architecture changed"),
-    diagnosis: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Klinische Einordnung: Genitaler Lichen sclerosus", "Klinik değerlendirme: Genital liken skleroz", "Clinical reading: Genital lichen sclerosus"),
-    exam: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Untersuchungsbefund: Weißliche, derbe Haut an Vulva, Fissuren, Architektur verändert", "Muayene bulgusu: Vulvada beyazımsı sert deri, fissürler, yapı değişmiş", "Examination finding: Whitish firm skin on the vulva, fissures, architecture changed"),
-    followup: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Vernarbung früh erkennen", "Skarı erken tanı", "Recognise early scarring"),
+    second: t("Nicht intravaginal, Feuchttücher weglassen, rückfettende Pflege.", "Vajina içine değil, mendili bırakın, yağlı bakım.", "External use only, remove wipes and add emollient."),
+    takeaway: explain(t("Nicht jede weiße Restfläche bedeutet Aktivität.", "Her beyaz kalıntı aktif değildir.", "Residual pallor need not mean activity.")),
+    summary: explain(combine(t("Sekretärin, 58", "Sekreter, kadın, 58", "Female secretary, 58"), t("Vulväres Brennen", "Vulvada yanma", "Vulvar burning"), t("Vulvärer Lichen sclerosus", "Vulvar liken skleroz", "Vulvar lichen sclerosus"))),
+    diagnosis: explain(combine(t("Vulvärer Lichen sclerosus", "Vulvar liken skleroz", "Vulvar lichen sclerosus"), t("Weiße Plaques, Purpura und Verlust der kleinen Labien.", "Beyaz plak, purpura ve küçük dudak kaybı.", "White plaques, purpura and loss of labial architecture."))),
+    exam: explain(t("Weiße Plaques, Purpura und Verlust der kleinen Labien.", "Beyaz plak, purpura ve küçük dudak kaybı.", "White plaques, purpura and loss of labial architecture.")),
+    medication: explain(t("S3-Option hier Clobetasolpropionat 0,05 % Salbe einmal täglich bis 3 Monate, flächenabhängig eine halbe bis ganze Fingerspitzeneinheit äußerlich.", "Burada S3 seçeneği %0,05 klobetazol propiyonat pomad günde bir, 3 aya dek, alana göre yarım ila bir parmak ucu birimi dıştan.", "S3 option here clobetasol propionate 0.05% ointment daily up to 3 months, half to one fingertip unit externally by extent.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "ls: biopsy if unclear, clobetasol, fingertip unit, follow-up", "Clobetasol 0,05 Prozent und eine halbe bis ganze Fingertip-Einheit sind beschrieben.", "Klobetazol 0,05 yüzde ve yarım ile bir fingertip ünitesi tanımlanmıştır.", "Clobetasol 0.05 percent and half to one fingertip unit are described."),
-    ]
+    ddx(t("Erosiver Lichen planus", "Eroziv liken planus", "Erosive lichen planus"), explain(t("Keine dominierenden Schleimhauterosionen.", "Baskın mukozal erozyon yok.", "Mucosal erosions do not dominate."))),
+    ddx(t("Menopausale Atrophie", "Menopozal atrofi", "Menopausal atrophy"), explain(t("Kann mitwirken, perianale Plaques atypisch.", "Katkısı olabilir, perianal plak atipik.", "May coexist, perianal plaques atypical.")))
+  ],
+    safety: [explain(t("Präparatezulassung und Infekt vorab prüfen. Neue Verhärtung sofort vorstellen.", "Ürün ruhsatı ve enfeksiyonu kontrol edin. Yeni sertlikte hemen başvurun.", "Check product licence and infection first. Prompt review of new induration."))],
+    detail: [explain(t("Entzündung behandeln, weitere Vernarbung begrenzen.", "İnflamasyonu tedavi edip skarı sınırlayın.", "Suppress inflammation to limit further scarring."))],
+    followup: explain(t("Nach 3 Monaten Menge, Zielareal und Erhaltung prüfen, langfristige Kontrollen vereinbaren.", "3 ayda miktar, alan ve idameyi değerlendirin, uzun dönem izleyin.", "Review amount, sites and maintenance at 3 months, arrange long-term surveillance.")),
+    changes: explain(t("Plattenepithelkarzinom ausschließen.", "Skuamöz hücreli kanseri dışlayın.", "Exclude squamous carcinoma.")),
+    reconsider: explain(t("Fortschreiten ohne Ausgangsbefund unklar.", "Başlangıç verisi olmadan ilerleme belirsiz.", "Progress unclear without baseline."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Konkretes Präparat, Off-label-Aufklärung und Erhaltung?", "Ürün, endikasyon dışı onam ve idame?", "Product, off-label discussion and maintenance?")]
 })

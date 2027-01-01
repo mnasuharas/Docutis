@@ -1,161 +1,121 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Melasma
+const sources = "mel: photoprotection, slow response, relapse, realistic goals"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
-  id: "sim-946", skill: "communication", level: "foundation",
-  patient: { who: t("Patientin, 38 Jahre, Flugbegleiterin", "Kadın hasta, 38 yaşında, kabin memuru", "Woman, 38, flight attendant"), visit: t("Braune Flecken im Gesicht", "Yüzde kahverengi lekeler", "Brown patches on the face") },
-  opening: t("Seit der Schwangerschaft habe ich braune Flecken auf Wangen und Stirn. Im Sommer werden sie dunkler. Ich möchte, dass sie ganz weggehen.", "Gebelikten beri yanak ve alnımda kahverengi lekeler var. Yazın koyulaşıyorlar. Tamamen geçmelerini istiyorum.", "Since pregnancy I have brown patches on cheeks and forehead. They darken in summer. I want them to go completely."),
+  id: "sim-946", skill: "communication", level: "resident",
+  patient: { who: t("Flugbegleiterin, 38", "Kabin görevlisi, kadın, 38", "Female cabin crew, 38"), visit: t("Braune Wangenflecken", "Yanaklarda kahverengi lekeler", "Brown cheek patches") },
+  opening: t("Ich habe einen Lasertermin vor meiner Hochzeit. Sind dann die Schatten weg?", "Düğün öncesi lazer randevum var. Gölgeler geçer mi?", "I've booked laser before my wedding. Will the shadows disappear?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Seit der Schwangerschaft habe ich braune Flecken auf Wangen und Stirn. Im Sommer werden sie dunkler. Ich möchte, dass sie ganz weggehen.", "Gebelikten beri yanak ve alnımda kahverengi lekeler var. Yazın koyulaşıyorlar. Tamamen geçmelerini istiyorum.", "Since pregnancy I have brown patches on cheeks and forehead. They darken in summer. I want them to go completely."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patientin, 38 Jahre, Flugbegleiterin", "Kadın hasta, 38 yaşında, kabin memuru", "Woman, 38, flight attendant"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Wann zum ersten Mal?", "İlk ne zaman?", "First appearance?"),
+      t("In der letzten Schwangerschaft vor 4 Jahren.", "4 yıl önce son gebelikte.", "Last pregnancy 4 years ago."), "positive", t("In der letzten Schwangerschaft vor 4 Jahren.", "4 yıl önce son gebelikte.", "Last pregnancy 4 years ago."), {  }),
+    q("q02", "environment", "useful", t("Jahreszeiten?", "Mevsim etkisi?", "Seasonal change?"),
+      t("Nach Strandurlaub dunkler, im Winter blasser.", "Deniz tatili sonrası koyulaşıyor, kışın açılıyor.", "Darker after beach trips, paler in winter."), "positive", t("Nach Strandurlaub dunkler, im Winter blasser.", "Deniz tatili sonrası koyulaşıyor, kışın açılıyor.", "Darker after beach trips, paler in winter."), {  }),
+    q("q03", "medication", "useful", t("Welcher Lichtschutz?", "Hangi koruyucu?", "Current sunscreen?"),
+      t("Die Tagescreme mit Lichtschutz.", "Güneş korumalı gündüz kremi.", "Day cream with sunscreen."), "positive", t("Die Tagescreme mit Lichtschutz.", "Güneş korumalı gündüz kremi.", "Day cream with sunscreen."), { med: "m01" }),
+    q("q04", "application", "key", t("Wie oft aufgetragen?", "Ne sıklıkta?", "How often applied?"),
+      t("Ein Klecks morgens an Flugtagen, am Strand selten.", "Uçuş günleri sabah az, plajda nadir.", "A dab on flight mornings, rarely at beach."), "positive", t("Ein Klecks morgens an Flugtagen, am Strand selten.", "Uçuş günleri sabah az, plajda nadir.", "A dab on flight mornings, rarely at beach."), { after: { asked: ["q03"] }, why: explain(t("Sporadischer Schutz erklärt einen Teil der Schwankung.", "Düzensiz korunma dalgalanmaya katkıda bulunur.", "Inconsistent protection contributes to fluctuation.")) }),
+    q("q05", "previous", "key", t("Peelings versucht?", "Peeling denediniz mi?", "Peels tried?"),
+      t("Ein Fruchtsäurepeeling brannte, danach dunklere Ränder.", "Bir meyve asidi peelingi yaktı, kenarlar koyulaştı.", "One fruit acid peel burned, edges darkened."), "positive", t("Ein Fruchtsäurepeeling brannte, danach dunklere Ränder.", "Bir meyve asidi peelingi yaktı, kenarlar koyulaştı.", "One fruit acid peel burned, edges darkened."), { why: explain(t("Irritation kann Pigmentierung verstärken.", "Tahriş pigmenti artırabilir.", "Irritation may deepen pigmentation.")) }),
+    q("q06", "symptoms", "useful", t("Jucken oder Schuppen zuvor?", "Öncesinde kaşıntı veya skuam?", "Itch or scale before onset?"),
+      t("Nein, nur Farbwechsel.", "Hayır sadece renk.", "No, only colour change."), "negative", t("Nein, nur Farbwechsel.", "Hayır sadece renk.", "No, only colour change."), {  }),
+    q("q07", "reproductive", "useful", t("Schwangerschaft oder Planung?", "Gebelik veya plan?", "Pregnancy or plans?"),
+      t("Noch nicht schwanger, wir versuchen es.", "Henüz gebe değilim, deniyoruz.", "Not pregnant yet, trying."), "positive", t("Noch nicht schwanger, wir versuchen es.", "Henüz gebe değilim, deniyoruz.", "Not pregnant yet, trying."), {  }),
+    q("q08", "medication", "useful", t("Hormone oder Bleichmittel?", "Hormon veya açıcı?", "Hormones or bleaching creams?"),
+      t("Keine Hormone, keine Aufheller.", "Hormon ve açıcı kullanmıyorum.", "Neither hormones nor lighteners."), "negative", t("Keine Hormone, keine Aufheller.", "Hormon ve açıcı kullanmıyorum.", "Neither hormones nor lighteners."), {  }),
+    q("q09", "family", "useful", t("Ähnliche Flecken?", "Benzer leke?", "Family pattern?"),
+      t("Mama trägt deswegen immer Hut.", "Annem bunun için hep şapka takar.", "Mum always wears a hat for this."), "positive", t("Mama trägt deswegen immer Hut.", "Annem bunun için hep şapka takar.", "Mum always wears a hat for this."), {  }),
+    q("q10", "expectations", "useful", t("Wann ist die Hochzeit?", "Düğün ne zaman?", "Wedding date?"),
+      t("In 6 Wochen.", "6 hafta sonra.", "In 6 weeks."), "positive", t("In 6 Wochen.", "6 hafta sonra.", "In 6 weeks."), {  })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("UV-Tagespflege", "UV gündüz bakımı", "UV day care"), "interpretation", "", [["ingredient", t("UV-Tagespflege", "UV gündüz bakımı", "UV day care")], ["form", t("Ungetönte Creme LSF 15", "Renksiz SPF 15 krem", "Untinted SPF 15 cream")]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Symmetrische braune Flecken an Wangen und Stirn", "Yanak ve alında simetrik kahverengi lekeler", "Symmetric brown patches on cheeks and forehead")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Gesicht bei Tageslicht", "Gün ışığında yüz", "Daylight facial inspection"), [
+      ["distribution", "positive", t("Symmetrische gezackte hellbraune Makulae beider Wangen und Oberlippe, nicht infiltriert.", "İki yanak ve üst dudakta simetrik girintili açık kahverengi maküller, infiltrasyon yok.", "Symmetric jagged light brown macules on cheeks and upper lip without induration.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Auflichtvergleich", "Dermoskopik karşılaştırma", "Compare by dermoscopy"), [
+      ["dermoscopy", "positive", t("Feines braunes Pseudonetz mit Aussparung der Follikelöffnungen.", "Folikül açıklıklarını koruyan ince kahverengi psödoağ.", "Fine brown pseudonetwork sparing follicular openings.")]
     ]),
+    e("e03", "useful", t("Oberfläche", "Yüzey", "Surface"), [
+      ["surface", "negative", t("Keine Schuppung, Erosion oder Einzelknoten.", "Skuam, erozyon veya tek nodül yok.", "No scale, erosion or solitary nodule.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Wood-Licht", "Wood ışığı", "Wood lamp"), "positive", t("Wangen kontrastreicher, Oberlippe kaum verändert.", "Yanak kontrastı artıyor, üst dudak benzer.", "Increased cheek contrast, little lip change."),
+      "alternative", explain(t("Nur grober Hinweis zur Pigmenttiefe.", "Pigment derinliği için kaba ipucu.", "Only an approximate depth clue."))),
+    i("i02", "none", t("Sexualhormonprofil", "Cinsiyet hormonu paneli", "Sex hormone panel"), "unavailable", t("Keine Blutentnahme geplant.", "Kan alımı planlanmadı.", "No blood draw planned."),
+      "unnecessary", explain(t("Ohne weitere Symptome kein unmittelbarer Nutzen.", "Ek belirti yoksa doğrudan yarar beklenmez.", "Little immediate value without other symptoms.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Melasma", "Melasma", "Melasma"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş", "Only nonspecific irritation"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Pigmentmuster?", "Pigment örüntüsü?", "Pigment pattern?"), [
+      a("a01", "supported", t("Zentrofaziales Melasma", "Santral yüz melazması", "Centrofacial melasma"),
+        explain(t("Schwangerschaftsbeginn, Symmetrie und Lichtabhängigkeit.", "Gebelikte başlangıç, simetri ve ışık ilişkisi.", "Pregnancy onset, symmetry and light dependence."))),
+      a("a02", "conditional", t("Postinflammatorische Pigmentierung", "İnflamasyon sonrası pigmentasyon", "Postinflammatory pigment"),
+        explain(t("Erklärt Verschlechterung nach Peeling, nicht Erstbeginn.", "Peeling sonrasını açıklar, başlangıcı değil.", "Explains post-peel worsening but not onset."))),
+      a("a03", "incomplete", t("Solare Lentigines", "Solar lentigolar", "Solar lentigines"),
+        explain(t("Eher diskrete Einzelflecken.", "Daha ayrık lekeler beklenir.", "Usually more discrete spots.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Lichtschutz, realistische Ziele, langsame Aufhellung besprechen", "Işık koruması, gerçekçi hedef, yavaş açılmayı konuşmak", "Discuss photoprotection, realistic goals, slow lightening"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Melasma spricht langsam an und kehrt bei Sonne oft zurück.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek", "Review closely and give the plan in writing"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Sofort Laser ohne Lichtschutz versprechen", "Işık koruması olmadan hemen lazer vaat etmek", "Promise immediate laser without photoprotection"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Vor der Hochzeit?", "Düğün öncesi?", "Before wedding?"), [
+      a("a01", "supported", t("Getönter Lichtschutz und Camouflage", "Renkli koruyucu ve kamuflaj", "Tinted sunscreen and camouflage"),
+        explain(t("Sichtbares Licht mit Eisenoxiden berücksichtigen.", "Görünür ışık için demir oksitleri kullanın.", "Include iron oxides for visible light protection."))),
+      a("a02", "alternative", t("Lichtschutz mit reizfreier Pflege", "Koruyucu ve sade bakım", "Photoprotection and bland care"),
+        explain(t("Abdeckung bleibt persönliche Entscheidung.", "Kapatma kişisel tercihtir.", "Concealment is optional."))),
+      a("a03", "unsafe", t("Aggressives Peeling und Laser kombinieren", "Yoğun peeling ile lazeri birleştir", "Combine aggressive peel and laser"),
+        explain(t("Reizung kann vor dem Termin nachdunkeln.", "Tahriş düğünden önce koyulaştırabilir.", "Irritation may darken skin before wedding.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Bei Kinderwunsch?", "Gebelik planında?", "Trying to conceive?"), [
+      a("a01", "supported", t("Aufheller vorab einzeln prüfen", "Açıcıları tek tek değerlendir", "Review each lightener first"),
+        explain(t("Keine empirische Kombinationscreme in dieser Situation.", "Bu durumda ampirik kombinasyon kremi yok.", "Avoid empiric combination creams here."))),
+      a("a02", "incomplete", t("Online-Rezeptur direkt übernehmen", "İnternet formülünü doğrudan uygula", "Adopt online formula directly"),
+        explain(t("Zusammensetzung und Sicherheit ungeklärt.", "İçerik ve güvenlik belirsiz.", "Contents and safety unresolved.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Therapieerfolg?", "Başarı ölçütü?", "Success criteria?"), [
+      a("a01", "supported", t("Langsame Aufhellung vergleichen", "Yavaş açılmayı karşılaştır", "Compare gradual fading"),
+        explain(t("Gleiche Belichtung nach 12 Wochen, Rezidive häufig.", "12 haftada aynı ışık, nüks sık.", "Matched lighting at 12 weeks, relapse common."))),
+      a("a02", "incomplete", t("Vollständige Clearance zum Fest", "Düğüne kadar tam kaybolma", "Complete clearance by wedding"),
+        explain(t("Zeitpunkt nicht planbar.", "Süre öngörülemez.", "Timing unpredictable.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Schutz fortsetzen", "Korumaya devam", "Maintain protection"),
+        explain(t("Teilantwort bei guter Verträglichkeit.", "İyi tolerans ve kısmi yanıt.", "Tolerated partial response.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"asked": ["q04"]}}]}}}, "incomplete", explain(t("Teilantwort bei guter Verträglichkeit.", "İyi tolerans ve kısmi yanıt.", "Tolerated partial response.")))] }),
+      a("a02", "incomplete", t("Auftrag demonstrieren", "Uygulamayı göster", "Demonstrate coverage"),
+        explain(t("Schutzlücken vor Wechsel schließen.", "Değişimden önce korumayı düzeltin.", "Address protection gaps before switching.")), { adjust: [adj({"all": [{"not": {"asked": ["q04"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Schutzlücken vor Wechsel schließen.", "Değişimden önce korumayı düzeltin.", "Address protection gaps before switching.")))] }),
+      a("a03", "incomplete", t("Eingriffe pausieren", "İşlemlere ara ver", "Pause procedures"),
+        explain(t("Zusätzliche postinflammatorische Pigmentierung prüfen.", "Ek inflamasyon sonrası pigmenti inceleyin.", "Assess added inflammatory pigmentation.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Zusätzliche postinflammatorische Pigmentierung prüfen.", "Ek inflamasyon sonrası pigmenti inceleyin.", "Assess added inflammatory pigmentation.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 84, when: t("Kontrolle nach 84 Tagen", "84 gün sonra kontrol", "Review after 84 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Nach Eingriff erst rot, dann braun.", "İşlem sonrası önce kızardı sonra koyulaştı.", "Red then brown after procedure."), [
+      ["neutral", t("Dunkle rechteckige Areale.", "Koyu dikdörtgen alanlar.", "Dark rectangular patches.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"asked": ["q04"]}}, t("Noch dieselbe kleine Menge.", "Hâlâ az sürüyor.", "Still using a dab."), [
+      ["neutral", t("Nach Urlaub 2 neue Makulae.", "Tatilden sonra 2 yeni makül.", "2 new spots after holiday.")]
     ]),
+    scene("s03", null, t("Täglich getönte Pflege.", "Her gün renkli koruyucu.", "Tinted protection daily."), [
+      ["neutral", t("Wangen blasser, Oberlippe stabil.", "Yanaklar açıldı, üst dudak sabit.", "Cheeks paler, upper lip stable.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Melasma spricht langsam an und kehrt bei Sonne oft zurück.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Patientin, 38 Jahre, Flugbegleiterin. Braune Flecken im Gesicht. Symmetrische braune Flecken an Wangen und Stirn", "Kadın hasta, 38 yaşında, kabin memuru. Yüzde kahverengi lekeler. Yanak ve alında simetrik kahverengi lekeler", "Woman, 38, flight attendant. Brown patches on the face. Symmetric brown patches on cheeks and forehead"),
-    diagnosis: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Klinische Einordnung: Melasma", "Klinik değerlendirme: Melasma", "Clinical reading: Melasma"),
-    exam: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Untersuchungsbefund: Symmetrische braune Flecken an Wangen und Stirn", "Muayene bulgusu: Yanak ve alında simetrik kahverengi lekeler", "Examination finding: Symmetric brown patches on cheeks and forehead"),
-    followup: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Realistische Pigmentziele", "Gerçekçi pigment hedefleri", "Set pigment goals"),
+    second: t("Keine empirische Kombinationscreme in dieser Situation.", "Bu durumda ampirik kombinasyon kremi yok.", "Avoid empiric combination creams here."),
+    takeaway: explain(t("Früherer Peelingschaden verändert die Laserberatung.", "Eski peeling hasarı lazer kararını değiştirir.", "Prior peel injury changes laser counselling.")),
+    summary: explain(combine(t("Flugbegleiterin, 38", "Kabin görevlisi, kadın, 38", "Female cabin crew, 38"), t("Braune Wangenflecken", "Yanaklarda kahverengi lekeler", "Brown cheek patches"), t("Zentrofaziales Melasma", "Santral yüz melazması", "Centrofacial melasma"))),
+    diagnosis: explain(combine(t("Zentrofaziales Melasma", "Santral yüz melazması", "Centrofacial melasma"), t("Schwangerschaftsbeginn, Symmetrie und Lichtabhängigkeit.", "Gebelikte başlangıç, simetri ve ışık ilişkisi.", "Pregnancy onset, symmetry and light dependence."))),
+    exam: explain(t("Schwangerschaftsbeginn, Symmetrie und Lichtabhängigkeit.", "Gebelikte başlangıç, simetri ve ışık ilişkisi.", "Pregnancy onset, symmetry and light dependence.")),
+    medication: explain(t("Ganzjährig täglich getönter Breitbandschutz LSF 50+ mit Eisenoxiden flächig, draußen nachlegen, breiter Hut.", "Yıl boyu her gün demir oksitli renkli geniş spektrum SPF 50+ tüm alana, dışarıda yenileyin, geniş şapka.", "Daily year-round tinted broad-spectrum SPF 50+ with iron oxides over entire area, reapply outdoors and wear wide hat.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "mel: photoprotection, slow response, relapse, realistic goals", "Melasma spricht langsam an und kehrt bei Sonne oft zurück.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Postinflammatorische Pigmentierung", "İnflamasyon sonrası pigmentasyon", "Postinflammatory pigment"), explain(t("Erklärt Verschlechterung nach Peeling, nicht Erstbeginn.", "Peeling sonrasını açıklar, başlangıcı değil.", "Explains post-peel worsening but not onset."))),
+    ddx(t("Solare Lentigines", "Solar lentigolar", "Solar lentigines"), explain(t("Eher diskrete Einzelflecken.", "Daha ayrık lekeler beklenir.", "Usually more discrete spots.")))
+  ],
+    safety: [explain(t("Asymmetrischen Einzelherd vor kosmetischer Behandlung separat prüfen.", "Asimetrik tek odağı kozmetik işlem öncesi ayrıca inceleyin.", "Assess any asymmetric outlier separately before cosmetic treatment."))],
+    detail: [explain(t("Sichtbares Licht mit Eisenoxiden berücksichtigen.", "Görünür ışık için demir oksitleri kullanın.", "Include iron oxides for visible light protection."))],
+    followup: explain(t("Gleiche Belichtung nach 12 Wochen, Rezidive häufig.", "12 haftada aynı ışık, nüks sık.", "Matched lighting at 12 weeks, relapse common.")),
+    changes: explain(t("Zusätzliche postinflammatorische Pigmentierung prüfen.", "Ek inflamasyon sonrası pigmenti inceleyin.", "Assess added inflammatory pigmentation.")),
+    reconsider: explain(t("Schutzlücken vor Wechsel schließen.", "Değişimden önce korumayı düzeltin.", "Address protection gaps before switching."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Zulässige Alternativen bei Kinderwunsch?", "Gebelik planında uygun seçenekler?", "Suitable options during conception attempts?")]
 })

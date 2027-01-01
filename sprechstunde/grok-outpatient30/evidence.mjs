@@ -23,6 +23,8 @@ export const publications = {
   cal: {"title": "FI Calcipotriol/Betamethason Salbe", "version": "09/2025", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/pdf/006889"},
   hc: {"title": "FI Hydrocortison Creme 0.5%", "version": "04/2020", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/detail/10309/Ebenol-R-0-5-Creme"},
   sec: {"title": "FI Secukinumab Injektionslösung", "version": "accessed 2027-01-01", "section": "4.1–4.5", "url": "https://www.fachinfo.de/fi/detail/020597"},
+  post: {"title": "ACD to topical products in orthopaedic surgery, Arch Bone Jt Surg 11", "version": "2023", "section": "pp 604–616, diagnosis and treatment", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10590484/"},
+  photo: {"title": "DermNet Drug-induced photosensitivity", "version": "04/2023", "section": "Features, management and prevention", "url": "https://dermnetnz.org/topics/drug-induced-photosensitivity"},
 
   ac: { title: 'DDG S2k Therapie der Akne AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf', section: '12 week response, isotretinoin, spironolactone, acne tarda' },
   fiiso: { title: 'Fachinformation Isotretinoin Weichkapseln', version: 'accessed 2027-01-01', url: 'https://www.ratiopharm.de/assets/products/de/label/Isotretinoin-ratiopharm%20Weichkapseln%20-%209.pdf?pzn=4478655', section: '4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids' },
@@ -61,8 +63,8 @@ export const matrix = Object.fromEntries(
       'sim-936': ["akn", "mo"], 'sim-937': ["onych", "ter"], 'sim-938': ["nail", "onych", "psl"],
       'sim-939': ["ace", "ram"], 'sim-940': ["pru"], 'sim-941': ["inv", "psl", "hc", "cl"],
       'sim-942': ["psl", "cal", "sec"], 'sim-943': ["psl", "sec"], 'sim-944': ["id"],
-      'sim-945': ['ls'], 'sim-946': ['mel'], 'sim-947': ['fidoxy'],
-      'sim-948': ['ak'], 'sim-949': ['ak'], 'sim-950': ['ucv', 'komp']
+      'sim-945': ["ls"], 'sim-946': ["mel"], 'sim-947': ["fidoxy", "photo"],
+      'sim-948': ["post", "hc", "id"], 'sim-949': ["ak"], 'sim-950': ["ucv", "komp"]
     }
     return [id, map[id]]
   })

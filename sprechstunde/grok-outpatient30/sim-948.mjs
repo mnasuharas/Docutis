@@ -1,161 +1,119 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Postoperative wound review separating contact eczema from infection
+const sources = "post: pp 604–616, diagnosis and treatment | hc: 4.1–4.4 | id: II–III, recommendations 3–4, recurrent abscess 1–4"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
-  id: "sim-948", skill: "differential", level: "resident",
-  patient: { who: t("Patient, 69 Jahre, Rentner", "Erkek hasta, 69 yaşında, emekli", "Man, 69, retired"), visit: t("Wunde nach ambulanter Exzision", "Ayaktan eksizyon sonrası yara", "Wound after outpatient excision") },
-  opening: t("Vor zehn Tagen wurde ein Muttermal am Rücken entfernt. Jetzt ist die Stelle rot und juckt. Fäden sind noch drin.", "On gün önce sırtımdan bir ben alındı. Şimdi yer kızarık ve kaşınıyor. Dikişler hâlâ duruyor.", "Ten days ago a mole was removed from my back. Now the site is red and itches. The stitches are still in."),
+  id: "sim-948", skill: "safety", level: "resident",
+  patient: { who: t("Rentner, 69", "Emekli, erkek, 69", "Retired man, 69"), visit: t("Rötung um Naht", "Dikiş çevresi kırmızı", "Redness around sutures") },
+  opening: t("Meine Tochter hat den roten Rand fotografiert. Brauche ich jetzt Antibiotika?", "Kızım kırmızı kenarı çekti. Şimdi antibiyotik mi gerek?", "My daughter photographed the red border. Do I need antibiotics now?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Vor zehn Tagen wurde ein Muttermal am Rücken entfernt. Jetzt ist die Stelle rot und juckt. Fäden sind noch drin.", "On gün önce sırtımdan bir ben alındı. Şimdi yer kızarık ve kaşınıyor. Dikişler hâlâ duruyor.", "Ten days ago a mole was removed from my back. Now the site is red and itches. The stitches are still in."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patient, 69 Jahre, Rentner", "Erkek hasta, 69 yaşında, emekli", "Man, 69, retired"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "previous", "useful", t("Welche Operation?", "Hangi ameliyat?", "What operation?"),
+      t("Vor 6 Tagen Zyste am Rücken entfernt, Einzelknopfnähte.", "6 gün önce sırttan kist alındı, tek tek dikiş.", "Back cyst excised 6 days ago, interrupted stitches."), "positive", t("Vor 6 Tagen Zyste am Rücken entfernt, Einzelknopfnähte.", "6 gün önce sırttan kist alındı, tek tek dikiş.", "Back cyst excised 6 days ago, interrupted stitches."), {  }),
+    q("q02", "onset", "useful", t("Wann wurde es rot?", "Ne zaman kızardı?", "When did it turn red?"),
+      t("Am zweiten Tag nach Verbandwechsel.", "Pansuman değişiminden sonraki ikinci gün.", "Second day after dressing change."), "positive", t("Am zweiten Tag nach Verbandwechsel.", "Pansuman değişiminden sonraki ikinci gün.", "Second day after dressing change."), {  }),
+    q("q03", "environment", "key", t("Was klebt dort?", "Oraya ne yapıştırıldı?", "Which adhesive?"),
+      t("Seit Samstag neues wasserfestes Pflaster.", "Cumartesiden beri yeni su geçirmez bant.", "New waterproof dressing since Saturday."), "positive", t("Seit Samstag neues wasserfestes Pflaster.", "Cumartesiden beri yeni su geçirmez bant.", "New waterproof dressing since Saturday."), { why: explain(t("Form und Zeitpunkt mit Kleberand vergleichen.", "Şekil ve zamanı bantla karşılaştırın.", "Match shape and onset to adhesive border.")) }),
+    q("q04", "allergy", "useful", t("Früher Pflasterprobleme?", "Eskiden bant sorunu?", "Previous dressing problems?"),
+      t("Nach dem Langzeit-EKG rote Quadrate.", "Holter sonrası kırmızı kareler.", "Red squares after Holter monitoring."), "positive", t("Nach dem Langzeit-EKG rote Quadrate.", "Holter sonrası kırmızı kareler.", "Red squares after Holter monitoring."), { after: { asked: ["q03"] } }),
+    q("q05", "symptoms", "useful", t("Was dominiert?", "Baskın belirti?", "Dominant symptom?"),
+      t("Jucken 8/10, Schmerz nur 1/10.", "Kaşıntı 8/10, ağrı sadece 1/10.", "Itch 8/10, pain only 1/10."), "positive", t("Jucken 8/10, Schmerz nur 1/10.", "Kaşıntı 8/10, ağrı sadece 1/10.", "Itch 8/10, pain only 1/10."), {  }),
+    q("q06", "symptoms", "safety", t("Fieber oder zunehmender Wundschmerz?", "Ateş veya artan yara ağrısı?", "Fever or increasing wound pain?"),
+      t("Nein, fühle mich fit.", "Hayır, iyiyim.", "No, feeling well."), "negative", t("Nein, fühle mich fit.", "Hayır, iyiyim.", "No, feeling well."), { why: explain(t("Zunehmender Schmerz wäre ein Warnsignal.", "Artan ağrı alarmdır.", "Increasing pain would be a red flag.")) }),
+    q("q07", "complaint", "useful", t("Flüssigkeit?", "Sıvı?", "Fluid?"),
+      t("Am Rand klar, Mitte trocken.", "Kenarda berrak, orta kuru.", "Clear at edge, dry centre."), "positive", t("Am Rand klar, Mitte trocken.", "Kenarda berrak, orta kuru.", "Clear at edge, dry centre."), {  }),
+    q("q08", "medication", "useful", t("Wundsalben oder Antiseptika zu Hause?", "Evde merhem veya antiseptik?", "Home ointments or antiseptics?"),
+      t("Nur das Pflaster gewechselt.", "Yalnız bandı değiştirdik.", "Only changed dressing."), "negative", t("Nur das Pflaster gewechselt.", "Yalnız bandı değiştirdik.", "Only changed dressing."), {  }),
+    q("q09", "comorbid", "useful", t("Zucker oder Immundämpfung?", "Diyabet veya immün baskı?", "Diabetes or immunosuppression?"),
+      t("Beides nicht bekannt.", "Bilinen ikisi de yok.", "Neither known."), "negative", t("Beides nicht bekannt.", "Bilinen ikisi de yok.", "Neither known."), {  }),
+    q("q10", "contacts", "useful", t("Wer sieht die Wunde?", "Yaraya kim bakıyor?", "Who checks the wound?"),
+      t("Meine Tochter kommt täglich.", "Kızım her gün gelir.", "Daughter visits daily."), "positive", t("Meine Tochter kommt täglich.", "Kızım her gün gelir.", "Daughter visits daily."), {  })
   ],
-  meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
-  ],
+  meds: [],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Naht reizlos bis leicht gerötet, Juckreiz am Pflasterrand, kein Fieber", "Dikiş sakin ile hafif kızarık, bant kenarında kaşıntı, ateş yok", "Suture calm to slightly red, itch at the plaster edge, no fever")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Verband abnehmen", "Örtüyü kaldır", "Remove dressing"), [
+      ["shape", "positive", t("Exakt rechteckiger roter Rahmen 8 × 6 cm mit Mikrovesikeln und klarem Nässen, Zentrum ausgespart.", "Tam dikdörtgen 8 × 6 cm kırmızı çerçeve, mikrovezikül ve berrak sulanma, orta korunmuş.", "Exact 8 × 6 cm red rectangular frame with microvesicles and clear ooze, centre spared.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Naht kontrollieren", "Dikişi kontrol et", "Inspect sutures"), [
+      ["palpation", "negative", t("3 cm Naht adaptiert, trocken, keine Wärme, Fluktuation oder Druckdolenz.", "3 cm dikiş kapalı kuru, sıcaklık, fluktuasyon ve hassasiyet yok.", "Closed dry 3 cm incision, no warmth, fluctuation or tenderness.")]
     ]),
+    e("e03", "useful", t("Ausbreitung und Temperatur", "Yayılım ve sıcaklık", "Spread and temperature"), [
+      ["vitals", "positive", t("36,5 °C, kein Lymphstrang, Rötung endet an Klebegrenze.", "36,5 °C, lenfanjit yok, kızarıklık bantta bitiyor.", "36.5 °C, no streaking, erythema ends at adhesive line.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Fotoabgleich", "Fotoğraf karşılaştır", "Compare photographs"), "positive", t("Vorgestern gleiche Außenkontur, heute mehr Bläschen.", "İki gün önce aynı dış hat, bugün daha fazla vezikül.", "Same outline two days ago, more vesicles now."),
+      "supported", explain(t("Geometrie spricht für äußere Einwirkung.", "Geometri dış etkeni düşündürür.", "Geometry suggests external exposure."))),
+    i("i02", "none", t("Abstrich trockener Naht", "Kuru dikişten sürüntü", "Swab dry incision"), "unavailable", t("Kein Wundsekret verfügbar.", "Yara salgısı yok.", "No wound exudate available."),
+      "unnecessary", explain(t("Bei Eiter gezielt Material gewinnen.", "İrin varsa hedefli örnek alın.", "Sample actual pus if present.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Postoperative Wundkontrolle mit Abgrenzung von Kontaktekzem und Infektion", "Kontakt egzaması ve enfeksiyondan ayırımlı ameliyat sonrası yara kontrolü", "Postoperative wound review separating contact eczema from infection"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears and note the previous course"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Wahrscheinlichste Ursache?", "En olası neden?", "Likely cause?"), [
+      a("a01", "supported", t("Pflasterkontaktekzem", "Bant kontakt egzaması", "Adhesive contact dermatitis"),
+        explain(t("Starker Juckreiz und Bläschen exakt im Klebefeld.", "Şiddetli kaşıntı ve veziküller tam bant alanında.", "Intense itch and vesicles precisely under adhesive."))),
+      a("a02", "conditional", t("Irritative Mazeration", "İrritan maserasyon", "Irritant maceration"),
+        explain(t("Okklusion kann beitragen, Allergie noch unbewiesen.", "Oklüzyon katkılı olabilir, alerji kanıtlı değil.", "Occlusion may contribute, allergy unverified."))),
+      a("a03", "incomplete", t("Postoperative Wundinfektion", "Ameliyat sonrası yara enfeksiyonu", "Surgical site infection"),
+        explain(t("Trockene schmerzlose Naht und ausgesparte Mitte sprechen dagegen.", "Kuru ağrısız dikiş ve sağlam orta aleyhte.", "Dry painless wound and spared centre argue against it.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Normale Heilung, Pflasterkontakt und Infektion trennen", "Normal iyileşme, bant teması ve enfeksiyonu ayırmak", "Separate normal healing, plaster contact and infection"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Juckreiz am Pflasterrand spricht eher für Kontakt als für Infektion.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing and note the previous course"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Sofort Antibiotikum ohne Untersuchung", "İncelemeden hemen antibiyotik", "Immediate antibiotic without examination"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Verband heute?", "Bugünkü pansuman?", "Dressing today?"), [
+      a("a01", "supported", t("Kleber meiden, steril locker abdecken", "Yapışkanı bırak, steril gevşek ört", "Avoid adhesive, sterile loose cover"),
+        explain(t("Nicht haftende sterile Auflage mit Netz fixieren, Naht erhalten.", "Yapışmayan steril örtüyü fileyle tutun, dikişi koruyun.", "Secure sterile nonadherent pad with netting, retain sutures."))),
+      a("a02", "alternative", t("Klebefreier Wechsel durch OP-Team", "Cerrahi ekiple bantsız değişim", "Adhesive-free change by surgical team"),
+        explain(t("Bei schwieriger Rückenlage sinnvoll.", "Sırtta erişim zorluğunda uygun.", "Helpful for difficult back access."))),
+      a("a03", "unsafe", t("Naht zur Drainage komplett öffnen", "Drenaj için tüm dikişi aç", "Open entire incision for drainage"),
+        explain(t("Ohne Eiterherd droht vermeidbare Dehiszenz.", "İrin yokken gereksiz ayrışma riski.", "Unnecessary dehiscence risk without collection.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Antibiotikafrage?", "Antibiyotik kararı?", "Antibiotics?"), [
+      a("a01", "supported", t("Derzeit klinische Überwachung", "Şimdilik klinik izlem", "Clinical surveillance now"),
+        explain(t("Kein klinischer Hinweis auf bakterielle Ausbreitung.", "Bakteriyel yayılım bulgusu yok.", "No clinical evidence of bacterial spread."))),
+      a("a02", "incomplete", t("Oral wegen Rötung beginnen", "Kızarıklık için oral başla", "Oral course for redness"),
+        explain(t("Erythem allein ist unspezifisch.", "Eritem tek başına özgül değil.", "Erythema alone is nonspecific.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Kontrolle organisieren?", "Kontrol planı?", "Review plan?"), [
+      a("a01", "supported", t("Morgen Foto, spätestens übermorgen Praxis", "Yarın fotoğraf, ertesi gün muayene", "Photo tomorrow, review within two days"),
+        explain(t("Bei Fieber, Schmerzanstieg oder Eiter noch am selben Tag untersuchen.", "Ateş, artan ağrı veya irinde aynı gün inceleyin.", "Same-day examination for fever, increasing pain or pus."))),
+      a("a02", "incomplete", t("Erst zum geplanten Fadenzug in einer Woche", "Bir hafta sonra dikiş alımında kontrol", "Review at planned suture removal next week"),
+        explain(t("Ein wechselndes Wundbild braucht frühere Kontrolle.", "Değişen yara erken kontrol ister.", "Evolving wounds need earlier review.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Später epikutan testen", "Sonra yama testi", "Patch test later"),
+        explain(t("Material sichern, nach Abheilung abklären.", "Malzemeyi saklayıp iyileşince inceleyin.", "Retain product details for testing after recovery.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"asked": ["q03"]}}]}}}, "incomplete", explain(t("Material sichern, nach Abheilung abklären.", "Malzemeyi saklayıp iyileşince inceleyin.", "Retain product details for testing after recovery.")))] }),
+      a("a02", "incomplete", t("Verbandwechsel zeigen", "Pansumanı göster", "Demonstrate dressing change"),
+        explain(t("Konkretes Produkt benennen und ersetzen.", "Ürünü tanımlayıp değiştirin.", "Identify and replace specific product.")), { adjust: [adj({"all": [{"not": {"asked": ["q03"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Konkretes Produkt benennen und ersetzen.", "Ürünü tanımlayıp değiştirin.", "Identify and replace specific product.")))] }),
+      a("a03", "incomplete", t("Heute chirurgisch beurteilen", "Bugün cerrahiye gönder", "Surgical review today"),
+        explain(t("Tiefe und Verschlussoptionen prüfen.", "Derinlik ve kapama seçeneğini inceleyin.", "Assess depth and closure options.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Tiefe und Verschlussoptionen prüfen.", "Derinlik ve kapama seçeneğini inceleyin.", "Assess depth and closure options.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 2, when: t("Kontrolle nach 2 Tagen", "2 gün sonra kontrol", "Review after 2 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Nach Öffnung klafft die Wunde.", "Açıldıktan sonra yara ayrık.", "Wound gapes after opening."), [
+      ["neutral", t("Spalt 9 mm, seröses Sekret.", "9 mm açıklık, seröz akıntı.", "9 mm gap, serous drainage.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"asked": ["q03"]}}, t("Tochter nutzte wieder dasselbe Pflaster.", "Kızı aynı bandı tekrar kullanmış.", "Daughter reused same adhesive."), [
+      ["neutral", t("Neuer Bläschenrand, Naht trocken.", "Yeni vezikül sınırı, dikiş kuru.", "Fresh vesicular rim, wound dry.")]
     ]),
+    scene("s03", null, t("Netzverband sitzt.", "File sabit.", "Net dressing secure."), [
+      ["neutral", t("Jucken 2/10, Naht reizlos.", "Kaşıntı 2/10, dikiş sakin.", "Itch 2/10, quiet incision.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Juckreiz am Pflasterrand spricht eher für Kontakt als für Infektion.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Patient, 69 Jahre, Rentner. Wunde nach ambulanter Exzision. Naht reizlos bis leicht gerötet, Juckreiz am Pflasterrand, kein Fieber", "Erkek hasta, 69 yaşında, emekli. Ayaktan eksizyon sonrası yara. Dikiş sakin ile hafif kızarık, bant kenarında kaşıntı, ateş yok", "Man, 69, retired. Wound after outpatient excision. Suture calm to slightly red, itch at the plaster edge, no fever"),
-    diagnosis: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Klinische Einordnung: Postoperative Wundkontrolle mit Abgrenzung von Kontaktekzem und Infektion", "Klinik değerlendirme: Kontakt egzaması ve enfeksiyondan ayırımlı ameliyat sonrası yara kontrolü", "Clinical reading: Postoperative wound review separating contact eczema from infection"),
-    exam: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Untersuchungsbefund: Naht reizlos bis leicht gerötet, Juckreiz am Pflasterrand, kein Fieber", "Muayene bulgusu: Dikiş sakin ile hafif kızarık, bant kenarında kaşıntı, ateş yok", "Examination finding: Suture calm to slightly red, itch at the plaster edge, no fever"),
-    followup: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Kleberand von Naht unterscheiden", "Bant sınırını dikişten ayır", "Distinguish border from incision"),
+    second: t("Kein klinischer Hinweis auf bakterielle Ausbreitung.", "Bakteriyel yayılım bulgusu yok.", "No clinical evidence of bacterial spread."),
+    takeaway: explain(t("Die Form des Verbandes ist eine diagnostische Spur.", "Pansuman şekli tanısal ipucudur.", "Dressing shape is a diagnostic clue.")),
+    summary: explain(combine(t("Rentner, 69", "Emekli, erkek, 69", "Retired man, 69"), t("Rötung um Naht", "Dikiş çevresi kırmızı", "Redness around sutures"), t("Pflasterkontaktekzem", "Bant kontakt egzaması", "Adhesive contact dermatitis"))),
+    diagnosis: explain(combine(t("Pflasterkontaktekzem", "Bant kontakt egzaması", "Adhesive contact dermatitis"), t("Starker Juckreiz und Bläschen exakt im Klebefeld.", "Şiddetli kaşıntı ve veziküller tam bant alanında.", "Intense itch and vesicles precisely under adhesive."))),
+    exam: explain(t("Starker Juckreiz und Bläschen exakt im Klebefeld.", "Şiddetli kaşıntı ve veziküller tam bant alanında.", "Intense itch and vesicles precisely under adhesive.")),
+    medication: explain(t("Bei Bedarf Hydrocortison 0,5 % Creme einmal täglich dünn für 3 Tage nur auf intakte entzündete Umgebungshaut. Naht aussparen.", "Gerekirse %0,5 hidrokortizon krem 3 gün günde bir ince yalnız sağlam iltihaplı çevre derisine. Dikişten uzak tutun.", "If needed hydrocortisone 0.5% cream thinly daily for 3 days on intact inflamed surrounding skin only. Spare incision.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "ak: field cancerization, actinic cheilitis, lesion-directed and field therapy", "Juckreiz am Pflasterrand spricht eher für Kontakt als für Infektion.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Irritative Mazeration", "İrritan maserasyon", "Irritant maceration"), explain(t("Okklusion kann beitragen, Allergie noch unbewiesen.", "Oklüzyon katkılı olabilir, alerji kanıtlı değil.", "Occlusion may contribute, allergy unverified."))),
+    ddx(t("Postoperative Wundinfektion", "Ameliyat sonrası yara enfeksiyonu", "Surgical site infection"), explain(t("Trockene schmerzlose Naht und ausgesparte Mitte sprechen dagegen.", "Kuru ağrısız dikiş ve sağlam orta aleyhte.", "Dry painless wound and spared centre argue against it.")))
+  ],
+    safety: [explain(t("Bei Infektverdacht kein Steroid und sofortige Wundkontrolle.", "Enfeksiyon şüphesinde steroid yok, hemen yara kontrolü.", "Withhold steroid and review immediately if infection suspected."))],
+    detail: [explain(t("Nicht haftende sterile Auflage mit Netz fixieren, Naht erhalten.", "Yapışmayan steril örtüyü fileyle tutun, dikişi koruyun.", "Secure sterile nonadherent pad with netting, retain sutures."))],
+    followup: explain(t("Bei Fieber, Schmerzanstieg oder Eiter noch am selben Tag untersuchen.", "Ateş, artan ağrı veya irinde aynı gün inceleyin.", "Same-day examination for fever, increasing pain or pus.")),
+    changes: explain(t("Tiefe und Verschlussoptionen prüfen.", "Derinlik ve kapama seçeneğini inceleyin.", "Assess depth and closure options.")),
+    reconsider: explain(t("Konkretes Produkt benennen und ersetzen.", "Ürünü tanımlayıp değiştirin.", "Identify and replace specific product."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Testreihe nach Kleberzusammensetzung?", "Yapışkan içeriğine göre test serisi?", "Patch series based on adhesive composition?")]
 })
