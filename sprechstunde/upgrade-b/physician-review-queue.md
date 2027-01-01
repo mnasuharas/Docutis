@@ -39,8 +39,9 @@
 | T16 | sim-807 | Işık erüpsiyonunda mometazon krem, günde 1 kez, 3 ile 5 gün |
 | T17 | sim-813 | Folikülit dekalvansta günde 100 mg doksisiklin 3 ay, kenara klobetazol losyon %0,05 |
 | T18 | sim-817 | Grover hastalığında hidrokortizon bütirat losyon %0,1, 2 hafta |
+| T19 | sim-804 | Eritrazmada klotrimazol krem %1, günde 2 kez, 2 ile 4 hafta: lamba doğrulamadan başlamak uygun mu |
 
-T13 ile T18, önceden yalnız “krem” veya “steroid” denen yerlerde etken madde, güç ve süre yazılınca doğan sorulardır. Kaynaklar çoğunda yalnız ilaç grubunu adlandırıyor.
+T13 ile T19, önceden yalnız “krem” veya “steroid” denen yerlerde etken madde, güç ve süre yazılınca doğan sorulardır. Kaynaklar çoğunda yalnız ilaç grubunu adlandırıyor.
 
 ## 3. Kaynakların durumu
 

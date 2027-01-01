@@ -58,7 +58,7 @@ export default visit({
     med('m01', t('Sonnencreme', 'Güneş kremi', 'Sunscreen'), 'guideline', 'uple: Therapy of polymorphic light eruption', [
       ['strength', t('Lichtschutzfaktor 20, ohne UVA-Siegel', '20 faktör, UVA işareti yok', 'Factor 20, no UVA seal')], ['use', t('Erst wenn es brennt', 'Ancak yanınca', 'Only once it burns'), 'q04'], ['quantity', t('Eine Tube reicht 2 Sommer', 'Bir tüp 2 yaz yetiyor', 'One tube lasts 2 summers')]]),
     med('m02', t('Johanniskraut-Kapseln', 'Sarı kantaron kapsülü', 'St John’s wort capsules'), 'guideline', 'usjw: 4.4; 4.5', [
-      ['indication', t('Stress, selbst gekauft', 'Stres için, kendisi almış', 'Stress, bought by herself'), 'q05'], ['start', t('März', 'Mart', 'March'), 'q05'], ['interaction', t('Kann die Wirkung der Pille abschwächen', 'Doğum kontrol hapının etkisini azaltabilir', 'Can weaken the effect of the pill')]])
+      ['indication', t('Stress, selbst gekauft', 'Stres için, kendisi almış', 'Stress, bought by herself'), 'q05'], ['start', t('März', 'Mart', 'March'), 'q05'], ['interaction', t('Kann die Wirkung der Pille abschwächen', 'Doğum kontrol hapının etkisini azaltabilir', 'Can weaken the effect of the pill')], ['strength', t('900 mg Trockenextrakt je Kapsel, 1-mal täglich', 'Kapsül başına 900 mg kuru ekstre, günde 1 kez', '900 mg dry extract per capsule, 1 time daily')]])
   ],
   exam: [
     e('e01', 'key', t('Ausschnitt und Arme aus der Nähe ansehen', 'Dekolteye ve kollara yakından bak', 'Look closely at neckline and arms'), [

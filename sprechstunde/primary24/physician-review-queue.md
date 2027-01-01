@@ -1,0 +1,37 @@
+# Hekim inceleme listesi · sim-821 ile sim-826
+
+6 vakanın hepsi kurgusal taslaktır ve `clinician review required` durumundadır. Bu liste onay kaydetmez. Testler yapı, dil ve kaynak eşleşmesini denetler, tıbbi doğruluğu denetlemez. Bu dosya tanıları adıyla yazar, yayımlanmamalıdır.
+
+Bu paketteki öteki vakalar (827 ile 844) bu turda değişmedi ve burada yer almaz.
+
+## 1. Önce bunlar
+
+| No | Vaka | Metindeki seçim | Neden size soruluyor |
+| --- | --- | --- | --- |
+| R1 | sim-821 | Bebekte büyüyen göz kapağı hemanjiyomu: aynı gün göz kliniği, propranolol 1 mg/kg ile yalnız gözetimde, 3 mg/kg’a kadar, 6 ay | Alman kılavuzunun gözden geçirilmesi Ekim 2023’te bekleniyordu. Ürün bilgisi Mayıs 2026 |
+| R2 | sim-822 | Rozaseli hastada ışığa duyarlı ağrılı kırmızı göz: keratit şüphesi, hemen göz acili, araç kullanmadan, eski steroidli damla yok | Hafta sonu nöbet yolu yerel olarak belirlenmeli |
+| R3 | sim-823 | Büyüyen derin yumuşak doku kitlesi: kesme yok, bu hafta ultrason, biyopsiden önce tümör merkezi ve MR | Süre NICE önerisi, Alman S3 kılavuzunun görüntüleme bölümü okunamadı |
+| R4 | sim-824 | Sağlam deride kaşıntı: aynı gün kan, koyu idrarda aynı gün dahiliye ve safra yolu ultrasonu | Sonucu kimin okuyacağı kurum kuralı ister |
+| R5 | sim-826 | Ergende sebase nevüs üstünde yeni nodül: bir hafta içinde doku, kalan alan sonra | Parça biyopsi mi tüm çıkarma mı, cerrahın kararı |
+| R6 | sim-825 | Genç erişkinde ksantelazma: lazerden önce lipid tahlili, lipid polikliniği, kardeşe bilgi | Hedef değer ve statin kuralı güncel kılavuzdan doğrulanmalı |
+
+## 2. Vakalara göre açık sorular
+
+| No | Vaka | Soru |
+| --- | --- | --- |
+| P1 | sim-821 | Hangi bölgesel merkez aynı gün devralıyor, propranolol başlangıcını kim izliyor? |
+| P2 | sim-821 | Alman hemanjiyom kılavuzunun gözden geçirilmesi Ekim 2023’te bekleniyordu. Onaydan önce yeni sürüme bakılmalı. |
+| P3 | sim-822 | Cuma 16.00’dan sonra hangi göz acil nöbetine ulaşılabilir? |
+| P4 | sim-822 | Önceki damlanın hangisi olduğu belgelenmemiş. |
+| P5 | sim-823 | İlgili sarkom merkezi MR’ı olmayan hastayı ne hızla kabul ediyor? |
+| P6 | sim-823 | İki haftalık süre bir İngiliz önerisinden alınmıştır. Alman S3 kılavuzundaki karşılığı hekimce doğrulanmalı. |
+| P7 | sim-824 | Sonucun geldiği gün siz yoksanız tahlili kim okuyor? |
+| P8 | sim-824 | Verilen değerler kurgusaldır. Referans aralıkları laboratuvara göre değişir. |
+| P9 | sim-825 | Hangi lipid polikliniği ilgileniyor, randevu ne kadar sürüyor? |
+| P10 | sim-825 | Hedef değerler ve gebelik isteğinde statin kullanımı güncel kılavuzdan hekimce doğrulanmalı. |
+| P11 | sim-826 | Nodülden parça mı, yoksa hemen tüm plak mı: buna boyut ve kafa derisi gerginliğine göre ameliyatı yapan uzman karar verir. |
+| P12 | sim-826 | 14 yaşındaki gencin ve ebeveyninin onamı kurum kurallarına göre belgelenmeli. |
+
+## Yanıt biçimi
+
+Numarayla yazmak yeterli, örneğin “R1 uygun, R3 değişsin: …”. Yanıtınız ancak siz yazarsanız onay olarak geçer. Numaralar sabit kalır, yeni sorular sona eklenir.
