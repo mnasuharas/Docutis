@@ -23,5 +23,12 @@ export const publications = {
   mmg: { title: 'European S3 guideline on mucous membrane pemphigoid, part I · JEADV · PMID 34245180', version: '2021', url: pmc(8457055) },
   mma: { title: 'European S3 guideline on mucous membrane pemphigoid, part II · JEADV · PMID 34309078', version: '2021', url: pmc(8518905) },
   pgl: { title: 'AWMF 013-091 · S1-Leitlinie Pyoderma gangraenosum', version: '2020-09, abgelaufen 2025-08', url: 'https://register.awmf.org/assets/guidelines/013-091l_S1_Pyoderma-gangrenosum_2020-10_1.pdf' },
-  pgi: { title: 'Pyoderma gangrenosum and inflammatory bowel disease, review · PMID 41255587', version: '2025', url: pmc(12620507) }
+  pgi: { title: 'Pyoderma gangrenosum and inflammatory bowel disease, review · PMID 41255587', version: '2025', url: pmc(12620507) },
+  beu: { title: 'EULAR recommendations for the management of Behçet’s syndrome, 2025 update (abstract only) · Ann Rheum Dis · PMID 41876291', version: '2026', url: pm(41876291) },
+  bes: { title: 'Mucocutaneous and joint involvement in Behçet’s syndrome, systematic review for the 2025 EULAR update · PMID 42540112', version: '2026', url: pmc(13425163) },
+  beo: { title: 'Major organ involvement in Behçet’s syndrome, systematic review for the 2025 EULAR update · PMID 42540035', version: '2026', url: pmc(13425003) },
+  beb: { title: 'Behçet’s disease, accuracy of the 2014 international criteria in a UK cohort · PMID 28283043', version: '2017', url: pmc(5346254) },
+  gpg: { title: 'German S1 guideline, diagnosis and treatment of generalized pustular psoriasis · JDDG · PMID 42290078', version: '2026', url: pmc(13749572) },
+  gpa: { title: 'Generalized pustular psoriasis, Asia-Pacific Delphi consensus · PMID 39390737', version: '2024', url: pmc(11624156) },
+  hsv: { title: 'European guidelines for the management of genital herpes · JEADV · PMID 39620271', version: '2024', url: pmc(11934026) }
 }
