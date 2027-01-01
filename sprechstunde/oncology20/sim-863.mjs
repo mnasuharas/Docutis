@@ -104,6 +104,6 @@ export default visit({
     ]
   },
   gaps: [
-    t('Die Leitlinie zur Gerinnungshemmung bei Hauteingriffen konnte nicht im Volltext gelesen werden. Die Aussagen stützen sich auf Übersichten und Kohorten.', 'Deri girişimlerinde kan sulandırıcı kılavuzunun tam metni okunamadı. İfadeler derlemelere ve kohortlara dayanıyor.', 'The guideline on antithrombotics in skin surgery could not be read in full. Statements rest on reviews and cohorts.')
+    t('Die deutsche S3-Leitlinie zur Gerinnungshemmung bei Hauteingriffen (AWMF 013-085, 2021) konnte nicht geöffnet werden. Die Aussagen stützen sich auf Übersichten und Kohorten. Wortlaut und Gültigkeit der Leitlinie sind vor einer Freigabe zu prüfen.', 'Deri girişimlerinde kan sulandırıcıya ilişkin Alman S3 kılavuzu (AWMF 013-085, 2021) açılamadı. İfadeler derlemelere ve kohortlara dayanıyor. Kılavuzun metni ve geçerliliği onaydan önce denetlenmelidir.', 'The German S3 guideline on antithrombotics in skin surgery (AWMF 013-085, 2021) could not be opened. Statements rest on reviews and cohorts. Its wording and validity must be checked before approval.')
   ]
 })

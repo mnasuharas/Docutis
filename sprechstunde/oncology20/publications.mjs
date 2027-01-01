@@ -5,6 +5,11 @@ const onko = 'https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/
 const abs = (title, journal, year, id, doi, more = '') => ({ title: `${title} · ${journal} · PMID ${id}`, version: year + more, url: pm(id), doi, read: 'abstract' })
 export const publications = {
   mlo: { title: 'S3-Leitlinie Melanom · AWMF 032-024OL', version: 'Version 3.3, 07/2020, valid to 2025-07-31', url: onko + 'Melanom/Melanom_Version_3/LL_Melanom_Langversion_3.3.pdf', read: 'pages' },
+  kfi: { title: 'Fachinformation Pembrolizumab, Konzentrat zur Infusion (KEYTRUDA) · MSD', version: 'Stand 10/2026', url: 'https://www.fachinfo.de/fi/pdf/021480', read: 'pages' },
+  hct: { title: 'Fachinformation Hydrochlorothiazid 25 mg Tabletten (HCT-CT) · AbZ-Pharma', version: 'Stand 11/2021', url: 'https://www.fachinfo.de/fi/pdf/007818', read: 'pages' },
+  mhk: { title: 'S3-Leitlinie Mundhöhlenkarzinom · AWMF 007-100OL', version: 'Version 3.0, 03/2021, valid to 2026-03-31', url: onko + 'Mundhoehlenkarzinom/Version_3/LL_Mundhoehlenkarzinom_Langversion_3.0.pdf', read: 'pages' },
+  nzk: { title: 'S3-Leitlinie Nierenzellkarzinom · AWMF 043-017OL', version: 'Version 5.0, 09/2024, valid to 2029-06-30', url: onko + 'Nierenzellkarzinom/Version_5/LL_Nierenzellkarzinom_Langversion_5.0.pdf', read: 'pages' },
+  krk: { title: 'S3-Leitlinie Kolorektales Karzinom · AWMF 021-007OL', version: 'Version 3.2, 03/2026, valid to 2028-05-31', url: onko + 'Kolorektales_Karzinom/Version_3/LL_KRK_Langversion_3.2.pdf', read: 'pages' },
   akd: { title: 'S3-Leitlinie Aktinische Keratose und Plattenepithelkarzinom der Haut · AWMF 032-022OL', version: 'Version 2.0, 12/2022, valid to 2027-12-31', url: onko + 'Aktinische_Keratosen_und_PEK/Version_2/LL_Aktinische_Keratose_und_PEK_Langversion_2.0.pdf', read: 'pages' },
   bcs: { title: 'S2k-Leitlinie Basalzellkarzinom der Haut, Update 2023 · AWMF 032-021 · JDDG', version: 'Version 9.0, 12/2023, English publication 2024', url: pmc(11626229), doi: '10.1111/ddg.15566', read: 'full' },
   mea: { ...abs('European guideline for melanoma, part 1, diagnostics', 'Eur J Cancer', '2024', 39700658, '', ', valid to 2026-12-31') },
@@ -24,9 +29,11 @@ export const publications = {
   dme: abs('Desmoplastic melanoma, diagnosis of early clinical lesions', 'Hum Pathol', '1999', 10333224, '10.1016/s0046-8177(99)90198-3'),
   dms: abs('S100 expression in cutaneous scars, a pitfall in desmoplastic melanoma', 'Histopathology', '2001', 11207826, '10.1046/j.1365-2559.2001.01066.x'),
   dmd: abs('Detection of desmoplastic melanoma with dermoscopy and confocal microscopy', 'JEADV', '2017', 28573666, '10.1111/jdv.14381'),
+  dsl: { title: 'Sentinel lymph node biopsy for desmoplastic melanoma, systematic review and meta-analysis · Ann Surg Oncol · PMID 41870859', version: '2026', url: pmc(13242384), doi: '10.1245/s10434-026-19498-0', read: 'full' },
   nmd: abs('Dermoscopic evaluation of nodular melanoma', 'JAMA Dermatol', '2013', 23553375, '10.1001/jamadermatol.2013.2466'),
   nmt: abs('Characteristics of thin nodular melanoma', 'Arch Dermatol', '2010', 20231503, '10.1001/archdermatol.2009.369'),
   acr: { title: 'Misdiagnosis of acral amelanotic melanoma, systematic review · J Pers Med · PMID 38793100', version: '2024', url: pmc(11121852), doi: '10.3390/jpm14050518', read: 'full' },
+  acn: { title: 'Acral melanocytic neoplasms, review of acral nevus and acral melanoma · Dermatopathology · PMID 35997352', version: '2022', url: pmc(9397077), doi: '10.3390/dermatopathology9030035', read: 'full' },
   rnc: abs('Recurrent naevi and recurrent melanomas, dermoscopy and confocal microscopy', 'Br J Dermatol', '2011', 21410674, '10.1111/j.1365-2133.2011.10310.x'),
   rnv: abs('The recurrent nevus phenomenon', 'An Bras Dermatol', '2017', 28954104, '10.1590/abd1806-4841.20176190'),
   rnp: { title: 'Recurrent nevus phenomenon from shave excision · JAAD Case Rep', version: '2023', url: pmc(11261714), doi: '10.1016/j.jdcr.2023.09.009', read: 'full' },
@@ -48,9 +55,10 @@ export const publications = {
   cmv: { title: 'Cutaneous metastases of visceral cancers, review · Medicina', version: '2025', url: pmc(12471439), doi: '10.3390/medicina61091570', read: 'full' },
   npr: abs('Nevi and pregnancy', 'J Am Acad Dermatol', '2016', 27646736, '10.1016/j.jaad.2016.01.060'),
   npd: { title: 'NEVIGRAV, changes in melanocytic nevi during pregnancy · J Dermatol', version: '2025', url: pmc(12530468), doi: '10.1111/1346-8138.17848', read: 'full' },
-  dsp: abs('Dermatochirurgie in Schwangerschaft und Stillzeit', 'Dermatologie (Heidelb)', '2024', 39387862, '10.1007/s00105-024-05418-4'),
+  dsp: abs('Dermatochirurgie in Schwangerschaft und Stillzeit', 'Dermatologie (Heidelb)', '2024', 39387862, '10.1007/s00105-024-05418-4', ', with correction PMID 39436439'),
   atg: abs('Antithrombotic agents in cutaneous surgery, systematic review', 'JDDG', '2021', 34596345, '10.1111/ddg.14579'),
   atm: abs('Haemorrhagic complications of cutaneous surgery under antithrombotic therapy', 'Arch Dermatol Res', '2022', 34132885, '10.1007/s00403-021-02250-x'),
   atp: abs('Dermatologic surgery complications under multiple antithrombotic agents, 1911 patients', 'J Am Acad Dermatol', '2011', 21782278, '10.1016/j.jaad.2011.02.012'),
+  dap: { title: 'Acute coronary syndromes, state-of-the-art diagnosis, management and secondary prevention, review · J Clin Med · PMID 41517261', version: '2025', url: pmc(12787086), doi: '10.3390/jcm15010016', read: 'full' },
   stn: abs('Antiplatelet therapy, coronary stents and noncardiac surgery, review of guidelines', 'Chest', '2013', 23928727, '10.1378/chest.13-0459')
 }

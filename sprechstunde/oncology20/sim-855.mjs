@@ -30,7 +30,7 @@ export default visit({
     e('e02', 'key', t('Dermatoskopie nach dem Abtragen loser Hornhaut', 'Gevşek nasırı aldıktan sonra dermoskopi', 'Dermoscopy after removing loose callus'), [
       ['dermoscopy', 'positive', t('Breite braune Streifen auf den Leisten der Haut, in der Mitte strukturlos schwarz', 'Deri sırtları üzerinde geniş kahverengi bantlar, ortada yapısız siyah alan', 'Broad brown bands on the skin ridges, structureless black in the centre')],
       ['other', 'negative', t('Keine roten Punkte, keine abtragbaren Blutkrümel', 'Kırmızı nokta yok, kazınabilen kan kırıntısı yok', 'No red dots, no blood crumbs that can be scraped off')]
-    ], { why: st('interpretation', 'mlo: S. 36', 'Pigment auf den Leisten ist an Fußsohlen ein Warnzeichen, in den Furchen meist harmlos. Abkratzbares Blut hätte für einen Bluterguss gesprochen.', 'Tabanda pigmentin sırtlarda olması uyarıcıdır, oluklarda olması çoğu kez zararsızdır. Kazınabilen kan, kanamayı düşündürürdü.', 'On soles pigment on the ridges is a warning sign, in the furrows it is usually harmless. Blood that scrapes off would have suggested a bruise.') }),
+    ], { why: st('guideline', 'acn: 2.3. Clinical Features | acn: 1.3. Clinical Features', 'Pigment auf den Leisten ist an Fußsohlen ein Warnzeichen, in den Furchen meist harmlos. Abkratzbares Blut hätte für einen Bluterguss gesprochen.', 'Tabanda pigmentin sırtlarda olması uyarıcıdır, oluklarda olması çoğu kez zararsızdır. Kazınabilen kan, kanamayı düşündürürdü.', 'On soles pigment on the ridges is a warning sign, in the furrows it is usually harmless. Blood that scrapes off would have suggested a bruise.') }),
     e('e03', 'safety', t('Kniekehle, Leiste und den übrigen Fuß untersuchen', 'Diz arkası, kasık ve ayağın geri kalanına bak', 'Examine knee crease, groin and the rest of the foot'), [
       ['nodes', 'negative', t('Keine tastbaren Lymphknoten', 'Ele gelen lenf nodu yok', 'No palpable nodes')],
       ['nails', 'negative', t('Nägel und Zehenzwischenräume unauffällig', 'Tırnaklar ve parmak araları olağan', 'Nails and toe webs unremarkable')]
@@ -109,6 +109,6 @@ export default visit({
   },
   gaps: [
     t('Die gelesene Übersicht betrifft pigmentlose akrale Melanome. Ihre Zahlen lassen sich auf diesen pigmentierten Tumor nur bedingt übertragen.', 'Okunan derleme pigmentsiz akral melanomları kapsıyor. Sayıları bu pigmentli tümöre ancak sınırlı aktarılabilir.', 'The review read covers non-pigmented acral melanomas. Its figures transfer only partly to this pigmented tumour.'),
-    t('Für das Leistenmuster wurde keine eigene Quelle gelesen. Die Aussage ist als didaktische Einordnung gekennzeichnet.', 'Sırt deseni için ayrı bir kaynak okunmadı. İfade eğitsel yorum olarak işaretlendi.', 'No dedicated source was read for the ridge pattern. The statement is marked as a teaching interpretation.')
+    t('Das Leistenmuster ist mit einer Übersicht aus Ostasien belegt. Wie gut es an hellen Fußsohlen in Deutschland trennt, ist dort nicht untersucht.', 'Sırt deseni Doğu Asya kaynaklı bir derlemeyle desteklendi. Almanya’da açık tenli tabanlarda ne kadar iyi ayırdığı orada incelenmemiştir.', 'The ridge pattern is backed by a review from East Asia. How well it discriminates on fair soles in Germany was not studied there.')
   ]
 })
