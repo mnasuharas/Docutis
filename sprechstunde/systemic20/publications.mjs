@@ -48,5 +48,13 @@ export const publications = {
   fae: { title: 'Fabry disease in women, limits of enzyme activity and LysoGb3 · PMID 38791200', version: '2024', url: pmc(11121337) },
   faf: { title: 'Females with Fabry disease, expert opinion on diagnosis and management · PMID 39773286', version: '2024', url: pmc(11707893) },
   mas: { title: 'French guidelines for mastocytosis in adults · PMID 41039576', version: '2025', url: pmc(12492810) },
-  mau: { title: 'Mastocytosis, recommendations for diagnosis and treatment · An Bras Dermatol · PMID 35688791', version: '2022', url: pmc(9605912) }
+  mau: { title: 'Mastocytosis, recommendations for diagnosis and treatment · An Bras Dermatol · PMID 35688791', version: '2022', url: pmc(9605912) },
+  acr: { title: 'Adult-onset acquired ichthyosis and colon adenocarcinoma, case report with review · PMID 39640179', version: '2024', url: pmc(11620771) },
+  acd: { title: 'Acquired ichthyosis in poorly controlled diabetes, case report with review · PMID 41608504', version: '2026', url: pmc(12838225) },
+  iab: { title: 'Acquired ichthyosis, systematic review of 84 articles (abstract only) · PMID 37422878', version: '2023', url: pm(37422878) },
+  prue: { title: 'European guideline on chronic pruritus · Acta Derm Venereol · PMID 40843597', version: '2025', url: pmc(12529596) },
+  hodg: { title: 'Nodular lymphocyte-predominant Hodgkin lymphoma, review · Haematologica · PMID 39234861', version: '2024', url: pmc(11532684) },
+  liv: { title: 'AWMF 013-098 · S1-Leitlinie Diagnostik und Therapie der Livedovaskulopathie', version: '2025-10', url: 'https://register.awmf.org/assets/guidelines/013-098l_S1_Diagnostik-Therapie-Livedovaskulopathie_2026-05.pdf' },
+  lvr: { title: 'Livedoid vasculopathy, diagnosis and treatment, review · Front Med · PMID 36262273', version: '2022', url: pmc(9574051) },
+  lvm: { title: 'Livedoid vasculopathy, review · Int J Womens Dermatol · PMID 35024414', version: '2021', url: pmc(8721056) }
 }
