@@ -7,6 +7,18 @@
     lesson.cases.every(item => !window.DOCUTIS_QUARANTINE?.isHidden(item.image.src)));
   const isTurkish = () => document.documentElement.lang === "tr";
   const isGerman = () => document.documentElement.lang === "de";
+  // Localize figure-description suffixes, not citation titles, source URLs or IDs.
+  const germanFigure = {
+    "Supplementary Figure 1c": "Ergänzende Abb. 1c",
+    "Figure 3D": "Abb. 3D",
+    "Supplementary Figure 2a": "Ergänzende Abb. 2a",
+    "Figure 2": "Abb. 2",
+    "Figure 2D": "Abb. 2D",
+    "Figure 1d": "Abb. 1d",
+    "Figure 1f": "Abb. 1f",
+    "Dermoscopy in the case report": "Dermatoskopie im Fallbericht",
+    "Figure 5B": "Abb. 5B"
+  };
   const german = en => window.DOCUTIS_LOCALE?.translate(en) || en;
   const copy = ([en, tr]) => isTurkish() ? tr : isGerman() ? german(en) : en;
   const say = (en, tr) => copy([en, tr]);
@@ -88,7 +100,7 @@
     node("h4", parent, copy(item.diagnosis));
     node("p", parent, copy(item.evidence));
     node("p", parent, copy(item.feedback));
-    link(parent, say("Case source", "Vaka kaynağı") + " · " + item.figure, item.image.sourceUrl);
+    link(parent, say("Case source", "Vaka kaynağı") + " · " + (isGerman() ? (germanFigure[item.figure] || item.figure) : item.figure), item.image.sourceUrl);
     if (item.image.modificationStatus === "cropped") {
       node("p", parent, say("Image cropped to the original dermoscopy panel.", "Görüntü kaynak dermoskopi paneline kırpıldı."));
     }
