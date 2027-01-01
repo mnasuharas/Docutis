@@ -196,11 +196,9 @@ export default visit({
     delayDays: 21,
     when: t('Kontrolle nach 3 Wochen', '3 hafta sonra kontrol', 'Review after 3 weeks'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Trotz antimykotischer Creme brennen die Ballen weiter. Die Zwischenräume sind frei geblieben.',
-        'Antifungal kreme rağmen bası yerleri hâlâ yanıyor. Aralıklar sağlam kalmış.',
-        'Despite antifungal cream the balls of the feet still burn. The webs have stayed clear.'),
+      scene('s01', { picked: ['d02.a02'] }, t('Trotz antimykotischer Creme auf den Ballen brennen die Vorfüße weiter. Neu ist feine Schuppung zwischen zwei Zehen.', 'Bası yerlerine sürülen antifungal kreme rağmen ön ayaklar hâlâ yanıyor. Yeni olan, iki parmak arasında ince kepek.', 'Despite antifungal cream on the balls of the feet, the forefeet still burn. New is fine scale between two toes.'),
         [['positive', t('Weiter glänzende Belastungszonen', 'Hâlâ parlak yük alanları', 'Still glazed weight-bearing sites')],
-          ['negative', t('Zwischenräume weiter frei', 'Aralıklar hâlâ sağlam', 'Webs still clear')]]),
+          ['positive', t('Neue Schuppung in einem Zwischenraum', 'Bir aralıkta yeni kepek', 'New scale in one web')]]),
       scene('s02', null, t('Die Eltern haben Socken gewechselt und gepflegt. Die Fissuren sind ruhiger. Neu ist feine Schuppung zwischen zwei Zehen.',
         'Aile çorap değiştirmiş ve bakım yapmış. Çatlaklar daha sakin. Yeni olan, iki parmak arasında ince kepek.',
         'The parents changed socks and used care. The fissures are calmer. New is fine scale between two toes.'),

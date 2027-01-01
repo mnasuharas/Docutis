@@ -197,15 +197,11 @@ export default visit({
     delayDays: 3,
     when: t('Kontrolle nach 3 Tagen', '3 gün sonra kontrol', 'Review after 3 days'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Das Antibiotikum wurde verlängert. Neue Pusteln sind dazugekommen.',
-        'Antibiyotik uzatılmış. Yeni püstüller eklenmiş.',
-        'The antibiotic was extended. New pustules have appeared.'),
-        [['positive', t('Weitere Pusteln trotz Verlängerung', 'Uzatmaya rağmen ek püstül', 'Further pustules despite extension')],
+      scene('s01', { picked: ['d02.a02'] }, t('Das Antibiotikum wurde verlängert, neue Pusteln kamen dazu. Die Kultur wurde nachgeholt und zeigt Klebsiella.', 'Antibiyotik uzatılmış, yeni püstüller eklenmiş. Kültür sonradan alınmış ve Klebsiella gösteriyor.', 'The antibiotic was extended and new pustules appeared. The culture was taken later and shows Klebsiella.'),
+        [['positive', t('Klebsiella in der Kultur', 'Kültürde Klebsiella', 'Klebsiella in the culture')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
-      scene('s02', null, t('Die Probe wurde genommen. Doxycyclin wurde pausiert. Der Probenbefund liegt vor.',
-        'Örnek alınmış. Doksisikline ara verilmiş. Örnek sonucu geldi.',
-        'The sample was taken. Doxycycline was paused. The sample result is back.'),
-        [['positive', t('Probenbefund vorhanden', 'Örnek sonucu var', 'Sample result available')],
+      scene('s02', null, t('Doxycyclin wurde pausiert. Die Kultur aus dem Pustelinhalt zeigt Klebsiella.', 'Doksisikline ara verilmiş. Püstül içeriğinden kültür Klebsiella gösteriyor.', 'Doxycycline was paused. The culture from the pustule content shows Klebsiella.'),
+        [['positive', t('Klebsiella in der Kultur', 'Kültürde Klebsiella', 'Klebsiella in the culture')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]])
     ]
   },

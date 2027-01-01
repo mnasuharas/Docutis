@@ -191,11 +191,9 @@ export default visit({
     delayDays: 84,
     when: t('Kontrolle nach 12 Wochen oder früher bei Veränderung', '12 hafta sonra veya değişiklikte daha erken kontrol', 'Review after 12 weeks or earlier if something changes'),
     scenes: [
-      scene('s01', { picked: ['d02.a03'] }, t('Die biopsierte typische Papel ist abgeheilt. Der Patient ist beunruhigt, weil die übrigen Papeln unverändert sind.',
-        'Biyopsi alınan tipik papül iyileşmiş. Hasta diğer papüller aynı kaldığı için kaygılı.',
-        'The biopsied typical papule has healed. The patient is worried because the other papules are unchanged.'),
+      scene('s01', { picked: ['d02.a03'] }, t('Die biopsierte typische Papel ist vernarbt. An der Schläfe ist eine neue Papel, sie wirkt glasiger und blutet nach dem Waschen.', 'Biyopsi alınan tipik papül iz bırakmış. Şakakta yeni bir papül var, daha camsı ve yıkamadan sonra kanıyor.', 'The biopsied typical papule has scarred. There is a new papule on the temple, glassier and bleeding after washing.'),
         [['positive', t('Narbe nach unnötiger Probe', 'Gereksiz örnek sonrası iz', 'Scar after an unnecessary sample')],
-          ['negative', t('Übrige Papeln unverändert typisch', 'Diğer papüller hâlâ tipik', 'Remaining papules still typically unchanged')]]),
+          ['positive', t('Neue abweichende Papel mit Blutung', 'Kanayan yeni farklı papül', 'New outlier papule with bleeding')]]),
       scene('s02', null, t('Die Gruppe ist unverändert. Eine neue Papel an der Schläfe wirkt glasiger und blutet nach dem Waschen.',
         'Grup aynı. Şakakta yeni bir papül daha camsı ve yıkamadan sonra kanıyor.',
         'The group is unchanged. A new papule on the temple looks glassier and bleeds after washing.'),

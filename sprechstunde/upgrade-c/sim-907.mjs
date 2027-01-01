@@ -201,15 +201,11 @@ export default visit({
     delayDays: 14,
     when: t('Kontrolle nach 2 Wochen', '2 hafta sonra kontrol', 'Review after 2 weeks'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Die Kortisoncreme wurde fortgesetzt. Die Hand schuppt weiter, die Füße sind unverändert.',
-        'Kortizon kreme devam edilmiş. El hâlâ soyuluyor, ayaklar aynı.',
-        'The corticosteroid cream was continued. The hand still scales, the feet are unchanged.'),
-        [['positive', t('Weiter Schuppung unter Kortison', 'Kortizon altında süren kepek', 'Ongoing scale on corticosteroid')],
-          ['negative', t('Füße unverändert', 'Ayaklar aynı', 'Feet unchanged')]]),
-      scene('s02', null, t('Kortison wurde gestoppt. Die Probenbefunde liegen vor.',
-        'Kortizon bırakılmış. Örnek sonuçları geldi.',
-        'Corticosteroid was stopped. The sample results are back.'),
-        [['positive', t('Probenbefunde vorhanden', 'Örnek sonuçları var', 'Sample results available')],
+      scene('s01', { picked: ['d02.a02'] }, t('Unter Kortison schuppt die Hand weiter. Die nachgeholten Proben von Hand, Füßen und Nägeln zeigen Trichophyton rubrum.', 'Kortizon altında el soyulmaya devam ediyor. Sonradan alınan el, ayak ve tırnak örnekleri Trichophyton rubrum gösteriyor.', 'On corticosteroid the hand keeps scaling. The samples taken later from hand, feet and nails show Trichophyton rubrum.'),
+        [['positive', t('Trichophyton rubrum an allen Stellen', 'Tüm yerlerde Trichophyton rubrum', 'Trichophyton rubrum at all sites')],
+          ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
+      scene('s02', null, t('Kortison wurde gestoppt. Die Proben von Hand, Füßen und Nägeln zeigen Trichophyton rubrum.', 'Kortizon bırakılmış. El, ayak ve tırnak örnekleri Trichophyton rubrum gösteriyor.', 'Corticosteroid was stopped. The samples from hand, feet and nails show Trichophyton rubrum.'),
+        [['positive', t('Trichophyton rubrum an allen Stellen', 'Tüm yerlerde Trichophyton rubrum', 'Trichophyton rubrum at all sites')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]])
     ]
   },

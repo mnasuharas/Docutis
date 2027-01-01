@@ -215,16 +215,12 @@ export default visit({
     delayDays: 2,
     when: t('Kontrolle nach 2 Tagen', '2 gün sonra kontrol', 'Review after 2 days'),
     scenes: [
-      scene('s01', { picked: ['d02.a04'] }, t('Es wurde nur eine topische Creme gegeben. Die Erosionen sind zahlreicher, das Wasserlassen brennt stärker.',
-        'Yalnızca topikal krem verilmiş. Erozyonlar çoğalmış, idrar daha çok yanıyor.',
-        'Only a topical cream was given. The erosions are more numerous, and passing urine burns more.'),
-        [['positive', t('Mehr Erosionen trotz Creme', 'Kreme rağmen daha çok erozyon', 'More erosions despite the cream')],
+      scene('s01', { picked: ['d02.a04'] }, t('Unter der Creme allein sind die Erosionen zahlreicher, das Wasserlassen brennt stärker. Der nachgeholte Abstrich zeigt HSV Typ 2, die Syphilis-Serologie ist negativ.', 'Yalnız krem altında erozyonlar çoğalmış, idrar daha çok yanıyor. Sonradan alınan sürüntü HSV tip 2 gösteriyor, sifiliz serolojisi negatif.', 'On the cream alone the erosions are more numerous and passing urine burns more. The swab taken later shows HSV type 2, syphilis serology is negative.'),
+        [['positive', t('HSV Typ 2 im Abstrich', 'Sürüntüde HSV tip 2', 'HSV type 2 in the swab')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
-      scene('s02', null, t('Der Abstrich wurde genommen. Die Erosionen sind etwas flacher. Der Befund liegt vor.',
-        'Sürüntü alınmış. Erozyonlar biraz daha yüzeyel. Sonuç geldi.',
-        'The swab was taken. The erosions are a little shallower. The result is back.'),
-        [['positive', t('Abstrichbefund vorhanden', 'Sürüntü sonucu var', 'Swab result available')],
-          ['negative', t('Kein Harnverhalt', 'İdrar retansiyonu yok', 'No urinary retention')]])
+      scene('s02', null, t('Die Erosionen sind etwas flacher. Der Abstrich zeigt HSV Typ 2, die Syphilis-Serologie ist negativ.', 'Erozyonlar biraz daha yüzeyel. Sürüntü HSV tip 2 gösteriyor, sifiliz serolojisi negatif.', 'The erosions are a little shallower. The swab shows HSV type 2, syphilis serology is negative.'),
+        [['positive', t('HSV Typ 2 im Abstrich', 'Sürüntüde HSV tip 2', 'HSV type 2 in the swab')],
+          ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]])
     ]
   },
   report: {

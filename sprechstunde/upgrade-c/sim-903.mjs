@@ -201,15 +201,11 @@ export default visit({
     delayDays: 3,
     when: t('Kontrolle nach 3 Tagen oder früher bei Verschlechterung', '3 gün sonra veya kötüleşmede daha erken kontrol', 'Review after 3 days or earlier if it worsens'),
     scenes: [
-      scene('s01', { picked: ['d02.a03'] }, t('Die Kontaktpersonen haben Antibiotika genommen. Der Ausschlag der Patientin ist unverändert.',
-        'Temaslılar antibiyotik almış. Hastanın döküntüsü aynı.',
-        'The contacts took antibiotics. The patient’s rash is unchanged.'),
-        [['positive', t('Unnötige Antibiotika bei Kontaktpersonen', 'Temaslılarda gereksiz antibiyotik', 'Unnecessary antibiotics in contacts')],
+      scene('s01', { picked: ['d02.a03'] }, t('Die Kontaktpersonen haben Antibiotika genommen. Der Ausschlag der Patientin ist trotzdem schlimmer, neue Pusteln sind dazugekommen.', 'Temaslılar antibiyotik almış. Buna rağmen hastanın döküntüsü kötüleşmiş, yeni püstüller eklenmiş.', 'The contacts took antibiotics. The patient’s rash is worse all the same, with new pustules.'),
+        [['positive', t('Mehr Pusteln als beim ersten Termin', 'İlk randevudakinden çok püstül', 'More pustules than at the first visit')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
-      scene('s02', null, t('Der Ausschlag ist etwas ruhiger. Die Patientin hat geduscht und den Badeanzug gewechselt.',
-        'Döküntü biraz sakinleşmiş. Hasta duş almış ve mayoyu değiştirmiş.',
-        'The rash is a little calmer. The patient showered and changed the swimsuit.'),
-        [['positive', t('Leichte Besserung', 'Hafif düzelme', 'Slight improvement')],
+      scene('s02', null, t('Die Patientin hat geduscht und den Badeanzug gewechselt. Der Ausschlag ist dennoch schlimmer, neue Pusteln sind dazugekommen.', 'Hasta duş almış ve mayoyu değiştirmiş. Yine de döküntü kötüleşmiş, yeni püstüller eklenmiş.', 'The patient showered and changed the swimsuit. The rash is worse nonetheless, with new pustules.'),
+        [['positive', t('Mehr Pusteln als beim ersten Termin', 'İlk randevudakinden çok püstül', 'More pustules than at the first visit')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]])
     ]
   },

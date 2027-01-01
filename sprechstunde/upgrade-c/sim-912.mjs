@@ -191,15 +191,11 @@ export default visit({
     delayDays: 10,
     when: t('Kontrolle nach 10 Tagen', '10 gün sonra kontrol', 'Review after 10 days'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Eine dritte gewöhnliche Kur wurde gegeben. Die Fistel nässt weiter.',
-        'Üçüncü olağan kür verilmiş. Fistül hâlâ sulanıyor.',
-        'A third ordinary course was given. The draining tract still weeps.'),
-        [['positive', t('Fistel trotz dritter Kur', 'Üçüncü küre rağmen fistül', 'Draining tract despite third course')],
+      scene('s01', { picked: ['d02.a02'] }, t('Trotz dritter Kur nässt die Fistel. Gewebe wurde nachgeholt, es wächst Mycobacterium abscessus. Der Resistenztest läuft.', 'Üçüncü küre rağmen fistül sulanıyor. Doku sonradan alınmış, Mycobacterium abscessus üremiş. Direnç testi sürüyor.', 'Despite a third course the sinus still weeps. Tissue was obtained later and grows Mycobacterium abscessus. Resistance testing is running.'),
+        [['positive', t('Mycobacterium abscessus in der Kultur', 'Kültürde Mycobacterium abscessus', 'Mycobacterium abscessus in culture')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
-      scene('s02', null, t('Gewebe wurde gewonnen, das Labor informiert. Der Probenbefund liegt vor.',
-        'Doku alınmış, laboratuvar bilgilendirilmiş. Örnek sonucu geldi.',
-        'Tissue was obtained and the laboratory informed. The sample result is back.'),
-        [['positive', t('Probenbefund vorhanden', 'Örnek sonucu var', 'Sample result available')],
+      scene('s02', null, t('Im Gewebe wächst Mycobacterium abscessus. Der Resistenztest läuft noch.', 'Dokuda Mycobacterium abscessus üremiş. Direnç testi sürüyor.', 'Mycobacterium abscessus is growing from the tissue. Resistance testing is still running.'),
+        [['positive', t('Mycobacterium abscessus in der Kultur', 'Kültürde Mycobacterium abscessus', 'Mycobacterium abscessus in culture')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]])
     ]
   },
