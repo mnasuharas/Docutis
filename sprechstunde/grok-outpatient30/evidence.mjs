@@ -1,0 +1,67 @@
+import { statements } from '../simulations/checks.mjs'
+import { v2Visits } from './index.mjs'
+
+export const publications = {
+  ac: { title: 'DDG S2k Therapie der Akne AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf', section: '12 week response, isotretinoin, spironolactone, acne tarda' },
+  fiiso: { title: 'Fachinformation Isotretinoin Weichkapseln', version: 'accessed 2027-01-01', url: 'https://www.ratiopharm.de/assets/products/de/label/Isotretinoin-ratiopharm%20Weichkapseln%20-%209.pdf?pzn=4478655', section: '4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids' },
+  fidoxy: { title: 'Fachinformation Doxycyclin 100 mg Tabletten', version: 'accessed 2027-01-01', url: 'https://www.fachinfo.de/fi/pdf/000659/doxy-m-ratiopharm-r-100-mg-200-mg-tabletten', section: '4.3 to 4.6 phototoxicity, pregnancy, isotretinoin' },
+  ro: { title: 'DDG S2k Rosazea AWMF 013-065', version: '3.0, 2022-01-28, valid to 2026-12-31, expired, no successor found on 2027-01-01', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf', section: 'papulopustular rosacea, ivermectin, doxycycline, combination' },
+  ha: { title: 'DDG S2k Handekzem AWMF 013-053', version: '2.0, 2023-02-23, valid to 2028-02-22', url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf', section: 'wet work, patch test after 3 months or treatment failure' },
+  ad: { title: 'S3 Atopische Dermatitis AWMF 013-027', version: '4.7, 2026-06-29, valid to 2028-06-15', url: 'https://dgaki.de/storage/38/013-027l_S3_Atopische-Dermatitis-AD-Neurodermitis-atopisches-Ekzem_2026-08_1.pdf', section: 'step care, proactive therapy, systemic treatment checklist' },
+  psl: { title: 'DDG S3 Therapie der Psoriasis vulgaris AWMF 013-001', version: '8.1, 2026-01-27, valid to 2030-07-22', url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-001l_S3_Therapie-Psoriasis-vulgaris_2025-08-komprimiert.pdf', section: 'upgrade criteria, PASI, DLQI, biologics, tuberculosis screening' },
+  onych: { title: 'S1 Onychomykose AWMF 013-003', version: '5.1, 2022-05-12, valid to 2027-04-30', url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-003k_S1_Onychomykose_2022-09_1.pdf', section: 'sampling, terbinafine, nail psoriasis differential, treatment failure' },
+  aa: { title: 'S3 Alopecia areata AWMF 013-104', version: '1.0, 2025-09-18, valid to 2030-09-17', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-104l_S3_Alopecia_areata_2026_lang.pdf', section: 'dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults' },
+  ls: { title: 'S3 Lichen sclerosus AWMF 013-105', version: '1.0, 2025-06-16, valid to 2030-06-15', url: 'https://www.lichensclerosus.de/custom/data/ckeditorfiles/Fachliteratur/Behandlungsleitlinie/013105lS3Lichensclerosus202506.pdf', section: 'biopsy if unclear, clobetasol, fingertip unit, follow-up' },
+  pru: { title: 'S2k chronischer Pruritus AWMF 013-048', version: '7.0, 2026-06-24, valid to 2031-06-23', url: 'https://derma.de/fileadmin/PDF-Dateien/013-048l_S2k_Diagnostik-Therapie-chronischer-Pruritus_2026-09_01.pdf', section: 'definition after 6 weeks, stepwise laboratory work-up, drug causes' },
+  ak: { title: 'S3 Aktinische Keratose und Plattenepithelkarzinom AWMF 032-022OL', version: '2.0, 2022-12-31, valid to 2027-12-30', url: 'https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Aktinische_Keratosen_und_PEK/Version_2/LL_Aktinische_Keratose_und_PEK_Langversion_2.0.pdf', section: 'field cancerization, actinic cheilitis, lesion-directed and field therapy' },
+  ucv: { title: 'S2k Ulcus cruris venosum AWMF 037-009', version: '4.1, 2024-01-22, valid to 2029-01-21', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/037-009l_S2k_Diagnostik-Therapie-Ulcus-cruris-venosum__2024-01.pdf', section: 'ABI before compression, compression as standard, contraindications' },
+  komp: { title: 'S2k Kompressionstherapie der Extremitaeten AWMF 037-005', version: '5.0, 2026-05-28', url: 'https://www.diewundzentrale.com/fileadmin/files/pdf/S2k_Kompressionstherapie-der-Extremitaeten_2026.pdf', section: 'ulcer compression about 40 mmHg, ABI 0.6 to 0.8 lite systems' },
+  ur: { title: 'International urticaria guideline Allergy 2026', version: '2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13466004/', section: 'chronic after 6 weeks, second generation antihistamine, updosing, omalizumab' },
+  hair: { title: 'BAD Telogen effluvium patient information', version: '2025-10', url: 'https://cdn.bad.org.uk/uploads/2021/12/14161411/Telogen-effluvium-PIL-Oct-2025.pdf', section: 'trigger timing and expected recovery' },
+  tricho: { title: 'Rakowska trichoscopy in female androgenic alopecia', version: '2009', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2938574/', section: 'diameter diversity and miniaturisation' },
+  tinea: { title: 'DermNet Tinea faciei and tinea incognito', version: 'clinical reading, accessed 2027-01-01', url: 'https://dermnetnz.org/topics/tinea-incognito', section: 'steroid modified face, scrapings after stopping cream' },
+  mel: { title: 'DermNet Melasma', version: 'updated 2025-12, accessed 2027-01-01', url: 'https://dermnetnz.org/topics/melasma', section: 'photoprotection, slow response, relapse, realistic goals' },
+  ace: { title: 'DermNet ACE inhibitor induced angioedema', version: 'clinical reading, accessed 2027-01-01', url: 'https://dermnetnz.org/topics/ace-inhibitor-induced-angioedema', section: 'swelling without itch or wheals, stop the drug, airway risk' },
+  ke: { title: 'S1 Kontaktekzem AWMF 013-055', version: '2021-09-10, valid to 2026-08-31, expired, S2k revision registered 2026-07-24', url: 'https://www.verwaltung.awmf.org/leitlinien/detail/ll/013-055.html', section: 'register entry, diagnosis and patch testing' },
+  epi: { title: 'S3 Epikutantest AWMF 013-018', version: '2019-03-20, valid to 2024-03-19, expired, revision planned to 2028-12-31', url: 'https://www.verwaltung.awmf.org/leitlinien/detail/ll/013-018.html', section: 'register entry, indication and standardised patch testing' },
+  hs: { title: 'S2k Hidradenitis suppurativa AWMF 013-012', version: '6.0, 2024-05-01, valid to 2029-04-30', url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-012l_S2k_Therapie-Hidradenitis-suppurativa-Acne-inversa_2024-08-F.pdf', section: 'used only as differential for recurrent nodules' }
+}
+
+export const matrix = Object.fromEntries(
+  Array.from({ length: 30 }, (_, i) => {
+    const id = 'sim-' + (921 + i)
+    const map = {
+      'sim-921': ['ac'], 'sim-922': ['ac', 'fiiso'], 'sim-923': ['ac', 'fiiso', 'fidoxy'],
+      'sim-924': ['ac'], 'sim-925': ['tinea'], 'sim-926': ['ro', 'fidoxy'],
+      'sim-927': ['ha', 'psl'], 'sim-928': ['ha', 'ke', 'epi'], 'sim-929': ['ha'],
+      'sim-930': ['ad'], 'sim-931': ['ad'], 'sim-932': ['ke', 'epi', 'ad'],
+      'sim-933': ['hair'], 'sim-934': ['tricho'], 'sim-935': ['aa'],
+      'sim-936': ['aa'], 'sim-937': ['onych'], 'sim-938': ['onych', 'psl'],
+      'sim-939': ['ace', 'ur'], 'sim-940': ['pru'], 'sim-941': ['psl'],
+      'sim-942': ['psl'], 'sim-943': ['psl'], 'sim-944': ['hs'],
+      'sim-945': ['ls'], 'sim-946': ['mel'], 'sim-947': ['fidoxy'],
+      'sim-948': ['ak'], 'sim-949': ['ak'], 'sim-950': ['ucv', 'komp']
+    }
+    return [id, map[id]]
+  })
+)
+
+const untilOf = version => version.match(/valid to (\S+)/)?.[1] ?? null
+
+export function references(id, today = '2027-01-01') {
+  const keys = matrix[id]
+  if (!keys) throw Error('Unknown visit ' + id)
+  const visit = v2Visits.find(v => v.id === id)
+  const citations = Object.values(statements(visit)).flatMap(s => s.refs)
+  return keys.map(key => {
+    const pub = publications[key]
+    if (!pub) throw Error('Unknown source ' + key)
+    const until = untilOf(pub.version)
+    const expired = /expired|historical|under review|not yet replaced/i.test(pub.version) || (until ? until < today : false)
+    return {
+      id: key, key, title: pub.title, version: pub.version, url: pub.url, section: pub.section,
+      places: [...new Set([pub.section, ...citations.filter(([k]) => k === key).map(([, place]) => place)])],
+      validity: until || expired ? { until: until ?? null, expired } : null
+    }
+  })
+}
