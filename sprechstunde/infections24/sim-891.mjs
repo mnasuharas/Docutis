@@ -414,6 +414,10 @@ export default {
         basis: "guideline",
         refs: [
           [
+            "strep",
+            "SSSS"
+          ],
+          [
             "sau",
             "Impetigo and SSSS"
           ]
@@ -470,12 +474,16 @@ export default {
       grade: "supported",
       why: {
         text: {
-          de: "Ein Abstrich kann den Erreger zeigen. Er darf die sofortige Versorgung nicht verzögern.",
-          tr: "Sürüntü etkeni gösterebilir. Acil bakımı geciktirmemelidir.",
-          en: "A swab can show the organism. It must not delay immediate care."
+          de: "Blasen sind hier meist steril. Ergiebiger sind Nase, Rachen, Bindehaut und die Haut um Mund und After. Der Abstrich darf die Versorgung nicht verzögern.",
+          tr: "Büller burada çoğunlukla sterildir. Burun, boğaz, konjonktiva ile ağız ve anüs çevresi daha verimlidir. Sürüntü bakımı geciktirmemelidir.",
+          en: "Blisters are mostly sterile here. Nose, throat, conjunctiva and the skin around mouth and anus yield more. The swab must not delay care."
         },
         basis: "guideline",
         refs: [
+          [
+            "ssk",
+            "Introduction"
+          ],
           [
             "sau",
             "Impetigo and SSSS"
@@ -581,6 +589,10 @@ export default {
             basis: "guideline",
             refs: [
               [
+                "ssk",
+                "Introduction"
+              ],
+              [
                 "sau",
                 "Impetigo and SSSS"
               ]
@@ -626,6 +638,10 @@ export default {
             },
             basis: "guideline",
             refs: [
+              [
+                "strep",
+                "SSSS"
+              ],
               [
                 "sau",
                 "Impetigo and SSSS"
@@ -690,6 +706,14 @@ export default {
             basis: "guideline",
             refs: [
               [
+                "strep",
+                "SSSS"
+              ],
+              [
+                "ssk",
+                "Introduction"
+              ],
+              [
                 "sau",
                 "Impetigo and SSSS"
               ]
@@ -712,6 +736,10 @@ export default {
             },
             basis: "guideline",
             refs: [
+              [
+                "strep",
+                "SSSS"
+              ],
               [
                 "sau",
                 "Impetigo and SSSS"
@@ -1050,6 +1078,10 @@ export default {
       },
       basis: "guideline",
       refs: [
+        [
+          "ssk",
+          "Introduction"
+        ],
         [
           "sau",
           "Impetigo and SSSS"

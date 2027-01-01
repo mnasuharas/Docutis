@@ -57,6 +57,10 @@ export default {
         basis: "guideline",
         refs: [
           [
+            "strep",
+            "Impetigo"
+          ],
+          [
             "sau",
             "Impetigo and SSSS"
           ]
@@ -585,6 +589,10 @@ export default {
             basis: "guideline",
             refs: [
               [
+                "strep",
+                "Impetigo"
+              ],
+              [
                 "sau",
                 "Impetigo and SSSS"
               ]
@@ -683,6 +691,10 @@ export default {
             },
             basis: "guideline",
             refs: [
+              [
+                "strep",
+                "Impetigo"
+              ],
               [
                 "sau",
                 "Impetigo and SSSS"

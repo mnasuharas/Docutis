@@ -13,6 +13,12 @@ export const publications = {
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7893616/',
     section: 'SSSS and impetigo'
   },
+  ssk: {
+    title: 'Staphylococcal scalded skin syndrome in a tertiary paediatric hospital over 11 years · Children (Basel)',
+    version: '2026',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13406476/',
+    section: 'Introduction'
+  },
   idsa: {
     title: 'IDSA · Skin and soft tissue infections guideline',
     version: '2014',
