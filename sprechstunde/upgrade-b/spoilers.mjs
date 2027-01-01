@@ -7,7 +7,7 @@ export const spoilers = {
   'sim-804': /erythrasm|eritrazm|corynebact|porphyrin|porfirin|coral|koralle|mercan/i,
   'sim-805': /pernio|perniyo|frostbeul|chilblain|raynaud/i,
   'sim-806': /raynaud|skleros|sklerod|scleros|scleroderm|skleroz/i,
-  'sim-807': /lichtdermat|light eruption|ışık erüp|solar|lupus/i,
+  'sim-807': /lichtdermat|light eruption|ışık erüp|solar/i,
   'sim-808': /herp|HSV|\bvir(?:us|al|ol)/i,
   'sim-809': /sporot|mykobakt|mikobakt|mycobact|marinum|nokard|nocard/i,
   'sim-810': /granulom|granülom|melano|krebs|kanser|cancer/i,

@@ -19,6 +19,8 @@ export const publications = {
   uerc: { title: 'Erythrasma, pathogenesis and diagnostic challenges · Cureus · PMID 39350848', version: '2024', url: pmc(11441456) },
   uclo: { title: 'Fachinformation · Clotrimazol 10 mg/g Creme', version: '2023-08', url: 'https://www.fachinfo.de/fi/pdf/021237/antimykal-10-mg-g-creme' },
   uter: { title: 'Fachinformation · Terbinafinhydrochlorid 10 mg/g Creme', version: '2025-04', url: 'https://www.fachinfo.de/fi/pdf/013626' },
+  usjw: { title: 'Fachinformation · Johanniskraut-Trockenextrakt 900 mg Filmtabletten', version: '2026-07', url: 'https://www.fachinfo.de/fi/pdf/022338/laif-r-900-balance' },
+  usim: { title: 'Fachinformation · Simvastatin Filmtabletten', version: '2026-04', url: 'https://www.fachinfo.de/fi/pdf/024425/simvastatin-dura-filmtabletten' },
   uchl: { title: 'DermNet · Chilblains', version: '2026-05-26', url: dermnet('chilblains') },
   uche: { title: 'Acrocyanosis and erythema pernio, case and work-up · J Prim Care Community Health · PMID 37335086', version: '2023', url: pmc(10286157) },
   uray: { title: 'Raynaud’s phenomenon, update on pathogenesis, work-up and treatment · Vasc Specialist Int · PMID 39040029', version: '2024', url: pmc(11266082) },
