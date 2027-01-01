@@ -38,7 +38,7 @@ Scope: the 38 medication and safety fields in 29 visits whose citations were all
 
 | Visit | Result |
 |---|---|
-| 802 | Watching the child is `conditional`, no longer `incomplete`. Ivermectin offered for itch in confirmed pregnancy is `incomplete`, no longer `unsafe`, because guideline and product information differ. Treatment of the child is agreed with the paediatrician |
+| 802 | Chosen by the product owner on 2027-01-01, not a formal approval: watching the child with itch relief, advice on infection and a booked review is `conditional`. Topical albendazole stays preferred, marked off-label with limited evidence. Ivermectin for itch alone in this pregnancy is `unsafe`, because the balance of benefit and risk is unfavourable. The exception in the product information (4.6, clearly necessary) is kept |
 | 808 | Dose of aciclovir is set by the hospital according to kidney function |
 | 872 | The learner supports early combination treatment. Rheumatology and pulmonology choose the drugs |
 | 873 | Nephrology decides on dose and dialysis. The pace of the prednisolone reduction is settled with the centre |

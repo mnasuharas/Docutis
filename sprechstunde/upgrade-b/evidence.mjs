@@ -12,6 +12,7 @@ export const publications = {
   upkg: { title: 'Chronic-relapsing pitted keratolysis and glycopyrronium cream, 2 cases · Case Rep Dermatol · PMID 39980870', version: '2024', url: pmc(11666262) },
   uhyp: { title: 'AWMF 013-059 · S1 Primäre Hyperhidrose', version: '2023-07, valid to 2028-02-18', url: awmf('013-059l_S1_Definition-Therapie-primaeren-Hyperhidrose_2023-07.pdf') },
   uclm: { title: 'S1-Leitlinie · Kutane Larva migrans · GMS Infect Dis', version: '2014, no newer German version found', url: 'https://books.publisso.de/en/journals/id/volume2/id000011' },
+  ucmo: { title: 'Albendazole ointment for cutaneous larva migrans in pregnancy, 2 cases · Trans R Soc Trop Med Hyg · PMID 42852478, abstract only', version: '2026', url: 'https://pubmed.ncbi.nlm.nih.gov/42852478/' },
   uprc: { title: 'Fachinformation · Prednicarbat 2,5 mg/g Creme', version: '2024-05', url: 'https://www.fachinfo.de/fi/pdf/008313' },
   uhyc: { title: 'Fachinformation · Hydrocortison 1 % Salbe', version: '2026-02', url: 'https://www.fachinfo.de/fi/detail/006443/hydrocutan-salbe-1' },
   uedf: { title: 'European Dermatology Forum · S3 guideline on topical corticosteroids in pregnancy', version: '2016, valid to 2019-06-30', url: 'https://guidelines.edf.one//uploads/attachments/cl263qnki00mflajn1mt64gok-topical-corticosteroids-in-pregnancy-2016-gl.pdf' },

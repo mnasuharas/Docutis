@@ -197,10 +197,15 @@ test('hospital treatment stays with the specialties that give it', async () => {
   every((await anyVisit(889)).steps.find(s => s.id === 'd04').prompt ?? (await anyVisit(889)).steps.find(s => s.id === 'd04').question, { de: /Brief an die Neurologie/, tr: /mektup/, en: /letter to neurology/ })
 })
 
-test('802 and 914 do not grade a defensible choice as dangerous', async () => {
+test('802 and 914 grade by this patient and not by a blanket ban', async () => {
   const larva = await anyVisit(802), warts = await anyVisit(914)
   assert.equal(option(larva, 'd03', 'a03').grade, 'conditional')
-  assert.equal(option(larva, 'd04', 'a02').grade, 'incomplete')
+  // for itch alone the balance is unfavourable, but the exception of the product information stays and no human teratogenicity is claimed
+  const tablet = option(larva, 'd04', 'a02')
+  assert.equal(tablet.grade, 'unsafe')
+  every(tablet.why, { de: /Nutzen und Risiko.*eindeutig erforderlich/, tr: /yarar risk dengesi olumsuz.*açıkça gerekliyse/, en: /benefit and risk.*clearly necessary/ })
+  for (const x of [tablet.why, larva.report.medication, larva.report.safety[0]]) assert.doesNotMatch(JSON.stringify(x.text), /kontraindiziert|kontrendike|contraindicated|teratogen/i)
+  every(option(larva, 'd03', 'a01').why, { de: /außerhalb der Zulassung.*begrenzten Belegen/, tr: /endikasyon dışı.*kanıtı sınırlı/, en: /off-label.*evidence is limited/ })
   assert.equal(option(larva, 'd02', 'a02').grade, 'unsafe')
   assert.equal(option(warts, 'd04', 'a04').grade, 'incomplete')
   // the product information advises against it in pregnancy but does not list a contraindication
