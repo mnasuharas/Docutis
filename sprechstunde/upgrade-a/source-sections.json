@@ -304,7 +304,8 @@
   "Footnotes",
   "REFERENCES",
   "Associated Data",
-  "Associated Data > Supplementary Materials"
+  "Associated Data > Supplementary Materials",
+  "Introduction"
  ],
  "uDmSkin": [
   "Abstract",
@@ -380,7 +381,8 @@
   "REFERENCES",
   "Associated Data",
   "Associated Data > Supplementary Materials",
-  "Associated Data > Data Availability Statement"
+  "Associated Data > Data Availability Statement",
+  "Introduction"
  ],
  "uUvDd": [
   "Abstract",
@@ -893,7 +895,8 @@
  "uLysis": [
   "Abstract",
   "Ethics Statement",
-  "Conflicts of Interest"
+  "Conflicts of Interest",
+  "Introduction"
  ],
  "uNumRev": [
   "Abstract",
