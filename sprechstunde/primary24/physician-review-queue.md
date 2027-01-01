@@ -8,8 +8,8 @@ Bu paketteki öteki vakalar (827 ile 844) bu turda değişmedi ve burada yer alm
 
 | No | Vaka | Metindeki seçim | Neden size soruluyor |
 | --- | --- | --- | --- |
-| R1 | sim-821 | Bebekte büyüyen göz kapağı hemanjiyomu: aynı gün göz kliniği, propranolol 1 mg/kg ile yalnız gözetimde, 3 mg/kg’a kadar, 6 ay | Alman kılavuzunun gözden geçirilmesi Ekim 2023’te bekleniyordu. Ürün bilgisi Mayıs 2026 |
-| R2 | sim-822 | Rozaseli hastada ışığa duyarlı ağrılı kırmızı göz: keratit şüphesi, hemen göz acili, araç kullanmadan, eski steroidli damla yok | Hafta sonu nöbet yolu yerel olarak belirlenmeli |
+| R1 | sim-821 | Bebekte büyüyen göz kapağı hemanjiyomu: aynı gün çocuk göz hekimi veya göz kliniği, kapak tümüyle kapanırsa hemen, propranolol 1 mg/kg ile yalnız deneyimli merkezde ve gözetimde, 3 mg/kg’a kadar, 6 ay | Alman kılavuzunun gözden geçirilmesi Ekim 2023’te bekleniyordu. Ürün bilgisi Mayıs 2026 |
+| R2 | sim-822 | Rozaseli hastada ışığa duyarlı ağrılı kırmızı göz: keratit şüphesi, hemen nöbetçi göz hekimi veya göz kliniği, araç kullanmadan, eski steroidli damla yok | Hafta sonu nöbet yolu yerel olarak belirlenmeli |
 | R3 | sim-823 | Büyüyen derin yumuşak doku kitlesi: kesme yok, bu hafta ultrason, biyopsiden önce tümör merkezi ve MR | Süre NICE önerisi, Alman S3 kılavuzunun görüntüleme bölümü okunamadı |
 | R4 | sim-824 | Sağlam deride kaşıntı: aynı gün kan, koyu idrarda aynı gün dahiliye ve safra yolu ultrasonu | Sonucu kimin okuyacağı kurum kuralı ister |
 | R5 | sim-826 | Ergende sebase nevüs üstünde yeni nodül: bir hafta içinde doku, kalan alan sonra | Parça biyopsi mi tüm çıkarma mı, cerrahın kararı |
@@ -31,6 +31,17 @@ Bu paketteki öteki vakalar (827 ile 844) bu turda değişmedi ve burada yer alm
 | P10 | sim-825 | Hedef değerler ve gebelik isteğinde statin kullanımı güncel kılavuzdan hekimce doğrulanmalı. |
 | P11 | sim-826 | Nodülden parça mı, yoksa hemen tüm plak mı: buna boyut ve kafa derisi gerginliğine göre ameliyatı yapan uzman karar verir. |
 | P12 | sim-826 | 14 yaşındaki gencin ve ebeveyninin onamı kurum kurallarına göre belgelenmeli. |
+
+## 3. Editoryal öneriler, 1 Ocak 2027
+
+Bunlar proje sahibi Murat’ın editoryal önerileridir, klinik yayın onayı değildir. Her biri güncel ürün bilgisi ve açılabilen birincil kaynaklarla ayrıca karşılaştırıldı. Aşağıdaki soruların hepsi açık kalır, hiçbir vaka `clinician review required` durumundan çıkmaz.
+
+| No | Öneri | Kaynaklar ne diyor | Metindeki sonuç | Durum |
+| --- | --- | --- | --- | --- |
+| R1, sim-821 | Aynı gün telefonla düzenlenen çocuk göz hekimi veya göz kliniği, görme aksı kapanıyorsa hemen | Destekliyor: AAP kılavuzu ve AWMF 006-100. Saat cinsinden süre vermiyorlar | Seçenek ve geri bildirim güncellendi | Açık |
+| R1, sim-821 | Propranolol uygun merkezde, gözetimde | Destekliyor: ürün bilgisi 4.2 deneyimli hekim ve acile müdahale edebilen klinik ortam ister, 4.4 ilk dozdan sonra en az 2 saat izlem | Merkez koşulu eklendi | Açık |
+| R2, sim-822 | Hemen göz acili, kendisi araç kullanmasın, eski steroidli damla yok | Destekliyor: NHS, kırmızı göz ve konjonktivit derlemesi. Araç kullanma uyarısı klinik değerlendirmedir | Seçeneğin adı nöbetçi göz hizmetini de anıyor | Açık |
+| R2, sim-822 | Mesai dışında nöbetçi hizmet, hastane adı yok | Yerel bilgi, kaynakla doğrulanamaz | Hiçbir hastane adı yok, önce telefonla sormak yazıyor | Açık |
 
 ## Yanıt biçimi
 

@@ -25,10 +25,12 @@ Yanlış öğrenilirse hastaya zarar verebilecek noktalar. Karar sütunu hekim i
 **Süresi dolmuş**
 
 - S3 melanom kılavuzu 3.3, 31.07.2025’e kadar geçerliydi (718). Uygulama bunu tartışma bölümünde gösterir.
+- EADO, EDF ve EORTC melanom kılavuzu 2024, kendi metnine göre 2026 sonuna kadar geçerliydi (718). 1 Ocak 2027’de o da süresi dolmuş olarak işaretli.
 
 **Çelişen**
 
-- Tırnak melanomunda ampütasyon: S3 kılavuzu kemik veya eklem tutulumunda, uluslararası uzman paneli 1 mm üstü kalınlıkta (718).
+- Tırnak melanomunda ampütasyon: S3 kılavuzu kemik veya eklem tutulumunda, uluslararası uzman paneli 1 mm üstü kalınlıkta, EADO 2024 kenar kontrollü cerrahiyi seçenek olarak anıyor (718).
+- El ve ayakta eksizyon sınırı: uzman paneli erken tırnak melanomunda 6 mm, EADO 2024 çoğunlukla en az 1 cm, ESMO işlev için daha dar sınırı kabul ediyor (718).
 - İmmünfloresan biyopsisinin uzaklığı: en çok 1 cm veya 1 ila 2 cm (705, 714).
 - Dermatomiyozitte akciğer taraması: ACR/CHEST ile İngiliz kılavuzu BT’ye farklı ağırlık verir (703).
 - *M. marinum*: resimdeki olgu tek ilaçla iyileşmiş, Alman serisi iki ilaç kullanmış (781).
@@ -163,7 +165,7 @@ Uygulamada olgunun sonunda da görünür.
 
 **sim-718**
 
-- S3 melanom kılavuzu 3.3, 31.07.2025’e kadar geçerliydi. 01.01.2027’de daha yeni bir sürüm bulunamadı.
+- S3 melanom kılavuzu 3.3, 31.07.2025’e kadar geçerliydi. 01.01.2027’de daha yeni bir sürüm bulunamadı. 2024 tarihli Avrupa kılavuzu da geçerliliğini 2026 sonuna kadar veriyor.
 - Biyopsi için iki hafta klinik bir ölçüttür, okunan bir kaynağın koşulu değildir.
 
 **sim-781**
@@ -190,3 +192,11 @@ Uygulamada olgunun sonunda da görünür.
 ## 8. Dil
 
 Almanca, Türkçe ve İngilizce metinler aynı anda yazıldı. Ana dili konuşan bir hekim özellikle hasta sözlerini ve Türkçe terimleri okumalı.
+
+## 9. Editoryal öneriler, 1 Ocak 2027
+
+Bunlar proje sahibi Murat’ın editoryal önerileridir, klinik yayın onayı değildir. Her biri güncel ürün bilgisi ve açılabilen birincil kaynaklarla ayrıca karşılaştırıldı. Aşağıdaki soruların hepsi açık kalır, hiçbir vaka `clinician review required` durumundan çıkmaz.
+
+| No | Öneri | Kaynaklar ne diyor | Metindeki sonuç | Durum |
+| --- | --- | --- | --- | --- |
+| sim-718 | S3 3.3’ü tarihsel statüyle koru, EADO, ESMO ve diğer kaynaklarla karşılaştır | Matriks biyopsisi ve doku tanısı hepsiyle bağdaşır. Ampütasyon ve sınırda kaynaklar çelişiyor (bölüm 2). ESMO tırnağı ayrıca ele almıyor | Çelişkiler ayrıntıda, süresi dolan iki kılavuz işaretli | Açık |

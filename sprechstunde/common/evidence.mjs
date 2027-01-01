@@ -346,6 +346,62 @@ export const evidence =
       "section": "S. 17 f., 34 bis 37",
       "scope": "Activity by IHS4, surgery by Hurley, licensed biologics and off-label status. Read in part."
     },
+    "pcm": {
+      "title": "DE Fachinformation · Paracetamol 500 mg Tabletten",
+      "version": "2025-01",
+      "url": "https://www.fachinfo.de/pdf/022629",
+      "section": "§4.2",
+      "scope": "Adults: 500 mg every 6 hours at a GFR of 10 to 50 mL/min."
+    },
+    "gbp": {
+      "title": "DE Fachinformation · Gabapentin 100 mg Hartkapseln",
+      "version": "2026-01",
+      "url": "https://fachinfo.de/pdf/006833",
+      "section": "§4.2, Table 2; §§4.4, 4.5",
+      "scope": "Renal dose table for adults, respiratory depression, falls and combination with opioids. Licensed for peripheral neuropathic pain, acute zoster pain is not named."
+    },
+    "til": {
+      "title": "DE Fachinformation · Tilidin und Naloxon Retardtabletten",
+      "version": "2020-09",
+      "url": "https://fachinfo.de/fi/pdf/009605/tilidin-ratiopharm-plus-retardtabletten",
+      "section": "§§4.1, 4.2, 4.4",
+      "scope": "Severe pain, lower starting dose without previous opioids, no change for impaired kidneys."
+    },
+    "lon": {
+      "title": "Praxiswerkzeug zur S3-Leitlinie LONTS · Opioidhaltige Analgetika bei Niereninsuffizienz",
+      "version": "2019-08-19",
+      "url": "https://www.schmerzgesellschaft.de/fileadmin/2019/lonts/Praxiswerkzeug_-_Opioidhaltige__Analgetika_bei_Niereninsuffizienz.pdf",
+      "section": "nicht-dialysepflichtige Niereninsuffizienz",
+      "scope": "Advises a lower dose or longer interval for tilidine, unlike the product information."
+    },
+    "dwo": {
+      "title": "Oxycodone and gabapentin for acute pain in herpes zoster, randomised trial · Pain · PMID 19195785, abstract only",
+      "version": "2009",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19195785/",
+      "section": "Abstract",
+      "scope": "87 participants aged 50 or older. Pain relief, side effects and withdrawals."
+    },
+    "gck": {
+      "title": "Starting dose of gabapentinoids in older adults with kidney disease, cohort · Am J Kidney Dis · PMID 34979160, abstract only",
+      "version": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34979160/",
+      "section": "Abstract",
+      "scope": "30-day risk of falls, confusion and respiratory depression by starting dose."
+    },
+    "ead": {
+      "title": "EADO, EDF and EORTC · Melanoma guideline, part 2, treatment, update 2024 · Eur J Cancer · PMID 39709737",
+      "version": "2025, valid to 2026-12-31",
+      "url": "https://iris.unimo.it/retrieve/d526b181-179a-4eb9-b80a-00a8add8f9dc/1-s2.0-S095980492401760X-main%20%281%29.pdf",
+      "section": "pp. 3, 4",
+      "scope": "Diagnostic excision with a margin of 1 to 3 mm, no blind destructive treatment, sentinel node."
+    },
+    "esm": {
+      "title": "ESMO · Cutaneous melanoma guideline · Ann Oncol · PMID 39550033",
+      "version": "2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/",
+      "section": "Treatment of localised melanoma",
+      "scope": "Re-excision margins by thickness."
+    },
     "zos": {
       "title": "AWMF 013-023 · S2k Zoster und Postzosterneuralgie",
       "version": "2019-05, valid to 2024-05-23",
@@ -468,6 +524,12 @@ export const evidence =
     ],
     "sim-728": [
       "clinical728",
+      "dwo",
+      "gbp",
+      "gck",
+      "lon",
+      "pcm",
+      "til",
       "val",
       "vzc",
       "zos"
@@ -554,6 +616,8 @@ export const evidence =
     ],
     "sim-744": [
       "clinical744",
+      "ead",
+      "esm",
       "mel"
     ]
   }

@@ -78,5 +78,7 @@ export const publications = {
   fiKeto: { title: 'Fachinformation · Ketoconazol 2 % Shampoo', version: '2021-02', url: 'https://www.fachinfo.de/fi/pdf/014583', read: 'label' },
   uRki: { title: 'RKI-Ratgeber Syphilis', version: '2020-11-12', url: 'https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_Syphilis.html', read: 'web' },
   uNice: { title: 'NICE guideline NG141, cellulitis and erysipelas', version: '2019', url: 'https://www.nice.org.uk/guidance/ng141/chapter/Recommendations', read: 'web' },
-  uMel: { title: 'S3-Leitlinie Melanom · AWMF 032-024OL', version: 'Version 3.3, 07/2020, valid to 2025-07-31', url: 'https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Melanom/Melanom_Version_3/LL_Melanom_Langversion_3.3.pdf', read: 'pages' }
+  uMel: { title: 'S3-Leitlinie Melanom · AWMF 032-024OL', version: 'Version 3.3, 07/2020, valid to 2025-07-31', url: 'https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/Melanom/Melanom_Version_3/LL_Melanom_Langversion_3.3.pdf', read: 'pages' },
+  uEado: { title: 'EADO, EDF and EORTC · Melanoma guideline, part 2, treatment, update 2024 · Eur J Cancer · PMID 39709737', version: '2025, valid to 2026-12-31', url: 'https://iris.unimo.it/retrieve/d526b181-179a-4eb9-b80a-00a8add8f9dc/1-s2.0-S095980492401760X-main%20%281%29.pdf', doi: '10.1016/j.ejca.2024.115153', read: 'pages' },
+  uEsmo: { title: 'ESMO · Cutaneous melanoma guideline · Ann Oncol · PMID 39550033', version: '2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/', doi: '10.1016/j.annonc.2024.11.006', read: 'full' }
 }

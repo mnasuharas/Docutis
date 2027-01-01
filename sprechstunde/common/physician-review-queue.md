@@ -6,9 +6,9 @@
 
 | No | Vaka | Metindeki seçim | Neden size soruluyor |
 | --- | --- | --- | --- |
-| S1 | sim-744 | Yaşlı hastada seboreik keratoz görünümlü ama kuşkulu lezyon: dondurma yok, önce tam çıkarma ve histoloji | Dar sınırla çıkarma, bu hafta. Dayanak S3 melanom kılavuzu 3.3, geçerliliği 31.07.2025’te bitti |
+| S1 | sim-744 | Yaşlı hastada seboreik keratoz görünümlü ama kuşkulu lezyon: dondurma yok, önce tam çıkarma ve histoloji | Dar sınırla (1 ile 3 mm) çıkarma, bu hafta. Dayanak ESMO ve EADO 2024. S3 melanom kılavuzu 3.3’ün geçerliliği 31.07.2025’te, EADO 2024’ünki 31.12.2026’da bitti |
 | S2 | sim-743 | Sabit ilaç erüpsiyonu: ibuprofen kesilir, alerji kartı, yerine parasetamol, öteki ağrı kesiciler ancak testten sonra | Teste dek 6 hafta kaynaksız. Metamizolle eski ürtiker öyküsü de var |
-| S3 | sim-728 | Zona, klirens 42 ml/dk: valasiklovir günde 2 kez 1000 mg, 7 gün, NSAİİ yok | Ağrıda sonraki basamak (düşük doz opioid veya gabapentin) kaynaksız |
+| S3 | sim-728 | Zona, klirens 42 ml/dk: valasiklovir günde 2 kez 1000 mg, 7 gün, NSAİİ yok | Ağrıda sonraki basamak: düzenli parasetamol üstüne gabapentin 3 kez 100 mg veya kısa süre opioid. Gabapentin için akut zona verisi zayıf |
 | S4 | sim-729 | Parmakta uçuk (herpetik dolama): kesilmez, valasiklovir günde 2 kez 500 mg, 5 gün, yara kuruyana dek hastayla temas yok | Ara süresi ve sürekli koruma eşiği kılavuzla desteklenmiyor |
 | S5 | sim-734 | Nakilli hastada skuamöz hücreli karsinom: aynı gün derin biyopsi, günler içinde tümör merkezi, ilaçlar yalnız nakil ekibiyle değişir | Milimetre cinsinden sınır verilmedi, kılavuzun o bölümü okunmadı |
 | S6 | sim-741 | Pityriasis rosea: yeni partner nedeniyle sifiliz serolojisi önerilir, gebelik sorulur | Erken gebelik için okunan hiçbir kılavuz yol göstermiyor. Seroloji penceresi doğrulanmadı |
@@ -35,7 +35,7 @@
 | C12 | sim-726 | Kümelenmede bildirim yolu ve belgenin biçimi sağlık dairesine göre değişir. |
 | C13 | sim-727 | Kaçıncı nüksten sonra dekolonizasyon gerektiği burada okunan kaynaklarda yok. |
 | C14 | sim-727 | Klorheksidinli yıkamanın yoğunluğu ve bekleme süresi seçilen ürüne göredir. |
-| C15 | sim-728 | Klirens 42 ml/dk civarındayken ağrı kesicinin seçimi ve dozu hekimce belirlenmelidir. |
+| C15 | sim-728 | Klirens 42 ml/dk civarındayken gabapentin mi, kısa süre opioid mi, hangi dozda: hekimce belirlenmelidir. Kaynaklar iki yolu da ancak kısmen destekliyor, zona kılavuzunun süresi de Mayıs 2024’te doldu. Böbrek hastasında tilidin azaltılmalı mı, ürün bilgisi ve Alman uygulama aracı farklı yanıtlıyor. |
 | C16 | sim-728 | Hastalıkla aşı arasındaki süre burada STIKO kaynağından doğrulanmadı. |
 | C17 | sim-729 | Parmakta yılda kaç ataktan sonra sürekli koruma gerektiği burada okunan bir kılavuzla desteklenmiyor. |
 | C18 | sim-729 | Hasta temasına ne kadar ara verileceğini işyeri hekimi belirler, sabit bir süre bulunmadı. |
@@ -67,7 +67,7 @@
 | C44 | sim-742 | Geçirilmiş depresyondan sonra finasterid: uyarı mektubu dikkat çekiyor ama yasaklamıyor. Değerlendirme hekim onayı ister. |
 | C45 | sim-743 | Gelecekte hangi ağrı kesiciyi güvenle alabileceği ancak alerji testiyle belirlenir. |
 | C46 | sim-743 | Teste dek yaklaşık 6 haftalık süre yaygın bir değerdir, burada kılavuzdan doğrulanmadı. |
-| C47 | sim-744 | Tanısal eksizyon ve yeniden eksizyon sınırı güncel Alman kılavuzundan doğrulanmalı. Son sürüm 31.07.2025’e dek geçerliydi. |
+| C47 | sim-744 | Tanısal eksizyon ve yeniden eksizyon sınırı güncel Alman kılavuzundan doğrulanmalı. Son sürüm 3.3, 31.07.2025’e dek geçerliydi. Buradaki sayılar ESMO’dan ve geçerliliğini yalnız 2026 sonuna kadar veren 2024 Avrupa kılavuzundan. |
 | C48 | sim-744 | Histoloji sonucunun ne kadar süreceği laboratuvara bağlıdır. |
 
 ## 3. Kaynaklar
@@ -75,6 +75,18 @@
 - DermNet sayfaları, Alman ürün bilgileri ve açılabilen kılavuzlar `evidence.mjs` içinde, kullanılan bölümüyle birlikte listelidir.
 - AWMF kaydındaki 037-005 (toplardamar hastalıklarında bası) otomatik erişime kapalıydı, okunmadı.
 - Kaynaksız cümleler metinde “yorum” olarak işaretlidir.
+
+## 4. Editoryal öneriler, 1 Ocak 2027
+
+Bunlar proje sahibi Murat’ın editoryal önerileridir, klinik yayın onayı değildir. Her biri güncel ürün bilgisi ve açılabilen birincil kaynaklarla ayrıca karşılaştırıldı. Aşağıdaki soruların hepsi açık kalır, hiçbir vaka `clinician review required` durumundan çıkmaz.
+
+| No | Öneri | Kaynaklar ne diyor | Metindeki sonuç | Durum |
+| --- | --- | --- | --- | --- |
+| S3, sim-728 | Tek 500 mg parasetamol yeterli deneme sayılmasın, düzenli temel analjezi | Destekliyor: ürün bilgisi, GFR 10–50 ml/dk’da 6 saatte bir 500 mg | İlk günden düzenli, saatinde | Açık |
+| S3, sim-728 | Allodinide böbreğe uyarlı düşük doz gabapentin | Doz destekli: ürün bilgisi klirens 30–49 ml/dk’da günde 300–900 mg. Etki **kısmen çelişkili:** Dworkin 2009 çalışmasında akut zonada plasebodan üstün çıkmadı, S2k kılavuzu (süresi dolmuş) ek ilaç olarak sayıyor. Akut zona onaylı endikasyonda yazmıyor | 3 kez 100 mg ile başlama, koşullu dayanak | Açık |
+| S3, sim-728 | Şiddetli ağrıda gerekirse kısa süre opioid | Destekliyor: aynı çalışmada oksikodon ilk 14 günde üstün, bırakma %27,6. Tilidin ürün bilgisi böbrekte doz değişikliği istemiyor, Alman uygulama aracı (2019) ise azaltmayı öneriyor. **Çelişki işaretlendi** | Eşdeğer seçenek, 2 kez 50 mg, birkaç gün, laksatifle | Açık |
+| S3, sim-728 | NSAİİ yok, 24–48 saatte kontrol, sedasyon ve düşme | Destekliyor: ürün bilgisi ve 2022 kohortu. 24–48 saat klinik ölçüttür, kaynakta yok | Yeni soru (gece kalkma, düşme), güvenlik satırı, kontrol metni | Açık |
+| S1, sim-744 | S3 3.3’ü tarihsel statüyle koru, EADO ve ESMO ile karşılaştır | Uyumlu: tam çıkarma, dar sınır (EADO 1–3 mm), dondurma yok. Yeniden eksizyon ESMO’da 2 mm’ye dek 1 cm, üstünde 2 cm. **EADO 2024 de 2026 sonuna kadar geçerliydi** | Sayılar eklendi, süresi dolanlar işaretli | Açık |
 
 ## Yanıt biçimi
 

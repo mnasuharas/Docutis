@@ -161,3 +161,94 @@ test('duet: the physician lists name every consultation', () => {
     for (let n = from; n <= to; n++) assert.ok(text.includes(String(n)), `${folder}: ${n}`)
   }
 })
+
+// Points from the editorial review of 1 January 2027. They guard wording and paths, not medical correctness.
+const visit = id => visits.find(d => d.id === id)
+const option = (d, ref) => { const [s, o] = ref.split('.'); return d.steps.find(x => x.id === s).options.find(x => x.id === o) }
+const said = x => JSON.stringify(x)
+const play = (d, { skip = [], picks = {} } = {}) => replay(d, course(replay, d, {
+  wanted: id => !skip.includes(id),
+  choose: (step, open) => picks[step.id] ?? open.filter(o => o.grade === 'supported').slice(0, step.pick[1]).map(o => o.id).sort()
+}), 0)
+
+test('duet: sim-816 asks about the head after the fall, and the head scan follows from it', () => {
+  const d = visit('sim-816'), ask = id => d.history.find(q => q.id === id)
+  assert.match(ask('q14').question.de, /Kopf/)
+  for (const word of [/bewusstlos/, /erbrochen/, /Kopfschmerzen/]) assert.match(ask('q15').question.de, word)
+  assert.deepEqual([ask('q14').after, ask('q15').after], [{ asked: ['q13'] }, { asked: ['q14'] }])
+  for (const q of ['q14', 'q15']) assert.ok(play(d).asked.includes(q), q + ' can be reached')
+  const scan = d.tests.find(t => t.id === 'i05')
+  assert.ok(/CT des Kopfes/.test(scan.label.de) && scan.grade === 'supported')
+  // Nobody asked and nobody scanned: weaker feedback and a labelled adverse course. Either step prevents it.
+  const blind = play(d, { skip: ['q14', 'i05'] }), story = state => viewFor(d, state, 'de').scene.text
+  assert.equal(judge(option(d, 'd01.a01'), blind).grade, 'conditional')
+  assert.match(story(blind), /^Ungünstiger Lehrverlauf:.*gestürzt/)
+  for (const skip of [[], ['i05'], ['q14']]) {
+    assert.equal(judge(option(d, 'd01.a01'), play(d, { skip })).grade, 'supported', said(skip))
+    assert.doesNotMatch(story(play(d, { skip })), /^Ungünstig/, said(skip))
+  }
+})
+
+test('duet: sim-816 calls 112, avoids morphine and names the disagreement about fentanyl', () => {
+  const d = visit('sim-816')
+  for (const l of languages) assert.match(option(d, 'd01.a01').label[l], /112/)
+  const pain = option(d, 'd03.a02')
+  assert.ok(/kein Morphin/.test(pain.label.de) && /Monitor/.test(pain.label.de) && /Hydromorphon/.test(pain.why.text.de))
+  assert.ok(pain.why.refs.some(([k]) => k === 'ufen') && pain.why.refs.some(([k]) => k === 'uhym'))
+  assert.ok(d.report.detail.some(s => /Pregabalin/.test(s.text.de) && /Hämodialyse/.test(s.text.de)))
+  assert.match(said(d.gaps), /widersprechen sich aber bei Fentanyl/)
+})
+
+test('duet: sim-808 starts at 5 mg/kg and does not tie 10 mg/kg to the eye', () => {
+  const d = visit('sim-808'), why = option(d, 'd03.a01').why.text
+  for (const l of languages) assert.ok(/\b5 mg\/kg/.test(why[l]) && /\b10 mg\/kg/.test(why[l]), l)
+  assert.match(why.de, /Auge allein verlangt keine 10 mg\/kg/)
+  assert.match(why.de, /normaler Niere/)
+})
+
+test('duet: sim-802 keeps itch relief apart from treatment against the larva', () => {
+  const d = visit('sim-802'), prednicarbate = option(d, 'd02.a01'), weaker = option(d, 'd02.a05')
+  assert.equal(prednicarbate.why.basis, 'conditional')
+  assert.match(prednicarbate.label.de, /Kein Wurmmittel.*Nur auf den Gang/)
+  assert.match(prednicarbate.why.text.de, /tötet die Larve nicht.*zwingenden Grund/)
+  assert.ok(weaker.grade === 'alternative' && /Hydrocortison/.test(weaker.label.de))
+  for (const drug of ['d02.a02', 'd02.a03']) assert.equal(option(d, drug).grade, 'unsafe')
+  assert.equal(judge(prednicarbate, play(d, { skip: ['q03'] })).grade, 'conditional')
+})
+
+test('duet: sim-728 treats one tablet as no trial, adapts gabapentin to the kidney and never offers an NSAID', () => {
+  const d = visit('sim-728'), next = option(d, 'd04.a01')
+  assert.match(d.history.find(q => q.id === 'q03').why.text.de, /kein Therapieversagen/)
+  assert.match(option(d, 'd02.a01').why.text.de, /Paracetamol 500 mg fest alle 6 Stunden/)
+  assert.ok(/Gabapentin 3-mal 100 mg/.test(next.label.de) && /24 bis 48/.test(next.label.de))
+  assert.equal(judge(next, play(d, { skip: ['q14'] })).grade, 'conditional')
+  assert.equal(option(d, 'd04.a05').grade, 'alternative')
+  for (const s of d.steps) for (const o of s.options) if (['supported', 'alternative'].includes(o.grade)) assert.doesNotMatch(o.label.de, /ibuprofen|diclofenac/i)
+})
+
+test('duet: sim-821 and sim-822 send the eye to specialists today and name no hospital', () => {
+  const baby = visit('sim-821'), rosacea = visit('sim-822')
+  assert.match(option(baby, 'd01.a01').label.de, /Kinderaugenarzt oder Augenklinik/)
+  assert.match(option(baby, 'd01.a01').why.text.de, /sofort, auch nachts/)
+  assert.match(option(baby, 'd03.a01').why.text.de, /Zentrum mit Erfahrung/)
+  assert.match(option(rosacea, 'd01.a01').label.de, /Augennotdienst oder in die Augenklinik.*nicht selbst am Steuer/)
+  for (const d of [baby, rosacea]) assert.doesNotMatch(said(d), /(?:Universitätsklinikum|Uniklinik|Klinikum) [A-ZÄÖÜ]/)
+})
+
+test('duet: expired melanoma guidelines are shown as expired and never stand alone', () => {
+  for (const [id, old, current] of [['sim-718', ['uMel', 'uEado'], 'uEsmo'], ['sim-744', ['ead'], 'esm'], ['sim-810', ['umel', 'uead'], 'uesm']]) {
+    const rows = new Map(references(id, '2027-01-01').map(r => [r.id, r]))
+    for (const key of old) assert.equal(rows.get(key)?.validity?.expired, true, `${id} ${key}`)
+    assert.ok(rows.has(current) && !rows.get(current).validity?.expired, `${id} ${current}`)
+    assert.match(said(visit(id).gaps), /31\.07\.2025.*Ende 2026/, id)
+  }
+})
+
+test('duet: the editorial suggestions are listed and every question stays open', () => {
+  for (const [folder, wanted] of [['upgrade-a', [718]], ['common', [728, 744]], ['upgrade-b', [802, 808, 810, 816]], ['primary24', [821, 822]]]) {
+    const text = readFileSync(join(__dirname, '../sprechstunde', folder, 'physician-review-queue.md'), 'utf8')
+    const rows = text.slice(text.indexOf('Editoryal öneriler, 1 Ocak 2027')).split('\n').filter(l => /^\| .*sim-\d{3}/.test(l))
+    for (const n of wanted) assert.ok(rows.some(r => r.includes('sim-' + n)), `${folder} ${n}`)
+    for (const r of rows) assert.match(r, /\| Açık \|$/)
+  }
+})
