@@ -19,5 +19,9 @@ export const publications = {
   lad: { title: 'Vancomycin-associated linear IgA disease mimicking toxic epidermal necrolysis, case and review · An Bras Dermatol · PMID 28300888', version: '2016', url: pmc(5324987) },
   ladr: { title: 'Linear IgA disease, diagnosis and management, systematic review · Medicina · PMID 34441024', version: '2021', url: pmc(8400507) },
   ladt: { title: 'Linear IgA bullous dermatosis, clinical characteristics and treatment outcomes, systematic review · JDDG · PMID 40018881', version: '2025', url: pmc(12087753) },
-  fidap: { title: 'Fachinformation · Dapson 50 mg Tabletten', version: '2023-12', url: 'https://www.fachinfo.de/fi/pdf/000505' }
+  fidap: { title: 'Fachinformation · Dapson 50 mg Tabletten', version: '2023-12', url: 'https://www.fachinfo.de/fi/pdf/000505' },
+  mmg: { title: 'European S3 guideline on mucous membrane pemphigoid, part I · JEADV · PMID 34245180', version: '2021', url: pmc(8457055) },
+  mma: { title: 'European S3 guideline on mucous membrane pemphigoid, part II · JEADV · PMID 34309078', version: '2021', url: pmc(8518905) },
+  pgl: { title: 'AWMF 013-091 · S1-Leitlinie Pyoderma gangraenosum', version: '2020-09, abgelaufen 2025-08', url: 'https://register.awmf.org/assets/guidelines/013-091l_S1_Pyoderma-gangrenosum_2020-10_1.pdf' },
+  pgi: { title: 'Pyoderma gangrenosum and inflammatory bowel disease, review · PMID 41255587', version: '2025', url: pmc(12620507) }
 }
