@@ -59,7 +59,7 @@ Level and frequency in `pilot/rotation.mjs` need no change, as they already list
 
 ## Steps
 
-The diff below was applied to a throwaway clone. There the integration, stream, interface and browser tests passed, all 21 visits fitted a 320 px screen in every tab, and a session saved with the 39 compact visits was restored without loss.
+The diff below was applied to a throwaway clone. There the full test suite passed, with the two browser tests that open sim-781 adapted to its full version as shown below. Also, all 21 visits fitted a 320 px screen in every tab, and a session saved with the 39 compact visits was restored without loss.
 
 1. Apply the diff.
 2. Run `node scripts/sprechstunde-public.mjs --write`. `consultations.html` grows from about 696 KB to about 1,039 KB gzipped, before the other open packages are added. Decide whether that is acceptable or whether visits should load on demand.
@@ -229,6 +229,18 @@ index fa986e8..ec2ecbd 100644
        : h('button', { type: 'button', class: 'sp-ask sp-solo', 'data-key': e.id, on: { click: () => { view.focus = e.id; emit({ type: 'examine', id: e.id }) } } }, h('span', null, e.label), h('span', { class: 'sp-verb' }, w('perform')))))]
    }
    const gate = () => h('div', { class: 'sp-gate' }, h('p', null, w('gate')), h('button', { type: 'button', class: 'sp-second', on: { click: () => update({ tab: 'exam' }) } }, w('toExam')))
+diff --git a/tests/offline-clinic.test.js b/tests/offline-clinic.test.js
+index 449aea7..5da02fc 100644
+--- a/tests/offline-clinic.test.js
++++ b/tests/offline-clinic.test.js
+@@ -134,6 +134,6 @@ test('Chromium opens a saved examination and its photo with the server disconnec
+   await js("document.querySelector('#open').click()")
+   await until(()=>js("!!document.querySelector('[data-group=new]')"),'room')
+   await js("for(let i=0;i<10 && !document.querySelector('[data-visit=sim-781]');i++) document.querySelector('[data-group=new] .quiet')?.click()")
+-  await js("document.querySelector('[data-visit=sim-781]').click();document.querySelector('.sp-primary-btn').click()")
++  await js("document.querySelector('[data-visit=sim-781]').click();document.querySelector('#sp-tab-exam').click();document.querySelector('[data-key=e01]').click()")
+   await until(()=>js("document.querySelector('.visit-photo img').naturalWidth>0"),'offline image')
+ })
 diff --git a/tests/sprechstunde-pilot-browser.test.js b/tests/sprechstunde-pilot-browser.test.js
 index e552976..1ad5816 100644
 --- a/tests/sprechstunde-pilot-browser.test.js
