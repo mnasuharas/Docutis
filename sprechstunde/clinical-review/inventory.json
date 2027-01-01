@@ -24,7 +24,7 @@
    "teaching": 2
   },
   "images": 69,
-  "sourceFields": 899
+  "sourceFields": 901
  },
  "items": [
   {
@@ -318,9 +318,9 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 214,
-    "tr": 214,
-    "en": 214
+    "de": 217,
+    "tr": 217,
+    "en": 217
    },
    "safetyConcerns": [
     "sim-007-c03",
@@ -330,7 +330,7 @@
     "sim-007-c08",
     "sim-007-c09"
    ],
-   "contentVersion": "sha256-v1:184f09177922da1b6b8ff8dbb524a68c772baa055e87121cfb03630ed595790e",
+   "contentVersion": "sha256-v1:95f2a97e4e34dd5150c481ad423b65b5704406471494c8240ea268c2fe0cd803",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "urgency": "high",
    "decisions": [
@@ -469,7 +469,7 @@
     "sim-010-c09",
     "sim-010-c10"
    ],
-   "contentVersion": "sha256-v1:4d85908ffa5eabd0f6304aeda45c4b43b2e4e2c1fdf1dc72ec2cb6b1c00d90ab",
+   "contentVersion": "sha256-v1:0c5acfb2c71ce38fa334c7c58e5a23558d91aaa037779b29dde5d1f9421478be",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "high",
    "decisions": [
