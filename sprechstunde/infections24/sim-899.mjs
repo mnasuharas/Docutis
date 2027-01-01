@@ -157,6 +157,7 @@ export default {
     },
     {
       id: "q05",
+      after: { asked: ["q04"] },
       topic: "environment",
       weight: "useful",
       question: {

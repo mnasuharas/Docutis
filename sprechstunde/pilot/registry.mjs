@@ -1,4 +1,5 @@
 // Fixed slots, independent of registration order. A V1 event log always keeps its own questions.
+import { freeze } from '../engine/strict.mjs'
 import { validatePack, review } from '../shared/contract.mjs'
 import { validatePack as validateShort } from '../compact/contract.mjs'
 
@@ -31,7 +32,7 @@ export function register(detailed, compact, legacy, upgrades) {
       routes.set(d.id,references)
     }
   }
-  const pack = expected.map(id => drafts.get(id))
+  const pack = expected.map(id => freeze(drafts.get(id)))
   const resolveVisit = v => v.version === 1 ? archive.get(v.id) : drafts.get(v.id)
   return { drafts, pack, routes, resolveVisit }
 }

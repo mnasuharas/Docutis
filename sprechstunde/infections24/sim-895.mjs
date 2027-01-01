@@ -268,6 +268,7 @@ export default {
     },
     {
       id: "q08",
+      after: { asked: ["q03"] },
       topic: "reproductive",
       weight: "useful",
       question: {

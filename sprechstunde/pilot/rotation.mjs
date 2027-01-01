@@ -1,59 +1,64 @@
 // Teaching complexity, independent of disease frequency. Never expose this as a diagnostic hint.
-const foundation = new Set([1,3,5,6,706,707,708,709,711,717,722,725,727,730,731,737,741,742,801,804,805,807,818])
-const advanced = new Set([8,10,11,12,701,702,703,704,705,710,713,714,715,718,724,728,732,734,743,744,751,753,754,755,756,759,760,761,783,806,808,809,810,811,812,813,816])
+const foundation = new Set([1,3,5,6,706,707,708,709,711,717,722,725,727,730,731,737,741,742,801,804,805,807,818,827,829,830,831,833,834,835,838,840,841,843,859,863,864,883,892,903,907])
+const advanced = new Set([8,10,11,12,701,702,703,704,705,710,713,714,715,718,724,728,732,734,743,744,751,753,754,755,756,759,760,761,783,806,808,809,810,811,812,813,816,822,824,851,853,857,858,865,866,867,869,870,872,873,874,876,877,881,884,889,890,894,897,898,899,909,911,912])
 export function level(id) {
   const n = Number(id.slice(4))
   return foundation.has(n) ? 0 : advanced.has(n) ? 2 : 1
 }
 
 // Editorial case mix, not estimates of prevalence. Keep these out of the projection.
-const frequency = id => {
+export const frequency = id => {
   const n = Number(id.slice(4))
+  if (n >= 871 && n <= 890) return [871,873,877,878,879,880,883,888,889].includes(n) ? 'uncommon' : 'rare'
+  if ([853,865,866,867,869,893,899,911,912].includes(n)) return 'rare'
+  if ([821,822,823,824,826,828,842,844,851,852,854,855,857,860,891,894,895,896,897,898,900,908,909,910,913,914].includes(n)) return 'uncommon'
   if ((n >= 751 && n <= 783) || [809,811,812,815,816].includes(n) || [701,703,704,714,715].includes(n)) return 'rare'
   if ([10,12,702,705,710,713,716,717,718,729,734,743,802,806,808,813,814,817].includes(n)) return 'uncommon'
   return 'common'
 }
 
-// Rebalance after arbitrary selections. Use a different start each simulated day.
-// Keep a non-foundation visit between easier ones whenever enough are left.
+// Internal scheduling cohorts only. Never include these keys in a patient card.
+export function cohort(id) {
+  const n = Number(id.slice(4))
+  if (n >= 891 || [3,6,8,716,725,726,727,729,730,731,781,782,783,829,830].includes(n)) return 'infection'
+  if (n >= 871 || (n >= 751 && n <= 762) || [701,703,704,714,715].includes(n)) return 'systemic'
+  if (n >= 851 || [11,733,734,744,823,826,835,836,837,838,839,840,841,842,843,844].includes(n)) return 'lesion'
+  if ([2,5,721,722,723,735,736,737,738,739,827,831].includes(n)) return 'eczema'
+  return id
+}
+
+// A stable shuffle per day, independent of language and source pack order.
+export function orderKey(id, day) {
+  let x = Number(id.slice(4)) ^ Math.imul(day + 1, 0x9e3779b1)
+  x = Math.imul(x ^ x >>> 16, 0x7feb352d)
+  x = Math.imul(x ^ x >>> 15, 0x846ca68b)
+  return (x ^ x >>> 16) >>> 0
+}
+
 export function mixed(rows, day, last) {
-  const pools = [[], [], []]
-  for (const r of rows) pools[level(r.id)].push(r)
-  for (const pool of pools) {
-    // Spread each authoring batch over the whole list, with a stable order across languages.
-    const stride = Math.ceil(pool.length / 3)
-    const originals = pool.splice(0)
-    for (let i = 0; i < stride; i++) {
-      for (let j = i; j < originals.length; j += stride) pool.push(originals[j])
+  const pool = rows.map(row => ({row, key:orderKey(row.id, day), group:cohort(row.id), kind:frequency(row.id), tier:level(row.id)}))
+    .sort((a,b) => a.key - b.key)
+  const out = [], kinds = new Set(), tiers = new Set()
+  let previous = last && cohort(last), tier = last && level(last)
+  let basic = pool.filter(r => !r.tier).length
+  while (pool.length) {
+    const intake = out.length < 8
+    let best = -Infinity, at = 0
+    for (const [i,r] of pool.entries()) {
+      if (!r.tier && tier === 0 && basic < pool.length) continue
+      // Reserve enough separators for the remaining easy encounters.
+      const score = (!r.tier && basic * 2 >= pool.length ? 32 : 0)
+        + (previous !== r.group ? 16 : 0) + (intake && !kinds.has(r.kind) ? 8 : 0)
+        + (intake && !tiers.has(r.tier) ? 4 : 0) + (tier !== r.tier ? 2 : 0)
+      if (score > best) { best = score; at = i }
     }
-    if (pool.length) pool.push(...pool.splice(0, (day % pool.length) * (pool.length % 5 ? 5 : 1) % pool.length))
-  }
-  const out = []
-  let prev = last ? level(last) : -1
-  while (out.length < rows.length) {
-    const counts = pools.map(p => p.length)
-    const available = [0,1,2].filter(i => counts[i])
-    const other = available.filter(i => i !== prev)
-    let pick = (other.length ? other : available).sort((a,b) => counts[b]-counts[a])[0]
-    if (counts[0] && prev !== 0 && (counts[0] >= counts[1]+counts[2] || out.length % 4 === 0)) pick = 0
-    out.push(pools[pick].shift())
-    prev = pick
-  }
-  // Put all three presentation types in the initial intake where possible.
-  // Exchange within a teaching level so the spacing invariant still holds.
-  for (const kind of ['common','uncommon','rare']) {
-    const intake = out.slice(0, 8)
-    if (intake.some(x => frequency(x.id) === kind)) continue
-    for (let i = intake.length - 1; i >= 0; i--) {
-      if (intake.filter(x => frequency(x.id) === frequency(out[i].id)).length < 2) continue
-      const j = out.findIndex(x => level(x.id) === level(out[i].id) && frequency(x.id) === kind)
-      if (j >= 0) {
-        const swap = out[i]
-        out[i] = out[j]
-        out[j] = swap
-        break
-      }
-    }
+    const [item] = pool.splice(at,1)
+    out.push(item.row)
+    previous = item.group
+    tier = item.tier
+    if (!tier) basic--
+    kinds.add(item.kind)
+    tiers.add(tier)
   }
   return out
 }

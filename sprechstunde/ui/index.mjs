@@ -88,7 +88,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
       model.meds.length ? block(w('med'), model.meds.map(medCard)) : null,
       exams.length ? block(w('tabExam'), h('ul', null, exams.flatMap(e => e.findings.map(f => item(f, w.aspect(f.aspect)))))) : null,
       ordered.length ? block(w('tabTests'), h('ul', null, ordered.map(i => i.result ? item(i.result, i.label) : item({ kind: 'pending', text: w('pending') }, i.label)))) : null,
-      model.scene ? block(model.scene.when, h('ul', null, model.scene.findings.map(f => item(f)))) : null,
+      model.scene ? block(model.external ? w('handover') : model.scene.when, h('ul', null, model.scene.findings.map(f => item(f)))) : null,
       count && model.unasked.length ? block(w('unaskedOnly'), h('p', { class: 'sp-muted' }, model.unasked.map(w.topic).join(' · '))) : null,
       h('p', { class: 'sp-foot' }, w('recordNote')))
   }
@@ -151,7 +151,8 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
   function decideTab() {
     if (!model.steps.length) return gate()
     const past = model.steps.filter(s => s.picks), out = []
-    if (model.scene) out.push(h('section', { class: 'sp-scene' }, h('p', { class: 'sp-eyebrow' }, model.scene.when), h('p', { class: 'sp-scene-text' }, model.scene.text), model.scene.findings.length ? h('ul', null, model.scene.findings.map(f => item(f))) : null, h('p', { class: 'sp-foot' }, w('sceneNote'))))
+    if (model.needsReport) out.push(h('section', { class: 'sp-scene', 'data-key': 'step', tabindex: '-1' }, w('handover')))
+    if (model.scene) out.push(h('section', { class: 'sp-scene' }, h('p', { class: 'sp-eyebrow' }, model.scene.when), h('p', { class: 'sp-scene-text' }, model.scene.text), model.scene.findings.length ? h('ul', null, model.scene.findings.map(f => item(f))) : null, h('p', { class: 'sp-foot' }, w(model.external ? 'handover' : 'sceneNote'))))
     const latest = past.at(-1)
     if (model.urgent && latest?.options[0].grade) out.push(h('section', { class: 'sp-now' + (latest.options.some(o => latest.picks.includes(o.id) && o.grade === 'unsafe') ? ' is-risk' : ''), 'data-key': 'now', tabindex: '-1', 'aria-label': w('nowTitle') }, h('p', { class: 'sp-eyebrow' }, w('nowTitle')), verdicts(latest, true)))
     if (current) out.push(stepForm(current))
@@ -206,6 +207,8 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
     dialog.appendChild(record()); dialog.showModal?.() }
   const go = tab => update({ tab, focus: 'tab-' + tab })
   const primary = done ? [w(extra.last ? 'room' : 'next'), () => emit({ type: 'next' })] : model.stage === 'waiting' ? [w('resume'), () => { view.focus = 'step'; view.tab = 'decide'; emit({ type: 'resume' }) }]
+    : view.tab === 'decide' && model.needsReport ? [w('requestRecords'), () => { view.focus = 'step'; emit({ type: 'request' }) }]
+    : model.urgent && !model.progress.decided && view.tab !== 'decide' ? [w('urgency'), () => go('decide')]
     : view.tab === 'history' && model.stage === 'open' ? [w('toExamNext'), () => go('exam')] : view.tab === 'exam' && model.stage === 'open' ? [w(model.tests?.length === 0 ? 'toDecide' : 'toTests'), () => go(model.tests?.length === 0 ? 'decide' : 'tests')]
     : view.tab !== 'decide' ? [w('toDecide'), () => go('decide')] : current ? [w('commit'), commit] : [w('toExam'), () => go('exam')]
   const idle = view.tab === 'decide' && current && !ready()
@@ -227,7 +230,20 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
 // ---------- Waiting room ----------
 export function mountRoom(root, { lang, day, list, legacy, expanded }, on) {
   const { h, icon, w, end, quoted } = start(root, lang)
-  const groups = { ready: 'groupReady', resume: 'groupResume', waiting: 'groupWaiting', new: 'groupNew', read: 'groupRead' }
+  const groups = { ready: 'groupReady', results: 'groupResults', resume: 'groupResume', pending: 'groupPending', waiting: 'groupWaiting', new: 'groupNew', read: 'groupRead' }
+  function filter(event) {
+    const term = event.target.value.trim().toLocaleLowerCase(lang)
+    for (const group of root.querySelectorAll('[data-group]')) {
+      let matches = 0
+      for (const row of group.querySelectorAll('li')) {
+        row.hidden = !row.textContent.toLocaleLowerCase(lang).includes(term)
+        if (!row.hidden) matches++
+      }
+      group.hidden = !matches
+      group.querySelector('.sp-count').textContent = String(matches)
+    }
+    root.querySelector('output').textContent = String(root.querySelectorAll('li:not([hidden])').length) + ' / ' + list.length
+  }
   root.appendChild(h('div', { class: 'sp-room' },
     h('header', null, h('p', { class: 'sp-eyebrow' }, w('roomLead') + ' · ' + w('day') + ' ' + (day + 1)), h('h1', null, w('room')),
       h('details', { class: 'sp-about' }, h('summary', null, icon('info'), h('span', null, w('aboutShort'))), h('p', null, w('about')))),
@@ -235,13 +251,17 @@ export function mountRoom(root, { lang, day, list, legacy, expanded }, on) {
       h('button', { type: 'button', class: 'sp-second', id: 'advance', on: { click: on.advance } }, icon('clock'), w('nextDay')),
       list.some(x => x.group === 'waiting' && x.dueOn > day + 1) ? h('button', { type: 'button', class: 'sp-link', on: { click: on.jump } }, w('advance')) : null),
     legacy ? h('p', { class: 'sp-legacy', role: 'status' }, w('migrated')) : null,
+    expanded ? h('div', { class: 'sp-search' },
+      h('input', { id: 'lookup', type: 'search', autocomplete: 'off', 'aria-label': w('search'), placeholder: w('search'), on: { input: filter } }),
+      h('output', { for: 'lookup' }, String(list.length)),
+      h('button', { type: 'button', class: 'sp-link', on: { click: on.collapse } }, w('collapse'))) : null,
     Object.entries(groups).map(([group, title]) => {
-      const all = list.filter(x => x.group === group)
+      const all = list.filter(x => (x.section ?? x.group) === group)
       const rows = group === 'new' && !expanded ? all.slice(0, 8) : all
       return rows.length ? h('section', { 'data-group': group }, h('h2', null, w(title), h('span', { class: 'sp-count' }, rows.length < all.length ? rows.length + ' / ' + all.length : String(all.length))), h('ul', null, rows.map(x =>
         h('li', null, h('button', { type: 'button', class: 'sp-patient-row', 'data-key': x.id, 'data-case': x.id, 'data-visit': x.id, on: { click: () => on.open(x.id) } },
           h('span', { class: 'sp-no' }, String(x.number).padStart(2, '0')),
-          h('span', { class: 'sp-row-main' }, h('span', { class: 'sp-row-top' }, h('strong', null, x.who || w('roomLead')), x.visit ? h('span', null, x.visit) : null), h('span', { class: 'sp-row-quote' }, quoted(x.opening)),
+          h('span', { class: 'sp-row-main' }, x.who ? h('span', { class: 'sp-row-top' }, h('strong', null, x.who), x.visit ? h('span', null, x.visit) : null) : null, h('span', { class: 'sp-row-quote' }, quoted(x.opening)),
             x.dueOn != null || x.former ? h('span', { class: 'sp-row-meta' }, x.dueOn != null ? w('day') + ' ' + (x.dueOn + 1) : null,
               x.former ? w('former') : null) : null), icon('next'))))),
         rows.length < all.length ? h('button', { type: 'button', class: 'sp-second sp-expand quiet', id: 'expand',

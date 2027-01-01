@@ -7,6 +7,41 @@ const { resolve, sep, extname } = require('node:path')
 const { spawnSync } = require('node:child_process')
 const { launchChrome } = require('./support/chrome-start')
 
+// Exercise every public patient using DOM actions, including a sparse workup and return visit.
+// Each run starts with empty clinical storage. No access to the page's private draft objects.
+function completePatient(id) {
+  const el = s => document.querySelector(s)
+  const click = s => {
+    const node = el(s)
+    if (!node || node.disabled) throw Error(id + ' missing ' + s)
+    node.click()
+  }
+  const proceed = () => click('[data-key=primary]')
+  el('#expand')?.click()
+  click('[data-case="' + id + '"]')
+  if (el('.sp-compact')) {
+    click('.sp-compact .sp-second')
+    proceed()
+    for (const k of ['action','reason','confidence']) click('[data-key^="' + k + '-"]')
+    proceed()
+    if (el('[data-stage=pending]')) proceed()
+  } else {
+    click('#sp-tab-exam')
+    click('.sp-ask')
+    click('#sp-tab-decide')
+    for (let i = 0; i < 20 && !el('.sp-report'); i++) {
+      if (el('.sp-option')) {
+        click('.sp-option')
+        el('[data-key=sure-low]')?.click()
+        for (let j = 0; j < 6 && el('[data-key=primary][aria-disabled=true]'); j++) click('.sp-option:not(.is-on)')
+      }
+      proceed()
+    }
+  }
+  if (!el('.sp-paper[lang=de]') || !el('.sp-refs a')) throw Error(id + ' incomplete')
+  return id
+}
+
 // Use the real pilot DOM. The test handler is injected by the loopback server only.
 async function journey() {
   const el = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)]
@@ -32,6 +67,7 @@ async function journey() {
   }
   try {
     if (sessionStorage.getItem('reload')) {
+      check('partial choice restored', el('.sp-option.is-on')?.dataset.key === sessionStorage.getItem('pick'))
       check('restored language', document.documentElement.lang === 'de' && el('#language').value === 'de')
       check('restored visit and answer', el('.sp-visit') && el('.sp-patient'))
       click('#sp-tab-history')
@@ -42,6 +78,7 @@ async function journey() {
       all('.sp-report details').forEach(d => { d.open = true })
       for (const lang of ['de', 'tr', 'en']) { speak(lang); all('.sp-report details').forEach(d => { d.open = true }); check('discussion ' + lang, el('.sp-report')) }
       click('#home')
+      check('return focus', document.activeElement.dataset.case === 'sim-001')
       check('room lists the finished visit', el('[data-group=read] button'))
       await new Promise(resolve => setTimeout(resolve, 300))
       check('back to room', el('.sp-room') && !history.state)
@@ -64,7 +101,16 @@ async function journey() {
       return
     }
     for (const lang of ['de','en','tr']) { speak(lang); check('room ' + lang, document.documentElement.lang === lang && all('[data-case]').length === 8) }
+    click('#theme')
+    for (const lang of ['de','en','tr']) { speak(lang); check('second theme ' + lang, all('[data-case]').length === 8) }
+    click('#theme')
     click('#expand')
+    check('lookup focus', document.activeElement === el('#lookup'))
+    el('#lookup').value = el('.sp-no').textContent
+    el('#lookup').dispatchEvent(new Event('input'))
+    check('filtered', all('li:not([hidden]) [data-case]').length < 175)
+    el('#lookup').value = ''
+    el('#lookup').dispatchEvent(new Event('input'))
     check('full inventory', new Set(all('[data-case]').map(x => x.dataset.case)).size === 175)
     const first = all('[data-case]').find(x => x.dataset.case === 'sim-001')
     first.click()
@@ -93,6 +139,8 @@ async function journey() {
     check('dark', getComputedStyle(document.body).backgroundColor !== 'rgb(255, 255, 255)')
     decide()
     check('silent after the first decision', !el('.sp-grade, .sp-report'))
+    click('.sp-option')
+    sessionStorage.setItem('pick', el('.sp-option.is-on').dataset.key)
     sessionStorage.setItem('reload','yes')
     location.reload()
   } catch (e) { parent.document.body.textContent = 'PILOT_ERROR ' + e.message }
@@ -108,12 +156,12 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
       const asked = new URL(req.url, 'http://localhost')
       // A window cannot be narrower than about 500 pixels, a frame can.
       if (asked.pathname === '/frame') return res.writeHead(200, {'Content-Type':'text/html'}).end('<body style="margin:0"><script>sessionStorage.clear()</script><iframe style="border:0;height:844px;width:' + Number(asked.searchParams.get('w')) + 'px" src="' + asked.searchParams.get('p') + '"></iframe></body>')
-      const path = resolve(base, '.' + new URL(req.url,'http://localhost').pathname)
+      const path = resolve(base, '.' + new URL(req.url,'http://localhost').pathname.replace(/^\/Docutis\//, '/'))
       if (!path.startsWith(base + sep)) throw Error('outside root')
       const mime = {'.mjs':'text/javascript','.html':'text/html; charset=utf-8','.css':'text/css','.woff2':'font/woff2','.png':'image/png'}[extname(path)]
       if (!mime) throw Error('missing')
       let data = await readFile(path)
-      if (path.endsWith('/pilot/index.html') || path.endsWith('/consultations.html')) {
+      if (!req.url.includes('sweep') && (path.endsWith('/pilot/index.html') || path.endsWith('/consultations.html'))) {
         data = data.toString().replace('</body>', '<script type="module">(' + journey.toString() + ')()</script></body>')
       }
       res.writeHead(200, {'Content-Type': mime})
@@ -137,7 +185,7 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
     }
     socket.send(JSON.stringify({ id, method, params }))
   })
-  for (const entry of ['/sprechstunde/pilot/index.html', '/consultations.html']) for (const width of [320,375,390,402,430,768,1280,1440]) {
+  for (const entry of ['/sprechstunde/pilot/index.html', '/Docutis/consultations.html']) for (const width of [320,375,390,402,430,768,1280,1440]) {
     const url = 'http://127.0.0.1:' + server.address().port + '/frame?w=' + width + '&p=' + entry
     await send('Page.navigate', { url })
     let result
@@ -148,5 +196,29 @@ test('Sprechstunde pilot in Chromium: history, commit, reload, calendar and debr
       if (/^PILOT_/.test(result)) break
     }
     assert.equal(result, 'PILOT_PASS ' + width, entry + ' ' + width + ': ' + result)
+  }
+
+  // Optional extended run in a clean top-level document, separate from the iframe UI matrix.
+  if (process.env.SPRECHSTUNDE_SWEEP === '1') {
+    const url = 'http://127.0.0.1:' + server.address().port + '/Docutis/consultations.html?sweep'
+    await send('Runtime.evaluate', {expression:'sessionStorage.clear()'})
+    await send('Page.navigate', {url})
+    for (let i=0;i<200;i++) {
+      const loaded = await send('Runtime.evaluate', {expression:'location.href === ' + JSON.stringify(url) + ' && !!document.querySelector("#expand")'})
+      if (loaded.result.value) break
+      await new Promise(resolve=>setTimeout(resolve,50))
+    }
+    const {expected} = require('../sprechstunde/pilot/registry.mjs')
+    for (const id of expected) {
+      const response = await send('Runtime.evaluate', {expression:`(() => {
+        window.confirm = () => true
+        document.querySelector('#reset')?.click()
+        const result = (${completePatient.toString()})('${id}')
+        history.replaceState(null,'')
+        document.querySelector('#home').click()
+        return result
+      })()`})
+      assert.equal(response.result.value,id,response.exceptionDetails?.exception?.description)
+    }
   }
 })

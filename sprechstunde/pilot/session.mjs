@@ -1,10 +1,10 @@
 // One visit per hypothetical case. Persist identifiers and events only, scoped to this tab.
 import { drafts, pack, resolveVisit } from './catalogue.mjs'
 import { asOf, judge, focusOf, version, viewFor } from '../shared/contract.mjs'
-import { append, trace } from '../engine/encounter.mjs'
+import { append, trace, needsHandover, externalCourse } from '../engine/encounter.mjs'
 import { append as appendShort, trace as traceShort } from '../compact/encounter.mjs'
 import { viewFor as shortView } from '../compact/contract.mjs'
-import { mixed, level } from './rotation.mjs'
+import { mixed, level, orderKey } from './rotation.mjs'
 
 const finished = stage => stage === 'done' || stage === 'revealed'
 const replay = (d, events, day) => (d.version === 1 ? traceShort : trace)(d, events, day)
@@ -24,10 +24,10 @@ export function restore(raw) {
   let opened = 0
   const ids = new Set()
   for (const v of data.visits) {
-    if (!keysOf(v, 'events,id,openedOn,version') || !drafts.has(v.id) || v.version !== resolveVisit(v).version || ids.has(v.id)) bad('visit')
+    if (!keysOf(v, 'events,id,openedOn,version') || !drafts.has(v.id) || v.version !== resolveVisit(v)?.version || ids.has(v.id)) bad('visit')
     if (!isDay(v.openedOn) || v.openedOn < opened || v.openedOn > data.day) bad('opening day')
     replay(resolveVisit(v), v.events, data.day)
-    if (v.events.some(e => e.type === 'commit' && e.day < v.openedOn)) bad('commit before opening')
+    if (v.events.some(e => e.day !== undefined && e.day < v.openedOn)) bad('commit before opening')
     opened = v.openedOn
     ids.add(v.id)
   }
@@ -69,11 +69,23 @@ function inspect(session, id) {
   return replay(current(session, id), session.visits.find(v => v.id === id)?.events ?? [], session.day)
 }
 
-export const number = id => pack.findIndex(d => d.id === id) + 1
+const numbers = new Map([...pack].sort((a,b) => orderKey(a.id, -1) - orderKey(b.id, -1)).map((d,i) => [d.id,i+1]))
+export const number = id => numbers.get(id)
 export function model(session, id, lang) {
-  const d = current(session, id), { state } = inspect(session, id)
+  const d = current(session, id), { state, requested } = inspect(session, id)
   if (d.version === 1) return { ...shortView(d, state, lang), compact: true, previous: d !== drafts.get(id) }
   const view = viewFor(d, state, lang)
+  if (view.scene && externalCourse(d,state)) {
+    view.external = true
+    if (!requested && needsHandover(d,state)) {
+      view.needsReport = true
+      delete view.scene
+      view.steps = view.steps.filter(s => s.visit === 1)
+    }
+    // Keep the learner's decisions, never copy external findings into the consultation note.
+    if (view.report) for (const note of Object.values(view.report.documentation))
+      note.review = note.review.slice(view.scene.findings.length)
+  }
   // Never leave an unsafe initial plan unflagged across a simulated wait.
   if (state.stage === 'waiting') {
     const feedback = d.steps.filter(s => s.visit === 1).flatMap(s => {
@@ -90,6 +102,10 @@ export function model(session, id, lang) {
 
 export function record(session, id, event) {
   const draft = current(session, id), visits = session.visits.slice()
+  if (event.type === 'commit' && draft.version === 2) {
+    const {state,requested} = inspect(session,id)
+    if (!requested && needsHandover(draft,state)) throw Error('Request the separate follow-up record first')
+  }
   let index = visits.findIndex(v => v.id === id)
   if (index === -1) {
     index = visits.length
@@ -116,12 +132,14 @@ export function nextId(session, id) {
 }
 
 export function queue(session, lang) {
-  const rows = pack.map(({id}, i) => {
-    const d = current(session, id), { state, dueOn } = inspect(session, id)
+  const rows = pack.map(({id}) => {
+    const started = session.visits.find(v => v.id === id)
+    const d = started ? resolveVisit(started) : drafts.get(id)
+    const { state, dueOn } = started ? replay(d,started.events,session.day) : { state: { stage: 'open' } }
     const group = finished(state.stage) ? (session.seen.includes(id) ? 'read' : 'ready')
       : state.stage === 'return' ? 'ready' : ['waiting', 'pending'].includes(state.stage) ? 'waiting'
-      : session.visits.some(v => v.id === id) ? 'resume' : 'new'
-    return { id, number: i + 1, who: d.patient?.who[lang], visit: d.patient?.visit[lang],
+      : started ? 'resume' : 'new'
+    return { id, number: number(id), section: state.stage === 'pending' ? 'pending' : group === 'ready' && finished(state.stage) ? 'results' : group, who: d.patient?.who[lang], visit: d.patient?.visit[lang],
       opening: d.opening?.[lang] ?? d.complaint[lang].split(' · ').at(-1), group,
       dueOn: group === 'waiting' ? dueOn : null, when: group === 'waiting' ? d.followup?.when[lang] : null,
       former: session.former.includes(id) }

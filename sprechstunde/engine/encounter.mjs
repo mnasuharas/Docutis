@@ -6,6 +6,7 @@ const fields = new Map([
   ['examine', ['type', 'id']],
   ['test', ['type', 'id']],
   ['commit', ['type', 'step', 'picks', 'confidence', 'day']],
+  ['request', ['type', 'day']],
   ['resume', ['type']]
 ])
 const checked = new WeakSet()
@@ -22,6 +23,7 @@ export function trace(draft, events, day) {
     if (done === draft.steps.length) state.stage = 'done'
     else if (state.stage === 'open') state.stage = draft.followup.delayDays ? 'waiting' : 'return'
   }
+  let requested = false
   let committedOn = null, dueOn = null, early = false, last = 0
 
   for (const [i, raw] of list(events, 'events').entries()) {
@@ -35,6 +37,12 @@ export function trace(draft, events, day) {
       got.push(event.id)
       // Deciding on urgency before the history is not a fault. Late means after a diagnosis was named.
       if (draft.steps.some(s => s.kind === 'differential' && state.decisions[s.id])) state.late.push(event.id)
+    } else if (type === 'request') {
+      check(isDay(event.day) && event.day <= day && event.day >= last, at + ' day')
+      if (state.stage === 'waiting' && event.day >= dueOn) state.stage = 'return'
+      check(!requested && needsHandover(draft, state), at + ' handover')
+      requested = true
+      last = event.day
     } else if (type === 'commit') {
       check(isDay(event.day) && event.day <= day && event.day >= last, at + ' day')
       // A second visit opens by itself once its day has come.
@@ -58,7 +66,7 @@ export function trace(draft, events, day) {
     }
   }
   if (state.stage === 'waiting' && day >= dueOn) state.stage = 'return'
-  return freeze({ state, committedOn, early, dueOn })
+  return freeze({ state, committedOn, early, dueOn, ...(requested ? { requested } : {}) })
 }
 
 export const replay = (draft, events, day) => trace(draft, events, day).state
@@ -69,8 +77,20 @@ export function append(draft, events, event, day) {
   const { stage } = replay(draft, events, day)
   // Resume carries no day, so only this step can tell that the appointment was already due.
   check(type !== 'resume' || stage === 'waiting', 'event stage')
-  const next = type === 'commit' ? { ...take(event, fields.get(type).slice(0, -1), 'event fields'), day } : event
+  const next = type === 'commit' || type === 'request' ? { ...take(event, fields.get(type).slice(0, -1), 'event fields'), day } : event
   const log = [...events, next]
   replay(draft, log, day)
   return freeze(structuredClone(log))
+}
+
+// Fixed teaching continuations can include a separate team's investigations.
+// Do not infer the order from a management choice or add it to the learner's chart.
+export function externalCourse(draft, state) {
+  const n = Number(draft.id.slice(4))
+  return (n === 8 || n === 11 || (n >= 751 && n <= 762) || (n >= 851 && n <= 900)) &&
+    draft.tests.some(t => t.timing !== 'none' && !state.ordered.includes(t.id))
+}
+export function needsHandover(draft, state) {
+  return state.stage === 'return' && externalCourse(draft, state) &&
+    !draft.steps.some(s => s.visit === 2 && state.decisions[s.id])
 }

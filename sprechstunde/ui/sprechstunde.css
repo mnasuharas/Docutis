@@ -52,7 +52,8 @@ html.ac-dark { background: #101215; }
 
 /* Waiting room */
 .sp-room { max-width: 760px; margin: auto; padding: 20px var(--pad) calc(40px + env(safe-area-inset-bottom)); }
-.sp-room h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -.012em; margin-top: 2px; }
+@font-face { font-family: 'Instrument Serif'; src: url('../../assets/fonts/instrument-serif-latin.woff2') format('woff2'); font-display: swap; }
+.sp-room h1 { font: 400 clamp(2.2rem, 5vw, 3rem)/1.08 'Instrument Serif', Georgia, serif; letter-spacing: -.012em; margin-top: 2px; }
 .sp-about { margin-top: 8px; font-size: .875rem; color: var(--muted); }
 .sp-about summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
 .sp-root summary::-webkit-details-marker { display: none; }
@@ -62,10 +63,10 @@ html.ac-dark { background: #101215; }
 .sp-room h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; font-size: .9375rem; font-weight: 650; }
 .sp-room section > ul { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .sp-room li + li { border-top: 1px solid var(--line); }
-.sp-patient-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 20px; gap: 10px; align-items: center; width: 100%; padding: 13px 12px 13px 14px; border: 0; background: none; }
+.sp-patient-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 20px; gap: 10px; align-items: center; width: 100%; padding: 12px 10px; border: 0; background: none; }
 .sp-patient-row:hover { background: var(--soft); }
 .sp-patient-row > .sp-icon { color: var(--muted); }
-.sp-no { align-self: start; padding-top: 1px; font-size: .875rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sp-no { align-self: start; text-align: center; padding: 4px 0; border-radius: 6px; background: var(--tint); font-size: .8125rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
 .sp-row-main { display: grid; gap: 3px; min-width: 0; }
 .sp-row-top { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; font-size: .9375rem; }
 .sp-row-top strong { font-weight: 620; }
@@ -266,3 +267,25 @@ html.ac-dark { background: #101215; }
 .sp-illustration img { width: 100%; max-height: 54vh; object-fit: contain; border-radius: var(--radius); }
 .sp-illustration figcaption { color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .sp-illustration a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); }
+
+.sp-room header .sp-eyebrow, .sp-step .sp-eyebrow { color: var(--accent); }
+.sp-room section:is([data-group="ready"], [data-group="results"]) h2 { color: var(--ok); }
+.sp-room :is([data-group="waiting"], [data-group="pending"]) .sp-no { background: var(--warn-bg); color: var(--warn); }
+.sp-room [data-group="read"] .sp-no { background: var(--off-bg); color: var(--off); }
+.sp-room [data-group="resume"] .sp-no { background: var(--alt-bg); color: var(--alt); }
+.sp-patient-row { scroll-margin-block: 74px; }
+.sp-patient-row:focus-visible { outline-offset: -3px; }
+.sp-search { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 16px; }
+.sp-search input { font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-height: 46px; flex: 1 1 240px; min-width: 0; }
+.sp-search output { color: var(--muted); font-size: .875rem; }
+.sp-med header { color: var(--alt); background: var(--alt-bg); margin: -10px -12px 10px; padding: 10px 12px; border-radius: 8px 8px 0 0; }
+.sp-med .sp-icon { color: inherit; }
+.sp-med-row dd { font-weight: 520; }
+.sp-compact .sp-step + .sp-step { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+.sp-step h2, .sp-report h1, .sp-scene { scroll-margin-block: 122px; }
+@media (min-width: 680px) {
+  .sp-room { display: grid; grid-template-columns: 1fr auto; }
+  .sp-room > :not(header, .sp-calendar) { grid-column: 1 / -1; }
+  .sp-calendar { justify-content: flex-end; align-self: start; max-width: 230px; }
+  .sp-row-quote { font-size: .9375rem; }
+}
