@@ -208,8 +208,13 @@ test('802 and 914 grade by this patient and not by a blanket ban', async () => {
   every(option(larva, 'd03', 'a01').why, { de: /außerhalb der Zulassung.*begrenzten Belegen/, tr: /endikasyon dışı.*kanıtı sınırlı/, en: /off-label.*evidence is limited/ })
   assert.equal(option(larva, 'd02', 'a02').grade, 'unsafe')
   assert.equal(option(warts, 'd04', 'a04').grade, 'incomplete')
-  // the product information advises against it in pregnancy but does not list a contraindication
-  assert.doesNotMatch(JSON.stringify(warts), /kontraindiziert|kontrendikedir|contraindicated/)
+  every(option(warts, 'd04', 'a04').why, { de: /gereizter Haut.*Kondom.*Partnerin/, tr: /tahriş olmuş deriye.*kondom.*partner/, en: /irritated by the acid.*condoms.*partner/ })
+  // contraindicated on open or bleeding wounds (4.3), not because his partner is pregnant
+  assert.equal(option(warts, 'd05', 'a05').grade, 'unsafe')
+  every(option(warts, 'd05', 'a05').why, { de: /4\.3.*kontraindiziert/, tr: /4\.3.*kontrendike/, en: /4\.3.*contraindicated/ })
+  every(warts.history.find(q => q.id === 'q06').why, { de: /allein nicht/, tr: /engel değildir/, en: /no reason against/ })
+  every(warts.report.safety.at(-1), { de: /eine Frau.*nicht empfohlen/, tr: /kadınsa.*önerilmez/, en: /a woman.*not recommended/ })
+  every(warts.report.medication, { de: /abgesetzt.*nach Abheilung/, tr: /kesilir.*iyileşince/, en: /stopped.*healed/ })
 })
 
 test('870 puts deferral under close checks first and never sets month 3 as a date for surgery', async () => {

@@ -14,7 +14,7 @@ Scope: the 38 medication and safety fields in 29 visits whose citations were all
 | 870 | safety | Simple closure keeps the bleeding risk low | Dual therapy can raise the risk. Primary closure, careful haemostasis and a pressure dressing help to lower it | Interpretation, `atp`, `dpb`, abstracts |
 | 871 | safety | Eye check in the first year | First 6 months, then yearly with risk factors. The visit contradicted its own discussion | [S3 SLE 2025](https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf), p. 89 |
 | 871 | safety | Pain on breathing or fever within a few days | The same day. Swollen legs, foamy urine or joints within a few days | Interpretation |
-| 914 | safety, d04 | Podophyllotoxin is contraindicated in pregnancy. Prescribing before asking about the partner was graded unsafe | The product information advises against it, section 4.6. It is not listed in 4.3. Graded incomplete | [Wartec](https://www.fachinfo.de/fi/pdf/012384), 4.3, 4.4, 4.6 |
+| 914 | safety, d03, d04, d05 | Podophyllotoxin is contraindicated in pregnancy. Prescribing before asking about the partner was graded unsafe | Pregnancy warning worded for women who use the drug, not recommended. Pregnancy of the partner is no contraindication for him. Prescribing on irritated skin without advice on contact is incomplete, use on a bleeding papule is unsafe. Chosen by the product owner on 2027-01-01, not a formal approval | [Wartec](https://www.fachinfo.de/fi/pdf/012384), 4.3, 4.4, 4.6 |
 
 ## Same statement, better source
 

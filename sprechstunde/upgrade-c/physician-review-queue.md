@@ -21,7 +21,7 @@ Hiçbir olgu onaylı değildir. Karar kaydedilene kadar her şey `clinician revi
 | H2 | sim-844 | Muayene | Küçük çocukta Darier bulgusunu zorla provoke etmemek |
 | H3 | sim-912 | d02, d05 | Üçüncü olağan antibiyotik yok, doku ve laboratuvar bilgisi, tüberküloz bildirimi yok |
 | H4 | sim-913 | d02, i04 | Topikal antiviral yok, sürüntü ve sifiliz ayrımı |
-| H5 | sim-914 | d05 | Kanayan veya sertleşen papülde doku |
+| H5 | sim-914 | d04, d05 | Kanayan veya sertleşen papülde doku. Podofilotoksin tahriş iyileşene dek ertelenir, kanayan yarada kontrendike |
 | H6 | sim-911 | d02 | Yıllardır süren kandidiyazda immünolojik inceleme |
 | H7 | sim-904, sim-908 | d02 | Uzun antibiyotikten sonra yeni püstülde önce örnek |
 

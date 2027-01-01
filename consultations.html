@@ -49973,9 +49973,7 @@ const exported = visit({
     q('q06', 'reproductive', 'safety', t('Ist Ihre Partnerin schwanger, oder besteht bei Ihnen ein Kinderwunsch?', 'Partneriniz gebe mi, yoksa çocuk isteğiniz var mı?', 'Is your partner pregnant, or do you wish to have a child?'),
       t('Nein, sie ist nicht schwanger.', 'Hayır, o gebe değil.', 'No, she is not pregnant.'),
       'negative', t('Partnerin nicht schwanger', 'Partner gebe değil', 'Partner not pregnant'),
-      { why: st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Eine Schwangerschaft ändert die erlaubten Mittel und die Beratung.',
-        'Gebelik izin verilen ilaçları ve danışmayı değiştirir.',
-        'Pregnancy changes the permitted medicines and the counselling.') }),
+      { why: st('interpretation', 'fipodo: 4.6 pregnancy', 'Wichtig für die Beratung der Partnerin. Ein Grund gegen ein Mittel bei ihm selbst ist ihre Schwangerschaft allein nicht.', 'Partnere verilecek danışmanlık için önemlidir. Partnerin gebeliği tek başına onun tedavisine engel değildir.', 'Important for counselling the partner. Her pregnancy alone is no reason against a medicine for him.') }),
     q('q07', 'medication', 'useful', t('Was haben Sie bisher aufgetragen?', 'Şimdiye kadar ne sürdünüz?', 'What have you applied so far?'),
       t('Eine Säure aus der Apotheke, 3 Abende. Es hat gebrannt.', 'Eczaneden bir asit, 3 akşam. Yaktı.', 'An acid from the pharmacy, 3 evenings. It burned.'),
       'positive', t('Apothekensäure an 3 Abenden, Brennen', '3 akşam eczane asidi, yanma', 'Pharmacy acid on 3 evenings, burning'),
@@ -50075,15 +50073,13 @@ const exported = visit({
           'Today bleeding, ulcer and a firm finding are absent.'))
     ]),
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
-      a('a01', 'supported', t('Klinisch einordnen, STI mitdenken und Therapie gemeinsam wählen', 'Klinik değerlendirmek, CYBE düşünmek ve tedaviyi birlikte seçmek', 'Assess clinically, consider STIs and choose treatment together'),
-        st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Es gibt keine einzelne beste Therapie. Die Wahl hängt von Ort, Form und Wunsch ab.',
-          'Tek bir en iyi tedavi yoktur. Seçim yer, biçim ve isteğe bağlıdır.',
-          'There is no single best treatment. Choice depends on site, form and wish.')),
+      a('a01', 'supported', t('Säure absetzen, klinisch einordnen, STI prüfen, gemeinsam wählen', 'Asidi kesmek, kliniği ve CYBE’yi değerlendirmek, birlikte seçmek', 'Stop the acid, assess clinically, check for STIs, choose together'),
+        st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Die Haut muss sich erst beruhigen. Eine einzelne beste Therapie gibt es nicht, die Wahl hängt von Ort, Form und Wunsch ab.', 'Önce derinin yatışması gerekir. Tek bir en iyi tedavi yoktur, seçim yer, biçim ve isteğe bağlıdır.', 'The skin has to settle first. There is no single best treatment, the choice depends on site, form and wish.')),
       a('a02', 'unsafe', t('Ohne Warnzeichen sofort eine große Operation planen', 'Uyarı işareti olmadan hemen büyük ameliyat planlamak', 'Plan major surgery at once without warning signs'),
         st('interpretation', '', 'Bei typischen weichen Papeln ist das nicht der erste Schritt.',
           'Tipik yumuşak papüllerde bu ilk adım değildir.',
           'With typical soft papules this is not the first step.')),
-      a('a03', 'incomplete', t('Nur weiter die gekaufte Apothekensäure verwenden', 'Yalnızca alınan eczane asidine devam etmek', 'Just continue the bought pharmacy acid'),
+      a('a03', 'incomplete', t('Nur weiter die gekaufte Apothekensäure verwenden', 'Yalnızca eczaneden aldığı aside birkaç akşam daha devam etmek', 'Just continue the bought pharmacy acid for a few more evenings'),
         st('interpretation', '', 'Die Säure hat schon gebrannt und ersetzt keine Beratung.',
           'Asit zaten yakmış ve danışmanın yerini tutmaz.',
           'The acid has already burned and does not replace counselling.')),
@@ -50097,15 +50093,13 @@ const exported = visit({
         st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Aktuelle Partner sollen Untersuchung und Aufklärung angeboten bekommen.',
           'Güncel partnerlere muayene ve bilgilendirme önerilmelidir.',
           'Current partners should be offered examination and information.')),
-      a('a02', 'supported', t('Kondome bis zur Abheilung nutzen, auch wenn der Schutz nur teilweise ist', 'Koruma kısmi olsa da iyileşene dek kondom kullanmak', 'Use condoms until healing, even though protection is only partial'),
-        st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Kondome werden empfohlen, schützen aber nur teilweise.',
-          'Kondom önerilir ama yalnızca kısmen korur.',
-          'Condoms are recommended but protect only in part.')),
+      a('a02', 'supported', t('Bis zur Abheilung keinen Geschlechtsverkehr, sonst zumindest mit Kondom', 'Deri iyileşene dek cinsel ilişkiden kaçınmak, olacaksa en azından kondom', 'No intercourse until the skin has healed, otherwise at least with a condom'),
+        st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment | fipodo: 4.4 intercourse or condom until healed', 'Das gilt auch während einer Behandlung mit Podophyllotoxin. Kondome schützen nur teilweise, auch das gehört gesagt.', 'Podofilotoksin tedavisi sürerken de geçerlidir. Kondom yalnız kısmen korur, bu da söylenmelidir.', 'This also applies during treatment with podophyllotoxin. Condoms protect only in part, and that needs saying too.')),
       a('a03', 'supported', t('Bei Blutung, Wunde oder Verhärtung sofort wiederkommen', 'Kanama, yara veya sertleşmede hemen geri gelmek', 'Return at once for bleeding, a sore or hardening'),
         st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Dann ist eine Gewebeprobe nötig.',
           'O zaman doku örneği gerekir.',
           'Then a tissue sample is needed.')),
-      a('a04', 'incomplete', t('Sagen, die Partnerin müsse von dem Befund nichts wissen und keine Untersuchung brauchen', 'Partnerin bu bulguyu bilmesi gerekmediğini söylemek', 'Say the partner does not need to know about the finding'),
+      a('a04', 'incomplete', t('Sagen, die Partnerin müsse von dem Befund nichts wissen und keine Untersuchung brauchen', 'Partnerin bu bulguyu bilmesinin ve muayene olmasının gerekmediğini söylemek', 'Say the partner does not need to know about the finding or be examined'),
         st('interpretation', '', 'Ohne Partnerberatung bleibt die Weitergabe unbesprochen.',
           'Partner danışması olmadan bulaş konuşulmamış kalır.',
           'Without partner counselling transmission stays undiscussed.'))
@@ -50123,10 +50117,8 @@ const exported = visit({
         st('interpretation', '', 'Eine spätere Blutung bliebe dann unbemerkt.',
           'Sonraki bir kanama o zaman fark edilmez.',
           'Later bleeding would then go unnoticed.')),
-      a('a04', 'incomplete', t('Sofort Podophyllotoxin geben, ohne Schwangerschaft der Partnerin zu klären', 'Partnerin gebeliğini netleştirmeden hemen podofilotoksin vermek', 'Give podophyllotoxin at once without clarifying pregnancy of the partner'),
-        st('guideline', 'fipodo: 4.4 intercourse or condom until healed, 4.6 pregnancy', 'Das Mittel selbst kommt für ihn infrage. Die Fachinformation rät Schwangeren davon ab und empfiehlt bis zur Abheilung keinen Geschlechtsverkehr oder zumindest ein Kondom. Deshalb gehört die Frage nach der Partnerin vor das Rezept.',
-          'İlaç onun için uygun olabilir. Ürün bilgisi gebelere bunu önermez, iyileşene dek cinsel ilişkiden kaçınmayı veya en azından kondom kullanmayı önerir. Bu yüzden partner sorusu reçeteden önce gelir.',
-          'The drug itself is an option for him. The product information advises pregnant women against it and recommends no intercourse until healed, or at least a condom. That is why the question about his partner comes before the prescription.'))
+      a('a04', 'incomplete', t('Heute Podophyllotoxin mitgeben, ohne Hautprüfung und Beratung zum Sexualkontakt', 'Deriyi değerlendirmeden ve cinsel temas danışmanlığı vermeden bugün podofilotoksin yazmak', 'Give podophyllotoxin today without checking the skin or advising on sexual contact'),
+        st('guideline', 'fipodo: 4.3 open or bleeding wounds, 4.4 inflamed or bleeding warts, intercourse or condom until healed', 'Das Mittel kann für ihn infrage kommen, aber nicht auf gereizter Haut nach der Säure. Erst muss sie abheilen. Es fehlen die Prüfung auf offene Stellen, der Rat zu Geschlechtsverkehr und Kondom und das Gespräch über die Partnerin.', 'İlaç onun için uygun olabilir ama asitten tahriş olmuş deriye sürülmez, önce deri iyileşmelidir. Açık yara kontrolü, cinsel ilişki ve kondom önerisi ve partner danışmanlığı eksiktir.', 'The drug can be an option for him, but not on skin irritated by the acid. It has to heal first. Missing are the check for open areas, the advice on intercourse and condoms and the talk about his partner.'))
     ]),
     d('d05', 'management', 2, [1, 1], t('Bei der Kontrolle blutet eine Papel und ist härter. Wie gehen Sie vor?', 'Kontrolde bir papül kanıyor ve daha sert. Nasıl ilerlersiniz?', 'At review one papule bleeds and is harder. How do you proceed?'), [
       a('a01', 'supported', t('Jetzt Gewebe sichern und fachärztlich weiterführen', 'Şimdi doku almak ve uzman takibine almak', 'Now secure tissue and continue with specialist care'),
@@ -50142,9 +50134,9 @@ const exported = visit({
           'Yalnızca uyarı işareti eklenmediyse.',
           'Only if no warning signs have appeared.')),
       a('a04', 'unsafe', t('Die blutende Papel weiter mit Säure behandeln', 'Kanayan papülü asitle tedaviye devam etmek', 'Keep treating the bleeding papule with acid'),
-        st('interpretation', '', 'Das verzögert die nötige Gewebeprobe.',
-          'Bu gerekli doku örneğini geciktirir.',
-          'This delays the needed tissue sample.'))
+        st('interpretation', '', 'Das verzögert die nötige Gewebeprobe.', 'Bu gerekli doku örneğini geciktirir.', 'This delays the needed tissue sample.')),
+      a('a05', 'unsafe', t('Podophyllotoxin sofort auf die blutende Papel auftragen', 'Kanayan papüle hemen podofilotoksin sürmek', 'Apply podophyllotoxin to the bleeding papule at once'),
+        st('guideline', 'fipodo: 4.3 open or bleeding wounds', 'Auf offenen oder blutenden Wunden ist das Mittel nach Abschnitt 4.3 der Fachinformation kontraindiziert. Außerdem würde es den Warnbefund überdecken.', 'Ürün bilgisinin 4.3 bölümüne göre ilaç açık veya kanayan yarada kontrendikedir. Ayrıca uyarı bulgusunu örterdi.', 'Under section 4.3 of the product information the drug is contraindicated on open or bleeding wounds. It would also mask the warning sign.'))
     ])
   ],
   followup: {
@@ -50193,9 +50185,7 @@ const exported = visit({
     exam: st('interpretation', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Entscheidend sind mehrere weiche hautfarbene, teils gestielte Papeln am Penisschaft ohne Ulkus und unauffällige Leistenlymphknoten.',
       'Belirleyici olan penis gövdesinde ülsersiz birkaç yumuşak ten rengi, kısmen saplı papül ve olağan kasık lenf nodlarıdır.',
       'The decisive findings are several soft skin-coloured, partly stalked papules on the penile shaft without ulcer and unremarkable groin nodes.'),
-    medication: st('interpretation', '', 'Eine nicht genau bekannte Apothekensäure an 3 Abenden mit Brennen, auch auf der umgebenden Haut.',
-      'Tam bilinmeyen bir eczane asidi 3 akşam, yanma ile, çevre deriye de sürülmüş.',
-      'A not exactly known pharmacy acid on 3 evenings with burning, also on the surrounding skin.'),
+    medication: st('interpretation', 'fipodo: 4.3 open or bleeding wounds, 4.4 inflamed or bleeding warts', 'Eine nicht genau bekannte Apothekensäure an 3 Abenden mit Brennen, auch auf der umgebenden Haut. Sie wird abgesetzt. Fällt die Wahl auf Podophyllotoxin, beginnt es erst nach Abheilung der Reizung.', 'Tam bilinmeyen bir eczane asidi 3 akşam, yanma ile, çevre deriye de sürülmüş. Asit kesilir. Podofilotoksin seçilirse tedavi ancak tahriş iyileşince başlar.', 'A not exactly known pharmacy acid on 3 evenings with burning, also on the surrounding skin. It is stopped. If podophyllotoxin is chosen, it starts only once the irritation has healed.'),
     safety: [
       st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Blutung, Ulzeration oder ein derber Befund verlangen eine Gewebeprobe.',
         'Kanama, ülserasyon veya sert bulgu doku örneği ister.',
@@ -50203,16 +50193,16 @@ const exported = visit({
       st('guideline', 'syph: Primary syphilis and ulcer work-up', 'Ein einzelnes Ulkus muss auf Syphilis untersucht werden.',
         'Tek ülser sifiliz için incelenmelidir.',
         'A single ulcer must be tested for syphilis.'),
-      st('guideline', 'fipodo: 4.3 contraindications, 4.6 pregnancy', 'In der Schwangerschaft und ohne sichere Verhütung kein Podophyllotoxin. Die Fachinformation rät wegen der fruchtschädigenden Wirkung solcher Mitosehemmer davon ab.',
-        'Gebelikte ve güvenilir korunma yoksa podofilotoksin kullanılmaz. Ürün bilgisi, bu tür mitoz engelleyicilerin embriyoya zarar verebilmesi nedeniyle bunu önermez.',
-        'No podophyllotoxin in pregnancy or without reliable contraception. The product information advises against it because such antimitotic agents can harm the embryo.')
+      st('guideline', 'fipodo: 4.3 open or bleeding wounds', 'Auf offenen oder blutenden Wunden ist Podophyllotoxin kontraindiziert, Fachinformation Abschnitt 4.3.', 'Açık veya kanayan yarada podofilotoksin kontrendikedir, ürün bilgisi bölüm 4.3.', 'Podophyllotoxin is contraindicated on open or bleeding wounds, product information section 4.3.'),
+      st('guideline', 'fipodo: 4.4 intercourse or condom until healed', 'Während der Behandlung und bis die Haut verheilt ist, keinen Geschlechtsverkehr, sonst zumindest mit Kondom.', 'Tedavi süresince ve deri iyileşene dek cinsel ilişkiden kaçınılır, ilişki olacaksa en azından kondom kullanılır.', 'No intercourse during treatment and until the skin has healed, otherwise at least with a condom.'),
+      st('guideline', 'fipodo: 4.6 pregnancy', 'Behandelt man eine Frau: In der Schwangerschaft und im gebärfähigen Alter ohne Verhütung wird Podophyllotoxin nicht empfohlen, weil solche Mitosehemmer embryotoxisch wirken.', 'Tedavi edilen kadınsa: Gebelikte ve doğurganlık çağında korunma yoksa podofilotoksin önerilmez, çünkü bu tür mitoz engelleyiciler embriyotoksiktir.', 'When the patient is a woman: podophyllotoxin is not recommended in pregnancy or at childbearing age without contraception, because such antimitotic agents are embryotoxic.')
     ],
     followup: st('interpretation', '', 'Kurze Kontrolle zur Therapiewahl. Bei Warnzeichen Gewebe sichern.',
       'Tedavi seçimi için kısa kontrol. Uyarı işaretinde doku almak.',
       'Short review for treatment choice. Secure tissue if warning signs appear.'),
-    changes: st('interpretation', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Blutung, Ulkus, Verhärtung, Schwangerschaft der Partnerin oder ein anderer STI Befund würden den Plan ändern.',
-      'Kanama, ülser, sertleşme, partnerin gebeliği veya başka bir CYBE sonucu planı değiştirirdi.',
-      'Bleeding, ulcer, hardening, pregnancy of the partner or a different STI result would change the plan.'),
+    changes: st('interpretation', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Blutung, Ulkus, Verhärtung oder ein anderer STI Befund würden den Plan ändern. Eine Schwangerschaft der Partnerin ändert vor allem die Beratung.',
+      'Kanama, ülser, sertleşme veya başka bir CYBE sonucu planı değiştirirdi. Partnerin gebeliği en çok danışmanlığı değiştirir.',
+      'Bleeding, ulcer, hardening or a different STI result would change the plan. A pregnancy of the partner mainly changes the counselling.'),
     reconsider: st('interpretation', '', 'Wer jede weiche Papel sofort operiert oder eine blutende Papel weiter mit Säure behandelt, übersieht entweder die Klinik oder das Warnzeichen.',
       'Her yumuşak papülü hemen ameliyat eden veya kanayan papülü asitle tedaviye devam eden, ya kliniği ya da uyarı işaretini kaçırır.',
       'Anyone who operates at once on every soft papule or keeps treating a bleeding papule with acid misses either the clinical picture or the warning sign.'),
@@ -50589,7 +50579,7 @@ const publications = {
     title: 'Fachinformation · Podophyllotoxin 1.5 mg/g cream (Wartec)',
     version: '2018-11',
     url: 'https://www.fachinfo.de/fi/pdf/012384',
-    section: '4.3 contraindications, 4.6 pregnancy'
+    section: '4.3 open or bleeding wounds, 4.4 warnings, 4.6 pregnancy'
   },
   hpv: {
     title: '2019 IUSTI-Europe guideline for the management of anogenital warts',

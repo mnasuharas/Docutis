@@ -308,7 +308,7 @@ export const publications = {
     title: 'Fachinformation · Podophyllotoxin 1.5 mg/g cream (Wartec)',
     version: '2018-11',
     url: 'https://www.fachinfo.de/fi/pdf/012384',
-    section: '4.3 contraindications, 4.6 pregnancy'
+    section: '4.3 open or bleeding wounds, 4.4 warnings, 4.6 pregnancy'
   },
   hpv: {
     title: '2019 IUSTI-Europe guideline for the management of anogenital warts',
