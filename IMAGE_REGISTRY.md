@@ -9,7 +9,9 @@
 3. Fill in the record from the source page. Do not guess a missing value; leave it empty.
 4. Run the command again to rebuild the table.
 
-`node scripts/image-registry.js` only checks and is part of CI.
+`node scripts/image-registry.js` checks the hashes, duplicate groups and generated credits in CI. Both modes reject duplicate paths or asset IDs. Resolve ambiguous identities from the source records before regenerating. The licence check also flags any byte-identical copy of a hidden image outside the hold.
+
+To measure the current backlog by finding type, run `node scripts/image-licence-check.js --report`. One path may have several findings. A baseline entry records a known problem and grants no permission.
 
 ## Three separate decisions
 

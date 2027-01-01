@@ -61,7 +61,15 @@ function serialise(registry) {
 }
 
 function sync(root, registry) {
-  const known = new Map(registry.records.map(r => [r.path, r]));
+  // Refuse ambiguous input even in --write mode. A Map alone would discard an attestation.
+  const known = new Map();
+  const ids = new Set();
+  for (const record of registry.records) {
+    if (known.has(record.path)) throw new Error(`Duplicate registry path: ${record.path}`);
+    if (!record.assetId || ids.has(record.assetId)) throw new Error(`Missing or duplicate assetId: ${record.path}`);
+    known.set(record.path, record);
+    ids.add(record.assetId);
+  }
   const problems = [];
   const files = imageFiles(root).sort();
   let next = Math.max(0, ...registry.records.map(r => Number(/\d+$/.exec(r.assetId)?.[0] || 0))) + 1;
@@ -80,7 +88,13 @@ function sync(root, registry) {
   });
   for (const file of known.keys()) problems.push(`${file}: record without a file`);
   const count = records.reduce((map, r) => map.set(r.SHA256, (map.get(r.SHA256) || 0) + 1), new Map());
-  for (const r of records) r.duplicateGroup = count.get(r.SHA256) > 1 ? `dup-${r.SHA256.slice(0, 8)}` : null;
+  for (const [index, record] of records.entries()) {
+    const duplicateGroup = count.get(record.SHA256) > 1 ? `dup-${record.SHA256.slice(0, 8)}` : null;
+    if (record.duplicateGroup !== duplicateGroup) {
+      problems.push(`${record.path}: stale duplicateGroup`);
+      records[index] = { ...record, duplicateGroup };
+    }
+  }
   return { registry: { ...registry, records }, problems };
 }
 

@@ -36,11 +36,22 @@ const MESSAGES = {
   USE_NOT_PERMITTED: "the image is shown, but its record does not permit this use",
   UNKNOWN_USE: "permittedUses contains an unknown value",
   DUPLICATE: "the same file is stored more than once",
+  HIDDEN_COPY: "an exact copy of a hidden file is outside quarantine",
   DUPLICATE_MISMATCH: "identical files with a different licence or source"
 };
 const blank = value => !/[\p{L}\d]{2}/u.test(String(value ?? ""));
 const nameOf = r => [r.license, r.licenseVersion].filter(Boolean).join(" ");
 const plain = label => String(label || "").replace(/^CC[- ]?0(?: 1\.0)?$/, "CC0 1.0");
+
+function matchesLicence(value, link) {
+  try {
+    const url = new URL(value);
+    return url.origin === "https://creativecommons.org" &&
+      url.hostname + url.pathname.replace(/\/$/, "") === link;
+  } catch {
+    return false;
+  }
+}
 
 /* Licence labels as the app shows them: Map(path -> Set(label)). */
 function appLicences(root) {
@@ -94,7 +105,7 @@ function inspect({ registry, unsynced = [], shown = new Map(), hidden = new Set(
     }
     const code = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(licence);
     const link = code ? `creativecommons.org/licenses/${code[1].toLowerCase()}/${code[2]}` : licence === "CC0 1.0" ? "creativecommons.org/publicdomain/zero/1.0" : "";
-    if (link && !String(r.licenseUrl).includes(link)) add("LICENCE_LINK_WRONG");
+    if (link && !matchesLicence(r.licenseUrl, link)) add("LICENCE_LINK_WRONG");
     if (!own && !/^https:\/\//.test(r.sourceUrl || "")) add("NO_SOURCE");
     if (blank(r.author)) add("NO_AUTHOR");
     if (blank(r.attributionText)) add("NO_ATTRIBUTION");
@@ -109,6 +120,11 @@ function inspect({ registry, unsynced = [], shown = new Map(), hidden = new Set(
     sameHash.set(r.SHA256, [...(sameHash.get(r.SHA256) || []), r]);
   }
   for (const group of sameHash.values()) if (group.length > 1) {
+    if (group.some(r => hidden.has(r.path))) {
+      for (const r of group) if (!hidden.has(r.path)) {
+        problems.push({ code: "HIDDEN_COPY", path: r.path, sha: r.SHA256.slice(0, 12) });
+      }
+    }
     const differs = new Set(group.map(r => `${nameOf(r)}|${r.sourceUrl}`)).size > 1;
     for (const r of group) problems.push({ code: differs ? "DUPLICATE_MISMATCH" : "DUPLICATE", path: r.path, sha: r.SHA256.slice(0, 12) });
   }
