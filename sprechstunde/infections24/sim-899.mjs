@@ -823,7 +823,7 @@ export default {
           label: {
             de: "Bei negativer Kultur den Verdacht sofort fallen lassen, wenn die Histologie passt",
             tr: "Histoloji uyuyorsa negatif kültürde şüpheyi hemen bırakmak",
-            en: "Drop suspicion at once if culture is negative but histology fits and set the plan from that"
+            en: "Drop suspicion at once if culture is negative but histology fits (brown-red plaque on the right cheek)"
           },
           why: {
             text: {

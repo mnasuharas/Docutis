@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Dann muss die Abklärung erweitert werden.',
           'O zaman inceleme genişletilmelidir.',
           'Then the work-up must be widened.')),
-      a('a04', 'incomplete', t('Den Fleck täglich reiben, damit er sich gewöhnt', 'Alışsın diye lekeyi her gün ovmak, diğer bulguları birlikte değerlendirmeden', 'Rub the patch daily so it gets used to it, without weighing the other findings'),
+      a('a04', 'incomplete', t('Den Fleck täglich reiben, damit er sich gewöhnt', 'Alışsın diye lekeyi her gün ovmak (Tek sarı kahverengi hafif kabarık kösele yüzeyli plak)', 'Rub the patch daily so it gets used to it (Single tan slightly raised plaque with a leathery surface)'),
         st('interpretation', '', 'Das löst Schübe aus und kann gefährlich sein.',
           'Bu alevlenme başlatır ve tehlikeli olabilir.',
           'This triggers flares and can be dangerous.'))
@@ -163,11 +163,11 @@ export default visit({
         st('interpretation', 'mast: Darier sign, triggers and course', 'Sinnvoll, wenn die Eltern unsicher bleiben.',
           'Aile kararsız kalırsa anlamlıdır.',
           'Useful if the parents remain unsure.')),
-      a('a03', 'incomplete', t('Keine Warnzeichen nennen', 'Uyarı işareti söylememek, diğer bulguları birlikte değerlendirmeden', 'Give no warning signs'),
+      a('a03', 'incomplete', t('Keine Warnzeichen nennen', 'Uyarı işareti söylememek', 'Give no warning signs'),
         st('guideline', 'anaph: Breathing and circulatory warning signs', 'Notfallzeichen müssen bekannt sein.',
           'Acil işaretler bilinmelidir.',
           'Emergency signs must be known.')),
-      a('a04', 'unnecessary', t('Sofortige Knochenmarkuntersuchung', 'Hemen kemik iliği incelemesi, bugün bunun için gerekçe yokken', 'Immediate bone-marrow examination'),
+      a('a04', 'unnecessary', t('Sofortige Knochenmarkuntersuchung', 'Hemen kemik iliği incelemesi', 'Immediate bone-marrow examination'),
         st('interpretation', 'mastc: Mastocytoma and Darier testing in young children', 'Bei typischem Einzelherd ohne Allgemeinzeichen nicht begründet.',
           'Genel belirti olmadan tipik tek odakta gerekçesizdir.',
           'Not justified in a typical single lesion without general signs.'))

@@ -44,6 +44,9 @@ test('upgrade-c labels no longer carry dummy length padding', () => {
     const text = blob(visit(id))
     assert.equal(text.includes('bisherigen Verlauf notieren'), false, id)
     assert.equal(text.includes('Angaben der Patientin oder des Patienten prüfen'), false, id)
+    assert.equal(text.includes('ohne die übrigen Befunde mitzuwerten'), false, id)
+    assert.equal(text.includes('without weighing the other findings'), false, id)
+    assert.equal(text.includes('diğer bulguları birlikte değerlendirmeden'), false, id)
   }
 })
 

@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', 'tag: Clinical features and treatment', 'Dann muss vor jeder Entfernung neu untersucht werden.',
           'O zaman her alınmadan önce yeniden muayene gerekir.',
           'Then a new examination is needed before any removal.')),
-      a('a04', 'incomplete', t('Warzenmittel sind am Hals ungefährlich, ohne die übrigen Befunde mitzuwerten', 'Siğil ilaçları boyunda zararsızdır, diğer bulguları birlikte değerlendirmeden', 'Wart removers are harmless on the neck'),
+      a('a04', 'incomplete', t('Warzenmittel sind am Hals ungefährlich (Weicher hautfarbener gestielter Befund)', 'Siğil ilaçları boyunda zararsızdır (Yumuşak ten rengi saplı lezyon)', 'Wart removers are harmless on the neck'),
         st('interpretation', 'wart: Filiform warts', 'Das ist falsch.',
           'Bu yanlıştır.',
           'This is wrong.'))
@@ -163,11 +163,11 @@ export default visit({
         st('interpretation', '', 'Möglich, wenn die Kette weggelassen wird und der Befund typisch bleibt.',
           'Kolye çıkarılır ve lezyon tipik kalırsa mümkündür.',
           'Possible if the chain is left off and the lesion stays typical.')),
-      a('a03', 'incomplete', t('Keine Kontrolle und Freigabe zur Selbstbehandlung', 'Kontrol yok, kendi kendine tedaviye izin', 'No review and permission for self-treatment, without weighing the other findings'),
+      a('a03', 'incomplete', t('Keine Kontrolle und Freigabe zur Selbstbehandlung', 'Kontrol yok, kendi kendine tedaviye izin', 'No review and permission for self-treatment'),
         st('interpretation', '', 'Das lässt die gefährlichen Wege offen.',
           'Bu tehlikeli yolları açık bırakır.',
           'This leaves the dangerous routes open.')),
-      a('a04', 'unnecessary', t('Sofortige weite Exzision mit Sicherheitsabstand', 'Hemen geniş güvenlik sınırlı eksizyon', 'Immediate wide excision with a safety margin, although there is no indication for this today'),
+      a('a04', 'unnecessary', t('Sofortige weite Exzision mit Sicherheitsabstand', 'Hemen geniş güvenlik sınırlı eksizyon', 'Immediate wide excision with a safety margin'),
         st('interpretation', '', 'Dafür gibt es bei typischem weichem Befund keinen Anlass.',
           'Tipik yumuşak lezyonda bunun için gerekçe yoktur.',
           'There is no reason for this with a typical soft lesion.'))

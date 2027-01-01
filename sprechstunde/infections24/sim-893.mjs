@@ -574,7 +574,7 @@ export default {
           label: {
             de: "Ein drittes Antibiotikum für zwei Wochen geben",
             tr: "İki hafta üçüncü bir antibiyotik vermek",
-            en: "Give a third antibiotic for two weeks and set the plan from that"
+            en: "Give a third antibiotic for two weeks (ulcer on the left forearm with a firm raised rim and central crust)"
           },
           why: {
             text: {

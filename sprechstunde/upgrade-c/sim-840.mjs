@@ -152,7 +152,7 @@ export default visit({
         st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Dann gehört eine mykologische Probe dazu.',
           'O zaman mikolojik örnek gerekir.',
           'Then a mycological sample belongs in the plan.')),
-      a('a04', 'incomplete', t('Weiter in denselben nassen Turnschuhen bleiben, ohne die übrigen Befunde mitzuwerten', 'Aynı ıslak spor ayakkabıda kalmaya devam, diğer bulguları birlikte değerlendirmeden', 'Keep wearing the same wet trainers, without weighing the other findings'),
+      a('a04', 'incomplete', t('Weiter in denselben nassen Turnschuhen bleiben (Symmetrisch glänzend rote trockene Vorfüße)', 'Aynı ıslak spor ayakkabıda kalmaya devam (Simetrik parlak kırmızı kuru ön ayaklar)', 'Keep wearing the same wet trainers (Symmetric shiny red dry forefeet)'),
         st('interpretation', 'jpd: Distribution, footwear and treatment', 'Das hält den Auslöser aufrecht.',
           'Bu tetikleyiciyi sürdürür.',
           'This keeps the trigger going.'))
@@ -166,11 +166,11 @@ export default visit({
         st('interpretation', '', 'Möglich bei typischem Bild und guter Mitarbeit.',
           'Tipik tablo ve iyi uyumda mümkündür.',
           'Possible with a typical picture and good cooperation.')),
-      a('a03', 'incomplete', t('Keine Kontrolle und weiter Antimykotikum auf Verdacht', 'Kontrol yok, şüpheyle antifungale devam, diğer bulguları birlikte değerlendirmeden', 'No review and continue antifungal on suspicion'),
+      a('a03', 'incomplete', t('Keine Kontrolle und weiter Antimykotikum auf Verdacht', 'Kontrol yok, şüpheyle antifungale devam', 'No review and continue antifungal on suspicion'),
         st('interpretation', '', 'Das behandelt den falschen Auslöser weiter.',
           'Bu yanlış tetikleyiciyi tedavi etmeye devam eder.',
           'This keeps treating the wrong trigger.')),
-      a('a04', 'unnecessary', t('Sofortige Überweisung in die Kinderchirurgie', 'Hemen çocuk cerrahisine sevk, bugün bunun için gerekçe yokken', 'Immediate referral to paediatric surgery'),
+      a('a04', 'unnecessary', t('Sofortige Überweisung in die Kinderchirurgie', 'Hemen çocuk cerrahisine sevk', 'Immediate referral to paediatric surgery'),
         st('interpretation', '', 'Ohne Trauma und bei möglicher Belastung nicht begründet.',
           'Travma yokken ve basabiliyorken gerekçesizdir.',
           'Not justified without trauma and with possible weight bearing.'))

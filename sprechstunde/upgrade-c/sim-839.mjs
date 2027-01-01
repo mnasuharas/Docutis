@@ -147,7 +147,7 @@ export default visit({
         st('interpretation', '', 'Das gehört zur Vorsorge an dieser lichtexponierten Stelle.',
           'Bu, güneş gören bu yerde korunmaya aittir.',
           'This belongs to prevention at this sun-exposed site.')),
-      a('a04', 'incomplete', t('Weiter auf der schmerzenden Seite schlafen, ohne die übrigen Befunde mitzuwerten', 'Ağrıyan yana yatmaya devam, diğer bulguları birlikte değerlendirmeden', 'Keep sleeping on the painful side, without weighing the other findings'),
+      a('a04', 'incomplete', t('Weiter auf der schmerzenden Seite schlafen (Kleine Papel mit zentraler Schuppe am oberen Helixrand)', 'Ağrıyan yana yatmaya devam (Üst heliks kenarında ortası kepekli küçük papül)', 'Keep sleeping on the painful side (Small papule with central scale on the upper helix rim)'),
         st('interpretation', 'cnh: Clinical features, pressure relief and biopsy', 'Das hält den Auslöser aufrecht.',
           'Bu tetikleyiciyi sürdürür.',
           'This keeps the trigger going.'))

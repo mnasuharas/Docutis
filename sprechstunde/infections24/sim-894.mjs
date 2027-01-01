@@ -577,7 +577,7 @@ export default {
           grade: "unsafe",
           label: {
             de: "Nur eine Pflegecreme geben und zurückschicken",
-            tr: "Yalnızca nemlendirici verip geri göndermek",
+            tr: "Yalnızca nemlendirici verip geri göndermek (Avuç içi ve ayak tabanı)",
             en: "Give only a care cream and send her back"
           },
           why: {
@@ -600,7 +600,7 @@ export default {
           grade: "incomplete",
           label: {
             de: "Nur die Mutter behandeln, Kontakte abwarten",
-            tr: "Yalnızca anneyi tedavi edip temaslıları beklemek ve planı buna göre kurmak",
+            tr: "Yalnızca anneyi tedavi edip temaslıları beklemek",
             en: "Treat only the mother and wait on contacts"
           },
           why: {
@@ -814,7 +814,7 @@ export default {
           label: {
             de: "Kontakte erst behandeln, wenn sie selbst Juckreiz haben",
             tr: "Temaslıları ancak kendileri kaşınınca tedavi etmek",
-            en: "Treat contacts only once they itch themselves and set the plan from that"
+            en: "Treat contacts only once they itch themselves (Thick yellowish scale on palms)"
           },
           why: {
             text: {

@@ -156,7 +156,7 @@ export default visit({
         st('guideline', 'nhsnew: Fever, feeding and responsiveness', 'Diese Warnzeichen gehören nicht zu harmlosen weißen Punkten.',
           'Bu uyarı işaretleri zararsız beyaz noktalara ait değildir.',
           'These warning signs do not belong to harmless white dots.')),
-      a('a04', 'incomplete', t('Täglich ausdrücken, sonst bleiben Narben, ohne die übrigen Befunde mitzuwerten', 'Her gün sıkmak, yoksa iz kalır, diğer bulguları birlikte değerlendirmeden', 'Squeeze daily, otherwise scars remain, without weighing the other findings'),
+      a('a04', 'incomplete', t('Täglich ausdrücken, sonst bleiben Narben (Nase und Wangen)', 'Her gün sıkmak, yoksa iz kalır (Burun ve yanaklar)', 'Squeeze daily, otherwise scars remain (Nose and cheeks)'),
         st('interpretation', 'mil: Treatment of milia', 'Das Gegenteil ist richtig. Ausdrücken gefährdet die Haut.',
           'Doğrusu tam tersidir. Sıkmak deriyi tehlikeye atar.',
           'The opposite is true. Squeezing puts the skin at risk.'))

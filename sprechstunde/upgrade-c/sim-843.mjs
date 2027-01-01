@@ -148,7 +148,7 @@ export default visit({
         st('interpretation', '', 'Ein pauschales Verbot ohne Warnzeichen ist hier nicht begründet.',
           'Uyarı işareti yokken toptan yasak burada gerekçesizdir.',
           'A blanket ban without warning signs is not justified here.')),
-      a('a04', 'incomplete', t('Den ganzen Haushalt vorsorglich mitbehandeln, ohne die übrigen Befunde mitzuwerten', 'Tüm ev halkını önlem olarak tedavi etmek, diğer bulguları birlikte değerlendirmeden', 'Treat the whole household as a precaution, without weighing the other findings'),
+      a('a04', 'incomplete', t('Den ganzen Haushalt vorsorglich mitbehandeln (Symmetrische gleichartige rote Papeln an Wangen)', 'Tüm ev halkını önlem olarak tedavi etmek (Yanak)', 'Treat the whole household as a precaution (Symmetric uniform red papules on cheeks)'),
         st('interpretation', 'scab: Klinik, Juckreiz und Übertragung', 'Ohne Hinweis auf Milben nicht begründet.',
           'Akar işareti yokken gerekçesizdir.',
           'Not justified without signs of mites.'))
@@ -162,11 +162,11 @@ export default visit({
         st('interpretation', '', 'Sinnvoll, wenn die Eltern unsicher bleiben.',
           'Aile kararsız kalırsa anlamlıdır.',
           'Useful if the parents remain unsure.')),
-      a('a03', 'incomplete', t('Keine Warnzeichen nennen, ohne die übrigen Befunde mitzuwerten', 'Uyarı işareti söylememek, diğer bulguları birlikte değerlendirmeden', 'Give no warning signs, without weighing the other findings'),
+      a('a03', 'incomplete', t('Keine Warnzeichen nennen', 'Uyarı işareti söylememek', 'Give no warning signs'),
         st('interpretation', 'gc: Distribution, course and investigations', 'Ikterus oder Krankheit blieben dann unbemerkt.',
           'Sarılık veya hastalık o zaman fark edilmez.',
           'Jaundice or illness would then go unnoticed.')),
-      a('a04', 'unnecessary', t('Wöchentliche Laborkontrollen, obwohl dafür heute kein Anlass besteht', 'Haftalık laboratuvar kontrolü, bugün bunun için gerekçe yokken', 'Weekly laboratory checks, although there is no indication for this today'),
+      a('a04', 'unnecessary', t('Wöchentliche Laborkontrollen', 'Haftalık laboratuvar kontrolü', 'Weekly laboratory checks'),
         st('interpretation', '', 'Ohne Warnzeichen nicht begründet.',
           'Uyarı işareti yokken gerekçesizdir.',
           'Not justified without warning signs.'))
