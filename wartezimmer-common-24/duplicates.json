@@ -1,0 +1,357 @@
+{
+  "asOf": "2026-12-31",
+  "revisions": {
+    "origin/main": "725cfbda2f2ebfafd277e905b200702b80033798",
+    "origin/rare": "6ec731d37fbfa0bcd4ff2fa30f245c02556f3c08",
+    "origin/pr343": "8be304a221d78fe418d0aa3f62cd9be0ff281b1c",
+    "origin/pr346": "97f036dc22ee69121b42552ae5f02ac7801d44a8",
+    "origin/pr369": "61dc943e52fb0d473287a73ffde305566e2312c9",
+    "origin/pr370": "4956040b0e0237c26f013d05baaa9164e0ab208c",
+    "origin/pr371": "5d9585568909bc73fec5394ef3034ff28534e513",
+    "origin/pr372": "cfbb9697b4fc0e21997cc3db58523dea6fd97781",
+    "origin/pr384": "528988fbfb2d42a06daee26360d862627d75a761",
+    "origin/pr385": "01e22af0fe49bb120d1f50a079f1af9974f78384",
+    "origin/pr388": "0a1385afe5fcaedf801c1ea9afc1cbd8625c142e",
+    "origin/pr390": "a6bd74dc2a07d20a5cd196424d2e672d0681d2d0"
+  },
+  "uniqueRasterBlobs": 806,
+  "unreadable": [],
+  "metadataTokens": 4778,
+  "method": "Unique Git blobs across all inspected trees. DOI, PMCID and SHA-256 in repository text including registry, source audits, ledger and PR leads. Bytewise SHA-256 and horizontal 64-bit difference hashes on decoded full figures and mirrors, Hamming distance <=9. Successive comparisons include earlier candidates. Not crop invariant. Absence of hits cannot prove identity. Review panels and independent source patient descriptions manually. No access to private manifests.",
+  "results": {
+    "PMC13642846": {
+      "id": "sim-721",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12176665": {
+      "id": "sim-722",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12809481": {
+      "id": "sim-723",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12500517": {
+      "id": "sim-724",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12453617": {
+      "id": "sim-727",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13919635": {
+      "id": "sim-728",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC4469579": {
+      "id": "sim-729",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC11346875": {
+      "id": "sim-730",
+      "figure": 2,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13830200": {
+      "id": "sim-732",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13682990": {
+      "id": "sim-733",
+      "figure": 2,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13823567": {
+      "id": "sim-734",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13841328": {
+      "id": "sim-735",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC11993177": {
+      "id": "sim-736",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC10248144": {
+      "id": "sim-738",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12597037": {
+      "id": "sim-740",
+      "figure": 2,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC8036126": {
+      "id": "sim-741",
+      "figure": 1,
+      "panel": "upper right",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12766258": {
+      "id": "sim-742",
+      "figure": 1,
+      "panel": "lower left",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC11750519": {
+      "id": "sim-743",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12968886": {
+      "id": "sim-744",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC7726855": {
+      "id": "sim-725",
+      "figure": 1,
+      "panel": "e",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13823445": {
+      "id": "sim-726",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {
+        "pmc13823445": "SOURCE_AUDIT_20261225_EMERGENCY_INFLAM.md"
+      },
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12192573": {
+      "id": "sim-726",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {
+        "pmc12192573": "SOURCE_AUDIT_20261225_EMERGENCY_INFLAM.md"
+      },
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC11567095": {
+      "id": "sim-731",
+      "figure": 3,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC11730259": {
+      "id": "sim-727",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13162472": {
+      "id": "sim-728",
+      "figure": 1,
+      "panel": "a",
+      "metadata": {
+        "10.1186/s13256-026-05978-0": "GOAL9_HUMAN_REVIEW_GATE.md",
+        "pmc13162472": "GOAL9_HUMAN_REVIEW_GATE.md",
+        "9e7b0a789a1721d96ba071fdda75f8e75d80739a4c837809e173f1f0f185dc23": "acquisition-ledger.js"
+      },
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC12531979": {
+      "id": "sim-730",
+      "figure": 1,
+      "panel": "plantar",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC11170342": {
+      "id": "sim-731",
+      "figure": 3,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13107410": {
+      "id": "sim-731",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13811322": {
+      "id": "sim-733",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {
+        "10.3389/fmed.2026.1941725": "GOAL9_HUMAN_REVIEW_GATE.md",
+        "pmc13811322": "sprechstunde/evidence/maps/case-b20261202-05.json"
+      },
+      "exact": [],
+      "near": [
+        [
+          "assets/media/cases/case-63-clinical.jpg@c5f0f735",
+          0
+        ]
+      ],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13521815": {
+      "id": "sim-737",
+      "figure": 1,
+      "panel": "baseline",
+      "metadata": {
+        "pmc13521815": "sprechstunde/clinical-review/shortlist.json",
+        "10.3389/fmed.2026.1917396": "sprechstunde/clinical-review/workbench.html"
+      },
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13487559": {
+      "id": "sim-737",
+      "figure": 1,
+      "panel": "D",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC6003071": {
+      "id": "sim-739",
+      "figure": 2,
+      "panel": "a",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13242862": {
+      "id": "sim-739",
+      "figure": 1,
+      "panel": "whole",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC13355798": {
+      "id": "sim-723",
+      "figure": 1,
+      "panel": "A",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    },
+    "PMC11992372": {
+      "id": "sim-742",
+      "figure": 1,
+      "panel": "upper left",
+      "metadata": {},
+      "exact": [],
+      "near": [],
+      "patientIndependence": "unresolved: manual cross-source and panel review required"
+    }
+  }
+}
