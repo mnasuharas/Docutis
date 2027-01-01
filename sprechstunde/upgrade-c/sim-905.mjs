@@ -248,7 +248,7 @@ export default visit({
       '2 hafta orta güçlü kortizon kremi. Kaşıntı azaldı, sonra nodüller çıktı.',
       'Medium-strength corticosteroid cream for 2 weeks. Itch lessened, then lumps appeared.'),
     safety: [
-      st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Kortison allein kann die Infektion vertiefen.',
+      st('interpretation', 'tinc: Pathogenesis and clinical features', 'Kortison allein kann die Infektion vertiefen.',
         'Yalnızca kortizon enfeksiyonu derinleştirebilir.',
         'Corticosteroid alone can deepen the infection.'),
       st('guideline', 'fiterb: 4.1–4.4 adult dose, liver disease, children not recommended', 'Terbinafin ist bei Lebererkrankung nicht empfohlen. Leberwerte vor Therapie prüfen.',

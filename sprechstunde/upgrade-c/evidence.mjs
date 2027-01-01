@@ -70,6 +70,12 @@ export const publications = {
     url: 'https://www.oegstd.at/net/images/doc/leitlinien/013-002.pdf',
     section: 'Microscopy, culture, deep infection and systemic treatment'
   },
+  tinc: {
+    title: 'Tinea incognito, challenges in diagnosis and management, review · J Clin Med · PMC11172699',
+    version: '2024',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11172699/',
+    section: 'Pathogenesis and clinical features'
+  },
   lst: {
     title: 'DermNet · Lichen striatus',
     version: 'clinical reading, accessed 2027-01-01',
@@ -298,6 +304,12 @@ export const publications = {
     url: 'https://iusti.org/wp-content/uploads/2026/03/2020-Syphilis-guideline.pdf',
     section: 'Primary syphilis and ulcer work-up'
   },
+  fipodo: {
+    title: 'Fachinformation · Podophyllotoxin 1.5 mg/g cream (Wartec)',
+    version: '2018-11',
+    url: 'https://www.fachinfo.de/fi/pdf/012384',
+    section: '4.3 contraindications, 4.6 pregnancy'
+  },
   hpv: {
     title: '2019 IUSTI-Europe guideline for the management of anogenital warts',
     version: '2019, listed as under review, rechecked 2027-01-01, no replacement published',
@@ -321,16 +333,16 @@ export const matrix = {
   'sim-902': ['idsa', 'fiamox'],
   'sim-903': ['cdcswim', 'pf'],
   'sim-904': ['gnf', 'sau', 'ac'],
-  'sim-905': ['tinea', 'fiterb'],
+  'sim-905': ['tinea', 'tinc', 'fiterb'],
   'sim-906': ['cap', 'tinea', 'fiterb'],
-  'sim-907': ['tinea', 'onych', 'fiterb'],
+  'sim-907': ['tinea', 'tinc', 'onych', 'fiterb'],
   'sim-908': ['mf', 'yeast', 'ac'],
   'sim-909': ['cox', 'hfmd', 'eh', 'nhsnew', 'rkiwz'],
   'sim-910': ['orfcdc', 'orf'],
   'sim-911': ['cmc'],
   'sim-912': ['ntm', 'ntmcdc', 'tb', 'tbfd'],
   'sim-913': ['hsv', 'fiaci', 'syph'],
-  'sim-914': ['hpv', 'syph']
+  'sim-914': ['hpv', 'fipodo', 'syph']
 }
 
 const untilOf = version => version.match(/valid to (\S+)/)?.[1] ?? version.match(/gültig bis[: ]+(\S+)/i)?.[1] ?? null

@@ -8,7 +8,7 @@ Sınıflar: **A** güçlü uzlaşı, **B** koşullu kılavuz önerisi, **C** bir
 
 - **Hasta:** 47 yaşında, kas gücü ve CK normal, öksürük var, eforla satürasyon düşüyor.
 - **Karar:** Erken üçlü tedavide üçüncü ilaç siklofosfamid mi, rituksimab mı?
-- **Şimdiki hâl:** Glukokortikoid, kalsinörin inhibitörü ve üçüncü ilacı baştan birlikte vermek "supported". Üçüncü ilaç açık bırakıldı, doz yazılmadı.
+- **Şimdiki hâl:** Erken kombinasyonu desteklemek "supported". İlaç ve dozu romatoloji ile göğüs hastalıkları belirler, dermatolog bunu seçmek zorunda değil.
 - **Siklofosfamid için:** İngiliz BSR 2026. **Rituksimab için:** ACR/CHEST 2023. İkisinde de kanıt zayıf, doğrudan karşılaştırma yok.
 - **Önerilen metin:** "Erken birlikte tedavi önerilir. Üçüncü ilacı merkez; enfeksiyon, akciğer rezervi, çocuk isteği ve ulaşılabilirliğe göre seçer."
 - **Sizden istenen:** Seçimi açık bırakmak yeterli mi, yoksa Almanya'daki alışılmış yol da yazılsın mı?
@@ -20,10 +20,10 @@ Sınıflar: **A** güçlü uzlaşı, **B** koşullu kılavuz önerisi, **C** bir
 - **Karar:** İki ilaç sürerken şimdi çıkarmak mı, tek ilaca geçilene dek beklemek mi?
 - **Şimdiki hâl:** Şimdi çıkarmak "supported", kesin kontrollerle beklemek "alternative" (önceden "conditional"). İlacı deri kliniğinin kesmesi yanlış, bu **A**.
 - **Şimdi çıkarmak için:** Yer küçük, yüzeysel ve basılabilir. Nachexzision ilk seçenek.
-- Kontrollü erteleme, 2021 S3 metninde seçenek olarak yer alıyor.
-- Kılavuzun geçerliliği 31.12.2025 tarihinde sona erdi.
+- **Beklemek için:** 2021 S3 kılavuzu, girişimin tek ilaca geçilene dek ertelenmesini seçenek sayar. Kılavuzun geçerliliği 31.12.2025 tarihinde doldu, yeni sürüm bulunamadı.
+- **Kanama:** İkili tedavide ileriye dönük bir çalışmada %11,76, ama yalnız 2 olay ve yalnız özet okundu.
 - **Önerilen metin:** "İki yol da savunulabilir. Aciliyet yok, ilaç kesilmez, zamanı kardiyoloji ve hastayla birlikte belirleyin."
-- **Sizden istenen:** İki yol da geçerli. Kanama ve tümör riskini birlikte değerlendirin.
+- **Sizden istenen:** İki seçenek eşit mi sayılsın, yoksa kliniğinizde biri önce mi gelir?
 - **Kaynak:** [S3 2021, ikili tedavi tablosu](https://onlinelibrary.wiley.com/doi/10.1111/ddg.14522_g)
 
 ## 3. sim-889, beyin enfarktı sonrası üç antikoru pozitif antifosfolipid sendromu (INR hedefi D ve E)
@@ -61,9 +61,9 @@ Sınıflar: **A** güçlü uzlaşı, **B** koşullu kılavuz önerisi, **C** bir
 - **Hasta:** 79 yaşında, önkolda küçük ve basılabilir yer.
 - **Karar:** Apiksabana hiç ara vermemek mi, 12 saat boşluk mu?
 - **Şimdiki hâl:** Sürdürüp girişimi sonraki dozdan hemen önceye koymak "supported". Heparin köprüsü önerilmiyor, bu **A**.
-- EHRA ve S3 2021 karşılaştırıldı. Düşük kanama riskinde sürdürme veya 12 saatlik aralık değerlendirilebilir.
+- **Kanıt:** EHRA 2021 ile S3 2021 aynı yönde. Kanama riski düşükse sürdürmek veya 12 saat ara vermek mümkündür. S3 metninin süresi 31.12.2025 tarihinde doldu.
 - **Önerilen metin:** "İkisi de savunulabilir. Böbrek işlevi, yer ve derinlik karara katılır."
-- **Sizden istenen:** Her iki seçenek gerekçeleriyle açıklanıyor.
+- **Sizden istenen:** Kliniğinizdeki uygulamayla uyuşuyor mu?
 - **Kaynak:** [S3 2021, apiksaban tablosu](https://onlinelibrary.wiley.com/doi/10.1111/ddg.14522_g)
 
 ## 7. sim-854, nodüler melanom, 3,4 mm, ülsere, geçici evre IIB veya üstü (görüntüleme B, adjuvan C ve E)

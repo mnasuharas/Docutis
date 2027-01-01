@@ -166,3 +166,41 @@ test('the physician decision sheet names existing visits and approves none', asy
   }
   assert.match(text, /Hiçbir olgu onaylı değildir/)
 })
+
+const anyVisit = async n => (await import('../sprechstunde/pilot/catalogue.mjs')).pack.find(d => d.id === 'sim-' + n)
+
+test('safety fields carry no absolute rule or fixed margin that the sources do not give', async () => {
+  const safety = async n => (await anyVisit(n)).report.safety
+  // 718: signs lead to the biopsy, not every streak
+  every((await safety(718))[0], { de: /dermatoskopisch beurteilt.*Warnzeichen.*Matrixbiopsie/, tr: /dermoskopiyle değerlendirilir.*uyarı bulguları.*matriks biyopsisi/, en: /assessed promptly with dermoscopy.*Warning signs.*matrix biopsy/ })
+  // 864: a small margin on suspicion, no number
+  for (const s of [(await safety(864))[1], option(await anyVisit(864), 'd01', 'a04').why]) {
+    assert.ok(cites(s, 'esm')); languages.forEach(l => assert.doesNotMatch(s.text[l], /\d\s?mm/))
+  }
+  // 870: simple closure lowers the risk of bleeding but does not remove it
+  every((await safety(870))[2], { de: /bleibt das Blutungsrisiko erhöht.*hebt es aber nicht auf/, tr: /yüksek kalır.*ortadan kaldırmaz/, en: /stays raised.*does not remove it/ })
+})
+
+test('871 dates the eye check like the guideline of 2025 and sends chest symptoms the same day', async () => {
+  const { safety } = (await anyVisit(871)).report
+  every(safety[0], { de: /Atemnot.*selben Tag/, tr: /Nefes darlığı.*aynı gün/, en: /breathlessness.*same day/ })
+  every(safety[1], { de: /ersten 6 Monaten/, tr: /ilk 6 ay/, en: /first 6 months/ })
+  assert.ok(cites(safety[1], 'sleg'))
+})
+
+test('hospital treatment stays with the specialties that give it', async () => {
+  every(option(await anyVisit(872), 'd03', 'a01').label, { de: /legen Rheumatologie und Pneumologie fest/, tr: /romatoloji ile göğüs hastalıkları belirler/, en: /rheumatology and pulmonology setting/ })
+  every(option(await anyVisit(873), 'd04', 'a01').why, { de: /entscheidet die Nephrologie/, tr: /nefrolojinindir/, en: /Nephrology decides/ })
+  every(option(await anyVisit(808), 'd03', 'a01').why, { de: /Dosis legt die Klinik/, tr: /Dozu .*hastane belirler/, en: /hospital sets the dose/ })
+  every((await anyVisit(889)).steps.find(s => s.id === 'd04').prompt ?? (await anyVisit(889)).steps.find(s => s.id === 'd04').question, { de: /Brief an die Neurologie/, tr: /mektup/, en: /letter to neurology/ })
+})
+
+test('802 and 914 do not grade a defensible choice as dangerous', async () => {
+  const larva = await anyVisit(802), warts = await anyVisit(914)
+  assert.equal(option(larva, 'd03', 'a03').grade, 'conditional')
+  assert.equal(option(larva, 'd04', 'a02').grade, 'incomplete')
+  assert.equal(option(larva, 'd02', 'a02').grade, 'unsafe')
+  assert.equal(option(warts, 'd04', 'a04').grade, 'incomplete')
+  // the product information advises against it in pregnancy but does not list a contraindication
+  assert.doesNotMatch(JSON.stringify(warts), /kontraindiziert|kontrendikedir|contraindicated/)
+})

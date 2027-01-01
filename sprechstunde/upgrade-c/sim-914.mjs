@@ -188,10 +188,10 @@ export default visit({
         st('interpretation', '', 'Eine spätere Blutung bliebe dann unbemerkt.',
           'Sonraki bir kanama o zaman fark edilmez.',
           'Later bleeding would then go unnoticed.')),
-      a('a04', 'unsafe', t('Sofort Podophyllotoxin geben, ohne Schwangerschaft der Partnerin zu klären', 'Partnerin gebeliğini netleştirmeden hemen podofilotoksin vermek', 'Give podophyllotoxin at once without clarifying pregnancy of the partner'),
-        st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Podophyllotoxin ist in der Schwangerschaft kontraindiziert. Die Frage gehört geklärt, bevor ein solches Mittel gewählt wird.',
-          'Podofilotoksin gebelikte kontrendikedir. Böyle bir ilaç seçilmeden önce bu soru netleşmelidir.',
-          'Podophyllotoxin is contraindicated in pregnancy. The question must be clarified before such a medicine is chosen.'))
+      a('a04', 'incomplete', t('Sofort Podophyllotoxin geben, ohne Schwangerschaft der Partnerin zu klären', 'Partnerin gebeliğini netleştirmeden hemen podofilotoksin vermek', 'Give podophyllotoxin at once without clarifying pregnancy of the partner'),
+        st('guideline', 'fipodo: 4.4 intercourse or condom until healed, 4.6 pregnancy', 'Das Mittel selbst kommt für ihn infrage. Die Fachinformation rät Schwangeren davon ab und empfiehlt bis zur Abheilung keinen Geschlechtsverkehr oder zumindest ein Kondom. Deshalb gehört die Frage nach der Partnerin vor das Rezept.',
+          'İlaç onun için uygun olabilir. Ürün bilgisi gebelere bunu önermez, iyileşene dek cinsel ilişkiden kaçınmayı veya en azından kondom kullanmayı önerir. Bu yüzden partner sorusu reçeteden önce gelir.',
+          'The drug itself is an option for him. The product information advises pregnant women against it and recommends no intercourse until healed, or at least a condom. That is why the question about his partner comes before the prescription.'))
     ]),
     d('d05', 'management', 2, [1, 1], t('Bei der Kontrolle blutet eine Papel und ist härter. Wie gehen Sie vor?', 'Kontrolde bir papül kanıyor ve daha sert. Nasıl ilerlersiniz?', 'At review one papule bleeds and is harder. How do you proceed?'), [
       a('a01', 'supported', t('Jetzt Gewebe sichern und fachärztlich weiterführen', 'Şimdi doku almak ve uzman takibine almak', 'Now secure tissue and continue with specialist care'),
@@ -268,9 +268,9 @@ export default visit({
       st('guideline', 'syph: Primary syphilis and ulcer work-up', 'Ein einzelnes Ulkus muss auf Syphilis untersucht werden.',
         'Tek ülser sifiliz için incelenmelidir.',
         'A single ulcer must be tested for syphilis.'),
-      st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Podophyllotoxin ist in der Schwangerschaft kontraindiziert.',
-        'Podofilotoksin gebelikte kontrendikedir.',
-        'Podophyllotoxin is contraindicated in pregnancy.')
+      st('guideline', 'fipodo: 4.3 contraindications, 4.6 pregnancy', 'In der Schwangerschaft und ohne sichere Verhütung kein Podophyllotoxin. Die Fachinformation rät wegen der fruchtschädigenden Wirkung solcher Mitosehemmer davon ab.',
+        'Gebelikte ve güvenilir korunma yoksa podofilotoksin kullanılmaz. Ürün bilgisi, bu tür mitoz engelleyicilerin embriyoya zarar verebilmesi nedeniyle bunu önermez.',
+        'No podophyllotoxin in pregnancy or without reliable contraception. The product information advises against it because such antimitotic agents can harm the embryo.')
     ],
     followup: st('interpretation', '', 'Kurze Kontrolle zur Therapiewahl. Bei Warnzeichen Gewebe sichern.',
       'Tedavi seçimi için kısa kontrol. Uyarı işaretinde doku almak.',

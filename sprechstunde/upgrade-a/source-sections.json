@@ -982,5 +982,21 @@
   "Preventing recurrent cellulitis or erysipelas",
   "Advice"
  ],
-  "uEsmo": ["Diagnosis and Pathology/Molecular Biology","Diagnosis and Pathology/Molecular Biology > Diagnosis","Diagnosis and Pathology/Molecular Biology > Recommendations","Staging and Risk Assessment","Staging and Risk Assessment > Recommendations","Management of Local/Locoregional Disease","Management of Local/Locoregional Disease > Treatment of localised melanoma","Self-Examination, Risk Assessment and Follow-Up","Methodology"]
+ "uEsmo": [
+  "Diagnosis and Pathology/Molecular Biology",
+  "Diagnosis and Pathology/Molecular Biology > Diagnosis",
+  "Diagnosis and Pathology/Molecular Biology > Recommendations",
+  "Staging and Risk Assessment",
+  "Staging and Risk Assessment > Recommendations",
+  "Management of Local/Locoregional Disease",
+  "Management of Local/Locoregional Disease > Treatment of localised melanoma",
+  "Self-Examination, Risk Assessment and Follow-Up",
+  "Methodology"
+ ],
+ "uIgaGi": [
+  "Abstract",
+  "Introduction and background",
+  "Review",
+  "Conclusions"
+ ]
 }

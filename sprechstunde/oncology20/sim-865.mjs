@@ -85,7 +85,7 @@ export default visit({
     medication: null,
     safety: [
       st('interpretation', 'afo: Abstract', 'Keine Kürettage bei einem rasch wachsenden Knoten auf lichtgeschädigter Kopfhaut.', 'Güneş hasarlı saçlı deride hızla büyüyen nodüle küretaj yapılmaz.', 'No curettage for a fast-growing lump on a sun-damaged scalp.'),
-      st('guideline', 'mcs: Abstract', 'Kein Lappen und kein Transplantat, solange der Rand nicht beurteilt ist.', 'Sınır değerlendirilmeden flep veya greft yapılmaz.', 'No flap or graft until the margin has been assessed.'),
+      st('guideline', 'mcs: Abstract | akd: S. 215', 'Kein Lappen und kein Transplantat, solange der Rand nicht beurteilt ist.', 'Sınır değerlendirilmeden flep veya greft yapılmaz.', 'No flap or graft until the margin has been assessed.'),
       st('interpretation', '', 'Schrittmacher auf jeden Anmeldebogen, bipolare Blutstillung vorbereiten.', 'Kalp pili her forma yazılır, bipolar koter hazırlanır.', 'Pacemaker on every booking form, prepare bipolar cautery.')
     ],
     followup: st('interpretation', 'afx: Abstract', 'Engmaschig mit Abtasten von Narbe, Umgebung und Lymphknoten. Das genaue Schema legt das Tumorboard fest, weil nur die Zusammenfassung der Leitlinie gelesen wurde.', 'İz, çevresi ve lenf nodları yoklanarak sık izlem. Kılavuzun yalnız özeti okunduğundan kesin şemayı tümör kurulu belirler.', 'Close review with palpation of scar, surroundings and nodes. The tumour board sets the exact schedule, because only the guideline’s abstract was read.'),

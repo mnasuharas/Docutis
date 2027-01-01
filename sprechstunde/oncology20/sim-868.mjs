@@ -79,7 +79,7 @@ export default visit({
     exam: st('guideline', 'npd: Results | npd: Discussion', 'Derselbe Körper lieferte Kontrolle und Ausreißer. Die Nävi am Bauch waren größer und trotzdem gleichmäßig.', 'Aynı beden hem karşılaştırmayı hem aykırı olanı sundu. Karındaki benler büyümüş ama düzenliydi.', 'The same body supplied both control and outlier. The moles on the belly were larger and still even.'),
     medication: null,
     safety: [
-      st('guideline', 'npr: Abstract', 'Ein verdächtiger Nävus wird in jedem Trimenon abgeklärt und nicht bis nach der Geburt verschoben.', 'Şüpheli ben her trimesterde incelenir, doğum sonrasına bırakılmaz.', 'A suspicious mole is assessed in any trimester and not postponed until after birth.'),
+      st('guideline', 'mip: Risk factors and mechanisms of pregnancy-associated melanoma', 'Ein verdächtiger Nävus wird in jedem Trimenon abgeklärt und nicht bis nach der Geburt verschoben.', 'Şüpheli ben her trimesterde incelenir, doğum sonrasına bırakılmaz.', 'A suspicious mole is assessed in any trimester and not postponed until after birth.'),
       st('guideline', 'dsp: Abstract', 'Betäubung, Antiseptik, Schmerzmittel und Lagerung vorher auf die Schwangerschaft abstimmen.', 'Anestezi, antiseptik, ağrı kesici ve yatış biçimi hamileliğe göre önceden ayarlanır.', 'Adapt anaesthetic, antiseptic, painkiller and positioning to pregnancy beforehand.'),
       st('interpretation', '', 'Bei Wehen, Blutung oder Kreislaufproblemen nach dem Eingriff zuerst die Geburtshilfe anrufen, nicht die Hautpraxis.', 'Girişimden sonra kasılma, kanama veya bayılma hissi olursa önce kadın doğum aranır, dermatoloji değil.', 'With contractions, bleeding or faintness after the procedure, call obstetrics first, not dermatology.')
     ],
