@@ -1,161 +1,119 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// Circumscribed alopecia areata with treatment and follow-up decision
+const sources = "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
   id: "sim-935", skill: "followup", level: "resident",
-  patient: { who: t("Patient, 34 Jahre, Busfahrer", "Erkek hasta, 34 yaşında, otobüs şoförü", "Man, 34, bus driver"), visit: t("Umschriebene kahle Stelle, Therapiewunsch", "Sınırlı kel alan, tedavi isteği", "Circumscribed bald patch, wish for treatment") },
-  opening: t("Hinten am Kopf ist eine runde kahle Stelle. Die Haut dort ist glatt. Ich möchte, dass die Haare wiederkommen.", "Başımın arkasında yuvarlak kel bir alan var. Oradaki deri düz. Saçların geri gelmesini istiyorum.", "There is a round bald patch at the back of my head. The skin there is smooth. I want the hair to come back."),
+  patient: { who: t("Busfahrer, 34", "Otobüs şoförü, erkek, 34", "Male driver, 34"), visit: t("Kahle Stelle", "Saçsız alan", "Bald patch") },
+  opening: t("Ein Fahrgast hat mich darauf angesprochen. Ich hätte gern eine Spritze, wenn die hilft.", "Yolcu söyledi. Fayda edecekse iğne isterim.", "A passenger pointed it out. I'd try an injection if it helps."),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Hinten am Kopf ist eine runde kahle Stelle. Die Haut dort ist glatt. Ich möchte, dass die Haare wiederkommen.", "Başımın arkasında yuvarlak kel bir alan var. Oradaki deri düz. Saçların geri gelmesini istiyorum.", "There is a round bald patch at the back of my head. The skin there is smooth. I want the hair to come back."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patient, 34 Jahre, Busfahrer", "Erkek hasta, 34 yaşında, otobüs şoförü", "Man, 34, bus driver"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "onset", "useful", t("Wann entdeckt?", "Ne zaman fark ettiniz?", "First noticed?"),
+      t("Vor 5 Wochen am Hinterkopf.", "5 hafta önce ensemde.", "Back of head 5 weeks ago."), "positive", t("Vor 5 Wochen am Hinterkopf.", "5 hafta önce ensemde.", "Back of head 5 weeks ago."), {  }),
+    q("q02", "complaint", "key", t("Veränderung?", "Değişim?", "Change?"),
+      t("Erst erbsengroß, seit 2 Wochen stabil.", "Önce bezelye kadardı, 2 haftadır aynı.", "Pea-sized initially, stable for 2 weeks."), "positive", t("Erst erbsengroß, seit 2 Wochen stabil.", "Önce bezelye kadardı, 2 haftadır aynı.", "Pea-sized initially, stable for 2 weeks."), { after: { asked: ["q01"] }, why: explain(t("Rascher Progress würde engere Kontrollen erfordern.", "Hızlı ilerlemede sık kontrol gerekir.", "Rapid spread warrants closer review.")) }),
+    q("q03", "symptoms", "useful", t("Schuppen oder Juckreiz?", "Kepek veya kaşıntı?", "Scale or itch?"),
+      t("Völlig beschwerdefrei.", "Hiç yakınmam yok.", "No symptoms at all."), "negative", t("Völlig beschwerdefrei.", "Hiç yakınmam yok.", "No symptoms at all."), {  }),
+    q("q04", "contacts", "useful", t("Ähnliches im Haushalt?", "Evde benzeri?", "Household cases?"),
+      t("Niemand, keine Haustiere.", "Kimsede yok, evcil hayvan yok.", "Nobody, no pets."), "negative", t("Niemand, keine Haustiere.", "Kimsede yok, evcil hayvan yok.", "Nobody, no pets."), {  }),
+    q("q05", "previous", "key", t("Frühere Stellen?", "Eski odak?", "Previous patches?"),
+      t("Vor Jahren am Bart spontan zugewachsen.", "Yıllar önce sakalımda kendiliğinden kapandı.", "A beard gap filled spontaneously years ago."), "positive", t("Vor Jahren am Bart spontan zugewachsen.", "Yıllar önce sakalımda kendiliğinden kapandı.", "A beard gap filled spontaneously years ago."), { why: explain(t("Spontanverlauf bei Beratung berücksichtigen.", "Kendiliğinden düzelme olasılığını konuşun.", "Discuss spontaneous recovery.")) }),
+    q("q06", "medication", "useful", t("Schon etwas aufgetragen?", "Bir şey sürdünüz mü?", "Applied anything?"),
+      t("Nur abgedeckt mit Mütze.", "Sadece şapkayla örttüm.", "Just covered with a cap."), "negative", t("Nur abgedeckt mit Mütze.", "Sadece şapkayla örttüm.", "Just covered with a cap."), {  }),
+    q("q07", "family", "useful", t("Autoimmunerkrankungen?", "Otoimmün hastalık?", "Autoimmune history?"),
+      t("Schwester mit Schilddrüsenentzündung.", "Kız kardeşimde tiroidit.", "Sister has thyroiditis."), "positive", t("Schwester mit Schilddrüsenentzündung.", "Kız kardeşimde tiroidit.", "Sister has thyroiditis."), {  }),
+    q("q08", "comorbid", "useful", t("Gewichts- oder Pulsänderung?", "Kilo veya nabız değişikliği?", "Weight or pulse change?"),
+      t("Beides stabil.", "İkisi de sabit.", "Both stable."), "negative", t("Beides stabil.", "İkisi de sabit.", "Both stable."), {  }),
+    q("q09", "allergy", "useful", t("Reaktion auf Injektionen?", "İğne reaksiyonu?", "Injection reactions?"),
+      t("Impfungen gut vertragen.", "Aşıları iyi tolere ettim.", "Vaccines tolerated."), "negative", t("Impfungen gut vertragen.", "Aşıları iyi tolere ettim.", "Vaccines tolerated."), {  }),
+    q("q10", "psychosocial", "useful", t("Was belastet Sie?", "Sizi ne zorluyor?", "Main burden?"),
+      t("Blicke im Rückspiegel.", "Dikiz aynasındaki bakışlar.", "Stares in the mirror."), "positive", t("Blicke im Rückspiegel.", "Dikiz aynasındaki bakışlar.", "Stares in the mirror."), {  })
   ],
-  meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
-  ],
+  meds: [],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Runder kahler Herd, erhaltene Follikelöffnungen, Ausrufezeichenhaare", "Yuvarlak kel alan, korunmuş folikül ağızları, ünlem kılları", "Round bald patch, preserved follicular openings, exclamation-mark hairs")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Kopfhaut ausmessen", "Saçlı deriyi ölç", "Map scalp"), [
+      ["extent", "positive", t("Okzipital 3 cm glatt, oval, reizlos, SALT 1.", "Oksipital 3 cm düz oval sakin alan, SALT 1.", "Smooth quiet oval 3 cm occipital patch, SALT 1.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
-    ]),
+    e("e02", "key", t("Rand trichoskopieren", "Kenar trikoskopisi", "Scope margin"), [
+      ["dermoscopy", "positive", t("Ostien sichtbar, gelbe Punkte, basal verjüngte kurze Haare.", "Ostiumlar açık, sarı noktalar, dipte incelen kısa saçlar.", "Visible ostia, yellow dots, short proximally tapered hairs.")]
+    ], { why: explain(t("Ostienverlust wäre atypisch.", "Ostium kaybı atipiktir.", "Ostial loss would be atypical.")) }),
+    e("e03", "useful", t("Nägel und Brauen", "Tırnak ve kaşlar", "Nails and brows"), [
+      ["nails", "negative", t("Nägel glatt, Brauen und Wimpern dicht.", "Tırnak düzgün, kaş ve kirpik sık.", "Smooth nails, dense brows and lashes.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Randzugtest", "Kenar çekme testi", "Edge pull test"), "negative", t("Keine vermehrte Lösbarkeit.", "Artmış ayrılma yok.", "No increased release."),
+      "alternative", explain(t("Heute kein starker Aktivitätshinweis.", "Bugün belirgin aktivite işareti yok.", "No strong activity signal today."))),
+    i("i02", "none", t("Mykologie", "Mikoloji", "Mycology"), "unavailable", t("Kein Schuppenmaterial.", "Skuam örneği yok.", "No scale available."),
+      "conditional", explain(t("Bei Schuppung und Haarbruch nachholen.", "Skuam ve kırılmada yapın.", "Obtain for scale and breakage.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("Umschriebene Alopecia areata mit Therapie- und Verlaufsentscheidung", "Tedavi ve seyir kararıyla sınırlı alopesi areata", "Circumscribed alopecia areata with treatment and follow-up decision"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen und den bisherigen Verlauf notieren", "Yeni uyarıda başka neden", "Other cause if a new warning appears and note the previous course"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Einordnung?", "Tanı?", "Assessment?"), [
+      a("a01", "supported", t("Alopecia areata", "Alopesi areata", "Alopecia areata"),
+        explain(t("Glatte Lichtung mit Ausrufezeichenhaaren.", "Düz açıklık ve ünlem kılları.", "Smooth patch with exclamation hairs."))),
+      a("a02", "incomplete", t("Tinea capitis", "Tinea kapitis", "Tinea capitis"),
+        explain(t("Keine Schuppen oder Entzündung.", "Skuam ve inflamasyon yok.", "No scaling or inflammation."))),
+      a("a03", "incomplete", t("Trichotillomanie", "Trikotillomani", "Trichotillomania"),
+        explain(t("Kein unregelmäßiges Bruchfeld.", "Düzensiz kırık saç alanı yok.", "No irregular field of breakage.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Aktivität prüfen, topisches Kortison, Verlauf und nächste Stufe besprechen", "Aktiviteyi bakmak, topikal kortizon, seyir ve sonraki basamağı konuşmak", "Check activity, topical steroid, discuss course and next step"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Topische Kortikosteroide haben den höchsten Empfehlungsgrad unter den Lokaltherapien.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben und den bisherigen Verlauf notieren", "Sık kontrol etmek ve planı yazılı vermek ve önceki seyri kaydetmek", "Review closely and give the plan in writing"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Sofort systemisches Kortison ohne Aufklärung", "Bilgilendirmeden hemen sistemik kortizon", "Immediate systemic steroid without counselling and note the previous course"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Kleine belastende Stelle?", "Küçük ama rahatsız edici alanda?", "Bothersome small patch?"), [
+      a("a01", "supported", t("Intrakutanes Triamcinolon anbieten", "İntrakutan triamsinolon öner", "Offer intradermal triamcinolone"),
+        explain(t("Lokale Option nach Off-label-Aufklärung und Einwilligung.", "Endikasyon dışı bilgilendirme ve onamla lokal seçenek.", "Local option after off-label discussion and consent."))),
+      a("a02", "alternative", t("Kontrolliert abwarten oder topisch behandeln", "İzlem veya topikal tedavi", "Observation or topical treatment"),
+        explain(t("Spontanwachstum möglich, alternativ topisches Steroid Klasse III bis IV.", "Spontan büyüme olabilir, alternatif sınıf III ila IV topikal steroid.", "Regrowth possible, topical class III to IV steroid an alternative."))),
+      a("a03", "unsafe", t("Tief subkutan infiltrieren", "Derin subkutan uygula", "Deep subcutaneous infiltration"),
+        explain(t("Falsche Ebene erhöht Dellenrisiko.", "Yanlış kat çökme riskini artırır.", "Wrong plane risks depressions.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "counselling", 1, [1, 1], t("Vorher besprechen?", "Öncesinde ne konuşulur?", "Counselling?"), [
+      a("a01", "supported", t("Rezidiv und Atrophie", "Nüks ve atrofi", "Relapse and atrophy"),
+        explain(t("Auch bei Nachwuchs sind neue Herde möglich.", "Saç çıksa da yeni odak olabilir.", "New patches may appear despite regrowth."))),
+      a("a02", "incomplete", t("Dauerhafte Heilung zusagen", "Kalıcı iyileşme sözü ver", "Promise permanent cure"),
+        explain(t("Lokale Behandlung verhindert Rezidive nicht zuverlässig.", "Lokal tedavi nüksü güvenle önlemez.", "Local treatment cannot ensure prevention.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Ohne Nachwuchs nach 3 Monaten?", "3 ayda büyüme yoksa?", "No regrowth at 3 months?"), [
+      a("a01", "supported", t("Versuch beenden und neu bewerten", "Denemeyi bitir ve değerlendir", "Stop trial and reassess"),
+        explain(t("E4 begrenzt erfolglose Steroidtherapie auf 3 Monate.", "E4 yanıtsız steroid tedavisini 3 ayla sınırlar.", "E4 limits unsuccessful steroid treatment to 3 months."))),
+      a("a02", "incomplete", t("Unverändert ein Jahr weiterbehandeln", "Bir yıl aynı tedaviyi sürdür", "Continue unchanged for a year"),
+        explain(t("Verlängerung setzt Ansprechen voraus.", "Uzatmak için yanıt gerekir.", "Extension requires response.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Fotokontrolle genügt", "Fotoğrafla izle", "Monitor by photo"),
+        explain(t("Bei Nachwuchs keine automatische Nachinjektion.", "Büyümede otomatik enjeksiyon tekrarı yok.", "No automatic reinjection with regrowth.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"examined": ["e02"]}}]}}}, "incomplete", explain(t("Bei Nachwuchs keine automatische Nachinjektion.", "Büyümede otomatik enjeksiyon tekrarı yok.", "No automatic reinjection with regrowth.")))] }),
+      a("a02", "incomplete", t("Trichoskopie und Mykologie", "Trikoskopi ve mikoloji", "Trichoscopy and mycology"),
+        explain(t("Infektion vor weiterer Injektion klären.", "Yeni enjeksiyon öncesi enfeksiyonu araştırın.", "Exclude infection before reinjection.")), { adjust: [adj({"all": [{"not": {"examined": ["e02"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Infektion vor weiterer Injektion klären.", "Yeni enjeksiyon öncesi enfeksiyonu araştırın.", "Exclude infection before reinjection.")))] }),
+      a("a03", "incomplete", t("Injektionen aussetzen", "Enjeksiyona ara ver", "Suspend injections"),
+        explain(t("Lokale Atrophie dokumentieren und beobachten.", "Lokal atrofiyi belgeleyip izleyin.", "Document and monitor local atrophy.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Lokale Atrophie dokumentieren und beobachten.", "Lokal atrofiyi belgeleyip izleyin.", "Document and monitor local atrophy.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 90, when: t("Kontrolle nach 90 Tagen", "90 gün sonra kontrol", "Review after 90 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Nach tiefer Injektion Einsenkung.", "Derin iğne sonrası çökme.", "Depression after deep injection."), [
+      ["neutral", t("6 mm weiche Delle.", "6 mm yumuşak çöküntü.", "Soft 6 mm depression.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"examined": ["e02"]}}, t("Rand anfangs nicht vergrößert untersucht.", "Başta büyütmeli bakı yapılmadı.", "Initial margin not magnified."), [
+      ["neutral", t("Neue Schuppen und Stoppeln.", "Yeni skuam ve kırık saç.", "New scale and stubble.")]
     ]),
+    scene("s03", null, t("Wieder dunkle Haare.", "Tekrar koyu saç var.", "Dark hairs returning."), [
+      ["neutral", t("Restlücke 1 cm, Haut glatt.", "Kalan alan 1 cm, deri düz.", "Residual 1 cm gap, smooth skin.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Topische Kortikosteroide haben den höchsten Empfehlungsgrad unter den Lokaltherapien.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Patient, 34 Jahre, Busfahrer. Umschriebene kahle Stelle, Therapiewunsch. Runder kahler Herd, erhaltene Follikelöffnungen, Ausrufezeichenhaare", "Erkek hasta, 34 yaşında, otobüs şoförü. Sınırlı kel alan, tedavi isteği. Yuvarlak kel alan, korunmuş folikül ağızları, ünlem kılları", "Man, 34, bus driver. Circumscribed bald patch, wish for treatment. Round bald patch, preserved follicular openings, exclamation-mark hairs"),
-    diagnosis: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Klinische Einordnung: Umschriebene Alopecia areata mit Therapie- und Verlaufsentscheidung", "Klinik değerlendirme: Tedavi ve seyir kararıyla sınırlı alopesi areata", "Clinical reading: Circumscribed alopecia areata with treatment and follow-up decision"),
-    exam: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Untersuchungsbefund: Runder kahler Herd, erhaltene Follikelöffnungen, Ausrufezeichenhaare", "Muayene bulgusu: Yuvarlak kel alan, korunmuş folikül ağızları, ünlem kılları", "Examination finding: Round bald patch, preserved follicular openings, exclamation-mark hairs"),
-    followup: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Begrenzten Befall behandeln", "Sınırlı tutulumu tedavi et", "Manage limited disease"),
+    second: t("Auch bei Nachwuchs sind neue Herde möglich.", "Saç çıksa da yeni odak olabilir.", "New patches may appear despite regrowth."),
+    takeaway: explain(t("Bei kleiner Fläche zählt der individuelle Leidensdruck.", "Küçük alanda kişisel yük önemlidir.", "Distress matters even with low extent.")),
+    summary: explain(combine(t("Busfahrer, 34", "Otobüs şoförü, erkek, 34", "Male driver, 34"), t("Kahle Stelle", "Saçsız alan", "Bald patch"), t("Alopecia areata", "Alopesi areata", "Alopecia areata"))),
+    diagnosis: explain(combine(t("Alopecia areata", "Alopesi areata", "Alopecia areata"), t("Glatte Lichtung mit Ausrufezeichenhaaren.", "Düz açıklık ve ünlem kılları.", "Smooth patch with exclamation hairs."))),
+    exam: explain(t("Glatte Lichtung mit Ausrufezeichenhaaren.", "Düz açıklık ve ünlem kılları.", "Smooth patch with exclamation hairs.")),
+    medication: explain(t("S3 E3, off-label hier Triamcinolonacetonid 5 mg/ml, 0,1 ml/cm² streng intrakutan am Kopf, maximal 100 cm².", "S3 E3, burada endikasyon dışı triamsinolon asetonid 5 mg/ml, saçlı deriye intrakutan 0,1 ml/cm², en çok 100 cm².", "S3 E3, off-label triamcinolone acetonide 5 mg/ml here, strictly intradermal scalp 0.1 ml/cm², maximum 100 cm².")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "aa: dermoscopy, pull test, topical corticosteroid, JAK inhibitors in adults", "Topische Kortikosteroide haben den höchsten Empfehlungsgrad unter den Lokaltherapien.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Tinea capitis", "Tinea kapitis", "Tinea capitis"), explain(t("Keine Schuppen oder Entzündung.", "Skuam ve inflamasyon yok.", "No scaling or inflammation."))),
+    ddx(t("Trichotillomanie", "Trikotillomani", "Trichotillomania"), explain(t("Kein unregelmäßiges Bruchfeld.", "Düzensiz kırık saç alanı yok.", "No irregular field of breakage.")))
+  ],
+    safety: [explain(t("Vor Wiederholung Hautdicke und Ansprechen prüfen.", "Tekrardan önce deri kalınlığı ve yanıtı inceleyin.", "Check thickness and response before repeating."))],
+    detail: [explain(t("Lokale Option nach Off-label-Aufklärung und Einwilligung.", "Endikasyon dışı bilgilendirme ve onamla lokal seçenek.", "Local option after off-label discussion and consent."))],
+    followup: explain(t("E4 begrenzt erfolglose Steroidtherapie auf 3 Monate.", "E4 yanıtsız steroid tedavisini 3 ayla sınırlar.", "E4 limits unsuccessful steroid treatment to 3 months.")),
+    changes: explain(t("Lokale Atrophie dokumentieren und beobachten.", "Lokal atrofiyi belgeleyip izleyin.", "Document and monitor local atrophy.")),
+    reconsider: explain(t("Infektion vor weiterer Injektion klären.", "Yeni enjeksiyon öncesi enfeksiyonu araştırın.", "Exclude infection before reinjection."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Injektionsintervall und Präparat lokal prüfen.", "Enjeksiyon aralığı ve ürünü doğrulayın.", "Verify interval and local preparation.")]
 })

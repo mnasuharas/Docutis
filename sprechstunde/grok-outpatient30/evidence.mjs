@@ -14,6 +14,10 @@ export const publications = {
   atro: {"title": "DermNet Topical steroids", "version": "2016", "section": "Cutaneous side effects", "url": "https://dermnetnz.org/topics/topical-steroid"},
   eye: {"title": "DermNet Eyelid contact dermatitis", "version": "2014", "section": "Allergens, patch testing, avoidance", "url": "https://dermnetnz.org/topics/eyelid-contact-dermatitis"},
   tr: {"title": "DermNet Traction alopecia", "version": "2014", "section": "Features, management", "url": "https://dermnetnz.org/topics/traction-alopecia"},
+  ter: {"title": "FI Terbinafin Tabletten 250 mg", "version": "08/2026", "section": "4.1–4.5", "url": "https://www.fachinfo.de/fi/pdf/009188/terbiderm-r-250-mg"},
+  ram: {"title": "FI Ramipril Tabletten", "version": "09/2023 v5", "section": "4.3–4.4", "url": "https://www.fachinfo.de/fi/pdf/008227/ramipril-ratiopharm-r-2-5-mg-5-mg-10-mg-tabletten"},
+  nail: {"title": "DermNet Nail psoriasis", "version": "08/2021", "section": "Features, diagnosis, management", "url": "https://dermnetnz.org/topics/nail-psoriasis"},
+  akn: {"title": "DermNet Folliculitis keloidalis", "version": "08/2024", "section": "Features, cultures, treatment", "url": "https://dermnetnz.org/topics/folliculitis-keloidalis"},
 
   ac: { title: 'DDG S2k Therapie der Akne AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf', section: '12 week response, isotretinoin, spironolactone, acne tarda' },
   fiiso: { title: 'Fachinformation Isotretinoin Weichkapseln', version: 'accessed 2027-01-01', url: 'https://www.ratiopharm.de/assets/products/de/label/Isotretinoin-ratiopharm%20Weichkapseln%20-%209.pdf?pzn=4478655', section: '4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids' },
@@ -48,9 +52,9 @@ export const matrix = Object.fromEntries(
       'sim-924': ['ac'], 'sim-925': ["tinea", "fa", "cl"], 'sim-926': ["ro", "iv", "mo"],
       'sim-927': ["pp", "psl", "ha", "mo"], 'sim-928': ["acr", "ha", "dg", "mo"], 'sim-929': ["ha", "dg", "del", "mo"],
       'sim-930': ["ad", "dup", "mo"], 'sim-931': ["mo", "atro"], 'sim-932': ["eye", "ha", "mo"],
-      'sim-933': ["hair"], 'sim-934': ["tr"], 'sim-935': ['aa'],
-      'sim-936': ['aa'], 'sim-937': ['onych'], 'sim-938': ['onych', 'psl'],
-      'sim-939': ['ace', 'ur'], 'sim-940': ['pru'], 'sim-941': ['psl'],
+      'sim-933': ["hair"], 'sim-934': ["tr"], 'sim-935': ["aa"],
+      'sim-936': ["akn", "mo"], 'sim-937': ["onych", "ter"], 'sim-938': ["nail", "onych", "psl"],
+      'sim-939': ["ace", "ram"], 'sim-940': ['pru'], 'sim-941': ['psl'],
       'sim-942': ['psl'], 'sim-943': ['psl'], 'sim-944': ['hs'],
       'sim-945': ['ls'], 'sim-946': ['mel'], 'sim-947': ['fidoxy'],
       'sim-948': ['ak'], 'sim-949': ['ak'], 'sim-950': ['ucv', 'komp']

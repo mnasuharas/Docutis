@@ -1,161 +1,121 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
-// ACE-inhibitor angioedema without wheals
+const sources = "ace: swelling without itch or wheals, stop the drug, airway risk | ram: 4.3–4.4"
+const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
+const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
+
 export default visit({
-  id: "sim-939", skill: "safety", level: "advanced",
-  patient: { who: t("Patient, 71 Jahre, Rentner", "Erkek hasta, 71 yaşında, emekli", "Man, 71, retired"), visit: t("Schwellung der Lippe ohne Juckreiz", "Kaşıntısız dudak şişmesi", "Lip swelling without itch") },
-  opening: t("Gestern Abend ist die Unterlippe dick geworden. Es juckt nicht. Seit einem Jahr nehme ich eine Blutdrucktablette.", "Dün akşam alt dudağım şişti. Kaşınmıyor. Bir yıldır tansiyon hapı alıyorum.", "Last night my lower lip swelled. It does not itch. I have taken a blood pressure tablet for a year."),
+  id: "sim-939", skill: "safety", level: "resident",
+  patient: { who: t("Rentner, 71", "Emekli, erkek, 71", "Retired man, 71"), visit: t("Nach Lippenschwellung", "Dudak şişmesi sonrası", "After lip swelling") },
+  opening: t("Gestern aus der Klinik entlassen. Die Lippe ist normal. Welche Blutdrucktablette darf ich wieder nehmen?", "Dün taburcu oldum. Dudağım normal. Hangi tansiyon hapını tekrar alabilirim?", "Discharged yesterday. My lip is normal. Which blood pressure pill can I restart?"),
   history: [
-    q("q01", "complaint", "useful", t("Was stört Sie heute am meisten?", "Bugün sizi en çok ne rahatsız ediyor?", "What bothers you most today?"),
-      t("Gestern Abend ist die Unterlippe dick geworden. Es juckt nicht. Seit einem Jahr nehme ich eine Blutdrucktablette.", "Dün akşam alt dudağım şişti. Kaşınmıyor. Bir yıldır tansiyon hapı alıyorum.", "Last night my lower lip swelled. It does not itch. I have taken a blood pressure tablet for a year."),
-      "positive", t("Aktuelle Hauptbeschwerde", "Güncel ana yakınma", "Current main complaint")),
-    q("q02", "onset", "useful", t("Seit wann besteht das, und wie hat es sich entwickelt?", "Bu ne zamandır var, nasıl gelişti?", "How long has this been present, and how has it developed?"),
-      t("Seit mehreren Wochen bis Monaten, nicht nur seit gestern.", "Birkaç hafta ile ay arası, yalnızca dünden beri değil.", "For several weeks to months, not only since yesterday."),
-      "positive", t("Längerer Verlauf", "Uzun seyir", "Longer course")),
-    q("q03", "medication", "key", t("Welche Mittel haben Sie benutzt, und haben Sie die Packung dabei?", "Hangi ürünleri kullandınız, kutu yanınızda mı?", "Which products have you used, and do you have the pack?"),
-      t("Eine Creme, den Namen weiß ich nicht sicher. Die Packung habe ich dabei.", "Bir krem, adından emin değilim. Kutu yanımda.", "A cream, I am not sure of the name. I have the pack with me."),
-      "neutral", t("Packung liegt vor", "Kutu mevcut", "Pack is available"), { med: "m01", why: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q04", "application", "key", t("Wie oft und wie haben Sie die Creme wirklich benutzt?", "Kremi gerçekte ne sıklıkla ve nasıl kullandınız?", "How often and how did you actually use the cream?"),
-      t("Fast täglich, aber oft nur dünn und unregelmäßig.", "Neredeyse her gün ama çoğu zaman ince ve düzensiz.", "Almost daily, but often only thinly and irregularly."),
-      "positive", t("Anwendung nicht durchgehend gesichert", "Uygulama kesintisiz doğrulanmadı", "Use not fully confirmed"), { after: { asked: ["q03"] }, why: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
-    q("q05", "previous", "useful", t("Was wurde früher schon versucht?", "Daha önce ne denendi?", "What has been tried before?"),
-      t("Hausmittel und eine Creme vom Hausarzt.", "Ev yöntemleri ve aile hekiminden bir krem.", "Home remedies and a cream from the GP."),
-      "positive", t("Vorbehandlung ohne klaren Wirkstoff", "Etkeni net olmayan ön tedavi", "Pretreatment without a clear ingredient")),
-    q("q06", "adverse", "useful", t("Hat die bisherige Behandlung Beschwerden gemacht?", "Önceki tedavi yakınma yaptı mı?", "Did previous treatment cause complaints?"),
-      t("Manchmal Brennen oder Spannen.", "Bazen yanma veya gerginlik.", "Sometimes burning or tightness."),
-      "positive", t("Gelegentliches Brennen", "Ara sıra yanma", "Occasional burning")),
-    q("q07", "comorbid", "useful", t("Haben Sie andere Erkrankungen oder nehmen Sie Medikamente?", "Başka hastalığınız var mı, ilaç alıyor musunuz?", "Do you have other conditions or take medicines?"),
-      t("Nichts Regelmäßiges.", "Düzenli bir şey yok.", "Nothing regular."),
-      "negative", t("Keine Dauermedikation angegeben", "Sürekli ilaç bildirilmiyor", "No regular medicine reported")),
-    q("q08", "allergy", "useful", t("Gab es Unverträglichkeiten gegen Medikamente?", "İlaçlara intolerans oldu mu?", "Have there been intolerances to medicines?"),
-      t("Nicht dass ich wüsste.", "Bildiğim kadarıyla yok.", "Not that I know of."),
-      "negative", t("Keine bekannte Unverträglichkeit", "Bilinen intolerans yok", "No known intolerance")),
-    q("q09", "occupation", "useful", t("Was machen Sie beruflich, und spielt das eine Rolle?", "Mesleğiniz nedir, bunun rolü var mı?", "What is your job, and does it play a role?"),
-      t("Patient, 71 Jahre, Rentner", "Erkek hasta, 71 yaşında, emekli", "Man, 71, retired"),
-      "positive", t("Beruf angegeben", "Meslek bildirildi", "Occupation stated")),
-    q("q10", "psychosocial", "useful", t("Wie sehr belastet Sie das im Alltag?", "Bu günlük hayatta sizi ne kadar yüklüyor?", "How much does this burden you in daily life?"),
-      t("Es stört bei der Arbeit und im Umgang mit anderen.", "İşte ve insanlarla ilişkide rahatsız ediyor.", "It bothers me at work and with other people."),
-      "positive", t("Alltagsbelastung angegeben", "Günlük yük bildirildi", "Daily burden reported")),
-    q("q11", "expectations", "useful", t("Was erwarten Sie von der heutigen Vorstellung?", "Bugünkü başvurudan ne bekliyorsunuz?", "What do you expect from today’s visit?"),
-      t("Eine klare Einschätzung und einen Plan, der im Alltag klappt.", "Net bir değerlendirme ve günlük hayatta işleyen bir plan.", "A clear assessment and a plan that works in daily life."),
-      "positive", t("Wunsch nach klarem Plan", "Net plan isteği", "Wish for a clear plan")),
-    q("q12", "family", "background", t("Gibt es ähnliche Beschwerden in der Familie?", "Ailede benzer yakınmalar var mı?", "Are there similar complaints in the family?"),
-      t("Nicht bekannt.", "Bilinen yok.", "None known."),
-      "negative", t("Keine familiäre Angabe", "Aile öyküsü yok", "No family history given")),
+    q("q01", "symptoms", "safety", t("Jetzt Atemnot, Heiserkeit, Schluckstörung?", "Şu an nefes darlığı, ses kısıklığı, yutma güçlüğü?", "Breathlessness, hoarseness or trouble swallowing now?"),
+      t("Nein, Atmen und Schlucken normal.", "Hayır solunum ve yutma normal.", "No, breathing and swallowing normal."), "negative", t("Nein, Atmen und Schlucken normal.", "Hayır solunum ve yutma normal.", "No, breathing and swallowing normal."), { why: explain(t("Rezidiv mit Atemwegszeichen verlangt unmittelbar 112.", "Hava yolu bulgulu nükste hemen 112.", "Airway symptoms on recurrence require immediate 112.")) }),
+    q("q02", "onset", "useful", t("Was geschah vorgestern?", "Önceki gün ne oldu?", "What happened two days ago?"),
+      t("Binnen einer Stunde dicke Unterlippe und Zunge. Rettungsdienst kam.", "Bir saatte alt dudak ve dil şişti. Ambulans geldi.", "Lower lip and tongue swelled within an hour. Ambulance came."), "positive", t("Binnen einer Stunde dicke Unterlippe und Zunge. Rettungsdienst kam.", "Bir saatte alt dudak ve dil şişti. Ambulans geldi.", "Lower lip and tongue swelled within an hour. Ambulance came."), {  }),
+    q("q03", "medication", "safety", t("Welches Mittel wurde pausiert?", "Hangi ilaca ara verildi?", "Which medicine was held?"),
+      t("Hier der Entlassbrief mit dem roten Kreuz.", "Kırmızı işaretli taburcu raporu burada.", "Here's the discharge list with the red cross."), "positive", t("Hier der Entlassbrief mit dem roten Kreuz.", "Kırmızı işaretli taburcu raporu burada.", "Here's the discharge list with the red cross."), { med: "m01", why: explain(t("Ramipril kann auch nach Jahren auslösen.", "Ramipril yıllar sonra da tetikleyebilir.", "Ramipril can trigger this even years later.")) }),
+    q("q04", "adherence", "useful", t("Einnahme bisher?", "Önceki kullanım?", "Prior dosing?"),
+      t("8 Jahre täglich morgens eine, seit Aufnahme keine.", "8 yıl sabah bir tane, yatıştan beri yok.", "One every morning for 8 years, none since admission."), "positive", t("8 Jahre täglich morgens eine, seit Aufnahme keine.", "8 yıl sabah bir tane, yatıştan beri yok.", "One every morning for 8 years, none since admission."), { after: { asked: ["q03"] } }),
+    q("q05", "symptoms", "useful", t("Quaddeln oder Jucken dabei?", "Kabarıklık veya kaşınma oldu mu?", "Wheals or skin irritation?"),
+      t("Weder Quaddeln noch Hautreiz.", "Ne kabarıklık ne deri rahatsızlığı.", "No wheals or irritation."), "negative", t("Weder Quaddeln noch Hautreiz.", "Ne kabarıklık ne deri rahatsızlığı.", "No wheals or irritation."), {  }),
+    q("q06", "environment", "useful", t("Neue Speise, Stich oder Medikament?", "Yeni besin, sokma veya ilaç?", "New food, sting or medicine?"),
+      t("Nur mein gewohntes Frühstück, sonst nichts.", "Sadece her zamanki kahvaltım.", "Only my usual breakfast."), "negative", t("Nur mein gewohntes Frühstück, sonst nichts.", "Sadece her zamanki kahvaltım.", "Only my usual breakfast."), {  }),
+    q("q07", "previous", "useful", t("Früher ähnlich?", "Daha önce benzeri?", "Similar episodes?"),
+      t("Vor 2 Monaten kurz die Oberlippe.", "2 ay önce kısa süre üst dudak.", "Brief upper lip swelling 2 months ago."), "positive", t("Vor 2 Monaten kurz die Oberlippe.", "2 ay önce kısa süre üst dudak.", "Brief upper lip swelling 2 months ago."), {  }),
+    q("q08", "family", "useful", t("Auch Angehörige?", "Ailede de var mı?", "Relatives affected?"),
+      t("In der Familie nie.", "Ailede hiç olmadı.", "Never in the family."), "negative", t("In der Familie nie.", "Ailede hiç olmadı.", "Never in the family."), {  }),
+    q("q09", "comorbid", "useful", t("Kollaps oder Atemgeräusche damals?", "O sırada bayılma veya hırıltı?", "Collapse or wheeze then?"),
+      t("Nein, Kreislauf stabil.", "Hayır dolaşım iyiydi.", "No, circulation stable."), "negative", t("Nein, Kreislauf stabil.", "Hayır dolaşım iyiydi.", "No, circulation stable."), {  }),
+    q("q10", "previous", "useful", t("Beobachtungszeit?", "Gözlem süresi?", "Observation time?"),
+      t("24 Stunden, dann komplett abgeschwollen.", "24 saat, sonra tamamen indi.", "24 hours, swelling fully gone."), "positive", t("24 Stunden, dann komplett abgeschwollen.", "24 saat, sonra tamamen indi.", "24 hours, swelling fully gone."), { after: { asked: ["q02"] } })
   ],
   meds: [
-    med("m01", t("Bisherige Creme", "Önceki krem", "Previous cream"), "interpretation", "", [
-      ["ingredient", t("Wirkstoff noch zu klären", "Etken madde henüz netleşmedi", "Ingredient still to be clarified")],
-      ["use", t("Unregelmäßig", "Düzensiz", "Irregular")],
-    ]),
+    med("m01", t("Ramipril", "Ramipril", "Ramipril"), "interpretation", "", [["ingredient", t("Ramipril", "Ramipril", "Ramipril")], ["form", t("5 mg Tablette", "5 mg tablet", "5 mg tablet")]])
   ],
   exam: [
-    e("e01", "key", t("Betroffene Region bei gutem Licht untersuchen", "Etkilenen bölgeyi iyi ışıkta incelemek", "Examine the affected region in good light"), [
-      ["distribution", "positive", t("Pralle Lippenschwellung ohne Quaddeln, Sprache klar, keine Atemnot jetzt", "Kabartısız gergin dudak şişmesi, konuşma net, şu an nefes darlığı yok", "Tense lip swelling without wheals, speech clear, no breathlessness now")],
-      ["secondary", "positive", t("Kratzspuren oder Schuppung je nach Bild", "Tabloya göre kaşıma izi veya skuam", "Scratch marks or scale depending on the picture")],
-      ["other", "negative", t("Keine Fieberzeichen", "Ateş bulgusu yok", "No signs of fever")],
-    ], { why: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Morphologie und Verteilung tragen die Einordnung.", "Morfoloji ve dağılım değerlendirmeyi taşır.", "Morphology and distribution carry the reading.") }),
-    e("e02", "useful", t("Angrenzende Haut und Nägel mitbeurteilen", "Komşu deri ve tırnakları da değerlendirmek", "Also assess adjacent skin and nails"), [
-      ["nails", "neutral", t("Nägel mitbeurteilt, Befund dokumentiert", "Tırnaklar değerlendirildi, bulgu kaydedildi", "Nails assessed, finding documented")],
+    e("e01", "useful", t("Atmung und Kreislauf", "Solunum ve dolaşım", "Breathing and circulation"), [
+      ["vitals", "positive", t("SpO2 98 %, RR 142/84, freie Sprache, kein Stridor.", "SpO2 %98, TA 142/84, konuşma rahat, stridor yok.", "SpO2 98%, BP 142/84, normal speech, no stridor.")]
     ]),
-    e("e03", "useful", t("Allgemeinzustand kurz prüfen", "Genel durumu kısaca kontrol etmek", "Briefly check general condition"), [
-      ["general", "negative", t("Wirkt nicht akut krank", "Akut hasta görünmüyor", "Does not look acutely ill")],
+    e("e02", "useful", t("Mundboden und Zunge", "Ağız tabanı ve dil", "Floor of mouth and tongue"), [
+      ["mucosa", "negative", t("Zunge normal, Mundboden weich, Lippen schlank.", "Dil normal, ağız tabanı yumuşak, dudaklar doğal.", "Normal tongue, soft floor, lips normal.")]
     ]),
+    e("e03", "useful", t("Hautstatus", "Deri muayenesi", "Skin survey"), [
+      ["primary", "negative", t("Keine Urtikae oder Rötung.", "Ürtiker plağı ve kızarıklık yok.", "No wheals or erythema.")]
+    ])
   ],
   tests: [
-    i("i01", "now", t("Gezielte Probe oder Messung je nach Fragestellung", "Soruya göre hedefli örnek veya ölçüm", "Targeted sample or measurement according to the question"), "neutral",
-      t("Heute geplant oder durchgeführt, Ergebnis je nach Test", "Bugün planlandı veya yapıldı, sonuç teste göre", "Planned or done today, result depending on the test"), "supported",
-      st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Die Untersuchung soll die Entscheidung tragen.", "İnceleme kararı taşımalıdır.", "The investigation should carry the decision.")),
-    i("i02", "later", t("Weiterführende Diagnostik mit späterem Ergebnis", "Sonucu sonra gelen ileri inceleme", "Further diagnostics with a later result"), "unknown",
-      t("Ergebnis steht aus", "Sonuç bekleniyor", "Result pending"), "conditional",
-      st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Sinnvoll, wenn der erste Schritt die Frage nicht klärt.", "İlk adım soruyu netleştirmezse yararlıdır.", "Useful if the first step does not settle the question.")),
-    i("i03", "now", t("Ungezieltes Routinelabor ohne Fragestellung", "Sorusuz hedefsiz rutin laboratuvar", "Untargeted routine labs without a question"), "neutral",
-      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
-      st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Ohne klinische Frage heute nicht nötig.", "Klinik soru yokken bugün gerekli değil.", "Not needed today without a clinical question.")),
+    i("i01", "now", t("Klinikprotokoll prüfen", "Hastane kaydını incele", "Review emergency chart"), "positive", t("Zungenschwellung fotografisch beschrieben, kein Larynxbefall bei Spiegelung.", "Dil şişliği fotoğrafla tarif edilmiş, endoskopide larinks tutulumu yok.", "Chart describes photographed tongue swelling, no laryngeal involvement on scope."),
+      "supported", explain(t("Damals freier Kehlkopf entwarnt nicht für Rezidive.", "Önceki normal larinks nükste güvence vermez.", "Prior clear larynx cannot guarantee future safety."))),
+    i("i02", "none", t("Breites Nahrungs-IgE", "Geniş gıda IgE", "Broad food IgE"), "unavailable", t("Kein Panel veranlasst.", "Panel istenmedi.", "No panel sent."),
+      "unnecessary", explain(t("Kein reproduzierbarer Nahrungsbezug.", "Tekrarlanabilir besin ilişkisi yok.", "No reproducible food association.")))
   ],
   steps: [
-    d("d01", "differential", 1, [1, 2], t("Wie ordnen Sie den Befund ein?", "Bulguyu nasıl değerlendirirsiniz?", "How do you classify the findings?"), [
-      a("a01", "supported", t("ACE-Hemmer-Angioödem ohne Quaddeln", "Kabartısız ACE inhibitörü anjiyoödemi", "ACE-inhibitor angioedema without wheals"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Morphologie und Verlauf tragen diese Einordnung.", "Morfoloji ve seyir bu değerlendirmeyi taşır.", "Morphology and course carry this reading.")),
-      a("a02", "incomplete", t("Nur unspezifische Reizung", "Yalnızca özgül olmayan tahriş ve önceki seyri kaydetmek", "Only nonspecific irritation"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Das erklärt den typischen Befund nicht.", "Bu tipik bulguyu açıklamaz.", "This does not explain the typical finding.")),
-      a("a03", "conditional", t("Andere Ursache bei neuem Warnzeichen", "Yeni uyarıda başka neden", "Other cause if a new warning appears"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Nur bei Fieber, rascher Ausbreitung oder Schmerz.", "Yalnızca ateş, hızlı yayılma veya ağrıda.", "Only with fever, rapid spread or pain.")),
-      a("a04", "incomplete", t("Rein kosmetisches Problem", "Yalnızca kozmetik sorun", "Purely cosmetic problem"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Beschwerden und Befund sprechen dagegen.", "Yakınma ve bulgu buna karşıdır.", "Complaints and findings argue against this.")),
+    d("d01", "differential", 1, [1, 1], t("Wahrscheinlichster Mechanismus?", "Olası mekanizma?", "Likely mechanism?"), [
+      a("a01", "supported", t("ACE-Hemmer-Angioödem", "ACE inhibitörü anjiyoödemi", "ACE inhibitor angioedema"),
+        explain(t("Zunge und Lippen ohne Quaddeln bei Ramipril passen zu Bradykinin.", "Ramiprille ürtikersiz dil ve dudak şişmesi bradikininle uyumlu.", "Tongue and lip swelling without wheals on ramipril suggests bradykinin."))),
+      a("a02", "conditional", t("Mastzellvermitteltes Angioödem", "Mast hücresi aracılı anjiyoödem", "Mast cell mediated angioedema"),
+        explain(t("Auch ohne Quaddeln möglich, kein klarer Sofortauslöser.", "Ürtikersiz olabilir, ani tetikleyici belirsiz.", "Possible without wheals but no clear immediate trigger."))),
+      a("a03", "conditional", t("C1-Inhibitor-Mangel", "C1 inhibitör eksikliği", "C1 inhibitor deficiency"),
+        explain(t("Bei weiteren Episoden gezielt prüfen.", "Yeni ataklarda araştırın.", "Investigate with further episodes.")))
     ]),
-    d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
-      a("a01", "supported", t("Atemweg prüfen, ACE-Hemmer absetzen, Hausarzt und Notfallplan", "Hava yolunu bakmak, ACE inhibitörünü kesmek, aile hekimi ve acil plan", "Check the airway, stop the ACE inhibitor, GP and emergency plan"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Bradykininödem juckt nicht und spricht auf Antihistamin oft nicht an.", "Kaynak notu bu kararı destekler.", "The source note supports this decision.")),
-      a("a02", "alternative", t("Engmaschig kontrollieren und Plan schriftlich geben", "Sık kontrol etmek ve planı yazılı vermek", "Review closely and give the plan in writing"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Vertretbar, wenn die Diagnose noch unsicher ist.", "Tanı hâlâ belirsizse kabul edilebilir.", "Acceptable if the diagnosis is still uncertain.")),
-      a("a03", "incomplete", t("Nur Antihistamin und Tablette weitergeben", "Yalnızca antihistamin verip hapa devam etmek ve önceki seyri kaydetmek", "Give only antihistamine and continue the tablet and note the previous course"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Das lässt die Ursache oder das Versagen unbearbeitet.", "Bu, nedeni veya başarısızlığı işlemez bırakır.", "This leaves the cause or the failure unaddressed.")),
-      a("a04", "unsafe", t("Ohne Untersuchung sofort stark behandeln", "İncelemeden hemen güçlü tedavi etmek", "Treat strongly at once without examination"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Ohne Befund und Gegenanzeigen ist das unsicher.", "Bulgu ve kontrendikasyon olmadan bu güvensizdir.", "Without findings and contraindications this is unsafe.")),
+    d("d02", "management", 1, [1, 1], t("Medikamentenplan heute?", "Bugünkü ilaç planı?", "Medication plan today?"), [
+      a("a01", "supported", t("ACE-Hemmer dauerhaft sperren", "ACE inhibitörlerini kalıcı kes", "Permanently avoid ACE inhibitors"),
+        explain(t("Klassenrisiko dokumentieren, heute Blutdruckalternative hausärztlich klären.", "Sınıf riskini kaydedin, bugün aile hekimiyle alternatif belirleyin.", "Document class risk and arrange alternative with GP today."))),
+      a("a02", "alternative", t("Sperrvermerk und direkte Übergabe", "Yasak kaydı ve doğrudan devir", "Class alert and direct handover"),
+        explain(t("Auch Kombitabletten prüfen und Apotheke mit Einwilligung einbinden.", "Kombine ilaçları da kontrol edip onamla eczaneyi katın.", "Check combinations and involve pharmacist with consent."))),
+      a("a03", "unsafe", t("Ramipril halbiert wieder ansetzen", "Yarım doz ramiprile dön", "Restart half-dose ramipril"),
+        explain(t("Reexposition kann lebensbedrohlich sein.", "Tekrar maruziyet ölümcül olabilir.", "Rechallenge can be life-threatening.")))
     ]),
-    d("d03", "counselling", 1, [2, 3], t("Was muss die Person heute mitnehmen?", "Kişi bugün neyi öğrenmiş olarak çıkmalı?", "What must the person take away today?"), [
-      a("a01", "supported", t("Plan und Warnzeichen erklären", "Planı ve uyarıları anlatmak", "Explain the plan and warning signs"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Das sichert die Umsetzung.", "Bu uygulamayı güvenceye alır.", "This secures implementation.")),
-      a("a02", "supported", t("Bisherige Mittel mitbringen lassen", "Önceki ürünleri getirtmek", "Have previous products brought in"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Ohne Wirkstoff bleibt die Beurteilung unsicher.", "Etken madde olmadan değerlendirme belirsiz kalır.", "Without the ingredient the assessment stays uncertain.")),
-      a("a03", "supported", t("Kontrolle fest vereinbaren", "Kontrolü sabitlemek", "Fix a review appointment"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Ein festes Intervall verhindert Abbruch.", "Sabit aralık bırakmayı önler.", "A fixed interval prevents drop-out.")),
-      a("a04", "incomplete", t("Nur abwarten ohne Plan und den bisherigen Verlauf notieren", "Plansız yalnızca beklemek", "Only wait without a plan and note the previous course"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Ohne Plan bleibt der Verlauf unklar.", "Plan olmadan seyir belirsiz kalır.", "Without a plan the course stays unclear.")),
+    d("d03", "urgency", 1, [1, 1], t("Bei erneuter Zungenschwellung?", "Dil tekrar şişerse?", "Recurrent tongue swelling?"), [
+      a("a01", "supported", t("112 und Atemwegssicherung vorbereiten", "112 ve hava yolu hazırlığı", "Call 112 and prepare airway support"),
+        explain(t("Unmittelbar Notfallteam, ABC und Überwachung. Bei Anaphylaxieverdacht parallel nach Notfallstandard handeln.", "Hemen acil ekip, ABC ve izlem. Anafilaksi şüphesinde eşzamanlı acil protokol.", "Emergency team, ABC and monitoring now. Follow emergency protocol in parallel if anaphylaxis suspected."))),
+      a("a02", "unsafe", t("Erst Antihistaminwirkung abwarten", "Önce antihistaminik yanıtı bekle", "Wait for oral antihistamine response"),
+        explain(t("Bei Bradykinin keine verlässliche Wirkung, Atemweg gefährdet.", "Bradikininde güvenilir etki yok, hava yolu riskte.", "Unreliable for bradykinin and risks airway delay.")))
     ]),
-    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
-      a("a01", "supported", t("Kontrolle in wenigen Wochen", "Birkaç hafta sonra kontrol", "Review in a few weeks"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Ein festes Intervall erlaubt die Beurteilung.", "Sabit aralık değerlendirmeye izin verir.", "A fixed interval allows judgement.")),
-      a("a02", "incomplete", t("Nur bei Bedarf wiederkommen", "Yalnızca gerekirse gelmek", "Return only if needed"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Dann fehlt der Zeitpunkt für die nächste Stufe.", "O zaman sonraki basamağın zamanı kalmaz.", "Then the moment for the next step is missing.")),
-      a("a03", "incomplete", t("Schon nach zwei Tagen Endurteil", "Daha iki gün sonra nihai karar", "Final judgement after only two days"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Zu früh.", "Çok erken.", "Too early.")),
-      a("a04", "alternative", t("Kontrolle nach acht Wochen", "Sekiz hafta sonra kontrol", "Review after eight weeks"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Möglich, wenn der Verlauf stabil ist.", "Seyir sabitse mümkün.", "Possible if the course is stable.")),
+    d("d04", "followup", 1, [1, 1], t("Überwachung bei akutem Ereignis?", "Akut atakta izlem?", "Acute observation?"), [
+      a("a01", "supported", t("Klinisch überwachen bis abgeklungen", "Gerileyene kadar hastanede izle", "Observe in hospital to resolution"),
+        explain(t("Ramipril-FI fordert mindestens 12 bis 24 Stunden Beobachtung und vollständige Rückbildung vor Entlassung.", "Ramipril ürün bilgisi en az 12 ila 24 saat izlem ve taburculuk öncesi tam düzelme ister.", "Ramipril information requires at least 12 to 24 hours of observation and full resolution before discharge."))),
+      a("a02", "unsafe", t("Entlassung nach erster Abschwellung", "İlk gerilemede taburcu et", "Discharge on first improvement"),
+        explain(t("Frühe Besserung genügt nicht.", "Erken düzelme yetmez.", "Initial improvement insufficient.")))
     ]),
-    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Bei unzureichendem Ansprechen Stufe anpassen", "Yanıt yetersizse basamağı uyarlamak", "Adjust the step if response is inadequate"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Die Kontrolle prüft Wirkung und Verträglichkeit.", "Kontrol etki ve toleransı denetler.", "The review checks effect and tolerability.")),
-      a("a02", "incomplete", t("Unverändert weiter trotz fehlender Wirkung", "Etki yokken aynen sürdürmek", "Continue unchanged despite no effect"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Fehlende Wirkung verlangt eine Neubewertung.", "Etki yokluğu yeniden değerlendirme ister.", "Lack of effect requires reassessment.")),
-      a("a03", "unsafe", t("Warnzeichen ignorieren und abwarten", "Uyarıları yok sayıp beklemek", "Ignore warning signs and wait"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Warnzeichen ändern die Dringlichkeit.", "Uyarılar aciliyeti değiştirir.", "Warning signs change urgency.")),
-      a("a04", "alternative", t("Erhaltung nach gutem Ansprechen", "İyi yanıttan sonra idame", "Maintenance after a good response"),
-        st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Sinnvoll, wenn das Ziel erreicht ist.", "Hedef tuttuysa uygundur.", "Appropriate if the target is met.")),
-    ]),
+    d("d05", "followup", 2, [1, 1], t("Wie reagieren Sie auf diesen Verlauf?", "Bu seyirde ne yaparsınız?", "How would you act on this course?"), [
+      a("a01", "supported", t("Notfallplan wiederholen", "Acil planı tekrarla", "Rehearse emergency plan"),
+        explain(t("Rezidive auch nach Absetzen möglich.", "Kesilince de nüks olabilir.", "Recurrence possible after withdrawal.")), { adjust: [adj({"not": {"not": {"any": [{"picked": ["d02.a03"]}, {"not": {"asked": ["q03"]}}]}}}, "incomplete", explain(t("Rezidive auch nach Absetzen möglich.", "Kesilince de nüks olabilir.", "Recurrence possible after withdrawal.")))] }),
+      a("a02", "incomplete", t("Vor nächster Gabe abgleichen", "Sonraki dozdan önce kontrol", "Reconcile before next dose"),
+        explain(t("Doppeleinträge aktiv entfernen lassen.", "Tekrarlı kayıtları sildirin.", "Remove duplicate listings actively.")), { adjust: [adj({"all": [{"not": {"asked": ["q03"]}}, {"not": {"picked": ["d02.a03"]}}]}, "supported", explain(t("Doppeleinträge aktiv entfernen lassen.", "Tekrarlı kayıtları sildirin.", "Remove duplicate listings actively.")))] }),
+      a("a03", "incomplete", t("Jetzt 112, keine Eigenanfahrt", "Hemen 112, kendi gitmesin", "112 now, no self-transport"),
+        explain(t("Akute Atemwegsgefahr auch bei noch möglicher Sprache.", "Konuşabilse de akut hava yolu riski.", "Airway threatened even while speaking.")), { adjust: [adj({"picked": ["d02.a03"]}, "supported", explain(t("Akute Atemwegsgefahr auch bei noch möglicher Sprache.", "Konuşabilse de akut hava yolu riski.", "Airway threatened even while speaking.")))] })
+    ])
   ],
-  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Die bisherige Behandlung wurde fortgesetzt. Der Befund ist kaum besser.", "Önceki tedavi sürdürüldü. Bulgu neredeyse düzelmedi.", "The previous treatment was continued. The finding is hardly better."), [
-      ["positive", t("Unzureichendes Ansprechen", "Yetersiz yanıt", "Inadequate response")],
+  followup: { delayDays: 7, when: t("Kontrolle nach 7 Tagen", "7 gün sonra kontrol", "Review after 7 days"), scenes: [
+    scene("s01", {"picked": ["d02.a03"]}, t("Nach Wiedereinnahme ruft er heiser an.", "Tekrar aldıktan sonra kısık sesle arıyor.", "Hoarse phone call after restarting."), [
+      ["neutral", t("Zunge schwillt erneut.", "Dil tekrar şişiyor.", "Tongue swelling again.")]
     ]),
-    scene("s02", null, t("Der vereinbarte Plan wurde umgesetzt. Es geht besser, ganz weg ist es nicht.", "Kararlaştırılan plan uygulandı. Daha iyi ama tamamen geçmedi.", "The agreed plan was followed. It is better but not gone."), [
-      ["positive", t("Teilweises Ansprechen", "Kısmi yanıt", "Partial response")],
+    scene("s02", {"not": {"asked": ["q03"]}}, t("Medikament nicht abgeglichen.", "İlaçlar uzlaştırılmamış.", "Medicines not reconciled."), [
+      ["neutral", t("Alte Kombipackung mit Ramipril noch im Dispenser, momentan beschwerdefrei.", "Kutuda eski ramipril kombinasyonu var, şimdi belirtisiz.", "Old ramipril combination still in dispenser, currently well.")]
     ]),
+    scene("s03", null, t("Hausarzt hat umgestellt.", "Aile hekimi ilacı değiştirdi.", "GP changed treatment."), [
+      ["neutral", t("7 Tage symptomfrei, Sperrvermerk vorhanden.", "7 gün belirtisiz, yasak kaydı var.", "7 days asymptomatic, class alert recorded.")]
+    ])
   ] },
   report: {
-    objective: t("Die leitende Entscheidung dieser Vorstellung treffen.", "Bu başvurunun yönlendirici kararını vermek.", "Make the guiding decision of this visit."),
-    second: t("Vorbehandlung, Morphologie und Sicherheit zusammenführen.", "Ön tedavi, morfoloji ve güvenliği birleştirmek.", "Bring pretreatment, morphology and safety together."),
-    takeaway: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Bradykininödem juckt nicht und spricht auf Antihistamin oft nicht an.", "Bu olgunun ana kararı kaynak nota dayanır.", "The main decision of this case rests on the source note."),
-    summary: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Patient, 71 Jahre, Rentner. Schwellung der Lippe ohne Juckreiz. Pralle Lippenschwellung ohne Quaddeln, Sprache klar, keine Atemnot jetzt", "Erkek hasta, 71 yaşında, emekli. Kaşıntısız dudak şişmesi. Kabartısız gergin dudak şişmesi, konuşma net, şu an nefes darlığı yok", "Man, 71, retired. Lip swelling without itch. Tense lip swelling without wheals, speech clear, no breathlessness now"),
-    diagnosis: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Klinische Einordnung: ACE-Hemmer-Angioödem ohne Quaddeln", "Klinik değerlendirme: Kabartısız ACE inhibitörü anjiyoödemi", "Clinical reading: ACE-inhibitor angioedema without wheals"),
-    exam: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Untersuchungsbefund: Pralle Lippenschwellung ohne Quaddeln, Sprache klar, keine Atemnot jetzt", "Muayene bulgusu: Kabartısız gergin dudak şişmesi, konuşma net, şu an nefes darlığı yok", "Examination finding: Tense lip swelling without wheals, speech clear, no breathlessness now"),
-    followup: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Kontrolle in wenigen Wochen mit Blick auf Wirkung und Warnzeichen.", "Birkaç hafta sonra etki ve uyarı kontrolü.", "Review in a few weeks looking at effect and warning signs."),
-    changes: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Neue Warnzeichen oder ein anderer Verlauf würden den Plan ändern.", "Yeni uyarılar veya farklı seyir planı değiştirirdi.", "New warning signs or a different course would change the plan."),
-    reconsider: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Wer nur die Beschwerde hört, übersieht Morphologie und Vorbehandlung.", "Yalnızca yakınmayı dinleyen morfolojiyi ve ön tedaviyi kaçırır.", "Hearing only the complaint misses morphology and pretreatment."),
-    medication: st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Bisherige Mittel müssen über die Packung geklärt werden.", "Önceki ürünler kutu üzerinden netleştirilmelidir.", "Previous products must be clarified from the pack."),
+    objective: t("Rezidiv nach Entlassung verhindern", "Taburculuk sonrası nüksü önle", "Prevent recurrence after discharge"),
+    second: t("Unmittelbar Notfallteam, ABC und Überwachung. Bei Anaphylaxieverdacht parallel nach Notfallstandard handeln.", "Hemen acil ekip, ABC ve izlem. Anafilaksi şüphesinde eşzamanlı acil protokol.", "Emergency team, ABC and monitoring now. Follow emergency protocol in parallel if anaphylaxis suspected."),
+    takeaway: explain(t("Jahrelange Einnahme entlastet den ACE-Hemmer nicht.", "Yıllarca kullanım ACE inhibitörünü dışlamaz.", "Years of tolerance do not exonerate an ACE inhibitor.")),
+    summary: explain(combine(t("Rentner, 71", "Emekli, erkek, 71", "Retired man, 71"), t("Nach Lippenschwellung", "Dudak şişmesi sonrası", "After lip swelling"), t("ACE-Hemmer-Angioödem", "ACE inhibitörü anjiyoödemi", "ACE inhibitor angioedema"))),
+    diagnosis: explain(combine(t("ACE-Hemmer-Angioödem", "ACE inhibitörü anjiyoödemi", "ACE inhibitor angioedema"), t("Zunge und Lippen ohne Quaddeln bei Ramipril passen zu Bradykinin.", "Ramiprille ürtikersiz dil ve dudak şişmesi bradikininle uyumlu.", "Tongue and lip swelling without wheals on ramipril suggests bradykinin."))),
+    exam: explain(t("Zunge und Lippen ohne Quaddeln bei Ramipril passen zu Bradykinin.", "Ramiprille ürtikersiz dil ve dudak şişmesi bradikininle uyumlu.", "Tongue and lip swelling without wheals on ramipril suggests bradykinin.")),
+    medication: explain(t("Ramipril dauerhaft abgesetzt lassen. Keine Provokation, kein Wechsel innerhalb der Klasse.", "Ramipril kesilmiş kalmalı. Provokasyon veya sınıf içi değişim yok.", "Keep ramipril discontinued permanently. No challenge or same-class switch.")),
     differentials: [
-      ddx(t("Unspezifische Reizung", "Özgül olmayan tahriş", "Nonspecific irritation"), st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Dazu fehlten die typischen Primäreffloreszenzen.", "Buna tipik primer lezyonlar eşlik etmezdi.", "Typical primary lesions would be missing.")),
-      ddx(t("Andere entzündliche Dermatose", "Başka iltihaplı dermatoz", "Other inflammatory dermatosis"), st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Das bleibt möglich, wenn der Verlauf nicht passt.", "Seyir uymazsa bu mümkün kalır.", "This remains possible if the course does not fit.")),
-    ],
-    safety: [
-      st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Warnzeichen und Gegenanzeigen vor Therapie prüfen.", "Tedavi öncesi uyarıları ve kontrendikasyonları kontrol etmek.", "Check warning signs and contraindications before treatment."),
-    ],
-    detail: [
-      st("interpretation", "ace: swelling without itch or wheals, stop the drug, airway risk", "Bradykininödem juckt nicht und spricht auf Antihistamin oft nicht an.", "Ayrıntı hekim incelemesine bırakılmıştır.", "The detail is left to physician review."),
-    ]
+    ddx(t("Mastzellvermitteltes Angioödem", "Mast hücresi aracılı anjiyoödem", "Mast cell mediated angioedema"), explain(t("Auch ohne Quaddeln möglich, kein klarer Sofortauslöser.", "Ürtikersiz olabilir, ani tetikleyici belirsiz.", "Possible without wheals but no clear immediate trigger."))),
+    ddx(t("C1-Inhibitor-Mangel", "C1 inhibitör eksikliği", "C1 inhibitor deficiency"), explain(t("Bei weiteren Episoden gezielt prüfen.", "Yeni ataklarda araştırın.", "Investigate with further episodes.")))
+  ],
+    safety: [explain(t("Bei erneuter Schwellung sofort Notfallversorgung, nie auf Labordiagnostik warten.", "Tekrar şişmede hemen acil bakım, laboratuvar beklenmez.", "Emergency care immediately for recurrent swelling, never wait for labs."))],
+    detail: [explain(t("Klassenrisiko dokumentieren, heute Blutdruckalternative hausärztlich klären.", "Sınıf riskini kaydedin, bugün aile hekimiyle alternatif belirleyin.", "Document class risk and arrange alternative with GP today."))],
+    followup: explain(t("Ramipril-FI fordert mindestens 12 bis 24 Stunden Beobachtung und vollständige Rückbildung vor Entlassung.", "Ramipril ürün bilgisi en az 12 ila 24 saat izlem ve taburculuk öncesi tam düzelme ister.", "Ramipril information requires at least 12 to 24 hours of observation and full resolution before discharge.")),
+    changes: explain(t("Akute Atemwegsgefahr auch bei noch möglicher Sprache.", "Konuşabilse de akut hava yolu riski.", "Airway threatened even while speaking.")),
+    reconsider: explain(t("Doppeleinträge aktiv entfernen lassen.", "Tekrarlı kayıtları sildirin.", "Remove duplicate listings actively."))
   },
-  gaps: [
-    t("Einzelne Dosierungen und Intervalle sind redaktionell und brauchen ärztliche Prüfung.", "Bazı dozlar ve aralıklar editör seçimidir, hekim incelemesi gerekir.", "Some doses and intervals are editorial and need physician review."),
-  ]
+  gaps: [t("Schwelle für Komplementdiagnostik bei spätem Beginn?", "Geç başlangıçta kompleman tetkik eşiği?", "Complement workup threshold for late onset?")]
 })

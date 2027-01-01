@@ -1,3 +1,4 @@
+import { expected } from '../sprechstunde/pilot/registry.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { replay } from '../sprechstunde/engine/index.mjs'
@@ -42,6 +43,8 @@ export function duplication(pack) {
 test('isolation, review gates and cross-case clinical duplication', () => {
   assert.equal(Object.keys(readiness).length,26)
   assert.equal(new Set(v2Visits.map(d=>d.id)).size,30)
+  assert.equal(expected.length,175)
+  assert.equal(new Set([...expected,...v2Visits.map(d=>d.id)]).size,205)
   assert.deepEqual(integrationReady, [])
   assert.deepEqual(reviewCandidates.map(d=>d.id),Object.keys(readiness).filter(k=>readiness[k].readyForPhysicianReview))
   const metrics = duplication(reviewCandidates)
