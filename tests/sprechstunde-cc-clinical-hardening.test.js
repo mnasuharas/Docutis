@@ -45,14 +45,15 @@ for (const [name, { rank, bare }] of Object.entries(routes)) test('every visit r
 test('sources past their date keep it in the register', async () => {
   const { publications: p } = await pack
   assert.match(p.mlo.version, /valid to 2025-07-31/)
-  for (const k of ['mea', 'meb']) assert.match(p[k].version, /valid to 2026-12-31/)
+  assert.match(p.aso.version, /valid to 2019-10-31/)
+  for (const k of ['mea', 'meb', 'scb', 'sle23', 'beu']) assert.equal(p[k], undefined, k + ' was read only as an abstract and is replaced')
   assert.match(p.mhk.version, /valid to 2026-03-31/)
   assert.match(p.cleg.version, /valid to 2025-03-24/)
   for (const k of ['pgl', 'fab']) assert.match(p[k].version, /2025/)
 })
 
 test('852 shows both sentinel node thresholds instead of picking one', async () => {
-  const d = await visit(852), s = d.report.detail.find(x => cites(x, 'meb') && cites(x, 'mlo'))
+  const d = await visit(852), s = d.report.detail.find(x => cites(x, 'esm') && cites(x, 'mlo'))
   every(s, { de: /0,8.*0,75|0,75.*0,8/, tr: /0,8.*0,75|0,75.*0,8/, en: /0\.8.*0\.75|0\.75.*0\.8/ })
 })
 
@@ -81,7 +82,38 @@ test('870 keeps dual antiplatelet therapy for 12 months after a heart attack', a
   assert.ok(cites(d.report.medication, 'dap'))
   every(d.tests.find(x => x.id === 'i02').findings?.[0]?.text ?? d.tests.find(x => x.id === 'i02').result, /12/)
   assert.ok(!languages.some(l => /im ersten halben Jahr|ilk altı ayda|first six months/.test(JSON.stringify(d))))
-  assert.equal(option(d, 'd03', 'a02').grade, 'conditional')
+  // no urgency: operating now and waiting with fixed reviews are both defensible, stopping the tablets is not
+  assert.equal(option(d, 'd03', 'a01').grade, 'supported')
+  assert.equal(option(d, 'd03', 'a02').grade, 'alternative')
+})
+
+test('863 and 870 say which version of the German guideline was read', async () => {
+  for (const n of [863, 870]) assert.ok((await visit(n)).gaps.some(g => languages.every(l => /2021/.test(g[l]) && /31.12.2025|31 December 2025/.test(g[l]))), String(n))
+})
+
+test('860 counts surgery as correct beside the other two routes', async () => {
+  const d = await visit(860)
+  for (const id of ['a01', 'a02']) assert.equal(option(d, 'd03', id).grade, 'supported')
+  assert.ok(cites(option(d, 'd03', 'a02').why, 'bma'))
+})
+
+test('853 and 854 keep licence and recommendation apart', async () => {
+  every((await visit(853)).report.detail.find(s => cites(s, 'ndm')), { de: /nicht zugelassen|außerhalb der Zulassung|keine Zulassung/, tr: /ruhsat/, en: /not licensed|off label|no licence/ })
+  every(option(await visit(854), 'd04', 'a05').why, { de: /Zulassung ist noch keine Empfehlung/, tr: /[Rr]uhsat/, en: /licen[cs]e/ })
+})
+
+test('drugs used outside their licence say so, with the product information as source', async () => {
+  const words = { de: /zugelassen|Zulassung/i, tr: /ruhsat|endikasyon dışı/i, en: /licen[cs]e|off label/i }
+  for (const [n, step, id, key] of [[861, 'd02', 'a02', 'mtx'], [871, 'd03', 'a03', 'fiMtx'], [874, 'd04', 'a01', 'fiIvig'], [875, 'd02', 'a03', 'fiCol'], [875, 'd04', 'a03', 'fidap'], [878, 'd03', 'a01', 'fiTac'], [878, 'd04', 'a02', 'fiCic'], [886, 'd04', 'a04', 'fiOma']]) {
+    const { why } = option(await visit(n), step, id)
+    every(why, words); assert.ok(cites(why, key), `${n} ${step}.${id}`)
+  }
+})
+
+test('879 separates what is licensed in Germany from what is recommended', async () => {
+  const s = (await visit(879)).report.detail.find(x => cites(x, 'fiAda'))
+  assert.ok(cites(s, 'fiCic') && cites(s, 'fiCol'))
+  every(s, { de: /Adalimumab ist .*zugelassen.*Colchicin.*nicht/, tr: /Adalimumab .*ruhsatlı.*Kolşisin.*değildir/, en: /adalimumab is licensed.*Colchicine.*not/ })
 })
 
 test('872 starts three drugs together and names the disagreement between guidelines', async () => {
@@ -122,4 +154,15 @@ test('both evidence records list access date, links and what stayed expired', ()
     const text = readFileSync(join(root, f, 'EVIDENCE-UPDATE.md'), 'utf8')
     assert.match(text, /opened on 2027-01-01/); assert.match(text, /## Still expired/); assert.match(text, /not a clinical approval/)
   }
+})
+
+test('the physician decision sheet names existing visits and approves none', async () => {
+  const text = readFileSync(join(root, 'oncology20', 'physician-decision-sheet.md'), 'utf8'), { visits } = await pack
+  const items = text.split(/^## (?=\d+\. )/m).slice(1)
+  assert.equal(items.length, 12)
+  for (const item of items) {
+    assert.ok(visits.some(d => d.id === item.match(/sim-\d+/)[0]), item.slice(0, 40))
+    for (const part of ['Hasta', 'Karar', 'Şimdiki hâl', 'Önerilen metin', 'Sizden istenen', 'Kaynak']) assert.ok(item.includes(`**${part}:**`), item.slice(0, 40) + part)
+  }
+  assert.match(text, /Hiçbir olgu onaylı değildir/)
 })

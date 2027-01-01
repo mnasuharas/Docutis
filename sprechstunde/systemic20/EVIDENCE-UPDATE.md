@@ -24,6 +24,29 @@ Kind: **G** guideline recommendation, **R** regulatory product information, **E*
 
 No newer version was found. No warning was removed.
 
+## Second pass, decisions reassessed
+
+Categories: **A** strongly supported consensus, **B** conditional guideline recommendation, **C** several defensible approaches, **D** insufficient evidence, **E** individual specialist decision.
+
+| Visit | Decision | Evidence read in full, with place | Date and validity | Category | Change |
+|---|---|---|---|---|---|
+| 871 | Naming systemic lupus with ANA 1:160 and leukopenia | [S3 SLE](https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf), p. 87 | 2025, valid to 2030-03-31 | A | 7 of 10 points explained, criteria are not a diagnosis |
+| 871 | Methotrexate before an antimalarial | [metex](https://www.fachinfo.de/fi/pdf/011678), 4.1 | 09/2026 | B | Marked as unlicensed for skin lupus |
+| 872 | Third drug in rapidly progressive lung disease with anti-MDA5 | [BSR](https://pmc.ncbi.nlm.nih.gov/articles/PMC13773556/), [ACR/CHEST](https://pmc.ncbi.nlm.nih.gov/articles/PMC12646471/) | 2026, 2023 | B for early combination, C and E for the choice | Checked, no change needed |
+| 873 | ACE inhibitor while creatinine rises | [S2k systemic sclerosis](https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Sys_Sklerose_Langfassung.pdf), p. 140 | 07/2025, valid to 2030-07-14 | A | Checked, no change needed |
+| 873 | Speed of tapering prednisolone | [S2k systemic sclerosis](https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Sys_Sklerose_Langfassung.pdf), p. 137 | 07/2025, valid to 2030-07-14 | D, E | Checked, gap already names it |
+| 874 | Immunoglobulins in scleromyxoedema | `scl`, Treatment | see register | B | Marked as off label, licence read in [Octagam 10 %](https://www.fachinfo.de/fi/pdf/011385), 4.1 |
+| 878 | Tacrolimus and ciclosporin in pyoderma gangraenosum | `pgl`, 3.1.2, 3.3.2 | 2020, expired 2025-08 | B, C | Marked as off label, licence read in [Protopic](https://www.fachinfo.de/fi/pdf/005292) and [Sandimmun Optoral](https://www.fachinfo.de/fi/pdf/005622), 4.1 |
+| 879 | TNF antibody in posterior uveitis | [French recommendations](https://pmc.ncbi.nlm.nih.gov/articles/PMC7903591/), Ophthalmological involvement. [Review for EULAR 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC13425003/), Discussion | 2021, 2026 | B when sight is at risk, C in milder disease | Full texts replace the EULAR abstract. Licence of [adalimumab](https://www.fachinfo.de/fi/pdf/020795), [ciclosporin](https://www.fachinfo.de/fi/pdf/005622) and [colchicine](https://www.fachinfo.de/fi/pdf/025533) for Germany added |
+| 875 | Colchicine and dapsone in relapsing polychondritis | [Colchicine](https://www.fachinfo.de/fi/pdf/025533), [dapsone](https://www.fachinfo.de/fi/pdf/000505), 4.1 | 07/2025, see register | B | Licence status added |
+| 886 | Omalizumab instead of venom immunotherapy | [Xolair](https://www.fachinfo.de/fi/pdf/011781), 4.1 | 06/2026 | D | Marked as unlicensed for mastocytosis |
+| 886 | Adrenaline, second injector, repeat dose | `anag` | 2021, revision announced for 2025 | A | Checked, no change needed |
+| 886 | Replacing the ACE inhibitor | `hymg`, 4 | 2023 | C | Checked, no change needed |
+| 888 | Heparin or rivaroxaban in livedoid vasculopathy | `liv`, recommendations 6, 7. `fiRiva`, p. 2 to 4 | 2026, 2024 | D, E | Checked, contraindications already named |
+| 889 | Emergency referral after a transient deficit | Abstract only, `tia` | 2021 | A | Checked, no change needed |
+| 889 | Vitamin K antagonist instead of a direct anticoagulant | [S3 SLE](https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf), p. 100 | 2025, valid to 2030-03-31 | A | Checked, no change needed |
+| 889 | Target INR after an arterial event | [S3 SLE](https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf), p. 101. `apst` | 2025 | D, E | Checked, gap already names it |
+
 ## Read only as an abstract
 
-`sle23` (871), `beu` (879), `iab` (887), `tia` (889).
+`iab` (887), `tia` (889). `sle23` (871) and `beu` (879) were replaced by sources read in full. For `tia` the publisher, PubMed Central and Europe PMC answered with a bot check, which was not bypassed.
