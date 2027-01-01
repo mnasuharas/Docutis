@@ -1,5 +1,3 @@
-import { t, visit } from './format.mjs'
-
 // Fictional compact visit. Draft, clinician review required. No photograph.
 export default {
   version: 1,

@@ -65,7 +65,7 @@ async function journey() {
     }
     for (const lang of ['de','en','tr']) { speak(lang); check('room ' + lang, document.documentElement.lang === lang && all('[data-case]').length === 8) }
     click('#expand')
-    check('full inventory', new Set(all('[data-case]').map(x => x.dataset.case)).size === 87)
+    check('full inventory', new Set(all('[data-case]').map(x => x.dataset.case)).size === 175)
     const first = all('[data-case]').find(x => x.dataset.case === 'sim-001')
     first.click()
     check('blind', !el('main a, .sp-report, .sp-turn, .sp-grade') && el('[aria-selected=true]').id === 'sp-tab-history')

@@ -1,10 +1,12 @@
 // Package the learner entry. Keep all editorial data outside Pages.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { posix } from 'node:path'
+import { pack } from '../sprechstunde/pilot/catalogue.mjs'
 const source = p => readFileSync(new URL('../sprechstunde/' + p, import.meta.url), 'utf8').trimEnd()
 const modules = new Map()
 function include(path) {
-  if (!/^(pilot|simulations|engine|shared|ui|compact|common|rare)\/[a-z0-9.-]+\.mjs$/.test(path)) throw Error(path)
+  if (!/^(pilot|simulations|engine|shared|ui|compact|common|rare|primary24|oncology20|systemic20|infections24|upgrade-[abc])\/[a-z0-9.-]+\.mjs$/.test(path)) throw Error(path)
+  if (/(?:spoilers|metadata|\.test|check-sources)\.mjs$/.test(path)) throw Error('Editorial module ' + path)
   if (modules.has(path)) return modules.get(path).id
   const names = []
   const code = source(path)
@@ -20,13 +22,17 @@ function include(path) {
       names.push('default: exported')
       return 'const exported = '
     })
+  if (/^(import|export) /m.test(code)) throw Error('Unsupported module syntax in ' + path)
   const body = code + '\nreturn { ' + names.join(', ') + ' }'
   const id = 'unit' + modules.size
   modules.set(path, { id, body })
   return id
 }
 include('pilot/app.mjs')
-const script = Array.from(modules, ([path, {id,body}]) => '// ' + path + '\nconst ' + id + ' = (() => {\n' + body + '\n})()').join('\n\n')
+// The installed #395 worker reads literal IDs from the cached HTML. Include IDs
+// built by factories too, without maintaining another source of truth.
+const inventory = pack.map(d => "id: '" + d.id + "'").join(' ')
+const script = '// Offline inventory ' + inventory + '\n' + Array.from(modules, ([path, {id,body}]) => '// ' + path + '\nconst ' + id + ' = (() => {\n' + body + '\n})()').join('\n\n')
 if (/<\/script|case-[a-z0-9]+-\d+|clinical-review\/|assets\/media\/(?!consultations\/)/i.test(script)) throw Error('Unexpected content')
 const css = source('ui/sprechstunde.css').replaceAll('../../assets/', 'assets/')
 const page = source('pilot/index.html')

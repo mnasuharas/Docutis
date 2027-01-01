@@ -1,5 +1,3 @@
-import { a, d, ddx, e, i, q, scene, st, t, visit } from "./format.mjs"
-
 // Fictional teaching visit. Draft, clinician review required. No patient photograph.
 export default {
   version: 2,

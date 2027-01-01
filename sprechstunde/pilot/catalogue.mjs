@@ -2,8 +2,14 @@ import { clinic } from './clinic.mjs'
 import { simulations } from '../simulations/index.mjs'
 import { simulations as commonVisits } from '../common/index.mjs'
 import { rareVisits } from '../rare/index.mjs'
-import { validatePack } from '../shared/contract.mjs'
-import { validatePack as validateShort } from '../compact/contract.mjs'
+import { register } from './registry.mjs'
+import { full as primary, short as primaryShort } from '../primary24/index.mjs'
+import { references as primaryRefs } from '../primary24/evidence.mjs'
+import { oncologyVisits, publications as oncology } from '../oncology20/index.mjs'
+import { systemicVisits } from '../systemic20/index.mjs'
+import { publications as systemic } from '../systemic20/publications.mjs'
+import { v2Visits, compactVisits } from '../infections24/index.mjs'
+import { publications as infections, matrix } from '../infections24/sources.mjs'
 import { simulations as previous } from '../compact/index.mjs'
 import { illustrated } from './illustrated.mjs'
 import { rare } from './rare.mjs'
@@ -15,30 +21,35 @@ import { statements } from '../simulations/checks.mjs'
 import { publications } from '../rare/publications.mjs'
 import { evidence } from '../common/evidence.mjs'
 
-export const full = validatePack([...simulations, ...commonVisits, ...rareVisits])
-export const short = validateShort([...illustrated, ...rare, ...common, ...more, ...extra, ...clinic])
-export const pack = [...full, ...short].sort((a,b) => a.id.localeCompare(b.id))
-export const drafts = new Map(pack.map(d => [d.id, d]))
-if (drafts.size !== 87 || pack.length !== drafts.size || pack.some(d => d.kind !== 'simulation')) throw Error('Invalid clinic inventory')
-
-// Consult the previous text only for a log already begun on the production V1 page.
-// Restarting that ID always opens its current version.
-const archive = new Map(previous.map(d => [d.id, d]))
-export const resolveVisit = v => v.version === 1 && archive.has(v.id) ? archive.get(v.id) : drafts.get(v.id)
+// Add only reviewed replacement modules here. No dynamic module requests on Pages.
+const upgrades = []
+export const baseline = [...simulations, ...commonVisits, ...rareVisits, ...primary, ...oncologyVisits, ...systemicVisits, ...v2Visits]
+export const originalShort = [...illustrated, ...rare, ...common, ...more, ...extra, ...clinic, ...primaryShort, ...compactVisits]
+const registry = register(baseline, originalShort, previous, upgrades)
+export const pack = registry.pack
+export const drafts = registry.drafts
+export const resolveVisit = registry.resolveVisit
+export const full = pack.filter(d => d.version === 2)
+export const short = pack.filter(d => d.version === 1)
 
 export function references(id, today) {
   const d = drafts.get(id)
+  if (registry.routes.has(id)) return registry.routes.get(id)(id,today)
   if (simulations.includes(d)) return sourcesFor(id, today)
-  const library = commonVisits.includes(d) ? evidence.sources : publications
+  if (primary.includes(d) || primaryShort.includes(d)) return primaryRefs(id, today)
+  const library = commonVisits.includes(d) ? evidence.sources : oncologyVisits.includes(d) ? oncology
+    : systemicVisits.includes(d) ? systemic : matrix[id] ? infections : publications
   const rows = new Map()
-  for (const statement of Object.values(statements(d))) {
-    for (const [key, place] of statement.refs) {
-      const pub = library[key]
-      const until = pub.version.match(/valid to (\S+)/)?.[1]
-      const row = rows.get(key) ?? { ...pub, id: key, version: pub.version.replace(/, valid to .*/, ''), places: [], validity: until ? { until, expired: until < today } : null }
-      if (!row.places.includes(place)) row.places.push(place)
-      rows.set(key, row)
-    }
+  function add(key, place) {
+    const pub = library[key]
+    if (!pub) throw Error(id + ' has no reference for ' + key)
+    const until = pub.version.match(/valid to (\d{4}-\d{2}-\d{2})/)?.[1]
+    const row = rows.get(key) ?? { ...pub, id:key, version:pub.version.replace(/, valid to .*/, ''), places:[],
+      validity:until ? { until, expired:until < today } : null }
+    if (place && !row.places.includes(place)) row.places.push(place)
+    rows.set(key,row)
   }
+  for (const statement of Object.values(statements(d))) for (const [key,place] of statement.refs) add(key,place)
+  for (const key of matrix[id] ?? []) add(key,library[key].section)
   return [...rows.values()]
 }

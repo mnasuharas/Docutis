@@ -9,7 +9,7 @@ const { fresh, restore, migrate, queue, model, record, acknowledge, again, nextI
 const { course } = require('../sprechstunde/simulations/checks.mjs')
 const { replay } = require('../sprechstunde/engine/encounter.mjs')
 const ids = (start, count) => Array.from({ length: count }, (_, n) => 'sim-' + String(start + n).padStart(3, '0'))
-const expected = [...ids(1,12), ...ids(701,18), ...ids(721,24), ...ids(751,12), ...ids(781,3), ...ids(801,18)]
+const expected = [...ids(1,12), ...ids(701,18), ...ids(721,24), ...ids(751,12), ...ids(781,3), ...ids(801,18), ...ids(821,24), ...ids(851,20), ...ids(871,20), ...ids(891,24)]
 const langs = ['de','tr','en']
 const events = d => d.version === 2 ? course(replay, d) : [
   ...d.history.map(q => ({ type:'ask', id:q.id })), { type:'examine' },
@@ -19,8 +19,8 @@ const play = (state, d, log = events(d)) => log.reduce((s, {day, ...e}) => recor
 
 test('one enrolment per reconciled ID, with original evidence and three dedicated figures', () => {
   assert.deepEqual(pack.map(x => x.id), expected)
-  assert.equal(full.length,48)
-  assert.equal(short.length,39)
+  assert.equal(full.length,106)
+  assert.equal(short.length,69)
   assert.deepEqual(Object.keys(figures), ids(781,3))
   for (const d of pack) {
     assert.equal(d.status,'clinician review required')
@@ -30,7 +30,7 @@ test('one enrolment per reconciled ID, with original evidence and three dedicate
   execFileSync(process.execPath,[require.resolve('../scripts/sprechstunde-public.mjs')])
 })
 
-test('all 87 play independently and together, with deterministic trilingual restore', () => {
+test('all 175 play independently and together, with deterministic trilingual restore', () => {
   let session = fresh()
   for (const d of pack) {
     const individual = play(fresh(), d)
@@ -53,7 +53,7 @@ test('all 87 play independently and together, with deterministic trilingual rest
     if (!level(d.id) && pack.some(x => level(x.id) && !session.seen.includes(x.id))) assert.ok(level(next))
   }
   assert.equal(nextId(session, pack.at(-1).id), null)
-  assert.equal(session.seen.length,87)
+  assert.equal(session.seen.length,175)
   assert.ok(queue(restore(JSON.stringify(session)), 'de').every(x => x.group === 'read'))
 })
 
