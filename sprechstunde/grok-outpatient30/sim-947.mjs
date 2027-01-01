@@ -85,7 +85,7 @@ export default visit({
         explain(t("Beseitigt Photosensibilität nicht sicher.", "Duyarlılığı güvenle kaldırmaz.", "Cannot reliably remove photosensitivity.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Bei großflächigen Blasen?", "Yaygın bülde?", "Extensive blisters?"), [
-      a("a01", "supported", t("Sofort klinisch abklären", "Hemen hastanede değerlendir", "Emergency assessment"),
+      a("a01", "supported", t("Sofort in die Notaufnahme", "Hemen acile göndermek", "Straight to the emergency department"),
         explain(t("Schleimhäute und Allgemeinzustand sofort erneut prüfen.", "Mukoza ve genel duruma hemen tekrar bakın.", "Reassess mucosa and systemic state immediately."))),
       a("a02", "unsafe", t("Bis zum regulären Termin kühlen", "Normal randevuya dek soğut", "Cool until routine appointment"),
         explain(t("Verzögert Versorgung schwerer Hautschäden.", "Ağır hasar tedavisini geciktirir.", "Delays care for severe injury.")))

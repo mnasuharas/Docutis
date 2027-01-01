@@ -135,7 +135,7 @@ export default visit({
         st('interpretation', 'cdcswim: Symptoms, course and prevention', 'Kortison behandelt die Ursache nicht.',
           'Kortizon nedeni tedavi etmez.',
           'Corticosteroid does not treat the cause.')),
-      a('a03', 'unnecessary', t('Allen Kontaktpersonen sofort ein orales Antibiotikum geben', 'Tüm temaslılara, belirti olmasa da hemen ağızdan antibiyotik vermek', 'Give every contact an oral antibiotic at once, even without symptoms'),
+      a('a03', 'unnecessary', t('Allen Kontaktpersonen sofort ein orales Antibiotikum geben, auch ohne Beschwerden', 'Tüm temaslılara, belirti olmasa da hemen ağızdan antibiyotik vermek', 'Give every contact an oral antibiotic at once, even without symptoms'),
         st('interpretation', 'cdcswim: Symptoms, course and prevention', 'Das ist bei mildem Verlauf nicht begründet und setzt Gesunde unnötig einem Antibiotikum aus.',
           'Hafif seyirde bu gerekçesizdir ve sağlıklı kişileri gereksiz antibiyotiğe maruz bırakır.',
           'This is not justified in a mild course and exposes healthy people to an antibiotic without need.')),
