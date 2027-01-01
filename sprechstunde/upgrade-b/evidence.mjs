@@ -43,6 +43,7 @@ export const publications = {
   upyo: { title: 'Pyogenic granuloma, diagnosis and management · Plast Reconstr Surg Glob Open · PMID 39281092', version: '2024', url: pmc(11398770) },
   uame: { title: 'Amelanotic melanoma, review · Int J Mol Sci · PMID 39519055', version: '2024', url: pmc(11546312) },
   ung: { title: 'NICE NG12 · Suspected cancer, recommendations by site', version: '2015, updated 2026-04-15', url: 'https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer' },
+  uest: { title: 'Fachinformation · Estradiol 25 und 50 Mikrogramm/24 Stunden transdermales Pflaster (Dermestril)', version: '2025-04', url: 'https://www.fachinfo.de/fi/pdf/025704' },
   upag: { title: 'Mammary Paget’s disease, an update · Cancers · PMID 35626023', version: '2022', url: pmc(9139704) },
   upam: { title: 'Dermatologic mimickers of Paget’s disease of the breast, systematic review · J Cutan Med Surg · PMID 40814164', version: '2025', url: pmc(13076957) },
   umam: { title: 'AWMF 032-045OL · S3 Mammakarzinom, Kurzversion 5.1', version: '2026-06, valid to 2030-12-18', url: awmf('032-045OLk_S3_Frueherkennung-Diagnostik-Therapie-Nachsorge-Mammakarzinom_2026-06.pdf') },
