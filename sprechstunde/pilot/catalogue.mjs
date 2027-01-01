@@ -21,8 +21,19 @@ import { statements } from '../simulations/checks.mjs'
 import { publications } from '../rare/publications.mjs'
 import { evidence } from '../common/evidence.mjs'
 
-// Add only reviewed replacement modules here. No dynamic module requests on Pages.
-const upgrades = []
+import { v2Visits as visitsA } from '../upgrade-a/index.mjs'
+import { references as refsA } from '../upgrade-a/evidence.mjs'
+import { v2Visits as visitsB } from '../upgrade-b/index.mjs'
+import { references as refsB } from '../upgrade-b/evidence.mjs'
+import { v2Visits as visitsC } from '../upgrade-c/index.mjs'
+import { references as refsC } from '../upgrade-c/evidence.mjs'
+
+// Unreviewed V2 drafts replace active slots only. Keep V1 for prior event logs.
+const upgrades = [
+  { owner:'a', v2Visits:visitsA, references:refsA },
+  { owner:'b', v2Visits:visitsB, references:refsB },
+  { owner:'c', v2Visits:visitsC, references:refsC }
+]
 export const baseline = [...simulations, ...commonVisits, ...rareVisits, ...primary, ...oncologyVisits, ...systemicVisits, ...v2Visits]
 export const originalShort = [...illustrated, ...rare, ...common, ...more, ...extra, ...clinic, ...primaryShort, ...compactVisits]
 const registry = register(baseline, originalShort, previous, upgrades)

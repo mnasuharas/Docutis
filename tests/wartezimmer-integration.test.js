@@ -2,7 +2,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { execFileSync } = require('node:child_process')
-const { pack, full, short, references } = require('../sprechstunde/pilot/catalogue.mjs')
+const { pack, full, short, originalShort, references } = require('../sprechstunde/pilot/catalogue.mjs')
 const { level, mixed } = require('../sprechstunde/pilot/rotation.mjs')
 const { figures } = require('../sprechstunde/pilot/illustrated.mjs')
 const { fresh, restore, migrate, queue, model, record, acknowledge, again, nextId } = require('../sprechstunde/pilot/session.mjs')
@@ -19,8 +19,8 @@ const play = (state, d, log = events(d)) => log.reduce((s, {day, ...e}) => recor
 
 test('one enrolment per reconciled ID, with original evidence and three dedicated figures', () => {
   assert.deepEqual(pack.map(x => x.id), expected)
-  assert.equal(full.length,106)
-  assert.equal(short.length,69)
+  assert.equal(full.length,175)
+  assert.equal(short.length,0)
   assert.deepEqual(Object.keys(figures), ids(781,3))
   for (const d of pack) {
     assert.equal(d.status,'clinician review required')
@@ -88,7 +88,7 @@ test('old and new logs coexist without replacing pending results, answers or rec
   assert.equal(model(later,'sim-781','en').sources.length,1)
   assert.equal(model(again(later,'sim-001'),'sim-001','de').stage,'open')
   assert.equal(model(later,'sim-001','de').stage,'history')
-  assert.equal(model(later,'sim-721','de').history[0].answer,full[12].history[0].answer.de)
+  assert.equal(model(later,'sim-721','de').history[0].answer,full.find(d=>d.id==='sim-721').history[0].answer.de)
 })
 
 test('safety and missing specimens are explicit, without disclosing a diagnosis at intake', () => {
@@ -107,14 +107,14 @@ test('safety and missing specimens are explicit, without disclosing a diagnosis 
 })
 
 test('additional clinic visits preserve all three answers, keep sources blind and reveal urgent care without delay', () => {
-  const cases = short.filter(d => ids(801,18).includes(d.id))
+  const cases = originalShort.filter(d => ids(801,18).includes(d.id))
   assert.equal(cases.length,18)
   assert.equal(new Set(cases.map(d => d.sources[0])).size,18)
   for(const lang of langs) {
     assert.equal(new Set(pack.map(d => (d.opening ?? d.complaint)[lang])).size,pack.length)
     for(const d of cases) {
       const log = events(d)
-      const before = play(fresh(),d,log.slice(0,4))
+      const before = migrate(JSON.stringify({day:0, seen:[], visits:[{id:d.id, version:1, openedOn:0, events:log.slice(0,4)}]}))
       const exam = model(before,d.id,lang)
       assert.equal(exam.stage,'exam')
       assert.equal(exam.history.length,3)

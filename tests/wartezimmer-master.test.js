@@ -98,7 +98,7 @@ test('conditional history and examination gates survive sparse workups and separ
 })
 
 test('every individual V2 option and compact action–rationale pair can reach a trilingual debrief', () => {
-  const { short } = require('../sprechstunde/pilot/catalogue.mjs')
+  const short = originalShort
   const { viewFor } = require('../sprechstunde/shared/contract.mjs')
   const { replay: replayShort } = require('../sprechstunde/compact/encounter.mjs')
   const { viewFor: shortView } = require('../sprechstunde/compact/contract.mjs')

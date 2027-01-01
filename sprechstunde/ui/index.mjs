@@ -1,3 +1,4 @@
+import { figures } from '../pilot/illustrated.mjs'
 // Sprechstunde interface. Safe to import in Node: no page or storage access at the top level.
 // Renders only the projected model from shared/contract.mjs viewFor(). The caller owns events, storage and navigation.
 import { confidence } from '../shared/contract.mjs'
@@ -41,6 +42,16 @@ export function start(root, lang) {
   while (root.children.length) root.removeChild(root.children[0])
   const end = () => { for (const [node, type, fn] of bound.splice(0)) node.removeEventListener(type, fn); while (root.children.length) root.removeChild(root.children[0]) }
   return { ...kit(doc, listen), w: words(lang), end, doc, quoted: s => (lang === 'de' ? '„' : '“') + s + (lang === 'de' ? '“' : '”') }
+}
+
+export function illustration(h, w, id, lang) {
+  if (!figures[id]) return null
+  const [file, credit, alt] = figures[id]
+  const base = location.pathname.endsWith('/consultations.html') ? '' : '../../'
+  return h('figure', { class: 'sp-illustration visit-photo' },
+    h('img', { src: base + 'assets/media/consultations/' + file + '.png', alt: alt[lang] }),
+    h('figcaption', null, w('publication'), ' · ' + credit + ' · Fig. 1 · ',
+      h('a', { href: 'https://creativecommons.org/licenses/by/4.0/', target: '_blank', rel: 'noopener noreferrer' }, 'CC BY 4.0')))
 }
 
 export const blankView = () => ({ tab: 'history', picks: [], confidence: null, open: [], focus: null })
@@ -105,7 +116,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
   }
   function examTab() {
     return [model.stage === 'open' ? h('p', { class: 'sp-hint' }, w('examHint')) : null, h('div', { class: 'sp-stack' }, model.exam.map(e => e.findings
-      ? h('section', { class: 'sp-result', 'data-key': e.id, tabindex: '-1' }, h('h3', null, e.label), h('ul', null, e.findings.map(f => item(f, w.aspect(f.aspect)))))
+      ? h('section', { class: 'sp-result', 'data-key': e.id, tabindex: '-1' }, h('h3', null, e.label), h('ul', null, e.findings.map(f => item(f, w.aspect(f.aspect)))), e.id === 'e01' ? illustration(h, w, model.id, model.lang) : null)
       : h('button', { type: 'button', class: 'sp-ask sp-solo', 'data-key': e.id, on: { click: () => { view.focus = e.id; emit({ type: 'examine', id: e.id }) } } }, h('span', null, e.label), h('span', { class: 'sp-verb' }, w('perform')))))]
   }
   const gate = () => h('div', { class: 'sp-gate' }, h('p', null, w('gate')), h('button', { type: 'button', class: 'sp-second', on: { click: () => update({ tab: 'exam' }) } }, w('toExam')))
@@ -206,7 +217,14 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
     dialog.appendChild(h('header', null, h('h2', null, w('recordTitle')), h('button', { type: 'button', class: 'sp-iconbtn', 'aria-label': w('close'), on: { click: () => dialog.close() } }, icon('cross'))))
     dialog.appendChild(record()); dialog.showModal?.() }
   const go = tab => update({ tab, focus: 'tab-' + tab })
-  const primary = done ? [w(extra.last ? 'room' : 'next'), () => emit({ type: 'next' })] : model.stage === 'waiting' ? [w('resume'), () => { view.focus = 'step'; view.tab = 'decide'; emit({ type: 'resume' }) }]
+  // The offline clinic also offers a single action to inspect the presenting lesion.
+  const skin = figures[model.id] && model.stage === 'open' && view.tab === 'history' &&
+    model.exam.find(e => e.id === 'e01' && !e.findings)
+  const primary = skin ? [skin.label, () => {
+    view.tab = 'exam'
+    view.focus = skin.id
+    emit({ type: 'examine', id: skin.id })
+  }] : done ? [w(extra.last ? 'room' : 'next'), () => emit({ type: 'next' })] : model.stage === 'waiting' ? [w('resume'), () => { view.focus = 'step'; view.tab = 'decide'; emit({ type: 'resume' }) }]
     : view.tab === 'decide' && model.needsReport ? [w('requestRecords'), () => { view.focus = 'step'; emit({ type: 'request' }) }]
     : model.urgent && !model.progress.decided && view.tab !== 'decide' ? [w('urgency'), () => go('decide')]
     : view.tab === 'history' && model.stage === 'open' ? [w('toExamNext'), () => go('exam')] : view.tab === 'exam' && model.stage === 'open' ? [w(model.tests?.length === 0 ? 'toDecide' : 'toTests'), () => go(model.tests?.length === 0 ? 'decide' : 'tests')]
@@ -222,7 +240,7 @@ export function mount(root, model, emit, view = blankView(), extra = {}) {
   root.appendChild(h('div', { class: 'sp-layout' }, page, h('aside', { class: 'sp-aside', 'aria-label': w('recordTitle') }, h('h2', null, w('recordTitle')), record())))
   root.appendChild(h('div', { class: 'sp-bar' }, notice, h('div', { class: 'sp-bar-row' },
     h('button', { type: 'button', class: 'sp-second sp-record-btn', 'data-key': 'record', on: { click: openRecord } }, icon('record'), h('span', null, w('record')), h('span', { class: 'sp-count' }, String(count))),
-    h('button', { type: 'button', class: 'sp-primary', 'data-key': 'primary', 'aria-disabled': idle ? 'true' : null, on: { click: primary[1] } }, h('span', null, primary[0]), idle || (view.tab === 'decide' && current) ? null : icon('next')))))
+    h('button', { type: 'button', class: skin ? 'sp-primary sp-primary-btn' : 'sp-primary', 'data-key': 'primary', 'aria-disabled': idle ? 'true' : null, on: { click: primary[1] } }, h('span', null, primary[0]), idle || (view.tab === 'decide' && current) ? null : icon('next')))))
   root.appendChild(dialog)
   return end
 }

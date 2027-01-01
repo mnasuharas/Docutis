@@ -1,0 +1,25 @@
+// Full versions of the compact consultations with the same IDs. Imports are written so that scripts/sprechstunde-public.mjs
+// can package them. spoilers.mjs stays out on purpose, because it names diagnoses and must not reach the public page.
+import s701 from './sim-701.mjs'
+import s702 from './sim-702.mjs'
+import s703 from './sim-703.mjs'
+import s704 from './sim-704.mjs'
+import s705 from './sim-705.mjs'
+import s706 from './sim-706.mjs'
+import s707 from './sim-707.mjs'
+import s708 from './sim-708.mjs'
+import s709 from './sim-709.mjs'
+import s710 from './sim-710.mjs'
+import s711 from './sim-711.mjs'
+import s712 from './sim-712.mjs'
+import s713 from './sim-713.mjs'
+import s714 from './sim-714.mjs'
+import s715 from './sim-715.mjs'
+import s716 from './sim-716.mjs'
+import s717 from './sim-717.mjs'
+import s718 from './sim-718.mjs'
+import s781 from './sim-781.mjs'
+import s782 from './sim-782.mjs'
+import s783 from './sim-783.mjs'
+
+export const v2Visits = [s701, s702, s703, s704, s705, s706, s707, s708, s709, s710, s711, s712, s713, s714, s715, s716, s717, s718, s781, s782, s783]

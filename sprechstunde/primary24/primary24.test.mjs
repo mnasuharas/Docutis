@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { full, short, simulations, levels } from './index.mjs'
 import { matrix, publications, references } from './evidence.mjs'
-import { pack } from '../pilot/catalogue.mjs'
+import { pack, resolveVisit } from '../pilot/catalogue.mjs'
 import { validatePack, viewFor, languages, judge, asOf, sceneOf } from '../shared/contract.mjs'
 import { replay } from '../engine/encounter.mjs'
 import { validatePack as validateShort, viewFor as compactView } from '../compact/contract.mjs'
@@ -16,7 +16,11 @@ test('reserved IDs, inventory, evidence and both native contracts', () => {
   assert.deepEqual(Object.keys(levels), ids)
   const combined = [...pack.filter(d => !ids.includes(d.id)), ...simulations]
   // Works both before and after registration. Never replace a different visit silently.
-  for (const draft of pack.filter(d => ids.includes(d.id))) assert.deepEqual(draft, simulations.find(d => d.id === draft.id))
+  for (const draft of pack.filter(d => ids.includes(d.id))) {
+    const original = simulations.find(d => d.id === draft.id)
+    assert.equal(draft.version, 2)
+    assert.deepEqual(resolveVisit(original), original)
+  }
   assert.equal(new Set(combined.map(d => d.id)).size, combined.length)
   validatePack(combined.filter(d => d.version === 2))
   validateShort(combined.filter(d => d.version === 1))

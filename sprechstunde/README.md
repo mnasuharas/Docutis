@@ -21,31 +21,31 @@ Base `ebc5f974381ca5dfdbaadbd30dcfc0e41935d689` includes #393 and #395. The sele
 | #400 | `3516727a2d857e923c8587d320f32ef8bd1529e2` | 891–914 | 10 | 14 | Compact from 901 |
 | #401 | `a71829feaac4678f44d973b84f5cc59a6cf32679` | 851–870 | 20 | 0 | Oncology |
 | #402 | `307b43058e6b0b21aa04112aaf41a4cf636978b6` | 871–890 | 20 | 0 | Systemic disease |
-| **Total** | | **175 unique** | **106** | **69** | |
+| **#404 baseline** | | **175 unique** | **106** | **69** | |
 
 Each ID, intake, learning objective and source can be inspected with `node scripts/sprechstunde-inventory.mjs 2027-01-01`. The sources of the discussions are teaching references. The fictional patients have no clinical approval. The candidate lists are editorial metadata only. No new photographs were added.
 
 **Related decisions retained.** 001, 831, 832 and 908 distinguish application history, friction, steroid exposure and pustules during prolonged antibiotics. 007 concerns facial treatment while 822 prioritises vision. 703 and 872 differ in muscle and respiratory assessment. 733 covers clearance before repair, 858 a progressive scar, 859 a treatment-resistant patch and 870 perioperative medication. 744 addresses misleading surface features, 864 the outlier before cosmetic laser. 781 concerns an aquarium injury and 912 a procedure-associated infection. Similar openings alone do not justify deletion.
 
-## Replacement handoff
+## Integrated replacements · 175 V2, zero active compact visits
 
-| Pending pack | V1 IDs still playable | Count |
+| Integrated pack | Upgraded IDs | Count |
 | --- | --- | ---: |
-| A · `cc/wz-v2-upgrade-a` | 701–718, 781–783 | 21 |
-| B · `duet/wz-v2-upgrade-b` | 801–818, 829–834 | 24 |
-| C · `grok/wz-v2-upgrade-c` | 835–844, 901–914 | 24 |
+| #406 A · `cc/wz-v2-upgrade-a` | 701–718, 781–783 | 21 |
+| #407 B · `duet/wz-v2-upgrade-b` | 801–818, 829–834 | 24 |
+| #405 C · `grok/wz-v2-upgrade-c` | 835–844, 901–914 | 24 |
 
-For each verified head, import only its `upgrade-a/`, `upgrade-b/` or `upgrade-c/` directory. Add static imports for `v2Visits` and `references` to `pilot/catalogue.mjs`, then one `{ owner, v2Visits, references }` entry in `upgrades` with the lowercase letter. Load the author's `visits.test.mjs` and check its `spoilers.mjs` against intake and history in tests. Require the exact slot set, clinical branch review and complete source mapping. For A, verify attribution and the correct examination trigger for each of the three figures in the V2 UI before enabling. Keep all original short visits available for V1 sessions and explicitly update the expected split and regression tests. Run the packager and both browser and clinical suites again. No absent module is imported.
+These 69 upgrades replace existing slots. New visits use V2. Archived V1 definitions remain available to resume old logs without changing the decisions, dates or pending results. The three dedicated illustrations remain behind examination e01. The generated consultations.html is built with `node scripts/sprechstunde-public.mjs --write`.
 
 ## Physician priorities
 
-1. Check urgency and escalation in 010, 821–822, 872–875, 880, 889, 891, 896 and 898. Review compact triage in 702, 808, 816 and 909 before release.
+1. Check urgency and escalation in 010, 821–822, 872–875, 880, 889, 891, 896 and 898. Review triage in 702, 808, 816 and 909 before release.
 2. Resolve perioperative interruption in 870, steroid taper and renal crisis in 873, immunosuppressant sequencing in 872, local availability in 880, device and ACE inhibitor decisions in 886 and the disputed INR target in 889. See the [specific systemic decisions](systemic20/physician-review-queue.md).
-3. On 2027-01-01, explicit validity dates flagged 21 case–reference pairs across 16 V2 cases. Check 007, 011, 762, 851–857, 860, 864, 867–868, 871 and 896. Another limitation is abstract-only reading in 19 cases. Undated or URL-only records do not establish current validity. Reconcile conflicting guidance and local prescribing information before any clinical sign-off.
+3. On 2027-01-01, expiry or source status flagged 29 case–reference pairs across 24 V2 cases. Check 007, 011, 718, 762, 840, 851–857, 860, 864, 867–868, 871, 896, 901, 904–907 and 914. Another limitation is abstract-only reading in 33 cases. Undated or URL-only records do not establish current validity. Reconcile conflicting guidance and local prescribing information before any clinical sign-off.
 
 ## Review boundary
 
-All consultations remain unreviewed drafts. Short visits preserve their original single decision, confidence, rationale and debrief. They lack V2 conditional branches, comprehensive senior feedback and a second management decision. Their German summary records only elicited answers, the examination and the learner's choice. Do not infer a treatment recommendation from that choice.
+All consultations remain unreviewed drafts. Archived short visits preserve their original single decision, confidence, rationale and debrief. They lack V2 conditional branches, comprehensive senior feedback and a second management decision. Their German summary records only elicited answers, the examination and the learner's choice. Do not infer a treatment recommendation from that choice.
 
 The clinical workbench and its expiry validator cover the original twelve V2 cases only. Generate the 175-visit physician handout with `node sprechstunde/pilot/review.mjs /tmp/clinic-review.html` using an unused output path. Review common-case uncertainties in each case's gap field and the rare-case questions in [the review queue](rare/physician-review-queue.md). Check current product information, emergency pathways, off-label regimens, paediatric use and expired references, including the cutaneous lupus guideline. No consent, evidence or clinician status is inferred from inclusion.
 

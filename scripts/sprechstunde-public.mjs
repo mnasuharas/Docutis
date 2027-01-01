@@ -10,6 +10,10 @@ function include(path) {
   if (modules.has(path)) return modules.get(path).id
   const names = []
   const code = source(path)
+    .replace(/^export \{ ([a-zA-Z0-9_, ]+) \} from '(.+)'$/gm, (_, fields, file) => {
+      names.push(...fields.split(',').map(s => s.trim()))
+      return "import { " + fields + " } from '" + file + "'"
+    })
     .replace(/^import (.+) from '(.+)'$/gm, (_, spec, file) => {
       const dep = include(posix.join(posix.dirname(path), file))
       return 'const ' + spec.replace(/ as /g, ': ') + ' = ' + dep + (spec.startsWith('{') ? '' : '.default')

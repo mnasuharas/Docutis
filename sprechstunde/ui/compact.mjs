@@ -1,5 +1,4 @@
-import { start } from './index.mjs'
-import { figures } from '../pilot/illustrated.mjs'
+import { start, illustration } from './index.mjs'
 import { confidence, shuffled } from '../shared/contract.mjs'
 
 // Preserve the original action + rationale pair. No invented answer key or clinical course.
@@ -7,14 +6,6 @@ export function mountShort(root, v, emit, view, german, last) {
   const { h, icon, w, end, quoted } = start(root, v.lang)
   const button = (key, cls, label, click, attrs = {}) =>
     h('button', { type: 'button', class: cls, 'data-key': key, on: { click }, ...attrs }, label)
-  function illustration() {
-    const [file, credit, alt] = figures[v.id]
-    const base = location.pathname.endsWith('/consultations.html') ? '' : '../../'
-    return h('figure', { class: 'sp-illustration visit-photo' },
-      h('img', { src: base + 'assets/media/consultations/' + file + '.png', alt: alt[v.lang] }),
-      h('figcaption', null, w('publication'), ' · ' + credit + ' · Fig. 1 · ',
-        h('a', { href: 'https://creativecommons.org/licenses/by/4.0/', target: '_blank', rel: 'noopener noreferrer' }, 'CC BY 4.0')))
-  }
   const choose = (key, value) => {
     view[key] = value
     view.focus = key + '-' + value
@@ -29,7 +20,7 @@ export function mountShort(root, v, emit, view, german, last) {
   const commit = () => emit({ type: 'commit', action, reason, confidence: sure })
   const chosen = (m, field) => m[field + 's'].find(x => x.id === v.decision[field]).label
   const details = v.stage === 'history' ? null : [
-    h('h2', null, w('tabExam')), h('p', null, v.exam), figures[v.id] ? illustration() : null,
+    h('h2', null, w('tabExam')), h('p', null, v.exam), illustration(h, w, v.id, v.lang),
     v.decision ? [h('h2', null, w('committed')), h('p', null, chosen(v, 'action')), h('p', null, chosen(v, 'reason')),
       h('p', { class: 'sp-hint' }, w(v.decision.confidence) + ' · ' + w('choiceNote')), h('strong', null, v.feedback)] :
       [options('action', 'priority', v.actions), options('reason', 'reasoning', v.reasons),

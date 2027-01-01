@@ -86,17 +86,21 @@ async function journey() {
       click('#expand')
       click('[data-case="sim-781"]')
       check('no photo in history', !el('main img'))
-      click('.sp-compact .sp-second')
-      click('[data-key=primary]')
+      click('#sp-tab-exam')
+      check('before inspection', !el('main img'))
+      click('[data-key=e01]')
       await el('main img').decode()
-      check('examination illustration', el('main img').naturalWidth && !el('a[href*="doi.org"]'))
-      for (const key of ['action','reason','confidence']) click('[data-key^="' + key + '-"]')
+      check('examination illustration', el('main img').naturalWidth && !el('a[href*="PMC"]'))
       speak('tr')
-      check('compact choice retained', all('.sp-option.is-on').length === 3)
-      click('[data-key=primary]')
-      check('awaiting result', el('[data-stage=pending]') && !el('a[href*="doi.org"]'))
-      click('[data-key=primary]')
-      check('illustration source', el('a[href*="doi.org"]') && el('.sp-paper[lang=de]'))
+      click('#sp-tab-decide')
+      for (let i=0; i<16 && !el('.sp-report'); i++) {
+        if (!el('.sp-option')) { click('[data-key=primary]'); continue }
+        click('.sp-option')
+        el('[data-key=sure-low]')?.click()
+        for (let j=0; j<6 && el('[data-key=primary][aria-disabled=true]'); j++) click('.sp-option:not(.is-on)')
+        click('[data-key=primary]')
+      }
+      check('illustration source', el('.sp-refs a[href*="PMC4372314"]') && el('.sp-paper[lang=de]'))
       parent.document.body.textContent = 'PILOT_PASS ' + innerWidth
       return
     }
