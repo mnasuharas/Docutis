@@ -172,11 +172,11 @@ export const evidence =
       "scope": "Morphology, mimics and general measures only. No images or dosing."
     },
     "ad": {
-      "title": "AWMF 013-027 S3 Atopische Dermatitis",
-      "version": "2023 topical chapter",
-      "url": "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-027l_S3_Atopische-Dermatitis-AD-Neurodermitis-atopisches-Ekzem_2023-07_1_01.pdf",
-      "section": "pp. 27, 35–36",
-      "scope": "Written plan, education, topical anti-inflammatory treatment. Recheck living update before release."
+      "title": "AWMF 013-027 · S3 Atopische Dermatitis",
+      "version": "2026-06-29, valid to 2028-06-15",
+      "url": "https://dgaki.de/storage/38/013-027l_S3_Atopische-Dermatitis-AD-Neurodermitis-atopisches-Ekzem_2026-08_1.pdf",
+      "section": "S. 33, 36 f., 40, 42 bis 45",
+      "scope": "Stepwise care, fingertip unit, steroid fear, proactive treatment, calcineurin inhibitors. Read in part."
     },
     "mom": {
       "title": "DE Fachinformation 020057 · Mometasonfuroat Fettcreme",
@@ -331,6 +331,104 @@ export const evidence =
       "url": "https://www.esmo.org/guidelines/living-guidelines/esmo-living-guideline-cutaneous-melanoma/diagnosis-and-pathology-molecular-biology",
       "section": "Diagnosis and Pathology, II A and II C",
       "scope": "Complete full thickness narrow-margin diagnostic excision where feasible."
+    },
+    "pod": {
+      "title": "Pharmacological interventions for periorificial dermatitis, systematic review · JEADV · PMID 34779023, abstract only",
+      "version": "2022",
+      "url": "https://doi.org/10.1111/jdv.17817",
+      "section": "Abstract",
+      "scope": "733 participants, low certainty for oral tetracycline and pimecrolimus."
+    },
+    "podrev": {
+      "title": "Perioral dermatitis, still a therapeutic challenge · Acta Clin Croat · PMID 26415314, abstract only",
+      "version": "2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26415314/",
+      "section": "Abstract",
+      "scope": "Zero therapy in mild disease, rebound after stopping steroids."
+    },
+    "hsde": {
+      "title": "AWMF 013-012 · S2k Hidradenitis suppurativa, Acne inversa",
+      "version": "2024-08, valid to 2029-04-30",
+      "url": "https://register.awmf.org/assets/guidelines/013-012l_S2k_Therapie-Hidradenitis-suppurativa-Acne-inversa_2024-08.pdf",
+      "section": "S. 17 f., 34 bis 37",
+      "scope": "Activity by IHS4, surgery by Hurley, licensed biologics and off-label status. Read in part."
+    },
+    "zos": {
+      "title": "AWMF 013-023 · S2k Zoster und Postzosterneuralgie",
+      "version": "2019-05, valid to 2024-05-23",
+      "url": "https://register.awmf.org/assets/guidelines/013-023k_S2k_Diagnostik-Therapie-Zoster-Postzosterneuralgie_2020-09.pdf",
+      "section": "Antivirale Therapie, Diagnostik, Analgetische Therapie",
+      "scope": "Indication, 72 hour window, warning signs, pain scale and renal function. Expired."
+    },
+    "aks": {
+      "title": "AWMF 032-022OL · S3 Aktinische Keratose und Plattenepithelkarzinom der Haut, Kurzversion 2.0",
+      "version": "2022-12",
+      "url": "https://register.awmf.org/assets/guidelines/032-022OLk_S3_Aktinische_Keratosen-Plattenepithelkarzinom-PEK_2023-01.pdf",
+      "section": "S. 22 f., 33 f., 36, 38, 40 bis 43",
+      "scope": "When to biopsy, field treatment, risk factors, lymph node ultrasound, organ transplant recipients. Excision chapter not read."
+    },
+    "tir": {
+      "title": "Fachinformation · Tirbanibulin 10 mg/g Salbe",
+      "version": "2026-02",
+      "url": "https://www.fachinfo.de/fi/pdf/023428/klisyri-10-mg-g-salbe",
+      "section": "Abschnitt 4.1, 4.2, 4.4",
+      "scope": "Licensed for face and scalp only, 5 days, up to 25 cm²."
+    },
+    "ala": {
+      "title": "Fachinformation · 5-Aminolävulinsäure 78 mg/g Gel",
+      "version": "2026-06",
+      "url": "https://www.fachinfo.de/fi/pdf/013666/ameluz-r-78-mg-g-gel",
+      "section": "Abschnitt 4.1, 4.2",
+      "scope": "Actinic keratosis grade 1 to 2 and field cancerisation, red light for trunk, neck and extremities, check after 3 months."
+    },
+    "clob": {
+      "title": "Fachinformation · Clobetasolpropionat 0,5 mg/g Creme",
+      "version": "2013-02, the date of the last authorisation",
+      "url": "https://www.fachinfo.de/fi/detail/013382/clobetasol-acis-creme",
+      "section": "Abschnitt 4.1, 4.2, 4.3",
+      "scope": "Once daily, at most 2 weeks, 10 % of the body surface and 50 g a week, not on the face."
+    },
+    "sal": {
+      "title": "Fachinformation · Salicylsäure und Milchsäure Lösung, je 1,67 g in 10 g",
+      "version": "2023-06",
+      "url": "https://fachinfo.de/pdf/001022",
+      "section": "Abschnitt 4.2, 4.3, 4.4, 4.8",
+      "scope": "Warts, 2 to 4 times daily, usually 4 to 6 weeks."
+    },
+    "dguv": {
+      "title": "DGUV · Hautarztverfahren, Hinweise",
+      "version": "2026-11",
+      "url": "https://publikationen.dguv.de/media/pdf/92/6e/03/12510_Hautarztverfahren.pdf",
+      "section": "Hautarztbericht F 6050, Einwilligung, Epikutantestung",
+      "scope": "When to report, written consent, tests limited to the occupational question."
+    },
+    "rhb": {
+      "title": "AkdÄ · Rote-Hand-Brief zu Finasterid und Dutasterid, Drug Safety Mail 2025-35",
+      "version": "2025-09-15",
+      "url": "https://www.akdae.de/arzneimittelsicherheit/drug-safety-mail/newsdetail/drug-safety-mail-2025-35",
+      "section": "Drug Safety Mail 2025-35",
+      "scope": "Mood changes, suicidal thoughts and sexual dysfunction under finasteride 1 mg."
+    },
+    "terb": {
+      "title": "Fachinformation · Terbinafinhydrochlorid 10 mg/g Creme",
+      "version": "2025-04",
+      "url": "https://www.fachinfo.de/fi/pdf/013626",
+      "section": "Abschnitt 4.1, 4.2",
+      "scope": "Tinea pedis."
+    },
+    "metro": {
+      "title": "Fachinformation · Metronidazol 7,5 mg/g Creme",
+      "version": "2026-06",
+      "url": "https://www.fachinfo.de/fi/detail/005237/metrocreme-r-0-75",
+      "section": "Abschnitt 4.1, 4.2, 4.6",
+      "scope": "Licensed for papulopustular rosacea only, twice daily, about 12 weeks. Perioral use is off-label."
+    },
+    "dox": {
+      "title": "Fachinformation · Doxycyclin 100 mg und 200 mg Tabletten",
+      "version": "2015-11, the version that could be opened",
+      "url": "https://fachinfo.de/fi/pdf/003084/doxy-ct-100-mg-200-mg-tabletten",
+      "section": "Abschnitt 4.2, 4.3, 4.4, 4.5, 4.6",
+      "scope": "Intake with water, not before lying down, sunlight, minerals, pregnancy."
     }
   },
   "matrix": {
