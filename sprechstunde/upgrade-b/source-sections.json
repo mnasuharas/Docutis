@@ -41,5 +41,7 @@
   "udfn": ["What is a dermatofibroma?","Who gets a dermatofibroma?","What causes dermatofibroma?","What are the clinical features of dermatofibroma?","What are the complications of dermatofibroma?","How is a dermatofibroma diagnosed?","What is the treatment for dermatofibroma?"],
   "udfh": ["AUTHOR CONTRIBUTIONS","Abstract","Box","CASE REPORT","CONFLICT OF INTEREST","DISCUSSION","ETHICAL APPROVAL","INTRODUCTION","TABLE 1"],
   "ucys": ["What is an epidermoid cyst?","Who gets an epidermoid cyst?","What causes an epidermoid cyst?","What are the clinical features of an epidermoid cyst?","What are the complications of an epidermoid cyst?","How is an epidermoid cyst diagnosed?","What is the differential diagnosis for an epidermoid cyst?","What is the treatment for an epidermoid cyst?","What is the outcome for an epidermoid cyst?"],
-  "ucyr": ["Abstract","CONCLUSION","CONCLUSION > Conflicts of interest","CONCLUSION > Financial support and sponsorship","DISCUSSION","INTRODUCTION","MATERIALS AND METHODS","RESULTS","Table 1","Table 2"]
+  "ucyr": ["Abstract","CONCLUSION","CONCLUSION > Conflicts of interest","CONCLUSION > Financial support and sponsorship","DISCUSSION","INTRODUCTION","MATERIALS AND METHODS","RESULTS","Table 1","Table 2"],
+  "uinf": ["Table 2"],
+  "uesm": ["Diagnosis and Pathology/Molecular Biology","Diagnosis and Pathology/Molecular Biology > Diagnosis","Diagnosis and Pathology/Molecular Biology > Recommendations","Staging and Risk Assessment","Staging and Risk Assessment > Recommendations","Management of Local/Locoregional Disease","Management of Local/Locoregional Disease > Treatment of localised melanoma","Self-Examination, Risk Assessment and Follow-Up","Methodology"]
 }
