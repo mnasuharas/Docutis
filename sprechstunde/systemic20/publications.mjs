@@ -13,4 +13,11 @@ export const publications = {
   bsrs: { title: 'British Society for Rheumatology guideline for management of systemic sclerosis · Rheumatology · PMID 39255973', version: '2024', url: pmc(11534099) },
   srcr: { title: 'Renal disease and systemic sclerosis, update on scleroderma renal crisis · Clin Rev Allergy Immunol · PMID 35648373', version: '2022', url: pmc(10167155) },
   scl: { title: 'Sclerosing diseases of the skin · JDDG · PMID 41030177', version: '2025', url: pmc(12548314) },
+  rpu: { title: 'Relapsing polychondritis, an updated review · Biomedicines · PMID 30072598', version: '2018', url: pmc(6164217) },
+  rpa: { title: 'Airway involvement in relapsing polychondritis, diagnosis and treatment strategies · Front Immunol · PMID 42327756', version: '2026', url: pmc(13275720) },
+  rpv: { title: 'Relapsing polychondritis and VEXAS syndrome · Int J Mol Sci · PMID 38396936', version: '2024', url: pmc(10889424) },
+  lad: { title: 'Vancomycin-associated linear IgA disease mimicking toxic epidermal necrolysis, case and review · An Bras Dermatol · PMID 28300888', version: '2016', url: pmc(5324987) },
+  ladr: { title: 'Linear IgA disease, diagnosis and management, systematic review · Medicina · PMID 34441024', version: '2021', url: pmc(8400507) },
+  ladt: { title: 'Linear IgA bullous dermatosis, clinical characteristics and treatment outcomes, systematic review · JDDG · PMID 40018881', version: '2025', url: pmc(12087753) },
+  fidap: { title: 'Fachinformation · Dapson 50 mg Tabletten', version: '2023-12', url: 'https://www.fachinfo.de/fi/pdf/000505' }
 }

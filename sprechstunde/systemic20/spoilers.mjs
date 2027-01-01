@@ -4,4 +4,6 @@ export const spoilers = {
   'sim-872': /dermatomyos|dermatomiyoz|myosit|miyozit|MDA5|gottron/i,
   'sim-873': /skleros|sklerod|scleros|scleroderm|skleroz/i,
   'sim-874': /skleromyx|scleromyx|skleromiks|myx(?:ö|oe|e)dem|miksödem|mucinosis|muzinos|müsinoz|papular muc/i,
+  'sim-875': /chondrit|kondrit|VEXAS/i,
+  'sim-876': /linear|lineer|\bIgA\b|pemphig|pemfig|nekroly|necroly|nekroliz/i
 }
