@@ -300,8 +300,8 @@ export const publications = {
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9546163/'
   },
   akag: {
-    title: 'S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085', version: '2014-11-25, extended, valid to 2019-10-31',
-    url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Aerzte/Leitlinien/013-085l_S3_Antikoagulation_Operationen_Haut_2014-11-1_verlaengert.pdf'
+    title: 'S3 · Umgang mit Antikoagulantien und Thrombozytenaggregationshemmern bei Operationen an der Haut · AWMF 013-085', version: '2021-01-01, valid to 2025-12-31',
+    url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Aerzte/Leitlinien/013-085l_S3_Umgang-mit-Antikoagulantien-Thrombozytenaggreg.pdf'
   }
 }
 
