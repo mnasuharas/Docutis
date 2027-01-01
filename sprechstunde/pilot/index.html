@@ -1,20 +1,29 @@
 <!doctype html>
 <html lang="tr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Docutis · Sprechstunde</title>
+<link rel="icon" href="../../assets/brand/icon-32.png">
+<script>try{const m=localStorage.getItem('docutis-ac-mode');if(m==='dark'||(!m&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('ac-dark')}catch{}</script>
 <link rel="stylesheet" href="../ui/sprechstunde.css">
-<link rel="stylesheet" href="./pilot.css">
-<body>
-<header class="bar sp-root">
-  <button id="home" type="button">Docutis</button>
-  <select id="language" aria-label="Dil / Sprache / Language">
-    <option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="en">English</option>
-  </select>
+</head>
+<body class="sp-root">
+<header class="sp-top">
+  <div class="sp-top-row">
+    <button id="home" type="button"><svg viewBox="0 0 20 20" aria-hidden="true" class="sp-icon"><path d="M12.5 4 6.5 10l6 6"/></svg><span id="home-label">Docutis</span></button>
+    <p class="sp-top-title"><strong id="case">Sprechstunde</strong><span id="tag"></span></p>
+    <div class="sp-top-tools">
+      <button id="restart" type="button" class="sp-iconbtn" hidden><svg viewBox="0 0 20 20" aria-hidden="true" class="sp-icon"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1M6.5 2.8v3.4h3.4"/></svg></button>
+      <button id="theme" type="button" class="sp-iconbtn"><svg viewBox="0 0 20 20" aria-hidden="true" class="sp-icon"><path d="M15.8 12A6.6 6.6 0 0 1 8 4.2 6.6 6.6 0 1 0 15.8 12Z"/></svg></button>
+      <select id="language"><option value="de">DE</option><option value="tr">TR</option><option value="en">EN</option></select>
+    </div>
+  </div>
+  <div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden></div>
 </header>
-<p id="status" role="status" class="sp-root"></p>
+<p id="status" role="status"></p>
 <main id="app" tabindex="-1"></main>
 <script type="module" src="./app.mjs"></script>
 </body>

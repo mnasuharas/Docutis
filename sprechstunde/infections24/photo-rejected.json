@@ -1,0 +1,270 @@
+{
+  "note": "Rejected or not proposed. Metadata only. No image file is committed.",
+  "accessed": "2027-01-01",
+  "rejected": [
+    {
+      "caseId": "sim-892",
+      "pmcid": "PMC12810074",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12810074/",
+      "reason": "Cureus wording: consent for publication was obtained or waived."
+    },
+    {
+      "caseId": "sim-892",
+      "pmcid": "PMC13823445",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13823445/",
+      "reason": "Cureus wording: consent for publication was obtained or waived."
+    },
+    {
+      "caseId": "sim-892",
+      "pmcid": "PMC4945591",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4945591/",
+      "reason": "Consent was verbal, and the licence version was not confirmed as CC BY 4.0 in this pass."
+    },
+    {
+      "caseId": "sim-895",
+      "pmcid": "PMC8356928",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8356928/",
+      "reason": "CC BY 4.0 lip chancre, but no publication-consent statement was found on the PMC page. Face image."
+    },
+    {
+      "caseId": "sim-895",
+      "pmcid": "PMC9295332",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295332/",
+      "reason": "Consent was verbal. Genital photograph."
+    },
+    {
+      "caseId": "sim-895",
+      "pmcid": "PMC11329861",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11329861/",
+      "reason": "Licence unclear in the earlier screen, and the image is genital."
+    },
+    {
+      "caseId": "sim-896",
+      "pmcid": "PMC11032512",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11032512/",
+      "reason": "Cureus waived-consent wording. Face image."
+    },
+    {
+      "caseId": "sim-896",
+      "pmcid": "PMC11332323",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11332323/",
+      "reason": "Consent for images is explicit, but the licence text says Creative Commons Attribution without printing version 4.0. Face image."
+    },
+    {
+      "caseId": "sim-897",
+      "pmcid": "PMC12231373",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12231373/",
+      "reason": "Source already present in image-registry.json."
+    },
+    {
+      "caseId": "sim-899",
+      "pmcid": "PMC9215351",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9215351/",
+      "reason": "CC BY-NC and consent not verified."
+    },
+    {
+      "caseId": "sim-901",
+      "pmcid": "PMC11731615",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11731615/",
+      "reason": "CC BY-NC-ND."
+    },
+    {
+      "caseId": "sim-901",
+      "pmcid": "PMC9388014",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388014/",
+      "reason": "Diagnosis is ecthyma gangrenosum, not ecthyma. Consent wording did not explicitly cover publication of images."
+    },
+    {
+      "caseId": "sim-902",
+      "pmcid": "PMC13654394",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13654394/",
+      "reason": "Licence unclear and consent not verified."
+    },
+    {
+      "caseId": "sim-902",
+      "pmcid": "PMC8149300",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8149300/",
+      "reason": "CC BY-NC 4.0."
+    },
+    {
+      "caseId": "sim-902",
+      "pmcid": "PMC9637936",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637936/",
+      "reason": "Consent for participation was not required. Figures are Gram stain and genome plots, not a clinical plaque."
+    },
+    {
+      "caseId": "sim-902",
+      "pmcid": "PMC12056883",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12056883/",
+      "reason": "Cureus waived-consent wording. The eruption is also not confirmed as erysipeloid in the retrieved text."
+    },
+    {
+      "caseId": "sim-902",
+      "pmcid": "PMC5217415",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217415/",
+      "reason": "The case is tenosynovitis and sepsis. No clinical photograph of a classic erysipeloid plaque was found in the retrieved text."
+    },
+    {
+      "caseId": "sim-903",
+      "pmcid": "PMC5193203",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5193203/",
+      "reason": "Licence unclear and consent not verified."
+    },
+    {
+      "caseId": "sim-903",
+      "pmcid": "PMC7584313",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7584313/",
+      "reason": "CC BY 3.0, not 4.0."
+    },
+    {
+      "caseId": "sim-903",
+      "pmcid": "PMC7759351",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7759351/",
+      "reason": "Consent for images is stated, but Europe PMC lists no licence and the BJGP page did not show an accepted licence in this review."
+    },
+    {
+      "caseId": "sim-904",
+      "pmcid": "PMC6581975",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6581975/",
+      "reason": "CC BY-NC-ND."
+    },
+    {
+      "caseId": "sim-905",
+      "pmcid": "PMC11570442",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11570442/",
+      "reason": "Cureus waived-consent wording."
+    },
+    {
+      "caseId": "sim-905",
+      "pmcid": "PMC7466491",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7466491/",
+      "reason": "CC BY 4.0 and a useful forearm photograph, but the consent sentence says only that the participant consented to submission of the case report. Image publication consent is not explicit."
+    },
+    {
+      "caseId": "sim-906",
+      "pmcid": "PMC13194509",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13194509/",
+      "reason": "Consent for publication of the case report is present, but the licence line says CC BY without printing version 4.0. Face image."
+    },
+    {
+      "caseId": "sim-906",
+      "pmcid": "PMC8687495",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8687495/",
+      "reason": "CC BY article, but no patient publication-consent statement was found. Face image."
+    },
+    {
+      "caseId": "sim-906",
+      "pmcid": "PMC13188099",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13188099/",
+      "reason": "CC BY-NC-ND."
+    },
+    {
+      "caseId": "sim-907",
+      "pmcid": "PMC8791668",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8791668/",
+      "reason": "Licence unclear and Cureus waived-consent wording."
+    },
+    {
+      "caseId": "sim-908",
+      "pmcid": "PMC11633069",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11633069/",
+      "reason": "Cureus wording: consent was obtained or waived."
+    },
+    {
+      "caseId": "sim-908",
+      "pmcid": "PMC12471122",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12471122/",
+      "reason": "Informed consent statement says not applicable. Face image in a review article."
+    },
+    {
+      "caseId": "sim-908",
+      "pmcid": "PMC9503821",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9503821/",
+      "reason": "Consent sentence covers study participation, not publication of photographs."
+    },
+    {
+      "caseId": "sim-908",
+      "pmcid": "PMC11663245",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11663245/",
+      "reason": "Not used for Malassezia. Listed here only because it was screened; see sim-909."
+    },
+    {
+      "caseId": "sim-909",
+      "pmcid": "PMC11663245",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11663245/",
+      "reason": "Oman Medical Journal uses CC BY-NC. Consent says written consent from the mother, not explicitly publication of images."
+    },
+    {
+      "caseId": "sim-909",
+      "pmcid": "PMC8830164",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8830164/",
+      "reason": "BMJ Case Reports CC BY-NC."
+    },
+    {
+      "caseId": "sim-909",
+      "pmcid": "PMC12538893",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538893/",
+      "reason": "CC BY-ND."
+    },
+    {
+      "caseId": "sim-909",
+      "pmcid": "PMC4504872",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4504872/",
+      "reason": "CC BY 4.0 and guardian consent for images, but the photographed cases are atypical HFMD, varicelliform or Gianotti-Crosti-like eruptions, not eczema coxsackium."
+    },
+    {
+      "caseId": "sim-910",
+      "pmcid": "PMC10908620",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10908620/",
+      "reason": "Publication consent for images was not verified."
+    },
+    {
+      "caseId": "sim-913",
+      "pmcid": "PMC13525836",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13525836/",
+      "reason": "Licence was unclear in the first screen. Later text shows consent, but the photographs include groin and perianal sites and the diagnosis in that paper is genital herpes mimicking syphilis, not a cleared teaching image."
+    },
+    {
+      "caseId": "sim-913",
+      "pmcid": "PMC13537809",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13537809/",
+      "reason": "Cureus wording includes waived consent. Genital photograph."
+    },
+    {
+      "caseId": "sim-914",
+      "pmcid": "PMC11133628",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11133628/",
+      "reason": "Licence unclear, consent not verified, genital image."
+    },
+    {
+      "caseId": "sim-914",
+      "pmcid": "PMC12634451",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634451/",
+      "reason": "Vulvar image of a 14-year-old. Rejected on privacy and age even before any other check."
+    },
+    {
+      "caseId": null,
+      "pmcid": "PMC4718227",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4718227/",
+      "reason": "CC BY-ND."
+    },
+    {
+      "caseId": null,
+      "pmcid": "PMC8742607",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8742607/",
+      "reason": "CC BY 3.0, not 4.0."
+    },
+    {
+      "caseId": "sim-892",
+      "pmcid": "PMC7315269",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7315269/",
+      "reason": "held-licence-version-unconfirmed: Limited until the licence version is confirmed on the publisher page."
+    },
+    {
+      "caseId": "sim-908",
+      "pmcid": "PMC12378622",
+      "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12378622/",
+      "reason": "rejected-no-clinical-photograph: Not usable as a photograph."
+    }
+  ]
+}

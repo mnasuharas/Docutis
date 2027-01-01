@@ -1,5 +1,5 @@
 // Fictional encounters. Each figure illustrates morphology only.
-import { visit, t } from '../simulations/format.mjs'
+import { visit, t } from '../compact/format.mjs'
 
 export const illustrated = [
   visit({
