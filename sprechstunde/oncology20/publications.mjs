@@ -3,6 +3,8 @@
 const pm = id => `https://pubmed.ncbi.nlm.nih.gov/${id}/`, pmc = id => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${id}/`
 const onko = 'https://www.leitlinienprogramm-onkologie.de/fileadmin/user_upload/Downloads/Leitlinien/'
 const abs = (title, journal, year, id, doi, more = '') => ({ title: `${title} · ${journal} · PMID ${id}`, version: year + more, url: pm(id), doi, read: 'abstract' })
+// The full text on PubMed Central was read.
+const open = (id, ...rest) => ({ ...abs(...rest), url: pmc(id), read: 'full' })
 export const publications = {
   mlo: { title: 'S3-Leitlinie Melanom · AWMF 032-024OL', version: 'Version 3.3, 07/2020, valid to 2025-07-31', url: onko + 'Melanom/Melanom_Version_3/LL_Melanom_Langversion_3.3.pdf', read: 'pages' },
   kfi: { title: 'Fachinformation Pembrolizumab, Konzentrat zur Infusion (KEYTRUDA) · MSD', version: 'Stand 10/2026', url: 'https://www.fachinfo.de/fi/pdf/021480', read: 'pages' },
@@ -28,26 +30,26 @@ export const publications = {
   amd: abs('Dermoscopic evaluation of amelanotic and hypomelanotic melanoma', 'Arch Dermatol', '2008', 18794455, '10.1001/archderm.144.9.1120'),
   dme: abs('Desmoplastic melanoma, diagnosis of early clinical lesions', 'Hum Pathol', '1999', 10333224, '10.1016/s0046-8177(99)90198-3'),
   dms: abs('S100 expression in cutaneous scars, a pitfall in desmoplastic melanoma', 'Histopathology', '2001', 11207826, '10.1046/j.1365-2559.2001.01066.x'),
-  dmd: abs('Detection of desmoplastic melanoma with dermoscopy and confocal microscopy', 'JEADV', '2017', 28573666, '10.1111/jdv.14381'),
+  dmd: open(5712285, 'Detection of desmoplastic melanoma with dermoscopy and confocal microscopy', 'JEADV', '2017', 28573666, '10.1111/jdv.14381'),
   dsl: { title: 'Sentinel lymph node biopsy for desmoplastic melanoma, systematic review and meta-analysis · Ann Surg Oncol · PMID 41870859', version: '2026', url: pmc(13242384), doi: '10.1245/s10434-026-19498-0', read: 'full' },
   nmd: abs('Dermoscopic evaluation of nodular melanoma', 'JAMA Dermatol', '2013', 23553375, '10.1001/jamadermatol.2013.2466'),
   nmt: abs('Characteristics of thin nodular melanoma', 'Arch Dermatol', '2010', 20231503, '10.1001/archdermatol.2009.369'),
   acr: { title: 'Misdiagnosis of acral amelanotic melanoma, systematic review · J Pers Med · PMID 38793100', version: '2024', url: pmc(11121852), doi: '10.3390/jpm14050518', read: 'full' },
   acn: { title: 'Acral melanocytic neoplasms, review of acral nevus and acral melanoma · Dermatopathology · PMID 35997352', version: '2022', url: pmc(9397077), doi: '10.3390/dermatopathology9030035', read: 'full' },
   rnc: abs('Recurrent naevi and recurrent melanomas, dermoscopy and confocal microscopy', 'Br J Dermatol', '2011', 21410674, '10.1111/j.1365-2133.2011.10310.x'),
-  rnv: abs('The recurrent nevus phenomenon', 'An Bras Dermatol', '2017', 28954104, '10.1590/abd1806-4841.20176190'),
+  rnv: open(5595602, 'The recurrent nevus phenomenon', 'An Bras Dermatol', '2017', 28954104, '10.1590/abd1806-4841.20176190'),
   rnp: { title: 'Recurrent nevus phenomenon from shave excision · JAAD Case Rep', version: '2023', url: pmc(11261714), doi: '10.1016/j.jdcr.2023.09.009', read: 'full' },
-  spz: abs('Paediatric spitzoid neoplasms, 255 lesions', 'Diagnostics', '2023', 37510125, '10.3390/diagnostics13142380'),
+  spz: open(10378405, 'Paediatric spitzoid neoplasms, 255 lesions', 'Diagnostics', '2023', 37510125, '10.3390/diagnostics13142380'),
   spc: abs('Spitz nevi and other spitzoid neoplasms in children', 'Pediatr Dermatol', '2017', 27874206, '10.1111/pde.13025'),
   spf: abs('Spitz nevus of starburst type in childhood, follow-up of 8 cases', 'Dermatology', '2009', 18832809, '10.1159/000161120'),
   sbd: abs('Dermoscopy of superficial basal cell carcinoma and Bowen disease', 'JEADV', '2018', 29633377, '10.1111/jdv.14995'),
-  pbd: abs('Dermoscopic features of pigmented Bowen disease, multicentre study', 'Dermatol Pract Concept', '2024', 38810038, '10.5826/dpc.1402a86'),
+  pbd: open(11135966, 'Dermoscopic features of pigmented Bowen disease, multicentre study', 'Dermatol Pract Concept', '2024', 38810038, '10.5826/dpc.1402a86'),
   kad: abs('Dermoscopy of squamous cell carcinoma and keratoacanthoma', 'Arch Dermatol', '2012', 22986634, '10.1001/archdermatol.2012.2974'),
   kam: abs('Management of keratoacanthoma, 157 tumours', 'Dermatol Surg', '2019', 30608293, '10.1097/dss.0000000000001739'),
-  chx: abs('Treatment of actinic cheilitis and later malignant transformation, systematic review', 'Cancers', '2021', 34283099, '10.3390/cancers13133354'),
-  chb: abs('Malignant transformation of actinic cheilitis, 224 cases', 'J Clin Exp Dent', '2024', 39130357, '10.4317/jced.61590'),
-  hob: abs('Cutaneous horns, are they as innocent as they seem', 'World J Surg Oncol', '2004', 15176977, '10.1186/1477-7819-2-18'),
-  hoc: abs('Cutaneous horns, clues to invasive carcinoma in the base', 'Dermatol Pract Concept', '2013', 23785640, '10.5826/dpc.0302a02'),
+  chx: open(8268797, 'Treatment of actinic cheilitis and later malignant transformation, systematic review', 'Cancers', '2021', 34283099, '10.3390/cancers13133354'),
+  chb: open(11310983, 'Malignant transformation of actinic cheilitis, 224 cases', 'J Clin Exp Dent', '2024', 39130357, '10.4317/jced.61590'),
+  hob: open(421749, 'Cutaneous horns, are they as innocent as they seem', 'World J Surg Oncol', '2004', 15176977, '10.1186/1477-7819-2-18'),
+  hoc: open(3663395, 'Cutaneous horns, clues to invasive carcinoma in the base', 'Dermatol Pract Concept', '2013', 23785640, '10.5826/dpc.0302a02'),
   skd: abs('Dermoscopy and pathology of seborrhoeic keratosis', 'J Dermatol', '2017', 28447350, '10.1111/1346-8138.13657'),
   skm: abs('Dermoscopy of melanomas resembling seborrhoeic keratosis', 'Dermatology', '2017', 29502116, '10.1159/000486851'),
   cdx: abs('CD10, p63 and CD99 in atypical fibroxanthoma and its mimics', 'J Cutan Pathol', '2010', 20184665, '10.1111/j.1600-0560.2010.01534.x'),

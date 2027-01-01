@@ -220,5 +220,102 @@
   "8. Knowledge Gaps and Future Research > 8.8. Gender- and Phenotype-Specific Secondary Prevention",
   "8. Knowledge Gaps and Future Research > 8.9. Surgical Secondary Prevention and Graft Biology",
   "9. Simple Summary"
+ ],
+ "dmd": [
+  "Abstract",
+  "Introduction",
+  "Methods",
+  "Methods > Study design and patient recruitment",
+  "Methods > Inclusion and exclusion criterion",
+  "Methods > Study variables",
+  "Methods > Data analysis",
+  "Results",
+  "Results > Dermoscopy",
+  "Results > RCM",
+  "Results > RCM-histology correlation",
+  "Discussion"
+ ],
+ "rnv": [
+  "Abstract",
+  "INTRODUCTION",
+  "CASE REPORT",
+  "DISCUSSION",
+  "Footnotes"
+ ],
+ "spz": [
+  "Abstract",
+  "1. Introduction",
+  "2. Materials and Methods",
+  "2. Materials and Methods > Statistical Analysis",
+  "3. Results",
+  "4. Discussion",
+  "5. Conclusions"
+ ],
+ "pbd": [
+  "Abstract",
+  "Introduction",
+  "Objectives",
+  "Methods",
+  "Methods > Statistical Analysis",
+  "Results",
+  "Results > Population",
+  "Results > Clinical Evaluation",
+  "Results > Dermoscopic Evaluation",
+  "Conclusions"
+ ],
+ "chx": [
+  "Abstract",
+  "1. Introduction",
+  "2. Search Strategy",
+  "3. Data Extraction",
+  "4. Results",
+  "4. Results > 4.1. Therapies for AC",
+  "4. Results > 4.2. Outcomes",
+  "4. Results > 4.3. Therapeutic Response",
+  "4. Results > 4.4. Invasive Treatments",
+  "4. Results > 4.5. Non-Invasive Treatments",
+  "4. Results > 4.6. Cosmetic Outcome",
+  "4. Results > 4.7. Healing Time in Different Studies",
+  "4. Results > 4.8. Adverse Events",
+  "4. Results > 4.9. Post-Treatment Malignant Transformation",
+  "4. Results > 4.10. Assessment of Recurrence",
+  "5. Risk of Bias and Quality of the Shortlisted Studies",
+  "6. Discussion",
+  "7. Conclusions"
+ ],
+ "chb": [
+  "Abstract",
+  "Introduction",
+  "Material and Methods",
+  "Results",
+  "Discussion"
+ ],
+ "hob": [
+  "Abstract",
+  "Introduction",
+  "Patients and methods",
+  "Results",
+  "Discussion",
+  "Conclusions",
+  "Competing interests",
+  "Authors' contributions"
+ ],
+ "hoc": [
+  "Abstract",
+  "Introduction",
+  "Methods",
+  "Methods > Inclusion criteria",
+  "Methods > Exclusion criteria",
+  "Methods > Definitions of the horn features assessed",
+  "Methods > Data categories",
+  "Methods > Data validation",
+  "Results",
+  "Results > Relative horn height",
+  "Results > Terrace morphology",
+  "Results > Horn base erythema",
+  "Results > Horn pain",
+  "Discussion",
+  "Acknowledgments",
+  "Footnotes"
  ]
 }
