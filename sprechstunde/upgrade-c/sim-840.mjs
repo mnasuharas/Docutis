@@ -245,7 +245,7 @@ export default visit({
       st('interpretation', '', 'Fieber, eine eitrige Wunde oder Gehunfähigkeit ändern die Dringlichkeit.',
         'Ateş, irinli yara veya yürüyememe aciliyeti değiştirir.',
         'Fever, a purulent wound or inability to walk change urgency.'),
-      st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Ein orales Antimykotikum ohne Probe und ohne geklärte Indikation ist bei einem Kind nicht begründet.',
+      st('interpretation', 'tped: Diagnosis and systemic antifungal therapy | fiterb: 4.2 children not recommended | tinea: Microscopy, culture, deep infection and systemic treatment', 'Ein orales Antimykotikum ohne Probe und ohne geklärte Indikation ist bei einem Kind nicht begründet.',
         'Örnek ve net endikasyon olmadan ağızdan antifungal bir çocukta gerekçesizdir.',
         'An oral antifungal without a sample and without a clarified indication is not justified in a child.')
     ],

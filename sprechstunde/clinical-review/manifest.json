@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "notice": "Automated status only. Human publication approval is never set here.",
  "states": {
   "NEEDS_CLINICAL_DECISION": 24,
@@ -13,8 +13,8 @@
   "warnings": [
    "S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085: expired on 2019-10-31, used by sim-011",
    "S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL: expired on 2024-10-31, used by sim-011",
-   "DDG S2k · Rosazea · AWMF 013-065: valid until 2026-12-31, used by sim-007",
-   "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737: valid until 2026-12-31, used by sim-011",
+   "DDG S2k · Rosazea · AWMF 013-065: expired on 2026-12-31, used by sim-007",
+   "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737: expired on 2026-12-31, used by sim-011",
    "DDG S1 · Onychomykose · AWMF 013-003, short version: valid until 2027-04-30, used by sim-008"
   ]
  },
@@ -35,13 +35,13 @@
    "id": "ro",
    "title": "DDG S2k · Rosazea · AWMF 013-065",
    "validTo": "2026-12-31",
-   "status": "expiring"
+   "status": "expired"
   },
   {
    "id": "meltx",
    "title": "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737",
    "validTo": "2026-12-31",
-   "status": "expiring"
+   "status": "expired"
   },
   {
    "id": "ger",
@@ -159,7 +159,7 @@
   {
    "id": "sim-007",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:7f3bb4952ed94b12805f0ed56ee2f4b330cf931582313ee26fdbf6497c6781fe",
+   "contentVersion": "sha256-v1:184f09177922da1b6b8ff8dbb524a68c772baa055e87121cfb03630ed595790e",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",
@@ -234,7 +234,7 @@
   {
    "id": "sim-011",
    "kind": "simulation",
-   "contentVersion": "sha256-v1:b44f049911050958d2634683cbb4c8fb71eef879190c8ea543fe18186aab71f4",
+   "contentVersion": "sha256-v1:c70649a6ebcd9da08893b15167ba69159c3532bd679a8aaee6edf423ae9f2bd4",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "dimensions": {
     "technical": "AUTOMATED_CHECKS_PASSED",

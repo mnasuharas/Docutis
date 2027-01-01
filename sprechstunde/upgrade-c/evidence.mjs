@@ -70,6 +70,12 @@ export const publications = {
     url: 'https://www.oegstd.at/net/images/doc/leitlinien/013-002.pdf',
     section: 'Microscopy, culture, deep infection and systemic treatment'
   },
+  tped: {
+    title: 'Tinea pedis, updated review · Drugs Context · PMC10321471',
+    version: '2023',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10321471/',
+    section: 'Diagnosis and systemic antifungal therapy'
+  },
   tinc: {
     title: 'Tinea incognito, challenges in diagnosis and management, review · J Clin Med · PMC11172699',
     version: '2024',
@@ -310,6 +316,24 @@ export const publications = {
     url: 'https://www.fachinfo.de/fi/pdf/012384',
     section: '4.3 open or bleeding wounds, 4.4 warnings, 4.6 pregnancy'
   },
+  kst: {
+    title: 'Korean sexually transmitted infection guideline, viral infections, 2023 revision · Investig Clin Urol · PMC10789539',
+    version: '2024, Korean practice',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10789539/',
+    section: 'Anogenital warts, diagnosis'
+  },
+  agw: {
+    title: 'Position statement for the diagnosis and management of anogenital warts · JEADV · PMC6593709',
+    version: '2019, expert position statement',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6593709/',
+    section: 'Guidance for the diagnosis of anogenital warts'
+  },
+  nicec: {
+    title: 'NICE NG141 · Cellulitis and erysipelas, antimicrobial prescribing',
+    version: '2019, United Kingdom practice, accessed 2027-01-01',
+    url: 'https://www.nice.org.uk/guidance/ng141/chapter/Recommendations',
+    section: 'Reassessment and referral'
+  },
   hpv: {
     title: '2019 IUSTI-Europe guideline for the management of anogenital warts',
     version: '2019, listed as under review, rechecked 2027-01-01, no replacement published',
@@ -324,12 +348,12 @@ export const matrix = {
   'sim-837': ['sebh', 'bcc'],
   'sim-838': ['tag', 'wart'],
   'sim-839': ['cnh', 'scc'],
-  'sim-840': ['jpd', 'tinea'],
+  'sim-840': ['jpd', 'tinea', 'tped', 'fiterb'],
   'sim-841': ['lst', 'morph'],
   'sim-842': ['pilo', 'cyst'],
   'sim-843': ['gc', 'scab', 'nhsnew'],
   'sim-844': ['mast', 'mastc', 'anaph'],
-  'sim-901': ['sau', 'idsa', 'yb', 'ficef', 'rkiwz', 'ifsg34'],
+  'sim-901': ['sau', 'nicec', 'idsa', 'yb', 'ficef', 'rkiwz', 'ifsg34'],
   'sim-902': ['idsa', 'fiamox'],
   'sim-903': ['cdcswim', 'pf'],
   'sim-904': ['gnf', 'sau', 'ac'],
@@ -342,7 +366,7 @@ export const matrix = {
   'sim-911': ['cmc'],
   'sim-912': ['ntm', 'ntmcdc', 'tb', 'tbfd'],
   'sim-913': ['hsv', 'fiaci', 'syph'],
-  'sim-914': ['hpv', 'fipodo', 'syph']
+  'sim-914': ['hpv', 'kst', 'agw', 'fipodo', 'syph']
 }
 
 const untilOf = version => version.match(/valid to (\S+)/)?.[1] ?? version.match(/gültig bis[: ]+(\S+)/i)?.[1] ?? null

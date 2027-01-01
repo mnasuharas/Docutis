@@ -115,6 +115,12 @@ export const publications = {
     url: 'https://register.awmf.org/de/leitlinien/detail/ll/013-023.html',
     section: 'Zoster ophthalmicus'
   },
+  hzo: {
+    title: 'Herpes zoster ophthalmicus, presentation, complications, treatment and prevention · Infect Dis Ther · PMC11219696',
+    version: '2024',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11219696/',
+    section: 'Vision impairment, importance of early diagnosis and referral'
+  },
   zosterj: {
     title: 'S2k Zoster guideline, JDDG German text',
     version: '2020',
@@ -243,7 +249,7 @@ export const matrix = {
   'sim-893': ['leish', 'leishwho'],
   'sim-894': ['scab', 'scabll', 'ifsg34', 'rkiwz'],
   'sim-895': ['syph', 'syphrki', 'csdnote'],
-  'sim-896': ['zoster', 'zosterj', 'fiaci'],
+  'sim-896': ['zoster', 'hzo', 'zosterj', 'fiaci'],
   'sim-897': ['indo', 'ecdc', 'tinea', 'cap'],
   'sim-898': ['mpox', 'mpoxfd', 'ifsg34', 'rkiwz'],
   'sim-899': ['tb', 'tbfd'],

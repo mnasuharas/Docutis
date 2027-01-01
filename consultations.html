@@ -4152,7 +4152,7 @@ const exported = visit({
     summary: explain(combine(t("Dachdecker, 33", "Çatı ustası, erkek, 33", "Male roofer, 33"), t("Schmerzhafter Oberschenkelknoten", "Ağrılı uyluk nodülü", "Painful thigh lump"), t("Rezidivfurunkel mit Abszess", "Apseli tekrarlayan fronkül", "Recurrent boil with abscess"))),
     diagnosis: explain(combine(t("Rezidivfurunkel mit Abszess", "Apseli tekrarlayan fronkül", "Recurrent boil with abscess"), t("Haarbezug plus fluktuierende Eiterhöhle.", "Kıl odağı ve fluktuan irin boşluğu.", "Follicular origin with fluctuant collection."))),
     exam: explain(t("Haarbezug plus fluktuierende Eiterhöhle.", "Kıl odağı ve fluktuan irin boşluğu.", "Follicular origin with fluctuant collection.")),
-    medication: explain(t("Bei wiederholtem S. aureus nach Hygieneprüfung Dekolonisation erwägen. IDSA schwache Empfehlung für 5 Tage intranasales Mupirocin zweimal täglich und tägliche Chlorhexidinwaschung plus Textilwechsel.", "Yineleyen S. aureus için hijyen sonrası dekolonizasyon düşünülebilir. IDSA zayıf önerisi 5 gün burun içi günde iki mupirosin, günlük klorheksidin yıkaması ve çamaşır değişimi.", "For recurrent S. aureus consider decolonisation after hygiene review. Weak IDSA recommendation for 5 days intranasal mupirocin twice daily with daily chlorhexidine wash and linen changes.")),
+    medication: st('interpretation', sources + ' | fimup: 4.2 | dek: Methods', 'Bei wiederholtem S. aureus nach Hygieneprüfung Dekolonisation erwägen. IDSA 2014, schwache Empfehlung: 5 Tage Mupirocin in die Nase, zweimal täglich, dazu tägliche Chlorhexidinwaschung und Textilwechsel. Die deutsche Fachinformation nennt 2 bis 3 Anwendungen täglich über 5 bis 7 Tage und danach eine mikrobiologische Kontrolle. Eine Berliner Ambulanz nahm zum Waschen Octenidin.', 'Yineleyen S. aureus için hijyen gözden geçirildikten sonra dekolonizasyon düşünülebilir. IDSA 2014, zayıf öneri: 5 gün burun içine günde iki kez mupirosin, yanında günlük klorheksidin yıkaması ve çamaşır değişimi. Alman ürün bilgisi 5 ila 7 gün, günde 2 ila 3 uygulama ve ardından mikrobiyolojik kontrol belirtir. Berlin’deki bir poliklinik yıkama için oktenidin kullandı.', 'For recurrent S. aureus consider decolonisation after hygiene review. IDSA 2014, weak recommendation: 5 days of mupirocin in the nose, twice daily, with daily chlorhexidine washes and linen changes. The German product information names 2 to 3 applications daily for 5 to 7 days, then a microbiological check. A Berlin outpatient clinic used octenidine for washing.'),
     differentials: [
       ddx(t("Frühe oberflächliche Follikulitis", "Erken yüzeyel folikülit", "Early superficial folliculitis"), explain(t("Tiefe Fluktuation spricht gegen reine Pustel.", "Derin fluktuasyon yüzeyel püstüle uymaz.", "Deep fluctuation exceeds a surface pustule."))),
       ddx(t("Hidradenitis suppurativa", "Hidradenitis süpürativa", "Hidradenitis suppurativa"), explain(t("Faltenschwerpunkt fehlt, bei typischen Rezidiven erneut prüfen.", "Kıvrım baskın değil, tipik nükste tekrar inceleyin.", "No fold predominance, revisit if typical recurrences."))),
@@ -4164,7 +4164,8 @@ const exported = visit({
     changes: nextCare[2],
     reconsider: nextCare[1]
   },
-  gaps: [t("Aktuelles deutsches Antibiotika- und Sanierungsschema prüfen.", "Güncel Alman antibiyotik ve dekolonizasyon şemasını doğrulayın.", "Verify current German antimicrobial and decolonisation policy.")]
+  gaps: [t("Aktuelles deutsches Antibiotika- und Sanierungsschema prüfen.", "Güncel Alman antibiyotik ve dekolonizasyon şemasını doğrulayın.", "Verify current German antimicrobial and decolonisation policy."),
+    t("Für die Wundkontrolle nach 2 Tagen wurde keine geprüfte Leitlinie gefunden. Der Termin ist eine Festlegung dieser Übung.", "2 gün sonraki yara kontrolü için kontrol edilmiş bir kılavuz bulunamadı. Bu tarih alıştırmanın kendi tercihidir.", "No checked guideline was found for the wound check after 2 days. The date is a choice of this exercise.")]
 })
 return { default: exported }
 })()
@@ -5180,6 +5181,8 @@ const publications = {
   nail: {"title": "DermNet Nail psoriasis", "version": "08/2021", "section": "Features, diagnosis, management", "url": "https://dermnetnz.org/topics/nail-psoriasis"},
   akn: {"title": "DermNet Folliculitis keloidalis", "version": "08/2024", "section": "Features, cultures, treatment", "url": "https://dermnetnz.org/topics/folliculitis-keloidalis"},
   inv: {"title": "DermNet Flexural psoriasis", "version": "2004", "section": "Clinical features and topical treatment", "url": "https://dermnetnz.org/topics/flexural-psoriasis"},
+  fimup: { title: 'FI Mupirocin Nasensalbe 2 % (Turixin)', version: '08/2025', section: '4.1–4.3', url: 'https://www.fachinfo.de/fi/pdf/005238' },
+  dek: { title: 'Outpatient decolonisation after recurrent PVL S. aureus skin infection, Berlin cohort, PLoS One', version: '2020', section: 'Methods and Discussion', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7173765/' },
   id: {"title": "IDSA Skin and soft tissue infections", "version": "2014, historical US guidance", "section": "II–III, recommendations 3–4, recurrent abscess 1–4", "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"},
   cal: {"title": "FI Calcipotriol/Betamethason Salbe", "version": "09/2025", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/pdf/006889"},
   hc: {"title": "FI Hydrocortison Creme 0.5%", "version": "04/2020", "section": "4.1–4.4", "url": "https://www.fachinfo.de/fi/detail/10309/Ebenol-R-0-5-Creme"},
@@ -5223,7 +5226,7 @@ const matrix = Object.fromEntries(
       'sim-933': ["hair"], 'sim-934': ["tr"], 'sim-935': ["aa"],
       'sim-936': ["akn", "mo"], 'sim-937': ["onych", "ter"], 'sim-938': ["nail", "onych", "psl"],
       'sim-939': ["ace", "ram"], 'sim-940': ["pru"], 'sim-941': ["inv", "psl", "hc", "cl"],
-      'sim-942': ["psl", "cal", "sec"], 'sim-943': ["psl", "sec"], 'sim-944': ["id"],
+      'sim-942': ["psl", "cal", "sec"], 'sim-943': ["psl", "sec"], 'sim-944': ["id", "fimup", "dek"],
       'sim-945': ["ls"], 'sim-946': ["mel"], 'sim-947': ["fidoxy", "photo"],
       'sim-948': ["post", "hc", "id"], 'sim-949': ["ak"], 'sim-950': ["ucv", "komp"]
     }
@@ -7661,7 +7664,7 @@ const exported = visit({
     safety: [
       st('interpretation', 'ro: §12, S. 46–47 | eye: Urgent advice and immediate action', 'Neue Sehverschlechterung, Augenschmerzen oder Lichtscheu: noch am selben Tag augenärztlich untersuchen lassen. Die Frist „am selben Tag“ ist eine redaktionelle Vorsichtsangabe, die Leitlinie nennt keine.', 'Yeni görme azalması, göz ağrısı veya ışığa duyarlılık: aynı gün göz hekimi muayenesi. “Aynı gün” süresi editoryal bir önlemdir, kılavuz süre belirtmez.', 'New visual impairment, eye pain or photophobia: ophthalmology review the same day. “The same day” is an editorial precaution, and the guideline gives no time limit.'),
       st('interpretation', 'eye: Urgent advice and immediate action', 'Plötzlicher Sehverlust ist ein Notfall. Sofort Notaufnahme oder Rettungsdienst, nicht auf einen Termin warten.', 'Ani görme kaybı acildir. Hemen acil servis veya ambulans, randevu beklenmez.', 'Sudden loss of vision is an emergency. Emergency department or ambulance at once, do not wait for an appointment.'),
-      st('guideline', 'ro: §5.4, S. 18; §14, S. 51', 'Kein Kortison mehr im Gesicht, auch kein freiverkäufliches. Kündigen Sie das Aufflammen an und vereinbaren Sie einen Kontakt in den ersten Wochen, sonst greift sie wieder zur Tube.', 'Yüze artık kortizon yok, reçetesiz olanı da. Alevlenmeyi önceden söyleyin ve ilk haftalarda görüşme ayarlayın, yoksa yine tüpe sarılır.', 'No more cortisone on the face, over-the-counter products included. Warn of the flare and arrange contact in the first weeks, or she will reach for the tube again.')
+      st('guideline', 'fihc: 4.3 | fipred: 4.3, 4.8 | ro: §5.4, S. 18; §14, S. 51', 'Kein Kortison mehr im Gesicht, auch kein freiverkäufliches. Kündigen Sie das Aufflammen an und vereinbaren Sie einen Kontakt in den ersten Wochen, sonst greift sie wieder zur Tube.', 'Yüze artık kortizon yok, reçetesiz olanı da. Alevlenmeyi önceden söyleyin ve ilk haftalarda görüşme ayarlayın, yoksa yine tüpe sarılır.', 'No more cortisone on the face, over-the-counter products included. Warn of the flare and arrange contact in the first weeks, or she will reach for the tube again.')
     ],
     followup: st('interpretation', 'ro: §8, S. 24–33; §14, S. 51 | fiiver: 4.2', 'Ein kurzer Kontakt nach etwa 2 Wochen fängt das Aufflammen ab. Nach 12 Wochen Papeln zählen, Fotos vergleichen, Augenbefund lesen und neu fragen, was sie am meisten stört. Danach Erhaltung oder Pause gemeinsam festlegen.', 'Yaklaşık 2 hafta sonra kısa bir görüşme alevlenme döneminde destek olur. 12 hafta sonra papülleri sayın, fotoğrafları karşılaştırın, göz raporunu okuyun ve en çok neyin rahatsız ettiğini yeniden sorun. Sonra idameye veya araya birlikte karar verin.', 'Brief contact after about 2 weeks catches the flare. After 12 weeks count papules, compare photos, read the eye report and ask again what bothers her most. Then decide together on maintenance or a break.'),
     changes: st('guideline', 'ro: §9–10, S. 35–42; §13, S. 48–50 | fidoxy: 4.3, 4.4', 'Bei vielen Pusteln oder fehlendem Ansprechen käme Doxycyclin 40 mg mit veränderter Freisetzung hinzu, auch zusammen mit Ivermectin. Im 2. und 3. Schwangerschaftsdrittel ist es kontraindiziert. Ohne Mirtazapin und nach Beruhigung der Haut wäre Brimonidin für einzelne Anlässe denkbar, vorher zu Hause ausprobiert.', 'Çok püstül varsa veya yanıt alınmazsa değiştirilmiş salımlı doksisiklin 40 mg eklenebilir, ivermektinle birlikte de verilebilir. Gebeliğin 2. ve 3. üç aylık döneminde kontrendikedir. Mirtazapin olmasaydı ve deri yatışsaydı, özel günler için brimonidin düşünülebilirdi, önce evde denenerek.', 'With many pustules or no response, doxycycline 40 mg modified release could be added, also together with ivermectin. It is contraindicated in the 2nd and 3rd trimesters. Without mirtazapine and once the skin has settled, brimonidine would be conceivable for single occasions, tried at home first.'),
@@ -8828,7 +8831,7 @@ const exported = visit({
     safety: [
       st('interpretation', 'fiapix: 4.4', 'Vor der Exzision schriftlich festhalten: Wirkstoff, letzte Tablette, nächste Tablette, Ansprechperson bei Nachblutung.', 'Eksizyondan önce yazılı olarak belirtin: etken madde, son tablet, sonraki tablet, kanama olursa aranacak kişi.', 'Before excision, put in writing: drug, last tablet, next tablet, contact person in case of bleeding.'),
       st('interpretation', '', 'Jedes Präparat braucht eine Person, die den Eingang des Befundes überwacht und bei Ausbleiben nachfragt.', 'Her örneğin sonucunun gelip gelmediğini izleyen ve gelmezse soran bir sorumlusu olmalıdır.', 'Every specimen needs one person who tracks the result and chases it if it does not arrive.'),
-      st('interpretation', 'melde: 4.6, S. 52', 'Neue Knoten an Narbe, Bein oder Leiste und neue oder veränderte Flecken sollen ohne Warten auf den nächsten Kontrolltermin gezeigt werden.', 'İz, bacak veya kasıkta yeni nodül ile yeni ya da değişen lekeler, kontrol tarihi beklenmeden gösterilmelidir.', 'New lumps at the scar, leg or groin and new or changing spots should be shown without waiting for the next appointment.')
+      st('interpretation', 'esmo: Self-Examination, Risk Assessment and Follow-Up, Recommendations | pv: 8.3.2, S. 285 | melde: 4.6, S. 52', 'Neue Knoten an Narbe, Bein oder Leiste und neue oder veränderte Flecken sollen ohne Warten auf den nächsten Kontrolltermin gezeigt werden.', 'İz, bacak veya kasıkta yeni nodül ile yeni ya da değişen lekeler, kontrol tarihi beklenmeden gösterilmelidir.', 'New lumps at the scar, leg or groin and new or changing spots should be shown without waiting for the next appointment.')
     ],
     followup: st('guideline', 'melde: Empf. 4.8, S. 44; Empf. 8.3, S. 171 | mel: Abstract', 'Nach dem Befund folgt die Nachexzision mit 1 cm Abstand. Weitere Bildgebung ist bei diesem frühen Befund nicht vorgesehen. Danach Kontrollen halbjährlich in den Jahren 1 bis 3 und jährlich bis Jahr 10, so das Schema der Leitlinie von 2019.', 'Sonuçtan sonra 1 cm sınırla yeniden eksizyon yapılır. Bu erken bulguda ek görüntüleme öngörülmez. Ardından 2019 kılavuzunun şemasına göre 1 ila 3. yıllarda altı ayda bir, 10. yıla kadar yılda bir kontrol.', 'After the result comes re-excision with a 1 cm margin. Further imaging is not provided for with this early finding. Then review every six months in years 1 to 3 and yearly up to year 10, according to the schedule of the 2019 guideline.'),
     changes: st('interpretation', 'melde: Empf. 4.8, S. 44; Empf. 4.36–4.37, S. 61 | pv: Empf. 8.35, S. 289', 'Ab 1 mm Tumordicke, oder schon darunter mit Ulzeration, stünde der Wächterlymphknoten zur Diskussion, über 2 mm ein Abstand von 2 cm. Ein großer flacher Fleck im Gesicht hätte eine Teilbiopsie vertretbar gemacht. Ohne dermatoskopische Kriterien und ohne Veränderung wäre eine Verlaufskontrolle möglich gewesen.', '1 mm ve üzeri kalınlıkta veya daha ince ama ülsere tümörde sentinel nod gündeme gelirdi, 2 mm üzerinde sınır 2 cm olurdu. Yüzde büyük ve düz bir leke kısmi biyopsiyi savunulabilir kılardı. Dermoskopik ölçüt ve değişim olmasaydı izlem mümkün olurdu.', 'From 1 mm tumour thickness, or below that with ulceration, the sentinel node would be up for discussion, above 2 mm a margin of 2 cm. A large flat patch on the face would have made a partial biopsy defensible. Without dermoscopic criteria and without change, monitoring would have been possible.'),
@@ -13667,7 +13670,7 @@ const exported = visit({
     exam: st('interpretation', 'cle: Kap. 4.1', 'Der freie Streifen unter dem BH-Träger und die Schuppe am inneren Rand haben mehr gesagt als fünf Wochen Behandlung.', 'Sutyen askısı altındaki temiz şerit ve iç kenardaki skuam, beş haftalık tedaviden fazlasını söyledi.', 'The clear strip under the bra strap and the scale on the inner edge said more than five weeks of treatment.'),
     medication: st('guideline', 'cle: Kap. 6.1.1; 6.2.1; 6.2.3; 7.4.2, Tab. 9 | dil: Drugs implicated in drug-induced lupus erythematosus', 'Zuerst Auslöser weg, dann Glucocorticoid lokal, dann Hydroxychloroquin. Terbinafin und Hydrochlorothiazid künftig meiden und im Medikationsplan vermerken. Pantoprazol prüfen.', 'Önce tetikleyici kalkar, sonra topikal glukokortikoid, ardından hidroksiklorokin. Terbinafin ve hidroklorotiyazidden ileride kaçınılır, ilaç listesine yazılır. Pantoprazol gözden geçirilir.', 'First remove the triggers, then topical glucocorticoid, then hydroxychloroquine. Avoid terbinafine and hydrochlorothiazide in future and note it in the medication plan. Review pantoprazole.'),
     safety: [
-      st('interpretation', 'cle: Kap. 10', 'Schmerz beim Atmen, geschwollene Beine, blutiger oder schäumender Urin, Fieber: am selben Tag ärztlich untersuchen lassen.', 'Nefes alırken ağrı, bacak şişmesi, kanlı veya köpüklü idrar, ateş olursa aynı gün hekime gidilmeli.', 'Pain on breathing, swollen legs, bloody or foamy urine, fever: be examined by a doctor the same day.'),
+      st('interpretation', 'sleg: S. 87, 93, 94 | cle: Kap. 10', 'Schmerz beim Atmen, geschwollene Beine, blutiger oder schäumender Urin, Fieber: am selben Tag ärztlich untersuchen lassen.', 'Nefes alırken ağrı, bacak şişmesi, kanlı veya köpüklü idrar, ateş olursa aynı gün hekime gidilmeli.', 'Pain on breathing, swollen legs, bloody or foamy urine, fever: be examined by a doctor the same day.'),
       st('interpretation', '', 'Blasen oder sich ablösende Haut mit Fieber oder wunden Schleimhäuten: Notruf 112.', 'Ateş veya mukoza yarasıyla birlikte bül ya da soyulan deri olursa 112 aranmalı.', 'Blisters or peeling skin with fever or sore mucous membranes: call 112.'),
       st('guideline', 'fihcq: 4.4', 'Unter Hydroxychloroquin: Sehstörung, starker Unterzucker oder ungewohnt dunkle Stimmung sofort melden.', 'Hidroksiklorokin alırken görme bozukluğu, ağır kan şekeri düşmesi veya alışılmadık karanlık ruh hali hemen bildirilmeli.', 'On hydroxychloroquine: report visual disturbance, severe low blood sugar or an unusually dark mood at once.')
     ],
@@ -15232,7 +15235,7 @@ const exported = visit({
     medication: null,
     safety: [
       st('guideline', 'las: Abstract | ids: Laser therapy', 'Keine Laserbehandlung eines pigmentierten Flecks, dessen Natur unklar ist.', 'Niteliği belirsiz pigmentli lekeye lazer yapılmaz.', 'No laser treatment of a pigmented patch of unclear nature.'),
-      st('guideline', 'mlo: S. 51', 'Widersprechen sich Bild und Befund, telefonieren Klinik und Pathologie, und das Ergebnis wird dokumentiert.', 'Görüntü ile rapor çelişirse klinik ve patoloji görüşür, sonuç belgelenir.', 'If picture and report disagree, clinic and pathology talk, and the outcome is documented.'),
+      st('interpretation', 'pvh: S. 290 | ids: Clinician–pathologist collaboration | mlo: S. 51', 'Widersprechen sich Bild und Befund, sprechen Klinik und Pathologie miteinander, und das Ergebnis wird dokumentiert.', 'Görüntü ile rapor çelişirse klinik ve patoloji görüşür, sonuç belgelenir.', 'If picture and report disagree, clinic and pathology talk, and the outcome is documented.'),
       st('interpretation', '', 'Bleichcremes vor der Abklärung absetzen und im Arztbrief erwähnen.', 'Renk açıcı kremler inceleme öncesi kesilir ve doktor mektubunda belirtilir.', 'Stop bleaching creams before assessment and mention them in the letter.')
     ],
     followup: st('guideline', 'mlo: S. 46–47, 182', 'Nach der Entfernung zählt zuerst der freie Rand. Das Nachsorgeschema der Leitlinie beginnt mit Stadium IA, für reine In-situ-Befunde legt man die Kontrollen individuell fest.', 'Çıkarıldıktan sonra önce temiz sınır önemlidir. Kılavuzun izlem şeması evre IA ile başlar, salt in situ bulguda kontroller kişiye göre belirlenir.', 'After removal the clear margin comes first. The guideline’s follow-up schedule starts at stage IA, for purely in situ findings checks are set individually.'),
@@ -15354,7 +15357,7 @@ const exported = visit({
     exam: st('guideline', 'amd: Abstract', 'Entscheidend war der hellbraune Rest bei 2 Uhr. Im Testdatensatz erreichte ein einfaches dermatoskopisches Modell für Melanome ohne viel Pigment nur 70 % Sensitivität, deshalb zählt das Gesamtbild.', 'Belirleyici olan saat 2 yönündeki açık kahverengi kalıntıydı. Pigmenti az melanomlarda basit bir dermoskopi modeli test grubunda ancak %70 duyarlılığa ulaştı, bu yüzden bütün tablo önemlidir.', 'The light brown remnant at 2 o’clock was decisive. In the test set a simple dermoscopic model for melanomas lacking pigment reached only 70% sensitivity, so the whole picture counts.'),
     medication: st('interpretation', '', 'Mometason hat die begleitende Entzündung gedämpft und damit ein Ansprechen vorgetäuscht. Die Menge war für die Haut wenig problematisch, für die Diagnose aber teuer.', 'Mometazon eşlik eden iltihabı bastırıp yanıt varmış izlenimi verdi. Miktarı deri için pek sorun değildi ama tanı için pahalıya geldi.', 'Mometasone dampened the accompanying inflammation and mimicked a response. The amount was little trouble for the skin but costly for the diagnosis.'),
     safety: [
-      st('guideline', 'mlo: S. 36', 'Dermatoskopie gehört auch zu rosa und hautfarbenen Veränderungen.', 'Dermoskopi pembe ve deri renginde lezyonlarda da yapılır.', 'Dermoscopy also belongs to pink and skin-coloured lesions.'),
+      st('guideline', 'pvh: S. 271 | mlo: S. 36', 'Dermatoskopie gehört auch zu rosa und hautfarbenen Veränderungen.', 'Dermoskopi pembe ve deri renginde lezyonlarda da yapılır.', 'Dermoscopy also belongs to pink and skin-coloured lesions.'),
       st('interpretation', '', 'Jedes Steroid auf einem Einzelherd bekommt ein Enddatum und einen Kontrolltermin.', 'Tek odağa verilen her steroidin bitiş tarihi ve kontrol günü olur.', 'Every steroid on a single lesion gets an end date and a review appointment.'),
       st('interpretation', '', 'Sofort melden bei neuem Knoten in der Narbe oder in der Leiste.', 'İzde veya kasıkta yeni bir şişlik olursa hemen haber verilmeli.', 'Report a new lump in the scar or groin at once.')
     ],
@@ -15473,7 +15476,7 @@ const exported = visit({
     medication: null,
     safety: [
       st('interpretation', '', 'Keine Kortisonspritze in eine derbe Plaque ohne bekannte Ursache.', 'Nedeni bilinmeyen sert plağa kortizon iğnesi yapılmaz.', 'No cortisone injection into a firm plaque without a known cause.'),
-      st('guideline', 'mlo: S. 43', 'Bei Teilproben immer angeben: Größe des Herdes, Ort, Verdacht, Nervenzeichen.', 'Kısmi örnekte her zaman yazılır: odağın boyutu, yeri, şüphe, sinir bulguları.', 'With partial samples always state size of the lesion, site, suspicion and nerve signs.'),
+      st('guideline', 'pvh: S. 290 | ids: Clinician–pathologist collaboration | mlo: S. 43', 'Bei Teilproben immer angeben: Größe des Herdes, Ort, Verdacht, Nervenzeichen.', 'Kısmi örnekte her zaman yazılır: odağın boyutu, yeri, şüphe, sinir bulguları.', 'With partial samples always state size of the lesion, site, suspicion and nerve signs.'),
       st('interpretation', '', 'Neue Schwäche der Stirn, Doppelbilder oder zunehmende Taubheit sofort melden.', 'Alında yeni güçsüzlük, çift görme veya artan uyuşma hemen bildirilmeli.', 'Report new forehead weakness, double vision or increasing numbness at once.')
     ],
     followup: st('guideline', 'mlo: S. 55, 182', 'Ab Stadium IB gehört die Lymphknotensonografie dazu. Die Abstände richten sich nach dem endgültigen Stadium, anfangs alle 3 Monate. Die Narbe wird dabei jedes Mal abgetastet.', 'Evre IB’den itibaren lenf nodu ultrasonu eklenir. Aralıklar son evreye göre belirlenir, başta 3 ayda birdir. Her seferinde iz elle yoklanır.', 'From stage IB, lymph node ultrasound is included. Intervals depend on the final stage, every 3 months at first. The scar is palpated every time.'),
@@ -15603,7 +15606,7 @@ const exported = visit({
     medication: null,
     safety: [
       st('interpretation', '', 'Wächst ein fester Knoten über einen Monat weiter, wird er entfernt und untersucht, egal welche Farbe er hat.', 'Sert bir nodül bir aydan uzun süre büyüyorsa rengi ne olursa olsun çıkarılıp incelenir.', 'If a firm nodule keeps growing for over a month it is removed and examined, whatever its colour.'),
-      st('guideline', 'mlo: S. 43', 'Kein Präparat ohne Histologie, auch nicht beim vermeintlichen Blutbläschen.', 'Kan kabarcığı sanılsa bile hiçbir parça histolojisiz atılmaz.', 'No specimen without histology, not even from a supposed blood blister.'),
+      st('interpretation', 'pvh: S. 271, 289 | mlo: S. 43', 'Kein Präparat ohne Histologie, auch nicht beim vermeintlichen Blutbläschen.', 'Kan kabarcığı sanılsa bile hiçbir parça histolojisiz atılmaz.', 'No specimen without histology, not even from a supposed blood blister.'),
       st('interpretation', '', 'Den Befundtermin schon bei der Operation vereinbaren, damit die Diagnose nicht telefonisch zwischen zwei Busfahrten ankommt.', 'Sonuç randevusu ameliyat günü verilir ki tanı iki sefer arasında telefonda öğrenilmesin.', 'Book the results visit at the time of surgery, so the diagnosis does not arrive by phone between two bus runs.')
     ],
     followup: st('guideline', 'mlo: S. 182', 'Für Stadium IB bis IIB: körperliche Untersuchung in den Jahren 1 bis 3 alle 3 Monate, dann 6-monatlich, dazu Lymphknotensonografie alle 6 Monate in den ersten 3 Jahren. Das gilt nur mit Wächterbefund, ohne ihn wird wie im Stadium IIC kontrolliert.', 'Evre IB ila IIB için 1 ila 3. yıllarda 3 ayda bir muayene, sonra 6 ayda bir, ilk 3 yıl 6 ayda bir lenf nodu ultrasonu. Bu yalnız bekçi nod sonucu varken geçerlidir, yoksa evre IIC’deki gibi izlenir.', 'For stage IB to IIB: examination every 3 months in years 1 to 3, then 6-monthly, plus node ultrasound every 6 months in the first 3 years. This applies only with a sentinel result, without it follow-up is as in stage IIC.'),
@@ -15725,7 +15728,7 @@ const exported = visit({
     medication: st('interpretation', '', 'Salicylsäure löst Hornhaut. Sie hat den Tumor nicht verursacht, aber sieben Monate lang so aussehen lassen, als werde etwas behandelt.', 'Salisilik asit nasırı çözer. Tümöre neden olmadı ama yedi ay boyunca bir şey tedavi ediliyormuş izlenimi verdi.', 'Salicylic acid dissolves callus. It did not cause the tumour, but for seven months it made it look as if something was being treated.'),
     safety: [
       st('interpretation', 'acr: 6. Conclusions', 'Eine Stelle am Fuß, die trotz Behandlung nach wenigen Wochen nicht heilt, wird biopsiert.', 'Ayakta tedaviye karşın birkaç haftada iyileşmeyen yerden biyopsi alınır.', 'A site on the foot that does not heal within a few weeks of treatment is biopsied.'),
-      st('guideline', 'mlo: S. 43', 'Teilbiopsie immer als solche kennzeichnen, mit Skizze und Gesamtgröße.', 'Kısmi biyopsi her zaman çizim ve toplam boyutla birlikte belirtilir.', 'Always label a partial biopsy as such, with a sketch and the overall size.'),
+      st('guideline', 'pvh: S. 290 | ids: Clinician–pathologist collaboration | mlo: S. 43', 'Teilbiopsie immer als solche kennzeichnen, mit genauer Entnahmestelle, Foto oder Skizze und Gesamtgröße.', 'Kısmi biyopsi her zaman belirtilir. Örneğin tam yeri, fotoğraf veya çizim ve toplam boyut eklenir.', 'Always label a partial biopsy as such, with the exact sampling site, a photograph or sketch and the overall size.'),
       st('interpretation', '', 'Ferse bis zum Eingriff entlasten, bei Rötung, Eiter oder Fieber sofort kommen.', 'Ameliyata kadar topuğa yük vermemeli, kızarıklık, irin veya ateş olursa hemen gelmeli.', 'Keep weight off the heel until surgery, come at once with redness, pus or fever.')
     ],
     followup: st('guideline', 'mlo: S. 182', 'Bestätigt sich Stadium IB, folgen Kontrollen alle 3 Monate in den Jahren 1 bis 3 mit Lymphknotensonografie alle 6 Monate. Fußsohlen und Zehenzwischenräume gehören jedes Mal dazu.', 'Evre IB doğrulanırsa 1 ila 3. yıllarda 3 ayda bir kontrol ve 6 ayda bir lenf nodu ultrasonu yapılır. Her seferinde tabanlara ve parmak aralarına da bakılır.', 'If stage IB holds, reviews follow every 3 months in years 1 to 3 with node ultrasound every 6 months. Soles and toe webs are included each time.'),
@@ -15842,7 +15845,7 @@ const exported = visit({
     medication: null,
     safety: [
       st('guideline', 'rnp: Discussion', 'Jedes entfernte Mal wird histologisch untersucht, und die Patientin erfährt das Ergebnis auch dann, wenn es gut ist.', 'Alınan her ben histolojiye gönderilir, sonuç iyi olsa bile hastaya bildirilir.', 'Every removed mole is examined, and the patient is told the result even when it is good.'),
-      st('interpretation', 'rnc: Abstract', 'Früher wiederkommen, wenn Farbe außerhalb der Narbe erscheint, ein Knoten wächst oder es blutet.', 'Renk izin dışına çıkarsa, yumru büyürse veya kanarsa daha erken gelinmeli.', 'Come back sooner if colour appears outside the scar, a lump grows or it bleeds.'),
+      st('interpretation', 'rnp: Discussion | rnv: DISCUSSION | rnc: Abstract', 'Früher wiederkommen, wenn Farbe außerhalb der Narbe erscheint, ein Knoten wächst oder es blutet.', 'Renk izin dışına çıkarsa, yumru büyürse veya kanarsa daha erken gelinmeli.', 'Come back sooner if colour appears outside the scar, a lump grows or it bleeds.'),
       st('guideline', 'rnv: DISCUSSION', 'Wird die Narbe doch entfernt, steht der Voreingriff samt Erstbefund auf dem Begleitschein.', 'İz yine de çıkarılırsa önceki girişim ve ilk rapor istek formuna yazılır.', 'If the scar is removed after all, the earlier procedure and first report go on the request form.')
     ],
     followup: st('interpretation', 'mlo: S. 38', 'Bildvergleich nach 3 Monaten, danach genügt die normale Vorsorge. Sie bekommt den Befund aus Wien in Kopie.', '3 ay sonra görüntü karşılaştırması, sonrasında olağan kontrol yeter. Viyana raporunun kopyası kendisine verilir.', 'Image comparison after 3 months, after that routine checks are enough. She receives a copy of the report from Vienna.'),
@@ -16290,7 +16293,7 @@ const exported = visit({
     exam: st('guideline', 'pbd: Clinical Evaluation', 'In der Studie waren rund 60 % flach, 70 % schuppend und 90 % asymmetrisch. Das Zusammentreffen zählt, nicht ein einzelnes Zeichen.', 'Çalışmada yaklaşık %60’ı düz, %70’i pullu, %90’ı asimetrikti. Önemli olan tek bulgu değil, birlikte bulunmalarıdır.', 'In the study about 60% were flat, 70% scaly and 90% asymmetrical. What counts is the combination, not a single sign.'),
     medication: st('guideline', 'akd: S. 207', 'Azathioprin dämpft die Abwehr und macht aus einem lokalen Befund einen, der dichter kontrolliert wird. Ob eine andere Darmtherapie möglich ist, entscheidet die Gastroenterologie.', 'Azatioprin savunmayı baskılar, yerel bir bulguyu daha sık izlenmesi gereken bir bulguya dönüştürür. Bağırsak için başka tedavinin olup olmadığına gastroenteroloji karar verir.', 'Azathioprine dampens immunity and turns a local finding into one that is checked more closely. Gastroenterology decides whether another bowel treatment is possible.'),
     safety: [
-      st('guideline', 'las: Abstract', 'Kein Laser auf eine unklare pigmentierte Stelle, auch nicht zur Probe.', 'Belirsiz pigmentli yere deneme için bile lazer yapılmaz.', 'No laser on an unclear pigmented lesion, not even as a trial.'),
+      st('guideline', 'lam: 3.2.3. Nd:YAG Laser (1064 nm) | las: Abstract', 'Kein Laser auf eine unklare pigmentierte Stelle, auch nicht zur Probe.', 'Belirsiz pigmentli yere deneme için bile lazer yapılmaz.', 'No laser on an unclear pigmented lesion, not even as a trial.'),
       st('guideline', 'akd: S. 207', 'Azathioprin nicht eigenmächtig absetzen, aber die behandelnde Praxis über den Befund informieren.', 'Azatioprin kendi başına bırakılmaz, ilacı yazan hekime sonuç bildirilir.', 'Do not stop azathioprine on your own, but inform the prescribing practice of the finding.'),
       st('interpretation', 'akd: S. 54', 'Knoten, Schmerz, Blutung oder Verhärtung im Herd heißen neue Biopsie, denn dann könnte er invasiv geworden sein.', 'Odakta yumru, ağrı, kanama veya sertlik yeni biyopsi demektir, invaziv hale gelmiş olabilir.', 'A lump, pain, bleeding or induration in the lesion means a new biopsy, as it may have become invasive.')
     ],
@@ -16728,7 +16731,7 @@ const exported = visit({
     exam: st('guideline', 'skd: Abstract', 'Furchen, Wülste, Hornzysten und Haarnadelgefäße mit hellem Hof kamen zusammen vor. Das aufgeweichte Krustenstück machte den Blick erst möglich.', 'Oluklar, sırtlar, keratin kistleri ve açık haleli firkete damarlar birlikteydi. Kabuk yumuşatılınca ancak görülebildi.', 'Furrows, ridges, horn cysts and hairpin vessels with a pale halo appeared together. Only soaking off the crust made them visible.'),
     medication: null,
     safety: [
-      st('guideline', 'las: Abstract', 'Kein Laser ohne Diagnose. Zweifel an einem Fleck heißt Gewebe von diesem Fleck.', 'Tanı yoksa lazer yok. Bir lekeden kuşku duyuluyorsa o lekeden doku alınır.', 'No laser without a diagnosis. Doubt about a spot means tissue from that spot.'),
+      st('guideline', 'ids: Laser therapy | lam: 3.2.3. Nd:YAG Laser (1064 nm) | las: Abstract', 'Kein Laser ohne Diagnose. Zweifel an einem Fleck heißt Gewebe von diesem Fleck.', 'Tanı yoksa lazer yok. Bir lekeden kuşku duyuluyorsa o lekeden doku alınır.', 'No laser without a diagnosis. Doubt about a spot means tissue from that spot.'),
       st('guideline', 'esm: Diagnosis and Pathology/Molecular Biology', 'Lässt die Dermatoskopie an ein Melanom denken, wird nicht flach abgetragen, sondern möglichst vollständig mit kleinem Abstand exzidiert. Ginge das nur mit aufwendiger Deckung, ist eine Teilbiopsie vertretbar.', 'Dermoskopi melanomu düşündürüyorsa yüzeyden alınmaz, olabildiğince tümüyle ve küçük bir sınırla çıkarılır. Bu ancak büyük bir onarımla mümkünse kısmi biyopsi savunulabilir.', 'If dermoscopy raises the question of melanoma, do not shave but excise as completely as possible with a small margin. If that would need major reconstruction, a partial biopsy is defensible.'),
       st('interpretation', '', 'Mehrere Proben immer in getrennten, beschrifteten Gefäßen und mit Lageskizze.', 'Birden fazla örnek hep ayrı, etiketli kaplarda ve yer çizimiyle gönderilir.', 'Always send several samples in separate labelled pots with a body sketch.')
     ],
@@ -16836,7 +16839,7 @@ const exported = visit({
     exam: st('interpretation', 'afx: Abstract', 'Derbheit in der Tiefe war der klinische Hinweis, den das Schabsel nicht liefern konnte.', 'Derindeki sertlik, kazıntının veremeyeceği klinik ipucuydu.', 'Firmness in the depth was the clinical clue the scrapings could not provide.'),
     medication: null,
     safety: [
-      st('interpretation', 'afo: Abstract', 'Keine Kürettage bei einem rasch wachsenden Knoten auf lichtgeschädigter Kopfhaut.', 'Güneş hasarlı saçlı deride hızla büyüyen nodüle küretaj yapılmaz.', 'No curettage for a fast-growing lump on a sun-damaged scalp.'),
+      st('interpretation', 'afc: Histopathology | afx: Abstract | afo: Abstract', 'Keine Kürettage bei einem rasch wachsenden Knoten auf lichtgeschädigter Kopfhaut.', 'Güneş hasarlı saçlı deride hızla büyüyen nodüle küretaj yapılmaz.', 'No curettage for a fast-growing lump on a sun-damaged scalp.'),
       st('guideline', 'mcs: Abstract | akd: S. 215', 'Kein Lappen und kein Transplantat, solange der Rand nicht beurteilt ist.', 'Sınır değerlendirilmeden flep veya greft yapılmaz.', 'No flap or graft until the margin has been assessed.'),
       st('interpretation', '', 'Schrittmacher auf jeden Anmeldebogen, bipolare Blutstillung vorbereiten.', 'Kalp pili her forma yazılır, bipolar koter hazırlanır.', 'Pacemaker on every booking form, prepare bipolar cautery.')
     ],
@@ -16950,8 +16953,8 @@ const exported = visit({
     exam: st('interpretation', 'dfs: Abstract', 'Gesehen wurden drei Buckel, getastet eine Platte von 46 mm. Der Tumor ist die Platte.', 'Gözle üç yumru görüldü, elle 46 mm’lik plak bulundu. Tümör, plağın kendisidir.', 'Three bumps were seen, a plate of 46 mm was felt. The tumour is the plate.'),
     medication: st('interpretation', '', 'Fünf Injektionen ohne Wirkung sind ein diagnostischer Test, der negativ ausfiel. Spätestens nach der zweiten hätte die Diagnose überprüft werden müssen.', 'Etkisiz beş iğne, sonucu negatif çıkmış bir tanı testidir. En geç ikincisinden sonra tanı gözden geçirilmeliydi.', 'Five injections without effect are a diagnostic test that came back negative. After the second at the latest, the diagnosis should have been checked.'),
     safety: [
-      st('interpretation', 'dfs: Abstract', 'Keine weitere Injektion in eine Narbe ohne Auslöser, bevor Gewebe aus der Tiefe vorliegt.', 'Nedeni olmayan ize, derinden doku görülmeden bir iğne daha yapılmaz.', 'No further injection into a scar without a trigger until tissue from the depth is available.'),
-      st('guideline', 'dfs: Abstract', 'Im Befund nach dem fibrosarkomatösen Anteil suchen. Fehlt die Aussage, nachfragen.', 'Raporda fibrosarkomatöz bölüm aranır. Belirtilmemişse sorulur.', 'Look for the fibrosarcomatous component in the report. If it is not mentioned, ask.'),
+      st('interpretation', 'dfr: 5. Clinical and Imaging Evaluation | dfu: 2.5. Differential Diagnosis | dfs: Abstract', 'Keine weitere Injektion in eine Narbe ohne Auslöser, bevor Gewebe aus der Tiefe vorliegt.', 'Nedeni olmayan ize, derinden doku görülmeden bir iğne daha yapılmaz.', 'No further injection into a scar without a trigger until tissue from the depth is available.'),
+      st('guideline', 'dfr: 5. Clinical and Imaging Evaluation | dfs: Abstract', 'Im Befund nach dem fibrosarkomatösen Anteil suchen. Fehlt die Aussage, nachfragen.', 'Raporda fibrosarkomatöz bölüm aranır. Belirtilmemişse sorulur.', 'Look for the fibrosarcomatous component in the report. If it is not mentioned, ask.'),
       st('interpretation', '', 'Tastgrenze und Knoten vor jeder Gewebeentnahme fotografieren, möglichst mit Arm in zwei Stellungen.', 'Her örnekten önce ele gelen sınır ve nodüller fotoğraflanır, olabilirse kol iki ayrı konumdayken.', 'Photograph the palpable edge and nodules before any sampling, ideally with the arm in two positions.')
     ],
     followup: st('interpretation', 'dfs: Abstract', 'Langfristig, mit Abtasten der Narbe, da Rückfälle spät auftreten können. Das genaue Intervall legt das Zentrum fest, weil hier nur die Zusammenfassung der Leitlinie gelesen wurde.', 'İz yoklanarak uzun süreli izlem, çünkü nüks geç ortaya çıkabilir. Burada kılavuzun yalnız özeti okunduğundan kesin aralığı merkez belirler.', 'Long term, palpating the scar, because recurrence can come late. The centre sets the exact interval, as only the guideline’s abstract was read here.'),
@@ -17165,7 +17168,7 @@ const exported = visit({
     medication: null,
     safety: [
       st('guideline', 'mip: Risk factors and mechanisms of pregnancy-associated melanoma', 'Ein verdächtiger Nävus wird in jedem Trimenon abgeklärt und nicht bis nach der Geburt verschoben.', 'Şüpheli ben her trimesterde incelenir, doğum sonrasına bırakılmaz.', 'A suspicious mole is assessed in any trimester and not postponed until after birth.'),
-      st('guideline', 'dsp: Abstract', 'Betäubung, Antiseptik, Schmerzmittel und Lagerung vorher auf die Schwangerschaft abstimmen.', 'Anestezi, antiseptik, ağrı kesici ve yatış biçimi hamileliğe göre önceden ayarlanır.', 'Adapt anaesthetic, antiseptic, painkiller and positioning to pregnancy beforehand.'),
+      st('guideline', 'fili: S. 1, 3 | fioc: S. 1 | fiib: S. 2, 6 | fipa: S. 4 | prc: PHYSIOLOGICAL SKIN CHANGES IN PREGNANCY | dsp: Abstract', 'Betäubung, Antiseptik, Schmerzmittel und Lagerung vorher auf die Schwangerschaft abstimmen. Lidocain nur wenn nötig und in kleinerer Dosis. Ibuprofen ist im letzten Drittel kontraindiziert und vorher nur gedacht, wenn es unbedingt nötig ist. Paracetamol so niedrig und so kurz wie möglich. Ab etwa Woche 20 nach links lagern, damit die Gebärmutter nicht auf die großen Gefäße drückt.', 'Anestezi, antiseptik, ağrı kesici ve yatış biçimi hamileliğe göre önceden ayarlanır. Lidokain yalnız gerekliyse ve daha düşük dozda verilir. İbuprofen son üç ayda kontrendikedir, öncesinde de yalnız mutlaka gerekiyorsa verilir. Parasetamol en düşük dozda ve en kısa süre kullanılır. Yaklaşık 20. haftadan sonra rahmin büyük damarlara basmaması için hasta sola yatırılır.', 'Adapt anaesthetic, antiseptic, painkiller and positioning to pregnancy beforehand. Lidocaine only if needed and at a lower dose. Ibuprofen is contraindicated in the last trimester and before that only meant for use if strictly needed. Paracetamol as low and as short as possible. From about week 20 position the patient to the left, so that the uterus does not press on the large vessels.'),
       st('interpretation', '', 'Bei Wehen, Blutung oder Kreislaufproblemen nach dem Eingriff zuerst die Geburtshilfe anrufen, nicht die Hautpraxis.', 'Girişimden sonra kasılma, kanama veya bayılma hissi olursa önce kadın doğum aranır, dermatoloji değil.', 'With contractions, bleeding or faintness after the procedure, call obstetrics first, not dermatology.')
     ],
     followup: st('interpretation', 'npd: Discussion', 'Bildvergleich der Nävi am Bauch einige Monate nach der Geburt. Sonst normale Hautvorsorge.', 'Doğumdan birkaç ay sonra karındaki benlerin görüntüleri karşılaştırılır. Bunun dışında olağan deri kontrolü.', 'Compare images of the belly moles a few months after birth. Otherwise routine skin checks.'),
@@ -17178,7 +17181,7 @@ const exported = visit({
     ]
   },
   gaps: [
-    t('Wirkstoff, Höchstdosis und Adrenalinzusatz der Lokalanästhesie in der Schwangerschaft werden hier nicht beziffert, weil nur eine Zusammenfassung gelesen wurde.', 'Hamilelikte lokal anestezik ilacı, en yüksek dozu ve adrenalin katkısı burada sayıyla verilmedi, çünkü yalnız özet okundu.', 'Agent, maximum dose and adrenaline for local anaesthesia in pregnancy are not quantified here, because only an abstract was read.')
+    t('Höchstdosis und Adrenalinzusatz der Lokalanästhesie in der Schwangerschaft werden hier nicht beziffert. Die Fachinformation verlangt bei Schwangeren kleinere Dosen, nennt aber keine eigene Zahl. Zur Dermatochirurgie in der Schwangerschaft wurde die deutsche Übersicht nur als Zusammenfassung gelesen.', 'Hamilelikte lokal anestezinin en yüksek dozu ve adrenalin katkısı burada sayıyla verilmedi. Ürün bilgisi hamilelerde daha düşük doz ister ama ayrı bir sayı belirtmez. Hamilelikte dermatolojik cerrahiyle ilgili Almanca derlemenin yalnız özeti okundu.', 'Maximum dose and adrenaline for local anaesthesia in pregnancy are not quantified here. The product information asks for lower doses in pregnancy but gives no separate figure. The German review on dermatologic surgery in pregnancy was read only as an abstract.')
   ]
 })
 return { default: exported }
@@ -17394,7 +17397,7 @@ const exported = visit({
     safety: [
       st('guideline', 'lmw: Literature Review on Bridging Therapy', 'Nach einem Koronarstent wird kein Plättchenhemmer ohne kardiologische Absprache pausiert. Fehlt eine Tablette, noch am selben Tag die Kardiologie anrufen.', 'Koroner stentten sonra kardiyolojiye danışılmadan hiçbir trombosit ilacına ara verilmez. Tablet atlanmışsa kardiyoloji aynı gün aranır.', 'After a coronary stent no antiplatelet drug is paused without agreement from cardiology. If a tablet was missed, phone cardiology the same day.'),
       st('interpretation', '', 'Brustschmerz, Atemnot oder kalter Schweiß in den nächsten Tagen: sofort 112, nicht die Praxis.', 'Önümüzdeki günlerde göğüs ağrısı, nefes darlığı veya soğuk terleme olursa muayenehane değil hemen 112 aranır.', 'Chest pain, breathlessness or cold sweat in the coming days: call 112 at once, not the practice.'),
-      st('interpretation', 'atp: Abstract | dpb: Abstract', 'Eine doppelte Plättchenhemmung kann das Blutungsrisiko erhöhen. Primärer Wundverschluss, sorgfältige Blutstillung und Druckverband helfen, dieses Risiko zu senken.', 'İkili antiagregan tedavisi kanama riskini artırabilir. Primer kapatma, dikkatli hemostaz ve baskılı pansuman bu riski azaltmaya yardımcı olur.', 'Dual antiplatelet therapy can raise the risk of bleeding. Primary closure, careful haemostasis and a pressure dressing help to lower this risk.')
+      st('interpretation', 'ficl: S. 3 | bun: Intraoperative management of hemorrhage | bun: Bandaging the surgical site | atp: Abstract | dpb: Abstract', 'Eine doppelte Plättchenhemmung kann das Blutungsrisiko erhöhen. Primärer Wundverschluss, sorgfältige Blutstillung und Druckverband helfen, dieses Risiko zu senken.', 'İkili antiagregan tedavisi kanama riskini artırabilir. Primer kapatma, dikkatli hemostaz ve baskılı pansuman bu riski azaltmaya yardımcı olur.', 'Dual antiplatelet therapy can raise the risk of bleeding. Primary closure, careful haemostasis and a pressure dressing help to lower this risk.')
     ],
     followup: st('interpretation', 'bcs: FOLLOW‐UP | aso: Kombinationstherapie', 'Bis zur Monotherapie engmaschig klinisch und dermatoskopisch kontrollieren. In Monat 3 nach dem Stent bewerten Dermatologie und Kardiologie neu, ohne festen Operationstermin. Wächst etwas oder ändert sich die Narbe, früher handeln. Nach der Nachexzision Kontrolle nach 6 Monaten, danach jährlich.', 'Tek ilaca geçişe dek klinik ve dermoskopik yakın takip yapılır. Stentten sonraki 3. ayda dermatoloji ve kardiyoloji yeniden değerlendirir, bu kesin bir ameliyat tarihi değildir. Büyüme olursa veya iz değişirse daha erken davranılır. Yeniden eksizyondan 6 ay sonra, ardından yılda bir kontrol yapılır.', 'Close clinical and dermoscopic checks until monotherapy. In month 3 after the stent dermatology and cardiology reassess, without a fixed date for surgery. If something grows or the scar changes, act earlier. After re-excision review at 6 months, then yearly.'),
     changes: st('guideline', 'bcs: RISK STRATIFICATION | bcs: Microscopically controlled surgery', 'An der Nase oder mit infiltrativem Subtyp wäre die randkontrollierte Operation bald nötig, auch unter beiden Mitteln.', 'Burunda veya infiltratif tipte sınır kontrollü ameliyat, iki ilaç sürerken bile, kısa sürede gerekirdi.', 'On the nose or with an infiltrative subtype margin-controlled surgery would be needed soon, even on both drugs.'),
@@ -17443,7 +17446,7 @@ const publications = {
   afx: abs('S1-Leitlinie atypisches Fibroxanthom und pleomorphes dermales Sarkom, Update', 'JDDG', '2026', 42908391, ''),
   afo: abs('S1-Leitlinie atypisches Fibroxanthom und pleomorphes dermales Sarkom', 'JDDG', '2022', 35099104, ''),
   mcs: abs('S1-Leitlinie mikroskopisch kontrollierte Chirurgie', 'JDDG', '2022', 36448272, ''),
-  las: abs('S2k-Leitlinie Lasertherapie der Haut', 'JDDG', '2022', 36098675, ''),
+  las: abs('S2k-Leitlinie Lasertherapie der Haut · AWMF 013-095', 'JDDG', '2022', 36098675, '10.1111/ddg.14879', ', valid to 2027-01-10'),
   ids: open('PMC13613359', 'International Dermoscopy Society consensus on lentigo maligna', 'J Eur Acad Dermatol Venereol', '2026', 41854120, '10.1111/jdv.70406'),
   lmp: abs('Dermoscopic clues, facial lentigo maligna or pigmented actinic keratosis', 'Br J Dermatol', '2016', 26784739, '10.1111/bjd.14355'),
   bio: abs('Impact of partial biopsy on histopathologic diagnosis of melanoma', 'Arch Dermatol', '2010', 20231492, '10.1001/archdermatol.2010.14'),
@@ -17458,6 +17461,17 @@ const publications = {
   acn: { title: 'Acral melanocytic neoplasms, review of acral nevus and acral melanoma · Dermatopathology · PMID 35997352', version: '2022', url: pmc(9397077), doi: '10.3390/dermatopathology9030035', read: 'full' },
   rnc: abs('Recurrent naevi and recurrent melanomas, dermoscopy and confocal microscopy', 'Br J Dermatol', '2011', 21410674, '10.1111/j.1365-2133.2011.10310.x'),
   rnv: open(5595602, 'The recurrent nevus phenomenon', 'An Bras Dermatol', '2017', 28954104, '10.1590/abd1806-4841.20176190'),
+  pvh: { title: 'S3-Leitlinie Prävention von Hautkrebs · AWMF 032-052OL', version: 'Version 3.0, 10/2026, valid to 2031-10-31', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/032-052OLl_S3_Praevention-Hautkrebs_2026-11_kl.pdf', read: 'pages' },
+  dfr: open('PMC7355835', 'Dermatofibrosarcoma protuberans, update on diagnosis and treatment', 'J Clin Med', '2020', 32516921, '10.3390/jcm9061752'),
+  dfu: open('PMC11430793', 'Dermatofibrosarcoma protuberans, updated review of the literature', 'Cancers (Basel)', '2024', 39335097, '10.3390/cancers16183124'),
+  afc: open('PMC13721849', 'Atypical fibroxanthoma as a rapidly enlarging tender papule, case report', 'JMIR Dermatol', '2026', 42961453, '10.2196/84550'),
+  lam: open('PMC13205114', 'Laser modalities in melanoma management, critical analysis', 'Cancers (Basel)', '2026', 42193029, '10.3390/cancers18101672'),
+  prc: open('PMC9364454', 'Dermatologic and cosmetic procedures in pregnancy, review', 'J Cutan Aesthet Surg', '2022', 35965909, '10.4103/jcas.jcas_226_20'),
+  fili: { title: 'Fachinformation Lidocain 1 %/2 % Injektionslösung (Xylocain)', version: 'Stand 07/2022', url: 'https://www.fachinfo.de/fi/pdf/004674', read: 'pages' },
+  fioc: { title: 'Fachinformation Octenidin, Phenoxyethanol (octenisept) · Schülke & Mayr', version: 'Stand 04/2026', url: 'https://www.fachinfo.de/fi/pdf/004267', read: 'pages' },
+  fiib: { title: 'Fachinformation Ibuprofen 400 mg Filmtabletten · ratiopharm', version: 'Stand 06/2026', url: 'https://www.fachinfo.de/fi/pdf/014937', read: 'pages' },
+  fipa: { title: 'Fachinformation Paracetamol 500 mg Brausetabletten · ratiopharm', version: 'Stand 12/2024', url: 'https://www.fachinfo.de/fi/pdf/010657', read: 'pages' },
+  ficl: { title: 'Fachinformation Clopidogrel 75 mg Filmtabletten · AbZ-Pharma', version: 'Stand 05/2023', url: 'https://www.fachinfo.de/fi/pdf/012021', read: 'pages' },
   rnp: { title: 'Recurrent nevus phenomenon from shave excision · JAAD Case Rep', version: '2023', url: pmc(11261714), doi: '10.1016/j.jdcr.2023.09.009', read: 'full' },
   spz: open(10378405, 'Paediatric spitzoid neoplasms, 255 lesions', 'Diagnostics', '2023', 37510125, '10.3390/diagnostics13142380'),
   spc: abs('Spitz nevi and other spitzoid neoplasms in children', 'Pediatr Dermatol', '2017', 27874206, '10.1111/pde.13025'),
@@ -17651,9 +17665,9 @@ const exported = visit({
     exam: st('interpretation', 'cleg: Kap. 3, Tab. 3, 5.1', 'Auf dunkler Haut wirkt der aktive Rand eher violett-braun als rot, das Zentrum depigmentiert. Entscheidend waren die fehlenden Follikelöffnungen und die Pfröpfe in der Ohrmuschel.', 'Koyu tende etkin kenar kırmızıdan çok mor-kahverengi, orta ise renksiz görünür. Belirleyici olan kayıp folikül ağızları ve kulak kepçesindeki tıkaçlardı.', 'On dark skin the active rim looks violet-brown rather than red and the centre depigmented. The missing follicular openings and the plugs in the concha were decisive.'),
     medication: st('guideline', 'sleg: S. 89, 95 | cleg: Kap. 6.2.1; Kap. 6.2.3, 6.2.4', 'Terbinafin war ohne Erregernachweis nicht begründet. Hydroxychloroquin wird nach Gewicht dosiert, die Quellen nennen verschiedene Obergrenzen. Über die Wirkung entscheidet man nach 3 bis spätestens 6 Monaten.', 'Etken gösterilmeden terbinafin için gerekçe yoktu. Hidroksiklorokin kiloya göre verilir, kaynaklar farklı üst sınırlar bildirir. Etkisine 3, en geç 6 ay sonra karar verilir.', 'Without an organism there was no basis for terbinafine. Hydroxychloroquine is dosed by weight, and the sources give different upper limits. Its effect is judged after 3 and no later than 6 months.'),
     safety: [
-      st('interpretation', 'cleg: Kap. 3.3; Kap. 4.1, Tab. 7', 'Atemnot, Brustschmerz beim Atmen oder Fieber noch am selben Tag ärztlich abklären lassen. Geschwollene Beine, schäumender Urin oder geschwollene Gelenke innerhalb weniger Tage zeigen.', 'Nefes darlığı, nefes alırken göğüs ağrısı veya ateş aynı gün hekime gösterilir. Bacakta şişlik, köpüklü idrar veya eklem şişmesinde birkaç gün içinde başvurulur.', 'Have breathlessness, chest pain on breathing or fever assessed by a doctor the same day. Show swollen legs, foamy urine or swollen joints within a few days.'),
+      st('interpretation', 'sleg: S. 87, 93, 94 | cleg: Kap. 3.3; Kap. 4.1, Tab. 7', 'Atemnot, Brustschmerz beim Atmen oder Fieber noch am selben Tag ärztlich abklären lassen. Geschwollene Beine, schäumender Urin oder geschwollene Gelenke innerhalb weniger Tage zeigen.', 'Nefes darlığı, nefes alırken göğüs ağrısı veya ateş aynı gün hekime gösterilir. Bacakta şişlik, köpüklü idrar veya eklem şişmesinde birkaç gün içinde başvurulur.', 'Have breathlessness, chest pain on breathing or fever assessed by a doctor the same day. Show swollen legs, foamy urine or swollen joints within a few days.'),
       st('guideline', 'sleg: S. 89', 'Unter Hydroxychloroquin findet die erste Augenkontrolle in den ersten 6 Monaten statt, bei Nierenschwäche, Makulopathie oder Tamoxifen danach jedes Jahr. Neue Sehstörungen sofort melden.', 'Hidroksiklorokin alırken ilk göz kontrolü ilk 6 ay içinde yapılır, böbrek yetersizliği, makulopati veya tamoksifen varsa sonra her yıl yinelenir. Yeni görme sorunu hemen bildirilmelidir.', 'On hydroxychloroquine the first eye check takes place within the first 6 months, then every year with kidney impairment, maculopathy or tamoxifen. Report new visual problems at once.'),
-      st('guideline', 'cleg: Kap. 3, Tab. 3, 5.1', 'Ein neuer fester oder blutender Knoten in der Narbe wird zeitnah untersucht.', 'İz içinde yeni sert veya kanayan bir nodül kısa sürede incelenmelidir.', 'A new firm or bleeding nodule in the scar needs prompt examination.')
+      st('guideline', 'dsc: Tab. 1 | cleg: Kap. 3, Tab. 3, 5.1', 'Ein neuer fester oder blutender Knoten in der Narbe wird zeitnah untersucht.', 'İz içinde yeni sert veya kanayan bir nodül kısa sürede incelenmelidir.', 'A new firm or bleeding nodule in the scar needs prompt examination.')
     ],
     followup: st('interpretation', 'cleg: Kap. 6.2.3, 6.2.4; Kap. 4.1, Tab. 7', 'Rand alle 6 bis 8 Wochen messen und fotografieren, bis er ruhig ist. Blutbild, Urin und Blutdruck im Verlauf, zunächst nach 3 Monaten.', 'Kenar sakinleşene kadar 6 ila 8 haftada bir ölçülüp fotoğraflanır. Kan sayımı, idrar ve tansiyon izlenir, ilki 3 ay sonra.', 'Measure and photograph the rim every 6 to 8 weeks until it is quiet. Follow blood count, urine and blood pressure, first after 3 months.'),
     changes: st('guideline', 'cleg: Kap. 3, Tab. 3, 5.1; Kap. 4.1, Tab. 7', 'Herde auch am Rumpf, Antikörper gegen dsDNA, Eiweiß im Urin oder Gelenkschwellungen hätten sofort eine rheumatologische und nephrologische Abklärung bedeutet.', 'Gövdede de lezyon, dsDNA antikoru, idrarda protein veya eklem şişliği olsaydı hemen romatoloji ve nefroloji değerlendirmesi gerekirdi.', 'Lesions on the trunk as well, antibodies to dsDNA, protein in the urine or swollen joints would have meant immediate rheumatology and nephrology work-up.'),
@@ -20443,6 +20457,7 @@ const pmc = n => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${n}/`, pm = n => `ht
 const awmf = f => 'https://register.awmf.org/assets/' + f
 const publications = {
   cleg: { title: 'S2k · Kutaner Lupus erythematodes · AWMF 013-060', version: '2020-03-25, extended, valid to 2025-03-24', url: awmf('guideline_bkp/013-060l_S2k_Kutaner_Lupus_erythematodes_2020-06-verlaengert.pdf') },
+  dsc: { title: 'Squamous cell carcinoma arising within discoid lupus lesions, systematic review · JAAD Int · DOI 10.1016/j.jdin.2020.10.001', version: '2021', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8362320/' },
   cler: { title: 'Cutaneous lupus erythematosus, update on pathogenesis and therapy · Am J Clin Dermatol · PMID 37140884', version: '2023', url: pmc(10157137) },
     sleg: { title: 'S3 · Systemischer Lupus erythematodes mit sekundärem Antiphospholipidsyndrom, Version 1.2 · AWMF 060-008 · Z Rheumatol 2025, 84 Suppl 3, S83 bis S111 · PMID 41196308', version: '2025, valid to 2030-03-31', url: 'https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf' },
   mda: { title: 'Dermatomyositis with anti-MDA5 antibodies, clinical features, pathogenesis and therapies · Front Immunol · PMID 34745149', version: '2021', url: pmc(8564476) },
@@ -27211,6 +27226,10 @@ const exported = {
         },
         basis: "guideline",
         refs: [
+          [
+            "hzo",
+            "Vision impairment, importance of early diagnosis and referral"
+          ],
           [
             "zoster",
             "Zoster ophthalmicus"
@@ -33987,6 +34006,12 @@ const publications = {
     url: 'https://register.awmf.org/de/leitlinien/detail/ll/013-023.html',
     section: 'Zoster ophthalmicus'
   },
+  hzo: {
+    title: 'Herpes zoster ophthalmicus, presentation, complications, treatment and prevention · Infect Dis Ther · PMC11219696',
+    version: '2024',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11219696/',
+    section: 'Vision impairment, importance of early diagnosis and referral'
+  },
   zosterj: {
     title: 'S2k Zoster guideline, JDDG German text',
     version: '2020',
@@ -34115,7 +34140,7 @@ const matrix = {
   'sim-893': ['leish', 'leishwho'],
   'sim-894': ['scab', 'scabll', 'ifsg34', 'rkiwz'],
   'sim-895': ['syph', 'syphrki', 'csdnote'],
-  'sim-896': ['zoster', 'zosterj', 'fiaci'],
+  'sim-896': ['zoster', 'hzo', 'zosterj', 'fiaci'],
   'sim-897': ['indo', 'ecdc', 'tinea', 'cap'],
   'sim-898': ['mpox', 'mpoxfd', 'ifsg34', 'rkiwz'],
   'sim-899': ['tb', 'tbfd'],
@@ -35216,6 +35241,10 @@ const publications = {
     title: 'IACS consensus criteria for the diagnosis of scabies', version: '2020',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7687112/'
   },
+  fipred: {
+    title: 'Fachinformation · Prednicarbate 2.5 mg/g cream', version: '2024-05',
+    url: 'https://www.fachinfo.de/fi/pdf/008313'
+  },
   ro: {
     title: 'DDG S2k · Rosazea · AWMF 013-065', version: '3.0, 2022-01-28, valid to 2026-12-31',
     url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf'
@@ -35436,6 +35465,10 @@ const publications = {
     title: 'Fachinformation · Apixaban 5 mg Filmtabletten', version: '2026-05',
     url: 'https://www.fachinfo.de/fi/pdf/026101'
   },
+  esmo: {
+    title: 'ESMO · Cutaneous melanoma, clinical practice guideline · PMID 39550033', version: '2024',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/'
+  },
   melde: {
     title: 'S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL', version: '3.2, 2019-10, valid to 2024-10-31',
     url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Aerzte/Leitlinien/LL_Melanom_Langversion_3.2.pdf'
@@ -35490,6 +35523,7 @@ const publications = {
   nlg: { title: 'DDG S1 · Diagnosis and therapy of necrobiosis lipoidica · JDDG · PMID 41420334', version: '2025-12-19', url: pmc(12968943) },
   zs: { title: 'S2k · Zirkumskripte Sklerodermie · AWMF 013-066', version: '2023-10-12, valid to 2028-10-11', url: 'https://register.awmf.org/assets/guidelines/013-066l_S2k_zirkumskripte_Sklerodermie_2023-11_1.pdf' },
   cle: { title: 'S2k · Kutaner Lupus erythematodes · AWMF 013-060', version: '2020-03-25, extended, valid to 2025-03-24', url: 'https://register.awmf.org/assets/guideline_bkp/013-060l_S2k_Kutaner_Lupus_erythematodes_2020-06-verlaengert.pdf' },
+  sleg: { title: 'S3 · Systemischer Lupus erythematodes mit sekundärem Antiphospholipidsyndrom, Version 1.2 · AWMF 060-008 · Z Rheumatol 2025, 84 Suppl 3, S83 bis S111 · PMID 41196308', version: '2025, valid to 2030-03-31', url: 'https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf' },
   ats: { title: 'ATS · Diagnosis and detection of sarcoidosis · PMID 32293205', version: '2020', url: pmc(7159433) },
   ers: { title: 'ERS · Treatment of sarcoidosis · Eur Respir J · PMID 34140301', version: '2021', url: 'https://lirias.kuleuven.be/retrieve/624683' },
   was: { title: 'WASOG · Corticosteroid therapy for sarcoidosis, position paper · PMID 41207318', version: '2025', url: pmc(13397509) },
@@ -36996,7 +37030,7 @@ const exported = visit({
       ddx(t('Sarkoidose der Haut', 'Deri sarkoidozu', 'Cutaneous sarcoidosis'), st('interpretation', '', 'Braunrote Papeln mit apfelgeleeartigem Ton unter dem Glasspatel, Befall von Gesicht oder Narben, Husten.', 'Lam altında elma jölesi renginde kahverengi kırmızı papüller, yüz veya skar tutulumu, öksürük.', 'Red-brown papules with an apple-jelly tint under the glass slide, face or scar involvement, cough.'))
     ],
     exam: st('conditional', 'uGaGen: Introduction', 'Kratzen ohne Schuppen und ein Rand, der in der Haut sitzt: Diese beiden Handgriffe haben Biopsie und Serologie erspart.', 'Kazıyınca skuam çıkmaması ve deri içinde oturan bir kenar: bu iki hareket biyopsiyi ve serolojiyi gereksiz kıldı.', 'Scraping without scale and an edge that sits within the skin: these two moves spared biopsy and serology.'),
-    medication: st('conditional', 'uGaRev: Abstract', 'Levothyroxin ist nicht die Ursache und bleibt unverändert. Die Schilddrüsenerkrankung gehört zu den beschriebenen Begleitern.', 'Levotiroksin neden değildir, aynı şekilde sürer. Tiroit hastalığı bildirilen eşlikçilerdendir.', 'Levothyroxine is not the cause and stays unchanged. The thyroid disease is one of the described companions.'),
+    medication: st('conditional', 'fiLevo: Abschnitt 4.8 | uGaCc: 3. Results | uGaRev: Abstract', 'Levothyroxin bleibt unverändert. Die Fachinformation führt ein Granuloma anulare nicht als Nebenwirkung auf. Schilddrüsenerkrankungen werden als Begleiter beschrieben, eine Fall-Kontroll-Studie mit 82 Betroffenen fand aber keinen Unterschied bei der Hypothyreose.', 'Levotiroksin aynı şekilde sürer. Ürün bilgisi granüloma anulareyi yan etki olarak saymaz. Tiroit hastalıkları eşlikçi olarak bildirilir, ama 82 hastalık bir vaka kontrol çalışması hipotiroidi açısından fark bulmadı.', 'Levothyroxine stays unchanged. The product information does not list granuloma annulare as an adverse effect. Thyroid disease is described as a companion, but a case-control study with 82 patients found no difference in hypothyroidism.'),
     safety: [
       st('interpretation', '', 'Schmerz, Ulzeration oder ein tiefer, wachsender Knoten sprechen gegen die Diagnose und brauchen Gewebe.', 'Ağrı, ülserleşme veya derin, büyüyen nodül tanıya karşıdır ve doku ister.', 'Pain, ulceration or a deep growing nodule argue against the diagnosis and need tissue.'),
       st('interpretation', '', 'Gefühllose Ringe immer neurologisch prüfen und an Lepra denken, vor allem nach langem Aufenthalt in Endemiegebieten.', 'Duyusuz halkada her zaman nörolojik muayene yapılmalı, özellikle endemik bölgede uzun kalındıysa lepra düşünülmelidir.', 'Always examine numb rings neurologically and think of leprosy, above all after long stays in endemic areas.'),
@@ -38446,7 +38480,7 @@ const exported = visit({
       ddx(t('Warze oder Plattenepithelkarzinom unter dem Nagel', 'Tırnak altında siğil veya skuamöz hücreli karsinom', 'Wart or squamous cell carcinoma under the nail'), st('conditional', 'uLysis: Introduction', 'In einer Serie operativ geklärter Einzelnägel fanden sich bei 22 % Warzen und bei 8 % Plattenepithelkarzinome.', 'Cerrahiyle incelenen tek tırnak serisinde %22 siğil, %8 skuamöz hücreli karsinom bulundu.', 'In a series of surgically examined single nails 22% had warts and 8% squamous cell carcinoma.'))
     ],
     exam: st('conditional', 'uGreenHcw: Introduction', 'Erst ohne Lack und mit gekürztem Nagel war das Bett zu sehen. Dermatoskopie hilft, wenn die Farbe unklar bleibt.', 'Yatak ancak oje silinip tırnak kesilince görüldü. Renk belirsiz kalırsa dermoskopi yardım eder.', 'The bed was visible only without polish and with the nail trimmed. Dermoscopy helps if the colour stays unclear.'),
-    medication: st('guideline', 'uOnyDe: Abstract', 'Ciclopirox-Nagellack 80 mg/g nach 3 Wochen beendet, da kein Pilz nachgewiesen wurde.', 'Mantar gösterilmediği için siklopiroks ojesi 80 mg/g 3 hafta sonra bırakıldı.', 'Ciclopirox nail lacquer 80 mg/g stopped after 3 weeks because no fungus was found.'),
+    medication: st('guideline', 'uOnyS1: S. 18 | fiCiclo: Abschnitt 4.1 | uOnyDe: Abstract', 'Ciclopirox-Nagellack 80 mg/g nach 3 Wochen beendet, da kein Pilz nachgewiesen wurde.', 'Mantar gösterilmediği için siklopiroks ojesi 80 mg/g 3 hafta sonra bırakıldı.', 'Ciclopirox nail lacquer 80 mg/g stopped after 3 weeks because no fungus was found.'),
     safety: [
       st('conditional', 'uGreenHcw: Introduction', 'Schmerz, Eiter, geschwollener Nagelfalz oder Fieber: am selben Tag vorstellen.', 'Ağrı, irin, tırnak kenarında şişlik veya ateşte aynı gün gelin.', 'Pain, pus, a swollen nail fold or fever: come the same day.'),
       st('conditional', 'uGreenHcw: Introduction', 'Kein Kontakt des offenen Nagels mit Wunden oder Kathetern abwehrgeschwächter Menschen.', 'Bu tırnak, bağışıklığı zayıf kişilerin yarasına veya kateterine değmemeli.', 'No contact of this nail with wounds or catheters of people with weak immunity.'),
@@ -39048,6 +39082,8 @@ const publications = {
   uDif: { title: 'Direct immunofluorescence, choosing the biopsy site · Dermatopathology · PMID 38390848', version: '2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10885087/', doi: '10.3390/dermatopathology11010006', read: 'full' },
   uGaGen: { title: 'Generalised granuloma annulare, systematic review of treatment · Australas J Dermatol · PMID 40586485', version: '2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12418146/', doi: '10.1111/ajd.14560', read: 'full' },
   uGaRev: { title: 'Granuloma annulare, updated review · J Am Acad Dermatol · PMID 42320859, abstract only', version: '2026', url: 'https://pubmed.ncbi.nlm.nih.gov/42320859/', doi: '10.1016/j.jaad.2026.06.070', read: 'abstract' },
+  uGaCc: { title: 'Granuloma annulare comorbidities, retrospective case-control study · Medicines (Basel) · PMC7554679', version: '2020', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7554679/', read: 'full' },
+  fiLevo: { title: 'Fachinformation · Levothyroxin 25 bis 200 Mikrogramm Tabletten', version: '2023-06', url: 'https://www.fachinfo.de/fi/pdf/003011', read: 'label' },
   uAnnul: { title: 'Annular lesions mimicking dermatophyte infection, case report with review · Cureus · PMID 32760635', version: '2020', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7392473/', doi: '10.7759/cureus.8935', read: 'full' },
   uAaDx: { title: 'S3-Leitlinie Alopecia areata, Teil 1, Diagnostik · JDDG · PMID 41855094', version: '2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13340965/', doi: '10.1111/ddg.70065x', read: 'full' },
   uAaTx: { title: 'S3-Leitlinie Alopecia areata, Teil 2, Therapie · JDDG · PMID 42076948', version: '2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13435026/', doi: '10.1111/ddg.70130x', read: 'full' },
@@ -39077,6 +39113,8 @@ const publications = {
   uGreenHcw: { title: 'Green nail syndrome in healthcare workers · Indian Dermatol Online J · PMID 39850687', version: '2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11753535/', doi: '10.4103/idoj.idoj_922_23', read: 'full' },
   uLysis: { title: 'Causes of monodactylous onycholysis · Int J Dermatol · PMID 40064603', version: '2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12418902/', doi: '10.1111/ijd.17726', read: 'full' },
   uOnyDe: { title: 'S1-Leitlinie Onychomykose · JDDG · PMID 37212291, abstract only', version: '2023', url: 'https://pubmed.ncbi.nlm.nih.gov/37212291/', doi: '10.1111/ddg.14988', read: 'abstract' },
+  uOnyS1: { title: 'S1-Leitlinie Onychomykose, Kurzfassung · AWMF 013-003', version: '5.1, 2022-05-12, valid to 2027-04-30', url: 'https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-003k_S1_Onychomykose_2022-09_1.pdf', read: 'pages' },
+  fiCiclo: { title: 'Fachinformation · Ciclopirox 80 mg/g Nagellack', version: '2026-04', url: 'https://www.fachinfo.de/fi/pdf/020928', read: 'label' },
   uNumRec: { title: 'International expert recommendations for early-stage nail unit melanoma · JEADV · PMID 42865149, abstract only', version: '2026', url: 'https://pubmed.ncbi.nlm.nih.gov/42865149/', doi: '10.1111/jdv.70790', read: 'abstract' },
   uNumRev: { title: 'Adult and paediatric nail unit melanoma, review · Cells · PMID 36980308', version: '2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10047828/', doi: '10.3390/cells12060964', read: 'full' },
   uSette: { title: 'Mycobacterium marinum infection, published case, source of the illustration · J Venom Anim Toxins · PMID 25806076', version: '2015', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4372314/', doi: '10.1186/s40409-015-0008-9', read: 'full' },
@@ -44989,7 +45027,7 @@ const exported = visit({
       st('interpretation', '', 'Fieber, eine eitrige Wunde oder Gehunfähigkeit ändern die Dringlichkeit.',
         'Ateş, irinli yara veya yürüyememe aciliyeti değiştirir.',
         'Fever, a purulent wound or inability to walk change urgency.'),
-      st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Ein orales Antimykotikum ohne Probe und ohne geklärte Indikation ist bei einem Kind nicht begründet.',
+      st('interpretation', 'tped: Diagnosis and systemic antifungal therapy | fiterb: 4.2 children not recommended | tinea: Microscopy, culture, deep infection and systemic treatment', 'Ein orales Antimykotikum ohne Probe und ohne geklärte Indikation ist bei einem Kind nicht begründet.',
         'Örnek ve net endikasyon olmadan ağızdan antifungal bir çocukta gerekçesizdir.',
         'An oral antifungal without a sample and without a clarified indication is not justified in a child.')
     ],
@@ -46395,7 +46433,7 @@ const exported = visit({
       'Şimdiye dek yalnızca tam adlandırılmamış bir yara merhemi. Sistemik tedavi yapılmamış.',
       'So far only an imprecisely named wound ointment. No systemic treatment had been given.'),
     safety: [
-      st('interpretation', 'sau: Deep infection, culture and systemic treatment', 'Fieber, Lymphstreifen oder rasche Ausbreitung ändern die Dringlichkeit.',
+      st('interpretation', 'nicec: Reassessment and referral | sau: Deep infection, culture and systemic treatment', 'Fieber, Lymphstreifen oder rasche Ausbreitung ändern die Dringlichkeit.',
         'Ateş, lenf çizgisi veya hızlı yayılma aciliyeti değiştirir.',
         'Fever, lymphatic streaks or rapid spread change urgency.'),
       st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Eine unklare Penicillinreaktion muss vor einem Betalaktam geklärt werden. Nachgewiesene schwere Sofortreaktionen auf Penicillin sind eine Gegenanzeige. Leichtere Reaktionen verlangen besondere Vorsicht, kein automatisches Verbot jedes Betalaktams.',
@@ -47562,7 +47600,7 @@ const exported = visit({
     exam: st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Entscheidend sind Knoten und Pusteln neben einem schuppenden Ring ohne Fluktuation.',
       'Belirleyici olan, fluktuasyon olmadan skuamlı halkanın yanındaki nodül ve püstüllerdir.',
       'The decisive findings are nodules and pustules beside a scaly ring without fluctuance.'),
-    medication: st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Mittelstarke Kortisoncreme für 2 Wochen. Der Juckreiz ließ nach, dann kamen Knoten.',
+    medication: st('interpretation', 'tinc: Pathogenesis and clinical features | tinea: Microscopy, culture, deep infection and systemic treatment', 'Mittelstarke Kortisoncreme für 2 Wochen. Der Juckreiz ließ nach, dann kamen Knoten.',
       '2 hafta orta güçlü kortizon kremi. Kaşıntı azaldı, sonra nodüller çıktı.',
       'Medium-strength corticosteroid cream for 2 weeks. Itch lessened, then lumps appeared.'),
     safety: [
@@ -49952,7 +49990,7 @@ const exported = visit({
     q('q02', 'symptoms', 'safety', t('Bluten sie, werden sie wund, oder sind sie hart geworden?', 'Kanıyor mu, yara oluyor mu, yoksa sertleşti mi?', 'Do they bleed, become raw, or have they become hard?'),
       t('Nein.', 'Hayır.', 'No.'),
       'negative', t('Keine Blutung, keine Wunde, keine Verhärtung', 'Kanama yok, yara yok, sertleşme yok', 'No bleeding, no sore, no hardening'),
-      { why: st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Blutung, Ulzeration oder ein derber Befund verlangen eine Gewebeprobe.',
+      { why: st('guideline', 'kst: Anogenital warts, diagnosis | agw: Guidance for the diagnosis of anogenital warts | hpv: Diagnosis, atypical lesions and partner assessment', 'Blutung, Ulzeration oder ein derber Befund verlangen eine Gewebeprobe.',
         'Kanama, ülserasyon veya sert bulgu doku örneği ister.',
         'Bleeding, ulceration or a firm finding require a tissue sample.') }),
     q('q03', 'previous', 'useful', t('Hatten Sie früher schon solche Knötchen?', 'Daha önce böyle kabarıklık oldu mu?', 'Have you had such bumps before?'),
@@ -50075,14 +50113,14 @@ const exported = visit({
     d('d02', 'management', 1, [1, 1], t('Was empfehlen Sie heute?', 'Bugün ne önerirsiniz?', 'What do you recommend today?'), [
       a('a01', 'supported', t('Säure absetzen, klinisch einordnen, STI prüfen, gemeinsam wählen', 'Asidi kesmek, kliniği ve CYBE’yi değerlendirmek, birlikte seçmek', 'Stop the acid, assess clinically, check for STIs, choose together'),
         st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Die Haut muss sich erst beruhigen. Eine einzelne beste Therapie gibt es nicht, die Wahl hängt von Ort, Form und Wunsch ab.', 'Önce derinin yatışması gerekir. Tek bir en iyi tedavi yoktur, seçim yer, biçim ve isteğe bağlıdır.', 'The skin has to settle first. There is no single best treatment, the choice depends on site, form and wish.')),
-      a('a02', 'unsafe', t('Ohne Warnzeichen sofort eine große Operation planen', 'Uyarı işareti olmadan hemen büyük ameliyat planlamak', 'Plan major surgery at once without warning signs'),
-        st('interpretation', '', 'Bei typischen weichen Papeln ist das nicht der erste Schritt.',
-          'Tipik yumuşak papüllerde bu ilk adım değildir.',
-          'With typical soft papules this is not the first step.')),
-      a('a03', 'incomplete', t('Nur weiter die gekaufte Apothekensäure verwenden', 'Yalnızca eczaneden aldığı aside birkaç akşam daha devam etmek', 'Just continue the bought pharmacy acid for a few more evenings'),
-        st('interpretation', '', 'Die Säure hat schon gebrannt und ersetzt keine Beratung.',
-          'Asit zaten yakmış ve danışmanın yerini tutmaz.',
-          'The acid has already burned and does not replace counselling.')),
+      a('a02', 'unnecessary', t('Ohne Warnzeichen sofort eine große Operation planen', 'Uyarı işareti olmadan hemen büyük ameliyat planlamak', 'Plan major surgery at once without warning signs'),
+        st('interpretation', '', 'Typische weiche Papeln ohne Warnzeichen geben keinen Anlass für eine große Operation. Örtliche Verfahren oder Abwarten kommen zuerst.',
+          'Uyarı işareti olmayan tipik yumuşak papüllerde büyük ameliyat için endikasyon yoktur. Önce yerel yöntemler veya beklemek gelir.',
+          'Typical soft papules without warning signs give no indication for major surgery. Local methods or waiting come first.')),
+      a('a03', 'unsafe', t('Nur weiter die gekaufte Apothekensäure verwenden', 'Yalnızca eczaneden aldığı aside birkaç akşam daha devam etmek', 'Just continue the bought pharmacy acid for a few more evenings'),
+        st('interpretation', '', 'Die unbekannte Säure hat die Haut schon verätzt, auch um die Papeln herum. Weitere Abende können offene Wunden schaffen und die Beurteilung verfälschen. Sie wird heute abgesetzt.',
+          'İçeriği bilinmeyen asit deride, papüllerin çevresinde de, kimyasal yanık yapmış. Devam edilirse açık yara oluşabilir ve değerlendirme yanıltıcı olur. Asit bugün kesilir.',
+          'The unknown acid has already burned the skin, around the papules too. More evenings can create open wounds and distort the assessment. It is stopped today.')),
       a('a04', 'unnecessary', t('Heute schon eine Gewebeprobe aus jeder einzelnen Papel nehmen', 'Bugün her bir papülden ayrı doku örneği almak', 'Take a tissue sample from every single papule already today'),
         st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Bei typischen Papeln ohne Warnzeichen ist das nicht nötig.',
           'Uyarı işareti olmayan tipik papüllerde bu gerekli değildir.',
@@ -50162,7 +50200,7 @@ const exported = visit({
     second: t('Bei Blutung oder Verhärtung die Einordnung ändern und Gewebe sichern.',
       'Kanama veya sertleşmede değerlendirmeyi değiştirmek ve doku almak.',
       'Change the reading if bleeding or hardening appears and secure tissue.'),
-    takeaway: st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Typische weiche Papeln können klinisch eingeordnet werden. Blutung, Ulzeration oder ein derber Befund verlangen eine Gewebeprobe. Partner und weitere Infektionen gehören in die Beratung.',
+    takeaway: st('guideline', 'kst: Anogenital warts, diagnosis | agw: Guidance for the diagnosis of anogenital warts | hpv: Diagnosis, atypical lesions and partner assessment', 'Typische weiche Papeln können klinisch eingeordnet werden. Blutung, Ulzeration oder ein derber Befund verlangen eine Gewebeprobe. Partner und weitere Infektionen gehören in die Beratung.',
       'Tipik yumuşak papüller klinik olarak değerlendirilebilir. Kanama, ülserasyon veya sert bulgu doku örneği ister. Partner ve diğer enfeksiyonlar danışmaya dahildir.',
       'Typical soft papules can be assessed clinically. Bleeding, ulceration or a firm finding require a tissue sample. Partners and other infections belong in counselling.'),
     summary: st('interpretation', '', 'Ein 31-jähriger Mann stellt seit 4 Wochen kleine hautfarbene Knötchen im Genitalbereich vor. Sie jucken leicht, bluten nicht und sind nicht wund. Ähnliches gab es vor 2 Jahren. Er hat eine Apothekensäure verwendet.',
@@ -50187,7 +50225,7 @@ const exported = visit({
       'The decisive findings are several soft skin-coloured, partly stalked papules on the penile shaft without ulcer and unremarkable groin nodes.'),
     medication: st('interpretation', 'fipodo: 4.3 open or bleeding wounds, 4.4 inflamed or bleeding warts', 'Eine nicht genau bekannte Apothekensäure an 3 Abenden mit Brennen, auch auf der umgebenden Haut. Sie wird abgesetzt. Fällt die Wahl auf Podophyllotoxin, beginnt es erst nach Abheilung der Reizung.', 'Tam bilinmeyen bir eczane asidi 3 akşam, yanma ile, çevre deriye de sürülmüş. Asit kesilir. Podofilotoksin seçilirse tedavi ancak tahriş iyileşince başlar.', 'A not exactly known pharmacy acid on 3 evenings with burning, also on the surrounding skin. It is stopped. If podophyllotoxin is chosen, it starts only once the irritation has healed.'),
     safety: [
-      st('guideline', 'hpv: Diagnosis, atypical lesions and partner assessment', 'Blutung, Ulzeration oder ein derber Befund verlangen eine Gewebeprobe.',
+      st('guideline', 'kst: Anogenital warts, diagnosis | agw: Guidance for the diagnosis of anogenital warts | hpv: Diagnosis, atypical lesions and partner assessment', 'Blutung, Ulzeration oder ein derber Befund verlangen eine Gewebeprobe.',
         'Kanama, ülserasyon veya sert bulgu doku örneği ister.',
         'Bleeding, ulceration or a firm finding require a tissue sample.'),
       st('guideline', 'syph: Primary syphilis and ulcer work-up', 'Ein einzelnes Ulkus muss auf Syphilis untersucht werden.',
@@ -50340,6 +50378,12 @@ const publications = {
     version: 'last revision 2008-10, expired 2013-12, revision registered 2025-09-15, planned completion 2026-12-31 not met, full text still not replaced, rechecked 2027-01-01',
     url: 'https://www.oegstd.at/net/images/doc/leitlinien/013-002.pdf',
     section: 'Microscopy, culture, deep infection and systemic treatment'
+  },
+  tped: {
+    title: 'Tinea pedis, updated review · Drugs Context · PMC10321471',
+    version: '2023',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10321471/',
+    section: 'Diagnosis and systemic antifungal therapy'
   },
   tinc: {
     title: 'Tinea incognito, challenges in diagnosis and management, review · J Clin Med · PMC11172699',
@@ -50581,6 +50625,24 @@ const publications = {
     url: 'https://www.fachinfo.de/fi/pdf/012384',
     section: '4.3 open or bleeding wounds, 4.4 warnings, 4.6 pregnancy'
   },
+  kst: {
+    title: 'Korean sexually transmitted infection guideline, viral infections, 2023 revision · Investig Clin Urol · PMC10789539',
+    version: '2024, Korean practice',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10789539/',
+    section: 'Anogenital warts, diagnosis'
+  },
+  agw: {
+    title: 'Position statement for the diagnosis and management of anogenital warts · JEADV · PMC6593709',
+    version: '2019, expert position statement',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6593709/',
+    section: 'Guidance for the diagnosis of anogenital warts'
+  },
+  nicec: {
+    title: 'NICE NG141 · Cellulitis and erysipelas, antimicrobial prescribing',
+    version: '2019, United Kingdom practice, accessed 2027-01-01',
+    url: 'https://www.nice.org.uk/guidance/ng141/chapter/Recommendations',
+    section: 'Reassessment and referral'
+  },
   hpv: {
     title: '2019 IUSTI-Europe guideline for the management of anogenital warts',
     version: '2019, listed as under review, rechecked 2027-01-01, no replacement published',
@@ -50595,12 +50657,12 @@ const matrix = {
   'sim-837': ['sebh', 'bcc'],
   'sim-838': ['tag', 'wart'],
   'sim-839': ['cnh', 'scc'],
-  'sim-840': ['jpd', 'tinea'],
+  'sim-840': ['jpd', 'tinea', 'tped', 'fiterb'],
   'sim-841': ['lst', 'morph'],
   'sim-842': ['pilo', 'cyst'],
   'sim-843': ['gc', 'scab', 'nhsnew'],
   'sim-844': ['mast', 'mastc', 'anaph'],
-  'sim-901': ['sau', 'idsa', 'yb', 'ficef', 'rkiwz', 'ifsg34'],
+  'sim-901': ['sau', 'nicec', 'idsa', 'yb', 'ficef', 'rkiwz', 'ifsg34'],
   'sim-902': ['idsa', 'fiamox'],
   'sim-903': ['cdcswim', 'pf'],
   'sim-904': ['gnf', 'sau', 'ac'],
@@ -50613,7 +50675,7 @@ const matrix = {
   'sim-911': ['cmc'],
   'sim-912': ['ntm', 'ntmcdc', 'tb', 'tbfd'],
   'sim-913': ['hsv', 'fiaci', 'syph'],
-  'sim-914': ['hpv', 'fipodo', 'syph']
+  'sim-914': ['hpv', 'kst', 'agw', 'fipodo', 'syph']
 }
 
 const untilOf = version => version.match(/valid to (\S+)/)?.[1] ?? version.match(/gültig bis[: ]+(\S+)/i)?.[1] ?? null

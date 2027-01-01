@@ -84,7 +84,7 @@ export default visit({
     exam: st('interpretation', 'afx: Abstract', 'Derbheit in der Tiefe war der klinische Hinweis, den das Schabsel nicht liefern konnte.', 'Derindeki sertlik, kazıntının veremeyeceği klinik ipucuydu.', 'Firmness in the depth was the clinical clue the scrapings could not provide.'),
     medication: null,
     safety: [
-      st('interpretation', 'afo: Abstract', 'Keine Kürettage bei einem rasch wachsenden Knoten auf lichtgeschädigter Kopfhaut.', 'Güneş hasarlı saçlı deride hızla büyüyen nodüle küretaj yapılmaz.', 'No curettage for a fast-growing lump on a sun-damaged scalp.'),
+      st('interpretation', 'afc: Histopathology | afx: Abstract | afo: Abstract', 'Keine Kürettage bei einem rasch wachsenden Knoten auf lichtgeschädigter Kopfhaut.', 'Güneş hasarlı saçlı deride hızla büyüyen nodüle küretaj yapılmaz.', 'No curettage for a fast-growing lump on a sun-damaged scalp.'),
       st('guideline', 'mcs: Abstract | akd: S. 215', 'Kein Lappen und kein Transplantat, solange der Rand nicht beurteilt ist.', 'Sınır değerlendirilmeden flep veya greft yapılmaz.', 'No flap or graft until the margin has been assessed.'),
       st('interpretation', '', 'Schrittmacher auf jeden Anmeldebogen, bipolare Blutstillung vorbereiten.', 'Kalp pili her forma yazılır, bipolar koter hazırlanır.', 'Pacemaker on every booking form, prepare bipolar cautery.')
     ],

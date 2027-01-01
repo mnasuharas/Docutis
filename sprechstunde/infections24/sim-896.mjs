@@ -1033,6 +1033,10 @@ export default {
         basis: "guideline",
         refs: [
           [
+            "hzo",
+            "Vision impairment, importance of early diagnosis and referral"
+          ],
+          [
             "zoster",
             "Zoster ophthalmicus"
           ]

@@ -5,6 +5,7 @@ const pmc = n => `https://pmc.ncbi.nlm.nih.gov/articles/PMC${n}/`, pm = n => `ht
 const awmf = f => 'https://register.awmf.org/assets/' + f
 export const publications = {
   cleg: { title: 'S2k · Kutaner Lupus erythematodes · AWMF 013-060', version: '2020-03-25, extended, valid to 2025-03-24', url: awmf('guideline_bkp/013-060l_S2k_Kutaner_Lupus_erythematodes_2020-06-verlaengert.pdf') },
+  dsc: { title: 'Squamous cell carcinoma arising within discoid lupus lesions, systematic review · JAAD Int · DOI 10.1016/j.jdin.2020.10.001', version: '2021', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8362320/' },
   cler: { title: 'Cutaneous lupus erythematosus, update on pathogenesis and therapy · Am J Clin Dermatol · PMID 37140884', version: '2023', url: pmc(10157137) },
     sleg: { title: 'S3 · Systemischer Lupus erythematodes mit sekundärem Antiphospholipidsyndrom, Version 1.2 · AWMF 060-008 · Z Rheumatol 2025, 84 Suppl 3, S83 bis S111 · PMID 41196308', version: '2025, valid to 2030-03-31', url: 'https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf' },
   mda: { title: 'Dermatomyositis with anti-MDA5 antibodies, clinical features, pathogenesis and therapies · Front Immunol · PMID 34745149', version: '2021', url: pmc(8564476) },

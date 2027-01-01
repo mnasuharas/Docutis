@@ -93,7 +93,7 @@ export default visit({
     medication: null,
     safety: [
       st('guideline', 'rnp: Discussion', 'Jedes entfernte Mal wird histologisch untersucht, und die Patientin erfährt das Ergebnis auch dann, wenn es gut ist.', 'Alınan her ben histolojiye gönderilir, sonuç iyi olsa bile hastaya bildirilir.', 'Every removed mole is examined, and the patient is told the result even when it is good.'),
-      st('interpretation', 'rnc: Abstract', 'Früher wiederkommen, wenn Farbe außerhalb der Narbe erscheint, ein Knoten wächst oder es blutet.', 'Renk izin dışına çıkarsa, yumru büyürse veya kanarsa daha erken gelinmeli.', 'Come back sooner if colour appears outside the scar, a lump grows or it bleeds.'),
+      st('interpretation', 'rnp: Discussion | rnv: DISCUSSION | rnc: Abstract', 'Früher wiederkommen, wenn Farbe außerhalb der Narbe erscheint, ein Knoten wächst oder es blutet.', 'Renk izin dışına çıkarsa, yumru büyürse veya kanarsa daha erken gelinmeli.', 'Come back sooner if colour appears outside the scar, a lump grows or it bleeds.'),
       st('guideline', 'rnv: DISCUSSION', 'Wird die Narbe doch entfernt, steht der Voreingriff samt Erstbefund auf dem Begleitschein.', 'İz yine de çıkarılırsa önceki girişim ve ilk rapor istek formuna yazılır.', 'If the scar is removed after all, the earlier procedure and first report go on the request form.')
     ],
     followup: st('interpretation', 'mlo: S. 38', 'Bildvergleich nach 3 Monaten, danach genügt die normale Vorsorge. Sie bekommt den Befund aus Wien in Kopie.', '3 ay sonra görüntü karşılaştırması, sonrasında olağan kontrol yeter. Viyana raporunun kopyası kendisine verilir.', 'Image comparison after 3 months, after that routine checks are enough. She receives a copy of the report from Vienna.'),

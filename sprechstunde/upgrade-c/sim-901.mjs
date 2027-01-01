@@ -251,7 +251,7 @@ export default visit({
       'Şimdiye dek yalnızca tam adlandırılmamış bir yara merhemi. Sistemik tedavi yapılmamış.',
       'So far only an imprecisely named wound ointment. No systemic treatment had been given.'),
     safety: [
-      st('interpretation', 'sau: Deep infection, culture and systemic treatment', 'Fieber, Lymphstreifen oder rasche Ausbreitung ändern die Dringlichkeit.',
+      st('interpretation', 'nicec: Reassessment and referral | sau: Deep infection, culture and systemic treatment', 'Fieber, Lymphstreifen oder rasche Ausbreitung ändern die Dringlichkeit.',
         'Ateş, lenf çizgisi veya hızlı yayılma aciliyeti değiştirir.',
         'Fever, lymphatic streaks or rapid spread change urgency.'),
       st('guideline', 'ficef: 4.1–4.3 skin and soft tissue, adult dose, penicillin cross-allergy', 'Eine unklare Penicillinreaktion muss vor einem Betalaktam geklärt werden. Nachgewiesene schwere Sofortreaktionen auf Penicillin sind eine Gegenanzeige. Leichtere Reaktionen verlangen besondere Vorsicht, kein automatisches Verbot jedes Betalaktams.',

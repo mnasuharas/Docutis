@@ -244,7 +244,7 @@ export default visit({
     exam: st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Entscheidend sind Knoten und Pusteln neben einem schuppenden Ring ohne Fluktuation.',
       'Belirleyici olan, fluktuasyon olmadan skuamlı halkanın yanındaki nodül ve püstüllerdir.',
       'The decisive findings are nodules and pustules beside a scaly ring without fluctuance.'),
-    medication: st('interpretation', 'tinea: Microscopy, culture, deep infection and systemic treatment', 'Mittelstarke Kortisoncreme für 2 Wochen. Der Juckreiz ließ nach, dann kamen Knoten.',
+    medication: st('interpretation', 'tinc: Pathogenesis and clinical features | tinea: Microscopy, culture, deep infection and systemic treatment', 'Mittelstarke Kortisoncreme für 2 Wochen. Der Juckreiz ließ nach, dann kamen Knoten.',
       '2 hafta orta güçlü kortizon kremi. Kaşıntı azaldı, sonra nodüller çıktı.',
       'Medium-strength corticosteroid cream for 2 weeks. Itch lessened, then lumps appeared.'),
     safety: [

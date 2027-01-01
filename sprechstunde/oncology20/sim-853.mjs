@@ -95,7 +95,7 @@ export default visit({
     medication: null,
     safety: [
       st('interpretation', '', 'Keine Kortisonspritze in eine derbe Plaque ohne bekannte Ursache.', 'Nedeni bilinmeyen sert plağa kortizon iğnesi yapılmaz.', 'No cortisone injection into a firm plaque without a known cause.'),
-      st('guideline', 'mlo: S. 43', 'Bei Teilproben immer angeben: Größe des Herdes, Ort, Verdacht, Nervenzeichen.', 'Kısmi örnekte her zaman yazılır: odağın boyutu, yeri, şüphe, sinir bulguları.', 'With partial samples always state size of the lesion, site, suspicion and nerve signs.'),
+      st('guideline', 'pvh: S. 290 | ids: Clinician–pathologist collaboration | mlo: S. 43', 'Bei Teilproben immer angeben: Größe des Herdes, Ort, Verdacht, Nervenzeichen.', 'Kısmi örnekte her zaman yazılır: odağın boyutu, yeri, şüphe, sinir bulguları.', 'With partial samples always state size of the lesion, site, suspicion and nerve signs.'),
       st('interpretation', '', 'Neue Schwäche der Stirn, Doppelbilder oder zunehmende Taubheit sofort melden.', 'Alında yeni güçsüzlük, çift görme veya artan uyuşma hemen bildirilmeli.', 'Report new forehead weakness, double vision or increasing numbness at once.')
     ],
     followup: st('guideline', 'mlo: S. 55, 182', 'Ab Stadium IB gehört die Lymphknotensonografie dazu. Die Abstände richten sich nach dem endgültigen Stadium, anfangs alle 3 Monate. Die Narbe wird dabei jedes Mal abgetastet.', 'Evre IB’den itibaren lenf nodu ultrasonu eklenir. Aralıklar son evreye göre belirlenir, başta 3 ayda birdir. Her seferinde iz elle yoklanır.', 'From stage IB, lymph node ultrasound is included. Intervals depend on the final stage, every 3 months at first. The scar is palpated every time.'),

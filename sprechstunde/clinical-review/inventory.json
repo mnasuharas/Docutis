@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "notice": "AI audit. No entry is a clinical approval.",
  "counts": {
   "visits": 12,
@@ -9,7 +9,7 @@
   "openLeads": 87,
   "blockedLeads": 7,
   "shortlist": 16,
-  "sources": 73,
+  "sources": 75,
   "claims": {
    "established": 46,
    "conditional": 24,
@@ -303,16 +303,18 @@
     "eye",
     "fiiver",
     "fidoxy",
-    "fiaze"
+    "fiaze",
+    "fihc",
+    "fipred"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 7,
+    "fullText": 9,
     "abstractOnly": 0
    },
    "guidelineCurrency": {
     "nextExpiry": "2026-12-31",
-    "status": "expiring"
+    "status": "expired"
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
@@ -328,7 +330,7 @@
     "sim-007-c08",
     "sim-007-c09"
    ],
-   "contentVersion": "sha256-v1:7f3bb4952ed94b12805f0ed56ee2f4b330cf931582313ee26fdbf6497c6781fe",
+   "contentVersion": "sha256-v1:184f09177922da1b6b8ff8dbb524a68c772baa055e87121cfb03630ed595790e",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "urgency": "high",
    "decisions": [
@@ -491,11 +493,12 @@
     "melde",
     "akag",
     "meltx",
+    "esmo",
     "mel"
    ],
    "sourceQuality": {
     "best": "awmf-ddg",
-    "fullText": 7,
+    "fullText": 8,
     "abstractOnly": 2
    },
    "guidelineCurrency": {
@@ -516,7 +519,7 @@
     "sim-011-c08",
     "sim-011-c09"
    ],
-   "contentVersion": "sha256-v1:b44f049911050958d2634683cbb4c8fb71eef879190c8ea543fe18186aab71f4",
+   "contentVersion": "sha256-v1:c70649a6ebcd9da08893b15167ba69159c3532bd679a8aaee6edf423ae9f2bd4",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "urgency": "high",
    "decisions": [

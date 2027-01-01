@@ -209,6 +209,10 @@ test('802 and 914 grade by this patient and not by a blanket ban', async () => {
   assert.equal(option(larva, 'd02', 'a02').grade, 'unsafe')
   assert.equal(option(warts, 'd04', 'a04').grade, 'incomplete')
   every(option(warts, 'd04', 'a04').why, { de: /gereizter Haut.*Kondom.*Partnerin/, tr: /tahriş olmuş deriye.*kondom.*partner/, en: /irritated by the acid.*condoms.*partner/ })
+  assert.equal(option(warts, 'd02', 'a02').grade, 'unnecessary')
+  every(option(warts, 'd02', 'a02').why, { de: /keinen Anlass/, tr: /endikasyon yoktur/, en: /no indication/ })
+  assert.equal(option(warts, 'd02', 'a03').grade, 'unsafe')
+  every(option(warts, 'd02', 'a03').why, { de: /verätzt.*heute abgesetzt/, tr: /kimyasal yanık.*bugün kesilir/, en: /burned the skin.*stopped today/ })
   // contraindicated on open or bleeding wounds (4.3), not because his partner is pregnant
   assert.equal(option(warts, 'd05', 'a05').grade, 'unsafe')
   every(option(warts, 'd05', 'a05').why, { de: /4\.3.*kontraindiziert/, tr: /4\.3.*kontrendike/, en: /4\.3.*contraindicated/ })
@@ -224,4 +228,26 @@ test('870 puts deferral under close checks first and never sets month 3 as a dat
   every(wait.why, { de: /kein Operationsdatum/, tr: /ameliyat tarihi değildir/, en: /not a date for surgery/ })
   every(d.report.detail[0], { de: /persönliche Risiko.*nicht ablesen/, tr: /kişisel riski bundan çıkarılamaz/, en: /personal risk.*cannot be read/ })
   assert.doesNotMatch(JSON.stringify(d), /8 Wochen|8 haftalık|8 weeks/)
+})
+
+// 2027-01-01: each field keeps one current source that was read in full or by page. Losing it must fail here.
+test('the formerly weak safety fields rest on a current source and old sources stay flagged', async () => {
+  const { references } = await import('../sprechstunde/pilot/catalogue.mjs')
+  const { statements } = await import('../sprechstunde/simulations/checks.mjs')
+  const fields = ['007 safety.3', '011 safety.3', '706 medication', '717 medication', '762 safety.1', '840 safety.2', '851 safety.2', '852 safety.1', '853 safety.2', '854 safety.2', '855 safety.2', '856 safety.2', '860 safety.1', '864 safety.1', '865 safety.1', '866 safety.1', '866 safety.2', '868 safety.2', '870 safety.3', '871 safety.1', '871 safety.3', '896 safety.1', '901 safety.1', '905 medication', '914 safety.1', '944 medication', '944 safety.1']
+  const open = []
+  for (const field of fields) {
+    const [n, path] = field.split(' '), d = await anyVisit(n)
+    const source = Object.fromEntries(references(d.id, '2027-01-01').map(x => [x.id, x]))
+    const current = statements(d)[`report.${path}`].refs.filter(([k]) => source[k] && !source[k].validity?.expired && source[k].read !== 'abstract')
+    if (!current.length) open.push(field)
+  }
+  assert.deepEqual(open, ['944 safety.1'])
+  every((await anyVisit(944)).gaps.at(-1), { de: /keine geprüfte Leitlinie/, tr: /kılavuz bulunamadı/, en: /No checked guideline/ })
+})
+
+test('drug statements follow the German product information', async () => {
+  every((await anyVisit(868)).report.safety[1], { de: /kleinerer Dosis.*letzten Drittel kontraindiziert/, tr: /düşük dozda.*son üç ayda kontrendike/, en: /lower dose.*contraindicated in the last trimester/ })
+  every((await anyVisit(944)).report.medication, { de: /2 bis 3 Anwendungen täglich über 5 bis 7 Tage/, tr: /5 ila 7 gün, günde 2 ila 3/, en: /2 to 3 applications daily for 5 to 7 days/ })
+  every((await anyVisit(706)).report.medication, { de: /nicht als Nebenwirkung.*keinen Unterschied/, tr: /yan etki olarak saymaz.*fark bulmadı/, en: /does not list.*no difference/ })
 })

@@ -8,6 +8,7 @@ export const publications = {
   nlg: { title: 'DDG S1 · Diagnosis and therapy of necrobiosis lipoidica · JDDG · PMID 41420334', version: '2025-12-19', url: pmc(12968943) },
   zs: { title: 'S2k · Zirkumskripte Sklerodermie · AWMF 013-066', version: '2023-10-12, valid to 2028-10-11', url: 'https://register.awmf.org/assets/guidelines/013-066l_S2k_zirkumskripte_Sklerodermie_2023-11_1.pdf' },
   cle: { title: 'S2k · Kutaner Lupus erythematodes · AWMF 013-060', version: '2020-03-25, extended, valid to 2025-03-24', url: 'https://register.awmf.org/assets/guideline_bkp/013-060l_S2k_Kutaner_Lupus_erythematodes_2020-06-verlaengert.pdf' },
+  sleg: { title: 'S3 · Systemischer Lupus erythematodes mit sekundärem Antiphospholipidsyndrom, Version 1.2 · AWMF 060-008 · Z Rheumatol 2025, 84 Suppl 3, S83 bis S111 · PMID 41196308', version: '2025, valid to 2030-03-31', url: 'https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf' },
   ats: { title: 'ATS · Diagnosis and detection of sarcoidosis · PMID 32293205', version: '2020', url: pmc(7159433) },
   ers: { title: 'ERS · Treatment of sarcoidosis · Eur Respir J · PMID 34140301', version: '2021', url: 'https://lirias.kuleuven.be/retrieve/624683' },
   was: { title: 'WASOG · Corticosteroid therapy for sarcoidosis, position paper · PMID 41207318', version: '2025', url: pmc(13397509) },

@@ -59,6 +59,10 @@ export const publications = {
     title: 'IACS consensus criteria for the diagnosis of scabies', version: '2020',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7687112/'
   },
+  fipred: {
+    title: 'Fachinformation · Prednicarbate 2.5 mg/g cream', version: '2024-05',
+    url: 'https://www.fachinfo.de/fi/pdf/008313'
+  },
   ro: {
     title: 'DDG S2k · Rosazea · AWMF 013-065', version: '3.0, 2022-01-28, valid to 2026-12-31',
     url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf'
@@ -278,6 +282,10 @@ export const publications = {
   fiapix: {
     title: 'Fachinformation · Apixaban 5 mg Filmtabletten', version: '2026-05',
     url: 'https://www.fachinfo.de/fi/pdf/026101'
+  },
+  esmo: {
+    title: 'ESMO · Cutaneous melanoma, clinical practice guideline · PMID 39550033', version: '2024',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/'
   },
   melde: {
     title: 'S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL', version: '3.2, 2019-10, valid to 2024-10-31',
