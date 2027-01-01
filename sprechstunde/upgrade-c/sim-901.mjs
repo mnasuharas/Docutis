@@ -109,7 +109,7 @@ export default visit({
   steps: [
     d('d01', 'differential', 1, [1, 2], t('Welche Einordnung führen Sie?', 'Hangi değerlendirmeyi öne koyarsınız?', 'Which reading do you put first?'), [
       a('a01', 'supported', t('Tiefere bakterielle Hautinfektion nach Pustel', 'Püstül sonrası daha derin bakteriyel deri enfeksiyonu', 'Deeper bacterial skin infection after a pustule'),
-        st('interpretation', 'idsa: Impetigo and ecthyma, erysipeloid', 'Püstel, Kruste und ausgestanztes Ulkus passen dazu.',
+        st('interpretation', 'idsa: Impetigo and ecthyma, erysipeloid', 'Pustel, Kruste und ausgestanztes Ulkus passen dazu.',
           'Püstül, kabuk ve zımba deliği ülser buna uyar.',
           'Pustule, crust and punched-out ulcer fit this.')),
       a('a02', 'incomplete', t('Venöses Ulkus ohne Infektion', 'Enfeksiyonsuz venöz ülser', 'Venous ulcer without infection'),

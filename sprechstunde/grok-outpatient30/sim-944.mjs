@@ -83,7 +83,7 @@ export default visit({
     d("d03", "counselling", 1, [1, 1], t("Haushalt?", "Ev önlemi?", "Household advice?"), [
       a("a01", "supported", t("Wunde abdecken, eigene Tücher", "Yarayı kapat, ayrı havlu", "Cover wound, separate towels"),
         explain(t("Sekretkontakt vermeiden und Hände reinigen.", "İrin temasını önleyip elleri yıkayın.", "Avoid pus exposure and clean hands."))),
-      a("a02", "incomplete", t("Alle prophylaktisch oral behandeln", "Herkese koruyucu oral tedavi", "Preventive oral drugs for all"),
+      a("a02", 'unnecessary', t("Alle prophylaktisch oral behandeln", "Herkese koruyucu oral tedavi", "Preventive oral drugs for all"),
         explain(t("Ohne individuelle Indikation unnötig.", "Bireysel endikasyon olmadan gereksiz.", "No routine indication for everyone.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Antibiotika nach Drainage?", "Drenaj sonrası antibiyotik?", "Antibiotics after drainage?"), [

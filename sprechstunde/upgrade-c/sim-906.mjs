@@ -198,15 +198,11 @@ export default visit({
     delayDays: 3,
     when: t('Kontrolle nach 3 Tagen', '3 gün sonra kontrol', 'Review after 3 days'),
     scenes: [
-      scene('s01', { picked: ['d02.a03'] }, t('Die Kortisoncreme wurde fortgesetzt. Die Plaques sind unschärfer und weiter entzündet.',
-        'Kortizon kreme devam edilmiş. Plaklar daha belirsiz ve hâlâ iltihaplı.',
-        'The corticosteroid cream was continued. The plaques are less sharp and still inflamed.'),
-        [['positive', t('Verschleiertes Bild unter Kortison', 'Kortizon altında gizlenmiş tablo', 'Masked picture on corticosteroid')],
+      scene('s01', { picked: ['d02.a03'] }, t('Unter der Kortisoncreme sind die Plaques unschärfer und weiter entzündet. Die nachgeholte PCR zeigt Trichophyton verrucosum.', 'Kortizon krem altında plaklar daha belirsiz ve hâlâ iltihaplı. Sonradan alınan PCR Trichophyton verrucosum gösteriyor.', 'On the corticosteroid cream the plaques are less sharp and still inflamed. The PCR taken later shows Trichophyton verrucosum.'),
+        [['positive', t('Trichophyton verrucosum in der PCR', 'PCR ile Trichophyton verrucosum', 'Trichophyton verrucosum on PCR')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
-      scene('s02', null, t('Kortison wurde gestoppt. Der Probenbefund liegt vor. Die Lymphknoten sind unverändert.',
-        'Kortizon bırakılmış. Örnek sonucu geldi. Lenf nodları aynı.',
-        'Corticosteroid was stopped. The sample result is back. The nodes are unchanged.'),
-        [['positive', t('Probenbefund vorhanden', 'Örnek sonucu var', 'Sample result available')],
+      scene('s02', null, t('Kortison wurde gestoppt. Die PCR zeigt Trichophyton verrucosum. Die Lymphknoten sind unverändert.', 'Kortizon bırakılmış. PCR Trichophyton verrucosum gösteriyor. Lenf nodları aynı.', 'Corticosteroid was stopped. The PCR shows Trichophyton verrucosum. The nodes are unchanged.'),
+        [['positive', t('Trichophyton verrucosum in der PCR', 'PCR ile Trichophyton verrucosum', 'Trichophyton verrucosum on PCR')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]])
     ]
   },

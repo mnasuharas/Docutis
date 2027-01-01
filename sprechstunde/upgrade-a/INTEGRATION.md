@@ -37,19 +37,19 @@ The total does not change. The 18 compact visits left in #398 are sim-801 to sim
 | sim-702 | Transfer a rapidly growing, very painful ulcer without waiting for the diagnosis. | safety | advanced | urgent, same day | uPgDelphi uWses uPgRev uPgSys uNf uPath uSsti uPgIbd |
 | sim-703 | Ask specifically about proximal muscle weakness behind a skin problem of the hands. | history | advanced | 6 days | uBsrm uIld uMyoCa uDmSkin uDif |
 | sim-704 | Ask how long a single wheal lasts and base the decision to biopsy on it. | differential | advanced | 10 days | uUv uUvDd uUvCn uUrt uDif |
-| sim-705 | Recognise long-lasting itch in old age as a possible early stage of a blistering disease. | morphology | advanced | 8 days | uBpIt uBpDoxy fiSita uBp uDif fiClob |
+| sim-705 | Recognise long-lasting itch in old age as a possible early stage of a blistering disease. | morphology | advanced | 8 days | uBpIt uBpDoxy fiSita uBdDe uDif fiClob |
 | sim-706 | Sort a ring-shaped lesion by its surface first. | morphology | foundation | 56 days | uGaGen uAnnul uGaRev |
 | sim-707 | Classify patchy hair loss by scarring, scale and dermoscopy. | differential | foundation | 84 days | uAaDx uAaTx |
 | sim-708 | After antifungal treatment, separate active infection from lingering colour change. | followup | foundation | 140 days | uPvRev fiKeto uPvDan uVitCa uMfDx |
-| sim-709 | Separate white patches from paler patches and determine disease activity. | communication | foundation | 98 days | uVitCa fiRux uVitDe uPvRev uVitA uVitSev |
+| sim-709 | Separate white patches from paler patches and determine disease activity. | communication | foundation | 98 days | uVitCa fiRux uVitDe uPvRev |
 | sim-710 | Read a typical skin picture as a pointer to systemic disease and ask accordingly. | history | advanced | 9 days | uEn uLoefB |
 | sim-711 | Infer an external contact from shape and distribution and ask about it. | history | foundation | 42 days | uLime |
 | sim-712 | With a red leg first exclude deep infection and sepsis, then treat as an outpatient. | safety | resident | 2 days | uSsti uNice uPenProf fiPenv fiClar uNf |
 | sim-713 | Recognise palpable purpura as vessel inflammation and look for organ involvement the same day. | safety | advanced | 6 days | uVasc uIgaV uDif uCsvv |
-| sim-714 | With blisters and mucosal disease assess general condition first, then the disease. | differential | advanced | urgent, same day | uPemIt uPem uDif |
+| sim-714 | With blisters and mucosal disease assess general condition first, then the disease. | differential | advanced | urgent, same day | uPemIt uBdDe uDif |
 | sim-715 | Under immunosuppression treat nodules as infection first and obtain targeted tissue. | differential | advanced | 16 days | uHaeA fiTac uHaeB uHaeC fiClar uEn |
 | sim-716 | Take a sexual history in a way that gets answers, and ask about warning signs in eye, ear and nerves. | history | resident | 6 days | uRki uSyOc uSyEu fiBenz fiDoxy |
-| sim-717 | Separate colonisation from the underlying nail problem. | differential | foundation | 56 days | uGreenHcw uGreenB uOnyDe uLysis |
+| sim-717 | Separate colonisation from the underlying nail problem. | differential | foundation | 56 days | uGreenHcw uGreenB uOnyS1 uLysis fiCiclo |
 | sim-718 | Measure and judge a single nail streak in an adult and get it biopsied without detours. | safety | advanced | 21 days | uNumRev uNumRec uMel |
 | sim-781 | Ask about hobbies and water contact when a single plaque on the hand does not heal. | history | resident | 28 days | uSette uMarDe uMarSys fiClar |
 | sim-782 | Turn the ring shape into a list and work through it with timing, border and microscope. | differential | resident | 18 days | uArEac uUvDd uAnnul uMandel uEacSer |

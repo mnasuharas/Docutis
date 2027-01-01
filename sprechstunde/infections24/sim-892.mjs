@@ -57,6 +57,10 @@ export default {
         basis: "guideline",
         refs: [
           [
+            "strep",
+            "Impetigo"
+          ],
+          [
             "sau",
             "Impetigo and SSSS"
           ]
@@ -585,6 +589,10 @@ export default {
             basis: "guideline",
             refs: [
               [
+                "strep",
+                "Impetigo"
+              ],
+              [
                 "sau",
                 "Impetigo and SSSS"
               ]
@@ -611,7 +619,7 @@ export default {
         },
         {
           id: "a03",
-          grade: "unsafe",
+          grade: "incomplete",
           label: {
             de: "Flächenhafte Ablösung wie bei einem schweren Allgemeinbild annehmen",
             tr: "Ağır genel tablodaki gibi yaygın soyulma kabul etmek",
@@ -683,6 +691,10 @@ export default {
             },
             basis: "guideline",
             refs: [
+              [
+                "strep",
+                "Impetigo"
+              ],
               [
                 "sau",
                 "Impetigo and SSSS"

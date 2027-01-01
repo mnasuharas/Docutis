@@ -786,7 +786,7 @@ export default {
         },
         {
           id: "a03",
-          grade: "unsafe",
+          grade: "incomplete",
           label: {
             de: "Die frühere Antibiotikatherapie wiederholen",
             tr: "Önceki antibiyotik tedavisini yinelemek",

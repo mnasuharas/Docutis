@@ -602,7 +602,7 @@ export default {
         },
         {
           id: "a03",
-          grade: "incomplete",
+          grade: "unsafe",
           label: {
             de: "Erst das Laborergebnis abwarten, bevor irgendetwas geschieht",
             tr: "Hiçbir şey yapmadan önce laboratuvar sonucunu beklemek",
@@ -610,9 +610,9 @@ export default {
           },
           why: {
             text: {
-              de: "Der Verdacht allein löst die Meldepflicht aus.",
-              tr: "Şüphe tek başına bildirim yükümlülüğü doğurur.",
-              en: "Suspicion alone triggers the notification duty."
+              de: "Der Verdacht allein löst Trennung und Meldung aus. Bis zum Laborergebnis könnten sich weitere Menschen anstecken.",
+              tr: "Şüphe tek başına ayırmayı ve bildirimi gerektirir. Laboratuvar sonucuna kadar başkaları da bulaş alabilir.",
+              en: "Suspicion alone triggers separation and notification. Until the result arrives, more people could be infected."
             },
             basis: "guideline",
             refs: [
@@ -889,7 +889,7 @@ export default {
           {
             kind: "negative",
             text: {
-              de: "Kein Atemnot, trinkt ausreichend",
+              de: "Keine Atemnot, trinkt ausreichend",
               tr: "Nefes darlığı yok, yeterince içiyor",
               en: "No breathlessness, drinking enough"
             }

@@ -86,7 +86,7 @@ export default visit({
     ]),
     d("d02", "management", 1, [1, 1], t("Was ist heute der richtige Schritt?", "Bugün doğru adım nedir?", "What is the right step today?"), [
       a("a01", "supported", t("Systemische Therapie vorbereiten und Narbenrisiko dokumentieren", "Sistemik tedaviyi hazırlamak ve iz riskini kaydetmek", "Prepare systemic treatment and document scar risk"),
-        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Bei schwerer Form und Narben ist eine Systemtherapie angezeigt.", "Ağır form ve izlerde sistemik tedavi endikedir.", "In severe disease with scars, systemic treatment is indicated.")),
+        st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", 'Bei schwerer knotiger Form mit frischen Narben ist eine Systemtherapie angezeigt. In Frage kommen Isotretinoin nach Standardtherapie oder zuerst ein zeitlich begrenztes Antibiotikum mit lokalem Partner.', 'Taze izlerle giden ağır nodüler formda sistemik tedavi endikedir. Standart tedaviden sonra izotretinoin veya önce lokal eşle süresi sınırlı antibiyotik düşünülür.', 'Severe nodular disease with fresh scars calls for systemic treatment. Options are isotretinoin after standard therapy, or first a time-limited antibiotic with a topical partner.')),
       a("a02", "alternative", t("Zeitlich begrenztes Antibiotikum plus lokale Therapie", "Süresi sınırlı antibiyotik artı lokal tedavi", "Time-limited antibiotic plus topical therapy"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Vertretbar als Überbrückung, nie ohne lokalen Partner.", "Köprü olarak kabul edilebilir, asla lokal eş olmadan.", "Acceptable as a bridge, never without a topical partner.")),
       a("a03", "incomplete", t("Nur eine stärkere Creme geben", "Yalnızca daha güçlü bir krem vermek", "Give only a stronger cream"),
@@ -153,6 +153,7 @@ export default visit({
     ],
     detail: [
       st("guideline", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Isotretinoin ist bei schwerer nodulärer Akne nach Standardtherapie zugelassen.", "İzotretinoin standart tedavi sonrası ağır nodüler aknede ruhsatlıdır.", "Isotretinoin is licensed for severe nodular acne after standard therapy."),
+      st('guideline', 'ac: 3.10 acne fulminans', 'Bei fulminanter Form wird nicht mit hoch dosiertem Isotretinoin begonnen. Das in der Leitlinie genannte Schema startet mit Prednisolon 0,5 bis 1 mg/kg täglich, Isotretinoin folgt erst nach Abheilen der Krusten mit 0,1 mg/kg.', 'Fulminan formda yüksek doz izotretinoinle başlanmaz. Kılavuzdaki şema günde 0,5 ile 1 mg/kg prednizolonla başlar, izotretinoin ancak kabuklar iyileşince 0,1 mg/kg ile eklenir.', 'In fulminant disease, treatment does not start with high-dose isotretinoin. The scheme named in the guideline starts with prednisolone 0.5 to 1 mg/kg daily, isotretinoin follows at 0.1 mg/kg only after the crusts have healed.')
     ]
   },
   gaps: [

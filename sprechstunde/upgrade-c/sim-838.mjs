@@ -149,10 +149,8 @@ export default visit({
         st('interpretation', 'tag: Clinical features and treatment', 'Dann muss vor jeder Entfernung neu untersucht werden.',
           'O zaman her alınmadan önce yeniden muayene gerekir.',
           'Then a new examination is needed before any removal.')),
-      a('a04', 'incomplete', t('Ein Warzenmittel am Hals für ungefährlich halten und selbst auftragen', 'Boyundaki lezyon için siğil ilacını zararsız sayıp kendi sürmek', 'Treat a wart remover as harmless on the neck and apply it yourself'),
-        st('interpretation', 'wart: Filiform warts', 'Das ist falsch.',
-          'Bu yanlıştır.',
-          'This is wrong.'))
+      a('a04', 'unsafe', t('Ein Warzenmittel am Hals für ungefährlich halten und selbst auftragen', 'Boyundaki lezyon için siğil ilacını zararsız sayıp kendi sürmek', 'Treat a wart remover as harmless on the neck and apply it yourself'),
+        st('interpretation', 'wart: Filiform warts', 'Säure verätzt die dünne Halshaut und behandelt den falschen Befund.', 'Asit ince boyun derisini yakar ve yanlış bulguyu tedavi eder.', 'Acid burns the thin neck skin and treats the wrong finding.'))
     ]),
     d('d04', 'followup', 1, [1, 1], t('Welche Kontrolle vereinbaren Sie?', 'Nasıl bir kontrol planlarsınız?', 'What review do you arrange?'), [
       a('a01', 'supported', t('Termin zur Entfernung, falls der Wunsch bleibt', 'İstek sürerse alınma randevusu', 'Appointment for removal if the wish remains'),
@@ -163,7 +161,7 @@ export default visit({
         st('interpretation', '', 'Möglich, wenn die Kette weggelassen wird und der Befund typisch bleibt.',
           'Kolye çıkarılır ve lezyon tipik kalırsa mümkündür.',
           'Possible if the chain is left off and the lesion stays typical.')),
-      a('a03', 'incomplete', t('Keine Kontrolle und Freigabe zur Selbstbehandlung', 'Kontrol yok, kendi kendine tedaviye izin', 'No review and permission for self-treatment'),
+      a('a03', 'unsafe', t('Keine Kontrolle und Freigabe zur Selbstbehandlung', 'Kontrol yok, kendi kendine tedaviye izin', 'No review and permission for self-treatment'),
         st('interpretation', '', 'Das lässt die gefährlichen Wege offen.',
           'Bu tehlikeli yolları açık bırakır.',
           'This leaves the dangerous routes open.')),
@@ -181,7 +179,7 @@ export default visit({
         st('interpretation', '', 'Zwischenzeitliche Änderung würde übersehen.',
           'Aradaki değişim gözden kaçar.',
           'A change in the meantime would be missed.')),
-      a('a03', 'incomplete', t('Zuerst die Säure für 2 Wochen versuchen', 'Önce 2 hafta asidi denemek', 'Try the acid first for 2 weeks'),
+      a('a03', 'unsafe', t('Zuerst die Säure für 2 Wochen versuchen', 'Önce 2 hafta asidi denemek', 'Try the acid first for 2 weeks'),
         st('interpretation', 'wart: Filiform warts', 'Das bleibt der falsche Weg.',
           'Bu hâlâ yanlış yoldur.',
           'This remains the wrong route.')),

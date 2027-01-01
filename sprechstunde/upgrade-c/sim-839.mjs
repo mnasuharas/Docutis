@@ -87,7 +87,7 @@ export default visit({
         'İyileşme olmazsa veya tümör şüphesinde histoloji sonraki adımdır.',
         'If healing fails or tumour is suspected, histology is the next step.')),
     i('i02', 'now', t('Sofortige Kryotherapie ohne weitere Prüfung', 'Ek inceleme olmadan hemen kriyoterapi', 'Immediate cryotherapy without further check'), 'unavailable',
-      t('Heute nicht durchgeführt', 'Bugün yapılmadı', 'Not done today'), 'unnecessary',
+      t('Heute nicht durchgeführt', 'Bugün yapılmadı', 'Not done today'), 'unsafe',
       st('interpretation', 'cnh: Clinical features, pressure relief and biopsy', 'Vereisen ohne Druckentlastung und ohne Tumorsuche ist der falsche erste Schritt.',
         'Bası azaltılmadan ve tümör aranmadan dondurmak yanlış ilk adımdır.',
         'Freezing without pressure relief and without looking for tumour is the wrong first step.')),
@@ -198,11 +198,9 @@ export default visit({
         'After freezing the site is crusted and still painful. The patient kept sleeping on the right side.'),
         [['positive', t('Kruste nach Kryotherapie, Schmerz unverändert', 'Kriyoterapi sonrası kabuk, ağrı aynı', 'Crust after cryotherapy, pain unchanged')],
           ['negative', t('Weiter keine Druckentlastung', 'Hâlâ bası azaltılmamış', 'Still no pressure relief')]]),
-      scene('s02', null, t('Der Patient hat ein Lochkissen benutzt. Der Schmerz ist etwas besser, die Papel aber noch tastbar.',
-        'Hasta ortası boş yastık kullanmış. Ağrı biraz azalmış ama papül hâlâ ele geliyor.',
-        'The patient used a pillow with a hole. The pain is a little better, but the papule is still palpable.'),
-        [['positive', t('Teilweise Besserung nach Entlastung', 'Bası azalınca kısmi düzelme', 'Partial improvement after offloading')],
-          ['positive', t('Papel noch vorhanden', 'Papül hâlâ var', 'Papule still present')]])
+      scene('s02', null, t('Der Patient hat ein Lochkissen benutzt und schläft etwas besser. Die Papel selbst ist unverändert und auf Druck weiter schmerzhaft.', 'Hasta ortası boş yastık kullanmış ve biraz daha iyi uyuyor. Papülün kendisi aynı ve basınca hâlâ ağrılı.', 'The patient used a pillow with a hole and sleeps a little better. The papule itself is unchanged and still painful on pressure.'),
+        [['positive', t('Schlaf besser nach Entlastung', 'Bası azalınca uyku daha iyi', 'Sleep better after offloading')],
+          ['positive', t('Papel unverändert druckschmerzhaft', 'Papül aynı, basınca ağrılı', 'Papule unchanged, tender on pressure')]])
     ]
   },
   report: {

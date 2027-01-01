@@ -24,7 +24,7 @@
    "teaching": 2
   },
   "images": 69,
-  "sourceFields": 899
+  "sourceFields": 902
  },
  "items": [
   {
@@ -318,9 +318,9 @@
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 214,
-    "tr": 214,
-    "en": 214
+    "de": 217,
+    "tr": 217,
+    "en": 217
    },
    "safetyConcerns": [
     "sim-007-c03",
@@ -330,7 +330,7 @@
     "sim-007-c08",
     "sim-007-c09"
    ],
-   "contentVersion": "sha256-v1:184f09177922da1b6b8ff8dbb524a68c772baa055e87121cfb03630ed595790e",
+   "contentVersion": "sha256-v1:e7e4c0c2b253a96b338c901b62e5918154088bb907df64c0801cbdd62da69a28",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "urgency": "high",
    "decisions": [
@@ -469,7 +469,7 @@
     "sim-010-c09",
     "sim-010-c10"
    ],
-   "contentVersion": "sha256-v1:c55188cb8bc9ded2192c40e6565c371c55477f44060910189d1e05ba42935832",
+   "contentVersion": "sha256-v1:0c5acfb2c71ce38fa334c7c58e5a23558d91aaa037779b29dde5d1f9421478be",
    "state": "NEEDS_CLINICAL_DECISION",
    "urgency": "high",
    "decisions": [
@@ -502,14 +502,14 @@
     "abstractOnly": 2
    },
    "guidelineCurrency": {
-    "nextExpiry": "2019-10-31",
+    "nextExpiry": "2024-10-31",
     "status": "expired"
    },
    "clinicalConsistency": "no open contradiction",
    "translation": {
-    "de": 239,
-    "tr": 239,
-    "en": 239
+    "de": 241,
+    "tr": 241,
+    "en": 241
    },
    "safetyConcerns": [
     "sim-011-c04",
@@ -519,7 +519,7 @@
     "sim-011-c08",
     "sim-011-c09"
    ],
-   "contentVersion": "sha256-v1:c70649a6ebcd9da08893b15167ba69159c3532bd679a8aaee6edf423ae9f2bd4",
+   "contentVersion": "sha256-v1:bde61e084a4f789b0dd20801170432a7b168e8b6ffdffa5ea8c213e3fd263f4f",
    "state": "NEEDS_SOURCE_VERIFICATION",
    "urgency": "high",
    "decisions": [
@@ -529,8 +529,8 @@
     "D29"
    ],
    "reasons": [
-    "S3 · Umgang mit Antikoagulation bei Operationen an der Haut · AWMF 013-085 is valid until 2019-10-31",
     "S3 · Diagnostik, Therapie und Nachsorge des Melanoms · AWMF 032-024OL is valid until 2024-10-31",
+    "S3 · Umgang mit Antikoagulantien und Thrombozytenaggregationshemmern bei Operationen an der Haut · AWMF 013-085 is valid until 2025-12-31",
     "EADO/EDF/EORTC European melanoma guideline · Part 2, treatment · PMID 39709737 is valid until 2026-12-31"
    ]
   },

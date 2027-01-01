@@ -178,6 +178,13 @@ export const evidence =
       "section": "S. 33, 36 f., 40, 42 bis 45",
       "scope": "Stepwise care, fingertip unit, steroid fear, proactive treatment, calcineurin inhibitors. Read in part."
     },
+    "hct": {
+      "title": "DE Fachinformation 007818 · Hydrochlorothiazid 25 mg Tabletten (HCT-CT)",
+      "version": "2021-11",
+      "url": "https://www.fachinfo.de/fi/pdf/007818",
+      "section": "§4.4",
+      "scope": "Labelled. Cumulative dose-dependent risk of non-melanoma skin cancer, use to be reconsidered after earlier skin cancer."
+    },
     "mom": {
       "title": "DE Fachinformation 020057 · Mometasonfuroat Fettcreme",
       "version": "2020-09",
@@ -531,7 +538,8 @@ export const evidence =
     "sim-734": [
       "clinical734",
       "scc",
-      "aks"
+      "aks",
+      "hct"
     ],
     "sim-735": [
       "clinical735",

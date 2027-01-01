@@ -176,9 +176,7 @@ export default visit({
     ]),
     d('d05', 'management', 2, [1, 1], t('Der Probenbefund liegt vor. Wie gehen Sie weiter?', 'Örnek sonucu geldi. Nasıl devam edersiniz?', 'The sample result is back. How do you proceed?'), [
       a('a01', 'supported', t('Bei Hefenachweis antimykotisch behandeln', 'Maya saptanırsa antifungal tedavi etmek', 'Treat with antifungal if yeasts are found'),
-        st('interpretation', 'yeast: Diagnosis and microscopy', 'Die Therapie richtet sich nach dem Befund. Eine Dosis wird hier nicht festgelegt.',
-          'Tedavi sonuca göre seçilir. Burada doz belirlenmez.',
-          'Treatment follows the result. No dose is set here.')),
+        st('consensus', 'mfr: 6. Management', 'Hefen sprechen auf Antimykotika an, nicht auf Antibiotika. Bei gesunder Abwehr wird zuerst lokal über 2 bis 4 Wochen behandelt, zum Beispiel mit einem Azol, Ciclopirox oder Selendisulfid. Tabletten kommen bei ausgedehntem Befall oder Abwehrschwäche in Frage.', 'Mayalar antibiyotiğe değil antifungale yanıt verir. Bağışıklık sağlamsa önce 2 ile 4 hafta lokal tedavi verilir, örneğin bir azol, siklopiroks veya selenyum disülfür. Yaygın tutulumda veya bağışıklık zayıfsa tablet düşünülür.', 'Yeasts respond to antifungals, not to antibiotics. With a healthy immune system, topical treatment comes first for 2 to 4 weeks, for example an azole, ciclopirox or selenium disulfide. Tablets are an option with extensive disease or weak immunity.')),
       a('a02', 'incomplete', t('Weiter Antibiotikum, auch bei Hefenachweis', 'Maya saptansa da antibiyotiğe devam', 'Continue antibiotic even if yeasts are found'),
         st('interpretation', 'mf: Case and diagnosis', 'Das bleibt falsch.',
           'Bu yanlış kalır.',
@@ -197,15 +195,11 @@ export default visit({
     delayDays: 14,
     when: t('Kontrolle nach 2 Wochen', '2 hafta sonra kontrol', 'Review after 2 weeks'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Ein weiteres Antibiotikum wurde gegeben. Die Pusteln jucken stärker.',
-        'Bir antibiyotik daha verilmiş. Püstüller daha çok kaşınıyor.',
-        'Another antibiotic was given. The pustules itch more.'),
-        [['positive', t('Mehr Juckreiz nach weiterem Antibiotikum', 'Ek antibiyotik sonrası daha çok kaşıntı', 'More itch after further antibiotic')],
+      scene('s01', { picked: ['d02.a02'] }, t('Unter einem weiteren Antibiotikum jucken die Pusteln stärker. Die nachgeholte Mikroskopie zeigt viele Hefezellen.', 'Ek antibiyotik altında püstüller daha çok kaşınıyor. Sonradan yapılan mikroskopi çok sayıda maya hücresi gösteriyor.', 'On another antibiotic the pustules itch more. Microscopy done later shows many yeast cells.'),
+        [['positive', t('Viele Hefezellen in der Mikroskopie', 'Mikroskopide çok sayıda maya hücresi', 'Many yeast cells on microscopy')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
-      scene('s02', null, t('Die Probe wurde genommen. Kein weiteres Antibiotikum. Der Probenbefund liegt vor.',
-        'Örnek alınmış. Ek antibiyotik yok. Örnek sonucu geldi.',
-        'The sample was taken. No further antibiotic. The sample result is back.'),
-        [['positive', t('Probenbefund vorhanden', 'Örnek sonucu var', 'Sample result available')],
+      scene('s02', null, t('Kein weiteres Antibiotikum wurde gegeben. Die Mikroskopie zeigt viele Hefezellen.', 'Ek antibiyotik verilmemiş. Mikroskopi çok sayıda maya hücresi gösteriyor.', 'No further antibiotic was given. Microscopy shows many yeast cells.'),
+        [['positive', t('Viele Hefezellen in der Mikroskopie', 'Mikroskopide çok sayıda maya hücresi', 'Many yeast cells on microscopy')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]])
     ]
   },

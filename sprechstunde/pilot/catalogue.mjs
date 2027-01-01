@@ -45,7 +45,12 @@ export const resolveVisit = registry.resolveVisit
 export const full = pack.filter(d => d.version === 2)
 export const short = pack.filter(d => d.version === 1)
 
-export function references(id, today) {
+// A source whose version text says that it has run out is shown as expired, also without an exact date. This holds for every pack.
+const lapsed = /\bexpired\b|historical|older text|not yet replaced/i
+export const references = (id, today) => registered(id, today)
+  .map(r => lapsed.test(r.version) && !r.validity?.expired ? { ...r, validity:{ until:null, ...r.validity, expired:true } } : r)
+
+function registered(id, today) {
   const d = drafts.get(id)
   if (newCases.includes(d)) return newRefs(id, today)
   if (registry.routes.has(id)) return registry.routes.get(id)(id,today)

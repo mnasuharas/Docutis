@@ -13,6 +13,12 @@ export const publications = {
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7893616/',
     section: 'SSSS and impetigo'
   },
+  ssk: {
+    title: 'Staphylococcal scalded skin syndrome in a tertiary paediatric hospital over 11 years · Children (Basel)',
+    version: '2026',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13406476/',
+    section: 'Introduction'
+  },
   idsa: {
     title: 'IDSA · Skin and soft tissue infections guideline',
     version: '2014',
@@ -235,6 +241,18 @@ export const publications = {
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10847319/',
     section: 'Diagnostic approach to CMC'
   },
+  msdsy: {
+    title: 'MSD Manual Professional · Syphilis',
+    version: 'revised 2025-08, clinical reference work, not a guideline',
+    url: 'https://www.msdmanuals.com/professional/infectious-diseases/sexually-transmitted-infections-stis/syphilis',
+    section: 'Treatment of Syphilis'
+  },
+  fiitra: {
+    title: 'Fachinformation · Itraconazol dura 100 mg Hartkapseln',
+    version: '06/2026',
+    url: 'https://www.fachinfo.de/fi/pdf/022426',
+    section: '4.3 to 4.5 contraindications, heart failure and interactions'
+  },
   csdnote: {
     title: 'IUSTI European guideline pages, current list',
     version: 'accessed 2027-01-01',
@@ -248,9 +266,9 @@ export const matrix = {
   'sim-892': ['sau', 'strep', 'idsa', 'ifsg34', 'rkiwz'],
   'sim-893': ['leish', 'leishwho'],
   'sim-894': ['scab', 'scabll', 'ifsg34', 'rkiwz'],
-  'sim-895': ['syph', 'syphrki', 'csdnote'],
+  'sim-895': ['syph', 'syphrki', 'csdnote', 'msdsy'],
   'sim-896': ['zoster', 'hzo', 'zosterj', 'fiaci'],
-  'sim-897': ['indo', 'ecdc', 'tinea', 'cap'],
+  'sim-897': ['indo', 'ecdc', 'tinea', 'cap', 'fiitra'],
   'sim-898': ['mpox', 'mpoxfd', 'ifsg34', 'rkiwz'],
   'sim-899': ['tb', 'tbfd'],
   'sim-900': ['lgv'],

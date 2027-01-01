@@ -232,6 +232,18 @@ export const publications = {
     url: 'https://dermnetnz.org/topics/malassezia-folliculitis',
     section: 'Diagnosis and microscopy'
   },
+  mfr: {
+    title: 'Malassezia Folliculitis: An Underdiagnosed Mimicker of Acneiform Eruptions · PMC12471122',
+    version: '2025, review, reports the 2023 EADV position statement',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12471122/',
+    section: '6. Management'
+  },
+  gnfiso: {
+    title: 'Böni, Treatment of gram-negative folliculitis in patients with acne · Am J Clin Dermatol',
+    version: '2003, abstract only',
+    url: 'https://doi.org/10.2165/00128071-200304040-00005',
+    section: 'Abstract'
+  },
   cox: {
     title: 'Eczema coxsackium and unusual cutaneous findings in an enterovirus outbreak · PMC4074616',
     version: '2013',
@@ -243,6 +255,18 @@ export const publications = {
     version: '2025-03-13, updated text published in Epidemiologisches Bulletin 11/2025',
     url: 'https://www.rki.de/DE/Aktuelles/Publikationen/RKI-Ratgeber/Ratgeber/Ratgeber_HFMK.html',
     section: 'Klinik, Hygiene, Kita und fehlende bundesweite Meldepflicht'
+  },
+  ecrev: {
+    title: 'Eczema coxsackium versus eczema herpeticum in children with atopic dermatitis, narrative review · PMC13926215',
+    version: '2026, reports the NICE guideline CG57 and the 2025 expert algorithm',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13926215/',
+    section: 'Management When the Diagnosis Remains Uncertain'
+  },
+  msdcmc: {
+    title: 'MSD Manual Professional · Chronic mucocutaneous candidiasis',
+    version: 'modified 2026-11, clinical reference work, not a guideline',
+    url: 'https://www.msdmanuals.com/professional/immunology-allergic-disorders/immunodeficiency-disorders/chronic-mucocutaneous-candidiasis',
+    section: 'Diagnosis and treatment'
   },
   eh: {
     title: 'NHS · Eczema herpeticum',
@@ -356,14 +380,14 @@ export const matrix = {
   'sim-901': ['sau', 'nicec', 'idsa', 'yb', 'ficef', 'rkiwz', 'ifsg34'],
   'sim-902': ['idsa', 'fiamox'],
   'sim-903': ['cdcswim', 'pf'],
-  'sim-904': ['gnf', 'sau', 'ac'],
+  'sim-904': ['gnf', 'sau', 'ac', 'gnfiso'],
   'sim-905': ['tinea', 'tinc', 'fiterb'],
   'sim-906': ['cap', 'tinea', 'fiterb'],
   'sim-907': ['tinea', 'tinc', 'onych', 'fiterb'],
-  'sim-908': ['mf', 'yeast', 'ac'],
-  'sim-909': ['cox', 'hfmd', 'eh', 'nhsnew', 'rkiwz'],
+  'sim-908': ['mf', 'yeast', 'ac', 'mfr'],
+  'sim-909': ['cox', 'ecrev', 'hfmd', 'eh', 'nhsnew', 'rkiwz'],
   'sim-910': ['orfcdc', 'orf'],
-  'sim-911': ['cmc'],
+  'sim-911': ['cmc', 'msdcmc'],
   'sim-912': ['ntm', 'ntmcdc', 'tb', 'tbfd'],
   'sim-913': ['hsv', 'fiaci', 'syph'],
   'sim-914': ['hpv', 'kst', 'agw', 'fipodo', 'syph']

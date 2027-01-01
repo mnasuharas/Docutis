@@ -593,7 +593,7 @@ export default {
         },
         {
           id: "a02",
-          grade: "unsafe",
+          grade: "incomplete",
           label: {
             de: "Das gesamte entnommene Gewebe in Formalin geben",
             tr: "Alınan dokunun tamamını formaline koymak",
@@ -601,9 +601,9 @@ export default {
           },
           why: {
             text: {
-              de: "Dann ist die Kultur verloren.",
-              tr: "O zaman kültür kaybolur.",
-              en: "Then the culture is lost."
+              de: "Die Histologie gelingt, aber die Kultur ist verloren. Dann braucht es eine zweite Biopsie.",
+              tr: "Histoloji yapılabilir ama kültür kaybolur. O zaman ikinci bir biyopsi gerekir.",
+              en: "Histology is possible, but the culture is lost. A second biopsy is then needed."
             },
             basis: "interpretation",
             refs: [

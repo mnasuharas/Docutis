@@ -29,6 +29,8 @@ const sources = {
   plaques: topic('xanthoma','Xanthelasma and investigations'),
   scalp: topic('sebaceous-naevus','Clinical changes, complications and treatment'),
   diaper: topic('napkin-dermatitis','Clinical features, tests and prescription treatments'),
+  napkin: ['MSD Manual Professional, Candidiasis (Mucocutaneous)','https://www.msdmanuals.com/professional/dermatologic-disorders/fungal-skin-infections/candidiasis-mucocutaneous','Treatment, candidal diaper rash','Clinical reading, accessed 2027-01-01'],
+  prurigo: ['DDG, S2k Diagnostik und Therapie des chronischen Pruritus 013-048','https://derma.de/fileadmin/PDF-Dateien/013-048l_S2k_Diagnostik-Therapie-chronischer-Pruritus_2026-09_01.pdf','S. 44, 45 und 84, Tabelle 18','Version 7.0, 2026'],
   nodes: ['Chronic Prurigo, JDDG', 'https://doi.org/10.1111/ddg.15317', 'Diagnostic work-up, itch and sleep assessment'],
   pn: topic('nodular-prurigo','Diagnosis, differential diagnosis and treatment'),
   flat: topic('viral-wart','Plane warts, spread and treatment'),
@@ -71,7 +73,7 @@ export const publications = Object.fromEntries(Object.entries(sources).map(([key
   ['p24'+key,{ title, url, section, version:version ?? (key === 'itch' ? 'DDG S2k 7.0, June 2026' : 'Clinical reading, accessed 2027-01-01') }]))
 const mapping = [
   'ih lid onset growth propranolol', 'ros eye ocular drops rosde', 'fat lump sarcoma', 'itch edf liver biliary contacts',
-  'plaques lipids family recurrence cascade', 'paediatric scalp', 'infant diaper barrier newborn candida', 'nodes pn edf burden tumour',
+  'plaques lipids family recurrence cascade', 'paediatric scalp', 'infant diaper barrier newborn candida napkin', 'nodes pn edf burden tumour prurigo',
   'warts flat', 'pigment alba', 'sport gear', 'follicle steroid yeast withdrawal', 'adult df', 'adult cyst ab',
   'neonate pearl newborn', 'adnexa ducts pearl',
   'vessels glands', 'stalk tag flat', 'pressure ear tumour', 'plantar foot',
@@ -80,5 +82,5 @@ const mapping = [
 export const matrix = Object.fromEntries(mapping.map((s,i) => ['sim-'+(821+i), s.split(' ').map(k => 'p24'+k)]))
 export function references(id, today = '2027-01-01') {
   return matrix[id].map(key => ({ id:key,key,...publications[key],places:[publications[key].section],
-    validity:key === 'p24itch' ? {until:'2031-06-23',expired:today > '2031-06-23'} : null }))
+    validity:['p24itch','p24prurigo'].includes(key) ? {until:'2031-06-23',expired:today > '2031-06-23'} : null }))
 }

@@ -84,7 +84,7 @@ export default visit({
     ]),
     d("d03", "counselling", 1, [1, 1], t("Umgang mit möglicher Quelle?", "Olası kaynak için ne yapılmalı?", "Possible source control?"), [
       a("a01", "supported", t("Tierärztliche Abklärung", "Veteriner değerlendirmesi", "Veterinary assessment"),
-        explain(t("Die kahle Ohrstelle macht Rückübertragung plausibel.", "Kulaktaki açıklık yeniden bulaşı düşündürür.", "The bald ear patch raises reinfection risk."))),
+        explain(t('Die kahle Ohrstelle macht Rückübertragung plausibel. Auch den neuen Herd am Arm der Ehefrau ansehen und beproben.', 'Kulaktaki açıklık yeniden bulaşı düşündürür. Eşinin kolundaki yeni odağa da bakın ve örnek alın.', 'The bald ear patch makes reinfection plausible. Also look at and sample the new patch on his wife’s arm.'))),
       a("a02", "incomplete", t("Nur Rasierer wechseln", "Yalnız tıraş bıçağını değiştir", "Replace the razor alone"),
         explain(t("Der enge Tierkontakt bleibt bestehen.", "Yakın hayvan teması sürer.", "Close animal exposure continues."))),
       a("a03", "incomplete", t("Alle Haustiere selbst eincremen", "Evde tüm hayvanlara krem sür", "Apply cream to every pet"),

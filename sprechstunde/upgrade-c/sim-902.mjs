@@ -139,7 +139,7 @@ export default visit({
         st('interpretation', 'idsa: Impetigo and ecthyma, erysipeloid', 'Die Salbe hat das Fortschreiten nicht gestoppt. Die Berufsanamnese gehört zur gezielten Wahl und darf nicht ausgelassen werden.',
           'Merhem ilerlemeyi durdurmadı. Meslek öyküsü hedefli seçime aittir ve atlanmamalıdır.',
           'The ointment did not stop progression. The work history belongs to the targeted choice and must not be left out.')),
-      a('a03', 'unsafe', t('Die Plaque sofort chirurgisch eröffnen', 'Plağı hemen cerrahi olarak açmak', 'Open the plaque surgically at once'),
+      a('a03', 'unnecessary', t('Die Plaque sofort chirurgisch eröffnen', 'Plağı hemen cerrahi olarak açmak', 'Open the plaque surgically at once'),
         st('interpretation', '', 'Ohne Eiter ist das nicht begründet.',
           'İrin yokken bu gerekçesizdir.',
           'Without pus this is not justified.')),
@@ -184,7 +184,7 @@ export default visit({
           'Ateş veya eklem ağrısı fark edilmeden kalmamalıdır.',
           'Fever or joint pain must not go unnoticed.'))
     ]),
-    d('d05', 'followup', 2, [1, 1], t('Nach 2 Tagen ist die Plaque kleiner. Wie gehen Sie vor?', '2 gün sonra plak küçülmüş. Nasıl ilerlersiniz?', 'After 2 days the plaque is smaller. How do you proceed?'), [
+    d('d05', 'followup', 2, [1, 1], t('Unter Doxycyclin ist die Plaque nun kleiner. Wie gehen Sie vor?', 'Doksisiklin altında plak artık küçülmüş. Nasıl ilerlersiniz?', 'On doxycycline the plaque is now smaller. How do you proceed?'), [
       a('a01', 'supported', t('Therapie wie geplant fortsetzen und Arbeitsschutz erneut besprechen', 'Tedaviye plana göre devam etmek ve iş korumasını yeniden konuşmak', 'Continue treatment as planned and discuss work protection again'),
         st('interpretation', 'idsa: Impetigo and ecthyma, erysipeloid', 'Besserung heißt nicht vorzeitiger Abbruch.',
           'Düzelme erken bırakmak anlamına gelmez.',
@@ -207,11 +207,9 @@ export default visit({
     delayDays: 2,
     when: t('Kontrolle nach 2 Tagen', '2 gün sonra kontrol', 'Review after 2 days'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Die Salbe wurde fortgesetzt. Die Plaque ist weiter gewachsen.',
-        'Merheme devam edilmiş. Plak daha da büyümüş.',
-        'The ointment was continued. The plaque has grown further.'),
-        [['positive', t('Weiteres Wachstum unter Salbe', 'Merhem altında ek büyüme', 'Further growth on ointment')],
-          ['negative', t('Weiter kein Fieber', 'Hâlâ ateş yok', 'Still no fever')]]),
+      scene('s01', { picked: ['d02.a02'] }, t('Unter der Salbe wuchs die Plaque zunächst weiter. Seit dem Wechsel auf Doxycyclin geht sie zurück. Fieber fehlt.', 'Merhem altında plak önce büyümeye devam etmiş. Doksisikline geçildikten sonra geriliyor. Ateş yok.', 'On the ointment the plaque first kept growing. Since the switch to doxycycline it has been receding. Fever is absent.'),
+        [['positive', t('Zuerst weiteres Wachstum unter Salbe', 'Önce merhem altında ek büyüme', 'Further growth on ointment at first')],
+          ['negative', t('Kein Fieber, kein Gelenkschmerz', 'Ateş yok, eklem ağrısı yok', 'No fever, no joint pain')]]),
       scene('s02', null, t('Die Plaque ist kleiner. Die Patientin hat das geplante Mittel genommen. Fieber fehlt.',
         'Plak küçülmüş. Hasta planlanan ilacı almış. Ateş yok.',
         'The plaque is smaller. The patient took the planned medicine. Fever is absent.'),

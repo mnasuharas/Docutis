@@ -1958,14 +1958,14 @@
    },
    {
     "id": "akag",
-    "locator": "5.1.2, S. 15"
+    "locator": "3.1.2, S. 15–16"
    }
   ],
   "strength": "bedingt",
   "text": {
-   "de": "Entspricht der Fachinformation bei niedrigem Blutungsrisiko und der älteren Leitlinie von 2014. Bedingung sind normale Nierenfunktion und ein ärztlich festgelegter Plan. Die Leitlinie ist abgelaufen, die neuere konnten wir nicht lesen.",
-   "tr": "Düşük kanama riskinde ürün bilgisine ve 2014 tarihli eski kılavuza uyar. Koşul, normal böbrek fonksiyonu ve hekimce belirlenmiş plandır. Kılavuzun süresi dolmuş, yenisini okuyamadık.",
-   "en": "Matches the product information for low bleeding risk and the older guideline from 2014. It requires normal kidney function and a plan set by a doctor. That guideline has expired, and we could not read the newer one."
+   "de": "Erlaubt die Fachinformation bei niedrigem Blutungsrisiko und normaler Nierenfunktion. Nötig ist so viel meist nicht: Die Leitlinie von 2021 lässt bei kleinen Eingriffen das Weiternehmen oder 12 Stunden Abstand zu.",
+   "tr": "Ürün bilgisi bunu düşük kanama riskinde ve normal böbrek fonksiyonunda kabul eder. Çoğu kez bu kadarı gerekmez: 2021 kılavuzu küçük girişimde ilaca devam etmeyi ya da 12 saat ara vermeyi uygun görür.",
+   "en": "The product information allows this with low bleeding risk and normal kidney function. So much is usually not needed: for small procedures the 2021 guideline accepts continuing or a gap of 12 hours."
   }
  },
  {
@@ -2003,6 +2003,14 @@
    {
     "id": "meltx",
     "locator": "Abstract"
+   },
+   {
+    "id": "esmo",
+    "locator": "Management of Local/Locoregional Disease, Treatment of localised melanoma"
+   },
+   {
+    "id": "esmo",
+    "locator": "Staging and Risk Assessment, Recommendations"
    }
   ],
   "strength": "Quellenaussage",

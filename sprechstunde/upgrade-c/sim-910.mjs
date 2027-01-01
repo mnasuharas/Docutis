@@ -127,10 +127,8 @@ export default visit({
         st('guideline', 'orfcdc: Signs, testing and wound care', 'Es gibt keine spezifische Heiltherapie. Wichtig ist, die Wunde vor weiteren Keimen zu schützen.',
           'Özgül iyileştirici tedavi yoktur. Önemli olan yarayı başka mikroplardan korumaktır.',
           'There is no specific curative treatment. The important point is to protect the wound from further germs.')),
-      a('a02', 'unsafe', t('Den Knoten sofort chirurgisch herausschneiden', 'Nodülü hemen cerrahi olarak kesip çıkarmak', 'Cut the lump out surgically at once'),
-        st('interpretation', 'orfcdc: Signs, testing and wound care', 'Operation ist nicht der erste Schritt.',
-          'Ameliyat ilk adım değildir.',
-          'Surgery is not the first step.')),
+      a('a02', 'unnecessary', t('Den Knoten sofort chirurgisch herausschneiden', 'Nodülü hemen cerrahi olarak kesip çıkarmak', 'Cut the lump out surgically at once'),
+        st('interpretation', 'orfcdc: Signs, testing and wound care', 'Der Knoten heilt meist von selbst. Die Operation hinterlässt eine Wunde am Finger ohne Nutzen.', 'Nodül çoğunlukla kendiliğinden iyileşir. Ameliyat parmakta yararsız bir yara bırakır.', 'The nodule usually heals by itself. Surgery leaves a wound on the finger without benefit.')),
       a('a03', 'incomplete', t('Nur die bisherige Antibiotikasalbe fortsetzen', 'Yalnızca önceki antibiyotik merheme devam etmek', 'Continue only the previous antibiotic ointment'),
         st('interpretation', '', 'Das behandelt die Ursache nicht.',
           'Bu nedeni tedavi etmez.',
@@ -153,10 +151,8 @@ export default visit({
         st('guideline', 'orfcdc: Signs, testing and wound care', 'Das sind Warnzeichen.',
           'Bunlar uyarı işaretleridir.',
           'These are warning signs.')),
-      a('a04', 'incomplete', t('Den Knoten zu Hause selbst aufschneiden und den Inhalt ausdrücken', 'Nodülü evde kendi kesmek ve içeriğini sıkmak', 'Cut the lump open yourself at home and squeeze out the contents'),
-        st('interpretation', '', 'Das kann infizieren.',
-          'Bu enfekte edebilir.',
-          'This can infect.'))
+      a('a04', 'unsafe', t('Den Knoten zu Hause selbst aufschneiden und den Inhalt ausdrücken', 'Nodülü evde kendi kesmek ve içeriğini sıkmak', 'Cut the lump open yourself at home and squeeze out the contents'),
+        st('interpretation', '', 'Das öffnet die Haut für Bakterien und verteilt infektiöses Material.', 'Bu, deriyi bakterilere açar ve bulaştırıcı materyali yayar.', 'This opens the skin to bacteria and spreads infectious material.'))
     ]),
     d('d04', 'followup', 1, [1, 1], t('Welche Kontrolle vereinbaren Sie?', 'Nasıl bir kontrol planlarsınız?', 'What review do you arrange?'), [
       a('a01', 'supported', t('Kontrolle in 7 Tagen oder früher bei Warnzeichen', '7 gün sonra veya uyarı işaretinde daha erken kontrol', 'Review in 7 days or earlier for warning signs'),
@@ -176,12 +172,12 @@ export default visit({
           'Ateş veya yayılma fark edilmeden kalmamalıdır.',
           'Fever or spread must not go unnoticed.'))
     ]),
-    d('d05', 'followup', 2, [1, 1], t('Nach 7 Tagen ist der Knoten unverändert. Wie gehen Sie vor?', '7 gün sonra nodül aynı. Nasıl ilerlersiniz?', 'After 7 days the nodule is unchanged. How do you proceed?'), [
+    d('d05', 'followup', 2, [1, 1], t('Nach 7 Tagen besteht der Knoten weiter. Wie gehen Sie vor?', '7 gün sonra nodül sürüyor. Nasıl ilerlersiniz?', 'After 7 days the nodule persists. How do you proceed?'), [
       a('a01', 'supported', t('Weiter schützen und bei unklarer Diagnose eine Probe erwägen', 'Korumaya devam etmek ve tanı belirsizse örnek düşünmek', 'Keep protecting and consider a sample if the diagnosis is unclear'),
         st('interpretation', 'orfcdc: Signs, testing and wound care', 'Unveränderter Verlauf kann noch zum natürlichen Ablauf gehören. Bei Zweifel Probe.',
           'Değişmeyen seyir hâlâ doğal gidişe ait olabilir. Şüphede örnek.',
           'An unchanged course can still belong to the natural course. Sample if in doubt.')),
-      a('a02', 'incomplete', t('Den unveränderten Knoten jetzt sofort operieren', 'Değişmeyen nodülü şimdi hemen ameliyat etmek', 'Operate at once on the unchanged nodule'),
+      a('a02', 'unnecessary', t('Den unveränderten Knoten jetzt sofort operieren', 'Değişmeyen nodülü şimdi hemen ameliyat etmek', 'Operate at once on the unchanged nodule'),
         st('interpretation', '', 'Ohne Komplikation nicht der erste Schritt.',
           'Komplikasyon yokken ilk adım değildir.',
           'Not the first step without complication.')),
@@ -199,15 +195,11 @@ export default visit({
     delayDays: 7,
     when: t('Kontrolle nach 7 Tagen', '7 gün sonra kontrol', 'Review after 7 days'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Der Knoten wurde herausgeschnitten. Die Wunde heilt langsam und schmerzt.',
-        'Nodül kesilip çıkarılmış. Yara yavaş iyileşiyor ve ağrıyor.',
-        'The lump was cut out. The wound is healing slowly and hurts.'),
+      scene('s01', { picked: ['d02.a02'] }, t('Der Knoten wurde herausgeschnitten. Die Wunde heilt langsam, und am Rand ist wieder ein gleicher Knoten.', 'Nodül kesilip çıkarılmış. Yara yavaş iyileşiyor ve kenarında yine aynı nodül var.', 'The lump was cut out. The wound is healing slowly, and the same nodule is back at its edge.'),
         [['positive', t('Wunde nach unnötiger Operation', 'Gereksiz ameliyat sonrası yara', 'Wound after unnecessary surgery')],
           ['negative', t('Kein Fieber', 'Ateş yok', 'No fever')]]),
-      scene('s02', null, t('Die Wunde wurde geschützt. Der Knoten ist etwas flacher. Fieber fehlt.',
-        'Yara korunmuş. Nodül biraz daha düz. Ateş yok.',
-        'The wound was protected. The nodule is a little flatter. Fever is absent.'),
-        [['positive', t('Knoten etwas flacher', 'Nodül biraz daha düz', 'Nodule a little flatter')],
+      scene('s02', null, t('Die Wunde wurde geschützt. Der Knoten ist nach 7 Tagen unverändert. Fieber fehlt.', 'Yara korunmuş. Nodül 7 gün sonra aynı. Ateş yok.', 'The wound was protected. The nodule is unchanged after 7 days. Fever is absent.'),
+        [['positive', t('Knoten unverändert', 'Nodül aynı', 'Nodule unchanged')],
           ['negative', t('Kein Fieber, keine Augenbeschwerden', 'Ateş yok, göz yakınması yok', 'No fever, no eye symptoms')]])
     ]
   },

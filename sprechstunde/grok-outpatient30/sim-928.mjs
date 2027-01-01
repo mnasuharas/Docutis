@@ -128,7 +128,9 @@ export default visit({
       ddx(t("Irritatives Feilekzem", "Törpüye bağlı irritan egzama", "Irritant filing dermatitis"), explain(t("Reibung allein erklärt Lidrezidive schlechter.", "Sürtünme kapak nüksünü az açıklar.", "Friction poorly explains recurrent lid disease."))),
       ddx(t("Bakterielle Paronychie", "Bakteriyel paronişi", "Bacterial paronychia"), explain(t("Juckende Bläschen ohne Eiter sprechen dagegen.", "İrinsiz kaşıntılı veziküller aleyhte.", "Itchy vesicles without pus argue against it.")))
     ],
-    safety: [explain(t("Kein Mometason an Lidern, offenen Rissen oder bei Infekt.", "Kapakta, açık çatlakta veya enfeksiyonda mometazon kullanmayın.", "No mometasone on lids, open cracks or infection."))],
+    safety: [explain(t("Kein Mometason an Lidern, offenen Rissen oder bei Infekt.", "Kapakta, açık çatlakta veya enfeksiyonda mometazon kullanmayın.", "No mometasone on lids, open cracks or infection.")),
+      st('interpretation', 'acr: Exposure, diagnosis and prevention', 'Acrylate stecken auch in Zahnfüllungen, Knochenzement, Klebern und Sensorpflastern. Zahnarzt und Chirurgie müssen von der Sensibilisierung wissen.', 'Akrilatlar diş dolgusunda, kemik çimentosunda, yapıştırıcıda ve sensör bantlarında da bulunur. Diş hekimi ve cerrah duyarlılığı bilmelidir.', 'Acrylates are also found in dental fillings, bone cement, glues and sensor plasters. Dentists and surgeons must know about the sensitisation.')
+    ],
     detail: [explain(t("Rezeption ohne Produktumgang ermöglicht Karenz.", "Ürünsüz resepsiyon işi kaçınmayı sağlar.", "Reception duties permit avoidance."))],
     followup: explain(t("F6050 bei Einverständnis an UV-Träger, arbeitsmedizinische Schutzberatung.", "Onamla F6050 kaza sigortasına, iş hekimliğiyle korunma planı.", "With consent send F6050 to accident insurer and plan workplace protection.")),
     changes: nextCare[2],

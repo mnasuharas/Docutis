@@ -123,7 +123,7 @@ export default visit({
         st('interpretation', 'pilo: Clinical features, tent sign and excision', 'Der Knoten lässt sich nicht entleeren. Die Diagnose braucht Gewebe.',
           'Nodül boşaltılamaz. Tanı doku ister.',
           'The lump cannot be emptied. The diagnosis needs tissue.')),
-      a('a02', 'unsafe', t('Als Zyste einordnen und nur bei Entzündung wiedersehen', 'Kist kabul edip yalnızca iltihaplanırsa kontrol', 'Classify as a cyst and review only for inflammation'),
+      a('a02', 'incomplete', t('Als Zyste einordnen und nur bei Entzündung wiedersehen', 'Kist kabul edip yalnızca iltihaplanırsa kontrol', 'Classify as a cyst and review only for inflammation'),
         st('interpretation', 'cyst: Punctum and fluctuance', 'Das übersieht den harten Befund und das Zeltdachzeichen.',
           'Bu sert bulguyu ve çadır işaretini kaçırır.',
           'This misses the hard finding and the tent sign.')),
@@ -149,7 +149,7 @@ export default visit({
         st('interpretation', '', 'Dann ändert sich die Dringlichkeit.',
           'O zaman aciliyet değişir.',
           'Then urgency changes.')),
-      a('a04', 'incomplete', t('Abwarten, bis der harte Knoten von selbst aufplatzt', 'Sert nodül kendiliğinden patlayana kadar beklemek', 'Wait until the hard lump bursts by itself and arrange no further review'),
+      a('a04', 'incomplete', t('Ohne Kontrolltermin abwarten, bis der harte Knoten von selbst aufplatzt', 'Kontrol randevusu vermeden sert nodülün kendiliğinden patlamasını beklemek', 'Wait until the hard lump bursts by itself and arrange no further review'),
         st('interpretation', '', 'Das ist kein verlässlicher Verlauf.',
           'Bu güvenilir bir seyir değildir.',
           'This is not a reliable course.'))
@@ -163,7 +163,7 @@ export default visit({
         st('interpretation', '', 'Sinnvoll, wenn die Eltern noch unsicher sind oder der Tastbefund unklar bleibt.',
           'Aile hâlâ kararsızsa veya palpasyon belirsiz kalırsa anlamlıdır.',
           'Useful if the parents remain unsure or palpation stays unclear.')),
-      a('a03', 'incomplete', t('Keine Kontrolle und Erlaubnis zum Ausdrücken', 'Kontrol yok, sıkmaya izin vermek', 'No review and permission to squeeze the lump'),
+      a('a03', 'unsafe', t('Keine Kontrolle und Erlaubnis zum Ausdrücken', 'Kontrol yok, sıkmaya izin vermek', 'No review and permission to squeeze the lump'),
         st('interpretation', '', 'Das lässt den gefährlichen Weg offen.',
           'Bu tehlikeli yolu açık bırakır.',
           'This leaves the dangerous route open.')),
@@ -195,16 +195,12 @@ export default visit({
     delayDays: 28,
     when: t('Kontrolle nach 4 Wochen', '4 hafta sonra kontrol', 'Review after 4 weeks'),
     scenes: [
-      scene('s01', { picked: ['d02.a02'] }, t('Die Eltern haben abgewartet. Der Knoten ist etwas größer und beim Liegen schmerzhaft.',
-        'Aile beklemiş. Nodül biraz büyümüş ve yatınca ağrılı.',
-        'The parents waited. The lump is a little larger and painful when lying down.'),
-        [['positive', t('Langsames weiteres Wachstum', 'Yavaş ek büyüme', 'Further slow growth')],
+      scene('s01', { picked: ['d02.a02'] }, t('Die Eltern haben abgewartet. Der Knoten ist etwas größer, seit 2 Tagen gerötet und druckschmerzhaft.', 'Aile beklemiş. Nodül biraz büyümüş, 2 gündür kızarık ve basınca ağrılı.', 'The parents waited. The lump is a little larger, red for 2 days and tender.'),
+        [['positive', t('Rötung und Druckschmerz seit 2 Tagen', '2 gündür kızarıklık ve hassasiyet', 'Redness and tenderness for 2 days')],
           ['negative', t('Weiter verschieblich, kein Fieber', 'Hâlâ hareketli, ateş yok', 'Still mobile, no fever')]]),
-      scene('s02', null, t('Der Knoten wurde nicht ausgedrückt. Er ist unverändert hart. Die Eltern möchten die Entfernung planen.',
-        'Nodül sıkılmamış. Hâlâ sert. Aile alınmayı planlamak istiyor.',
-        'The lump was not squeezed. It is still hard. The parents want to plan removal.'),
-        [['negative', t('Keine Entzündung, weiter verschieblich', 'İltihap yok, hâlâ hareketli', 'No inflammation, still mobile')],
-          ['positive', t('Wunsch nach geplanter Entfernung', 'Planlı alınma isteği', 'Wish for planned removal')]])
+      scene('s02', null, t('Der Knoten wurde nicht ausgedrückt. Seit 2 Tagen ist er gerötet und druckschmerzhaft. Die Eltern möchten die Entfernung planen.', 'Nodül sıkılmamış. 2 gündür kızarık ve basınca ağrılı. Aile alınmayı planlamak istiyor.', 'The lump was not squeezed. It has been red and tender for 2 days. The parents want to plan removal.'),
+        [['positive', t('Rötung und Druckschmerz seit 2 Tagen', '2 gündür kızarıklık ve hassasiyet', 'Redness and tenderness for 2 days')],
+          ['negative', t('Weiter verschieblich, kein Fieber', 'Hâlâ hareketli, ateş yok', 'Still mobile, no fever')]])
     ]
   },
   report: {
