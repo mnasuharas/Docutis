@@ -10,7 +10,7 @@ Scope: the 38 medication and safety fields in 29 visits whose citations were all
 |---|---|---|---|---|
 | 718 | safety | Every new or growing streak needs a tissue diagnosis | Prompt dermoscopy, matrix biopsy when warning signs are present. Without them photograph and fixed review first, chosen by the product owner on 2027-01-01, not a formal approval | [Nail unit melanoma review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10047828/), 3, 4 |
 | 857 | safety | No partial biopsy or shaving at all | If it is removed, then as completely as possible | `bio` abstract, `spz` 4 |
-| 864 | safety, d01 | Fixed 2 mm margin on suspicion of melanoma | Complete excision with a small margin, partial biopsy if major reconstruction would be needed | [ESMO 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/), Diagnosis and Pathology |
+| 864 | safety, d01 | Fixed 2 mm margin on suspicion of melanoma | Complete excision with a small margin, partial biopsy if major reconstruction would be needed. Wording without a number confirmed by the product owner on 2027-01-01, not a formal approval | [ESMO 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC7618628/), Diagnosis and Pathology |
 | 870 | safety | Simple closure keeps the bleeding risk low | The risk stays raised, simple closure can lower it, plan for late bleeding | `atp`, `dpb`, abstracts |
 | 871 | safety | Eye check in the first year | First 6 months, then yearly with risk factors. The visit contradicted its own discussion | [S3 SLE 2025](https://www.dgrh.de/fileadmin/user_upload/downloads/04_lesen_downloads/Leitlinie_Systemischer_Lupus_erythematodes.pdf), p. 89 |
 | 871 | safety | Pain on breathing or fever within a few days | The same day. Swollen legs, foamy urine or joints within a few days | Interpretation |
