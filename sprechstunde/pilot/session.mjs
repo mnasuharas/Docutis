@@ -6,7 +6,17 @@ import { append, trace } from '../engine/encounter.mjs'
 import { decisionHistory } from '../engine/journal.mjs'
 import { suggest } from '../engine/second-look.mjs'
 
-const pack = validatePack([...simulations, ...illustrated])
+import { rare } from './rare.mjs'
+import { common } from './common.mjs'
+import { more } from './more.mjs'
+import { extra } from './extra.mjs'
+import { everyday } from './everyday.mjs'
+import { uncommon } from './uncommon.mjs'
+import { mixed, level } from './rotation.mjs'
+
+export const additional = [...rare, ...common, ...more, ...extra, ...everyday, ...uncommon]
+const differential = new Set([...everyday,...uncommon].map(d => d.id))
+const pack = validatePack([...simulations, ...illustrated, ...additional])
 const drafts = new Map(pack.map(d => [d.id, d]))
 if (pack.some(d => d.kind !== 'simulation')) throw new TypeError('Unexpected draft kind')
 
@@ -32,7 +42,9 @@ function inspect(session, id) {
 }
 
 export function model(session, id, lang) {
-  return viewFor(drafts.get(id), inspect(session, id).state, lang)
+  const view = viewFor(drafts.get(id), inspect(session, id).state, lang)
+  if (differential.has(id) && view.actions) view.differential = true
+  return view
 }
 
 export function record(session, id, event) {
@@ -54,15 +66,24 @@ export function acknowledge(session, id) {
 }
 
 export function nextId(session, id) {
-  return suggest(pack, inspect(session, id).state, session.visits.map(v => v.id))
+  const seen = session.visits.map(v => v.id)
+  const open = pack.filter(d => !seen.includes(d.id))
+  const alternatives = open.filter(d => level(d.id) !== level(id))
+  const easy = open.filter(d => level(d.id) === 0)
+  const eligible = level(id) !== 0 && easy.length * 2 >= open.length
+    ? easy : alternatives.length ? alternatives : open
+  // Preserve skill routing within the remaining complexity bands.
+  return suggest([drafts.get(id), ...eligible], inspect(session, id).state, seen)
 }
 
 export function queue(session, lang) {
-  return pack.map(d => {
+  const rows = pack.map(d => {
     const { state, dueOn } = inspect(session, d.id)
     const group = state.stage === 'revealed' ? (session.seen.includes(d.id) ? 'read' : 'ready')
       : state.stage === 'pending' ? 'waiting' : state.asked.length || state.stage === 'exam' ? 'resume' : 'new'
     return { id: d.id, complaint: d.complaint[lang].split(' · ').slice(1).join(' · ') || d.complaint[lang],
       group, dueOn: group === 'waiting' ? dueOn : null }
   })
+  const active = rows.filter(r => r.group !== 'new')
+  return [...active, ...mixed(rows.filter(r => r.group === 'new'), session.day, session.visits.at(-1)?.id)]
 }

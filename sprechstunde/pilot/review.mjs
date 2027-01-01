@@ -1,5 +1,7 @@
 // Build a read-only physician handout. No decisions are written to review-data.
 import { readFileSync, writeFileSync } from 'node:fs'
+import { illustrated } from './illustrated.mjs'
+import { additional } from './session.mjs'
 import { simulations } from '../simulations/index.mjs'
 import { evidence } from '../simulations/evidence.mjs'
 import { companions } from '../simulations/companions.mjs'
@@ -31,8 +33,16 @@ const cases = maps.map(({m, row}) => {
     lines('Yayındaki yaklaşım',m.management) + lines('Belgelenmiş seyir',m.followUp.timepoints) +
     lines('Kısıtlar',m.limitations) + block('Eğitim önerileri',m.educationalPossibilities))
 }).join('')
-const training = simulations.map(d => {
+const allVisits = [...simulations, ...illustrated, ...additional]
+const training = allVisits.map(d => {
   const c = companions[d.id], refs = evidence[d.id]
+  if (!c) return fold(d.id + ' · ' + d.complaint.tr.split(' · ').pop(),
+    ['tr','de','en'].map(l => fold(l.toUpperCase(), '<div lang="'+l+'">' +
+      list([d.complaint[l], ...d.history.map(q=>q.question[l]+' — '+q.answer[l]),d.exam[l]]) +
+      block('Karar seçenekleri', d.actions.map(a=>a.label[l])) +
+      block('Gerekçeler',d.reasons.map(r=>r.label[l])) +
+      block('Tartışma',[d.feedback[l],d.result[l]])+'</div>')).join('') +
+      d.sources.map(url=>link(url,url)).join('<br>'))
   const fields = Object.entries(refs.fields).map(([key, sources]) =>
     '<p><b>'+esc(key)+'</b><br>'+ sources.map(r => link(r.url,r.title) + ' · ' + esc(r.version+' · '+r.locator)).join('<br>')+'</p>').join('')
   return fold(d.id + ' · ' + d.complaint.tr.split(' · ').pop(),
@@ -58,7 +68,7 @@ nav{display:flex;gap:1rem;flex-wrap:wrap}nav a{padding:.7rem 0}h3{font-size:1rem
 </style><small>DOCUTIS   /   SPRECHSTUNDE</small><h1>Hekim incelemesi</h1>
 <p>Taslak metinler ve kaynak eşleştirmeleri hekim onayı bekliyor. Önce kaynakları, belirsizlikleri ve çevirileri karşılaştırın. Bu sayfa onay kaydetmez.</p>
 <nav><a href="#sim">Simülasyonlar</a><a href="#real">Yayımlanmış vakalar</a><a href="#hold">Ayrılan kayıtlar</a></nav>
-<h2 id="sim">Kurgusal senaryolar · ${simulations.length}</h2>
+<h2 id="sim">Kurgusal senaryolar · ${allVisits.length}</h2>
 <p>Özellikle sim-010 ve sim-011 için aciliyet ve yönlendirme dilini, sim-007 için kaynak güncelliğini kontrol edin.</p>${training}
 <h2 id="real">Yayımlanmış vaka adayları · ${maps.length}</h2>
 <p>Kaynak özetleri İngilizcedir. Görüntü ve onam incelemesi ayrıca yapılmalıdır. Dolaylı eşleşmeler kategori hedeflerine dahil edilmez.</p>${cases}

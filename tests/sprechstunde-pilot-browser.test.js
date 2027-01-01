@@ -32,10 +32,26 @@ async function journey() {
       el('#language').dispatchEvent(new Event('change'))
       check('room ' + lang, document.documentElement.lang === lang)
     }
+    function selectVisit(n) {
+      const selector = '[data-visit="sim-' + n + '"]'
+      for (let i=0; i<9 && !el(selector); i++) click('[data-group=new] .quiet')
+      click(selector)
+    }
+    check('compact room', document.querySelectorAll('[data-group=new] [data-visit]').length === 8)
+    for (const n of [706, 722, 751]) {
+      selectVisit(n)
+      click('.sp-ask-btn')
+      click('.sp-primary-btn')
+      check('text only', !el('img, .sp-result-panel'))
+      document.querySelectorAll('fieldset').forEach(f => f.querySelector('input').click())
+      click('.sp-primary-btn')
+      check('discussion', el('.sp-result-panel'))
+      click('#home')
+    }
     for (const [i, lang] of ['de','en','tr'].entries()) {
       el('#language').value = lang
       el('#language').dispatchEvent(new Event('change'))
-      click('[data-visit="sim-' + (781+i) + '"]')
+      selectVisit(781+i)
       check('no early photo', !el('img'))
       click('.sp-ask-btn')
       click('.sp-primary-btn')
@@ -52,7 +68,7 @@ async function journey() {
       check('illustrated debrief', el('.sp-result-panel') && el('.visit-photo a[href*="doi.org"]'))
       click('#home')
     }
-    click('[data-group=new] button')
+    selectVisit('001')
     check('blind', !el('a, .reading, .sp-answer-body'))
     click('.sp-ask-btn')
     check('answer', el('.sp-answer-body'))
