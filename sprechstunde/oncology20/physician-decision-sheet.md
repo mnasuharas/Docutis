@@ -16,14 +16,15 @@ Sınıflar: **A** güçlü uzlaşı, **B** koşullu kılavuz önerisi, **C** bir
 
 ## 2. sim-870, koroner stent ve ikili antiplatelet altında Basaliom-Nachexzision (C ve E)
 
-- **Hasta:** 63 yaşında, kalp krizi ve stent üzerinden yaklaşık 8 hafta geçmiş. Omuzda 7 mm, düşük riskli nodüler Basalzellkarzinom, yan sınır pozitif.
+- **Hasta:** 63 yaşında, ilk başvuruda kalp krizi ve stent üzerinden 7 hafta geçmiş. Omuzda 7 mm, düşük riskli nodüler Basalzellkarzinom, yan sınır pozitif.
 - **Karar:** İki ilaç sürerken şimdi çıkarmak mı, tek ilaca geçilene dek beklemek mi?
-- **Şimdiki hâl:** Şimdi çıkarmak "supported", kesin kontrollerle beklemek "alternative" (önceden "conditional"). İlacı deri kliniğinin kesmesi yanlış, bu **A**.
+- **Şimdiki hâl:** Tek ilaca geçişe dek yakın takiple ertelemek "supported", kardiyoloji görüşüyle şimdi çıkarmak "alternative". 3. ay yalnız yeniden değerlendirme zamanı. İlacı deri kliniğinin kesmesi yanlış, bu **A**.
 - **Şimdi çıkarmak için:** Yer küçük, yüzeysel ve basılabilir. Nachexzision ilk seçenek.
 - **Beklemek için:** 2021 S3 kılavuzu, girişimin tek ilaca geçilene dek ertelenmesini seçenek sayar. Kılavuzun geçerliliği 31.12.2025 tarihinde doldu, yeni sürüm bulunamadı.
 - **Kanama:** İkili tedavide ileriye dönük bir çalışmada %11,76, ama yalnız 2 olay ve yalnız özet okundu.
-- **Önerilen metin:** "İki yol da savunulabilir. Aciliyet yok, ilaç kesilmez, zamanı kardiyoloji ve hastayla birlikte belirleyin."
-- **Sizden istenen:** İki seçenek eşit mi sayılsın, yoksa kliniğinizde biri önce mi gelir?
+- **Önerilen metin:** "Yeniden eksizyon tek ilaca geçişe dek yakın takiple ertelenir. 3. ay yeniden değerlendirme zamanıdır, ameliyat tarihi değildir."
+- **Sizden istenen:** 3. ay ve yakın takip aralığı okunan bir kılavuzdan gelmiyor. Kliniğinizdeki uygulamaya uyuyor mu?
+- **Yanıt, 2027-01-01:** Ürün sahibi kontrollü ertelemeyi öne aldı. Resmî hekim onayı değildir, vaka inceleme bekliyor.
 - **Kaynak:** [S3 2021, ikili tedavi tablosu](https://onlinelibrary.wiley.com/doi/10.1111/ddg.14522_g)
 
 ## 3. sim-889, beyin enfarktı sonrası üç antikoru pozitif antifosfolipid sendromu (INR hedefi D ve E)

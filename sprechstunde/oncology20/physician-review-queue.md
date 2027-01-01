@@ -24,7 +24,7 @@ Gerçekten açık kalan kararlar kısa biçimde `physician-decision-sheet.md` do
 | H1 | 857 | d02, izlem | 6 yaşında Reed nevüsünü çıkarmadan izlemek. Dayanak küçük seriler, ilk kontrolün 3. ayda olması bizim tercihimiz. |
 | H2 | 856 | d01, d03 | İyi huylu ilk raporla nüks nevüsü çıkarmamak. Alman kılavuzu bulunamadı. |
 | H3 | 868 | d01, d02, d03 | Hamilelikte eksizyon, lokal anestezik ifadesi. İlaç ve doz özellikle yazılmadı. |
-| H4 | 870 | d01, d03 | İlaçlar sürerken küçük eksizyon veya uygun hastada tekli tedaviye dek yakın takip ile erteleme |
+| H4 | 870 | d01, d03 | Önce tekli tedaviye dek yakın takiple erteleme, kardiyoloji görüşüyle ilaçlar sürerken erken eksizyon savunulabilir seçenek |
 | H5 | 867 | d03, d04 | Kötü haber verme dili ve onkolojiye devir. Böbrek kanseri S3 kılavuzunun (5.0) yalnız birinci basamak ve metastaz bölümleri okundu |
 | H6 | 869 | i01, i03, d03, d04 | Muir-Torre şüphesinde genetik danışmanlık, onam ve kolonoskopi aralığı (S3 kolorektal 3.2: 24 ay, MSH2'de riske göre 12 ay). Deriye uyarlama yorumdur |
 | H7 | 860 | d03 | **C.** Ameliyat artık fotodinamik tedavi ve 5-florourasil gibi "supported". S3 tek lezyonda "soll" der, 2025 meta-analizinde nüks ameliyatta en azdı (%4). Azatioprin ve zor iyileşen baldır için ayrı çalışma yok. İmikimod uygun görülmedi |

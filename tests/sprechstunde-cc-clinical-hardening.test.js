@@ -82,9 +82,8 @@ test('870 keeps dual antiplatelet therapy for 12 months after a heart attack', a
   assert.ok(cites(d.report.medication, 'dap'))
   every(d.tests.find(x => x.id === 'i02').findings?.[0]?.text ?? d.tests.find(x => x.id === 'i02').result, /12/)
   assert.ok(!languages.some(l => /im ersten halben Jahr|ilk altı ayda|first six months/.test(JSON.stringify(d))))
-  // no urgency: operating now and waiting with fixed reviews are both defensible, stopping the tablets is not
-  assert.equal(option(d, 'd03', 'a01').grade, 'supported')
-  assert.equal(option(d, 'd03', 'a02').grade, 'alternative')
+  // operating now and waiting are both defensible (order below), stopping the tablets is not
+  assert.equal(option(d, 'd03', 'a04').grade, 'unsafe')
 })
 
 test('863 and 870 say which version of the German guideline was read', async () => {
@@ -180,8 +179,8 @@ test('safety fields carry no absolute rule or fixed margin that the sources do n
   for (const s of [(await safety(864))[1], option(await anyVisit(864), 'd01', 'a04').why]) {
     assert.ok(cites(s, 'esm')); languages.forEach(l => assert.doesNotMatch(s.text[l], /\d\s?mm/))
   }
-  // 870: simple closure lowers the risk of bleeding but does not remove it
-  every((await safety(870))[2], { de: /bleibt das Blutungsrisiko erhöht.*hebt es aber nicht auf/, tr: /yüksek kalır.*ortadan kaldırmaz/, en: /stays raised.*does not remove it/ })
+  // 870: measures help to lower the risk of bleeding, they do not make it low
+  every((await safety(870))[2], { de: /kann das Blutungsrisiko erhöhen.*helfen, dieses Risiko zu senken/, tr: /kanama riskini artırabilir.*azaltmaya yardımcı olur/, en: /can raise the risk of bleeding.*help to lower/ })
 })
 
 test('871 dates the eye check like the guideline of 2025 and sends chest symptoms the same day', async () => {
@@ -206,4 +205,13 @@ test('802 and 914 do not grade a defensible choice as dangerous', async () => {
   assert.equal(option(warts, 'd04', 'a04').grade, 'incomplete')
   // the product information advises against it in pregnancy but does not list a contraindication
   assert.doesNotMatch(JSON.stringify(warts), /kontraindiziert|kontrendikedir|contraindicated/)
+})
+
+test('870 puts deferral under close checks first and never sets month 3 as a date for surgery', async () => {
+  const d = await anyVisit(870), wait = option(d, 'd03', 'a02')
+  assert.equal(wait.grade, 'supported')
+  assert.equal(option(d, 'd03', 'a01').grade, 'alternative')
+  every(wait.why, { de: /kein Operationsdatum/, tr: /ameliyat tarihi değildir/, en: /not a date for surgery/ })
+  every(d.report.detail[0], { de: /persönliche Risiko.*nicht ablesen/, tr: /kişisel riski bundan çıkarılamaz/, en: /personal risk.*cannot be read/ })
+  assert.doesNotMatch(JSON.stringify(d), /8 Wochen|8 haftalık|8 weeks/)
 })
