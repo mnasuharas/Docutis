@@ -73,7 +73,7 @@ export default visit({
         explain(t("Dafür fehlt mikrobiologischer Nachweis.", "Mikrobiyolojik kanıt yok.", "Microbiological evidence lacking.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Freigabe bei Expositionsrisiko?", "Maruziyet riskinde onay?", "Clearance with exposure risk?"), [
-      a("a01", "supported", t("Zurückstellen und Thorax abklären", "Ertele, toraksı değerlendir", "Defer and assess chest"),
+      a("a01", "supported", t("Beginn verschieben, Lunge abklären", "Ertele, akciğeri değerlendir", "Defer treatment and assess lungs"),
         explain(t("Bei positivem IGRA Anamnese, Untersuchung, Röntgen-Thorax und bei Auffälligkeit Pneumologie.", "Pozitif IGRA’da öykü, muayene, akciğer grafisi, anormallikte göğüs hastalıkları.", "Positive IGRA warrants history, exam, chest radiograph and respiratory review if abnormal."))),
       a("a02", "alternative", t("Abklärung direkt über TB-Ambulanz", "Doğrudan TB birimine yönlendir", "Defer to specialist TB service"),
         explain(t("Mit gesicherter Rückmeldung gleichwertiger Weg.", "Sonuç dönüşü sağlanırsa uygundur.", "Equivalent with reliable handover."))),

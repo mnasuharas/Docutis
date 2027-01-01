@@ -79,7 +79,7 @@ export default visit({
         explain(t("Bei kleinem stabilem Einzelherd ohne Sonderkonstellation unverhältnismäßig.", "Küçük stabil tek odakta özel durum yoksa orantısız.", "Disproportionate for this stable limited patch.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Vorher besprechen?", "Öncesinde ne konuşulur?", "Counselling?"), [
-      a("a01", "supported", t("Rezidiv und Atrophie", "Nüks ve atrofi", "Relapse and atrophy"),
+      a("a01", "supported", t("Rezidiv und lokale Hautatrophie", "Nüks ve atrofi", "Relapse and skin atrophy"),
         explain(t("Auch bei Nachwuchs sind neue Herde möglich.", "Saç çıksa da yeni odak olabilir.", "New patches may appear despite regrowth."))),
       a("a02", "incomplete", t("Dauerhafte Heilung zusagen", "Kalıcı iyileşme sözü ver", "Promise permanent cure"),
         explain(t("Lokale Behandlung verhindert Rezidive nicht zuverlässig.", "Lokal tedavi nüksü güvenle önlemez.", "Local treatment cannot ensure prevention.")))

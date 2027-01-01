@@ -6,7 +6,7 @@ const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [
 
 // First matching condition governs both the return scene and its decision.
 const complication = { picked: ['d02.a03'] }
-const omission = {"not": {"asked": ["q02"]}}
+const omission = { any: [{"not": {"asked": ["q02"]}}, { picked: ['d03.a02'] }] }
 const nextCare = [
     explain(t("Stabile Narbe ist kein Entzündungsversagen.", "Sabit skar tedavi başarısızlığı değildir.", "Stable scarring does not mean persistent inflammation.")),
     explain(t("Die wiederholte hautnahe Rasur provoziert neue Papeln.", "Tekrarlanan dipten tıraş yeni papülleri tetikler.", "Repeated close shaving provokes new papules.")),
@@ -83,7 +83,7 @@ export default visit({
         explain(t("Erneute mechanische Verletzung.", "Tekrar mekanik hasar.", "Renews mechanical injury.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Erfolg messen?", "Yanıt ölçümü?", "Response measure?"), [
-      a("a01", "supported", t("Neue Papeln zählen", "Yeni papülleri say", "Count new papules"),
+      a("a01", "supported", t("Neue Nackenpapeln zählen", "Yeni papülleri say", "Count new neck papules"),
         explain(t("Nach 5 Wochen Aktivität und Atrophie prüfen.", "5 haftada aktivite ve atrofiye bakın.", "Review activity and atrophy at 5 weeks."))),
       a("a02", "incomplete", t("Nur Haarfülle prüfen", "Yalnız saç sıklığı", "Hair density alone"),
         explain(t("Narben bleiben haarlos möglich.", "Skarda saç çıkmayabilir.", "Scars may remain hairless.")))

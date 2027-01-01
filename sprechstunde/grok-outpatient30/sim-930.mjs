@@ -81,7 +81,7 @@ export default visit({
         explain(t("Kurze Rezidivintervalle und Schlafverlust sprechen gegen weiteres Zuwarten.", "Sık nüks ve uyku kaybı beklemeye karşıdır.", "Rapid relapse and sleep loss weigh against delay.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Vor erster Injektion?", "İlk enjeksiyon öncesi?", "Before first injection?"), [
-      a("a01", "supported", t("Impfpass prüfen", "Aşı kartını incele", "Review vaccination"),
+      a("a01", "supported", t("Impfstatus vor Therapiebeginn prüfen", "Aşı kartını incele", "Review vaccines before start"),
         explain(t("Lebendimpfungen vorher aktualisieren, unter Dupilumab vermeiden.", "Canlı aşıları önce tamamlayın, dupilumab altında kaçının.", "Update live vaccines first, avoid during dupilumab."))),
       a("a02", "incomplete", t("Impfungen generell pausieren", "Tüm aşıları ertele", "Suspend all vaccination"),
         explain(t("Totimpfstoffe sind möglich.", "İnaktif aşılar yapılabilir.", "Inactivated vaccines are possible."))),
@@ -89,7 +89,7 @@ export default visit({
         explain(t("Sicherheit der gleichzeitigen Anwendung nicht belegt.", "Eşzamanlı güvenlilik gösterilmemiştir.", "Safety of concurrent administration is unestablished.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Bei Lichtscheu und Augenschmerz?", "Fotofobi ve göz ağrısında?", "Photophobia and ocular pain?"), [
-      a("a01", "supported", t("Dringende Augenabklärung", "Acil göz değerlendirmesi", "Urgent eye assessment"),
+      a("a01", "supported", t("Dringend augenärztlich untersuchen", "Acil göz muayenesi iste", "Arrange urgent ophthalmology review"),
         explain(t("Bei Keratitisverdacht nicht bis Woche 16 warten.", "Keratit şüphesinde hafta 16 beklenmez.", "Do not wait until week 16 if keratitis suspected."))),
       a("a02", "unsafe", t("Pflege bis zur Verlaufskontrolle", "Kontrole kadar yalnız bakım", "Lubrication until scheduled review"),
         explain(t("Schmerz kann Hornhautbefall anzeigen.", "Ağrı kornea tutulumunu gösterebilir.", "Pain may indicate corneal disease.")))

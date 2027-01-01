@@ -73,7 +73,7 @@ export default visit({
         explain(t("Ein vorbestehender Knoten mit Porus würde dafür sprechen.", "Önceden olan poruslu nodül desteklerdi.", "A pre-existing nodule with punctum would favour a cyst.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Heute vor Ort?", "Bugün burada?", "Today on site?"), [
-      a("a01", "supported", t("Eröffnen und tief beproben", "Drene et, derin örnek al", "Drain and culture deeply"),
+      a("a01", "supported", t("Abszess drainieren und tiefe Kultur anlegen", "Drene et, derin kültür al", "Drain abscess, send deep culture"),
         explain(t("Fluktuation erfordert zeitnahe Entlastung unter sterilen Bedingungen.", "Fluktuasyon steril şartlarda hızlı drenaj gerektirir.", "Fluctuation warrants prompt sterile drainage."))),
       a("a02", "alternative", t("Heute chirurgische Drainage vermitteln", "Bugün cerrahi drenaja yönlendir", "Arrange surgical drainage today"),
         explain(t("Gleichwertig bei fehlender Praxisausstattung.", "Donanım eksikse eşdeğer.", "Equivalent if equipment unavailable."))),

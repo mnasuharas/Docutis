@@ -73,7 +73,7 @@ export default visit({
         explain(t("Seröses Exsudat ohne zunehmende Entzündung.", "Artan inflamasyon olmadan seröz eksüda.", "Serous fluid without progressive inflammation.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Versorgung?", "Bakım?", "Care plan?"), [
-      a("a01", "supported", t("Druckgeprüfte Kompression und Auflage", "Basınç kontrolüyle kompresyon ve örtü", "Pressure-guided compression and pad"),
+      a("a01", "supported", t("Kompression nach Druckmessung mit Wundauflage", "Basınca göre kompresyon ve yara örtüsü", "Pressure-guided compression with dressing"),
         explain(t("Mehrkomponentenverband nach arterieller Prüfung, nicht haftende saugende Auflage.", "Arter değerlendirmesi sonrası çok bileşenli bandaj ve yapışmayan emici örtü.", "Multicomponent wrap after arterial assessment with nonadherent absorbent dressing."))),
       a("a02", "alternative", t("Adaptives System nach Perfusionsprüfung", "Perfüzyon kontrolüyle ayarlanabilir sistem", "Adjustable system after perfusion check"),
         explain(t("Bei steifen Händen Hilfsperson einweisen.", "Eller sertse yardımcıyı eğitin.", "Train a helper for limited dexterity."))),

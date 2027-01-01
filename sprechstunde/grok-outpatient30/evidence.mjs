@@ -2,6 +2,7 @@ import { statements } from '../simulations/checks.mjs'
 import { v2Visits } from './index.mjs'
 
 export const publications = {
+  khk: { title: 'Fachinformation Trigoa', version: 'accessed 2027-01-01', url: 'https://www.fachinfo.de/fi/pdf/007298/trigoa-r', section: '4.3–4.4' },
   metro: { title: "FI Metronidazol Creme 0,75 %", version: "06/2026", url: "https://www.fachinfo.de/fi/pdf/005237", section: "4.1–4.4" },
   cl: {"title": "FI Clotrimazol Creme 1 %", "version": "02/2025", "section": "4.1–4.5", "url": "https://www.fachinfo.de/fi/detail/020518"},
   iv: {"title": "FI Ivermectin Creme 10 mg/g", "version": "03/2025", "section": "4.1–4.6", "url": "https://www.fachinfo.de/fi/pdf/020649"},
@@ -28,7 +29,7 @@ export const publications = {
   photo: {"title": "DermNet Drug-induced photosensitivity", "version": "04/2023", "section": "Features, management and prevention", "url": "https://dermnetnz.org/topics/drug-induced-photosensitivity"},
 
   ac: { title: 'DDG S2k Therapie der Akne AWMF 013-017', version: '3.0, 2026-08-01, valid to 2031-07-31', url: 'https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-017l_S2k_Therapie-Akne_2026-08_compressed.pdf', section: '12 week response, isotretinoin, spironolactone, acne tarda' },
-  fiiso: { title: 'Fachinformation Isotretinoin Weichkapseln', version: 'accessed 2027-01-01', url: 'https://www.ratiopharm.de/assets/products/de/label/Isotretinoin-ratiopharm%20Weichkapseln%20-%209.pdf?pzn=4478655', section: '4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids' },
+  fiiso: { title: 'Fachinformation Isotretinoin Weichkapseln', version: 'accessed 2027-01-01', url: 'https://www.ratiopharm.de/assets/products/de/label/Isotretinoin-ratiopharm%20Weichkapseln%20-%209.pdf?pzn=4478655', section: '4.1–4.5 indication, dose, pregnancy prevention, liver, lipids and interactions' },
   fidoxy: {"title": "Fachinformation Doxycyclin 100 mg Tabletten", "version": "06/2025 v12", "url": "https://www.fachinfo.de/fi/pdf/000659/doxy-m-ratiopharm-r-100-mg-200-mg-tabletten", "section": "§§4.4–4.5 pp. 3–4"},
   ro: {"title": "DDG S2k Rosazea AWMF 013-065", "version": "2022-01-28, valid to 2026-12-31, expired", "url": "https://derma.de/fileadmin/derma/1_derma.de_WebRoot/Leitlinien/013-065l_S2k_Rosazea_2022-02.pdf", "section": "pp. 24, 29, 35 (expired)"},
   ha: {"title": "DDG S2k Handekzem AWMF 013-053", "version": "2023-02-23, valid to 2028-02-22", "url": "https://derma.de/fileadmin/user_upload/Leitlinien_Handouts_und_LL/013-053l_S2k_Diagnostik-Praevention-Therapie-Handekzem_2023-05.pdf", "section": "pp. 7–8, 15–17, 42"},
@@ -56,8 +57,8 @@ export const matrix = Object.fromEntries(
   Array.from({ length: 30 }, (_, i) => {
     const id = 'sim-' + (921 + i)
     const map = {
-      'sim-921': ['ac'], 'sim-922': ['ac', 'fiiso'], 'sim-923': ['ac', 'fiiso', 'fidoxy'],
-      'sim-924': ['ac'], 'sim-925': ["tinea", "fa", "cl"], 'sim-926': ["ro", "iv", "mo", "metro"],
+      'sim-921': ['ac', 'fiiso', 'fidoxy'], 'sim-922': ['ac', 'fiiso'], 'sim-923': ['ac', 'fiiso', 'fidoxy'],
+      'sim-924': ['ac', 'khk'], 'sim-925': ["tinea", "fa", "cl"], 'sim-926': ["ro", "iv", "mo", "metro"],
       'sim-927': ["pp", "psl", "ha", "mo"], 'sim-928': ["acr", "ha", "dg", "mo"], 'sim-929': ["ha", "dg", "del", "mo"],
       'sim-930': ["ad", "dup", "mo"], 'sim-931': ["mo", "atro"], 'sim-932': ["eye", "ha", "mo"],
       'sim-933': ["hair"], 'sim-934': ["tr"], 'sim-935': ["aa"],

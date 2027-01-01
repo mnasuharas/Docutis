@@ -67,7 +67,7 @@ export default visit({
         explain(t("Kein glattes rundes Areal abseits der Clips.", "Klips dışında düzgün yuvarlak alan yok.", "No smooth round patch away from clips.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Für die Tour?", "Turne için?", "On tour?"), [
-      a("a01", "supported", t("Lockere Hochsteckfrisur", "Gevşek toplama", "Loose updo"),
+      a("a01", "supported", t("Haare locker und zugfrei hochstecken", "Saçı çekmeden gevşek topla", "Tie hair up without traction"),
         explain(t("Spannungsfrei befestigen, Ansatzpunkte wechseln.", "Germeden tutturun, yer değiştirin.", "Secure without tension and rotate attachment sites."))),
       a("a02", "alternative", t("Kurzhaarfrisur nach Wunsch", "İsterse kısa kesim", "Short cut by preference"),
         explain(t("Entlastet ebenfalls bei Verzicht auf Clips.", "Klipssiz kullanılırsa yükü azaltır.", "Also unloads follicles if clips avoided."))),
@@ -81,7 +81,7 @@ export default visit({
         explain(t("Ostien erlauben Hoffnung, keine Garantie.", "Açıklıklar umut verir, garanti değil.", "Openings offer hope but no guarantee.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Verlauf messen?", "İzlem ölçütü?", "Track progress?"), [
-      a("a01", "supported", t("Standardisierte Schläfenfotos", "Standart şakak fotoğrafları", "Standard temple photos"),
+      a("a01", "supported", t("Beide Schläfen im gleichen Winkel fotografieren", "Standart şakak fotoğrafları", "Matched photos of both temples"),
         explain(t("Gleicher Winkel und Licht nach 90 Tagen.", "90 gün sonra aynı açı ve ışık.", "Match angle and light at 90 days."))),
       a("a02", "incomplete", t("Täglich ausgekämmte Haare zählen", "Günlük tarakta saç sayımı", "Count shed hairs each day"),
         explain(t("Bruch lokal schlechter abgebildet.", "Bölgesel kırılmayı yansıtmaz.", "Misses focal breakage."))),

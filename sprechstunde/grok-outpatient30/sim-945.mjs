@@ -5,7 +5,7 @@ const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
 
 // First matching condition governs both the return scene and its decision.
-const complication = { picked: ['d02.a03'] }
+const complication = { picked: ['d02.a03', 'd04.a02'] }
 const omission = {"not": {"examined": ["e02"]}}
 const nextCare = [
     explain(t("Strukturverlust kann bleiben.", "Anatomi kaybı kalabilir.", "Structural loss can persist.")),
@@ -71,15 +71,15 @@ export default visit({
         explain(t("Kann mitwirken, perianale Plaques atypisch.", "Katkısı olabilir, perianal plak atipik.", "May coexist, perianal plaques atypical.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Initialbehandlung?", "Başlangıç tedavisi?", "Induction?"), [
-      a("a01", "supported", t("Clobetasol-Salbe angeleitet", "Eğitimle klobetazol pomad", "Guided clobetasol ointment"),
+      a("a01", "supported", t("Clobetasol-Salbe mit Anwendungsschulung", "Klobetazol pomad ve uygulama eğitimi", "Clobetasol ointment with application guidance"),
         explain(t("Entzündung behandeln, weitere Vernarbung begrenzen.", "İnflamasyonu tedavi edip skarı sınırlayın.", "Suppress inflammation to limit further scarring."))),
       a("a02", "alternative", t("Mometason nach Präparateprüfung", "Ürünü doğrulayıp mometazon", "Mometasone after product check"),
         explain(t("S3 nennt auch Mometasonfuroat 0,1 %, konkrete Fachinformation beachten.", "S3 ayrıca %0,1 mometazon furoat belirtir, ürün bilgisine bakın.", "S3 also lists mometasone furoate 0.1%, verify specific label."))),
-      a("a03", "unsafe", t("Bei neuem Knoten nur Steroid steigern", "Yeni nodülde yalnız steroidi artır", "Increase steroid alone for new lump"),
-        explain(t("Karzinomdiagnostik würde verzögert.", "Kanser tanısı gecikir.", "Delays cancer assessment.")))
+      a("a03", "unsafe", t("Salbe nach Juckreiz dosieren, bei Bedarf nachverordnen", "Kaşıntıya göre pomad kullanıp gerektikçe reçeteyi yenile", "Use ointment for itching with repeat prescriptions"),
+        explain(t("Symptome allein erfassen neue Herde nicht. Neue Verhärtungen gezielt abklären.", "Yalnız kaşıntıya göre izlem yeni odakları gözden kaçırabilir. Yeni sertlikleri ayrıca değerlendir.", "Symptom-led refills can miss new lesions. Investigate new induration.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Einweisung?", "Uygulama eğitimi?", "Technique?"), [
-      a("a01", "supported", t("Areale mit Spiegel zeigen", "Aynayla alanları göster", "Map sites with mirror"),
+      a("a01", "supported", t("Auftragstellen im Spiegel zeigen", "Aynayla alanları göster", "Demonstrate sites with a mirror"),
         explain(t("Nicht intravaginal, Feuchttücher weglassen, rückfettende Pflege.", "Vajina içine değil, mendili bırakın, yağlı bakım.", "External use only, remove wipes and add emollient."))),
       a("a02", "incomplete", t("Nur schmerzhafte Fissur betupfen", "Yalnız ağrılı çatlağa sür", "Dab painful fissure alone"),
         explain(t("Aktive Nachbarareale bleiben unbehandelt.", "Komşu aktif alanlar tedavisiz kalır.", "Adjacent inflammation untreated.")))
@@ -102,7 +102,7 @@ export default visit({
     ])
   ],
   followup: { delayDays: 90, when: t("Kontrolle nach 90 Tagen", "90 gün sonra kontrol", "Review after 90 days"), scenes: [
-    scene("s01", complication, t("Neuer Fokus trotz Nachcremen.", "Tekrar sürmeye rağmen yeni odak.", "New focus despite extra ointment."), [
+    scene("s01", complication, t("Trotz weniger Juckreiz jetzt eine blutende Stelle.", "Kaşıntı azaldı ama yeni bir kanama odağı var.", "Itching eased but a new spot bleeds."), [
       ["neutral", t("7 mm harte blutende Papel.", "7 mm sert kanayan papül.", "7 mm firm bleeding papule.")]
     ]),
     scene("s02", omission, t("Architektur initial nicht kartiert.", "Başta anatomi kaydedilmedi.", "No baseline map."), [

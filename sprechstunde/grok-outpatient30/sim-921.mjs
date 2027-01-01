@@ -103,7 +103,7 @@ export default visit({
         st("guideline", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Systemische Antibiotika sollen nicht als Monotherapie gegeben werden.", "Sistemik antibiyotikler monoterapi olarak verilmemelidir.", "Systemic antibiotics should not be given as monotherapy.")),
     ]),
     d("d03", "counselling", 1, [2, 3], t("Was muss er heute mitnehmen?", "Bugün neyi öğrenmiş olarak çıkmalı?", "What must he take away today?"), [
-      a("a01", "supported", t("Bisheriges Gel unzureichend", "Önceki jel yetersiz kaldı", "Previous gel not enough"),
+      a("a01", "supported", t("Entzündung trotz regelmäßiger Gelanwendung erklären", "Düzenli jel kullanımına rağmen süren iltihabı konuş", "Discuss inflammation despite regular gel"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Er soll verstehen, warum jetzt ein Wechsel folgt.", "Şimdi neden değişiklik geldiğini anlamalıdır.", "He should understand why a change follows now.")),
       a("a02", "supported", t("Narben und Rücken gehören zur Therapieentscheidung", "İzler ve sırt tedavi kararına dahildir", "Scars and the back belong in the treatment decision"),
         st("guideline", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Narbenrisiko und Stammbefall ändern die Stufe.", "İz riski ve gövde tutulumu basamağı değiştirir.", "Scar risk and truncal disease change the step.")),
@@ -134,7 +134,7 @@ export default visit({
     ]),
   ],
   followup: { delayDays: 70, when: t("Kontrolle nach 10 Wochen", "10 hafta sonra kontrol", "Review after 10 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a03"]}, t("Er hat das Gel weiter benutzt. Die Stellen sind kaum weniger, eine neue Narbe ist dazugekommen.", "Jeli kullanmaya devam etti. Yerler neredeyse azalmadı, yeni bir iz eklendi.", "He continued the gel. The spots are hardly fewer, and a new scar has appeared."), [
+    scene("s01", {"picked": ["d02.a03"]}, t("Er hat das Gel weiter benutzt. Die Stellen sind kaum weniger, eine neue Narbe ist dazugekommen.", "Jeli kullanmaya devam etti. Lezyon sayısı neredeyse hiç azalmadı, yeni bir iz eklendi.", "He continued the gel. The spots are hardly fewer, and a new scar has appeared."), [
       ["positive", t("Weiter etwa 16 entzündliche Läsionen", "Hâlâ yaklaşık 16 iltihaplı lezyon", "Still about 16 inflammatory lesions")],
       ["positive", t("Neue atrophe Narbe an der Wange", "Yanakta yeni atrofik iz", "New atrophic scar on the cheek")],
     ]),

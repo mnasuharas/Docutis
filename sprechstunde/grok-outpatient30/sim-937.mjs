@@ -71,7 +71,7 @@ export default visit({
         explain(t("Schuhdruck kann distal mitwirken.", "Ayakkabı baskısı uçta etkili olabilir.", "Shoe impact may contribute distally.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Zweiter Kurs?", "İkinci kür?", "Second course?"), [
-      a("a01", "supported", t("Nachprobe und Wachstum abwarten", "Örnek ve uzamayı izle", "Resample and track growth"),
+      a("a01", "supported", t("Erneut beproben und Nagelwachstum messen", "Örnek al, uzamayı izle", "Resample and measure nail growth"),
         explain(t("Distale Farbe allein rechtfertigt keine Wiederholung.", "Uçtaki renk tek başına tekrar nedeni değil.", "Distal colour alone cannot justify retreatment."))),
       a("a02", "alternative", t("Druck entlasten und eng kontrollieren", "Basıyı azalt, yakın izle", "Relieve pressure and follow closely"),
         explain(t("Bei klarem proximalem Nachwuchs vertretbar.", "Proksimal sağlıklı uzamada uygun.", "Reasonable when healthy growth is apparent."))),

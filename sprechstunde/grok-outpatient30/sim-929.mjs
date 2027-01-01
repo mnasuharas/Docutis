@@ -91,7 +91,7 @@ export default visit({
         explain(t("Expositionsreduktion an der Quelle hat Vorrang, verbleibende Belastung absichern.", "Önce kaynağı azaltın, kalan iş için koruyun.", "Reduce exposure at source and protect during remaining tasks.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Beruflicher Weg?", "Mesleki süreç?", "Occupational route?"), [
-      a("a01", "supported", t("F6050 mit Einwilligung", "Onamla F6050", "F6050 with consent"),
+      a("a01", "supported", t("Mit Einwilligung F6050 einreichen", "Onamla F6050", "Submit F6050 with consent"),
         explain(t("Unverzüglich an UV-Träger. Bei begründetem BK-5101-Verdacht Meldepflicht auch bei verweigertem Bericht beachten.", "Hemen kaza sigortasına. BK-5101 için gerekçeli şüphede rapor reddedilse de bildirim yükümlülüğünü gözetin.", "Promptly notify accident insurer. For reasonable suspicion of BK-5101 consider mandatory notification even if report refused."))),
       a("a02", "incomplete", t("Auf positiven Epikutantest warten", "Pozitif yama testi bekle", "Wait for positive patch test"),
         explain(t("Auch irritative Schäden sind beruflich relevant.", "İrritan hasar da mesleki olabilir.", "Irritant damage can be occupational.")))

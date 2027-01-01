@@ -5,8 +5,8 @@ const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
 
 // First matching condition governs both the return scene and its decision.
-const complication = { picked: ['d02.a03'] }
-const omission = {"not": {"tested": ["i01"]}}
+const complication = { picked: ["d02.a03", "d02.a04"] }
+const omission = { not: { tested: ["i01"] } }
 const nextCare = [
     explain(t("Histologische Randkontrolle und risikoadaptierte Ausbreitungsdiagnostik veranlassen.", "Histolojik sınır kontrolü ve riske göre evreleme düzenleyin.", "Arrange histological margin assessment and risk-based staging.")),
     explain(t("Termin allein ersetzt keine Probe.", "Randevu örnek yerine geçmez.", "Booking alone is not sampling.")),
@@ -95,15 +95,15 @@ export default visit({
         nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "incomplete", nextCare[1])] }),
       a("a02", "incomplete", t("Heute Gewebesicherung veranlassen", "Bugün doku tanısı düzenle", "Secure tissue diagnosis today"),
         nextCare[0], { adjust: [adj(complication, "incomplete", nextCare[2]), adj(omission, "supported", nextCare[1])] }),
-      a("a03", "incomplete", t("Destruktion stoppen, Histologie klären", "Yıkımı durdur, histolojiyi netleştir", "Stop destruction and resolve pathology"),
+      a("a03", "incomplete", t("Lokaltherapie stoppen, Histologie klären", "Lokal tedaviyi durdur, histolojiyi netleştir", "Stop local treatment and resolve pathology"),
         nextCare[0], { adjust: [adj(complication, "supported", nextCare[2]), adj(omission, "incomplete", nextCare[1])] })
     ])
   ],
   followup: { delayDays: 7, when: t("Kontrolle nach 7 Tagen", "7 gün sonra kontrol", "Review after 7 days"), scenes: [
-    scene("s01", complication, t("Kryowunsch bei Zweitprüfung gestoppt.", "İkinci değerlendirmede dondurma durduruldu.", "Freezing intercepted at second check."), [
+    scene("s01", complication, t("Lokaltherapie bei Zweitprüfung zurückgestellt.", "İkinci değerlendirmede lokal tedavi ertelendi.", "Local treatment deferred at second review."), [
       ["neutral", t("Verhärtung weiter tastbar.", "Sertlik hâlâ ele geliyor.", "Induration still palpable.")]
     ]),
-    scene("s02", omission, t("Noch keine Gewebeprobe.", "Henüz örnek yok.", "No tissue yet."), [
+    scene("s02", omission, t("Der histologische Befund steht noch aus.", "Henüz histoloji sonucu yok.", "Histology is not yet available."), [
       ["neutral", t("Fokus nun 8 mm und blutend.", "Odak şimdi 8 mm ve kanıyor.", "Focus now 8 mm and bleeding.")]
     ]),
     scene("s03", null, t("Befund telefonisch besprochen.", "Sonuç telefonla konuşuldu.", "Results discussed by phone."), [

@@ -5,7 +5,7 @@ const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
 
 // First matching condition governs both the return scene and its decision.
-const complication = { picked: ['d02.a03'] }
+const complication = { picked: ['d02.a03', 'd03.a02'] }
 const omission = {"any": [{"not": {"tested": ["i01"]}}, {"not": {"tested": ["i02"]}}]}
 const nextCare = [
     explain(t("Gutes Ansprechen in beiden Dimensionen.", "İki ölçütte de iyi yanıt.", "Good response on both measures.")),
@@ -73,21 +73,21 @@ export default visit({
         explain(t("Keine aktive Ringkante.", "Aktif halkasal kenar yok.", "No advancing annular edge.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Nach vollständigem Screening?", "Tam tarama sonrası?", "After complete screening?"), [
-      a("a01", "supported", t("Secukinumab anbieten", "Sekukinumab öner", "Offer secukinumab"),
+      a("a01", "supported", t("Systemtherapie mit Secukinumab anbieten", "Sekukinumab öner", "Offer systemic therapy with secukinumab"),
         explain(t("Ausdehnung, Vorversagen und Belastung tragen die Systemindikation.", "Yaygınlık, yanıtsızlık ve yük sistemik tedaviyi destekler.", "Extent, prior failure and impact support systemic therapy."))),
       a("a02", "alternative", t("Andere Systemklasse gemeinsam wählen", "Birlikte başka sistemik sınıf seç", "Jointly select another systemic class"),
         explain(t("Andere geeignete Wirkmechanismen nach Risikoprofil möglich.", "Risk profiline göre başka mekanizmalar uygun olabilir.", "Other mechanisms may suit individual risks."))),
-      a("a03", "unsafe", t("Zwei Biologika gleichzeitig beginnen", "İki biyolojik ilaca birlikte başla", "Start dual biologic treatment"),
+      a("a03", "unsafe", t("Zweites Biologikum als Überbrückung kombinieren", "Geçiş döneminde ikinci biyolojik ajan ekle", "Add a second biologic as bridging therapy"),
         explain(t("Zusätzliche Immunsuppression hier nicht begründet.", "Burada ek immün baskının gerekçesi yok.", "Additional immunosuppression unjustified here.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Bei schwerem Infekt?", "Ağır enfeksiyonda?", "Serious infection?"), [
-      a("a01", "supported", t("Pausieren und akut untersuchen", "Ara ver ve acil değerlendir", "Hold and assess urgently"),
+      a("a01", "supported", t("Biologikum pausieren, akut abklären", "Ara ver ve acil değerlendir", "Hold biologic and assess urgently"),
         explain(t("Bis zum Abklingen unterbrechen.", "İyileşene dek ara verin.", "Interrupt until resolution."))),
       a("a02", "unsafe", t("Dosis unter Antibiotika weitergeben", "Antibiyotik altında doza devam", "Continue dosing on antibiotics"),
         explain(t("Antibiotikum ersetzt Infektkontrolle nicht.", "Antibiyotik kontrolün yerini tutmaz.", "Antibiotics do not establish resolution.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Induktionsziel?", "İndüksiyon hedefi?", "Induction goal?"), [
-      a("a01", "supported", t("Mindestens PASI 75", "En az PASI 75", "At least PASI 75"),
+      a("a01", "supported", t("PASI um mindestens 75 % senken", "En az PASI 75", "PASI reduction of at least 75%"),
         explain(t("PASI von 16 auf höchstens 4 als Mindestziel, zusätzlich DLQI verfolgen.", "Asgari hedef PASI 16’dan en çok 4’e, DLQI da izlenir.", "Minimum reduction from PASI 16 to 4 or lower, also track DLQI."))),
       a("a02", "incomplete", t("Nur dünnere Schuppen", "Yalnız skuam incelmesi", "Thinner scales alone"),
         explain(t("Auch Ausdehnung und Infiltration zählen.", "Yaygınlık ve infiltrasyon da önemlidir.", "Extent and thickness matter too."))),
@@ -104,7 +104,7 @@ export default visit({
     ])
   ],
   followup: { delayDays: 112, when: t("Kontrolle nach 112 Tagen", "112 gün sonra kontrol", "Review after 112 days"), scenes: [
-    scene("s01", complication, t("Doppelverordnung aufgefallen, heute Fieber.", "Çift reçete fark edildi, bugün ateşi var.", "Duplicate prescription flagged, fever today."), [
+    scene("s01", complication, t("Vor der nächsten Dosis meldet er Fieber.", "Sonraki dozdan önce ateş bildiriyor.", "He reports fever before the next dose."), [
       ["neutral", t("39 °C und produktiver Husten.", "39 °C ve balgamlı öksürük.", "39 °C and productive cough.")]
     ]),
     scene("s02", omission, t("Vorbefunde mussten nachgefordert werden, er meidet weiterhin die Umkleide.", "Eksik başlangıç belgeleri sonradan istendi, soyunma odasından kaçınıyor.", "Baseline records had to be retrieved, still avoids changing rooms."), [

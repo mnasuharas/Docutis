@@ -71,7 +71,7 @@ export default visit({
         explain(t("Nicht haftende sterile Auflage mit Netz fixieren, Naht erhalten.", "Yapışmayan steril örtüyü fileyle tutun, dikişi koruyun.", "Secure sterile nonadherent pad with netting, retain sutures."))),
       a("a02", "alternative", t("Klebefreier Wechsel durch OP-Team", "Cerrahi ekiple bantsız değişim", "Adhesive-free change by surgical team"),
         explain(t("Bei schwieriger Rückenlage sinnvoll.", "Sırtta erişim zorluğunda uygun.", "Helpful for difficult back access."))),
-      a("a03", "unsafe", t("Naht zur Drainage komplett öffnen", "Drenaj için tüm dikişi aç", "Open entire incision for drainage"),
+      a("a03", "unsafe", t("Fäden zur Entlastung vorzeitig ziehen", "Drenaj için dikişleri erken al", "Remove sutures early to allow drainage"),
         explain(t("Ohne Eiterherd droht vermeidbare Dehiszenz.", "İrin yokken gereksiz ayrışma riski.", "Unnecessary dehiscence risk without collection.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Antibiotikafrage?", "Antibiyotik kararı?", "Antibiotics?"), [

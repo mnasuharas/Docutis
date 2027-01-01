@@ -81,7 +81,7 @@ export default visit({
         explain(t("Okklusion verstärkt Aufnahme.", "Oklüzyon emilimi artırır.", "Occlusion increases absorption.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Bei erneutem Jucken?", "Kaşıntı tekrarlarsa?", "Recurrent itch?"), [
-      a("a01", "supported", t("Ursache neu untersuchen", "Nedeni yeniden araştır", "Reassess cause"),
+      a("a01", "supported", t("Hautbefund erneut abklären", "Nedeni yeniden araştır", "Reassess the skin changes"),
         explain(t("Kein aktiver entzündlicher Herd sichtbar.", "Aktif inflamasyon görünmüyor.", "No active inflammation visible."))),
       a("a02", "incomplete", t("Altes Dauerrezept erneuern", "Eski sürekli reçeteyi yenile", "Renew repeat prescription"),
         explain(t("Vorbeugender Dauereinsatz war das Problem.", "Sürekli koruyucu kullanım sorundu.", "Continuous preventive use caused harm.")))

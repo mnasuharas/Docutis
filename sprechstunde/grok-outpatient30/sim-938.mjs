@@ -5,7 +5,7 @@ const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
 
 // First matching condition governs both the return scene and its decision.
-const complication = { picked: ['d02.a03'] }
+const complication = { picked: ['d02.a03', 'd04.a02'] }
 const omission = {"not": {"tested": ["i01"]}}
 const nextCare = [
     explain(t("Distale Besserung bei weiterer Matrixaktivität.", "Matriks aktifken uç düzeliyor.", "Distal improvement despite matrix activity.")),
@@ -73,7 +73,7 @@ export default visit({
         explain(t("Bei einem Nagel vor immunsuppressiver Therapie abklären.", "Tek tırnakta immünosupresyon öncesi araştırın.", "Investigate single nail disease before immunosuppression."))),
       a("a02", "alternative", t("Nagelsprechstunde hinzuziehen", "Tırnak birimine danış", "Refer to nail clinic"),
         explain(t("Bei diagnostischer Unsicherheit sinnvoll.", "Tanı belirsizse uygundur.", "Appropriate for diagnostic uncertainty."))),
-      a("a03", "unsafe", t("Matrix dauerhaft veröden", "Matriksi kalıcı tahrip et", "Permanent matrix ablation"),
+      a("a03", "unsafe", t("Nagelkeil mit Matrixanteil entfernen", "Kısmi matriksektomi ile kama rezeksiyonu", "Wedge resection with partial matrixectomy"),
         explain(t("Irreversibel bei potenziell behandelbarem Befund.", "Tedavi edilebilir tabloda geri dönüşsüz.", "Irreversible for potentially treatable disease.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Bei der Arbeit?", "İşte?", "At work?"), [
@@ -98,7 +98,7 @@ export default visit({
     ])
   ],
   followup: { delayDays: 84, when: t("Kontrolle nach 84 Tagen", "84 gün sonra kontrol", "Review after 84 days"), scenes: [
-    scene("s01", complication, t("Eingriff zurückgestellt, jetzt Blutung.", "İşlem ertelendi, şimdi kanama.", "Ablation deferred, now bleeding."), [
+    scene("s01", complication, t("Neue Blutung an einem einzelnen Nagel.", "Tek tırnakta yeni kanama var.", "One nail has started bleeding."), [
       ["neutral", t("3 mm subungualer Knoten.", "3 mm tırnak altı nodülü.", "3 mm subungual nodule.")]
     ]),
     scene("s02", omission, t("Keine Späne gewonnen.", "Örnek alınmamış.", "No shavings taken."), [

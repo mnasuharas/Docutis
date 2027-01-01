@@ -71,7 +71,7 @@ export default visit({
         explain(t("Eher bräunlich, korallenrote Fluoreszenz würde stützen.", "Daha kahverengi olur, mercan kırmızısı floresans destekler.", "Usually browner, coral fluorescence would support it.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Intakte Brustfalte?", "Sağlam meme altı?", "Intact breast fold?"), [
-      a("a01", "supported", t("Kurz schwaches Steroid", "Kısa zayıf steroid", "Brief weak steroid"),
+      a("a01", "supported", t("Schwaches Lokalsteroid kurz einsetzen", "Kısa süreli hafif steroid", "Brief low-potency steroid"),
         explain(t("Falten erhöhen lokale Nebenwirkungsgefahr.", "Kıvrımda lokal yan etki riski yüksek.", "Folds increase local adverse effects."))),
       a("a02", "alternative", t("Steroidfreie Option besprechen", "Steroidsiz seçenek tartış", "Discuss nonsteroidal option"),
         explain(t("Calcineurinhemmer bei Rezidiven off-label erwägen.", "Nükste endikasyon dışı kalsinörin inhibitörü düşünülebilir.", "Consider off-label calcineurin inhibitor for relapse."))),

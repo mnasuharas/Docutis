@@ -87,7 +87,7 @@ export default visit({
         explain(t("Auch ophthalmische Präparate können auslösen. Hier ist der Sonntagsbezug stärker.", "Göz ilaçları da tetikleyebilir. Burada pazar ilişkisi daha güçlü.", "Ocular products can contribute. Sunday timing is stronger here.")))
     ]),
     d("d04", "followup", 1, [1, 1], t("Bei Visusabfall?", "Görme azalırsa?", "Reduced vision?"), [
-      a("a01", "supported", t("Noch heute Augenklinik", "Bugün göz kliniği", "Eye unit today"),
+      a("a01", "supported", t("Heute noch in die Augenklinik", "Bugün göz kliniği", "Same-day eye clinic review"),
         explain(t("Visusverlust passt nicht zum isolierten Hautbefund.", "Görme kaybı yalnız deri tutulumuna uymaz.", "Vision loss is unexplained by isolated skin disease."))),
       a("a02", "unsafe", t("Nächsten Testtermin abwarten", "Sonraki testi bekle", "Await next test visit"),
         explain(t("Verzögert Augendiagnostik.", "Göz tanısını geciktirir.", "Delays ocular workup.")))

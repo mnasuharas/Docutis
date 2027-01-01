@@ -5,7 +5,7 @@ const explain = ({ de, tr, en }) => st('interpretation', sources, de, tr, en)
 const combine = (...rows) => Object.fromEntries(['de', 'tr', 'en'].map(lang => [lang, rows.map(row => row[lang]).join(' · ')]))
 
 // First matching condition governs both the return scene and its decision.
-const complication = { picked: ['d02.a03'] }
+const complication = { picked: ['d02.a03', 'd03.a02'] }
 const omission = {"not": {"tested": ["i01"]}}
 const nextCare = [
     explain(t("Alternative ohne erneute Provokation wählen.", "Tekrar provokasyonsuz alternatif seçin.", "Choose alternative without rechallenge.")),
@@ -79,7 +79,7 @@ export default visit({
         explain(t("Weitere Exposition kann Blasen provozieren.", "Ek maruziyet bül yapabilir.", "More exposure may provoke blisters.")))
     ]),
     d("d03", "counselling", 1, [1, 1], t("Arbeit morgen?", "Yarın iş?", "Work tomorrow?"), [
-      a("a01", "supported", t("Innenarbeit und UV-Schutz", "Kapalı iş ve UV koruması", "Indoor duty and UV cover"),
+      a("a01", "supported", t("Innendienst mit UV-Schutz planen", "İç mekân ve UV koruması", "Indoor work with UV protection"),
         explain(t("Kleidung und hoher UVA- und UVB-Schutz.", "Giysi ve güçlü UVA ve UVB koruması.", "Clothing and high UVA and UVB protection."))),
       a("a02", "incomplete", t("Nur Einnahme auf abends legen", "Sadece dozu akşama al", "Move dose to evening alone"),
         explain(t("Beseitigt Photosensibilität nicht sicher.", "Duyarlılığı güvenle kaldırmaz.", "Cannot reliably remove photosensitivity.")))
@@ -100,7 +100,7 @@ export default visit({
     ])
   ],
   followup: { delayDays: 5, when: t("Kontrolle nach 5 Tagen", "5 gün sonra kontrol", "Review after 5 days"), scenes: [
-    scene("s01", complication, t("Erneute Dachschicht.", "Yeniden çatı işi.", "Another roof shift."), [
+    scene("s01", complication, t("Bei der nächsten Außenschicht erneut Sonne abbekommen.", "Sonraki açık hava vardiyasında tekrar güneşe maruz kalmış.", "Sun exposure recurred on the next outdoor shift."), [
       ["neutral", t("Ausgedehnte Blasen, Schwindel.", "Yaygın bül, baş dönmesi.", "Extensive blisters, dizziness.")]
     ]),
     scene("s02", omission, t("Wirkstoff blieb ungeprüft, zweite Packung besorgt.", "Etken doğrulanmadı, ikinci kutuyu almış.", "Drug unchecked, second pack collected."), [

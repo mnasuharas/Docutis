@@ -95,7 +95,7 @@ export default visit({
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Ungezieltes Aufschneiden erhöht Narben und Infektion.", "Plansız kesi izi ve enfeksiyonu artırır.", "Unplanned incision increases scarring and infection.")),
     ]),
     d("d03", "counselling", 1, [2, 3], t("Was erklären Sie ihm heute?", "Bugün ona ne anlatırsınız?", "What do you explain to him today?"), [
-      a("a01", "supported", t("Narbenrisiko", "İz riski", "Scar risk"),
+      a("a01", "supported", t("Risiko bleibender Narben besprechen", "Kalıcı iz riskini anlat", "Discuss the risk of permanent scarring"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Das begründet die Eskalation.", "Bu, yükseltmeyi gerekçelendirir.", "This justifies escalation.")),
       a("a02", "supported", t("Bei Fieber oder rascher Verschlechterung sofort wiederkommen", "Ateş veya hızlı kötüleşmede hemen dönmek", "Return at once for fever or rapid worsening"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Das sind Warnzeichen.", "Bunlar uyarı işaretleridir.", "These are warning signs.")),
@@ -115,7 +115,7 @@ export default visit({
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Möglich, aber bei Knoten eher spät.", "Mümkün ama nodüllerde geç kalabilir.", "Possible, but rather late with nodules.")),
     ]),
     d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
-      a("a01", "supported", t("Nächste Stufe planen", "Sonraki basamağı planlamak", "Plan the next step"),
+      a("a01", "supported", t("Systemtherapie anhand von Restknoten und Narben überprüfen", "Kalan nodüller ve izlere göre sistemik tedaviyi değerlendir", "Review systemic therapy for residual nodules"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Die Fachinformation verlangt schwere Akne nach Standardtherapie.", "Ürün bilgisi standart tedavi sonrası ağır akne ister.", "The product information requires severe acne after standard therapy.")),
       a("a02", "incomplete", t("Antibiotikum ohne festes Ende und ohne Plan weitergeben", "Antibiyotiği sabit bitiş ve plan olmadan sürdürmek", "Continue the antibiotic without a fixed end or plan"),
         st("interpretation", "ac: 12 week response, isotretinoin, spironolactone, acne tarda", "Das fördert Resistenzen.", "Bu direnci artırır.", "This promotes resistance.")),

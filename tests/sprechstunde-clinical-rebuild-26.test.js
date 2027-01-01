@@ -159,3 +159,40 @@ test('safety anchors survive translation and dose edits',()=>{
     assert.match(visit(950).report.medication.text[l],/40 mmHg/)
   }
 })
+
+function followUpFor(id, step, pick) {
+  const d = v2Visits.find(row => row.id === 'sim-' + id)
+  const events = course(replay, d)
+  const decision = events.find(e => e.step === step)
+  decision.picks = [pick]
+  const state = replay(d, events.slice(0, -1), 0)
+  assert.equal(state.stage, 'return')
+  const options = d.steps.at(-1).options
+  const grades = options.map(o => judge(o, state).grade)
+  const keys = options.filter((o,i) => grades[i] === 'supported').map(o=>o.id)
+  return { scene: sceneOf(d,state).id, keys, grades }
+}
+
+for (const [id, pick] of [[923,'a04'],[924,'a03']]) {
+  test('sim-'+id+' new warning signs override routine acne follow-up',()=>{
+    const alarm = followUpFor(id,'d02',pick)
+    assert.equal(alarm.scene,'s01')
+    assert.deepEqual(alarm.keys,['a05'])
+    assert.equal(alarm.grades[0],'unsafe')
+    const stable = followUpFor(id,'d02','a01')
+    assert.equal(stable.scene,'s02')
+    assert.deepEqual(stable.keys,['a01'])
+  })
+}
+
+test('every acne discussion reference is present in the case source list',()=>{
+  for (const d of v2Visits.slice(0,4)) for (const s of Object.values(statements(d)))
+    for (const [ref] of s.refs) assert.ok(matrix[d.id].includes(ref), d.id+' '+ref)
+})
+
+test('follow-up responds to counselling, surveillance and delayed histology decisions',()=>{
+  for (const [id, step, pick, key] of [
+    [936,'d03','a02','a02'], [938,'d04','a02','a03'], [942,'d03','a02','a03'],
+    [945,'d04','a02','a03'], [947,'d03','a02','a03'], [949,'d02','a04','a03']
+  ]) assert.deepEqual(followUpFor(id,step,pick).keys,[key],String(id))
+})

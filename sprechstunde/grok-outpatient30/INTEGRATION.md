@@ -1,6 +1,10 @@
 # Wartezimmer · Review handoff for 925–950
 
-Stacked draft against grok/wartezimmer-outpatient-30, verified at ec506c6b2e12779dc8fe0f51d7fb3e57ba931bb5 (#413). The 175 registry slots come from the parent integration project. This change adds no registration, UI, photographs, service worker edits or publication step. The 26 fictional teaching visits and all translations require physician review. The previous history in 921–924 belongs to a separate review.
+Stacked draft against grok/wartezimmer-outpatient-30, verified at ec506c6b2e12779dc8fe0f51d7fb3e57ba931bb5 (#413). The 175 registry slots come from the parent integration project. This change adds no registration, UI, photographs, service worker edits or publication step. The 26 fictional teaching visits and all translations require physician review. The acne cases 921–924 received a separate editorial and safety pass and remain outside the approved export.
+
+## Changes after 729d41b
+
+The acne follow-up choices now distinguish acute warning signs from stable visits in 923 and 924. The source list for 921 includes both cited product labels. Six additional decision paths in 936, 938, 942, 945, 947 and 949 have regression coverage. Clinical and translation review remains open. The duplication table below is the original reconstruction measurement at 729d41b.
 
 ## Exports and gates
 
@@ -19,7 +23,7 @@ CI=true node --test tests/sprechstunde-grok-outpatient30.test.js tests/sprechstu
 git diff --check ec506c6b2e12779dc8fe0f51d7fb3e57ba931bb5...HEAD
 ~~~
 
-Both suites passed on the isolated GitHub snapshot. The final package run covers 94 parent checks and 31 new checks, 125 total. The complete repository suite was outside this partial checkout. The old collision test imports only the original 12. The additional test imports all 175 expected IDs from pilot/registry.mjs and checks their union with all 30 draft IDs. This is a slot check, not a build of the combined clinic.
+Both suites passed on the isolated GitHub snapshot. The final package run covers 94 parent checks and 35 additional checks, 129 total. The complete repository suite was outside this partial checkout. The old collision test imports only the original 12. The additional test imports all 175 expected IDs from pilot/registry.mjs and checks their union with all 30 draft IDs. This is a slot check, not a build of the combined clinic.
 
 1. Load reviewCandidates in an isolated V2 review environment and resolve references through evidence.mjs. Use new sessions because the parent event IDs now encode different clinical decisions.
 2. Review each full visit and return, including the prescription, safety thresholds and DE/TR/EN meaning. Record actual physician decisions in the owning governance workflow. Reconcile against the current catalogue and applicable source versions.

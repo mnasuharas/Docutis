@@ -4,9 +4,10 @@ All 30 visits remain clinician-review drafts. No approval is claimed.
 
 | ID | Decision still open |
 | --- | --- |
+| sim-921 | Confirm escalation criteria after the partial response and the unsuccessful topical course separately. |
 | sim-922 | Whether a fluctuant nodule may be incised in clinic |
-| sim-923 | Exact interval after a mild ALT and triglyceride rise |
-| sim-924 | Spironolactone dose and potassium checks, off-label |
+| sim-923 | Review the urgent combination-exposure pathway separately from lab follow-up |
+| sim-924 | Review aura escalation and off-label spironolactone counselling |
 
 ## Independent review of 925–950
 

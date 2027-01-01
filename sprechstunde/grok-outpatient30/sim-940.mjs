@@ -69,11 +69,11 @@ export default visit({
         explain(t("Bei anhaltendem Jucken im Alter mitbedenken.", "Yaşlıda kalıcı kaşıntıda düşünün.", "Reconsider if persistent in older age.")))
     ]),
     d("d02", "management", 1, [1, 1], t("Erster Plan?", "İlk plan?", "First plan?"), [
-      a("a01", "supported", t("Barrierepflege und Stufendiagnostik", "Bariyer bakımı ve aşamalı inceleme", "Barrier care and staged workup"),
+      a("a01", "supported", t("Rückfettende Pflege und stufenweise Ursachenklärung", "Bariyer bakımı ve aşamalı tetkik", "Emollients and staged investigation of itch"),
         explain(t("Xerosis behandeln, systemische Mitursachen parallel suchen.", "Kserozu tedavi ederken sistemik nedenleri araştırın.", "Treat dryness while seeking systemic contributors."))),
       a("a02", "alternative", t("Rückfettung mit hausärztlichem Labor", "Yağlı bakım ve aile hekiminde tetkik", "Emollients with GP laboratory review"),
         explain(t("Befundverantwortung verbindlich festlegen.", "Sonucu kimin izleyeceğini belirleyin.", "Assign responsibility for results."))),
-      a("a03", "unsafe", t("Potentes Ganzkörpersteroid dauerhaft", "Sürekli tüm vücuda güçlü steroid", "Long-term potent whole-body steroid"),
+      a("a03", "unsafe", t("Starkes Steroid als flächige Erhaltungstherapie", "Geniş alanda güçlü steroidle idame", "Maintain potent steroid over extensive areas"),
         explain(t("Kein entzündliches Ziel, hohe Exposition.", "İnflamatuvar hedef yok, maruziyet yüksek.", "High exposure without inflammatory target."))),
       a("a04", "incomplete", t("Breit angelegte Tumorsuche vor Basislabor", "Temel test öncesi geniş tümör taraması", "Broad cancer search before initial labs"),
         explain(t("Zusatzdiagnostik an Befund und Warnzeichen ausrichten.", "İleri incelemeyi bulgu ve uyarılara göre seçin.", "Direct further tests by findings and red flags.")))

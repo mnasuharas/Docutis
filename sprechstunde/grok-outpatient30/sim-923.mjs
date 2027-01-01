@@ -1,6 +1,10 @@
 import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
 
 // Isotretinoin follow-up with laboratory values, dryness and monitoring.
+const alarm = { picked: ['d02.a04'] }
+const warning = st("guideline", "fiiso: 4.3–4.5", "Kopfschmerz und Übelkeit unter Isotretinoin und Tetrazyklin erfordern sofortige Abklärung eines möglichen intrakraniellen Druckanstiegs.", "İzotretinoin ve tetrasiklin kullanırken baş ağrısı ve bulantı gelişmesi kafa içi basınç artışı açısından acil değerlendirme gerektirir.", "Headache and nausea on isotretinoin plus a tetracycline require immediate assessment for raised intracranial pressure.")
+const routine = { adjust: [adj(alarm, "unsafe", warning)] }
+
 export default visit({
   id: "sim-923", skill: "safety", level: "advanced",
   patient: { who: t("Patientin, 24 Jahre, Studentin", "Kadın hasta, 24 yaşında, öğrenci", "Woman, 24, student"), visit: t("Kontrolle unter laufender Tablettenkur", "Devam eden hap kürü sırasında kontrol", "Review during an ongoing tablet course") },
@@ -102,7 +106,7 @@ export default visit({
         st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Die Kombination ist kontraindiziert.", "Birlikte kullanım kontrendikedir.", "The combination is contraindicated.")),
     ]),
     d("d03", "counselling", 1, [2, 3], t("Was muss sie heute mitnehmen?", "Bugün neyi öğrenmiş olarak çıkmalı?", "What must she take away today?"), [
-      a("a01", "supported", t("Pflege", "Bakım", "Care"),
+      a("a01", "supported", t("Lippenbalsam und rückfettende Hautpflege", "Dudak balsamı ve nemlendirici cilt bakımı", "Lip balm and moisturising skin care"),
         st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Das lindert die häufigsten Beschwerden.", "Bu, en sık yakınmaları hafifletir.", "This eases the most common complaints.")),
       a("a02", "supported", t("Verhütung lückenlos, Testtermine einhalten", "Korunmayı aksatmamak, test günlerine uymak", "Keep contraception uninterrupted and keep test dates"),
         st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Das Programm gilt während der ganzen Kur.", "Program tüm kür boyunca geçerlidir.", "The programme applies throughout the course.")),
@@ -123,17 +127,20 @@ export default visit({
     ]),
     d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
       a("a01", "supported", t("Bei fallenden Werten und guter Verträglichkeit fortsetzen", "Değerler düşer ve tolerans iyiyse sürdürmek", "Continue if values fall and tolerability is good"),
-        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Dann kann die Kur planmäßig weiterlaufen.", "O zaman kür planlandığı gibi sürebilir.", "Then the course can continue as planned.")),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Dann kann die Kur planmäßig weiterlaufen.", "O zaman kür planlandığı gibi sürebilir.", "Then the course can continue as planned."), routine),
       a("a02", "incomplete", t("Trotz steigender Leberwerte die Dosis erhöhen", "Karaciğer değerleri yükselirken dozu artırmak", "Raise the dose despite rising liver values"),
-        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Steigende Werte verlangen eher Senkung oder Pause.", "Yükselen değerler daha çok düşürme veya ara ister.", "Rising values call rather for reduction or a pause.")),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Steigende Werte verlangen eher Senkung oder Pause.", "Yükselen değerler daha çok düşürme veya ara ister.", "Rising values call rather for reduction or a pause."), routine),
       a("a03", "unsafe", t("Schwangerschaftstest auslassen, weil sie verhütet", "Korunduğu için gebelik testini atlamak", "Skip the pregnancy test because she uses contraception"),
-        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Der Test bleibt Teil des Programms.", "Test programın parçası kalır.", "The test remains part of the programme.")),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Der Test bleibt Teil des Programms.", "Test programın parçası kalır.", "The test remains part of the programme."), routine),
       a("a04", "alternative", t("Dosis belassen und Pflege weiterführen", "Dozu aynı bırakıp bakımı sürdürmek", "Keep the dose and continue care"),
-        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Vertretbar, wenn Werte und Beschwerden stabil sind.", "Değerler ve yakınmalar sabitse kabul edilebilir.", "Acceptable if values and complaints are stable.")),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Vertretbar, wenn Werte und Beschwerden stabil sind.", "Değerler ve yakınmalar sabitse kabul edilebilir.", "Acceptable if values and complaints are stable."), routine),
+      a("a05", "unnecessary", t("Kombination stoppen und sofort notfallmäßig abklären", "Kombinasyonu durdur ve derhal acil değerlendirmeye yönlendir", "Stop the combination and arrange emergency assessment now"),
+        st("interpretation", "", "Der stabile Verlauf zeigt diese Warnzeichen nicht.", "Bu stabil seyirde söz konusu alarm bulguları yok.", "The stable course lacks these warning signs."),
+        { adjust: [adj(alarm, "supported", warning)] })
     ]),
   ],
   followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
-    scene("s01", {"picked": ["d02.a04"]}, t("Sie hat zusätzlich ein Antibiotikum bekommen. Starke Kopfschmerzen, Übelkeit.", "Ek antibiyotik almış. Şiddetli baş ağrısı, bulantı.", "She also received an antibiotic. Severe headache, nausea."), [
+    scene("s01", alarm, t("Sie nimmt jetzt zusätzlich ein Tetrazyklin. Heute starke Kopfschmerzen und Übelkeit.", "İzotretinoine tetrasiklin eklenmiş. Bugün şiddetli baş ağrısı ve bulantı var.", "A tetracycline was added to isotretinoin. Today she has severe headache and nausea."), [
       ["positive", t("Kopfschmerz und Übelkeit unter Kombination", "Kombinasyon altında baş ağrısı ve bulantı", "Headache and nausea on the combination")],
     ]),
     scene("s02", null, t("Die Lippen sind mit Pflege besser. Die Werte sind etwas zurückgegangen.", "Dudaklar bakımla daha iyi. Değerler biraz geriledi.", "The lips are better with care. The values have fallen a little."), [
