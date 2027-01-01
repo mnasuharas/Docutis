@@ -44,7 +44,8 @@
       "en": "Hold until a successor exists"
      }
     }
-   ]
+   ],
+   "validity": true
   },
   {
    "id": "D02",
@@ -579,6 +580,917 @@
       "de": "Andere Auswahl, siehe Notiz",
       "tr": "Başka seçim, nota bak",
       "en": "Other choice, see note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D14",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-001"
+   ],
+   "sources": [
+    "ac",
+    "fiab"
+   ],
+   "title": {
+    "de": "Isotretinoin beim ersten Termin",
+    "tr": "İlk görüşmede izotretinoin",
+    "en": "Isotretinoin at the first visit"
+   },
+   "question": {
+    "de": "Wie soll Isotretinoin beim ersten Termin bewertet werden?",
+    "tr": "İlk görüşmede izotretinoin nasıl değerlendirilmeli?",
+    "en": "How should isotretinoin be graded at the first visit?"
+   },
+   "why": {
+    "de": "Die Leitlinie nennt es bei mittelschwerer Akne, die Zulassung verlangt erfolglose Standardbehandlung. Der Fall bewertet es jetzt mit „bedingt“, ohne Frage nach Verhütung mit „möglicherweise unsicher“.",
+    "tr": "Kılavuz orta şiddette aknede sayıyor, ruhsat ise standart tedavinin başarısız olmasını istiyor. Vaka şu an “koşullu” diyor, korunma sorulmadıysa “güvenli olmayabilir”.",
+    "en": "The guideline lists it for moderate acne, the licence requires failed standard treatment. The case now says “conditional”, or “potentially unsafe” if contraception was not asked about."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Bedingt, wie jetzt",
+      "tr": "Koşullu, şimdiki gibi",
+      "en": "Conditional, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Gleichwertige Alternative bei Narbengefahr",
+      "tr": "İz riskinde eşdeğer seçenek",
+      "en": "Equal alternative when scarring threatens"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Verfrüht, unvollständige Entscheidung",
+      "tr": "Erken, eksik karar",
+      "en": "Premature, incomplete decision"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D15",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-002"
+   ],
+   "sources": [
+    "ha",
+    "hdres",
+    "escd"
+   ],
+   "title": {
+    "de": "Persulfat testen bei Atembeschwerden",
+    "tr": "Solunum yakınmasında persülfat testi",
+    "en": "Testing persulfate with airway symptoms"
+   },
+   "question": {
+    "de": "Soll Ammoniumpersulfat nach positivem Pricktest noch epikutan getestet werden?",
+    "tr": "Prik testi pozitifken amonyum persülfat yama testiyle de bakılmalı mı?",
+    "en": "Should ammonium persulfate still be patch tested after a positive prick test?"
+   },
+   "why": {
+    "de": "Die Patientin hustet beim Blondieren. Eine Testung kann eine Soforttypreaktion auslösen.",
+    "tr": "Hasta saç açarken öksürüyor. Test ani tip reaksiyon başlatabilir.",
+    "en": "She coughs when bleaching hair. Testing can trigger an immediate reaction."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Ja, mit Überwachung",
+      "tr": "Evet, gözlem altında",
+      "en": "Yes, under observation"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Nur im spezialisierten Zentrum",
+      "tr": "Yalnızca uzman merkezde",
+      "en": "Only in a specialist centre"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Nein",
+      "tr": "Hayır",
+      "en": "No"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D16",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-002"
+   ],
+   "sources": [
+    "ha",
+    "fidelgo",
+    "fialit"
+   ],
+   "title": {
+    "de": "Handekzem nach erfolglosem Kortikoid",
+    "tr": "Kortikoid yetmeyen el egzaması",
+    "en": "Hand eczema after steroid failure"
+   },
+   "question": {
+    "de": "Was kommt nach richtig angewendetem Kortikoid zuerst?",
+    "tr": "Doğru kullanılan kortikoidden sonra ilk ne gelmeli?",
+    "en": "What comes first after correctly used steroid?"
+   },
+   "why": {
+    "de": "Die Leitlinie von 2023 ordnet Delgocitinib noch nicht ein, weil die Zulassung später kam.",
+    "tr": "2023 kılavuzu delgositinibe yer vermiyor, ruhsat daha sonra geldi.",
+    "en": "The 2023 guideline does not place delgocitinib because the licence came later."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Delgocitinib-Creme",
+      "tr": "Delgositinib krem",
+      "en": "Delgocitinib cream"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Phototherapie",
+      "tr": "Fototerapi",
+      "en": "Phototherapy"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Alitretinoin, falls kein Kinderwunsch",
+      "tr": "Gebelik planı yoksa alitretinoin",
+      "en": "Alitretinoin if no plans to conceive"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D17",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-004"
+   ],
+   "sources": [
+    "psl",
+    "fimtx"
+   ],
+   "title": {
+    "de": "Erste Systemtherapie beim Pianisten",
+    "tr": "Piyanistte ilk sistemik tedavi",
+    "en": "First systemic treatment for the pianist"
+   },
+   "question": {
+    "de": "Welche Wahl soll als gut begründet gelten?",
+    "tr": "Hangi seçim iyi gerekçeli sayılmalı?",
+    "en": "Which choice should count as well supported?"
+   },
+   "why": {
+    "de": "Der Fall bewertet Adalimumab am höchsten, weil Gelenk, Leberwert, Alkohol und Kinderwunsch gegen Methotrexat sprechen. Die Kostenseite wurde nicht geprüft.",
+    "tr": "Vaka adalimumabı en üstte tutuyor, çünkü eklem, karaciğer değeri, alkol ve çocuk isteği metotreksata karşı. Geri ödeme incelenmedi.",
+    "en": "The case rates adalimumab highest because joint, liver value, alcohol and plans for a child argue against methotrexate. Reimbursement was not checked."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Biologikum, wie jetzt",
+      "tr": "Biyolojik ajan, şimdiki gibi",
+      "en": "Biologic, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Topisch überbrücken, Rheumatologie entscheidet",
+      "tr": "Topikal köprü, kararı romatoloji versin",
+      "en": "Topical bridge, rheumatology decides"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Methotrexat nach Klärung der Leber",
+      "tr": "Karaciğer netleşince metotreksat",
+      "en": "Methotrexate after liver work-up"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D18",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-005"
+   ],
+   "sources": [
+    "fimw5",
+    "te"
+   ],
+   "title": {
+    "de": "Minoxidil während des akuten Ausfalls",
+    "tr": "Akut dökülmede minoksidil",
+    "en": "Minoxidil during acute shedding"
+   },
+   "question": {
+    "de": "Wie soll der sofortige Beginn mit Minoxidil bewertet werden?",
+    "tr": "Minoksidile hemen başlamak nasıl değerlendirilmeli?",
+    "en": "How should starting minoxidil at once be graded?"
+   },
+   "why": {
+    "de": "Plötzlicher Haarausfall steht in der Fachinformation als Gegenanzeige. Eine Übersicht hält den Einsatz für denkbar.",
+    "tr": "Ürün bilgisinde ani saç dökülmesi kontrendikasyon. Bir derleme kullanımını düşünülebilir buluyor.",
+    "en": "Sudden hair loss is a contraindication in the product information. One review considers use conceivable."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Unvollständig, wie jetzt",
+      "tr": "Eksik, şimdiki gibi",
+      "en": "Incomplete, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Möglicherweise unsicher",
+      "tr": "Güvenli olmayabilir",
+      "en": "Potentially unsafe"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Bedingt",
+      "tr": "Koşullu",
+      "en": "Conditional"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D19",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-006"
+   ],
+   "sources": [
+    "sdr",
+    "sc"
+   ],
+   "title": {
+    "de": "Permethrin und Stillen",
+    "tr": "Permetrin ve emzirme",
+    "en": "Permethrin and breastfeeding"
+   },
+   "question": {
+    "de": "Welche Anweisung soll die stillende Mutter bekommen?",
+    "tr": "Emziren anneye hangi talimat verilmeli?",
+    "en": "What should the breastfeeding mother be told?"
+   },
+   "why": {
+    "de": "Die Pause von fünf Tagen stammt aus einer einzelnen Übersicht. Eine Fachinformation zu Permethrin 5 % war nicht lesbar.",
+    "tr": "Beş günlük ara tek bir derlemeden geliyor. Permetrin %5 ürün bilgisine ulaşılamadı.",
+    "en": "The five-day break comes from a single review. Product information for permethrin 5% could not be read."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Fünf Tage Stillpause",
+      "tr": "Beş gün emzirmeye ara",
+      "en": "Five days without breastfeeding"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Nur die Brust aussparen",
+      "tr": "Yalnızca memeyi dışarıda bırakma",
+      "en": "Only spare the breast"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Einzeln entscheiden, siehe Notiz",
+      "tr": "Kişiye göre karar, nota bakın",
+      "en": "Decide individually, see note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D20",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-006"
+   ],
+   "sources": [
+    "fiiv",
+    "sda",
+    "fibb"
+   ],
+   "title": {
+    "de": "Zweitgabe Ivermectin, Benzylbenzoat bei Ekzem",
+    "tr": "İvermektin ikinci doz, egzamada benzil benzoat",
+    "en": "Second ivermectin dose, benzyl benzoate with eczema"
+   },
+   "question": {
+    "de": "Soll Ivermectin routinemäßig wiederholt werden?",
+    "tr": "İvermektin rutin tekrarlanmalı mı?",
+    "en": "Should ivermectin be repeated routinely?"
+   },
+   "why": {
+    "de": "Die Fachinformation erlaubt die Wiederholung nur bei neuen Läsionen, Übersichten raten zur zweiten Gabe nach 7 bis 14 Tagen. Benzylbenzoat ist bei kleinem Ekzem jetzt „bedingt“.",
+    "tr": "Ürün bilgisi yalnızca yeni lezyonda tekrara izin veriyor, derlemeler 7 ila 14 gün sonra ikinci doz öneriyor. Küçük egzamada benzil benzoat şu an “koşullu”.",
+    "en": "The product information allows repetition only for new lesions, reviews advise a second dose after 7 to 14 days. Benzyl benzoate is now “conditional” with limited eczema."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Nur bei neuen Läsionen",
+      "tr": "Yalnızca yeni lezyonda",
+      "en": "Only for new lesions"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Routinemäßig nach 7 bis 14 Tagen",
+      "tr": "7 ila 14 gün sonra rutin",
+      "en": "Routinely after 7 to 14 days"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D21",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-007"
+   ],
+   "sources": [
+    "ro",
+    "fidoxy"
+   ],
+   "title": {
+    "de": "Doxycyclin 40 mg bei Augenbeteiligung",
+    "tr": "Göz tutulumunda doksisiklin 40 mg",
+    "en": "Doxycycline 40 mg with eye involvement"
+   },
+   "question": {
+    "de": "Wie soll diese Option dargestellt werden?",
+    "tr": "Bu seçenek nasıl sunulmalı?",
+    "en": "How should this option be presented?"
+   },
+   "why": {
+    "de": "Die Leitlinie nennt sie als Möglichkeit, die Fachinformation rät bei Augenbeteiligung ab.",
+    "tr": "Kılavuz bir seçenek sayıyor, ürün bilgisi göz tutulumunda önermiyor.",
+    "en": "The guideline lists it as an option, the product information advises against it with eye involvement."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Bedingt, wie jetzt",
+      "tr": "Koşullu, şimdiki gibi",
+      "en": "Conditional, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Nur mit Augenheilkunde",
+      "tr": "Yalnızca göz hekimiyle birlikte",
+      "en": "Only with ophthalmology"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Weglassen",
+      "tr": "Çıkarılsın",
+      "en": "Remove"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D22",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-008"
+   ],
+   "sources": [
+    "fitet",
+    "ger"
+   ],
+   "title": {
+    "de": "Ende der Terbinafin-Tabletten",
+    "tr": "Terbinafin tabletin bitişi",
+    "en": "When to stop terbinafine tablets"
+   },
+   "question": {
+    "de": "Wonach richtet sich das Therapieende?",
+    "tr": "Tedavinin sonu neye göre belirlenmeli?",
+    "en": "What decides the end of treatment?"
+   },
+   "why": {
+    "de": "Die Fachinformation nennt meist 3 Monate, die Leitlinie eine Behandlung bis zur mykologischen Heilung.",
+    "tr": "Ürün bilgisi çoğunlukla 3 ay diyor, kılavuz mikolojik iyileşmeye kadar tedavi istiyor.",
+    "en": "The product information mostly names 3 months, the guideline treatment until mycological cure."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "3 Monate, dann Kontrolle",
+      "tr": "3 ay, sonra kontrol",
+      "en": "3 months, then review"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Bis zum negativen Pilznachweis",
+      "tr": "Mantar negatif olana kadar",
+      "en": "Until mycology is negative"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D23",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-009"
+   ],
+   "sources": [
+    "ur",
+    "ficet"
+   ],
+   "title": {
+    "de": "Cetirizin steigern im Fahrdienst",
+    "tr": "Sürücüde setirizin artırma",
+    "en": "Raising cetirizine in a driver"
+   },
+   "question": {
+    "de": "Wie soll die Steigerung erfolgen, und wann darf sie fahren?",
+    "tr": "Artırma nasıl yapılmalı ve hasta ne zaman araç kullanabilir?",
+    "en": "How should the dose be raised, and when may she drive?"
+   },
+   "why": {
+    "de": "Die Leitlinie erlaubt bis zum Vierfachen außerhalb der Zulassung, gibt aber keine Schritte vor. Der Beruf betrifft andere Menschen.",
+    "tr": "Kılavuz ruhsat dışı dört kata kadar izin veriyor, adım vermiyor. Mesleği başkalarını da etkiliyor.",
+    "en": "The guideline allows up to fourfold off label but gives no steps. Her job affects other people."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "In Schritten, Beginn an freien Tagen",
+      "tr": "Adım adım, izin günlerinde başlayarak",
+      "en": "In steps, starting on days off"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "In Schritten, Fahrdienst nach Betriebsarzt",
+      "tr": "Adım adım, sürüş işyeri hekimi onayıyla",
+      "en": "In steps, driving after occupational health"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Direkt vierfach",
+      "tr": "Doğrudan dört kat",
+      "en": "Fourfold at once"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D24",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-009"
+   ],
+   "sources": [
+    "fiomz",
+    "ur"
+   ],
+   "title": {
+    "de": "Omalizumab ohne vorherige Steigerung",
+    "tr": "Doz artırmadan omalizumab",
+    "en": "Omalizumab without updosing"
+   },
+   "question": {
+    "de": "Wie soll Omalizumab nach der Standarddosis bewertet werden?",
+    "tr": "Standart dozdan sonra omalizumab nasıl değerlendirilmeli?",
+    "en": "How should omalizumab after the standard dose be graded?"
+   },
+   "why": {
+    "de": "Die Zulassung verlangt keine Vierfachdosis, die Leitlinie setzt sie davor.",
+    "tr": "Ruhsat dört kat dozu şart koşmuyor, kılavuz önce onu istiyor.",
+    "en": "The licence does not require the fourfold dose, the guideline puts it first."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Bedingt, wie jetzt",
+      "tr": "Koşullu, şimdiki gibi",
+      "en": "Conditional, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Gleichwertige Alternative",
+      "tr": "Eşdeğer seçenek",
+      "en": "Equal alternative"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D25",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-010"
+   ],
+   "sources": [
+    "en",
+    "fiibu"
+   ],
+   "title": {
+    "de": "Ibuprofen nach der Reaktion",
+    "tr": "Reaksiyondan sonra ibuprofen",
+    "en": "Ibuprofen after the reaction"
+   },
+   "question": {
+    "de": "Soll das einmal genommene Ibuprofen weiter gemieden werden?",
+    "tr": "Bir kez alınan ibuprofenden kaçınılmaya devam edilmeli mi?",
+    "en": "Should the single dose of ibuprofen lead to avoidance?"
+   },
+   "why": {
+    "de": "Es wurde nach Beginn der Reaktion genommen und ist als Auslöser sehr unwahrscheinlich. Empfehlung 3.3 und die Übersicht der Leitlinie lesen sich hier verschieden.",
+    "tr": "Reaksiyon başladıktan sonra alındı, neden olması çok olası değil. Kılavuzun 3.3 önerisi ile kutusu burada farklı okunuyor.",
+    "en": "It was taken after the reaction began and is very unlikely as a cause. Recommendation 3.3 and the guideline box read differently here."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Meiden, bis geklärt",
+      "tr": "Netleşene kadar kaçınma",
+      "en": "Avoid until clarified"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "In der Klinik wieder erlauben",
+      "tr": "Hastanede yeniden izin verme",
+      "en": "Allow again in hospital"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D26",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-010"
+   ],
+   "sources": [
+    "en"
+   ],
+   "title": {
+    "de": "Systemisches Kortikosteroid",
+    "tr": "Sistemik kortikosteroid",
+    "en": "Systemic corticosteroid"
+   },
+   "question": {
+    "de": "Wie soll das Kortikosteroid bewertet werden?",
+    "tr": "Kortikosteroid nasıl değerlendirilmeli?",
+    "en": "How should the corticosteroid be graded?"
+   },
+   "why": {
+    "de": "Die Leitlinie erlaubt es als Möglichkeit bei schwacher Evidenz. Der Fall stellt die supportive Behandlung voran.",
+    "tr": "Kılavuz zayıf kanıtla bir seçenek olarak izin veriyor. Vaka destek tedavisini öne koyuyor.",
+    "en": "The guideline allows it as an option on weak evidence. The case puts supportive care first."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Bedingt, wie jetzt",
+      "tr": "Koşullu, şimdiki gibi",
+      "en": "Conditional, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Gleichwertige Alternative",
+      "tr": "Eşdeğer seçenek",
+      "en": "Equal alternative"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Nur supportiv lehren",
+      "tr": "Yalnızca destek tedavisi öğretilsin",
+      "en": "Teach supportive care only"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D27",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-011"
+   ],
+   "sources": [
+    "fiapix",
+    "akag"
+   ],
+   "title": {
+    "de": "Apixaban vor der Exzision",
+    "tr": "Eksizyon öncesi apiksaban",
+    "en": "Apixaban before the excision"
+   },
+   "question": {
+    "de": "Welche Regel soll der Fall lehren?",
+    "tr": "Vaka hangi kuralı öğretmeli?",
+    "en": "Which rule should the case teach?"
+   },
+   "why": {
+    "de": "Die Fachinformation nennt 24 Stunden bei geringem Blutungsrisiko. Die gelesene Leitlinie ist seit 31.10.2019 abgelaufen, eine neuere war nicht zugänglich.",
+    "tr": "Ürün bilgisi düşük kanama riskinde 24 saat diyor. Okunan kılavuzun süresi 31.10.2019’da doldu, yenisine ulaşılamadı.",
+    "en": "The product information names 24 hours for low bleeding risk. The guideline we read expired on 31 Oct 2019, and a newer one was not accessible."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Operateur und Verordner entscheiden",
+      "tr": "Cerrah ve reçete eden karar verir",
+      "en": "Surgeon and prescriber decide"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "24 Stunden vorher pausieren",
+      "tr": "24 saat önce ara",
+      "en": "Pause 24 hours before"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Weiternehmen",
+      "tr": "Kesmeden devam",
+      "en": "Continue without a break"
+     }
+    }
+   ],
+   "validity": true
+  },
+  {
+   "id": "D28",
+   "kind": "clinical",
+   "urgency": "high",
+   "items": [
+    "sim-011"
+   ],
+   "sources": [
+    "melde",
+    "meltx",
+    "pv"
+   ],
+   "title": {
+    "de": "Melanom: abgelaufene Leitlinie",
+    "tr": "Melanom: süresi dolan kılavuz",
+    "en": "Melanoma: expired guideline"
+   },
+   "question": {
+    "de": "Dürfen Sicherheitsabstand, Wächterlymphknoten und Nachsorge so bleiben?",
+    "tr": "Güvenlik sınırı, sentinel lenf nodu ve izlem bu haliyle kalabilir mi?",
+    "en": "May margin, sentinel node and follow-up stay as they are?"
+   },
+   "why": {
+    "de": "Sie stammen aus der S3-Leitlinie von 2019 und dem Abstract der europäischen Leitlinie. Die aktuelle deutsche Fassung war nicht lesbar.",
+    "tr": "2019 tarihli S3 kılavuzundan ve Avrupa kılavuzunun özetinden geliyor. Güncel Almanca sürüme ulaşılamadı.",
+    "en": "They come from the 2019 S3 guideline and the abstract of the European one. The current German version could not be read."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Verwenden, Stand sichtbar lassen",
+      "tr": "Kullan, tarihi görünür kalsın",
+      "en": "Use, keep the date visible"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Zurückhalten bis zum Abgleich",
+      "tr": "Karşılaştırılana kadar beklet",
+      "en": "Hold until compared"
+     }
+    }
+   ],
+   "validity": true
+  },
+  {
+   "id": "D29",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-011"
+   ],
+   "sources": [
+    "melde"
+   ],
+   "title": {
+    "de": "Wächterlymphknoten nach Teilbiopsie",
+    "tr": "Kısmi biyopsiden sonra sentinel lenf nodu",
+    "en": "Sentinel node after partial biopsy"
+   },
+   "question": {
+    "de": "Was gilt, wenn die Tumordicke nach einer Teilbiopsie unsicher ist?",
+    "tr": "Kısmi biyopsi yüzünden tümör kalınlığı belirsizse ne geçerli?",
+    "en": "What applies when thickness is uncertain after a partial biopsy?"
+   },
+   "why": {
+    "de": "Dazu fanden wir keine ausdrückliche Empfehlung.",
+    "tr": "Buna dair açık bir öneri bulamadık.",
+    "en": "We found no explicit recommendation."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Tumorboard, wie jetzt",
+      "tr": "Tümör konseyi, şimdiki gibi",
+      "en": "Tumour board, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Keine Biopsie bei gemessenen 0,6 mm",
+      "tr": "Ölçülen 0,6 mm’de biyopsi yok",
+      "en": "No biopsy at a measured 0.6 mm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D30",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-003"
+   ],
+   "sources": [
+    "tcr",
+    "fitet",
+    "fitec"
+   ],
+   "title": {
+    "de": "Follikuläre Papeln beim ersten Termin",
+    "tr": "İlk görüşmede foliküler papüller",
+    "en": "Follicular papules at the first visit"
+   },
+   "question": {
+    "de": "Rechtfertigen drei follikuläre Papeln schon Tabletten?",
+    "tr": "Üç foliküler papül tableti şimdiden haklı kılar mı?",
+    "en": "Do three follicular papules already justify tablets?"
+   },
+   "why": {
+    "de": "Der Fall beginnt mit Creme und fester Kontrolle. Eine deutsche Leitlinie zur Tinea corporis fanden wir nicht. Die 4 Wochen Tabletten gelten für Tinea corporis allgemein.",
+    "tr": "Vaka krem ve sabit kontrolle başlıyor. Tinea corporis için Alman kılavuzu bulamadık. 4 haftalık tablet süresi genel tinea corporis için geçerli.",
+    "en": "The case starts with cream and a fixed review. We found no German guideline on tinea corporis. The 4 weeks of tablets apply to tinea corporis in general."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Creme und Kontrolle, wie jetzt",
+      "tr": "Krem ve kontrol, şimdiki gibi",
+      "en": "Cream and review, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Sofort Tabletten",
+      "tr": "Hemen tablet",
+      "en": "Tablets at once"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Zuerst Biopsie",
+      "tr": "Önce biyopsi",
+      "en": "Biopsy first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D31",
+   "kind": "clinical",
+   "urgency": "medium",
+   "items": [
+    "sim-012"
+   ],
+   "sources": [
+    "cap",
+    "fiket"
+   ],
+   "title": {
+    "de": "Shampoo für die Achtjährige",
+    "tr": "Sekiz yaşındaki çocuk için şampuan",
+    "en": "Shampoo for the eight-year-old"
+   },
+   "question": {
+    "de": "Welches Shampoo soll der Fall nennen?",
+    "tr": "Vaka hangi şampuanı söylemeli?",
+    "en": "Which shampoo should the case name?"
+   },
+   "why": {
+    "de": "Ketoconazol-Shampoo ist für Kinder nicht zugelassen, die Leitlinie nennt es trotzdem als Zusatz.",
+    "tr": "Ketokonazol şampuan çocuklar için ruhsatlı değil, kılavuz yine de ek tedavi olarak sayıyor.",
+    "en": "Ketoconazole shampoo is not licensed for children, yet the guideline lists it as an addition."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "label": {
+      "de": "Offen lassen, wie jetzt",
+      "tr": "Açık bırak, şimdiki gibi",
+      "en": "Leave open, as now"
+     }
+    },
+    {
+     "id": "o2",
+     "label": {
+      "de": "Ketoconazol mit Off-label-Hinweis",
+      "tr": "Ruhsat dışı notuyla ketokonazol",
+      "en": "Ketoconazole with an off-label note"
+     }
+    },
+    {
+     "id": "o3",
+     "label": {
+      "de": "Andere Option der Leitlinie, siehe Notiz",
+      "tr": "Kılavuzdaki başka seçenek, nota bakın",
+      "en": "Another guideline option, see note"
      }
     }
    ]

@@ -10,20 +10,16 @@ const checks = {
   async engine() {
     const { replay, suggest } = await import('../engine/index.mjs')
     const [d] = fixtures
-    const events = [{ type: 'ask', id: 'q01' }, { type: 'examine' }]
-    assert.equal(replay(d, [], 0).stage, 'history')
-    const exam = replay(d, events, 0)
-    assert.deepEqual(exam.asked, ['q01'])
-    assert.equal(viewFor(d, exam, 'tr').stage, 'exam')
-    for (const [i, reason] of ['r01', 'r02'].entries()) {
-      const log = [...events, { type: 'commit', action: 'a01', reason, confidence: 'medium', day: 0 }]
-      const pending = replay(d, log, 1)
-      assert.equal(viewFor(d, pending, 'de').stage, 'pending')
-      assert.equal(viewFor(d, replay(d, log, 2), 'en').stage, 'revealed')
-      assert.equal(replay(d, [...log, { type: 'reveal' }], 0).stage, 'revealed')
-      assert.equal(suggest(fixtures, pending, []), fixtures[i + 1].id)
-      assert.equal(suggest(fixtures, pending, ['fx-002', 'fx-003']), null)
-    }
+    const start = [{ type: 'ask', id: 'q02' }, { type: 'examine', id: 'e01' }]
+    const commit = (step, picks) => ({ type: 'commit', step, picks, confidence: step === 'd01' ? 'medium' : null, day: 0 })
+    assert.equal(replay(d, [], 0).stage, 'open')
+    assert.deepEqual(replay(d, start, 0).asked, ['q02'])
+    const first = [...start, commit('d01', ['a01']), commit('d02', ['a02'])]
+    assert.equal(viewFor(d, replay(d, first, 1), 'de').stage, 'waiting')
+    assert.equal(viewFor(d, replay(d, first, 2), 'en').stage, 'return')
+    const end = replay(d, [...first, { type: 'resume' }, commit('d03', ['a01'])], 0)
+    assert.equal(end.stage, 'done')
+    assert.equal(suggest(fixtures, end, ['fx-002', 'fx-003']), null)
   },
   async ui() {
     const { mount } = await import('../ui/index.mjs')
@@ -34,8 +30,8 @@ const checks = {
     validatePack(simulations)
     assert.ok(simulations.every(d => d.kind === 'simulation'))
     for (const d of simulations) for (const lang of languages) {
-      const state = { id: d.id, asked: [], stage: 'history', decision: null }
-      assert.equal(viewFor(d, state, lang).complaint, d.complaint[lang])
+      const state = { id: d.id, stage: 'open', asked: [], examined: [], ordered: [], decisions: {}, late: [] }
+      assert.equal(viewFor(d, state, lang).opening, d.opening[lang])
     }
   },
   async evidence() {

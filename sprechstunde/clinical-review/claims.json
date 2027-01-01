@@ -4,8 +4,7 @@
   "simId": "sim-001",
   "class": "established",
   "fields": [
-   "result",
-   "teachBack.flawedInference"
+   "history.q05.why"
   ],
   "sources": [
    {
@@ -25,8 +24,8 @@
   "simId": "sim-001",
   "class": "established",
   "fields": [
-   "result",
-   "therapy"
+   "report.takeaway",
+   "report.followup"
   ],
   "sources": [
    {
@@ -46,16 +45,12 @@
   "simId": "sim-001",
   "class": "established",
   "fields": [
-   "whatIf.discussion"
+   "exam.e02.why"
   ],
   "sources": [
    {
     "id": "ac",
     "locator": "§1.4, p. 13"
-   },
-   {
-    "id": "acn",
-    "locator": "1.4.3"
    }
   ],
   "strength": "soll",
@@ -70,7 +65,7 @@
   "simId": "sim-001",
   "class": "conditional",
   "fields": [
-   "therapy"
+   "steps.d03.options.a04.why"
   ],
   "sources": [
    {
@@ -88,18 +83,91 @@
  {
   "id": "sim-001-c05",
   "simId": "sim-001",
-  "class": "insufficient-information",
+  "class": "conditional",
   "fields": [
-   "result",
-   "therapy",
-   "befund"
+   "steps.d05.options.a01.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "ac",
+    "locator": "§1.4, S. 13; Abb. 2, S. 18; §3.5.3, S. 28; §3.6.2, S. 31"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Wirkstoff, Narben und Belastung sind im Fall nicht dokumentiert.",
-   "tr": "Etken madde, iz varlığı ve ruhsal yük olguda belirtilmemiş.",
-   "en": "The ingredient, scarring and distress are not documented in the case."
+   "de": "Jetzt liegen 12 Wochen Anwendung vor, das Ziel von mindestens 50 % ist verfehlt und Narben nehmen zu. Damit soll eine Änderung angeboten werden. Ob die Zulassungskriterien erfüllt sind, bleibt einzeln zu prüfen.",
+   "tr": "Artık 12 haftalık kullanım var, en az %50 azalma hedefi tutmadı ve izler artıyor. Bu durumda değişiklik önerilmelidir. Ruhsat koşullarının sağlanıp sağlanmadığı ayrıca değerlendirilir.",
+   "en": "There are now 12 weeks of use, the target of at least 50% was missed and scars are increasing. A change should be offered. Whether the licence criteria are met still has to be checked individually."
+  }
+ },
+ {
+  "id": "sim-001-c06",
+  "simId": "sim-001",
+  "class": "established",
+  "fields": [
+   "report.medication"
+  ],
+  "sources": [
+   {
+    "id": "fiab",
+    "locator": "2, 4.2–4.6"
+   },
+   {
+    "id": "ac",
+    "locator": "§3.1, S. 22; §3.2, S. 23"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Adapalen/Benzoylperoxid wird einmal täglich abends dünn auf alle betroffenen Areale aufgetragen. Bei Reizung: nicht komedogene Pflege, seltener auftragen, notfalls pausieren. Keine weiteren Retinoide oder reizenden Kosmetika. Kontraindiziert bei Schwangerschaft und Kinderwunsch. Benzoylperoxid bleicht Textilien, soll unter 25 °C lagern und alle drei bis sechs Monate erneuert werden.",
+   "tr": "Adapalen/benzoil peroksit günde bir kez akşam, etkilenen tüm bölgelere ince sürülür. Tahrişte komedojenik olmayan nemlendirici kullanılır, daha seyrek uygulanır, gerekirse ara verilir. Başka retinoid veya tahriş edici kozmetik eklenmez. Gebelikte ve gebelik planında kontrendikedir. Benzoil peroksit kumaşı ağartır, 25 °C altında saklanmalı ve üç ila altı ayda bir yenilenmelidir.",
+   "en": "Adapalene/benzoyl peroxide is applied thinly once daily in the evening to all affected areas. If irritated: non-comedogenic moisturiser, less frequent use, a break if needed. No other retinoids or irritating cosmetics. Contraindicated in pregnancy and when planning one. Benzoyl peroxide bleaches fabric, should be kept below 25 °C and be replaced every three to six months."
+  }
+ },
+ {
+  "id": "sim-001-c07",
+  "simId": "sim-001",
+  "class": "established",
+  "fields": [
+   "report.safety.1"
+  ],
+  "sources": [
+   {
+    "id": "ac",
+    "locator": "§3.5.3, S. 28"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Isotretinoin: Aufklärung, Verhütung von einem Monat vorher bis einen Monat nach Therapieende. Schwangerschaftstests vorher, monatlich und fünf Wochen nach Therapieende.",
+   "tr": "İzotretinoin: bilgilendirme, bir ay öncesinden tedavi bitiminden bir ay sonrasına kadar korunma. Gebelik testi önce, her ay ve bitimden beş hafta sonra.",
+   "en": "Isotretinoin: counselling, contraception from one month before until one month after treatment. Pregnancy tests before, monthly and five weeks after the end."
+  }
+ },
+ {
+  "id": "sim-001-c08",
+  "simId": "sim-001",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Der Zwischentermin nach 4 Wochen und das Vorgehen bei der Dosissteigerung sind redaktionell. Die Leitlinie nennt dafür keinen festen Plan.",
+   "tr": "4 haftalık ara kontrol ve sıklığı artırma planı editör önerisidir. Kılavuz bunun için sabit bir şema vermez.",
+   "en": "The check after 4 weeks and the way of stepping up are editorial. The guideline gives no fixed schedule for either."
+  }
+ },
+ {
+  "id": "sim-001-c09",
+  "simId": "sim-001",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Zählung und Schweregrad sind erfunden. Ob 20 entzündliche Läsionen als mittelschwer gelten, hängt vom verwendeten Score ab.",
+   "tr": "Lezyon sayısı ve şiddet kurgusaldır. 20 inflamatuvar lezyonun orta şiddet sayılması kullanılan skora bağlıdır.",
+   "en": "Counts and severity are invented. Whether 20 inflammatory lesions count as moderate depends on the score used."
   }
  },
  {
@@ -107,8 +175,7 @@
   "simId": "sim-002",
   "class": "established",
   "fields": [
-   "result",
-   "actions.a02"
+   "tests.i04.why"
   ],
   "sources": [
    {
@@ -128,8 +195,7 @@
   "simId": "sim-002",
   "class": "established",
   "fields": [
-   "result",
-   "oberarzt"
+   "steps.d05.options.a01.why"
   ],
   "sources": [
    {
@@ -149,7 +215,7 @@
   "simId": "sim-002",
   "class": "conditional",
   "fields": [
-   "whatIf.discussion"
+   "exam.e03.why"
   ],
   "sources": [
    {
@@ -169,7 +235,8 @@
   "simId": "sim-002",
   "class": "conditional",
   "fields": [
-   "oberarzt"
+   "steps.d03.options.a03.why",
+   "steps.d03.options.a05.why"
   ],
   "sources": [
    {
@@ -187,17 +254,87 @@
  {
   "id": "sim-002-c05",
   "simId": "sim-002",
-  "class": "insufficient-information",
+  "class": "unsafe",
   "fields": [
-   "befund",
-   "result"
+   "steps.d02.options.a01.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "fialit",
+    "locator": "4.1–4.4"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Produkte, Handschuhmaterial und Fußbefund fehlen.",
-   "tr": "Ürünler, eldiven malzemesi ve ayak muayenesi eksik.",
-   "en": "Products, glove material and foot examination are missing."
+   "de": "Kontraindiziert, denn sie möchte schwanger werden und verhütet nicht. Zugelassen ist es zudem nur bei schwerem Ekzem, das auf potente Kortikoide nicht anspricht. Die Salbe wurde nie richtig angewendet.",
+   "tr": "Kontrendike, çünkü hamile kalmak istiyor ve korunmuyor. Ayrıca yalnızca güçlü kortikosteroide yanıtsız ağır egzamada ruhsatlı. Merhem hiç düzgün kullanılmamış.",
+   "en": "Contraindicated, as she wants to conceive and uses no contraception. It is also licensed only for severe eczema unresponsive to potent steroids. The ointment was never used properly."
+  }
+ },
+ {
+  "id": "sim-002-c06",
+  "simId": "sim-002",
+  "class": "established",
+  "fields": [
+   "steps.d04.options.a03.why"
+  ],
+  "sources": [
+   {
+    "id": "escd",
+    "locator": "2.2.1, 4.4, 8.1, 8.4"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Für starke Kortikoide am Testfeld gelten 14 Tage, nach intensiver Besonnung etwa 4 Wochen. Die Hände dürfen weiter behandelt werden. Vorher Schwangerschaft klären.",
+   "tr": "Test alanındaki güçlü kortikosteroid için 14 gün, yoğun güneşlenme sonrası yaklaşık 4 hafta beklenir. Eller tedavi edilmeye devam edebilir. Öncesinde gebelik durumu netleştirilir.",
+   "en": "For potent steroids on the test area 14 days apply, after intense UV exposure about 4 weeks. The hands can still be treated. Clarify pregnancy first."
+  }
+ },
+ {
+  "id": "sim-002-c07",
+  "simId": "sim-002",
+  "class": "alternative",
+  "fields": [
+   "steps.d02.options.a03.why"
+  ],
+  "sources": [
+   {
+    "id": "ha",
+    "locator": "§3.5, S. 39"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Als Kurzzeittherapie möglich. Außerhalb des atopischen Handekzems ist der Einsatz off-label, das gehört ins Gespräch. Brennen oder Jucken zu Beginn ankündigen. Wegen des Kinderwunsches vorher die Fachinformation prüfen.",
+   "tr": "Kısa süreli tedavi olarak mümkündür. Atopik el egzaması dışında endikasyon dışıdır, bu konuşulmalıdır. Başlangıçtaki yanma veya kaşıntı önceden söylenmelidir. Gebelik planı olduğu için önce ürün bilgisine bakılmalıdır.",
+   "en": "Possible as short-term treatment. Outside atopic hand eczema it is off-label, which must be discussed. Warn about burning or itching at first. As she wants to conceive, check the product information beforehand."
+  }
+ },
+ {
+  "id": "sim-002-c08",
+  "simId": "sim-002",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die Leitlinie zum Epikutantest in Deutschland war nicht einsehbar. Die Abstände vor dem Test stammen aus der europäischen Leitlinie von 2026.",
+   "tr": "Almanya’daki yama testi kılavuzuna ulaşılamadı. Test öncesi süreler 2026 tarihli Avrupa kılavuzundan alındı.",
+   "en": "The German patch test guideline could not be accessed. The intervals before testing come from the European guideline of 2026."
+  }
+ },
+ {
+  "id": "sim-002-c09",
+  "simId": "sim-002",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Ob Ammoniumpersulfat bei positivem Pricktest noch epikutan geprüft wird, muss ärztlich entschieden werden. Der Fall lässt es weg.",
+   "tr": "Prick testi pozitifken amonyum persülfatın yama testine alınıp alınmayacağına hekim karar vermelidir. Olguda alınmadı.",
+   "en": "Whether ammonium persulfate should still be patch tested after a positive prick test needs a physician’s decision. The case leaves it out."
   }
  },
  {
@@ -205,8 +342,7 @@
   "simId": "sim-003",
   "class": "established",
   "fields": [
-   "result",
-   "actions.a01"
+   "tests.i01.why"
   ],
   "sources": [
    {
@@ -226,8 +362,9 @@
   "simId": "sim-003",
   "class": "established",
   "fields": [
-   "result",
-   "history.q02"
+   "report.diagnosis",
+   "report.takeaway",
+   "steps.d02.options.a01.why"
   ],
   "sources": [
    {
@@ -251,7 +388,7 @@
   "simId": "sim-003",
   "class": "established",
   "fields": [
-   "whatIf.discussion"
+   "history.q09.why"
   ],
   "sources": [
    {
@@ -271,8 +408,7 @@
   "simId": "sim-003",
   "class": "insufficient-evidence",
   "fields": [
-   "result",
-   "teachBack.flawedInference"
+   "history.q06.why"
   ],
   "sources": [
    {
@@ -290,17 +426,107 @@
  {
   "id": "sim-003-c05",
   "simId": "sim-003",
-  "class": "insufficient-information",
+  "class": "unsafe",
   "fields": [
-   "befund",
-   "oberarzt"
+   "steps.d02.options.a03.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "fimom",
+    "locator": "4.3"
+   },
+   {
+    "id": "na",
+    "locator": "Treatment types, steroid warning"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Wirkstärke der Creme und übrige Haut sind nicht dokumentiert.",
-   "tr": "Kremin gücü ve diğer deri alanları kaydedilmemiş.",
-   "en": "Steroid potency and remaining skin are not documented."
+   "de": "Bei Dermatophyten kontraindiziert. Die Linderung hat die Ausbreitung verdeckt, eine konsequentere Anwendung verstärkt genau das.",
+   "tr": "Dermatofit enfeksiyonunda kontrendikedir. Rahatlama yayılımı gizledi, daha düzenli kullanım bunu artırır.",
+   "en": "Contraindicated in dermatophyte infection. Relief has masked the spread, and more consistent use would do more of the same."
+  }
+ },
+ {
+  "id": "sim-003-c06",
+  "simId": "sim-003",
+  "class": "conditional",
+  "fields": [
+   "steps.d05.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "tcr",
+    "locator": "Clinical manifestations, Treatment"
+   },
+   {
+    "id": "fitet",
+    "locator": "4.1, 4.2, 4.4"
+   },
+   {
+    "id": "tons",
+    "locator": "Abstract"
+   }
+  ],
+  "strength": "redaktionelle Deutung",
+  "text": {
+   "de": "Papeln und Pusteln an den Follikeln nach Kortikosteroid sprechen für eine tiefe Beteiligung im Sinne eines Majocchi-Granuloms. Dorthin reicht eine Creme kaum. Für Tinea corporis nennt die Fachinformation 4 Wochen, bei tiefem Befall entscheidet der Verlauf.",
+   "tr": "Kortikosteroid sonrası foliküllerdeki papül ve püstüller Majocchi granülomu şeklinde derin tutulumu düşündürür. Krem oraya pek ulaşamaz. Ürün bilgisi tinea korporis için 4 hafta der, derin tutulumda süreyi klinik seyir belirler.",
+   "en": "Papules and pustules at the follicles after a corticosteroid suggest deep involvement in the sense of Majocchi granuloma. A cream hardly reaches there. The product information gives 4 weeks for tinea corporis, while in deep disease the course decides."
+  }
+ },
+ {
+  "id": "sim-003-c07",
+  "simId": "sim-003",
+  "class": "established",
+  "fields": [
+   "report.medication"
+  ],
+  "sources": [
+   {
+    "id": "fimom",
+    "locator": "4.2–4.4"
+   },
+   {
+    "id": "fitec",
+    "locator": "4.2"
+   },
+   {
+    "id": "fitet",
+    "locator": "4.2, 4.4, 4.5"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Mometason 0,1 % ist stark wirksam und bei Pilzinfektionen kontraindiziert. Terbinafin-Creme 1 %: bei Tinea corporis und zwischen den Zehen einmal täglich über eine Woche, Umgebung einschließen. Terbinafin-Tabletten 250 mg: einmal täglich, bei Tinea corporis 4 Wochen. Leberwerte vorher und nach 4 bis 6 Wochen, sofortiges Absetzen bei Lebersymptomen. Auf Betablocker, Antidepressiva und Antiarrhythmika achten, die über CYP2D6 abgebaut werden.",
+   "tr": "Mometazon %0,1 güçlü etkilidir ve mantar enfeksiyonlarında kontrendikedir. Terbinafin krem %1: tinea korporiste ve parmak aralarında bir hafta, günde bir kez, çevre deri dahil. Terbinafin tablet 250 mg: günde bir kez, tinea korporiste 4 hafta. Karaciğer değerleri önce ve 4 ila 6 hafta sonra, karaciğer belirtisinde ilaç hemen kesilir. CYP2D6 ile yıkılan beta blokerlere, antidepresanlara ve antiaritmiklere dikkat edilmelidir.",
+   "en": "Mometasone 0.1% is potent and contraindicated in fungal infection. Terbinafine 1% cream: once daily for one week in tinea corporis and between the toes, including surrounding skin. Terbinafine tablets 250 mg: once daily, 4 weeks in tinea corporis. Liver tests before and after 4 to 6 weeks, stop at once if liver symptoms appear. Watch for beta blockers, antidepressants and antiarrhythmics metabolised by CYP2D6."
+  }
+ },
+ {
+  "id": "sim-003-c08",
+  "simId": "sim-003",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Eine aktuelle deutsche Leitlinie zur Tinea der freien Haut wurde nicht gefunden. Die Empfehlungen stützen sich auf Fachinformationen, eine narrative Übersicht und die Leitlinie zur Tinea capitis.",
+   "tr": "Kılsız deri tineası için güncel bir Alman kılavuzu bulunamadı. Öneriler ürün bilgilerine, bir derlemeye ve tinea kapitis kılavuzuna dayanıyor.",
+   "en": "No current German guideline on tinea of glabrous skin was found. The advice rests on product information, a narrative review and the tinea capitis guideline."
+  }
+ },
+ {
+  "id": "sim-003-c09",
+  "simId": "sim-003",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Wie lange eine tiefe follikuläre Tinea behandelt werden soll, ist nicht geklärt. Die 4 Wochen gelten für Tinea corporis allgemein.",
+   "tr": "Derin foliküler tineanın ne kadar tedavi edileceği netleşmedi. 4 hafta genel olarak tinea korporis için geçerlidir.",
+   "en": "How long deep follicular tinea should be treated is unsettled. The 4 weeks apply to tinea corporis in general."
   }
  },
  {
@@ -308,12 +534,12 @@
   "simId": "sim-004",
   "class": "established",
   "fields": [
-   "result"
+   "steps.d01.options.a01.why"
   ],
   "sources": [
    {
-    "id": "psde",
-    "locator": "Upgrade-Kriterien"
+    "id": "psl",
+    "locator": "Kap. ii, S. 22"
    }
   ],
   "strength": "internationaler Konsens",
@@ -328,8 +554,8 @@
   "simId": "sim-004",
   "class": "established",
   "fields": [
-   "result",
-   "oberarzt"
+   "exam.e02.why",
+   "tests.i02.why"
   ],
   "sources": [
    {
@@ -353,8 +579,8 @@
   "simId": "sim-004",
   "class": "conditional",
   "fields": [
-   "result",
-   "oberarzt"
+   "exam.e04.why",
+   "report.diagnosis"
   ],
   "sources": [
    {
@@ -372,17 +598,115 @@
  {
   "id": "sim-004-c04",
   "simId": "sim-004",
-  "class": "insufficient-information",
+  "class": "established",
   "fields": [
-   "result",
-   "befund"
+   "steps.d02.options.a02.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "ps",
+    "locator": "1.2.2.3"
+   },
+   {
+    "id": "psl",
+    "locator": "§3.12, S. 196"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Gesamtausdehnung und DLQI fehlen, deshalb ist kein Schweregrad vergeben.",
-   "tr": "Toplam alan ve DLQI yok, bu nedenle şiddet derecesi verilmedi.",
-   "en": "Overall extent and DLQI are missing, so no severity grade is given."
+   "de": "Überwiesen wird, sobald der Verdacht besteht. Rufen Sie bei einem Pianisten mit geschwollenem Finger am besten selbst an. Die Therapie der Haut beeinflusst die der Gelenke.",
+   "tr": "Şüphe oluşur oluşmaz sevk edilir. Parmağı şiş bir piyanist için en iyisi bizzat aramaktır. Deri tedavisi eklem tedavisini de etkiler.",
+   "en": "Refer as soon as you suspect it. For a pianist with a swollen finger it is best to phone in person. Skin treatment affects joint treatment."
+  }
+ },
+ {
+  "id": "sim-004-c05",
+  "simId": "sim-004",
+  "class": "conditional",
+  "fields": [
+   "steps.d03.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "psl",
+    "locator": "§1.4, S. 56–60; §3.11, S. 193–194; §3.12, S. 196"
+   },
+   {
+    "id": "fimtx",
+    "locator": "4.3, 4.6"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Hilft Haut und Gelenken und ist oft ein guter Beginn. Hier sprechen erhöhter ALT-Wert, regelmäßiger Alkohol, BMI 31 und der Kinderwunsch ab Frühjahr dagegen. Erst nach Klärung der Leber und offenem Gespräch vertretbar.",
+   "tr": "Hem deriye hem ekleme etkilidir, çoğu zaman iyi bir başlangıçtır. Burada yüksek ALT, düzenli alkol, BKİ 31 ve bahardan itibaren çocuk isteği aleyhinedir. Ancak karaciğer netleştikten ve açıkça konuşulduktan sonra uygundur.",
+   "en": "Helps skin and joints and is often a good start. Here raised ALT, regular alcohol, BMI 31 and plans for a child from spring argue against it. Acceptable only once the liver is clarified and after an open talk."
+  }
+ },
+ {
+  "id": "sim-004-c06",
+  "simId": "sim-004",
+  "class": "unsafe",
+  "fields": [
+   "steps.d04.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "fiprop",
+    "locator": "4.2, 4.4, 4.8"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Der Verdacht ist berechtigt, das abrupte Absetzen nicht. Nach fast täglicher Einnahme wird schrittweise reduziert, abgestimmt mit der verordnenden Praxis.",
+   "tr": "Şüphe haklı, birden kesmek değil. Neredeyse her gün kullanımdan sonra, reçete eden hekimle anlaşarak basamaklı azaltılır.",
+   "en": "The suspicion is justified, abrupt withdrawal is not. After almost daily use the dose is reduced in steps, agreed with the prescriber."
+  }
+ },
+ {
+  "id": "sim-004-c07",
+  "simId": "sim-004",
+  "class": "conditional",
+  "fields": [
+   "report.differentials.4.note"
+  ],
+  "sources": [
+   {
+    "id": "fiprop",
+    "locator": "4.4, 4.8"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Kein eigenes Krankheitsbild, aber ein beeinflussbarer Faktor. Ob er hier zählt, zeigt erst der Verlauf nach dem Ausschleichen.",
+   "tr": "Ayrı bir hastalık değil, etkilenebilir bir etkendir. Burada rolü olup olmadığını ancak ilaç azaltılıp kesildikten sonraki seyir gösterir.",
+   "en": "Not a disease of its own but a modifiable factor. Whether it matters here only becomes clear after it has been tapered."
+  }
+ },
+ {
+  "id": "sim-004-c08",
+  "simId": "sim-004",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Ob ein Biologikum hier vor einem konventionellen Mittel wirtschaftlich verordnet werden kann, regeln Kassen und Regionen unterschiedlich. Das wurde nicht geprüft.",
+   "tr": "Burada biyolojiğin konvansiyonel ilaçtan önce ekonomik olarak yazılıp yazılamayacağı sigortaya ve bölgeye göre değişir. Bu incelenmedi.",
+   "en": "Whether a biologic can be prescribed economically before a conventional drug here varies by insurer and region. This was not checked."
+  }
+ },
+ {
+  "id": "sim-004-c09",
+  "simId": "sim-004",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die Fachinformation von Adalimumab wurde nicht gelesen. Der Fall nennt deshalb keine Dosis und stützt sich auf die Leitlinie.",
+   "tr": "Adalimumab ürün bilgisi okunmadı. Olgu bu yüzden doz vermez ve kılavuza dayanır.",
+   "en": "The adalimumab product information was not read. The case therefore gives no dose and relies on the guideline."
   }
  },
  {
@@ -390,7 +714,7 @@
   "simId": "sim-005",
   "class": "established",
   "fields": [
-   "result"
+   "steps.d01.options.a01.why"
   ],
   "sources": [
    {
@@ -414,8 +738,8 @@
   "simId": "sim-005",
   "class": "established",
   "fields": [
-   "result",
-   "oberarzt"
+   "exam.e02.why",
+   "report.diagnosis"
   ],
   "sources": [
    {
@@ -435,7 +759,8 @@
   "simId": "sim-005",
   "class": "insufficient-evidence",
   "fields": [
-   "result"
+   "exam.e04.why",
+   "report.detail.3"
   ],
   "sources": [
    {
@@ -455,8 +780,7 @@
   "simId": "sim-005",
   "class": "insufficient-evidence",
   "fields": [
-   "teachBack.flawedInference",
-   "therapy"
+   "tests.i04.why"
   ],
   "sources": [
    {
@@ -474,16 +798,111 @@
  {
   "id": "sim-005-c05",
   "simId": "sim-005",
-  "class": "insufficient-information",
+  "class": "established",
   "fields": [
-   "befund"
+   "steps.d03.options.a01.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "fimw5",
+    "locator": "4.3, 4.4"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Trichoskopie und Laborwerte stehen aus.",
-   "tr": "Trikoskopi ve laboratuvar tetkikleri yapılmadı.",
-   "en": "Trichoscopy and laboratory tests are outstanding."
+   "de": "Plötzlicher Haarausfall steht bei den Gegenanzeigen. Minoxidil kann anfangs selbst Ausfall auslösen, dann wüsste niemand mehr, was wovon kommt. Der Plan bleibt: Der Scheitel ist ein späterer Grund für diese Behandlung.",
+   "tr": "Ani dökülme kontrendikasyonlar arasındadır. Minoksidil başlangıçta kendisi de dökülmeyi artırabilir, o zaman neyin neden kaynaklandığı anlaşılmaz. Plan geçerliliğini korur: Ayrımdaki seyrelme ileride bu tedavinin gerekçesi olabilir.",
+   "en": "Sudden hair loss is listed as a contraindication. Minoxidil can itself cause early shedding, and then nobody could tell which is which. The plan stands: the parting is a later reason for this treatment."
+  }
+ },
+ {
+  "id": "sim-005-c06",
+  "simId": "sim-005",
+  "class": "unsafe",
+  "fields": [
+   "steps.d03.options.a04.why"
+  ],
+  "sources": [
+   {
+    "id": "fimw5",
+    "locator": "4.2, 4.3"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Doppelte Höchstmenge und falscher Zeitpunkt. Für den Schaum mit 5 % gilt bei Frauen einmal täglich 1 g. Zweimal täglich gehört zur Lösung mit 2 %.",
+   "tr": "En yüksek miktarın iki katı ve yanlış zaman. Kadınlarda %5 köpük günde bir kez 1 g’dır. Günde iki kez uygulama %2 çözelti içindir.",
+   "en": "Double the maximum amount at the wrong time. For women the 5% foam is 1 g once daily. Twice daily belongs to the 2% solution."
+  }
+ },
+ {
+  "id": "sim-005-c07",
+  "simId": "sim-005",
+  "class": "established",
+  "fields": [
+   "steps.d02.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "fibio",
+    "locator": "4.4"
+   },
+   {
+    "id": "te",
+    "locator": "Investigations"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Drei Werte mit Begründung. Das Labor weiß, ob sein Verfahren betroffen ist, und nennt die nötige Pause oder weicht auf eine andere Methode aus.",
+   "tr": "Gerekçesi olan üç test. Laboratuvar kendi yönteminin etkilenip etkilenmediğini bilir, gereken arayı söyler veya başka yönteme geçer.",
+   "en": "Three tests, each with a reason. The laboratory knows whether its assay is affected and can state the break needed or use another method."
+  }
+ },
+ {
+  "id": "sim-005-c08",
+  "simId": "sim-005",
+  "class": "established",
+  "fields": [
+   "report.safety.2"
+  ],
+  "sources": [
+   {
+    "id": "fibio",
+    "locator": "4.4"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Biotin kann auch Troponin falsch negativ erscheinen lassen. Bei Brustschmerz die Einnahme dem Notdienst nennen.",
+   "tr": "Biyotin troponini de yalancı negatif gösterebilir. Göğüs ağrısında kullanım acil ekibe söylenmelidir.",
+   "en": "Biotin can also make troponin falsely negative. With chest pain, tell the emergency team about it."
+  }
+ },
+ {
+  "id": "sim-005-c09",
+  "simId": "sim-005",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Ob das Absetzen einer kombinierten Pille ein Effluvium auslöst, ist hier als Möglichkeit geführt. Die gelesene Übersicht nennt orale Kontrazeptiva nur allgemein als Ursache.",
+   "tr": "Kombine hapın bırakılmasının effluviuma yol açması burada olasılık olarak yer alıyor. Okunan derleme oral kontraseptifleri yalnızca genel olarak neden sayıyor.",
+   "en": "Stopping a combined pill as a cause of effluvium is given here as a possibility. The review read lists oral contraceptives only in general as a cause."
+  }
+ },
+ {
+  "id": "sim-005-c10",
+  "simId": "sim-005",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Wie lange Biotin vor einer Blutabnahme pausieren muss, nennt die gelesene Fachinformation nicht. Maßgeblich ist das Labor.",
+   "tr": "Okunan ürün bilgisi, kan alımından önce biyotine ne kadar ara verileceğini belirtmiyor. Belirleyici olan laboratuvardır.",
+   "en": "The product information read does not say how long to stop biotin before a blood test. The laboratory decides."
   }
  },
  {
@@ -491,7 +910,7 @@
   "simId": "sim-006",
   "class": "established",
   "fields": [
-   "result"
+   "steps.d01.options.a01.why"
   ],
   "sources": [
    {
@@ -511,8 +930,7 @@
   "simId": "sim-006",
   "class": "established",
   "fields": [
-   "therapy",
-   "whatIf.discussion"
+   "steps.d03.options.a01.why"
   ],
   "sources": [
    {
@@ -532,7 +950,7 @@
   "simId": "sim-006",
   "class": "established",
   "fields": [
-   "whatIf.discussion"
+   "history.q06.why"
   ],
   "sources": [
    {
@@ -552,7 +970,8 @@
   "simId": "sim-006",
   "class": "conditional",
   "fields": [
-   "therapy"
+   "steps.d02.options.a01.why",
+   "report.medication"
   ],
   "sources": [
    {
@@ -570,17 +989,95 @@
  {
   "id": "sim-006-c05",
   "simId": "sim-006",
-  "class": "insufficient-information",
+  "class": "alternative",
   "fields": [
-   "result",
-   "befund"
+   "steps.d02.options.a02.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "fiiv",
+    "locator": "4.1, 4.2"
+   },
+   {
+    "id": "sda",
+    "locator": "Treatment"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Milbe, Gang und Dermatoskopie sind nicht dokumentiert.",
-   "tr": "Akar, tünel ve dermoskopi bulgusu yok.",
-   "en": "No mite, burrow or dermoscopy is documented."
+   "de": "Mit 21 kg liegt er über der Grenze von 15 kg, eine Tablette entspricht der Tabelle. Sinnvoll, wenn das Eincremen nicht gelingt. Übersichten raten zur zweiten Gabe nach 7 bis 14 Tagen, die Fachinformation ist strenger.",
+   "tr": "21 kg ile 15 kg sınırının üzerindedir, tabloya göre doz bir tablettir. Krem uygulanamıyorsa anlamlıdır. Derlemeler 7 ila 14 gün sonra ikinci dozu önerir, ürün bilgisi daha sıkıdır.",
+   "en": "At 21 kg he is above the 15 kg limit, and one tablet matches the dosing table. Useful if applying cream does not work. Reviews advise a second dose after 7 to 14 days, the product information is stricter."
+  }
+ },
+ {
+  "id": "sim-006-c06",
+  "simId": "sim-006",
+  "class": "established",
+  "fields": [
+   "steps.d04.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "sc",
+    "locator": "Maßnahmen in Gemeinschaftseinrichtungen; Benachrichtigungspflicht gemäß IfSG"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Nach § 34 Abs. 1 Infektionsschutzgesetz (IfSG) dürfen Erkrankte und Verdächtige die Schule nicht besuchen. Rückkehr nach der ersten ordnungsgemäßen topischen Behandlung, nach Ivermectin 24 Stunden später. Das ärztliche Urteil darf mündlich sein. Die Schulleitung benachrichtigt das Gesundheitsamt nach § 34 Abs. 6.",
+   "tr": "Alman Enfeksiyondan Korunma Yasası (IfSG) § 34 fıkra 1’e göre hastalar ve şüpheliler okula gidemez. İlk doğru topikal tedaviden sonra, ivermektinden ise 24 saat sonra dönülebilir. Hekim görüşü sözlü olabilir. Sağlık dairesine § 34 fıkra 6 uyarınca okul yönetimi haber verir.",
+   "en": "Under section 34 (1) of the German Infection Protection Act (IfSG), people with the disease or suspected of having it may not attend school. Return is possible after the first proper topical treatment, or 24 hours after ivermectin. The medical judgement may be given orally. The head of the school notifies the health authority under section 34 (6)."
+  }
+ },
+ {
+  "id": "sim-006-c07",
+  "simId": "sim-006",
+  "class": "conditional",
+  "fields": [
+   "steps.d05.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "sc",
+    "locator": "Tabelle 2; Maßnahmen bei Ausbrüchen"
+   },
+   {
+    "id": "fiiv",
+    "locator": "4.4"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Ausgetrocknete, juckende Haut ohne neue Papeln oder Gänge, und niemand sonst ist betroffen. Der Juckreiz ist eine nachlaufende Entzündung.",
+   "tr": "Yeni papül veya tünel olmadan kuru, kaşıntılı deri var ve başka kimsede yakınma yok. Kaşıntı geride kalan inflamasyondur.",
+   "en": "Dry, itchy skin without new papules or burrows, and nobody else affected. The itch is lingering inflammation."
+  }
+ },
+ {
+  "id": "sim-006-c08",
+  "simId": "sim-006",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Eine Fachinformation zu Permethrin 5 % Creme war nicht lesbar. Mengen und Altersgrenzen stammen aus dem RKI-Ratgeber und zwei Übersichten und sind vor der Freigabe damit abzugleichen.",
+   "tr": "Permetrin %5 krem için ürün bilgisi okunamadı. Miktar ve yaş sınırları RKI rehberi ile iki derlemeden alındı, yayımdan önce ürün bilgisiyle karşılaştırılmalıdır.",
+   "en": "No product information for permethrin 5% cream could be read. Amounts and age limits come from the RKI guide and two reviews and must be checked against it before release."
+  }
+ },
+ {
+  "id": "sim-006-c09",
+  "simId": "sim-006",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die Stillpause von fünf Tagen nach Permethrin stammt aus einer einzelnen Übersicht. Ärztlich zu entscheiden ist, ob sie so empfohlen werden soll.",
+   "tr": "Permetrin sonrası beş gün emzirmeye ara verme önerisi tek bir derlemeye dayanıyor. Böyle önerilip önerilmeyeceğine hekim karar vermelidir.",
+   "en": "The five-day pause in breastfeeding after permethrin comes from a single review. Physicians should decide whether to recommend it."
   }
  },
  {
@@ -588,7 +1085,8 @@
   "simId": "sim-007",
   "class": "established",
   "fields": [
-   "result"
+   "steps.d02.options.a03.why",
+   "history.q02.why"
   ],
   "sources": [
    {
@@ -608,8 +1106,7 @@
   "simId": "sim-007",
   "class": "conditional",
   "fields": [
-   "result",
-   "oberarzt"
+   "report.detail.3"
   ],
   "sources": [
    {
@@ -629,7 +1126,8 @@
   "simId": "sim-007",
   "class": "unsafe",
   "fields": [
-   "whatIf.discussion"
+   "report.safety.1",
+   "report.safety.2"
   ],
   "sources": [
    {
@@ -651,17 +1149,127 @@
  {
   "id": "sim-007-c04",
   "simId": "sim-007",
-  "class": "insufficient-information",
+  "class": "unsafe",
   "fields": [
-   "befund",
-   "result"
+   "steps.d03.options.a01.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "fibrimo",
+    "locator": "4.3, 4.4"
+   },
+   {
+    "id": "ro",
+    "locator": "§8.1, S. 25–27"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Lidränder und Augen wurden nicht untersucht.",
-   "tr": "Göz kapağı kenarları ve gözler muayene edilmedi.",
-   "en": "The lid margins and eyes were not examined."
+   "de": "Unter Mirtazapin kontraindiziert. Auf gereizte Haut gehört das Gel ohnehin nicht. In den Studien verschlimmerten sich die Beschwerden bei 16 %, meist in den ersten 2 Wochen. Das träfe genau den Elternabend.",
+   "tr": "Mirtazapin alanlarda kontrendikedir. Tahriş olmuş deriye zaten sürülmez. Araştırmalarda hastaların %16’sında, çoğu ilk 2 haftada, kötüleşme oldu. Bu tam veli toplantısına denk gelirdi.",
+   "en": "Contraindicated with mirtazapine. It should not go on irritated skin anyway. In trials symptoms worsened in 16%, mostly in the first 2 weeks. That would hit the parents’ evening exactly."
+  }
+ },
+ {
+  "id": "sim-007-c05",
+  "simId": "sim-007",
+  "class": "established",
+  "fields": [
+   "steps.d03.options.a02.why"
+  ],
+  "sources": [
+   {
+    "id": "ro",
+    "locator": "§8, S. 24–31; §14, S. 51"
+   },
+   {
+    "id": "fiiver",
+    "locator": "4.1, 4.2, 4.4"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Je eine erbsengroße Menge auf Stirn, Kinn, Nase und beide Wangen, Augen aussparen, bis zu 4 Monate. Bringen 3 Monate nichts, beenden. Gegen Papeln wirksamer als Metronidazol. Beim Absetzen des Kortikoids flammt die Haut zunächst auf, das muss sie vorher wissen.",
+   "tr": "Alın, çene, burun ve iki yanağa birer bezelye tanesi kadar, göze değdirmeden, en çok 4 ay. 3 ayda yarar yoksa kesilir. Papüllerde metronidazolden etkilidir. Kortikosteroid kesilince deri önce alevlenir, bunu önceden bilmelidir.",
+   "en": "A pea-sized amount each on forehead, chin, nose and both cheeks, avoiding the eyes, for up to 4 months. Stop if 3 months bring nothing. More effective on papules than metronidazole. When the steroid stops, the skin flares first, and she must know that beforehand."
+  }
+ },
+ {
+  "id": "sim-007-c06",
+  "simId": "sim-007",
+  "class": "conditional",
+  "fields": [
+   "steps.d03.options.a04.why"
+  ],
+  "sources": [
+   {
+    "id": "fidoxy",
+    "locator": "4.1, 4.2, 4.4"
+   },
+   {
+    "id": "ro",
+    "locator": "§9, S. 35–37; §13, S. 48–50"
+   }
+  ],
+  "strength": "bedingt",
+  "text": {
+   "de": "Erste Wahl unter den Tabletten bei schweren oder therapieresistenten Papeln. Beides liegt hier noch nicht vor. Die Fachinformation rät zudem bei Augenbeteiligung ab, die Leitlinie nennt Doxycyclin gerade dort als Möglichkeit. Das gehört mit der Augenheilkunde besprochen.",
+   "tr": "Ağır veya dirençli papüllerde haplar arasında ilk seçenektir. Burada henüz ikisi de yok. Ürün bilgisi göz tutulumunda önermez, kılavuz ise doksisiklini tam da orada bir seçenek sayar. Bu, göz hekimiyle konuşulmalıdır.",
+   "en": "First choice among tablets for severe or treatment-resistant papules. Neither applies here yet. The product information also advises against it with eye involvement, while the guideline lists doxycycline as an option precisely there. Discuss this with ophthalmology."
+  }
+ },
+ {
+  "id": "sim-007-c07",
+  "simId": "sim-007",
+  "class": "established",
+  "fields": [
+   "report.safety.3"
+  ],
+  "sources": [
+   {
+    "id": "fihc",
+    "locator": "4.3"
+   },
+   {
+    "id": "fipred",
+    "locator": "4.3, 4.8"
+   },
+   {
+    "id": "ro",
+    "locator": "§5.4, S. 18; §14, S. 51"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Kein Kortison mehr im Gesicht, auch kein freiverkäufliches. Kündigen Sie das Aufflammen an und vereinbaren Sie einen Kontakt in den ersten Wochen, sonst greift sie wieder zur Tube.",
+   "tr": "Yüze artık kortizon yok, reçetesiz olanı da. Alevlenmeyi önceden söyleyin ve ilk haftalarda görüşme ayarlayın, yoksa yine tüpe sarılır.",
+   "en": "No more cortisone on the face, over-the-counter products included. Warn of the flare and arrange contact in the first weeks, or she will reach for the tube again."
+  }
+ },
+ {
+  "id": "sim-007-c08",
+  "simId": "sim-007",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die deutsche Rosazea-Leitlinie 013-065 ist nur bis 31.12.2026 gültig. Vor jeder Verwendung nach diesem Tag muss geprüft werden, ob eine neue Fassung vorliegt.",
+   "tr": "Almanya’nın 013-065 numaralı rozase kılavuzu yalnızca 31.12.2026’ya kadar geçerlidir. Bu tarihten sonraki her kullanımdan önce yeni sürüm olup olmadığı denetlenmelidir.",
+   "en": "The German rosacea guideline 013-065 is valid only until 31.12.2026. Before any use after that date, check whether a new version exists."
+  }
+ },
+ {
+  "id": "sim-007-c09",
+  "simId": "sim-007",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die Frist „am selben Tag“ bei Augenwarnzeichen ist eine redaktionelle Vorsichtsangabe. Die Leitlinie nennt keinen Zeitrahmen.",
+   "tr": "Göz uyarı belirtilerindeki “aynı gün” süresi editoryal bir önlemdir. Kılavuz zaman belirtmez.",
+   "en": "The “same day” timing for eye warning signs is an editorial precaution. The guideline gives no time frame."
   }
  },
  {
@@ -669,8 +1277,7 @@
   "simId": "sim-008",
   "class": "established",
   "fields": [
-   "result",
-   "actions.a02"
+   "steps.d03.options.a01.why"
   ],
   "sources": [
    {
@@ -690,7 +1297,7 @@
   "simId": "sim-008",
   "class": "established",
   "fields": [
-   "oberarzt"
+   "report.differentials.1.note"
   ],
   "sources": [
    {
@@ -710,7 +1317,8 @@
   "simId": "sim-008",
   "class": "conditional",
   "fields": [
-   "result"
+   "report.takeaway",
+   "tests.i02.why"
   ],
   "sources": [
    {
@@ -730,8 +1338,7 @@
   "simId": "sim-008",
   "class": "unsafe",
   "fields": [
-   "therapy",
-   "teachBack.flawedInference"
+   "steps.d03.options.a03.why"
   ],
   "sources": [
    {
@@ -749,17 +1356,95 @@
  {
   "id": "sim-008-c05",
   "simId": "sim-008",
-  "class": "insufficient-information",
+  "class": "established",
   "fields": [
-   "befund",
-   "therapy"
+   "steps.d05.options.a01.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "ger",
+    "locator": "§3.7, S. 22–23; §3.8.2, S. 24–25"
+   },
+   {
+    "id": "fitet",
+    "locator": "4.2, 4.4, 4.5"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Vorbehandlung, Leber- und Nierenerkrankungen und übrige Nägel fehlen.",
-   "tr": "Önceki tedavi, karaciğer ve böbrek hastalığı ile diğer tırnaklar belirtilmemiş.",
-   "en": "Previous treatment, liver and kidney disease and the other nails are missing."
+   "de": "Mehr als 40 % der Fläche und Nähe zur Matrix sprechen für Tabletten, am besten kombiniert. Terbinafin ist bei Dermatophyten Mittel der ersten Wahl. Es hemmt CYP2D6, deshalb Puls und Blutdruck unter Metoprolol früh kontrollieren und die Hausarztpraxis einbeziehen.",
+   "tr": "Yüzeyin %40’ından fazlasının tutulması ve matrikse yakınlık tableti, tercihen kombine tedaviyi gerektirir. Dermatofitlerde ilk seçenek terbinafindir. CYP2D6’yı baskılar, bu yüzden metoprolol alırken nabız ve tansiyon erken kontrol edilir, aile hekimi bilgilendirilir.",
+   "en": "More than 40% of the surface and proximity to the matrix favour tablets, ideally in combination. Terbinafine is the drug of choice for dermatophytes. It inhibits CYP2D6, so check pulse and blood pressure early while he takes metoprolol and involve his GP."
+  }
+ },
+ {
+  "id": "sim-008-c06",
+  "simId": "sim-008",
+  "class": "unsafe",
+  "fields": [
+   "steps.d05.options.a03.why"
+  ],
+  "sources": [
+   {
+    "id": "fiitr",
+    "locator": "4.2, 4.3, 4.5"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Die Dosis stimmt, der Patient nicht. Simvastatin ist zusammen mit Itraconazol kontraindiziert. Er hatte schon Muskelschmerzen unter höherer Statindosis. Eine Herzschwäche wäre ein weiteres Hindernis.",
+   "tr": "Doz doğru, hasta uygun değil. Simvastatin ile itrakonazol birlikte kontrendikedir. Üstelik yüksek statin dozunda kas ağrısı yaşamış. Kalp yetmezliği olsaydı o da engel olurdu.",
+   "en": "The dose is right, the patient is wrong. Simvastatin is contraindicated together with itraconazole, and he already had muscle pain on a higher statin dose. Heart failure would be a further obstacle."
+  }
+ },
+ {
+  "id": "sim-008-c07",
+  "simId": "sim-008",
+  "class": "conditional",
+  "fields": [
+   "steps.d06.options.a04.why"
+  ],
+  "sources": [
+   {
+    "id": "fitet",
+    "locator": "4.2"
+   },
+   {
+    "id": "ger",
+    "locator": "§3.4, S. 19–20"
+   }
+  ],
+  "strength": "bedingt",
+  "text": {
+   "de": "Hier gehen die Quellen auseinander. Die Fachinformation nennt für Zehennägel meist 3 Monate, bei langsamem Wachstum auch mehr. Die Leitlinie möchte bis zur klinischen und mykologischen Heilung behandeln. Eine Verlängerung ist also möglich, braucht aber eine erneute Probe und Laborkontrolle.",
+   "tr": "Kaynaklar burada ayrışıyor. Ürün bilgisi ayak tırnağı için çoğunlukla 3 ay der, yavaş uzayan tırnakta daha uzun olabilir. Kılavuz klinik ve mikolojik iyileşmeye kadar tedavi ister. Yani uzatmak mümkündür ama yeni örnek ve laboratuvar kontrolü gerektirir.",
+   "en": "The sources differ here. The product information gives mostly 3 months for toenails, longer if growth is slow. The guideline wants treatment until clinical and mycological cure. Extending is therefore possible but needs a new sample and laboratory checks."
+  }
+ },
+ {
+  "id": "sim-008-c08",
+  "simId": "sim-008",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Offen bleibt, wann die Tabletten enden sollen. Die Fachinformation nennt meist 3 Monate, die Leitlinie eine Behandlung bis zur mykologischen Heilung.",
+   "tr": "Tabletlerin ne zaman biteceği açık bir soru. Ürün bilgisi çoğunlukla 3 ay der, kılavuz mikolojik iyileşmeye kadar tedaviyi savunur.",
+   "en": "When tablets should end remains open. The product information gives mostly 3 months, the guideline favours treatment until mycological cure."
+  }
+ },
+ {
+  "id": "sim-008-c09",
+  "simId": "sim-008",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Von der Leitlinie zur Onychomykose wurde die Kurzfassung gelesen. Sie ist bis zum 30.04.2027 gültig und verweist bei Wechselwirkungen auf die Langfassung.",
+   "tr": "Onikomikoz kılavuzunun kısa sürümü okundu. 30.04.2027 tarihine kadar geçerlidir ve ilaç etkileşimleri için uzun sürüme gönderme yapar.",
+   "en": "The short version of the onychomycosis guideline was read. It is valid until 30.04.2027 and refers to the long version for interactions."
   }
  },
  {
@@ -767,7 +1452,8 @@
   "simId": "sim-009",
   "class": "established",
   "fields": [
-   "result"
+   "steps.d02.options.a05.why",
+   "history.q01.why"
   ],
   "sources": [
    {
@@ -787,8 +1473,7 @@
   "simId": "sim-009",
   "class": "established",
   "fields": [
-   "result",
-   "actions.a03"
+   "tests.i03.why"
   ],
   "sources": [
    {
@@ -808,7 +1493,8 @@
   "simId": "sim-009",
   "class": "established",
   "fields": [
-   "oberarzt"
+   "steps.d04.options.a01.why",
+   "history.q07.why"
   ],
   "sources": [
    {
@@ -828,8 +1514,8 @@
   "simId": "sim-009",
   "class": "insufficient-evidence",
   "fields": [
-   "result",
-   "teachBack.flawedInference"
+   "tests.i05.why",
+   "steps.d02.options.a03.why"
   ],
   "sources": [
    {
@@ -849,7 +1535,7 @@
   "simId": "sim-009",
   "class": "conditional",
   "fields": [
-   "whatIf.discussion"
+   "history.q04.why"
   ],
   "sources": [
    {
@@ -865,12 +1551,133 @@
   }
  },
  {
+  "id": "sim-009-c06",
+  "simId": "sim-009",
+  "class": "established",
+  "fields": [
+   "steps.d03.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "ur",
+    "locator": "§5.4"
+   },
+   {
+    "id": "ficet",
+    "locator": "4.1, 4.2"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Zum ersten Mal eine echte erste Stufe. Antihistaminika der zweiten Generation verhindern Quaddeln, sie räumen sie nicht weg. Nach ein bis zwei Wochen ist die Wirkung dieser Dosis ausgeschöpft und beurteilbar.",
+   "tr": "İlk kez gerçek bir birinci basamak. İkinci kuşak antihistaminikler plakları önler, oluşmuş olanı silmez. Bir iki hafta içinde bu dozun etkisi tamamlanır ve değerlendirilebilir.",
+   "en": "A true first step for the first time. Second-generation antihistamines prevent wheals, they do not clear them. After one to two weeks this dose has shown what it can do and can be judged."
+  }
+ },
+ {
+  "id": "sim-009-c07",
+  "simId": "sim-009",
+  "class": "conditional",
+  "fields": [
+   "steps.d05.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "ur",
+    "locator": "§5.4"
+   },
+   {
+    "id": "ficet",
+    "locator": "4.2, 4.7"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Starke Empfehlung der Leitlinie als zweite Stufe. Bei Cetirizin sind das bis zu 40 mg am Tag, zugelassen sind 10 mg. Aufklärung und Einverständnis dokumentieren, in Schritten steigern, den ersten Schritt auf freie Tage legen.",
+   "tr": "Kılavuzun ikinci basamak için güçlü önerisidir. Setirizinde günde en fazla 40 mg demektir, ruhsatlı doz 10 mg’dır. Bilgilendirmeyi ve onamı kaydedin, basamaklı artırın, ilk artışı izin günlerine denk getirin.",
+   "en": "A strong guideline recommendation as the second step. For cetirizine that means up to 40 mg a day, with 10 mg licensed. Document information and consent, raise it in steps and time the first step for days off."
+  }
+ },
+ {
+  "id": "sim-009-c08",
+  "simId": "sim-009",
+  "class": "conditional",
+  "fields": [
+   "steps.d05.options.a02.why"
+  ],
+  "sources": [
+   {
+    "id": "fiomz",
+    "locator": "4.1, 4.2"
+   },
+   {
+    "id": "ur",
+    "locator": "§5.4"
+   }
+  ],
+  "strength": "bedingt",
+  "text": {
+   "de": "Laut Zulassung möglich, sobald H1-Antihistaminika nicht ausreichen. Die Leitlinie setzt vorher die Steigerung. Gute Gründe, sie zu überspringen, wären Müdigkeit im Fahrdienst oder ein schwerer Verlauf.",
+   "tr": "Ruhsata göre H1 antihistaminikler yetersizse mümkündür. Kılavuz önce doz artırımını koyar. Sürücülükte uyku hâli veya ağır seyir bu basamağı atlamak için iyi gerekçe olurdu.",
+   "en": "Allowed by the licence once H1 antihistamines are not enough. The guideline puts updosing first. Drowsiness in a driving job or severe disease would be good reasons to skip it."
+  }
+ },
+ {
+  "id": "sim-009-c09",
+  "simId": "sim-009",
+  "class": "unsafe",
+  "fields": [
+   "steps.d03.options.a04.why"
+  ],
+  "sources": [
+   {
+    "id": "ur",
+    "locator": "§5.4"
+   },
+   {
+    "id": "fidim",
+    "locator": "4.7"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Sie fährt Menschen durch die Stadt und hat beinahe ein Signal übersehen. Von sedierenden Antihistaminika der ersten Generation rät die Leitlinie als Routine ab.",
+   "tr": "Şehirde yolcu taşıyor ve neredeyse bir sinyali kaçırmış. Kılavuz sedasyon yapan birinci kuşak antihistaminiklerin rutin kullanımını önermez.",
+   "en": "She carries passengers across the city and nearly missed a signal. The guideline advises against routine use of sedating first-generation antihistamines."
+  }
+ },
+ {
+  "id": "sim-009-c10",
+  "simId": "sim-009",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die Angaben zur urtikariellen Vaskulitis stützen sich nur auf die Zusammenfassung der Vergleichsstudie, der Volltext war nicht zugänglich.",
+   "tr": "Ürtikeryal vaskülitle ilgili bilgiler yalnızca karşılaştırmalı çalışmanın özetine dayanıyor, tam metne ulaşılamadı.",
+   "en": "The information on urticarial vasculitis rests only on the abstract of the comparative study, as the full text was not accessible."
+  }
+ },
+ {
+  "id": "sim-009-c11",
+  "simId": "sim-009",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die deutsche Leitlinie zur Urtikaria ist abgelaufen, deshalb gilt hier die internationale Fassung von 2026. Eine neue deutsche Fassung kann abweichen.",
+   "tr": "Alman ürtiker kılavuzunun süresi dolmuş, bu yüzden 2026 uluslararası sürümü esas alındı. Yeni Alman sürümü farklı olabilir.",
+   "en": "The German urticaria guideline has expired, so the international 2026 version is used here. A new German version may differ."
+  }
+ },
+ {
   "id": "sim-010-c01",
   "simId": "sim-010",
   "class": "established",
   "fields": [
-   "result",
-   "actions.a03"
+   "steps.d02.options.a01.why"
   ],
   "sources": [
    {
@@ -890,8 +1697,7 @@
   "simId": "sim-010",
   "class": "established",
   "fields": [
-   "oberarzt",
-   "result"
+   "report.safety.1"
   ],
   "sources": [
    {
@@ -911,8 +1717,8 @@
   "simId": "sim-010",
   "class": "established",
   "fields": [
-   "result",
-   "teachBack.flawedInference"
+   "steps.d02.options.a04.why",
+   "history.q04.why"
   ],
   "sources": [
    {
@@ -932,8 +1738,7 @@
   "simId": "sim-010",
   "class": "unsafe",
   "fields": [
-   "feedback",
-   "teachBack.prompt"
+   "steps.d01.options.a03.why"
   ],
   "sources": [
    {
@@ -955,16 +1760,107 @@
  {
   "id": "sim-010-c05",
   "simId": "sim-010",
-  "class": "insufficient-information",
+  "class": "unsafe",
   "fields": [
-   "befund"
+   "steps.d05.options.a02.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "fiallo",
+    "locator": "4.4"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Nikolski-Zeichen, betroffene Körperoberfläche und Genitalschleimhaut fehlen.",
-   "tr": "Nikolsky belirtisi, tutulan vücut yüzeyi ve genital mukoza belirtilmemiş.",
-   "en": "Nikolsky sign, body surface area and genital mucosa are missing."
+   "de": "Die Fachinformation schließt eine erneute Behandlung nach dieser Reaktion aus, in jeder Dosis. Ein niedriger Einstieg gehört an den Anfang der Therapie, nicht in die Reaktion.",
+   "tr": "Ürün bilgisi bu reaksiyondan sonra yeniden tedaviyi her dozda dışlar. Düşük doz tedavinin başında anlamlıdır, reaksiyon sırasında değil.",
+   "en": "The product information rules out renewed treatment after this reaction, at any dose. A low starting dose belongs at the beginning of treatment, not in the reaction."
+  }
+ },
+ {
+  "id": "sim-010-c06",
+  "simId": "sim-010",
+  "class": "established",
+  "fields": [
+   "steps.d04.options.a06.why"
+  ],
+  "sources": [
+   {
+    "id": "en",
+    "locator": "Empf. 3.7, S. 38"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Hier wird das Erythem mitgezählt. Maßgeblich sind die etwa 4 % abgelöste Haut. Unter 15 % soll die direkte Verlegung dorthin nicht erfolgen, der frühe Anruf schon.",
+   "tr": "Burada eritem de hesaba katılmış. Belirleyici olan yaklaşık %4 ayrılmış deridir. %15’in altında oraya doğrudan sevk yapılmamalı, ama erken aranmalıdır.",
+   "en": "This counts the erythema. What matters is the 4% or so of detached skin. Below 15% direct transfer there should not happen, the early phone call should."
+  }
+ },
+ {
+  "id": "sim-010-c07",
+  "simId": "sim-010",
+  "class": "conditional",
+  "fields": [
+   "steps.d06.options.a02.why"
+  ],
+  "sources": [
+   {
+    "id": "en",
+    "locator": "Empf. 4.6, S. 43–44"
+   }
+  ],
+  "strength": "bedingt",
+  "text": {
+   "de": "Kann laut Leitlinie erwogen werden. Sepsis, entgleister Diabetes und schlecht eingestellter Blutdruck sprechen dagegen, nichts davon ist bisher bekannt. Bei CRP 74 und Fieber muss der Infektfokus aber geklärt sein.",
+   "tr": "Kılavuza göre düşünülebilir. Sepsis, kontrolsüz diyabet ve kötü ayarlı tansiyon aleyhinedir, şimdiye dek hiçbiri bilinmiyor. Ancak CRP 74 ve ateş varken enfeksiyon odağı araştırılmalıdır.",
+   "en": "May be considered according to the guideline. Sepsis, uncontrolled diabetes and poorly controlled blood pressure argue against it, and none is known so far. With a CRP of 74 and fever, a focus of infection has to be looked for."
+  }
+ },
+ {
+  "id": "sim-010-c08",
+  "simId": "sim-010",
+  "class": "conditional",
+  "fields": [
+   "steps.d06.options.a03.why"
+  ],
+  "sources": [
+   {
+    "id": "en",
+    "locator": "Empf. 4.8, S. 47–48"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Kann erwogen werden, die Anwendung ist off-label. Bei chronischer Niereninsuffizienz Grad 3 bis 4 soll es nicht oder nur gut begründet eingesetzt werden. Seine Niere ist seit einem Jahr eingeschränkt, die eGFR beträgt 52. Ein Vorteil gegenüber rein supportiver Behandlung ist nicht belegt.",
+   "tr": "Düşünülebilir, kullanımı endikasyon dışıdır. Evre 3 ila 4 kronik böbrek yetmezliğinde kullanılmamalı veya iyi gerekçelendirilmelidir. Böbreği bir yıldır zayıf, eGFR 52. Yalnızca destek tedavisine üstünlüğü gösterilmemiştir.",
+   "en": "May be considered, off-label. In chronic kidney disease grade 3 to 4 it should not be used, or only with good reason. His kidney function has been reduced for a year and the eGFR is 52. An advantage over supportive care alone has not been shown."
+  }
+ },
+ {
+  "id": "sim-010-c09",
+  "simId": "sim-010",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Offen für die ärztliche Prüfung: Entspricht die Reihenfolge aus Klinikkontakt, Vitalzeichen, Stopp möglicher Auslöser und fachärztlicher Mitbeurteilung am ersten Tag Ihrem Standard?",
+   "tr": "Hekim incelemesine açık: klinikle temas, vital bulgular, olası tetikleyicileri kesme ve ilk gün uzman değerlendirmesi sıralaması sizin standardınıza uyuyor mu?",
+   "en": "Open for clinical review: does the sequence of hospital contact, vital signs, stopping possible triggers and specialist assessment on the first day match your standard?"
+  }
+ },
+ {
+  "id": "sim-010-c10",
+  "simId": "sim-010",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Die Leitlinie ist beim kurz eingenommenen Mittel nicht einheitlich. Empfehlung 3.3 lässt Mittel unter 4 Tagen meist zu, der Hinweiskasten fordert den Stopp jedes möglichen Auslösers. Ob eine Einzeldosis Ibuprofen dokumentiert gemieden oder in der Klinik wieder erlaubt wird, ist zu entscheiden.",
+   "tr": "Kılavuz kısa süre alınan ilaçta tutarlı değil. Öneri 3.3, 4 günden kısa alınanlara çoğunlukla izin verir, bilgi kutusu ise olası her tetikleyicinin kesilmesini ister. Tek doz ibuprofenden kaçınılacağı mı yoksa klinikte yeniden izin verileceği mi kararlaştırılmalıdır.",
+   "en": "The guideline is not consistent on briefly taken drugs. Recommendation 3.3 mostly allows drugs taken for under 4 days, the information box demands stopping every possible trigger. Whether a single dose of ibuprofen is recorded as to be avoided or allowed again in hospital needs a decision."
   }
  },
  {
@@ -972,8 +1868,7 @@
   "simId": "sim-011",
   "class": "established",
   "fields": [
-   "actions.a01",
-   "result"
+   "exam.e02.why"
   ],
   "sources": [
    {
@@ -993,8 +1888,7 @@
   "simId": "sim-011",
   "class": "established",
   "fields": [
-   "result",
-   "therapy"
+   "steps.d02.options.a01.why"
   ],
   "sources": [
    {
@@ -1014,7 +1908,7 @@
   "simId": "sim-011",
   "class": "conditional",
   "fields": [
-   "therapy"
+   "steps.d02.options.a02.why"
   ],
   "sources": [
    {
@@ -1034,7 +1928,8 @@
   "simId": "sim-011",
   "class": "unsafe",
   "fields": [
-   "teachBack.flawedInference"
+   "steps.d04.options.a04.why",
+   "history.q01.why"
   ],
   "sources": [
    {
@@ -1052,17 +1947,95 @@
  {
   "id": "sim-011-c05",
   "simId": "sim-011",
-  "class": "insufficient-information",
+  "class": "conditional",
   "fields": [
-   "befund",
-   "feedback"
+   "steps.d03.options.a02.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "fiapix",
+    "locator": "4.4"
+   },
+   {
+    "id": "akag",
+    "locator": "5.1.2, S. 15"
+   }
+  ],
+  "strength": "bedingt",
   "text": {
-   "de": "Das Wachstum ist nur berichtet, die Dermatoskopie steht aus.",
-   "tr": "Büyüme yalnızca anlatıma dayanıyor, dermoskopi yapılmadı.",
-   "en": "Growth is only reported and dermoscopy is outstanding."
+   "de": "Entspricht der Fachinformation bei niedrigem Blutungsrisiko und der älteren Leitlinie von 2014. Bedingung sind normale Nierenfunktion und ein ärztlich festgelegter Plan. Die Leitlinie ist abgelaufen, die neuere konnten wir nicht lesen.",
+   "tr": "Düşük kanama riskinde ürün bilgisine ve 2014 tarihli eski kılavuza uyar. Koşul, normal böbrek fonksiyonu ve hekimce belirlenmiş plandır. Kılavuzun süresi dolmuş, yenisini okuyamadık.",
+   "en": "Matches the product information for low bleeding risk and the older guideline from 2014. It requires normal kidney function and a plan set by a doctor. That guideline has expired, and we could not read the newer one."
+  }
+ },
+ {
+  "id": "sim-011-c06",
+  "simId": "sim-011",
+  "class": "unsafe",
+  "fields": [
+   "steps.d03.options.a03.why"
+  ],
+  "sources": [
+   {
+    "id": "fiapix",
+    "locator": "4.4"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Eine Woche ohne Schutz vor Schlaganfall für einen Eingriff mit gut stillbarer Blutung. Die Fachinformation nennt 24 oder 48 Stunden, je nach Blutungsrisiko.",
+   "tr": "Kanaması kolay kontrol edilen bir işlem için inmeye karşı bir hafta korumasızlık. Ürün bilgisi kanama riskine göre 24 veya 48 saat verir.",
+   "en": "A week without protection against stroke for a procedure where bleeding is easy to control. The product information names 24 or 48 hours, depending on bleeding risk."
+  }
+ },
+ {
+  "id": "sim-011-c07",
+  "simId": "sim-011",
+  "class": "established",
+  "fields": [
+   "steps.d05.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "melde",
+    "locator": "Empf. 4.8, S. 44; Empf. 4.36–4.37, S. 61"
+   },
+   {
+    "id": "meltx",
+    "locator": "Abstract"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Bis 2 mm Tumordicke sind es 1 cm Abstand. Mit 0,6 mm ohne Ulzeration liegt sie unter den Schwellen für den Wächterlymphknoten, je nach Leitlinie 0,75 oder 0,8 mm mit Risikofaktoren und sonst 1 mm.",
+   "tr": "2 mm kalınlığa kadar sınır 1 cm’dir. Ülserasyonsuz 0,6 mm, sentinel nod eşiklerinin altındadır. Bu eşik risk faktörü varsa kılavuza göre 0,75 veya 0,8 mm, yoksa 1 mm’dir.",
+   "en": "Up to 2 mm tumour thickness the margin is 1 cm. At 0.6 mm without ulceration she is below the thresholds for the sentinel node, which are 0.75 or 0.8 mm with risk factors, depending on the guideline, and otherwise 1 mm."
+  }
+ },
+ {
+  "id": "sim-011-c08",
+  "simId": "sim-011",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Offen für die ärztliche Prüfung: Soll die Fallbesprechung einen Zeitrahmen für die Exzision nennen? Wir bewerten bewusst keine Zahl von Tagen. Die Präventionsleitlinie enthält für die Terminvergabe beim Screening eine Frist (Empfehlung 8.27) und dazu ein Sondervotum (8.28), für die Exzision selbst nennen 8.33 bis 8.35 keine.",
+   "tr": "Hekim incelemesine açık: olgu tartışması eksizyon için bir süre belirtmeli mi? Bilinçli olarak gün sayısı değerlendirmiyoruz. Korunma kılavuzu taramada randevu için bir süre (öneri 8.27) ve buna karşı bir ayrık görüş (8.28) içerir, eksizyonun kendisi için 8.33 ile 8.35 arası süre vermez.",
+   "en": "Open for clinical review: should the discussion name a timeframe for excision? We deliberately do not grade any number of days. The prevention guideline has a time limit for appointments in screening (recommendation 8.27) and a dissenting vote (8.28), while 8.33 to 8.35 give none for the excision itself."
+  }
+ },
+ {
+  "id": "sim-011-c09",
+  "simId": "sim-011",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Der Abstand bis zum zweiten Termin ist Teil der erfundenen Geschichte und keine Empfehlung.",
+   "tr": "İkinci görüşmeye kadar geçen süre kurgunun parçasıdır, öneri değildir.",
+   "en": "The interval to the second appointment is part of the invented story and not a recommendation."
   }
  },
  {
@@ -1070,7 +2043,8 @@
   "simId": "sim-012",
   "class": "established",
   "fields": [
-   "result"
+   "tests.i04.why",
+   "report.medication"
   ],
   "sources": [
    {
@@ -1090,7 +2064,7 @@
   "simId": "sim-012",
   "class": "conditional",
   "fields": [
-   "whatIf.discussion"
+   "history.q02.why"
   ],
   "sources": [
    {
@@ -1110,7 +2084,8 @@
   "simId": "sim-012",
   "class": "unsafe",
   "fields": [
-   "whatIf.discussion"
+   "steps.d05.options.a01.why",
+   "report.takeaway"
   ],
   "sources": [
    {
@@ -1130,7 +2105,7 @@
   "simId": "sim-012",
   "class": "conditional",
   "fields": [
-   "therapy"
+   "report.medication"
   ],
   "sources": [
    {
@@ -1150,7 +2125,7 @@
   "simId": "sim-012",
   "class": "established",
   "fields": [
-   "oberarzt"
+   "tests.i01.why"
   ],
   "sources": [
    {
@@ -1168,16 +2143,107 @@
  {
   "id": "sim-012-c06",
   "simId": "sim-012",
-  "class": "insufficient-information",
+  "class": "established",
   "fields": [
-   "befund"
+   "steps.d02.options.a04.why"
   ],
-  "sources": [],
-  "strength": null,
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.2.3, S. 19–20; §3.2.5.2, S. 28"
+   }
+  ],
+  "strength": "Quellenaussage",
   "text": {
-   "de": "Lymphknoten, übrige Haut und Mykologie fehlen.",
-   "tr": "Lenf nodları, diğer deri alanları ve mikoloji eksik.",
-   "en": "Lymph nodes, remaining skin and mycology are missing."
+   "de": "Das gilt für Trichophyton. Gegen Microsporum wirkt Terbinafin schwächer und ist nicht Mittel der ersten Wahl. Für Kinder ist es in Deutschland ebenfalls nicht zugelassen.",
+   "tr": "Bu Trichophyton için geçerlidir. Terbinafin Microsporuma daha zayıf etki eder ve ilk seçenek değildir. Almanya’da çocuklar için o da ruhsatlı değildir.",
+   "en": "That holds for Trichophyton. Terbinafine is weaker against Microsporum and not the drug of first choice. It is not licensed for children in Germany either."
+  }
+ },
+ {
+  "id": "sim-012-c07",
+  "simId": "sim-012",
+  "class": "established",
+  "fields": [
+   "steps.d06.options.a02.why"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.3.1, S. 33"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Ein Attest vom ersten Besuch gilt damit nicht mehr. Bei eitriger Tinea capitis sollen Kinder zu Hause bleiben, bis die Wunde abgeheilt ist. Erklären Sie der Schule, warum sich die Regel geändert hat.",
+   "tr": "İlk görüşmede rapor verildiyse artık geçerli değildir. İrinli tinea kapitiste çocuk yara kapanana kadar evde kalmalıdır. Kuralın neden değiştiğini okula açıklayın.",
+   "en": "Any certificate from the first visit no longer applies. With purulent tinea capitis, children should stay at home until the wound has healed. Explain to the school why the rule has changed."
+  }
+ },
+ {
+  "id": "sim-012-c08",
+  "simId": "sim-012",
+  "class": "established",
+  "fields": [
+   "steps.d06.options.a01.why"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "S. 2; §3.2.7, S. 31–32"
+   }
+  ],
+  "strength": "Quellenaussage",
+  "text": {
+   "de": "Ab Woche 4 alle 2 bis 4 Wochen wiederholen. Endpunkt ist die Heilung ohne Pilznachweis, nicht ein Kalendertag. Der frühe Termin dient der Schwellung und ist eine redaktionelle Empfehlung.",
+   "tr": "4. haftadan sonra 2 ila 4 haftada bir yinelenir. Bitiş ölçütü takvim değil, mantar saptanmadan iyileşmedir. Erken randevu şişlik içindir ve editör önerisidir.",
+   "en": "From week 4 repeat every 2 to 4 weeks. The endpoint is healing without fungus, not a date in the calendar. The early visit is for the swelling and is an editorial suggestion."
+  }
+ },
+ {
+  "id": "sim-012-c09",
+  "simId": "sim-012",
+  "class": "conditional",
+  "fields": [
+   "steps.d05.options.a06.why"
+  ],
+  "sources": [
+   {
+    "id": "cap",
+    "locator": "§3.3.6, S. 39"
+   }
+  ],
+  "strength": "bedingt",
+  "text": {
+   "de": "Einige Autoren empfehlen es, um Narben zu verhindern. Die randomisierten Studien zeigten keinen Unterschied im Verlauf. Falls überhaupt, nur zusätzlich zum wirksamen Antimykotikum und nach individueller Abwägung.",
+   "tr": "Bazı yazarlar izi önlemek için önerir. Randomize çalışmalarda seyir açısından fark görülmedi. Verilecekse yalnızca etkili antifungale ek olarak ve bireysel değerlendirmeyle.",
+   "en": "Some authors recommend it to prevent scars. The randomised trials showed no difference in the course. If at all, only on top of an effective antifungal and after weighing it individually."
+  }
+ },
+ {
+  "id": "sim-012-c10",
+  "simId": "sim-012",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Für die Behandlung des Kindes werden absichtlich keine Dosen genannt. Das entspricht der redaktionellen Entscheidung D03 vom 30.12.2026.",
+   "tr": "Çocuğun tedavisi için bilerek doz verilmemiştir. Bu, 30.12.2026 tarihli D03 editör kararına uygundur.",
+   "en": "No doses are given for treating the child, on purpose. This follows editorial decision D03 of 30.12.2026."
+  }
+ },
+ {
+  "id": "sim-012-c11",
+  "simId": "sim-012",
+  "class": "insufficient-information",
+  "fields": [],
+  "sources": [],
+  "strength": "offen",
+  "text": {
+   "de": "Das Shampoo des Vaters ist für Kinder nicht zugelassen. Die Leitlinie nennt Ketoconazol trotzdem als Zusatz. Welches Shampoo bei einer Achtjährigen gewählt wird, sollte ärztlich geprüft werden.",
+   "tr": "Babanın şampuanı çocuklar için ruhsatlı değildir. Kılavuz yine de ketokonazolü ek tedavi olarak sayar. Sekiz yaşındaki bir çocukta hangi şampuanın seçileceği hekimce değerlendirilmelidir.",
+   "en": "The father’s shampoo is not licensed for children. The guideline still lists ketoconazole as an adjunct. Which shampoo to choose for a child of eight should be reviewed by a physician."
   }
  }
 ]

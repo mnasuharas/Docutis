@@ -1,0 +1,177 @@
+import { a, adj, d, ddx, e, i, med, q, scene, st, t, visit } from './format.mjs'
+
+// Isotretinoin follow-up with laboratory values, dryness and monitoring.
+const alarm = { picked: ['d02.a04'] }
+const warning = st("guideline", "fiiso: 4.3–4.5", "Kopfschmerz und Übelkeit unter Isotretinoin und Tetrazyklin erfordern sofortige Abklärung eines möglichen intrakraniellen Druckanstiegs.", "İzotretinoin ve tetrasiklin kullanırken baş ağrısı ve bulantı gelişmesi kafa içi basınç artışı açısından acil değerlendirme gerektirir.", "Headache and nausea on isotretinoin plus a tetracycline require immediate assessment for raised intracranial pressure.")
+const routine = { adjust: [adj(alarm, "unsafe", warning)] }
+
+export default visit({
+  id: "sim-923", skill: "safety", level: "advanced",
+  patient: { who: t("Patientin, 24 Jahre, Studentin", "Kadın hasta, 24 yaşında, öğrenci", "Woman, 24, student"), visit: t("Kontrolle unter laufender Tablettenkur", "Devam eden hap kürü sırasında kontrol", "Review during an ongoing tablet course") },
+  opening: t("Seit sechs Wochen nehme ich die Kapseln. Die Lippen sind rissig, die Augen trocken. Heute sollen die Blutwerte besprochen werden.", "Altı haftadır kapsülleri alıyorum. Dudaklarım çatlak, gözlerim kuru. Bugün kan değerleri konuşulacak.", "I have taken the capsules for six weeks. My lips are cracked and my eyes are dry. Today the blood results are to be discussed."),
+  history: [
+    q("q01", "complaint", "useful", t("Was stört Sie im Alltag am meisten?", "Günlük hayatta sizi en çok ne rahatsız ediyor?", "What bothers you most in daily life?"),
+      t("Trockene Lippen und Augen. Die entzündeten Stellen sind weniger.", "Kuru dudak ve gözler. İltihaplı yerler azaldı.", "Dry lips and eyes. The inflamed spots are fewer."),
+      "positive", t("Trockene Lippen und Augen, weniger Entzündung", "Kuru dudak ve göz, daha az iltihap", "Dry lips and eyes, less inflammation")),
+    q("q02", "medication", "key", t("Welche Kapseln nehmen Sie, und wie?", "Hangi kapsülleri, nasıl alıyorsunuz?", "Which capsules do you take, and how?"),
+      t("Die Packung habe ich dabei. Ich nehme sie mit dem Essen.", "Kutu yanımda. Yemekle alıyorum.", "I have the pack with me. I take them with food."),
+      "neutral", t("Packung liegt vor, Einnahme mit Nahrung", "Kutu mevcut, yemekle alım", "Pack available, taken with food"), { med: "m01", why: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
+    q("q03", "adherence", "key", t("Wie oft ist eine Einnahme ausgefallen?", "Alımı kaç kez aksattınız?", "How often did you miss a dose?"),
+      t("Zwei Kapseln in sechs Wochen.", "Altı haftada iki kapsül.", "Two capsules in six weeks."),
+      "positive", t("Zwei ausgelassene Kapseln", "İki kaçırılmış kapsül", "Two missed capsules"), { after: { asked: ["q02"] }, why: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
+    q("q04", "adverse", "key", t("Welche Beschwerden sind neu seit Beginn?", "Başlangıçtan beri hangi yakınmalar yeni?", "Which complaints are new since starting?"),
+      t("Lippen, Augen, etwas Nasenbluten. Kopfweh hatte ich nicht.", "Dudak, göz, biraz burun kanaması. Baş ağrım olmadı.", "Lips, eyes, a little nosebleed. I had no headache."),
+      "positive", t("Cheilitis, trockene Augen, leichtes Nasenbluten, kein Kopfschmerz", "Keilit, kuru göz, hafif burun kanaması, baş ağrısı yok", "Cheilitis, dry eyes, mild nosebleed, no headache"), { why: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
+    q("q05", "reproductive", "safety", t("Wie verhüten Sie, und gab es einen Schwangerschaftstest?", "Nasıl korunuyorsunuz, gebelik testi yapıldı mı?", "How do you contracept, and was a pregnancy test done?"),
+      t("Ich nehme die Pille und zusätzlich Kondome. Der letzte Test war vor drei Wochen.", "Hap ve ayrıca kondom kullanıyorum. Son test üç hafta önceydi.", "I take the pill and also use condoms. The last test was three weeks ago."),
+      "positive", t("Zwei Methoden, letzter Test vor 3 Wochen", "İki yöntem, son test 3 hafta önce", "Two methods, last test 3 weeks ago"), { why: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
+    q("q06", "psychosocial", "safety", t("Wie ist Ihre Stimmung seit Beginn?", "Başlangıçtan beri ruh haliniz nasıl?", "How has your mood been since starting?"),
+      t("Unverändert. Ich schlafe etwas schlechter wegen der trockenen Nase.", "Aynı. Kuru burun yüzünden biraz daha kötü uyuyorum.", "Unchanged. I sleep a bit worse because of the dry nose."),
+      "negative", t("Stimmung unverändert angegeben", "Duygudurum değişmedi bildirildi", "Mood reported unchanged"), { why: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Diese Angabe ändert die heutige Einordnung oder Sicherheit.", "Bu bilgi bugünkü değerlendirmeyi veya güvenliği değiştirir.", "This detail changes today’s reading or safety.") }),
+    q("q07", "comorbid", "useful", t("Nehmen Sie noch andere Mittel, auch gegen Schmerzen?", "Ağrı kesici dahil başka ilaç alıyor musunuz?", "Do you take other medicines, including painkillers?"),
+      t("Manchmal Ibuprofen. Sonst nichts.", "Bazen ibuprofen. Başka bir şey yok.", "Sometimes ibuprofen. Nothing else."),
+      "positive", t("Gelegentlich Ibuprofen", "Ara sıra ibuprofen", "Occasional ibuprofen")),
+    q("q08", "previous", "useful", t("Welche Werte wurden vor Beginn bestimmt?", "Başlamadan önce hangi değerler bakıldı?", "Which values were measured before starting?"),
+      t("Leber und Blutfette, hieß es. Die Zettel habe ich nicht dabei.", "Karaciğer ve kan yağları dendi. Kağıtlar yanımda değil.", "Liver and blood fats, they said. I do not have the slips with me."),
+      "unknown", t("Ausgangswerte heute nicht vorliegend", "Başlangıç değerleri bugün yok", "Baseline values not available today")),
+    q("q09", "expectations", "useful", t("Was möchten Sie heute klären?", "Bugün neyi netleştirmek istiyorsunuz?", "What do you want clarified today?"),
+      t("Ob ich weitermachen kann und was ich gegen die Trockenheit tun soll.", "Devam edip edemeyeceğimi ve kuruluk için ne yapacağımı.", "Whether I can continue and what to do about the dryness."),
+      "positive", t("Frage nach Fortsetzung und Pflege", "Devam ve bakım sorusu", "Question about continuation and care")),
+    q("q10", "environment", "background", t("Treiben Sie Sport in der Sonne?", "Güneşte spor yapıyor musunuz?", "Do you exercise in the sun?"),
+      t("Ja, joggen.", "Evet, koşuyorum.", "Yes, jogging."),
+      "positive", t("Joggen im Freien", "Açık havada koşu", "Outdoor jogging")),
+    q("q11", "allergy", "background", t("Gab es Unverträglichkeiten gegen Pflegeprodukte?", "Bakım ürünlerine intolerans oldu mu?", "Have care products caused intolerance?"),
+      t("Parfümierte Creme brennt.", "Parfümlü krem yakıyor.", "Scented cream burns."),
+      "positive", t("Brennen durch parfümierte Pflege", "Parfümlü bakımla yanma", "Burning from scented care")),
+    q("q12", "family", "background", t("Gibt es in der Familie Fettstoffwechselstörungen?", "Ailede yağ metabolizma bozukluğu var mı?", "Is there a lipid disorder in the family?"),
+      t("Mein Vater nimmt Tabletten für die Blutfette.", "Babam kan yağları için hap alıyor.", "My father takes tablets for blood fats."),
+      "positive", t("Vater mit behandelter Fettstoffwechselstörung", "Babada tedavi edilen yağ bozukluğu", "Father with treated lipid disorder")),
+  ],
+  meds: [
+    med("m01", t("Isotretinoin", "İzotretinoin", "Isotretinoin"), "guideline", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", [
+      ["ingredient", t("Isotretinoin", "İzotretinoin", "Isotretinoin")],
+      ["strength", t("20 mg", "20 mg", "20 mg")],
+      ["form", t("Weichkapsel", "Yumuşak kapsül", "Soft capsule")],
+      ["indication", t("Schwere Akne nach Standardtherapie", "Standart tedavi sonrası ağır akne", "Severe acne after standard therapy")],
+      ["regimen", t("Einmal täglich mit Nahrung", "Günde bir kez yemekle", "Once daily with food")],
+      ["start", t("Beginn vor 6 Wochen", "6 hafta önce başlangıç", "Started 6 weeks ago")],
+      ["use", t("Zwei Kapseln ausgelassen", "İki kapsül kaçırılmış", "Two capsules missed"), "q03"],
+      ["adverse", t("Trockene Lippen und Augen", "Kuru dudak ve göz", "Dry lips and eyes"), "q04"],
+      ["monitoring", t("Leber und Lipide laut Plan", "Plana göre karaciğer ve lipid", "Liver and lipids as planned")],
+    ]),
+  ],
+  exam: [
+    e("e01", "key", t("Lippen, Augen und Gesicht ansehen", "Dudak, göz ve yüze bakmak", "Look at lips, eyes and face"), [
+      ["mucosa", "positive", t("Rissige Lippen", "Çatlak dudaklar", "Cracked lips")],
+      ["eyes", "positive", t("Bindehaut gerötet, kein Sekret", "Konjonktiva kızarık, akıntı yok", "Conjunctiva red, no discharge")],
+      ["primary", "positive", t("Noch wenige Papeln, deutlich weniger als zu Beginn", "Hâlâ az papül, başlangıçtan belirgin az", "Still a few papules, clearly fewer than at the start")],
+    ], { why: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Trockenheit und Restentzündung getrennt erfassen.", "Kuruluk ve kalan iltihabı ayrı kaydetmek.", "Record dryness and residual inflammation separately.") }),
+    e("e02", "useful", t("Haut an Armen und Händen prüfen", "Kol ve el derisini kontrol etmek", "Check skin on arms and hands"), [
+      ["secondary", "positive", t("Trockene, leicht schuppende Handrücken", "Kuru, hafif skuamlı el sırtları", "Dry, slightly scaly backs of the hands")],
+    ]),
+    e("e03", "safety", t("Nach Zeichen einer Sehstörung fragen und grob prüfen", "Görme bozukluğu sorup kabaca bakmak", "Ask about visual change and check roughly"), [
+      ["eyes", "negative", t("Keine Angabe zu Nachtblindheit", "Gece körlüğü bildirilmiyor", "No report of night blindness")],
+    ], { why: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Dieser Untersuchungsschritt ändert Einordnung oder Sicherheit.", "Bu muayene adımı değerlendirmeyi veya güvenliği değiştirir.", "This examination step changes reading or safety.") }),
+  ],
+  tests: [
+    i("i01", "now", t("Heutige Leberwerte und Nüchternlipide einsehen", "Bugünkü karaciğer ve açlık lipidlerine bakmak", "Review today’s liver values and fasting lipids"), "positive",
+      t("ALT 48 U/l, Triglyceride 210 mg/dl, übrige Werte im Planbereich", "ALT 48 U/l, trigliserid 210 mg/dl, diğer değerler plan aralığında", "ALT 48 U/l, triglycerides 210 mg/dl, other values in the planned range"), "supported",
+      st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Leber und Lipide gehören zur Kontrolle.", "Karaciğer ve lipidler kontrole dahildir.", "Liver and lipids belong in the review.")),
+    i("i02", "now", t("Schwangerschaftstest heute wiederholen", "Gebelik testini bugün yinelemek", "Repeat the pregnancy test today"), "negative",
+      t("Negativ", "Negatif", "Negative"), "supported",
+      st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Monatliche Tests gehören zum Programm.", "Aylık testler programa dahildir.", "Monthly tests belong in the programme.")),
+    i("i03", "now", t("Schilddrüsenwerte ohne Beschwerden", "Yakınma yokken tiroid değerleri", "Thyroid values without symptoms"), "neutral",
+      t("Nicht bestimmt", "Bakılmadı", "Not measured"), "unnecessary",
+      st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Ohne Hinweis heute nicht nötig.", "İpucu yokken bugün gerekli değil.", "Not needed today without a clue.")),
+  ],
+  steps: [
+    d("d01", "differential", 1, [1, 2], t("Wie bewerten Sie die heutigen Laborwerte?", "Bugünkü laboratuvar değerlerini nasıl yorumlarsınız?", "How do you judge today’s laboratory values?"), [
+      a("a01", "supported", t("Leichte Abweichung, Kontrolle und Dosis prüfen", "Hafif sapma, kontrol ve dozu gözden geçirmek", "Mild deviation, review control and dose"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "ALT und Triglyceride sind erhöht, aber nicht dramatisch. Verlauf und Dosis zählen.", "ALT ve trigliserid yüksek ama dramatik değil. Seyir ve doz önemlidir.", "ALT and triglycerides are raised but not dramatic. Course and dose matter.")),
+      a("a02", "incomplete", t("Werte völlig unauffällig, nichts ändern", "Değerler tamamen normal, bir şey değiştirmemek", "Values completely normal, change nothing"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Die Zahlen liegen über dem Ausgangsbereich.", "Sayılar başlangıç aralığının üstünde.", "The numbers are above the baseline range.")),
+      a("a03", "unsafe", t("Sofort dauerhaft absetzen ohne weitere Kontrolle", "Ek kontrol olmadan hemen kalıcı kesmek", "Stop permanently at once without further check"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Ein leichter Anstieg allein rechtfertigt das nicht.", "Hafif artış tek başına bunu gerektirmez.", "A mild rise alone does not justify this.")),
+      a("a04", "conditional", t("Stationäre Aufnahme wegen der Leberwerte", "Karaciğer değerleri nedeniyle yatış", "Hospital admission because of the liver values"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Nur bei deutlichem Anstieg oder Symptomen.", "Yalnızca belirgin artış veya belirtide.", "Only with a marked rise or symptoms.")),
+    ]),
+    d("d02", "management", 1, [1, 1], t("Was tun Sie heute mit der Behandlung?", "Bugün tedaviyle ne yaparsınız?", "What do you do with treatment today?"), [
+      a("a01", "supported", t("Fortsetzen und Labor wiederholen", "Sürdürmek ve laboratuvarı yinelemek", "Continue and repeat labs"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Trockenheit ist häufig. Die Werte brauchen eine Kontrolle, keinen Abbruch.", "Kuruluk sıktır. Değerler kontrol ister, kesmeyi değil.", "Dryness is common. The values need a check, not a stop.")),
+      a("a02", "alternative", t("Dosis vorübergehend senken und früher kontrollieren", "Dozu geçici düşürmek ve daha erken kontrol etmek", "Temporarily lower the dose and review earlier"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Vertretbar bei störender Trockenheit oder weiter steigenden Werten.", "Rahatsız edici kuruluk veya yükselen değerde kabul edilebilir.", "Acceptable with troublesome dryness or further rising values.")),
+      a("a03", "incomplete", t("Unverändert weiter ohne neue Laborkontrolle", "Yeni laboratuvar olmadan aynen sürdürmek", "Continue unchanged without a new lab check"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Die erhöhten Werte dürfen nicht liegen bleiben.", "Yükselen değerler öyle bırakılmamalıdır.", "The raised values must not be left unchecked.")),
+      a("a04", "unsafe", t("Zusätzlich ein Tetrazyklin gegen die restlichen Stellen im Gesicht geben", "Yüzdeki kalan yerler için ek olarak bir tetrasiklin vermek", "Add a tetracycline for the remaining spots on the face"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Die Kombination ist kontraindiziert.", "Birlikte kullanım kontrendikedir.", "The combination is contraindicated.")),
+    ]),
+    d("d03", "counselling", 1, [2, 3], t("Was muss sie heute mitnehmen?", "Bugün neyi öğrenmiş olarak çıkmalı?", "What must she take away today?"), [
+      a("a01", "supported", t("Lippenbalsam und rückfettende Hautpflege", "Dudak balsamı ve nemlendirici cilt bakımı", "Lip balm and moisturising skin care"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Das lindert die häufigsten Beschwerden.", "Bu, en sık yakınmaları hafifletir.", "This eases the most common complaints.")),
+      a("a02", "supported", t("Verhütung lückenlos, Testtermine einhalten", "Korunmayı aksatmamak, test günlerine uymak", "Keep contraception uninterrupted and keep test dates"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Das Programm gilt während der ganzen Kur.", "Program tüm kür boyunca geçerlidir.", "The programme applies throughout the course.")),
+      a("a03", "supported", t("Bei starkem Kopfschmerz oder Sehstörung melden", "Şiddetli baş ağrısı veya görme bozukluğunda haber vermek", "Report severe headache or visual change"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Das sind Warnzeichen.", "Bunlar uyarı işaretleridir.", "These are warning signs.")),
+      a("a04", "incomplete", t("Trockenheit als Unverträglichkeit werten und die Kapseln deshalb absetzen", "Kuruluğu intolerans sayıp kapsülleri bu yüzden kesmek", "Read dryness as intolerance and stop the capsules for that reason"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Trockenheit ist erwartet und meist pflegbar.", "Kuruluk beklenir ve çoğu zaman bakımla yönetilir.", "Dryness is expected and usually manageable with care.")),
+    ]),
+    d("d04", "followup", 1, [1, 1], t("Welche Kontrolle vereinbaren Sie?", "Nasıl bir kontrol planlarsınız?", "What review do you arrange?"), [
+      a("a01", "supported", t("Labor und Klinik nach 4 Wochen", "4 hafta sonra laboratuvar ve klinik", "Labs and clinic after 4 weeks"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Nach dem ersten Monat sind weitere Kontrollen vorgesehen.", "İlk aydan sonra ek kontroller öngörülür.", "Further checks are planned after the first month.")),
+      a("a02", "incomplete", t("Erst zum geplanten Therapieende wiedersehen", "Ancak planlanan tedavi sonunda görmek", "See her only at the planned end of treatment"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Dann bleiben Werte und Verhütung zu lange unkontrolliert.", "O zaman değerler ve korunma fazla uzun kontrolsüz kalır.", "Then values and contraception stay unchecked too long.")),
+      a("a03", "incomplete", t("Nur anrufen lassen, ohne Labor", "Laboratuvar olmadan yalnızca aratmak", "Only have her call, without labs"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Die erhöhten Werte brauchen eine Messung.", "Yükselen değerler ölçüm ister.", "The raised values need a measurement.")),
+      a("a04", "alternative", t("Kontrolle nach 6 Wochen", "6 hafta sonra kontrol", "Review after 6 weeks"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Möglich, wenn die Werte nur leicht erhöht bleiben.", "Değerler yalnızca hafif yüksek kalırsa mümkün.", "Possible if the values stay only mildly raised.")),
+    ]),
+    d("d05", "management", 2, [1, 1], t("Wie gehen Sie in der Kontrolle vor?", "Kontrolde nasıl ilerlersiniz?", "How do you proceed at review?"), [
+      a("a01", "supported", t("Bei fallenden Werten und guter Verträglichkeit fortsetzen", "Değerler düşer ve tolerans iyiyse sürdürmek", "Continue if values fall and tolerability is good"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Dann kann die Kur planmäßig weiterlaufen.", "O zaman kür planlandığı gibi sürebilir.", "Then the course can continue as planned."), routine),
+      a("a02", "incomplete", t("Trotz steigender Leberwerte die Dosis erhöhen", "Karaciğer değerleri yükselirken dozu artırmak", "Raise the dose despite rising liver values"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Steigende Werte verlangen eher Senkung oder Pause.", "Yükselen değerler daha çok düşürme veya ara ister.", "Rising values call rather for reduction or a pause."), routine),
+      a("a03", "unsafe", t("Schwangerschaftstest auslassen, weil sie verhütet", "Korunduğu için gebelik testini atlamak", "Skip the pregnancy test because she uses contraception"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Der Test bleibt Teil des Programms.", "Test programın parçası kalır.", "The test remains part of the programme."), routine),
+      a("a04", "alternative", t("Dosis belassen und Pflege weiterführen", "Dozu aynı bırakıp bakımı sürdürmek", "Keep the dose and continue care"),
+        st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Vertretbar, wenn Werte und Beschwerden stabil sind.", "Değerler ve yakınmalar sabitse kabul edilebilir.", "Acceptable if values and complaints are stable."), routine),
+      a("a05", "unnecessary", t("Kombination stoppen und sofort notfallmäßig abklären", "Kombinasyonu durdur ve derhal acil değerlendirmeye yönlendir", "Stop the combination and arrange emergency assessment now"),
+        st("interpretation", "", "Der stabile Verlauf zeigt diese Warnzeichen nicht.", "Bu stabil seyirde söz konusu alarm bulguları yok.", "The stable course lacks these warning signs."),
+        { adjust: [adj(alarm, "supported", warning)] })
+    ]),
+  ],
+  followup: { delayDays: 28, when: t("Kontrolle nach 4 Wochen", "4 hafta sonra kontrol", "Review after 4 weeks"), scenes: [
+    scene("s01", alarm, t("Sie nimmt jetzt zusätzlich ein Tetrazyklin. Heute starke Kopfschmerzen und Übelkeit.", "İzotretinoine tetrasiklin eklenmiş. Bugün şiddetli baş ağrısı ve bulantı var.", "A tetracycline was added to isotretinoin. Today she has severe headache and nausea."), [
+      ["positive", t("Kopfschmerz und Übelkeit unter Kombination", "Kombinasyon altında baş ağrısı ve bulantı", "Headache and nausea on the combination")],
+    ]),
+    scene("s02", null, t("Die Lippen sind mit Pflege besser. Die Werte sind etwas zurückgegangen.", "Dudaklar bakımla daha iyi. Değerler biraz geriledi.", "The lips are better with care. The values have fallen a little."), [
+      ["positive", t("ALT 39 U/l, Triglyceride 180 mg/dl", "ALT 39 U/l, trigliserid 180 mg/dl", "ALT 39 U/l, triglycerides 180 mg/dl")],
+      ["negative", t("Schwangerschaftstest negativ", "Gebelik testi negatif", "Pregnancy test negative")],
+    ]),
+  ] },
+  report: {
+    objective: t("Labor, Trockenheit und Verhütung in der laufenden Kur zusammenführen.", "Devam eden kürde laboratuvar, kuruluk ve korunmayı birleştirmek.", "Bring labs, dryness and contraception together during the ongoing course."),
+    second: t("Warnzeichen und verbotene Kombinationen erkennen.", "Uyarı işaretlerini ve yasak kombinasyonları tanımak.", "Recognise warning signs and forbidden combinations."),
+    takeaway: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Leicht erhöhte Leberwerte und Lipide verlangen Kontrolle, nicht automatisch den Abbruch.", "Hafif yüksek karaciğer ve lipid değerleri kontrol ister, otomatik kesmeyi değil.", "Mildly raised liver and lipid values need review, not automatic stopping."),
+    summary: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Eine 24-Jährige nimmt seit 6 Wochen Isotretinoin 20 mg. Trockene Lippen und Augen. ALT 48 U/l, Triglyceride 210 mg/dl. Verhütung und Test sind dokumentiert.", "24 yaşındaki hasta 6 haftadır izotretinoin 20 mg alıyor. Kuru dudak ve göz. ALT 48 U/l, trigliserid 210 mg/dl. Korunma ve test kayıtlı.", "A 24-year-old has taken isotretinoin 20 mg for 6 weeks. Dry lips and eyes. ALT 48 U/l, triglycerides 210 mg/dl. Contraception and test are documented."),
+    diagnosis: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Laufende Isotretinoin-Therapie mit erwarteter Trockenheit und leicht erhöhten Kontrollwerten.", "Beklenen kuruluk ve hafif yüksek kontrol değerleriyle süren izotretinoin tedavisi.", "Ongoing isotretinoin treatment with expected dryness and mildly raised monitoring values."),
+    exam: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Entscheidend sind Cheilitis, trockene Augen und rückläufige Papeln ohne Warnzeichen.", "Belirleyici olan uyarı olmadan keilit, kuru göz ve azalan papüllerdir.", "The decisive findings are cheilitis, dry eyes and fewer papules without warning signs."),
+    followup: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Nächste Kontrolle mit Labor nach 4 Wochen in diesem Entwurf.", "Bu taslakta sonraki kontrol 4 hafta sonra laboratuvarla.", "Next review with labs after 4 weeks in this draft."),
+    changes: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Ein deutlicher Transaminasenanstieg oder starke Kopfschmerzen hätten die Dosis oder die Fortsetzung geändert.", "Belirgin transaminaz artışı veya şiddetli baş ağrısı dozu veya devamı değiştirirdi.", "A marked transaminase rise or severe headache would have changed dose or continuation."),
+    reconsider: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Wer nur die Haut zählt, übersieht Labor, Verhütung und die trockenen Augen.", "Yalnızca deriyi sayan laboratuvarı, korunmayı ve kuru gözleri kaçırır.", "Counting only the skin misses labs, contraception and the dry eyes."),
+    medication: st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Isotretinoin 20 mg einmal täglich mit Nahrung. Leberenzyme und Nüchternlipide vor Beginn, nach 1 Monat, dann alle 3 Monate, bei Abweichung früher.", "İzotretinoin 20 mg günde bir kez yemekle. Karaciğer enzimleri ve açlık lipidleri önce, 1 ay sonra, sonra 3 ayda bir, sapmada daha erken.", "Isotretinoin 20 mg once daily with food. Liver enzymes and fasting lipids before start, after 1 month, then every 3 months, earlier if abnormal."),
+    differentials: [
+      ddx(t("Unverträglichkeit mit Abbruchbedarf", "Kesme gerektiren intolerans", "Intolerance needing stop"), st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Dazu gehörten stärkere Symptome oder deutlichere Laboranstiege.", "Buna daha ağır belirtiler veya daha belirgin laboratuvar artışı eşlik ederdi.", "This would need stronger symptoms or clearer lab rises.")),
+      ddx(t("Infekt der Bindehaut", "Konjonktiva enfeksiyonu", "Conjunctival infection"), st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Sekret und einseitiger Schmerz fehlten.", "Akıntı ve tek taraflı ağrı yoktu.", "Discharge and one-sided pain were absent.")),
+    ],
+    safety: [
+      st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Tetrazykline nicht mit Isotretinoin kombinieren.", "Tetrasiklinleri izotretinoin ile birleştirmemek.", "Do not combine tetracyclines with isotretinoin."),
+      st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Schwangerschaftsverhütung und monatliche Tests fortführen.", "Gebelikten korunma ve aylık testleri sürdürmek.", "Continue pregnancy prevention and monthly tests."),
+    ],
+    detail: [
+      st("interpretation", "fiiso: 4.1 to 4.4 indication, dose, pregnancy prevention, liver and lipids", "Die Fachinformation nennt Start 0,5 mg/kg und meist 0,5 bis 1,0 mg/kg täglich.", "Ürün bilgisi başlangıçta 0,5 mg/kg ve genellikle günde 0,5 ile 1,0 mg/kg verir.", "The product information gives a start of 0.5 mg/kg and usually 0.5 to 1.0 mg/kg daily."),
+    ]
+  },
+  gaps: [
+    t("Das Intervall von 4 Wochen nach leichter Laborabweichung ist redaktionell. Die Fachinformation nennt nach dem ersten Monat Abstände von 3 Monaten, sofern nicht häufiger nötig.", "Hafif laboratuvar sapmasından sonra 4 haftalık aralık editör seçimidir. Ürün bilgisi ilk aydan sonra, daha sık gerekmedikçe 3 aylık aralık verir.", "The 4-week interval after a mild lab deviation is editorial. The product information gives 3-month intervals after the first month unless more frequent checks are needed."),
+  ]
+})

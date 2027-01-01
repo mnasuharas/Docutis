@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { languages, viewFor } from '../shared/contract.mjs'
+import { aspects, grades, languages, medAspects, topics, viewFor } from '../shared/contract.mjs'
 import { fixtures, preview } from '../shared/fixtures.mjs'
-import { mount, mountWaitingRoom } from './index.mjs'
+import { blankView, mount, mountRoom } from './index.mjs'
+import { tables } from './labels.mjs'
 
 // Minimal DOM stub for dependency-free Node testing of mount(root, model, emit).
 function createMockDocument() {
@@ -80,142 +81,118 @@ function createMockDocument() {
 
   const doc = {
     createElement(tag) { return new MockNode(tag) },
+    createElementNS(_, tag) { return new MockNode(tag) },
     createDocumentFragment() { return new MockNode(null) }
   }
   return { doc, createRoot: () => doc.createElement('div') }
 }
 
-test('UI mount: history stage renders only asked answers, never leaks unasked answers, and emits ask/examine', () => {
-  const { createRoot } = createMockDocument()
+const by = (root, key) => root.findAll(n => n.getAttribute('data-key') === key)[0]
+const cls = (root, name) => root.findAll(n => (n.getAttribute('class') ?? '').split(' ').includes(name))
+const view = (rest = {}) => ({ ...blankView(), ...rest })
+
+test('history shows answers only after asking, groups unasked questions neutrally and emits the question', () => {
   for (const lang of languages) {
-    const root = createRoot()
-    const events = []
-    const model = preview('history', lang) // q01 asked, q02 unasked
-    const cleanup = mount(root, model, (ev) => events.push(ev))
-
+    const root = createMockDocument().createRoot(), events = [], [d] = fixtures
+    const stop = mount(root, preview('open', lang), e => events.push(e), view())
     const dump = root.serializeAllStrings()
-    assert.ok(dump.includes(fixtures[0].history[0].answer[lang]), 'asked answer should render')
-    assert.ok(!dump.includes(fixtures[0].history[1].answer[lang]), 'unasked answer must never appear')
-    assert.ok(!dump.includes(fixtures[0].result[lang]), 'result must never appear in history')
-
-    const askBtns = root.findAll(n => n.tagName === 'BUTTON' && n.getAttribute('class') === 'sp-ask-btn')
-    assert.equal(askBtns.length, 1)
-    askBtns[0].dispatch('click')
-    assert.deepEqual(events[0], { type: 'ask', id: 'q02' })
-
-    const primary = root.findAll(n => n.tagName === 'BUTTON' && n.getAttribute('class') === 'sp-primary-btn')
-    assert.equal(primary.length, 1)
-    primary[0].dispatch('click')
-    assert.deepEqual(events[1], { type: 'examine' })
-
-    cleanup()
-    // After cleanup, further clicks must not emit
-    primary[0].dispatch('click')
-    assert.equal(events.length, 2)
+    for (const q of d.history) assert.ok(!dump.includes(q.answer[lang]), 'unasked answer')
+    assert.ok(!dump.includes(d.history[2].question[lang]), 'a question that is not open yet')
+    assert.ok(!dump.includes(d.report.summary.text[lang]))
+    by(root, 'q01').dispatch('click')
+    assert.deepEqual(events, [{ type: 'ask', id: 'q01' }])
+    const primary = by(root, 'primary')
+    primary.dispatch('click')
+    assert.equal(events.at(-1).type, 'view')
+    stop()
+    primary.dispatch('click')
+    assert.equal(events.length, 2, 'no event after cleanup')
   }
 })
 
-test('UI mount: exam stage has viewer slot and emits commit WITHOUT day', () => {
-  const { createRoot } = createMockDocument()
-  const root = createRoot()
-  const events = []
-  const model = preview('exam', 'de')
-  const cleanup = mount(root, model, (ev) => events.push(ev))
+test('a medicine keeps prescription and reported use apart and names what is not clarified', () => {
+  const root = createMockDocument().createRoot()
+  mount(root, preview('waiting', 'de'), () => {}, view({ tab: 'history' }))
+  const card = cls(root, 'sp-med')[0].serializeAllStrings()
+  assert.match(card, /Wirkstoff Muster/)
+  assert.match(card, new RegExp(tables.table.notYet[0]))
+  assert.doesNotMatch(card, /Selten verwendet/)
+})
 
-  const viewerSlots = root.findAll(n => n.getAttribute('data-sp-viewer-slot') === 'exam')
-  assert.equal(viewerSlots.length, 1)
-
-  const form = root.findAll(n => n.tagName === 'FORM')[0]
-  const submitBtn = root.findAll(n => n.tagName === 'BUTTON' && n.getAttribute('type') === 'submit')[0]
-  assert.equal(submitBtn.disabled, true)
-
-  // Submitting incomplete form does not emit
-  form.dispatch('submit')
+test('decisions need a complete choice, keep the order of selection and commit without a day', () => {
+  const root = createMockDocument().createRoot(), events = [], v = view({ tab: 'decide' })
+  const draw = () => mount(root, preview('assess', 'de'), e => { events.push(e); if (e.type === 'view') draw() }, v)
+  draw()
+  by(root, 'primary').dispatch('click')
   assert.equal(events.length, 0)
+  assert.equal(by(root, 'primary').getAttribute('aria-disabled'), 'true')
+  by(root, 'opt-a03').dispatch('click'); by(root, 'opt-a01').dispatch('click')
+  by(root, 'opt-a02').dispatch('click') // A third choice is refused.
+  assert.deepEqual(v.picks, ['a03', 'a01'])
+  assert.equal(by(root, 'opt-a03').getAttribute('aria-checked'), 'true')
+  by(root, 'sure-high').dispatch('click')
+  by(root, 'primary').dispatch('click')
+  assert.deepEqual(events.at(-1), { type: 'commit', step: 'd01', picks: ['a03', 'a01'], confidence: 'high' })
+})
 
-  const radios = root.findAll(n => n.tagName === 'INPUT' && n.getAttribute('type') === 'radio')
-  const pick = (val) => {
-    const r = radios.find(n => n.getAttribute('value') === val)
-    assert.ok(r, `radio ${val} should exist`)
-    r.checked = true
-    r.dispatch('change')
+test('nothing in the open page hints at the assessment, in text, attribute or class', () => {
+  for (const lang of languages) for (const tab of ['history', 'exam', 'tests', 'decide']) for (const name of ['open', 'assess', 'waiting']) {
+    const root = createMockDocument().createRoot()
+    mount(root, preview(name, lang), () => {}, view({ tab }))
+    const dump = root.serializeAllStrings()
+    assert.doesNotMatch(dump, new RegExp('sp-grade|sp-late|is-safety|Begründung zur Übung|' + grades.map(g => 'grade-' + g).join('|')))
+    if (name !== 'waiting') assert.doesNotMatch(dump, /Scene after|General scene|Szene nach|Genel sahne/)
+    assert.equal(root.findAll(n => n.tagName === 'A').length, 0, 'sources stay closed')
   }
-  pick('a02')
-  pick('r01')
-  pick('high')
-  assert.equal(submitBtn.disabled, false)
-
-  form.dispatch('submit')
-  assert.equal(events.length, 1)
-  assert.deepEqual(events[0], { type: 'commit', action: 'a02', reason: 'r01', confidence: 'high' })
-  assert.equal('day' in events[0], false, 'commit must omit day')
-  cleanup()
 })
 
-test('UI mount: pending stage shows feedback & delayDays, hides result/sources, emits reveal', () => {
-  const { createRoot } = createMockDocument()
-  const root = createRoot()
-  const events = []
-  const model = preview('pending', 'en')
-  const cleanup = mount(root, model, (ev) => events.push(ev))
-
-  const dump = root.serializeAllStrings()
-  assert.ok(dump.includes(model.feedback))
-  assert.ok(dump.includes('2 days'))
-  assert.ok(!dump.includes(fixtures[0].result.en))
-
-  const primary = root.findAll(n => n.tagName === 'BUTTON' && n.getAttribute('class') === 'sp-primary-btn')[0]
-  primary.dispatch('click')
-  assert.deepEqual(events, [{ type: 'reveal' }])
-  cleanup()
+test('the waiting state offers the review visit, the end shows report, documentation and safe sources only', () => {
+  const root = createMockDocument().createRoot(), events = []
+  mount(root, preview('waiting', 'en'), e => events.push(e), view({ tab: 'decide' }))
+  assert.match(root.serializeAllStrings(), /After 2 days/)
+  by(root, 'primary').dispatch('click')
+  assert.deepEqual(events, [{ type: 'resume' }])
+  const end = createMockDocument().createRoot(), source = url => ({ id: 'x', title: 'Title', version: '2026', url, places: ['p. 1'], validity: { expired: true, until: '2026-12-31' } })
+  mount(end, preview('done', 'tr'), e => events.push(e), view(), { last: false, sources: [source('https://example.org/a'), source('javascript:void(0)')] })
+  const dump = end.serializeAllStrings()
+  for (const text of [fixtures[0].report.summary.text.tr, fixtures[0].gaps[0].tr, 'Übungsbefund', 'Alıştırma bulgusu']) assert.ok(dump.includes(text), text)
+  assert.ok(cls(end, 'sp-grade-unsafe').length, 'an unsafe choice is named')
+  assert.deepEqual(end.findAll(n => n.tagName === 'A').map(a => a.getAttribute('href')), ['https://example.org/a'])
+  assert.ok(dump.includes('2026-12-31'), 'expired source is marked')
+  const undated = createMockDocument().createRoot()
+  mount(undated, preview('done', 'tr'), () => {}, view(), { sources: [{ ...source('https://example.org/b'), validity: { expired:true, until:null } }] })
+  assert.match(undated.textContent, /Kaynağın güncelliğini kontrol edin/)
+  by(end, 'primary').dispatch('click')
+  assert.deepEqual(events.at(-1), { type: 'next' })
 })
 
-test('UI mount: revealed stage shows result, previous decision, safe https sources only, emits next', () => {
-  const { createRoot } = createMockDocument()
-  const root = createRoot()
-  const events = []
-  const simDraft = {
-    ...structuredClone(fixtures[0]),
-    id: 'sim-001',
-    kind: 'simulation',
-    sources: ['https://register.awmf.org/de/leitlinien/detail/013-027']
+test('an emergency choice is answered at once inside the visit', () => {
+  const d = structuredClone(fixtures[0]); d.urgent = true; d.followup.delayDays = 0
+  const root = createMockDocument().createRoot()
+  mount(root, viewFor(d, { id: d.id, stage: 'open', asked: [], examined: [], ordered: [], late: [], decisions: { d01: { picks: ['a02'], confidence: 'low' } } }, 'de'), () => {}, view({ tab: 'decide' }))
+  assert.equal(cls(root, 'sp-now')[0].findAll(n => (n.getAttribute('class') ?? '').includes('sp-grade-incomplete')).length, 1)
+})
+
+test('the waiting room sorts by state and opens the chosen visit', () => {
+  const root = createMockDocument().createRoot(), opened = []
+  const row = (id, group, rest = {}) => ({ id, number: 1, who: 'A', visit: 'B', opening: 'C', level: 'resident', urgent: false, group, dueOn: null, when: null, former: false, ...rest })
+  mountRoom(root, { lang: 'de', day: 0, legacy: true, list: [row('fx-001', 'new', { urgent: true }), row('fx-002', 'waiting', { when: 'Nach 2 Tagen' }), row('fx-003', 'read')] }, { open: id => opened.push(id), advance() {}, reset() {} })
+  assert.deepEqual(root.findAll(n => n.getAttribute('data-group')).map(n => n.getAttribute('data-group')), ['waiting', 'new', 'read'])
+  by(root, 'fx-002').dispatch('click')
+  assert.deepEqual(opened, ['fx-002'])
+  assert.ok(cls(root, 'sp-legacy').length)
+})
+
+test('every interface word exists in three languages and covers the contract', () => {
+  const { themes, ...words } = tables
+  for (const [name, rows] of Object.entries({ ...words, themes: Object.fromEntries(Object.entries(themes).map(([k, t]) => [k, t.name])) })) for (const [key, row] of Object.entries(rows)) {
+    assert.equal(row.length, 3, name + '.' + key)
+    assert.ok(row.every(x => x.trim() && !/[—;]/.test(x)), name + '.' + key)
   }
-  const model = viewFor(simDraft, {
-    id: 'sim-001',
-    stage: 'revealed',
-    asked: ['q01'],
-    decision: { action: 'a02', reason: 'r02', confidence: 'medium' }
-  }, 'tr')
-
-  const cleanup = mount(root, model, (ev) => events.push(ev))
-  const dump = root.serializeAllStrings()
-  assert.ok(dump.includes(model.result))
-  assert.ok(dump.includes(simDraft.actions[1].label.tr))
-  assert.ok(dump.includes(simDraft.reasons[1].label.tr))
-
-  const links = root.findAll(n => n.tagName === 'A')
-  assert.equal(links.length, 1)
-  assert.equal(links[0].getAttribute('href'), simDraft.sources[0])
-
-  const primary = root.findAll(n => n.tagName === 'BUTTON' && n.getAttribute('class') === 'sp-primary-btn')[0]
-  primary.dispatch('click')
-  assert.deepEqual(events, [{ type: 'next' }])
-  cleanup()
-})
-
-test('UI mountWaitingRoom: renders new, pending, and followup buckets and selects visit', () => {
-  const { createRoot } = createMockDocument()
-  const root = createRoot()
-  const selected = []
-  const cleanup = mountWaitingRoom(root, [
-    { id: 'fx-001', bucket: 'new', complaint: 'Erstgespräch', meta: 'Anamnese' },
-    { id: 'fx-002', bucket: 'pending', complaint: 'Rückfrage', meta: 'Rückmeldung' },
-    { id: 'fx-003', bucket: 'followup', complaint: 'Kontrolltermin', meta: 'Anamnese' }
-  ], 'de', (id) => selected.push(id))
-
-  const rows = root.findAll(n => n.tagName === 'BUTTON' && n.getAttribute('class') === 'sp-wr-row')
-  assert.equal(rows.length, 3)
-  rows[1].dispatch('click')
-  assert.deepEqual(selected, ['fx-002'])
-  cleanup()
+  for (const k of topics) assert.ok(tables.topic[k], k)
+  for (const k of aspects) assert.ok(tables.aspect[k], k)
+  for (const k of medAspects) assert.ok(tables.medAspect[k], k)
+  for (const k of grades) assert.ok(tables.table['g_' + k], k)
+  const placed = Object.values(themes).flatMap(t => t.topics)
+  assert.deepEqual([...placed].sort(), [...topics].sort(), 'every topic belongs to exactly one group')
 })

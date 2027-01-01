@@ -1,0 +1,5797 @@
+[
+ {
+  "id": "WZS-001",
+  "consultation": "sim-871",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S001",
+  "publication": {
+   "title": "Discoid lupus erythematosus affecting the scalp",
+   "authors": [
+    "Scandagli Ilaria",
+    "Rosi Elia",
+    "Di Cesare Antonella",
+    "Silvi Gianmarco",
+    "Nunziati Giulia",
+    "Guerra Prisca",
+    "Prignano Francesca"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.01.036",
+   "pmcid": "PMC11108793",
+   "pmid": 38778893
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.01.036",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108793/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11108793.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": null,
+  "originalCaption": "Red, scaly alopecic patch on her right parietal region.",
+  "originalPixels": [
+   602,
+   708
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    602,
+    708
+   ],
+   "size": [
+    602,
+    708
+   ]
+  },
+  "shows": "Saçlı deride kızarık, skuamlı, saçsız alan",
+  "limitations": "Atrofi ve nedbe uzaktan seçilmiyor",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "ced8f61c11e55d8c67dcdad78ba586305a6b5af6d086985299f442b7c6acc2e4",
+   "phashFigure": "ffca90a8454a5be2",
+   "phashCrop": "ffca90a8454a5be2",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-002",
+  "consultation": "sim-871",
+  "role": "target",
+  "type": "dermoscopy",
+  "patientGroup": "S001",
+  "publication": {
+   "title": "Discoid lupus erythematosus affecting the scalp",
+   "authors": [
+    "Scandagli Ilaria",
+    "Rosi Elia",
+    "Di Cesare Antonella",
+    "Silvi Gianmarco",
+    "Nunziati Giulia",
+    "Guerra Prisca",
+    "Prignano Francesca"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.01.036",
+   "pmcid": "PMC11108793",
+   "pmid": 38778893
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.01.036",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108793/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11108793.1/gr2.jpg",
+  "figure": "Fig 2",
+  "panel": "A-C",
+  "originalCaption": "A, B, Trichoscopic features including a few yellow dots, keratotic follicular plugs, and white scaling between the follicles. C, Trichoscopy with immersion fluid showed thick branching vessels and white scarring patches.",
+  "originalPixels": [
+   711,
+   395
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    711,
+    395
+   ],
+   "size": [
+    711,
+    395
+   ]
+  },
+  "shows": "Trikoskopi: folikül tıkaçları, beyaz skuam, dallanan damarlar, beyaz nedbe alanı",
+  "limitations": "Aynı hasta, klinik fotoğrafla birlikte kullanılmalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "b067d36fc4d83bd0ce0ebbeca787879d79753a52cae4e7047e9175ee09a0e903",
+   "phashFigure": "fbf34ae009f20d92",
+   "phashCrop": "fbf34ae009f20d92",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-003",
+  "consultation": "sim-871",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S002",
+  "publication": {
+   "title": "Adult-onset linear discoid lupus erythematosus on the forehead mimicking en coup de sabre: a case report",
+   "authors": [
+    "Sindhusen Sasipaka",
+    "Chanprapaph Kumutnart",
+    "Rutnin Suthinee"
+   ],
+   "journal": "Journal of Medical Case Reports",
+   "year": 2019,
+   "doi": "10.1186/s13256-019-2249-7",
+   "pmcid": "PMC6880516",
+   "pmid": 31771644
+  },
+  "sourceUrl": "https://doi.org/10.1186/s13256-019-2249-7",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6880516/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6880516.1/13256_2019_2249_Fig3_HTML.jpg",
+  "figure": "Fig. 3",
+  "panel": "a-c",
+  "originalCaption": "Histopathology of linear discoid lupus erythematosus (a) superficial and deep perivascular and periadnexal lymphocytic infiltrate (haematoxylin and eosin stain, original magnification × 40) (b) epidermal atrophy, hydropic degeneration of the basal cell layer, numerous melanophages, and telangiectasia (haematoxylin and eosin stain, original magnification × 400) (c) follicular interface change with follicular hyperkera",
+  "originalPixels": [
+   778,
+   197
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    778,
+    197
+   ],
+   "size": [
+    778,
+    197
+   ]
+  },
+  "shows": "H&E: epidermal atrofi, bazal tabaka vakuolizasyonu, derin perivasküler lenfosit",
+  "limitations": "Düşük çözünürlük",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "c208a015ab54b9843bcc4606f64397430a0ba3e4638624fd0580494c691b2438",
+   "phashFigure": "fc843432b4a3a3af",
+   "phashCrop": "fc843432b4a3a3af",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-004",
+  "consultation": "sim-871",
+  "role": "target",
+  "type": "dif",
+  "patientGroup": "S002",
+  "publication": {
+   "title": "Adult-onset linear discoid lupus erythematosus on the forehead mimicking en coup de sabre: a case report",
+   "authors": [
+    "Sindhusen Sasipaka",
+    "Chanprapaph Kumutnart",
+    "Rutnin Suthinee"
+   ],
+   "journal": "Journal of Medical Case Reports",
+   "year": 2019,
+   "doi": "10.1186/s13256-019-2249-7",
+   "pmcid": "PMC6880516",
+   "pmid": 31771644
+  },
+  "sourceUrl": "https://doi.org/10.1186/s13256-019-2249-7",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6880516/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6880516.1/13256_2019_2249_Fig4_HTML.jpg",
+  "figure": "Fig. 4",
+  "panel": "a,b",
+  "originalCaption": "Direct immunofluorescence showed homogenous granular deposition of IgM and few cytoid bodies along the basement membrane (a) and follicular epithelium (b) (original magnification × 400)",
+  "originalPixels": [
+   709,
+   236
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    709,
+    236
+   ],
+   "size": [
+    709,
+    236
+   ]
+  },
+  "shows": "DIF: bazal membranda ve folikülde granüler IgM",
+  "limitations": "Düşük çözünürlük, yalnız IgM gösteriyor",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "fba954641bdba1c58ece2164429c25ed8679b3efb8c16582547d27cd66ad8d31",
+   "phashFigure": "e324a4c7c9ced643",
+   "phashCrop": "e324a4c7c9ced643",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-005",
+  "consultation": "sim-871",
+  "role": "related",
+  "type": "clinical",
+  "patientGroup": "S003",
+  "publication": {
+   "title": "Chronic heat-induced discoid lupus erythematosus",
+   "authors": [
+    "Araghi Sara",
+    "Pham Christine T.",
+    "Ederaine Sophia",
+    "Linden Kenneth"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2026,
+   "doi": "10.1016/j.jdcr.2026.03.057",
+   "pmcid": "PMC13188109",
+   "pmid": 42169965
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.03.057",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13188109/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13188109.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": "D",
+  "originalCaption": "A-D, 54-year-old man with hyperpigmented, scaly linear, and papular plaques on the left chest, flanks, lower back, right lower abdomen, and knees. Biopsy sites were obtained on the (A) right periumbilical and (D) left lower back.",
+  "originalPixels": [
+   719,
+   783
+  ],
+  "crop": {
+   "pixels": [
+    360,
+    392,
+    719,
+    783
+   ],
+   "size": [
+    359,
+    391
+   ]
+  },
+  "shows": "Belde skuamlı, koyulaşmış diskoid plak",
+  "limitations": "Isıya bağlı alışılmadık form",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "77306f58e6ae4b6d7e581faf9defb483757b3411062660108a710b774bf15a9e",
+   "phashFigure": "8b81d9ebed094a55",
+   "phashCrop": "ef9899f0e850af42",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-006",
+  "consultation": "sim-872",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S004",
+  "publication": {
+   "title": "Coexistent Relapsing Polychondritis and Clinically Amyopathic Dermatomyositis: A Rare Association of Autoimmune Disorders",
+   "authors": [
+    "Ríos-Rivera Rafael A.",
+    "Vilá Luis M."
+   ],
+   "journal": "Case Reports in Rheumatology",
+   "year": 2023,
+   "doi": "10.1155/2023/3719502",
+   "pmcid": "PMC10113061",
+   "pmid": 37082027
+  },
+  "sourceUrl": "https://doi.org/10.1155/2023/3719502",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10113061/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10113061.1/CRIRH2023-3719502.002.jpg",
+  "figure": "Figure 2",
+  "panel": null,
+  "originalCaption": "Erythematous, flat-topped, hyperkeratotic papules on the dorsal metacarpophalangeal joints bilaterally (gottron papules).",
+  "originalPixels": [
+   355,
+   266
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    355,
+    266
+   ],
+   "size": [
+    355,
+    266
+   ]
+  },
+  "shows": "Parmak eklemleri üzerinde Gottron papülleri",
+  "limitations": "355 piksel genişlik, yalnız küçük gösterilebilir. Relapsan polikondritle birlikte",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case."
+  },
+  "duplicateCheck": {
+   "sha256": "b227045480191572edac141a65dc9f001bad5187ec6bf09ffb82dbd36836c8e5",
+   "phashFigure": "aa77c951ccb24c93",
+   "phashCrop": "aa77c951ccb24c93",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-007",
+  "consultation": "sim-872",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S004",
+  "publication": {
+   "title": "Coexistent Relapsing Polychondritis and Clinically Amyopathic Dermatomyositis: A Rare Association of Autoimmune Disorders",
+   "authors": [
+    "Ríos-Rivera Rafael A.",
+    "Vilá Luis M."
+   ],
+   "journal": "Case Reports in Rheumatology",
+   "year": 2023,
+   "doi": "10.1155/2023/3719502",
+   "pmcid": "PMC10113061",
+   "pmid": 37082027
+  },
+  "sourceUrl": "https://doi.org/10.1155/2023/3719502",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10113061/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10113061.1/CRIRH2023-3719502.004.jpg",
+  "figure": "Figure 4",
+  "panel": null,
+  "originalCaption": "Erythematous fingertip papules.",
+  "originalPixels": [
+   355,
+   260
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    355,
+    260
+   ],
+   "size": [
+    355,
+    260
+   ]
+  },
+  "shows": "Avuç içi ve parmak uçlarında kızarık papüller",
+  "limitations": "355 piksel genişlik. Yukarıdaki hastayla aynı kişi",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case."
+  },
+  "duplicateCheck": {
+   "sha256": "43d2c37194e6f2e73334fe31096d10c5cd9fc697f551d944e33ded1cc2ed4338",
+   "phashFigure": "aa069a6bd67aca91",
+   "phashCrop": "aa069a6bd67aca91",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-008",
+  "consultation": "sim-872",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S005",
+  "publication": {
+   "title": "Case Report: Spontaneous pneumomediastinum in a patient with MDA5-positive dermatomyositis and severe pulmonary fibrosis",
+   "authors": [
+    "Rizzo M.",
+    "Braga C.",
+    "Raschellà M.",
+    "Maranini B.",
+    "Schifino G.",
+    "Carnevale A.",
+    "Govoni M.",
+    "Lo Monaco A."
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2025,
+   "doi": "10.3389/fmed.2025.1646791",
+   "pmcid": "PMC12554667",
+   "pmid": 41158460
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2025.1646791",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12554667/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12554667.1/fmed-12-1646791-g002.jpg",
+  "figure": "Figure 2",
+  "panel": "A",
+  "originalCaption": "Cutaneous manifestations. (A) Cutaneous vasculitis of the hands at disease onset. (B) Cutaneous ulcer on the left supraspinous region, with a diameter of about 2 cm and surrounded by granulation tissue, in October 2024. (C) Skin involvement observed in April 2025, after treatment with rituximab plus Cyclosporine (CyA).",
+  "originalPixels": [
+   767,
+   213
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    257,
+    213
+   ],
+   "size": [
+    257,
+    213
+   ]
+  },
+  "shows": "MDA5 pozitif dermatomiyozitte avuç içinde vaskülopatik morarma",
+  "limitations": "Panel tek başına 256 piksel, yalnız küçük gösterilebilir",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "4b9e954e438918f568bfd0c97e3ba6b86ffbe3794a624145a4bf5fd8290d74ae",
+   "phashFigure": "bef1f148230bc07e",
+   "phashCrop": "fde5c412b07b8368",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-009",
+  "consultation": "sim-872",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S006",
+  "publication": {
+   "title": "Adolescent-onset anti-MDA5 antibody-positive juvenile dermatomyositis with rapidly progressive interstitial lung disease and spontaneous pneumomediastinum: a case report and literature review",
+   "authors": [
+    "Yeung Tsz-Wing",
+    "Cheong Kai-Ning",
+    "Lau Yu-Lung",
+    "Tse Kei-Chiu Niko"
+   ],
+   "journal": "Pediatric Rheumatology Online Journal",
+   "year": 2021,
+   "doi": "10.1186/s12969-021-00595-1",
+   "pmcid": "PMC8247223",
+   "pmid": 34193210
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12969-021-00595-1",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247223/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8247223.1/12969_2021_595_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": "A-C",
+  "originalCaption": "Cutaneous and skeletal features of the patient. A Gottron’s papules, interphalangeal joint hyperpigmentation, dactylitis, and skin ulcers over interphalangeal joints and periungual regions. B A palmar papule over the thumb. C Skin ulcers over finger pulps",
+  "originalPixels": [
+   709,
+   257
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    709,
+    257
+   ],
+   "size": [
+    709,
+    257
+   ]
+  },
+  "shows": "Gottron papülleri, parmak ucunda ülserler, avuçta papül",
+  "limitations": "Ergen hasta, çocuk görüntüsü için ek onay düşünülmeli",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Formal written consent for publication was obtained from the patient and her mother and is available on request."
+  },
+  "duplicateCheck": {
+   "sha256": "a09261f820d7ab4e25a920057a2eeac57fdd07a08e82883fe048226617a1c295",
+   "phashFigure": "e36ec1748199da53",
+   "phashCrop": "e36ec1748199da53",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-010",
+  "consultation": "sim-873",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S007",
+  "publication": {
+   "title": "Systemic sclerosis and tachycardia–bradycardia syndrome: a case report",
+   "authors": [
+    "Faraj Raid",
+    "Laktib Nabil",
+    "Hilal Safae",
+    "Hassan Fadoun",
+    "Krimech Amine",
+    "Bouanani Alaa",
+    "Sarsari Mohamed",
+    "Fellat Ibtissam",
+    "Zarzur Jamila",
+    "Cherti Mohamed"
+   ],
+   "journal": "Journal of Medical Case Reports",
+   "year": 2022,
+   "doi": "10.1186/s13256-022-03462-z",
+   "pmcid": "PMC9210766",
+   "pmid": 35729641
+  },
+  "sourceUrl": "https://doi.org/10.1186/s13256-022-03462-z",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9210766/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9210766.1/13256_2022_3462_Fig2_HTML.jpg",
+  "figure": "Fig. 2",
+  "panel": null,
+  "originalCaption": "Sclerodactyly, tightening, and thickening of the skin on the fingers and hands",
+  "originalPixels": [
+   896,
+   600
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    896,
+    600
+   ],
+   "size": [
+    896,
+    600
+   ]
+  },
+  "shows": "Parmaklarda ve el sırtında sıkı, kalın deri (sklerodaktili)",
+  "limitations": "Arka planda kişisel giysi deseni",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case report and accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "93100c73db86b315a6b797720ef71940ee4e87be4b892ae5b92f86c7b6c0540f",
+   "phashFigure": "f44d8f0be2ca870e",
+   "phashCrop": "f44d8f0be2ca870e",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-011",
+  "consultation": "sim-873",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S008",
+  "publication": {
+   "title": "Case Report: Chemotherapy-Associated Systemic Sclerosis: Is DNA Damage to Blame?",
+   "authors": [
+    "Du Amy X.",
+    "Gniadecki Robert",
+    "Storek Jan",
+    "Osman Mohamed"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2022,
+   "doi": "10.3389/fmed.2022.855740",
+   "pmcid": "PMC8907619",
+   "pmid": 35280883
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2022.855740",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8907619/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8907619.1/fmed-09-855740-g0002.jpg",
+  "figure": "Figure 2",
+  "panel": null,
+  "originalCaption": "On exam, the patient had no digital ulcers, but her hands were fixed in flexion, with sclerodactyly and a positive “prayer sign”. There is also evidence of skin tightness in the bilateral upper extremities extending to the elbows.",
+  "originalPixels": [
+   630,
+   501
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    50,
+    630,
+    501
+   ],
+   "size": [
+    630,
+    451
+   ]
+  },
+  "shows": "Dua işareti: parmaklar tam birleşmiyor",
+  "limitations": "Yüz kırpılmıştır, çene altı kısmen görünebilir, kırpım denetlenmeli",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "cd6805ee1860c70df5bd19b8550de4bf118a0304c2bdf470a4864ff8e42e8943",
+   "phashFigure": "e85c64825da6b7c9",
+   "phashCrop": "e85c74a25c2cb6f2",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-012",
+  "consultation": "sim-873",
+  "role": "target",
+  "type": "capillaroscopy",
+  "patientGroup": "S008",
+  "publication": {
+   "title": "Case Report: Chemotherapy-Associated Systemic Sclerosis: Is DNA Damage to Blame?",
+   "authors": [
+    "Du Amy X.",
+    "Gniadecki Robert",
+    "Storek Jan",
+    "Osman Mohamed"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2022,
+   "doi": "10.3389/fmed.2022.855740",
+   "pmcid": "PMC8907619",
+   "pmid": 35280883
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2022.855740",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8907619/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8907619.1/fmed-09-855740-g0003.jpg",
+  "figure": "Figure 3",
+  "panel": "A",
+  "originalCaption": "Nailfold video capillaroscopy for our patient showing a late pattern described in SSc. (A) Note the capillary disorganization and decreased capillary density present before autologous hematopoietic stem cell transplantation. (B) Repeat nailfold video capillaroscopy examination 12 months post HSCT. Note the increased capillary density and improved organization after transplant.",
+  "originalPixels": [
+   661,
+   506
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    330,
+    506
+   ],
+   "size": [
+    330,
+    506
+   ]
+  },
+  "shows": "Tırnak yatağı kapilleroskopisi: kapiller kaybı ve düzensizlik",
+  "limitations": "Geç patern, vakadaki erken kriz evresiyle aynı değil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "bef2f4324dc43a1690d9e03d7c3af07c08fd60b0dd82bb16efc779638c9a8e4e",
+   "phashFigure": "dde072869b396ca4",
+   "phashCrop": "ffc04285367fa4a2",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-013",
+  "consultation": "sim-873",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S009",
+  "publication": {
+   "title": "Systemic sclerosis with renal crisis and pericardial effusion",
+   "authors": [
+    "Prudhvi Kalyan",
+    "Jonnadula Jayasree",
+    "Kutti Sridharan Gurusaravanan",
+    "Dominguez Mary"
+   ],
+   "journal": "Clinical Case Reports",
+   "year": 2020,
+   "doi": "10.1002/ccr3.3467",
+   "pmcid": "PMC7752628",
+   "pmid": 33364023
+  },
+  "sourceUrl": "https://doi.org/10.1002/ccr3.3467",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7752628/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7752628.1/CCR3-8-3656-g001.jpg",
+  "figure": "FIGURE 1",
+  "panel": null,
+  "originalCaption": "Kidney biopsy showing thrombotic microangiopathy (hematoxylin and eosin ×400). Collapsed capillary loops and mesangiolysis in glomeruli, arteriolar wall with intimal thickening with edema, mucoid change, and internal elastica duplication (red arrow)",
+  "originalPixels": [
+   709,
+   548
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    709,
+    548
+   ],
+   "size": [
+    709,
+    548
+   ]
+  },
+  "shows": "Böbrek biyopsisi: arteriol duvarında ödemli intima kalınlaşması, trombotik mikroanjiyopati",
+  "limitations": "Deri değil böbrek, kriz dersine uygun",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Published with written consent of the patient."
+  },
+  "duplicateCheck": {
+   "sha256": "e057a552f103c10082766e23cbc92b885844ab58358aa96c18cfe10e09a442b8",
+   "phashFigure": "c4c7833f1f7062c3",
+   "phashCrop": "c4c7833f1f7062c3",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-014",
+  "consultation": "sim-874",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S010",
+  "publication": {
+   "title": "Lichen myxedematosus associated with monoclonal gammopathy of undetermined significance: A case report and literature review",
+   "authors": [
+    "Huang Hua",
+    "Qian Shen-Xian"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2023,
+   "doi": "10.3389/fmed.2023.1118555",
+   "pmcid": "PMC10032400",
+   "pmid": 36968834
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2023.1118555",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10032400/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10032400.1/fmed-10-1118555-g001.jpg",
+  "figure": "Figure 1",
+  "panel": null,
+  "originalCaption": "Cutaneous lesions on the trunk and buttocks.",
+  "originalPixels": [
+   567,
+   755
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    567,
+    544
+   ],
+   "size": [
+    567,
+    544
+   ]
+  },
+  "shows": "Gövdede sık dizilmiş mumsu papüller",
+  "limitations": "Kalça bölgesi kırpılmıştır. Tanı liken miksödematozus, sklerotik form değil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "6564dd9c47bf502d795122c8cfe9612fbbc58a1d9238abbc31e2535ebd3dff94",
+   "phashFigure": "fc85ca74cb1e9861",
+   "phashCrop": "f583d49f9a709223",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-015",
+  "consultation": "sim-874",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S010",
+  "publication": {
+   "title": "Lichen myxedematosus associated with monoclonal gammopathy of undetermined significance: A case report and literature review",
+   "authors": [
+    "Huang Hua",
+    "Qian Shen-Xian"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2023,
+   "doi": "10.3389/fmed.2023.1118555",
+   "pmcid": "PMC10032400",
+   "pmid": 36968834
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2023.1118555",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10032400/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10032400.1/fmed-10-1118555-g002.jpg",
+  "figure": "Figure 2",
+  "panel": null,
+  "originalCaption": "Cutaneous lesions on the thigh.",
+  "originalPixels": [
+   567,
+   426
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    567,
+    426
+   ],
+   "size": [
+    567,
+    426
+   ]
+  },
+  "shows": "Uylukta sıralanmış papüller",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "e75812fe2a73ff08dcc47376c08109f2ba9ff5cdde3dac3890ad70b557cc9fc2",
+   "phashFigure": "85f0da3ab40ee0be",
+   "phashCrop": "85f0da3ab40ee0be",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-016",
+  "consultation": "sim-874",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S010",
+  "publication": {
+   "title": "Lichen myxedematosus associated with monoclonal gammopathy of undetermined significance: A case report and literature review",
+   "authors": [
+    "Huang Hua",
+    "Qian Shen-Xian"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2023,
+   "doi": "10.3389/fmed.2023.1118555",
+   "pmcid": "PMC10032400",
+   "pmid": 36968834
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2023.1118555",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10032400/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10032400.1/fmed-10-1118555-g003.jpg",
+  "figure": "Figure 3",
+  "panel": null,
+  "originalCaption": "Hematoxylin–eosin stain 400X.",
+  "originalPixels": [
+   567,
+   426
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    567,
+    426
+   ],
+   "size": [
+    567,
+    426
+   ]
+  },
+  "shows": "H&E: üst dermiste fibroblast artışı",
+  "limitations": "Mikroskop alanı, ölçek yok",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "3f75cb1defbf1aff3fe1e5f00ec8c8c8dfde0e5e06010f2dbba33339b23b5929",
+   "phashFigure": "9e87789a71399a61",
+   "phashCrop": "9e87789a71399a61",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-017",
+  "consultation": "sim-874",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S011",
+  "publication": {
+   "title": "Severe but reversible pulmonary hypertension in scleromyxedema and multiple myeloma: a case report",
+   "authors": [
+    "Kreidy Mazen",
+    "Al-Hilli Ali",
+    "Yachoui Ralph",
+    "Resnick Jeffrey"
+   ],
+   "journal": "BMC Pulmonary Medicine",
+   "year": 2020,
+   "doi": "10.1186/s12890-019-1020-6",
+   "pmcid": "PMC6953266",
+   "pmid": 31918690
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12890-019-1020-6",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6953266/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6953266.1/12890_2019_1020_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": "a-c",
+  "originalCaption": "Pathology analysis of skin biopsies highlighting fibrosis and fibrocytic proliferation indicative of scleromyxedema using a Hematoxylin and Eosin stain, b colloidal iron staining for mucin deposition, and c Verhoeff van Gieson elastic stain",
+  "originalPixels": [
+   778,
+   185
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    778,
+    185
+   ],
+   "size": [
+    778,
+    185
+   ]
+  },
+  "shows": "H&E, kolloidal demir ve elastik boyamada skleromiksödem",
+  "limitations": "Hasta hayattayken sözlü, ölümünden sonra eşinden yazılı onam",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "verbal from the patient, written from next of kin after death",
+   "quote": "As this manuscript meets the definition of a case report, Institutional Review Board (IRB) review was not required for publication; the Marshfield Clinic Health System’s IRB does not require written patient consent unless identifiable information (i.e., facial photographs) is published."
+  },
+  "duplicateCheck": {
+   "sha256": "e82c23ab6a22788631777127301d41db78e5f6bd14ba796087cae11504eb7809",
+   "phashFigure": "da5dab06f984a964",
+   "phashCrop": "da5dab06f984a964",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-018",
+  "consultation": "sim-875",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S012",
+  "publication": {
+   "title": "Relapsing polychondritis in systemic sclerosis: A rare vasculitic mimic",
+   "authors": [
+    "Teles Carolina",
+    "Liyanage Chiranthi Kongala",
+    "Chow Geoffrey",
+    "Denton Christopher P",
+    "Ong Voon"
+   ],
+   "journal": "Journal of Scleroderma and Related Disorders",
+   "year": 2023,
+   "doi": "10.1177/23971983221141599",
+   "pmcid": "PMC10242694",
+   "pmid": 37287949
+  },
+  "sourceUrl": "https://doi.org/10.1177/23971983221141599",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10242694/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10242694.1/10.1177_23971983221141599-fig1.jpg",
+  "figure": "Figure 1.",
+  "panel": null,
+  "originalCaption": "Left auricular chondritis, sparing the fatty lobule.",
+  "originalPixels": [
+   771,
+   1018
+  ],
+  "crop": {
+   "pixels": [
+    308,
+    183,
+    771,
+    764
+   ],
+   "size": [
+    463,
+    581
+   ]
+  },
+  "shows": "Sol kulak kepçesinde kızarıklık, kulak memesi korunmuş",
+  "limitations": "Kırpım yüzü dışarıda bırakır",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Informed consent: Written informed consent was obtained from the patient, who gave full permission for publication of case information and images."
+  },
+  "duplicateCheck": {
+   "sha256": "75bf3731544c9ba73eddbbda0b41a094dc21e62622400cfc865acc26297fef34",
+   "phashFigure": "f66b2bcdecc41013",
+   "phashCrop": "da09858f7c7cc43c",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-019",
+  "consultation": "sim-875",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S013",
+  "publication": {
+   "title": "Meningoencephalitis in relapsing polychondritis: A case report",
+   "authors": [
+    "Matsumoto Haruki",
+    "Tokimura Ryo",
+    "Fujita Yuya",
+    "Matsuoka Naoki",
+    "Asano Tomoyuki",
+    "Sato Shuzo",
+    "Temmoku Jumpei",
+    "Yashiro-Furuya Makiko",
+    "Yoshida Kenji",
+    "Takahashi Ryoma",
+    "Tanaka Shoko",
+    "Itagaki Yuya",
+    "Honma Mari",
+    "Matsuda Nozomu",
+    "Watanabe Hiroshi",
+    "Migita Kiyoshi",
+    "Kanai Kazuaki"
+   ],
+   "journal": "Medicine",
+   "year": 2021,
+   "doi": "10.1097/MD.0000000000026315",
+   "pmcid": "PMC8213297",
+   "pmid": 34128872
+  },
+  "sourceUrl": "https://doi.org/10.1097/MD.0000000000026315",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8213297/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8213297.1/medi-100-e26315-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "A",
+  "originalCaption": "Changes of ear symptom before and after treatment. (A) Floppy-eared appearance of left ear. (B) After glucocorticoid therapy, redness and swollen of left ear was obviously improved.",
+  "originalPixels": [
+   800,
+   361
+  ],
+  "crop": {
+   "pixels": [
+    16,
+    7,
+    400,
+    361
+   ],
+   "size": [
+    384,
+    354
+   ]
+  },
+  "shows": "Kulak kepçesi şiş, kızarık ve gevşek",
+  "limitations": "Maske ipi görünüyor, şakak kısmen karede",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Consent for publication: Written informed consent was obtained from the patient for publication of this case report and accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "08bd5558771e488168a06f47912ead1d034c70e3ce5751dcb56f53b1203693b5",
+   "phashFigure": "8ecca1c3cfb1388e",
+   "phashCrop": "a5a5cb8eb74c6035",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-020",
+  "consultation": "sim-875",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S013",
+  "publication": {
+   "title": "Meningoencephalitis in relapsing polychondritis: A case report",
+   "authors": [
+    "Matsumoto Haruki",
+    "Tokimura Ryo",
+    "Fujita Yuya",
+    "Matsuoka Naoki",
+    "Asano Tomoyuki",
+    "Sato Shuzo",
+    "Temmoku Jumpei",
+    "Yashiro-Furuya Makiko",
+    "Yoshida Kenji",
+    "Takahashi Ryoma",
+    "Tanaka Shoko",
+    "Itagaki Yuya",
+    "Honma Mari",
+    "Matsuda Nozomu",
+    "Watanabe Hiroshi",
+    "Migita Kiyoshi",
+    "Kanai Kazuaki"
+   ],
+   "journal": "Medicine",
+   "year": 2021,
+   "doi": "10.1097/MD.0000000000026315",
+   "pmcid": "PMC8213297",
+   "pmid": 34128872
+  },
+  "sourceUrl": "https://doi.org/10.1097/MD.0000000000026315",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8213297/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8213297.1/medi-100-e26315-g004.jpg",
+  "figure": "Figure 4",
+  "panel": "A,B",
+  "originalCaption": "Histological findings of biopsy specimen from the left auricle. Inflammatory cell infiltration of neutrophils around the auricular cartilage was observed (Hematoxylin and Eosin staining, (A) original magnification ×200, (B) original magnification ×400).",
+  "originalPixels": [
+   800,
+   304
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    800,
+    304
+   ],
+   "size": [
+    800,
+    304
+   ]
+  },
+  "shows": "H&E: kıkırdak çevresinde nötrofil infiltrasyonu",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Consent for publication: Written informed consent was obtained from the patient for publication of this case report and accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "2c9a28e6dff81ef7ccd43d91b9e6941ef8a2876e204286333a45f62367c54a71",
+   "phashFigure": "82c6bbe93b17092d",
+   "phashCrop": "82c6bbe93b17092d",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-021",
+  "consultation": "sim-875",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S004",
+  "publication": {
+   "title": "Coexistent Relapsing Polychondritis and Clinically Amyopathic Dermatomyositis: A Rare Association of Autoimmune Disorders",
+   "authors": [
+    "Ríos-Rivera Rafael A.",
+    "Vilá Luis M."
+   ],
+   "journal": "Case Reports in Rheumatology",
+   "year": 2023,
+   "doi": "10.1155/2023/3719502",
+   "pmcid": "PMC10113061",
+   "pmid": 37082027
+  },
+  "sourceUrl": "https://doi.org/10.1155/2023/3719502",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10113061/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10113061.1/CRIRH2023-3719502.001.jpg",
+  "figure": "Figure 1",
+  "panel": "a,b",
+  "originalCaption": "(a) Right and (b) left auricular involvement characterized by purplish redness and swelling of the pinna but sparing the lobules.",
+  "originalPixels": [
+   719,
+   429
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    719,
+    429
+   ],
+   "size": [
+    719,
+    429
+   ]
+  },
+  "shows": "İki kulakta morumsu şişlik, kulak memesi korunmuş",
+  "limitations": "Yazılı onam olgu yayını için, fotoğraf ayrıca anılmıyor",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case."
+  },
+  "duplicateCheck": {
+   "sha256": "47d1dd54463563194c13b3c02ef00280b76cd777f93d9ead156b50cb29322b22",
+   "phashFigure": "bd7fc20aeb04891d",
+   "phashCrop": "bd7fc20aeb04891d",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-022",
+  "consultation": "sim-875",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S014",
+  "publication": {
+   "title": "Idiopathic red ear syndrome: A rare case report",
+   "authors": [
+    "Sigdel Brihaspati",
+    "Pokhrel Amrit"
+   ],
+   "journal": "Clinical Case Reports",
+   "year": 2022,
+   "doi": "10.1002/ccr3.5564",
+   "pmcid": "PMC8917311",
+   "pmid": 35310317
+  },
+  "sourceUrl": "https://doi.org/10.1002/ccr3.5564",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8917311/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8917311.1/CCR3-10-e05564-g004.jpg",
+  "figure": "FIGURE 2",
+  "panel": null,
+  "originalCaption": "Showing erythematous left pinnae suggestive of red ear syndrome",
+  "originalPixels": [
+   780,
+   900
+  ],
+  "crop": {
+   "pixels": [
+    312,
+    135,
+    663,
+    540
+   ],
+   "size": [
+    351,
+    405
+   ]
+  },
+  "shows": "Kırmızı kulak sendromu: benzeri, kıkırdak iltihabı yok",
+  "limitations": "Reşit olmayan hasta olabilir, kırpım yüzü dışarıda bırakır",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from both the patient and his parents for publication of this case report and any accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "16387645af1df885508f388433d8ff04ac2cf755c9b247759cc1d73589fbef2c",
+   "phashFigure": "c94d2fe0371bf803",
+   "phashCrop": "c0683f27383e1afc",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-023",
+  "consultation": "sim-876",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S015",
+  "publication": {
+   "title": "Drug-induced linear IgA bullous dermatosis with extensive mucosal involvement",
+   "authors": [
+    "Starzyk Tory",
+    "Nikakis Jacqueline",
+    "Ross Risa"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.07.021",
+   "pmcid": "PMC11421359",
+   "pmid": 39319191
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.07.021",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11421359/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11421359.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": "G,H",
+  "originalCaption": "A, Hemorrhagic crusted erosions on the lips and nares. B, Ruptured bulla on the penis. C, “Crown of jewels” vesicles on the chest. D-F, Tense vesicles and bullae with erosions on the trunk and groin. G, Tense bullae on the hand. H, Tense bulla on edematous foot.",
+  "originalPixels": [
+   759,
+   1051
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    783,
+    759,
+    1051
+   ],
+   "size": [
+    759,
+    268
+   ]
+  },
+  "shows": "İlaca bağlı lineer IgA: el ve ayakta gergin büller",
+  "limitations": "Yüz ve genital paneller çıkarıldı. Sorumlu ilaç vakadakinden farklı olabilir",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "faeca50125ff325192754a38a137c407ec6550cce16ed5f950aaacb3ce91186d",
+   "phashFigure": "eca92c7e2ed24274",
+   "phashCrop": "dcd9830ab52eb664",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-024",
+  "consultation": "sim-876",
+  "role": "target",
+  "type": "dif",
+  "patientGroup": "S015",
+  "publication": {
+   "title": "Drug-induced linear IgA bullous dermatosis with extensive mucosal involvement",
+   "authors": [
+    "Starzyk Tory",
+    "Nikakis Jacqueline",
+    "Ross Risa"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.07.021",
+   "pmcid": "PMC11421359",
+   "pmid": 39319191
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.07.021",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11421359/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11421359.1/gr2.jpg",
+  "figure": "Fig 2",
+  "panel": "A,B",
+  "originalCaption": "A, Hematoxylin and eosin staining—pauci-inflammatory subepidermal blister. B, Direct immunofluorescence—linear IgA basement membrane zone deposition. (Original magnifications: A, ×40; B, ×40).",
+  "originalPixels": [
+   711,
+   224
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    711,
+    224
+   ],
+   "size": [
+    711,
+    224
+   ]
+  },
+  "shows": "H&E: subepidermal bül. DIF: bazal membranda lineer IgA",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "6d6a7dcfb7e0f78d5f4a623183a4cb51743b0126d62d0861dc347a643c57a475",
+   "phashFigure": "c4ec0fc2e9f2906d",
+   "phashCrop": "c4ec0fc2e9f2906d",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-025",
+  "consultation": "sim-876",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S016",
+  "publication": {
+   "title": "Toxic epidermal necrolysis-like linear IgA bullous dermatosis as a manifestation of multiple drug hypersensitivity in the setting of drug reaction with eosinophilia and systemic symptoms",
+   "authors": [
+    "Stratman Scott",
+    "Zhou Lisa",
+    "Kim Randie H.",
+    "Phelps Robert G.",
+    "Glickman Jacob",
+    "Mikhaylov Daniela",
+    "Wu Jianni",
+    "El-Kashlan Nour",
+    "Rivera-Oyola Ryan",
+    "Adalsteinsson Jonas A.",
+    "Levoska Melissa A.",
+    "Gulati Nicholas"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.04.028",
+   "pmcid": "PMC11179167",
+   "pmid": 38883175
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.04.028",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11179167/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11179167.1/gr3.jpg",
+  "figure": "Fig 3",
+  "panel": "A",
+  "originalCaption": "Within 2 days of reexposure to meropenem for otitis externa, the patient developed a new vesiculobullous rash involving the (A) left lower extremity and (B) dorsum of the hands. C, The patient’s skin began to denude on her back with light lateral pressure, indicative of positive Nikolsky sign.",
+  "originalPixels": [
+   719,
+   359
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    241,
+    359
+   ],
+   "size": [
+    241,
+    359
+   ]
+  },
+  "shows": "Bacakta veziküller ve büller",
+  "limitations": "Meropenem sonrası, TEN benzeri tablo",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "34d603f6a6ac281d9bf988f84c4b44b1aa7049807d2b3d8056aff4666d7341c9",
+   "phashFigure": "a49ddcecdcb49054",
+   "phashCrop": "96e9d6c2d54a191b",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-026",
+  "consultation": "sim-876",
+  "role": "target",
+  "type": "dif",
+  "patientGroup": "S016",
+  "publication": {
+   "title": "Toxic epidermal necrolysis-like linear IgA bullous dermatosis as a manifestation of multiple drug hypersensitivity in the setting of drug reaction with eosinophilia and systemic symptoms",
+   "authors": [
+    "Stratman Scott",
+    "Zhou Lisa",
+    "Kim Randie H.",
+    "Phelps Robert G.",
+    "Glickman Jacob",
+    "Mikhaylov Daniela",
+    "Wu Jianni",
+    "El-Kashlan Nour",
+    "Rivera-Oyola Ryan",
+    "Adalsteinsson Jonas A.",
+    "Levoska Melissa A.",
+    "Gulati Nicholas"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.04.028",
+   "pmcid": "PMC11179167",
+   "pmid": 38883175
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.04.028",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11179167/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11179167.1/gr4.jpg",
+  "figure": "Fig 4",
+  "panel": "A,B",
+  "originalCaption": "A, H&E of skin biopsy (40× magnification) showing neutrophil-rich subepidermal blister. B, Direct immunofluorescence showing linear deposition of IgA at the basement membrane zone.",
+  "originalPixels": [
+   711,
+   283
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    711,
+    283
+   ],
+   "size": [
+    711,
+    283
+   ]
+  },
+  "shows": "H&E: nötrofilli subepidermal bül. DIF: lineer IgA",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "d09d5126c73f00238470f8c8c21ee8ebebf7450cb0b89087f4a783ef7ca8cc4e",
+   "phashFigure": "ce59486b6eab90a5",
+   "phashCrop": "ce59486b6eab90a5",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-027",
+  "consultation": "sim-877",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S017",
+  "publication": {
+   "title": "Mucous membrane pemphigoid-associated paronychia with onychomadesis",
+   "authors": [
+    "Alkeraye Salim",
+    "Alsukait Sarah F."
+   ],
+   "journal": "BMC Dermatology",
+   "year": 2019,
+   "doi": "10.1186/s12895-019-0083-7",
+   "pmcid": "PMC6343326",
+   "pmid": 30674299
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12895-019-0083-7",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6343326/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6343326.1/12895_2019_83_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": null,
+  "originalCaption": "Confluent erosions on the hard and soft palates",
+  "originalPixels": [
+   596,
+   1059
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    85,
+    596,
+    974
+   ],
+   "size": [
+    596,
+    889
+   ]
+  },
+  "shows": "Damakta birleşen erozyonlar",
+  "limitations": "Ağız çevresi görünüyor, kimlik ayırt ettirici özellik düşük",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient has signed and consented to the publication of their clinical data and accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "48417323c8ec1527d29c8eb1b4219b3245c58dc914e0bc3f43d6df37f88d516b",
+   "phashFigure": "d0b4474f02683f7d",
+   "phashCrop": "d0b4d7c700c23f3e",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-028",
+  "consultation": "sim-877",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S018",
+  "publication": {
+   "title": "Tocilizumab for severe and refractory mucous membrane pemphigoid",
+   "authors": [
+    "Tedbirt Billal",
+    "Maho‐Vaillant Maud",
+    "Gueudry Julie",
+    "Golinski Marie‐Laure",
+    "Marcaillou Marion",
+    "Bergeret Blanche",
+    "Chambon Guillaume",
+    "Bouchetemble Pierre",
+    "Bekri Soumeya",
+    "Tebani Abdellah",
+    "Maillard Hervé",
+    "Morice Cécile",
+    "Vautier Anais",
+    "Libert Edgar‐Pierre",
+    "Le Roux‐Villet Christelle",
+    "Carrette Marion",
+    "Boyer Olivier",
+    "Hébert Vivien",
+    "Calbo Sébastien",
+    "Gillibert André",
+    "Joly Pascal"
+   ],
+   "journal": "Journal of the European Academy of Dermatology and Venereology",
+   "year": 2026,
+   "doi": "10.1111/jdv.70510",
+   "pmcid": "PMC13613347",
+   "pmid": 42200380
+  },
+  "sourceUrl": "https://doi.org/10.1111/jdv.70510",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13613347/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13613347.1/JDV-40-1682-g005.webp",
+  "figure": "FIGURE 2",
+  "panel": "a,b",
+  "originalCaption": "Clinical presentation of patient 1. Changes in ocular involvement in Patient 1 before tocilizumab (a, b) and after 12 months of treatment (c, d), showing a significant reduction of conjunctival inflammation in both eyes and a reduction of corneal opacification in the left eye (d).",
+  "originalPixels": [
+   969,
+   651
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    969,
+    326
+   ],
+   "size": [
+    969,
+    326
+   ]
+  },
+  "shows": "Konjonktiva iltihabı ve kornea bulanıklığı",
+  "limitations": "Tedavi öncesi paneller, sonrası kullanılmamalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent for the publication of clinical photographs was obtained from all patients."
+  },
+  "duplicateCheck": {
+   "sha256": "6ba8332973a79868dcad035a9b4ed78e5407e33bdf6b357f1da1bda3ac5863c2",
+   "phashFigure": "d8c4943bc3c5c53d",
+   "phashCrop": "c49dc3c53e4a9ab2",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-029",
+  "consultation": "sim-877",
+  "role": "target",
+  "type": "dif",
+  "patientGroup": "S019",
+  "publication": {
+   "title": "Dupilumab enables glucocorticoid withdrawal in refractory multisite mucous membrane pemphigoid: a case report",
+   "authors": [
+    "Hu Yuan",
+    "Xu Liu-Li",
+    "Li Ke-Han",
+    "Yu Chun-Shui",
+    "Wang Shao-Bo"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2026,
+   "doi": "10.3389/fmed.2026.1915046",
+   "pmcid": "PMC13506363",
+   "pmid": 42656375
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2026.1915046",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506363/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13506363.1/fmed-13-1915046-g002.webp",
+  "figure": "Figure 2",
+  "panel": "A-C",
+  "originalCaption": "Histopathological and direct immunofluorescence findings. (A) Hematoxylin and eosin staining showing a subepidermal blister with inflammatory-cell infiltration. (B) Direct immunofluorescence showing linear C3 deposition along the basement membrane zone. (C) Direct immunofluorescence showing linear IgG deposition along the basement membrane zone.",
+  "originalPixels": [
+   1535,
+   367
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    1535,
+    367
+   ],
+   "size": [
+    1535,
+    367
+   ]
+  },
+  "shows": "H&E: subepidermal bül. DIF: lineer C3 ve IgG",
+  "limitations": "Hücre detayı küçük",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "cb682081502203c5a86f042e7f25bfb0fca830ec4864d96a7fd59d569d4ecb07",
+   "phashFigure": "f3f28606ece0a9e1",
+   "phashCrop": "f3f28606ece0a9e1",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-030",
+  "consultation": "sim-877",
+  "role": "target",
+  "type": "iif",
+  "patientGroup": "S020",
+  "publication": {
+   "title": "Mucous membrane pemphigoid involving the upper respiratory tract: A case series and literature review",
+   "authors": [
+    "Wang Yuqi",
+    "Zhou Xingli",
+    "Yu Jie",
+    "Zou Yuhao",
+    "Wang Haiyang",
+    "Li Wei",
+    "Zou Jian"
+   ],
+   "journal": "Medicine",
+   "year": 2025,
+   "doi": "10.1097/MD.0000000000044680",
+   "pmcid": "PMC13593328",
+   "pmid": 41029143
+  },
+  "sourceUrl": "https://doi.org/10.1097/MD.0000000000044680",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13593328/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13593328.1/medi-104-e44680-g010.webp",
+  "figure": "Figure 10.",
+  "panel": null,
+  "originalCaption": "Case 2 found IIF-SSS was positive by indirect immunofluorescence. IIF-SSS = indirect immunofluorescence on salt-split skin.",
+  "originalPixels": [
+   1599,
+   1014
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    1599,
+    1014
+   ],
+   "size": [
+    1599,
+    1014
+   ]
+  },
+  "shows": "Tuzla ayrılmış deride indirekt immünofloresan pozitif",
+  "limitations": "Hangi tarafta tutulduğu açıklamada yazmıyor, hekim bakmalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "The patients in this manuscript have given written informed consent to publication of their case details."
+  },
+  "duplicateCheck": {
+   "sha256": "4f530ad2a2008abaf3ab52a94c3e33425b216ef16dd45a512b6ee69033be33b8",
+   "phashFigure": "c1f936ec40926de9",
+   "phashCrop": "c1f936ec40926de9",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-031",
+  "consultation": "sim-878",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S021",
+  "publication": {
+   "title": "A case of peristomal pyoderma gangrenosum with histological features of pseudoxanthoma elasticum",
+   "authors": [
+    "Kimball Kelly M.",
+    "Franklin Matthew J."
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.11.032",
+   "pmcid": "PMC11915097",
+   "pmid": 40104272
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.11.032",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11915097/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11915097.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": null,
+  "originalCaption": "Physical examination revealed multiple peristomal ulcers with erythematous, undermined borders.",
+  "originalPixels": [
+   759,
+   725
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    36,
+    759,
+    725
+   ],
+   "size": [
+    759,
+    689
+   ]
+  },
+  "shows": "Stoma çevresinde kenarı oyuk, kızarık ülserler",
+  "limitations": "Cetvel ve eldiven görünüyor",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "a444006f578bd5af702001b78c749e258afefa73c816b9f5e60d4e26df3e56c8",
+   "phashFigure": "b2338e4475eec989",
+   "phashCrop": "b2328e4474e6cecd",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-032",
+  "consultation": "sim-878",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S021",
+  "publication": {
+   "title": "A case of peristomal pyoderma gangrenosum with histological features of pseudoxanthoma elasticum",
+   "authors": [
+    "Kimball Kelly M.",
+    "Franklin Matthew J."
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.11.032",
+   "pmcid": "PMC11915097",
+   "pmid": 40104272
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.11.032",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11915097/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11915097.1/gr2.jpg",
+  "figure": "Fig 2",
+  "panel": null,
+  "originalCaption": "Low power (hematoxylin and eosin 20×) examination of sections from an ulcer’s edge demonstrates a diffuse dermal infiltrate with interstitial edema and basophilic bodies within the deep reticular dermis.",
+  "originalPixels": [
+   760,
+   547
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    760,
+    547
+   ],
+   "size": [
+    760,
+    547
+   ]
+  },
+  "shows": "H&E: yaygın dermal infiltrat, interstisyel ödem",
+  "limitations": "Psödoksantoma elastikum benzeri bazofilik cisimcikler de var",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "92d2055aa6edb5fba1c36cb6a9c51c7da181be87bfce7f3eca4a8407f2a1365e",
+   "phashFigure": "bf57c928e06ae0d1",
+   "phashCrop": "bf57c928e06ae0d1",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-033",
+  "consultation": "sim-878",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S022",
+  "publication": {
+   "title": "Clinical Decision-Making and Multidisciplinary Management of Peristomal Pyoderma Gangrenosum in Stage IVB Rectal Cancer: A Case Report—Corticosteroid Response but Fatal Cancer Progression",
+   "authors": [
+    "Tanabe Hiroshi",
+    "Ogawa Mari",
+    "Kita Mari",
+    "Kotake Takeshi"
+   ],
+   "journal": "Reports - Clinical Practice and Surgical Cases",
+   "year": 2026,
+   "doi": "10.3390/reports9020194",
+   "pmcid": "PMC13307533",
+   "pmid": 42347107
+  },
+  "sourceUrl": "https://doi.org/10.3390/reports9020194",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13307533/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13307533.1/reports-09-00194-g001.jpg",
+  "figure": "Figure 1",
+  "panel": null,
+  "originalCaption": "Clinical presentation at the initial dermatology consultation.",
+  "originalPixels": [
+   744,
+   563
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    744,
+    563
+   ],
+   "size": [
+    744,
+    563
+   ]
+  },
+  "shows": "Stoma çevresinde zımbayla delinmiş gibi ülserler, oyuk kenar",
+  "limitations": "Yayında oklar ve yazılar var. Yazılı onam yakınından",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent was obtained from the patient’s family for the publication of this report."
+  },
+  "duplicateCheck": {
+   "sha256": "0cf38391dc81996dd6af1e897fceeb2efdf17864a4d6a48ab0d2612bbf6c7714",
+   "phashFigure": "ef9cd0a46b61b40e",
+   "phashCrop": "ef9cd0a46b61b40e",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-034",
+  "consultation": "sim-878",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S023",
+  "publication": {
+   "title": "Peristomal intestinal metaplasia with response to serial electrosurgery",
+   "authors": [
+    "Poppens McKayla",
+    "Hester Thomas",
+    "Renati Sruthi",
+    "Billi Allison C.",
+    "Lowe Lori",
+    "Mervak Julie E."
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.01.002",
+   "pmcid": "PMC10876460",
+   "pmid": 38379880
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.01.002",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10876460/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10876460.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": null,
+  "originalCaption": "Clinical appearance of the peristomal red eroded thin plaque at initial presentation.",
+  "originalPixels": [
+   602,
+   491
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    602,
+    491
+   ],
+   "size": [
+    602,
+    491
+   ]
+  },
+  "shows": "Peristomal intestinal metaplazi: ağrısız kırmızı plak",
+  "limitations": "Benzeri gösterir, piyoderma değildir",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from the patient for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "d4ebab84f4da00d6d9f7a5bbd3668cdd122195f75c38fc1101c5db1089494ceb",
+   "phashFigure": "fa07d0fca70bc868",
+   "phashCrop": "fa07d0fca70bc868",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-035",
+  "consultation": "sim-879",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S024",
+  "publication": {
+   "title": "Behcet's Disease With Cerebral Artery Infarction Caused by Cerebral Arteritis as an Early Symptom Only With Elevated Interleukin-8",
+   "authors": [
+    "Yin Hao",
+    "Song Yun",
+    "Zheng Meimei",
+    "Han Ju",
+    "Tang Jiyou"
+   ],
+   "journal": "Frontiers in Neurology",
+   "year": 2019,
+   "doi": "10.3389/fneur.2019.01102",
+   "pmcid": "PMC6817676",
+   "pmid": 31695669
+  },
+  "sourceUrl": "https://doi.org/10.3389/fneur.2019.01102",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6817676/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6817676.1/fneur-10-01102-g0002.jpg",
+  "figure": "Figure 2",
+  "panel": "D",
+  "originalCaption": "(A,C,D) Old and new acneiform folliculitis behind the ears (A) and on the face (C) and back (D). (B) Recurrent multiple and painful oral ulcers.",
+  "originalPixels": [
+   709,
+   736
+  ],
+  "crop": {
+   "pixels": [
+    354,
+    368,
+    709,
+    736
+   ],
+   "size": [
+    355,
+    368
+   ]
+  },
+  "shows": "Sırtta akneiform folikülit, eski ve yeni lezyonlar",
+  "limitations": "Yüz ve dudak panelleri çıkarıldı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "fe625ba79b487a9aec6a4cd359538d939c085624cb8bbb5e5399a22a9a29b754",
+   "phashFigure": "d96819f5a48acec6",
+   "phashCrop": "f39e87b8c8c1a887",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-036",
+  "consultation": "sim-879",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S024",
+  "publication": {
+   "title": "Behcet's Disease With Cerebral Artery Infarction Caused by Cerebral Arteritis as an Early Symptom Only With Elevated Interleukin-8",
+   "authors": [
+    "Yin Hao",
+    "Song Yun",
+    "Zheng Meimei",
+    "Han Ju",
+    "Tang Jiyou"
+   ],
+   "journal": "Frontiers in Neurology",
+   "year": 2019,
+   "doi": "10.3389/fneur.2019.01102",
+   "pmcid": "PMC6817676",
+   "pmid": 31695669
+  },
+  "sourceUrl": "https://doi.org/10.3389/fneur.2019.01102",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6817676/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6817676.1/fneur-10-01102-g0005.jpg",
+  "figure": "Figure 5",
+  "panel": null,
+  "originalCaption": "Extensively perivascular inflammatory cell infiltration with pathological biopsy of the skin lesion.",
+  "originalPixels": [
+   630,
+   471
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    630,
+    471
+   ],
+   "size": [
+    630,
+    471
+   ]
+  },
+  "shows": "H&E: damar çevresinde yoğun iltihap",
+  "limitations": "Özgül değil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "bb910d323c9de4c4b91302ce9ae321d149d3af7c721e9436125dbd2604940b83",
+   "phashFigure": "9e75270b1da01cbb",
+   "phashCrop": "9e75270b1da01cbb",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-037",
+  "consultation": "sim-879",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S025",
+  "publication": {
+   "title": "An immune-related adverse event of Behcet’s-like syndrome following pembrolizumab treatment",
+   "authors": [
+    "Chen Qiao",
+    "Li Deyu",
+    "Zhang Guifeng",
+    "Zhong Jiangming",
+    "Lin Li",
+    "Liu Zhenhua"
+   ],
+   "journal": "BMC Pulmonary Medicine",
+   "year": 2024,
+   "doi": "10.1186/s12890-024-02986-y",
+   "pmcid": "PMC10996300",
+   "pmid": 38575924
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12890-024-02986-y",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10996300/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10996300.1/12890_2024_2986_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": "orta",
+  "originalCaption": "Clinical manifestations before treatment(oral ulcers located on the superior surface of tongue, the inferior surface of tongue and surface of lips)",
+  "originalPixels": [
+   669,
+   215
+  ],
+  "crop": {
+   "pixels": [
+    258,
+    4,
+    438,
+    133
+   ],
+   "size": [
+    180,
+    129
+   ]
+  },
+  "shows": "Pembrolizumab sonrası Behçet benzeri tabloda dil altı ülseri",
+  "limitations": "İlaca bağlı benzeri, klasik hastalık değil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "ea9fd4bba82055a0decaca962b557cff7c27538828cffe4eee53a86112be9675",
+   "phashFigure": "eb9637e9c250502f",
+   "phashCrop": "b5afd0bb08e5c8d0",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-038",
+  "consultation": "sim-880",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S026",
+  "publication": {
+   "title": "Spesolimab for acute-flare generalized pustular psoriasis with severe erythema and plaques: A case report",
+   "authors": [
+    "Yu Keyi",
+    "Cao Cheng",
+    "Wu Xingang"
+   ],
+   "journal": "Medicine",
+   "year": 2025,
+   "doi": "10.1097/MD.0000000000044739",
+   "pmcid": "PMC12558235",
+   "pmid": 41137292
+  },
+  "sourceUrl": "https://doi.org/10.1097/MD.0000000000044739",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12558235/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12558235.1/medi-104-e44739-g002.jpg",
+  "figure": "Figure 2.",
+  "panel": "A, gövde",
+  "originalCaption": "Clinical course of desquamation of erythema pustules in the patient. (A) Generalized erythematous patches with pustules and areas of desquamation on the initial presentation (GPPASI: 45.6; GPPGA: 3.5; PASI: 12). (B) Three days after the first dose of spesolimab 900 mg (GPPASI: 1.8; GPPGA: 1; PASI: 2). (C) One month after the first dose of spesolimab 900 mg (GPPASI: 0; GPPGA: 0; PASI: 0). GPPASI = generalized pustular",
+  "originalPixels": [
+   800,
+   533
+  ],
+  "crop": {
+   "pixels": [
+    104,
+    21,
+    472,
+    176
+   ],
+   "size": [
+    368,
+    155
+   ]
+  },
+  "shows": "Eritemli deride püstüller ve soyulma",
+  "limitations": "Tedavi öncesi sıra, sonrası kullanılmamalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent for the publication of the patient’s clinical details and images was obtained from the patient."
+  },
+  "duplicateCheck": {
+   "sha256": "f4fa1926218c5b7dfc8f4c410cafaafaa4bb0c531a33109fa34e397f0de213b1",
+   "phashFigure": "ff9ab3c081886b95",
+   "phashCrop": "f27b676c280f38c1",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-039",
+  "consultation": "sim-880",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S027",
+  "publication": {
+   "title": "Grade 2 infusion-related reaction to spesolimab in generalized pustular psoriasis: a case report",
+   "authors": [
+    "Qu Peng",
+    "Wang Na",
+    "Wang Xuesong",
+    "Zhang Minkuo",
+    "Zhang Mingkai",
+    "Yang Baoqi",
+    "Zhang Furen"
+   ],
+   "journal": "Frontiers in Immunology",
+   "year": 2026,
+   "doi": "10.3389/fimmu.2026.1953109",
+   "pmcid": "PMC13892697",
+   "pmid": 43225686
+  },
+  "sourceUrl": "https://doi.org/10.3389/fimmu.2026.1953109",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13892697/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13892697.1/fimmu-17-1953109-g001.webp",
+  "figure": "Figure 1",
+  "panel": "A, sırt",
+  "originalCaption": "Clinical manifestations of generalized pustular psoriasis (GPP) before and after spesolimab treatment. (A) Baseline skin lesions before spesolimab treatment. (B) Skin lesions 5 days after spesolimab infusion treatment.",
+  "originalPixels": [
+   1600,
+   1696
+  ],
+  "crop": {
+   "pixels": [
+    800,
+    0,
+    1600,
+    848
+   ],
+   "size": [
+    800,
+    848
+   ]
+  },
+  "shows": "Sırtta püstüller ve kabuklanma",
+  "limitations": "Çocuk hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient’s legal guardian for publication of clinical data and lesion photographs."
+  },
+  "duplicateCheck": {
+   "sha256": "33370b1c2f5c578f8c222cebc27623781b015d44ecbd1a517ffd5eb6ac4746ca",
+   "phashFigure": "8dbe551848c4bfca",
+   "phashCrop": "b9c672f1f1a10273",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-040",
+  "consultation": "sim-880",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S028",
+  "publication": {
+   "title": "Case report: Efficacy of tofacitinib in the treatment of generalized pustular psoriasis",
+   "authors": [
+    "Wang Xian",
+    "Zhang Mei",
+    "He Ming",
+    "Tang Ting"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2025,
+   "doi": "10.3389/fmed.2025.1518583",
+   "pmcid": "PMC11872701",
+   "pmid": 40034382
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2025.1518583",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11872701/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11872701.1/fmed-12-1518583-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "A,B",
+  "originalCaption": "Histopathological results of the left upper-extremity skin lesion. (A) Mild hyperkeratosis with parakeratosis in the epidermis was observed, accompanied by Munro’s microabscess-like changes and pustule formation within the epidermis (HE×200). (B) Localized neutrophilic infiltrates were observed within the stratum corneum and stratum granulosum, while spiny layer cells exhibited hyperplasia and spongiotic edema (HE×10",
+  "originalPixels": [
+   767,
+   267
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    767,
+    267
+   ],
+   "size": [
+    767,
+    267
+   ]
+  },
+  "shows": "H&E: epidermiste püstül, nötrofil birikimi",
+  "limitations": null,
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual for the publication of potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "c39da0d9a14ec3052662993bf87d6ca9e2e88def36773c8d49c5d04cff008ba7",
+   "phashFigure": "ce8fb893d19cf060",
+   "phashCrop": "ce8fb893d19cf060",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-041",
+  "consultation": "sim-881",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S029",
+  "publication": {
+   "title": "A unique case of glucagonoma with atypical necrolytic migratory erythema",
+   "authors": [
+    "Vanaria Robert J.",
+    "Kafexhiu Ide K.",
+    "Bahce-Altuntas Asena",
+    "Brinster Nooshin",
+    "Garcia Alejandro",
+    "Knight Colette M.",
+    "Mitre Mariela"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2025,
+   "doi": "10.1016/j.jdcr.2025.06.009",
+   "pmcid": "PMC12396448",
+   "pmid": 40894446
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.06.009",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12396448/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12396448.1/gr2.jpg",
+  "figure": "Fig 2",
+  "panel": null,
+  "originalCaption": "no caption in the article file, text read from the case description",
+  "originalPixels": [
+   602,
+   716
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    107,
+    602,
+    587
+   ],
+   "size": [
+    602,
+    480
+   ]
+  },
+  "shows": "Uyluklarda kenarı belirgin, kabuklu, yayılan eritem",
+  "limitations": "Makalede atipik olarak tanımlanıyor",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "bb4c7c10e44bcf07fbc0abb57d2e83c9cc2a82ba473811f0d8e0576829d706e2",
+   "phashFigure": "f1c5d20f966388dc",
+   "phashCrop": "b1c44b8d7227dc0f",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-042",
+  "consultation": "sim-881",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S029",
+  "publication": {
+   "title": "A unique case of glucagonoma with atypical necrolytic migratory erythema",
+   "authors": [
+    "Vanaria Robert J.",
+    "Kafexhiu Ide K.",
+    "Bahce-Altuntas Asena",
+    "Brinster Nooshin",
+    "Garcia Alejandro",
+    "Knight Colette M.",
+    "Mitre Mariela"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2025,
+   "doi": "10.1016/j.jdcr.2025.06.009",
+   "pmcid": "PMC12396448",
+   "pmid": 40894446
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.06.009",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12396448/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12396448.1/gr3.jpg",
+  "figure": "Fig 3",
+  "panel": null,
+  "originalCaption": "no caption in the article file, text read from the case description",
+  "originalPixels": [
+   602,
+   320
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    602,
+    320
+   ],
+   "size": [
+    602,
+    320
+   ]
+  },
+  "shows": "H&E: üst epidermiste soluk keratinositler",
+  "limitations": "Oklar yayından",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "4a15f58cd18d4b795ec5b8f82c0602d7860426b4a38df233f9ee20c70c78ef1c",
+   "phashFigure": "baa8d4df4a2a35b0",
+   "phashCrop": "baa8d4df4a2a35b0",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-043",
+  "consultation": "sim-881",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S030",
+  "publication": {
+   "title": "Necrolytic migratory erythema as the first manifestation of pancreatic neuroendocrine tumor",
+   "authors": [
+    "Wu Sheng-li",
+    "Bai Ji-gang",
+    "Xu Jun",
+    "Ma Qing-yong",
+    "Wu Zheng"
+   ],
+   "journal": "World Journal of Surgical Oncology",
+   "year": 2014,
+   "doi": "10.1186/1477-7819-12-220",
+   "pmcid": "PMC4105234",
+   "pmid": 25029913
+  },
+  "sourceUrl": "https://doi.org/10.1186/1477-7819-12-220",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4105234/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4105234.1/1477-7819-12-220-1.jpg",
+  "figure": "Figure 1",
+  "panel": null,
+  "originalCaption": "Close-up view of well demarcated erythematous plaques, with fragile vesicles on gluteal area.",
+  "originalPixels": [
+   600,
+   447
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    600,
+    447
+   ],
+   "size": [
+    600,
+    447
+   ]
+  },
+  "shows": "Gluteal bölgede halkasal eritem, kolay bozulan veziküller",
+  "limitations": "Yakın çekim, kimlik riski düşük",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient for the publication of this report and any accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "d7ff02ed3b27ab66532b4050e2cdf620458ebe984350bc9438b507e64ecffdb9",
+   "phashFigure": "9a6626c1e929e0fb",
+   "phashCrop": "9a6626c1e929e0fb",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-044",
+  "consultation": "sim-881",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S031",
+  "publication": {
+   "title": "Case report: Surgical treatment and literature review of a recurrent case of glucagonoma",
+   "authors": [
+    "Liu Zhipeng",
+    "Yang Faji",
+    "Hao Yijie",
+    "Jiang Qirong",
+    "Zhang Yisu",
+    "Zheng Qixuan",
+    "Jiang Yupeng",
+    "Lu Jun",
+    "Gao Hengjun"
+   ],
+   "journal": "Frontiers in Oncology",
+   "year": 2024,
+   "doi": "10.3389/fonc.2024.1437102",
+   "pmcid": "PMC11381282",
+   "pmid": 39252948
+  },
+  "sourceUrl": "https://doi.org/10.3389/fonc.2024.1437102",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11381282/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11381282.1/fonc-14-1437102-g003.jpg",
+  "figure": "Figure 3",
+  "panel": "A",
+  "originalCaption": "(A) Preoperative lower limb skin lesion. (B) Lower limb skin lesion, 5 days postoperative. (C) Lower limb skin lesion, six months postoperative.",
+  "originalPixels": [
+   708,
+   534
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    354,
+    267
+   ],
+   "size": [
+    354,
+    267
+   ]
+  },
+  "shows": "Bacakta ameliyat öncesi plak",
+  "limitations": "Sonraki paneller ilerleme olarak kullanılmamalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "2d6349ff5fa4572489032a059f40b5d2eba1c460ed534552e0096b8ad72ca782",
+   "phashFigure": "9b4e0cb98684de3b",
+   "phashCrop": "f3738535660ee0f0",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-045",
+  "consultation": "sim-881",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S032",
+  "publication": {
+   "title": "Necrolytic Migratory Erythema as the First Manifestation of Functional Conversion in a Glucagonoma: A Case Report",
+   "authors": [
+    "Aguiar Matheus Felipe Ferreira",
+    "Jukemura Jose"
+   ],
+   "journal": "Clinical Case Reports",
+   "year": 2025,
+   "doi": "10.1002/ccr3.71679",
+   "pmcid": "PMC12703008",
+   "pmid": 41403981
+  },
+  "sourceUrl": "https://doi.org/10.1002/ccr3.71679",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12703008/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12703008.1/CCR3-13-e71679-g004.jpg",
+  "figure": "FIGURE 1",
+  "panel": "A,B",
+  "originalCaption": "Initial presentation of skin lesions, characterized by erythematous plaques (A) and papules (B), predominantly localized to the dorsal region, along with an ulcerated lesion around the ankle (C).",
+  "originalPixels": [
+   709,
+   327
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    496,
+    327
+   ],
+   "size": [
+    496,
+    327
+   ]
+  },
+  "shows": "Sırtta eritemli plak ve papüller",
+  "limitations": "Yazılı onam olgu yayını için",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "A written informed consent was obtained from the patient to publish this case report in accordance with the journal's patient consent policy."
+  },
+  "duplicateCheck": {
+   "sha256": "2c33880ad2f32bb810ddd05f8e7875f5fdba3b1a26d687c2d37dafc320723d12",
+   "phashFigure": "dadbb542b14691cc",
+   "phashCrop": "e38cb649f41ba5d0",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-046",
+  "consultation": "sim-882",
+  "role": "related",
+  "type": "clinical",
+  "patientGroup": "S033",
+  "publication": {
+   "title": "Adult autoimmune enteropathy presenting initially with acquired Acrodermatitis Enteropathica: a case report",
+   "authors": [
+    "Lie Erina",
+    "Sung Sarah",
+    "Yang Steven Hoseong"
+   ],
+   "journal": "BMC Dermatology",
+   "year": 2017,
+   "doi": "10.1186/s12895-017-0059-4",
+   "pmcid": "PMC5437591",
+   "pmid": 28521835
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12895-017-0059-4",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5437591/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5437591.1/12895_2017_59_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": "a,c",
+  "originalCaption": "Acquired acrodermatitis enteropathica – Day 2 of admission. Legend: Desquamative erythematous patches with edema involving bilateral lower extremities (a) and plantar feet (b). Erythema with subtle desquamation on bilateral palmar hands (c). Ulceration and satellite erosions in the lumbosacral, perianal, and perineal region (d)",
+  "originalPixels": [
+   472,
+   331
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    472,
+    166
+   ],
+   "size": [
+    472,
+    166
+   ]
+  },
+  "shows": "Erişkinde edinsel çinko eksikliği: bacak ve avuçta soyulan eritem",
+  "limitations": "Erişkin, vakadaki bebekle aynı grup değil. Perianal panel çıkarıldı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case report and accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "fda5d18efc30b80946fa3aa8d3e46e94ed1ba2e3a23ee7ff14052c3546f3f3fe",
+   "phashFigure": "ab26d8f1fb2063c4",
+   "phashCrop": "a2c4f0e2c706c73f",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-047",
+  "consultation": "sim-882",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S034",
+  "publication": {
+   "title": "Case report: Acrodermatitis enteropathica result from a novel SLC39A4 gene mutation",
+   "authors": [
+    "Hua Wenjing",
+    "Zou Jialin",
+    "Zhuang Yuan",
+    "Zhou Taiguang"
+   ],
+   "journal": "Frontiers in Pediatrics",
+   "year": 2022,
+   "doi": "10.3389/fped.2022.972030",
+   "pmcid": "PMC9720256",
+   "pmid": 36479285
+  },
+  "sourceUrl": "https://doi.org/10.3389/fped.2022.972030",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9720256/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9720256.1/fped-10-972030-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "B",
+  "originalCaption": "(A–C) Clinical photos of the AE patient before treatment: (A) the rashes over perioral area. (B,C) The rashes on hands and feet.",
+  "originalPixels": [
+   762,
+   953
+  ],
+  "crop": {
+   "pixels": [
+    381,
+    0,
+    762,
+    467
+   ],
+   "size": [
+    381,
+    467
+   ]
+  },
+  "shows": "Çocuk ellerinde keskin sınırlı, kabuklu eritem",
+  "limitations": "Kalıtsal form, çocuk hasta. Yüz paneli çıkarıldı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent to participate in this study was provided by the participants’ legal guardian/next of kin, for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "c12f081bf519904a91fcfe93c9b1dc9807f07e5ccecbf954cc13891b7c9f9020",
+   "phashFigure": "ad1e11e399b26966",
+   "phashCrop": "af6ec023da283da9",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-048",
+  "consultation": "sim-882",
+  "role": "related",
+  "type": "clinical",
+  "patientGroup": "S035",
+  "publication": {
+   "title": "Oral adverse events due to zinc deficiency after pancreaticoduodenectomy requiring continuous intravenous zinc supplementation: a case report and literature review",
+   "authors": [
+    "Hata Hironobu",
+    "Ota Yojiro",
+    "Uesaka Katsuhiko",
+    "Yamazaki Yutaka",
+    "Murata Tsubasa",
+    "Murai Chika",
+    "Yoshikawa Kazuhito",
+    "Imamachi Kenji",
+    "Yurikusa Takashi",
+    "Kitagawa Yoshimasa"
+   ],
+   "journal": "BMC Oral Health",
+   "year": 2022,
+   "doi": "10.1186/s12903-022-02088-3",
+   "pmcid": "PMC8895859",
+   "pmid": 35241043
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12903-022-02088-3",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8895859/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8895859.1/12903_2022_2088_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": "b",
+  "originalCaption": "a Glossitis with atrophy of the lingual papillae and erythema. b Picture of the bilateral thumbs showing acrodermatitis enteropathica-like eruption and abnormal keratinization. c Picture showing improved atrophy of the lingual papillae as a result of proper zinc supplementation, but refractory angular cheilitis",
+  "originalPixels": [
+   1959,
+   545
+  ],
+  "crop": {
+   "pixels": [
+    656,
+    0,
+    1303,
+    545
+   ],
+   "size": [
+    647,
+    545
+   ]
+  },
+  "shows": "Parmak uçlarında akrodermatit benzeri döküntü",
+  "limitations": "Erişkin, pankreas ameliyatı sonrası",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient’s next of kin for publication of this case report and any accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "b8b52c8970428f17f16afaacf2bd7680713cf51ef4ac27047fbea73a9211898e",
+   "phashFigure": "ac8b67ad24b5b48c",
+   "phashCrop": "c3bc47106e8a2fcb",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-049",
+  "consultation": "sim-882",
+  "role": "related",
+  "type": "histology",
+  "patientGroup": "S036",
+  "publication": {
+   "title": "Acrodermatitis dysmetabolica with concomitant acquired acrodermatitis enteropathica in a patient with maple syrup urine disease",
+   "authors": [
+    "Santaliz-Ruiz Luis E.",
+    "Marrero-Pérez Angélica C.",
+    "Sánchez-Pont Julio",
+    "Nevárez-Pomales Oscar"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2023.12.009",
+   "pmcid": "PMC10847671",
+   "pmid": 38333677
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2023.12.009",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10847671/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10847671.1/gr3.jpg",
+  "figure": "Fig 3",
+  "panel": null,
+  "originalCaption": "Histopathologic findings in acrodermatitis dysmetabolica and acquired acrodermatitis enteropathica. Hematoxylin-eosin–stained section of skin biopsy taken from the scaly plaques on the neck shows psoriasiform epidermal hyperplasia with the classical finding of keratinocyte pallor in the upper epidermal layer. (Hematoxylin-eosin stain; original magnification: ×10).",
+  "originalPixels": [
+   764,
+   530
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    764,
+    530
+   ],
+   "size": [
+    764,
+    530
+   ]
+  },
+  "shows": "H&E: psoriaziform hiperplazi, üst epidermiste solukluk",
+  "limitations": "İki eksiklik tablosu birlikte",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "8545749354de3b812943e177b8a51b49d30b4e8f8c24d7c6387c934f2b85ecd1",
+   "phashFigure": "8e3af1d5c60ee8a1",
+   "phashCrop": "8e3af1d5c60ee8a1",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-050",
+  "consultation": "sim-883",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S037",
+  "publication": {
+   "title": "Eruptive xanthoma as a warning sign of uncontrolled hypertriglyceridemia presenting with acute pancreatitis and uncontrolled type II diabetes mellitus: A case report",
+   "authors": [
+    "Shrestha Ankit",
+    "Bam Prabin Kumar",
+    "Pandit Aakash",
+    "Shrestha Hari",
+    "Koirala Melisha"
+   ],
+   "journal": "Clinical Case Reports",
+   "year": 2024,
+   "doi": "10.1002/ccr3.8926",
+   "pmcid": "PMC11111605",
+   "pmid": 38799544
+  },
+  "sourceUrl": "https://doi.org/10.1002/ccr3.8926",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11111605/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11111605.1/CCR3-12-e8926-g003.jpg",
+  "figure": "FIGURE 1",
+  "panel": "A,B",
+  "originalCaption": "Xanthomatous eruptions on extensor surface of the arms (A); Xanthomatous eruptions on thigh (B).",
+  "originalPixels": [
+   661,
+   664
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    661,
+    664
+   ],
+   "size": [
+    661,
+    664
+   ]
+  },
+  "shows": "Ekstremitelerde dağınık sarımsı papüller",
+  "limitations": "Yazılı onam olgu yayını için, tek gerçek erüptif ksantom adayı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent was obtained from the patient to publish this report in accordance with the journal's patient consent policy."
+  },
+  "duplicateCheck": {
+   "sha256": "194b1b8d7c4f01c54b92e8709d08c012477a4ea030f2dcaac84759f21719e1ff",
+   "phashFigure": "97a088538cf666de",
+   "phashCrop": "97a088538cf666de",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-051",
+  "consultation": "sim-883",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S037",
+  "publication": {
+   "title": "Eruptive xanthoma as a warning sign of uncontrolled hypertriglyceridemia presenting with acute pancreatitis and uncontrolled type II diabetes mellitus: A case report",
+   "authors": [
+    "Shrestha Ankit",
+    "Bam Prabin Kumar",
+    "Pandit Aakash",
+    "Shrestha Hari",
+    "Koirala Melisha"
+   ],
+   "journal": "Clinical Case Reports",
+   "year": 2024,
+   "doi": "10.1002/ccr3.8926",
+   "pmcid": "PMC11111605",
+   "pmid": 38799544
+  },
+  "sourceUrl": "https://doi.org/10.1002/ccr3.8926",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11111605/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11111605.1/CCR3-12-e8926-g002.jpg",
+  "figure": "FIGURE 2",
+  "panel": null,
+  "originalCaption": "Microscopic image of the skin punch biopsy.",
+  "originalPixels": [
+   661,
+   662
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    661,
+    662
+   ],
+   "size": [
+    661,
+    662
+   ]
+  },
+  "shows": "H&E: dermiste köpüklü histiyositler",
+  "limitations": "Açıklama çok kısa, hekim bakmalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent was obtained from the patient to publish this report in accordance with the journal's patient consent policy."
+  },
+  "duplicateCheck": {
+   "sha256": "d3d693604e38bfe5fc79dc748bf9ee4dfb2958aaec6756e11de41f6adef11ea7",
+   "phashFigure": "ab3cf5c2d08e86f0",
+   "phashCrop": "ab3cf5c2d08e86f0",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-052",
+  "consultation": "sim-883",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S038",
+  "publication": {
+   "title": "Atypical primary biliary cholangitis results in vanishing bile duct syndrome with cutaneous xanthomas: a case report",
+   "authors": [
+    "Jia Yuebo",
+    "Liu Lin",
+    "Deng Baocheng",
+    "Huang Yu",
+    "Zhao Jiaqi",
+    "Bai Guang"
+   ],
+   "journal": "Diagnostic Pathology",
+   "year": 2022,
+   "doi": "10.1186/s13000-022-01228-1",
+   "pmcid": "PMC9252035",
+   "pmid": 35787279
+  },
+  "sourceUrl": "https://doi.org/10.1186/s13000-022-01228-1",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9252035/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9252035.1/13000_2022_1228_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": null,
+  "originalCaption": "Numerous xanthomas in the patient. Histopathological assessment of a subcutaneous nodule from the elbow joint revealed that it was xanthoma",
+  "originalPixels": [
+   596,
+   438
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    596,
+    438
+   ],
+   "size": [
+    596,
+    438
+   ]
+  },
+  "shows": "Dirsekte tuberöz ksantom, primer biliyer kolanjitte",
+  "limitations": "Başka lipid bozukluğu, ayırıcı tanı için",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the patient for publication of this case report and any accompanying images."
+  },
+  "duplicateCheck": {
+   "sha256": "112d2cacc5fba0a809107703b223dbaee174b8ead6549dabf6e1ea2eb4549d38",
+   "phashFigure": "c1c2953864d9769f",
+   "phashCrop": "c1c2953864d9769f",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-053",
+  "consultation": "sim-883",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S039",
+  "publication": {
+   "title": "Hemosiderotic diffuse normolipemic plane xanthoma presented with skin hyperpigmentation",
+   "authors": [
+    "Permpornsakul Wanwarang",
+    "Rattanakaemakorn Ploysyne",
+    "Triyangkulsri Korn"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.06.039",
+   "pmcid": "PMC11421341",
+   "pmid": 39319192
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.06.039",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11421341/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11421341.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": null,
+  "originalCaption": "A 67-year-old man with generalized yellowish discoloration with overlying hyperpigmented macules and patches on the trunk and all extremities.",
+  "originalPixels": [
+   711,
+   610
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    711,
+    610
+   ],
+   "size": [
+    711,
+    610
+   ]
+  },
+  "shows": "Normolipemik yaygın düz ksantom",
+  "limitations": "Gövdenin tümü görünüyor, hemosiderin nedeniyle koyu",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "da60627a9a3cbf749685871ece1f4bc96167a7c73bd47eeadb09eb6e43d7b016",
+   "phashFigure": "e3a337db131ca11c",
+   "phashCrop": "e3a337db131ca11c",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-054",
+  "consultation": "sim-884",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S040",
+  "publication": {
+   "title": "Bullae and pigmentary skin changes revealing AL amyloidosis: A case report",
+   "authors": [
+    "Mubarak Sara",
+    "AlKandari Danah I.",
+    "AlEnezi Hayam",
+    "Mosbeh Al-Sadat",
+    "AlKandari Mohammad J.",
+    "AlHendi Fatmah"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2026,
+   "doi": "10.1016/j.jdcr.2026.06.028",
+   "pmcid": "PMC13450544",
+   "pmid": 42569651
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.06.028",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450544/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13450544.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": "A",
+  "originalCaption": "Hyperpigmented macules, hypopigmented macules and patches with a tense hemorrhagic blister, crusts and excoriations on the right shin (A). Macroglossia with tooth indentations along the lateral border of the tongue (B).",
+  "originalPixels": [
+   711,
+   465
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    348,
+    465
+   ],
+   "size": [
+    348,
+    465
+   ]
+  },
+  "shows": "AL amiloidozda bacakta hemorajik bül, koyu ve açık lekeler",
+  "limitations": "Yüz paneli çıkarıldı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written informed consent from the patient for her photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "d2f3d06d6981c76f878c71a39a5c7486c39c27adbd4097651ab0689c7e1a609a",
+   "phashFigure": "f4b31d45148eca7a",
+   "phashCrop": "cd5f273040b183fb",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-055",
+  "consultation": "sim-884",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S040",
+  "publication": {
+   "title": "Bullae and pigmentary skin changes revealing AL amyloidosis: A case report",
+   "authors": [
+    "Mubarak Sara",
+    "AlKandari Danah I.",
+    "AlEnezi Hayam",
+    "Mosbeh Al-Sadat",
+    "AlKandari Mohammad J.",
+    "AlHendi Fatmah"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2026,
+   "doi": "10.1016/j.jdcr.2026.06.028",
+   "pmcid": "PMC13450544",
+   "pmid": 42569651
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.06.028",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450544/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13450544.1/gr3.jpg",
+  "figure": "Fig 3",
+  "panel": "A,B",
+  "originalCaption": "Biopsy from a hyperpigmented macule. A, Epidermal atrophy, increased melanin deposition within the basal layer (black arrow), and sparse superficial perivascular lymphohistiocytic inflammatory infiltrate (orange arrow) (H&E, 10×). B, Increased basal pigmentation and amyloid deposits in papillary dermis (purple arrow) (Congo red stain, 20×).",
+  "originalPixels": [
+   711,
+   555
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    711,
+    555
+   ],
+   "size": [
+    711,
+    555
+   ]
+  },
+  "shows": "H&E ve Kongo kırmızısı: papiller dermiste birikim",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written informed consent from the patient for her photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "2dcd729a212d07f09302de18cd8b71adacac8dda064abfccf5d29c0857927a34",
+   "phashFigure": "cc7d92bbf4603710",
+   "phashCrop": "cc7d92bbf4603710",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-056",
+  "consultation": "sim-884",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S040",
+  "publication": {
+   "title": "Bullae and pigmentary skin changes revealing AL amyloidosis: A case report",
+   "authors": [
+    "Mubarak Sara",
+    "AlKandari Danah I.",
+    "AlEnezi Hayam",
+    "Mosbeh Al-Sadat",
+    "AlKandari Mohammad J.",
+    "AlHendi Fatmah"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2026,
+   "doi": "10.1016/j.jdcr.2026.06.028",
+   "pmcid": "PMC13450544",
+   "pmid": 42569651
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.06.028",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450544/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13450544.1/gr4.jpg",
+  "figure": "Fig 4",
+  "panel": "A-C",
+  "originalCaption": "Tongue biopsy demonstrated extracellular deposition of amorphous, eosinophilic, acellular material within the lamina propria, skeletal muscle, and around small blood vessels (A,blue circles) (B,blue arrows). Congo red stain demonstrated apple-green birefringence under polarized light microscopy (C).",
+  "originalPixels": [
+   719,
+   311
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    719,
+    311
+   ],
+   "size": [
+    719,
+    311
+   ]
+  },
+  "shows": "Dil biyopsisi: polarize ışıkta elma yeşili parıltı",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written informed consent from the patient for her photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "371d8109b6db7ab9d8d1ece0d985a218a8e367b5ef1bb746afe8942dc898fd31",
+   "phashFigure": "db0ef82e15878387",
+   "phashCrop": "db0ef82e15878387",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-057",
+  "consultation": "sim-884",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S041",
+  "publication": {
+   "title": "Case Report: Diagnosis of Primary Cutaneous Amyloidosis Using Dermoscopy and Reflectance Confocal Microscopy",
+   "authors": [
+    "Wang Xiuli",
+    "Wang Hui",
+    "Zhong Zhenyu",
+    "Zheng Liyun",
+    "Wang Yifan",
+    "Guo Ze",
+    "Li Hui",
+    "Gao Min"
+   ],
+   "journal": "Frontiers in Medicine",
+   "year": 2021,
+   "doi": "10.3389/fmed.2020.619907",
+   "pmcid": "PMC7859258",
+   "pmid": 33553215
+  },
+  "sourceUrl": "https://doi.org/10.3389/fmed.2020.619907",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7859258/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7859258.1/fmed-07-619907-g0001.jpg",
+  "figure": "Figure 1",
+  "panel": "a,b",
+  "originalCaption": "(a) Clinical features: macular hyperpigmentation in a rippling pattern and hyperkeratotic brownish papules. (b) Under dermoscopic: irregular brownish macules with brown centers surrounded by hyperpigmented blotches, whitish scar-like center encircled by brownish hyperpigmented patches. (c,d) Under RCM: hyperkeratosis, melanin deposition in the basal layer, highly refractive structures inside the enlarged papillary de",
+  "originalPixels": [
+   708,
+   853
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    708,
+    235
+   ],
+   "size": [
+    708,
+    235
+   ]
+  },
+  "shows": "Primer kutanöz amiloidoz: dalgalı pigmentasyon ve dermoskopi",
+  "limitations": "Yalnız deriyle sınırlı form",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "8149a36c1ff2ea1f8060da6ad456bfc24956cd99bf5f17f0b0f9d41eb5212293",
+   "phashFigure": "a83bb1d64ec96266",
+   "phashCrop": "b1c0c43bc2fd3be0",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-058",
+  "consultation": "sim-885",
+  "role": "target",
+  "type": "em",
+  "patientGroup": "S042",
+  "publication": {
+   "title": "Case Report: Concurrent Fabry disease, IgA nephropathy and undifferentiated connective tissue disease in a female with normal enzyme activity",
+   "authors": [
+    "Cui Aoteng",
+    "Ma Sichao",
+    "Sun Tingting",
+    "Chang Mingxin",
+    "Lu Sirui",
+    "Fu Shaojie",
+    "Xu Hongzhao"
+   ],
+   "journal": "Frontiers in Immunology",
+   "year": 2026,
+   "doi": "10.3389/fimmu.2026.1945437",
+   "pmcid": "PMC13627442",
+   "pmid": 42824490
+  },
+  "sourceUrl": "https://doi.org/10.3389/fimmu.2026.1945437",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627442/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13627442.1/fimmu-17-1945437-g001.webp",
+  "figure": "Figure 1",
+  "panel": "b",
+  "originalCaption": "Renal pathological findings. (a) Electron microscopy shows mesangial electron-dense deposits (red arrows) and diffuse podocyte foot process effacement (yellow arrow), consistent with IgA nephropathy. (b) Abundant lamellated zebra bodies (blue arrow) and multilayered myelin-like glycosphingolipid inclusions (black arrow) within podocytes, pathognomonic for Fabry nephropathy. Scale bars: 2 μm.",
+  "originalPixels": [
+   1600,
+   590
+  ],
+  "crop": {
+   "pixels": [
+    800,
+    0,
+    1600,
+    590
+   ],
+   "size": [
+    800,
+    590
+   ]
+  },
+  "shows": "Fabry, böbrek elektron mikroskopisi: zebra cisimcikleri",
+  "limitations": "Deri değil. Aynı hastada IgA nefropatisi de var",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "06d7cbfd35edc4d14c39b6b806880b524c0289f98c995e2bba1ae8d908dfec5d",
+   "phashFigure": "8d349bebb948ac92",
+   "phashCrop": "be99cd20a27339cc",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-059",
+  "consultation": "sim-885",
+  "role": "mimic",
+  "type": "dermoscopy",
+  "patientGroup": "S043",
+  "publication": {
+   "title": "Halo angiokeratoma",
+   "authors": [
+    "AlJasser Mohammed Ibrahim"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.06.010",
+   "pmcid": "PMC11437241",
+   "pmid": 39345277
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.06.010",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11437241/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11437241.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": "A,B",
+  "originalCaption": "Halo angiokeratoma. A, Depigmented halo around a 1 × 0.5-cm dark red plaque on the right flank. B, Dermatoscopic examination shows multiple red-to-purple lacunae and whitish veil (DermLite DL4; original magnification: ×10). Small peripheral focal areas of pigmentation can be seen (arrows).",
+  "originalPixels": [
+   711,
+   254
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    711,
+    254
+   ],
+   "size": [
+    711,
+    254
+   ]
+  },
+  "shows": "Tek anjiyokeratom ve dermoskopide kırmızı mor lakünler",
+  "limitations": "Halo varyantı, Fabry değil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "f6e302eb3c5a6939f912b7db763c0e3dcc6147da0979b57e7d285c3fca96ff50",
+   "phashFigure": "b3aab69548836b5a",
+   "phashCrop": "b3aab69548836b5a",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-060",
+  "consultation": "sim-885",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S044",
+  "publication": {
+   "title": "Acquired angiokeratoma circumscriptum with spider configuration and spontaneous regression",
+   "authors": [
+    "Yunoki Marina",
+    "Kondo Shumpei",
+    "Otsuka Masaki",
+    "Tokura Yoshiki"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2025,
+   "doi": "10.1016/j.jdcr.2025.06.032",
+   "pmcid": "PMC12329546",
+   "pmid": 40787061
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.06.032",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12329546/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12329546.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": "A,B",
+  "originalCaption": "Clinical appearance. Irregularly shaped, red to dark-brown plaque (A), with reticular telangiectatic vessels, radiating outward (B). C, Spontaneously regressed lesion.",
+  "originalPixels": [
+   711,
+   280
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    469,
+    280
+   ],
+   "size": [
+    469,
+    280
+   ]
+  },
+  "shows": "Edinsel sınırlı anjiyokeratom",
+  "limitations": "Fabry değil, tek bölge",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "7be9d56a3c10985dfec36f26ec6a472a3024e815f4966902de463b20a174a76c",
+   "phashFigure": "f7f6cc9fce006420",
+   "phashCrop": "fdc8979d92075261",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-061",
+  "consultation": "sim-885",
+  "role": "mimic",
+  "type": "histology",
+  "patientGroup": "S044",
+  "publication": {
+   "title": "Acquired angiokeratoma circumscriptum with spider configuration and spontaneous regression",
+   "authors": [
+    "Yunoki Marina",
+    "Kondo Shumpei",
+    "Otsuka Masaki",
+    "Tokura Yoshiki"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2025,
+   "doi": "10.1016/j.jdcr.2025.06.032",
+   "pmcid": "PMC12329546",
+   "pmid": 40787061
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.06.032",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12329546/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12329546.1/gr2.jpg",
+  "figure": "Fig 2",
+  "panel": "A,B",
+  "originalCaption": "Histopathological findings. Ectatic capillaries in the papillary dermis beneath the epidermis (A), and highly dilated subepidermal vessels lined by flattened endothelial cells (B). Hematoxylin-eosin stain.",
+  "originalPixels": [
+   759,
+   474
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    759,
+    474
+   ],
+   "size": [
+    759,
+    474
+   ]
+  },
+  "shows": "H&E: papiller dermiste genişlemiş kapillerler",
+  "limitations": "Histoloji Fabry ile ayırt ettirmez",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors obtained written consent from patients for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "4495683d0434d28cacf9a4964aa34ac7b2cd16249f9c1466dc7b580ac920a502",
+   "phashFigure": "91ed5c940ac6761f",
+   "phashCrop": "91ed5c940ac6761f",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-062",
+  "consultation": "sim-886",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S045",
+  "publication": {
+   "title": "Challenges in the Diagnosis of Cutaneous Mastocytosis",
+   "authors": [
+    "Brockow Knut",
+    "Bent Rebekka Karolin",
+    "Schneider Simon",
+    "Spies Sophie",
+    "Kranen Katja",
+    "Hindelang Benedikt",
+    "Kurgyis Zsuzsanna",
+    "Broesby-Olsen Sigurd",
+    "Biedermann Tilo",
+    "Grattan Clive E."
+   ],
+   "journal": "Diagnostics",
+   "year": 2024,
+   "doi": "10.3390/diagnostics14020161",
+   "pmcid": "PMC10814739",
+   "pmid": 38248039
+  },
+  "sourceUrl": "https://doi.org/10.3390/diagnostics14020161",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814739/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10814739.1/diagnostics-14-00161-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "c",
+  "originalCaption": "(a) Multiple disseminated asymmetric sharply defined flat red-brown macules in a child with childhood maculopapular cutaneous mastocytosis (MPCM). (b) Skin lesions may also be few or numerous with different sizes and shapes. A child with multiple disseminated light-brown plaques is shown as a presentation of MPCM. (c) Disseminated small red-brown macules or slightly elevated papules on the thigh typical for adult-ons",
+  "originalPixels": [
+   714,
+   333
+  ],
+  "crop": {
+   "pixels": [
+    361,
+    117,
+    539,
+    333
+   ],
+   "size": [
+    178,
+    216
+   ]
+  },
+  "shows": "Dağınık kızıl kahverengi maküller",
+  "limitations": "Çok hastalı şekil, hasta ayrı ayrı belirtilmeli",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent has been obtained from the patients to publish this paper."
+  },
+  "duplicateCheck": {
+   "sha256": "c41568be468ab19a1b9009c892d8a436bb224245a03a88468b202b156808a8a9",
+   "phashFigure": "ae513960f81f981f",
+   "phashCrop": "c2a5ea54f85abd42",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-063",
+  "consultation": "sim-886",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S045",
+  "publication": {
+   "title": "Challenges in the Diagnosis of Cutaneous Mastocytosis",
+   "authors": [
+    "Brockow Knut",
+    "Bent Rebekka Karolin",
+    "Schneider Simon",
+    "Spies Sophie",
+    "Kranen Katja",
+    "Hindelang Benedikt",
+    "Kurgyis Zsuzsanna",
+    "Broesby-Olsen Sigurd",
+    "Biedermann Tilo",
+    "Grattan Clive E."
+   ],
+   "journal": "Diagnostics",
+   "year": 2024,
+   "doi": "10.3390/diagnostics14020161",
+   "pmcid": "PMC10814739",
+   "pmid": 38248039
+  },
+  "sourceUrl": "https://doi.org/10.3390/diagnostics14020161",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814739/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10814739.1/diagnostics-14-00161-g002.jpg",
+  "figure": "Figure 2",
+  "panel": "a,b",
+  "originalCaption": "Less typical presentations of cutaneous mastocytosis (CM) and differential diagnosis. (a) Macular red-brown skin lesions may be few in number, sometimes even fewer than shown in this picture, which may be easily overlooked. This form has been called “occult CM”. (b) Lesions can be less pigmented or not pigmented and red, which, together with a matted telangiectatic appearance, has formerly been called telangiectasia ",
+  "originalPixels": [
+   712,
+   243
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    356,
+    243
+   ],
+   "size": [
+    356,
+    243
+   ]
+  },
+  "shows": "Az sayıda veya soluk makülle giden form",
+  "limitations": "Çok hastalı şekil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent has been obtained from the patients to publish this paper."
+  },
+  "duplicateCheck": {
+   "sha256": "6e05d368b1e6a22909d0aea6d1e74fbed31d3a73933b4cb8b3859b96740953e7",
+   "phashFigure": "e4f3042c9e9a8e9b",
+   "phashCrop": "c6dc0323b3a3b333",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-064",
+  "consultation": "sim-886",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S045",
+  "publication": {
+   "title": "Challenges in the Diagnosis of Cutaneous Mastocytosis",
+   "authors": [
+    "Brockow Knut",
+    "Bent Rebekka Karolin",
+    "Schneider Simon",
+    "Spies Sophie",
+    "Kranen Katja",
+    "Hindelang Benedikt",
+    "Kurgyis Zsuzsanna",
+    "Broesby-Olsen Sigurd",
+    "Biedermann Tilo",
+    "Grattan Clive E."
+   ],
+   "journal": "Diagnostics",
+   "year": 2024,
+   "doi": "10.3390/diagnostics14020161",
+   "pmcid": "PMC10814739",
+   "pmid": 38248039
+  },
+  "sourceUrl": "https://doi.org/10.3390/diagnostics14020161",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814739/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10814739.1/diagnostics-14-00161-g003.jpg",
+  "figure": "Figure 3",
+  "panel": "a-c",
+  "originalCaption": "Histopathology of a lesion from a patient with cutaneous mastocytosis may be diagnostic because of (a) a high number of mast cells in the dermis, but it may also be nondiagnostic, (b) showing not significantly increased mast cell numbers in comparison to (c) a control patient with atopic dermatitis and may require further criteria to be looked at. Tryptase stains at 40×.",
+  "originalPixels": [
+   763,
+   211
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    763,
+    211
+   ],
+   "size": [
+    763,
+    211
+   ]
+  },
+  "shows": "Mast hücre boyaması: yoğun, sınırda ve kontrol",
+  "limitations": "Ayırıcı öğretim için değerli",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent has been obtained from the patients to publish this paper."
+  },
+  "duplicateCheck": {
+   "sha256": "a1a6d01f2f68a56bd1d6551d9935a9edc210b35edaedd87e584ca798c6cf5361",
+   "phashFigure": "8cc1d9a4a70ae37e",
+   "phashCrop": "8cc1d9a4a70ae37e",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-065",
+  "consultation": "sim-886",
+  "role": "related",
+  "type": "clinical",
+  "patientGroup": "S046",
+  "publication": {
+   "title": "Case Report and Review of the Literature: Bullous Skin Eruption After the Booster-Dose of Influenza Vaccine in a Pediatric Patient With Polymorphic Maculopapular Cutaneous Mastocytosis",
+   "authors": [
+    "Sarcina Davide",
+    "Giovannini Mattia",
+    "Oranges Teresa",
+    "Barni Simona",
+    "Pedaci Fausto Andrea",
+    "Liccioli Giulia",
+    "Canessa Clementina",
+    "Sarti Lucrezia",
+    "Lodi Lorenzo",
+    "Filippeschi Cesare",
+    "Azzari Chiara",
+    "Ricci Silvia",
+    "Mori Francesca"
+   ],
+   "journal": "Frontiers in Immunology",
+   "year": 2021,
+   "doi": "10.3389/fimmu.2021.688364",
+   "pmcid": "PMC8322976",
+   "pmid": 34335590
+  },
+  "sourceUrl": "https://doi.org/10.3389/fimmu.2021.688364",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8322976/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8322976.1/fimmu-12-688364-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "A",
+  "originalCaption": "(A) Initial bullous skin eruption involving the back of the patient after 24 hours from the second dose of the influenza vaccine; (B) Bullous lesions presented on the left foot of the patient after 24 hours from the second dose of the influenza vaccine.",
+  "originalPixels": [
+   709,
+   470
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    354,
+    470
+   ],
+   "size": [
+    354,
+    470
+   ]
+  },
+  "shows": "Çocukta gövdede kahverengi plaklar",
+  "limitations": "Çocuk hasta, aşı sonrası bül olgusu",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the minor(s)’ legal guardian/next of kin for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "1ff8ddc2b2d2bfff1ce8402a4ecda877d9d5973c9fac9434c6d20d6e7030cc67",
+   "phashFigure": "d2fe908dcc8dc585",
+   "phashCrop": "d5ee602fb4b79090",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-066",
+  "consultation": "sim-887",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S047",
+  "publication": {
+   "title": "Scaling the side effects: A case of apalutamide-induced ichthyosis",
+   "authors": [
+    "Patel Aneri B.",
+    "Pham Christine T.",
+    "Smith Janellen"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2025,
+   "doi": "10.1016/j.jdcr.2025.06.001",
+   "pmcid": "PMC12328778",
+   "pmid": 40787052
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2025.06.001",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328778/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12328778.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": "A-D",
+  "originalCaption": "A-D, Fine, white scale appearing in a fish-scale pattern along with background erythema present on the bilateral legs (A), trunk (B), and around the umbilicus (C). D, Close-up image of the scale with some underlying hyperpigmentation of the skin.",
+  "originalPixels": [
+   777,
+   241
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    777,
+    241
+   ],
+   "size": [
+    777,
+    241
+   ]
+  },
+  "shows": "Apalutamide bağlı balık pulu görünümü",
+  "limitations": "İlaç nedenli, vakadaki lenfoma nedeniyle aynı değil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "6de3c4fbb67ff534a04902f6f0c32083ebe9f7fc910b12b96ae3bfcbee0c14bd",
+   "phashFigure": "da963bb4ec936424",
+   "phashCrop": "da963bb4ec936424",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-067",
+  "consultation": "sim-887",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S048",
+  "publication": {
+   "title": "Complex Dermatological Manifestations of Poorly Controlled Diabetes: A Case of Acquired Ichthyosis",
+   "authors": [
+    "Fathizadeh Sam",
+    "Woods Alexander D.",
+    "Escobar Saul Turcios",
+    "Tsoukas Maria"
+   ],
+   "journal": "Case Reports in Dermatological Medicine",
+   "year": 2026,
+   "doi": "10.1155/crdm/4532886",
+   "pmcid": "PMC12838225",
+   "pmid": 41608504
+  },
+  "sourceUrl": "https://doi.org/10.1155/crdm/4532886",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12838225/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12838225.1/CRDM-2026-4532886-g001.jpg",
+  "figure": "Figure FIGURE 1",
+  "panel": "a",
+  "originalCaption": "Irregularly arranged polygonal scales of varying thicknesses and interscale erythema over the anterior thighs (a) and scalp (b).",
+  "originalPixels": [
+   600,
+   319
+  ],
+  "crop": {
+   "pixels": [
+    12,
+    96,
+    294,
+    319
+   ],
+   "size": [
+    282,
+    223
+   ]
+  },
+  "shows": "Uylukta poligonal pullanma",
+  "limitations": "Diyabetle ilişkili. Kasık kırpılmıştır",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "The patient in this manuscript has given written informed consent to publication of their case details."
+  },
+  "duplicateCheck": {
+   "sha256": "27f71bb0b66db8dfb0454cc7ea067781123580451e71ed38cafcc545b127a841",
+   "phashFigure": "be6691c9c19cc1dc",
+   "phashCrop": "a7c2fa27c87d8924",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-068",
+  "consultation": "sim-887",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S048",
+  "publication": {
+   "title": "Complex Dermatological Manifestations of Poorly Controlled Diabetes: A Case of Acquired Ichthyosis",
+   "authors": [
+    "Fathizadeh Sam",
+    "Woods Alexander D.",
+    "Escobar Saul Turcios",
+    "Tsoukas Maria"
+   ],
+   "journal": "Case Reports in Dermatological Medicine",
+   "year": 2026,
+   "doi": "10.1155/crdm/4532886",
+   "pmcid": "PMC12838225",
+   "pmid": 41608504
+  },
+  "sourceUrl": "https://doi.org/10.1155/crdm/4532886",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12838225/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12838225.1/CRDM-2026-4532886-g002.jpg",
+  "figure": "Figure FIGURE 2",
+  "panel": null,
+  "originalCaption": "Epidermal atrophy, compact orthokeratosis, hypogranulosis, focal parakeratosis, mild spongiosis, and superficial perivascular lymphocytic inflammation, including numerous eosinophils (H & E, 50x).",
+  "originalPixels": [
+   600,
+   599
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    600,
+    599
+   ],
+   "size": [
+    600,
+    599
+   ]
+  },
+  "shows": "H&E: kompakt ortokeratoz, granüler tabaka azalmış",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "The patient in this manuscript has given written informed consent to publication of their case details."
+  },
+  "duplicateCheck": {
+   "sha256": "4da35f626d8d6f690653783a13f29417ba69ddc76218dc84e3215029aa4de063",
+   "phashFigure": "bb73f4ecc4a18185",
+   "phashCrop": "bb73f4ecc4a18185",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-069",
+  "consultation": "sim-888",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S049",
+  "publication": {
+   "title": "Baricitinib is potentially effective in the treatment of refractory livedoid vasculopathy",
+   "authors": [
+    "Han Yuyang",
+    "Tu Ping"
+   ],
+   "journal": "Frontiers in Immunology",
+   "year": 2022,
+   "doi": "10.3389/fimmu.2022.1008392",
+   "pmcid": "PMC9646531",
+   "pmid": 36389811
+  },
+  "sourceUrl": "https://doi.org/10.3389/fimmu.2022.1008392",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9646531/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9646531.1/fimmu-13-1008392-g002.jpg",
+  "figure": "Figure 2",
+  "panel": "A(1)",
+  "originalCaption": "Livedoid vasculopathy before (1) and after (2) baricitinib treatment in patients 2 (A), 5 (B), and 8 (C).",
+  "originalPixels": [
+   620,
+   973
+  ],
+  "crop": {
+   "pixels": [
+    12,
+    19,
+    304,
+    302
+   ],
+   "size": [
+    292,
+    283
+   ]
+  },
+  "shows": "Ayak bileğinde livedoid vaskülopati, tedavi öncesi",
+  "limitations": "Panel küçük, tedavi sonrası kullanılmamalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s), and minor(s)’ legal guardian/next of kin, for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "eb8c22eb1dcb4d943a6625649626bf6ef57f75bbe88c7d7aa787ab6dde204f33",
+   "phashFigure": "bd643731b0a2cc2f",
+   "phashCrop": "df4db427580bc41e",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-070",
+  "consultation": "sim-888",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S050",
+  "publication": {
+   "title": "Adalimumab in Treating Refractory Livedoid Vasculopathy",
+   "authors": [
+    "Huang Xiao-Wen",
+    "Zheng Huan-Xin",
+    "Wang Meng-Lei",
+    "He Wan-Mei",
+    "Feng Mei-Xin",
+    "Zeng Kang",
+    "Li Li"
+   ],
+   "journal": "Vaccines",
+   "year": 2022,
+   "doi": "10.3390/vaccines10040549",
+   "pmcid": "PMC9026708",
+   "pmid": 35455298
+  },
+  "sourceUrl": "https://doi.org/10.3390/vaccines10040549",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9026708/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9026708.1/vaccines-10-00549-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "sol",
+  "originalCaption": "Clinical images of patient 1 before and 4 months after adalimumab treatment.",
+  "originalPixels": [
+   719,
+   413
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    352,
+    413
+   ],
+   "size": [
+    352,
+    413
+   ]
+  },
+  "shows": "Ayak sırtında kabuklu ülserler, livedo",
+  "limitations": "Yazılı onam yayın için. Tedavi öncesi panel",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent has been obtained from the patient(s) to publish this paper."
+  },
+  "duplicateCheck": {
+   "sha256": "b68890456391ddf006393fc2bb6ed05100227d8405808a5789ec8ba0e0aa1dc2",
+   "phashFigure": "ef46c901c5bd072d",
+   "phashCrop": "fab48c1bbc701a36",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-071",
+  "consultation": "sim-888",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S050",
+  "publication": {
+   "title": "Adalimumab in Treating Refractory Livedoid Vasculopathy",
+   "authors": [
+    "Huang Xiao-Wen",
+    "Zheng Huan-Xin",
+    "Wang Meng-Lei",
+    "He Wan-Mei",
+    "Feng Mei-Xin",
+    "Zeng Kang",
+    "Li Li"
+   ],
+   "journal": "Vaccines",
+   "year": 2022,
+   "doi": "10.3390/vaccines10040549",
+   "pmcid": "PMC9026708",
+   "pmid": 35455298
+  },
+  "sourceUrl": "https://doi.org/10.3390/vaccines10040549",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9026708/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9026708.1/vaccines-10-00549-g003.jpg",
+  "figure": "Figure 3",
+  "panel": "sol",
+  "originalCaption": "Clinical images of patient 3 before and 6 months after adalimumab treatment.",
+  "originalPixels": [
+   721,
+   346
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    353,
+    346
+   ],
+   "size": [
+    353,
+    346
+   ]
+  },
+  "shows": "Ayak bileklerinde ülser ve nedbe",
+  "limitations": "Başka hasta. Tedavi öncesi panel",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent has been obtained from the patient(s) to publish this paper."
+  },
+  "duplicateCheck": {
+   "sha256": "0b7883c535da94ccf7f8832ea141a6609657e217458f299c305ec5b4e289e117",
+   "phashFigure": "8b4dc2bc956ab4c5",
+   "phashCrop": "bdf991630e4da192",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-072",
+  "consultation": "sim-888",
+  "role": "target",
+  "type": "histology",
+  "patientGroup": "S050",
+  "publication": {
+   "title": "Adalimumab in Treating Refractory Livedoid Vasculopathy",
+   "authors": [
+    "Huang Xiao-Wen",
+    "Zheng Huan-Xin",
+    "Wang Meng-Lei",
+    "He Wan-Mei",
+    "Feng Mei-Xin",
+    "Zeng Kang",
+    "Li Li"
+   ],
+   "journal": "Vaccines",
+   "year": 2022,
+   "doi": "10.3390/vaccines10040549",
+   "pmcid": "PMC9026708",
+   "pmid": 35455298
+  },
+  "sourceUrl": "https://doi.org/10.3390/vaccines10040549",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9026708/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9026708.1/vaccines-10-00549-g004.jpg",
+  "figure": "Figure 4",
+  "panel": "1-3",
+  "originalCaption": "Skin biopsies of patients 1, 2 and 3.",
+  "originalPixels": [
+   745,
+   187
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    745,
+    187
+   ],
+   "size": [
+    745,
+    187
+   ]
+  },
+  "shows": "H&E: damar içinde trombüs",
+  "limitations": "Üç ayrı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consent has been obtained from the patient(s) to publish this paper."
+  },
+  "duplicateCheck": {
+   "sha256": "b522facb66379bbc6ea869828a9b0916f77ecf7234542aa2ea6d5778ed42447b",
+   "phashFigure": "e392d8f8df238c0a",
+   "phashCrop": "e392d8f8df238c0a",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-073",
+  "consultation": "sim-888",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S051",
+  "publication": {
+   "title": "Effective Treatment of Livedoid Vasculopathy With Oral Tofacitinib",
+   "authors": [
+    "Mansouri Parvin",
+    "Mozafari Nikoo"
+   ],
+   "journal": "Clinical Case Reports",
+   "year": 2025,
+   "doi": "10.1002/ccr3.70536",
+   "pmcid": "PMC12119902",
+   "pmid": 40443500
+  },
+  "sourceUrl": "https://doi.org/10.1002/ccr3.70536",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119902/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12119902.1/CCR3-13-e70536-g001.jpg",
+  "figure": "FIGURE 1",
+  "panel": "a",
+  "originalCaption": "(a) Purpuric and punched‐out ulcerating lesions accompanied by atrophic scarring, telangiectasia, hemosiderin deposits, and hyperpigmentation over dorsum of feet and medial and lateral malleolus. (b) Two months after treatment, lesions completely healed with scarring.",
+  "originalPixels": [
+   709,
+   266
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    354,
+    266
+   ],
+   "size": [
+    354,
+    266
+   ]
+  },
+  "shows": "Zımba deliği gibi ülserler ve atrofi blanş",
+  "limitations": "Yazılı onam olgu yayını için",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "The patient in this manuscript gave written informed consent for the publication of her case details."
+  },
+  "duplicateCheck": {
+   "sha256": "63d3b6b0046cb4a55cae9bc6c134ae2bea7b3900864c63ad9cfaa7ac322e33a5",
+   "phashFigure": "ac90e6979979119e",
+   "phashCrop": "aac1f8bf586a10a7",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-074",
+  "consultation": "sim-889",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S052",
+  "publication": {
+   "title": "A case series of Sneddon syndrome: clinical features, diagnostic workup, and literature review",
+   "authors": [
+    "Costa Filho Bruno Henrique Carneiro",
+    "Chy Victor Ting Po",
+    "Cavalcanti de Albuquerque João Augusto de Macedo",
+    "Arteiro Pedro Jatobá",
+    "Neves Davi Alexandre Soares",
+    "de Mélo Silva Júnior Mário Luciano",
+    "de Melo Eduardo Sousa"
+   ],
+   "journal": "BMC Neurology",
+   "year": 2025,
+   "doi": "10.1186/s12883-025-04335-w",
+   "pmcid": "PMC12821792",
+   "pmid": 41316009
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12883-025-04335-w",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12821792/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12821792.1/12883_2025_4335_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": null,
+  "originalCaption": "From Patient #1. Right: Purple and erythematous skin lesions, consistent with LR, are distributed on both thighs and knees, with irregular shapes and variable sizes. Larger confluent areas are present alongside smaller, more discrete patches. The increased concentration on the knees reflects the tendency for these lesions to develop in response to colder temperatures. Left: The same pattern of lesions can be seen on ",
+  "originalPixels": [
+   669,
+   439
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    669,
+    439
+   ],
+   "size": [
+    669,
+    439
+   ]
+  },
+  "shows": "Sneddon sendromunda uyluk ve kolda livedo",
+  "limitations": "Makale livedo retikülaris diyor, antikor durumu hekimce denetlenmeli",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent for publication of potentially identifiable data (including clinical details and images) was obtained from all individual participants."
+  },
+  "duplicateCheck": {
+   "sha256": "1f72c06ada76acac8af7be34afc7f14ff25ce9f62698904b0227a2ab8cc0129c",
+   "phashFigure": "e6e699f3c4310e89",
+   "phashCrop": "e6e699f3c4310e89",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-075",
+  "consultation": "sim-889",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S053",
+  "publication": {
+   "title": "Case Report: IVIG as a bridging strategy in high-risk antiphospholipid syndrome with infected cutaneous ulceration and thrombocytopenia",
+   "authors": [
+    "Khalili Aliaa",
+    "Deeb Nouraldeen",
+    "Deeb Salahaldeen",
+    "Ahmed Fares Sayed",
+    "Amro Younis Malik Younis",
+    "Altell Abdallah"
+   ],
+   "journal": "Frontiers in Immunology",
+   "year": 2026,
+   "doi": "10.3389/fimmu.2026.1867840",
+   "pmcid": "PMC13457379",
+   "pmid": 42582285
+  },
+  "sourceUrl": "https://doi.org/10.3389/fimmu.2026.1867840",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13457379/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13457379.1/fimmu-17-1867840-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "A,B",
+  "originalCaption": "Clinical progression of APS-associated cutaneous ulceration. Sequential photographs documenting the five-month clinical course from initial presentation through complete healing. (A) Early stage (Month 1): Small, painful ulcer with minimal surrounding erythema on the right anterior shin. (B) Active phase (Month 2): Multiple ulcers with characteristic necrotic centers and undermined, violaceous borders consistent with",
+  "originalPixels": [
+   661,
+   608
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    661,
+    286
+   ],
+   "size": [
+    661,
+    286
+   ]
+  },
+  "shows": "Antifosfolipid sendromunda baldır ülserleri",
+  "limitations": "Ülser, vakada yok. Yayın yazıları kırpılmalı",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "a20764bd94664ff9b0f36fca67e526dcc7843f027d8c9748872028db0e1ef3ff",
+   "phashFigure": "88283117f42b6f7e",
+   "phashCrop": "a9b4ee6fc602c6e0",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-076",
+  "consultation": "sim-889",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S054",
+  "publication": {
+   "title": "Livedo racemosa within a presentation of mycosis fungoides",
+   "authors": [
+    "Sanders Maggie",
+    "Chang Jungsoo",
+    "Hristov Alexandra C.",
+    "Bresler Scott C.",
+    "Runge John S.",
+    "Tejasvi Trilokraj"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2026,
+   "doi": "10.1016/j.jdcr.2026.10.001",
+   "pmcid": "PMC13781615",
+   "pmid": 43060878
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2026.10.001",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13781615/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13781615.1/gr1.webp",
+  "figure": "Fig 1",
+  "panel": "A",
+  "originalCaption": "Initial presentation with reticular livedoid patches on the legs (A), trunk (B), and upper extremities (C). Right arm with painless bruise-like plaques with secondary ulceration. Left arm not pictured, however similar rash was present.",
+  "originalPixels": [
+   1599,
+   676
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    520,
+    676
+   ],
+   "size": [
+    520,
+    676
+   ]
+  },
+  "shows": "Mikozis fungoides içinde livedo rasemoza",
+  "limitations": "Benzeri gösterir, damar tıkanıklığı değil",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: Written patient consent was obtained for the use of the patient's photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "9cc6e1a23aaa69838bfad83caff6ea72b0363bf248c2c58bfd351583af9c30ac",
+   "phashFigure": "f6ad9ed5ccc20d10",
+   "phashCrop": "fbef648686906b81",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-077",
+  "consultation": "sim-889",
+  "role": "mimic",
+  "type": "clinical",
+  "patientGroup": "S055",
+  "publication": {
+   "title": "Cytomegalovirus infection associated with livedo reticularis, erythromelalgia, and superficial venous thrombosis",
+   "authors": [
+    "Maredia Hasina",
+    "Link Jenny"
+   ],
+   "journal": "JAAD Case Reports",
+   "year": 2024,
+   "doi": "10.1016/j.jdcr.2024.05.003",
+   "pmcid": "PMC11254529",
+   "pmid": 39036622
+  },
+  "sourceUrl": "https://doi.org/10.1016/j.jdcr.2024.05.003",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11254529/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11254529.1/gr1.jpg",
+  "figure": "Fig 1",
+  "panel": "sol",
+  "originalCaption": "Over the posterior aspect of the upper arms and anterior aspect of the thighs bilaterally, there are violaceous, net-like patches consistent with livedo reticularis.",
+  "originalPixels": [
+   711,
+   294
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    270,
+    294
+   ],
+   "size": [
+    270,
+    294
+   ]
+  },
+  "shows": "Sitomegalovirüsle ilişkili livedo retikülaris",
+  "limitations": "Benzeri gösterir",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Patient consent: The authors attest that they have obtained written consent from patient/s, their legal guardian/s or person/s with legal authority, for their photographs and medical information to be published in print and online and with the understanding that this information may be publicly available."
+  },
+  "duplicateCheck": {
+   "sha256": "8441fed7afd00d89b2a45289a611c34a5653f0216c0abc9d93a7d573b1c9b9fb",
+   "phashFigure": "eb3d8562f07f0941",
+   "phashCrop": "cd519a83c9e45e93",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-078",
+  "consultation": "sim-890",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S056",
+  "publication": {
+   "title": "Schnitzler syndrome - a rare cause of chronic urticaria. Case report",
+   "authors": [
+    "Moos Łukasz",
+    "Kułakowska Aleksandra",
+    "Szydłowska Dorota",
+    "Chodak Weronika",
+    "Brzoza Zenon"
+   ],
+   "journal": "Oxford Medical Case Reports",
+   "year": 2025,
+   "doi": "10.1093/omcr/omaf118",
+   "pmcid": "PMC12296355",
+   "pmid": 40718535
+  },
+  "sourceUrl": "https://doi.org/10.1093/omcr/omaf118",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12296355/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12296355.1/omaf118f1.jpg",
+  "figure": "Figure 1",
+  "panel": null,
+  "originalCaption": "Patient’s skin at the admission.",
+  "originalPixels": [
+   670,
+   942
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    113,
+    670,
+    942
+   ],
+   "size": [
+    670,
+    829
+   ]
+  },
+  "shows": "Gövdede yassı ürtikeryal plaklar",
+  "limitations": "Meme başı görünüyor, erkek hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written for the report, pictures named separately",
+   "quote": "Informed consent was obtained from the patient to publish photographs."
+  },
+  "duplicateCheck": {
+   "sha256": "6bb5485e6c5a14c2507fde9e362fbfb78124ce5bf162043185f749574877642d",
+   "phashFigure": "a5a027f57f21ac15",
+   "phashCrop": "b5a027d47f43ea81",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-079",
+  "consultation": "sim-890",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S056",
+  "publication": {
+   "title": "Schnitzler syndrome - a rare cause of chronic urticaria. Case report",
+   "authors": [
+    "Moos Łukasz",
+    "Kułakowska Aleksandra",
+    "Szydłowska Dorota",
+    "Chodak Weronika",
+    "Brzoza Zenon"
+   ],
+   "journal": "Oxford Medical Case Reports",
+   "year": 2025,
+   "doi": "10.1093/omcr/omaf118",
+   "pmcid": "PMC12296355",
+   "pmid": 40718535
+  },
+  "sourceUrl": "https://doi.org/10.1093/omcr/omaf118",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12296355/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12296355.1/omaf118f2.jpg",
+  "figure": "Figure 2",
+  "panel": null,
+  "originalCaption": "Patient’s skin at the admission.",
+  "originalPixels": [
+   670,
+   941
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    670,
+    894
+   ],
+   "size": [
+    670,
+    894
+   ]
+  },
+  "shows": "Sırtta ürtikeryal plaklar",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written for the report, pictures named separately",
+   "quote": "Informed consent was obtained from the patient to publish photographs."
+  },
+  "duplicateCheck": {
+   "sha256": "406f046490e470399aaed49a702bbb29bfd9e4ed10e856683f1c748b1e2abe1b",
+   "phashFigure": "e489e70c71ab172e",
+   "phashCrop": "e681ee1c71070f1f",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-080",
+  "consultation": "sim-890",
+  "role": "target",
+  "type": "clinical",
+  "patientGroup": "S056",
+  "publication": {
+   "title": "Schnitzler syndrome - a rare cause of chronic urticaria. Case report",
+   "authors": [
+    "Moos Łukasz",
+    "Kułakowska Aleksandra",
+    "Szydłowska Dorota",
+    "Chodak Weronika",
+    "Brzoza Zenon"
+   ],
+   "journal": "Oxford Medical Case Reports",
+   "year": 2025,
+   "doi": "10.1093/omcr/omaf118",
+   "pmcid": "PMC12296355",
+   "pmid": 40718535
+  },
+  "sourceUrl": "https://doi.org/10.1093/omcr/omaf118",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12296355/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12296355.1/omaf118f3.jpg",
+  "figure": "Figure 3",
+  "panel": null,
+  "originalCaption": "Presence of wheals 24 h after contouring on the patient’s skin.",
+  "originalPixels": [
+   670,
+   939
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    670,
+    939
+   ],
+   "size": [
+    670,
+    939
+   ]
+  },
+  "shows": "Çevresi çizilen kabarıklık 24 saat sonra hâlâ yerinde",
+  "limitations": "Vakadaki 16 saat bulgusundan farklı, öğretimde açıkça söylenmeli",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written for the report, pictures named separately",
+   "quote": "Informed consent was obtained from the patient to publish photographs."
+  },
+  "duplicateCheck": {
+   "sha256": "0a1e71b2cff6422c18649c35a2111cdb0a5870b4c8e77569a64d645616d6870f",
+   "phashFigure": "d1557d42fe0a295a",
+   "phashCrop": "d1557d42fe0a295a",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-081",
+  "consultation": "sim-890",
+  "role": "related",
+  "type": "clinical",
+  "patientGroup": "S057",
+  "publication": {
+   "title": "Case report: Schnitzler-like syndrome without monoclonal gammopathy",
+   "authors": [
+    "Wesselmann Anna Sophie",
+    "Künstner Axel",
+    "Fähnrich Anke",
+    "Rose Christian",
+    "Lamprecht Peter",
+    "Busch Hauke",
+    "Ludwig Ralf J.",
+    "Recke Andreas"
+   ],
+   "journal": "Frontiers in Immunology",
+   "year": 2023,
+   "doi": "10.3389/fimmu.2023.1166620",
+   "pmcid": "PMC10097979",
+   "pmid": 37063861
+  },
+  "sourceUrl": "https://doi.org/10.3389/fimmu.2023.1166620",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10097979/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10097979.1/fimmu-14-1166620-g001.jpg",
+  "figure": "Figure 1",
+  "panel": "A,B",
+  "originalCaption": "Clinical picture and genetic analysis. (A, B), non-pruritic recurrent annular urticarial plaques on the extremities and on the trunk. (C), resolution of urticarial plaques within hours in response to anakinra. (D), Haematoxylin-eosin staining of a lesional skin biopsy shows a perivascular and interstitial neutrophilic infiltrate (arrows). (E), Magnification of panel (D) with neutrophils in the epithelium and excretor",
+  "originalPixels": [
+   763,
+   379
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    294,
+    167
+   ],
+   "size": [
+    294,
+    167
+   ]
+  },
+  "shows": "Kaşıntısız halkasal ürtikeryal plaklar",
+  "limitations": "Gammopati olmayan Schnitzler benzeri tablo",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, pictures named",
+   "quote": "Written informed consent was obtained from the individual(s) for the publication of any potentially identifiable images or data included in this article."
+  },
+  "duplicateCheck": {
+   "sha256": "29d4d52554c3be4213b405ffa334c08345b8234d2b3e57e62aa69a236bc0da15",
+   "phashFigure": "b230e0e32f29cfd2",
+   "phashCrop": "8184b38cdbafb18b",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-082",
+  "consultation": "sim-890",
+  "role": "related",
+  "type": "clinical",
+  "patientGroup": "S058",
+  "publication": {
+   "title": "A case of Schnitzler’s syndrome without monoclonal gammopathy successfully treated with canakinumab",
+   "authors": [
+    "Fujita Yuya",
+    "Asano Tomoyuki",
+    "Sakai Akira",
+    "Norikawa Natsumi",
+    "Yamamoto Toshiyuki",
+    "Matsumoto Haruki",
+    "Sato Shuzo",
+    "Temmoku Jumpei",
+    "Yashiro-Furuya Makiko",
+    "Matsuoka Naoki",
+    "Watanabe Hiroshi",
+    "Migita Kiyoshi"
+   ],
+   "journal": "BMC Musculoskeletal Disorders",
+   "year": 2021,
+   "doi": "10.1186/s12891-021-04120-z",
+   "pmcid": "PMC7941952",
+   "pmid": 33685423
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12891-021-04120-z",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7941952/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7941952.1/12891_2021_4120_Fig1_HTML.jpg",
+  "figure": "Fig. 1",
+  "panel": "a-1",
+  "originalCaption": "Cutaneous manifestation. Cutaneous manifestation at diagnosis. The urticarial recurrent rash was shown in body trunk (a-1) and femurs (b-1). The urticarial rash was disappeared after administration of canakinumab (a-2 and b-2)",
+  "originalPixels": [
+   709,
+   515
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    15,
+    354,
+    242
+   ],
+   "size": [
+    354,
+    227
+   ]
+  },
+  "shows": "Tedavi öncesi ürtikeryal döküntü",
+  "limitations": "Gammopati yok. Yazılı onam olgu yayını için",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consents were obtained from the patient for publication of this case report."
+  },
+  "duplicateCheck": {
+   "sha256": "c3842ff5dd9325f6f9479a9c90d844b5bb6330d2a136297ab3ec6cb48ee62e7e",
+   "phashFigure": "e2e1c6cc3463cec6",
+   "phashCrop": "d581a0abc7fd8a86",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ },
+ {
+  "id": "WZS-083",
+  "consultation": "sim-890",
+  "role": "related",
+  "type": "histology",
+  "patientGroup": "S058",
+  "publication": {
+   "title": "A case of Schnitzler’s syndrome without monoclonal gammopathy successfully treated with canakinumab",
+   "authors": [
+    "Fujita Yuya",
+    "Asano Tomoyuki",
+    "Sakai Akira",
+    "Norikawa Natsumi",
+    "Yamamoto Toshiyuki",
+    "Matsumoto Haruki",
+    "Sato Shuzo",
+    "Temmoku Jumpei",
+    "Yashiro-Furuya Makiko",
+    "Matsuoka Naoki",
+    "Watanabe Hiroshi",
+    "Migita Kiyoshi"
+   ],
+   "journal": "BMC Musculoskeletal Disorders",
+   "year": 2021,
+   "doi": "10.1186/s12891-021-04120-z",
+   "pmcid": "PMC7941952",
+   "pmid": 33685423
+  },
+  "sourceUrl": "https://doi.org/10.1186/s12891-021-04120-z",
+  "articleUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7941952/",
+  "imageUrl": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7941952.1/12891_2021_4120_Fig3_HTML.jpg",
+  "figure": "Fig. 3",
+  "panel": "a,b",
+  "originalCaption": "Histopathological findings of skin biopsy specimen. The pathological findings of skin biopsy. a Mild infiltration of lymphocytes, eosinophils, and neutrophils around blood vessels in the dermis. b Netrophils and eosinophils in blood vessels (arrow)",
+  "originalPixels": [
+   709,
+   270
+  ],
+  "crop": {
+   "pixels": [
+    0,
+    0,
+    709,
+    270
+   ],
+   "size": [
+    709,
+    270
+   ]
+  },
+  "shows": "H&E: damar çevresinde nötrofil ve eozinofil",
+  "limitations": "Aynı hasta",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "thirdParty": "no separate rights note in legend or figure permissions"
+  },
+  "consent": {
+   "level": "written, publication of the case, pictures not named",
+   "quote": "Written informed consents were obtained from the patient for publication of this case report."
+  },
+  "duplicateCheck": {
+   "sha256": "a01a2690045d682722fad0acfc1717fed6233e2dd685ee3139ef4bfb66396803",
+   "phashFigure": "a71f1c0e6cbc0cae",
+   "phashCrop": "a71f1c0e6cbc0cae",
+   "sameFileInRepository": false,
+   "doiOrPmcidUsedElsewhere": false,
+   "nearest": []
+  },
+  "review": {
+   "physician": "not reviewed",
+   "privacy": "not reviewed",
+   "rights": "not reviewed",
+   "status": "awaiting human review"
+  }
+ }
+]
